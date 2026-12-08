@@ -58,6 +58,19 @@ public struct RefreshEngine: Sendable {
         self.accountTimeout = accountTimeout
     }
 
+    /// Silnik z prawdziwymi dostawcami i klientami śledzenia po numerze.
+    public static func live(transport: HTTPTransport, secretStore: SecretStore, recorder: HTTPRecorder? = nil,
+                            accountTimeout: TimeInterval = 45) -> RefreshEngine {
+        RefreshEngine(
+            transport: transport,
+            secretStore: secretStore,
+            providerFor: { carrier in CarrierProviders.provider(for: carrier) },
+            trackerFor: { carrier, number, keys in NumberTrackers.tracker(for: carrier, number: number, keys: keys) },
+            recorder: recorder,
+            accountTimeout: accountTimeout
+        )
+    }
+
     /// Sesja HTTP i sekrety jednego konta. Zmiany sekretów (rotacja tokenów) trafiają od razu do magazynu.
     public func makeContext(accountID: String, carrier: Carrier, login: String, persist: Bool = true) -> ProviderContext {
         let store = secretStore

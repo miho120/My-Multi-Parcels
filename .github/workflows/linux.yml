@@ -22,7 +22,7 @@ jobs:
         swift: ['6.2', '6.4']
     container: swift:${{ matrix.swift }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build (ścisła współbieżność, ostrzeżenia jako błędy)
         working-directory: Packages/ParcelKit
         run: swift build -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors
@@ -38,5 +38,5 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: python3 tools/validate_pbxproj.py
