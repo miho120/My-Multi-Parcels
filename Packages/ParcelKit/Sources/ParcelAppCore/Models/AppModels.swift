@@ -180,7 +180,7 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public static let historyOptions: [Int] = [30, 90, 180, 365]
 }
 
-public enum SortOrder: String, Codable, CaseIterable, Sendable {
+public enum ParcelSortOrder: String, Codable, CaseIterable, Sendable {
     case eta
     case shipped
     case lastChange
@@ -267,7 +267,7 @@ public enum StatusScope: String, Codable, CaseIterable, Sendable {
 
 /// Stan listy paczek zapamiętywany między uruchomieniami (i synchronizowany przez iCloud).
 public struct ListPreferences: Codable, Equatable, Sendable {
-    public var sort: SortOrder = .eta
+    public var sort: ParcelSortOrder = .eta
     public var sortDescending: Bool = false
     public var grouping: GroupKey = .none
     public var scope: StatusScope = .active

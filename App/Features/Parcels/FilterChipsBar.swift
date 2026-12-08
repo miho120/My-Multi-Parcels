@@ -111,7 +111,7 @@ struct ListOptionsMenu: View {
     private var sortSection: some View {
         Section("Sortowanie") {
             Picker("Sortuj według", selection: sortBinding) {
-                ForEach(SortOrder.allCases, id: \.self) { order in
+                ForEach(ParcelSortOrder.allCases, id: \.self) { order in
                     Label(order.title, systemImage: order.symbol).tag(order)
                 }
             }
@@ -162,7 +162,7 @@ struct ListOptionsMenu: View {
         return Carrier.allCases.filter { used.contains($0) }
     }
 
-    private var sortBinding: Binding<SortOrder> {
+    private var sortBinding: Binding<ParcelSortOrder> {
         Binding(
             get: { store.listPrefs.sort },
             set: { value in

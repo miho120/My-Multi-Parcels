@@ -12,10 +12,6 @@ on:
   push:
     branches: [main, 'claude/**']
 
-concurrency:
-  group: ios-${{ github.ref }}
-  cancel-in-progress: true
-
 permissions:
   contents: write
 
@@ -28,6 +24,10 @@ jobs:
       contains(github.event.head_commit.message, '[ios-shots]')
     runs-on: xcode-27
     timeout-minutes: 20
+    # Na poziomie zadania: pominięte przebiegi (zwykłe commity) nie anulują trwającego builda.
+    concurrency:
+      group: ios-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v5
       - name: Build
