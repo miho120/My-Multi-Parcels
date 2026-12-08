@@ -1,0 +1,15 @@
+import SwiftUI
+import ParcelAppCore
+
+@main
+struct MyMultiParcelsApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environment(AppEnvironment.shared.store)
+                .environment(AppEnvironment.shared.router)
+        }
+    }
+}

@@ -1,0 +1,65 @@
+import SwiftUI
+import UIKit
+import ParcelKit
+import ParcelAppCore
+
+/// Plakietka przewoźnika: logotyp z katalogu zasobów albo — gdy go brak — nazwa na kolorze marki.
+struct CarrierBadge: View {
+    let carrier: Carrier
+    var height: CGFloat = 26
+
+    var body: some View {
+        badge
+            .frame(height: height)
+            .clipShape(RoundedRectangle(cornerRadius: height * 0.3, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: height * 0.3, style: .continuous)
+                    .strokeBorder(Color.black.opacity(0.10), lineWidth: 0.5)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(carrier.displayName))
+    }
+
+    @ViewBuilder
+    private var badge: some View {
+        if let image = UIImage(named: carrier.skin.logoAsset) {
+            Image(uiImage: image)
+                .resizable()
+                .scaledToFit()
+        } else {
+            fallback
+        }
+    }
+
+    private var fallback: some View {
+        let skin: CarrierSkin = carrier.skin
+        return HStack(spacing: height * 0.18) {
+            Image(systemName: skin.symbol)
+            Text(skin.monogram)
+        }
+        .font(.system(size: height * 0.46, weight: .bold, design: .rounded))
+        .foregroundStyle(skin.onPrimary)
+        .padding(.horizontal, height * 0.36)
+        .frame(height: height)
+        .background {
+            LinearGradient(colors: [skin.primary, skin.secondary], startPoint: .topLeading, endPoint: .bottomTrailing)
+        }
+    }
+}
+
+/// Mały znak przewoźnika: kolorowe kółko z symbolem (nagłówki sekcji, wiersze ustawień).
+struct CarrierDot: View {
+    let carrier: Carrier
+    var size: CGFloat = 26
+
+    var body: some View {
+        let skin: CarrierSkin = carrier.skin
+        return Image(systemName: skin.symbol)
+            .font(.system(size: size * 0.46, weight: .semibold))
+            .foregroundStyle(skin.onPrimary)
+            .frame(width: size, height: size)
+            .background {
+                Circle().fill(skin.primary.gradient)
+            }
+    }
+}

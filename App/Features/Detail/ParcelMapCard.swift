@@ -1,0 +1,153 @@
+import SwiftUI
+import MapKit
+import ParcelKit
+import ParcelAppCore
+
+/// Mapa trasy paczki: skąd → gdzie teraz → dokąd. Trasa jest przybliżona (odcinki między miejscowościami).
+struct ParcelMapCard: View {
+    @Environment(\.motionEnabled) private var motionEnabled
+    let route: ParcelRoute
+    let tint: Color
+
+    @State private var camera: MapCameraPosition = .automatic
+    @State private var didAnimate: Bool = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("Trasa")
+                    .font(.headline)
+                Spacer()
+                Text(caption)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            map
+                .frame(height: 230)
+                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        }
+        .padding(Theme.cardPadding)
+        .cardBackground()
+        .onAppear {
+            flyIn()
+        }
+    }
+
+    private var map: some View {
+        Map(position: $camera) {
+            if route.travelled.count >= 2 {
+                MapPolyline(coordinates: route.travelled.map { coordinate($0) })
+                    .stroke(tint, style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
+            }
+            if route.remaining.count >= 2 {
+                MapPolyline(coordinates: route.remaining.map { coordinate($0) })
+                    .stroke(tint.opacity(0.55), style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round, dash: [2, 8]))
+            }
+            ForEach(route.stops) { stop in
+                Annotation(stop.name, coordinate: coordinate(stop.location), anchor: .center) {
+                    RouteStopMarker(role: stop.role, tint: tint)
+                }
+            }
+        }
+        .mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll))
+    }
+
+    private var caption: String {
+        let names: [String] = route.stops.map { $0.name }
+        guard let first = names.first, let last = names.last, names.count >= 2 else {
+            return names.first ?? ""
+        }
+        return "\(first) → \(last)"
+    }
+
+    private func coordinate(_ point: GeoPoint) -> CLLocationCoordinate2D {
+        CLLocationCoordinate2D(latitude: point.latitude, longitude: point.longitude)
+    }
+
+    /// Obszar obejmujący wszystkie punkty trasy, z marginesem.
+    private func region(scale: Double) -> MKCoordinateRegion {
+        let points: [GeoPoint] = route.allPoints
+        let latitudes: [Double] = points.map { $0.latitude }
+        let longitudes: [Double] = points.map { $0.longitude }
+        let minLat: Double = latitudes.min() ?? 52.0
+        let maxLat: Double = latitudes.max() ?? 52.0
+        let minLon: Double = longitudes.min() ?? 19.0
+        let maxLon: Double = longitudes.max() ?? 19.0
+        let center = CLLocationCoordinate2D(latitude: (minLat + maxLat) / 2, longitude: (minLon + maxLon) / 2)
+        let span = MKCoordinateSpan(latitudeDelta: max(0.04, (maxLat - minLat) * 1.6) * scale,
+                                    longitudeDelta: max(0.04, (maxLon - minLon) * 1.6) * scale)
+        return MKCoordinateRegion(center: center, span: span)
+    }
+
+    /// Przelot kamery: od szerokiego ujęcia do trasy.
+    private func flyIn() {
+        guard !didAnimate else { return }
+        didAnimate = true
+        guard motionEnabled else {
+            camera = .region(region(scale: 1))
+            return
+        }
+        camera = .region(region(scale: 3))
+        Task {
+            try? await Task.sleep(for: .milliseconds(350))
+            withAnimation(.easeInOut(duration: 1.4)) {
+                camera = .region(region(scale: 1))
+            }
+        }
+    }
+}
+
+/// Znacznik punktu trasy; bieżąca pozycja pulsuje.
+struct RouteStopMarker: View {
+    @Environment(\.motionEnabled) private var motionEnabled
+    let role: RouteStop.Role
+    let tint: Color
+    @State private var isPulsing: Bool = false
+
+    var body: some View {
+        ZStack {
+            if role == .current {
+                Circle()
+                    .fill(tint.opacity(0.30))
+                    .frame(width: 44, height: 44)
+                    .scaleEffect(isPulsing ? 1.0 : 0.45)
+                    .opacity(isPulsing ? 0.0 : 0.9)
+            }
+            Image(systemName: symbol)
+                .font(.system(size: size * 0.5, weight: .bold))
+                .foregroundStyle(Color.white)
+                .frame(width: size, height: size)
+                .background {
+                    Circle().fill(role == .waypoint ? tint.opacity(0.7) : tint)
+                }
+                .overlay {
+                    Circle().strokeBorder(Color.white, lineWidth: 2)
+                }
+                .shadow(color: Color.black.opacity(0.25), radius: 3, y: 1)
+        }
+        .onAppear {
+            guard motionEnabled, role == .current else { return }
+            withAnimation(.easeOut(duration: 1.6).repeatForever(autoreverses: false)) {
+                isPulsing = true
+            }
+        }
+    }
+
+    private var size: CGFloat {
+        switch role {
+        case .waypoint: return 14
+        case .origin: return 24
+        case .current: return 28
+        case .destination: return 26
+        }
+    }
+
+    private var symbol: String {
+        switch role {
+        case .origin: return "shippingbox.fill"
+        case .waypoint: return "circle.fill"
+        case .current: return "truck.box.fill"
+        case .destination: return "house.fill"
+        }
+    }
+}
