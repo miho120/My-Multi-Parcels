@@ -1,0 +1,42 @@
+name: Linux
+
+on:
+  push:
+    branches: [main, 'claude/**']
+
+concurrency:
+  group: linux-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Pakiet (Swift ${{ matrix.swift }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        swift: ['6.2', '6.4']
+    container: swift:${{ matrix.swift }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (ścisła współbieżność, ostrzeżenia jako błędy)
+        working-directory: Packages/ParcelKit
+        run: swift build -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors
+      - name: Testy
+        working-directory: Packages/ParcelKit
+        run: swift test
+      - name: Składnia plików aplikacji
+        run: |
+          find App -name '*.swift' -print0 | xargs -0 -r swiftc -frontend -parse
+
+  project:
+    name: Projekt Xcode
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/validate_pbxproj.py

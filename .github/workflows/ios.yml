@@ -1,0 +1,49 @@
+name: iOS
+
+# Runner macOS w prywatnym repozytorium zużywa minuty ×10, dlatego build aplikacji startuje tylko:
+#  - ręcznie (Actions → iOS → Run workflow),
+#  - gdy komunikat commita zawiera [ios] (sam build) albo [ios-shots] (build + zrzuty ekranu).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'build albo shots (build + zrzuty ekranu)'
+        default: build
+  push:
+    branches: [main, 'claude/**']
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  app:
+    name: Aplikacja (Xcode 27)
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      contains(github.event.head_commit.message, '[ios]') ||
+      contains(github.event.head_commit.message, '[ios-shots]')
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ -z "$MODE" ]; then
+            case "$COMMIT_MESSAGE" in
+              *"[ios-shots]"*) MODE=shots ;;
+              *) MODE=build ;;
+            esac
+          fi
+          ci/ios.sh "$MODE"
+        env:
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+      - name: Publikacja wyników
+        if: always()
+        run: ci/publish.sh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
