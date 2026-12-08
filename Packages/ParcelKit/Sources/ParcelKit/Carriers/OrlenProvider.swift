@@ -168,23 +168,11 @@ public struct OrlenProvider: SMSLoginProvider {
             if let cached = Self.cachedAppToken(await context.secrets.value, now: context.now()), cached != rejectedToken {
                 return
             }
-            guard let secretData = Data(base64Encoded: Self.encodedClientSecret) else {
-                throw CarrierError.unexpectedResponse("niepoprawny sekret aplikacji ORLEN Paczka")
-            }
-            let response = try await context.http.send(.form("POST", try Self.endpoint(Self.tokenURL), fields: [
-                ("grant_type", "client_credentials"),
-                ("client_id", Self.clientID),
-                ("client_secret", String(decoding: secretData, as: UTF8.self)),
-                ("scope", Self.scope),
-            ]))
-            let json = try response.requireSuccess().json()
-            guard let token = json["access_token"].text else {
-                throw CarrierError.unexpectedResponse("brak tokenu aplikacji ORLEN Paczka")
-            }
+            let fresh = try await Self.requestAppToken(http: context.http)
             // Bez `expires_in` token nie trafia do pamięci podręcznej na dłużej niż to jedno użycie.
-            let expiry = context.now().addingTimeInterval(json["expires_in"].double ?? 0)
+            let expiry = context.now().addingTimeInterval(fresh.expiresIn)
             await context.secrets.update { secrets in
-                secrets.extra[Self.appTokenKey] = token
+                secrets.extra[Self.appTokenKey] = fresh.token
                 secrets.expiresAt = expiry
             }
         }
@@ -192,6 +180,25 @@ public struct OrlenProvider: SMSLoginProvider {
             throw CarrierError.unexpectedResponse("brak tokenu aplikacji ORLEN Paczka")
         }
         return token
+    }
+
+    /// Pobiera token aplikacji (`client_credentials`). Nie dotyczy żadnego użytkownika, dlatego korzysta z niego
+    /// także sonda diagnostyczna (`LiveProbe`).
+    static func requestAppToken(http: HTTPSession) async throws -> (token: String, expiresIn: TimeInterval) {
+        guard let secretData = Data(base64Encoded: encodedClientSecret) else {
+            throw CarrierError.unexpectedResponse("niepoprawny sekret aplikacji ORLEN Paczka")
+        }
+        let response = try await http.send(.form("POST", try endpoint(tokenURL), fields: [
+            ("grant_type", "client_credentials"),
+            ("client_id", clientID),
+            ("client_secret", String(decoding: secretData, as: UTF8.self)),
+            ("scope", scope),
+        ]))
+        let json = try response.requireSuccess().json()
+        guard let token = json["access_token"].text else {
+            throw CarrierError.unexpectedResponse("brak tokenu aplikacji ORLEN Paczka")
+        }
+        return (token, json["expires_in"].double ?? 0)
     }
 
     private static func cachedAppToken(_ secrets: AccountSecrets, now: Date) -> String? {

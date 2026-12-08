@@ -9,10 +9,13 @@ struct DiagnosticsScreen: View {
 
     @State private var httpEntries: [HTTPLogEntry] = []
     @State private var copied: Bool = false
+    @State private var probeResults: [LiveProbe.Result] = []
+    @State private var isProbing: Bool = false
 
     var body: some View {
         List {
             accountsSection
+            probeSection
             logSection
             httpSection
         }
@@ -86,6 +89,67 @@ struct DiagnosticsScreen: View {
             }
         }
         .padding(.vertical, 2)
+    }
+
+    // MARK: Test połączeń
+
+    private var probeSection: some View {
+        Section {
+            Button {
+                Task {
+                    await runProbes()
+                }
+            } label: {
+                HStack {
+                    Label("Sprawdź połączenia z przewoźnikami", systemImage: "antenna.radiowaves.left.and.right")
+                    Spacer()
+                    if isProbing {
+                        ProgressView()
+                    }
+                }
+            }
+            .disabled(isProbing || store.isDemo)
+            ForEach(probeResults, id: \.id) { result in
+                probeRow(result)
+            }
+        } header: {
+            Text("Test połączeń")
+        } footer: {
+            Text("Sprawdza publiczne adresy przewoźników: strony logowania, serwery API i śledzenie po numerze. Niczego nie loguje, nie wysyła SMS-ów i nie używa Twoich numerów telefonów.")
+        }
+    }
+
+    private func probeRow(_ result: LiveProbe.Result) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: result.isOK ? "checkmark.circle.fill" : "xmark.octagon.fill")
+                .foregroundStyle(result.isOK ? Color.green : Color.red)
+                .font(.footnote)
+                .padding(.top, 2)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(result.title)
+                    .font(.subheadline.weight(.medium))
+                Text(result.detail)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .textSelection(.enabled)
+            }
+            Spacer(minLength: 4)
+            Text("\(result.durationMs) ms")
+                .font(.caption2.monospacedDigit())
+                .foregroundStyle(.tertiary)
+        }
+    }
+
+    /// Sondy idą po kolei, żeby nie zasypywać serwerów równoległymi żądaniami.
+    private func runProbes() async {
+        isProbing = true
+        probeResults = []
+        let transport = URLSessionTransport()
+        for check in LiveProbe.checks {
+            let result: LiveProbe.Result = await check.run(transport: transport)
+            probeResults.append(result)
+        }
+        isProbing = false
     }
 
     private var logSection: some View {
@@ -189,6 +253,12 @@ struct DiagnosticsScreen: View {
         lines.append("")
         for entry in store.log.prefix(60) {
             lines.append("\(entry.date.formatted(date: .numeric, time: .standard)) \(entry.isError ? "BŁĄD" : "ok") \(entry.title): \(entry.message)")
+        }
+        if !probeResults.isEmpty {
+            lines.append("")
+            for result in probeResults {
+                lines.append("\(result.isOK ? "ok" : "BŁĄD") \(result.title): \(result.detail)")
+            }
         }
         lines.append("")
         for entry in httpEntries.suffix(60) {

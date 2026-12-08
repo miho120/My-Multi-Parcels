@@ -64,7 +64,19 @@ Wymagania: Xcode 27 (projekt otworzy się też w Xcode 26), iOS 26 lub nowszy, p
    Build TestFlight działa 90 dni — aplikacja przypomni tydzień przed końcem.
 
 Tryb demo (przykładowe dane, bez sieci): uruchom z argumentami `-demo 1`
-(*Product → Scheme → Edit Scheme → Run → Arguments*).
+(*Product → Scheme → Edit Scheme → Run → Arguments*). Dodatkowy argument `-screen <nazwa>` otwiera od razu wybrany
+ekran (lista nazw: `App/Demo/DemoDirector.swift`) — tak powstają zrzuty ekranu w CI.
+
+### Czy API przewoźników nadal działają?
+
+Integracje korzystają z nieoficjalnych API, więc warto umieć szybko sprawdzić, czy coś się nie zmieniło:
+
+- w aplikacji: *Ustawienia → Dziennik synchronizacji → Sprawdź połączenia z przewoźnikami*,
+- z terminala (macOS albo Linux): `swift run --package-path Packages/ParcelKit parcelctl probe`.
+
+Sprawdzane są wyłącznie publiczne kroki — strony logowania, serwery API bez tokenu, wyzwanie proof-of-work DHL,
+token aplikacji ORLEN i śledzenie po numerze. Test niczego nie loguje i nie wysyła SMS-ów.
+`parcelctl track <przewoźnik> <numer>` śledzi przesyłkę tym samym kodem co aplikacja.
 
 ## Pierwsze uruchomienie — lista kontrolna
 
