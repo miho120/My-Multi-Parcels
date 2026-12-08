@@ -58,6 +58,8 @@ enum Theme {
     static var screenBackground: Color { Color(uiColor: .systemGroupedBackground) }
     static var cardBackground: Color { Color(uiColor: .secondarySystemGroupedBackground) }
     static var subtleFill: Color { Color(uiColor: .tertiarySystemFill) }
+    /// Wypełnienie wyróżnionych przycisków — to samo w obu motywach, żeby biały tekst zawsze był czytelny.
+    static let brandFill: Color = Color(hex: "#4F46E5")
 }
 
 // MARK: - Ruch i haptyka
@@ -135,16 +137,35 @@ extension View {
     }
 }
 
-// MARK: - Liquid Glass (jedno miejsce z nowymi API iOS 26)
+// MARK: - Liquid Glass
 
-extension View {
-    /// Kapsuła ze szkła, opcjonalnie zabarwiona.
-    func glassCapsule(tint: Color? = nil) -> some View {
-        glassEffect(Glass.regular.tint(tint).interactive(), in: Capsule())
+/// Chip na systemowym szkle: włączony jest wypełniony kolorem, wyłączony — przezroczysty.
+/// Celowo korzysta ze stylów przycisków `.glass` / `.glassProminent`: własne `glassEffect` w przewijanym
+/// pasku potrafiło w ogóle się nie narysować.
+struct GlassChip<Content: View>: View {
+    let isOn: Bool
+    let tint: Color
+    let action: () -> Void
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        if isOn {
+            Button(action: action) {
+                label
+            }
+            .buttonStyle(.glassProminent)
+            .tint(tint)
+        } else {
+            Button(action: action) {
+                label
+            }
+            .buttonStyle(.glass)
+        }
     }
 
-    /// Zaokrąglony panel ze szkła.
-    func glassPanel(radius: CGFloat = 20, tint: Color? = nil) -> some View {
-        glassEffect(Glass.regular.tint(tint), in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+    private var label: some View {
+        content()
+            .font(.subheadline.weight(.semibold))
+            .lineLimit(1)
     }
 }

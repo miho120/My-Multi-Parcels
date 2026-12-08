@@ -7,6 +7,7 @@ import ParcelAppCore
 /// Zakładka „Ustawienia”.
 struct SettingsScreen: View {
     @Environment(AppStore.self) private var store
+    @Environment(AppRouter.self) private var router
     @Environment(\.openURL) private var openURL
 
     @State private var authorization: UNAuthorizationStatus = .notDetermined
@@ -18,16 +19,27 @@ struct SettingsScreen: View {
 
     var body: some View {
         NavigationStack {
-            Form {
-                appearanceSection
-                notificationSection
-                refreshSection
-                listSection
-                moreSection
-                dataSection
-                aboutSection
+            ScrollViewReader { proxy in
+                Form {
+                    appearanceSection
+                    notificationSection
+                    refreshSection
+                    listSection
+                    moreSection
+                    dataSection
+                    aboutSection
+                }
+                .task(id: router.demoAnchor) {
+                    await scrollToDemoAnchor(proxy)
+                }
             }
             .navigationTitle("Ustawienia")
+            .navigationDestination(isPresented: router.demoBinding("api-keys")) {
+                APIKeysScreen()
+            }
+            .navigationDestination(isPresented: router.demoBinding("diagnostics")) {
+                DiagnosticsScreen()
+            }
             .task {
                 await loadAuthorization()
             }
@@ -52,6 +64,14 @@ struct SettingsScreen: View {
             }
             .successHaptics(trigger: testSent)
         }
+    }
+
+    /// Tryb demo: przewija do wskazanej sekcji, żeby zrzut ekranu pokazał dalszą część ustawień.
+    private func scrollToDemoAnchor(_ proxy: ScrollViewProxy) async {
+        guard store.isDemo, let anchor = router.demoAnchor else { return }
+        try? await Task.sleep(for: .milliseconds(600))
+        if Task.isCancelled { return }
+        proxy.scrollTo(anchor, anchor: .top)
     }
 
     // MARK: Wygląd
@@ -133,6 +153,7 @@ struct SettingsScreen: View {
                     Text(PolishText.interval(minutes: minutes)).tag(minutes)
                 }
             }
+            .id("settings-refresh")
             Picker("W tle", selection: binding(\.backgroundRefreshMinutes)) {
                 ForEach(AppSettings.backgroundRefreshOptions, id: \.self) { minutes in
                     Text(PolishText.interval(minutes: minutes)).tag(minutes)
@@ -214,6 +235,7 @@ struct SettingsScreen: View {
     private var dataSection: some View {
         Section {
             Toggle("Synchronizuj konfigurację przez iCloud", isOn: binding(\.iCloudSyncEnabled))
+                .id("settings-data")
             Button {
                 store.syncWithCloud()
                 message = "Zsynchronizowano z iCloud."

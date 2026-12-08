@@ -6,26 +6,23 @@ import ParcelAppCore
 struct FilterChipsBar: View {
     @Environment(AppStore.self) private var store
     @Environment(\.motionEnabled) private var motionEnabled
-    @Namespace private var glassNamespace
 
     var body: some View {
         ScrollView(.horizontal) {
-            GlassEffectContainer(spacing: 8) {
-                HStack(spacing: 8) {
-                    ForEach(StatusScope.allCases, id: \.self) { scope in
-                        scopeChip(scope)
-                    }
-                    if !store.profiles.isEmpty {
-                        Divider()
-                            .frame(height: 22)
-                        ForEach(store.profiles) { profile in
-                            profileChip(profile)
-                        }
+            HStack(spacing: 8) {
+                ForEach(StatusScope.allCases, id: \.self) { scope in
+                    scopeChip(scope)
+                }
+                if !store.profiles.isEmpty {
+                    Divider()
+                        .frame(height: 22)
+                    ForEach(store.profiles) { profile in
+                        profileChip(profile)
                     }
                 }
-                .padding(.horizontal, Theme.screenPadding)
-                .padding(.vertical, 8)
             }
+            .padding(.horizontal, Theme.screenPadding)
+            .padding(.vertical, 8)
         }
         .scrollIndicators(.hidden)
     }
@@ -33,11 +30,11 @@ struct FilterChipsBar: View {
     private func scopeChip(_ scope: StatusScope) -> some View {
         let selected: Bool = store.listPrefs.scope == scope
         let count: Int = store.snapshot.scopeCounts[scope] ?? 0
-        return Button {
+        return GlassChip(isOn: selected, tint: Theme.brandFill) {
             withMotion(motionEnabled) {
                 store.updateListPrefs { $0.scope = scope }
             }
-        } label: {
+        } content: {
             HStack(spacing: 6) {
                 Image(systemName: scope.symbol)
                 Text(scope.title)
@@ -48,14 +45,8 @@ struct FilterChipsBar: View {
                         .opacity(0.7)
                 }
             }
-            .font(.subheadline.weight(.semibold))
             .foregroundStyle(selected ? Color.white : Color.primary)
-            .padding(.horizontal, 13)
-            .padding(.vertical, 8)
         }
-        .buttonStyle(.plain)
-        .glassCapsule(tint: selected ? Color.accentColor : nil)
-        .glassEffectID(scope.rawValue, in: glassNamespace)
         .accessibilityAddTraits(selected ? AccessibilityTraits.isSelected : AccessibilityTraits())
     }
 
@@ -63,14 +54,13 @@ struct FilterChipsBar: View {
     private func profileChip(_ profile: PhoneProfile) -> some View {
         let enabled: Bool = profile.isEnabled
         let count: Int = store.snapshot.profileCounts[profile.id] ?? 0
-        return Button {
+        return GlassChip(isOn: enabled, tint: profile.color) {
             withMotion(motionEnabled) {
                 store.setProfileEnabled(profile.id, !enabled)
             }
-        } label: {
+        } content: {
             HStack(spacing: 6) {
                 Image(systemName: enabled ? "checkmark.circle.fill" : "circle")
-                    .contentTransition(.symbolEffect(.replace))
                 Text(profile.displayName)
                     .strikethrough(!enabled)
                 if enabled && count > 0 {
@@ -80,14 +70,8 @@ struct FilterChipsBar: View {
                         .opacity(0.7)
                 }
             }
-            .font(.subheadline.weight(.semibold))
             .foregroundStyle(enabled ? Color.readable(onHex: profile.colorHex) : Color.secondary)
-            .padding(.horizontal, 13)
-            .padding(.vertical, 8)
         }
-        .buttonStyle(.plain)
-        .glassCapsule(tint: enabled ? profile.color : nil)
-        .glassEffectID("profile-" + profile.id, in: glassNamespace)
         .accessibilityLabel(Text("\(profile.displayName): \(enabled ? "widoczny" : "wyłączony")"))
     }
 }
@@ -102,6 +86,15 @@ struct ListOptionsMenu: View {
             sortSection
             groupSection
             filterSection
+            if store.parcels.contains(where: { $0.isUnread }) {
+                Button {
+                    withMotion(motionEnabled) {
+                        store.markAllSeen()
+                    }
+                } label: {
+                    Label("Oznacz wszystkie jako przeczytane", systemImage: "checkmark.circle")
+                }
+            }
         } label: {
             Label("Sortowanie i filtry",
                   systemImage: store.listPrefs.hasActiveFilters ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease")

@@ -156,7 +156,7 @@ import ParcelKit
         #expect(notes.count == 1)
         #expect(notes[0].title == "InPost · Gotowa do odbioru")
         #expect(notes[0].subtitle == "Prywatny")
-        #expect(notes[0].body == "Paczka od Allegro\nCzeka w: WAW123M\nOdbierz do pojutrze, 09:30")
+        #expect(notes[0].body == "Paczka od Allegro\nCzeka w: WAW123M\nOdbierz do pojutrza, 09:30")
         #expect(notes[0].isTimeSensitive)
         #expect(notes[0].parcelID == "inpost:620012345678901234567890")
     }

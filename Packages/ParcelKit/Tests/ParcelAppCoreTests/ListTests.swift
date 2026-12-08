@@ -102,7 +102,7 @@ import ParcelKit
         let ready = rows[0]
         #expect(ready.title == "Allegro")
         #expect(ready.timeKind == .deadline)
-        #expect(ready.timeText == "Odbierz do jutro, 16:00")
+        #expect(ready.timeText == "Odbierz do jutra, 16:00")
         #expect(ready.pickupCode == "123456")
         #expect(ready.tags.map(\.name) == ["Prywatny"])
         #expect(!ready.isUrgent)
@@ -235,7 +235,7 @@ import ParcelKit
         base.parcels = [track(parcel)]
         let row = ListOrganizer.organize(base).rows[0]
         #expect(row.isUrgent)
-        #expect(row.timeText == "Odbierz do dziś, 15:00")
+        #expect(row.timeText == "Odbierz dziś do 15:00")
         #expect(row.title == "Paczka ORLEN Paczka")
     }
 

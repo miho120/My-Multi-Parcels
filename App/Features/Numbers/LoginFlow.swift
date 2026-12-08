@@ -273,6 +273,7 @@ struct WebLoginView: View {
                     restart()
                 }
                 .buttonStyle(.glassProminent)
+                .tint(Theme.brandFill)
             }
         } else if isFinishing {
             VStack(spacing: 12) {

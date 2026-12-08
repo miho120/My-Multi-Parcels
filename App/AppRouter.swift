@@ -20,8 +20,25 @@ final class AppRouter {
     var parcelPath: [ParcelLink] = []
     var showsAddParcel = false
 
+    /// Tryb demo: sekcja, do której bieżący ekran ma się przewinąć (zrzuty ekranu w CI).
+    var demoAnchor: String?
+    /// Tryb demo: arkusz albo podekran do otwarcia, np. `code`, `number-edit`, `diagnostics`.
+    var demoPresentation: String?
+
     func open(parcelID: String) {
         tab = .parcels
         parcelPath = [ParcelLink(id: parcelID)]
+    }
+
+    /// Wiązanie „czy pokazać podekran demo o tej nazwie”.
+    func demoBinding(_ name: String) -> Binding<Bool> {
+        Binding(
+            get: { self.demoPresentation == name },
+            set: { shown in
+                if !shown, self.demoPresentation == name {
+                    self.demoPresentation = nil
+                }
+            }
+        )
     }
 }

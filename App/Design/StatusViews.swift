@@ -30,6 +30,7 @@ struct StatusPill: View {
             StatusIcon(status: status)
             Text(text)
                 .lineLimit(1)
+                .minimumScaleFactor(0.8)
         }
         .font(prominent ? Font.subheadline.weight(.semibold) : Font.caption.weight(.semibold))
         .foregroundStyle(prominent ? Color.white : status.color)

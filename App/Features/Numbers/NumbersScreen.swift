@@ -34,6 +34,7 @@ struct LoginTarget: Identifiable {
 /// Zakładka „Numery”: numery telefonów z aliasami i kolorami oraz konta przewoźników każdego numeru.
 struct NumbersScreen: View {
     @Environment(AppStore.self) private var store
+    @Environment(AppRouter.self) private var router
     @Environment(\.motionEnabled) private var motionEnabled
 
     @State private var editorTarget: ProfileEditorTarget?
@@ -70,6 +71,27 @@ struct NumbersScreen: View {
                 LoginFlowSheet(target: target)
             }
             .animation(motionEnabled ? Animation.snappy : nil, value: store.accounts)
+            .onChange(of: router.demoPresentation, initial: true) { _, name in
+                applyDemo(name)
+            }
+        }
+    }
+
+    /// Tryb demo: arkusze otwierane na żądanie skryptu robiącego zrzuty ekranu.
+    private func applyDemo(_ name: String?) {
+        guard store.isDemo else { return }
+        switch name {
+        case "number-edit":
+            if let profile = store.profiles.first {
+                editorTarget = ProfileEditorTarget.edit(profile)
+            }
+        case "login-sms":
+            if let profile = store.profiles.first {
+                loginTarget = LoginTarget(carrier: .dpd, profile: profile)
+            }
+        default:
+            editorTarget = nil
+            loginTarget = nil
         }
     }
 
@@ -84,6 +106,7 @@ struct NumbersScreen: View {
                     editorTarget = ProfileEditorTarget.new
                 }
                 .buttonStyle(.glassProminent)
+                .tint(Theme.brandFill)
             }
         }
     }
@@ -154,18 +177,16 @@ struct NumbersScreen: View {
     private func accountRow(_ account: CarrierAccount, profile: PhoneProfile) -> some View {
         let state: AccountSyncState = store.syncState(account.id)
         return HStack(spacing: 12) {
-            CarrierBadge(carrier: account.carrier, height: 28)
+            CarrierBadge(carrier: account.carrier, height: 28, columnWidth: 72)
                 .opacity(account.isEnabled ? 1 : 0.45)
             VStack(alignment: .leading, spacing: 2) {
+                Text(account.carrier.displayName)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(account.isEnabled ? Color.primary : Color.secondary)
                 Text(statusText(account, state))
-                    .font(.subheadline.weight(.medium))
+                    .font(.caption)
                     .foregroundStyle(statusColor(account, state))
-                if let detail = statusDetail(account, state) {
-                    Text(detail)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(2)
-                }
+                    .lineLimit(2)
             }
             Spacer(minLength: 8)
             if account.state == .needsLogin {
@@ -173,6 +194,7 @@ struct NumbersScreen: View {
                     loginTarget = LoginTarget(carrier: account.carrier, profile: profile, existingAccountID: account.id)
                 }
                 .buttonStyle(.glassProminent)
+                .tint(Theme.brandFill)
                 .controlSize(.small)
             }
         }
@@ -217,28 +239,20 @@ struct NumbersScreen: View {
     }
 
     private func statusText(_ account: CarrierAccount, _ state: AccountSyncState) -> String {
-        if account.state == .needsLogin { return "Wymaga logowania" }
-        if !account.isEnabled { return "Wstrzymane" }
-        if state.lastError != nil { return "Błąd sprawdzania" }
-        if state.lastSuccessAt == nil { return "Czeka na pierwsze sprawdzenie" }
-        return "Aktywne · \(PolishText.parcels(state.parcelCount))"
+        if account.state == .needsLogin { return "Wymaga ponownego logowania" }
+        if !account.isEnabled { return "Sprawdzanie wstrzymane" }
+        if let error = state.lastError { return "Błąd: \(error)" }
+        guard let checked = state.lastSuccessAt else { return "Czeka na pierwsze sprawdzenie" }
+        let count: Int = store.activeParcelCount(forAccount: account.id)
+        let parcels: String = count == 0 ? "Brak paczek w drodze" : PolishText.parcels(count)
+        return "\(parcels) · sprawdzono \(DayFormatter().ago(checked, now: Date()))"
     }
 
     private func statusColor(_ account: CarrierAccount, _ state: AccountSyncState) -> Color {
         if account.state == .needsLogin { return Color.orange }
         if !account.isEnabled { return Color.secondary }
         if state.lastError != nil { return Color.red }
-        return Color.primary
-    }
-
-    private func statusDetail(_ account: CarrierAccount, _ state: AccountSyncState) -> String? {
-        if let error = state.lastError, account.state != .needsLogin {
-            return error
-        }
-        if let date = state.lastSuccessAt {
-            return "Sprawdzono \(DayFormatter().ago(date, now: Date()))"
-        }
-        return nil
+        return Color.secondary
     }
 
     private func addCarrierMenu(_ profile: PhoneProfile, existing: [CarrierAccount]) -> some View {

@@ -49,6 +49,7 @@ struct QRCodeView: View {
 
 /// Odbiór: kod, QR, punkt, termin i nawigacja.
 struct PickupCard: View {
+    @Environment(AppRouter.self) private var router
     let detail: ParcelDetailModel
     @State private var showsFullCode: Bool = false
     @State private var copied: Bool = false
@@ -77,6 +78,14 @@ struct PickupCard: View {
             FullCodeScreen(detail: detail)
         }
         .selectionHaptics(trigger: copied)
+        .onChange(of: router.demoPresentation, initial: true) { _, name in
+            // Tryb demo: pełnoekranowy kod otwierany na żądanie skryptu robiącego zrzuty.
+            if name == "code" {
+                showsFullCode = true
+            } else if name == nil, showsFullCode {
+                showsFullCode = false
+            }
+        }
     }
 
     private func codeRow(_ code: String) -> some View {
@@ -158,6 +167,7 @@ struct PickupCard: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.glassProminent)
+                .tint(Theme.brandFill)
             }
             if let url = mapsURL {
                 Link(destination: url) {

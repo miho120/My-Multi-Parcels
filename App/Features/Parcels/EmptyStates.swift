@@ -35,6 +35,7 @@ struct EmptyParcelsView: View {
                 router.tab = .numbers
             }
             .buttonStyle(.glassProminent)
+            .tint(Theme.brandFill)
             Button("Dodaj paczkę po numerze") {
                 router.showsAddParcel = true
             }

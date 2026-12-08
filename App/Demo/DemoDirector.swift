@@ -1,0 +1,191 @@
+import Foundation
+import ParcelKit
+import ParcelAppCore
+
+/// Tryb demo (`-demo 1`): otwiera wskazany ekran na przykładowych danych.
+///
+/// Ekran wybiera argument `-screen <nazwa>` albo — bez ponownego uruchamiania aplikacji — powiadomienie Darwin
+/// `<bundle id>.demo.<nazwa>` (w symulatorze: `xcrun simctl spawn <urządzenie> notifyutil -p <nazwa>`).
+/// Po przełączeniu nazwa ekranu trafia do pliku `Library/Caches/demo-screen.txt`, dzięki czemu skrypt CI wie,
+/// kiedy może zrobić zrzut. Poza trybem demo ten kod nie jest uruchamiany.
+@MainActor
+final class DemoDirector {
+    static var current: DemoDirector?
+
+    private let store: AppStore
+    private let router: AppRouter
+    private var generation: Int = 0
+    private var isListening: Bool = false
+
+    init(store: AppStore, router: AppRouter) {
+        self.store = store
+        self.router = router
+    }
+
+    /// Wywoływane raz, gdy główny widok jest już na ekranie.
+    func start(initialScreen: String?) {
+        guard !isListening else { return }
+        isListening = true
+        DemoDirector.current = self
+        DemoScreens.registerObservers()
+        if let initialScreen {
+            show(initialScreen)
+        }
+    }
+
+    func show(_ screen: String) {
+        generation += 1
+        let ticket: Int = generation
+        reset()
+        Task { @MainActor in
+            // Chwila na zamknięcie arkuszy i powrót do listy, zanim otworzy się następny ekran.
+            try? await Task.sleep(for: .milliseconds(700))
+            guard ticket == self.generation else { return }
+            await self.apply(screen)
+            guard ticket == self.generation else { return }
+            self.writeMarker(screen)
+        }
+    }
+
+    fileprivate func handle(notification name: String) {
+        let prefix: String = DemoScreens.notificationPrefix
+        guard name.hasPrefix(prefix) else { return }
+        show(String(name.dropFirst(prefix.count)))
+    }
+
+    // MARK: Ekrany
+
+    private func reset() {
+        router.demoPresentation = nil
+        router.demoAnchor = nil
+        router.showsAddParcel = false
+        router.parcelPath = []
+        router.tab = .parcels
+        store.setSearchText("")
+        store.updateListPrefs { prefs in
+            prefs = ListPreferences()
+        }
+    }
+
+    private func apply(_ screen: String) async {
+        switch screen {
+        case "list-grouped":
+            store.updateListPrefs { prefs in
+                prefs.grouping = .carrier
+                prefs.scope = .all
+            }
+        case "list-numbers":
+            store.updateListPrefs { prefs in
+                prefs.grouping = .profile
+            }
+        case "list-finished":
+            store.updateListPrefs { prefs in
+                prefs.scope = .finished
+            }
+        case "detail":
+            open(readyParcel)
+        case "detail-timeline":
+            open(readyParcel)
+            router.demoAnchor = "timeline"
+        case "detail-transit":
+            open(store.parcels.first { $0.parcel.status == .outForDelivery } ?? store.parcels.first { $0.parcel.status == .inTransit })
+        case "detail-map":
+            open(routeParcel)
+            router.demoAnchor = "map"
+        case "detail-actions":
+            open(store.parcels.first { $0.isManual && $0.accountIDs.isEmpty } ?? readyParcel)
+            router.demoAnchor = "actions"
+        case "code":
+            open(readyParcel)
+            await present("code")
+        case "numbers":
+            router.tab = .numbers
+        case "number-edit", "login-sms":
+            router.tab = .numbers
+            await present(screen)
+        case "settings":
+            router.tab = .settings
+        case "settings-refresh", "settings-data":
+            router.tab = .settings
+            router.demoAnchor = screen
+        case "api-keys", "diagnostics":
+            router.tab = .settings
+            await present(screen)
+        case "add":
+            router.showsAddParcel = true
+        case "add-filled":
+            router.demoPresentation = screen
+            router.showsAddParcel = true
+        case "empty":
+            store.eraseAll()
+        case "empty-numbers":
+            store.eraseAll()
+            router.tab = .numbers
+        default:
+            break
+        }
+    }
+
+    /// Arkusz otwierany dopiero po zakończeniu przejścia do ekranu, z którego wychodzi.
+    private func present(_ name: String) async {
+        try? await Task.sleep(for: .milliseconds(900))
+        router.demoPresentation = name
+    }
+
+    private var readyParcel: TrackedParcel? {
+        store.parcels.first { $0.parcel.status == .readyForPickup } ?? store.parcels.first
+    }
+
+    private var routeParcel: TrackedParcel? {
+        let withRoute: TrackedParcel? = store.parcels.first { tracked in
+            (RouteBuilder.route(for: tracked.parcel)?.stops.count ?? 0) >= 3
+        }
+        return withRoute ?? store.parcels.first
+    }
+
+    private func open(_ tracked: TrackedParcel?) {
+        if let tracked {
+            router.open(parcelID: tracked.id)
+        }
+    }
+
+    private func writeMarker(_ screen: String) {
+        guard let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first else { return }
+        try? Data(screen.utf8).write(to: caches.appendingPathComponent("demo-screen.txt"), options: [.atomic])
+    }
+}
+
+/// Nazwy ekranów demo i nasłuch powiadomień Darwin, którymi skrypt CI przełącza ekrany.
+enum DemoScreens {
+    static let all: [String] = [
+        "list", "list-grouped", "list-numbers", "list-finished",
+        "detail", "detail-timeline", "detail-transit", "detail-map", "detail-actions", "code",
+        "numbers", "number-edit", "login-sms",
+        "settings", "settings-refresh", "settings-data", "api-keys", "diagnostics",
+        "add", "add-filled",
+        "empty", "empty-numbers",
+    ]
+
+    static var notificationPrefix: String {
+        (Bundle.main.bundleIdentifier ?? "MyMultiParcels") + ".demo."
+    }
+
+    static func registerObservers() {
+        let center = CFNotificationCenterGetDarwinNotifyCenter()
+        let prefix: String = notificationPrefix
+        for screen in all {
+            let observed = (prefix + screen) as CFString
+            CFNotificationCenterAddObserver(center, nil, { _, _, posted, _, _ in
+                guard let posted else { return }
+                let raw: String = posted.rawValue as String
+                DispatchQueue.main.async {
+                    MainActor.assumeIsolated {
+                        if let director = DemoDirector.current {
+                            director.handle(notification: raw)
+                        }
+                    }
+                }
+            }, observed, nil, .deliverImmediately)
+        }
+    }
+}

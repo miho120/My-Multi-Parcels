@@ -109,6 +109,16 @@ public struct DayFormatter: Sendable {
         "\(relativeDay(date, now: now)), \(time(date))"
     }
 
+    /// Termin odbioru: „Odbierz dziś do 17:00”, „Odbierz do jutra, 17:00”, „Odbierz do pt., 12 gru”.
+    public func pickupDeadline(_ date: Date, now: Date) -> String {
+        switch dayOffset(of: date, from: now) {
+        case 0: return "Odbierz dziś do \(time(date))"
+        case 1: return "Odbierz do jutra, \(time(date))"
+        case 2: return "Odbierz do pojutrza, \(time(date))"
+        default: return "Odbierz do \(shortDate(date, now: now))"
+        }
+    }
+
     /// „12:00–15:00”.
     public func timeWindow(from: Date, to: Date) -> String {
         "\(time(from))–\(time(to))"

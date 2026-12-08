@@ -5,6 +5,7 @@ import ParcelAppCore
 /// Szczegóły paczki: nagłówek w barwach przewoźnika, odbiór, mapa, historia, dane i akcje.
 struct ParcelDetailScreen: View {
     @Environment(AppStore.self) private var store
+    @Environment(AppRouter.self) private var router
     @Environment(\.dismiss) private var dismiss
     @Environment(\.motionEnabled) private var motionEnabled
 
@@ -38,31 +39,41 @@ struct ParcelDetailScreen: View {
 
     private func loaded(_ detail: ParcelDetailModel) -> some View {
         let skin: CarrierSkin = detail.carrier.skin
-        return ScrollView {
-            VStack(spacing: 16) {
-                DetailHeader(detail: detail)
-                    .overlay {
-                        ConfettiBurst(trigger: celebration)
+        return ScrollViewReader { proxy in
+            ScrollView {
+                VStack(spacing: 16) {
+                    DetailHeader(detail: detail)
+                        .overlay {
+                            ConfettiBurst(trigger: celebration)
+                        }
+                    if detail.needsCarrierSite {
+                        carrierSiteNote(detail)
                     }
-                if detail.needsCarrierSite {
-                    carrierSiteNote(detail)
+                    if detail.pickupCode != nil || detail.pickupPoint != nil {
+                        PickupCard(detail: detail)
+                            .id("pickup")
+                    }
+                    if let route = detail.route, store.settings.showMap {
+                        ParcelMapCard(route: route, tint: skin.accent)
+                            .id("map")
+                    }
+                    if !detail.timeline.isEmpty {
+                        EventTimelineCard(entries: detail.timeline, tint: skin.accent)
+                            .id("timeline")
+                    }
+                    if !detail.facts.isEmpty {
+                        FactsCard(facts: detail.facts)
+                            .id("facts")
+                    }
+                    actionsCard(detail)
+                        .id("actions")
                 }
-                if detail.pickupCode != nil || detail.pickupPoint != nil {
-                    PickupCard(detail: detail)
-                }
-                if let route = detail.route, store.settings.showMap {
-                    ParcelMapCard(route: route, tint: skin.accent)
-                }
-                if !detail.timeline.isEmpty {
-                    EventTimelineCard(entries: detail.timeline, tint: skin.accent)
-                }
-                if !detail.facts.isEmpty {
-                    FactsCard(facts: detail.facts)
-                }
-                actionsCard(detail)
+                .padding(.horizontal, Theme.screenPadding)
+                .padding(.bottom, 24)
             }
-            .padding(.horizontal, Theme.screenPadding)
-            .padding(.bottom, 24)
+            .task(id: router.demoAnchor) {
+                await scrollToDemoAnchor(proxy)
+            }
         }
         .refreshable {
             await refresh(detail)
@@ -83,6 +94,14 @@ struct ParcelDetailScreen: View {
             Button("Anuluj", role: .cancel) {}
         }
         .successHaptics(trigger: celebration)
+    }
+
+    /// Tryb demo: przewija do wskazanej sekcji, żeby zrzut ekranu pokazał także dolną część ekranu.
+    private func scrollToDemoAnchor(_ proxy: ScrollViewProxy) async {
+        guard store.isDemo, let anchor = router.demoAnchor else { return }
+        try? await Task.sleep(for: .milliseconds(600))
+        if Task.isCancelled { return }
+        proxy.scrollTo(anchor, anchor: .top)
     }
 
     private func handleAppear() {
@@ -149,6 +168,10 @@ struct ParcelDetailScreen: View {
                     ActionRowLabel(title: "Śledzenie na stronie przewoźnika", symbol: "safari")
                 }
             }
+            if detail.isManual && !store.profiles.isEmpty {
+                Divider().padding(.leading, 48)
+                profileRow(detail)
+            }
             if detail.isManual {
                 Divider().padding(.leading, 48)
                 ActionRow(title: "Usuń paczkę", symbol: "trash", isDestructive: true) {
@@ -178,6 +201,37 @@ struct ParcelDetailScreen: View {
         }
         .padding(.horizontal, Theme.cardPadding)
         .padding(.vertical, 6)
+    }
+
+    /// Paczkę dodaną ręcznie można przypisać do jednego z numerów (etykieta i powiadomienia tego numeru).
+    private func profileRow(_ detail: ParcelDetailModel) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: "phone")
+                .font(.body.weight(.medium))
+                .foregroundStyle(Color.accentColor)
+                .frame(width: 24)
+            Text("Numer telefonu")
+            Spacer()
+            Picker("Numer telefonu", selection: profileBinding(detail)) {
+                Text("Bez przypisania").tag("")
+                ForEach(store.profiles) { profile in
+                    Text(profile.displayName).tag(profile.id)
+                }
+            }
+            .labelsHidden()
+            .pickerStyle(.menu)
+        }
+        .padding(.horizontal, Theme.cardPadding)
+        .padding(.vertical, 6)
+    }
+
+    private func profileBinding(_ detail: ParcelDetailModel) -> Binding<String> {
+        Binding(
+            get: { store.manualParcel(detail.id)?.profileID ?? "" },
+            set: { value in
+                store.assignManualParcel(detail.id, toProfile: value.isEmpty ? nil : value)
+            }
+        )
     }
 
     private func notificationBinding(_ detail: ParcelDetailModel) -> Binding<NotificationMode> {

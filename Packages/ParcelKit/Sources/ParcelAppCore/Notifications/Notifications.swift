@@ -116,7 +116,7 @@ public enum NotificationPlanner {
                 lines.append("Kod odbioru: \(code)")
             }
             if let deadline = parcel.pickupDeadline {
-                lines.append("Odbierz do \(formatter.relativeDayAndTime(deadline, now: now))")
+                lines.append(formatter.pickupDeadline(deadline, now: now))
             }
         case .outForDelivery:
             if let from = parcel.etaFrom, let to = parcel.etaTo, to > from {

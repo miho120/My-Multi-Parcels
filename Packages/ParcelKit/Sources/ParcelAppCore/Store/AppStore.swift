@@ -188,6 +188,11 @@ public final class AppStore {
         syncStates[accountID] ?? AccountSyncState()
     }
 
+    /// Ile niezakończonych paczek pochodzi z danego konta przewoźnika.
+    public func activeParcelCount(forAccount accountID: String) -> Int {
+        parcels.filter { $0.accountIDs.contains(accountID) && !$0.isFinished }.count
+    }
+
     /// Konta wymagające ponownego logowania.
     public var accountsNeedingLogin: [CarrierAccount] {
         config.accounts.items.filter { $0.state == .needsLogin }

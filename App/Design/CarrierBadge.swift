@@ -7,17 +7,31 @@ import ParcelAppCore
 struct CarrierBadge: View {
     let carrier: Carrier
     var height: CGFloat = 26
+    /// Stała szerokość kolumny: szersze logotypy są proporcjonalnie zmniejszane, węższe — dosunięte do lewej.
+    var columnWidth: CGFloat?
 
     var body: some View {
+        framed
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(carrier.displayName))
+    }
+
+    @ViewBuilder
+    private var framed: some View {
+        if let columnWidth {
+            decorated.frame(width: columnWidth, height: height, alignment: .leading)
+        } else {
+            decorated.frame(height: height)
+        }
+    }
+
+    private var decorated: some View {
         badge
-            .frame(height: height)
             .clipShape(RoundedRectangle(cornerRadius: height * 0.3, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: height * 0.3, style: .continuous)
                     .strokeBorder(Color.black.opacity(0.10), lineWidth: 0.5)
             }
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text(carrier.displayName))
     }
 
     @ViewBuilder

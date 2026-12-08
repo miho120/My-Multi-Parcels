@@ -23,6 +23,8 @@ final class AppEnvironment {
     let store: AppStore
     let router: AppRouter
     let poster: SystemNotificationPoster
+    /// Tylko w trybie demo: przełączanie ekranów na żądanie skryptu robiącego zrzuty.
+    let demoDirector: DemoDirector?
     private var cloudObserver: NSObjectProtocol?
 
     private init() {
@@ -30,10 +32,14 @@ final class AppEnvironment {
         let poster = SystemNotificationPoster()
         self.launch = launch
         self.poster = poster
-        self.router = AppRouter()
+        let router = AppRouter()
+        self.router = router
         if launch.isDemo {
-            self.store = AppStore.demo()
+            let store = AppStore.demo()
+            self.store = store
+            self.demoDirector = DemoDirector(store: store, router: router)
         } else {
+            self.demoDirector = nil
             let secrets = KeychainSecretStore(service: Bundle.main.bundleIdentifier ?? "MyMultiParcels")
             let httpLog = HTTPLogBuffer()
             let engine = RefreshEngine.live(transport: URLSessionTransport(), secretStore: secrets, recorder: httpLog)

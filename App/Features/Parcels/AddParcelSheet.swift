@@ -5,6 +5,7 @@ import ParcelAppCore
 /// Ręczne dodanie paczki po numerze przesyłki. Przewoźnik jest zgadywany z kształtu numeru.
 struct AddParcelSheet: View {
     @Environment(AppStore.self) private var store
+    @Environment(AppRouter.self) private var router
     @Environment(\.dismiss) private var dismiss
     @Environment(\.motionEnabled) private var motionEnabled
 
@@ -60,7 +61,13 @@ struct AddParcelSheet: View {
                 }
             }
             .onAppear {
-                numberFocused = true
+                if router.demoPresentation == "add-filled" {
+                    // Tryb demo: wypełniony formularz bez klawiatury, żeby zrzut pokazał cały arkusz.
+                    number = "1Z999AA10123456784"
+                    name = "Słuchawki z USA"
+                } else {
+                    numberFocused = true
+                }
             }
         }
         .presentationDetents([.large])
@@ -114,7 +121,7 @@ struct AddParcelSheet: View {
                 pickedCarrier = item
             }
         } label: {
-            CarrierBadge(carrier: item, height: 30)
+            carrierTile(item)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 8)
                 .background {
@@ -137,6 +144,19 @@ struct AddParcelSheet: View {
         .buttonStyle(.plain)
         .accessibilityLabel(Text(item.displayName))
         .accessibilityAddTraits(selected ? AccessibilityTraits.isSelected : AccessibilityTraits())
+    }
+
+    /// Logotyp przewoźnika; „inny przewoźnik” nie ma logotypu, więc dostaje podpis.
+    @ViewBuilder
+    private func carrierTile(_ item: Carrier) -> some View {
+        if item == .other {
+            Label("Inny", systemImage: "shippingbox")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .frame(height: 30)
+        } else {
+            CarrierBadge(carrier: item, height: 30)
+        }
     }
 
     private var carrierHint: String {

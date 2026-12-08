@@ -117,6 +117,9 @@ public struct ListInput: Sendable {
 
 /// Filtr → sortowanie → grupowanie. Czysta funkcja: te same dane wejściowe dają tę samą listę.
 public enum ListOrganizer {
+    /// Najdłuższy opis statusu od przewoźnika, który mieści się na etykiecie w jednej linii.
+    static let statusTextLimit = 30
+
     public static func organize(_ input: ListInput) -> ListSnapshot {
         let resolver = ProfileResolver(profiles: input.profiles, accounts: input.accounts, manual: input.manual)
         let formatter = DayFormatter(calendar: input.calendar)
@@ -228,10 +231,8 @@ public enum ListOrganizer {
                     urgent = hoursLeft <= 24
                     if hoursLeft <= 0 {
                         timeText = "Termin odbioru minął"
-                    } else if formatter.dayOffset(of: deadline, from: now) <= 1 {
-                        timeText = "Odbierz do \(formatter.relativeDayAndTime(deadline, now: now))"
                     } else {
-                        timeText = "Odbierz do \(formatter.shortDate(deadline, now: now))"
+                        timeText = formatter.pickupDeadline(deadline, now: now)
                     }
                     timeKind = .deadline
                 } else if let stored = parcel.storedAt ?? parcel.statusChangedAt {
@@ -263,7 +264,12 @@ public enum ListOrganizer {
         }
 
         let tags = profiles.map { ProfileTag(id: $0.id, name: $0.displayName, colorHex: $0.colorHex) }
-        let statusText = parcel.statusText?.nilIfBlank ?? StatusNormalizer.displayText(raw: parcel.rawStatus, carrier: parcel.carrier, status: parcel.status)
+        // Opis od przewoźnika bywa długi („Umieszczona w automacie Paczkomat…”) — na etykiecie statusu zostaje wtedy
+        // krótka nazwa znormalizowanego statusu, a pełny opis jest na osi czasu.
+        var statusText = parcel.statusText?.nilIfBlank ?? StatusNormalizer.displayText(raw: parcel.rawStatus, carrier: parcel.carrier, status: parcel.status)
+        if statusText.count > ListOrganizer.statusTextLimit {
+            statusText = parcel.status.label
+        }
         let row = ParcelRowModel(
             id: tracked.id,
             carrier: parcel.carrier,

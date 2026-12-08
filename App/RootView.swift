@@ -37,7 +37,7 @@ struct RootView: View {
         .environment(\.motionEnabled, !(store.settings.reduceMotion || systemReduceMotion))
         .environment(\.hapticsEnabled, store.settings.hapticsEnabled)
         .task {
-            applyLaunchScreen()
+            AppEnvironment.shared.demoDirector?.start(initialScreen: AppEnvironment.shared.launch.screen)
         }
         .task(id: scenePhase) {
             await runForegroundLoop()
@@ -67,38 +67,6 @@ struct RootView: View {
         BackgroundRefresh.schedule(minutes: store.settings.backgroundRefreshMinutes)
         Task {
             await store.updateRemindersAndBadge()
-        }
-    }
-
-    /// Tryb demo: `-screen <nazwa>` otwiera od razu wskazany ekran (zrzuty ekranu w CI).
-    private func applyLaunchScreen() {
-        guard let screen = AppEnvironment.shared.launch.screen else { return }
-        switch screen {
-        case "list-grouped":
-            store.updateListPrefs { prefs in
-                prefs.grouping = .carrier
-                prefs.scope = .all
-            }
-        case "detail":
-            let target = store.parcels.first { $0.parcel.status == .readyForPickup } ?? store.parcels.first
-            if let target {
-                router.open(parcelID: target.id)
-            }
-        case "detail-map":
-            let target = store.parcels.first { tracked in
-                (RouteBuilder.route(for: tracked.parcel)?.stops.count ?? 0) >= 3
-            }
-            if let target {
-                router.open(parcelID: target.id)
-            }
-        case "numbers":
-            router.tab = .numbers
-        case "settings":
-            router.tab = .settings
-        case "add":
-            router.showsAddParcel = true
-        default:
-            break
         }
     }
 }
