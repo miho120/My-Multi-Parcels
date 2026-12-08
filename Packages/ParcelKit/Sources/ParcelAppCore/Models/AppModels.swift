@@ -1,0 +1,361 @@
+import Foundation
+import ParcelKit
+
+/// Paczka w pamięci aplikacji: dane od przewoźnika plus informacje o tym, skąd i kiedy je mamy.
+public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
+    public var parcel: Parcel
+    /// Konta przewoźników, które zwracają tę paczkę.
+    public var accountIDs: [String]
+    /// Czy paczka została dodana ręcznie po numerze.
+    public var isManual: Bool
+    public var firstSeenAt: Date
+    /// Ostatnie udane odpytanie, w którym paczka była obecna.
+    public var lastSeenAt: Date
+    /// Liczba kolejnych udanych odpytań konta bez tej paczki (per konto).
+    public var misses: [String: Int]
+    /// Paczka zniknęła u przewoźnika (nie zwraca jej już żadne konto).
+    public var goneAt: Date?
+    /// Kiedy aplikacja ostatnio zauważyła zmianę statusu.
+    public var changedAt: Date?
+    /// Kiedy użytkownik ostatnio otworzył szczegóły.
+    public var seenAt: Date?
+
+    public var id: String { parcel.id }
+
+    public init(parcel: Parcel, accountIDs: [String] = [], isManual: Bool = false, firstSeenAt: Date, lastSeenAt: Date? = nil) {
+        self.parcel = parcel
+        self.accountIDs = accountIDs
+        self.isManual = isManual
+        self.firstSeenAt = firstSeenAt
+        self.lastSeenAt = lastSeenAt ?? firstSeenAt
+        self.misses = [:]
+    }
+
+    /// Paczka zakończona: doręczona, zwrócona, anulowana, zarchiwizowana albo usunięta u przewoźnika.
+    public var isFinished: Bool {
+        parcel.status.isTerminal || parcel.archivedByCarrier || goneAt != nil
+    }
+
+    /// Data zakończenia — do chowania starych paczek z listy aktywnych.
+    public var finishedAt: Date? {
+        guard isFinished else { return nil }
+        return parcel.deliveredAt ?? goneAt ?? parcel.statusChangedAt ?? lastSeenAt
+    }
+
+    /// Zmiana, której użytkownik jeszcze nie widział.
+    public var isUnread: Bool {
+        guard let changedAt else { return false }
+        guard let seenAt else { return true }
+        return changedAt > seenAt
+    }
+}
+
+/// Ustawienia użytkownika dla pojedynczej paczki (synchronizowane przez iCloud).
+public struct ParcelOverride: Codable, Identifiable, Hashable, Sendable {
+    /// Identyfikator paczki (`przewoźnik:numer`).
+    public var id: String
+    public var customName: String?
+    public var isHidden: Bool
+    public var notifications: NotificationMode
+
+    public init(id: String, customName: String? = nil, isHidden: Bool = false, notifications: NotificationMode = .inherit) {
+        self.id = id
+        self.customName = customName
+        self.isHidden = isHidden
+        self.notifications = notifications
+    }
+
+    /// Brak jakichkolwiek zmian względem domyślnych.
+    public var isDefault: Bool {
+        customName?.nilIfBlank == nil && !isHidden && notifications == .inherit
+    }
+}
+
+/// Paczka dodana ręcznie po numerze (synchronizowana przez iCloud).
+public struct ManualParcel: Codable, Identifiable, Hashable, Sendable {
+    public var id: String
+    public var carrier: Carrier
+    public var number: String
+    /// Numer telefonu (profil), do którego użytkownik przypisał paczkę.
+    public var profileID: String?
+    public var addedAt: Date
+
+    public init(carrier: Carrier, number: String, profileID: String? = nil, addedAt: Date) {
+        self.id = Parcel.makeID(carrier: carrier, number: number)
+        self.carrier = carrier
+        self.number = number
+        self.profileID = profileID
+        self.addedAt = addedAt
+    }
+}
+
+public enum ThemeMode: String, Codable, CaseIterable, Sendable {
+    case system
+    case light
+    case dark
+
+    public var title: String {
+        switch self {
+        case .system: return "Systemowy"
+        case .light: return "Jasny"
+        case .dark: return "Ciemny"
+        }
+    }
+}
+
+/// O których zmianach statusu aplikacja powiadamia.
+public enum NotificationLevel: String, Codable, CaseIterable, Sendable {
+    /// Każda zmiana statusu u przewoźnika.
+    case all
+    /// Tylko kluczowe: w doręczeniu, do odbioru, doręczona, problem.
+    case important
+
+    public var title: String {
+        switch self {
+        case .all: return "Każda zmiana statusu"
+        case .important: return "Tylko najważniejsze"
+        }
+    }
+}
+
+/// Ustawienia aplikacji (synchronizowane przez iCloud jako całość).
+public struct AppSettings: Codable, Equatable, Sendable {
+    public var theme: ThemeMode = .system
+    public var notificationsEnabled: Bool = true
+    public var notificationLevel: NotificationLevel = .all
+    public var notifyNewParcel: Bool = true
+    public var showPickupCodeInNotification: Bool = false
+    public var pickupReminderEnabled: Bool = true
+    /// Ile godzin przed końcem terminu odbioru przypomnieć.
+    public var pickupReminderHours: Int = 6
+    public var badgeEnabled: Bool = true
+    /// Odświeżanie przy otwartej aplikacji, w minutach.
+    public var foregroundRefreshMinutes: Int = 5
+    /// Prośba o odświeżanie w tle, w minutach (0 = wyłączone). O faktycznej częstotliwości decyduje iOS.
+    public var backgroundRefreshMinutes: Int = 30
+    /// Ile dni doręczone paczki zostają na liście aktywnych (-1 = zawsze, 0 = znikają od razu).
+    public var keepDeliveredDays: Int = 2
+    /// Ukrywaj etykiety bez ruchu od ponad 7 dni.
+    public var hideDeadLabels: Bool = true
+    /// Po ilu dniach zakończone paczki są usuwane z historii.
+    public var historyDays: Int = 90
+    public var reduceMotion: Bool = false
+    public var hapticsEnabled: Bool = true
+    public var showMap: Bool = true
+    /// Pokazuj szacowany termin, gdy przewoźnik go nie podał.
+    public var showEstimates: Bool = true
+    public var iCloudSyncEnabled: Bool = true
+    public var testFlightReminder: Bool = true
+
+    public init() {}
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let d = AppSettings()
+        theme = c.value(.theme, default: d.theme)
+        notificationsEnabled = c.value(.notificationsEnabled, default: d.notificationsEnabled)
+        notificationLevel = c.value(.notificationLevel, default: d.notificationLevel)
+        notifyNewParcel = c.value(.notifyNewParcel, default: d.notifyNewParcel)
+        showPickupCodeInNotification = c.value(.showPickupCodeInNotification, default: d.showPickupCodeInNotification)
+        pickupReminderEnabled = c.value(.pickupReminderEnabled, default: d.pickupReminderEnabled)
+        pickupReminderHours = c.value(.pickupReminderHours, default: d.pickupReminderHours)
+        badgeEnabled = c.value(.badgeEnabled, default: d.badgeEnabled)
+        foregroundRefreshMinutes = c.value(.foregroundRefreshMinutes, default: d.foregroundRefreshMinutes)
+        backgroundRefreshMinutes = c.value(.backgroundRefreshMinutes, default: d.backgroundRefreshMinutes)
+        keepDeliveredDays = c.value(.keepDeliveredDays, default: d.keepDeliveredDays)
+        hideDeadLabels = c.value(.hideDeadLabels, default: d.hideDeadLabels)
+        historyDays = c.value(.historyDays, default: d.historyDays)
+        reduceMotion = c.value(.reduceMotion, default: d.reduceMotion)
+        hapticsEnabled = c.value(.hapticsEnabled, default: d.hapticsEnabled)
+        showMap = c.value(.showMap, default: d.showMap)
+        showEstimates = c.value(.showEstimates, default: d.showEstimates)
+        iCloudSyncEnabled = c.value(.iCloudSyncEnabled, default: d.iCloudSyncEnabled)
+        testFlightReminder = c.value(.testFlightReminder, default: d.testFlightReminder)
+    }
+
+    public static let foregroundRefreshOptions: [Int] = [1, 2, 5, 10, 15, 30]
+    public static let backgroundRefreshOptions: [Int] = [0, 15, 30, 60, 120, 240]
+    public static let keepDeliveredOptions: [Int] = [0, 1, 2, 3, 7, 14, -1]
+    public static let pickupReminderOptions: [Int] = [2, 6, 12, 24]
+    public static let historyOptions: [Int] = [30, 90, 180, 365]
+}
+
+public enum SortOrder: String, Codable, CaseIterable, Sendable {
+    case eta
+    case shipped
+    case lastChange
+    case carrier
+    case name
+
+    public var title: String {
+        switch self {
+        case .eta: return "Oczekiwana dostawa"
+        case .shipped: return "Data nadania"
+        case .lastChange: return "Ostatnia zmiana"
+        case .carrier: return "Przewoźnik"
+        case .name: return "Nazwa"
+        }
+    }
+
+    public var symbol: String {
+        switch self {
+        case .eta: return "calendar.badge.clock"
+        case .shipped: return "paperplane"
+        case .lastChange: return "clock.arrow.circlepath"
+        case .carrier: return "truck.box"
+        case .name: return "textformat"
+        }
+    }
+}
+
+public enum GroupKey: String, Codable, CaseIterable, Sendable {
+    case none
+    case profile
+    case carrier
+    case date
+    case status
+
+    public var title: String {
+        switch self {
+        case .none: return "Bez grupowania"
+        case .profile: return "Numer telefonu"
+        case .carrier: return "Przewoźnik"
+        case .date: return "Termin dostawy"
+        case .status: return "Status"
+        }
+    }
+
+    public var symbol: String {
+        switch self {
+        case .none: return "list.bullet"
+        case .profile: return "phone"
+        case .carrier: return "truck.box"
+        case .date: return "calendar"
+        case .status: return "circle.dotted.circle"
+        }
+    }
+}
+
+/// Zakres statusów pokazywany na liście.
+public enum StatusScope: String, Codable, CaseIterable, Sendable {
+    case active
+    case toPickup
+    case onTheWay
+    case finished
+    case all
+
+    public var title: String {
+        switch self {
+        case .active: return "Aktywne"
+        case .toPickup: return "Do odbioru"
+        case .onTheWay: return "W drodze"
+        case .finished: return "Historia"
+        case .all: return "Wszystkie"
+        }
+    }
+
+    public var symbol: String {
+        switch self {
+        case .active: return "shippingbox"
+        case .toPickup: return "tray.and.arrow.down"
+        case .onTheWay: return "truck.box"
+        case .finished: return "checkmark.circle"
+        case .all: return "square.stack.3d.up"
+        }
+    }
+}
+
+/// Stan listy paczek zapamiętywany między uruchomieniami (i synchronizowany przez iCloud).
+public struct ListPreferences: Codable, Equatable, Sendable {
+    public var sort: SortOrder = .eta
+    public var sortDescending: Bool = false
+    public var grouping: GroupKey = .none
+    public var scope: StatusScope = .active
+    /// Wybrani przewoźnicy (pusty zbiór = wszyscy).
+    public var carriers: Set<Carrier> = []
+    /// Wybrane numery (pusty zbiór = wszystkie włączone).
+    public var profileIDs: Set<String> = []
+    public var showHidden: Bool = false
+    public var collapsedSections: Set<String> = []
+
+    public init() {}
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let d = ListPreferences()
+        sort = c.value(.sort, default: d.sort)
+        sortDescending = c.value(.sortDescending, default: d.sortDescending)
+        grouping = c.value(.grouping, default: d.grouping)
+        scope = c.value(.scope, default: d.scope)
+        carriers = c.value(.carriers, default: d.carriers)
+        profileIDs = c.value(.profileIDs, default: d.profileIDs)
+        showHidden = c.value(.showHidden, default: d.showHidden)
+        collapsedSections = c.value(.collapsedSections, default: d.collapsedSections)
+    }
+
+    /// Czy aktywny jest jakikolwiek filtr poza domyślnym zakresem.
+    public var hasActiveFilters: Bool {
+        !carriers.isEmpty || !profileIDs.isEmpty || showHidden || scope != .active
+    }
+}
+
+/// Stan synchronizacji jednego konta przewoźnika (tylko lokalnie).
+public struct AccountSyncState: Codable, Equatable, Sendable {
+    public var lastAttemptAt: Date?
+    public var lastSuccessAt: Date?
+    public var lastError: String?
+    public var failureCount: Int = 0
+    /// Nie odpytuj przed tą chwilą (backoff po błędach i limitach).
+    public var nextAllowedAt: Date?
+    /// Pierwsza udana synchronizacja już była — kolejne zmiany generują powiadomienia.
+    public var hasBaseline: Bool = false
+    public var parcelCount: Int = 0
+
+    public init() {}
+}
+
+/// Wpis dziennika synchronizacji (ekran diagnostyki).
+public struct SyncLogEntry: Codable, Identifiable, Hashable, Sendable {
+    public var id: String
+    public var date: Date
+    public var carrier: Carrier?
+    public var title: String
+    public var message: String
+    public var isError: Bool
+    public var durationMs: Int
+
+    public init(id: String = UUID().uuidString, date: Date, carrier: Carrier? = nil, title: String, message: String,
+                isError: Bool = false, durationMs: Int = 0) {
+        self.id = id
+        self.date = date
+        self.carrier = carrier
+        self.title = title
+        self.message = message
+        self.isError = isError
+        self.durationMs = durationMs
+    }
+}
+
+extension KeyedDecodingContainer {
+    /// Wartość pola albo domyślna, gdy pola brak lub ma nieznany format (zgodność między wersjami).
+    func value<T: Decodable>(_ key: Key, default fallback: T) -> T {
+        guard let decoded = try? decodeIfPresent(T.self, forKey: key) else { return fallback }
+        return decoded
+    }
+}
+
+/// Wspólna konfiguracja JSON dla plików aplikacji i iCloud.
+public enum AppJSON {
+    public static func encode<T: Encodable>(_ value: T) throws -> Data {
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .secondsSince1970
+        encoder.outputFormatting = [.sortedKeys]
+        return try encoder.encode(value)
+    }
+
+    public static func decode<T: Decodable>(_ type: T.Type, from data: Data) throws -> T {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .secondsSince1970
+        return try decoder.decode(type, from: data)
+    }
+}

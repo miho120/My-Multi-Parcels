@@ -416,7 +416,7 @@ Wołów|51.337|16.644
 Krynica-Zdrój|49.422|20.959
 Pasłęk|54.062|19.659
 Trzebnica|51.311|17.063
-Błonie|52.198|20.617
+Błonie|52.199|20.617
 Krosno Odrzańskie|52.055|15.099
 Szydłowiec|51.228|20.861
 Myślibórz|52.924|14.868
@@ -672,7 +672,7 @@ Radymno|49.947|22.824
 Głogów Małopolski|50.151|21.963
 Choroszcz|53.143|22.989
 Czerwonak|52.465|16.982
-Kąty Wrocławskie|51.031|16.768
+Kąty Wrocławskie|51.031|16.767
 Siewierz|50.467|19.230
 Lesznowola|52.091|20.935
 Jeżowe|50.375|22.127
@@ -859,8 +859,10 @@ Nowa Wieś Wrocławska|51.046|16.916
 Nowy Konik|52.210|21.310
 Pass|52.211|20.584
 Robakowo|52.320|17.070
+Rzgów|51.663|19.489
 Sady|52.440|16.720
 Sokołów|52.140|20.860
+Stryków|51.901|19.602
 Sękocin Nowy|52.110|20.880
 Teresin|52.200|20.420
 Ujrzanów|52.150|22.330
@@ -868,6 +870,7 @@ Wola Bykowska|51.430|19.670
 Wolica|52.130|20.870
 Wypędy|52.120|20.900
 Zaczernie|50.100|22.030
+Zakroczym|52.433|20.612
 Łozienica|53.500|14.750
 Święcice|52.220|20.740
 Żerniki|52.330|17.050
