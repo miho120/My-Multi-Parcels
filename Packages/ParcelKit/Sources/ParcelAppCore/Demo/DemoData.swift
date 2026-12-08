@@ -282,6 +282,10 @@ public enum DemoData {
         config.overrides.upsert(ParcelOverride(id: p10.id, customName: "Dokumenty od księgowej"), at: ago(2 * hour))
         config.overrides.upsert(ParcelOverride(id: p14.id, isHidden: true), at: ago(2 * day))
 
+        for item in accounts where item.state == .active {
+            syncStates[item.id]?.parcelCount = parcels.filter { $0.accountIDs.contains(item.id) }.count
+        }
+
         let log = [
             SyncLogEntry(id: "demo-log-1", date: ago(140), carrier: .inpost, title: "InPost · Prywatny", message: "3 paczki", durationMs: 412),
             SyncLogEntry(id: "demo-log-2", date: ago(140), carrier: .inpost, title: "InPost · Firma", message: "2 paczki", durationMs: 388),

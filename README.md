@@ -71,7 +71,7 @@ ekran (lista nazw: `App/Demo/DemoDirector.swift`) — tak powstają zrzuty ekran
 
 Integracje korzystają z nieoficjalnych API, więc warto umieć szybko sprawdzić, czy coś się nie zmieniło:
 
-- w aplikacji: *Ustawienia → Dziennik synchronizacji → Sprawdź połączenia z przewoźnikami*,
+- w aplikacji: *Ustawienia → Dziennik synchronizacji → Sprawdź połączenia*,
 - z terminala (macOS albo Linux): `swift run --package-path Packages/ParcelKit parcelctl probe`.
 
 Sprawdzane są wyłącznie publiczne kroki — strony logowania, serwery API bez tokenu, wyzwanie proof-of-work DHL,
@@ -132,7 +132,7 @@ swift test
 
 CI: testy pakietu na Linuksie przy każdym pushu; budowanie aplikacji na macOS tylko na żądanie
 (ręcznie albo gdy komunikat commita zawiera `[ios]` / `[ios-shots]`), bo w prywatnym repozytorium minuty macOS
-liczą się dziesięciokrotnie.
+liczą się dziesięciokrotnie. `[ios-shots:list,detail]` ogranicza zrzuty do wymienionych ekranów.
 
 ## Prywatność
 

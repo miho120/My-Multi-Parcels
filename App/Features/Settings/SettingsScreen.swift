@@ -122,7 +122,7 @@ struct SettingsScreen: View {
                 Toggle("Kod odbioru w treści powiadomienia", isOn: binding(\.showPickupCodeInNotification))
                 Toggle("Przypomnienie o terminie odbioru", isOn: binding(\.pickupReminderEnabled))
                 if store.settings.pickupReminderEnabled {
-                    Picker("Przypomnij przed końcem terminu", selection: binding(\.pickupReminderHours)) {
+                    Picker("Przypomnij przed terminem", selection: binding(\.pickupReminderHours)) {
                         ForEach(AppSettings.pickupReminderOptions, id: \.self) { hours in
                             Text(PolishText.hours(hours)).tag(hours)
                         }
@@ -185,7 +185,7 @@ struct SettingsScreen: View {
 
     private var listSection: some View {
         Section {
-            Picker("Doręczone trzymaj na liście aktywnych", selection: binding(\.keepDeliveredDays)) {
+            Picker("Doręczone wśród aktywnych", selection: binding(\.keepDeliveredDays)) {
                 ForEach(AppSettings.keepDeliveredOptions, id: \.self) { days in
                     Text(keepText(days)).tag(days)
                 }
@@ -201,13 +201,13 @@ struct SettingsScreen: View {
         } header: {
             Text("Lista paczek")
         } footer: {
-            Text("Martwa etykieta to przesyłka utworzona przez sprzedawcę, która od tygodnia nie ruszyła z miejsca. Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje.")
+            Text("Doręczone paczki zostają wśród aktywnych przez wybrany czas, potem trafiają do zakończonych. Martwa etykieta to przesyłka utworzona przez sprzedawcę, która od tygodnia nie ruszyła z miejsca. Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje.")
         }
     }
 
     private func keepText(_ days: Int) -> String {
         if days < 0 { return "Zawsze" }
-        if days == 0 { return "Od razu do historii" }
+        if days == 0 { return "Nie" }
         return PolishText.days(days)
     }
 

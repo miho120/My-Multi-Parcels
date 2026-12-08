@@ -8,23 +8,32 @@ struct FilterChipsBar: View {
     @Environment(\.motionEnabled) private var motionEnabled
 
     var body: some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: 8) {
-                ForEach(StatusScope.allCases, id: \.self) { scope in
-                    scopeChip(scope)
-                }
-                if !store.profiles.isEmpty {
-                    Divider()
-                        .frame(height: 22)
-                    ForEach(store.profiles) { profile in
-                        profileChip(profile)
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal) {
+                HStack(spacing: 8) {
+                    ForEach(StatusScope.allCases, id: \.self) { scope in
+                        scopeChip(scope)
+                            .id(scope)
+                    }
+                    if !store.profiles.isEmpty {
+                        Divider()
+                            .frame(height: 22)
+                        ForEach(store.profiles) { profile in
+                            profileChip(profile)
+                        }
                     }
                 }
+                .padding(.horizontal, Theme.screenPadding)
+                .padding(.vertical, 8)
             }
-            .padding(.horizontal, Theme.screenPadding)
-            .padding(.vertical, 8)
+            .scrollIndicators(.hidden)
+            .onChange(of: store.listPrefs.scope, initial: true) { _, scope in
+                // Wybrany zakres ma być widoczny także po przywróceniu zapisanego stanu listy.
+                withMotion(motionEnabled) {
+                    proxy.scrollTo(scope, anchor: .center)
+                }
+            }
         }
-        .scrollIndicators(.hidden)
     }
 
     private func scopeChip(_ scope: StatusScope) -> some View {

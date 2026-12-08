@@ -239,7 +239,7 @@ struct NumbersScreen: View {
     }
 
     private func statusText(_ account: CarrierAccount, _ state: AccountSyncState) -> String {
-        if account.state == .needsLogin { return "Wymaga ponownego logowania" }
+        if account.state == .needsLogin { return "Wymaga logowania" }
         if !account.isEnabled { return "Sprawdzanie wstrzymane" }
         if let error = state.lastError { return "Błąd: \(error)" }
         guard let checked = state.lastSuccessAt else { return "Czeka na pierwsze sprawdzenie" }

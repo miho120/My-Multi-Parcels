@@ -198,6 +198,7 @@ struct ParcelDetailScreen: View {
             }
             .labelsHidden()
             .pickerStyle(.menu)
+            .fixedSize()
         }
         .padding(.horizontal, Theme.cardPadding)
         .padding(.vertical, 6)
@@ -220,6 +221,7 @@ struct ParcelDetailScreen: View {
             }
             .labelsHidden()
             .pickerStyle(.menu)
+            .fixedSize()
         }
         .padding(.horizontal, Theme.cardPadding)
         .padding(.vertical, 6)

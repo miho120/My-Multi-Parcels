@@ -74,7 +74,10 @@ struct ParcelListScreen: View {
             Theme.screenBackground.ignoresSafeArea()
         }
         .safeAreaInset(edge: .top, spacing: 0) {
-            FilterChipsBar()
+            // Przy pierwszym uruchomieniu (bez paczek i numerów) filtry nie mają czego filtrować.
+            if !store.parcels.isEmpty || !store.profiles.isEmpty {
+                FilterChipsBar()
+            }
         }
         .refreshable {
             _ = await store.refresh(reason: .manual)

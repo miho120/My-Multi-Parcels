@@ -101,7 +101,7 @@ struct DiagnosticsScreen: View {
                 }
             } label: {
                 HStack {
-                    Label("Sprawdź połączenia z przewoźnikami", systemImage: "antenna.radiowaves.left.and.right")
+                    Label("Sprawdź połączenia", systemImage: "antenna.radiowaves.left.and.right")
                     Spacer()
                     if isProbing {
                         ProgressView()

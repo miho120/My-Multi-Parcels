@@ -2,7 +2,8 @@ name: iOS
 
 # Runner macOS w prywatnym repozytorium zużywa minuty ×10, dlatego build aplikacji startuje tylko:
 #  - ręcznie (Actions → iOS → Run workflow),
-#  - gdy komunikat commita zawiera [ios] (sam build) albo [ios-shots] (build + zrzuty ekranu).
+#  - gdy komunikat commita zawiera [ios] (sam build) albo [ios-shots] (build + zrzuty ekranu);
+#    [ios-shots:list,detail] robi zrzuty tylko wymienionych ekranów (nazwy jak w ci/screenshots.sh).
 on:
   workflow_dispatch:
     inputs:
@@ -21,7 +22,7 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       contains(github.event.head_commit.message, '[ios]') ||
-      contains(github.event.head_commit.message, '[ios-shots]')
+      contains(github.event.head_commit.message, '[ios-shots')
     runs-on: xcode-27
     timeout-minutes: 20
     # Na poziomie zadania: pominięte przebiegi (zwykłe commity) nie anulują trwającego builda.
@@ -35,9 +36,13 @@ jobs:
           MODE="${{ github.event.inputs.mode }}"
           if [ -z "$MODE" ]; then
             case "$COMMIT_MESSAGE" in
-              *"[ios-shots]"*) MODE=shots ;;
+              *"[ios-shots"*) MODE=shots ;;
               *) MODE=build ;;
             esac
+          fi
+          SELECTED="$(printf '%s' "$COMMIT_MESSAGE" | sed -n 's/.*\[ios-shots:\([a-z, -]*\)\].*/\1/p' | head -n 1 | tr ',' ' ')"
+          if [ -n "$SELECTED" ]; then
+            export SCREENS="$SELECTED"
           fi
           ci/ios.sh "$MODE"
         env:
