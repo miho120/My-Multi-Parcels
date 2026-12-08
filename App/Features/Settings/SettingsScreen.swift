@@ -358,8 +358,14 @@ enum BuildInfo {
         return "\(version) (\(build))"
     }
 
+    /// Buildy uruchamiane z Xcode mają wbudowany profil; build z TestFlight go nie ma.
+    /// (Aplikacja nie trafia do App Store, więc brak profilu oznacza TestFlight.)
     static var isTestFlight: Bool {
-        Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+        #if targetEnvironment(simulator)
+        return false
+        #else
+        return Bundle.main.path(forResource: "embedded", ofType: "mobileprovision") == nil
+        #endif
     }
 
     static var buildDate: Date? {

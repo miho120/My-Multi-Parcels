@@ -75,8 +75,6 @@ struct LoginWebView: UIViewRepresentable {
             let info: [String: Any] = (error as NSError).userInfo
             if let url = info[NSURLErrorFailingURLErrorKey] as? URL {
                 _ = handleCallback(url)
-            } else if let text = info[NSURLErrorFailingURLStringErrorKey] as? String, let url = URL(string: text) {
-                _ = handleCallback(url)
             }
         }
     }
