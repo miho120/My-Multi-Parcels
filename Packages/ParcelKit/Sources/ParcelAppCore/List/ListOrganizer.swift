@@ -206,7 +206,8 @@ public enum ListOrganizer {
         if let sender = parcel.sender?.nilIfBlank, sender != title {
             subtitleParts.append("od \(sender)")
         }
-        subtitleParts.append(shortNumber(parcel.trackingNumber))
+        // Identyfikator zamówienia nic użytkownikowi nie mówi — numer pojawi się po nadaniu.
+        subtitleParts.append(parcel.isOrderPlaceholder ? "zamówienie" : shortNumber(parcel.trackingNumber))
         let finished = tracked.isFinished
 
         var eta: ETAEstimate?

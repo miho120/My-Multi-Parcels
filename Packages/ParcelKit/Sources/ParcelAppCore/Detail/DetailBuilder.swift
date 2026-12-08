@@ -202,7 +202,8 @@ public enum DetailBuilder {
             facts.append(DetailFact(id: id, label: label, value: value, symbol: symbol, isCopyable: copyable))
         }
         fact("sender", "Nadawca", parcel.sender, "person.crop.circle")
-        fact("number", "Numer przesyłki", parcel.trackingNumber, "number", copyable: true)
+        fact("number", parcel.isOrderPlaceholder ? "Numer zamówienia" : "Numer przesyłki", parcel.trackingNumber, "number",
+             copyable: true)
         fact("carrier", "Przewoźnik", parcel.carrier.displayName, "truck.box")
         if override?.customName?.nilIfBlank != nil {
             fact("carrierTitle", "Nazwa u przewoźnika", parcel.carrierTitle, "tag")

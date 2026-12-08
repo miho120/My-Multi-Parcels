@@ -201,6 +201,7 @@ struct NumbersScreen: View {
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             Button(role: .destructive) {
                 store.removeAccount(account.id)
+                LoginWebData.remove(accountID: account.id)
             } label: {
                 Label("Wyloguj", systemImage: "rectangle.portrait.and.arrow.right")
             }
@@ -233,6 +234,7 @@ struct NumbersScreen: View {
         }
         Button(role: .destructive) {
             store.removeAccount(account.id)
+            LoginWebData.remove(accountID: account.id)
         } label: {
             Label("Wyloguj i usuń konto", systemImage: "trash")
         }
@@ -263,7 +265,8 @@ struct NumbersScreen: View {
                 Button {
                     loginTarget = LoginTarget(carrier: carrier, profile: profile)
                 } label: {
-                    Label(carrier.displayName, systemImage: carrier.skin.symbol)
+                    Label(carrier.isExperimental ? "\(carrier.displayName) (eksperymentalnie)" : carrier.displayName,
+                          systemImage: carrier.skin.symbol)
                 }
             }
         } label: {

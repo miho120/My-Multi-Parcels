@@ -221,14 +221,18 @@ public final class PendingLogin: Sendable {
     public let login: String
     /// Opis logowania w przeglądarce (dla InPost / GLS / Pocztex).
     public let webRequest: WebLoginRequest?
+    /// Opis logowania sesją strony (dla Allegro).
+    public let cookieRequest: CookieLoginRequest?
     let context: ProviderContext
 
-    init(carrier: Carrier, accountID: String, profileID: String, login: String, webRequest: WebLoginRequest?, context: ProviderContext) {
+    init(carrier: Carrier, accountID: String, profileID: String, login: String, webRequest: WebLoginRequest?,
+         cookieRequest: CookieLoginRequest? = nil, context: ProviderContext) {
         self.carrier = carrier
         self.accountID = accountID
         self.profileID = profileID
         self.login = login
         self.webRequest = webRequest
+        self.cookieRequest = cookieRequest
         self.context = context
     }
 }
@@ -243,8 +247,9 @@ extension RefreshEngine {
         // Sekrety trafiają do magazynu dopiero po udanym logowaniu.
         let context = makeContext(accountID: accountID, carrier: carrier, login: login, persist: false)
         let webRequest = (provider as? WebLoginProvider)?.makeWebLogin(random: random)
+        let cookieRequest = (provider as? CookieLoginProvider)?.makeCookieLogin()
         return PendingLogin(carrier: carrier, accountID: accountID, profileID: profileID, login: login, webRequest: webRequest,
-                            context: context)
+                            cookieRequest: cookieRequest, context: context)
     }
 
     /// Prosi przewoźnika o wysłanie kodu SMS.
@@ -275,6 +280,17 @@ extension RefreshEngine {
             throw CarrierError.unsupported("Ten przewoźnik nie loguje się przez stronę")
         }
         let identity = try await provider.completeWebLogin(request, callbackURL: callbackURL, pending.context)
+        await persist(pending)
+        return identity
+    }
+
+    /// Sprawdza ciasteczko sesji odczytane z przeglądarki. Zwraca nazwę konta, gdy użytkownik jest już zalogowany
+    /// (sesja jest wtedy zapisana), albo `nil`, gdy logowanie jeszcze trwa.
+    public func completeCookieLogin(_ pending: PendingLogin, cookie: String) async throws -> String? {
+        guard let provider = providerFor(pending.carrier) as? CookieLoginProvider else {
+            throw CarrierError.unsupported("Ten serwis nie loguje się sesją strony")
+        }
+        guard let identity = try await provider.completeCookieLogin(cookie: cookie, pending.context) else { return nil }
         await persist(pending)
         return identity
     }

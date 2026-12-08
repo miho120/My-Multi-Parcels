@@ -142,6 +142,36 @@ public protocol WebLoginProvider: CarrierProvider {
     func completeWebLogin(_ request: WebLoginRequest, callbackURL: URL, _ context: ProviderContext) async throws -> String?
 }
 
+/// Opis logowania sesją strony: aplikacja otwiera stronę logowania, a potem odczytuje ciasteczko sesji.
+public struct CookieLoginRequest: Sendable, Equatable {
+    public var startURL: URL
+    public var cookieName: String
+    /// Ciasteczko musi pochodzić z tej domeny albo jej poddomeny.
+    public var cookieDomain: String
+
+    public init(startURL: URL, cookieName: String, cookieDomain: String) {
+        self.startURL = startURL
+        self.cookieName = cookieName
+        self.cookieDomain = cookieDomain
+    }
+
+    /// Czy ciasteczko o tej nazwie i domenie jest ciasteczkiem sesji tego logowania.
+    public func matches(name: String, domain: String) -> Bool {
+        guard name == cookieName else { return false }
+        let host = domain.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: "."))
+        return host == cookieDomain || host.hasSuffix("." + cookieDomain)
+    }
+}
+
+/// Logowanie sesją strony (serwis bez API dla aplikacji): po zalogowaniu w przeglądarce
+/// dostawca sprawdza ciasteczko sesji i zapisuje je w sekretach.
+public protocol CookieLoginProvider: CarrierProvider {
+    func makeCookieLogin() -> CookieLoginRequest
+    /// Sprawdza ciasteczko. Zwraca nazwę konta i zapisuje sesję w `context.secrets`, gdy użytkownik jest zalogowany;
+    /// `nil`, gdy jeszcze nie (ciasteczko istnieje także przed zalogowaniem).
+    func completeCookieLogin(cookie: String, _ context: ProviderContext) async throws -> String?
+}
+
 /// Śledzenie pojedynczej przesyłki po numerze — dla paczek dodanych ręcznie.
 public protocol NumberTracker: Sendable {
     var carrier: Carrier { get }

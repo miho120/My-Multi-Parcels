@@ -113,6 +113,17 @@ public enum LiveProbe {
         Check(id: "orlen.track", carrier: .orlen, title: "ORLEN Paczka — śledzenie po numerze") { transport in
             try await unknownNumber(.orlen, "0000000000000", transport: transport)
         },
+        Check(id: "allegro.api", carrier: .allegro, title: "Allegro — API zamówień bez sesji") { transport in
+            let http = HTTPSession(transport: transport)
+            let response = try await http.send(try AllegroProvider.request("/users", version: 2, cookie: "probe"))
+            if AllegroProvider.isBotChallenge(response) {
+                throw Failure("zapora antybotowa (captcha) zamiast odpowiedzi API")
+            }
+            guard response.status == 401 else {
+                throw Failure("HTTP \(response.status) zamiast 401: \(snippet(response))")
+            }
+            return "API odpowiada 401 bez sesji — adres i nagłówki bez zmian"
+        },
         Check(id: "gls.login", carrier: .gls, title: "GLS — strona logowania myGLS") { transport in
             try await loginPage(GLSProvider().makeWebLogin(random: SystemRandomSource()), transport: transport, markers: ["var SETTINGS"])
         },

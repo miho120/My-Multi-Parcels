@@ -117,7 +117,7 @@ public enum ParcelMerger {
             touched.insert(id)
         }
 
-        for fetch in accounts {
+        for fetch in accounts where !fetch.carrier.isMarketplace {
             guard let parcels = fetch.parcels else { continue }
             var present = Set<String>()
             for parcel in parcels {
@@ -152,9 +152,75 @@ public enum ParcelMerger {
             }
         }
 
+        // Serwisy zakupowe (Allegro) na końcu: ich zamówienia to paczki przewoźników, więc gdy tę samą przesyłkę
+        // zwraca konto przewoźnika albo użytkownik dodał ją ręcznie, wpis z serwisu tylko uzupełnia tamten.
+        let marketplaceIDs = Set(accounts.filter { $0.carrier.isMarketplace }.map(\.accountID))
+        var removed = Set<String>()
+        for fetch in accounts where fetch.carrier.isMarketplace {
+            guard let parcels = fetch.parcels else { continue }
+            var direct: [String: String] = [:]
+            for id in order {
+                guard let tracked = byID[id],
+                      tracked.isManual || tracked.accountIDs.contains(where: { !marketplaceIDs.contains($0) }) else { continue }
+                for number in numbers(of: tracked.parcel) {
+                    direct[number] = id
+                }
+            }
+            var present = Set<String>()
+            var takenOver = Set<String>()
+            for parcel in parcels {
+                if let directID = numbers(of: parcel).lazy.compactMap({ direct[$0] }).first, var tracked = byID[directID] {
+                    tracked.parcel.carrierTitle = tracked.parcel.carrierTitle?.nilIfBlank ?? parcel.carrierTitle
+                    tracked.parcel.sender = tracked.parcel.sender?.nilIfBlank ?? parcel.sender
+                    byID[directID] = tracked
+                    if parcel.id != directID {
+                        takenOver.insert(parcel.id)
+                    }
+                    continue
+                }
+                present.insert(parcel.id)
+                apply(parcel, accountID: fetch.accountID, isBaseline: fetch.isBaseline)
+            }
+            // Jedna lista zamówień to komplet — wpis, którego już w niej nie ma, nie czeka na drugie potwierdzenie.
+            for id in order {
+                guard var tracked = byID[id], tracked.accountIDs.contains(fetch.accountID), !present.contains(id) else { continue }
+                tracked.accountIDs.removeAll { $0 == fetch.accountID }
+                tracked.misses[fetch.accountID] = nil
+                if tracked.accountIDs.isEmpty, !tracked.isManual {
+                    if takenOver.contains(id) || !tracked.parcel.status.isTerminal {
+                        // Zamówienie dostało numer przesyłki albo przejął je przewoźnik — stary wpis byłby duplikatem.
+                        byID[id] = nil
+                        removed.insert(id)
+                        changes[id] = nil
+                        continue
+                    }
+                    if tracked.goneAt == nil {
+                        tracked.goneAt = now
+                    }
+                }
+                byID[id] = tracked
+            }
+        }
+        if !removed.isEmpty {
+            order.removeAll { removed.contains($0) }
+        }
+
         let parcels = order.compactMap { byID[$0] }
         let ordered = order.compactMap { changes[$0] }
         return MergeResult(parcels: parcels, changes: ordered)
+    }
+
+    /// Numery, pod którymi paczka jest znana: wyświetlany oraz ten z identyfikatoru (DPD pokazuje numer Allegro,
+    /// a identyfikuje paczkę własnym listem przewozowym). Zbyt krótkie numery nie służą do dopasowań.
+    static func numbers(of parcel: Parcel) -> [String] {
+        var result = [Parcel.normalizeNumber(parcel.trackingNumber)]
+        if let separator = parcel.id.firstIndex(of: ":") {
+            let fromID = Parcel.normalizeNumber(String(parcel.id[parcel.id.index(after: separator)...]))
+            if !result.contains(fromID) {
+                result.append(fromID)
+            }
+        }
+        return result.filter { $0.count >= 6 }
     }
 
     /// Dodaje do listy paczkę ręczną przed pierwszym odpytaniem przewoźnika.

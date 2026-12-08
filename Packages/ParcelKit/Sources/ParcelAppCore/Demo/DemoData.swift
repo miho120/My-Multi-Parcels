@@ -40,7 +40,9 @@ public enum DemoData {
         let orlenPrivate = account(.orlen, privateProfileID, login: "600100200")
         let glsBusiness = account(.gls, businessProfileID, login: "512345678")
         let pocztexPrivate = account(.pocztex, privateProfileID, login: "jan@example.com", state: .needsLogin)
-        let accounts = [inpostPrivate, inpostBusiness, dpdPrivate, dhlBusiness, orlenPrivate, glsBusiness, pocztexPrivate]
+        let allegroPrivate = account(.allegro, privateProfileID, login: "jan_kowalski")
+        let accounts = [inpostPrivate, inpostBusiness, dpdPrivate, dhlBusiness, orlenPrivate, glsBusiness, pocztexPrivate,
+                        allegroPrivate]
         var syncStates: [String: AccountSyncState] = [:]
         for item in accounts {
             config.accounts.upsert(item, at: ago(30 * day))
@@ -270,6 +272,18 @@ public enum DemoData {
         p14.recipientPhone = "512345678"
         p14.events = [event(.inpost, "SENT_FROM_SOURCE_BRANCH", "W trasie", at: ago(4 * day))]
         add(p14, accounts: [inpostBusiness])
+
+        // 15. Allegro — zamówienie, którego sprzedawca jeszcze nie nadał.
+        var p15 = Parcel(carrier: .allegro, trackingNumber: "5f3a9c1e-7b2d-4e8a-9c41-2d6f8b0a7e35", status: .created)
+        p15.id = Parcel.orderPrefix + Parcel.normalizeNumber(p15.trackingNumber)
+        p15.rawStatus = "IN_PREPARATION"
+        p15.statusText = "Sprzedawca pakuje zamówienie"
+        p15.sender = "audio_strefa"
+        p15.carrierTitle = "Słuchawki bezprzewodowe z redukcją szumów"
+        p15.deliveryMethod = .locker
+        p15.events = [TrackingEvent(date: ago(7 * hour), code: "ORDERED", title: "Zamówienie złożone",
+                                    detail: "Przewidywana dostawa: pojutrze", place: "Sprzedawca: audio_strefa", status: .created)]
+        add(p15, accounts: [allegroPrivate], seen: false, changed: ago(7 * hour))
 
         for manual in [
             ManualParcel(carrier: .ups, number: p8.trackingNumber, profileID: businessProfileID, addedAt: ago(3 * day)),

@@ -1,0 +1,431 @@
+import Foundation
+
+/// Allegro — zamówienia kupującego (eksperymentalnie).
+///
+/// Allegro nie ma publicznego API dla kupujących, więc — tak jak integracja Home Assistant
+/// (stirante/polish_shipment_tracking) — aplikacja używa ciasteczka sesji strony (`QXLSESSID`)
+/// i tych samych adresów, z których korzysta zakładka „Kupione”. Użytkownik loguje się na stronie Allegro
+/// we wbudowanej przeglądarce; ciasteczko trafia do pęku kluczy.
+///
+/// Każda przesyłka zamówienia staje się paczką u właściwego przewoźnika (InPost, DPD…), więc gdy ten sam numer
+/// zwraca też konto przewoźnika, wpis z Allegro tylko uzupełnia go o nazwę przedmiotu (patrz `ParcelMerger`).
+public struct AllegroProvider: CookieLoginProvider {
+    public let carrier: Carrier = .allegro
+
+    static let apiBase = "https://api.allegro.pl"
+    static let loginPage = "https://allegro.pl/logowanie"
+    static let ordersPage = "https://allegro.pl/moje-allegro/zakupy/kupione"
+    static let cookieName = "QXLSESSID"
+    static let ordersLimit = 25
+    static let detailConcurrency = 5
+    /// Zakończone zamówienia starsze niż tyle dni nie trafiają na listę (Allegro zwraca 25 ostatnich, także sprzed miesięcy).
+    static let finishedCutoffDays: Double = 28
+    /// Zamówienie wysłane w kilku paczkach Allegro potrafi oznaczyć jako doręczone po pierwszej z nich —
+    /// przez tyle dni dopytujemy o status każdej paczki osobno.
+    static let splitRecheckDays: Double = 30
+
+    public init() {}
+
+    // MARK: Logowanie
+
+    public func makeCookieLogin() -> CookieLoginRequest {
+        // Adres jest stałą — wymuszone rozpakowanie nie może zawieść.
+        CookieLoginRequest(startURL: URL(string: Self.loginPage)!, cookieName: Self.cookieName, cookieDomain: "allegro.pl")
+    }
+
+    public func completeCookieLogin(cookie: String, _ context: ProviderContext) async throws -> String? {
+        let value = Self.cleanCookie(cookie)
+        guard !value.isEmpty else { return nil }
+        let response = try await context.http.send(try Self.request("/users", version: 2, cookie: value))
+        // Ciasteczko istnieje także przed zalogowaniem — wtedy API odpowiada 401.
+        if response.status == 401 || response.status == 403 {
+            return nil
+        }
+        try Self.requireSuccess(response)
+        let login = response.jsonOrNull.at("accounts.allegro.login").text
+        await context.secrets.update { secrets in
+            secrets.cookies = [Self.cookieName: value]
+        }
+        // Konta bez nazwy logują się jako „client:<id>” — taki identyfikator nic użytkownikowi nie mówi.
+        guard let login, !login.lowercased().hasPrefix("client:") else { return "Allegro" }
+        return login
+    }
+
+    /// Przyjmuje samą wartość albo parę `QXLSESSID=…` (także z dalszymi atrybutami po średniku).
+    static func cleanCookie(_ raw: String) -> String {
+        var value = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        if value.uppercased().hasPrefix(cookieName + "=") {
+            value = String(value.dropFirst(cookieName.count + 1))
+        }
+        if let end = value.firstIndex(of: ";") {
+            value = String(value[..<end])
+        }
+        return value.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    // MARK: Żądania
+
+    static func request(_ path: String, version: Int, query: [(String, String)] = [], cookie: String) throws -> HTTPRequest {
+        guard let url = FormEncoding.url(apiBase + path, query: query) else {
+            throw CarrierError.unexpectedResponse("niepoprawny adres Allegro")
+        }
+        var headers = HTTPHeaders()
+        headers.add("Cookie", "\(cookieName)=\(cookie)")
+        headers.add("Accept", "application/vnd.allegro.public.v\(version)+json")
+        headers.add("Accept-Language", "pl-PL")
+        headers.add("Referer", "https://allegro.pl/")
+        headers.add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
+        return .get(url, headers: headers)
+    }
+
+    private static func requireSuccess(_ response: HTTPResponse) throws {
+        if response.status == 429 {
+            throw CarrierError.rateLimited
+        }
+        try response.requireSuccess()
+    }
+
+    /// Odpowiedź z zaporą antybotową (captcha) to nie wygasła sesja — ponowne logowanie nic by nie dało.
+    static func isBotChallenge(_ response: HTTPResponse) -> Bool {
+        guard response.status == 403 else { return false }
+        let body = String(decoding: response.body.prefix(2_000), as: UTF8.self).lowercased()
+        return body.contains("captcha")
+    }
+
+    private func get(_ path: String, version: Int, query: [(String, String)] = [], cookie: String,
+                     _ context: ProviderContext) async throws -> HTTPResponse {
+        let response = try await context.http.send(try Self.request(path, version: version, query: query, cookie: cookie))
+        if Self.isBotChallenge(response) {
+            throw CarrierError.rateLimited
+        }
+        if response.status == 401 || response.status == 403 {
+            throw CarrierError.needsLogin("Sesja Allegro wygasła — zaloguj się ponownie")
+        }
+        return response
+    }
+
+    // MARK: Paczki
+
+    public func fetchParcels(_ context: ProviderContext) async throws -> [Parcel] {
+        guard let cookie = await context.secrets.value.cookies[Self.cookieName]?.nilIfBlank else {
+            throw CarrierError.needsLogin("Zaloguj się do Allegro ponownie")
+        }
+        let response = try await get("/myorder-api/myorders", version: 3, query: [
+            ("filter", "all"), ("limit", String(Self.ordersLimit)), ("offset", "0"), ("sort", "orderdate"), ("order", "DESC"),
+        ], cookie: cookie, context)
+        try Self.requireSuccess(response)
+        let json = try response.json()
+        guard json.object != nil else {
+            throw CarrierError.unexpectedResponse("lista zamówień Allegro ma nieznany kształt")
+        }
+        let now = context.now()
+        let orders = Self.orders(from: json).filter { !Self.isStale($0, now: now) }
+
+        let results = await Concurrency.map(orders, limit: Self.detailConcurrency) { order -> Result<Order, CarrierError> in
+            guard Self.needsDetails(order, now: now) else { return .success(order) }
+            do {
+                let details = try await self.get("/myorder-api/myorders/\(FormEncoding.escape(order.id))", version: 3,
+                                                 cookie: cookie, context)
+                guard details.isSuccess else { return .success(order) }
+                return .success(Self.merging(order, details: details.jsonOrNull))
+            } catch let error as CarrierError where error.requiresLogin {
+                return .failure(error)
+            } catch {
+                // Nieudany szczegół nie psuje całości — zostaje wpis z listy.
+                return .success(order)
+            }
+        }
+        try Task.checkCancellation()
+
+        var seen = Set<String>()
+        var parcels: [Parcel] = []
+        for result in results {
+            for parcel in Self.parcels(from: try result.get()) where seen.insert(parcel.id).inserted {
+                parcels.append(parcel)
+            }
+        }
+        return parcels
+    }
+
+    // MARK: Model pośredni
+
+    struct Waybill: Equatable, Sendable {
+        var number: String
+        var carrierID: String?
+        var carrierName: String?
+        var url: String?
+        var pickupCode: String?
+        var qrCode: String?
+        var status: String?
+        var label: String?
+        var estimate: String?
+    }
+
+    struct Order: Equatable, Sendable {
+        var id: String
+        var status: String?
+        var statusLabel: String?
+        var orderDate: Date?
+        var statusDate: Date?
+        var seller: String?
+        var titles: [String]
+        var deliveryName: String?
+        var pickupPoint: PickupPoint?
+        var waybills: [Waybill]
+        var estimate: String?
+        var recipientPhone: String?
+        var destinationCity: String?
+
+        var isCancelled: Bool { status == "ORDER_CANCELLED" }
+
+        var normalizedStatus: ParcelStatus {
+            AllegroProvider.normalize(status)
+        }
+    }
+
+    /// Statusy spoza tabeli to u Allegro etapy sprzed wysyłki (opłacone, pakowane…) — nadal „utworzona”.
+    static func normalize(_ raw: String?) -> ParcelStatus {
+        guard let raw = raw?.nilIfBlank else { return .unknown }
+        let status = StatusNormalizer.normalize(raw, carrier: .allegro)
+        return status == .unknown ? .created : status
+    }
+
+    /// Spłaszcza odpowiedź `myorders`: grupa to jeden koszyk, a każde zamówienie w niej ma własnego sprzedawcę,
+    /// dostawę i status.
+    static func orders(from payload: JSONValue) -> [Order] {
+        var result: [Order] = []
+        for group in payload["orderGroups"].array {
+            for item in group["myorders"].array {
+                guard let id = item["id"].text, item["hiddenInMyOrders"].bool != true else { continue }
+                let delivery = item["delivery"]
+                var waybills: [Waybill] = []
+                for entry in delivery.at("waybillsData.waybills").array {
+                    guard let number = entry["waybillId"].text else { continue }
+                    waybills.append(Waybill(
+                        number: number,
+                        carrierID: entry.at("carrier.id").text,
+                        carrierName: entry.at("carrier.name").text,
+                        url: entry.at("carrier.url").text,
+                        pickupCode: entry.at("pickupCode.code").text,
+                        qrCode: entry.at("pickupCode.qrCode").text
+                    ))
+                }
+                var status = item.at("status.primary.status").text ?? delivery["status"].text
+                if item["cancelled"].bool == true {
+                    status = "ORDER_CANCELLED"
+                }
+                let point = delivery["generalDelivery"]
+                var pickupPoint: PickupPoint?
+                if point.object != nil {
+                    let candidate = PickupPoint(name: point["name"].text, street: point.at("address.street").text,
+                                                postalCode: point.at("address.code").text, city: point.at("address.city").text)
+                    pickupPoint = candidate.isEmpty ? nil : candidate
+                }
+                result.append(Order(
+                    id: id,
+                    status: status?.uppercased(),
+                    statusLabel: item.at("status.primaryCustom.label").text,
+                    orderDate: item["orderDate"].date,
+                    statusDate: delivery["timestamp"].date,
+                    seller: item.at("seller.login").text,
+                    titles: item["offers"].array.compactMap { $0["title"].text?.nilIfBlank },
+                    deliveryName: delivery["name"].text,
+                    pickupPoint: pickupPoint,
+                    waybills: waybills
+                ))
+            }
+        }
+        return result
+    }
+
+    /// Zakończone dawno temu zamówienie nie wraca na listę przy każdym odświeżeniu.
+    static func isStale(_ order: Order, now: Date) -> Bool {
+        guard order.normalizedStatus.isTerminal, let date = order.statusDate ?? order.orderDate else { return false }
+        return now.timeIntervalSince(date) > finishedCutoffDays * 86_400
+    }
+
+    /// Szczegóły (status każdej paczki, współrzędne punktu, telefon odbiorcy) są potrzebne dla zamówień w toku
+    /// oraz dla świeżych zamówień wysłanych w kilku paczkach.
+    static func needsDetails(_ order: Order, now: Date) -> Bool {
+        if !order.normalizedStatus.isTerminal { return true }
+        guard order.waybills.count >= 2, !order.isCancelled, let ordered = order.orderDate else { return false }
+        return now.timeIntervalSince(ordered) <= splitRecheckDays * 86_400
+    }
+
+    /// Nakłada odpowiedź szczegółów zamówienia: osobny status i opis każdej paczki, punkt odbioru, odbiorca.
+    static func merging(_ order: Order, details: JSONValue) -> Order {
+        guard let item = details["myorders"].array.first(where: { $0["id"].text == order.id }) else { return order }
+        var merged = order
+        let address = item.at("delivery.address")
+        merged.recipientPhone = address["phoneNumber"].text.flatMap(localPhone)
+        merged.destinationCity = address["city"].text?.nilIfBlank
+
+        let timelines = item["timelines"].array.filter { $0.object != nil }
+        guard let first = timelines.first else { return merged }
+        merged.estimate = estimate(first)
+
+        for timeline in timelines {
+            guard let number = timeline["waybillId"].text else { continue }
+            var waybill = merged.waybills.first { $0.number == number }
+                // Lista zamówień bywa spóźniona względem szczegółów — świeży numer jest tylko tutaj.
+                ?? Waybill(number: number, carrierID: timeline.at("carrier.id").text, carrierName: timeline.at("carrier.name").text,
+                           url: timeline.at("carrier.url").text)
+            waybill.status = timeline["status"].text?.uppercased()
+            waybill.label = timeline["label"].text
+            waybill.estimate = estimate(timeline)
+            if let index = merged.waybills.firstIndex(where: { $0.number == number }) {
+                merged.waybills[index] = waybill
+            } else {
+                merged.waybills.append(waybill)
+            }
+        }
+
+        if let point = timelines.lazy.map({ $0.at("pickup.point") }).first(where: { $0.object != nil }) {
+            if let latitude = point.at("coordinates.lat").double, let longitude = point.at("coordinates.lon").double {
+                let location = GeoPoint(latitude: latitude, longitude: longitude)
+                if location.isValid {
+                    var pickup = merged.pickupPoint ?? PickupPoint(name: point["name"].text)
+                    pickup.location = location
+                    merged.pickupPoint = pickup
+                }
+            }
+            let hours = point["openingTimes"].array.compactMap { $0["value"].text?.nilIfBlank }
+            if !hours.isEmpty, var pickup = merged.pickupPoint {
+                pickup.hint = hours.joined(separator: ", ")
+                merged.pickupPoint = pickup
+            }
+        }
+        return merged
+    }
+
+    /// Tekstowa zapowiedź dostawy z osi czasu (np. „Przewidywana dostawa: jutro”).
+    static func estimate(_ timeline: JSONValue) -> String? {
+        let parts = timeline["details"].array.compactMap { detail -> String? in
+            guard detail["type"].text == "TEXT" else { return nil }
+            return detail["value"].text?.nilIfBlank
+        }
+        return parts.joined(separator: " ").nilIfBlank
+    }
+
+    /// Dziewięć cyfr polskiego numeru albo `nil`.
+    static func localPhone(_ raw: String) -> String? {
+        var digits = raw.filter(\.isNumber)
+        if digits.hasPrefix("0048") { digits.removeFirst(4) }
+        if digits.count == 11, digits.hasPrefix("48") { digits.removeFirst(2) }
+        return digits.count == 9 ? digits : nil
+    }
+
+    // MARK: Mapowanie
+
+    /// Jedna paczka na każdy numer przesyłki; zamówienie jeszcze bez numeru jest pojedynczym wpisem Allegro.
+    static func parcels(from order: Order) -> [Parcel] {
+        guard !order.waybills.isEmpty else {
+            var parcel = Parcel(carrier: .allegro, trackingNumber: order.id, status: order.normalizedStatus)
+            // Osobna przestrzeń identyfikatorów: numer zamówienia nie może zderzyć się z numerem przesyłki.
+            parcel.id = Parcel.orderPrefix + Parcel.normalizeNumber(order.id)
+            fill(&parcel, order: order, waybill: nil)
+            return [parcel]
+        }
+        let single = order.waybills.count == 1
+        return order.waybills.enumerated().map { index, waybill in
+            let raw = order.isCancelled ? order.status : (waybill.status ?? order.status)
+            let carrier = Self.carrier(for: waybill)
+            var parcel = Parcel(carrier: carrier, trackingNumber: waybill.number, status: normalize(raw))
+            fill(&parcel, order: order, waybill: waybill)
+            if !single, let title = parcel.carrierTitle {
+                parcel.carrierTitle = "\(title) (paczka \(index + 1) z \(order.waybills.count))"
+            }
+            return parcel
+        }
+    }
+
+    private static func fill(_ parcel: inout Parcel, order: Order, waybill: Waybill?) {
+        let raw = order.isCancelled ? order.status : (waybill?.status ?? order.status)
+        parcel.rawStatus = raw
+        let label = order.isCancelled ? order.statusLabel : (waybill?.label ?? order.statusLabel)
+        parcel.statusText = label?.nilIfBlank ?? StatusNormalizer.label(for: parcel.status)
+        parcel.sender = order.seller
+        parcel.carrierTitle = title(order.titles)
+        parcel.recipientPhone = order.recipientPhone
+        parcel.statusChangedAt = order.statusDate
+        parcel.pickupCode = waybill?.pickupCode
+        parcel.qrCode = waybill?.qrCode
+        parcel.destinationPlace = order.pickupPoint?.city ?? order.destinationCity
+        if let point = order.pickupPoint {
+            parcel.pickupPoint = point
+            parcel.deliveryMethod = isLocker(order.deliveryName, point.name) ? .locker : .pickupPoint
+        } else if order.deliveryName != nil {
+            parcel.deliveryMethod = .door
+        }
+        // Dla wpisu Allegro (zamówienie bez numeru albo dostawa Allegro) strona zamówień jest lepszym celem niż śledzenie.
+        if parcel.carrier == .allegro {
+            parcel.manageURL = waybill?.url.flatMap { URL(string: $0) } ?? URL(string: ordersPage)
+        }
+
+        var events: [TrackingEvent] = []
+        if parcel.status != .created || order.orderDate == nil {
+            events.append(TrackingEvent(date: order.statusDate, code: raw, title: parcel.statusText ?? "",
+                                        detail: waybill?.estimate ?? order.estimate, status: parcel.status))
+        }
+        if let ordered = order.orderDate {
+            let detail = parcel.status == .created ? (waybill?.estimate ?? order.estimate ?? label?.nilIfBlank) : nil
+            events.append(TrackingEvent(date: ordered, code: "ORDERED", title: "Zamówienie złożone", detail: detail,
+                                        place: order.seller.map { "Sprzedawca: \($0)" }, status: .created))
+        }
+        parcel.events = events
+        parcel.finalize()
+        // Allegro nie podaje daty nadania; data zamówienia ani data statusu nią nie są.
+        parcel.shippedAt = nil
+    }
+
+    /// Nazwa przedmiotu jako tytuł paczki; przy kilku przedmiotach z dopiskiem, ile ich jest jeszcze.
+    static func title(_ titles: [String]) -> String? {
+        guard let first = titles.first else { return nil }
+        return titles.count > 1 ? "\(first) (+\(titles.count - 1))" : first
+    }
+
+    static func isLocker(_ texts: String?...) -> Bool {
+        let folded = StatusNormalizer.fold(texts.compactMap { $0 }.joined(separator: " "))
+        return ["paczkomat", "automat", "box", "locker"].contains { folded.contains($0) }
+    }
+
+    /// Przewoźnik przesyłki: najpierw adres śledzenia, potem identyfikator i nazwa, na końcu kształt numeru.
+    static func carrier(for waybill: Waybill) -> Carrier {
+        if let host = waybill.url.flatMap({ URL(string: $0)?.host?.lowercased() }), let match = carrier(inHost: host) {
+            return match
+        }
+        let tokens = StatusNormalizer.fold("\(waybill.carrierID ?? "") \(waybill.carrierName ?? "")")
+            .split(whereSeparator: { !($0.isLetter || $0.isNumber) })
+            .map(String.init)
+        if let match = carrier(inTokens: tokens) {
+            return match
+        }
+        let candidates = CarrierDetector.candidates(for: waybill.number)
+        return candidates.count == 1 ? candidates[0] : .allegro
+    }
+
+    private static func carrier(inHost host: String) -> Carrier? {
+        let table: [(String, Carrier)] = [
+            ("allegro", .allegro), ("inpost", .inpost), ("dpd", .dpd), ("dhl", .dhl), ("orlenpaczka", .orlen),
+            ("gls", .gls), ("poczta-polska", .pocztex), ("pocztex", .pocztex), ("ups.com", .ups), ("fedex", .fedex),
+        ]
+        return table.first { host.contains($0.0) }?.1
+    }
+
+    private static func carrier(inTokens tokens: [String]) -> Carrier? {
+        func has(_ prefixes: String...) -> Bool {
+            tokens.contains { token in prefixes.contains { token.hasPrefix($0) } }
+        }
+        // Dostawy własne Allegro (One Box, One Kurier, Allegro Delivery) mają numery Allegro, kto by ich nie wiózł.
+        if has("allegro") { return .allegro }
+        if has("inpost", "paczkomat") { return .inpost }
+        if has("dpd") { return .dpd }
+        if has("dhl") { return .dhl }
+        if has("orlen") { return .orlen }
+        if has("gls") { return .gls }
+        if has("pocztex", "poczta") { return .pocztex }
+        if tokens.contains("ups") { return .ups }
+        if has("fedex") { return .fedex }
+        return nil
+    }
+}
