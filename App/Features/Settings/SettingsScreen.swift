@@ -52,6 +52,7 @@ struct SettingsScreen: View {
             .confirmationDialog("Usunąć wszystkie dane aplikacji?", isPresented: $showsEraseConfirmation, titleVisibility: .visible) {
                 Button("Usuń numery, konta i paczki", role: .destructive) {
                     store.eraseAll()
+                    LoginWebData.removeAll()
                 }
                 Button("Anuluj", role: .cancel) {}
             } message: {

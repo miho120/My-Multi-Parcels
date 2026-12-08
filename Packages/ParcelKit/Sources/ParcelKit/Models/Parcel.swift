@@ -183,6 +183,14 @@ public struct Parcel: Codable, Hashable, Sendable, Identifiable {
         }.map(Character.init))
     }
 
+    /// Przedrostek identyfikatora zamówienia, które nie ma jeszcze numeru przesyłki.
+    public static let orderPrefix = "allegro:order-"
+
+    /// Zamówienie z serwisu zakupowego przed nadaniem: „numerem” jest identyfikator zamówienia.
+    public var isOrderPlaceholder: Bool {
+        id.hasPrefix(Parcel.orderPrefix)
+    }
+
     /// Data najnowszego zdarzenia (albo `statusChangedAt`).
     public var lastEventDate: Date? {
         events.compactMap(\.date).max() ?? statusChangedAt

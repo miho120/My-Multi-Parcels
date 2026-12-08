@@ -32,10 +32,21 @@ public enum Carrier: String, Codable, CaseIterable, Sendable, Hashable {
     /// Sposób logowania do konta przewoźnika.
     public var loginMethod: LoginMethod {
         switch self {
-        case .inpost, .gls, .pocztex: return .web
+        case .inpost, .gls, .pocztex, .allegro: return .web
         case .dpd, .dhl, .orlen: return .sms
-        case .ups, .fedex, .allegro, .other: return .none
+        case .ups, .fedex, .other: return .none
         }
+    }
+
+    /// Serwis zakupowy, a nie przewoźnik: jego zamówienia to paczki innych przewoźników,
+    /// więc ustępuje miejsca kontu przewoźnika, gdy ten zwraca tę samą przesyłkę.
+    public var isMarketplace: Bool {
+        self == .allegro
+    }
+
+    /// Integracja oparta na sesji strony zamiast API aplikacji — może przestać działać bez uprzedzenia.
+    public var isExperimental: Bool {
+        self == .allegro
     }
 
     /// Przewoźnicy, dla których aplikacja potrafi sama pobierać paczki z konta.
@@ -55,7 +66,8 @@ public enum Carrier: String, Codable, CaseIterable, Sendable, Hashable {
         case .dpd, .dhl, .orlen: return "Numer telefonu i kod SMS"
         case .gls: return "Numer telefonu i hasło konta myGLS"
         case .pocztex: return "E-mail i hasło konta z aplikacji Pocztex"
-        case .ups, .fedex, .allegro, .other: return "Tylko ręczne dodawanie po numerze"
+        case .allegro: return "Login i hasło konta Allegro"
+        case .ups, .fedex, .other: return "Tylko ręczne dodawanie po numerze"
         }
     }
 

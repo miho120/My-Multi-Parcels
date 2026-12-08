@@ -200,7 +200,7 @@ struct SMSLoginView: View {
     }
 }
 
-/// Logowanie na stronie przewoźnika we wbudowanej przeglądarce (InPost, GLS, Pocztex).
+/// Logowanie na stronie przewoźnika we wbudowanej przeglądarce (InPost, GLS, Pocztex) albo serwisu zakupowego (Allegro).
 struct WebLoginView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -212,6 +212,9 @@ struct WebLoginView: View {
     @State private var isLoadingPage: Bool = true
     @State private var isFinishing: Bool = false
     @State private var errorText: String?
+    /// Sprawdzanie ciasteczka sesji w toku (logowanie sesją strony).
+    @State private var isCheckingSession: Bool = false
+    @State private var lastSessionCheck: Date = Date.distantPast
 
     var body: some View {
         VStack(spacing: 0) {
@@ -258,7 +261,10 @@ struct WebLoginView: View {
     }
 
     private var hintText: String {
-        "\(target.carrier.loginHint). Numer: \(PhoneNumber.formatted(target.profile.phone)). To oryginalna strona przewoźnika — hasło nie trafia do aplikacji."
+        if target.carrier.isMarketplace {
+            return "\(target.carrier.loginHint). To oryginalna strona \(target.carrier.displayName) — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo."
+        }
+        return "\(target.carrier.loginHint). Numer: \(PhoneNumber.formatted(target.profile.phone)). To oryginalna strona przewoźnika — hasło nie trafia do aplikacji."
     }
 
     @ViewBuilder
@@ -295,6 +301,19 @@ struct WebLoginView: View {
                 }
             )
             .id(attempt)
+        } else if let pending, let request = pending.cookieRequest {
+            LoginWebView(
+                startURL: request.startURL,
+                sessionCookie: request,
+                storeIdentifier: UUID(uuidString: pending.accountID) ?? UUID(),
+                onSessionCookie: { cookie in
+                    checkSession(pending, cookie: cookie)
+                },
+                onLoading: { loading in
+                    isLoadingPage = loading
+                }
+            )
+            .id(attempt)
         } else {
             ProgressView()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -316,6 +335,30 @@ struct WebLoginView: View {
         } catch {
             pending = nil
             errorText = error.userMessage
+        }
+    }
+
+    /// Po każdej załadowanej stronie: czy sesja jest już zalogowana. Najwyżej jedno sprawdzenie naraz i co 2 sekundy.
+    private func checkSession(_ login: PendingLogin, cookie: String) {
+        let now = Date()
+        guard !isFinishing, !isCheckingSession, now.timeIntervalSince(lastSessionCheck) >= 2 else { return }
+        isCheckingSession = true
+        lastSessionCheck = now
+        Task {
+            defer { isCheckingSession = false }
+            do {
+                guard let name = try await store.deps.engine.completeCookieLogin(login, cookie: cookie) else { return }
+                isFinishing = true
+                let account: CarrierAccount = store.completeLogin(login, loginName: name)
+                AppEnvironment.shared.askForNotificationsIfNeeded()
+                let appStore = store
+                Task {
+                    _ = await appStore.refreshAccount(account.id)
+                }
+                dismiss()
+            } catch {
+                errorText = error.userMessage
+            }
         }
     }
 

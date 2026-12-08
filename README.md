@@ -38,6 +38,7 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
 | Pocztex / Poczta Polska | tak | strona Pocztex (e-mail + hasło) | tak |
 | FedEx | — | — | krajowe bez klucza; międzynarodowe z kluczem |
 | UPS | — | — | z własnym kluczem API |
+| Allegro *(eksperymentalnie)* | zamówienia i ich przesyłki | strona Allegro (login + hasło) | — |
 
 Klucze API (darmowe konta deweloperskie DHL / UPS / FedEx) wpisuje się w *Ustawienia → Śledzenie po numerze*.
 Bez klucza paczka jest na liście z przyciskiem otwierającym stronę przewoźnika.
@@ -46,6 +47,20 @@ Aplikacja korzysta z **nieoficjalnych API** — tych samych, których używają 
 (na podstawie integracji Home Assistant [Inpost-Paczkomaty](https://github.com/Home-Labs-PL/Inpost-Paczkomaty)
 i [polish_shipment_tracking](https://github.com/stirante/polish_shipment_tracking)). Mogą się zmienić bez uprzedzenia;
 wtedy pomaga *Ustawienia → Dziennik synchronizacji*.
+
+### Allegro (eksperymentalnie)
+
+Allegro nie ma API dla kupujących, więc aplikacja — tak jak integracja Home Assistant — korzysta z sesji strony:
+logujesz się na stronie Allegro we wbudowanej przeglądarce, a ciasteczko sesji trafia do pęku kluczy.
+Konto dodajesz jak przewoźnika: *Numery → Dodaj przewoźnika → Allegro*.
+
+- Każda przesyłka zamówienia pojawia się jako paczka właściwego przewoźnika (InPost, DPD, UPS…) z nazwą kupionego
+  przedmiotu i sprzedawcą — także u przewoźników, do których nie da się zalogować, i jeszcze przed nadaniem
+  („zamówienie w przygotowaniu”).
+- Gdy tę samą przesyłkę zwraca konto przewoźnika, zostaje jeden wpis: dane przewoźnika (dokładniejsze)
+  uzupełnione o nazwę przedmiotu z Allegro.
+- Allegro pokazuje 25 ostatnich zamówień; sesja wygasa co jakiś czas i wtedy aplikacja poprosi o ponowne logowanie.
+  Strona może też poprosić o captcha — to normalne przy logowaniu w aplikacji.
 
 ## Budowanie
 
@@ -81,7 +96,7 @@ token aplikacji ORLEN i śledzenie po numerze. Test niczego nie loguje i nie wys
 ## Pierwsze uruchomienie — lista kontrolna
 
 1. Zakładka **Numery** → dodaj numer, nadaj nazwę i kolor.
-2. **Zaloguj do przewoźnika** dla każdego numeru (InPost, DPD, DHL, ORLEN, GLS, Pocztex).
+2. **Zaloguj do przewoźnika** dla każdego numeru (InPost, DPD, DHL, ORLEN, GLS, Pocztex; opcjonalnie Allegro).
 3. Zezwól na powiadomienia; w *Ustawienia → Powiadomienia* wyślij powiadomienie testowe.
 4. Wróć do zakładki **Paczki** i pociągnij listę w dół, żeby odświeżyć.
 5. W *Ustawienia → Sprawdzanie paczek* ustaw odstępy odświeżania.
@@ -136,7 +151,7 @@ liczą się dziesięciokrotnie. `[ios-shots:list,detail]` ogranicza zrzuty do wy
 
 ## Prywatność
 
-- Brak serwera, analityki i śledzenia. Aplikacja łączy się wyłącznie z serwerami przewoźników.
+- Brak serwera, analityki i śledzenia. Aplikacja łączy się wyłącznie z serwerami przewoźników (i Allegro, jeśli dodasz konto).
 - Tokeny, ciasteczka sesji i klucze API są w pęku kluczy urządzenia (bez synchronizacji iCloud) i nie trafiają
   do eksportu konfiguracji ani do dziennika.
 - Dziennik synchronizacji zapisuje tylko metodę, adres, kod odpowiedzi i czas żądań; numery telefonów są maskowane.

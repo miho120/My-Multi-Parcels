@@ -11,7 +11,8 @@ public enum CarrierProviders {
         case .orlen: return OrlenProvider()
         case .gls: return GLSProvider()
         case .pocztex: return PocztexProvider()
-        case .ups, .fedex, .allegro, .other: return nil
+        case .allegro: return AllegroProvider()
+        case .ups, .fedex, .other: return nil
         }
     }
 }

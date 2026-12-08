@@ -82,6 +82,13 @@ final class DemoDirector {
             store.updateListPrefs { prefs in
                 prefs.scope = .finished
             }
+        case "list-allegro":
+            store.updateListPrefs { prefs in
+                prefs.scope = .all
+                prefs.carriers = [.allegro]
+            }
+        case "detail-order":
+            open(store.parcels.first { $0.parcel.isOrderPlaceholder } ?? readyParcel)
         case "detail":
             open(readyParcel)
         case "detail-timeline":
@@ -158,8 +165,8 @@ final class DemoDirector {
 /// Nazwy ekranów demo i nasłuch powiadomień Darwin, którymi skrypt CI przełącza ekrany.
 enum DemoScreens {
     static let all: [String] = [
-        "list", "list-grouped", "list-numbers", "list-finished",
-        "detail", "detail-timeline", "detail-transit", "detail-map", "detail-actions", "code",
+        "list", "list-grouped", "list-numbers", "list-finished", "list-allegro",
+        "detail", "detail-order", "detail-timeline", "detail-transit", "detail-map", "detail-actions", "code",
         "numbers", "number-edit", "login-sms",
         "settings", "settings-refresh", "settings-data", "api-keys", "diagnostics",
         "add", "add-filled",

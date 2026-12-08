@@ -304,13 +304,13 @@ public final class AppStore {
 
     /// Rejestruje konto po udanym logowaniu (nowe albo ponownie zalogowane).
     @discardableResult
-    public func completeLogin(_ pending: PendingLogin) -> CarrierAccount {
+    public func completeLogin(_ pending: PendingLogin, loginName: String? = nil) -> CarrierAccount {
         var account = account(pending.accountID)
             ?? CarrierAccount(id: pending.accountID, carrier: pending.carrier, profileID: pending.profileID, login: pending.login,
                               createdAt: deps.now())
         account.state = .active
         account.isEnabled = true
-        account.login = pending.login
+        account.login = loginName?.nilIfBlank ?? pending.login
         var state = syncStates[account.id] ?? AccountSyncState()
         state.lastError = nil
         state.failureCount = 0
