@@ -1,0 +1,299 @@
+import Foundation
+
+/// Paczki z konta DPD Mobile.
+///
+/// Logowanie: numer telefonu + kod SMS zamieniany w SSO (Keycloak) na parę tokenów. Token dostępu żyje
+/// ok. 5 minut, więc jest odświeżany przed prawie każdym pobraniem; token odświeżania rotuje.
+public struct DPDProvider: SMSLoginProvider {
+    public init() {}
+
+    public var carrier: Carrier { .dpd }
+
+    // MARK: Stałe aplikacji DPD Mobile
+
+    static let ssoBase = "https://dpdsso.dpd.com.pl"
+    static let apiBase = "https://mobapp.dpd.com.pl"
+    static let clientID = "DPDClientMDU"
+    static let registrationRedirectURI = "https://dpdsso.dpd.com.pl/landing-page?messageType=activeAccount"
+    static let tokenURL = ssoBase + "/auth/realms/DPD/protocol/openid-connect/token"
+    static let packagesURL = apiBase + "/mdupackageservices/api/v1/packages"
+    static let userAgent = "DPD Mobile"
+    static let mobilePlatform = "android"
+    static let mobileVersion = "2.10.2"
+    /// Token dostępu żyje domyślnie 300 s; odświeżamy go 60 s przed końcem.
+    static let tokenLifetime: TimeInterval = 300
+    static let refreshMargin: TimeInterval = 60
+    static let detailConcurrency = 5
+
+    private static let sessionExpired = "Sesja DPD wygasła — zaloguj się ponownie"
+
+    // MARK: Logowanie
+
+    public func requestCode(_ context: ProviderContext) async throws {
+        let phone = try Self.accountPhone(context)
+        let url = try Self.endpoint("\(Self.ssoBase)/api/phone-verifications/\(FormEncoding.escape(phone))")
+        let response = try await context.http.send(HTTPRequest(method: "PUT", url: url, headers: Self.baseHeaders))
+        try Self.checkLoginStep(response, rejection: "DPD nie przyjął prośby o kod SMS — sprawdź numer telefonu")
+    }
+
+    public func confirmCode(_ code: String, _ context: ProviderContext) async throws {
+        let phone = try Self.accountPhone(context)
+        guard let smsCode = code.nilIfBlank else {
+            throw CarrierError.loginRejected("Wpisz kod z SMS-a")
+        }
+        guard let url = FormEncoding.url("\(Self.ssoBase)/api/users", query: [
+            ("redirect_uri", Self.registrationRedirectURI),
+            ("client_id", Self.clientID),
+        ]) else {
+            throw CarrierError.unexpectedResponse("niepoprawny adres żądania DPD")
+        }
+        let body: JSONValue = [
+            "emailRegistration": .null,
+            "phoneRegistration": ["phone": .string(phone), "code": .string(smsCode)],
+            "type": "PhoneBasedUserRegistrationModel",
+        ]
+        let registration = try await context.http.send(.json("POST", url, body: body, headers: Self.baseHeaders))
+        try Self.checkLoginStep(registration, rejection: "Niepoprawny kod SMS")
+        guard let authorizationCode = registration.jsonOrNull["code"].text else {
+            throw CarrierError.unexpectedResponse("brak kodu autoryzacji DPD")
+        }
+
+        let exchange = try await context.http.send(.form("POST", try Self.endpoint(Self.tokenURL), fields: [
+            ("code", authorizationCode),
+            ("grant_type", "authorization_code"),
+            ("client_id", Self.clientID),
+        ], headers: Self.baseHeaders))
+        try Self.checkLoginStep(exchange, rejection: "DPD odrzucił logowanie — poproś o nowy kod SMS")
+        try await OAuthSupport.storeTokens(try exchange.json(), in: context, defaultLifetime: Self.tokenLifetime)
+    }
+
+    /// 9-cyfrowy numer konta; bez niego nie ma jak poprosić o kod.
+    private static func accountPhone(_ context: ProviderContext) throws -> String {
+        let phone = PhoneNumber.normalize(context.login)
+        guard PhoneNumber.isValid(phone) else {
+            throw CarrierError.loginRejected("Niepoprawny numer telefonu")
+        }
+        return phone
+    }
+
+    /// Krok logowania: 429 → `rateLimited`, inne 4xx → odmowa z podanym opisem, reszta → `HTTPError.status`.
+    private static func checkLoginStep(_ response: HTTPResponse, rejection: String) throws {
+        if response.status == 429 {
+            throw CarrierError.rateLimited
+        }
+        if (400..<500).contains(response.status) {
+            throw CarrierError.loginRejected(rejection)
+        }
+        try response.requireSuccess()
+    }
+
+    // MARK: Paczki
+
+    public func fetchParcels(_ context: ProviderContext) async throws -> [Parcel] {
+        try await refreshIfNeeded(context)
+        let (response, token) = try await fetchList(context)
+        let items = try response.json().list(under: ["packages", "parcelList", "shipments"])
+        let detailed = await Concurrency.map(items, limit: Self.detailConcurrency) { item in
+            await self.mergingDetail(into: item, token: token, context)
+        }
+        try Task.checkCancellation()
+        return detailed.compactMap(Self.parcel(from:))
+    }
+
+    /// Lista paczek odbiorcy; po 401 jedno odświeżenie tokenu i jedna ponowna próba.
+    /// Zwraca też token, który zadziałał — szczegóły paczek pobieramy już nim.
+    private func fetchList(_ context: ProviderContext) async throws -> (HTTPResponse, String) {
+        let url = try Self.endpoint("\(Self.packagesURL)?userContext=RECEIVER")
+        func send(token: String) async throws -> HTTPResponse {
+            let body: JSONValue = ["alias": .null, "sent": .null]
+            return try await context.http.send(.json("POST", url, body: body, headers: Self.parcelHeaders(token: token)))
+        }
+        var token = try await accessToken(context)
+        var response = try await send(token: token)
+        if response.status == 401 {
+            try await refreshTokens(context, rejectedToken: token)
+            token = try await accessToken(context)
+            response = try await send(token: token)
+            if response.status == 401 {
+                throw CarrierError.needsLogin(Self.sessionExpired)
+            }
+        }
+        if response.status == 429 {
+            throw CarrierError.rateLimited
+        }
+        return (try response.requireSuccess(), token)
+    }
+
+    /// Nakłada szczegóły paczki na pozycję z listy; nieudane pobranie szczegółów zostawia samą pozycję.
+    private func mergingDetail(into item: JSONValue, token: String, _ context: ProviderContext) async -> JSONValue {
+        guard let waybill = item["waybill"].text,
+              let url = URL(string: "\(Self.packagesURL)/\(FormEncoding.escape(waybill))"),
+              let response = try? await context.http.send(.get(url, headers: Self.parcelHeaders(token: token))),
+              response.isSuccess,
+              let detail = Self.detailObject(in: response.jsonOrNull, waybill: waybill) else { return item }
+        return item.merging(detail)
+    }
+
+    /// Obiekt paczki z odpowiedzi szczegółów: sama odpowiedź albo obiekt zagnieżdżony pod jednym ze znanych kluczy.
+    private static func detailObject(in json: JSONValue, waybill: String) -> JSONValue? {
+        var candidates = json.array
+        if json.object != nil {
+            candidates.append(json)
+            for key in ["parcel", "shipment", "package", "data", "item"] {
+                let nested = json[key]
+                candidates += nested.object != nil ? [nested] : nested.array
+            }
+        }
+        if let match = candidates.first(where: { $0["waybill"].text == waybill }) {
+            return match
+        }
+        return json.object != nil ? json : nil
+    }
+
+    // MARK: Tokeny
+
+    private func accessToken(_ context: ProviderContext) async throws -> String {
+        guard let token = await context.secrets.value.accessToken?.nilIfBlank else {
+            throw CarrierError.needsLogin(Self.sessionExpired)
+        }
+        return token
+    }
+
+    private func refreshIfNeeded(_ context: ProviderContext) async throws {
+        let secrets = await context.secrets.value
+        guard OAuthSupport.needsRefresh(secrets, now: context.now(), margin: Self.refreshMargin) else { return }
+        try await refreshTokens(context, rejectedToken: nil)
+    }
+
+    /// Odświeża parę tokenów „pojedynczym lotem”.
+    ///
+    /// `rejectedToken` to token, który API właśnie odrzuciło (401); `nil` oznacza odświeżenie z wyprzedzeniem.
+    private func refreshTokens(_ context: ProviderContext, rejectedToken: String?) async throws {
+        try await context.secrets.singleFlight {
+            let secrets = await context.secrets.value
+            // Inne zadanie mogło odświeżyć token, zanim to doszło do głosu — wtedy nie zużywamy kolejnego.
+            if let rejectedToken {
+                if let current = secrets.accessToken, current != rejectedToken { return }
+            } else if !OAuthSupport.needsRefresh(secrets, now: context.now(), margin: Self.refreshMargin) {
+                return
+            }
+            guard let refreshToken = secrets.refreshToken?.nilIfBlank else {
+                throw CarrierError.needsLogin(Self.sessionExpired)
+            }
+            // Keycloak oczekuje tu samego formularza — bez nagłówków aplikacji.
+            let response = try await context.http.send(.form("POST", try Self.endpoint(Self.tokenURL), fields: [
+                ("refresh_token", refreshToken),
+                ("grant_type", "refresh_token"),
+                ("client_id", Self.clientID),
+            ]))
+            if [400, 401, 403].contains(response.status) {
+                throw CarrierError.needsLogin(Self.sessionExpired)
+            }
+            if response.status == 429 {
+                throw CarrierError.rateLimited
+            }
+            let tokens = try response.requireSuccess().json()
+            try await OAuthSupport.storeTokens(tokens, in: context, defaultLifetime: Self.tokenLifetime)
+        }
+    }
+
+    // MARK: Żądania
+
+    private static let baseHeaders: HTTPHeaders = [
+        "Accept": "application/json",
+        "User-Agent": userAgent,
+    ]
+
+    private static func parcelHeaders(token: String) -> HTTPHeaders {
+        var headers = baseHeaders
+        headers["Authorization"] = "Bearer \(token)"
+        headers["X-Mobile-Platform"] = mobilePlatform
+        headers["X-Mobile-Version"] = mobileVersion
+        return headers
+    }
+
+    private static func endpoint(_ address: String) throws -> URL {
+        guard let url = URL(string: address) else {
+            throw CarrierError.unexpectedResponse("niepoprawny adres żądania DPD")
+        }
+        return url
+    }
+
+    // MARK: Mapowanie
+
+    static func parcel(from json: JSONValue) -> Parcel? {
+        guard let waybill = json["waybill"].text else { return nil }
+        let rawStatus = text(json, "main_status.status", "status")
+        let status = StatusNormalizer.normalize(rawStatus, carrier: .dpd)
+
+        var parcel = Parcel(carrier: .dpd, trackingNumber: json["display_waybill"].text ?? waybill, status: status)
+        // Tożsamość paczki zawsze z `waybill` — `display_waybill` bywa sformatowany inaczej.
+        parcel.id = Parcel.makeID(carrier: .dpd, number: waybill)
+        parcel.rawStatus = rawStatus
+        parcel.statusText = StatusNormalizer.displayText(raw: rawStatus, carrier: .dpd, status: status)
+        parcel.sender = json.at("sender.name").text
+        parcel.pickupCode = text(json, "pick_up_pin", "delivery.pick_up_pin")
+        parcel.courierName = json.at("delivery.courier_name").text
+        parcel.courierPhone = json.at("delivery.courier_phone").text
+        parcel.etaFrom = json.first("delivery.planned_delivery_date", "planned_delivery_date").date
+
+        let pointJSON = json.first("delivery.point", "delivery_point")
+        if let point = pickupPoint(from: pointJSON) {
+            parcel.pickupPoint = point
+            parcel.destinationPlace = point.city
+            parcel.deliveryMethod = isLocker(group: pointJSON["pudo_type_group"].text, rawStatus: rawStatus) ? .locker : .pickupPoint
+        } else if json["delivery"].object != nil {
+            // Szczegóły doręczenia bez punktu odbioru — paczkę wiezie kurier pod adres.
+            parcel.deliveryMethod = .door
+        }
+
+        parcel.events = json["statuses"].array.compactMap { entry -> TrackingEvent? in
+            guard let code = entry["status"].text else { return nil }
+            return TrackingEvent(
+                date: entry["date"].date,
+                code: code,
+                title: StatusNormalizer.rawLabel(code, carrier: .dpd) ?? code,
+                status: StatusNormalizer.normalize(code, carrier: .dpd)
+            )
+        }
+        parcel.finalize()
+        return parcel
+    }
+
+    private static func pickupPoint(from json: JSONValue) -> PickupPoint? {
+        guard json.object != nil else { return nil }
+        let address = json["address"]
+        var location: GeoPoint?
+        if let latitude = json["latitude"].double, let longitude = json["longitude"].double {
+            let candidate = GeoPoint(latitude: latitude, longitude: longitude)
+            location = candidate.isValid ? candidate : nil
+        }
+        let point = PickupPoint(
+            name: json["name"].text,
+            street: address["address"].text,
+            postalCode: address["postal_code"].text,
+            city: address["city"].text,
+            location: location
+        )
+        return point.isEmpty ? nil : point
+    }
+
+    /// Automat paczkowy („SP”) czy punkt partnerski — z grupy punktu albo z końcówki statusu.
+    private static func isLocker(group: String?, rawStatus: String?) -> Bool {
+        let group = group?.uppercased() ?? ""
+        if group == "SP" || group.contains("LOCKER") || group.contains("AUTOMAT") || group.contains("APM") {
+            return true
+        }
+        return rawStatus?.uppercased().hasSuffix("_SP") ?? false
+    }
+
+    /// Pierwszy niepusty tekst spośród podanych ścieżek.
+    private static func text(_ json: JSONValue, _ paths: String...) -> String? {
+        for path in paths {
+            if let value = json.at(path).text {
+                return value
+            }
+        }
+        return nil
+    }
+}
