@@ -1,0 +1,120 @@
+import Foundation
+
+/// Rejestr klientów śledzenia po numerze — dla paczek dodanych ręcznie.
+///
+/// Klienci bez klucza (`NumberTrackersKeyless.swift`) działają od razu; klienci z kluczem
+/// (`NumberTrackersKeyed.swift`) wymagają własnych, darmowych danych API użytkownika z `APIKeys`.
+public enum NumberTrackers {
+    /// Wybiera klienta dla przewoźnika. `nil` oznacza brak drogi śledzenia po numerze (GLS, Allegro, „Inny”) —
+    /// aplikacja pokazuje wtedy tylko link do strony przewoźnika.
+    ///
+    /// Dla DHL i UPS klient jest zwracany także bez klucza: `isAvailable(keys:)` mówi, czy da się go użyć,
+    /// a `track` rzuca wtedy `CarrierError.unsupported` z wyjaśnieniem dla użytkownika.
+    public static func tracker(for carrier: Carrier, number: String, keys: APIKeys) -> (any NumberTracker)? {
+        switch carrier {
+        case .inpost: return InPostNumberTracker()
+        case .dpd: return DPDNumberTracker()
+        case .pocztex: return PocztaPolskaNumberTracker()
+        case .orlen: return OrlenNumberTracker()
+        case .dhl: return DHLUnifiedNumberTracker()
+        case .ups: return UPSNumberTracker()
+        // Z własnymi danymi dewelopera — oficjalne API (także przesyłki międzynarodowe); bez nich — krajowy endpoint bez klucza.
+        case .fedex: return keys.hasFedEx ? FedExNumberTracker() : FedExPolandNumberTracker()
+        case .gls, .allegro, .other: return nil
+        }
+    }
+}
+
+/// Wspólne drobiazgi klientów śledzenia po numerze.
+enum TrackerSupport {
+    /// Endpointy bez klucza to zaplecza stron www przewoźników — przedstawiamy się jak przeglądarka.
+    static let browserUserAgent =
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+
+    static func url(_ string: String) throws -> URL {
+        guard let url = URL(string: string) else {
+            throw CarrierError.unexpectedResponse("nie udało się zbudować adresu zapytania")
+        }
+        return url
+    }
+
+    /// 429 → `CarrierError.rateLimited`, inne kody spoza 2xx → `HTTPError.status`.
+    static func requireSuccess(_ response: HTTPResponse) throws {
+        if response.status == 429 {
+            throw CarrierError.rateLimited
+        }
+        try response.requireSuccess()
+    }
+
+    /// Historia uporządkowana od najnowszego zdarzenia; zdarzenia bez daty na końcu.
+    ///
+    /// Sortowanie jest stabilne, a przy tej samej dacie nowsze jest to zdarzenie, które przewoźnik uznał za nowsze:
+    /// listy podane chronologicznie (Poczta Polska) są najpierw odwracane.
+    static func newestFirst(_ events: [TrackingEvent]) -> [TrackingEvent] {
+        let dates = events.compactMap(\.date)
+        var ordered = events
+        if let first = dates.first, let last = dates.last, first < last {
+            ordered.reverse()
+        }
+        return ordered.enumerated().sorted { lhs, rhs in
+            switch (lhs.element.date, rhs.element.date) {
+            case let (l?, r?): return l != r ? l > r : lhs.offset < rhs.offset
+            case (_?, nil): return true
+            case (nil, _?): return false
+            case (nil, nil): return lhs.offset < rhs.offset
+            }
+        }.map(\.element)
+    }
+
+    /// Zdarzenie wyznaczające bieżący status (historia: najnowsze pierwsze): najnowsze z rozpoznanym statusem,
+    /// a gdy żadnego nie rozpoznano — po prostu najnowsze.
+    ///
+    /// Zdarzenia czysto informacyjne („Powiadomienie SMS”) nie mają statusu i nie mogą cofnąć paczki do „nieznany”.
+    static func currentEvent(of events: [TrackingEvent]) -> TrackingEvent? {
+        events.first { ($0.status ?? .unknown) != .unknown } ?? events.first
+    }
+
+    /// Wpisuje historię do paczki (najnowsze pierwsze) i — jeśli przewoźnik nie podał ich osobno —
+    /// wyprowadza z niej status oraz jego opis.
+    static func applyHistory(_ events: [TrackingEvent], to parcel: inout Parcel) {
+        parcel.events = newestFirst(events)
+        guard let current = currentEvent(of: parcel.events) else { return }
+        if parcel.status == .unknown {
+            parcel.status = current.status ?? .unknown
+        }
+        if parcel.statusText?.nilIfBlank == nil {
+            parcel.statusText = current.title.nilIfBlank
+        }
+    }
+
+    /// Status wyłącznie z tabeli przewoźnika — bez reguł ogólnych (te stosujemy do opisu, nie do kodu).
+    static func tableStatus(_ raw: String?, carrier: Carrier) -> ParcelStatus? {
+        guard let raw = raw?.nilIfBlank else { return nil }
+        return StatusNormalizer.tables[carrier]?[raw.uppercased()]
+    }
+
+    /// Status z opisu słownego; `nil`, gdy reguły ogólne niczego nie rozpoznały.
+    static func describedStatus(_ description: String?) -> ParcelStatus? {
+        guard let description = description?.nilIfBlank else { return nil }
+        return known(StatusNormalizer.generic(description))
+    }
+
+    /// Zdarzenie bez rozpoznanego statusu nie niesie statusu wcale: `.unknown` → `nil`.
+    static func known(_ status: ParcelStatus) -> ParcelStatus? {
+        status == .unknown ? nil : status
+    }
+
+    /// „30-552 Kraków” → kod pocztowy i miejscowość.
+    static func splitPostalLine(_ line: String?) -> (postalCode: String?, city: String?) {
+        guard let line = line?.nilIfBlank else { return (nil, nil) }
+        let parts = line.split(separator: " ", maxSplits: 1, omittingEmptySubsequences: true).map(String.init)
+        guard let first = parts.first, isPostalCode(first) else { return (nil, line) }
+        return (first, parts.count > 1 ? parts[1].nilIfBlank : nil)
+    }
+
+    private static func isPostalCode(_ text: String) -> Bool {
+        let chars = Array(text)
+        guard chars.count == 6, chars[2] == "-" else { return false }
+        return chars.enumerated().allSatisfy { index, char in index == 2 || (char.isASCII && char.isNumber) }
+    }
+}
