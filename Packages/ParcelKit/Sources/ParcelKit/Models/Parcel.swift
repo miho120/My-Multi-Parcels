@@ -1,0 +1,230 @@
+import Foundation
+
+/// Znormalizowany status paczki — wspólny dla wszystkich przewoźników.
+public enum ParcelStatus: String, Codable, CaseIterable, Sendable, Hashable {
+    case created
+    case inTransit
+    case outForDelivery
+    case readyForPickup
+    case delivered
+    case returned
+    case cancelled
+    case exception
+    case unknown
+
+    /// Stan końcowy: paczka nie będzie już zmieniać statusu.
+    public var isTerminal: Bool {
+        switch self {
+        case .delivered, .returned, .cancelled: return true
+        default: return false
+        }
+    }
+
+    /// Paczka wymaga uwagi (problem z doręczeniem, zwrot, anulowanie).
+    public var isProblem: Bool {
+        switch self {
+        case .exception, .returned, .cancelled: return true
+        default: return false
+        }
+    }
+
+    /// Etap na 4-stopniowym pasku postępu (0 = utworzona … 3 = doręczona).
+    public var stage: Int {
+        switch self {
+        case .created, .unknown: return 0
+        case .inTransit, .exception, .returned, .cancelled: return 1
+        case .outForDelivery, .readyForPickup: return 2
+        case .delivered: return 3
+        }
+    }
+
+    /// Jak daleko zaszła paczka — do wyboru „dalszego” z dwóch statusów.
+    public var progressRank: Int {
+        switch self {
+        case .unknown: return -1
+        case .created: return 0
+        case .inTransit: return 1
+        case .outForDelivery: return 2
+        case .readyForPickup: return 3
+        case .delivered: return 4
+        case .exception, .returned, .cancelled: return 5
+        }
+    }
+}
+
+public struct GeoPoint: Codable, Hashable, Sendable {
+    public var latitude: Double
+    public var longitude: Double
+
+    public init(latitude: Double, longitude: Double) {
+        self.latitude = latitude
+        self.longitude = longitude
+    }
+
+    /// Współrzędne mają sens (nie 0,0 i w zakresie).
+    public var isValid: Bool {
+        abs(latitude) <= 90 && abs(longitude) <= 180 && !(latitude == 0 && longitude == 0)
+    }
+}
+
+public enum DeliveryMethod: String, Codable, Sendable, Hashable {
+    case locker
+    case pickupPoint
+    case door
+}
+
+/// Punkt odbioru: paczkomat, automat albo punkt partnerski.
+public struct PickupPoint: Codable, Hashable, Sendable {
+    public var name: String?
+    public var street: String?
+    public var postalCode: String?
+    public var city: String?
+    public var hint: String?
+    public var location: GeoPoint?
+
+    public init(name: String? = nil, street: String? = nil, postalCode: String? = nil, city: String? = nil,
+                hint: String? = nil, location: GeoPoint? = nil) {
+        self.name = name
+        self.street = street
+        self.postalCode = postalCode
+        self.city = city
+        self.hint = hint
+        self.location = location
+    }
+
+    /// Adres w jednej linii, np. „Polna 5, 00-001 Warszawa”.
+    public var addressLine: String? {
+        let cityPart = [postalCode, city].compactMap { $0?.nilIfBlank }.joined(separator: " ")
+        let parts = [street?.nilIfBlank, cityPart.nilIfBlank].compactMap { $0 }
+        return parts.isEmpty ? nil : parts.joined(separator: ", ")
+    }
+
+    public var isEmpty: Bool {
+        name?.nilIfBlank == nil && addressLine == nil && location == nil
+    }
+}
+
+/// Pojedyncze zdarzenie z historii przesyłki.
+public struct TrackingEvent: Codable, Hashable, Sendable {
+    public var date: Date?
+    /// Surowy kod zdarzenia u przewoźnika.
+    public var code: String?
+    public var title: String
+    public var detail: String?
+    public var place: String?
+    public var status: ParcelStatus?
+
+    public init(date: Date? = nil, code: String? = nil, title: String, detail: String? = nil,
+                place: String? = nil, status: ParcelStatus? = nil) {
+        self.date = date
+        self.code = code
+        self.title = title
+        self.detail = detail
+        self.place = place
+        self.status = status
+    }
+}
+
+/// Paczka w postaci wspólnej dla wszystkich przewoźników.
+public struct Parcel: Codable, Hashable, Sendable, Identifiable {
+    /// Klucz: `przewoźnik:znormalizowany_numer`.
+    public var id: String
+    public var carrier: Carrier
+    /// Numer w postaci do wyświetlenia.
+    public var trackingNumber: String
+    public var status: ParcelStatus
+    public var rawStatus: String?
+    /// Opis statusu od przewoźnika (jeśli jest) — po polsku.
+    public var statusText: String?
+    public var sender: String?
+    public var recipientPhone: String?
+    /// Tytuł nadany u przewoźnika (np. DHL `customTitle`).
+    public var carrierTitle: String?
+    public var deliveryMethod: DeliveryMethod?
+    public var pickupPoint: PickupPoint?
+    public var pickupCode: String?
+    public var qrCode: String?
+    public var courierName: String?
+    public var courierPhone: String?
+    public var sizeLabel: String?
+    public var codAmount: String?
+    public var shippedAt: Date?
+    public var statusChangedAt: Date?
+    public var etaFrom: Date?
+    public var etaTo: Date?
+    public var storedAt: Date?
+    public var pickupDeadline: Date?
+    public var deliveredAt: Date?
+    /// Miejsce nadania i przeznaczenia (nazwy miejscowości), jeśli znane.
+    public var originPlace: String?
+    public var destinationPlace: String?
+    /// Historia, najnowsze zdarzenie pierwsze.
+    public var events: [TrackingEvent]
+    public var archivedByCarrier: Bool
+    public var manageURL: URL?
+
+    public init(carrier: Carrier, trackingNumber: String, status: ParcelStatus = .unknown) {
+        self.id = Parcel.makeID(carrier: carrier, number: trackingNumber)
+        self.carrier = carrier
+        self.trackingNumber = trackingNumber
+        self.status = status
+        self.events = []
+        self.archivedByCarrier = false
+    }
+
+    public static func makeID(carrier: Carrier, number: String) -> String {
+        "\(carrier.rawValue):\(normalizeNumber(number))"
+    }
+
+    /// Wielkie litery, tylko znaki alfanumeryczne — do porównywania numerów.
+    public static func normalizeNumber(_ number: String) -> String {
+        String(number.uppercased().unicodeScalars.filter { scalar in
+            (scalar.value >= 48 && scalar.value <= 57) || (scalar.value >= 65 && scalar.value <= 90)
+        }.map(Character.init))
+    }
+
+    /// Data najnowszego zdarzenia (albo `statusChangedAt`).
+    public var lastEventDate: Date? {
+        events.compactMap(\.date).max() ?? statusChangedAt
+    }
+
+    /// Najwcześniejsza znana data ruchu przesyłki.
+    public var firstEventDate: Date? {
+        shippedAt ?? events.compactMap(\.date).min()
+    }
+
+    /// Porządkuje historię (najnowsze pierwsze) i uzupełnia daty pochodne.
+    public mutating func finalize() {
+        events.sort { lhs, rhs in
+            switch (lhs.date, rhs.date) {
+            case let (l?, r?): return l > r
+            case (_?, nil): return true
+            default: return false
+            }
+        }
+        if statusChangedAt == nil {
+            statusChangedAt = events.compactMap(\.date).max()
+        }
+        if shippedAt == nil {
+            // Pierwsze zdarzenie, które nie jest tylko „utworzona”.
+            shippedAt = events.last(where: { $0.date != nil && ($0.status ?? .inTransit) != .created })?.date
+        }
+        if status == .delivered, deliveredAt == nil {
+            deliveredAt = events.first(where: { $0.status == .delivered })?.date ?? statusChangedAt
+        }
+        if let point = pickupPoint, point.isEmpty {
+            pickupPoint = nil
+        }
+        pickupCode = pickupCode?.nilIfBlank
+        qrCode = qrCode?.nilIfBlank
+        sender = sender?.nilIfBlank
+    }
+}
+
+extension String {
+    /// `nil`, gdy napis jest pusty albo składa się z samych białych znaków.
+    public var nilIfBlank: String? {
+        let trimmed = trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? nil : trimmed
+    }
+}

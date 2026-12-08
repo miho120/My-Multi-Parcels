@@ -1,0 +1,291 @@
+import Foundation
+import ParcelKit
+
+/// Punkt trasy paczki na mapie.
+public struct RouteStop: Hashable, Sendable, Identifiable {
+    public enum Role: String, Sendable {
+        case origin
+        case waypoint
+        case current
+        case destination
+    }
+
+    public var id: String
+    public var name: String
+    public var location: GeoPoint
+    public var role: Role
+}
+
+/// Poglądowa trasa: skąd → gdzie teraz → dokąd. Budowana z nazw miejsc w historii przesyłki.
+public struct ParcelRoute: Hashable, Sendable {
+    /// Punkty w kolejności podróży (ostatni to cel, jeśli jest znany).
+    public var stops: [RouteStop]
+    /// Odcinek już pokonany.
+    public var travelled: [GeoPoint]
+    /// Odcinek do celu (rysowany linią przerywaną).
+    public var remaining: [GeoPoint]
+    /// Postęp 0…1 liczony odległością.
+    public var progress: Double
+
+    public var current: RouteStop? { stops.last { $0.role == .current } }
+    public var destination: RouteStop? { stops.last { $0.role == .destination } }
+    public var allPoints: [GeoPoint] { stops.map(\.location) }
+}
+
+public enum RouteBuilder {
+    public static func route(for parcel: Parcel) -> ParcelRoute? {
+        // Miejsca z historii, od najstarszego; kolejne powtórzenia tej samej miejscowości scalamy.
+        var visited: [PlaceResolver.Match] = []
+        func visit(_ match: PlaceResolver.Match?) {
+            guard let match, visited.last?.name != match.name else { return }
+            visited.append(match)
+        }
+        visit(PlaceResolver.resolve(parcel.originPlace))
+        for event in parcel.events.reversed() {
+            visit(PlaceResolver.resolve(event.place))
+        }
+
+        var destination: PlaceResolver.Match?
+        if let point = parcel.pickupPoint, let location = point.location, location.isValid {
+            destination = PlaceResolver.Match(name: point.name?.nilIfBlank ?? point.city?.nilIfBlank ?? "Punkt odbioru", location: location)
+        } else if let match = PlaceResolver.resolve(parcel.pickupPoint?.city) {
+            destination = match
+        } else if let match = PlaceResolver.resolve(parcel.destinationPlace) {
+            destination = match
+        }
+
+        let arrived = parcel.status == .delivered || parcel.status == .readyForPickup
+        // Ostatnie miejsce z historii pokrywające się z celem nie jest osobnym przystankiem.
+        if let target = destination, let last = visited.last,
+           last.name == target.name || PlaceResolver.distanceKm(last.location, target.location) < 3 {
+            visited.removeLast()
+            if !arrived, visited.isEmpty {
+                // Paczka jest już w miejscowości docelowej, ale jeszcze nie u odbiorcy.
+                return single(target, role: .current)
+            }
+        }
+
+        var stops: [RouteStop] = []
+        for (index, match) in visited.enumerated() {
+            let isLast = index == visited.count - 1
+            let role: RouteStop.Role = index == 0 ? .origin : (isLast && !arrived ? .current : .waypoint)
+            stops.append(RouteStop(id: "v\(index)", name: match.name, location: match.location, role: role))
+        }
+        if !arrived, let lastIndex = stops.indices.last {
+            stops[lastIndex].role = .current
+        }
+        if let target = destination {
+            stops.append(RouteStop(id: "dest", name: target.name, location: target.location, role: .destination))
+        }
+        guard !stops.isEmpty else { return nil }
+
+        let visitedPoints = visited.map(\.location)
+        var travelled = visitedPoints
+        var remaining: [GeoPoint] = []
+        if let target = destination {
+            if arrived {
+                travelled.append(target.location)
+            } else if let last = visitedPoints.last {
+                remaining = [last, target.location]
+            }
+        }
+        let done = length(travelled)
+        let left = length(remaining)
+        let progress: Double
+        if arrived {
+            progress = 1
+        } else if done + left > 0 {
+            progress = min(0.95, done / (done + left))
+        } else {
+            progress = 0
+        }
+        return ParcelRoute(stops: stops, travelled: travelled.count > 1 ? travelled : [], remaining: remaining, progress: progress)
+    }
+
+    private static func single(_ match: PlaceResolver.Match, role: RouteStop.Role) -> ParcelRoute {
+        ParcelRoute(stops: [RouteStop(id: "dest", name: match.name, location: match.location, role: role)], travelled: [],
+                    remaining: [], progress: 0.9)
+    }
+
+    static func length(_ points: [GeoPoint]) -> Double {
+        guard points.count > 1 else { return 0 }
+        var total = 0.0
+        for index in 1..<points.count {
+            total += PlaceResolver.distanceKm(points[index - 1], points[index])
+        }
+        return total
+    }
+}
+
+/// Wiersz „etykieta – wartość” na ekranie szczegółów.
+public struct DetailFact: Hashable, Sendable, Identifiable {
+    public var id: String
+    public var label: String
+    public var value: String
+    public var symbol: String
+    /// Wartość, którą warto dać skopiować (numer przesyłki, telefon kuriera).
+    public var isCopyable: Bool
+}
+
+/// Zdarzenie na osi czasu.
+public struct TimelineEntry: Hashable, Sendable, Identifiable {
+    public var id: String
+    public var title: String
+    public var detail: String?
+    public var place: String?
+    /// „dziś”, „wczoraj”, „pt., 5 gru”.
+    public var dayText: String?
+    public var timeText: String?
+    public var status: ParcelStatus?
+    public var isLatest: Bool
+}
+
+/// Wszystko, co pokazuje ekran szczegółów paczki.
+public struct ParcelDetailModel: Sendable, Equatable {
+    public var id: String
+    public var carrier: Carrier
+    public var title: String
+    public var hasCustomName: Bool
+    public var status: ParcelStatus
+    public var statusText: String
+    public var stage: Int
+    /// Jedno zdanie pod statusem: termin, miejsce odbioru albo data doręczenia.
+    public var summary: String?
+    public var isUrgent: Bool
+    public var tags: [ProfileTag]
+    public var pickupCode: String?
+    public var qrPayload: String?
+    public var pickupPoint: PickupPoint?
+    public var deadlineText: String?
+    public var facts: [DetailFact]
+    public var timeline: [TimelineEntry]
+    public var route: ParcelRoute?
+    public var trackingURL: URL?
+    public var isHidden: Bool
+    public var isManual: Bool
+    /// Paczka ręczna, której statusu aplikacja nie potrafi pobrać sama.
+    public var needsCarrierSite: Bool
+    public var notifications: NotificationMode
+    public var notificationsEffective: Bool
+}
+
+public enum DetailBuilder {
+    public static func make(tracked: TrackedParcel, override: ParcelOverride?, profiles: [PhoneProfile], settings: AppSettings,
+                            canAutoTrack: Bool, now: Date, calendar: Calendar = .current) -> ParcelDetailModel {
+        let parcel = tracked.parcel
+        let formatter = DayFormatter(calendar: calendar)
+        let input = ListInput(parcels: [], settings: settings, now: now, calendar: calendar)
+        let hidden = override?.isHidden ?? false
+        let row = ListOrganizer.makeItem(tracked, override: override, profiles: profiles, hidden: hidden, input: input,
+                                         formatter: formatter).row
+
+        var deadlineText: String?
+        if parcel.status == .readyForPickup, let deadline = parcel.pickupDeadline {
+            deadlineText = "\(formatter.relativeDayAndTime(deadline, now: now)) (\(formatter.remaining(until: deadline, now: now)))"
+        }
+
+        var summary = row.timeText
+        if parcel.status == .readyForPickup, let name = parcel.pickupPoint?.name?.nilIfBlank {
+            summary = [name, row.timeText].compactMap { $0 }.joined(separator: " · ")
+        } else if let eta = row.eta {
+            let prefix = eta.isEstimated ? "Szacowana dostawa" : "Planowana dostawa"
+            var text = formatter.etaText(ETAEstimate(from: eta.from, to: eta.to, source: .carrier, hasTime: eta.hasTime), now: now)
+            if formatter.dayOffset(of: eta.from, from: now) > 2 || formatter.dayOffset(of: eta.from, from: now) < -1 {
+                text = formatter.fullDate(eta.from)
+            }
+            summary = "\(prefix): \(text)"
+        }
+
+        var facts: [DetailFact] = []
+        func fact(_ id: String, _ label: String, _ value: String?, _ symbol: String, copyable: Bool = false) {
+            guard let value = value?.nilIfBlank else { return }
+            facts.append(DetailFact(id: id, label: label, value: value, symbol: symbol, isCopyable: copyable))
+        }
+        fact("sender", "Nadawca", parcel.sender, "person.crop.circle")
+        fact("number", "Numer przesyłki", parcel.trackingNumber, "number", copyable: true)
+        fact("carrier", "Przewoźnik", parcel.carrier.displayName, "truck.box")
+        if override?.customName?.nilIfBlank != nil {
+            fact("carrierTitle", "Nazwa u przewoźnika", parcel.carrierTitle, "tag")
+        }
+        fact("method", "Sposób doręczenia", parcel.deliveryMethod.map(methodLabel), "arrow.triangle.branch")
+        fact("size", "Rozmiar", parcel.sizeLabel, "shippingbox")
+        fact("cod", "Pobranie", parcel.codAmount, "banknote")
+        fact("shipped", "Nadano", parcel.shippedAt.map { formatter.relativeDayAndTime($0, now: now) }, "paperplane")
+        fact("delivered", "Doręczono", parcel.deliveredAt.map { formatter.relativeDayAndTime($0, now: now) }, "checkmark.circle")
+        fact("courier", "Kurier", parcel.courierName, "person")
+        fact("courierPhone", "Telefon kuriera", parcel.courierPhone, "phone", copyable: true)
+        fact("origin", "Miejsce nadania", parcel.originPlace, "mappin.and.ellipse")
+        if parcel.pickupPoint == nil {
+            fact("destination", "Miejsce przeznaczenia", parcel.destinationPlace, "mappin")
+        }
+        let sourceText: String
+        if tracked.isManual && tracked.accountIDs.isEmpty {
+            sourceText = "Dodana ręcznie"
+        } else if profiles.isEmpty {
+            sourceText = "Konto przewoźnika"
+        } else {
+            sourceText = profiles.map { "\($0.displayName) (\(PhoneNumber.formatted($0.phone)))" }.joined(separator: ", ")
+        }
+        fact("source", "Numer telefonu", sourceText, "phone.badge.checkmark")
+        fact("updated", "Ostatnie sprawdzenie", formatter.ago(tracked.lastSeenAt, now: now), "arrow.clockwise")
+
+        var timeline: [TimelineEntry] = []
+        for (index, event) in parcel.events.enumerated() {
+            timeline.append(TimelineEntry(
+                id: "\(index)-\(event.code ?? "")-\(Int(event.date?.timeIntervalSince1970 ?? 0))",
+                title: event.title,
+                detail: event.detail?.nilIfBlank,
+                place: event.place?.nilIfBlank,
+                dayText: event.date.map { formatter.relativeDay($0, now: now) },
+                timeText: event.date.map(formatter.time),
+                status: event.status,
+                isLatest: index == 0
+            ))
+        }
+
+        let showCode = parcel.status == .readyForPickup || parcel.status == .outForDelivery
+        return ParcelDetailModel(
+            id: tracked.id,
+            carrier: parcel.carrier,
+            title: row.title,
+            hasCustomName: row.hasCustomName,
+            status: parcel.status,
+            statusText: row.statusText,
+            stage: row.stage,
+            summary: summary,
+            isUrgent: row.isUrgent,
+            tags: row.tags,
+            pickupCode: showCode ? parcel.pickupCode?.nilIfBlank : nil,
+            qrPayload: showCode ? parcel.qrCode?.nilIfBlank : nil,
+            pickupPoint: parcel.pickupPoint,
+            deadlineText: deadlineText,
+            facts: facts,
+            timeline: timeline,
+            route: settings.showMap ? RouteBuilder.route(for: parcel) : nil,
+            trackingURL: parcel.manageURL ?? parcel.carrier.trackingPageURL(for: parcel.trackingNumber),
+            isHidden: hidden,
+            isManual: tracked.isManual && tracked.accountIDs.isEmpty,
+            needsCarrierSite: tracked.isManual && tracked.accountIDs.isEmpty && !canAutoTrack,
+            notifications: override?.notifications ?? .inherit,
+            notificationsEffective: NotificationPolicy.isEnabled(override: override, profiles: profiles, settings: settings)
+        )
+    }
+
+    static func methodLabel(_ method: DeliveryMethod) -> String {
+        switch method {
+        case .locker: return "Automat paczkowy"
+        case .pickupPoint: return "Punkt odbioru"
+        case .door: return "Kurier pod drzwi"
+        }
+    }
+}
+
+extension AppStore {
+    /// Model ekranu szczegółów paczki.
+    public func detail(for id: String) -> ParcelDetailModel? {
+        guard let record = tracked(id) else { return nil }
+        let manual = manualParcel(id)
+        return DetailBuilder.make(tracked: record, override: overrides[id], profiles: profiles(for: record), settings: settings,
+                                  canAutoTrack: manual.map(canAutoTrack) ?? true, now: deps.now(), calendar: deps.calendar)
+    }
+}

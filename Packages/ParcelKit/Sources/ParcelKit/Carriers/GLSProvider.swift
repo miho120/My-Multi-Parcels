@@ -1,0 +1,528 @@
+import Foundation
+
+/// Konto myGLS (Załącznik A5).
+///
+/// Logowanie odbywa się na stronie Azure AD B2C otwartej w przeglądarce aplikacji — strony logowania nie
+/// parsujemy. Aplikacja przechwytuje przekierowanie `msauth://…`, a dostawca wymienia kod na tokeny
+/// (z PKCE) i od razu zamienia token odświeżania na token o zakresie API.
+/// Każde wywołanie API jest podpisane HMAC-SHA256 i niesie `SessionId` zarejestrowany w backendzie myGLS.
+public struct GLSProvider: WebLoginProvider {
+    public var carrier: Carrier { .gls }
+
+    /// Pauza między ponowieniami żądania tokenu — w testach podmieniana, żeby nie czekać naprawdę.
+    let pause: @Sendable (TimeInterval) async -> Void
+
+    public init() {
+        self.init(pause: { seconds in
+            try? await Task.sleep(nanoseconds: UInt64(max(0, seconds) * 1_000_000_000))
+        })
+    }
+
+    init(pause: @escaping @Sendable (TimeInterval) async -> Void) {
+        self.pause = pause
+    }
+
+    // MARK: Stałe
+
+    static let authBaseURL = "https://login.gls-group.net"
+    static let tenant = "glsgroup.onmicrosoft.com"
+    /// Punkt autoryzacji B2C (stała — stąd bezpieczne wymuszenie).
+    static let authorizeEndpoint = URL(string: "https://login.gls-group.net/glsgroup.onmicrosoft.com/oauth2/v2.0/authorize")!
+    static let clientID = "79ba7504-1b19-4145-8251-09e4fca2ec31"
+    /// Adres zwrotny jest JUŻ zakodowany procentowo i przy wstawianiu do zapytania koduje się go ponownie.
+    static let redirectURI = "msauth://pl.gls.mygls/9H%2B2MXEWxpwphWNe%2Bd%2Fxmm9CpFw%3D"
+    static let callbackPrefix = "msauth://pl.gls.mygls/"
+    static let signInPolicy = "B2C_1A_PL_LOCAL_PHONE_SI"
+    static let idScopes = "openid offline_access"
+    static let apiScopes = "https://glsgroup.onmicrosoft.com/79ba7504-1b19-4145-8251-09e4fca2ec31/default offline_access"
+
+    static let apiBaseURL = "https://mygls.gls-poland.com.pl/api/v1"
+    static let trackingShipmentURL = "\(apiBaseURL)/mygls-tracking/tracking/shipment"
+    static let sessionURL = "\(apiBaseURL)/mygls-user/user/session"
+    static let apiKey = "dev_mobile_E7TW5Kd04e1xUcGvLf3TFPN8csa15oMdXCMQGqqLKs="
+    static let hmacSecret = "Qhb7YyatnA60UoKGiTgdhn1fU0BvD"
+    static let userAgent = "myGLS/1.6.0-217 (Android 14; MyMultiParcels) Flutter"
+    static let deviceName = "MyMultiParcels"
+
+    /// Klucz w `secrets.extra`: identyfikator sesji, który backend myGLS już zna.
+    static let sessionRegisteredKey = "sessionRegistered"
+    static let refreshMargin: TimeInterval = 60
+    static let defaultTokenLifetime: TimeInterval = 3600
+    static let tokenAttempts = 3
+    static let pageSize = 100
+    static let maxPages = 5
+    static let detailConcurrency = 5
+
+    // MARK: Logowanie
+
+    public func makeWebLogin(random: RandomSource) -> WebLoginRequest {
+        let pkce = PKCE(verifier: random.urlSafeToken(byteCount: 32))
+        let state = random.urlSafeToken(byteCount: 24)
+        let nonce = random.urlSafeToken(byteCount: 24)
+        let startURL = FormEncoding.url(Self.authorizeEndpoint.absoluteString, query: [
+            ("state", state),
+            ("is_dark", "true"),
+            ("p", Self.signInPolicy),
+            ("prompt", "login"),
+            ("response_type", "code"),
+            ("ui_locales", "pl"),
+            ("nonce", nonce),
+            ("code_challenge_method", "S256"),
+            ("scope", Self.idScopes),
+            ("code_challenge", pkce.challenge),
+            // Stała jest już zakodowana; koder zapytania koduje ją drugi raz — tak ma być.
+            ("redirect_uri", Self.redirectURI),
+            ("client_id", Self.clientID),
+        ]) ?? Self.authorizeEndpoint
+        return WebLoginRequest(startURL: startURL, callbackPrefix: Self.callbackPrefix, state: state, pkce: pkce)
+    }
+
+    @discardableResult
+    public func completeWebLogin(_ request: WebLoginRequest, callbackURL: URL, _ context: ProviderContext) async throws -> String? {
+        let code = try OAuthSupport.authorizationCode(from: callbackURL, expectedState: request.state)
+
+        // Krok 1: kod → tokeny o zakresie identyfikacyjnym.
+        let idTokens = try await loginTokens([
+            ("grant_type", "authorization_code"),
+            ("client_id", Self.clientID),
+            ("redirect_uri", Self.redirectURI),
+            ("code", code),
+            ("code_verifier", request.pkce.verifier),
+            ("scope", Self.idScopes),
+        ], context)
+        guard let firstRefreshToken = idTokens["refresh_token"].text else {
+            throw CarrierError.unexpectedResponse("brak refresh_token w odpowiedzi logowania GLS")
+        }
+
+        // Krok 2: od razu wymiana tokenu odświeżania na token o zakresie API.
+        var apiTokens = try await loginTokens([
+            ("grant_type", "refresh_token"),
+            ("client_id", Self.clientID),
+            ("refresh_token", firstRefreshToken),
+            ("scope", Self.apiScopes),
+        ], context)
+        if apiTokens["refresh_token"].text == nil {
+            apiTokens = apiTokens.merging(["refresh_token": .string(firstRefreshToken)])
+        }
+        try await OAuthSupport.storeTokens(apiTokens, in: context, defaultLifetime: Self.defaultTokenLifetime)
+        // Nowe tokeny = sesja do ponownej rejestracji przy pierwszym wywołaniu API.
+        await context.secrets.update { $0.extra[Self.sessionRegisteredKey] = nil }
+
+        return Self.accountPhone(in: [idTokens["id_token"], apiTokens["id_token"], apiTokens["access_token"]])
+    }
+
+    /// Żądanie tokenu w trakcie logowania: odmowa serwera to odrzucone logowanie.
+    private func loginTokens(_ fields: [(String, String)], _ context: ProviderContext) async throws -> JSONValue {
+        switch try await requestTokens(fields, context) {
+        case .tokens(let json):
+            return json
+        case .rejected(let status, let code):
+            if status == 429 {
+                throw CarrierError.rateLimited
+            }
+            throw CarrierError.loginRejected("GLS odrzucił logowanie (\(code ?? "HTTP \(status)")) — spróbuj ponownie")
+        }
+    }
+
+    /// Numer telefonu konta z claimów tokenu, jeśli B2C go tam umieszcza.
+    static func accountPhone(in tokens: [JSONValue]) -> String? {
+        let keys = ["phone", "phone_number", "phoneNumber", "signInName", "extension_PhoneNumber", "mobile", "name"]
+        for token in tokens {
+            guard let raw = token.text else { continue }
+            let claims = JWT.claims(raw)
+            for key in keys {
+                if let value = claims[key].text, PhoneNumber.isValid(value) {
+                    return PhoneNumber.normalize(value)
+                }
+            }
+        }
+        return nil
+    }
+
+    // MARK: Tokeny
+
+    private enum TokenOutcome: Sendable {
+        case tokens(JSONValue)
+        /// Ostateczna odmowa serwera (4xx z JSON-em) — ponawianie nic nie da.
+        case rejected(status: Int, code: String?)
+    }
+
+    /// Żądanie do punktu tokenowego B2C. Odpowiedzi 5xx i nie-JSON to zwykle chwilowe strony bramy
+    /// albo przerwy technicznej — ponawiamy do 3 razy z przerwami 2 s i 4 s.
+    private func requestTokens(_ fields: [(String, String)], _ context: ProviderContext) async throws -> TokenOutcome {
+        let address = "\(Self.authBaseURL)/\(Self.tenant)/oauth2/v2.0/token?p=\(FormEncoding.escape(Self.signInPolicy))"
+        guard let url = URL(string: address) else {
+            throw CarrierError.unexpectedResponse("nieprawidłowy adres logowania GLS")
+        }
+        var lastError: Error = CarrierError.unexpectedResponse("brak odpowiedzi serwera logowania GLS")
+        for attempt in 0..<Self.tokenAttempts {
+            if attempt > 0 {
+                await pause(TimeInterval(2 * attempt))
+            }
+            try Task.checkCancellation()
+            let response: HTTPResponse
+            do {
+                response = try await context.http.send(.form("POST", url, fields: fields))
+            } catch let error as HTTPError {
+                lastError = error
+                continue
+            }
+            let json = response.jsonOrNull
+            if json.object != nil {
+                if response.status < 400 {
+                    return .tokens(json)
+                }
+                if response.status < 500 {
+                    return .rejected(status: response.status, code: json["error"].text)
+                }
+            }
+            let prefix = Redactor.text(String(response.text.prefix(200)))
+            lastError = response.status >= 400
+                ? HTTPError.status(response.status, prefix: prefix)
+                : HTTPError.invalidBody(status: response.status, prefix: prefix)
+        }
+        throw lastError
+    }
+
+    /// Odświeża token API. Nowy token wymaga ponownej rejestracji sesji.
+    private func refreshTokens(_ context: ProviderContext) async throws {
+        guard let refreshToken = await context.secrets.value.refreshToken?.nilIfBlank else {
+            throw CarrierError.needsLogin("Zaloguj się do GLS ponownie")
+        }
+        let outcome = try await requestTokens([
+            ("grant_type", "refresh_token"),
+            ("client_id", Self.clientID),
+            ("refresh_token", refreshToken),
+            ("scope", Self.apiScopes),
+        ], context)
+        switch outcome {
+        case .tokens(let json):
+            try await OAuthSupport.storeTokens(json, in: context, defaultLifetime: Self.defaultTokenLifetime)
+            await context.secrets.update { $0.extra[Self.sessionRegisteredKey] = nil }
+        case .rejected(let status, let code):
+            switch status {
+            case 400, 401, 403:
+                throw CarrierError.needsLogin("Sesja GLS wygasła — zaloguj się ponownie")
+            case 429:
+                throw CarrierError.rateLimited
+            default:
+                throw HTTPError.status(status, prefix: code ?? "")
+            }
+        }
+    }
+
+    /// Wymusza odświeżenie po HTTP 401, chyba że inne wywołanie już wymieniło ten token.
+    private func forceRefresh(_ context: ProviderContext, staleToken: String) async throws {
+        for _ in 0..<2 {
+            guard await context.secrets.value.accessToken == staleToken else { return }
+            try await context.secrets.singleFlight {
+                guard await context.secrets.value.accessToken == staleToken else { return }
+                try await self.refreshTokens(context)
+            }
+        }
+    }
+
+    // MARK: Sesja
+
+    /// Czy można od razu wołać API: token nie wygasa w ciągu minuty, a bieżąca sesja jest zarejestrowana.
+    static func isReady(_ secrets: AccountSecrets, now: Date) -> Bool {
+        guard !OAuthSupport.needsRefresh(secrets, now: now, margin: refreshMargin) else { return false }
+        guard let sessionID = secrets.sessionID?.nilIfBlank else { return false }
+        return secrets.extra[sessionRegisteredKey] == sessionID
+    }
+
+    /// Odświeża token i rejestruje sesję, jeśli trzeba — pojedynczym lotem, bo szczegóły paczek idą równolegle.
+    private func prepare(_ context: ProviderContext) async throws {
+        // Lot, do którego dołączyliśmy, mógł robić coś innego (wymuszone odświeżenie) — stąd ponowne sprawdzenie.
+        for _ in 0..<3 {
+            if Self.isReady(await context.secrets.value, now: context.now()) { return }
+            try await context.secrets.singleFlight {
+                try await self.prepareExclusive(context)
+            }
+        }
+    }
+
+    private func prepareExclusive(_ context: ProviderContext) async throws {
+        if OAuthSupport.needsRefresh(await context.secrets.value, now: context.now(), margin: Self.refreshMargin) {
+            try await refreshTokens(context)
+        }
+        try await registerSessionIfNeeded(context, mayRefresh: true)
+    }
+
+    /// Identyfikator sesji konta (UUID z myślnikami); tworzony przy pierwszym użyciu.
+    private func sessionID(_ context: ProviderContext) async -> String {
+        if let existing = await context.secrets.value.sessionID?.nilIfBlank {
+            return existing
+        }
+        let fresh = context.random.uuidString()
+        await context.secrets.update { secrets in
+            if secrets.sessionID?.nilIfBlank == nil {
+                secrets.sessionID = fresh
+            }
+        }
+        return await context.secrets.value.sessionID ?? fresh
+    }
+
+    /// Rejestruje `SessionId` w backendzie myGLS — raz na identyfikator i ponownie po każdym odświeżeniu tokenu.
+    private func registerSessionIfNeeded(_ context: ProviderContext, mayRefresh: Bool) async throws {
+        let session = await sessionID(context)
+        let secrets = await context.secrets.value
+        guard secrets.extra[Self.sessionRegisteredKey] != session else { return }
+        guard let token = secrets.accessToken?.nilIfBlank else {
+            throw CarrierError.needsLogin("Zaloguj się do GLS ponownie")
+        }
+        guard let url = URL(string: Self.sessionURL) else {
+            throw CarrierError.unexpectedResponse("nieprawidłowy adres GLS")
+        }
+        let body: JSONValue = [
+            "deviceName": .string(Self.deviceName),
+            "deviceType": "ANDROID",
+            "sessionId": .string(session),
+        ]
+        let request = Self.signedRequest("POST", url, body: body, token: token, sessionID: session,
+                                         timestamp: context.now(), nonce: context.random.uuidString())
+        let response = try await context.http.send(request)
+        if response.status == 401 {
+            guard mayRefresh else {
+                throw CarrierError.needsLogin("Sesja GLS wygasła — zaloguj się ponownie")
+            }
+            try await refreshTokens(context)
+            return try await registerSessionIfNeeded(context, mayRefresh: false)
+        }
+        try Self.requireSuccess(response)
+        await context.secrets.update { $0.extra[Self.sessionRegisteredKey] = session }
+    }
+
+    // MARK: Wywołania API
+
+    /// Podpisane żądanie API: `METODA\nPEŁNY_URL\nznacznik_czasu\nnonce` → HMAC-SHA256 → base64.
+    /// Podpisywany jest dokładnie ten adres, który trafia do transportu.
+    static func signedRequest(_ method: String, _ url: URL, body: JSONValue?, token: String, sessionID: String,
+                              timestamp: Date, nonce: String) -> HTTPRequest {
+        let method = method.uppercased()
+        let stamp = String(Int(timestamp.timeIntervalSince1970))
+        let preimage = [method, url.absoluteString, stamp, nonce].joined(separator: "\n")
+        let headers: HTTPHeaders = [
+            "Accept": "application/json",
+            "Accept-Language": "pl",
+            "Content-Type": "application/json",
+            "User-Agent": userAgent,
+            "Authorization": "Bearer \(token)",
+            "SessionId": sessionID,
+            "X-Api-Key": apiKey,
+            "X-Timestamp": stamp,
+            "X-Nonce": nonce,
+            "X-Signature": HMACSHA256.base64(key: hmacSecret, message: preimage),
+        ]
+        return HTTPRequest(method: method, url: url, headers: headers, body: body?.serialized())
+    }
+
+    /// Utrata sesji: backend odpowiada HTTP 500 z treścią `404 page not found` (np. po zalogowaniu w aplikacji GLS).
+    static func isSessionLost(_ response: HTTPResponse) -> Bool {
+        response.status == 500 && response.text.contains("404 page not found")
+    }
+
+    /// Wysyła żądanie z bieżącym tokenem i sesją; zwraca też to, czym je podpisano.
+    private func sendSigned(_ method: String, _ url: URL, _ context: ProviderContext) async throws
+        -> (response: HTTPResponse, token: String, sessionID: String) {
+        let session = await sessionID(context)
+        guard let token = await context.secrets.value.accessToken?.nilIfBlank else {
+            throw CarrierError.needsLogin("Zaloguj się do GLS ponownie")
+        }
+        let request = Self.signedRequest(method, url, body: nil, token: token, sessionID: session,
+                                         timestamp: context.now(), nonce: context.random.uuidString())
+        let response = try await context.http.send(request)
+        return (response, token, session)
+    }
+
+    /// Wywołanie API z obsługą utraconej sesji (nowy UUID, rejestracja, jedna ponowna próba)
+    /// oraz HTTP 401 (jedno odświeżenie tokenu i jedna ponowna próba).
+    private func call(_ method: String, _ address: String, _ context: ProviderContext) async throws -> HTTPResponse {
+        guard let url = URL(string: address) else {
+            throw CarrierError.unexpectedResponse("nieprawidłowy adres GLS")
+        }
+        try await prepare(context)
+        let first = try await sendSigned(method, url, context)
+
+        if Self.isSessionLost(first.response) {
+            let lostSession = first.sessionID
+            let fresh = context.random.uuidString()
+            await context.secrets.update { secrets in
+                // Równoległe wywołanie mogło już wymienić identyfikator.
+                if secrets.sessionID == lostSession {
+                    secrets.sessionID = fresh
+                    secrets.extra[Self.sessionRegisteredKey] = nil
+                }
+            }
+            try await prepare(context)
+            return try await sendSigned(method, url, context).response
+        }
+
+        if first.response.status == 401 {
+            try await forceRefresh(context, staleToken: first.token)
+            try await prepare(context)
+            let retried = try await sendSigned(method, url, context).response
+            if retried.status == 401 {
+                throw CarrierError.needsLogin("Sesja GLS wygasła — zaloguj się ponownie")
+            }
+            return retried
+        }
+        return first.response
+    }
+
+    private static func requireSuccess(_ response: HTTPResponse) throws {
+        if response.status == 429 {
+            throw CarrierError.rateLimited
+        }
+        try response.requireSuccess()
+    }
+
+    // MARK: Paczki
+
+    public func fetchParcels(_ context: ProviderContext) async throws -> [Parcel] {
+        var items: [JSONValue] = []
+        for page in 0..<Self.maxPages {
+            let response = try await call("GET", "\(Self.trackingShipmentURL)/paged?size=\(Self.pageSize)&page=\(page)&archive=false", context)
+            try Self.requireSuccess(response)
+            let json = try response.json()
+            let pageItems = json.list(under: ["items", "shipments", "data", "content", "packages", "parcels"])
+            items.append(contentsOf: pageItems.filter { $0.object != nil })
+            guard Self.hasMorePages(json, page: page, itemCount: pageItems.count) else { break }
+        }
+
+        let results = await Concurrency.map(items, limit: Self.detailConcurrency) { item -> Result<JSONValue, CarrierError> in
+            do {
+                return .success(try await self.withDetails(item, context))
+            } catch let error as CarrierError where error.requiresLogin {
+                return .failure(error)
+            } catch {
+                // Nieudany szczegół nie psuje całości — zostaje wpis z listy.
+                return .success(item)
+            }
+        }
+        try Task.checkCancellation()
+
+        var seen = Set<String>()
+        return try results.compactMap { result -> Parcel? in
+            guard let parcel = Self.parcel(from: try result.get()), seen.insert(parcel.id).inserted else { return nil }
+            return parcel
+        }
+    }
+
+    /// Jedna strona zwykle wystarcza; kolejne tylko wtedy, gdy odpowiedź wprost mówi, że są.
+    static func hasMorePages(_ json: JSONValue, page: Int, itemCount: Int) -> Bool {
+        guard itemCount > 0 else { return false }
+        if let last = json.first("last", "page.last").bool {
+            return !last
+        }
+        if let total = json.first("totalPages", "page.totalPages").int {
+            return page + 1 < total
+        }
+        return false
+    }
+
+    /// Szczegóły przesyłki (`trackingShipment` i pola obok niego) nałożone na wpis z listy.
+    private func withDetails(_ item: JSONValue, _ context: ProviderContext) async throws -> JSONValue {
+        guard let uid = item["trackingUid"].text else { return item }
+        let response = try await call("GET", "\(Self.trackingShipmentURL)/details/\(FormEncoding.escape(uid))?archive=false", context)
+        guard response.isSuccess else { return item }
+        return Self.merge(item: item, detail: response.jsonOrNull)
+    }
+
+    static func merge(item: JSONValue, detail: JSONValue) -> JSONValue {
+        guard detail.object != nil else { return item }
+        var merged = item.merging(detail)
+        let shipment = detail["trackingShipment"]
+        if shipment.object != nil {
+            merged = merged.merging(shipment)
+        }
+        return merged
+    }
+
+    // MARK: Mapowanie
+
+    static func parcel(from json: JSONValue) -> Parcel? {
+        guard let number = text(json, "shipmentNo", "trackingId", "trackingUid", "packageNo", "packageUid") else { return nil }
+        let raw = rawStatus(json)
+        let status = StatusNormalizer.normalize(raw, carrier: .gls)
+
+        var parcel = Parcel(carrier: .gls, trackingNumber: number, status: status)
+        parcel.rawStatus = raw
+        parcel.statusText = StatusNormalizer.displayText(raw: raw, carrier: .gls, status: status)
+        parcel.statusChangedAt = json["stateDate"].date
+        parcel.pickupCode = json["pin"].text
+        parcel.courierPhone = json["courierPhoneNumber"].text
+        parcel.sender = text(json, "sender.shipmentName", "senderName", "sender")
+
+        switch json["deliveryMethod"].text?.uppercased() {
+        case "PUDO": parcel.deliveryMethod = .pickupPoint
+        case "APM": parcel.deliveryMethod = .locker
+        case "TO_DOOR": parcel.deliveryMethod = .door
+        default: break
+        }
+
+        let shop = json["parcelShop"]
+        if shop.object != nil {
+            parcel.pickupPoint = PickupPoint(
+                name: shop["shipmentName"].text,
+                street: shop["street"].text,
+                postalCode: shop["postalCode"].text,
+                city: shop["city"].text
+            )
+            parcel.destinationPlace = shop["city"].text
+        }
+
+        parcel.events = events(json)
+        parcel.finalize()
+        return parcel
+    }
+
+    /// `progressBarIdent` to zawsze angielski kod maszynowy; `state` bywa zlokalizowanym napisem.
+    static func rawStatus(_ json: JSONValue) -> String? {
+        text(json, "progressBarIdent", "state", "status")
+            ?? text(json["packageStatuses"][0], "state", "status", "code", "name")
+    }
+
+    /// Historia ze wszystkich paczek przesyłki (`packageStatuses` każdej z nich), bez powtórzeń.
+    static func events(_ json: JSONValue) -> [TrackingEvent] {
+        var packages = json["trackingShipmentPackages"].array
+        if packages.isEmpty {
+            packages = json["shipmentPackages"].array
+        }
+        var events: [TrackingEvent] = []
+        var seen = Set<TrackingEvent>()
+        for package in packages {
+            for entry in package["packageStatuses"].array {
+                let name = text(entry, "packageStatusName", "name")
+                let description = text(entry, "packageStatusDescription", "description")
+                guard let title = name ?? description else { continue }
+                let code = text(entry, "packageStatusCode", "code", "state", "status")
+                let status = [code, title].compactMap { $0 }
+                    .map { StatusNormalizer.normalize($0, carrier: .gls) }
+                    .first { $0 != .unknown }
+                let event = TrackingEvent(
+                    date: entry.first("packageStatusDate", "date").date,
+                    code: code,
+                    title: title,
+                    detail: description == title ? nil : description,
+                    place: text(entry, "packageStatusPlace", "place"),
+                    status: status
+                )
+                if seen.insert(event).inserted {
+                    events.append(event)
+                }
+            }
+        }
+        return events
+    }
+
+    /// Pierwszy niepusty napis spośród podanych ścieżek.
+    private static func text(_ json: JSONValue, _ paths: String...) -> String? {
+        for path in paths {
+            if let value = json.at(path).text {
+                return value
+            }
+        }
+        return nil
+    }
+}

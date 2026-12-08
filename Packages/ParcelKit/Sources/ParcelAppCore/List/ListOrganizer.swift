@@ -1,0 +1,558 @@
+import Foundation
+import ParcelKit
+
+/// Kolorowa etykieta numeru telefonu na karcie paczki.
+public struct ProfileTag: Hashable, Sendable, Identifiable {
+    public var id: String
+    public var name: String
+    public var colorHex: String
+
+    public init(id: String, name: String, colorHex: String) {
+        self.id = id
+        self.name = name
+        self.colorHex = colorHex
+    }
+}
+
+/// Rodzaj informacji o czasie pokazywanej na karcie.
+public enum RowTimeKind: String, Sendable, Hashable {
+    /// Termin od przewoźnika.
+    case eta
+    /// Termin wyliczony przez aplikację.
+    case estimated
+    /// Termin odbioru z punktu / automatu.
+    case deadline
+    /// Data doręczenia lub zakończenia.
+    case finished
+    /// Informacja bez daty (np. „Czeka na nadanie”).
+    case info
+}
+
+/// Wiersz listy paczek — wszystko policzone, widok tylko rysuje.
+public struct ParcelRowModel: Identifiable, Hashable, Sendable {
+    public var id: String
+    public var carrier: Carrier
+    public var title: String
+    public var subtitle: String
+    public var sender: String?
+    public var trackingNumber: String
+    public var status: ParcelStatus
+    public var statusText: String
+    /// Etap 0…3 na pasku postępu.
+    public var stage: Int
+    public var timeText: String?
+    public var timeKind: RowTimeKind
+    /// Kończy się termin odbioru albo paczka ma problem.
+    public var isUrgent: Bool
+    public var tags: [ProfileTag]
+    public var pickupCode: String?
+    public var pickupPointName: String?
+    public var isHidden: Bool
+    public var isManual: Bool
+    public var isUnread: Bool
+    public var hasCustomName: Bool
+    public var eta: ETAEstimate?
+}
+
+/// Sekcja listy (grupa paczek).
+public struct ParcelSection: Identifiable, Hashable, Sendable {
+    public var id: String
+    public var title: String
+    /// Kolor nagłówka (dla grup po numerze telefonu).
+    public var colorHex: String?
+    /// Przewoźnik (dla grup po przewoźniku — do pokazania logotypu).
+    public var carrier: Carrier?
+    public var symbol: String?
+    public var isCollapsed: Bool
+    public var rows: [ParcelRowModel]
+}
+
+/// Wynik organizowania listy: sekcje i liczniki do chipów filtrów.
+public struct ListSnapshot: Sendable, Equatable {
+    public var sections: [ParcelSection] = []
+    public var visibleCount: Int = 0
+    /// Paczki ukryte przez użytkownika lub automatycznie (martwe etykiety).
+    public var hiddenCount: Int = 0
+    public var toPickupCount: Int = 0
+    public var scopeCounts: [StatusScope: Int] = [:]
+    public var profileCounts: [String: Int] = [:]
+    public var carrierCounts: [Carrier: Int] = [:]
+    /// Łączna liczba paczek w pamięci (do pustych stanów).
+    public var totalCount: Int = 0
+
+    public init() {}
+
+    public var isEmpty: Bool { visibleCount == 0 }
+    public var rows: [ParcelRowModel] { sections.flatMap(\.rows) }
+}
+
+/// Dane wejściowe organizera listy.
+public struct ListInput: Sendable {
+    public var parcels: [TrackedParcel]
+    public var overrides: [String: ParcelOverride]
+    public var profiles: [PhoneProfile]
+    public var accounts: [CarrierAccount]
+    public var manual: [ManualParcel]
+    public var prefs: ListPreferences
+    public var settings: AppSettings
+    public var searchText: String
+    public var now: Date
+    public var calendar: Calendar
+
+    public init(parcels: [TrackedParcel], overrides: [String: ParcelOverride] = [:], profiles: [PhoneProfile] = [],
+                accounts: [CarrierAccount] = [], manual: [ManualParcel] = [], prefs: ListPreferences = ListPreferences(),
+                settings: AppSettings = AppSettings(), searchText: String = "", now: Date, calendar: Calendar = .current) {
+        self.parcels = parcels
+        self.overrides = overrides
+        self.profiles = profiles
+        self.accounts = accounts
+        self.manual = manual
+        self.prefs = prefs
+        self.settings = settings
+        self.searchText = searchText
+        self.now = now
+        self.calendar = calendar
+    }
+}
+
+/// Filtr → sortowanie → grupowanie. Czysta funkcja: te same dane wejściowe dają tę samą listę.
+public enum ListOrganizer {
+    /// Najdłuższy opis statusu od przewoźnika, który mieści się na etykiecie w jednej linii.
+    static let statusTextLimit = 30
+
+    public static func organize(_ input: ListInput) -> ListSnapshot {
+        let resolver = ProfileResolver(profiles: input.profiles, accounts: input.accounts, manual: input.manual)
+        let formatter = DayFormatter(calendar: input.calendar)
+        var snapshot = ListSnapshot()
+        snapshot.totalCount = input.parcels.count
+
+        var items: [Item] = []
+        items.reserveCapacity(input.parcels.count)
+        for tracked in input.parcels {
+            let override = input.overrides[tracked.id]
+            let profiles = resolver.profiles(for: tracked)
+            // Numer wyłączony na liście: paczka znika, chyba że należy też do włączonego numeru.
+            if !profiles.isEmpty, !profiles.contains(where: \.isEnabled) {
+                continue
+            }
+            let autoHidden = input.settings.hideDeadLabels && ETAEstimator.isDeadLabel(tracked.parcel, now: input.now)
+            let hidden = (override?.isHidden ?? false) || autoHidden
+            if hidden {
+                snapshot.hiddenCount += 1
+                if !input.prefs.showHidden { continue }
+            }
+            let item = makeItem(tracked, override: override, profiles: profiles, hidden: hidden, input: input, formatter: formatter)
+            items.append(item)
+        }
+
+        // Liczniki chipów liczone przed zawężeniem do wybranego numeru / przewoźnika / zakresu.
+        for item in items where matches(item, scope: .active, input: input) {
+            for profile in item.profileIDs {
+                snapshot.profileCounts[profile, default: 0] += 1
+            }
+            snapshot.carrierCounts[item.row.carrier, default: 0] += 1
+        }
+
+        if !input.prefs.profileIDs.isEmpty {
+            items = items.filter { item in item.profileIDs.contains(where: input.prefs.profileIDs.contains) }
+        }
+        if !input.prefs.carriers.isEmpty {
+            items = items.filter { input.prefs.carriers.contains($0.row.carrier) }
+        }
+        let query = StatusNormalizer.fold(input.searchText).trimmingCharacters(in: .whitespaces)
+        if !query.isEmpty {
+            items = items.filter { $0.searchText.contains(query) }
+        }
+
+        for scope in StatusScope.allCases {
+            snapshot.scopeCounts[scope] = items.reduce(0) { $0 + (matches($1, scope: scope, input: input) ? 1 : 0) }
+        }
+        snapshot.toPickupCount = snapshot.scopeCounts[.toPickup] ?? 0
+
+        items = items.filter { matches($0, scope: input.prefs.scope, input: input) }
+        items.sort { lhs, rhs in ordered(lhs, rhs, prefs: input.prefs) }
+        snapshot.visibleCount = items.count
+        snapshot.sections = group(items, input: input, resolver: resolver)
+        return snapshot
+    }
+
+    /// Liczba paczek do odbioru widocznych dla użytkownika — na plakietkę ikony.
+    public static func badgeCount(_ input: ListInput) -> Int {
+        var copy = input
+        copy.prefs = ListPreferences()
+        copy.searchText = ""
+        return organize(copy).toPickupCount
+    }
+
+    // MARK: Wiersz
+
+    struct Item {
+        var row: ParcelRowModel
+        var tracked: TrackedParcel
+        var profileIDs: [String]
+        var searchText: String
+        var rank: Int
+        var primaryDate: Date?
+        var bucket: DateBucket
+    }
+
+    static func makeItem(_ tracked: TrackedParcel, override: ParcelOverride?, profiles: [PhoneProfile], hidden: Bool,
+                         input: ListInput, formatter: DayFormatter) -> Item {
+        let parcel = tracked.parcel
+        let now = input.now
+        let customName = override?.customName?.nilIfBlank
+        let title = customName ?? parcel.carrierTitle?.nilIfBlank ?? parcel.sender?.nilIfBlank ?? "Paczka \(parcel.carrier.displayName)"
+        var subtitleParts: [String] = []
+        if let sender = parcel.sender?.nilIfBlank, sender != title {
+            subtitleParts.append("od \(sender)")
+        }
+        subtitleParts.append(shortNumber(parcel.trackingNumber))
+        let finished = tracked.isFinished
+
+        var eta: ETAEstimate?
+        if !finished {
+            eta = ETAEstimator.estimate(for: parcel, now: now, calendar: input.calendar)
+            if let found = eta, found.isEstimated, !input.settings.showEstimates {
+                eta = nil
+            }
+        }
+
+        var timeText: String?
+        var timeKind = RowTimeKind.info
+        var urgent = parcel.status == .exception
+        if tracked.goneAt != nil, !parcel.status.isTerminal {
+            timeText = "Usunięta u przewoźnika"
+            timeKind = .finished
+        } else {
+            switch parcel.status {
+            case .readyForPickup:
+                if let deadline = parcel.pickupDeadline {
+                    let hoursLeft = deadline.timeIntervalSince(now) / 3600
+                    urgent = hoursLeft <= 24
+                    if hoursLeft <= 0 {
+                        timeText = "Termin odbioru minął"
+                    } else {
+                        timeText = formatter.pickupDeadline(deadline, now: now)
+                    }
+                    timeKind = .deadline
+                } else if let stored = parcel.storedAt ?? parcel.statusChangedAt {
+                    timeText = "Czeka od \(formatter.relativeDay(stored, now: now))"
+                } else {
+                    timeText = "Czeka na odbiór"
+                }
+            case .delivered:
+                if let date = parcel.deliveredAt ?? parcel.statusChangedAt {
+                    timeText = "Doręczona \(formatter.relativeDay(date, now: now))"
+                }
+                timeKind = .finished
+            case .returned:
+                timeText = parcel.statusChangedAt.map { "Zwrócona \(formatter.relativeDay($0, now: now))" }
+                timeKind = .finished
+            case .cancelled:
+                timeText = parcel.statusChangedAt.map { "Anulowana \(formatter.relativeDay($0, now: now))" }
+                timeKind = .finished
+            case .created:
+                timeText = "Czeka na nadanie"
+            case .inTransit, .outForDelivery, .exception, .unknown:
+                if let eta {
+                    timeText = PolishText.capitalized(formatter.etaText(eta, now: now))
+                    timeKind = eta.isEstimated ? .estimated : .eta
+                } else if let changed = parcel.statusChangedAt {
+                    timeText = "Zmiana \(formatter.ago(changed, now: now))"
+                }
+            }
+        }
+
+        let tags = profiles.map { ProfileTag(id: $0.id, name: $0.displayName, colorHex: $0.colorHex) }
+        // Opis od przewoźnika bywa długi („Umieszczona w automacie Paczkomat…”) — na etykiecie statusu zostaje wtedy
+        // krótka nazwa znormalizowanego statusu, a pełny opis jest na osi czasu.
+        var statusText = parcel.statusText?.nilIfBlank ?? StatusNormalizer.displayText(raw: parcel.rawStatus, carrier: parcel.carrier, status: parcel.status)
+        if statusText.count > ListOrganizer.statusTextLimit {
+            statusText = parcel.status.label
+        }
+        let row = ParcelRowModel(
+            id: tracked.id,
+            carrier: parcel.carrier,
+            title: title,
+            subtitle: subtitleParts.joined(separator: " · "),
+            sender: parcel.sender?.nilIfBlank,
+            trackingNumber: parcel.trackingNumber,
+            status: parcel.status,
+            statusText: statusText,
+            stage: parcel.status.stage,
+            timeText: timeText,
+            timeKind: timeKind,
+            isUrgent: urgent,
+            tags: tags,
+            pickupCode: parcel.status == .readyForPickup ? parcel.pickupCode?.nilIfBlank : nil,
+            pickupPointName: parcel.pickupPoint?.name?.nilIfBlank,
+            isHidden: hidden,
+            isManual: tracked.isManual && tracked.accountIDs.isEmpty,
+            isUnread: tracked.isUnread,
+            hasCustomName: customName != nil,
+            eta: eta
+        )
+
+        let searchParts: [String?] = [title, parcel.sender, parcel.trackingNumber, parcel.carrier.displayName,
+                                      parcel.pickupPoint?.name, parcel.pickupPoint?.city, statusText, parcel.carrierTitle]
+            + tags.map { Optional($0.name) }
+        let search = StatusNormalizer.fold(searchParts.compactMap { $0 }.joined(separator: " "))
+
+        let rank = finished && !parcel.status.isTerminal ? 7 : statusRank(parcel.status)
+        let primaryDate: Date?
+        switch parcel.status {
+        case .readyForPickup: primaryDate = parcel.pickupDeadline ?? parcel.storedAt
+        case .delivered, .returned, .cancelled: primaryDate = tracked.finishedAt
+        default: primaryDate = eta?.from
+        }
+        let bucket = dateBucket(tracked: tracked, eta: eta, now: now, formatter: formatter)
+        return Item(row: row, tracked: tracked, profileIDs: profiles.map(\.id), searchText: search, rank: rank,
+                    primaryDate: primaryDate, bucket: bucket)
+    }
+
+    /// Długie numery skracamy do końcówki — pełny numer jest w szczegółach.
+    static func shortNumber(_ number: String) -> String {
+        number.count > 14 ? "…\(number.suffix(10))" : number
+    }
+
+    /// Kolejność statusów na liście: najpierw to, co wymaga działania.
+    static func statusRank(_ status: ParcelStatus) -> Int {
+        switch status {
+        case .readyForPickup: return 0
+        case .exception: return 1
+        case .outForDelivery: return 2
+        case .inTransit: return 3
+        case .created: return 4
+        case .unknown: return 5
+        case .delivered: return 6
+        case .returned, .cancelled: return 7
+        }
+    }
+
+    // MARK: Zakres
+
+    static func matches(_ item: Item, scope: StatusScope, input: ListInput) -> Bool {
+        let tracked = item.tracked
+        switch scope {
+        case .all:
+            return true
+        case .finished:
+            return tracked.isFinished
+        case .toPickup:
+            return !tracked.isFinished && tracked.parcel.status == .readyForPickup
+        case .onTheWay:
+            guard !tracked.isFinished else { return false }
+            switch tracked.parcel.status {
+            case .created, .inTransit, .outForDelivery, .exception, .unknown: return true
+            default: return false
+            }
+        case .active:
+            guard tracked.isFinished else { return true }
+            let keep = input.settings.keepDeliveredDays
+            if keep < 0 { return true }
+            guard keep > 0, let finishedAt = tracked.finishedAt else { return false }
+            return input.now.timeIntervalSince(finishedAt) < Double(keep) * 86_400
+        }
+    }
+
+    // MARK: Sortowanie
+
+    static func ordered(_ lhs: Item, _ rhs: Item, prefs: ListPreferences) -> Bool {
+        let descending = prefs.sortDescending
+        switch prefs.sort {
+        case .eta:
+            if lhs.rank != rhs.rank { return lhs.rank < rhs.rank }
+            // Zakończone: najnowsze pierwsze; pozostałe: najbliższy termin pierwszy.
+            let finished = lhs.rank >= 6
+            if let result = compare(lhs.primaryDate, rhs.primaryDate, ascending: finished ? descending : !descending) {
+                return result
+            }
+        case .shipped:
+            let l = lhs.tracked.parcel.shippedAt ?? lhs.tracked.firstSeenAt
+            let r = rhs.tracked.parcel.shippedAt ?? rhs.tracked.firstSeenAt
+            if l != r { return descending ? l < r : l > r }
+        case .lastChange:
+            let l = lhs.tracked.parcel.statusChangedAt ?? lhs.tracked.firstSeenAt
+            let r = rhs.tracked.parcel.statusChangedAt ?? rhs.tracked.firstSeenAt
+            if l != r { return descending ? l < r : l > r }
+        case .carrier:
+            let l = lhs.row.carrier.displayName.lowercased()
+            let r = rhs.row.carrier.displayName.lowercased()
+            if l != r { return descending ? l > r : l < r }
+            if lhs.rank != rhs.rank { return lhs.rank < rhs.rank }
+        case .name:
+            let l = StatusNormalizer.fold(lhs.row.title)
+            let r = StatusNormalizer.fold(rhs.row.title)
+            if l != r { return descending ? l > r : l < r }
+        }
+        // Stabilne rozstrzyganie remisów: ostatnia zmiana, potem identyfikator.
+        let lChanged = lhs.tracked.parcel.statusChangedAt ?? lhs.tracked.firstSeenAt
+        let rChanged = rhs.tracked.parcel.statusChangedAt ?? rhs.tracked.firstSeenAt
+        if lChanged != rChanged { return lChanged > rChanged }
+        return lhs.row.id < rhs.row.id
+    }
+
+    /// Porównanie dat z brakami na końcu; `nil`, gdy daty są równe.
+    static func compare(_ lhs: Date?, _ rhs: Date?, ascending: Bool) -> Bool? {
+        switch (lhs, rhs) {
+        case let (l?, r?):
+            if l == r { return nil }
+            return ascending ? l < r : l > r
+        case (_?, nil): return true
+        case (nil, _?): return false
+        case (nil, nil): return nil
+        }
+    }
+
+    // MARK: Grupowanie
+
+    enum DateBucket: Int, CaseIterable {
+        case pickup, today, tomorrow, soon, later, noDate, finished
+
+        var title: String {
+            switch self {
+            case .pickup: return "Do odbioru"
+            case .today: return "Dziś"
+            case .tomorrow: return "Jutro"
+            case .soon: return "Najbliższe dni"
+            case .later: return "Później"
+            case .noDate: return "Bez terminu"
+            case .finished: return "Zakończone"
+            }
+        }
+
+        var symbol: String {
+            switch self {
+            case .pickup: return "tray.and.arrow.down"
+            case .today: return "sun.max"
+            case .tomorrow: return "sunrise"
+            case .soon: return "calendar"
+            case .later: return "calendar.badge.clock"
+            case .noDate: return "questionmark.circle"
+            case .finished: return "checkmark.circle"
+            }
+        }
+    }
+
+    static func dateBucket(tracked: TrackedParcel, eta: ETAEstimate?, now: Date, formatter: DayFormatter) -> DateBucket {
+        if tracked.isFinished { return .finished }
+        if tracked.parcel.status == .readyForPickup { return .pickup }
+        guard let eta else { return .noDate }
+        let offset = formatter.dayOffset(of: eta.from, from: now)
+        if offset <= 0 { return .today }
+        if offset == 1 { return .tomorrow }
+        if offset <= 6 { return .soon }
+        return .later
+    }
+
+    static func statusSectionTitle(rank: Int) -> (title: String, symbol: String) {
+        switch rank {
+        case 0: return ("Do odbioru", ParcelStatus.readyForPickup.symbol)
+        case 1: return ("Wymaga uwagi", ParcelStatus.exception.symbol)
+        case 2: return ("W doręczeniu", ParcelStatus.outForDelivery.symbol)
+        case 3: return ("W drodze", ParcelStatus.inTransit.symbol)
+        case 4: return ("Czeka na nadanie", ParcelStatus.created.symbol)
+        case 5: return ("Status nieznany", ParcelStatus.unknown.symbol)
+        case 6: return ("Doręczone", ParcelStatus.delivered.symbol)
+        default: return ("Zwroty i anulowane", ParcelStatus.returned.symbol)
+        }
+    }
+
+    static func group(_ items: [Item], input: ListInput, resolver: ProfileResolver) -> [ParcelSection] {
+        guard !items.isEmpty else { return [] }
+        let collapsed = input.prefs.collapsedSections
+        func section(id: String, title: String, colorHex: String? = nil, carrier: Carrier? = nil, symbol: String? = nil,
+                     _ members: [Item]) -> ParcelSection {
+            ParcelSection(id: id, title: title, colorHex: colorHex, carrier: carrier, symbol: symbol,
+                          isCollapsed: collapsed.contains(id), rows: members.map(\.row))
+        }
+
+        switch input.prefs.grouping {
+        case .none:
+            return [section(id: "all", title: "", items)]
+        case .profile:
+            var sections: [ParcelSection] = []
+            var remaining = items
+            for profile in resolver.sortedProfiles {
+                // Paczka z dwóch numerów trafia do pierwszego z nich (według kolejności numerów).
+                let members = remaining.filter { $0.profileIDs.first == profile.id }
+                guard !members.isEmpty else { continue }
+                remaining.removeAll { $0.profileIDs.first == profile.id }
+                sections.append(section(id: "profile:\(profile.id)", title: profile.displayName, colorHex: profile.colorHex,
+                                        symbol: "phone.fill", members))
+            }
+            if !remaining.isEmpty {
+                sections.append(section(id: "profile:none", title: "Bez numeru", symbol: "number", remaining))
+            }
+            return sections
+        case .carrier:
+            return Carrier.allCases.compactMap { carrier in
+                let members = items.filter { $0.row.carrier == carrier }
+                guard !members.isEmpty else { return nil }
+                return section(id: "carrier:\(carrier.rawValue)", title: carrier.displayName, carrier: carrier, members)
+            }
+        case .date:
+            return DateBucket.allCases.compactMap { bucket in
+                let members = items.filter { $0.bucket == bucket }
+                guard !members.isEmpty else { return nil }
+                return section(id: "date:\(bucket.rawValue)", title: bucket.title, symbol: bucket.symbol, members)
+            }
+        case .status:
+            return (0...7).compactMap { rank in
+                let members = items.filter { $0.rank == rank }
+                guard !members.isEmpty else { return nil }
+                let info = statusSectionTitle(rank: rank)
+                return section(id: "status:\(rank)", title: info.title, symbol: info.symbol, members)
+            }
+        }
+    }
+}
+
+/// Ustala, do których numerów telefonu należy paczka.
+public struct ProfileResolver: Sendable {
+    public let sortedProfiles: [PhoneProfile]
+    private let accountProfile: [String: String]
+    private let manualProfile: [String: String]
+    private let profileByPhone: [String: String]
+
+    public init(profiles: [PhoneProfile], accounts: [CarrierAccount], manual: [ManualParcel]) {
+        sortedProfiles = profiles.sorted { lhs, rhs in
+            lhs.sortIndex != rhs.sortIndex ? lhs.sortIndex < rhs.sortIndex : lhs.id < rhs.id
+        }
+        var byAccount: [String: String] = [:]
+        for account in accounts {
+            byAccount[account.id] = account.profileID
+        }
+        accountProfile = byAccount
+        var byManual: [String: String] = [:]
+        for parcel in manual {
+            if let profile = parcel.profileID {
+                byManual[parcel.id] = profile
+            }
+        }
+        manualProfile = byManual
+        var byPhone: [String: String] = [:]
+        for profile in profiles where byPhone[profile.phone] == nil {
+            byPhone[profile.phone] = profile.id
+        }
+        profileByPhone = byPhone
+    }
+
+    /// Numery paczki w kolejności ustawionej przez użytkownika.
+    public func profiles(for tracked: TrackedParcel) -> [PhoneProfile] {
+        var ids = Set<String>()
+        for account in tracked.accountIDs {
+            if let profile = accountProfile[account] {
+                ids.insert(profile)
+            }
+        }
+        if let profile = manualProfile[tracked.id] {
+            ids.insert(profile)
+        }
+        if let phone = tracked.parcel.recipientPhone.map(PhoneNumber.normalize), let profile = profileByPhone[phone] {
+            ids.insert(profile)
+        }
+        guard !ids.isEmpty else { return [] }
+        return sortedProfiles.filter { ids.contains($0.id) }
+    }
+}

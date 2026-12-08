@@ -1,0 +1,250 @@
+import Foundation
+import Testing
+@testable import ParcelAppCore
+import ParcelKit
+
+@Suite struct PolishTextTests {
+    @Test func plurals() {
+        #expect(PolishText.parcels(1) == "1 paczka")
+        #expect(PolishText.parcels(2) == "2 paczki")
+        #expect(PolishText.parcels(5) == "5 paczek")
+        #expect(PolishText.parcels(12) == "12 paczek")
+        #expect(PolishText.parcels(22) == "22 paczki")
+        #expect(PolishText.parcels(0) == "0 paczek")
+        #expect(PolishText.accounts(3) == "3 konta")
+        #expect(PolishText.interval(minutes: 5) == "co 5 min")
+        #expect(PolishText.interval(minutes: 60) == "co godzinę")
+        #expect(PolishText.interval(minutes: 120) == "co 2 godz.")
+        #expect(PolishText.interval(minutes: 0) == "Wyłączone")
+    }
+
+    @Test func relativeDays() {
+        let f = DayFormatter(calendar: testCalendar)
+        #expect(f.relativeDay(warsaw(2026, 12, 8, 23), now: testNow) == "dziś")
+        #expect(f.relativeDay(warsaw(2026, 12, 9, 1), now: testNow) == "jutro")
+        #expect(f.relativeDay(warsaw(2026, 12, 10), now: testNow) == "pojutrze")
+        #expect(f.relativeDay(warsaw(2026, 12, 7, 23), now: testNow) == "wczoraj")
+        #expect(f.relativeDay(warsaw(2026, 12, 11), now: testNow) == "pt., 11 gru")
+        #expect(f.shortDate(warsaw(2027, 1, 4), now: testNow) == "pon., 4 sty 2027")
+        #expect(f.fullDate(warsaw(2026, 12, 11)) == "piątek, 11 grudnia 2026")
+        #expect(f.time(warsaw(2026, 12, 8, 7, 5)) == "07:05")
+    }
+
+    @Test func agoAndRemaining() {
+        let f = DayFormatter(calendar: testCalendar)
+        #expect(f.ago(testNow.addingTimeInterval(-20), now: testNow) == "przed chwilą")
+        #expect(f.ago(testNow.addingTimeInterval(-300), now: testNow) == "5 min temu")
+        #expect(f.ago(testNow.addingTimeInterval(-3 * 3600), now: testNow) == "3 godz. temu")
+        #expect(f.ago(warsaw(2026, 12, 7, 18, 30), now: testNow) == "wczoraj, 18:30")
+        #expect(f.ago(warsaw(2026, 12, 5, 12), now: testNow) == "3 dni temu")
+        #expect(f.remaining(until: testNow.addingTimeInterval(40 * 60), now: testNow) == "za 40 min")
+        #expect(f.remaining(until: testNow.addingTimeInterval(5 * 3600), now: testNow) == "za 5 godz.")
+        #expect(f.remaining(until: testNow.addingTimeInterval(3 * 86_400), now: testNow) == "za 3 dni")
+        #expect(f.remaining(until: testNow.addingTimeInterval(-5), now: testNow) == "po terminie")
+    }
+
+    @Test func etaTexts() {
+        let f = DayFormatter(calendar: testCalendar)
+        #expect(f.etaText(ETAEstimate(from: warsaw(2026, 12, 9), source: .estimated), now: testNow) == "szac. jutro")
+        let window = ETAEstimate(from: warsaw(2026, 12, 8, 12), to: warsaw(2026, 12, 8, 15), source: .carrier, hasTime: true)
+        #expect(f.etaText(window, now: testNow) == "dziś 12:00–15:00")
+    }
+}
+
+@Suite struct ListOrganizerTests {
+    let privateProfile = PhoneProfile(id: "p1", phone: "600100200", alias: "Prywatny", colorHex: "#0A84FF", sortIndex: 0)
+    let businessProfile = PhoneProfile(id: "p2", phone: "512345678", alias: "Firma", colorHex: "#FF9F0A", sortIndex: 1)
+
+    var accounts: [CarrierAccount] {
+        [
+            CarrierAccount(id: "a1", carrier: .inpost, profileID: "p1", login: "600100200"),
+            CarrierAccount(id: "a2", carrier: .dpd, profileID: "p2", login: "512345678"),
+        ]
+    }
+
+    func sampleParcels() -> [TrackedParcel] {
+        var ready = makeParcel(.inpost, "111", .readyForPickup, sender: "Allegro")
+        ready.pickupDeadline = testNow.addingTimeInterval(30 * 3600)
+        ready.pickupCode = "123456"
+        var transit = makeParcel(.dpd, "222", .inTransit, sender: "Zalando", changed: testNow.addingTimeInterval(-3600))
+        transit.etaFrom = warsaw(2026, 12, 10)
+        var out = makeParcel(.dpd, "333", .outForDelivery, sender: "IKEA")
+        out.etaFrom = warsaw(2026, 12, 8)
+        var delivered = makeParcel(.inpost, "444", .delivered, sender: "Decathlon")
+        delivered.deliveredAt = testNow.addingTimeInterval(-20 * 3600)
+        var old = makeParcel(.inpost, "555", .delivered, sender: "Stara")
+        old.deliveredAt = testNow.addingTimeInterval(-10 * 86_400)
+        let created = makeParcel(.inpost, "666", .created, sender: "OLX", changed: testNow.addingTimeInterval(-3600))
+        return [
+            track(transit, accounts: ["a2"]), track(delivered, accounts: ["a1"]), track(ready, accounts: ["a1"]),
+            track(old, accounts: ["a1"]), track(out, accounts: ["a2"]), track(created, accounts: ["a1"]),
+        ]
+    }
+
+    func input(_ prefs: ListPreferences = ListPreferences(), overrides: [String: ParcelOverride] = [:],
+               profiles: [PhoneProfile]? = nil, search: String = "") -> ListInput {
+        ListInput(parcels: sampleParcels(), overrides: overrides, profiles: profiles ?? [privateProfile, businessProfile],
+                  accounts: accounts, prefs: prefs, searchText: search, now: testNow, calendar: testCalendar)
+    }
+
+    @Test func defaultOrderPutsActionableFirst() {
+        let snapshot = ListOrganizer.organize(input())
+        #expect(snapshot.sections.count == 1)
+        #expect(snapshot.rows.map(\.trackingNumber) == ["111", "333", "222", "666", "444"])
+        #expect(snapshot.visibleCount == 5)
+        #expect(snapshot.toPickupCount == 1)
+        #expect(snapshot.scopeCounts[.finished] == 2)
+        #expect(snapshot.scopeCounts[.all] == 6)
+    }
+
+    @Test func rowTexts() {
+        let rows = ListOrganizer.organize(input()).rows
+        let ready = rows[0]
+        #expect(ready.title == "Allegro")
+        #expect(ready.timeKind == .deadline)
+        #expect(ready.timeText == "Odbierz do jutra, 16:00")
+        #expect(ready.pickupCode == "123456")
+        #expect(ready.tags.map(\.name) == ["Prywatny"])
+        #expect(!ready.isUrgent)
+        #expect(rows[1].timeText == "Dziś")
+        #expect(rows[2].timeText == "Pojutrze")
+        #expect(rows[2].timeKind == .eta)
+        #expect(rows[3].timeText == "Czeka na nadanie")
+        #expect(rows[4].timeText == "Doręczona wczoraj")
+        #expect(rows[4].stage == 3)
+    }
+
+    @Test func scopes() {
+        var prefs = ListPreferences()
+        prefs.scope = .finished
+        #expect(ListOrganizer.organize(input(prefs)).rows.map(\.trackingNumber) == ["444", "555"])
+        prefs.scope = .toPickup
+        #expect(ListOrganizer.organize(input(prefs)).rows.map(\.trackingNumber) == ["111"])
+        prefs.scope = .onTheWay
+        #expect(ListOrganizer.organize(input(prefs)).rows.map(\.trackingNumber) == ["333", "222", "666"])
+        prefs.scope = .all
+        #expect(ListOrganizer.organize(input(prefs)).visibleCount == 6)
+    }
+
+    @Test func keepDeliveredSetting() {
+        var base = input()
+        base.settings.keepDeliveredDays = 0
+        #expect(!ListOrganizer.organize(base).rows.contains { $0.trackingNumber == "444" })
+        base.settings.keepDeliveredDays = -1
+        #expect(ListOrganizer.organize(base).rows.contains { $0.trackingNumber == "555" })
+    }
+
+    @Test func hiddenParcels() {
+        let id = Parcel.makeID(carrier: .dpd, number: "222")
+        let overrides = [id: ParcelOverride(id: id, isHidden: true)]
+        var snapshot = ListOrganizer.organize(input(overrides: overrides))
+        #expect(snapshot.hiddenCount == 1)
+        #expect(!snapshot.rows.contains { $0.id == id })
+        var prefs = ListPreferences()
+        prefs.showHidden = true
+        snapshot = ListOrganizer.organize(input(prefs, overrides: overrides))
+        #expect(snapshot.rows.first { $0.id == id }?.isHidden == true)
+    }
+
+    @Test func deadLabelsAreAutoHidden() {
+        var base = input()
+        var label = makeParcel(.inpost, "777", .created)
+        label.events = [TrackingEvent(date: testNow.addingTimeInterval(-9 * 86_400), title: "Utworzona", status: .created)]
+        label.finalize()
+        base.parcels.append(track(label, accounts: ["a1"]))
+        #expect(ListOrganizer.organize(base).hiddenCount == 1)
+        base.settings.hideDeadLabels = false
+        #expect(ListOrganizer.organize(base).rows.contains { $0.trackingNumber == "777" })
+    }
+
+    @Test func disabledProfileHidesItsParcels() {
+        var business = businessProfile
+        business.isEnabled = false
+        let snapshot = ListOrganizer.organize(input(profiles: [privateProfile, business]))
+        #expect(snapshot.rows.allSatisfy { $0.carrier == .inpost })
+        #expect(snapshot.hiddenCount == 0)
+    }
+
+    @Test func profileAndCarrierFilters() {
+        var prefs = ListPreferences()
+        prefs.profileIDs = ["p2"]
+        #expect(ListOrganizer.organize(input(prefs)).rows.map(\.trackingNumber) == ["333", "222"])
+        prefs = ListPreferences()
+        prefs.carriers = [.inpost]
+        #expect(ListOrganizer.organize(input(prefs)).rows.map(\.trackingNumber) == ["111", "666", "444"])
+        let counts = ListOrganizer.organize(input()).profileCounts
+        #expect(counts["p1"] == 3)
+        #expect(counts["p2"] == 2)
+    }
+
+    @Test func search() {
+        #expect(ListOrganizer.organize(input(search: "zaLAN")).rows.map(\.trackingNumber) == ["222"])
+        #expect(ListOrganizer.organize(input(search: "firma")).rows.count == 2)
+        #expect(ListOrganizer.organize(input(search: "nic takiego")).isEmpty)
+    }
+
+    @Test func customNameWins() {
+        let id = Parcel.makeID(carrier: .dpd, number: "222")
+        let snapshot = ListOrganizer.organize(input(overrides: [id: ParcelOverride(id: id, customName: "Buty")]))
+        let row = snapshot.rows.first { $0.id == id }
+        #expect(row?.title == "Buty")
+        #expect(row?.hasCustomName == true)
+        #expect(row?.subtitle == "od Zalando · 222")
+    }
+
+    @Test func sortOrders() {
+        var prefs = ListPreferences()
+        prefs.sort = .name
+        #expect(ListOrganizer.organize(input(prefs)).rows.map(\.title) == ["Allegro", "Decathlon", "IKEA", "OLX", "Zalando"])
+        prefs.sortDescending = true
+        #expect(ListOrganizer.organize(input(prefs)).rows.first?.title == "Zalando")
+        prefs = ListPreferences()
+        prefs.sort = .carrier
+        #expect(ListOrganizer.organize(input(prefs)).rows.map(\.carrier) == [.dpd, .dpd, .inpost, .inpost, .inpost])
+    }
+
+    @Test func groupingByProfileCarrierDateStatus() {
+        var prefs = ListPreferences()
+        prefs.grouping = .profile
+        var sections = ListOrganizer.organize(input(prefs)).sections
+        #expect(sections.map(\.title) == ["Prywatny", "Firma"])
+        #expect(sections[0].colorHex == "#0A84FF")
+        #expect(sections[1].rows.map(\.trackingNumber) == ["333", "222"])
+
+        prefs.grouping = .carrier
+        sections = ListOrganizer.organize(input(prefs)).sections
+        #expect(sections.map(\.title) == ["InPost", "DPD"])
+        #expect(sections[0].carrier == .inpost)
+
+        prefs.grouping = .date
+        sections = ListOrganizer.organize(input(prefs)).sections
+        #expect(sections.map(\.title) == ["Do odbioru", "Dziś", "Najbliższe dni", "Bez terminu", "Zakończone"])
+
+        prefs.grouping = .status
+        prefs.collapsedSections = ["status:3"]
+        sections = ListOrganizer.organize(input(prefs)).sections
+        #expect(sections.map(\.title) == ["Do odbioru", "W doręczeniu", "W drodze", "Czeka na nadanie", "Doręczone"])
+        #expect(sections[2].isCollapsed)
+        #expect(!sections[0].isCollapsed)
+    }
+
+    @Test func urgentDeadline() {
+        var base = input()
+        var parcel = makeParcel(.orlen, "888", .readyForPickup)
+        parcel.pickupDeadline = testNow.addingTimeInterval(5 * 3600)
+        base.parcels = [track(parcel)]
+        let row = ListOrganizer.organize(base).rows[0]
+        #expect(row.isUrgent)
+        #expect(row.timeText == "Odbierz dziś do 15:00")
+        #expect(row.title == "Paczka ORLEN Paczka")
+    }
+
+    @Test func badgeIgnoresFiltersButRespectsHidden() {
+        var prefs = ListPreferences()
+        prefs.scope = .finished
+        prefs.carriers = [.dpd]
+        #expect(ListOrganizer.badgeCount(input(prefs)) == 1)
+        let id = Parcel.makeID(carrier: .inpost, number: "111")
+        #expect(ListOrganizer.badgeCount(input(overrides: [id: ParcelOverride(id: id, isHidden: true)])) == 0)
+    }
+}

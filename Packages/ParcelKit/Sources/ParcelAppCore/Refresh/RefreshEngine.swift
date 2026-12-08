@@ -1,0 +1,286 @@
+import Foundation
+import ParcelKit
+
+/// Wynik odpytania jednego konta — z informacją o błędzie do dziennika i decyzji o ponowieniu.
+public struct AccountOutcome: Sendable {
+    public var accountID: String
+    public var carrier: Carrier
+    public var parcels: [Parcel]?
+    public var errorMessage: String?
+    public var needsLogin: Bool
+    public var rateLimited: Bool
+    public var durationMs: Int
+
+    public var isSuccess: Bool { parcels != nil }
+}
+
+/// Wynik śledzenia jednej paczki ręcznej.
+public struct ManualOutcome: Sendable {
+    public var manual: ManualParcel
+    public var parcel: Parcel?
+    public var errorMessage: String?
+    /// Zapytanie się udało (także gdy przewoźnik nie zna jeszcze numeru).
+    public var completed: Bool
+}
+
+public struct RefreshReport: Sendable {
+    public var accounts: [AccountOutcome]
+    public var manual: [ManualOutcome]
+    public var startedAt: Date
+    public var finishedAt: Date
+}
+
+/// Wykonuje pracę sieciową: odpytuje konta przewoźników i śledzi paczki ręczne.
+/// Nie trzyma stanu — dostaje konta do odpytania i zwraca wyniki do zastosowania w `AppStore`.
+public struct RefreshEngine: Sendable {
+    public var transport: HTTPTransport
+    public var secretStore: SecretStore
+    public var providerFor: @Sendable (Carrier) -> CarrierProvider?
+    public var trackerFor: @Sendable (Carrier, String, APIKeys) -> NumberTracker?
+    public var recorder: HTTPRecorder?
+    public var random: RandomSource
+    public var now: @Sendable () -> Date
+    /// Limit czasu na jedno konto (zadania w tle mają ok. 30 s na całość).
+    public var accountTimeout: TimeInterval
+
+    public init(transport: HTTPTransport, secretStore: SecretStore,
+                providerFor: @escaping @Sendable (Carrier) -> CarrierProvider?,
+                trackerFor: @escaping @Sendable (Carrier, String, APIKeys) -> NumberTracker?,
+                recorder: HTTPRecorder? = nil, random: RandomSource = SystemRandomSource(),
+                now: @escaping @Sendable () -> Date = { Date() }, accountTimeout: TimeInterval = 45) {
+        self.transport = transport
+        self.secretStore = secretStore
+        self.providerFor = providerFor
+        self.trackerFor = trackerFor
+        self.recorder = recorder
+        self.random = random
+        self.now = now
+        self.accountTimeout = accountTimeout
+    }
+
+    /// Silnik z prawdziwymi dostawcami i klientami śledzenia po numerze.
+    public static func live(transport: HTTPTransport, secretStore: SecretStore, recorder: HTTPRecorder? = nil,
+                            accountTimeout: TimeInterval = 45) -> RefreshEngine {
+        RefreshEngine(
+            transport: transport,
+            secretStore: secretStore,
+            providerFor: { carrier in CarrierProviders.provider(for: carrier) },
+            trackerFor: { carrier, number, keys in NumberTrackers.tracker(for: carrier, number: number, keys: keys) },
+            recorder: recorder,
+            accountTimeout: accountTimeout
+        )
+    }
+
+    /// Sesja HTTP i sekrety jednego konta. Zmiany sekretów (rotacja tokenów) trafiają od razu do magazynu.
+    public func makeContext(accountID: String, carrier: Carrier, login: String, persist: Bool = true) -> ProviderContext {
+        let store = secretStore
+        let initial = store.secrets(for: accountID) ?? AccountSecrets()
+        let box = SecretsBox(initial) { secrets in
+            if persist {
+                store.save(secrets, for: accountID)
+            }
+        }
+        // DHL działa na ciasteczkach sesji strony; pozostałe API są czysto tokenowe.
+        let session = HTTPSession(transport: transport, usesCookies: carrier == .dhl, recorder: recorder, clock: now)
+        return ProviderContext(http: session, secrets: box, login: login, random: random, now: now)
+    }
+
+    public func refresh(accounts: [CarrierAccount], manual: [ManualParcel], keys: APIKeys) async -> RefreshReport {
+        let started = now()
+        async let accountResults = fetchAccounts(accounts)
+        async let manualResults = fetchManual(manual, keys: keys)
+        let report = RefreshReport(accounts: await accountResults, manual: await manualResults, startedAt: started, finishedAt: now())
+        return report
+    }
+
+    func fetchAccounts(_ accounts: [CarrierAccount]) async -> [AccountOutcome] {
+        await withTaskGroup(of: AccountOutcome.self) { group in
+            for account in accounts {
+                group.addTask { await fetch(account) }
+            }
+            var results: [AccountOutcome] = []
+            for await outcome in group {
+                results.append(outcome)
+            }
+            // Kolejność jak na wejściu — dziennik i testy są wtedy przewidywalne.
+            return accounts.compactMap { account in results.first { $0.accountID == account.id } }
+        }
+    }
+
+    public func fetch(_ account: CarrierAccount) async -> AccountOutcome {
+        let started = now()
+        func outcome(parcels: [Parcel]? = nil, error: String? = nil, needsLogin: Bool = false, rateLimited: Bool = false) -> AccountOutcome {
+            AccountOutcome(accountID: account.id, carrier: account.carrier, parcels: parcels, errorMessage: error,
+                           needsLogin: needsLogin, rateLimited: rateLimited,
+                           durationMs: Int(now().timeIntervalSince(started) * 1000))
+        }
+        guard let provider = providerFor(account.carrier) else {
+            return outcome(error: "Przewoźnik nie jest obsługiwany")
+        }
+        guard let stored = secretStore.secrets(for: account.id), !stored.isEmpty else {
+            return outcome(error: "Brak zapisanej sesji — zaloguj się ponownie", needsLogin: true)
+        }
+        let context = makeContext(accountID: account.id, carrier: account.carrier, login: account.login)
+        do {
+            let parcels = try await Self.withTimeout(accountTimeout) {
+                try await provider.fetchParcels(context)
+            }
+            return outcome(parcels: parcels)
+        } catch let error as CarrierError {
+            switch error {
+            case .needsLogin: return outcome(error: error.description, needsLogin: true)
+            case .rateLimited: return outcome(error: error.description, rateLimited: true)
+            default: return outcome(error: error.description)
+            }
+        } catch let error as HTTPError {
+            let limited = error.statusCode == 429 || error.statusCode == 403
+            return outcome(error: error.userMessage, rateLimited: limited)
+        } catch is TimeoutError {
+            return outcome(error: "Przekroczono czas oczekiwania na odpowiedź przewoźnika")
+        } catch {
+            return outcome(error: error.userMessage)
+        }
+    }
+
+    func fetchManual(_ manual: [ManualParcel], keys: APIKeys) async -> [ManualOutcome] {
+        guard !manual.isEmpty else { return [] }
+        let session = HTTPSession(transport: transport, recorder: recorder, clock: now)
+        return await withTaskGroup(of: ManualOutcome.self) { group in
+            // Najwyżej 4 zapytania naraz — publiczne endpointy śledzenia nie lubią serii.
+            var iterator = manual.makeIterator()
+            var running = 0
+            var results: [ManualOutcome] = []
+            func addNext(_ group: inout TaskGroup<ManualOutcome>) -> Bool {
+                guard let item = iterator.next() else { return false }
+                group.addTask { await track(item, keys: keys, session: session) }
+                return true
+            }
+            while running < 4, addNext(&group) {
+                running += 1
+            }
+            while let outcome = await group.next() {
+                results.append(outcome)
+                _ = addNext(&group)
+            }
+            return manual.compactMap { item in results.first { $0.manual.id == item.id } }
+        }
+    }
+
+    public func track(_ manual: ManualParcel, keys: APIKeys, session: HTTPSession? = nil) async -> ManualOutcome {
+        guard let tracker = trackerFor(manual.carrier, manual.number, keys), tracker.isAvailable(keys: keys) else {
+            return ManualOutcome(manual: manual, parcel: nil, errorMessage: nil, completed: false)
+        }
+        let http = session ?? HTTPSession(transport: transport, recorder: recorder, clock: now)
+        do {
+            let parcel = try await Self.withTimeout(accountTimeout) {
+                try await tracker.track(number: manual.number, keys: keys, http: http)
+            }
+            // Numer zapisany przez użytkownika jest kluczem paczki — także gdy przewoźnik zwróci inną pisownię.
+            var normalized = parcel
+            if var found = normalized, found.id != manual.id {
+                found.id = manual.id
+                normalized = found
+            }
+            return ManualOutcome(manual: manual, parcel: normalized, errorMessage: nil, completed: true)
+        } catch {
+            return ManualOutcome(manual: manual, parcel: nil, errorMessage: error.userMessage, completed: false)
+        }
+    }
+
+    /// Czy dla tej paczki ręcznej aplikacja potrafi sama pobierać status.
+    public func canTrack(_ manual: ManualParcel, keys: APIKeys) -> Bool {
+        guard let tracker = trackerFor(manual.carrier, manual.number, keys) else { return false }
+        return tracker.isAvailable(keys: keys)
+    }
+
+    // MARK: Limit czasu
+
+    struct TimeoutError: Error {}
+
+    static func withTimeout<T: Sendable>(_ seconds: TimeInterval, _ operation: @escaping @Sendable () async throws -> T) async throws -> T {
+        try await withThrowingTaskGroup(of: T.self) { group in
+            group.addTask { try await operation() }
+            group.addTask {
+                try await Task.sleep(nanoseconds: UInt64(max(0.05, seconds) * 1_000_000_000))
+                throw TimeoutError()
+            }
+            defer { group.cancelAll() }
+            guard let first = try await group.next() else { throw TimeoutError() }
+            return first
+        }
+    }
+}
+
+// MARK: - Logowanie
+
+/// Logowanie w toku: trzyma sesję HTTP i sekrety między krokami (prośba o kod → potwierdzenie).
+public final class PendingLogin: Sendable {
+    public let carrier: Carrier
+    public let accountID: String
+    public let profileID: String
+    public let login: String
+    /// Opis logowania w przeglądarce (dla InPost / GLS / Pocztex).
+    public let webRequest: WebLoginRequest?
+    let context: ProviderContext
+
+    init(carrier: Carrier, accountID: String, profileID: String, login: String, webRequest: WebLoginRequest?, context: ProviderContext) {
+        self.carrier = carrier
+        self.accountID = accountID
+        self.profileID = profileID
+        self.login = login
+        self.webRequest = webRequest
+        self.context = context
+    }
+}
+
+extension RefreshEngine {
+    /// Rozpoczyna logowanie. Dla istniejącego konta zachowuje identyfikator urządzenia z poprzedniej sesji.
+    public func beginLogin(carrier: Carrier, profileID: String, login: String, existingAccountID: String? = nil) throws -> PendingLogin {
+        guard let provider = providerFor(carrier) else {
+            throw CarrierError.unsupported("Logowanie do \(carrier.displayName) nie jest obsługiwane")
+        }
+        let accountID = existingAccountID ?? UUID().uuidString
+        // Sekrety trafiają do magazynu dopiero po udanym logowaniu.
+        let context = makeContext(accountID: accountID, carrier: carrier, login: login, persist: false)
+        let webRequest = (provider as? WebLoginProvider)?.makeWebLogin(random: random)
+        return PendingLogin(carrier: carrier, accountID: accountID, profileID: profileID, login: login, webRequest: webRequest,
+                            context: context)
+    }
+
+    /// Prosi przewoźnika o wysłanie kodu SMS.
+    public func requestCode(_ pending: PendingLogin) async throws {
+        guard let provider = providerFor(pending.carrier) as? SMSLoginProvider else {
+            throw CarrierError.unsupported("Ten przewoźnik nie loguje kodem SMS")
+        }
+        try await provider.requestCode(pending.context)
+    }
+
+    /// Potwierdza kod SMS i zapisuje sesję.
+    public func confirmCode(_ code: String, _ pending: PendingLogin) async throws {
+        guard let provider = providerFor(pending.carrier) as? SMSLoginProvider else {
+            throw CarrierError.unsupported("Ten przewoźnik nie loguje kodem SMS")
+        }
+        let digits = code.filter(\.isNumber)
+        guard !digits.isEmpty else {
+            throw CarrierError.loginRejected("Wpisz kod z SMS-a")
+        }
+        try await provider.confirmCode(digits, pending.context)
+        await persist(pending)
+    }
+
+    /// Kończy logowanie w przeglądarce. Zwraca identyfikator konta odczytany z tokenu (np. numer telefonu).
+    @discardableResult
+    public func completeWebLogin(_ pending: PendingLogin, callbackURL: URL) async throws -> String? {
+        guard let provider = providerFor(pending.carrier) as? WebLoginProvider, let request = pending.webRequest else {
+            throw CarrierError.unsupported("Ten przewoźnik nie loguje się przez stronę")
+        }
+        let identity = try await provider.completeWebLogin(request, callbackURL: callbackURL, pending.context)
+        await persist(pending)
+        return identity
+    }
+
+    private func persist(_ pending: PendingLogin) async {
+        let secrets = await pending.context.secrets.value
+        secretStore.save(secrets, for: pending.accountID)
+    }
+}

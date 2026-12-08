@@ -1,0 +1,957 @@
+import Foundation
+import Observation
+import ParcelKit
+
+/// Usługi platformy, z których korzysta magazyn stanu.
+public struct AppDependencies: Sendable {
+    public var files: FileStore
+    public var secrets: SecretStore
+    public var cloud: KeyValueSync?
+    public var notifications: NotificationPoster
+    public var engine: RefreshEngine
+    public var httpLog: HTTPLogBuffer?
+    public var now: @Sendable () -> Date
+    public var calendar: Calendar
+
+    public init(files: FileStore, secrets: SecretStore, cloud: KeyValueSync?, notifications: NotificationPoster,
+                engine: RefreshEngine, httpLog: HTTPLogBuffer? = nil, now: @escaping @Sendable () -> Date = { Date() },
+                calendar: Calendar = .current) {
+        self.files = files
+        self.secrets = secrets
+        self.cloud = cloud
+        self.notifications = notifications
+        self.engine = engine
+        self.httpLog = httpLog
+        self.now = now
+        self.calendar = calendar
+    }
+}
+
+/// Co wywołało odświeżanie — od tego zależy minimalny odstęp między odpytaniami.
+public enum RefreshReason: String, Sendable {
+    /// Użytkownik pociągnął listę albo nacisnął „Odśwież”.
+    case manual
+    /// Aplikacja wróciła na ekran.
+    case appOpened
+    /// Timer przy otwartej aplikacji.
+    case foreground
+    /// Zadanie w tle systemu.
+    case background
+    /// Akcja „Odśwież paczki” z aplikacji Skróty.
+    case shortcut
+}
+
+public struct RefreshSummary: Sendable, Equatable {
+    public var accountsChecked: Int = 0
+    public var failures: Int = 0
+    public var changes: Int = 0
+    public var notifications: Int = 0
+    /// Nic nie było do zrobienia (za wcześnie albo trwa inne odświeżanie).
+    public var skipped: Bool = false
+
+    public init() {}
+}
+
+public enum StoreError: Error, Equatable, CustomStringConvertible {
+    case invalidPhone
+    case duplicatePhone
+    case invalidNumber
+    case duplicateParcel(String)
+    case importFailed
+
+    public var description: String {
+        switch self {
+        case .invalidPhone: return "Numer telefonu powinien mieć 9 cyfr"
+        case .duplicatePhone: return "Ten numer jest już dodany"
+        case .invalidNumber: return "Wpisz numer przesyłki"
+        case .duplicateParcel: return "Ta paczka jest już na liście"
+        case .importFailed: return "Nie udało się odczytać pliku konfiguracji"
+        }
+    }
+}
+
+/// Główny magazyn stanu aplikacji: numery, konta, paczki, ustawienia i gotowa do wyświetlenia lista.
+@MainActor
+@Observable
+public final class AppStore {
+    // MARK: Stan obserwowany przez widoki
+
+    public private(set) var config: SyncedConfig
+    public private(set) var parcels: [TrackedParcel]
+    public private(set) var snapshot = ListSnapshot()
+    public private(set) var syncStates: [String: AccountSyncState]
+    public private(set) var log: [SyncLogEntry]
+    public private(set) var isRefreshing = false
+    public private(set) var lastRefreshAt: Date?
+    public private(set) var searchText = ""
+    public private(set) var apiKeys: APIKeys
+    public let isDemo: Bool
+
+    @ObservationIgnored public let deps: AppDependencies
+    @ObservationIgnored private var manualAttempts: [String: Date]
+    @ObservationIgnored private var manualBaselines: Set<String>
+    @ObservationIgnored private var overridesByID: [String: ParcelOverride] = [:]
+    @ObservationIgnored private var parcelIndex: [String: Int] = [:]
+
+    static let stateFile = "state.json"
+    static let parcelsFile = "parcels.json"
+    static let logFile = "log.json"
+    static let logLimit = 200
+
+    struct LocalState: Codable {
+        var config = SyncedConfig()
+        var syncStates: [String: AccountSyncState] = [:]
+        var manualAttempts: [String: Date] = [:]
+        var manualBaselines: Set<String> = []
+        var lastRefreshAt: Date?
+    }
+
+    public init(deps: AppDependencies, isDemo: Bool = false) {
+        self.deps = deps
+        self.isDemo = isDemo
+        var state = LocalState()
+        if let data = deps.files.read(Self.stateFile), let decoded = try? AppJSON.decode(LocalState.self, from: data) {
+            state = decoded
+        }
+        config = state.config
+        syncStates = state.syncStates
+        manualAttempts = state.manualAttempts
+        manualBaselines = state.manualBaselines
+        lastRefreshAt = state.lastRefreshAt
+        if let data = deps.files.read(Self.parcelsFile), let decoded = try? AppJSON.decode([TrackedParcel].self, from: data) {
+            parcels = decoded
+        } else {
+            parcels = []
+        }
+        if let data = deps.files.read(Self.logFile), let decoded = try? AppJSON.decode([SyncLogEntry].self, from: data) {
+            log = decoded
+        } else {
+            log = []
+        }
+        apiKeys = deps.secrets.apiKeys()
+        reconcileAccountStates()
+        reindex()
+        rebuild()
+    }
+
+    // MARK: Odczyt
+
+    public var profiles: [PhoneProfile] {
+        config.profiles.items.sorted { lhs, rhs in
+            lhs.sortIndex != rhs.sortIndex ? lhs.sortIndex < rhs.sortIndex : lhs.id < rhs.id
+        }
+    }
+
+    public var accounts: [CarrierAccount] { config.accounts.items }
+    public var manualParcels: [ManualParcel] { config.manual.items }
+    public var settings: AppSettings { config.settings.value }
+    public var listPrefs: ListPreferences { config.listPrefs.value }
+    public var overrides: [String: ParcelOverride] { overridesByID }
+
+    public func profile(_ id: String?) -> PhoneProfile? {
+        guard let id else { return nil }
+        return config.profiles.items.first { $0.id == id }
+    }
+
+    public func account(_ id: String) -> CarrierAccount? {
+        config.accounts.items.first { $0.id == id }
+    }
+
+    public func accounts(forProfile profileID: String) -> [CarrierAccount] {
+        config.accounts.items.filter { $0.profileID == profileID }.sorted { $0.carrier.displayName < $1.carrier.displayName }
+    }
+
+    public func tracked(_ id: String) -> TrackedParcel? {
+        guard let index = parcelIndex[id], index < parcels.count, parcels[index].id == id else {
+            return parcels.first { $0.id == id }
+        }
+        return parcels[index]
+    }
+
+    public func override(for id: String) -> ParcelOverride {
+        overridesByID[id] ?? ParcelOverride(id: id)
+    }
+
+    public func manualParcel(_ id: String) -> ManualParcel? {
+        config.manual.items.first { $0.id == id }
+    }
+
+    public var resolver: ProfileResolver {
+        ProfileResolver(profiles: config.profiles.items, accounts: config.accounts.items, manual: config.manual.items)
+    }
+
+    public func profiles(for tracked: TrackedParcel) -> [PhoneProfile] {
+        resolver.profiles(for: tracked)
+    }
+
+    public func syncState(_ accountID: String) -> AccountSyncState {
+        syncStates[accountID] ?? AccountSyncState()
+    }
+
+    /// Ile niezakończonych paczek pochodzi z danego konta przewoźnika.
+    public func activeParcelCount(forAccount accountID: String) -> Int {
+        parcels.filter { $0.accountIDs.contains(accountID) && !$0.isFinished }.count
+    }
+
+    /// Konta wymagające ponownego logowania.
+    public var accountsNeedingLogin: [CarrierAccount] {
+        config.accounts.items.filter { $0.state == .needsLogin }
+    }
+
+    /// Czy powiadomienia dla paczki są włączone po uwzględnieniu wszystkich poziomów ustawień.
+    public func notificationsEffective(for id: String) -> Bool {
+        guard let record = tracked(id) else { return settings.notificationsEnabled }
+        return NotificationPolicy.isEnabled(override: overridesByID[id], profiles: profiles(for: record), settings: settings)
+    }
+
+    /// Czy aplikacja potrafi sama śledzić tę paczkę ręczną (inaczej tylko link do strony przewoźnika).
+    public func canAutoTrack(_ manual: ManualParcel) -> Bool {
+        deps.engine.canTrack(manual, keys: apiKeys)
+    }
+
+    public func row(for id: String) -> ParcelRowModel? {
+        snapshot.rows.first { $0.id == id } ?? {
+            guard let record = tracked(id) else { return nil }
+            let formatter = DayFormatter(calendar: deps.calendar)
+            return ListOrganizer.makeItem(record, override: overridesByID[id], profiles: profiles(for: record),
+                                          hidden: overridesByID[id]?.isHidden ?? false, input: listInput(), formatter: formatter).row
+        }()
+    }
+
+    // MARK: Numery telefonów
+
+    @discardableResult
+    public func addProfile(phone: String, alias: String, colorHex: String? = nil) throws -> PhoneProfile {
+        let normalized = PhoneNumber.normalize(phone)
+        guard normalized.count == 9 else { throw StoreError.invalidPhone }
+        guard !config.profiles.items.contains(where: { $0.phone == normalized }) else { throw StoreError.duplicatePhone }
+        let used = Set(config.profiles.items.map(\.colorHex))
+        let color = colorHex ?? PhoneProfile.palette.first { !used.contains($0) } ?? PhoneProfile.palette[config.profiles.items.count % PhoneProfile.palette.count]
+        let nextIndex = (config.profiles.items.map(\.sortIndex).max() ?? -1) + 1
+        let profile = PhoneProfile(phone: normalized, alias: alias.trimmingCharacters(in: .whitespacesAndNewlines), colorHex: color,
+                                   sortIndex: nextIndex)
+        mutate { config, now in config.profiles.upsert(profile, at: now) }
+        return profile
+    }
+
+    public func updateProfile(_ profile: PhoneProfile) throws {
+        var updated = profile
+        updated.phone = PhoneNumber.normalize(profile.phone)
+        guard updated.phone.count == 9 else { throw StoreError.invalidPhone }
+        guard !config.profiles.items.contains(where: { $0.phone == updated.phone && $0.id != updated.id }) else {
+            throw StoreError.duplicatePhone
+        }
+        updated.alias = profile.alias.trimmingCharacters(in: .whitespacesAndNewlines)
+        mutate { config, now in config.profiles.upsert(updated, at: now) }
+    }
+
+    public func setProfileEnabled(_ id: String, _ enabled: Bool) {
+        guard var profile = profile(id), profile.isEnabled != enabled else { return }
+        profile.isEnabled = enabled
+        mutate { config, now in config.profiles.upsert(profile, at: now) }
+    }
+
+    public func setProfileNotifications(_ id: String, _ mode: NotificationMode) {
+        guard var profile = profile(id), profile.notifications != mode else { return }
+        profile.notifications = mode
+        mutate { config, now in config.profiles.upsert(profile, at: now) }
+    }
+
+    /// Zmienia kolejność numerów (parametry jak w `onMove` listy SwiftUI).
+    public func moveProfiles(fromOffsets source: IndexSet, toOffset destination: Int) {
+        var ordered = profiles
+        let moving = source.sorted().map { ordered[$0] }
+        let insertion = destination - source.filter { $0 < destination }.count
+        ordered.removeAll { item in moving.contains { $0.id == item.id } }
+        ordered.insert(contentsOf: moving, at: max(0, min(insertion, ordered.count)))
+        mutate { config, now in
+            for (index, item) in ordered.enumerated() where item.sortIndex != index {
+                var copy = item
+                copy.sortIndex = index
+                config.profiles.upsert(copy, at: now)
+            }
+        }
+    }
+
+    /// Usuwa numer razem z jego kontami przewoźników i zapisanymi sesjami.
+    public func deleteProfile(_ id: String) {
+        let removedAccounts = config.accounts.items.filter { $0.profileID == id }
+        for account in removedAccounts {
+            deps.secrets.removeSecrets(for: account.id)
+            syncStates[account.id] = nil
+        }
+        let removedIDs = Set(removedAccounts.map(\.id))
+        detach(accountIDs: removedIDs)
+        mutate { config, now in
+            for account in removedAccounts {
+                config.accounts.remove(id: account.id, at: now)
+            }
+            for manual in config.manual.items where manual.profileID == id {
+                var copy = manual
+                copy.profileID = nil
+                config.manual.upsert(copy, at: now)
+            }
+            var prefs = config.listPrefs.value
+            if prefs.profileIDs.remove(id) != nil {
+                config.listPrefs = Stamped(prefs, modifiedAt: now)
+            }
+            config.profiles.remove(id: id, at: now)
+        }
+        saveParcels()
+    }
+
+    // MARK: Konta przewoźników
+
+    /// Rejestruje konto po udanym logowaniu (nowe albo ponownie zalogowane).
+    @discardableResult
+    public func completeLogin(_ pending: PendingLogin) -> CarrierAccount {
+        var account = account(pending.accountID)
+            ?? CarrierAccount(id: pending.accountID, carrier: pending.carrier, profileID: pending.profileID, login: pending.login,
+                              createdAt: deps.now())
+        account.state = .active
+        account.isEnabled = true
+        account.login = pending.login
+        var state = syncStates[account.id] ?? AccountSyncState()
+        state.lastError = nil
+        state.failureCount = 0
+        state.nextAllowedAt = nil
+        state.lastAttemptAt = nil
+        syncStates[account.id] = state
+        let saved = account
+        mutate { config, now in config.accounts.upsert(saved, at: now) }
+        appendLog(SyncLogEntry(date: deps.now(), carrier: saved.carrier, title: accountTitle(saved), message: "Zalogowano"))
+        return saved
+    }
+
+    public func setAccountEnabled(_ id: String, _ enabled: Bool) {
+        guard var account = account(id), account.isEnabled != enabled else { return }
+        account.isEnabled = enabled
+        mutate { config, now in config.accounts.upsert(account, at: now) }
+    }
+
+    /// Usuwa konto, jego sesję i paczki, które pochodziły wyłącznie z niego.
+    public func removeAccount(_ id: String) {
+        deps.secrets.removeSecrets(for: id)
+        syncStates[id] = nil
+        detach(accountIDs: [id])
+        mutate { config, now in config.accounts.remove(id: id, at: now) }
+        saveParcels()
+    }
+
+    /// Czy istnieje już konto tego przewoźnika dla numeru.
+    public func existingAccount(carrier: Carrier, profileID: String) -> CarrierAccount? {
+        config.accounts.items.first { $0.carrier == carrier && $0.profileID == profileID }
+    }
+
+    private func detach(accountIDs: Set<String>) {
+        guard !accountIDs.isEmpty else { return }
+        parcels = parcels.compactMap { tracked in
+            guard tracked.accountIDs.contains(where: accountIDs.contains) else { return tracked }
+            var copy = tracked
+            copy.accountIDs.removeAll(where: accountIDs.contains)
+            for id in accountIDs { copy.misses[id] = nil }
+            if copy.accountIDs.isEmpty, !copy.isManual { return nil }
+            return copy
+        }
+        reindex()
+    }
+
+    // MARK: Paczki
+
+    public func rename(_ id: String, to name: String?) {
+        updateOverride(id) { $0.customName = name?.nilIfBlank }
+    }
+
+    public func setHidden(_ id: String, _ hidden: Bool) {
+        updateOverride(id) { $0.isHidden = hidden }
+    }
+
+    public func setParcelNotifications(_ id: String, _ mode: NotificationMode) {
+        updateOverride(id) { $0.notifications = mode }
+    }
+
+    private func updateOverride(_ id: String, _ change: (inout ParcelOverride) -> Void) {
+        var override = overridesByID[id] ?? ParcelOverride(id: id)
+        let before = override
+        change(&override)
+        guard override != before else { return }
+        let saved = override
+        mutate { config, now in config.overrides.upsert(saved, at: now) }
+    }
+
+    /// Oznacza zmianę jako obejrzaną (po otwarciu szczegółów).
+    public func markSeen(_ id: String) {
+        guard let index = parcels.firstIndex(where: { $0.id == id }), parcels[index].isUnread else { return }
+        parcels[index].seenAt = deps.now()
+        saveParcels()
+        rebuild()
+    }
+
+    public func markAllSeen() {
+        let now = deps.now()
+        var changed = false
+        for index in parcels.indices where parcels[index].isUnread {
+            parcels[index].seenAt = now
+            changed = true
+        }
+        guard changed else { return }
+        saveParcels()
+        rebuild()
+    }
+
+    /// Dodaje paczkę ręcznie po numerze. Zwraca identyfikator paczki.
+    @discardableResult
+    public func addManualParcel(carrier: Carrier, number: String, profileID: String? = nil, name: String? = nil) throws -> String {
+        let cleaned = CarrierNumber.clean(number)
+        guard cleaned.count >= 6 else { throw StoreError.invalidNumber }
+        let manual = ManualParcel(carrier: carrier, number: cleaned, profileID: profileID, addedAt: deps.now())
+        if config.manual.items.contains(where: { $0.id == manual.id }) {
+            throw StoreError.duplicateParcel(manual.id)
+        }
+        if let index = parcels.firstIndex(where: { $0.id == manual.id }) {
+            // Paczka jest już na liście z konta przewoźnika — tylko dopisujemy źródło ręczne.
+            parcels[index].isManual = true
+        } else {
+            parcels.append(ParcelMerger.placeholder(for: manual, now: deps.now()))
+        }
+        reindex()
+        saveParcels()
+        mutate { config, now in
+            config.manual.upsert(manual, at: now)
+            if let name = name?.nilIfBlank {
+                var override = config.overrides.items.first { $0.id == manual.id } ?? ParcelOverride(id: manual.id)
+                override.customName = name
+                config.overrides.upsert(override, at: now)
+            }
+        }
+        return manual.id
+    }
+
+    public func assignManualParcel(_ id: String, toProfile profileID: String?) {
+        guard var manual = manualParcel(id), manual.profileID != profileID else { return }
+        manual.profileID = profileID
+        mutate { config, now in config.manual.upsert(manual, at: now) }
+    }
+
+    /// Usuwa paczkę dodaną ręcznie (paczki z kont można tylko ukryć — wróciłyby przy następnym odświeżeniu).
+    public func removeManualParcel(_ id: String) {
+        guard manualParcel(id) != nil else { return }
+        manualAttempts[id] = nil
+        manualBaselines.remove(id)
+        if let index = parcels.firstIndex(where: { $0.id == id }) {
+            if parcels[index].accountIDs.isEmpty {
+                parcels.remove(at: index)
+            } else {
+                parcels[index].isManual = false
+            }
+        }
+        reindex()
+        saveParcels()
+        mutate { config, now in
+            config.manual.remove(id: id, at: now)
+            config.overrides.remove(id: id, at: now)
+        }
+    }
+
+    // MARK: Lista i ustawienia
+
+    public func setSearchText(_ text: String) {
+        guard text != searchText else { return }
+        searchText = text
+        rebuild()
+    }
+
+    public func updateListPrefs(_ change: (inout ListPreferences) -> Void) {
+        var prefs = config.listPrefs.value
+        change(&prefs)
+        guard prefs != config.listPrefs.value else { return }
+        mutate { config, now in config.listPrefs = Stamped(prefs, modifiedAt: now) }
+    }
+
+    public func toggleSection(_ id: String) {
+        updateListPrefs { prefs in
+            if prefs.collapsedSections.remove(id) == nil {
+                prefs.collapsedSections.insert(id)
+            }
+        }
+    }
+
+    public func toggleProfileFilter(_ id: String) {
+        updateListPrefs { prefs in
+            if prefs.profileIDs.remove(id) == nil {
+                prefs.profileIDs.insert(id)
+            }
+        }
+    }
+
+    public func toggleCarrierFilter(_ carrier: Carrier) {
+        updateListPrefs { prefs in
+            if prefs.carriers.remove(carrier) == nil {
+                prefs.carriers.insert(carrier)
+            }
+        }
+    }
+
+    public func clearFilters() {
+        updateListPrefs { prefs in
+            prefs.carriers = []
+            prefs.profileIDs = []
+            prefs.showHidden = false
+            prefs.scope = .active
+        }
+    }
+
+    public func updateSettings(_ change: (inout AppSettings) -> Void) {
+        var settings = config.settings.value
+        change(&settings)
+        guard settings != config.settings.value else { return }
+        let cloudWasEnabled = config.settings.value.iCloudSyncEnabled
+        mutate { config, now in config.settings = Stamped(settings, modifiedAt: now) }
+        if settings.iCloudSyncEnabled, !cloudWasEnabled {
+            syncWithCloud()
+        }
+        Task { await self.updateRemindersAndBadge() }
+    }
+
+    public func setAPIKeys(_ keys: APIKeys) {
+        guard keys != apiKeys else { return }
+        apiKeys = keys
+        deps.secrets.save(keys)
+    }
+
+    // MARK: Odświeżanie
+
+    func isDue(_ account: CarrierAccount, reason: RefreshReason, now: Date) -> Bool {
+        guard account.isEnabled, account.state == .active else { return false }
+        let state = syncStates[account.id] ?? AccountSyncState()
+        if let next = state.nextAllowedAt, next > now, reason != .manual { return false }
+        guard let last = state.lastAttemptAt else { return true }
+        return now.timeIntervalSince(last) >= minimumInterval(reason)
+    }
+
+    func minimumInterval(_ reason: RefreshReason) -> TimeInterval {
+        switch reason {
+        case .manual: return 10
+        case .appOpened: return 60
+        case .foreground: return max(60, Double(settings.foregroundRefreshMinutes) * 60 - 5)
+        case .background, .shortcut: return 120
+        }
+    }
+
+    func dueManualParcels(reason: RefreshReason, now: Date) -> [ManualParcel] {
+        let interval: TimeInterval = reason == .manual ? 10 : 15 * 60
+        return config.manual.items.filter { manual in
+            guard deps.engine.canTrack(manual, keys: apiKeys) else { return false }
+            if let record = tracked(manual.id), record.parcel.status.isTerminal { return false }
+            // Paczkę widoczną na koncie przewoźnika odświeża konto.
+            if let record = tracked(manual.id), !record.accountIDs.isEmpty { return false }
+            guard let last = manualAttempts[manual.id] else { return true }
+            return now.timeIntervalSince(last) >= interval
+        }
+    }
+
+    /// Odpytuje konta i paczki ręczne, którym minął minimalny odstęp, i stosuje wyniki.
+    @discardableResult
+    public func refresh(reason: RefreshReason) async -> RefreshSummary {
+        var summary = RefreshSummary()
+        guard !isRefreshing else {
+            summary.skipped = true
+            return summary
+        }
+        if isDemo {
+            isRefreshing = true
+            try? await Task.sleep(nanoseconds: 900_000_000)
+            lastRefreshAt = deps.now()
+            isRefreshing = false
+            return summary
+        }
+        let now = deps.now()
+        let dueAccounts = config.accounts.items.filter { isDue($0, reason: reason, now: now) }
+        let dueManual = dueManualParcels(reason: reason, now: now)
+        guard !dueAccounts.isEmpty || !dueManual.isEmpty else {
+            summary.skipped = true
+            return summary
+        }
+        isRefreshing = true
+        for account in dueAccounts {
+            var state = syncStates[account.id] ?? AccountSyncState()
+            state.lastAttemptAt = now
+            syncStates[account.id] = state
+        }
+        for manual in dueManual {
+            manualAttempts[manual.id] = now
+        }
+        let report = await deps.engine.refresh(accounts: dueAccounts, manual: dueManual, keys: apiKeys)
+        summary = await apply(report)
+        isRefreshing = false
+        return summary
+    }
+
+    /// Odświeża jedno konto od razu (po zalogowaniu).
+    @discardableResult
+    public func refreshAccount(_ id: String) async -> RefreshSummary {
+        guard let account = account(id), !isDemo else { return RefreshSummary() }
+        var state = syncStates[id] ?? AccountSyncState()
+        state.lastAttemptAt = deps.now()
+        syncStates[id] = state
+        let outcome = await deps.engine.fetch(account)
+        let now = deps.now()
+        return await apply(RefreshReport(accounts: [outcome], manual: [], startedAt: now, finishedAt: now))
+    }
+
+    /// Odświeża jedną paczkę ręczną od razu (po dodaniu).
+    @discardableResult
+    public func refreshManualParcel(_ id: String) async -> RefreshSummary {
+        guard let manual = manualParcel(id), !isDemo, deps.engine.canTrack(manual, keys: apiKeys) else { return RefreshSummary() }
+        manualAttempts[id] = deps.now()
+        let outcome = await deps.engine.track(manual, keys: apiKeys)
+        let now = deps.now()
+        return await apply(RefreshReport(accounts: [], manual: [outcome], startedAt: now, finishedAt: now))
+    }
+
+    func apply(_ report: RefreshReport) async -> RefreshSummary {
+        var summary = RefreshSummary()
+        let now = deps.now()
+        var fetches: [AccountFetch] = []
+        var relogin: [CarrierAccount] = []
+        var entries: [SyncLogEntry] = []
+
+        for outcome in report.accounts {
+            summary.accountsChecked += 1
+            var state = syncStates[outcome.accountID] ?? AccountSyncState()
+            let account = account(outcome.accountID)
+            let title = account.map(accountTitle) ?? outcome.carrier.displayName
+            if let parcels = outcome.parcels {
+                fetches.append(AccountFetch(accountID: outcome.accountID, carrier: outcome.carrier, parcels: parcels,
+                                            isBaseline: !state.hasBaseline))
+                state.lastSuccessAt = now
+                state.lastError = nil
+                state.failureCount = 0
+                state.nextAllowedAt = nil
+                state.hasBaseline = true
+                state.parcelCount = parcels.count
+                entries.append(SyncLogEntry(date: now, carrier: outcome.carrier, title: title, message: PolishText.parcels(parcels.count),
+                                            durationMs: outcome.durationMs))
+            } else {
+                summary.failures += 1
+                state.failureCount += 1
+                state.lastError = outcome.errorMessage
+                let step = min(state.failureCount - 1, 6)
+                let backoff: Double = outcome.rateLimited ? min(3600, 300 * pow(2, Double(step))) : min(900, 30 * pow(2, Double(step)))
+                state.nextAllowedAt = now.addingTimeInterval(backoff)
+                if outcome.needsLogin, let account, account.state != .needsLogin {
+                    relogin.append(account)
+                }
+                entries.append(SyncLogEntry(date: now, carrier: outcome.carrier, title: title,
+                                            message: outcome.errorMessage ?? "Nieznany błąd", isError: true,
+                                            durationMs: outcome.durationMs))
+            }
+            syncStates[outcome.accountID] = state
+        }
+
+        var manualFetches: [ManualFetch] = []
+        for outcome in report.manual {
+            if outcome.completed {
+                manualFetches.append(ManualFetch(manual: outcome.manual, parcel: outcome.parcel,
+                                                 isBaseline: !manualBaselines.contains(outcome.manual.id)))
+                if outcome.parcel != nil {
+                    manualBaselines.insert(outcome.manual.id)
+                }
+            } else if let message = outcome.errorMessage {
+                summary.failures += 1
+                entries.append(SyncLogEntry(date: now, carrier: outcome.manual.carrier,
+                                            title: "\(outcome.manual.carrier.displayName) · \(ListOrganizer.shortNumber(outcome.manual.number))",
+                                            message: message, isError: true))
+            }
+        }
+
+        let merged = ParcelMerger.merge(existing: parcels, accounts: fetches, manual: manualFetches, now: now)
+        let manualIDs = Set(config.manual.items.map(\.id))
+        parcels = ParcelMerger.prune(merged.parcels, historyDays: settings.historyDays, manualIDs: manualIDs, now: now)
+        reindex()
+        summary.changes = merged.changes.count
+        lastRefreshAt = now
+
+        if !relogin.isEmpty {
+            mutate { config, stamp in
+                for var account in relogin {
+                    account.state = .needsLogin
+                    config.accounts.upsert(account, at: stamp)
+                }
+            }
+        }
+        for entry in entries {
+            appendLog(entry, save: false)
+        }
+        saveLog()
+        saveParcels()
+        saveState()
+        rebuild()
+
+        var notifications = NotificationPlanner.notifications(
+            for: merged.changes, overrides: overridesByID, resolver: resolver,
+            tracked: Dictionary(parcels.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first }),
+            settings: settings, now: now, calendar: deps.calendar)
+        for account in relogin where settings.notificationsEnabled {
+            notifications.append(LocalNotification(
+                id: NotificationPlanner.stableID(prefix: "relogin", account.id, String(Int(now.timeIntervalSince1970 / 86_400))),
+                kind: .info,
+                title: "\(account.carrier.displayName) · Zaloguj się ponownie",
+                body: "Sesja konta \(accountTitle(account)) wygasła. Otwórz aplikację i zaloguj się, żeby dalej śledzić paczki."))
+        }
+        summary.notifications = notifications.count
+        if !notifications.isEmpty {
+            await deps.notifications.deliver(notifications)
+        }
+        await updateRemindersAndBadge()
+        return summary
+    }
+
+    /// Planuje przypomnienia o terminie odbioru i ustawia plakietkę ikony.
+    public func updateRemindersAndBadge() async {
+        guard !isDemo else { return }
+        let now = deps.now()
+        let reminders = NotificationPlanner.pickupReminders(parcels: parcels, overrides: overridesByID, resolver: resolver,
+                                                            settings: settings, now: now, calendar: deps.calendar)
+        await deps.notifications.replacePending(withPrefix: NotificationPlanner.reminderPrefix, by: reminders)
+        let badge = settings.badgeEnabled ? ListOrganizer.badgeCount(listInput()) : 0
+        await deps.notifications.setBadge(badge)
+    }
+
+    func accountTitle(_ account: CarrierAccount) -> String {
+        if let profile = profile(account.profileID) {
+            return "\(account.carrier.displayName) · \(profile.displayName)"
+        }
+        return account.carrier.displayName
+    }
+
+    // MARK: iCloud
+
+    /// Scala konfigurację z kopią w iCloud i zapisuje wynik po obu stronach.
+    public func syncWithCloud() {
+        guard !isDemo, settings.iCloudSyncEnabled, let cloud = deps.cloud else { return }
+        cloud.synchronize()
+        let now = deps.now()
+        if let remote = SyncedConfig.read(from: cloud) {
+            let merged = SyncedConfig.merge(local: config, remote: remote, now: now)
+            if merged != config {
+                // Stan konta (zalogowane / wymaga logowania) jest lokalny — zależy od tokenów w Keychain tego urządzenia.
+                config = merged
+                removeOrphanedData()
+                reconcileAccountStates()
+                rebuildOverrides()
+                saveState()
+                rebuild()
+            }
+        }
+        config.write(to: cloud)
+    }
+
+    /// Wywoływane, gdy iCloud zgłosi zmianę z innego urządzenia.
+    public func cloudDidChange() {
+        syncWithCloud()
+    }
+
+    private func removeOrphanedData() {
+        let accountIDs = Set(config.accounts.items.map(\.id))
+        let manualIDs = Set(config.manual.items.map(\.id))
+        parcels = parcels.compactMap { tracked in
+            var copy = tracked
+            copy.accountIDs.removeAll { !accountIDs.contains($0) }
+            if copy.isManual, !manualIDs.contains(copy.id) {
+                copy.isManual = false
+            }
+            if copy.accountIDs.isEmpty, !copy.isManual, tracked.goneAt == nil, !tracked.accountIDs.isEmpty || tracked.isManual {
+                return nil
+            }
+            return copy
+        }
+        for manual in config.manual.items where !parcels.contains(where: { $0.id == manual.id }) {
+            parcels.append(ParcelMerger.placeholder(for: manual, now: deps.now()))
+        }
+        for id in syncStates.keys where !accountIDs.contains(id) {
+            syncStates[id] = nil
+        }
+        reindex()
+        saveParcels()
+    }
+
+    /// Konto bez zapisanej sesji (np. przywrócone z iCloud na nowym telefonie) wymaga logowania.
+    private func reconcileAccountStates() {
+        guard !isDemo else { return }
+        for index in config.accounts.items.indices {
+            let account = config.accounts.items[index]
+            let hasSecrets = !(deps.secrets.secrets(for: account.id)?.isEmpty ?? true)
+            if !hasSecrets, account.state == .active {
+                config.accounts.items[index].state = .needsLogin
+            }
+        }
+    }
+
+    // MARK: Eksport / import / reset
+
+    struct ConfigExport: Codable {
+        var version = 1
+        var exportedAt: Date
+        var config: SyncedConfig
+    }
+
+    /// Konfiguracja w JSON (numery, konta bez tokenów, paczki ręczne, nazwy, ustawienia).
+    public func exportConfig() -> Data? {
+        try? AppJSON.encode(ConfigExport(exportedAt: deps.now(), config: config))
+    }
+
+    /// Wczytuje konfigurację z pliku, scalając ją z obecną (nowsze zapisy wygrywają).
+    public func importConfig(_ data: Data) throws {
+        guard let imported = try? AppJSON.decode(ConfigExport.self, from: data) else { throw StoreError.importFailed }
+        config = SyncedConfig.merge(local: config, remote: imported.config, now: deps.now())
+        removeOrphanedData()
+        reconcileAccountStates()
+        rebuildOverrides()
+        saveState()
+        pushCloud()
+        rebuild()
+    }
+
+    /// Usuwa wszystkie dane aplikacji z tego urządzenia (i z iCloud, jeśli synchronizacja jest włączona).
+    public func eraseAll() {
+        for account in config.accounts.items {
+            deps.secrets.removeSecrets(for: account.id)
+        }
+        deps.secrets.save(APIKeys())
+        apiKeys = APIKeys()
+        let now = deps.now()
+        var cleared = config
+        for profile in config.profiles.items { cleared.profiles.remove(id: profile.id, at: now) }
+        for account in config.accounts.items { cleared.accounts.remove(id: account.id, at: now) }
+        for manual in config.manual.items { cleared.manual.remove(id: manual.id, at: now) }
+        for override in config.overrides.items { cleared.overrides.remove(id: override.id, at: now) }
+        cleared.settings = Stamped(AppSettings(), modifiedAt: now)
+        cleared.listPrefs = Stamped(ListPreferences(), modifiedAt: now)
+        config = cleared
+        parcels = []
+        syncStates = [:]
+        manualAttempts = [:]
+        manualBaselines = []
+        log = []
+        lastRefreshAt = nil
+        reindex()
+        rebuildOverrides()
+        saveParcels()
+        saveLog()
+        saveState()
+        pushCloud()
+        rebuild()
+        Task { await self.updateRemindersAndBadge() }
+    }
+
+    public func clearLog() {
+        log = []
+        deps.httpLog?.clear()
+        saveLog()
+    }
+
+    // MARK: Wnętrze
+
+    /// Jedyna droga zmiany konfiguracji: zapis lokalny, iCloud i przeliczenie listy.
+    private func mutate(_ change: (inout SyncedConfig, Date) -> Void) {
+        var copy = config
+        change(&copy, deps.now())
+        guard copy != config else { return }
+        config = copy
+        rebuildOverrides()
+        saveState()
+        pushCloud()
+        rebuild()
+    }
+
+    private func pushCloud() {
+        guard !isDemo, settings.iCloudSyncEnabled, let cloud = deps.cloud else { return }
+        config.write(to: cloud)
+    }
+
+    private func rebuildOverrides() {
+        var map: [String: ParcelOverride] = [:]
+        for override in config.overrides.items {
+            map[override.id] = override
+        }
+        overridesByID = map
+    }
+
+    private func reindex() {
+        var index: [String: Int] = [:]
+        for (offset, tracked) in parcels.enumerated() {
+            index[tracked.id] = offset
+        }
+        parcelIndex = index
+        if overridesByID.isEmpty, !config.overrides.items.isEmpty {
+            rebuildOverrides()
+        }
+    }
+
+    func listInput() -> ListInput {
+        ListInput(parcels: parcels, overrides: overridesByID, profiles: config.profiles.items, accounts: config.accounts.items,
+                  manual: config.manual.items, prefs: config.listPrefs.value, settings: config.settings.value,
+                  searchText: searchText, now: deps.now(), calendar: deps.calendar)
+    }
+
+    /// Przelicza listę do wyświetlenia. Wywoływane po każdej zmianie danych oraz co minutę przez widok
+    /// (żeby „dziś / jutro” i odliczanie terminów były aktualne).
+    public func rebuild() {
+        let fresh = ListOrganizer.organize(listInput())
+        if fresh != snapshot {
+            snapshot = fresh
+        }
+    }
+
+    private func appendLog(_ entry: SyncLogEntry, save: Bool = true) {
+        log.insert(entry, at: 0)
+        if log.count > Self.logLimit {
+            log.removeLast(log.count - Self.logLimit)
+        }
+        if save { saveLog() }
+    }
+
+    private func saveState() {
+        guard !isDemo else { return }
+        let state = LocalState(config: config, syncStates: syncStates, manualAttempts: manualAttempts,
+                               manualBaselines: manualBaselines, lastRefreshAt: lastRefreshAt)
+        if let data = try? AppJSON.encode(state) {
+            try? deps.files.write(Self.stateFile, data)
+        }
+    }
+
+    private func saveParcels() {
+        guard !isDemo else { return }
+        if let data = try? AppJSON.encode(parcels) {
+            try? deps.files.write(Self.parcelsFile, data)
+        }
+    }
+
+    private func saveLog() {
+        guard !isDemo else { return }
+        if let data = try? AppJSON.encode(log) {
+            try? deps.files.write(Self.logFile, data)
+        }
+    }
+
+    /// Zastępuje cały stan danymi demonstracyjnymi (tylko w trybie demo).
+    func loadDemo(config: SyncedConfig, parcels: [TrackedParcel], syncStates: [String: AccountSyncState], log: [SyncLogEntry]) {
+        self.config = config
+        self.parcels = parcels
+        self.syncStates = syncStates
+        self.log = log
+        lastRefreshAt = deps.now().addingTimeInterval(-140)
+        rebuildOverrides()
+        reindex()
+        rebuild()
+    }
+}
+
+/// Czyszczenie numeru przesyłki wpisanego przez użytkownika.
+public enum CarrierNumber {
+    /// Usuwa spacje i myślniki, zamienia na wielkie litery.
+    public static func clean(_ input: String) -> String {
+        Parcel.normalizeNumber(input)
+    }
+}

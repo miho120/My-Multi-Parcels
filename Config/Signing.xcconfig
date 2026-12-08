@@ -1,0 +1,12 @@
+// Podpisywanie aplikacji.
+//
+// Własne ustawienia (Team ID, ewentualnie inny identyfikator pakietu) wpisz do pliku
+// Config/Local.xcconfig — jest w .gitignore, więc `git pull` nigdy go nie nadpisze. Przykład:
+//
+//     DEVELOPMENT_TEAM = ABCDE12345
+//     PRODUCT_BUNDLE_IDENTIFIER = pl.twojanazwa.MyMultiParcels
+
+PRODUCT_BUNDLE_IDENTIFIER = com.miho120.MyMultiParcels
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"
