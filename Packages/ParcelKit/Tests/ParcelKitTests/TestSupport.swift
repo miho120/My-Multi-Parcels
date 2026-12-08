@@ -30,11 +30,16 @@ final class FakeTransport: HTTPTransport, @unchecked Sendable {
         lock.unlock()
     }
 
-    func send(_ request: HTTPRequest) async throws -> HTTPResponse {
+    /// Zapisuje żądanie i zwraca aktualne handlery (blokada poza kontekstem asynchronicznym).
+    private func record(_ request: HTTPRequest) -> [Handler] {
         lock.lock()
+        defer { lock.unlock() }
         recorded.append(request)
-        let current = handlers
-        lock.unlock()
+        return handlers
+    }
+
+    func send(_ request: HTTPRequest) async throws -> HTTPResponse {
+        let current = record(request)
         for handler in current.reversed() {
             if let response = handler(request) {
                 return response
