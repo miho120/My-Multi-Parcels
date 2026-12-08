@@ -27,3 +27,6 @@ Config/Local.xcconfig
 __pycache__/
 *.pyc
 node_modules/
+
+# Robocze kopie narzędzi
+.claude/
