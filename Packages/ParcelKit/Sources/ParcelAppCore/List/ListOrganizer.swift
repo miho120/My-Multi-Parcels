@@ -3,9 +3,16 @@ import ParcelKit
 
 /// Kolorowa etykieta numeru telefonu na karcie paczki.
 public struct ProfileTag: Hashable, Sendable, Identifiable {
+    /// Początek identyfikatora etykiety paczki udostępnionej przez inną osobę.
+    public static let sharedPrefix = "shared:"
+    public static let sharedColorHex = "#8E8E93"
+
     public var id: String
     public var name: String
     public var colorHex: String
+
+    /// Etykieta z numerem osoby, która udostępniła paczkę — nie numerem użytkownika.
+    public var isShared: Bool { id.hasPrefix(ProfileTag.sharedPrefix) }
 
     public init(id: String, name: String, colorHex: String) {
         self.id = id
@@ -59,6 +66,9 @@ public struct ParcelRowModel: Identifiable, Hashable, Sendable {
     public var isUnread: Bool
     public var hasCustomName: Bool
     public var eta: ETAEstimate?
+
+    /// Paczka udostępniona przez inną osobę (etykieta pokazuje jej numer).
+    public var isShared: Bool { tags.contains(where: \.isShared) }
 }
 
 /// Sekcja listy (grupa paczek).
@@ -151,7 +161,8 @@ public enum ListOrganizer {
                 continue
             }
             let hidden = isHidden(tracked, override: override, settings: input.settings, now: input.now)
-            let item = makeItem(tracked, override: override, profiles: profiles, hidden: hidden, input: input, formatter: formatter)
+            let item = makeItem(tracked, override: override, profiles: profiles, hidden: hidden, input: input, formatter: formatter,
+                                sharedOrigin: resolver.sharedOrigin(for: tracked))
             if hidden {
                 snapshot.hiddenCount += 1
                 if !input.prefs.showHidden {
@@ -226,7 +237,7 @@ public enum ListOrganizer {
     }
 
     static func makeItem(_ tracked: TrackedParcel, override: ParcelOverride?, profiles: [PhoneProfile], hidden: Bool,
-                         input: ListInput, formatter: DayFormatter) -> Item {
+                         input: ListInput, formatter: DayFormatter, sharedOrigin: SharedOrigin? = nil) -> Item {
         let parcel = tracked.parcel
         let now = input.now
         let customName = override?.customName?.nilIfBlank
@@ -302,7 +313,11 @@ public enum ListOrganizer {
             }
         }
 
-        let tags = profiles.map { ProfileTag(id: $0.id, name: $0.displayName, colorHex: $0.colorHex) }
+        var tags = profiles.map { ProfileTag(id: $0.id, name: $0.displayName, colorHex: $0.colorHex) }
+        // Paczka udostępniona przez kogoś: zamiast własnego numeru pokazujemy numer tej osoby.
+        if tags.isEmpty, let origin = sharedOrigin {
+            tags = [ProfileTag(id: ProfileTag.sharedPrefix + (origin.phone ?? ""), name: origin.label, colorHex: ProfileTag.sharedColorHex)]
+        }
         // Opis od przewoźnika bywa długi („Umieszczona w automacie Paczkomat…”) — na etykiecie statusu zostaje wtedy
         // krótka nazwa znormalizowanego statusu, a pełny opis jest na osi czasu.
         var statusText = LT(parcel.statusText?.nilIfBlank
@@ -552,6 +567,13 @@ public enum ListOrganizer {
                 sections.append(section(id: "profile:\(profile.id)", title: profile.displayName, colorHex: profile.colorHex,
                                         symbol: "phone.fill", members))
             }
+            // Paczki udostępnione przez inne osoby: osobna grupa, bo ich numery nie należą do użytkownika.
+            let shared = remaining.filter { $0.row.isShared }
+            if !shared.isEmpty {
+                remaining.removeAll { $0.row.isShared }
+                sections.append(section(id: "profile:shared", title: L("Udostępnione"), colorHex: ProfileTag.sharedColorHex,
+                                        symbol: "square.and.arrow.down", shared))
+            }
             if !remaining.isEmpty {
                 sections.append(section(id: "profile:none", title: L("Bez numeru"), symbol: "number", remaining))
             }
@@ -587,6 +609,7 @@ public struct ProfileResolver: Sendable {
     private let accountProfile: [String: String]
     private let manualProfile: [String: String]
     private let profileByPhone: [String: String]
+    private let sharedOrigins: [String: SharedOrigin]
 
     public init(profiles: [PhoneProfile], accounts: [CarrierAccount], manual: [ManualParcel]) {
         sortedProfiles = profiles.sorted { lhs, rhs in
@@ -604,11 +627,25 @@ public struct ProfileResolver: Sendable {
             }
         }
         manualProfile = byManual
+        var shared: [String: SharedOrigin] = [:]
+        for parcel in manual {
+            if let origin = parcel.sharedFrom {
+                shared[parcel.id] = origin
+            }
+        }
+        sharedOrigins = shared
         var byPhone: [String: String] = [:]
         for profile in profiles where byPhone[profile.phone] == nil {
             byPhone[profile.phone] = profile.id
         }
         profileByPhone = byPhone
+    }
+
+    /// Skąd przyszła paczka dodana z udostępnienia; `nil` dla pozostałych oraz dla paczek, które użytkownik
+    /// ma też na własnym koncie przewoźnika.
+    public func sharedOrigin(for tracked: TrackedParcel) -> SharedOrigin? {
+        guard tracked.accountIDs.isEmpty else { return nil }
+        return sharedOrigins[tracked.id]
     }
 
     /// Numery paczki w kolejności ustawionej przez użytkownika.

@@ -83,12 +83,17 @@ public enum ParcelMerger {
         var changes: [String: ParcelChange] = [:]
         var touched = Set<String>()
 
-        func apply(_ fresh: Parcel, accountID: String?, isBaseline: Bool) {
+        func apply(_ fresh: Parcel, accountID: String?, isBaseline: Bool, isShared: Bool = false) {
             let id = fresh.id
             if var tracked = byID[id] {
                 let old = tracked.parcel
                 // Ta sama paczka z dwóch źródeł w jednym przebiegu: zostaje bogatszy / nowszy zapis.
-                let merged = touched.contains(id) ? richer(old, fresh) : carryingForward(fresh, from: old)
+                var merged = touched.contains(id) ? richer(old, fresh) : carryingForward(fresh, from: old)
+                // Paczka z udostępnienia bez własnego konta: publiczne śledzenie nie zna kodu odbioru
+                // i bywa spóźnione względem tego, co przekazała druga osoba.
+                if isShared, accountID == nil, tracked.accountIDs.isEmpty {
+                    merged = keepingShared(merged, from: old)
+                }
                 tracked.parcel = merged
                 tracked.lastSeenAt = now
                 tracked.goneAt = nil
@@ -154,7 +159,7 @@ public enum ParcelMerger {
 
         for fetch in manual {
             if let parcel = fetch.parcel {
-                apply(parcel, accountID: nil, isBaseline: fetch.isBaseline)
+                apply(parcel, accountID: nil, isBaseline: fetch.isBaseline, isShared: fetch.manual.sharedFrom != nil)
             } else if byID[fetch.manual.id] == nil {
                 // Numer jeszcze nieznany przewoźnikowi — paczka i tak jest na liście.
                 let record = placeholder(for: fetch.manual, now: now)
@@ -271,6 +276,41 @@ public enum ParcelMerger {
         if fresh.statusChangedAt == nil, fresh.status == old.status {
             result.statusChangedAt = old.statusChangedAt
         }
+        return result
+    }
+
+    /// Świeży zapis paczki z udostępnienia: zostają dane, które zna tylko osoba udostępniająca (kod, termin),
+    /// a status nie cofa się do wcześniejszego etapu.
+    static func keepingShared(_ merged: Parcel, from old: Parcel) -> Parcel {
+        var result = merged
+        if old.status.progressRank > merged.status.progressRank {
+            result.status = old.status
+            result.rawStatus = old.rawStatus
+            result.statusText = old.statusText
+            result.statusChangedAt = old.statusChangedAt
+        }
+        if !result.status.isTerminal {
+            result.pickupCode = merged.pickupCode?.nilIfBlank ?? old.pickupCode
+            result.qrCode = merged.qrCode?.nilIfBlank ?? old.qrCode
+            result.pickupDeadline = merged.pickupDeadline ?? old.pickupDeadline
+        }
+        return result
+    }
+
+    /// Nakłada stan z udostępnienia na paczkę, która już jest na liście (np. dodaną wcześniej ręcznie).
+    static func applyingShared(_ snapshot: Parcel, to old: Parcel) -> Parcel {
+        var result = old
+        if snapshot.status.progressRank >= old.status.progressRank {
+            result.status = snapshot.status
+            result.rawStatus = nil
+            result.statusText = snapshot.statusText
+            result.statusChangedAt = snapshot.statusChangedAt
+        }
+        result.sender = old.sender?.nilIfBlank ?? snapshot.sender
+        result.pickupPoint = snapshot.pickupPoint ?? old.pickupPoint
+        result.pickupCode = snapshot.pickupCode?.nilIfBlank ?? old.pickupCode
+        result.qrCode = snapshot.qrCode?.nilIfBlank ?? old.qrCode
+        result.pickupDeadline = snapshot.pickupDeadline ?? old.pickupDeadline
         return result
     }
 

@@ -81,15 +81,18 @@ public struct ManualParcel: Codable, Identifiable, Hashable, Sendable {
     public var addedAt: Date
     /// `true`, gdy użytkownik dodał numer paczki, którą sam nadał (brak pola = paczka do użytkownika).
     public var outgoing: Bool?
+    /// Paczka przyszła z udostępnienia od innej osoby (brak pola = dodana zwyczajnie po numerze).
+    public var sharedFrom: SharedOrigin?
 
     public init(carrier: Carrier, number: String, profileID: String? = nil, addedAt: Date,
-                direction: ParcelDirection = .incoming) {
+                direction: ParcelDirection = .incoming, sharedFrom: SharedOrigin? = nil) {
         self.id = Parcel.makeID(carrier: carrier, number: number)
         self.carrier = carrier
         self.number = number
         self.profileID = profileID
         self.addedAt = addedAt
         self.outgoing = direction == .outgoing ? true : nil
+        self.sharedFrom = sharedFrom
     }
 
     public var direction: ParcelDirection { outgoing == true ? .outgoing : .incoming }

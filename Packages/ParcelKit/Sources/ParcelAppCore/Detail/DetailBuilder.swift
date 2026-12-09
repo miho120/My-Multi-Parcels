@@ -180,13 +180,14 @@ public struct ParcelDetailModel: Sendable, Equatable {
 
 public enum DetailBuilder {
     public static func make(tracked: TrackedParcel, override: ParcelOverride?, profiles: [PhoneProfile], settings: AppSettings,
-                            canAutoTrack: Bool, now: Date, calendar: Calendar = .current) -> ParcelDetailModel {
+                            canAutoTrack: Bool, now: Date, calendar: Calendar = .current,
+                            sharedOrigin: SharedOrigin? = nil) -> ParcelDetailModel {
         let parcel = tracked.parcel
         let formatter = DayFormatter(calendar: calendar)
         let input = ListInput(parcels: [], settings: settings, now: now, calendar: calendar)
         let hidden = override?.isHidden ?? false
         let row = ListOrganizer.makeItem(tracked, override: override, profiles: profiles, hidden: hidden, input: input,
-                                         formatter: formatter).row
+                                         formatter: formatter, sharedOrigin: sharedOrigin).row
 
         let outgoing = parcel.isOutgoing
         var deadlineText: String?
@@ -243,6 +244,10 @@ public enum DetailBuilder {
         if !profiles.isEmpty {
             sourceLabel = L("Numer telefonu")
             sourceText = profiles.map { "\($0.displayName) (\(PhoneNumber.formatted($0.phone)))" }.joined(separator: ", ")
+        } else if let sharedOrigin {
+            sourceLabel = L("Udostępniona przez")
+            let day = formatter.relativeDay(sharedOrigin.sharedAt, now: now)
+            sourceText = sharedOrigin.phone.map { "\(PhoneNumber.formatted($0)) · \(day)" } ?? day
         } else if tracked.isManual && tracked.accountIDs.isEmpty {
             sourceLabel = L("Źródło")
             sourceText = L("Dodana ręcznie")
@@ -317,7 +322,7 @@ extension AppStore {
         let manual = manualParcel(id)
         var model = DetailBuilder.make(tracked: record, override: overrides[id], profiles: profiles(for: record),
                                        settings: settings, canAutoTrack: manual.map(canAutoTrack) ?? true, now: deps.now(),
-                                       calendar: deps.calendar)
+                                       calendar: deps.calendar, sharedOrigin: resolver.sharedOrigin(for: record))
         model.canOpenRemotely = canOpenRemotely(id)
         return model
     }

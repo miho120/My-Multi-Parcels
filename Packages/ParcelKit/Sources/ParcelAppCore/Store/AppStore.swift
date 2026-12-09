@@ -54,6 +54,20 @@ public struct RefreshSummary: Sendable, Equatable {
     public init() {}
 }
 
+/// Wynik dodania udostępnionej paczki.
+public enum SharedImportResult: Equatable, Sendable {
+    case added(String)
+    case updated(String)
+    /// Paczka jest już na liście z własnego konta przewoźnika — nic nie zmieniono.
+    case alreadyTracked(String)
+
+    public var parcelID: String {
+        switch self {
+        case .added(let id), .updated(let id), .alreadyTracked(let id): return id
+        }
+    }
+}
+
 public enum StoreError: Error, Equatable, CustomStringConvertible {
     case invalidPhone
     case duplicatePhone
@@ -271,7 +285,8 @@ public final class AppStore {
             guard let record = tracked(id) else { return nil }
             let formatter = DayFormatter(calendar: deps.calendar)
             return ListOrganizer.makeItem(record, override: overridesByID[id], profiles: profiles(for: record),
-                                          hidden: overridesByID[id]?.isHidden ?? false, input: listInput(), formatter: formatter).row
+                                          hidden: overridesByID[id]?.isHidden ?? false, input: listInput(), formatter: formatter,
+                                          sharedOrigin: resolver.sharedOrigin(for: record)).row
         }()
     }
 
@@ -510,6 +525,69 @@ public final class AppStore {
             config.manual.remove(id: id, at: now)
             config.overrides.remove(id: id, at: now)
         }
+    }
+
+    // MARK: Udostępnianie
+
+    /// Stan paczki do przekazania innej osobie (AirDrop, komunikator, SMS, kod QR).
+    public func sharedParcel(_ id: String, options: ParcelShareOptions = ParcelShareOptions()) -> SharedParcel? {
+        guard let record = tracked(id) else { return nil }
+        let parcel = record.parcel
+        let name = overridesByID[id]?.customName?.nilIfBlank ?? parcel.carrierTitle?.nilIfBlank
+        // Numer telefonu, do którego paczka jest przypisana u udostępniającego; cudzego numeru nie przekazujemy dalej.
+        let phone = options.includesPhone ? profiles(for: record).first?.phone : nil
+        return SharedParcel(
+            carrier: parcel.carrier, number: parcel.trackingNumber, name: name, status: parcel.status,
+            statusText: parcel.statusText?.nilIfBlank
+                ?? StatusNormalizer.displayText(raw: parcel.rawStatus, carrier: parcel.carrier, status: parcel.status),
+            sender: parcel.sender?.nilIfBlank,
+            pickupCode: options.includesPickupCode ? parcel.pickupCode?.nilIfBlank : nil,
+            qrCode: options.includesPickupCode ? parcel.qrCode?.nilIfBlank : nil,
+            pickupDeadline: parcel.pickupDeadline, pickupPoint: parcel.pickupPoint, phone: phone, sharedAt: deps.now())
+    }
+
+    /// Dodaje paczkę udostępnioną przez inną osobę. Numer tej osoby jest etykietą na liście paczek,
+    /// ale nie staje się numerem w zakładce „Numery”.
+    @discardableResult
+    public func importShared(_ shared: SharedParcel) -> SharedImportResult {
+        let id = shared.id
+        let now = deps.now()
+        // Paczkę z własnego konta przewoźnika znamy lepiej niż z cudzego opisu.
+        if let existing = tracked(id), !existing.accountIDs.isEmpty {
+            return .alreadyTracked(id)
+        }
+        let snapshot = shared.makeParcel()
+        let result: SharedImportResult
+        if let index = parcels.firstIndex(where: { $0.id == id }) {
+            parcels[index].parcel = ParcelMerger.applyingShared(snapshot, to: parcels[index].parcel)
+            parcels[index].isManual = true
+            parcels[index].goneAt = nil
+            parcels[index].changedAt = now
+            result = .updated(id)
+        } else {
+            var record = TrackedParcel(parcel: snapshot, isManual: true, firstSeenAt: now)
+            record.changedAt = now
+            parcels.append(record)
+            result = .added(id)
+        }
+        reindex()
+        saveParcels()
+        let origin = SharedOrigin(phone: shared.phone, sharedAt: shared.sharedAt)
+        mutate { config, now in
+            var manual = config.manual.items.first { $0.id == id }
+                ?? ManualParcel(carrier: shared.carrier, number: shared.number, addedAt: now)
+            manual.sharedFrom = origin
+            config.manual.upsert(manual, at: now)
+            if let name = shared.name?.nilIfBlank {
+                var override = config.overrides.items.first { $0.id == id } ?? ParcelOverride(id: id)
+                if override.customName?.nilIfBlank == nil {
+                    override.customName = name
+                    config.overrides.upsert(override, at: now)
+                }
+            }
+        }
+        rebuild()
+        return result
     }
 
     // MARK: Lista i ustawienia
