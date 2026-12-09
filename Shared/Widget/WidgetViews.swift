@@ -104,7 +104,7 @@ struct SmallParcelWidget: View {
                         .minimumScaleFactor(0.8)
                 }
                 Spacer(minLength: 0)
-                CarrierTile(carrier: row.carrier, size: 24)
+                CarrierIcon(carrier: row.carrier, size: 24)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -163,13 +163,13 @@ struct WidgetSummaryBar: View {
     }
 }
 
-/// Wiersz listy: kafelek przewoźnika, nazwa, znak statusu z terminem i kropka numeru.
+/// Wiersz listy: znak przewoźnika, nazwa, znak statusu z terminem i kropka numeru.
 struct WidgetParcelRow: View {
     let row: WidgetRow
 
     var body: some View {
         HStack(spacing: 9) {
-            CarrierTile(carrier: row.carrier, size: 24)
+            CarrierIcon(carrier: row.carrier, size: 24)
             VStack(alignment: .leading, spacing: 2) {
                 Text(row.title)
                     .font(DSFont.secondaryStrong)

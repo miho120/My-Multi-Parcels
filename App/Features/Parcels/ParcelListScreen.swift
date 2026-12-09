@@ -225,11 +225,11 @@ struct ParcelSectionHeader: View {
         .accessibilityAddTraits(.isHeader)
     }
 
-    /// Znak grupy: status (dla grup po statusie), kafelek przewoźnika albo kropka numeru.
+    /// Znak grupy: status (dla grup po statusie), znak przewoźnika albo kropka numeru.
     @ViewBuilder
     private var icon: some View {
         if let carrier = section.carrier {
-            CarrierTile(carrier: carrier, size: 18)
+            CarrierIcon(carrier: carrier, size: 18)
         } else if let hex = section.colorHex {
             Circle()
                 .fill(Color(hex: hex))

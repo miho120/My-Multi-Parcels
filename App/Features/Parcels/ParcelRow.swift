@@ -2,13 +2,13 @@ import SwiftUI
 import ParcelKit
 import ParcelAppCore
 
-/// Wiersz paczki: kafelek przewoźnika, nazwa ze znacznikiem numeru, a pod spodem status, termin i kod.
+/// Wiersz paczki: znak przewoźnika, nazwa ze znacznikiem numeru, a pod spodem status, termin i kod.
 struct ParcelRow: View {
     let row: ParcelRowModel
 
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
-            CarrierTile(carrier: row.carrier, size: 34)
+            CarrierIcon(carrier: row.carrier, size: 34)
                 .overlay(alignment: .topTrailing) {
                     if row.isUnread {
                         unreadBadge
@@ -41,7 +41,7 @@ struct ParcelRow: View {
         }
     }
 
-    /// Nieprzeczytana zmiana: znaczek na rogu kafelka, żeby nie mylił się z kropką numeru.
+    /// Nieprzeczytana zmiana: znaczek na rogu znaku przewoźnika, żeby nie mylił się z kropką numeru.
     private var unreadBadge: some View {
         Circle()
             .fill(DS.accent)

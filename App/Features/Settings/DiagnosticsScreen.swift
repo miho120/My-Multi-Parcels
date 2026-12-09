@@ -77,7 +77,7 @@ struct DiagnosticsScreen: View {
         let profileName: String = store.profile(account.profileID)?.displayName ?? "—"
         return VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 8) {
-                CarrierTile(carrier: account.carrier, size: 22)
+                CarrierIcon(carrier: account.carrier, size: 22)
                 Text(account.carrier.displayName)
                     .font(DSFont.bodyStrong)
                     .foregroundStyle(DS.text)
