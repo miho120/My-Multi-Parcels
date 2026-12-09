@@ -12,6 +12,8 @@ public struct WidgetData: Codable, Equatable, Sendable {
     public var accounts: [CarrierAccount]
     public var manual: [ManualParcel]
     public var settings: AppSettings
+    /// Kod języka, w którym działa aplikacja — widżet pokazuje teksty w tym samym (`nil` w plikach starszych wersji).
+    public var language: String?
 
     /// Nazwa pliku we wspólnym katalogu aplikacji i widżetu.
     public static let fileName = "widget.json"
@@ -19,13 +21,20 @@ public struct WidgetData: Codable, Equatable, Sendable {
     public static let parcelLimit = 60
 
     public init(parcels: [TrackedParcel] = [], overrides: [ParcelOverride] = [], profiles: [PhoneProfile] = [],
-                accounts: [CarrierAccount] = [], manual: [ManualParcel] = [], settings: AppSettings = AppSettings()) {
+                accounts: [CarrierAccount] = [], manual: [ManualParcel] = [], settings: AppSettings = AppSettings(),
+                language: String? = nil) {
         self.parcels = parcels
         self.overrides = overrides
         self.profiles = profiles
         self.accounts = accounts
         self.manual = manual
         self.settings = settings
+        self.language = language
+    }
+
+    /// Język dla widżetu: ten z aplikacji, a bez niego najlepiej pasujący do języków systemu.
+    public static func language(of data: WidgetData?, preferred: [String]) -> AppLanguage {
+        LanguageChoice.resolve(stored: data?.language, preferred: preferred)
     }
 
     /// Wybiera z danych aplikacji to, co widać na liście „Aktywne” przy domyślnym sortowaniu.
@@ -63,7 +72,7 @@ public struct WidgetData: Codable, Equatable, Sendable {
         settings.hideDeadLabels = input.settings.hideDeadLabels
         settings.showEstimates = input.settings.showEstimates
         return WidgetData(parcels: parcels, overrides: overrides, profiles: profiles, accounts: accounts,
-                          manual: manual, settings: settings)
+                          manual: manual, settings: settings, language: L10n.language.rawValue)
     }
 
     /// Kopia paczki bez danych, których widżet nie pokazuje, i bez pól zmieniających się przy każdym odświeżeniu

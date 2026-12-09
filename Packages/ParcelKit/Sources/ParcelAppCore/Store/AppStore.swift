@@ -103,6 +103,8 @@ public final class AppStore {
     public private(set) var apiKeys: APIKeys
     /// Dom użytkownika — dla przypomnienia po powrocie. Zapisany tylko na tym urządzeniu.
     public private(set) var homePlace: SavedPlace?
+    /// Ustawienia tego urządzenia (blokada, język, samouczek) — poza synchronizacją iCloud.
+    public private(set) var device: DeviceSettings
     public let isDemo: Bool
 
     @ObservationIgnored public let deps: AppDependencies
@@ -165,6 +167,7 @@ public final class AppStore {
         } else {
             homePlace = nil
         }
+        device = DeviceSettings.load(from: deps.files)
         reconcileAccountStates()
         reindex()
         rebuild()
@@ -650,6 +653,21 @@ public final class AppStore {
         Task { await self.updateRemindersAndBadge() }
     }
 
+    /// Zmienia ustawienia tego urządzenia (blokada, język, samouczek, CarPlay).
+    public func updateDevice(_ change: (inout DeviceSettings) -> Void) {
+        var updated = device
+        change(&updated)
+        guard updated != device else { return }
+        device = updated
+        saveDevice()
+    }
+
+    /// Po zmianie języka: lista, widżet i zaplanowane przypomnienia dostają teksty w nowym języku.
+    public func languageDidChange() {
+        rebuild()
+        Task { await self.updateRemindersAndBadge() }
+    }
+
     /// Zapisuje (albo usuwa, dla `nil`) miejsce „dom” i od razu przeplanowuje przypomnienia.
     public func setHomePlace(_ place: SavedPlace?) {
         guard place != homePlace else { return }
@@ -1073,6 +1091,11 @@ public final class AppStore {
         lastRefreshAt = nil
         homePlace = nil
         savePlaces()
+        // Język zostaje — to preferencja telefonu, nie dane. Blokada i samouczek wracają do stanu początkowego.
+        var freshDevice = DeviceSettings()
+        freshDevice.languageCode = device.languageCode
+        device = freshDevice
+        saveDevice()
         reindex()
         rebuildOverrides()
         saveParcels()
@@ -1180,6 +1203,13 @@ public final class AppStore {
         guard !isDemo else { return }
         if let data = try? AppJSON.encode(parcels) {
             try? deps.files.write(Self.parcelsFile, data)
+        }
+    }
+
+    private func saveDevice() {
+        guard !isDemo else { return }
+        if let data = try? AppJSON.encode(device) {
+            try? deps.files.write(DeviceSettings.fileName, data)
         }
     }
 
