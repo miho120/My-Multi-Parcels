@@ -10,6 +10,10 @@ public struct AccountOutcome: Sendable {
     public var needsLogin: Bool
     public var rateLimited: Bool
     public var durationMs: Int
+    /// Czy `parcels` zawiera komplet paczek nadanych (osobne zapytanie mogło się nie powieść).
+    public var includesSent: Bool = true
+    /// Dlaczego nie udało się pobrać paczek nadanych — do dziennika; konto mimo to jest zsynchronizowane.
+    public var sentErrorMessage: String?
 
     public var isSuccess: Bool { parcels != nil }
 }
@@ -42,6 +46,8 @@ public struct RefreshEngine: Sendable {
     public var now: @Sendable () -> Date
     /// Limit czasu na jedno konto (zadania w tle mają ok. 30 s na całość).
     public var accountTimeout: TimeInterval
+    /// Limit czasu na dodatkowe zapytanie o paczki nadane.
+    public var sentTimeout: TimeInterval = 20
 
     public init(transport: HTTPTransport, secretStore: SecretStore,
                 providerFor: @escaping @Sendable (Carrier) -> CarrierProvider?,
@@ -125,7 +131,26 @@ public struct RefreshEngine: Sendable {
             let parcels = try await Self.withTimeout(accountTimeout) {
                 try await provider.fetchParcels(context)
             }
-            return outcome(parcels: parcels)
+            guard let sender = provider as? SentParcelsProvider else {
+                return outcome(parcels: parcels)
+            }
+            // Paczki nadane to dodatek: ich błąd nie może zabrać z listy paczek odbieranych.
+            do {
+                let sent = try await Self.withTimeout(min(accountTimeout, sentTimeout)) {
+                    try await sender.fetchSentParcels(context)
+                }
+                let marked = sent.map { parcel -> Parcel in
+                    var copy = parcel
+                    copy.direction = .outgoing
+                    return copy
+                }
+                return outcome(parcels: parcels + marked)
+            } catch {
+                var result = outcome(parcels: parcels)
+                result.includesSent = false
+                result.sentErrorMessage = error is TimeoutError ? "Przekroczono czas oczekiwania" : error.userMessage
+                return result
+            }
         } catch let error as CarrierError {
             switch error {
             case .needsLogin: return outcome(error: error.description, needsLogin: true)
@@ -176,9 +201,11 @@ public struct RefreshEngine: Sendable {
                 try await tracker.track(number: manual.number, keys: keys, http: http)
             }
             // Numer zapisany przez użytkownika jest kluczem paczki — także gdy przewoźnik zwróci inną pisownię.
+            // Publiczne śledzenie nie zna kierunku: wie go tylko użytkownik, który dodał numer.
             var normalized = parcel
-            if var found = normalized, found.id != manual.id {
+            if var found = normalized {
                 found.id = manual.id
+                found.direction = manual.direction
                 normalized = found
             }
             return ManualOutcome(manual: manual, parcel: normalized, errorMessage: nil, completed: true)

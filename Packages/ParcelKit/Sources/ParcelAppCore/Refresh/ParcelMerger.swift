@@ -9,12 +9,20 @@ public struct AccountFetch: Sendable {
     public var parcels: [Parcel]?
     /// Pierwsza udana synchronizacja konta: paczki są „linią bazową” i nie generują powiadomień.
     public var isBaseline: Bool
+    /// Czy `parcels` zawiera komplet paczek nadanych. `false`, gdy osobne zapytanie o nadane się nie powiodło —
+    /// wtedy brak paczki nadanej w wyniku nie znaczy, że zniknęła u przewoźnika.
+    public var includesSent: Bool
+    /// Paczki nadane po raz pierwszy pobrane z tego konta: są linią bazową niezależnie od `isBaseline`.
+    public var isSentBaseline: Bool
 
-    public init(accountID: String, carrier: Carrier, parcels: [Parcel]?, isBaseline: Bool = false) {
+    public init(accountID: String, carrier: Carrier, parcels: [Parcel]?, isBaseline: Bool = false,
+                includesSent: Bool = true, isSentBaseline: Bool = false) {
         self.accountID = accountID
         self.carrier = carrier
         self.parcels = parcels
         self.isBaseline = isBaseline
+        self.includesSent = includesSent
+        self.isSentBaseline = isSentBaseline
     }
 }
 
@@ -122,11 +130,14 @@ public enum ParcelMerger {
             var present = Set<String>()
             for parcel in parcels {
                 present.insert(parcel.id)
-                apply(parcel, accountID: fetch.accountID, isBaseline: fetch.isBaseline)
+                apply(parcel, accountID: fetch.accountID,
+                      isBaseline: fetch.isBaseline || (parcel.isOutgoing && fetch.isSentBaseline))
             }
             // Paczki, których konto już nie zwraca.
             for id in order {
                 guard var tracked = byID[id], tracked.accountIDs.contains(fetch.accountID), !present.contains(id) else { continue }
+                // Lista nadanych nie doszła — o paczkach nadanych nic nowego nie wiemy.
+                if tracked.parcel.isOutgoing, !fetch.includesSent { continue }
                 let count = (tracked.misses[fetch.accountID] ?? 0) + 1
                 if count >= missesBeforeGone {
                     tracked.accountIDs.removeAll { $0 == fetch.accountID }
@@ -146,9 +157,9 @@ public enum ParcelMerger {
                 apply(parcel, accountID: nil, isBaseline: fetch.isBaseline)
             } else if byID[fetch.manual.id] == nil {
                 // Numer jeszcze nieznany przewoźnikowi — paczka i tak jest na liście.
-                let placeholder = Parcel(carrier: fetch.manual.carrier, trackingNumber: fetch.manual.number, status: .unknown)
-                byID[placeholder.id] = TrackedParcel(parcel: placeholder, isManual: true, firstSeenAt: now)
-                order.append(placeholder.id)
+                let record = placeholder(for: fetch.manual, now: now)
+                byID[record.id] = record
+                order.append(record.id)
             }
         }
 
@@ -225,7 +236,8 @@ public enum ParcelMerger {
 
     /// Dodaje do listy paczkę ręczną przed pierwszym odpytaniem przewoźnika.
     public static func placeholder(for manual: ManualParcel, now: Date) -> TrackedParcel {
-        let parcel = Parcel(carrier: manual.carrier, trackingNumber: manual.number, status: .unknown)
+        var parcel = Parcel(carrier: manual.carrier, trackingNumber: manual.number, status: .unknown)
+        parcel.direction = manual.direction
         return TrackedParcel(parcel: parcel, isManual: true, firstSeenAt: now)
     }
 
@@ -242,6 +254,7 @@ public enum ParcelMerger {
     static func carryingForward(_ fresh: Parcel, from old: Parcel) -> Parcel {
         var result = fresh
         result.sender = fresh.sender?.nilIfBlank ?? old.sender
+        result.recipient = fresh.recipient?.nilIfBlank ?? old.recipient
         result.carrierTitle = fresh.carrierTitle?.nilIfBlank ?? old.carrierTitle
         result.recipientPhone = fresh.recipientPhone?.nilIfBlank ?? old.recipientPhone
         result.shippedAt = fresh.shippedAt ?? old.shippedAt
@@ -272,6 +285,8 @@ public enum ParcelMerger {
         let primary = preferB ? b : a
         let secondary = preferB ? a : b
         var result = carryingForward(primary, from: secondary)
+        // Paczka widoczna i jako odbierana, i jako nadana (wysłana na własny drugi numer) jest przede wszystkim do odebrania.
+        result.direction = a.isOutgoing && b.isOutgoing ? .outgoing : .incoming
         result.pickupCode = primary.pickupCode?.nilIfBlank ?? secondary.pickupCode
         result.qrCode = primary.qrCode?.nilIfBlank ?? secondary.qrCode
         result.pickupDeadline = primary.pickupDeadline ?? secondary.pickupDeadline

@@ -103,6 +103,16 @@ public protocol CarrierProvider: Sendable {
     func fetchParcels(_ context: ProviderContext) async throws -> [Parcel]
 }
 
+/// Dostawca, który paczki nadane przez użytkownika pobiera osobnym zapytaniem.
+///
+/// Rozdzielenie pozwala potraktować to zapytanie jako dodatek: gdy zawiedzie, paczki odbierane z tego samego
+/// konta i tak trafiają na listę. Przewoźnicy, którzy zwracają oba kierunki jedną listą, oznaczają kierunek
+/// od razu w `fetchParcels`.
+public protocol SentParcelsProvider: CarrierProvider {
+    /// Paczki nadane z konta. Kierunek ustawia wywołujący.
+    func fetchSentParcels(_ context: ProviderContext) async throws -> [Parcel]
+}
+
 /// Logowanie natywne: numer telefonu + kod SMS.
 public protocol SMSLoginProvider: CarrierProvider {
     /// Prosi przewoźnika o wysłanie kodu SMS na numer konta.

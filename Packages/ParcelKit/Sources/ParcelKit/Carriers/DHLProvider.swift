@@ -6,7 +6,7 @@ import Foundation
 /// wymaga świeżego, jednorazowego rozwiązania proof-of-work Altcha. Sesja opiera się na tokenie JWT
 /// oraz ciasteczkach: słoik sesji HTTP jest per konto, a jego zawartość trafia do `secrets.cookies`,
 /// żeby przetrwać ponowne uruchomienie aplikacji.
-public struct DHLProvider: SMSLoginProvider {
+public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
     public var carrier: Carrier { .dhl }
 
     public init() {}
@@ -180,6 +180,23 @@ public struct DHLProvider: SMSLoginProvider {
     // MARK: Paczki
 
     public func fetchParcels(_ context: ProviderContext) async throws -> [Parcel] {
+        try await fetchList(tab: Self.incomingTab, context)
+    }
+
+    /// Paczki nadane: ta sama lista co odbierane, tylko z zakładki „wysłane przeze mnie”.
+    public func fetchSentParcels(_ context: ProviderContext) async throws -> [Parcel] {
+        try await fetchList(tab: Self.sentTab, context).map { parcel in
+            var copy = parcel
+            copy.direction = .outgoing
+            return copy
+        }
+    }
+
+    /// Zakładki listy przesyłek w mojdhl.pl: `incoming` („do mnie”) i `send` („ode mnie”).
+    static let incomingTab = "incoming"
+    static let sentTab = "send"
+
+    private func fetchList(tab: String, _ context: ProviderContext) async throws -> [Parcel] {
         await restoreCookies(context)
 
         var shipments: [JSONValue] = []
@@ -191,7 +208,7 @@ public struct DHLProvider: SMSLoginProvider {
                 "page": .int(Int64(page)),
             ]
             let response = try await authorized(context) { token in
-                try Self.request("POST", "user/shipment/v2.1/list/incoming/active/\(page)", body: body, token: token)
+                try Self.request("POST", "user/shipment/v2.1/list/\(tab)/active/\(page)", body: body, token: token)
             }
             try Self.requireSuccess(response)
             let json = try response.json()
@@ -208,7 +225,7 @@ public struct DHLProvider: SMSLoginProvider {
         // Lista nie zawiera punktu odbioru ani kodu — bez szczegółów karta paczki byłaby prawie pusta.
         let results = await Concurrency.map(shipments, limit: Self.detailConcurrency) { item -> Result<JSONValue, CarrierError> in
             do {
-                return .success(try await self.withDetails(item, context))
+                return .success(try await self.withDetails(item, tab: tab, context))
             } catch let error as CarrierError where error.requiresLogin {
                 return .failure(error)
             } catch {
@@ -220,14 +237,17 @@ public struct DHLProvider: SMSLoginProvider {
         await persistCookies(context)
 
         let now = context.now()
-        return try results.compactMap { Self.parcel(from: try $0.get(), now: now) }
+        let outgoing = tab == Self.sentTab
+        return try results.compactMap { Self.parcel(from: try $0.get(), now: now, outgoing: outgoing) }
     }
 
     /// Szczegóły przesyłki nałożone na wpis z listy. Punkt końcowy przyjmuje tylko POST (GET → 405).
-    private func withDetails(_ item: JSONValue, _ context: ProviderContext) async throws -> JSONValue {
+    private func withDetails(_ item: JSONValue, tab: String, _ context: ProviderContext) async throws -> JSONValue {
         guard let number = item["shipmentNumber"].text else { return item }
+        // Strona dopisuje zakładkę także dla odbieranych; tam zostaje sprawdzony adres bez parametru.
+        let suffix = tab == Self.incomingTab ? "" : "?tab=\(tab)"
         let response = try await authorized(context) { token in
-            try Self.request("POST", "user/shipment/v2/details/\(FormEncoding.escape(number))", body: [:], token: token)
+            try Self.request("POST", "user/shipment/v2/details/\(FormEncoding.escape(number))\(suffix)", body: [:], token: token)
         }
         guard response.isSuccess else { return item }
         guard let detail = Self.detailObject(in: response.jsonOrNull, number: number) else { return item }
@@ -254,7 +274,7 @@ public struct DHLProvider: SMSLoginProvider {
 
     // MARK: Mapowanie
 
-    static func parcel(from json: JSONValue, now: Date) -> Parcel? {
+    static func parcel(from json: JSONValue, now: Date, outgoing: Bool = false) -> Parcel? {
         guard let number = json["shipmentNumber"].text else { return nil }
         let selection = selectStatus(primary: json["status"].text, timeline: json.at("menuTimelineLabel.status").text)
         let status = selection.status
@@ -263,7 +283,11 @@ public struct DHLProvider: SMSLoginProvider {
         parcel.rawStatus = selection.raw
         parcel.statusText = StatusNormalizer.displayText(raw: selection.raw, carrier: .dhl, status: status)
         parcel.sender = json["sender"].text ?? json.at("sender.name").text
+        parcel.recipient = json["receiver"].text ?? json.at("receiver.name").text
         parcel.carrierTitle = json["customTitle"].text
+        if outgoing {
+            parcel.direction = .outgoing
+        }
 
         switch json["packageType"].text?.uppercased() {
         case "LOCKER": parcel.deliveryMethod = .locker
@@ -274,7 +298,8 @@ public struct DHLProvider: SMSLoginProvider {
         parcel.destinationPlace = parcel.pickupPoint?.city ?? json.at("courierDeliveryShipmentInfo.city").text
 
         // DHL zwraca PIN od chwili rejestracji przesyłki; ma sens dopiero, gdy paczkę da się odebrać.
-        if status == .outForDelivery || status == .readyForPickup {
+        // Dla paczki nadanej to kod odbiorcy — nadawcy go nie pokazujemy.
+        if !outgoing, status == .outForDelivery || status == .readyForPickup {
             parcel.pickupCode = json["pin"].text
             parcel.qrCode = json["qrCode"].text
         }

@@ -181,8 +181,9 @@ public struct PocztexProvider: WebLoginProvider {
         let response = try await get("/tracking", context)
         try Self.requireSuccess(response)
         let json = try response.json()
+        // Lista niesie też paczki nadane z konta — pole `direction` mówi, które.
         let items = json.list(under: ["packages", "items", "tracking", "data", "content"])
-            .filter { $0.object != nil && !Self.isOutgoing($0) }
+            .filter { $0.object != nil }
 
         let results = await Concurrency.map(items, limit: Self.detailConcurrency) { item -> Result<JSONValue, CarrierError> in
             do {
@@ -199,7 +200,7 @@ public struct PocztexProvider: WebLoginProvider {
         var seen = Set<String>()
         return try results.compactMap { result -> Parcel? in
             let merged = try result.get()
-            guard !Self.isOutgoing(merged), let parcel = Self.parcel(from: merged), seen.insert(parcel.id).inserted else {
+            guard let parcel = Self.parcel(from: merged), seen.insert(parcel.id).inserted else {
                 return nil
             }
             return parcel
@@ -235,6 +236,10 @@ public struct PocztexProvider: WebLoginProvider {
         parcel.statusText = text(json, "state", "status.name", "status.label", "statusName", "statusText", "statusLabel")
             ?? StatusNormalizer.displayText(raw: candidates.first, carrier: .pocztex, status: status)
         parcel.sender = json["senderName"].text
+        parcel.recipient = json["recipientName"].text
+        if isOutgoing(json) {
+            parcel.direction = .outgoing
+        }
         parcel.statusChangedAt = json["stateDate"].date
         parcel.archivedByCarrier = json["archived"].bool == true
 

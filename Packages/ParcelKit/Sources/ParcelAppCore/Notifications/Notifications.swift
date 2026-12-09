@@ -84,6 +84,7 @@ public enum NotificationPlanner {
             guard NotificationPolicy.passesLevel(change, level: settings.notificationLevel, notifyNew: settings.notifyNewParcel) else {
                 continue
             }
+            if change.parcel.isOutgoing, !settings.notifySentParcels { continue }
             let override = overrides[change.parcelID]
             let record = tracked[change.parcelID] ?? TrackedParcel(parcel: change.parcel, accountIDs: change.accountIDs, firstSeenAt: now)
             let profiles = resolver.profiles(for: record)
@@ -101,13 +102,20 @@ public enum NotificationPlanner {
         let name = displayName(parcel, override: override)
         let statusText = parcel.statusText?.nilIfBlank
             ?? StatusNormalizer.displayText(raw: parcel.rawStatus, carrier: parcel.carrier, status: parcel.status)
+        let outgoing = parcel.isOutgoing
         let title: String
         switch change.kind {
-        case .added: title = "\(parcel.carrier.displayName) · Nowa paczka"
-        case .statusChanged: title = "\(parcel.carrier.displayName) · \(parcel.status.label)"
+        case .added: title = "\(parcel.carrier.displayName) · \(outgoing ? "Nowa przesyłka wysłana" : "Nowa paczka")"
+        case .statusChanged: title = "\(parcel.carrier.displayName) · \(statusLabel(parcel))"
         }
         var lines: [String] = []
         switch parcel.status {
+        case .readyForPickup where outgoing:
+            if let point = parcel.pickupPoint?.name?.nilIfBlank {
+                lines.append("Czeka na odbiorcę w: \(point)")
+            }
+        case .outForDelivery where outgoing:
+            lines.append("Kurier jest w drodze do odbiorcy")
         case .readyForPickup:
             if let point = parcel.pickupPoint?.name?.nilIfBlank {
                 lines.append("Czeka w: \(point)")
@@ -137,7 +145,9 @@ public enum NotificationPlanner {
         let body = ([name] + lines).joined(separator: "\n")
         let urgent: Bool
         switch parcel.status {
-        case .readyForPickup, .outForDelivery, .exception: urgent = true
+        // Paczka nadana: pilny jest tylko problem — odbiór i doręczenie dotyczą odbiorcy.
+        case .readyForPickup, .outForDelivery: urgent = !outgoing
+        case .exception: urgent = true
         default: urgent = false
         }
         let eventKey = "\(parcel.status.rawValue)|\(parcel.rawStatus?.uppercased() ?? "")"
@@ -160,7 +170,8 @@ public enum NotificationPlanner {
         var result: [LocalNotification] = []
         for tracked in parcels {
             let parcel = tracked.parcel
-            guard !tracked.isFinished, parcel.status == .readyForPickup, let deadline = parcel.pickupDeadline else { continue }
+            guard !tracked.isFinished, !parcel.isOutgoing, parcel.status == .readyForPickup,
+                  let deadline = parcel.pickupDeadline else { continue }
             let fireDate = deadline.addingTimeInterval(-Double(settings.pickupReminderHours) * 3600)
             guard fireDate > now else { continue }
             let override = overrides[tracked.id]
@@ -191,8 +202,19 @@ public enum NotificationPlanner {
     static func displayName(_ parcel: Parcel, override: ParcelOverride?) -> String {
         if let name = override?.customName?.nilIfBlank { return name }
         if let title = parcel.carrierTitle?.nilIfBlank { return title }
-        if let sender = parcel.sender?.nilIfBlank { return "Paczka od \(sender)" }
+        if let other = parcel.counterparty { return "Paczka \(parcel.isOutgoing ? "do" : "od") \(other)" }
         return "Paczka \(ListOrganizer.shortNumber(parcel.trackingNumber))"
+    }
+
+    /// Nazwa statusu w tytule powiadomienia; dla paczki nadanej z punktu widzenia nadawcy.
+    static func statusLabel(_ parcel: Parcel) -> String {
+        guard parcel.isOutgoing else { return parcel.status.label }
+        switch parcel.status {
+        case .readyForPickup: return "Czeka na odbiorcę"
+        case .delivered: return "Doręczona odbiorcy"
+        case .returned: return "Wraca do Ciebie"
+        default: return parcel.status.label
+        }
     }
 
     /// Krótki, stały identyfikator z dowolnych składników (SHA-256, pierwsze 16 znaków hex).

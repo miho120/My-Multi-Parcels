@@ -5,7 +5,7 @@ import Foundation
 /// Logowanie odbywa się na stronie InPost (OAuth 2 + PKCE): aplikacja otwiera adres z `makeWebLogin`,
 /// przechwytuje adres zwrotny i sama wymienia kod na tokeny. Token odświeżania rotuje, więc każda
 /// nowa para jest utrwalana, zanim zostanie użyta.
-public struct InPostProvider: WebLoginProvider {
+public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
     public init() {}
 
     public var carrier: Carrier { .inpost }
@@ -17,6 +17,9 @@ public struct InPostProvider: WebLoginProvider {
     static let redirectURI = "https://account.inpost-group.com/callback"
     static let tokenURL = apiBase + "/global/oauth2/token"
     static let parcelsURL = apiBase + "/v4/parcels/tracked"
+    /// Paczki nadane. Aplikacja InPost podbija wersje adresów niezależnie od siebie, więc gdy znana wersja
+    /// zniknie (404), próbujemy tej, którą ma dziś lista paczek odbieranych.
+    static let sentURLs = [apiBase + "/v2/parcels/sent", apiBase + "/v4/parcels/sent"]
     static let clientID = "inpost-mobile"
     static let appID = "pl.inpost.inmobile"
     static let userAgent = "InPost-Mobile"
@@ -83,11 +86,29 @@ public struct InPostProvider: WebLoginProvider {
 
     public func fetchParcels(_ context: ProviderContext) async throws -> [Parcel] {
         try await refreshIfNeeded(context)
+        return try await fetchPages(Self.parcelsURL, context).compactMap(Self.parcel(from:))
+    }
+
+    public func fetchSentParcels(_ context: ProviderContext) async throws -> [Parcel] {
+        try await refreshIfNeeded(context)
+        var failure: Error = CarrierError.unexpectedResponse("brak listy paczek nadanych")
+        for address in Self.sentURLs {
+            do {
+                return try await fetchPages(address, context).compactMap(Self.sentParcel(from:))
+            } catch let error as HTTPError where error.statusCode == 404 {
+                failure = error
+            }
+        }
+        throw failure
+    }
+
+    /// Wszystkie strony listy paczek spod `base`, bez powtórzeń, w kolejności od przewoźnika.
+    private func fetchPages(_ base: String, _ context: ProviderContext) async throws -> [JSONValue] {
         var order: [String] = []
         var latest: [String: JSONValue] = [:]
         var cursor: String?
         for _ in 0..<Self.maxPages {
-            var address = Self.parcelsURL
+            var address = base
             if let cursor {
                 address += "?updatedAfter=" + FormEncoding.escape(cursor)
             }
@@ -104,7 +125,7 @@ public struct InPostProvider: WebLoginProvider {
                   let next = page["updatedUntil"].text, next != cursor else { break }
             cursor = next
         }
-        return order.compactMap { latest[$0] }.compactMap(Self.parcel(from:))
+        return order.compactMap { latest[$0] }
     }
 
     /// GET z tokenem konta; po 401 jedno odświeżenie tokenu i jedna ponowna próba.
@@ -256,6 +277,30 @@ public struct InPostProvider: WebLoginProvider {
 
         parcel.events = events(from: json)
         parcel.finalize()
+        return parcel
+    }
+
+    /// Paczka nadana z konta: te same pola co odbierana, plus odbiorca i kod nadania.
+    static func sentParcel(from json: JSONValue) -> Parcel? {
+        guard var parcel = parcel(from: json) else { return nil }
+        parcel.direction = .outgoing
+        parcel.recipient = json.at("receiver.name").text
+        // W starszej wersji listy numer odbiorcy jest napisem, w nowszej obiektem `{prefix, value}`.
+        let phone = json.at("receiver.phoneNumber.value").text ?? json.at("receiver.phoneNumber").text
+        parcel.recipientPhone = phone.map(PhoneNumber.normalize)?.nilIfBlank
+        // Kod odbioru należy do odbiorcy. Nadawca ma kod nadania — do skrytki, zanim paczka ruszy w drogę.
+        parcel.pickupCode = json["quickSendCode"].text
+        // `expiryDate` paczki nadanej to ważność etykiety, a nie termin odbioru.
+        parcel.pickupDeadline = nil
+        if parcel.pickupPoint == nil, let point = pickupPoint(from: json["deliveryPoint"]) {
+            parcel.pickupPoint = point
+            parcel.destinationPlace = point.city
+            parcel.deliveryMethod = .locker
+        }
+        parcel.originPlace = json.at("dropOffPoint.addressDetails.city").text
+        if parcel.status != .delivered {
+            parcel.deliveredAt = nil
+        }
         return parcel
     }
 

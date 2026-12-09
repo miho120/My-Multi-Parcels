@@ -48,6 +48,7 @@ public enum DemoData {
             config.accounts.upsert(item, at: ago(30 * day))
             var state = AccountSyncState()
             state.hasBaseline = true
+            state.hasSentBaseline = true
             state.lastAttemptAt = ago(140)
             if item.state == .active {
                 state.lastSuccessAt = ago(140)
@@ -285,6 +286,86 @@ public enum DemoData {
                                     detail: "Przewidywana dostawa: pojutrze", place: "Sprzedawca: audio_strefa", status: .created)]
         add(p15, accounts: [allegroPrivate], seen: false, changed: ago(7 * hour))
 
+        // --- Paczki nadane przez użytkownika (lista „Wysłane”) ---
+
+        // W1. InPost — etykieta gotowa, paczka czeka na nadanie w automacie (kod nadania).
+        var s1 = Parcel(carrier: .inpost, trackingNumber: "620077771111222233330001", status: .created)
+        s1.direction = .outgoing
+        s1.rawStatus = "CONFIRMED"
+        s1.recipient = "Marta Wiśniewska"
+        s1.deliveryMethod = .locker
+        s1.pickupPoint = PickupPoint(name: "GDA08M", street: "Grunwaldzka 82", postalCode: "80-244", city: "Gdańsk",
+                                     location: GeoPoint(latitude: 54.3811, longitude: 18.6065))
+        s1.destinationPlace = "Gdańsk"
+        s1.originPlace = "Warszawa"
+        s1.pickupCode = "731905"
+        s1.sizeLabel = "S"
+        s1.statusChangedAt = ago(3 * hour)
+        s1.events = [event(.inpost, "CONFIRMED", "Przygotowana przez Nadawcę", at: ago(3 * hour))]
+        add(s1, accounts: [inpostPrivate], seen: false, changed: ago(3 * hour))
+
+        // W2. DPD — w drodze do odbiorcy.
+        var s2 = Parcel(carrier: .dpd, trackingNumber: "0000555666777B", status: .inTransit)
+        s2.direction = .outgoing
+        s2.rawStatus = "IN_TRANSPORT"
+        s2.recipient = "Serwis RTV Kraków"
+        s2.deliveryMethod = .door
+        s2.destinationPlace = "Kraków"
+        s2.originPlace = "Warszawa"
+        s2.shippedAt = ago(22 * hour)
+        s2.etaFrom = startOfDay(ahead(day), now: now)
+        s2.events = [
+            event(.dpd, "IN_TRANSPORT", "W transporcie", at: ago(6 * hour), place: "Stryków"),
+            event(.dpd, "RECEIVED_FROM_SENDER", "Odebrana od nadawcy", at: ago(22 * hour), place: "Warszawa"),
+        ]
+        add(s2, accounts: [dpdPrivate], changed: ago(6 * hour))
+
+        // W3. InPost — czeka w automacie na odbiorcę.
+        var s3 = Parcel(carrier: .inpost, trackingNumber: "620077771111222233330003", status: .readyForPickup)
+        s3.direction = .outgoing
+        s3.rawStatus = "READY_TO_PICKUP"
+        s3.recipient = "Tomasz Nowak"
+        s3.deliveryMethod = .locker
+        s3.pickupPoint = PickupPoint(name: "POZ31A", street: "Głogowska 14", postalCode: "60-734", city: "Poznań",
+                                     location: GeoPoint(latitude: 52.4003, longitude: 16.9065))
+        s3.destinationPlace = "Poznań"
+        s3.storedAt = ago(19 * hour)
+        s3.events = [
+            event(.inpost, "READY_TO_PICKUP", "Gotowa do odbioru", at: ago(19 * hour)),
+            event(.inpost, "SENT_FROM_SORTING_CENTER", "Wysłana z Sortowni", at: ago(34 * hour)),
+            event(.inpost, "DISPATCHED_BY_SENDER", "Nadana", at: ago(50 * hour)),
+        ]
+        add(s3, accounts: [inpostBusiness], changed: ago(19 * hour))
+
+        // W4. DPD — zwrot dodany ręcznie po numerze.
+        var s4 = Parcel(carrier: .dpd, trackingNumber: "0000444333222C", status: .outForDelivery)
+        s4.direction = .outgoing
+        s4.rawStatus = "HANDED_OVER_FOR_DELIVERY"
+        s4.destinationPlace = "Łódź"
+        s4.events = [
+            event(.dpd, "HANDED_OVER_FOR_DELIVERY", "Wydana do doręczenia", at: ago(2 * hour), place: "Łódź"),
+            event(.dpd, "RECEIVED_FROM_SENDER", "Odebrana od nadawcy", at: ago(30 * hour), place: "Warszawa"),
+        ]
+        add(s4, manual: true, seen: false, changed: ago(2 * hour))
+
+        // W5. DHL — doręczona odbiorcy.
+        var s5 = Parcel(carrier: .dhl, trackingNumber: "45678901234", status: .delivered)
+        s5.direction = .outgoing
+        s5.rawStatus = "TT_DOR"
+        s5.recipient = "Biuro rachunkowe Abakus"
+        s5.deliveryMethod = .door
+        s5.destinationPlace = "Wrocław"
+        s5.deliveredAt = ago(26 * hour)
+        s5.events = [
+            event(.dhl, "TT_DOR", "Doręczona", at: ago(26 * hour), place: "Wrocław"),
+            event(.dhl, "TT_MAG", "W magazynie DHL", at: ago(48 * hour), place: "Warszawa"),
+        ]
+        add(s5, accounts: [dhlBusiness])
+
+        config.manual.upsert(ManualParcel(carrier: .dpd, number: s4.trackingNumber, profileID: privateProfileID, addedAt: ago(30 * hour),
+                                          direction: .outgoing), at: ago(30 * hour))
+        config.overrides.upsert(ParcelOverride(id: s4.id, customName: "Zwrot butów"), at: ago(30 * hour))
+
         for manual in [
             ManualParcel(carrier: .ups, number: p8.trackingNumber, profileID: businessProfileID, addedAt: ago(3 * day)),
             ManualParcel(carrier: .fedex, number: p10.trackingNumber, profileID: nil, addedAt: ago(2 * hour)),
@@ -301,9 +382,9 @@ public enum DemoData {
         }
 
         let log = [
-            SyncLogEntry(id: "demo-log-1", date: ago(140), carrier: .inpost, title: "InPost · Prywatny", message: "3 paczki", durationMs: 412),
+            SyncLogEntry(id: "demo-log-1", date: ago(140), carrier: .inpost, title: "InPost · Prywatny", message: "3 paczki · wysłane: 1", durationMs: 412),
             SyncLogEntry(id: "demo-log-2", date: ago(140), carrier: .inpost, title: "InPost · Firma", message: "2 paczki", durationMs: 388),
-            SyncLogEntry(id: "demo-log-3", date: ago(140), carrier: .dpd, title: "DPD · Prywatny", message: "2 paczki", durationMs: 954),
+            SyncLogEntry(id: "demo-log-3", date: ago(140), carrier: .dpd, title: "DPD · Prywatny", message: "2 paczki · wysłane: 1", durationMs: 954),
             SyncLogEntry(id: "demo-log-4", date: ago(140), carrier: .dhl, title: "DHL · Firma", message: "2 paczki", durationMs: 1203),
             SyncLogEntry(id: "demo-log-5", date: ago(140), carrier: .pocztex, title: "Pocztex · Prywatny",
                          message: "Sesja wygasła — zaloguj się ponownie", isError: true, durationMs: 230),

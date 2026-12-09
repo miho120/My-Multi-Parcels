@@ -79,14 +79,20 @@ public struct ManualParcel: Codable, Identifiable, Hashable, Sendable {
     /// Numer telefonu (profil), do którego użytkownik przypisał paczkę.
     public var profileID: String?
     public var addedAt: Date
+    /// `true`, gdy użytkownik dodał numer paczki, którą sam nadał (brak pola = paczka do użytkownika).
+    public var outgoing: Bool?
 
-    public init(carrier: Carrier, number: String, profileID: String? = nil, addedAt: Date) {
+    public init(carrier: Carrier, number: String, profileID: String? = nil, addedAt: Date,
+                direction: ParcelDirection = .incoming) {
         self.id = Parcel.makeID(carrier: carrier, number: number)
         self.carrier = carrier
         self.number = number
         self.profileID = profileID
         self.addedAt = addedAt
+        self.outgoing = direction == .outgoing ? true : nil
     }
+
+    public var direction: ParcelDirection { outgoing == true ? .outgoing : .incoming }
 }
 
 public enum ThemeMode: String, Codable, CaseIterable, Sendable {
@@ -144,6 +150,8 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var showMap: Bool = true
     /// Pokazuj szacowany termin, gdy przewoźnik go nie podał.
     public var showEstimates: Bool = true
+    /// Powiadamiaj także o paczkach nadanych przez użytkownika.
+    public var notifySentParcels: Bool = true
     public var iCloudSyncEnabled: Bool = true
     public var testFlightReminder: Bool = true
 
@@ -169,6 +177,7 @@ public struct AppSettings: Codable, Equatable, Sendable {
         hapticsEnabled = c.value(.hapticsEnabled, default: d.hapticsEnabled)
         showMap = c.value(.showMap, default: d.showMap)
         showEstimates = c.value(.showEstimates, default: d.showEstimates)
+        notifySentParcels = c.value(.notifySentParcels, default: d.notifySentParcels)
         iCloudSyncEnabled = c.value(.iCloudSyncEnabled, default: d.iCloudSyncEnabled)
         testFlightReminder = c.value(.testFlightReminder, default: d.testFlightReminder)
     }
@@ -263,6 +272,15 @@ public enum StatusScope: String, Codable, CaseIterable, Sendable {
         case .all: return "square.stack.3d.up"
         }
     }
+
+    /// Na liście paczek wysłanych „do odbioru” zastępuje „do nadania”: to wtedy użytkownik ma coś do zrobienia.
+    public func title(for direction: ParcelDirection) -> String {
+        self == .toPickup && direction == .outgoing ? "Do nadania" : title
+    }
+
+    public func symbol(for direction: ParcelDirection) -> String {
+        self == .toPickup && direction == .outgoing ? "tray.and.arrow.up" : symbol
+    }
 }
 
 /// Stan listy paczek zapamiętywany między uruchomieniami (i synchronizowany przez iCloud).
@@ -271,6 +289,8 @@ public struct ListPreferences: Codable, Equatable, Sendable {
     public var sortDescending: Bool = false
     public var grouping: GroupKey = .none
     public var scope: StatusScope = .active
+    /// Która lista jest otwarta: paczki do użytkownika czy nadane przez niego.
+    public var direction: ParcelDirection = .incoming
     /// Wybrani przewoźnicy (pusty zbiór = wszyscy).
     public var carriers: Set<Carrier> = []
     /// Wybrane numery (pusty zbiór = wszystkie włączone).
@@ -287,6 +307,7 @@ public struct ListPreferences: Codable, Equatable, Sendable {
         sortDescending = c.value(.sortDescending, default: d.sortDescending)
         grouping = c.value(.grouping, default: d.grouping)
         scope = c.value(.scope, default: d.scope)
+        direction = c.value(.direction, default: d.direction)
         carriers = c.value(.carriers, default: d.carriers)
         profileIDs = c.value(.profileIDs, default: d.profileIDs)
         showHidden = c.value(.showHidden, default: d.showHidden)
@@ -294,6 +315,7 @@ public struct ListPreferences: Codable, Equatable, Sendable {
     }
 
     /// Czy aktywny jest jakikolwiek filtr poza domyślnym zakresem.
+    /// Wybór listy (odbierane / wysłane) nie jest filtrem — to osobny widok.
     public var hasActiveFilters: Bool {
         !carriers.isEmpty || !profileIDs.isEmpty || showHidden || scope != .active
     }
@@ -309,9 +331,23 @@ public struct AccountSyncState: Codable, Equatable, Sendable {
     public var nextAllowedAt: Date?
     /// Pierwsza udana synchronizacja już była — kolejne zmiany generują powiadomienia.
     public var hasBaseline: Bool = false
+    /// Paczki nadane były już raz pobrane (osobna linia bazowa: konta sprzed tej funkcji mają już `hasBaseline`).
+    public var hasSentBaseline: Bool = false
     public var parcelCount: Int = 0
 
     public init() {}
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        lastAttemptAt = c.value(.lastAttemptAt, default: nil)
+        lastSuccessAt = c.value(.lastSuccessAt, default: nil)
+        lastError = c.value(.lastError, default: nil)
+        failureCount = c.value(.failureCount, default: 0)
+        nextAllowedAt = c.value(.nextAllowedAt, default: nil)
+        hasBaseline = c.value(.hasBaseline, default: false)
+        hasSentBaseline = c.value(.hasSentBaseline, default: false)
+        parcelCount = c.value(.parcelCount, default: 0)
+    }
 }
 
 /// Wpis dziennika synchronizacji (ekran diagnostyki).

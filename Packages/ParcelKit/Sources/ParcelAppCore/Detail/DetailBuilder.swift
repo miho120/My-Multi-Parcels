@@ -144,6 +144,7 @@ public struct HistoryEntry: Hashable, Sendable, Identifiable {
 public struct ParcelDetailModel: Sendable, Equatable {
     public var id: String
     public var carrier: Carrier
+    public var direction: ParcelDirection
     public var title: String
     public var hasCustomName: Bool
     public var status: ParcelStatus
@@ -155,6 +156,8 @@ public struct ParcelDetailModel: Sendable, Equatable {
     public var tags: [ProfileTag]
     public var pickupCode: String?
     public var qrPayload: String?
+    /// „Kod odbioru” albo — dla paczki, którą użytkownik ma dopiero nadać — „Kod nadania”.
+    public var codeLabel: String
     public var pickupPoint: PickupPoint?
     public var deadlineText: String?
     public var facts: [DetailFact]
@@ -179,6 +182,7 @@ public enum DetailBuilder {
         let row = ListOrganizer.makeItem(tracked, override: override, profiles: profiles, hidden: hidden, input: input,
                                          formatter: formatter).row
 
+        let outgoing = parcel.isOutgoing
         var deadlineText: String?
         if parcel.status == .readyForPickup, let deadline = parcel.pickupDeadline {
             deadlineText = "\(formatter.relativeDayAndTime(deadline, now: now)) (\(formatter.remaining(until: deadline, now: now)))"
@@ -201,7 +205,11 @@ public enum DetailBuilder {
             guard let value = value?.nilIfBlank else { return }
             facts.append(DetailFact(id: id, label: label, value: value, symbol: symbol, isCopyable: copyable))
         }
+        if outgoing {
+            fact("recipient", "Odbiorca", parcel.recipient, "person.crop.circle")
+        }
         fact("sender", "Nadawca", parcel.sender, "person.crop.circle")
+        fact("direction", "Kierunek", outgoing ? "Nadana przez Ciebie" : nil, "arrow.up.right")
         fact("number", parcel.isOrderPlaceholder ? "Numer zamówienia" : "Numer przesyłki", parcel.trackingNumber, "number",
              copyable: true)
         fact("carrier", "Przewoźnik", parcel.carrier.displayName, "truck.box")
@@ -244,10 +252,13 @@ public enum DetailBuilder {
             ))
         }
 
-        let showCode = parcel.status == .readyForPickup || parcel.status == .outForDelivery
+        // Paczka nadawana ma kod tylko do chwili nadania; kod odbioru odbiorcy nie jest dla nadawcy.
+        let showCode = outgoing ? parcel.status == .created
+                                : (parcel.status == .readyForPickup || parcel.status == .outForDelivery)
         return ParcelDetailModel(
             id: tracked.id,
             carrier: parcel.carrier,
+            direction: parcel.direction,
             title: row.title,
             hasCustomName: row.hasCustomName,
             status: parcel.status,
@@ -258,6 +269,7 @@ public enum DetailBuilder {
             tags: row.tags,
             pickupCode: showCode ? parcel.pickupCode?.nilIfBlank : nil,
             qrPayload: showCode ? parcel.qrCode?.nilIfBlank : nil,
+            codeLabel: outgoing ? "Kod nadania" : "Kod odbioru",
             pickupPoint: parcel.pickupPoint,
             deadlineText: deadlineText,
             facts: facts,
