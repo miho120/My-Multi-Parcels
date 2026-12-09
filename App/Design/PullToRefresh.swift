@@ -1,4 +1,5 @@
 import SwiftUI
+import ParcelKit
 
 // Własne „pociągnij, aby odświeżyć” dla listy paczek.
 //

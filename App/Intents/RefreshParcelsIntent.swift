@@ -1,4 +1,5 @@
 import AppIntents
+import ParcelKit
 import ParcelAppCore
 
 /// Akcja „Odśwież paczki” dla aplikacji Skróty — pozwala budować automatyzacje

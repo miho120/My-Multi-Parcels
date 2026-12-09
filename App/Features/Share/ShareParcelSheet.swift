@@ -238,12 +238,12 @@ struct SharedParcelSummary: View {
                          [point.name?.nilIfBlank, point.addressLine].compactMap { $0 }.joined(separator: ", "))
                 }
                 if showsCode, let code = parcel.pickupCode?.nilIfBlank {
-                    fact("key", L("Kod odbioru"), DSFont.spaced(code), mono: true)
+                    fact("key", L("Kod odbioru"), CodeFormat.spaced(code), mono: true)
                 }
                 if let deadline = parcel.pickupDeadline {
                     fact("clock", L("Termin"), DayFormatter().pickupDeadline(deadline, now: Date()))
                 }
-                fact("number", L("Numer przesyłki"), DSFont.grouped(parcel.number), mono: true)
+                fact("number", L("Numer przesyłki"), CodeFormat.grouped(parcel.number), mono: true)
             }
         }
         .padding(16)

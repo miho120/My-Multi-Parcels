@@ -1,6 +1,7 @@
 import CoreLocation
 import Foundation
 import UserNotifications
+import ParcelKit
 import ParcelAppCore
 
 /// Lokalne powiadomienia przez `UNUserNotificationCenter`.
