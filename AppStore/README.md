@@ -142,3 +142,13 @@ node AppStore/screenshots/compose.js --lang de --raw raw
 - **Tłumaczenia.** Powstały maszynowo i nie były czytane przez osoby, dla których to język ojczysty. Przed
   publikacją warto dać do przejrzenia przynajmniej języki głównych rynków.
 - **Makiety zamiast zrzutów.** Opisane wyżej w części „Grafiki”.
+- **Przypomnienia a tryb skupienia.** Opis i trzecia plansza obiecują przypomnienia o odbiorze. Aplikacja
+  oznacza je jako pilne, ale identyfikator aplikacji nie ma jeszcze uprawnienia „Time Sensitive
+  Notifications” (`com.apple.developer.usernotifications.time-sensitive`), więc iOS pokazuje je jak zwykłe
+  powiadomienia i tryb skupienia może je wyciszyć. Do włączenia w App ID i w `Config/*.entitlements` przy
+  najbliższej kompilacji na macOS.
+- **Słowa na automat paczkowy.** W kilku językach słowo kluczowe albo opis używa potocznej nazwy automatu
+  (np. hr i sl „paketomat”, uk „поштомат”, lt „paštomatas”, lv „pakomāts”, da „pakkeboks”). Uznane za słowa
+  ogólne, ale bez sprawdzenia w rejestrach znaków - przed publikacją na danym rynku warto to potwierdzić.
+- **Przypomnienie w pobliżu punktu** działa tylko u przewoźników, którzy podają położenie punktu (InPost,
+  DHL, DPD, Allegro). Opis mówi ogólnie „automat albo punkt, w którym czeka paczka”.
