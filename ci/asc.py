@@ -23,6 +23,7 @@ puste — certyfikat jednorazowy, unieważniany po przebiegu). Skrypt nigdy nie 
 
 import base64
 import calendar
+import email.utils
 import hashlib
 import hmac
 import json
@@ -191,6 +192,7 @@ class Client:
         self.base = base
         self.timeout = timeout
         self.sleep = sleep
+        self.clock_offset = None    # zegar tej maszyny minus zegar Apple, w sekundach (z nagłówka Date)
 
     def request(self, method, path, params=None, body=None):
         url = self.base + path
@@ -216,11 +218,17 @@ class Client:
             request.add_header("Content-Type", "application/json")
         try:
             with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                self._note_clock(response.headers)
                 return response.status, parse_json(response.read())
         except urllib.error.HTTPError as error:
+            self._note_clock(error.headers)
             return error.code, parse_json(error.read())
         except Exception:  # noqa: BLE001 — sieć, DNS, TLS: wszystko traktujemy jako „nie udało się”
             return 0, None
+
+    def _note_clock(self, headers):
+        if self.clock_offset is None and headers is not None:
+            self.clock_offset = clock_offset(headers.get("Date"), time.time())
 
     def get(self, path, params=None):
         return self.request("GET", path, params)
@@ -230,6 +238,27 @@ class Client:
 
     def delete(self, path):
         return self.request("DELETE", path)
+
+
+def clock_offset(date_header, now):
+    """O ile sekund zegar tej maszyny wyprzedza zegar serwera (ujemne: spóźnia się); None, gdy nie wiadomo."""
+    try:
+        return int(round(now - email.utils.parsedate_to_datetime(date_header).timestamp()))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def report_clock(client, report):
+    """Narzędzia Apple (altool, xcodebuild) same tworzą tokeny z bieżącym czasem — rozjechany zegar runnera
+    kończy się u nich odmową logowania. Nasz klient ma zapas, więc tylko on wie, że coś jest nie tak."""
+    offset = getattr(client, "clock_offset", None)
+    if offset is None:
+        return
+    if abs(offset) > 30:
+        report.warning("Zegar runnera różni się od zegara Apple o %+d s — narzędzia Apple mogą odrzucać logowanie "
+                       "kluczem API." % offset)
+    else:
+        report.info("Zegar runnera względem serwerów Apple: %+d s." % offset)
 
 
 def parse_json(data):
@@ -918,6 +947,7 @@ def main(argv):
             report.error(str(error))
             cleanup(report, directory, client, stale=False)
             return 1
+        report_clock(client, report)
         return 0
     print(__doc__)
     return 2

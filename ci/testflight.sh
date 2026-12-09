@@ -271,15 +271,21 @@ ARCHIVED_BUILD="$(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:CFBun
 
 # --- Eksport: plik .ipa podpisany do dystrybucji ---------------------------------------------------------------
 
+# Dopasowanie wzorcem, a nie „… | grep -q”: przy pipefail grep kończy po pierwszym trafieniu, zanim printf
+# wypisze resztę, i cały potok losowo uchodzi za nieudany.
 HELP="$(xcodebuild -help 2>&1)"
 METHOD="app-store"
-printf '%s' "$HELP" | grep -q "app-store-connect" && METHOD="app-store-connect"
+case "$HELP" in
+  *app-store-connect*) METHOD="app-store-connect" ;;
+esac
 INTERNAL_ONLY=""
-if printf '%s' "$HELP" | grep -q "testFlightInternalTestingOnly"; then
-  # Build tylko dla testerów wewnętrznych: nie da się go przez pomyłkę zgłosić do App Store ani do testów zewnętrznych.
-  INTERNAL_ONLY="	<key>testFlightInternalTestingOnly</key>
+case "$HELP" in
+  *testFlightInternalTestingOnly*)
+    # Build tylko dla testerów wewnętrznych: nie da się go przez pomyłkę zgłosić do App Store ani do testów zewnętrznych.
+    INTERNAL_ONLY="	<key>testFlightInternalTestingOnly</key>
 	<true/>"
-fi
+    ;;
+esac
 
 # Plik opcji eksportu; $1 = ścieżka, $2 = destination (export albo upload).
 write_export_options() {

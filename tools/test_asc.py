@@ -754,6 +754,23 @@ def test_client_retries(key_path):
     answers[:] = [(0, None), (0, None), (0, None)]
     check(client.delete("/v1/x")[0] == 0 and len(seen) == 3, "po trzech próbach wraca błąd")
 
+    # Zegar: różnica względem nagłówka Date z odpowiedzi Apple.
+    now = asc.parse_date("2026-12-09T08:22:40.000+00:00")
+    check(asc.clock_offset("Wed, 09 Dec 2026 08:22:37 GMT", now) == 3, "zegar runnera 3 s do przodu")
+    check(asc.clock_offset("Wed, 09 Dec 2026 08:23:40 GMT", now + 0.4) == -60, "zegar runnera minutę do tyłu")
+    check(asc.clock_offset(None, now) is None and asc.clock_offset("śmieci", now) is None, "brak nagłówka: nie wiadomo")
+    client._note_clock({"Date": "Wed, 09 Dec 2026 08:22:37 GMT"})
+    first = client.clock_offset
+    client._note_clock({"Date": "Wed, 09 Dec 2020 08:22:37 GMT"})
+    check(first is not None and client.clock_offset == first, "różnica zegara zapamiętana z pierwszej odpowiedzi")
+    for offset, warned in ((2, False), (-45, True), (None, False)):
+        report, stream = new_report()
+        client.clock_offset = offset
+        asc.report_clock(client, report)
+        check(bool(report.warnings) == warned and (offset is None) == (stream.getvalue() == ""),
+              "komunikat o zegarze dla różnicy %r" % offset)
+    asc.report_clock(FakeApple(), new_report()[0])  # atrapa bez pomiaru: bez błędu
+
 
 def test_annotations():
     stream = io.StringIO()
