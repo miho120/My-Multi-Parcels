@@ -281,7 +281,7 @@ def description_html(text):
     for block in text.split("\n\n"):
         lines = block.split("\n")
         if len(lines[0]) < 40 and lines[0] == lines[0].upper() and any(ch.isalpha() for ch in lines[0]):
-            parts.append(f"<h2>{esc(lines[0].capitalize())}</h2>")
+            parts.append(f'<h2 class="caps">{esc(lines[0])}</h2>')
             lines = lines[1:]
         items = [line[2:] for line in lines if line.startswith("- ")]
         plain = [line for line in lines if not line.startswith("- ")]
