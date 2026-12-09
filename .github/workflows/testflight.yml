@@ -1,0 +1,65 @@
+name: TestFlight
+
+# Archiwum, podpis i wysyłka do TestFlight. Runner macOS w prywatnym repozytorium zużywa minuty ×10
+# (jeden przebieg to ok. 8–12 minut), dlatego wysyłka startuje tylko:
+#  - ręcznie (Actions → TestFlight → Run workflow),
+#  - po pushu do main, gdy komunikat commita zawiera [testflight].
+# Konfiguracja (klucz API App Store Connect, sekrety): README → „TestFlight z CI”.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    # Tani test na Linuksie, zanim ruszy drogi runner macOS: komplet sekretów, poprawny klucz,
+    # aplikacja w App Store Connect, zarejestrowane urządzenie.
+    name: Test wstępny
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      contains(github.event.head_commit.message, '[testflight]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Sekrety, klucz i konto Apple
+        run: python3 ci/asc.py preflight
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
+
+  upload:
+    name: Archiwum i wysyłka (Xcode 27)
+    needs: preflight
+    runs-on: xcode-27
+    timeout-minutes: 30
+    # Jedna wysyłka naraz; kolejna czeka, zamiast przerywać trwającą.
+    concurrency:
+      group: testflight-upload
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+      - name: Archiwum, podpis i wysyłka
+        run: ci/testflight.sh
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
+          APP_GROUP_ID: ${{ vars.APP_GROUP_ID }}
+      - name: Sprzątanie certyfikatu utworzonego na runnerze
+        # Xcode tworzy na czystej maszynie nowy certyfikat deweloperski przy każdym przebiegu.
+        # Unieważniamy tylko ten, którego klucz prywatny powstał tutaj — innych certyfikatów nie dotykamy.
+        if: always()
+        run: python3 ci/asc.py revoke-runner-certs || true
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}

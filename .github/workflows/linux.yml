@@ -40,3 +40,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 tools/validate_pbxproj.py
+      - name: Skrypty wysyłki do TestFlight
+        run: |
+          python3 tools/test_asc.py
+          bash -n ci/testflight.sh
+          bash -n ci/ios.sh

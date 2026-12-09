@@ -102,7 +102,8 @@ Wymagania: Xcode 27 (projekt otworzy się też w Xcode 26), iOS 26 lub nowszy, p
    więc `git pull` nie będzie z nim kolidował.
 3. Otwórz `MyMultiParcels.xcodeproj`, wybierz swój telefon i uruchom (⌘R).
    Xcode sam utworzy profile z uprawnieniami iCloud (key-value storage) i grupy aplikacji.
-4. TestFlight: *Product → Archive → Distribute App → TestFlight (Internal Only)*.
+4. TestFlight: *Product → Archive → Distribute App → TestFlight (Internal Only)* — albo bez Xcode,
+   prosto z GitHuba: [TestFlight z CI](#testflight-z-ci).
    Build TestFlight działa 90 dni — aplikacja przypomni tydzień przed końcem.
 
 Projekt ma dwa cele: aplikację i rozszerzenie z widżetem (`MyMultiParcelsWidget`, osadzane w aplikacji).
@@ -129,6 +130,83 @@ Integracje korzystają z nieoficjalnych API, więc warto umieć szybko sprawdzi�
 Sprawdzane są wyłącznie publiczne kroki — strony logowania, serwery API bez tokenu, wyzwanie proof-of-work DHL,
 token aplikacji ORLEN i śledzenie po numerze. Test niczego nie loguje i nie wysyła SMS-ów.
 `parcelctl track <przewoźnik> <numer>` śledzi przesyłkę tym samym kodem co aplikacja.
+
+## TestFlight z CI
+
+Workflow **TestFlight** (`.github/workflows/testflight.yml`) archiwizuje aplikację, podpisuje ją i wysyła do
+TestFlight — bez Maca i bez Xcode po Twojej stronie. Loguje się do Apple **kluczem API App Store Connect**;
+certyfikaty i profile tworzy sam Xcode na runnerze (podpisywanie automatyczne), więc w sekretach nie ma żadnych
+plików `.p12` ani `.mobileprovision`.
+
+### Konfiguracja (jednorazowo, ok. 15 minut)
+
+Wymagane płatne konto Apple Developer.
+
+1. **Identyfikator aplikacji** — pomiń, jeśli choć raz uruchomiłeś aplikację z Xcode na swoim iPhonie.
+   [developer.apple.com](https://developer.apple.com/account) → *Certificates, IDs & Profiles → Identifiers → +*
+   → *App IDs → App* → Bundle ID (Explicit): `com.miho120.MyMultiParcels`.
+   Identyfikator widżetu, grupę aplikacji i uprawnienia dopisze samo CI.
+2. **Urządzenie** — pomiń przy tym samym warunku. *Devices → +* → nazwa i UDID iPhone'a (Finder: kliknij tekst
+   pod nazwą podłączonego telefonu; albo Xcode → *Window → Devices and Simulators → Identifier*).
+   Podpis deweloperski, od którego Xcode zaczyna archiwum, wymaga choć jednego zarejestrowanego urządzenia.
+3. **Aplikacja w App Store Connect**: [appstoreconnect.apple.com](https://appstoreconnect.apple.com) →
+   *Apps → + → New App* → platforma iOS, nazwa (musi być unikalna w całym App Store, np. „Multi Parcels miho”),
+   język polski, Bundle ID z kroku 1, SKU dowolne.
+4. **Klucz API**: App Store Connect → *Users and Access → Integrations → App Store Connect API → Team Keys → +*
+   → nazwa „GitHub CI”, dostęp **Admin** (tylko ta rola może podpisywać w chmurze) → pobierz
+   `AuthKey_XXXXXXXXXX.p8` — da się to zrobić tylko raz. Zanotuj **Key ID** (kolumna na liście kluczy)
+   i **Issuer ID** (nad listą).
+5. **Team ID**: developer.apple.com → *Membership details* → 10 znaków.
+6. **Sekrety w GitHub**: repozytorium → *Settings → Secrets and variables → Actions → New repository secret*:
+
+   | Sekret | Wartość |
+   | --- | --- |
+   | `ASC_KEY_ID` | Key ID z kroku 4 |
+   | `ASC_ISSUER_ID` | Issuer ID z kroku 4 |
+   | `ASC_KEY_P8` | cała treść pliku `.p8`, razem z liniami `BEGIN PRIVATE KEY` i `END PRIVATE KEY` |
+   | `APPLE_TEAM_ID` | Team ID z kroku 5 |
+
+   Wartości wpisuj tylko tam — nie wklejaj ich do czatu, zgłoszeń ani commitów.
+7. **Wysyłka**: *Actions → TestFlight → Run workflow* (gałąź `main`) — działa też z aplikacji GitHub w telefonie.
+   Druga droga: commit na `main` z `[testflight]` w komunikacie. Po ok. 10 minutach build jest w App Store
+   Connect, po kolejnych 5–15 minutach przetwarzania — w TestFlight.
+8. **Testerzy**: App Store Connect → aplikacja → *TestFlight → Internal Testing → +* → utwórz grupę, dodaj siebie
+   i włącz automatyczną dystrybucję. Na iPhonie zainstaluj TestFlight i przyjmij zaproszenie; kolejne buildy
+   pojawią się same.
+
+Własny identyfikator aplikacji? Ustaw **zmienne** repozytorium (*Settings → Secrets and variables → Actions →
+Variables*): `APP_BUNDLE_ID` i `APP_GROUP_ID` (np. `pl.twojanazwa.MyMultiParcels`
+i `group.pl.twojanazwa.MyMultiParcels`) — zawsze obie razem.
+
+### Jak to działa
+
+- Zadanie **Test wstępny** (Linux, kilka sekund) sprawdza komplet sekretów, poprawność klucza, to, czy aplikacja
+  istnieje w App Store Connect i czy na koncie jest urządzenie. Dopiero potem rusza runner macOS — literówka
+  w sekrecie nie kosztuje więc minut macOS.
+- Zadanie **Archiwum i wysyłka** (`ci/testflight.sh`): `xcodebuild archive` w konfiguracji `Release`, kontrola
+  uprawnień w archiwum (grupa aplikacji w aplikacji i widżecie, iCloud w aplikacji — bez nich build nie
+  wychodzi), `xcodebuild -exportArchive` z wysyłką do App Store Connect.
+- Numer builda to znacznik czasu UTC (`yymmddHHMM`), więc każda wysyłka ma numer wyższy od poprzedniej.
+  Wersję (`MARKETING_VERSION`) zmienia się w projekcie.
+- Build trafia tylko do testów wewnętrznych (`testFlightInternalTestingOnly`) — nie da się go przez pomyłkę
+  wysłać do recenzji App Store.
+- Na czystym runnerze Xcode tworzy nowy certyfikat deweloperski. Ostatni krok unieważnia wyłącznie certyfikat,
+  którego klucz prywatny powstał w tym przebiegu — Twoich certyfikatów nie dotyka.
+- Błędy wracają jako adnotacje przebiegu, po polsku i z numerem kroku powyżej. Najczęstsze przy pierwszej
+  wysyłce: brak zarejestrowanego urządzenia (krok 2), brak aplikacji w App Store Connect (krok 3), klucz bez roli
+  Admin (krok 4), grupa aplikacji nieprzypisana do identyfikatora (jak w [Budowanie](#budowanie): cel →
+  *Signing & Capabilities → App Groups* albo developer.apple.com → *Identifiers*).
+
+### Koszt
+
+Repozytorium jest prywatne, więc minuty runnera macOS liczą się ×10: jedna wysyłka to ok. 8–12 minut, czyli
+80–120 z 2000 darmowych minut miesięcznie. Dlatego workflow nie startuje przy każdym commicie. Commit
+z `[ios-device]` uruchamia sam build `Release` na urządzenie, bez podpisu i bez konta Apple — sprawdza
+kompilację wydania.
+
+Alternatywa bez minut GitHuba: **Xcode Cloud** (25 godzin miesięcznie w cenie konta Apple Developer, bez
+sekretów). Konfiguruje się go w Xcode (menu *Integrate → Create Workflow*): akcja *Archive* z dystrybucją
+*TestFlight (Internal Testing Only)*.
 
 ## Pierwsze uruchomienie — lista kontrolna
 
@@ -193,7 +271,9 @@ swift test
 
 CI: testy pakietu na Linuksie przy każdym pushu; budowanie aplikacji na macOS tylko na żądanie
 (ręcznie albo gdy komunikat commita zawiera `[ios]` / `[ios-shots]`), bo w prywatnym repozytorium minuty macOS
-liczą się dziesięciokrotnie. `[ios-shots:list,detail]` ogranicza zrzuty do wymienionych ekranów.
+liczą się dziesięciokrotnie. `[ios-shots:list,detail]` ogranicza zrzuty do wymienionych ekranów,
+`[ios-device]` buduje konfigurację `Release` na urządzenie (bez podpisu). Wysyłka do TestFlight to osobny
+workflow — [TestFlight z CI](#testflight-z-ci).
 
 ## Prywatność
 
