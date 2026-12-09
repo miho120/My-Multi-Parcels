@@ -41,6 +41,9 @@ import ParcelKit
         #expect(!settings.homeReminderEnabled)
         #expect(AppSettings.nearPickupRadiusOptions.contains(settings.nearPickupRadius))
         #expect(AppSettings.homeRadiusOptions.contains(settings.homeRadius))
+        // Dom ma te same największe odległości co punkt odbioru: 1 km i 2 km.
+        #expect(AppSettings.homeRadiusOptions.suffix(2) == [1000, 2000])
+        #expect(AppSettings.homeRadiusOptions == AppSettings.homeRadiusOptions.sorted())
         let parcels = [ready("1", at: lockerA)]
         #expect(NotificationPlanner.placeReminders(parcels: parcels, overrides: [:], resolver: resolver, settings: settings,
                                                    home: home, now: testNow, calendar: testCalendar).isEmpty)
@@ -83,6 +86,8 @@ import ParcelKit
     @Test func radiusComesFromSettings() {
         let notes = plan([ready("1", at: lockerA)]) { $0.nearPickupRadius = 2000 }
         #expect(notes[0].region?.radius == 2000)
+        let wideHome = plan([ready("1", at: lockerA)], near: false, home: true, place: home) { $0.homeRadius = 2000 }
+        #expect(wideHome[0].region == NotificationRegion(center: home, radius: 2000))
         let other = plan([ready("1", at: lockerA)])
         #expect(other[0].id != notes[0].id)
     }

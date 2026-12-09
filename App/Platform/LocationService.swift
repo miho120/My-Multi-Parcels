@@ -46,6 +46,8 @@ final class LocationService {
     private(set) var access: Access = .undetermined
     /// `false`, gdy użytkownik zezwolił tylko na przybliżoną lokalizację (odczyty z dokładnością do kilku km).
     private(set) var isPrecise: Bool = true
+    /// Zgoda „Zawsze” (a nie tylko „Podczas używania aplikacji”).
+    private(set) var isAlways: Bool = false
     private(set) var fix: DeviceFix?
 
     /// Czy system może pilnować okolic dla przypomnień o miejscu. Sama zgoda nie wystarcza:
@@ -59,10 +61,12 @@ final class LocationService {
     @ObservationIgnored private let manager: CLLocationManager = CLLocationManager()
     @ObservationIgnored private let delegate: LocationDelegate = LocationDelegate()
     @ObservationIgnored private var clients: Int = 0
+    private static let askedAlwaysKey = "location.askedAlways"
 
     init() {
         access = Self.access(for: manager.authorizationStatus)
         isPrecise = manager.accuracyAuthorization == .fullAccuracy
+        isAlways = manager.authorizationStatus == .authorizedAlways
         manager.desiredAccuracy = kCLLocationAccuracyBest
         manager.distanceFilter = kCLDistanceFilterNone
         // Menedżer powstaje na głównym wątku, więc tam też system woła odbiorcę zdarzeń.
@@ -108,6 +112,20 @@ final class LocationService {
         if access == .undetermined {
             manager.requestWhenInUseAuthorization()
         }
+    }
+
+    /// Prosi o rozszerzenie zgody do „Zawsze”. System zadaje to pytanie tylko raz na instalację — potem zgodę
+    /// zmienia się już wyłącznie w Ustawieniach. Zwraca `false`, gdy pytania nie da się (już) zadać
+    /// i trzeba tam użytkownika odesłać.
+    func requestAlwaysAccess() -> Bool {
+        guard access == .allowed, !isAlways else { return false }
+        let defaults = UserDefaults.standard
+        if defaults.bool(forKey: Self.askedAlwaysKey) {
+            return false
+        }
+        defaults.set(true, forKey: Self.askedAlwaysKey)
+        manager.requestAlwaysAuthorization()
+        return true
     }
 
     /// Jednorazowy odczyt pozycji: czeka najwyżej `timeout` sekund na odczyt nie gorszy niż `accuracy` metrów.
@@ -164,6 +182,7 @@ final class LocationService {
         let changed: Bool = updated != access || precise != isPrecise
         access = updated
         isPrecise = precise
+        isAlways = status == .authorizedAlways
         if updated == .allowed {
             if clients > 0 {
                 manager.startUpdatingLocation()
