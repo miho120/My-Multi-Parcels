@@ -49,9 +49,12 @@ struct QRCodeView: View {
 
 /// Odbiór albo nadanie: kod, QR, punkt, termin i nawigacja — na jednej wyniesionej powierzchni.
 struct PickupCard: View {
+    @Environment(AppStore.self) private var store
     @Environment(AppRouter.self) private var router
     let detail: ParcelDetailModel
     @State private var showsFullCode: Bool = false
+    @State private var openFlow: RemoteOpenFlow?
+    @State private var showsOpenUnavailable: Bool = false
     @State private var copyCount: Int = 0
     @State private var showsCopied: Bool = false
 
@@ -73,12 +76,23 @@ struct PickupCard: View {
             if detail.pickupCode != nil || navigationURL != nil {
                 buttons
             }
+            if detail.canOpenRemotely {
+                remoteOpenButton
+            }
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .dsCard()
         .fullScreenCover(isPresented: $showsFullCode) {
             FullCodeScreen(detail: detail)
+        }
+        .sheet(item: $openFlow) { flow in
+            RemoteOpenSheet(flow: flow)
+        }
+        .alert("Zdalne otwieranie", isPresented: $showsOpenUnavailable) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery.")
         }
         .selectionHaptics(trigger: copyCount)
         .onChange(of: router.demoPresentation, initial: true) { _, name in
@@ -207,6 +221,20 @@ struct PickupCard: View {
                 .accessibilityLabel(Text("Kopiuj kod"))
             }
         }
+    }
+
+    /// Sam przycisk niczego nie otwiera: prowadzi do ekranu, który sprawdza odległość i prosi o potwierdzenie.
+    private var remoteOpenButton: some View {
+        Button {
+            if let flow = store.makeRemoteOpenFlow(for: detail.id) {
+                openFlow = flow
+            } else {
+                showsOpenUnavailable = true
+            }
+        } label: {
+            Label("Otwórz skrytkę zdalnie", systemImage: "lock.open")
+        }
+        .buttonStyle(DSButtonStyle(kind: .secondary))
     }
 
     private func copy(_ code: String) {

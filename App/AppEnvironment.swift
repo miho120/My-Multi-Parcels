@@ -23,6 +23,8 @@ final class AppEnvironment {
     let store: AppStore
     let router: AppRouter
     let poster: SystemNotificationPoster
+    /// Pozycja telefonu na żądanie (zdalne otwieranie skrytki, miejsce „dom”) i stan zgody na lokalizację.
+    let location: LocationService
     /// Tylko w trybie demo: przełączanie ekranów na żądanie skryptu robiącego zrzuty.
     let demoDirector: DemoDirector?
     private var cloudObserver: NSObjectProtocol?
@@ -32,6 +34,10 @@ final class AppEnvironment {
         let poster = SystemNotificationPoster()
         self.launch = launch
         self.poster = poster
+        let location = LocationService()
+        self.location = location
+        // Zgoda jest znana od razu, więc pierwsze planowanie przypomnień o miejscu już ją uwzględnia.
+        poster.regionsAllowed = location.canMonitorPlaces
         let router = AppRouter()
         self.router = router
         if launch.isDemo {
@@ -49,6 +55,13 @@ final class AppEnvironment {
                                        notifications: poster, engine: engine, httpLog: httpLog,
                                        widget: AppGroupWidgetPublisher())
             self.store = AppStore(deps: deps)
+        }
+        let store = self.store
+        location.onAccessChange = {
+            poster.regionsAllowed = location.canMonitorPlaces
+            Task {
+                await store.updateRemindersAndBadge()
+            }
         }
     }
 

@@ -87,6 +87,8 @@ public final class AppStore {
     public private(set) var lastRefreshAt: Date?
     public private(set) var searchText = ""
     public private(set) var apiKeys: APIKeys
+    /// Dom użytkownika — dla przypomnienia po powrocie. Zapisany tylko na tym urządzeniu.
+    public private(set) var homePlace: SavedPlace?
     public let isDemo: Bool
 
     @ObservationIgnored public let deps: AppDependencies
@@ -96,6 +98,8 @@ public final class AppStore {
     @ObservationIgnored private var browserQueue: [ManualParcel] = []
     @ObservationIgnored private var browserCurrentID: String?
     @ObservationIgnored private var browserTask: Task<Void, Never>?
+    /// Ostatnio zlecone planowanie przypomnień — następne czeka na jego koniec.
+    @ObservationIgnored private var reminderUpdate: Task<Void, Never>?
     @ObservationIgnored private var overridesByID: [String: ParcelOverride] = [:]
     @ObservationIgnored private var parcelIndex: [String: Int] = [:]
     @ObservationIgnored private var publishedWidgetData: WidgetData?
@@ -103,7 +107,13 @@ public final class AppStore {
     static let stateFile = "state.json"
     static let parcelsFile = "parcels.json"
     static let logFile = "log.json"
+    static let placesFile = "places.json"
     static let logLimit = 200
+
+    /// Miejsca użytkownika. Osobny plik, bo nie należą do konfiguracji synchronizowanej przez iCloud.
+    struct LocalPlaces: Codable {
+        var home: SavedPlace?
+    }
 
     struct LocalState: Codable {
         var config = SyncedConfig()
@@ -136,6 +146,11 @@ public final class AppStore {
             log = []
         }
         apiKeys = deps.secrets.apiKeys()
+        if let data = deps.files.read(Self.placesFile), let decoded = try? AppJSON.decode(LocalPlaces.self, from: data) {
+            homePlace = decoded.home
+        } else {
+            homePlace = nil
+        }
         reconcileAccountStates()
         reindex()
         rebuild()
@@ -557,6 +572,14 @@ public final class AppStore {
         Task { await self.updateRemindersAndBadge() }
     }
 
+    /// Zapisuje (albo usuwa, dla `nil`) miejsce „dom” i od razu przeplanowuje przypomnienia.
+    public func setHomePlace(_ place: SavedPlace?) {
+        guard place != homePlace else { return }
+        homePlace = place
+        savePlaces()
+        Task { await self.updateRemindersAndBadge() }
+    }
+
     public func setAPIKeys(_ keys: APIKeys) {
         guard keys != apiKeys else { return }
         apiKeys = keys
@@ -828,10 +851,27 @@ public final class AppStore {
     /// Planuje przypomnienia o terminie odbioru i ustawia plakietkę ikony.
     public func updateRemindersAndBadge() async {
         guard !isDemo else { return }
+        // Planowanie najpierw czyta zaplanowane powiadomienia, a dopiero potem je wymienia. Dwa przebiegi naraz
+        // zostawiłyby w systemie przypomnienia z obu stanów, więc każdy następny czeka na poprzedni
+        // i układa plan z danych aktualnych w chwili, gdy przychodzi jego kolej.
+        let previous = reminderUpdate
+        let update = Task { @MainActor [weak self] in
+            await previous?.value
+            await self?.planRemindersAndBadge()
+        }
+        reminderUpdate = update
+        await update.value
+    }
+
+    private func planRemindersAndBadge() async {
         let now = deps.now()
         let reminders = NotificationPlanner.pickupReminders(parcels: parcels, overrides: overridesByID, resolver: resolver,
                                                             settings: settings, now: now, calendar: deps.calendar)
         await deps.notifications.replacePending(withPrefix: NotificationPlanner.reminderPrefix, by: reminders)
+        let places = NotificationPlanner.placeReminders(parcels: parcels, overrides: overridesByID, resolver: resolver,
+                                                        settings: settings, home: homePlace?.location, now: now,
+                                                        calendar: deps.calendar)
+        await deps.notifications.replacePending(withPrefix: NotificationPlanner.placePrefix, by: places)
         let badge = settings.badgeEnabled ? ListOrganizer.badgeCount(listInput()) : 0
         await deps.notifications.setBadge(badge)
     }
@@ -953,6 +993,8 @@ public final class AppStore {
         manualBaselines = []
         log = []
         lastRefreshAt = nil
+        homePlace = nil
+        savePlaces()
         reindex()
         rebuildOverrides()
         saveParcels()
@@ -1060,6 +1102,17 @@ public final class AppStore {
         guard !isDemo else { return }
         if let data = try? AppJSON.encode(parcels) {
             try? deps.files.write(Self.parcelsFile, data)
+        }
+    }
+
+    private func savePlaces() {
+        guard !isDemo else { return }
+        guard homePlace != nil else {
+            deps.files.remove(Self.placesFile)
+            return
+        }
+        if let data = try? AppJSON.encode(LocalPlaces(home: homePlace)) {
+            try? deps.files.write(Self.placesFile, data)
         }
     }
 

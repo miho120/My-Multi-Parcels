@@ -160,6 +160,14 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var numbersTabBadge: Bool = true
     /// Czy liczniki paczek przy kontach w zakładce „Numery” obejmują paczki ukryte.
     public var countHiddenInNumbers: Bool = false
+    /// Przypomnienie, gdy telefon znajdzie się w pobliżu punktu, w którym czeka paczka. Wymaga zgody na lokalizację.
+    public var nearPickupReminderEnabled: Bool = false
+    /// Promień „w pobliżu punktu odbioru”, w metrach.
+    public var nearPickupRadius: Int = 500
+    /// Przypomnienie o czekających paczkach po powrocie do domu (miejsce „dom” jest zapisane tylko na urządzeniu).
+    public var homeReminderEnabled: Bool = false
+    /// Promień „jestem w domu”, w metrach.
+    public var homeRadius: Int = 200
 
     public init() {}
 
@@ -189,6 +197,10 @@ public struct AppSettings: Codable, Equatable, Sendable {
         testFlightReminder = c.value(.testFlightReminder, default: d.testFlightReminder)
         numbersTabBadge = c.value(.numbersTabBadge, default: d.numbersTabBadge)
         countHiddenInNumbers = c.value(.countHiddenInNumbers, default: d.countHiddenInNumbers)
+        nearPickupReminderEnabled = c.value(.nearPickupReminderEnabled, default: d.nearPickupReminderEnabled)
+        nearPickupRadius = c.value(.nearPickupRadius, default: d.nearPickupRadius)
+        homeReminderEnabled = c.value(.homeReminderEnabled, default: d.homeReminderEnabled)
+        homeRadius = c.value(.homeRadius, default: d.homeRadius)
     }
 
     public static let foregroundRefreshOptions: [Int] = [1, 2, 5, 10, 15, 30]
@@ -196,6 +208,23 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public static let keepDeliveredOptions: [Int] = [0, 1, 2, 3, 7, 14, -1]
     public static let pickupReminderOptions: [Int] = [2, 6, 12, 24]
     public static let historyOptions: [Int] = [30, 90, 180, 365]
+    /// Im większy promień, tym wcześniej system zdąży zauważyć przejazd obok punktu.
+    public static let nearPickupRadiusOptions: [Int] = [200, 500, 1000, 2000]
+    public static let homeRadiusOptions: [Int] = [100, 200, 500]
+}
+
+/// Miejsce zapisane wyłącznie na tym urządzeniu (dom): nie trafia do iCloud ani do eksportu konfiguracji.
+public struct SavedPlace: Codable, Equatable, Sendable {
+    public var location: GeoPoint
+    /// Opis do pokazania w ustawieniach (adres albo „bieżąca lokalizacja”).
+    public var label: String?
+    public var savedAt: Date
+
+    public init(location: GeoPoint, label: String? = nil, savedAt: Date) {
+        self.location = location
+        self.label = label?.nilIfBlank
+        self.savedAt = savedAt
+    }
 }
 
 public enum ParcelSortOrder: String, Codable, CaseIterable, Sendable {
