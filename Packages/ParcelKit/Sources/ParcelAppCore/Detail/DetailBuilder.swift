@@ -144,6 +144,7 @@ public struct HistoryEntry: Hashable, Sendable, Identifiable {
 public struct ParcelDetailModel: Sendable, Equatable {
     public var id: String
     public var carrier: Carrier
+    public var direction: ParcelDirection
     public var title: String
     public var hasCustomName: Bool
     public var status: ParcelStatus
@@ -151,10 +152,16 @@ public struct ParcelDetailModel: Sendable, Equatable {
     public var stage: Int
     /// Jedno zdanie pod statusem: termin, miejsce odbioru albo data doręczenia.
     public var summary: String?
+    /// Podpis terminu dostawy („Planowana dostawa”, „Szacowana dostawa”); `nil`, gdy przewoźnik i wyliczenie milczą.
+    public var summaryCaption: String?
+    /// Sam termin („jutro 10:00–14:00”) albo — bez terminu — to, co wiersz listy pokazuje obok statusu.
+    public var summaryValue: String?
     public var isUrgent: Bool
     public var tags: [ProfileTag]
     public var pickupCode: String?
     public var qrPayload: String?
+    /// „Kod odbioru” albo — dla paczki, którą użytkownik ma dopiero nadać — „Kod nadania”.
+    public var codeLabel: String
     public var pickupPoint: PickupPoint?
     public var deadlineText: String?
     public var facts: [DetailFact]
@@ -179,12 +186,15 @@ public enum DetailBuilder {
         let row = ListOrganizer.makeItem(tracked, override: override, profiles: profiles, hidden: hidden, input: input,
                                          formatter: formatter).row
 
+        let outgoing = parcel.isOutgoing
         var deadlineText: String?
         if parcel.status == .readyForPickup, let deadline = parcel.pickupDeadline {
             deadlineText = "\(formatter.relativeDayAndTime(deadline, now: now)) (\(formatter.remaining(until: deadline, now: now)))"
         }
 
         var summary = row.timeText
+        var summaryCaption: String?
+        var summaryValue = row.timeText
         if parcel.status == .readyForPickup, let name = parcel.pickupPoint?.name?.nilIfBlank {
             summary = [name, row.timeText].compactMap { $0 }.joined(separator: " · ")
         } else if let eta = row.eta {
@@ -194,6 +204,8 @@ public enum DetailBuilder {
                 text = formatter.fullDate(eta.from)
             }
             summary = "\(prefix): \(text)"
+            summaryCaption = prefix
+            summaryValue = text
         }
 
         var facts: [DetailFact] = []
@@ -201,7 +213,11 @@ public enum DetailBuilder {
             guard let value = value?.nilIfBlank else { return }
             facts.append(DetailFact(id: id, label: label, value: value, symbol: symbol, isCopyable: copyable))
         }
+        if outgoing {
+            fact("recipient", "Odbiorca", parcel.recipient, "person.crop.circle")
+        }
         fact("sender", "Nadawca", parcel.sender, "person.crop.circle")
+        fact("direction", "Kierunek", outgoing ? "Nadana przez Ciebie" : nil, "arrow.up.right")
         fact("number", parcel.isOrderPlaceholder ? "Numer zamówienia" : "Numer przesyłki", parcel.trackingNumber, "number",
              copyable: true)
         fact("carrier", "Przewoźnik", parcel.carrier.displayName, "truck.box")
@@ -219,15 +235,20 @@ public enum DetailBuilder {
         if parcel.pickupPoint == nil {
             fact("destination", "Miejsce przeznaczenia", parcel.destinationPlace, "mappin")
         }
+        // Etykieta mówi, co jest w wartości: numer telefonu tylko wtedy, gdy paczka jest do jakiegoś przypisana.
+        let sourceLabel: String
         let sourceText: String
-        if tracked.isManual && tracked.accountIDs.isEmpty {
-            sourceText = "Dodana ręcznie"
-        } else if profiles.isEmpty {
-            sourceText = "Konto przewoźnika"
-        } else {
+        if !profiles.isEmpty {
+            sourceLabel = "Numer telefonu"
             sourceText = profiles.map { "\($0.displayName) (\(PhoneNumber.formatted($0.phone)))" }.joined(separator: ", ")
+        } else if tracked.isManual && tracked.accountIDs.isEmpty {
+            sourceLabel = "Źródło"
+            sourceText = "Dodana ręcznie"
+        } else {
+            sourceLabel = "Źródło"
+            sourceText = "Konto przewoźnika"
         }
-        fact("source", "Numer telefonu", sourceText, "phone.badge.checkmark")
+        fact("source", sourceLabel, sourceText, "phone.badge.checkmark")
         fact("updated", "Ostatnie sprawdzenie", formatter.ago(tracked.lastSeenAt, now: now), "arrow.clockwise")
 
         var timeline: [HistoryEntry] = []
@@ -244,20 +265,26 @@ public enum DetailBuilder {
             ))
         }
 
-        let showCode = parcel.status == .readyForPickup || parcel.status == .outForDelivery
+        // Paczka nadawana ma kod tylko do chwili nadania; kod odbioru odbiorcy nie jest dla nadawcy.
+        let showCode = outgoing ? parcel.status == .created
+                                : (parcel.status == .readyForPickup || parcel.status == .outForDelivery)
         return ParcelDetailModel(
             id: tracked.id,
             carrier: parcel.carrier,
+            direction: parcel.direction,
             title: row.title,
             hasCustomName: row.hasCustomName,
             status: parcel.status,
             statusText: row.statusText,
             stage: row.stage,
             summary: summary,
+            summaryCaption: summaryCaption,
+            summaryValue: summaryValue,
             isUrgent: row.isUrgent,
             tags: row.tags,
             pickupCode: showCode ? parcel.pickupCode?.nilIfBlank : nil,
             qrPayload: showCode ? parcel.qrCode?.nilIfBlank : nil,
+            codeLabel: outgoing ? "Kod nadania" : "Kod odbioru",
             pickupPoint: parcel.pickupPoint,
             deadlineText: deadlineText,
             facts: facts,

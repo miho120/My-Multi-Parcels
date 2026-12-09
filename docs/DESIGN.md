@@ -1,0 +1,95 @@
+# System wizualny
+
+Wygląd aplikacji i widżetu opiera się na jednej zasadzie: **kolor niesie znaczenie, nie dekorację**.
+Punktem wyjścia była analiza aplikacji mobilnej Linear (zrzuty ze sklepu App Store i arkusze stylów linear.app);
+poniżej — co z niej wynika i jak przełożyło się na własny system, dopasowany do paczek.
+
+Aplikacja w symulatorze (lista odbieranych, lista wysłanych, szczegóły paczki):
+
+![Aplikacja — motyw ciemny](design/app-dark.png)
+![Aplikacja — motyw jasny](design/app-light.png)
+
+Makieta, od której zaczął się projekt:
+
+![Makieta — motyw ciemny](design/mock-dark.png)
+![Makieta — motyw jasny](design/mock-light.png)
+
+*Makiety (HTML) użyte do sprawdzenia systemu w obu motywach przed przeniesieniem do SwiftUI.*
+
+## Co widać w Linear
+
+- **Prawie monochromatyczna baza.** Tło `#171718`, wypełnienia kontrolek `#242424–#282828`, tekst w czterech
+  stopniach szarości (`#f1f1f1` → `#a2a2a2` → `#7e7e7e` → `#656565`). Jeden akcent (indygo `#7885fe`).
+- **Kolor tylko dla znaczenia**: zielony, żółty i czerwony pojawiają się wyłącznie przy statusach.
+- **Gęste, płaskie listy** bez kart: wiersz to ikona statusu, tytuł i drobne metadane; sekcje mają małe, szare
+  nagłówki z licznikiem.
+- **Zakładki tekstowe** z wypełnieniem dla zaznaczonej i licznikami; **chipy właściwości** zamiast tabel.
+- **Drobna linia identyfikatora** (np. `ENG-123`) nad dużym tytułem na ekranie szczegółów.
+- **Główny przycisk w odwróconym kontraście** (jasny na ciemnym tle), reszta kontrolek — ciche wypełnienia.
+- Hierarchię buduje **grubość i kolor tekstu**, nie rozmiar; promienie 8–16 pt, linie włosowe.
+
+## Własny system
+
+System nie kopiuje Linear — bierze zasady i dopasowuje je do tego, co w paczkach ważne: *czy muszę coś zrobić*,
+*kiedy przyjdzie* i *od kogo / którym przewoźnikiem*.
+
+### Kolory
+
+| Rola | Jasny | Ciemny |
+|---|---|---|
+| Tło ekranu | `#FFFFFF` | `#141415` |
+| Wyniesiona powierzchnia (karta kodu, grupy ustawień) | `#F6F6F7` | `#1C1C1E` |
+| Wypełnienie kontrolek | `#EFEFF1` | `#252527` |
+| Tekst: główny / drugi / trzeci / czwarty | `#1A1B1E` `#54565D` `#7E8088` `#A3A5AC` | `#F3F3F4` `#A5A6AB` `#7B7C82` `#5F6066` |
+| Akcent, „w drodze” | `#535ED6` | `#7C86FA` |
+| „Wymaga działania” (odbierz / nadaj) | `#E9AE1F` | `#F0C04A` |
+| Gotowe | `#1E9A5A` | `#4FB886` |
+| Problem | `#D8434A` | `#EC5E5E` |
+
+Definicje: `Shared/Design/Tokens.swift` (`DS`, `DSFont`) — wspólne dla aplikacji i widżetu.
+
+### Barwy przewoźników jako akcent
+
+Jedynym mocnym kolorem w wierszu jest **kafelek przewoźnika**: kwadrat w barwie marki z trzyliterowym kodem
+(INP, DPD, DHL, ORL, GLS, PX, UPS, FDX, ALG) — jak kody lotnisk na tablicy odlotów. Jest równy dla wszystkich
+marek, czytelny w rozmiarze 18–46 pt i nie wymaga logotypów o różnych proporcjach. Na ekranie szczegółów barwa
+marki wraca jeszcze w cienkiej kresce przy linii identyfikatora. Pełne logotypy zostały tylko tam, gdzie
+potwierdzają tożsamość (pełnoekranowy kod odbioru).
+
+### Znak statusu
+
+Własny glif zamiast kolorowych pigułek: **pierścień wypełniany jak wykres postępu**.
+
+| Stan | Znak |
+|---|---|
+| utworzona | przerywany pierścień |
+| w drodze / w doręczeniu | pierścień z wycinkiem ⅓ / ⅔ (indygo) |
+| do odbioru | pełne koło z strzałką w dół (bursztyn) — jedyny stan, który woła o działanie |
+| doręczona | pełne koło z ptaszkiem (zieleń) |
+| problem | pełne koło z wykrzyknikiem (czerwień) |
+| zwrot / anulowana | szary pierścień z symbolem |
+
+Dla paczek **wysłanych** znaczenie odwraca się tam, gdzie odwraca się rola: „do nadania” jest bursztynowe
+(strzałka w górę — Twoja kolej), a „czeka na odbiorcę” to prawie pełny wycinek (już nie Twoja sprawa).
+
+### Układ
+
+- **Lista**: płaskie wiersze w dwóch liniach (nazwa + znacznik numeru; znak statusu, status · termin, kod),
+  pogrupowane według statusu; zakładki tekstowe „Odbierane | Wysłane”, pod nimi chipy zakresu i numerów.
+  Druga linia nie powtarza się: gdy termin mówi wszystko („Odbierz dziś do 12:57”, „Do nadania”,
+  „Doręczona wczoraj”), nazwa statusu znika. Kod odbioru nigdy nie jest ucinany. Nieprzeczytana zmiana to
+  znaczek na rogu kafelka przewoźnika (nie kropka przy nazwie — ta należy do numeru telefonu).
+- **Szczegóły**: linia identyfikatora (przewoźnik · numer, krój o stałej szerokości), kafelek z tytułem, chipy
+  właściwości, karta kodu albo terminu na wyniesionej powierzchni, czteroodcinkowy pasek etapów, oś czasu,
+  dane w wierszach „etykieta — wartość”.
+- **Ustawienia i formularze**: grupy na wyniesionej powierzchni, spokojne ikony, przełączniki w kolorze akcentu.
+- **Nawigacja**: natywne paski iOS 26 (szklane przyciski, pływający pasek zakładek) — bez własnych imitacji.
+  Chrom jest neutralny: ikony pasków, „Anuluj”/„Zapisz” i wartości w menu mają kolor tekstu. Akcent zostaje
+  dla znaczeń — „w drodze”, nieprzeczytana zmiana, włączony przełącznik.
+- **Widżet**: te same klocki (kafelek, znak statusu, znacznik numeru) na tym samym tle.
+
+### Ruch
+
+Zostały animacje, które coś tłumaczą: przejście wiersz → szczegóły, przetasowanie listy po zmianie filtrów,
+liczniki, kaskada osi czasu, przelot kamery nad trasą, konfetti po doręczeniu. Zniknęły gradienty, poświaty
+i barwione karty. „Ogranicz ruch” (systemowe albo z ustawień aplikacji) wyłącza wszystko.

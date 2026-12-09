@@ -4,7 +4,7 @@ import Foundation
 ///
 /// Logowanie: numer telefonu + kod SMS zamieniany w SSO (Keycloak) na parę tokenów. Token dostępu żyje
 /// ok. 5 minut, więc jest odświeżany przed prawie każdym pobraniem; token odświeżania rotuje.
-public struct DPDProvider: SMSLoginProvider {
+public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
     public init() {}
 
     public var carrier: Carrier { .dpd }
@@ -90,20 +90,35 @@ public struct DPDProvider: SMSLoginProvider {
     // MARK: Paczki
 
     public func fetchParcels(_ context: ProviderContext) async throws -> [Parcel] {
+        try await fetchPackages(userContext: Self.receiverContext, context).compactMap(Self.parcel(from:))
+    }
+
+    /// Paczki nadane z konta: ta sama lista w kontekście nadawcy.
+    ///
+    /// Aplikacja DPD ma zakładkę „Wysłane”; wartość `SENDER` jest odpowiednikiem znanego `RECEIVER`
+    /// i nie została potwierdzona na żywym koncie — dlatego to zapytanie jest tylko dodatkiem.
+    public func fetchSentParcels(_ context: ProviderContext) async throws -> [Parcel] {
+        try await fetchPackages(userContext: Self.senderContext, context).compactMap(Self.sentParcel(from:))
+    }
+
+    static let receiverContext = "RECEIVER"
+    static let senderContext = "SENDER"
+
+    private func fetchPackages(userContext: String, _ context: ProviderContext) async throws -> [JSONValue] {
         try await refreshIfNeeded(context)
-        let (response, token) = try await fetchList(context)
+        let (response, token) = try await fetchList(userContext: userContext, context)
         let items = try response.json().list(under: ["packages", "parcelList", "shipments"])
         let detailed = await Concurrency.map(items, limit: Self.detailConcurrency) { item in
             await self.mergingDetail(into: item, token: token, context)
         }
         try Task.checkCancellation()
-        return detailed.compactMap(Self.parcel(from:))
+        return detailed
     }
 
     /// Lista paczek odbiorcy; po 401 jedno odświeżenie tokenu i jedna ponowna próba.
     /// Zwraca też token, który zadziałał — szczegóły paczek pobieramy już nim.
-    private func fetchList(_ context: ProviderContext) async throws -> (HTTPResponse, String) {
-        let url = try Self.endpoint("\(Self.packagesURL)?userContext=RECEIVER")
+    private func fetchList(userContext: String, _ context: ProviderContext) async throws -> (HTTPResponse, String) {
+        let url = try Self.endpoint("\(Self.packagesURL)?userContext=\(userContext)")
         func send(token: String) async throws -> HTTPResponse {
             let body: JSONValue = ["alias": .null, "sent": .null]
             return try await context.http.send(.json("POST", url, body: body, headers: Self.parcelHeaders(token: token)))
@@ -220,6 +235,16 @@ public struct DPDProvider: SMSLoginProvider {
     }
 
     // MARK: Mapowanie
+
+    /// Paczka nadana: odbiorca zamiast nadawcy, bez kodu odbioru (ten jest dla odbiorcy).
+    static func sentParcel(from json: JSONValue) -> Parcel? {
+        guard var parcel = parcel(from: json) else { return nil }
+        parcel.direction = .outgoing
+        parcel.recipient = text(json, "receiver.name", "recipient.name", "delivery.receiver.name")
+        parcel.pickupCode = nil
+        parcel.qrCode = nil
+        return parcel
+    }
 
     static func parcel(from json: JSONValue) -> Parcel? {
         guard let waybill = json["waybill"].text else { return nil }

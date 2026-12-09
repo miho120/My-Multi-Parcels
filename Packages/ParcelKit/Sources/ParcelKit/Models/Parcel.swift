@@ -52,6 +52,26 @@ public enum ParcelStatus: String, Codable, CaseIterable, Sendable, Hashable {
     }
 }
 
+/// Kierunek paczki z punktu widzenia użytkownika: jedzie do niego albo została przez niego nadana.
+public enum ParcelDirection: String, Codable, CaseIterable, Sendable, Hashable {
+    case incoming
+    case outgoing
+
+    public var title: String {
+        switch self {
+        case .incoming: return "Odbierane"
+        case .outgoing: return "Wysłane"
+        }
+    }
+
+    public var symbol: String {
+        switch self {
+        case .incoming: return "arrow.down.left"
+        case .outgoing: return "arrow.up.right"
+        }
+    }
+}
+
 public struct GeoPoint: Codable, Hashable, Sendable {
     public var latitude: Double
     public var longitude: Double
@@ -137,7 +157,12 @@ public struct Parcel: Codable, Hashable, Sendable, Identifiable {
     /// Opis statusu od przewoźnika (jeśli jest) — po polsku.
     public var statusText: String?
     public var sender: String?
+    /// Odbiorca — znany dla paczek nadanych przez użytkownika.
+    public var recipient: String?
     public var recipientPhone: String?
+    /// `true` dla paczki nadanej przez użytkownika. Brak pola oznacza paczkę do użytkownika,
+    /// więc zapisy sprzed tej wersji czytają się bez zmian.
+    public var outgoing: Bool?
     /// Tytuł nadany u przewoźnika (np. DHL `customTitle`).
     public var carrierTitle: String?
     public var deliveryMethod: DeliveryMethod?
@@ -183,6 +208,18 @@ public struct Parcel: Codable, Hashable, Sendable, Identifiable {
         }.map(Character.init))
     }
 
+    public var isOutgoing: Bool { outgoing == true }
+
+    public var direction: ParcelDirection {
+        get { isOutgoing ? .outgoing : .incoming }
+        set { outgoing = newValue == .outgoing ? true : nil }
+    }
+
+    /// Druga strona przesyłki: odbiorca paczki nadanej, nadawca paczki odbieranej.
+    public var counterparty: String? {
+        isOutgoing ? recipient?.nilIfBlank : sender?.nilIfBlank
+    }
+
     /// Przedrostek identyfikatora zamówienia, które nie ma jeszcze numeru przesyłki.
     public static let orderPrefix = "allegro:order-"
 
@@ -226,6 +263,7 @@ public struct Parcel: Codable, Hashable, Sendable, Identifiable {
         pickupCode = pickupCode?.nilIfBlank
         qrCode = qrCode?.nilIfBlank
         sender = sender?.nilIfBlank
+        recipient = recipient?.nilIfBlank
     }
 }
 

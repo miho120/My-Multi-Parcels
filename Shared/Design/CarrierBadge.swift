@@ -4,79 +4,70 @@ import WidgetKit
 import ParcelKit
 import ParcelAppCore
 
-/// Plakietka przewoźnika: logotyp z katalogu zasobów albo — gdy go brak — nazwa na kolorze marki.
-struct CarrierBadge: View {
+/// Kafelek przewoźnika: krótki kod na kolorze marki. Jedyny mocny akcent kolorystyczny w wierszu paczki.
+struct CarrierTile: View {
     let carrier: Carrier
-    var height: CGFloat = 26
-    /// Stała szerokość kolumny: szersze logotypy są proporcjonalnie zmniejszane, węższe — dosunięte do lewej.
-    var columnWidth: CGFloat?
+    var size: CGFloat = 32
 
     var body: some View {
-        framed
+        let skin: CarrierSkin = carrier.skin
+        let shape = RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
+        return mark(skin)
+            .frame(width: size, height: size)
+            .background {
+                shape.fill(skin.primary)
+            }
+            .overlay {
+                // Cienki obrys, żeby żółte i białe kafelki nie zlewały się z jasnym tłem.
+                shape.strokeBorder(Color.black.opacity(0.08), lineWidth: 0.5)
+            }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(carrier.displayName))
     }
 
     @ViewBuilder
-    private var framed: some View {
-        if let columnWidth {
-            decorated.frame(width: columnWidth, height: height, alignment: .leading)
+    private func mark(_ skin: CarrierSkin) -> some View {
+        if skin.code.isEmpty {
+            Image(systemName: "shippingbox.fill")
+                .font(.system(size: size * 0.44, weight: .semibold))
+                .foregroundStyle(skin.codeInk)
         } else {
-            decorated.frame(height: height)
+            Text(skin.code)
+                .font(.system(size: size * (skin.code.count > 2 ? 0.34 : 0.40), weight: .heavy))
+                .tracking(-0.3)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .foregroundStyle(skin.codeInk)
         }
     }
+}
 
-    private var decorated: some View {
+/// Pełny logotyp przewoźnika (ekrany logowania i wyboru przewoźnika), z kafelkiem jako rezerwą.
+struct CarrierBadge: View {
+    let carrier: Carrier
+    var height: CGFloat = 26
+
+    var body: some View {
         badge
-            .clipShape(RoundedRectangle(cornerRadius: height * 0.3, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: height * 0.3, style: .continuous)
-                    .strokeBorder(Color.black.opacity(0.10), lineWidth: 0.5)
-            }
+            .frame(height: height)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(carrier.displayName))
     }
 
     @ViewBuilder
     private var badge: some View {
         if let image = UIImage(named: carrier.skin.logoAsset) {
-            // W widżecie z akcentem kolorystycznym (przyciemniony ekran początkowy) logotyp zostaje w swoich kolorach.
             Image(uiImage: image)
                 .resizable()
                 .widgetAccentedRenderingMode(.fullColor)
                 .scaledToFit()
+                .clipShape(RoundedRectangle(cornerRadius: height * 0.26, style: .continuous))
+                .overlay {
+                    RoundedRectangle(cornerRadius: height * 0.26, style: .continuous)
+                        .strokeBorder(Color.black.opacity(0.10), lineWidth: 0.5)
+                }
         } else {
-            fallback
+            CarrierTile(carrier: carrier, size: height)
         }
-    }
-
-    private var fallback: some View {
-        let skin: CarrierSkin = carrier.skin
-        return HStack(spacing: height * 0.18) {
-            Image(systemName: skin.symbol)
-            Text(skin.monogram)
-        }
-        .font(.system(size: height * 0.46, weight: .bold, design: .rounded))
-        .foregroundStyle(skin.onPrimary)
-        .padding(.horizontal, height * 0.36)
-        .frame(height: height)
-        .background {
-            LinearGradient(colors: [skin.primary, skin.secondary], startPoint: .topLeading, endPoint: .bottomTrailing)
-        }
-    }
-}
-
-/// Mały znak przewoźnika: kolorowe kółko z symbolem (nagłówki sekcji, wiersze ustawień).
-struct CarrierDot: View {
-    let carrier: Carrier
-    var size: CGFloat = 26
-
-    var body: some View {
-        let skin: CarrierSkin = carrier.skin
-        return Image(systemName: skin.symbol)
-            .font(.system(size: size * 0.46, weight: .semibold))
-            .foregroundStyle(skin.onPrimary)
-            .frame(width: size, height: size)
-            .background {
-                Circle().fill(skin.primary.gradient)
-            }
     }
 }

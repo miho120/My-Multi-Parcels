@@ -108,19 +108,19 @@ public struct OrlenProvider: SMSLoginProvider {
         if response.status == 429 {
             throw CarrierError.rateLimited
         }
-        // Lista obejmuje też paczki nadane z tego numeru — zostają tylko te, które do niego jadą.
+        // Jedna lista niesie paczki jadące do tego numeru i nadane z niego — kierunek rozstrzyga telefon odbiorcy.
         let items = try response.requireSuccess().json()
             .deepList(under: ["data", "shipments", "items"])
-            .filter { Self.isAddressed($0, to: phone) }
 
         let detailed = await Concurrency.map(items, limit: Self.detailConcurrency) { item in
             await self.mergingDetail(into: item, shipmentsPath: shipmentsPath, context)
         }
         try Task.checkCancellation()
-        return detailed.compactMap(Self.parcel(from:))
+        return detailed.compactMap { Self.parcel(from: $0, accountPhone: phone) }
     }
 
-    private static func isAddressed(_ item: JSONValue, to phone: String) -> Bool {
+    /// Paczka jedzie do tego numeru (albo nie wiadomo do kogo — wtedy też traktujemy ją jak odbieraną).
+    static func isAddressed(_ item: JSONValue, to phone: String) -> Bool {
         guard let receiver = item.at("receiver.phone").text else { return true }
         return PhoneNumber.normalize(receiver) == phone
     }
@@ -244,8 +244,10 @@ public struct OrlenProvider: SMSLoginProvider {
 
     // MARK: Mapowanie
 
-    static func parcel(from json: JSONValue) -> Parcel? {
+    /// `accountPhone` — numer konta; paczka z innym telefonem odbiorcy została z tego konta nadana.
+    static func parcel(from json: JSONValue, accountPhone: String? = nil) -> Parcel? {
         guard let number = text(json, "barcode", "id") else { return nil }
+        let outgoing = accountPhone.map { !isAddressed(json, to: $0) } ?? false
         // `statusid` to kod statusu, `statusname` — jego opis od przewoźnika.
         let code = json["statusid"].text
         let label = json["statusname"].text
@@ -255,10 +257,17 @@ public struct OrlenProvider: SMSLoginProvider {
         parcel.rawStatus = code ?? label
         parcel.statusText = label ?? StatusNormalizer.displayText(raw: code, carrier: .orlen, status: status)
         parcel.sender = text(json, "sender.name", "sendercompany")
+        parcel.recipient = text(json, "receiver.name", "receivercompany")
         parcel.recipientPhone = json.at("receiver.phone").text.map(PhoneNumber.normalize)?.nilIfBlank
         parcel.etaFrom = json["proposedDeliveryDate"].date
         parcel.archivedByCarrier = json["archiveshipment"].bool ?? false
-        if status == .readyForPickup {
+        if outgoing {
+            parcel.direction = .outgoing
+            // Nadawca ma kod nadania (do włożenia paczki do automatu); kod odbioru jest dla odbiorcy.
+            if status == .created {
+                parcel.pickupCode = json.at("pindeposit.pin").text
+            }
+        } else if status == .readyForPickup {
             // Kod odbioru ma sens dopiero, gdy paczka czeka w automacie lub punkcie.
             parcel.pickupCode = text(json, "pincollection.pin", "pindeposit.pin")
         }

@@ -2,7 +2,7 @@ import SwiftUI
 import ParcelKit
 import ParcelAppCore
 
-/// Szczegóły paczki: nagłówek w barwach przewoźnika, odbiór, mapa, historia, dane i akcje.
+/// Szczegóły paczki: identyfikator i właściwości, kod albo termin, postęp, trasa, historia, dane i akcje.
 struct ParcelDetailScreen: View {
     @Environment(AppStore.self) private var store
     @Environment(AppRouter.self) private var router
@@ -14,14 +14,11 @@ struct ParcelDetailScreen: View {
     @State private var showsRename: Bool = false
     @State private var showsRemoveConfirmation: Bool = false
     @State private var celebration: Int = 0
-    @State private var isRefreshing: Bool = false
 
     var body: some View {
         content
             .navigationBarTitleDisplayMode(.inline)
-            .background {
-                Theme.screenBackground.ignoresSafeArea()
-            }
+            .dsScreenBackground()
             .onAppear {
                 handleAppear()
             }
@@ -38,10 +35,9 @@ struct ParcelDetailScreen: View {
     }
 
     private func loaded(_ detail: ParcelDetailModel) -> some View {
-        let skin: CarrierSkin = detail.carrier.skin
-        return ScrollViewReader { proxy in
+        ScrollViewReader { proxy in
             ScrollView {
-                VStack(spacing: 16) {
+                VStack(alignment: .leading, spacing: 24) {
                     DetailHeader(detail: detail)
                         .overlay {
                             ConfettiBurst(trigger: celebration)
@@ -49,27 +45,32 @@ struct ParcelDetailScreen: View {
                     if detail.needsCarrierSite {
                         carrierSiteNote(detail)
                     }
+                    if let caption = detail.summaryCaption, let value = detail.summaryValue {
+                        DeliverySummaryCard(caption: caption, value: value, routeText: routeText(detail))
+                    }
                     if detail.pickupCode != nil || detail.pickupPoint != nil {
                         PickupCard(detail: detail)
                             .id("pickup")
                     }
+                    StageTrack(status: detail.status, direction: detail.direction)
                     if let route = detail.route, store.settings.showMap {
-                        ParcelMapCard(route: route, tint: skin.accent)
+                        ParcelMapCard(route: route)
                             .id("map")
                     }
                     if !detail.timeline.isEmpty {
-                        EventTimelineCard(entries: detail.timeline, tint: skin.accent)
+                        EventTimeline(entries: detail.timeline)
                             .id("timeline")
                     }
                     if !detail.facts.isEmpty {
-                        FactsCard(facts: detail.facts)
+                        FactsList(facts: detail.facts)
                             .id("facts")
                     }
                     actionsCard(detail)
                         .id("actions")
                 }
-                .padding(.horizontal, Theme.screenPadding)
-                .padding(.bottom, 24)
+                .padding(.horizontal, DS.margin)
+                .padding(.top, 6)
+                .padding(.bottom, 28)
             }
             .task(id: router.demoAnchor) {
                 await scrollToDemoAnchor(proxy)
@@ -94,6 +95,12 @@ struct ParcelDetailScreen: View {
             Button("Anuluj", role: .cancel) {}
         }
         .successHaptics(trigger: celebration)
+    }
+
+    /// Miejscowości na trasie paczki, od nadania do celu.
+    private func routeText(_ detail: ParcelDetailModel) -> String? {
+        guard let route = detail.route, route.stops.count >= 2 else { return nil }
+        return route.stops.map { $0.name }.joined(separator: " → ")
     }
 
     /// Tryb demo: przewija do wskazanej sekcji, żeby zrzut ekranu pokazał także dolną część ekranu.
@@ -125,28 +132,29 @@ struct ParcelDetailScreen: View {
     // MARK: Fragmenty
 
     private func carrierSiteNote(_ detail: ParcelDetailModel) -> some View {
-        HStack(alignment: .top, spacing: 12) {
-            Image(systemName: "safari")
-                .font(.title3)
-                .foregroundStyle(.secondary)
-            VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Image(systemName: "info.circle")
+                    .foregroundStyle(DS.text3)
                 Text("Bez automatycznego śledzenia")
-                    .font(.subheadline.weight(.semibold))
-                Text("Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                if let url = detail.trackingURL {
-                    Link(destination: url) {
-                        Label("Otwórz stronę przewoźnika", systemImage: "arrow.up.right.square")
-                            .font(.subheadline.weight(.semibold))
-                    }
-                    .padding(.top, 2)
-                }
+                    .foregroundStyle(DS.text)
             }
-            Spacer(minLength: 0)
+            .font(DSFont.bodyStrong)
+            Text("Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.")
+                .font(DSFont.secondary)
+                .foregroundStyle(DS.text2)
+                .fixedSize(horizontal: false, vertical: true)
+            if let url = detail.trackingURL {
+                Link(destination: url) {
+                    Label("Otwórz stronę przewoźnika", systemImage: "arrow.up.right")
+                }
+                .buttonStyle(DSButtonStyle(kind: .secondary, expands: false, height: 36))
+                .padding(.top, 2)
+            }
         }
-        .padding(Theme.cardPadding)
-        .cardBackground()
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .dsCard()
     }
 
     private func actionsCard(_ detail: ParcelDetailModel) -> some View {
@@ -154,42 +162,45 @@ struct ParcelDetailScreen: View {
             ActionRow(title: "Zmień nazwę", symbol: "pencil") {
                 showsRename = true
             }
-            Divider().padding(.leading, 48)
+            ActionDivider()
             notificationRow(detail)
-            Divider().padding(.leading, 48)
+            ActionDivider()
             ActionRow(title: detail.isHidden ? "Pokaż na liście" : "Ukryj paczkę", symbol: detail.isHidden ? "eye" : "eye.slash") {
                 withMotion(motionEnabled) {
                     store.setHidden(detail.id, !detail.isHidden)
                 }
             }
             if let url = detail.trackingURL {
-                Divider().padding(.leading, 48)
+                ActionDivider()
                 Link(destination: url) {
-                    ActionRowLabel(title: "Śledzenie na stronie przewoźnika", symbol: "safari")
+                    ActionRowLabel(title: "Śledzenie na stronie przewoźnika", symbol: "safari", trailingSymbol: "arrow.up.right")
                 }
+                .buttonStyle(.plain)
             }
             if detail.isManual && !store.profiles.isEmpty {
-                Divider().padding(.leading, 48)
+                ActionDivider()
                 profileRow(detail)
             }
             if detail.isManual {
-                Divider().padding(.leading, 48)
+                ActionDivider()
                 ActionRow(title: "Usuń paczkę", symbol: "trash", isDestructive: true) {
                     showsRemoveConfirmation = true
                 }
             }
         }
-        .cardBackground()
+        .dsCard()
     }
 
     private func notificationRow(_ detail: ParcelDetailModel) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: detail.notificationsEffective ? "bell.badge" : "bell.slash")
-                .font(.body.weight(.medium))
-                .foregroundStyle(Color.accentColor)
-                .frame(width: 24)
+            Image(systemName: detail.notificationsEffective ? "bell" : "bell.slash")
+                .font(DSFont.body)
+                .foregroundStyle(DS.text3)
+                .frame(width: 22)
                 .contentTransition(.symbolEffect(.replace))
             Text("Powiadomienia")
+                .font(DSFont.body)
+                .foregroundStyle(DS.text)
             Spacer()
             Picker("Powiadomienia", selection: notificationBinding(detail)) {
                 Text("Jak dla numeru").tag(NotificationMode.inherit)
@@ -198,20 +209,24 @@ struct ParcelDetailScreen: View {
             }
             .labelsHidden()
             .pickerStyle(.menu)
+            .tint(DS.text2)
             .fixedSize()
         }
-        .padding(.horizontal, Theme.cardPadding)
-        .padding(.vertical, 6)
+        .padding(.leading, 16)
+        .padding(.trailing, 6)
+        .frame(minHeight: 48)
     }
 
     /// Paczkę dodaną ręcznie można przypisać do jednego z numerów (etykieta i powiadomienia tego numeru).
     private func profileRow(_ detail: ParcelDetailModel) -> some View {
         HStack(spacing: 12) {
             Image(systemName: "phone")
-                .font(.body.weight(.medium))
-                .foregroundStyle(Color.accentColor)
-                .frame(width: 24)
+                .font(DSFont.body)
+                .foregroundStyle(DS.text3)
+                .frame(width: 22)
             Text("Numer telefonu")
+                .font(DSFont.body)
+                .foregroundStyle(DS.text)
             Spacer()
             Picker("Numer telefonu", selection: profileBinding(detail)) {
                 Text("Bez przypisania").tag("")
@@ -221,10 +236,12 @@ struct ParcelDetailScreen: View {
             }
             .labelsHidden()
             .pickerStyle(.menu)
+            .tint(DS.text2)
             .fixedSize()
         }
-        .padding(.horizontal, Theme.cardPadding)
-        .padding(.vertical, 6)
+        .padding(.leading, 16)
+        .padding(.trailing, 6)
+        .frame(minHeight: 48)
     }
 
     private func profileBinding(_ detail: ParcelDetailModel) -> Binding<String> {
@@ -275,7 +292,15 @@ struct ParcelDetailScreen: View {
     }
 }
 
-/// Wiersz akcji w karcie.
+/// Linia między wierszami akcji, wcięta do tekstu.
+struct ActionDivider: View {
+    var body: some View {
+        Hairline()
+            .padding(.leading, 50)
+    }
+}
+
+/// Wiersz akcji w grupie.
 struct ActionRow: View {
     let title: String
     let symbol: String
@@ -294,83 +319,99 @@ struct ActionRowLabel: View {
     let title: String
     let symbol: String
     var isDestructive: Bool = false
+    var trailingSymbol: String = "chevron.right"
 
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: symbol)
-                .font(.body.weight(.medium))
-                .foregroundStyle(isDestructive ? Color.red : Color.accentColor)
-                .frame(width: 24)
+                .font(DSFont.body)
+                .foregroundStyle(isDestructive ? DS.red : DS.text3)
+                .frame(width: 22)
             Text(title)
-                .foregroundStyle(isDestructive ? Color.red : Color.primary)
+                .font(DSFont.body)
+                .foregroundStyle(isDestructive ? DS.red : DS.text)
             Spacer()
-            Image(systemName: "chevron.right")
-                .font(.footnote.weight(.bold))
-                .foregroundStyle(.tertiary)
+            if !isDestructive {
+                Image(systemName: trailingSymbol)
+                    .font(Font.caption.weight(.semibold))
+                    .foregroundStyle(DS.text4)
+            }
         }
-        .padding(.horizontal, Theme.cardPadding)
-        .padding(.vertical, 13)
+        .padding(.horizontal, 16)
+        .frame(minHeight: 48)
         .contentShape(Rectangle())
     }
 }
 
-/// Dane przesyłki: numer, nadawca, rozmiar… Dotknięcie kopiuje wartość.
-struct FactsCard: View {
+/// Dane przesyłki: nadawca, numer, rozmiar… Etykieta po lewej, wartość po prawej; dotknięcie kopiuje wartość.
+struct FactsList: View {
     let facts: [DetailFact]
     @State private var copiedID: String?
 
     var body: some View {
-        VStack(spacing: 0) {
+        VStack(alignment: .leading, spacing: 0) {
+            DSSectionLabel(title: "Szczegóły")
+                .padding(.bottom, 6)
             ForEach(Array(facts.enumerated()), id: \.element.id) { index, fact in
                 if index > 0 {
-                    Divider().padding(.leading, 48)
+                    Hairline()
                 }
                 factRow(fact)
             }
         }
-        .cardBackground()
         .selectionHaptics(trigger: copiedID)
     }
 
+    @ViewBuilder
     private func factRow(_ fact: DetailFact) -> some View {
-        Button {
-            guard fact.isCopyable else { return }
-            UIPasteboard.general.string = fact.value
-            copiedID = fact.id
-            Task {
-                try? await Task.sleep(for: .seconds(1.5))
-                if copiedID == fact.id {
-                    copiedID = nil
-                }
+        if fact.isCopyable {
+            Button {
+                copy(fact)
+            } label: {
+                factLabel(fact)
             }
-        } label: {
-            HStack(alignment: .firstTextBaseline, spacing: 12) {
-                Image(systemName: fact.symbol)
-                    .font(.body.weight(.medium))
-                    .foregroundStyle(.secondary)
-                    .frame(width: 24)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(fact.label)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    Text(fact.value)
-                        .font(.body)
-                        .foregroundStyle(.primary)
-                        .multilineTextAlignment(.leading)
-                }
-                Spacer(minLength: 8)
-                if fact.isCopyable {
-                    Image(systemName: copiedID == fact.id ? "checkmark" : "doc.on.doc")
-                        .font(.footnote)
-                        .foregroundStyle(copiedID == fact.id ? Color.green : Color.secondary)
-                        .contentTransition(.symbolEffect(.replace))
-                }
-            }
-            .padding(.horizontal, Theme.cardPadding)
-            .padding(.vertical, 10)
-            .contentShape(Rectangle())
+            .buttonStyle(.plain)
+        } else {
+            factLabel(fact)
         }
-        .buttonStyle(.plain)
+    }
+
+    private func factLabel(_ fact: DetailFact) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text(fact.label)
+                .font(DSFont.body)
+                .foregroundStyle(DS.text3)
+                .lineLimit(1)
+                .layoutPriority(1)
+            Spacer(minLength: 12)
+            Text(fact.id == "number" ? CodeFormat.grouped(fact.value) : fact.value)
+                .font(fact.isCopyable ? DSFont.mono : Font.subheadline.weight(.medium))
+                .foregroundStyle(DS.text)
+                .multilineTextAlignment(.trailing)
+                // Numery i telefony zostają w jednym wierszu — długi numer się zwęża, zamiast łamać.
+                .lineLimit(fact.isCopyable ? 1 : 3)
+                .minimumScaleFactor(fact.isCopyable ? 0.6 : 1)
+            if fact.isCopyable {
+                Image(systemName: copiedID == fact.id ? "checkmark" : "doc.on.doc")
+                    .font(DSFont.meta)
+                    .foregroundStyle(copiedID == fact.id ? DS.green : DS.text4)
+                    .contentTransition(.symbolEffect(.replace))
+            }
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+    }
+
+    private func copy(_ fact: DetailFact) {
+        guard fact.isCopyable else { return }
+        UIPasteboard.general.string = fact.value
+        copiedID = fact.id
+        Task {
+            try? await Task.sleep(for: .seconds(1.5))
+            if copiedID == fact.id {
+                copiedID = nil
+            }
+        }
     }
 }
 
@@ -380,7 +421,8 @@ struct ConfettiBurst: View {
     @State private var progress: CGFloat = 0
     @State private var isVisible: Bool = false
 
-    private static let colors: [Color] = [.green, .yellow, .orange, .pink, .blue, .purple]
+    /// Barwy znaczeń z systemu wizualnego zamiast tęczy.
+    private static let colors: [Color] = [DS.green, DS.amber, DS.accent, DS.text]
 
     var body: some View {
         ZStack {

@@ -45,16 +45,22 @@ struct NumbersScreen: View {
             List {
                 if store.profiles.isEmpty {
                     intro
+                        .dsListRow()
                 }
                 ForEach(store.profiles) { profile in
                     profileSection(profile)
                 }
                 if !store.profiles.isEmpty {
                     footerNote
+                        .dsListRow()
                 }
             }
-            .listStyle(.insetGrouped)
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+            .environment(\.defaultMinListRowHeight, 10)
+            .dsScreenBackground()
             .navigationTitle("Numery")
+            .toolbarTitleDisplayMode(.inlineLarge)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -96,40 +102,58 @@ struct NumbersScreen: View {
     }
 
     private var intro: some View {
-        Section {
-            ContentUnavailableView {
-                Label("Dodaj numer telefonu", systemImage: "phone.badge.plus")
-            } description: {
-                Text("Każdy numer (np. prywatny i firmowy) dostaje własną nazwę i kolor. Potem logujesz się nim do przewoźników, a paczki z obu numerów trafiają na jedną listę.")
-            } actions: {
-                Button("Dodaj numer") {
-                    editorTarget = ProfileEditorTarget.new
-                }
-                .buttonStyle(.glassProminent)
-                .tint(Theme.brandFill)
+        VStack(spacing: 14) {
+            Image(systemName: "phone.badge.plus")
+                .font(.system(size: 34, weight: .regular))
+                .foregroundStyle(DS.text3)
+            Text("Dodaj numer telefonu")
+                .font(DSFont.heading)
+                .foregroundStyle(DS.text)
+            Text("Każdy numer (np. prywatny i firmowy) dostaje własną nazwę i kolor. Potem logujesz się nim do przewoźników, a paczki z obu numerów trafiają na jedną listę.")
+                .font(DSFont.body)
+                .foregroundStyle(DS.text2)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            Button("Dodaj numer") {
+                editorTarget = ProfileEditorTarget.new
             }
+            .buttonStyle(DSButtonStyle(kind: .primary, expands: false))
+            .padding(.top, 4)
         }
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 28)
+        .padding(.vertical, 56)
     }
 
     private var footerNote: some View {
-        Section {
-            EmptyView()
-        } footer: {
-            Text("UPS, FedEx i inni przewoźnicy bez logowania: dodaj paczkę ręcznie po numerze przesyłki w zakładce „Paczki”.")
-        }
+        Text("UPS, FedEx i inni przewoźnicy bez logowania: dodaj paczkę ręcznie po numerze przesyłki w zakładce „Paczki”.")
+            .font(DSFont.secondary)
+            .foregroundStyle(DS.text3)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, DS.margin)
+            .padding(.top, 22)
+            .padding(.bottom, 28)
     }
 
     // MARK: Sekcja numeru
+
+    /// Wcięcie wierszy kont: pod nazwą numeru, za kolorową kropką.
+    private static let accountIndent: CGFloat = DS.margin + 20
 
     private func profileSection(_ profile: PhoneProfile) -> some View {
         let accounts: [CarrierAccount] = store.accounts(forProfile: profile.id)
         return Section {
             profileHeader(profile)
+                .dsListRow()
             ForEach(accounts) { account in
                 accountRow(account, profile: profile)
+                    .dsListRow()
             }
             addCarrierMenu(profile, existing: accounts)
+                .dsListRow()
         }
+        .listSectionSeparator(.hidden)
     }
 
     private func profileHeader(_ profile: PhoneProfile) -> some View {
@@ -137,22 +161,18 @@ struct NumbersScreen: View {
             Button {
                 editorTarget = ProfileEditorTarget.edit(profile)
             } label: {
-                HStack(spacing: 12) {
-                    Image(systemName: "phone.fill")
-                        .font(.system(size: 16, weight: .semibold))
-                        .foregroundStyle(Color.readable(onHex: profile.colorHex))
-                        .frame(width: 40, height: 40)
-                        .background {
-                            Circle().fill(profile.color.gradient)
-                        }
-                    VStack(alignment: .leading, spacing: 2) {
+                HStack(alignment: .top, spacing: 11) {
+                    Circle()
+                        .fill(profile.color)
+                        .frame(width: 9, height: 9)
+                        .padding(.top, 7)
+                    VStack(alignment: .leading, spacing: 3) {
                         Text(profile.displayName)
-                            .font(.headline)
-                            .foregroundStyle(.primary)
+                            .font(DSFont.heading)
+                            .foregroundStyle(profile.isEnabled ? DS.text : DS.text3)
                         Text(PhoneNumber.formatted(profile.phone))
-                            .font(.subheadline)
-                            .monospacedDigit()
-                            .foregroundStyle(.secondary)
+                            .font(DSFont.metaMono)
+                            .foregroundStyle(DS.text3)
                     }
                     Spacer(minLength: 8)
                 }
@@ -161,8 +181,11 @@ struct NumbersScreen: View {
             .buttonStyle(.plain)
             Toggle("Pokazuj na liście", isOn: enabledBinding(profile))
                 .labelsHidden()
+                .tint(DS.accentFill)
         }
-        .padding(.vertical, 4)
+        .padding(.horizontal, DS.margin)
+        .padding(.top, 20)
+        .padding(.bottom, 8)
     }
 
     private func enabledBinding(_ profile: PhoneProfile) -> Binding<Bool> {
@@ -177,14 +200,14 @@ struct NumbersScreen: View {
     private func accountRow(_ account: CarrierAccount, profile: PhoneProfile) -> some View {
         let state: AccountSyncState = store.syncState(account.id)
         return HStack(spacing: 12) {
-            CarrierBadge(carrier: account.carrier, height: 28, columnWidth: 72)
+            CarrierTile(carrier: account.carrier, size: 30)
                 .opacity(account.isEnabled ? 1 : 0.45)
             VStack(alignment: .leading, spacing: 2) {
                 Text(account.carrier.displayName)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(account.isEnabled ? Color.primary : Color.secondary)
+                    .font(DSFont.rowTitle)
+                    .foregroundStyle(account.isEnabled ? DS.text : DS.text3)
                 Text(statusText(account, state))
-                    .font(.caption)
+                    .font(DSFont.secondary)
                     .foregroundStyle(statusColor(account, state))
                     .lineLimit(2)
             }
@@ -193,11 +216,13 @@ struct NumbersScreen: View {
                 Button("Zaloguj") {
                     loginTarget = LoginTarget(carrier: account.carrier, profile: profile, existingAccountID: account.id)
                 }
-                .buttonStyle(.glassProminent)
-                .tint(Theme.brandFill)
-                .controlSize(.small)
+                .buttonStyle(DSButtonStyle(kind: .primary, expands: false, height: 32))
             }
         }
+        .padding(.leading, Self.accountIndent)
+        .padding(.trailing, DS.margin)
+        .padding(.vertical, 8)
+        .contentShape(Rectangle())
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             Button(role: .destructive) {
                 store.removeAccount(account.id)
@@ -241,20 +266,25 @@ struct NumbersScreen: View {
     }
 
     private func statusText(_ account: CarrierAccount, _ state: AccountSyncState) -> String {
-        if account.state == .needsLogin { return "Wymaga logowania" }
+        if account.state == .needsLogin { return "Sesja wygasła — zaloguj się ponownie" }
         if !account.isEnabled { return "Sprawdzanie wstrzymane" }
         if let error = state.lastError { return "Błąd: \(error)" }
         guard let checked = state.lastSuccessAt else { return "Czeka na pierwsze sprawdzenie" }
         let count: Int = store.activeParcelCount(forAccount: account.id)
-        let parcels: String = count == 0 ? "Brak paczek w drodze" : PolishText.parcels(count)
-        return "\(parcels) · sprawdzono \(DayFormatter().ago(checked, now: Date()))"
+        let sent: Int = store.activeSentCount(forAccount: account.id)
+        var parts: [String] = [count == 0 ? "Brak paczek w drodze" : PolishText.parcels(count)]
+        if sent > 0 {
+            parts.append("wysłane: \(sent)")
+        }
+        parts.append(DayFormatter().ago(checked, now: Date()))
+        return parts.joined(separator: " · ")
     }
 
     private func statusColor(_ account: CarrierAccount, _ state: AccountSyncState) -> Color {
-        if account.state == .needsLogin { return Color.orange }
-        if !account.isEnabled { return Color.secondary }
-        if state.lastError != nil { return Color.red }
-        return Color.secondary
+        if account.state == .needsLogin { return DS.amberText }
+        if !account.isEnabled { return DS.text4 }
+        if state.lastError != nil { return DS.red }
+        return DS.text3
     }
 
     private func addCarrierMenu(_ profile: PhoneProfile, existing: [CarrierAccount]) -> some View {
@@ -270,9 +300,21 @@ struct NumbersScreen: View {
                 }
             }
         } label: {
-            Label(existing.isEmpty ? "Zaloguj do przewoźnika" : "Dodaj przewoźnika", systemImage: "plus.circle.fill")
-                .font(.subheadline.weight(.semibold))
+            HStack(spacing: 12) {
+                Image(systemName: "plus")
+                    .font(DSFont.bodyStrong)
+                    .frame(width: 30, height: 30)
+                Text(existing.isEmpty ? "Zaloguj do przewoźnika" : "Dodaj przewoźnika")
+                    .font(DSFont.body)
+                Spacer(minLength: 0)
+            }
+            .foregroundStyle(DS.text3)
+            .padding(.leading, Self.accountIndent)
+            .padding(.trailing, DS.margin)
+            .padding(.vertical, 6)
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
         .disabled(available.isEmpty)
     }
 }
@@ -302,15 +344,21 @@ struct ProfileEditorSheet: View {
                         .keyboardType(.phonePad)
                         .textContentType(.telephoneNumber)
                         .monospacedDigit()
+                        .dsFormRow()
                     TextField("Nazwa, np. Prywatny, Firma", text: $alias)
+                        .dsFormRow()
                 } header: {
-                    Text("Numer")
+                    DSSectionLabel(title: "Numer")
                 } footer: {
-                    Text("Nazwa pojawia się na kartach paczek jako kolorowa etykieta.")
+                    Text("Nazwa pojawia się przy paczkach jako znacznik z kolorową kropką.")
                 }
-                Section("Kolor etykiety") {
+                Section {
                     palette
+                        .dsFormRow()
                     preview
+                        .dsFormRow()
+                } header: {
+                    DSSectionLabel(title: "Kolor znacznika")
                 }
                 Section {
                     Picker("Powiadomienia", selection: $notifications) {
@@ -318,13 +366,16 @@ struct ProfileEditorSheet: View {
                         Text("Zawsze włączone").tag(NotificationMode.on)
                         Text("Wyłączone").tag(NotificationMode.off)
                     }
+                    .tint(DS.text2)
+                    .dsFormRow()
                 } footer: {
                     Text("Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach.")
                 }
                 if let errorText {
                     Section {
-                        Label(errorText, systemImage: "exclamationmark.triangle.fill")
-                            .foregroundStyle(Color.red)
+                        Label(errorText, systemImage: "exclamationmark.triangle")
+                            .foregroundStyle(DS.red)
+                            .dsFormRow()
                     }
                 }
                 if !isNew {
@@ -332,9 +383,12 @@ struct ProfileEditorSheet: View {
                         Button("Usuń numer", role: .destructive) {
                             showsDeleteConfirmation = true
                         }
+                        .dsFormRow()
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .dsScreenBackground()
             .navigationTitle(isNew ? "Nowy numer" : "Edycja numeru")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -373,14 +427,12 @@ struct ProfileEditorSheet: View {
                     colorHex = hex
                 } label: {
                     Circle()
-                        .fill(Color(hex: hex).gradient)
-                        .frame(width: 36, height: 36)
+                        .fill(Color(hex: hex))
+                        .frame(width: 30, height: 30)
+                        .padding(4)
                         .overlay {
-                            if hex == colorHex {
-                                Image(systemName: "checkmark")
-                                    .font(.footnote.weight(.bold))
-                                    .foregroundStyle(Color.readable(onHex: hex))
-                            }
+                            // Zaznaczony kolor dostaje pierścień w kolorze tekstu — bez ikony w środku.
+                            Circle().strokeBorder(hex == colorHex ? DS.text : Color.clear, lineWidth: 2)
                         }
                 }
                 .buttonStyle(.plain)
@@ -392,9 +444,9 @@ struct ProfileEditorSheet: View {
     private var preview: some View {
         HStack {
             Text("Podgląd")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(DS.text3)
             Spacer()
-            AliasCapsule(tag: ProfileTag(id: "preview", name: previewName, colorHex: colorHex))
+            ProfileTagLabel(name: previewName, color: Color(hex: colorHex))
         }
     }
 

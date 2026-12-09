@@ -82,6 +82,10 @@ final class DemoDirector {
             store.updateListPrefs { prefs in
                 prefs.scope = .finished
             }
+        case "list-sent":
+            store.updateListPrefs { prefs in
+                prefs.direction = .outgoing
+            }
         case "list-allegro":
             store.updateListPrefs { prefs in
                 prefs.scope = .all
@@ -95,7 +99,14 @@ final class DemoDirector {
             open(readyParcel)
             router.demoAnchor = "timeline"
         case "detail-transit":
-            open(store.parcels.first { $0.parcel.status == .outForDelivery } ?? store.parcels.first { $0.parcel.status == .inTransit })
+            open(incoming.first { $0.parcel.status == .inTransit && $0.parcel.etaFrom != nil }
+                ?? incoming.first { $0.parcel.status == .outForDelivery } ?? incoming.first { $0.parcel.status == .inTransit })
+        case "detail-sent":
+            store.updateListPrefs { prefs in
+                prefs.direction = .outgoing
+            }
+            open(store.parcels.first { $0.parcel.isOutgoing && $0.parcel.status == .created }
+                ?? store.parcels.first { $0.parcel.isOutgoing })
         case "detail-map":
             open(routeParcel)
             router.demoAnchor = "map"
@@ -120,7 +131,7 @@ final class DemoDirector {
             await present(screen)
         case "add":
             router.showsAddParcel = true
-        case "add-filled":
+        case "add-filled", "add-sent":
             router.demoPresentation = screen
             router.showsAddParcel = true
         case "empty":
@@ -139,12 +150,17 @@ final class DemoDirector {
         router.demoPresentation = name
     }
 
+    /// Paczki, które użytkownik odbiera — ekrany demo „odbiorcy” nie powinny trafiać na paczki nadane.
+    private var incoming: [TrackedParcel] {
+        store.parcels.filter { !$0.parcel.isOutgoing }
+    }
+
     private var readyParcel: TrackedParcel? {
-        store.parcels.first { $0.parcel.status == .readyForPickup } ?? store.parcels.first
+        incoming.first { $0.parcel.status == .readyForPickup } ?? incoming.first ?? store.parcels.first
     }
 
     private var routeParcel: TrackedParcel? {
-        let withRoute: TrackedParcel? = store.parcels.first { tracked in
+        let withRoute: TrackedParcel? = incoming.first { tracked in
             (RouteBuilder.route(for: tracked.parcel)?.stops.count ?? 0) >= 3
         }
         return withRoute ?? store.parcels.first
@@ -165,11 +181,11 @@ final class DemoDirector {
 /// Nazwy ekranów demo i nasłuch powiadomień Darwin, którymi skrypt CI przełącza ekrany.
 enum DemoScreens {
     static let all: [String] = [
-        "list", "list-grouped", "list-numbers", "list-finished", "list-allegro",
-        "detail", "detail-order", "detail-timeline", "detail-transit", "detail-map", "detail-actions", "code",
+        "list", "list-sent", "list-grouped", "list-numbers", "list-finished", "list-allegro",
+        "detail", "detail-sent", "detail-order", "detail-timeline", "detail-transit", "detail-map", "detail-actions", "code",
         "numbers", "number-edit", "login-sms",
-        "settings", "settings-refresh", "settings-data", "api-keys", "diagnostics",
-        "add", "add-filled",
+        "settings", "settings-refresh", "settings-data", "widgets", "api-keys", "diagnostics",
+        "add", "add-filled", "add-sent",
         "empty", "empty-numbers",
     ]
 

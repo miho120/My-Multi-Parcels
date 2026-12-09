@@ -261,7 +261,9 @@ import Testing
             "id": 1003,
             "barcode": "0012345678903",
             "statusid": "Sent",
-            "receiver": {"phone": "700800900"},
+            "receiver": {"phone": "700800900", "name": "Jan Odbiorca"},
+            "pincollection": {"pin": "999000"},
+            "pindeposit": {"pin": "313131"},
             "archiveshipment": false
           },
           {
@@ -344,14 +346,20 @@ import Testing
         }
     }
 
-    @Test func keepsOnlyParcelsAddressedToAccountPhone() async throws {
+    @Test func marksParcelsSentFromAccountAsOutgoing() async throws {
         let transport = FakeTransport()
 
         let parcels = try await fixtureParcels(transport)
 
-        // 1003 jedzie na inny numer; 1004 nie ma numeru odbiorcy, więc zostaje.
-        #expect(parcels.map(\.trackingNumber) == ["0012345678901", "0012345678902", "0012345678904"])
-        #expect(parcels.map(\.recipientPhone) == ["600100200", "600100200", nil])
+        // 1003 jedzie na inny numer, więc została nadana z tego konta; 1004 nie ma numeru odbiorcy — zostaje odbieraną.
+        #expect(parcels.map(\.trackingNumber) == ["0012345678901", "0012345678902", "0012345678903", "0012345678904"])
+        #expect(parcels.map(\.recipientPhone) == ["600100200", "600100200", "700800900", nil])
+        #expect(parcels.map(\.direction) == [.incoming, .incoming, .outgoing, .incoming])
+        let sent = parcels[2]
+        #expect(sent.recipient == "Jan Odbiorca")
+        #expect(sent.status == .inTransit)
+        // Paczka już w drodze: kod nadania jest nieaktualny, a kod odbioru należy do odbiorcy.
+        #expect(sent.pickupCode == nil)
         let list = try #require(transport.requests.first)
         #expect(list.method == "GET")
         #expect(list.url.absoluteString == "\(Self.apiBase)/customers/600100200/\(Self.deviceID)/shipments")
@@ -360,7 +368,7 @@ import Testing
         #expect(list.body == nil)
     }
 
-    @Test func fetchesDetailsOnlyForActiveOwnParcels() async throws {
+    @Test func fetchesDetailsOnlyForActiveParcels() async throws {
         let transport = FakeTransport()
 
         _ = try await fixtureParcels(transport)
@@ -369,6 +377,7 @@ import Testing
         #expect(Set(details.map(\.url.absoluteString)) == [
             "\(Self.apiBase)/customers/600100200/\(Self.deviceID)/shipments/1001",
             "\(Self.apiBase)/customers/600100200/\(Self.deviceID)/shipments/1002",
+            "\(Self.apiBase)/customers/600100200/\(Self.deviceID)/shipments/1003",
         ])
         #expect(details.allSatisfy { $0.headers["Authorization"] == "Bearer cached-token" && $0.headers["Cache-Control"] == "no-store" })
     }
@@ -407,7 +416,7 @@ import Testing
 
     @Test func hidesPinUntilParcelIsReadyForPickup() async throws {
         let parcels = try await fixtureParcels()
-        try #require(parcels.count == 3)
+        try #require(parcels.count == 4)
 
         let inTransit = parcels[1]
         #expect(inTransit.status == .inTransit)
@@ -419,13 +428,28 @@ import Testing
         // Szczegóły tej paczki zwróciły błąd — zostaje pozycja z listy, bez historii.
         #expect(inTransit.events.isEmpty)
 
-        let archived = parcels[2]
+        let archived = parcels[3]
         #expect(archived.status == .delivered)
         #expect(archived.rawStatus == "Collected")
         #expect(archived.statusText == "Odebrano paczkę")
         #expect(archived.pickupCode == nil)
         #expect(archived.archivedByCarrier)
         #expect(archived.pickupPoint == nil)
+    }
+
+    @Test func sentParcelShowsDepositCodeOnlyBeforePosting() throws {
+        let waiting = try #require(OrlenProvider.parcel(from: [
+            "barcode": "0099", "statusid": "PreShipment", "receiver": ["phone": "700800900", "name": "Anna"],
+            "pincollection": ["pin": "111111"], "pindeposit": ["pin": "222222"],
+        ], accountPhone: "600100200"))
+        #expect(waiting.direction == .outgoing)
+        #expect(waiting.status == .created)
+        #expect(waiting.pickupCode == "222222")
+        #expect(waiting.recipient == "Anna")
+
+        // Bez numeru konta nie da się rozstrzygnąć kierunku — paczka zostaje odbieraną.
+        let unknown = try #require(OrlenProvider.parcel(from: ["barcode": "0099", "receiver": ["phone": "700800900"]]))
+        #expect(unknown.direction == .incoming)
     }
 
     @Test func mapsFallbackFields() throws {

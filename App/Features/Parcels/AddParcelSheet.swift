@@ -13,6 +13,7 @@ struct AddParcelSheet: View {
     @State private var name: String = ""
     @State private var pickedCarrier: Carrier?
     @State private var profileID: String = ""
+    @State private var direction: ParcelDirection = .incoming
     @State private var errorText: String?
     @FocusState private var numberFocused: Bool
 
@@ -35,16 +36,23 @@ struct AddParcelSheet: View {
     var body: some View {
         NavigationStack {
             Form {
+                directionSection
                 numberSection
                 carrierSection
                 detailsSection
                 if let errorText {
                     Section {
-                        Label(errorText, systemImage: "exclamationmark.triangle.fill")
-                            .foregroundStyle(Color.red)
+                        Label(errorText, systemImage: "exclamationmark.triangle")
+                            .font(DSFont.secondary)
+                            .foregroundStyle(DS.red)
+                            .dsFormRow()
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .dsScreenBackground()
+            .contentMargins(.top, 6, for: .scrollContent)
+            .listSectionSpacing(.compact)
             .navigationTitle("Dodaj paczkę")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -61,16 +69,34 @@ struct AddParcelSheet: View {
                 }
             }
             .onAppear {
+                // Dodawanie z listy „Wysłane” domyślnie dodaje paczkę wysłaną.
+                direction = store.listPrefs.direction
                 if router.demoPresentation == "add-filled" {
                     // Tryb demo: wypełniony formularz bez klawiatury, żeby zrzut pokazał cały arkusz.
                     number = "1Z999AA10123456784"
                     name = "Słuchawki z USA"
+                } else if router.demoPresentation == "add-sent" {
+                    direction = .outgoing
+                    number = "0000777888999D"
+                    name = "Zwrot do sklepu"
                 } else {
                     numberFocused = true
                 }
             }
         }
         .presentationDetents([.large])
+    }
+
+    private var directionSection: some View {
+        Section {
+            Picker("Kierunek", selection: $direction) {
+                Text("Odbieram").tag(ParcelDirection.incoming)
+                Text("Wysyłam").tag(ParcelDirection.outgoing)
+            }
+            .pickerStyle(.segmented)
+            .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+            .listRowBackground(Color.clear)
+        }
     }
 
     private var numberSection: some View {
@@ -90,26 +116,38 @@ struct AddParcelSheet: View {
                 }
                 .labelStyle(.iconOnly)
                 .buttonBorderShape(.capsule)
+                .tint(DS.accentFill)
             }
+            .dsFormRow()
         } header: {
-            Text("Numer")
+            DSSectionLabel(title: "Numer przesyłki")
         } footer: {
-            Text("Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, której nie ma na żadnym z Twoich kont.")
+            Text(numberHint)
+                .foregroundStyle(DS.text3)
         }
+    }
+
+    private var numberHint: String {
+        if direction == .outgoing {
+            return "Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu."
+        }
+        return "Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, której nie ma na żadnym z Twoich kont."
     }
 
     private var carrierSection: some View {
         Section {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 10)], spacing: 10) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 76), spacing: 6)], spacing: 6) {
                 ForEach(Carrier.manualCarriers, id: \.self) { item in
                     carrierButton(item)
                 }
             }
-            .padding(.vertical, 4)
+            .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+            .listRowBackground(Color.clear)
         } header: {
-            Text("Przewoźnik")
+            DSSectionLabel(title: "Przewoźnik")
         } footer: {
             Text(carrierHint)
+                .foregroundStyle(DS.text3)
         }
     }
 
@@ -121,49 +159,46 @@ struct AddParcelSheet: View {
                 pickedCarrier = item
             }
         } label: {
-            carrierTile(item)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
-                .background {
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .fill(selected ? Color.accentColor.opacity(0.18) : Theme.subtleFill)
+            VStack(spacing: 6) {
+                CarrierTile(carrier: item, size: 26)
+                Text(item == .other ? "Inny" : item.displayName)
+                    .font(.caption2.weight(.medium))
+                    .foregroundStyle(selected ? DS.text : DS.text2)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 9)
+            .padding(.horizontal, 4)
+            .background {
+                RoundedRectangle(cornerRadius: DS.controlRadius, style: .continuous)
+                    .fill(selected ? DS.fill : DS.surface)
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: DS.controlRadius, style: .continuous)
+                    .strokeBorder(selected ? DS.text : DS.line, lineWidth: selected ? 1.5 : DS.hairline)
+            }
+            .overlay(alignment: .topTrailing) {
+                // Kropka: przewoźnik pasuje do kształtu wpisanego numeru.
+                if suggested && !selected {
+                    Circle()
+                        .fill(DS.accent)
+                        .frame(width: 6, height: 6)
+                        .padding(6)
                 }
-                .overlay {
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .strokeBorder(selected ? Color.accentColor : Color.clear, lineWidth: 2)
-                }
-                .overlay(alignment: .topTrailing) {
-                    if suggested && !selected {
-                        Circle()
-                            .fill(Color.accentColor)
-                            .frame(width: 8, height: 8)
-                            .padding(6)
-                    }
-                }
+            }
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(item.displayName))
         .accessibilityAddTraits(selected ? AccessibilityTraits.isSelected : AccessibilityTraits())
     }
 
-    /// Logotyp przewoźnika; „inny przewoźnik” nie ma logotypu, więc dostaje podpis.
-    @ViewBuilder
-    private func carrierTile(_ item: Carrier) -> some View {
-        if item == .other {
-            Label("Inny", systemImage: "shippingbox")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.secondary)
-                .frame(height: 30)
-        } else {
-            CarrierBadge(carrier: item, height: 30)
-        }
-    }
-
     private var carrierHint: String {
         guard let carrier else {
             return "Wpisz numer — spróbuję rozpoznać przewoźnika."
         }
-        let manual = ManualParcel(carrier: carrier, number: cleanedNumber.isEmpty ? "0" : cleanedNumber, profileID: nil, addedAt: Date())
+        let manual = ManualParcel(carrier: carrier, number: cleanedNumber.isEmpty ? "0" : cleanedNumber, profileID: nil, addedAt: Date(),
+                                  direction: direction)
         if store.canAutoTrack(manual) {
             return "\(carrier.displayName): status będzie sprawdzany automatycznie."
         }
@@ -176,8 +211,10 @@ struct AddParcelSheet: View {
     }
 
     private var detailsSection: some View {
-        Section("Szczegóły") {
-            TextField("Nazwa, np. „Buty dla Ani” (opcjonalnie)", text: $name)
+        Section {
+            TextField(direction == .outgoing ? "Nazwa, np. „Zwrot butów” (opcjonalnie)" : "Nazwa, np. „Buty dla Ani” (opcjonalnie)",
+                      text: $name)
+                .dsFormRow()
             if !store.profiles.isEmpty {
                 Picker("Numer telefonu", selection: $profileID) {
                     Text("Bez przypisania").tag("")
@@ -185,7 +222,11 @@ struct AddParcelSheet: View {
                         Text(profile.displayName).tag(profile.id)
                     }
                 }
+                .tint(DS.text2)
+                .dsFormRow()
             }
+        } header: {
+            DSSectionLabel(title: "Szczegóły")
         }
     }
 
@@ -197,8 +238,16 @@ struct AddParcelSheet: View {
                 carrier: carrier,
                 number: cleanedNumber,
                 profileID: profileID.isEmpty ? nil : profileID,
-                name: trimmedName.isEmpty ? nil : trimmedName
+                name: trimmedName.isEmpty ? nil : trimmedName,
+                direction: direction
             )
+            // Nowa paczka ma być od razu widoczna — także gdy dodano ją z drugiej listy.
+            if store.listPrefs.direction != direction {
+                let chosen: ParcelDirection = direction
+                store.updateListPrefs { prefs in
+                    prefs.direction = chosen
+                }
+            }
             let appStore = store
             Task {
                 _ = await appStore.refreshManualParcel(id)
@@ -240,10 +289,14 @@ struct RenameSheet: View {
                         .onSubmit {
                             save()
                         }
+                        .dsFormRow()
                 } footer: {
                     Text("Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw puste, żeby wrócić do domyślnej.")
+                        .foregroundStyle(DS.text3)
                 }
             }
+            .scrollContentBackground(.hidden)
+            .dsScreenBackground()
             .navigationTitle("Nazwa paczki")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

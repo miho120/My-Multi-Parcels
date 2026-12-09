@@ -34,18 +34,17 @@ struct EmptyParcelsView: View {
             Button("Dodaj numer telefonu") {
                 router.tab = .numbers
             }
-            .buttonStyle(.glassProminent)
-            .tint(Theme.brandFill)
+            .buttonStyle(DSButtonStyle(kind: .primary, expands: false))
             Button("Dodaj paczkę po numerze") {
                 router.showsAddParcel = true
             }
-            .buttonStyle(.glass)
+            .buttonStyle(DSButtonStyle(kind: .secondary, expands: false))
         }
     }
 
     private var filtered: some View {
         ContentUnavailableView {
-            Label("Brak paczek", systemImage: "tray")
+            Label(store.listPrefs.direction == .outgoing ? "Brak wysłanych" : "Brak paczek", systemImage: "tray")
         } description: {
             Text(filteredHint)
         } actions: {
@@ -56,16 +55,19 @@ struct EmptyParcelsView: View {
                         store.updateListPrefs { $0.scope = .all }
                     }
                 }
-                .buttonStyle(.glass)
+                .buttonStyle(DSButtonStyle(kind: .secondary, expands: false))
             }
         }
     }
 
     private var filteredHint: String {
+        let outgoing: Bool = store.listPrefs.direction == .outgoing
         switch store.listPrefs.scope {
-        case .active: return "Nie masz teraz żadnej paczki w drodze."
-        case .toPickup: return "Nic nie czeka na odbiór."
-        case .onTheWay: return "Żadna paczka nie jest teraz w drodze."
+        case .active:
+            return outgoing ? "Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same."
+                : "Nie masz teraz żadnej paczki w drodze."
+        case .toPickup: return outgoing ? "Nic nie czeka na nadanie." : "Nic nie czeka na odbiór."
+        case .onTheWay: return outgoing ? "Żadna wysłana paczka nie jest teraz w drodze." : "Żadna paczka nie jest teraz w drodze."
         case .finished: return "Historia jest pusta."
         case .all: return "Żadna paczka nie pasuje do wybranych filtrów."
         }

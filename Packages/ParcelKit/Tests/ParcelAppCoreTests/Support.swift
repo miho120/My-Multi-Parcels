@@ -39,7 +39,7 @@ func warsaw(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: In
 
 let testCalendar = TolerantDate.warsawCalendar
 
-final class FakeProvider: CarrierProvider, @unchecked Sendable {
+class FakeProvider: CarrierProvider, @unchecked Sendable {
     let carrier: Carrier
     private let lock = NSLock()
     private var storedResult: Result<[Parcel], Error>
@@ -77,6 +77,42 @@ final class FakeProvider: CarrierProvider, @unchecked Sendable {
         defer { lock.unlock() }
         callCount += 1
         return storedResult
+    }
+}
+
+/// Dostawca z osobną listą paczek nadanych (jak InPost, DHL, DPD).
+final class FakeSentProvider: FakeProvider, SentParcelsProvider, @unchecked Sendable {
+    private let sentLock = NSLock()
+    private var sentResult: Result<[Parcel], Error> = .success([])
+    private var sentCallCount = 0
+
+    var sentCalls: Int {
+        sentLock.lock()
+        defer { sentLock.unlock() }
+        return sentCallCount
+    }
+
+    func setSent(_ parcels: [Parcel]) {
+        sentLock.lock()
+        sentResult = .success(parcels)
+        sentLock.unlock()
+    }
+
+    func failSent(_ error: Error) {
+        sentLock.lock()
+        sentResult = .failure(error)
+        sentLock.unlock()
+    }
+
+    func fetchSentParcels(_ context: ProviderContext) async throws -> [Parcel] {
+        try nextSentResult().get()
+    }
+
+    private func nextSentResult() -> Result<[Parcel], Error> {
+        sentLock.lock()
+        defer { sentLock.unlock() }
+        sentCallCount += 1
+        return sentResult
     }
 }
 
@@ -163,6 +199,15 @@ func makeParcel(_ carrier: Carrier = .inpost, _ number: String, _ status: Parcel
     parcel.rawStatus = raw
     parcel.sender = sender
     parcel.statusChangedAt = changed
+    return parcel
+}
+
+/// Paczka nadana przez użytkownika.
+func makeSent(_ carrier: Carrier = .inpost, _ number: String, _ status: ParcelStatus, raw: String? = nil,
+              recipient: String? = nil, changed: Date? = nil) -> Parcel {
+    var parcel = makeParcel(carrier, number, status, raw: raw, changed: changed)
+    parcel.direction = .outgoing
+    parcel.recipient = recipient
     return parcel
 }
 

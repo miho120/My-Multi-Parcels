@@ -8,8 +8,11 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
 
 ## Co potrafi
 
-- **Lista paczek** w „skórkach” przewoźników: logo, kolor marki, status, pasek postępu, termin, kod odbioru.
-- **Numery telefonów** z aliasem i kolorem (np. „Prywatny”, „Firma”) — kolorowa etykieta na każdej karcie;
+- **Lista paczek**: gęste, płaskie wiersze pogrupowane według statusu — kafelek przewoźnika w barwach marki,
+  nazwa, znak statusu, termin i kod odbioru widoczny od razu.
+- **Paczki wysłane**: osobna lista „Wysłane” obok „Odbierane” — przesyłki nadane z Twoich kont u przewoźników
+  oraz numery dodane ręcznie (zwroty, sprzedaż). Szczegóły niżej.
+- **Numery telefonów** z aliasem i kolorem (np. „Prywatny”, „Firma”) — znacznik z kolorową kropką przy każdej paczce;
   numer można jednym dotknięciem wyłączyć z listy.
 - **Filtry, sortowanie, grupowanie**: zakres (aktywne / do odbioru / w drodze / historia), przewoźnik, numer;
   sortowanie po oczekiwanej dostawie (domyślnie), dacie nadania, ostatniej zmianie, przewoźniku, nazwie;
@@ -19,8 +22,10 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
 - **Powiadomienia** o każdej zmianie statusu, z ustawieniami na trzech poziomach: ogólne → numer → paczka.
   Do tego przypomnienie o kończącym się terminie odbioru i plakietka z liczbą paczek do odbioru.
 - **Oczekiwana data dostawy**: z danych przewoźnika, a gdy ich brak — szacowana (dni robocze, polskie święta).
-- **Ręczne dodawanie** paczki po numerze, z rozpoznawaniem przewoźnika.
-- **Motyw** systemowy / jasny / ciemny, wygląd iOS 26 (Liquid Glass), animacje (z opcją ograniczenia ruchu).
+- **Ręczne dodawanie** paczki po numerze, z rozpoznawaniem przewoźnika — jako odbieranej albo wysyłanej.
+- **Własny system wizualny** (opis: [docs/DESIGN.md](docs/DESIGN.md)): neutralna, prawie monochromatyczna baza,
+  kolor tylko tam, gdzie coś znaczy, barwy przewoźników jako akcent. Motyw systemowy / jasny / ciemny,
+  natywne paski iOS 26, animacje (z opcją ograniczenia ruchu).
 - **iCloud**: numery, aliasy, ustawienia i paczki ręczne synchronizują się między urządzeniami.
   Tokeny logowania zostają wyłącznie w pęku kluczy urządzenia.
 - **Widżety** na ekran początkowy (mały, średni, duży) i ekran blokady: paczki do odbioru i w drodze
@@ -49,6 +54,26 @@ Aplikacja korzysta z **nieoficjalnych API** — tych samych, których używają 
 (na podstawie integracji Home Assistant [Inpost-Paczkomaty](https://github.com/Home-Labs-PL/Inpost-Paczkomaty)
 i [polish_shipment_tracking](https://github.com/stirante/polish_shipment_tracking)). Mogą się zmienić bez uprzedzenia;
 wtedy pomaga *Ustawienia → Dziennik synchronizacji*.
+
+### Paczki wysłane
+
+Zakładka *Paczki* ma dwie listy: **Odbierane** i **Wysłane**. Na drugą trafiają przesyłki, które nadajesz Ty.
+
+| Przewoźnik | Wysłane z konta | Uwagi |
+|---|---|---|
+| InPost | tak | lista „nadane” z aplikacji InPost; przed nadaniem widać **kod nadania** |
+| DHL | tak | zakładka „wysłane” z mojdhl.pl |
+| ORLEN Paczka | tak | ta sama lista co odbierane — paczki, których odbiorcą nie jest Twój numer, trafiają do wysłanych |
+| Pocztex | tak | kierunek rozpoznawany z danych przesyłki |
+| DPD | prawdopodobnie | zapytanie zbudowane przez analogię do listy odbieranych; niepotwierdzone na prawdziwym koncie |
+| GLS, Allegro | nie | konto pokazuje tylko paczki do Ciebie |
+| dowolny | ręcznie | *Dodaj paczkę → Wysyłam* i numer przesyłki |
+
+- Statusy czytane są z perspektywy nadawcy: „Do nadania” (z kodem nadania), „W drodze”, „Czeka na odbiorcę”, „Doręczona”.
+- Kod odbioru odbiorcy nie jest pokazywany nadawcy. Plakietka na ikonie i widżet liczą tylko paczki do odbioru.
+- Powiadomienia o paczkach wysłanych mają własny przełącznik: *Ustawienia → Powiadomienia → Paczki wysłane*.
+- Gdy przewoźnik chwilowo nie odda listy wysłanych, lista odbieranych działa dalej, a wysłane paczki nie znikają;
+  przyczyna jest w *Ustawienia → Dziennik synchronizacji*.
 
 ### Allegro (eksperymentalnie)
 
@@ -147,7 +172,9 @@ MyMultiParcels.xcodeproj   projekt pisany ręcznie (foldery synchronizowane, lok
 Config/                    Info.plist i entitlements obu celów, Signing.xcconfig (+ lokalny Local.xcconfig)
 App/                       widoki SwiftUI i cienkie adaptery iOS (Keychain, iCloud, powiadomienia, zadania w tle)
 Widget/                    rozszerzenie WidgetKit: oś czasu i wybór układu dla rodziny widżetu
-Shared/                    kod i zasoby wspólne dla aplikacji i widżetu: widoki widżetu, logotypy, kolory
+Shared/                    kod i zasoby wspólne dla aplikacji i widżetu: system wizualny (tokeny, kafelek przewoźnika,
+                           znak statusu), widoki widżetu, logotypy
+docs/DESIGN.md             zasady wyglądu i ich uzasadnienie
 Packages/ParcelKit/
   Sources/ParcelKit        modele, HTTP, krypto, przewoźnicy, śledzenie po numerze, termin dostawy, geografia
   Sources/ParcelAppCore    stan aplikacji, lista, scalanie, powiadomienia, synchronizacja iCloud, dane widżetu, demo

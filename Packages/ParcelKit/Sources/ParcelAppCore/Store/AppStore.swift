@@ -196,6 +196,16 @@ public final class AppStore {
         parcels.filter { $0.accountIDs.contains(accountID) && !$0.isFinished }.count
     }
 
+    /// Paczki czekające na odbiór — niezależnie od tego, co akurat pokazuje lista (kierunek, filtry, wyszukiwanie).
+    public var toPickupCount: Int {
+        ListOrganizer.badgeCount(listInput())
+    }
+
+    /// Ile z niezakończonych paczek konta użytkownik sam nadał.
+    public func activeSentCount(forAccount accountID: String) -> Int {
+        parcels.filter { $0.accountIDs.contains(accountID) && !$0.isFinished && $0.parcel.isOutgoing }.count
+    }
+
     /// Konta wymagające ponownego logowania.
     public var accountsNeedingLogin: [CarrierAccount] {
         config.accounts.items.filter { $0.state == .needsLogin }
@@ -404,10 +414,12 @@ public final class AppStore {
 
     /// Dodaje paczkę ręcznie po numerze. Zwraca identyfikator paczki.
     @discardableResult
-    public func addManualParcel(carrier: Carrier, number: String, profileID: String? = nil, name: String? = nil) throws -> String {
+    public func addManualParcel(carrier: Carrier, number: String, profileID: String? = nil, name: String? = nil,
+                                direction: ParcelDirection = .incoming) throws -> String {
         let cleaned = CarrierNumber.clean(number)
         guard cleaned.count >= 6 else { throw StoreError.invalidNumber }
-        let manual = ManualParcel(carrier: carrier, number: cleaned, profileID: profileID, addedAt: deps.now())
+        let manual = ManualParcel(carrier: carrier, number: cleaned, profileID: profileID, addedAt: deps.now(),
+                                  direction: direction)
         if config.manual.items.contains(where: { $0.id == manual.id }) {
             throw StoreError.duplicateParcel(manual.id)
         }
@@ -626,15 +638,28 @@ public final class AppStore {
             let title = account.map(accountTitle) ?? outcome.carrier.displayName
             if let parcels = outcome.parcels {
                 fetches.append(AccountFetch(accountID: outcome.accountID, carrier: outcome.carrier, parcels: parcels,
-                                            isBaseline: !state.hasBaseline))
+                                            isBaseline: !state.hasBaseline, includesSent: outcome.includesSent,
+                                            isSentBaseline: !state.hasSentBaseline))
                 state.lastSuccessAt = now
                 state.lastError = nil
                 state.failureCount = 0
                 state.nextAllowedAt = nil
                 state.hasBaseline = true
+                if outcome.includesSent {
+                    state.hasSentBaseline = true
+                }
                 state.parcelCount = parcels.count
-                entries.append(SyncLogEntry(date: now, carrier: outcome.carrier, title: title, message: PolishText.parcels(parcels.count),
+                let sentCount = parcels.reduce(0) { $0 + ($1.isOutgoing ? 1 : 0) }
+                var message = PolishText.parcels(parcels.count - sentCount)
+                if sentCount > 0 {
+                    message += " · wysłane: \(sentCount)"
+                }
+                entries.append(SyncLogEntry(date: now, carrier: outcome.carrier, title: title, message: message,
                                             durationMs: outcome.durationMs))
+                if let sentError = outcome.sentErrorMessage {
+                    entries.append(SyncLogEntry(date: now, carrier: outcome.carrier, title: title,
+                                                message: "Paczki wysłane: \(sentError)", isError: true))
+                }
             } else {
                 summary.failures += 1
                 state.failureCount += 1

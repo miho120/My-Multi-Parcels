@@ -466,13 +466,13 @@ private func response(_ request: HTTPRequest, status: Int = 200, _ body: String 
         #expect(parcels.first?.status == .readyForPickup)
     }
 
-    @Test func mergesDetailsAndSkipsArchivedAndOutgoing() async throws {
+    @Test func mergesDetailsSkipsArchivedAndMarksOutgoing() async throws {
         let transport = FakeTransport()
         let list = """
         {"packages":[
           {"id":"1","trackingId":"PX0000000001","stateCode":"P_NAD","state":"Nadana","senderName":"Sklep A","direction":"IN"},
           {"id":"2","trackingId":"PX0000000002","stateCode":"P_D","state":"Doręczona","archived":true},
-          {"id":"3","trackingId":"PX0000000003","stateCode":"P_NAD","direction":"OUTGOING"},
+          {"id":"3","trackingId":"PX0000000003","stateCode":"P_NAD","direction":"OUTGOING","recipientName":"Jan Odbiorca"},
           {"id":"4","trackingId":"PX0000000004","stateCode":"P_WD","state":"W drodze"},
           {"id":"5","trackingId":"PX0000000005","stateCode":"P_NAD","state":"Nadana"},
           {"id":"6","trackingId":"PX0000000006","stateCode":"P_NAD","state":"Nadana"},
@@ -497,10 +497,14 @@ private func response(_ request: HTTPRequest, status: Int = 200, _ body: String 
 
         let parcels = try await provider.fetchParcels(context)
 
-        #expect(parcels.map(\.trackingNumber) == ["PX0000000001", "PX0000000002", "PX0000000004", "PX0000000005"])
-        // Paczek zarchiwizowanych i nadanych nie dopytujemy o szczegóły.
+        #expect(parcels.map(\.trackingNumber) == ["PX0000000001", "PX0000000002", "PX0000000003", "PX0000000004",
+                                                  "PX0000000005", "PX0000000006"])
+        // Paczki nadane z konta zostają na liście, oznaczone kierunkiem (także gdy mówią o nim dopiero szczegóły).
+        #expect(parcels.map(\.direction) == [.incoming, .incoming, .outgoing, .incoming, .incoming, .outgoing])
+        #expect(parcels[2].recipient == "Jan Odbiorca")
+        // Paczek zarchiwizowanych nie dopytujemy o szczegóły.
         let detailed = transport.requests(containing: "/details").map(\.url.absoluteString).sorted()
-        #expect(detailed == ["1", "4", "5", "6"].map(detailURL))
+        #expect(detailed == ["1", "3", "4", "5", "6"].map(detailURL))
 
         let merged = try #require(parcels.first)
         #expect(merged.id == "pocztex:PX0000000001")
@@ -521,10 +525,10 @@ private func response(_ request: HTTPRequest, status: Int = 200, _ body: String 
         #expect(archived.status == .delivered)
 
         // Nieudane szczegóły (HTTP 500, treść spoza JSON) zostawiają wpis z listy.
-        #expect(parcels[2].status == .inTransit)
-        #expect(parcels[2].statusText == "W drodze")
         #expect(parcels[3].status == .inTransit)
-        #expect(parcels[3].statusText == "Nadana")
+        #expect(parcels[3].statusText == "W drodze")
+        #expect(parcels[4].status == .inTransit)
+        #expect(parcels[4].statusText == "Nadana")
     }
 
     @Test func listIsFoundUnderAnyKnownKey() async throws {
@@ -758,7 +762,7 @@ private func response(_ request: HTTPRequest, status: Int = 200, _ body: String 
         }
     }
 
-    @Test func directionFilterDropsOnlyOutgoing() {
+    @Test func recognisesOutgoingDirection() {
         for direction in ["OUT", "OUTGOING", "outgoing", "SENT", "sent", "NADANA", "Nadane", "PACZKI_NADANE"] {
             #expect(PocztexProvider.isOutgoing(["direction": .string(direction)]), "\(direction)")
         }

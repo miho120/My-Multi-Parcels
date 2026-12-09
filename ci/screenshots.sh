@@ -48,7 +48,7 @@ if [ -n "$DATA" ]; then
   MARKER="$DATA/Library/Caches/demo-screen.txt"
 fi
 
-SCREENS="${SCREENS:-list list-grouped list-numbers list-finished list-allegro detail detail-order detail-timeline detail-transit detail-map detail-actions code numbers number-edit login-sms settings settings-refresh settings-data widgets api-keys diagnostics add add-filled empty empty-numbers}"
+SCREENS="${SCREENS:-list list-sent list-grouped list-numbers list-finished list-allegro detail detail-sent detail-order detail-timeline detail-transit detail-map detail-actions code numbers number-edit login-sms settings settings-refresh settings-data widgets api-keys diagnostics add add-filled add-sent empty empty-numbers}"
 SETTLE="${SETTLE:-2.5}"
 
 launch_app() {

@@ -20,19 +20,22 @@ struct RootView: View {
     var body: some View {
         @Bindable var router = router
         TabView(selection: $router.tab) {
-            Tab("Paczki", systemImage: "shippingbox.fill", value: AppTab.parcels) {
+            Tab("Paczki", systemImage: "shippingbox", value: AppTab.parcels) {
                 ParcelListScreen()
             }
-            .badge(store.snapshot.toPickupCount)
-            Tab("Numery", systemImage: "person.2.fill", value: AppTab.numbers) {
+            .badge(store.toPickupCount)
+            Tab("Numery", systemImage: "person.2", value: AppTab.numbers) {
                 NumbersScreen()
             }
             .badge(store.accountsNeedingLogin.count)
-            Tab("Ustawienia", systemImage: "gearshape.fill", value: AppTab.settings) {
+            Tab("Ustawienia", systemImage: "gearshape", value: AppTab.settings) {
                 SettingsScreen()
             }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
+        // Chrom jest neutralny: zakładki i przyciski pasków mają kolor tekstu. Akcent niesie znaczenie
+        // (status „w drodze”, nieprzeczytana zmiana, włączony przełącznik), więc nie rozdajemy go ikonom.
+        .tint(DS.text)
         .preferredColorScheme(colorScheme)
         .environment(\.motionEnabled, !(store.settings.reduceMotion || systemReduceMotion))
         .environment(\.hapticsEnabled, store.settings.hapticsEnabled)
