@@ -232,6 +232,9 @@ struct NumbersScreen: View {
             } label: {
                 Label(L("Wyloguj"), systemImage: "rectangle.portrait.and.arrow.right")
             }
+            // Bez własnego koloru przycisk bierze neutralny kolor chromu (RootView: `.tint(DS.text)`),
+            // a napis akcji jest zawsze biały — w trybie ciemnym wychodził biały napis na białym tle.
+            .tint(DS.red)
         }
         .contextMenu {
             accountMenu(account, profile: profile)
