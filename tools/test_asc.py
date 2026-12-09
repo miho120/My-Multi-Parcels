@@ -50,10 +50,31 @@ def make_profile(group_ids, kvs=True, team="TEAM123456"):
     return b"\x30\x82\x01\x00podpis" + plist + b"\x00\x01koniec"
 
 
+class FakeCA:
+    """Wystawia prawdziwe certyfikaty z żądań CSR — żeby sprawdzić dopasowanie klucza do certyfikatu."""
+
+    def __init__(self, directory):
+        self.key = os.path.join(directory, "ca.key")
+        self.certificate = os.path.join(directory, "ca.pem")
+        self.serial = 0
+        subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", self.key,
+                        "-out", self.certificate, "-subj", "/CN=Atrapa Apple", "-days", "2"],
+                       check=True, capture_output=True)
+
+    def issue(self, csr):
+        self.serial += 1
+        result = subprocess.run(["openssl", "x509", "-req", "-CA", self.certificate, "-CAkey", self.key,
+                                 "-set_serial", str(self.serial), "-days", "365", "-outform", "DER"],
+                                input=csr.encode("ascii"), capture_output=True, check=True)
+        return result.stdout
+
+
 class FakeApple:
     """Atrapa App Store Connect API z pamięcią: identyfikatory, uprawnienia, certyfikaty, profile."""
 
-    def __init__(self, bundles=None, groups=None, kvs=True, apps_status=200, team="TEAM123456"):
+    def __init__(self, bundles=None, groups=None, kvs=True, apps_status=200, team="TEAM123456", ca=None):
+        self.ca = ca
+        self.expiration = "2027-12-09T08:00:00.000+00:00"
         self.calls = []
         self.bundles = dict(bundles if bundles is not None else {"com.miho120.MyMultiParcels": "B1"})
         self.capabilities = {resource: set() for resource in self.bundles.values()}
@@ -98,10 +119,14 @@ class FakeApple:
             return 200, {"data": [{"id": identifier, "attributes": {"name": entry["name"],
                                                                     "createdDate": entry["created"]}}
                                   for identifier, entry in self.profiles.items()]}
-        if path.startswith("/v1/profiles/") and path.endswith("/certificates"):
-            entry = self.profiles[path.split("/")[3]]
-            return 200, {"data": [{"id": entry["certificate"], "attributes": {"certificateType": "DISTRIBUTION"}}]
-                         if entry["certificate"] in self.certificates else []}
+        if path.startswith("/v1/certificates/"):
+            entry = self.certificates.get(path.split("/")[3])
+            if entry is None:
+                return 404, {"errors": [{"title": "Not found"}]}
+            return 200, {"data": {"id": path.split("/")[3], "attributes": {
+                "certificateType": entry.get("certificateType", "DISTRIBUTION"),
+                "certificateContent": base64.b64encode(entry.get("content", b"DER-CERT")).decode(),
+                "expirationDate": entry.get("expirationDate")}}}
         return 404, None
 
     def post(self, path, body):
@@ -121,9 +146,11 @@ class FakeApple:
             return 201, {"data": {"id": self._next("CAP")}}
         if path == "/v1/certificates":
             identifier = self._next("C")
-            self.certificates[identifier] = attributes
+            content = self.ca.issue(attributes["csrContent"]) if self.ca else b"DER-CERT"
+            self.certificates[identifier] = dict(attributes, content=content, expirationDate=self.expiration)
             return 201, {"data": {"id": identifier, "attributes": {
-                "certificateContent": base64.b64encode(b"DER-CERT").decode(), "serialNumber": "AB12"}}}
+                "certificateContent": base64.b64encode(content).decode(), "serialNumber": "AB12",
+                "expirationDate": self.expiration}}}
         if path == "/v1/profiles":
             identifier = self._next("P")
             resource = data["relationships"]["bundleId"]["data"]["id"]
@@ -152,15 +179,39 @@ class FakeApple:
         return [call for call in self.calls if call[0] == method and call[1].startswith(prefix)]
 
 
+class FakeStore:
+    """Atrapa gałęzi ci-signing: pliki w pamięci, opcjonalne błędy odczytu i zapisu."""
+
+    def __init__(self, writable=True, files=None):
+        self.writable = writable
+        self.branch = asc.SIGNING_BRANCH
+        self.files = dict(files or {})
+        self.read_error = None
+        self.write_error = None
+        self.writes = 0
+
+    def read(self):
+        if self.read_error:
+            raise asc.StoreError(self.read_error)
+        return {name: self.files[name] for name in (asc.STORE_META, asc.STORE_CERT, asc.STORE_KEY)
+                if name in self.files}
+
+    def write(self, files, message):
+        if self.write_error:
+            raise asc.StoreError(self.write_error)
+        self.files = dict(files)
+        self.writes += 1
+
+
 def new_report():
     stream = io.StringIO()
     return asc.Report(stream=stream, annotations=False), stream
 
 
-def run_preflight(env, apple=None):
+def run_preflight(env, apple=None, store=None):
     report, stream = new_report()
     apple = apple or FakeApple()
-    code = asc.preflight(env, report, client_factory=lambda token: apple)
+    code = asc.preflight(env, report, client_factory=lambda token: apple, store=store)
     return code, report, apple, stream.getvalue()
 
 
@@ -389,14 +440,19 @@ def test_provision_files(work, key_path):
     asc.cleanup(report, directory, apple, stale=False)
     check(len(apple.made("DELETE", "/")) == deletes, "powtórne sprzątanie niczego nie usuwa")
 
-    # Certyfikatu nie da się unieważnić: profile zostają jako ślad, jest ostrzeżenie.
+    # Jednorazowego certyfikatu nie da się unieważnić: jest ostrzeżenie, profile i tak znikają,
+    # a następne sprzątanie (krok „always” w workflow) próbuje jeszcze raz.
     apple = FakeApple()
     directory = os.path.join(work, "signing2")
     asc.provision(env, new_report()[0], directory, apple)
     apple.fail[("DELETE", "/v1/certificates")] = (500, None)
     report, _ = new_report()
     check(asc.cleanup(report, directory, apple, stale=False) == 0, "sprzątanie nigdy nie kończy się błędem")
-    check(len(apple.profiles) == 2 and len(report.warnings) == 1, "bez unieważnienia certyfikatu profile zostają")
+    check(apple.profiles == {} and len(apple.certificates) == 1 and len(report.warnings) == 1,
+          "nieudane unieważnienie: ostrzeżenie, profile usunięte")
+    apple.fail.clear()
+    asc.cleanup(new_report()[0], directory, apple, stale=False)
+    check(apple.certificates == {}, "kolejne sprzątanie ponawia unieważnienie jednorazowego certyfikatu")
     asc.cleanup(new_report()[0], os.path.join(work, "nie-ma"), FakeApple(), stale=False)
 
 
@@ -415,9 +471,251 @@ def test_stale_cleanup():
     removed = asc.cleanup_stale(apple, new_report()[0], now=now)
     check(removed == 1 and sorted(apple.profiles) == ["P-new", "P-nodate", "P-similar", "P-user"],
           "znika tylko stary profil z naszym prefiksem")
-    check(sorted(apple.certificates) == ["C-new", "C-user"], "i tylko jego certyfikat")
+    check(sorted(apple.certificates) == ["C-new", "C-old", "C-user"],
+          "sprzątanie pozostałości nie dotyka certyfikatów (profile są przypięte do trwałego)")
+    check(not apple.made("DELETE", "/v1/certificates"), "żadnego żądania unieważnienia certyfikatu")
     apple.fail[("GET", "/v1/profiles")] = (500, None)
     check(asc.cleanup_stale(apple, new_report()[0], now=now) == 0, "błąd API nie wywraca sprzątania")
+
+
+def test_key_encryption(work, key_path):
+    env = base_env(key_path)
+    pem = env["ASC_KEY_P8"]
+    passphrase = asc.signing_passphrase(env)
+    check(len(passphrase) == 64 and passphrase not in pem, "hasło: 256 bitów w zapisie szesnastkowym")
+    check(asc.signing_passphrase({"ASC_KEY_P8": pem.replace("\n", "\\n")}) == passphrase
+          and asc.signing_passphrase({"ASC_KEY_P8": base64.b64encode(pem.encode()).decode()}) == passphrase,
+          "hasło nie zależy od sposobu wklejenia sekretu")
+    other = os.path.join(work, "other")
+    os.makedirs(other)
+    other_env = base_env(make_test_key(other)[0])
+    check(asc.signing_passphrase(other_env) != passphrase, "inny klucz API to inne hasło")
+    try:
+        asc.signing_passphrase({"ASC_KEY_P8": "śmieci"})
+        check(False, "hasło z czegoś, co nie jest kluczem")
+    except ValueError:
+        pass
+
+    plain = os.path.join(work, "rsa.key")
+    subprocess.run(["openssl", "genrsa", "-out", plain, "2048"], check=True, capture_output=True)
+    encrypted = asc.encrypt_key(plain, passphrase)
+    check(encrypted.startswith(b"-----BEGIN ENCRYPTED PRIVATE KEY-----"), "zapisany klucz jest zaszyfrowany (PKCS#8)")
+    check(open(plain, "rb").read().split(b"\n")[1] not in encrypted, "w zaszyfrowanym pliku nie ma treści klucza")
+    restored = os.path.join(work, "restored.key")
+    check(asc.decrypt_key(encrypted, restored, passphrase), "odszyfrowanie właściwym hasłem")
+    check(oct(os.stat(restored).st_mode & 0o777) == "0o600", "odszyfrowany klucz: prawa 600")
+    public = lambda path: subprocess.run(["openssl", "pkey", "-in", path, "-pubout"],  # noqa: E731
+                                         capture_output=True, check=True).stdout
+    check(public(restored) == public(plain), "odszyfrowany klucz to ten sam klucz")
+    wrong = os.path.join(work, "wrong.key")
+    check(not asc.decrypt_key(encrypted, wrong, asc.signing_passphrase(other_env)) and not os.path.exists(wrong),
+          "złe hasło: brak klucza, bez wyjątku")
+    check(not asc.decrypt_key(b"to nie klucz", wrong, passphrase), "uszkodzony plik: brak klucza")
+
+    ca = FakeCA(work)
+    request = subprocess.run(["openssl", "req", "-new", "-key", plain, "-subj", "/CN=x"],
+                             capture_output=True, check=True).stdout.decode("ascii")
+    certificate = ca.issue(request)
+    check(asc.key_matches_certificate(plain, certificate), "klucz pasuje do swojego certyfikatu")
+    stranger = os.path.join(work, "stranger.key")
+    subprocess.run(["openssl", "genrsa", "-out", stranger, "2048"], check=True, capture_output=True)
+    check(not asc.key_matches_certificate(stranger, certificate), "obcy klucz nie pasuje")
+    check(not asc.key_matches_certificate(plain, b"DER-CERT"), "śmieci zamiast certyfikatu nie pasują")
+    return ca
+
+
+def test_stored_certificate(work, key_path, ca):
+    env = dict(base_env(key_path), BUILD_NUMBER="2612090900")
+    secret = asc.signing_passphrase(env)
+
+    # Pierwszy test wstępny: certyfikat powstaje raz i trafia do zapisu; nic nie jest unieważniane.
+    apple = FakeApple(ca=ca)
+    store = FakeStore()
+    code, report, apple, output = run_preflight(env, apple, store)
+    check(code == 0 and not report.errors and not report.warnings, "pierwszy przebieg z zapisem: bez błędów")
+    check(len(apple.certificates) == 1 and apple.profiles == {}, "certyfikat zostaje, profile z próby znikają")
+    check(not apple.made("DELETE", "/v1/certificates"), "pierwszy przebieg niczego nie unieważnia")
+    check(sorted(store.files) == ["README.md", asc.STORE_CERT, asc.STORE_KEY, asc.STORE_META] and store.writes == 1,
+          "zapis: certyfikat, klucz, metadane i opis")
+    certificate_id = list(apple.certificates)[0]
+    meta = json.loads(store.files[asc.STORE_META])
+    check(meta["certificateId"] == certificate_id and meta["expirationDate"] == apple.expiration,
+          "metadane wskazują certyfikat i datę ważności")
+    check(store.files[asc.STORE_KEY].startswith(b"-----BEGIN ENCRYPTED PRIVATE KEY-----"),
+          "klucz w zapisie jest zaszyfrowany")
+    check(store.files[asc.STORE_CERT] == apple.certificates[certificate_id]["content"], "certyfikat w zapisie")
+    check("zapisany w gałęzi" in output and secret not in output, "komunikat o zapisie, bez hasła")
+    for content in store.files.values():
+        check(secret.encode() not in content and env["ASC_KEY_P8"].splitlines()[1].encode() not in content,
+              "w zapisie nie ma hasła ani klucza API")
+
+    # Drugi test wstępny: ten sam certyfikat, zero żądań tworzenia i unieważniania.
+    apple.calls.clear()
+    code, report, apple, output = run_preflight(env, apple, store)
+    check(code == 0 and "z zapisu" in output, "drugi przebieg bierze certyfikat z zapisu")
+    check(not apple.made("POST", "/v1/certificates") and not apple.made("DELETE", "/v1/certificates")
+          and store.writes == 1, "drugi przebieg: bez nowego certyfikatu, bez unieważnień, bez zapisu")
+    check(list(apple.certificates) == [certificate_id] and apple.profiles == {}, "na koncie bez zmian")
+
+    # Zadanie macOS: tylko odczyt. Klucz i certyfikat lądują w katalogu, sprzątanie zostawia certyfikat.
+    reader = FakeStore(writable=False, files=store.files)
+    directory = os.path.join(work, "stored-read")
+    report, _ = new_report()
+    state = asc.provision(env, report, directory, apple, store=reader)
+    check(state["certificateId"] == certificate_id and state["ownsCertificate"] is False, "przebieg używa trwałego")
+    check(asc.key_matches_certificate(os.path.join(directory, "dist.key"), open(os.path.join(directory, "dist.cer"),
+                                                                              "rb").read()),
+          "odszyfrowany klucz pasuje do certyfikatu z Apple")
+    profile = apple.made("POST", "/v1/profiles")[-1][2]["data"]
+    check(profile["relationships"]["certificates"]["data"][0]["id"] == certificate_id, "profile na trwałym certyfikacie")
+    asc.cleanup(new_report()[0], directory, apple, stale=False)
+    check(list(apple.certificates) == [certificate_id] and apple.profiles == {} and reader.writes == 0,
+          "sprzątanie po wysyłce: profile znikają, trwały certyfikat zostaje")
+    check(not os.path.exists(os.path.join(directory, "dist.key")), "klucz usunięty z dysku runnera")
+
+    # Certyfikat usunięty po stronie Apple (404): powstaje nowy, nie ma czego unieważniać.
+    apple.certificates.clear()
+    apple.calls.clear()
+    code, _, apple, _ = run_preflight(env, apple, store)
+    replaced = list(apple.certificates)
+    check(code == 0 and len(replaced) == 1 and replaced[0] != certificate_id and store.writes == 2,
+          "certyfikat nieznany Apple: nowy i nowy zapis")
+    check(not apple.made("DELETE", "/v1/certificates"), "po 404 nie ma unieważnienia")
+
+    # Kończy się ważność: wymiana, stary unieważniony dopiero po zapisie nowego (jeden mail).
+    apple.certificates[replaced[0]]["expirationDate"] = "2026-12-20T00:00:00.000+00:00"
+    apple.calls.clear()
+    now = asc.parse_date("2026-12-09T08:00:00.000+00:00")
+    report, stream = new_report()
+    directory = os.path.join(work, "stored-renew")
+    os.makedirs(directory)
+    new_id, disposable = asc.ensure_certificate(env, report, directory, apple, store, now=now)
+    check(not disposable and list(apple.certificates) == [new_id] and new_id != replaced[0] and store.writes == 3,
+          "wygasający certyfikat wymieniony")
+    check(len(apple.made("DELETE", "/v1/certificates")) == 1 and "jednego maila" in stream.getvalue(),
+          "stary unieważniony raz, z uprzedzeniem o mailu")
+    check(json.loads(store.files[asc.STORE_META])["createdAt"] == "2026-12-09T08:00:00Z", "data utworzenia w zapisie")
+    apple.certificates[new_id]["expirationDate"] = "2027-02-01T00:00:00.000+00:00"
+    apple.calls.clear()
+    asc.ensure_certificate(env, new_report()[0], directory, apple, store, now=now)
+    check(not apple.made("POST", "/") and not apple.made("DELETE", "/"), "ponad 30 dni ważności: bez wymiany")
+
+    # Zmieniony klucz API: zapisanego klucza nie da się odszyfrować.
+    other = os.path.join(work, "rotated")
+    os.makedirs(other)
+    rotated = dict(base_env(make_test_key(other)[0]), BUILD_NUMBER="2612090901")
+    reader = FakeStore(writable=False, files=store.files)
+    apple.calls.clear()
+    report, _ = new_report()
+    directory = os.path.join(work, "rotated-read")
+    state = asc.provision(rotated, report, directory, apple, store=reader)
+    check(state["ownsCertificate"] is True and state["certificateId"] != new_id and len(report.warnings) == 1
+          and "jednorazowego" in report.warnings[0], "tylko odczyt + zły klucz: certyfikat jednorazowy z ostrzeżeniem")
+    check(new_id in apple.certificates and not apple.made("DELETE", "/"), "trwałego certyfikatu nikt nie rusza")
+    asc.cleanup(new_report()[0], directory, apple, stale=False)
+    check(list(apple.certificates) == [new_id], "jednorazowy unieważniony po przebiegu, trwały został")
+    apple.calls.clear()
+    code, _, apple, output = run_preflight(rotated, apple, store)
+    check(code == 0 and len(apple.certificates) == 1 and new_id not in apple.certificates
+          and "odszyfrować" in output, "zapis + zły klucz: wymiana certyfikatu")
+    check(asc.decrypt_key(store.files[asc.STORE_KEY], os.path.join(work, "rotated.key"),
+                          asc.signing_passphrase(rotated)), "nowy zapis otwiera się nowym kluczem API")
+
+    # Zapisu nie da się wypchnąć: nowy certyfikat cofnięty, stary (jeśli był) zostaje.
+    apple = FakeApple(ca=ca)
+    broken = FakeStore()
+    broken.write_error = "nie udało się wypchnąć gałęzi"
+    code, report, apple, _ = run_preflight(env, apple, broken)
+    check(code == 1 and "nie udało się zapisać" in report.errors[0] and "cofnięty" in report.errors[0],
+          "nieudany zapis: czytelny błąd")
+    check(apple.certificates == {} and apple.profiles == {} and broken.files == {}, "nieudany zapis: konto czyste")
+
+    # Gałęzi nie da się odczytać: przy zapisie błąd bez tworzenia czegokolwiek, przy odczycie certyfikat jednorazowy.
+    apple = FakeApple(ca=ca)
+    offline = FakeStore()
+    offline.read_error = "nie udało się sprawdzić gałęzi"
+    code, report, apple, _ = run_preflight(env, apple, offline)
+    check(code == 1 and asc.SIGNING_BRANCH in report.errors[0] and not apple.made("POST", "/v1/certificates"),
+          "nieczytelna gałąź przy zapisie: błąd, bez nowego certyfikatu")
+    offline.writable = False
+    report, _ = new_report()
+    state = asc.provision(env, report, os.path.join(work, "offline"), apple, store=offline)
+    check(state["ownsCertificate"] is True and len(report.warnings) == 1, "nieczytelna gałąź przy odczycie: jednorazowy")
+
+    # Apple nie odpowiada na pytanie o certyfikat: to nie powód do wymiany.
+    apple = FakeApple(ca=ca)
+    store = FakeStore()
+    run_preflight(env, apple, store)
+    kept = list(apple.certificates)
+    apple.fail[("GET", "/v1/certificates/")] = (500, None)
+    apple.calls.clear()
+    code, report, apple, _ = run_preflight(env, apple, store)
+    check(code == 1 and "zapisanego certyfikatu" in report.errors[0] and list(apple.certificates) == kept
+          and not apple.made("POST", "/v1/certificates") and store.writes == 1,
+          "błąd API przy sprawdzaniu: certyfikat zostaje, nic nowego nie powstaje")
+    apple.fail.clear()
+
+    # Klucz w zapisie otwiera się właściwym hasłem, ale nie należy do certyfikatu (podmieniony plik): nie używamy go.
+    swapped = FakeStore(writable=False, files=dict(store.files, **{
+        asc.STORE_KEY: asc.encrypt_key(os.path.join(work, "stranger.key"), secret)}))
+    report, _ = new_report()
+    directory = os.path.join(work, "swapped")
+    state = asc.provision(env, report, directory, apple, store=swapped)
+    check(state["ownsCertificate"] is True and state["certificateId"] not in kept and len(report.warnings) == 1,
+          "klucz niepasujący do certyfikatu: przebieg na jednorazowym")
+    asc.cleanup(new_report()[0], directory, apple, stale=False)
+    check(list(apple.certificates) == kept, "po takim przebiegu trwały certyfikat nadal jest")
+
+    # Zapis wskazuje cudzy certyfikat (np. deweloperski): nie ruszamy go, tworzymy własny.
+    apple.certificates["C-dev"] = {"certificateType": "DEVELOPMENT", "content": b"x", "expirationDate": apple.expiration}
+    foreign = FakeStore(files={asc.STORE_META: json.dumps({"certificateId": "C-dev"}).encode(),
+                               asc.STORE_KEY: store.files[asc.STORE_KEY]})
+    apple.calls.clear()
+    code, _, apple, _ = run_preflight(env, apple, foreign)
+    check(code == 0 and "C-dev" in apple.certificates and not apple.made("DELETE", "/v1/certificates"),
+          "certyfikat innego typu z zapisu nie jest unieważniany")
+    for bad in [b"{", json.dumps({"certificateId": "../apps"}).encode(), json.dumps({"certificateId": 7}).encode()]:
+        check(asc.stored_certificate(apple, {asc.STORE_META: bad, asc.STORE_KEY: b"x"}, secret, work) == (None, "missing"),
+              "uszkodzone metadane znaczą: brak zapisu")
+
+    check(asc.make_store({}) is None and asc.make_store({"SIGNING_STORE": "tak"}) is None, "bez SIGNING_STORE: brak zapisu")
+    check(asc.make_store({"SIGNING_STORE": "write"}).writable and not asc.make_store({"SIGNING_STORE": " Read "}).writable,
+          "SIGNING_STORE: write albo read")
+
+
+def test_git_store(work):
+    """Store na prawdziwym git: lokalne repozytorium --bare udaje GitHuba."""
+    remote = os.path.join(work, "remote.git")
+    clone = os.path.join(work, "clone")
+    git = lambda *arguments: subprocess.run(["git"] + list(arguments), capture_output=True, text=True,  # noqa: E731
+                                            check=True).stdout.strip()
+    git("init", "-q", "--bare", remote)
+    git("init", "-q", clone)
+    git("-C", clone, "remote", "add", "origin", remote)
+    store = asc.Store(clone, writable=True)
+    check(store.read() == {}, "brak gałęzi to pusty zapis, nie błąd")
+    files = {asc.STORE_META: b'{"certificateId": "C1"}\n', asc.STORE_CERT: b"\x30\x82\x00\xff binarne",
+             asc.STORE_KEY: b"-----BEGIN ENCRYPTED PRIVATE KEY-----\n", "README.md": "opis ąę".encode("utf-8")}
+    store.write(files, "Pierwszy zapis")
+    check(git("--git-dir", remote, "rev-list", "--count", asc.SIGNING_BRANCH) == "1", "gałąź ma jeden commit")
+    expected = {name: content for name, content in files.items() if name != "README.md"}
+    check(store.read() == expected, "odczyt zwraca zapisane pliki bajt w bajt")
+    store.write(dict(files, **{asc.STORE_META: b'{"certificateId": "C2"}\n'}), "Drugi zapis")
+    check(git("--git-dir", remote, "rev-list", "--count", asc.SIGNING_BRANCH) == "1", "nowy zapis zastępuje historię")
+    second = os.path.join(work, "clone2")
+    git("init", "-q", second)
+    git("-C", second, "remote", "add", "origin", remote)
+    check(asc.Store(second, writable=False).read()[asc.STORE_META] == b'{"certificateId": "C2"}\n',
+          "inny klon (zadanie macOS) widzi nowy zapis")
+    check(git("--git-dir", remote, "ls-tree", "--name-only", asc.SIGNING_BRANCH).split()
+          == ["README.md", asc.STORE_CERT, asc.STORE_KEY, asc.STORE_META], "w gałęzi tylko cztery pliki")
+    lost = asc.Store(clone, writable=True, remote=os.path.join(work, "nie-ma.git"))
+    for action in (lost.read, lambda: lost.write(files, "x")):
+        try:
+            action()
+            check(False, "niedostępne repozytorium powinno dać StoreError")
+        except asc.StoreError as error:
+            check("nie-ma.git" not in str(error), "komunikat bez adresu repozytorium")
 
 
 def test_profile_parsing():
@@ -473,6 +771,9 @@ def main():
         test_preflight(key_path)
         test_provision_files(work, key_path)
         test_stale_cleanup()
+        ca = test_key_encryption(work, key_path)
+        test_stored_certificate(work, key_path, ca)
+        test_git_store(work)
         test_profile_parsing()
         test_client_retries(key_path)
         test_annotations()

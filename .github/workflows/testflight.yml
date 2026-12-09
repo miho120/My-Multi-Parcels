@@ -22,13 +22,21 @@ permissions:
 jobs:
   preflight:
     # Tani test przed runnerem macOS: sekrety, klucz, rekord aplikacji i próba generalna podpisu
-    # (certyfikat + profile przez API Apple → kontrola uprawnień → sprzątanie).
+    # (certyfikat + profile przez API Apple → kontrola uprawnień → usunięcie profili z próby).
+    # Certyfikat dystrybucyjny jest trwały: to zadanie tworzy go raz i zapisuje w gałęzi ci-signing
+    # (klucz prywatny zaszyfrowany hasłem z sekretu ASC_KEY_P8). Stąd prawo zapisu — tylko tutaj.
     name: Test wstępny
     if: >-
       github.event_name == 'workflow_dispatch' ||
       contains(github.event.head_commit.message, '[testflight]')
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write
+    # Dwa testy wstępne naraz mogłyby utworzyć dwa certyfikaty — idą po kolei.
+    concurrency:
+      group: testflight-signing
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v5
       - name: Sekrety, klucz, konto Apple i próba generalna podpisu
@@ -40,6 +48,7 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
           APP_GROUP_ID: ${{ vars.APP_GROUP_ID }}
+          SIGNING_STORE: write
 
   upload:
     name: Archiwum i wysyłka (Xcode 27)
@@ -62,9 +71,19 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
           APP_GROUP_ID: ${{ vars.APP_GROUP_ID }}
-      # Skrypt sprząta sam; ten krok jest po to, żeby certyfikat i profile z przebiegu zniknęły z konta Apple
-      # także wtedy, gdy zadanie zostało przerwane albo przekroczyło limit czasu.
-      - name: Sprzątanie certyfikatu i profili z tego przebiegu
+          SIGNING_STORE: read
+      # Pełne logi Xcode i wysyłki (w logu zadania widać tylko końcówki); gdy zawiodła dopiero wysyłka — także .ipa.
+      - name: Logi nieudanego przebiegu
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testflight-logs
+          path: build/testflight/
+          retention-days: 3
+          if-no-files-found: ignore
+      # Skrypt sprząta sam; ten krok jest po to, żeby profile z przebiegu zniknęły z konta Apple także wtedy,
+      # gdy zadanie zostało przerwane albo przekroczyło limit czasu. Trwałego certyfikatu nie dotyka.
+      - name: Sprzątanie profili z tego przebiegu
         if: always()
         run: python3 ci/asc.py cleanup "$RUNNER_TEMP/testflight-work/signing" || true
         env:
