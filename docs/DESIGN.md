@@ -4,6 +4,13 @@ Wygląd aplikacji i widżetu opiera się na jednej zasadzie: **kolor niesie znac
 Punktem wyjścia była analiza aplikacji mobilnej Linear (zrzuty ze sklepu App Store i arkusze stylów linear.app);
 poniżej — co z niej wynika i jak przełożyło się na własny system, dopasowany do paczek.
 
+Aplikacja w symulatorze (lista odbieranych, lista wysłanych, szczegóły paczki):
+
+![Aplikacja — motyw ciemny](design/app-dark.png)
+![Aplikacja — motyw jasny](design/app-light.png)
+
+Makieta, od której zaczął się projekt:
+
 ![Makieta — motyw ciemny](design/mock-dark.png)
 ![Makieta — motyw jasny](design/mock-light.png)
 
