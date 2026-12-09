@@ -4,7 +4,8 @@ import WidgetKit
 import ParcelKit
 import ParcelAppCore
 
-/// Kafelek przewoźnika: krótki kod na kolorze marki. Jedyny mocny akcent kolorystyczny w wierszu paczki.
+/// Rezerwowy kafelek przewoźnika: krótki kod na kolorze marki — tam, gdzie nie ma zasobu ze znakiem
+/// (np. „inny przewoźnik”). W widokach używaj `CarrierIcon`, który sam sięga po ten kafelek.
 struct CarrierTile: View {
     let carrier: Carrier
     var size: CGFloat = 32
@@ -42,7 +43,8 @@ struct CarrierTile: View {
     }
 }
 
-/// Znak przewoźnika: prawdziwe logo marki w kwadracie (zakładka „Numery”, logowanie).
+/// Znak przewoźnika: prawdziwe logo marki w kwadracie — wiersze paczek, szczegóły, widżet, zakładka „Numery”.
+/// Jedyny mocny akcent kolorystyczny w wierszu paczki.
 /// Zasoby `icon-<przewoźnik>` składa `tools/make_carrier_icons.py`; bez zasobu zostaje kafelek z kodem.
 struct CarrierIcon: View {
     let carrier: Carrier

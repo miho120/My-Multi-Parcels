@@ -50,15 +50,16 @@ Definicje: `Shared/Design/Tokens.swift` (`DS`, `DSFont`) — wspólne dla aplika
 
 ### Barwy przewoźników jako akcent
 
-Jedynym mocnym kolorem w wierszu jest **kafelek przewoźnika**: kwadrat w barwie marki z trzyliterowym kodem
-(INP, DPD, DHL, ORL, GLS, PX, UPS, FDX, ALG) — jak kody lotnisk na tablicy odlotów. Jest równy dla wszystkich
-marek, czytelny w rozmiarze 18–46 pt i nie wymaga logotypów o różnych proporcjach. Na ekranie szczegółów barwa
-marki wraca jeszcze w cienkiej kresce przy linii identyfikatora. Pełne logotypy zostały tylko tam, gdzie
-potwierdzają tożsamość (pełnoekranowy kod odbioru).
+Jedynym mocnym kolorem w wierszu jest **znak przewoźnika**: prawdziwy znak marki w kwadracie o stałym rozmiarze
+i zaokrągleniu (`CarrierIcon`, zasoby `icon-<przewoźnik>` z `tools/make_carrier_icons.py`) — sam znak graficzny
+tam, gdzie marka go ma (InPost, DPD, UPS, Poczta, ORLEN), w pozostałych logotyp na jej tle (DHL, FedEx, GLS,
+Allegro). Kwadrat jest równy dla wszystkich marek i czytelny w rozmiarze 18–46 pt, więc lista zostaje równa mimo
+logotypów o różnych proporcjach. Ten sam znak jest na liście paczek, w szczegółach, w widżecie i w zakładce
+„Numery”. Na ekranie szczegółów barwa marki wraca jeszcze w cienkiej kresce przy linii identyfikatora, a pełny,
+szeroki logotyp zostaje tam, gdzie potwierdza tożsamość (pełnoekranowy kod odbioru).
 
-Wyjątkiem jest zakładka „Numery” i logowanie: wiersz to tam konto u konkretnej firmy, a nie paczka w gęstej
-liście, więc pokazuje **prawdziwy znak marki** w tym samym kwadracie (`CarrierIcon`, zasoby `icon-<przewoźnik>`
-z `tools/make_carrier_icons.py`) — sam znak graficzny tam, gdzie marka go ma, w pozostałych logotyp na jej tle.
+Gdy zasobu brak („inny przewoźnik”), jego miejsce zajmuje kafelek w barwie marki z krótkim kodem albo symbolem
+paczki (`CarrierTile`).
 
 ### Ikona aplikacji
 
@@ -88,15 +89,15 @@ Dla paczek **wysłanych** znaczenie odwraca się tam, gdzie odwraca się rola: �
   pogrupowane według statusu; zakładki tekstowe „Odbierane | Wysłane”, pod nimi chipy zakresu i numerów.
   Druga linia nie powtarza się: gdy termin mówi wszystko („Odbierz dziś do 12:57”, „Do nadania”,
   „Doręczona wczoraj”), nazwa statusu znika. Kod odbioru nigdy nie jest ucinany. Nieprzeczytana zmiana to
-  znaczek na rogu kafelka przewoźnika (nie kropka przy nazwie — ta należy do numeru telefonu).
-- **Szczegóły**: linia identyfikatora (przewoźnik · numer, krój o stałej szerokości), kafelek z tytułem, chipy
+  znaczek na rogu znaku przewoźnika (nie kropka przy nazwie — ta należy do numeru telefonu).
+- **Szczegóły**: linia identyfikatora (przewoźnik · numer, krój o stałej szerokości), znak z tytułem, chipy
   właściwości, karta kodu albo terminu na wyniesionej powierzchni, czteroodcinkowy pasek etapów, oś czasu,
   dane w wierszach „etykieta — wartość”.
 - **Ustawienia i formularze**: grupy na wyniesionej powierzchni, spokojne ikony, przełączniki w kolorze akcentu.
 - **Nawigacja**: natywne paski iOS 26 (szklane przyciski, pływający pasek zakładek) — bez własnych imitacji.
   Chrom jest neutralny: ikony pasków, „Anuluj”/„Zapisz” i wartości w menu mają kolor tekstu. Akcent zostaje
   dla znaczeń — „w drodze”, nieprzeczytana zmiana, włączony przełącznik.
-- **Widżet**: te same klocki (kafelek, znak statusu, znacznik numeru) na tym samym tle.
+- **Widżet**: te same klocki (znak przewoźnika, znak statusu, znacznik numeru) na tym samym tle.
 
 ### Ruch
 

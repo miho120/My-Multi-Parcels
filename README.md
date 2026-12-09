@@ -8,7 +8,7 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
 
 ## Co potrafi
 
-- **Lista paczek**: gęste, płaskie wiersze pogrupowane według statusu — kafelek przewoźnika w barwach marki,
+- **Lista paczek**: gęste, płaskie wiersze pogrupowane według statusu — znak przewoźnika,
   nazwa, znak statusu, termin i kod odbioru widoczny od razu.
 - **Paczki wysłane**: osobna lista „Wysłane” obok „Odbierane” — przesyłki nadane z Twoich kont u przewoźników
   oraz numery dodane ręcznie (zwroty, sprzedaż). Szczegóły niżej.
@@ -270,7 +270,7 @@ MyMultiParcels.xcodeproj   projekt pisany ręcznie (foldery synchronizowane, lok
 Config/                    Info.plist i entitlements obu celów, Signing.xcconfig (+ lokalny Local.xcconfig)
 App/                       widoki SwiftUI i cienkie adaptery iOS (Keychain, iCloud, powiadomienia, zadania w tle)
 Widget/                    rozszerzenie WidgetKit: oś czasu i wybór układu dla rodziny widżetu
-Shared/                    kod i zasoby wspólne dla aplikacji i widżetu: system wizualny (tokeny, kafelek przewoźnika,
+Shared/                    kod i zasoby wspólne dla aplikacji i widżetu: system wizualny (tokeny, znak przewoźnika,
                            znak statusu), widoki widżetu, logotypy
 docs/DESIGN.md             zasady wyglądu i ich uzasadnienie
 Packages/ParcelKit/

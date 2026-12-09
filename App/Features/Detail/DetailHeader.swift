@@ -2,7 +2,7 @@ import SwiftUI
 import ParcelKit
 import ParcelAppCore
 
-/// Nagłówek szczegółów: linia identyfikatora, kafelek przewoźnika z nazwą paczki i chipy właściwości.
+/// Nagłówek szczegółów: linia identyfikatora, znak przewoźnika z nazwą paczki i chipy właściwości.
 struct DetailHeader: View {
     let detail: ParcelDetailModel
 
@@ -46,7 +46,7 @@ struct DetailHeader: View {
         VStack(alignment: .leading, spacing: 14) {
             idLine
             HStack(alignment: .center, spacing: 12) {
-                CarrierTile(carrier: detail.carrier, size: 40)
+                CarrierIcon(carrier: detail.carrier, size: 40)
                 Text(detail.title)
                     .font(DSFont.title)
                     .foregroundStyle(DS.text)

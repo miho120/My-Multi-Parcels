@@ -5,7 +5,7 @@ import UIKit
 ///
 /// Neutralna, prawie monochromatyczna baza: tło, dwie–trzy warstwy wypełnień, cienkie linie i cztery stopnie tekstu.
 /// Kolor niesie znaczenie, a nie dekorację: status paczki (bursztyn = zrób coś, indygo = w drodze, zieleń = gotowe,
-/// czerwień = problem), numer telefonu (kropka) i przewoźnik (kafelek w barwach marki — jedyny mocny akcent).
+/// czerwień = problem), numer telefonu (kropka) i przewoźnik (kwadratowy znak marki — jedyny mocny akcent).
 enum DS {
     // MARK: Powierzchnie
 

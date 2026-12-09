@@ -160,7 +160,7 @@ struct AddParcelSheet: View {
             }
         } label: {
             VStack(spacing: 6) {
-                CarrierTile(carrier: item, size: 26)
+                CarrierIcon(carrier: item, size: 26)
                 Text(item == .other ? "Inny" : item.displayName)
                     .font(.caption2.weight(.medium))
                     .foregroundStyle(selected ? DS.text : DS.text2)
