@@ -69,6 +69,10 @@ w swoim znaczeniu z listy (stan „do odbioru”). Źródło: `tools/assets/icon
 blokady, samouczek, „O aplikacji”) renderuje `python3 tools/make_app_icon.py`. Grafiki do App Store i strona
 biorą ikonę z tych samych plików.
 
+Ikona ma trzy warianty, które iOS wybiera według ustawienia ikon na ekranie początkowym: podstawowy (tło
+indygo), ciemny (grafitowe tło, ta sama biała pinezka i bursztynowa kropka) i tonowany (skala szarości, kolor
+nadaje system). Rysunek jest jeden, warianty różnią się tylko kolorami z tabeli w `make_app_icon.py`.
+
 ### Znak statusu
 
 Własny glif zamiast kolorowych pigułek: **pierścień wypełniany jak wykres postępu**.
