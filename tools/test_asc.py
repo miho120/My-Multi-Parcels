@@ -86,6 +86,7 @@ class FakeApple:
         self.app_bundle = "com.miho120.MyMultiParcels"
         self.certificates = {}
         self.profiles = {}
+        self.builds = []        # atrybuty buildów, od najnowszego
         self.fail = {}          # (metoda, początek ścieżki) → (status, treść)
         self.counter = 100      # nowe zasoby dostają identyfikatory inne niż te wpisane w testach
 
@@ -108,6 +109,9 @@ class FakeApple:
             if self.apps_status != 200:
                 return self.apps_status, None
             return 200, {"data": [{"id": "1", "attributes": {"bundleId": self.app_bundle, "name": "Multi Parcels"}}]}
+        if path == "/v1/builds":
+            return 200, {"data": [{"id": "BUILD%d" % index, "attributes": attributes}
+                                  for index, attributes in enumerate(self.builds[:int(params["limit"])])]}
         if path == "/v1/bundleIds":
             wanted = params["filter[identifier]"]
             return 200, {"data": [{"id": resource, "attributes": {"identifier": identifier}}
@@ -330,6 +334,26 @@ def test_preflight(key_path):
           "jeden certyfikat i dwa profile")
     for secret in [pem.splitlines()[1], env["ASC_ISSUER_ID"], env["APPLE_TEAM_ID"]]:
         check(secret not in output, "wynik nie zawiera sekretów")
+
+    check("Ostatni build" not in output, "konto bez buildów: bez linii o ostatnim buildzie")
+    apple = FakeApple()
+    apple.builds = [{"version": "2612090847", "uploadedDate": "2026-12-09T00:53:10-08:00",
+                     "processingState": "PROCESSING", "expired": False},
+                    {"version": "2612010000", "uploadedDate": "2026-12-01T00:00:00-08:00", "processingState": "VALID"}]
+    code, _, apple, output = run_preflight(env, apple)
+    check(code == 0 and "Ostatni build w App Store Connect: 2612090847, wysłany 2026-12-09 08:53 UTC — "
+          "Apple jeszcze go przetwarza" in output and "2612010000" not in output,
+          "ostatni build: numer, czas w UTC i stan po polsku")
+    request = apple.made("GET", "/v1/builds")[0][2]
+    check(request["filter[app]"] == "1" and request["sort"] == "-uploadedDate", "zapytanie o najnowszy build tej aplikacji")
+    apple = FakeApple()
+    apple.builds = [{"version": "7", "uploadedDate": "kiedyś", "processingState": "NOWY_STAN", "expired": True}]
+    check("Ostatni build w App Store Connect: 7, wysłany kiedyś — NOWY_STAN (wygasł)" in run_preflight(env, apple)[3],
+          "nieznany stan i data pokazane bez zgadywania")
+    apple = FakeApple()
+    apple.fail[("GET", "/v1/builds")] = (500, None)
+    code, report, _, output = run_preflight(env, apple)
+    check(code == 0 and not report.warnings and "Ostatni build" not in output, "błąd przy buildach nie psuje testu wstępnego")
 
     # Drugi przebieg na tym samym koncie: nic nie jest rejestrowane ponownie.
     again = FakeApple(bundles={asc.DEFAULT_BUNDLE_ID: "B1", asc.DEFAULT_BUNDLE_ID + ".Widget": "B2"})
