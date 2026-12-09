@@ -4,6 +4,8 @@
     python3 tools/l10n_work.py export          — zapisuje porcje do Localization/_work/source/
     python3 tools/l10n_work.py merge <język>   — składa Localization/_work/<język>/*.json i sprawdza wynik
     python3 tools/l10n_work.py check <język>   — sprawdza gotowy plik jednego języka
+    python3 tools/l10n_work.py missing         — spisuje teksty dodane w kodzie po tłumaczeniu (_work/missing.json)
+    python3 tools/l10n_work.py patch <język>   — dopisuje teksty z _work/<język>/patch.json (polski tekst → tłumaczenie)
 
 Porcja źródłowa (`source/NN.json`) to słownik `identyfikator → {"pl": tekst, "where": plik}`.
 Tłumacz zapisuje `<język>/NN.json` jako słownik `identyfikator → tłumaczenie`, a w `<język>/extra.json`
@@ -166,6 +168,51 @@ def command_check(language: str) -> int:
     return report(language, l10n.load(language))
 
 
+def command_missing() -> int:
+    """Zapisuje teksty, których brakuje w którymkolwiek języku, do Localization/_work/missing.json."""
+    strings, _, _ = l10n.collect_sources()
+    missing = {}
+    for language in l10n.LANGUAGES:
+        if language == "pl" or not os.path.exists(os.path.join(l10n.LOCALIZATION, f"{language}.json")):
+            continue
+        table = l10n.load(language)["strings"]
+        for key, (_, place) in sorted(strings.items()):
+            if key not in table:
+                missing.setdefault(key, {"where": place, "languages": []})["languages"].append(language)
+    os.makedirs(WORK, exist_ok=True)
+    with open(os.path.join(WORK, "missing.json"), "w", encoding="utf-8") as handle:
+        json.dump(missing, handle, ensure_ascii=False, indent=1)
+        handle.write("\n")
+    print(f"l10n_work: brakujących tekstów: {len(missing)} → Localization/_work/missing.json")
+    return 0
+
+
+def command_patch(language: str) -> int:
+    """Dopisuje do języka teksty z Localization/_work/<język>/patch.json (polski tekst → tłumaczenie)."""
+    path = os.path.join(WORK, language, "patch.json")
+    if language not in l10n.LANGUAGES or language == "pl" or not os.path.exists(path):
+        print(f"l10n_work: brak pliku {path}")
+        return 2
+    strings, _, _ = l10n.collect_sources()
+    data = l10n.load(language)
+    with open(path, encoding="utf-8") as handle:
+        patch = json.load(handle)
+    unknown = sorted(set(patch) - set(strings))
+    for key in unknown:
+        print(f"nieznany tekst źródłowy: „{key}”")
+    if unknown:
+        return 1
+    data["strings"].update(patch)
+    data["strings"] = dict(sorted(data["strings"].items()))
+    result = report(language, data)
+    if result == 0:
+        with open(os.path.join(l10n.LOCALIZATION, f"{language}.json"), "w", encoding="utf-8") as handle:
+            json.dump(data, handle, ensure_ascii=False, indent=2)
+            handle.write("\n")
+        print(f"l10n_work: zapisano Localization/{language}.json")
+    return result
+
+
 def main(argv) -> int:
     command = argv[1] if len(argv) > 1 else ""
     try:
@@ -175,6 +222,10 @@ def main(argv) -> int:
             return command_merge(argv[2])
         if command == "check" and len(argv) > 2:
             return command_check(argv[2])
+        if command == "missing":
+            return command_missing()
+        if command == "patch" and len(argv) > 2:
+            return command_patch(argv[2])
     except l10n.SourceError as error:
         print(error)
         return 1

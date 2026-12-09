@@ -27,6 +27,10 @@ Języki: pl, en, uk, cs, sk, de, fr, es, it, pt (pt-PT), nl, sv, da, fi, el, hu,
 (`patterns`, `plurals`, `system`), a `merge <kod>` składa z nich `Localization/<kod>.json` i sprawdza wynik.
 Katalog `_work` jest roboczy (pominięty w git).
 
+Gdy w kodzie przybędzie kilka tekstów, nie trzeba tłumaczyć wszystkiego od nowa: `l10n_work.py missing` spisuje
+braki do `_work/missing.json`, tłumacz zapisuje `_work/<kod>/patch.json` (słownik `polski tekst → tłumaczenie`),
+a `l10n_work.py patch <kod>` dopisuje je do pliku języka i sprawdza wynik.
+
 ## Zasady
 
 Ton: krótko, zwyczajnie, do jednej osoby — tak, jak pisze dobra natywna aplikacja w danym języku
