@@ -1,5 +1,9 @@
 #!/bin/bash
-# Budowanie aplikacji na runnerze macOS. Użycie: ci/ios.sh build | shots
+# Budowanie aplikacji na runnerze macOS. Użycie: ci/ios.sh build | shots | device
+#   build  — build symulatora (Debug) i testy pakietu,
+#   shots  — to samo plus zrzuty ekranu w trybie demo,
+#   device — build Release na urządzenie, bez podpisu: dokładnie to, co archiwizuje wysyłka do TestFlight
+#            (ci/testflight.sh), tylko bez konta Apple — wyłapuje błędy kompilacji, zanim ruszy wysyłka.
 # Wyniki (lista błędów, końcówka logu, zrzuty ekranu) trafiają do build/ci/ — publikuje je ci/publish.sh.
 set -uo pipefail
 MODE="${1:-build}"
@@ -34,15 +38,28 @@ if [ "$LIST_STATUS" -ne 0 ]; then
   exit 1
 fi
 
-echo "::group::Build symulatora"
+if [ "$MODE" = "device" ]; then
+  CONFIGURATION=Release
+  DESTINATION='generic/platform=iOS'
+  PRODUCTS="$DERIVED/Build/Products/Release-iphoneos"
+  ARCH_SETTINGS=""
+else
+  CONFIGURATION=Debug
+  DESTINATION='generic/platform=iOS Simulator'
+  PRODUCTS="$DERIVED/Build/Products/Debug-iphonesimulator"
+  ARCH_SETTINGS="ARCHS=arm64 ONLY_ACTIVE_ARCH=NO"
+fi
+
+echo "::group::Build ($CONFIGURATION, $DESTINATION)"
+# shellcheck disable=SC2086 — ARCH_SETTINGS to celowo kilka osobnych argumentów albo nic
 xcodebuild build \
   -project MyMultiParcels.xcodeproj \
   -scheme MyMultiParcels \
-  -configuration Debug \
-  -destination 'generic/platform=iOS Simulator' \
+  -configuration "$CONFIGURATION" \
+  -destination "$DESTINATION" \
   -derivedDataPath "$DERIVED" \
   -skipPackagePluginValidation -skipMacroValidation \
-  ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+  $ARCH_SETTINGS \
   CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO \
   OTHER_SWIFT_FLAGS='$(inherited) -continue-building-after-errors' \
   > "$OUT/build.log" 2>&1
@@ -58,13 +75,13 @@ fi
 echo "Build OK"
 
 # Widżet: rozszerzenie musi leżeć w aplikacji i mieć identyfikator zaczynający się od identyfikatora aplikacji.
-APPEX="$DERIVED/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/PlugIns/MyMultiParcelsWidget.appex"
+APPEX="$PRODUCTS/MyMultiParcels.app/PlugIns/MyMultiParcelsWidget.appex"
 {
   if [ -d "$APPEX" ]; then
     echo "appex: OK"
     plutil -p "$APPEX/Info.plist" | grep -E "CFBundleIdentifier|CFBundleDisplayName|CFBundleShortVersionString|CFBundleVersion|AppGroupIdentifier|NSExtensionPointIdentifier|MinimumOSVersion"
     echo "app:"
-    plutil -p "$DERIVED/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/Info.plist" | grep -E "CFBundleIdentifier|CFBundleShortVersionString|CFBundleVersion|AppGroupIdentifier"
+    plutil -p "$PRODUCTS/MyMultiParcels.app/Info.plist" | grep -E "CFBundleIdentifier|CFBundleShortVersionString|CFBundleVersion|AppGroupIdentifier"
     ls "$APPEX"
   else
     echo "appex: BRAK ($APPEX)"
@@ -75,6 +92,11 @@ if [ ! -d "$APPEX" ]; then
   echo "::error::Rozszerzenie z widżetem nie zostało osadzone w aplikacji"
   echo "Brak MyMultiParcelsWidget.appex w PlugIns" >> "$OUT/errors.txt"
   exit 1
+fi
+
+if [ "$MODE" = "device" ]; then
+  # Build na urządzenie sprawdza tylko kompilację wydania; testy i zrzuty robią pozostałe tryby.
+  exit 0
 fi
 
 echo "::group::Testy pakietu na macOS"
@@ -88,7 +110,7 @@ echo "::endgroup::"
 
 if [ "$MODE" = "shots" ]; then
   echo "::group::Zrzuty ekranu"
-  bash ci/screenshots.sh "$DERIVED/Build/Products/Debug-iphonesimulator/MyMultiParcels.app" "$BUNDLE_ID" "$OUT/shots" || \
+  bash ci/screenshots.sh "$PRODUCTS/MyMultiParcels.app" "$BUNDLE_ID" "$OUT/shots" || \
     echo "::warning::Nie udało się zrobić zrzutów ekranu"
   echo "::endgroup::"
 fi

@@ -3,12 +3,14 @@ name: iOS
 # Runner macOS w prywatnym repozytorium zużywa minuty ×10, dlatego build aplikacji startuje tylko:
 #  - ręcznie (Actions → iOS → Run workflow),
 #  - gdy komunikat commita zawiera [ios] (sam build) albo [ios-shots] (build + zrzuty ekranu);
-#    [ios-shots:list,detail] robi zrzuty tylko wymienionych ekranów (nazwy jak w ci/screenshots.sh).
+#    [ios-shots:list,detail] robi zrzuty tylko wymienionych ekranów (nazwy jak w ci/screenshots.sh);
+#  - gdy komunikat commita zawiera [ios-device]: build Release na urządzenie, bez podpisu — to samo,
+#    co archiwizuje wysyłka do TestFlight (testflight.yml), ale bez konta Apple.
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'build albo shots (build + zrzuty ekranu)'
+        description: 'build, shots (build + zrzuty ekranu) albo device (Release na urządzenie)'
         default: build
   push:
     branches: [main, 'claude/**']
@@ -22,6 +24,7 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       contains(github.event.head_commit.message, '[ios]') ||
+      contains(github.event.head_commit.message, '[ios-device]') ||
       contains(github.event.head_commit.message, '[ios-shots')
     runs-on: xcode-27
     timeout-minutes: 20
@@ -37,6 +40,7 @@ jobs:
           if [ -z "$MODE" ]; then
             case "$COMMIT_MESSAGE" in
               *"[ios-shots"*) MODE=shots ;;
+              *"[ios-device]"*) MODE=device ;;
               *) MODE=build ;;
             esac
           fi
