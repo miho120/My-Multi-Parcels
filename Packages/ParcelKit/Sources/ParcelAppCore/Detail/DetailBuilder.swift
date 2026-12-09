@@ -128,7 +128,7 @@ public struct DetailFact: Hashable, Sendable, Identifiable {
 }
 
 /// Zdarzenie na osi czasu.
-public struct TimelineEntry: Hashable, Sendable, Identifiable {
+public struct HistoryEntry: Hashable, Sendable, Identifiable {
     public var id: String
     public var title: String
     public var detail: String?
@@ -158,7 +158,7 @@ public struct ParcelDetailModel: Sendable, Equatable {
     public var pickupPoint: PickupPoint?
     public var deadlineText: String?
     public var facts: [DetailFact]
-    public var timeline: [TimelineEntry]
+    public var timeline: [HistoryEntry]
     public var route: ParcelRoute?
     public var trackingURL: URL?
     public var isHidden: Bool
@@ -230,9 +230,9 @@ public enum DetailBuilder {
         fact("source", "Numer telefonu", sourceText, "phone.badge.checkmark")
         fact("updated", "Ostatnie sprawdzenie", formatter.ago(tracked.lastSeenAt, now: now), "arrow.clockwise")
 
-        var timeline: [TimelineEntry] = []
+        var timeline: [HistoryEntry] = []
         for (index, event) in parcel.events.enumerated() {
-            timeline.append(TimelineEntry(
+            timeline.append(HistoryEntry(
                 id: "\(index)-\(event.code ?? "")-\(Int(event.date?.timeIntervalSince1970 ?? 0))",
                 title: event.title,
                 detail: event.detail?.nilIfBlank,

@@ -34,7 +34,10 @@ public struct WidgetData: Codable, Equatable, Sendable {
         source.prefs = ListPreferences()
         source.searchText = ""
         let visible = ListOrganizer.organize(source).rows.prefix(parcelLimit).map(\.id)
-        let order = Dictionary(uniqueKeysWithValues: visible.enumerated().map { ($0.element, $0.offset) })
+        var order: [String: Int] = [:]
+        for (offset, id) in visible.enumerated() where order[id] == nil {
+            order[id] = offset
+        }
 
         let parcels = input.parcels
             .filter { order[$0.id] != nil }

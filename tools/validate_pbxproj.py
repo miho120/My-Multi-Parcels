@@ -290,6 +290,8 @@ def main():
                 check("PRODUCT_BUNDLE_IDENTIFIER" not in settings, f"{name}: identyfikator pakietu ma pochodzić z Signing.xcconfig")
             entitlements = open(os.path.join(ROOT, settings.get("CODE_SIGN_ENTITLEMENTS", "")), encoding="utf-8").read()
             check("com.apple.security.application-groups" in entitlements, f"{name}: brak grupy aplikacji w uprawnieniach")
+            # Dzięki temu automatyczne podpisywanie samo rejestruje grupę aplikacji na koncie dewelopera.
+            check(settings.get("REGISTER_APP_GROUPS") == "YES", f"{name}: brak REGISTER_APP_GROUPS = YES")
             for forbidden in ("SWIFT_DEFAULT_ACTOR_ISOLATION", "SWIFT_APPROACHABLE_CONCURRENCY"):
                 check(forbidden not in settings, f"{name}: {forbidden} nie powinno być ustawione")
 
