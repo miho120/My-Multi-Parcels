@@ -1,1 +1,1 @@
-parcel,parcels,tracking,track,delivery,courier,locker,pickup code,shipment,package,returns,post
+courier,locker,pickup,code,shipment,order,post,mail,returns,track,status,number,poland,sms,qr,widget

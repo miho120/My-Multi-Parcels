@@ -94,7 +94,7 @@ def exported_keys():
     keys = {}
     folder = os.path.join(WORK, "source")
     for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
-        if not name.endswith(".json") or name == "extra.json":
+        if not name.endswith(".json") or name in ("extra.json", "patch.json"):
             continue
         with open(os.path.join(folder, name), encoding="utf-8") as handle:
             for ident, item in json.load(handle).items():
@@ -137,7 +137,7 @@ def command_merge(language: str) -> int:
     table = {}
     unknown = []
     for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
-        if not name.endswith(".json") or name == "extra.json":
+        if not name.endswith(".json") or name in ("extra.json", "patch.json"):
             continue
         with open(os.path.join(folder, name), encoding="utf-8") as handle:
             for ident, value in json.load(handle).items():

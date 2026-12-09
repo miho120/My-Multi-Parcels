@@ -225,8 +225,8 @@ function lockScreen(c) {
 // którym można zastąpić makietę (compose.js --raw <katalog>).
 const SLIDES = [
   { id: 'list', raw: 'list-light', glow: ['#6D77F2', '#3DB37A'], turn: 0, screen: (c) => listScreen(c, 'light') },
-  { id: 'code', raw: 'detail-light', glow: ['#F0B429', '#6D77F2'], turn: 120, screen: detailScreen },
   { id: 'numbers', raw: 'numbers-light', glow: ['#0A84FF', '#F0B429'], turn: 240, screen: numbersScreen },
+  { id: 'code', raw: 'detail-light', glow: ['#F0B429', '#6D77F2'], turn: 120, screen: detailScreen },
   { id: 'widgets', raw: null, glow: ['#3DB37A', '#6D77F2'], turn: 60, screen: widgetsScreen },
   { id: 'share', raw: 'share-light', glow: ['#6D77F2', '#F0B429'], turn: 180, screen: shareScreen },
   { id: 'lock', raw: 'lock-dark', glow: ['#3DB37A', '#F0B429'], turn: 300, screen: lockScreen },

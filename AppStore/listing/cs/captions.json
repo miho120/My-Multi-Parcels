@@ -1,0 +1,37 @@
+{
+  "slides": [
+    {
+      "title": "Všechny zásilky. Jeden seznam.",
+      "text": "Více telefonních čísel a mnoho dopravců na jednom místě."
+    },
+    {
+      "title": "Výdejní kód po ruce",
+      "text": "Kód, QR, termín a cesta k boxu na jedné obrazovce."
+    },
+    {
+      "title": "Každé číslo zvlášť",
+      "text": "Soukromé, pracovní, rodinné - s vlastním názvem a barvou."
+    },
+    {
+      "title": "Zásilky přímo na ploše",
+      "text": "Widgety ukazují, co čeká a co je na cestě."
+    },
+    {
+      "title": "Pošlete zásilku dál",
+      "text": "Sdílejte ji s blízkými - s výdejním kódem i bez něj."
+    },
+    {
+      "title": "Vaše data zůstávají u vás",
+      "text": "Bez vlastního serveru a bez reklam. Se zámkem pomocí Face ID."
+    }
+  ],
+  "demo": {
+    "shoes": "Běžecké boty",
+    "books": "Knihy",
+    "catfood": "Krmivo pro kočku",
+    "bike": "Díly na kolo",
+    "headphones": "Sluchátka",
+    "lamp": "Stolní lampa",
+    "gift": "Dárek pro Janu"
+  }
+}

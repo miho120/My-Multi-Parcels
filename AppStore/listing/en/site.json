@@ -1,5 +1,10 @@
 {
-  "tagline": "All parcels from several phone numbers in one list.",
+  "seo": {
+    "title": "Multi Parcels - automatic parcel tracking for iPhone",
+    "description": "An iPhone app that tracks parcels by itself - from your carrier accounts and several phone numbers. Pickup code, notifications, widgets. No ads.",
+    "heading": "Automatic parcel tracking across many carriers"
+  },
+  "tagline": "Connect your carrier accounts once and parcels add themselves - from several phone numbers, in one list.",
   "labels": {
     "features": "What it does",
     "privacy": "Privacy policy",

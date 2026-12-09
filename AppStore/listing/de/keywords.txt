@@ -1,0 +1,1 @@
+sendungsverfolgung,paketverfolgung,paket,verfolgen,tracking,tracker,sendung,lieferung,retoure,kurier

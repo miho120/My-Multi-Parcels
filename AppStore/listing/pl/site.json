@@ -1,5 +1,10 @@
 {
-  "tagline": "Wszystkie paczki z kilku numerów telefonu na jednej liście.",
+  "seo": {
+    "title": "Multi Parcels - automatyczne śledzenie paczek na iPhone",
+    "description": "Aplikacja na iPhone, która sama śledzi paczki z kont przewoźników i z kilku numerów telefonu. Kod odbioru, powiadomienia, widżety. Bez reklam.",
+    "heading": "Automatyczne śledzenie paczek od wielu przewoźników"
+  },
+  "tagline": "Połącz konta przewoźników raz, a paczki dodają się same - z kilku numerów telefonu, na jednej liście.",
   "labels": {
     "features": "Co potrafi",
     "privacy": "Polityka prywatności",

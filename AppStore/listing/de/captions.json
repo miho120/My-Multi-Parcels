@@ -1,0 +1,37 @@
+{
+  "slides": [
+    {
+      "title": "Alle Pakete. Eine Liste.",
+      "text": "Mehrere Telefonnummern und viele Paketdienste an einem Ort."
+    },
+    {
+      "title": "Abholcode griffbereit",
+      "text": "Code, QR, Abholfrist und Weg zum Automaten auf einen Blick."
+    },
+    {
+      "title": "Jede Nummer für sich",
+      "text": "Privat, beruflich, Familie - mit eigenem Namen und eigener Farbe."
+    },
+    {
+      "title": "Pakete auf dem Home-Bildschirm",
+      "text": "Widgets zeigen, was abholbereit und was unterwegs ist."
+    },
+    {
+      "title": "Paket weitergeben",
+      "text": "Teile es mit Familie und Freunden - mit oder ohne Abholcode."
+    },
+    {
+      "title": "Deine Daten bleiben bei dir",
+      "text": "Kein eigener Server, keine Werbung. Mit App-Sperre per Face ID."
+    }
+  ],
+  "demo": {
+    "shoes": "Laufschuhe",
+    "books": "Bücher",
+    "catfood": "Katzenfutter",
+    "bike": "Fahrradteile",
+    "headphones": "Kopfhörer",
+    "lamp": "Schreibtischlampe",
+    "gift": "Geschenk für Anna"
+  }
+}

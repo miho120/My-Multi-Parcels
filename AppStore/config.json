@@ -3,5 +3,7 @@
   "contact_email": "",
   "site_url": "",
   "app_store_url": "",
-  "privacy_updated": "2026-12-09"
+  "privacy_updated": "2026-12-09",
+  "app_store_id": "",
+  "free": true
 }

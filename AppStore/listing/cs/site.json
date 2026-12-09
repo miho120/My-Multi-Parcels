@@ -1,0 +1,108 @@
+{
+  "tagline": "Všechny zásilky z několika telefonních čísel v jednom seznamu.",
+  "labels": {
+    "features": "Co umí",
+    "privacy": "Zásady ochrany soukromí",
+    "support": "Podpora",
+    "contact": "Kontakt",
+    "store": "Stáhnout v App Store",
+    "soon": "Brzy v App Store",
+    "languages": "Jazyky",
+    "home": "Úvodní stránka",
+    "independent": "Nezávislá aplikace. Není spojena s žádným dopravcem. Názvy firem patří jejich vlastníkům.",
+    "requires": "Vyžaduje iOS 26. Jen pro iPhone.",
+    "updated": "Poslední změna"
+  },
+  "privacy": [
+    {
+      "h": "Ve zkratce",
+      "p": [
+        "Multi Parcels nemá vlastní server. Vývojář aplikace vaše data nesbírá, nemá k nim přístup a nikomu je nepředává. V aplikaci nejsou reklamy ani sledovací nástroje."
+      ]
+    },
+    {
+      "h": "Co zůstává v telefonu",
+      "p": [
+        "Telefonní čísla a jejich názvy, seznam zásilek s historií, nastavení a místo označené jako domov jsou uložené ve vašem zařízení.",
+        "Přihlašovací údaje k účtům u dopravců jsou v klíčence iOS a toto zařízení neopouštějí."
+      ]
+    },
+    {
+      "h": "iCloud",
+      "p": [
+        "Pokud necháte synchronizaci zapnutou, čísla, jejich názvy, nastavení, seznam účtů a ručně přidané zásilky se ukládají na váš soukromý iCloud. Je to váš účet Apple - vývojář aplikace k němu nemá přístup. Synchronizaci vypnete v nastavení aplikace."
+      ]
+    },
+    {
+      "h": "Spojení s dopravci",
+      "p": [
+        "Aby aplikace mohla zásilky zobrazit, připojuje se přímo ke službám dopravců, ke kterým se přihlásíte nebo jejichž číslo zásilky zadáte. Dostane se k nim totéž, co zadáváte v jejich vlastních aplikacích: telefonní číslo nebo e-mail, kód z SMS, čísla zásilek.",
+        "Každý dopravce zpracovává tyto údaje podle vlastních zásad ochrany soukromí."
+      ]
+    },
+    {
+      "h": "Poloha",
+      "p": [
+        "Aplikace žádá o polohu, jen když zapnete připomenutí poblíž výdejního místa nebo otevření schránky na dálku. Poloha se ověřuje v telefonu.",
+        "Výjimka: když otevíráte schránku na dálku, vaše poloha se odešle dopravci, protože to jeho služba vyžaduje."
+      ]
+    },
+    {
+      "h": "Oznámení a Face ID",
+      "p": [
+        "Oznámení vznikají v telefonu - aplikace nemá server pro oznámení.",
+        "Face ID a Touch ID ověřuje systém iOS. Aplikace dostane jen odpověď: ano, nebo ne."
+      ]
+    },
+    {
+      "h": "Sdílení zásilky",
+      "p": [
+        "Když zásilku sdílíte, je jen na vás, komu a jak ji pošlete. Zpráva obsahuje údaje jen o této jedné zásilce. Výdejní kód a vaše telefonní číslo se přiloží, jen když to zvolíte."
+      ]
+    },
+    {
+      "h": "Diagnostika",
+      "p": [
+        "Diagnostické hlášení vzniká v telefonu a opustí ho, jen když ho někomu pošlete vy. Telefonní čísla a kódy jsou v něm skryté."
+      ]
+    },
+    {
+      "h": "Smazání dat",
+      "p": [
+        "Smažte aplikaci a data z telefonu zmizí. Kopii na iCloudu smažete v nastavení iCloudu. Účty u dopravců jsou samostatné - ty se mažou u dopravce."
+      ]
+    },
+    {
+      "h": "Změny",
+      "p": [
+        "Když se něco změní, objeví se na této stránce nová verze s novým datem."
+      ]
+    }
+  ],
+  "support": {
+    "intro": "Nejčastější dotazy. Když tu odpověď nenajdete, napište nám.",
+    "faq": [
+      {
+        "q": "Jak přidám zásilky?",
+        "a": "Přidejte telefonní číslo a pak se přihlaste k dopravci. Zásilky se objeví samy. Jednotlivou zásilku přidáte i podle čísla zásilky."
+      },
+      {
+        "q": "Dopravce žádá nové přihlášení",
+        "a": "Relace u dopravců časem vyprší. Otevřete panel Čísla a přihlaste se znovu."
+      },
+      {
+        "q": "Nevidím svou zásilku",
+        "a": "Zkontrolujte, zda jsou číslo i účet u dopravce zapnuté, a potáhněte seznam dolů, aby se aktualizoval. Někteří dopravci zobrazí zásilku až po podání."
+      },
+      {
+        "q": "Jak zásilku sdílet?",
+        "a": "Otevřete zásilku a zvolte „Sdílet zásilku“. Druhá osoba otevře soubor v Multi Parcels nebo naskenuje QR kód."
+      },
+      {
+        "q": "Je to oficiální aplikace dopravce?",
+        "a": "Ne. Multi Parcels je nezávislá aplikace, která není spojena s žádným dopravcem."
+      }
+    ],
+    "write": "Napište na adresu"
+  }
+}

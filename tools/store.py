@@ -46,6 +46,11 @@ FASTLANE_NAMES = {"name.txt": "name.txt", "subtitle.txt": "subtitle.txt", "promo
                   "keywords.txt": "keywords.txt", "description.txt": "description.txt",
                   "whats_new.txt": "release_notes.txt"}
 APP_NAME = "Multi Parcels"
+# Nazwa w sklepie: marka i - po dwukropku - krótka fraza, po której ludzie szukają (razem najwyżej 30 znaków).
+NAME_SEPARATOR = ": "
+# Teksty strony WWW dla wyszukiwarek: tytuł karty, opis pod wynikiem, nagłówek strony.
+SEO_LIMITS = {"title": 60, "description": 155, "heading": 70}
+KEYWORDS_MINIMUM = 80
 # Nazw przewoźników nie wolno używać w nazwie, podtytule, słowach kluczowych ani tekście promocyjnym.
 BRANDS = ["inpost", "dpd", "dhl", "gls", "orlen", "pocztex", "allegro", "ups", "fedex", "poczta polska"]
 CARRIERS_IN_DESCRIPTION = ["InPost", "DPD", "DHL", "GLS", "ORLEN Paczka", "Pocztex", "Allegro", "UPS", "FedEx"]
@@ -95,6 +100,11 @@ def shape(value):
     return "text"
 
 
+def words_of(text):
+    """Słowa tekstu małymi literami — do porównania słów kluczowych z nazwą i podtytułem."""
+    return [word for word in re.split(r"[^\w]+", text.lower()) if word]
+
+
 # ---------- kontrola ----------
 
 def check_language(lang, master):
@@ -139,8 +149,9 @@ def check_language(lang, master):
         if re.search(r"\b(TODO|FIXME|XXX)\b", text):
             problems.append(f"{name}: niedokończony tekst")
     found = dict(texts[: len(LIMITS)])
-    if found.get("name.txt", APP_NAME) != APP_NAME:
-        problems.append(f"name.txt: nazwa aplikacji to „{APP_NAME}”")
+    name = found.get("name.txt", APP_NAME)
+    if name != APP_NAME and not (name.startswith(APP_NAME + NAME_SEPARATOR) and len(name) > len(APP_NAME + NAME_SEPARATOR)):
+        problems.append(f"name.txt: ma być „{APP_NAME}” albo „{APP_NAME}{NAME_SEPARATOR}<fraza>”")
     for name in ("name.txt", "subtitle.txt", "promo.txt", "keywords.txt"):
         lowered = found.get(name, "").lower()
         for brand in BRANDS:
@@ -153,6 +164,15 @@ def check_language(lang, master):
             problems.append("keywords.txt: słowa rozdziela sam przecinek, bez spacji")
         if len(set(part.lower() for part in parts)) != len(parts):
             problems.append("keywords.txt: powtórzone słowo")
+        if keywords != keywords.lower():
+            problems.append("keywords.txt: małymi literami")
+        # Sklep i tak szuka po nazwie i podtytule — powtórzenie ich słów marnuje miejsce.
+        visible = set(words_of(found.get("name.txt", "")) + words_of(found.get("subtitle.txt", "")))
+        for word in words_of(keywords):
+            if word in visible:
+                problems.append(f"keywords.txt: „{word}” jest już w nazwie albo podtytule")
+        if len(keywords) < KEYWORDS_MINIMUM:
+            problems.append(f"keywords.txt: wykorzystane {len(keywords)} ze 100 znaków (co najmniej {KEYWORDS_MINIMUM})")
     description = found.get("description.txt", "")
     for carrier in CARRIERS_IN_DESCRIPTION:
         if description and carrier not in description:
@@ -164,6 +184,16 @@ def check_language(lang, master):
     notes = found.get("whats_new.txt", "")
     if notes and len(notes.split("\n")) != len(master["whats_new.txt"].split("\n")):
         problems.append("whats_new.txt: inna liczba punktów niż we wzorcu (pl)")
+    seo = {}
+    try:
+        seo = json_file(lang, "site.json").get("seo", {})
+    except (OSError, ValueError):
+        pass
+    for key, limit in SEO_LIMITS.items():
+        if isinstance(seo.get(key), str) and len(seo[key]) > limit:
+            problems.append(f"site.json: seo.{key} ma {len(seo[key])} znaków, limit {limit}")
+    if isinstance(seo.get("title"), str) and APP_NAME not in seo["title"]:
+        problems.append(f"site.json: seo.title ma zawierać nazwę „{APP_NAME}”")
     if lang != "pl":
         for name in ("subtitle.txt", "promo.txt", "description.txt"):
             if found.get(name) and found[name] == master.get(name):
@@ -237,6 +267,10 @@ def command_export(_arguments):
 
 # ---------- strona WWW ----------
 
+PAGES = ("index.html", "privacy.html", "support.html")
+OG_SIZE = (1200, 630)
+
+
 def esc(text):
     return html.escape(text, quote=True)
 
@@ -258,31 +292,79 @@ def description_html(text):
     return "\n".join(parts)
 
 
-def layout(lang, title, body, site, settings, depth="../"):
+def base_url(settings):
+    return settings.get("site_url", "").rstrip("/")
+
+
+def page_url(settings, lang, page):
+    """Pełny adres strony albo None, gdy adres witryny nie jest jeszcze znany."""
+    base = base_url(settings)
+    return f"{base}/{lang}/{'' if page == 'index.html' else page}" if base else None
+
+
+def default_language(built):
+    return "en" if "en" in built else built[0]
+
+
+def json_ld(data):
+    """Dane strukturalne dla wyszukiwarek. Znak „<” jest zamieniany, żeby tekst nie mógł zamknąć znacznika."""
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>\n"
+
+
+def head_links(lang, page, settings, built, shots_from):
+    """Adres kanoniczny, wersje językowe i podgląd przy udostępnianiu — tylko gdy znany jest adres witryny."""
+    base = base_url(settings)
+    if not base:
+        return ""
+    lines = [f'<link rel="canonical" href="{esc(page_url(settings, lang, page))}">']
+    for code in built:
+        lines.append(f'<link rel="alternate" hreflang="{code}" href="{esc(page_url(settings, code, page))}">')
+    lines.append(f'<link rel="alternate" hreflang="x-default" href="{esc(page_url(settings, default_language(built), page))}">')
+    lines.append(f'<meta property="og:url" content="{esc(page_url(settings, lang, page))}">')
+    lines.append(f'<meta property="og:image" content="{base}/assets/og/{shots_from}.jpg">')
+    lines.append(f'<meta property="og:image:width" content="{OG_SIZE[0]}">')
+    lines.append(f'<meta property="og:image:height" content="{OG_SIZE[1]}">')
+    lines.append(f'<meta name="twitter:image" content="{base}/assets/og/{shots_from}.jpg">')
+    return "\n".join(lines) + "\n"
+
+
+def layout(lang, page, title, description, body, site, settings, built, shots_from, extra_head="", root=False):
+    """Szkielet strony. `root` — strona główna witryny: leży katalog wyżej i wskazuje jako kanoniczną wersję językową."""
     labels = site["labels"]
+    depth = "" if root else "../"
+    here = f"{lang}/" if root else ""
     picker = "".join(
-        f'<a href="{depth}{code}/"{" class=on" if code == lang else ""} lang="{code}">{esc(name)}</a>'
-        for code, name in LANGUAGES.items() if code in languages())
+        f'<a href="{depth}{code}/"{" class=on" if code == lang else ""} lang="{code}" hreflang="{code}">{esc(name)}</a>'
+        for code, name in LANGUAGES.items() if code in built)
+    banner = (f'<meta name="apple-itunes-app" content="app-id={esc(str(settings["app_store_id"]))}">\n'
+              if settings.get("app_store_id") else "")
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
-<meta name="description" content="{esc(site['tagline'])}">
-<link rel="icon" href="{depth}assets/icon.png">
+<meta name="description" content="{esc(description)}">
+<meta name="theme-color" content="#101011">
+{head_links(lang, page, settings, built, shots_from)}<meta property="og:type" content="website">
+<meta property="og:site_name" content="{APP_NAME}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta name="twitter:card" content="summary_large_image">
+{banner}<link rel="icon" href="{depth}assets/icon.png">
+<link rel="apple-touch-icon" href="{depth}assets/icon.png">
 <link rel="stylesheet" href="{depth}assets/style.css">
-</head>
+{extra_head}</head>
 <body>
-<header class="top"><a class="brand" href="./"><img src="{depth}assets/icon.png" alt="" width="36" height="36">{APP_NAME}</a>
-<nav><a href="privacy.html">{esc(labels['privacy'])}</a><a href="support.html">{esc(labels['support'])}</a></nav></header>
+<header class="top"><a class="brand" href="{here or './'}"><img src="{depth}assets/icon.png" alt="" width="36" height="36">{APP_NAME}</a>
+<nav><a href="{here}privacy.html">{esc(labels['privacy'])}</a><a href="{here}support.html">{esc(labels['support'])}</a></nav></header>
 <main>
 {body}
 </main>
 <footer>
 <p>{esc(labels['independent'])}</p>
 <details><summary>{esc(labels['languages'])}</summary><div class="langs">{picker}</div></details>
-<p class="small">{APP_NAME} · <a href="./">{esc(labels['home'])}</a> · <a href="privacy.html">{esc(labels['privacy'])}</a> · <a href="support.html">{esc(labels['support'])}</a></p>
+<p class="small">{APP_NAME} · <a href="{here or './'}">{esc(labels['home'])}</a> · <a href="{here}privacy.html">{esc(labels['privacy'])}</a> · <a href="{here}support.html">{esc(labels['support'])}</a></p>
 </footer>
 </body>
 </html>
@@ -293,19 +375,30 @@ def contact(settings):
     return settings.get("contact_email") or "support@example.com"
 
 
-def build_language(lang, settings, shots_from):
-    site = json_file(lang, "site.json")
-    captions = json_file(lang, "captions.json")["slides"]
+def shorten(text, limit):
+    """Opis pod wynikiem wyszukiwania: całe zdania, najwyżej `limit` znaków."""
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    stop = max(cut.rfind(". "), cut.rfind("? "))
+    return cut[: stop + 1] if stop > 40 else cut[: cut.rfind(" ")].rstrip(",;:-") + "…"
+
+
+def home_body(lang, site, captions, settings, shots_from, depth, here):
     labels = site["labels"]
     store = settings.get("app_store_url")
     button = (f'<a class="store" href="{esc(store)}">{esc(labels["store"])}</a>' if store
               else f'<span class="store soon">{esc(labels["soon"])}</span>')
+    # Pierwsza grafika jest widoczna od razu, więc ładuje się bez zwłoki; reszta dopiero przy przewijaniu.
     shots = "".join(
-        f'<figure><img src="../assets/shots/{shots_from}/{index + 1}.webp" alt="{esc(caption["title"])}" '
-        f'width="330" height="717" loading="lazy"></figure>' for index, caption in enumerate(captions))
-    home = f"""<section class="hero">
-<img class="icon" src="../assets/icon.png" alt="" width="112" height="112">
-<h1>{APP_NAME}</h1>
+        f'<figure><img src="{depth}assets/shots/{shots_from}/{index + 1}.webp" '
+        f'alt="{esc(caption["title"] + " - " + caption["text"])}" width="330" height="717" '
+        f'{"fetchpriority=high" if index == 0 else "loading=lazy"}></figure>' for index, caption in enumerate(captions))
+    questions = "".join(f"<h3>{esc(item['q'])}</h3>\n<p>{esc(item['a'])}</p>\n" for item in site["support"]["faq"])
+    return f"""<section class="hero">
+<img class="icon" src="{depth}assets/icon.png" alt="{APP_NAME}" width="112" height="112">
+<p class="app">{APP_NAME}</p>
+<h1>{esc(site['seo']['heading'])}</h1>
 <p class="tagline">{esc(site['tagline'])}</p>
 {button}
 <p class="small">{esc(labels['requires'])}</p>
@@ -313,7 +406,34 @@ def build_language(lang, settings, shots_from):
 <section class="shots">{shots}</section>
 <section class="text">
 {description_html(text_file(lang, 'description.txt'))}
+<h2>{esc(labels['support'])}</h2>
+{questions}<p><a href="{here}support.html">{esc(labels['support'])}</a> · <a href="{here}privacy.html">{esc(labels['privacy'])}</a></p>
 </section>"""
+
+
+def app_data(lang, site, settings, built, shots_from):
+    """Opis aplikacji w formacie schema.org — wyszukiwarka wie, że strona dotyczy aplikacji na iOS."""
+    base = base_url(settings)
+    data = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": APP_NAME,
+            "description": site["seo"]["description"], "operatingSystem": "iOS",
+            "applicationCategory": "UtilitiesApplication", "inLanguage": lang}
+    if settings.get("free", True):
+        data["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": settings.get("currency", "PLN")}
+    if settings.get("app_store_url"):
+        data["downloadUrl"] = settings["app_store_url"]
+    if base:
+        data["url"] = page_url(settings, lang, "index.html")
+        data["image"] = f"{base}/assets/icon.png"
+        data["screenshot"] = [f"{base}/assets/shots/{shots_from}/{index + 1}.webp" for index in range(SLIDES)]
+    return data
+
+
+def build_language(lang, settings, shots_from, built):
+    site = json_file(lang, "site.json")
+    captions = json_file(lang, "captions.json")["slides"]
+    labels = site["labels"]
+    seo = site["seo"]
+    home = home_body(lang, site, captions, settings, shots_from, "../", "")
     privacy = f"<section class=\"text\"><h1>{esc(labels['privacy'])}</h1>\n<p class=\"small\">{esc(labels['updated'])}: {esc(settings.get('privacy_updated', ''))}</p>\n"
     for part in site["privacy"]:
         privacy += f"<h2>{esc(part['h'])}</h2>\n" + "".join(f"<p>{esc(paragraph)}</p>\n" for paragraph in part["p"])
@@ -323,14 +443,21 @@ def build_language(lang, settings, shots_from):
     for item in site["support"]["faq"]:
         support += f"<h2>{esc(item['q'])}</h2>\n<p>{esc(item['a'])}</p>\n"
     support += f"<h2>{esc(labels['contact'])}</h2>\n<p>{esc(site['support']['write'])}: <a href=\"mailto:{esc(mail)}\">{esc(mail)}</a></p>\n</section>"
+    faq = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "mainEntity": [
+        {"@type": "Question", "name": item["q"], "acceptedAnswer": {"@type": "Answer", "text": item["a"]}}
+        for item in site["support"]["faq"]]}
+    application = json_ld(app_data(lang, site, settings, built, shots_from))
+    pages = {"index.html": (seo["title"], seo["description"], home, application),
+             "privacy.html": (f"{labels['privacy']} - {APP_NAME}", shorten(site["privacy"][0]["p"][0], 155), privacy, ""),
+             "support.html": (f"{labels['support']} - {APP_NAME}",
+                              shorten(" ".join(item["q"] for item in site["support"]["faq"][:3]), 155), support,
+                              json_ld(faq))}
     folder = os.path.join(SITE, lang)
     os.makedirs(folder, exist_ok=True)
-    pages = {"index.html": (f"{APP_NAME} - {site['tagline']}", home),
-             "privacy.html": (f"{labels['privacy']} - {APP_NAME}", privacy),
-             "support.html": (f"{labels['support']} - {APP_NAME}", support)}
-    for name, (title, body) in pages.items():
+    for name, (title, description, body, extra) in pages.items():
         with open(os.path.join(folder, name), "w", encoding="utf-8") as handle:
-            handle.write(layout(lang, title, body, site, settings))
+            handle.write(layout(lang, name, title, description, body, site, settings, built, shots_from, extra))
+    return site, captions
 
 
 def build_shots(lang):
@@ -347,9 +474,52 @@ def build_shots(lang):
     return True
 
 
+def build_preview(lang):
+    """Obraz podglądu przy udostępnianiu linku (1200x630): trzy pierwsze plansze obok siebie."""
+    from PIL import Image, ImageDraw
+    shots = os.path.join(SITE, "assets", "shots", lang)
+    canvas = Image.new("RGB", OG_SIZE, (16, 16, 17))
+    width, height, gap = 340, 739, 30
+    left = (OG_SIZE[0] - 3 * width - 2 * gap) // 2
+    for index in range(3):
+        shot = Image.open(os.path.join(shots, f"{index + 1}.webp")).convert("RGB").resize((width, height), Image.LANCZOS)
+        mask = Image.new("L", (width, height), 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, width, height), radius=30, fill=255)
+        canvas.paste(shot, (left + index * (width + gap), 44), mask)
+    target = os.path.join(SITE, "assets", "og")
+    os.makedirs(target, exist_ok=True)
+    canvas.save(os.path.join(target, f"{lang}.jpg"), "JPEG", quality=84, optimize=True, progressive=True)
+
+
+def sitemap(settings, built):
+    """Mapa witryny z wersjami językowymi każdej strony."""
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for page in PAGES:
+        for lang in built:
+            lines.append(f"<url><loc>{esc(page_url(settings, lang, page))}</loc>")
+            for code in built:
+                lines.append(f'<xhtml:link rel="alternate" hreflang="{code}" href="{esc(page_url(settings, code, page))}"/>')
+            lines.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{esc(page_url(settings, default_language(built), page))}"/>')
+            if settings.get("privacy_updated"):
+                lines.append(f"<lastmod>{esc(settings['privacy_updated'])}</lastmod>")
+            lines.append("</url>")
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
 def command_site(_arguments):
     settings = config()
-    built = languages()
+    master = json_file("pl", "site.json")
+    built, unfinished = [], []
+    for lang in languages():
+        try:
+            complete = shape(json_file(lang, "site.json")) == shape(master)
+        except (OSError, ValueError):
+            complete = False
+        (built if complete else unfinished).append(lang)
+    if unfinished:
+        print("uwaga: pominięto języki z niepełnym site.json: " + ", ".join(unfinished))
     for name in os.listdir(SITE) if os.path.isdir(SITE) else []:
         path = os.path.join(SITE, name)
         if os.path.isdir(path) and (name in LANGUAGES):
@@ -361,37 +531,48 @@ def command_site(_arguments):
     icon = Image.open(os.path.join(ROOT, "App", "Resources", "Assets.xcassets", "AppIcon.appiconset", "icon-1024.png"))
     icon.convert("RGB").resize((256, 256), Image.LANCZOS).save(os.path.join(assets, "icon.png"), optimize=True)
     with_shots = {lang for lang in built if build_shots(lang) or os.path.isdir(os.path.join(assets, "shots", lang))}
+    for lang in with_shots:
+        build_preview(lang)
+
+    def shots_for(lang):
+        return lang if lang in with_shots else ("en" if "en" in with_shots else "pl")
+
     for lang in built:
-        fallback = lang if lang in with_shots else ("en" if "en" in with_shots else "pl")
-        build_language(lang, settings, fallback)
-    choices = json.dumps(built)
-    links = "".join(f'<a href="{code}/" lang="{code}">{esc(LANGUAGES[code])}</a>' for code in built)
-    with open(os.path.join(SITE, "index.html"), "w", encoding="utf-8") as handle:
-        handle.write(f"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{APP_NAME}</title>
-<link rel="icon" href="assets/icon.png">
-<link rel="stylesheet" href="assets/style.css">
-<script>
+        build_language(lang, settings, shots_for(lang), built)
+
+    # Strona główna witryny: pełna treść w języku domyślnym (wyszukiwarka i ludzie bez JavaScriptu widzą normalną
+    # stronę), a przeglądarka w innym obsługiwanym języku jest przenoszona do swojej wersji.
+    first = default_language(built)
+    site = json_file(first, "site.json")
+    captions = json_file(first, "captions.json")["slides"]
+    redirect = f"""<script>
 (function () {{
-  var have = {choices};
-  var wanted = (navigator.languages || [navigator.language || "en"]).map(function (code) {{ return code.toLowerCase().split("-")[0]; }});
+  var have = {json.dumps(built)};
+  var wanted = (navigator.languages || [navigator.language || "{first}"]).map(function (code) {{ return code.toLowerCase().split("-")[0]; }});
   for (var i = 0; i < wanted.length; i++) {{
+    if (wanted[i] === "{first}") return;
     if (have.indexOf(wanted[i]) >= 0) {{ location.replace(wanted[i] + "/"); return; }}
   }}
-  location.replace("en/");
 }})();
 </script>
-</head>
-<body>
-<main><section class="hero"><img class="icon" src="assets/icon.png" alt="" width="112" height="112"><h1>{APP_NAME}</h1>
-<div class="langs">{links}</div></section></main>
-</body>
-</html>
-""")
+"""
+    body = home_body(first, site, captions, settings, shots_for(first), "", f"{first}/")
+    extra = redirect + json_ld(app_data(first, site, settings, built, shots_for(first)))
+    with open(os.path.join(SITE, "index.html"), "w", encoding="utf-8") as handle:
+        handle.write(layout(first, "index.html", site["seo"]["title"], site["seo"]["description"], body, site, settings,
+                            built, shots_for(first), extra, root=True))
+
+    for name in ("sitemap.xml", "robots.txt"):
+        if os.path.exists(os.path.join(SITE, name)):
+            os.remove(os.path.join(SITE, name))
+    if base_url(settings):
+        with open(os.path.join(SITE, "sitemap.xml"), "w", encoding="utf-8") as handle:
+            handle.write(sitemap(settings, built))
+        with open(os.path.join(SITE, "robots.txt"), "w", encoding="utf-8") as handle:
+            handle.write(f"User-agent: *\nAllow: /\n\nSitemap: {base_url(settings)}/sitemap.xml\n")
+    else:
+        print("uwaga: brak site_url w AppStore/config.json — bez adresu kanonicznego, wersji językowych (hreflang), "
+              "podglądu linku i mapy witryny; uzupełnij adres i zbuduj stronę ponownie")
     missing = [lang for lang in built if lang not in with_shots]
     if missing:
         print("uwaga: brak grafik (użyto zastępczych) dla: " + ", ".join(missing))

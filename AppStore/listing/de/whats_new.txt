@@ -1,0 +1,5 @@
+- Paket mit jemand anderem teilen - als Datei, als Nachricht oder per QR-Code
+- App-Sperre mit Face ID
+- Oberfläche in 23 Sprachen
+- Einstellungen nach Kategorien geordnet
+- Einführung beim ersten Start

@@ -1,0 +1,26 @@
+Multi Parcels sammelt die Pakete von mehreren Telefonnummern und vielen Paketdiensten in einer Liste.
+
+Du hast eine private und eine berufliche Nummer? Du holst auch Pakete für die Familie ab? Dann musst du nicht mehr in mehreren Apps nachsehen. Alles steht an einem Ort - mit Abholcode, Abholfrist und Karte.
+
+FUNKTIONEN
+- Mehrere Telefonnummern zugleich, jede mit eigenem Namen und eigener Farbe
+- Pakete aus deinen Paketdienst-Konten erscheinen automatisch, ohne dass du Sendungsnummern eintippst
+- Abholcode und QR-Code immer griffbereit
+- Mitteilung bei jeder Statusänderung
+- Erinnerung, wenn du in der Nähe des Abholpunkts bist oder nach Hause kommst
+- Ausgehende Pakete und Retouren neben den eingehenden
+- Paket mit jemand anderem teilen - mit oder ohne Abholcode
+- App-Sperre mit Face ID
+- Widgets für Home- und Sperrbildschirm
+- 23 Sprachen
+
+PAKETDIENSTE
+Die App ist für Pakete in Polen gemacht.
+Mit Anmeldung in deinem Konto: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Per Sendungsnummer: auch UPS und FedEx.
+
+DATENSCHUTZ
+Die App hat keinen eigenen Server. Deine Zugangsdaten bleiben im Schlüsselbund deines iPhone und deine Pakete auf dem Gerät. Nummern und Einstellungen lassen sich über deine iCloud zwischen deinen Geräten synchronisieren. Keine Werbung, kein Tracking.
+
+GUT ZU WISSEN
+Multi Parcels ist eine unabhängige App. Sie ist mit keinem Paketdienst verbunden und wird von keinem unterstützt. Die Firmennamen gehören ihren jeweiligen Inhabern und stehen hier nur, damit klar ist, wessen Pakete du verfolgen kannst. Die App verbindet sich mit den Paketdiensten genauso wie deren eigene Apps. Wenn ein Paketdienst etwas ändert, können einzelne Funktionen deshalb vorübergehend ausfallen.

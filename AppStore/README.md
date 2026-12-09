@@ -11,7 +11,7 @@ prywatności i lista kroków do wykonania w App Store Connect.
 | `screenshots/` | Generator grafik: 6 plansz 1320 x 2868 (iPhone 6,9 cala) w każdym języku. Wynik w `screenshots/out/` (poza repozytorium). |
 | `site/` | Gotowa strona WWW (opis, polityka prywatności, pomoc) we wszystkich językach. Wystarczy wgrać na dowolny hosting plików statycznych. |
 | `site-src/` | Arkusz stylów strony. |
-| `config.json` | Adres kontaktowy, adres strony, link do App Store, data polityki prywatności. |
+| `config.json` | Adres kontaktowy, adres strony, link i numer aplikacji w App Store, data polityki prywatności, informacja, czy aplikacja jest darmowa. |
 | `fastlane/` | Układ katalogów dla `fastlane deliver` (generowany, poza repozytorium). |
 
 ## Polecenia
@@ -34,6 +34,46 @@ jest artefaktem `app-store-listing`.
 - Nazwy przewoźników tylko w opisie (wskazanie, czyje paczki można śledzić). Nigdy w nazwie, podtytule,
   słowach kluczowych ani tekście promocyjnym - tego pilnuje `store.py check`.
 - Limity: nazwa 30, podtytuł 30, tekst promocyjny 170, słowa kluczowe 100, opis 4000 znaków.
+
+## Wyszukiwanie w App Store (ASO)
+
+Sklep szuka po trzech polach tekstowych - nazwie, podtytule i ukrytych słowach kluczowych - oraz po kategorii.
+Tekst promocyjny się nie liczy, a opisu sklep nie przeszukuje (czyta go za to Google).
+
+- **Nazwa** to marka i krótka fraza po dwukropku: `Multi Parcels: paczki i kurier`. Razem najwyżej 30 znaków.
+- **Podtytuł** mówi, co aplikacja robi, najczęściej szukaną frazą: `Automatyczne śledzenie paczek`.
+- **Słowa kluczowe** - 100 znaków, przecinki bez spacji, bez słów z nazwy i podtytułu (sklep i tak je zna),
+  bez nazw firm. W języku polskim różne formy tego samego słowa są osobnymi słowami (`przesyłka`,
+  `przesyłki`, `przesyłek`).
+- **Sklep w Polsce przeszukuje dwie wersje językowe naraz: polską i angielską (U.K.).** Dlatego polskie
+  i angielskie pola mają różne słowa - razem dają dwa razy więcej miejsca. Angielska (U.K.) wersja liczy się
+  też w prawie wszystkich innych krajach.
+- **Hasła na planszach** powtarzają frazy z nazwy i podtytułu. Nie jest pewne, czy Apple czyta tekst z grafik,
+  ale nic to nie kosztuje, a plansze i tak są pierwszą rzeczą, którą widać w wynikach.
+- Pierwsze trzy plansze widać w wynikach wyszukiwania bez wchodzenia na stronę aplikacji, więc są to: lista
+  paczek, „paczki dodają się same” i kod odbioru.
+- O pozycji decydują też pobrania i oceny. Tego nie da się przygotować z góry - po starcie warto poprosić
+  pierwszych użytkowników o ocenę. Aplikacja sama o ocenę nie prosi; można to dodać później.
+
+`store.py check` pilnuje limitów, powtórzeń, nazw firm i tego, żeby słowa kluczowe wykorzystywały miejsce.
+
+## Wyszukiwanie w Google (SEO strony WWW)
+
+Każda wersja językowa strony ma własny tytuł, opis i nagłówek (`site.json` -> `seo`), napisane frazami,
+które ludzie wpisują w wyszukiwarkę. Generator dodaje resztę sam:
+
+- adres kanoniczny i powiązanie wersji językowych (`hreflang`, z angielską jako domyślną),
+- dane strukturalne schema.org: aplikacja (`SoftwareApplication`) i pytania z pomocy (`FAQPage`),
+- podgląd linku w komunikatorach i mediach społecznościowych (obraz 1200 x 630 z trzech pierwszych plansz),
+- `sitemap.xml` i `robots.txt`,
+- baner „Otwórz w App Store” w Safari na iPhonie (gdy w `config.json` jest `app_store_id`),
+- stronę główną z pełną treścią zamiast samego przekierowania.
+
+Adres kanoniczny, `hreflang`, podgląd linku i mapa witryny wymagają pełnych adresów, więc pojawiają się
+dopiero po wpisaniu `site_url` w `config.json`. Strona nie ma zewnętrznych skryptów, czcionek ani narzędzi
+śledzących - ładuje się szybko, co też liczy się w wynikach.
+
+Po wgraniu strony warto dodać ją w Google Search Console i wskazać tam `sitemap.xml`.
 
 ## Języki
 
@@ -62,8 +102,9 @@ node AppStore/screenshots/compose.js --lang de --raw raw
 
 1. **Dane kontaktowe.** Wpisz w `config.json` adres e-mail do kontaktu (`contact_email`) i uruchom
    `python3 tools/store.py site`. Bez tego na stronie jest adres zastępczy `support@example.com`.
-2. **Strona WWW.** Wgraj katalog `site/` na hosting (np. GitHub Pages z publicznego repozytorium, Cloudflare
-   Pages, Netlify). Adres wpisz jako `site_url` w `config.json`. Polityka prywatności:
+2. **Strona WWW.** Wybierz adres (np. GitHub Pages z publicznego repozytorium, Cloudflare Pages, Netlify),
+   wpisz go jako `site_url` w `config.json`, uruchom `python3 tools/store.py site` i dopiero wtedy wgraj
+   katalog `site/` - adres jest potrzebny w samych plikach strony. Polityka prywatności:
    `<site_url>/<język>/privacy.html`, pomoc: `<site_url>/<język>/support.html`.
 3. **Teksty i grafiki.** `python3 tools/store.py export`, a potem `fastlane deliver --metadata_path
    AppStore/fastlane/metadata --screenshots_path AppStore/fastlane/screenshots --skip_binary_upload
@@ -81,8 +122,9 @@ node AppStore/screenshots/compose.js --lang de --raw raw
      paczki, wszystkie ekrany, bez sieci.
    - Bez konta działa też dodawanie paczki po numerze przesyłki (Paczki -> +).
 9. **CarPlay.** Patrz `docs/CARPLAY.md` - widżety działają od razu, pełny ekran CarPlay wymaga zgody Apple.
-10. **Po publikacji.** Wpisz link do sklepu jako `app_store_url` w `config.json` i zbuduj stronę ponownie -
-    przycisk „Wkrótce w App Store” zamieni się w link.
+10. **Po publikacji.** Wpisz link do sklepu jako `app_store_url` i numer aplikacji jako `app_store_id`
+    w `config.json` i zbuduj stronę ponownie - przycisk „Wkrótce w App Store” zamieni się w link, a Safari
+    na iPhonie pokaże baner aplikacji. Jeśli aplikacja będzie płatna, zmień `free` na `false`.
 
 ## Ryzyka, o których trzeba wiedzieć
 
@@ -92,6 +134,10 @@ node AppStore/screenshots/compose.js --lang de --raw raw
 - **Znaki towarowe.** W samej aplikacji są logo przewoźników (da się je wyłączyć w Ustawieniach -> Wygląd).
   Grafiki sklepowe ich nie zawierają. Nazwy firm występują tylko opisowo, z wyraźną informacją, że aplikacja
   jest niezależna. Przewoźnik może mimo to zażądać usunięcia swojego znaku.
+- **Nazwa.** Na Litwie działa firma z produktem „MultiParcels” (oprogramowanie do etykiet i wysyłek dla
+  sklepów internetowych). To inny odbiorca, ale ta sama branża i prawie ta sama nazwa. Przed publikacją
+  sprawdź w bazie TMview (EUIPO), czy nazwa jest zastrzeżona. Gdyby miała być zmieniona: nazwa w sklepie jest
+  w `listing/<język>/name.txt`, a nazwa pod ikoną w ustawieniach projektu (`CFBundleDisplayName`).
 - **Tłumaczenia.** Powstały maszynowo i nie były czytane przez osoby, dla których to język ojczysty. Przed
   publikacją warto dać do przejrzenia przynajmniej języki głównych rynków.
 - **Makiety zamiast zrzutów.** Opisane wyżej w części „Grafiki”.

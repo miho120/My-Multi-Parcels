@@ -1,0 +1,26 @@
+Multi Parcels spojuje zásilky z několika telefonních čísel a od mnoha dopravců do jednoho seznamu.
+
+Máte soukromé a pracovní číslo? Vyzvedáváte zásilky pro rodinu? Už nemusíte přepínat mezi několika aplikacemi. Všechno vidíte na jednom místě - s výdejním kódem, termínem a mapou.
+
+CO UMÍ
+- Více telefonních čísel najednou, každé s vlastním názvem a barvou
+- Zásilky z účtů u dopravců se objeví samy, bez opisování čísel
+- Výdejní kód a QR kód vždy po ruce
+- Oznámení o každé změně stavu
+- Připomenutí, když jste poblíž výdejního místa nebo se vracíte domů
+- Odeslané zásilky a vratky vedle příchozích
+- Sdílení zásilky s někým dalším - s výdejním kódem i bez něj
+- Zámek pomocí Face ID
+- Widgety na ploše a zamčené obrazovce
+- 23 jazyků
+
+DOPRAVCI
+Aplikace je určená pro zásilky v Polsku.
+Po přihlášení k účtu: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Podle čísla zásilky: také UPS a FedEx.
+
+SOUKROMÍ
+Aplikace nemá vlastní server. Přihlašovací údaje zůstávají v klíčence vašeho telefonu a zásilky v zařízení. Čísla a nastavení může mezi zařízeními přenášet váš iCloud. Bez reklam a bez sledování.
+
+DŮLEŽITÉ
+Multi Parcels je nezávislá aplikace. Není spojena s žádným dopravcem a žádný z nich ji nepodporuje. Názvy firem patří jejich vlastníkům a jsou tu uvedeny jen proto, aby bylo jasné, čí zásilky lze sledovat. Aplikace se k dopravcům připojuje stejně jako jejich vlastní aplikace, takže když dopravce něco změní, mohou některé funkce dočasně přestat fungovat.
