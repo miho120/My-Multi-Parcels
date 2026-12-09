@@ -8,6 +8,7 @@ import base64
 import io
 import json
 import os
+import plistlib
 import subprocess
 import sys
 import tempfile
@@ -38,28 +39,129 @@ def make_test_key(directory):
     return key_path, public_path
 
 
-class FakeClient:
-    """Atrapa API: odpowiedzi według ścieżki, zapis wykonanych żądań."""
+def make_profile(group_ids, kvs=True, team="TEAM123456"):
+    """Treść pliku .mobileprovision: plist otoczony bajtami podpisu (jak w prawdziwym profilu)."""
+    entitlements = {"application-identifier": team + ".x", "beta-reports-active": True}
+    if group_ids is not None:
+        entitlements[asc.GROUPS_ENTITLEMENT] = list(group_ids)
+    if kvs:
+        entitlements[asc.KVS_ENTITLEMENT] = team + ".*"
+    plist = plistlib.dumps({"Name": "x", "TeamIdentifier": [team], "Entitlements": entitlements})
+    return b"\x30\x82\x01\x00podpis" + plist + b"\x00\x01koniec"
 
-    def __init__(self, responses):
-        self.responses = responses
+
+class FakeApple:
+    """Atrapa App Store Connect API z pamięcią: identyfikatory, uprawnienia, certyfikaty, profile."""
+
+    def __init__(self, bundles=None, groups=None, kvs=True, apps_status=200, team="TEAM123456"):
         self.calls = []
+        self.bundles = dict(bundles if bundles is not None else {"com.miho120.MyMultiParcels": "B1"})
+        self.capabilities = {resource: set() for resource in self.bundles.values()}
+        self.groups = groups if groups is not None else {"com.miho120.MyMultiParcels": [asc.DEFAULT_GROUP_ID],
+                                                         "com.miho120.MyMultiParcels.Widget": [asc.DEFAULT_GROUP_ID]}
+        self.kvs = kvs
+        self.team = team
+        self.apps_status = apps_status
+        self.app_bundle = "com.miho120.MyMultiParcels"
+        self.certificates = {}
+        self.profiles = {}
+        self.fail = {}          # (metoda, początek ścieżki) → (status, treść)
+        self.counter = 100      # nowe zasoby dostają identyfikatory inne niż te wpisane w testach
+
+    def _next(self, prefix):
+        self.counter += 1
+        return "%s%d" % (prefix, self.counter)
+
+    def _failure(self, method, path):
+        for (wanted_method, prefix), response in self.fail.items():
+            if wanted_method == method and path.startswith(prefix):
+                return response
+        return None
 
     def get(self, path, params=None):
         self.calls.append(("GET", path, params))
-        return self.responses.get(path, (404, None))
+        failure = self._failure("GET", path)
+        if failure:
+            return failure
+        if path == "/v1/apps":
+            if self.apps_status != 200:
+                return self.apps_status, None
+            return 200, {"data": [{"id": "1", "attributes": {"bundleId": self.app_bundle, "name": "Multi Parcels"}}]}
+        if path == "/v1/bundleIds":
+            wanted = params["filter[identifier]"]
+            return 200, {"data": [{"id": resource, "attributes": {"identifier": identifier}}
+                                  for identifier, resource in self.bundles.items() if identifier.startswith(wanted)]}
+        if path.endswith("/bundleIdCapabilities"):
+            resource = path.split("/")[3]
+            return 200, {"data": [{"attributes": {"capabilityType": name}} for name in self.capabilities[resource]]}
+        if path == "/v1/profiles":
+            return 200, {"data": [{"id": identifier, "attributes": {"name": entry["name"],
+                                                                    "createdDate": entry["created"]}}
+                                  for identifier, entry in self.profiles.items()]}
+        if path.startswith("/v1/profiles/") and path.endswith("/certificates"):
+            entry = self.profiles[path.split("/")[3]]
+            return 200, {"data": [{"id": entry["certificate"], "attributes": {"certificateType": "DISTRIBUTION"}}]
+                         if entry["certificate"] in self.certificates else []}
+        return 404, None
+
+    def post(self, path, body):
+        self.calls.append(("POST", path, body))
+        failure = self._failure("POST", path)
+        if failure:
+            return failure
+        data = body["data"]
+        attributes = data.get("attributes", {})
+        if path == "/v1/bundleIds":
+            resource = self._next("B")
+            self.bundles[attributes["identifier"]] = resource
+            self.capabilities[resource] = set()
+            return 201, {"data": {"id": resource}}
+        if path == "/v1/bundleIdCapabilities":
+            self.capabilities[data["relationships"]["bundleId"]["data"]["id"]].add(attributes["capabilityType"])
+            return 201, {"data": {"id": self._next("CAP")}}
+        if path == "/v1/certificates":
+            identifier = self._next("C")
+            self.certificates[identifier] = attributes
+            return 201, {"data": {"id": identifier, "attributes": {
+                "certificateContent": base64.b64encode(b"DER-CERT").decode(), "serialNumber": "AB12"}}}
+        if path == "/v1/profiles":
+            identifier = self._next("P")
+            resource = data["relationships"]["bundleId"]["data"]["id"]
+            bundle = [name for name, value in self.bundles.items() if value == resource][0]
+            self.profiles[identifier] = {"name": attributes["name"], "created": "2026-12-09T07:00:00.000+00:00",
+                                         "certificate": data["relationships"]["certificates"]["data"][0]["id"]}
+            content = make_profile(self.groups.get(bundle), kvs=self.kvs, team=self.team)
+            return 201, {"data": {"id": identifier, "attributes": {
+                "uuid": "UUID-" + identifier, "name": attributes["name"],
+                "profileContent": base64.b64encode(content).decode()}}}
+        return 404, None
 
     def delete(self, path):
         self.calls.append(("DELETE", path, None))
-        return self.responses.get("DELETE " + path, (204, None))
+        failure = self._failure("DELETE", path)
+        if failure:
+            return failure
+        kind, identifier = path.split("/")[2], path.split("/")[3]
+        store = self.certificates if kind == "certificates" else self.profiles
+        if identifier in store:
+            del store[identifier]
+            return 204, None
+        return 404, None
+
+    def made(self, method, prefix):
+        return [call for call in self.calls if call[0] == method and call[1].startswith(prefix)]
 
 
-def run_preflight(env, responses):
+def new_report():
     stream = io.StringIO()
-    report = asc.Report(stream=stream, annotations=False)
-    client = FakeClient(responses)
-    code = asc.preflight(env, report, client_factory=lambda token: client)
-    return code, report, client, stream.getvalue()
+    return asc.Report(stream=stream, annotations=False), stream
+
+
+def run_preflight(env, apple=None):
+    report, stream = new_report()
+    apple = apple or FakeApple()
+    code = asc.preflight(env, report, client_factory=lambda token: apple)
+    return code, report, apple, stream.getvalue()
 
 
 def test_signature_roundtrip(work):
@@ -72,7 +174,8 @@ def test_signature_roundtrip(work):
     payload = json.loads(base64.urlsafe_b64decode(pad(parts[1])))
     check(header == {"alg": "ES256", "kid": "ABCDE12345", "typ": "JWT"}, "nagłówek JWT")
     check(payload["aud"] == "appstoreconnect-v1" and payload["iss"].startswith("11111111"), "treść JWT")
-    check(payload["exp"] - payload["iat"] == 600, "token ważny 10 minut")
+    check(payload["exp"] - payload["iat"] == 900, "token ważny 15 minut (Apple dopuszcza 20)")
+    check(payload["iat"] == 1_800_000_000 - 60, "czas wystawienia cofnięty o minutę (zegar runnera)")
     raw = base64.urlsafe_b64decode(pad(parts[2]))
     check(len(raw) == 64, "podpis w postaci r‖s ma 64 bajty")
     signature_path = os.path.join(work, "signature.der")
@@ -128,58 +231,230 @@ def test_write_key(work, key_path):
     check(oct(os.stat(target).st_mode & 0o777) == "0o600", "klucz ma prawa 600")
 
 
-def test_preflight(key_path):
+def base_env(key_path):
     with open(key_path) as handle:
         pem = handle.read()
-    env = {"ASC_KEY_ID": "ABCDE12345", "ASC_ISSUER_ID": "11111111-2222-3333-4444-555555555555",
-           "ASC_KEY_P8": pem, "APPLE_TEAM_ID": "TEAM123456"}
-    app = {"data": [{"id": "1", "attributes": {"bundleId": asc.DEFAULT_BUNDLE_ID, "name": "Multi Parcels"}}]}
-    device = {"data": [{"id": "d1"}]}
+    return {"ASC_KEY_ID": "ABCDE12345", "ASC_ISSUER_ID": "11111111-2222-3333-4444-555555555555",
+            "ASC_KEY_P8": pem, "APPLE_TEAM_ID": "TEAM123456"}
 
-    code, report, client, output = run_preflight({}, {})
+
+def test_preflight(key_path):
+    env = base_env(key_path)
+    pem = env["ASC_KEY_P8"]
+
+    code, report, apple, _ = run_preflight({})
     check(code == 1 and "ASC_KEY_ID" in report.errors[0] and "APPLE_TEAM_ID" in report.errors[0],
           "brak sekretów: lista brakujących")
-    check(client.calls == [], "bez sekretów nie ma żadnych żądań")
+    check(apple.calls == [], "bez sekretów nie ma żadnych żądań")
 
-    code, report, _, _ = run_preflight(dict(env, ASC_KEY_P8="śmieci"), {})
-    check(code == 1 and "ASC_KEY_P8" in report.errors[0], "zły klucz: czytelny błąd")
+    code, report, apple, _ = run_preflight(dict(env, ASC_KEY_P8="śmieci"))
+    check(code == 1 and "ASC_KEY_P8" in report.errors[0] and apple.calls == [], "zły klucz: czytelny błąd")
 
-    code, report, _, _ = run_preflight(env, {"/v1/apps": (401, None)})
+    code, report, apple, _ = run_preflight(env, FakeApple(apps_status=401))
     check(code == 1 and "401" in report.errors[0], "odrzucony klucz (401)")
+    check(not apple.made("POST", "/"), "po 401 niczego nie tworzymy")
 
-    forbidden = {"errors": [{"title": "Forbidden", "detail": "A required agreement is missing or has expired."}]}
-    code, report, _, _ = run_preflight(env, {"/v1/apps": (403, forbidden)})
+    apple = FakeApple()
+    apple.fail[("GET", "/v1/apps")] = (403, {"errors": [{"title": "Forbidden",
+                                                         "detail": "A required agreement is missing or has expired."}]})
+    code, report, _, _ = run_preflight(env, apple)
     check(code == 1 and "Admin" in report.errors[0] and "agreement" in report.errors[0], "brak uprawnień (403)")
 
-    code, report, _, _ = run_preflight(env, {"/v1/apps": (200, {"data": []})})
-    check(code == 1 and asc.DEFAULT_BUNDLE_ID in report.errors[0], "brak rekordu aplikacji")
+    apple = FakeApple()
+    apple.app_bundle = asc.DEFAULT_BUNDLE_ID + ".Widget"
+    code, report, _, _ = run_preflight(env, apple)
+    check(code == 1 and asc.DEFAULT_BUNDLE_ID in report.errors[0], "podobny identyfikator to nie ta aplikacja")
 
-    other = {"data": [{"id": "2", "attributes": {"bundleId": asc.DEFAULT_BUNDLE_ID + ".Widget", "name": "X"}}]}
-    code, _, _, _ = run_preflight(env, {"/v1/apps": (200, other)})
-    check(code == 1, "podobny identyfikator to nie ta aplikacja")
-
-    code, report, _, _ = run_preflight(env, {"/v1/apps": (200, app), "/v1/devices": (200, {"data": []})})
-    check(code == 0 and len(report.warnings) == 1 and "urządzenia" in report.warnings[0],
-          "brak urządzeń to ostrzeżenie, nie błąd")
-
-    code, report, client, output = run_preflight(env, {"/v1/apps": (200, app), "/v1/devices": (200, device)})
+    # Komplet: identyfikator widżetu i uprawnienia powstają, próba generalna przechodzi i po sobie sprząta.
+    code, report, apple, output = run_preflight(env)
     check(code == 0 and not report.errors and not report.warnings, "komplet: bez błędów i ostrzeżeń")
-    check(client.calls[0][2]["filter[bundleId]"] == asc.DEFAULT_BUNDLE_ID, "zapytanie o właściwy identyfikator")
-    check("Multi Parcels" in output, "nazwa aplikacji w wyniku")
+    check(apple.calls[0][2]["filter[bundleId]"] == asc.DEFAULT_BUNDLE_ID, "zapytanie o właściwy identyfikator")
+    check("Multi Parcels" in output and "można budować" in output, "nazwa aplikacji i wynik w komunikatach")
+    check(asc.DEFAULT_BUNDLE_ID + ".Widget" in apple.bundles, "identyfikator widżetu zarejestrowany")
+    check(apple.capabilities["B1"] == {"APP_GROUPS", "ICLOUD"}, "aplikacja: grupy aplikacji i iCloud")
+    check(apple.capabilities[apple.bundles[asc.DEFAULT_BUNDLE_ID + ".Widget"]] == {"APP_GROUPS"},
+          "widżet: tylko grupy aplikacji")
+    check(apple.certificates == {} and apple.profiles == {}, "po próbie generalnej nic nie zostaje na koncie")
+    check(len(apple.made("POST", "/v1/certificates")) == 1 and len(apple.made("POST", "/v1/profiles")) == 2,
+          "jeden certyfikat i dwa profile")
     for secret in [pem.splitlines()[1], env["ASC_ISSUER_ID"], env["APPLE_TEAM_ID"]]:
         check(secret not in output, "wynik nie zawiera sekretów")
 
-    custom = {"data": [{"id": "3", "attributes": {"bundleId": "pl.ktos.Paczki", "name": "Paczki"}}]}
-    code, _, client, _ = run_preflight(dict(env, APP_BUNDLE_ID="pl.ktos.Paczki"),
-                                       {"/v1/apps": (200, custom), "/v1/devices": (200, device)})
-    check(code == 0 and client.calls[0][2]["filter[bundleId]"] == "pl.ktos.Paczki", "własny identyfikator aplikacji")
+    # Drugi przebieg na tym samym koncie: nic nie jest rejestrowane ponownie.
+    again = FakeApple(bundles={asc.DEFAULT_BUNDLE_ID: "B1", asc.DEFAULT_BUNDLE_ID + ".Widget": "B2"})
+    again.capabilities = {"B1": {"APP_GROUPS", "ICLOUD", "PUSH_NOTIFICATIONS"}, "B2": {"APP_GROUPS"}}
+    code, _, again, _ = run_preflight(env, again)
+    check(code == 0 and not again.made("POST", "/v1/bundleIds") and not again.made("POST", "/v1/bundleIdCapabilities"),
+          "istniejące identyfikatory i uprawnienia zostają bez zmian")
 
-    code, report, _, _ = run_preflight(env, {"/v1/apps": (0, None), "/v1/devices": (0, None)})
-    check(code == 0 and len(report.warnings) == 2, "błąd sieci nie blokuje builda")
+    # Grupa nieprzypisana do widżetu: błąd z instrukcją, a certyfikat i profile i tak znikają.
+    apple = FakeApple(groups={asc.DEFAULT_BUNDLE_ID: [asc.DEFAULT_GROUP_ID], asc.DEFAULT_BUNDLE_ID + ".Widget": []})
+    code, report, apple, _ = run_preflight(env, apple)
+    check(code == 1 and asc.DEFAULT_GROUP_ID in report.errors[0] and "Configure" in report.errors[0],
+          "brak grupy w profilu: instrukcja przypisania")
+    check(asc.DEFAULT_BUNDLE_ID + ".Widget" in report.errors[0].split("Apple nie pozwala")[0]
+          and (asc.DEFAULT_BUNDLE_ID + ",") not in report.errors[0].split("Apple nie pozwala")[0],
+          "błąd wskazuje tylko identyfikator bez grupy")
+    check(apple.certificates == {} and apple.profiles == {}, "sprzątanie także po błędzie")
 
-    code, report, _, _ = run_preflight(dict(env, APPLE_TEAM_ID="zły"),
-                                       {"/v1/apps": (200, app), "/v1/devices": (200, device)})
+    apple = FakeApple(groups={})
+    code, report, _, _ = run_preflight(env, apple)
+    check(code == 1 and "Widget" in report.errors[0], "grupa nieprzypisana nigdzie")
+
+    code, report, apple, _ = run_preflight(env, FakeApple(kvs=False))
+    check(code == 1 and "iCloud" in report.errors[0] and apple.certificates == {}, "brak iCloud w profilu aplikacji")
+
+    code, report, _, _ = run_preflight(env, FakeApple(team="OTHERTEAM1"))
+    check(code == 1 and "APPLE_TEAM_ID" in report.errors[0], "Team ID z innego zespołu")
+    check("OTHERTEAM1" not in report.errors[0] and "TEAM123456" not in report.errors[0],
+          "komunikat nie zdradza identyfikatorów zespołu")
+
+    apple = FakeApple()
+    apple.fail[("POST", "/v1/certificates")] = (403, {"errors": [{"title": "Forbidden", "detail": "role"}]})
+    code, report, apple, _ = run_preflight(env, apple)
+    check(code == 1 and "Admin" in report.errors[0] and apple.profiles == {}, "klucz bez prawa do certyfikatów")
+
+    apple = FakeApple()
+    apple.fail[("POST", "/v1/certificates")] = (409, {"errors": [{"title": "Conflict", "detail": "limit reached"}]})
+    code, report, _, _ = run_preflight(env, apple)
+    check(code == 1 and "limit reached" in report.errors[0] and "Certificates" in report.errors[0],
+          "limit certyfikatów dystrybucyjnych")
+
+    apple = FakeApple()
+    apple.fail[("POST", "/v1/profiles")] = (500, None)
+    code, report, apple, _ = run_preflight(env, apple)
+    check(code == 1 and "profilu" in report.errors[0] and apple.certificates == {},
+          "błąd przy profilu: certyfikat unieważniony")
+
+    custom = FakeApple(bundles={"pl.ktos.Paczki": "B1"},
+                       groups={"pl.ktos.Paczki": ["group.pl.ktos.Paczki"],
+                               "pl.ktos.Paczki.Widget": ["group.pl.ktos.Paczki"]})
+    custom.app_bundle = "pl.ktos.Paczki"
+    code, _, custom, _ = run_preflight(dict(env, APP_BUNDLE_ID="pl.ktos.Paczki", APP_GROUP_ID="group.pl.ktos.Paczki"),
+                                       custom)
+    check(code == 0 and "pl.ktos.Paczki.Widget" in custom.bundles, "własny identyfikator aplikacji i grupy")
+
+    code, report, _, _ = run_preflight(dict(env, APPLE_TEAM_ID="zły"), FakeApple(team="zły"))
     check(code == 0 and any("APPLE_TEAM_ID" in text for text in report.warnings), "dziwny Team ID: ostrzeżenie")
+
+    apple = FakeApple()
+    apple.fail[("GET", "/v1/")] = (0, None)
+    code, report, _, _ = run_preflight(env, apple)
+    check(code == 1 and "błąd sieci" in report.errors[0], "bez sieci próba generalna kończy się błędem")
+
+
+def test_provision_files(work, key_path):
+    env = dict(base_env(key_path), BUILD_NUMBER="2612090741")
+    apple = FakeApple()
+    report, stream = new_report()
+    directory = os.path.join(work, "signing")
+    state = asc.provision(env, report, directory, apple)
+    check(state["profiles"]["app"]["name"] == "MMP CI 2612090741 app"
+          and state["profiles"]["widget"]["name"] == "MMP CI 2612090741 widget", "nazwy profili z numerem builda")
+    names = sorted(os.listdir(directory))
+    check(names == ["app.mobileprovision", "dist.cer", "dist.key", "signing.env", "state.json", "widget.mobileprovision"],
+          "komplet plików do podpisu: %s" % names)
+    check(oct(os.stat(os.path.join(directory, "dist.key")).st_mode & 0o777) == "0o600", "klucz certyfikatu: prawa 600")
+    check(open(os.path.join(directory, "dist.cer"), "rb").read() == b"DER-CERT", "certyfikat zapisany binarnie")
+    request = apple.made("POST", "/v1/certificates")[0][2]["data"]
+    check(request["attributes"]["certificateType"] == "DISTRIBUTION"
+          and "BEGIN CERTIFICATE REQUEST" in request["attributes"]["csrContent"], "żądanie certyfikatu z CSR")
+    verify = subprocess.run(["openssl", "req", "-noout", "-verify"], input=request["attributes"]["csrContent"],
+                            capture_output=True, text=True, check=False)
+    check(verify.returncode == 0, "CSR jest poprawny według openssl")
+    profile = apple.made("POST", "/v1/profiles")[1][2]["data"]
+    check(profile["attributes"] == {"name": "MMP CI 2612090741 widget", "profileType": "IOS_APP_STORE"}
+          and profile["relationships"]["bundleId"]["data"]["id"] == apple.bundles[asc.DEFAULT_BUNDLE_ID + ".Widget"]
+          and profile["relationships"]["certificates"]["data"] == [{"type": "certificates", "id": state["certificateId"]}],
+          "żądanie profilu: typ, identyfikator i certyfikat")
+    icloud = [call[2]["data"]["attributes"] for call in apple.made("POST", "/v1/bundleIdCapabilities")
+              if call[2]["data"]["attributes"]["capabilityType"] == "ICLOUD"]
+    check(icloud == [{"capabilityType": "ICLOUD", "settings": [{"key": "ICLOUD_VERSION",
+                                                                "options": [{"key": "XCODE_6"}]}]}],
+          "iCloud włączany w wersji zgodnej z CloudKit/KVS")
+    shell = subprocess.run(["bash", "-c", 'source "$1" && printf "%s|%s|%s|%s" "$APP_PROFILE_NAME" "$WIDGET_BUNDLE" '
+                            '"$WIDGET_PROFILE_UUID" "$CERT_KEY"', "bash", os.path.join(directory, "signing.env")],
+                           capture_output=True, text=True, check=False)
+    check(shell.stdout == "MMP CI 2612090741 app|%s.Widget|UUID-%s|%s"
+          % (asc.DEFAULT_BUNDLE_ID, state["profileIds"][1], os.path.join(directory, "dist.key")),
+          "signing.env czytelny dla basha: %r" % shell.stdout)
+    check(env["ASC_KEY_P8"].splitlines()[1] not in stream.getvalue(), "komunikaty bez sekretów")
+
+    # Sprzątanie: najpierw certyfikat, potem profile; drugi raz nie robi już nic.
+    report, _ = new_report()
+    asc.cleanup(report, directory, apple, stale=False)
+    check(apple.certificates == {} and apple.profiles == {}, "sprzątanie usuwa certyfikat i profile")
+    check(not os.path.exists(os.path.join(directory, "dist.key")), "klucz prywatny usunięty z dysku")
+    deletes = len(apple.made("DELETE", "/"))
+    asc.cleanup(report, directory, apple, stale=False)
+    check(len(apple.made("DELETE", "/")) == deletes, "powtórne sprzątanie niczego nie usuwa")
+
+    # Certyfikatu nie da się unieważnić: profile zostają jako ślad, jest ostrzeżenie.
+    apple = FakeApple()
+    directory = os.path.join(work, "signing2")
+    asc.provision(env, new_report()[0], directory, apple)
+    apple.fail[("DELETE", "/v1/certificates")] = (500, None)
+    report, _ = new_report()
+    check(asc.cleanup(report, directory, apple, stale=False) == 0, "sprzątanie nigdy nie kończy się błędem")
+    check(len(apple.profiles) == 2 and len(report.warnings) == 1, "bez unieważnienia certyfikatu profile zostają")
+    asc.cleanup(new_report()[0], os.path.join(work, "nie-ma"), FakeApple(), stale=False)
+
+
+def test_stale_cleanup():
+    apple = FakeApple()
+    apple.certificates = {"C-old": {}, "C-new": {}, "C-user": {}}
+    apple.profiles = {
+        "P-old": {"name": "MMP CI 2612010000 app", "created": "2026-12-09T04:00:00.000+00:00", "certificate": "C-old"},
+        "P-new": {"name": "MMP CI 2612090741 app", "created": "2026-12-09T07:30:00.000+00:00", "certificate": "C-new"},
+        "P-user": {"name": "Moj profil App Store", "created": "2025-01-01T00:00:00.000+00:00", "certificate": "C-user"},
+        "P-similar": {"name": "MMP CIvil", "created": "2025-01-01T00:00:00.000+00:00", "certificate": "C-user"},
+        "P-nodate": {"name": "MMP CI bez daty", "created": None, "certificate": "C-user"},
+    }
+    now = asc.parse_date("2026-12-09T08:00:00.000+00:00")
+    check(now == 1796803200, "data z API jako czas UTC")
+    removed = asc.cleanup_stale(apple, new_report()[0], now=now)
+    check(removed == 1 and sorted(apple.profiles) == ["P-new", "P-nodate", "P-similar", "P-user"],
+          "znika tylko stary profil z naszym prefiksem")
+    check(sorted(apple.certificates) == ["C-new", "C-user"], "i tylko jego certyfikat")
+    apple.fail[("GET", "/v1/profiles")] = (500, None)
+    check(asc.cleanup_stale(apple, new_report()[0], now=now) == 0, "błąd API nie wywraca sprzątania")
+
+
+def test_profile_parsing():
+    plist = asc.profile_plist(make_profile([asc.DEFAULT_GROUP_ID]))
+    check(asc.profile_problems(plist, asc.DEFAULT_GROUP_ID, True, "TEAM123456") == [], "profil z kompletem uprawnień")
+    check(asc.profile_problems(asc.profile_plist(make_profile(None, kvs=False)), asc.DEFAULT_GROUP_ID, True, "TEAM123456")
+          == ["group", "kvs"], "profil bez grupy i bez iCloud")
+    check(asc.profile_problems(asc.profile_plist(make_profile(["group.inna"], kvs=False)), asc.DEFAULT_GROUP_ID, False,
+                               "TEAM123456") == ["group"], "inna grupa to nie ta grupa; widżet nie potrzebuje iCloud")
+    try:
+        asc.profile_plist(b"to nie profil")
+        check(False, "odrzucenie pliku, który nie jest profilem")
+    except ValueError:
+        pass
+
+
+def test_client_retries(key_path):
+    client = asc.Client("token", sleep=lambda seconds: None)
+    answers = []
+    seen = []
+
+    def once(method, url, data):
+        seen.append((method, data))
+        return answers.pop(0)
+    client._once = once
+    answers[:] = [(503, None), (200, {"ok": True})]
+    check(client.post("/v1/x", {"a": 1}) == (200, {"ok": True}) and len(seen) == 2, "503 ponawiamy także dla POST")
+    check(json.loads(seen[0][1]) == {"a": 1}, "treść żądania jako JSON")
+    seen.clear()
+    answers[:] = [(500, None), (200, None)]
+    check(client.post("/v1/x", {})[0] == 500 and len(seen) == 1, "500 po POST nie jest ponawiane (ryzyko duplikatu)")
+    seen.clear()
+    answers[:] = [(0, None), (500, None), (200, {})]
+    check(client.get("/v1/x")[0] == 200 and len(seen) == 3, "GET ponawiany po błędzie sieci i 5xx")
+    seen.clear()
+    answers[:] = [(0, None), (0, None), (0, None)]
+    check(client.delete("/v1/x")[0] == 0 and len(seen) == 3, "po trzech próbach wraca błąd")
 
 
 def test_annotations():
@@ -189,77 +464,6 @@ def test_annotations():
     check(stream.getvalue() == "::error::100%25 pewności%0Adruga linia\n", "adnotacja z poprawnym kodowaniem")
 
 
-def test_keychain_parsing():
-    identities = """
-Policy: Code Signing
-  Matching identities
-  1) 0123456789ABCDEF0123456789ABCDEF01234567 "Apple Development: Created via API (ABCDE12345)"
-  2) 89ABCDEF0123456789ABCDEF0123456789ABCDEF "Apple Distribution: Jan Kowalski (TEAM123456)"
-  3) fedcba9876543210fedcba9876543210fedcba98 "iPhone Developer: Stary Certyfikat (OLD1234567)"
-     3 identities found
-"""
-    hashes = asc.parse_identities(identities)
-    check(hashes == {"0123456789ABCDEF0123456789ABCDEF01234567", "FEDCBA9876543210FEDCBA9876543210FEDCBA98"},
-          "tylko tożsamości deweloperskie")
-    listing = """SHA-256 hash: AA
-SHA-1 hash: 0123456789ABCDEF0123456789ABCDEF01234567
------BEGIN CERTIFICATE-----
-AAAA
------END CERTIFICATE-----
-SHA-256 hash: BB
-SHA-1 hash: 89ABCDEF0123456789ABCDEF0123456789ABCDEF
------BEGIN CERTIFICATE-----
-BBBB
------END CERTIFICATE-----
-"""
-    pairs = asc.parse_certificates(listing)
-    check([sha for sha, _ in pairs] == ["0123456789ABCDEF0123456789ABCDEF01234567",
-                                        "89ABCDEF0123456789ABCDEF0123456789ABCDEF"], "skróty certyfikatów")
-    check(pairs[0][1] == "-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----\n", "treść certyfikatu")
-
-
-def test_revoke(key_path):
-    with open(key_path) as handle:
-        pem = handle.read()
-    certificates = {"data": [
-        {"id": "mine", "attributes": {"serialNumber": "7A1B2C", "certificateType": "DEVELOPMENT"}},
-        {"id": "padded", "attributes": {"serialNumber": "00ff10", "certificateType": "IOS_DEVELOPMENT"}},
-        {"id": "other-dev", "attributes": {"serialNumber": "999999", "certificateType": "DEVELOPMENT"}},
-        {"id": "distribution", "attributes": {"serialNumber": "7A1B2C", "certificateType": "DISTRIBUTION"}},
-    ]}
-    check(asc.certificates_to_revoke(certificates["data"], ["7a1b2c", "FF10"]) == ["mine", "padded"],
-          "dopasowanie po numerze seryjnym, tylko deweloperskie")
-    check(asc.certificates_to_revoke(certificates["data"], []) == [], "pusta lista z runnera: nic do usunięcia")
-    check(asc.certificates_to_revoke(certificates["data"], ["", "0"]) == [], "puste numery niczego nie dopasują")
-
-    env = {"GITHUB_ACTIONS": "true", "RUNNER_ENVIRONMENT": "github-hosted", "ASC_KEY_ID": "ABCDE12345",
-           "ASC_ISSUER_ID": "11111111-2222-3333-4444-555555555555", "ASC_KEY_P8": pem}
-
-    def run(environment, serials, responses):
-        client = FakeClient(responses)
-        report = asc.Report(stream=io.StringIO(), annotations=False)
-        code = asc.revoke_runner_certs(environment, report, client_factory=lambda token: client,
-                                       serials_provider=lambda: serials)
-        return code, client
-
-    code, client = run(env, ["7A1B2C"], {"/v1/certificates": (200, certificates)})
-    deletes = [call[1] for call in client.calls if call[0] == "DELETE"]
-    check(code == 0 and deletes == ["/v1/certificates/mine"], "usuwany tylko certyfikat z runnera")
-
-    code, client = run(dict(env, GITHUB_ACTIONS=""), ["7A1B2C"], {"/v1/certificates": (200, certificates)})
-    check(code == 0 and client.calls == [], "poza GitHub Actions nic nie jest usuwane")
-
-    code, client = run(dict(env, RUNNER_ENVIRONMENT="self-hosted"), ["7A1B2C"],
-                       {"/v1/certificates": (200, certificates)})
-    check(code == 0 and client.calls == [], "na własnym runnerze nic nie jest usuwane")
-
-    code, client = run(env, [], {"/v1/certificates": (200, certificates)})
-    check(code == 0 and client.calls == [], "bez certyfikatów na runnerze nie ma żądań")
-
-    code, client = run(env, ["7A1B2C"], {"/v1/certificates": (500, None)})
-    check(code == 0 and all(call[0] != "DELETE" for call in client.calls), "błąd API nie wywraca sprzątania")
-
-
 def main():
     with tempfile.TemporaryDirectory() as work:
         key_path = test_signature_roundtrip(work)
@@ -267,9 +471,11 @@ def main():
         test_normalize_key(key_path)
         test_write_key(work, key_path)
         test_preflight(key_path)
+        test_provision_files(work, key_path)
+        test_stale_cleanup()
+        test_profile_parsing()
+        test_client_retries(key_path)
         test_annotations()
-        test_keychain_parsing()
-        test_revoke(key_path)
     if FAILURES:
         print("Niepowodzenia: %d" % len(FAILURES))
         return 1
