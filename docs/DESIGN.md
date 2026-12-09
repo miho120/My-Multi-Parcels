@@ -56,6 +56,16 @@ marek, czytelny w rozmiarze 18–46 pt i nie wymaga logotypów o różnych propo
 marki wraca jeszcze w cienkiej kresce przy linii identyfikatora. Pełne logotypy zostały tylko tam, gdzie
 potwierdzają tożsamość (pełnoekranowy kod odbioru).
 
+Wyjątkiem jest zakładka „Numery” i logowanie: wiersz to tam konto u konkretnej firmy, a nie paczka w gęstej
+liście, więc pokazuje **prawdziwy znak marki** w tym samym kwadracie (`CarrierIcon`, zasoby `icon-<przewoźnik>`
+z `tools/make_carrier_icons.py`) — sam znak graficzny tam, gdzie marka go ma, w pozostałych logotyp na jej tle.
+
+### Ikona aplikacji
+
+Ikona mówi tym samym językiem co interfejs: grafitowe tło trybu ciemnego, neutralna paczka z trzech płaskich
+ścianek i kolor wyłącznie w znaczeniu — pierścień wokół paczki to jej droga w barwach statusów z listy
+(indygo = w drodze, bursztyn = do odbioru, zieleń = odebrana). Źródło: `tools/assets/icon.svg`.
+
 ### Znak statusu
 
 Własny glif zamiast kolorowych pigułek: **pierścień wypełniany jak wykres postępu**.
