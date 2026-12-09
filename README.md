@@ -13,7 +13,9 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
 - **Paczki wysłane**: osobna lista „Wysłane” obok „Odbierane” — przesyłki nadane z Twoich kont u przewoźników
   oraz numery dodane ręcznie (zwroty, sprzedaż). Szczegóły niżej.
 - **Numery telefonów** z aliasem i kolorem (np. „Prywatny”, „Firma”) — znacznik z kolorową kropką przy każdej paczce;
-  numer można jednym dotknięciem wyłączyć z listy.
+  numer można jednym dotknięciem wyłączyć z listy. Przy każdym koncie przewoźnika licznik paczek w drodze
+  (bez ukrytych, chyba że włączysz ich liczenie); plakietkę zakładki — liczbę kont wymagających ponownego
+  logowania — da się wyłączyć w *Ustawienia → Zakładka Numery*.
 - **Filtry, sortowanie, grupowanie**: zakres (aktywne / do odbioru / w drodze / historia), przewoźnik, numer;
   sortowanie po oczekiwanej dostawie (domyślnie), dacie nadania, ostatniej zmianie, przewoźniku, nazwie;
   grupowanie po numerze, przewoźniku, terminie albo statusie. Wszystko zapamiętywane między uruchomieniami.
@@ -46,6 +48,10 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
 | FedEx | — | — | krajowe bez klucza; międzynarodowe z kluczem |
 | UPS | — | — | z własnym kluczem API |
 | Allegro *(eksperymentalnie)* | zamówienia i ich przesyłki | strona Allegro (login + hasło) | — |
+
+Sesje kont odnawiają się same. DHL wydaje krótko żyjący token, więc aplikacja odświeża go tak jak strona
+mojdhl.pl: z wyprzedzeniem (po 80 % czasu życia), a po wygaśnięciu przez `auth/refresh` i awaryjnie `auth/recover`.
+Ponowne logowanie kodem SMS jest potrzebne dopiero wtedy, gdy serwer odmówi obu.
 
 Klucze API (darmowe konta deweloperskie DHL / UPS / FedEx) wpisuje się w *Ustawienia → Śledzenie po numerze*.
 Bez klucza paczka jest na liście z przyciskiem otwierającym stronę przewoźnika.

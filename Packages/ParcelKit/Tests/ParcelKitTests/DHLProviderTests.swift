@@ -139,14 +139,40 @@ private func date(_ text: String) -> Date? {
         #expect(secrets.expiresAt == Date(timeIntervalSince1970: 1_800_003_600))
         #expect(secrets.deviceID == deviceID)
         #expect(secrets.cookies == ["sid": "abc", "refresh-token": "xyz"])
+        // Odnowienie z wyprzedzeniem po 80 % z 3600 s życia tokenu.
+        #expect(secrets.extra["renewAfter"] == "1800002880")
     }
 
     @Test func tokenIsReadFromAllKnownShapes() {
+        // Logowanie zagnieżdża token, odnowienie sesji (`auth/refresh`, `auth/recover`) zwraca go płasko.
         #expect(DHLProvider.accessToken(in: ["token": ["token": "a", "refresh": "r"]]) == "a")
+        #expect(DHLProvider.accessToken(in: ["token": "d", "expires": "2027-01-15T10:00:00Z", "refresh": "r"]) == "d")
         #expect(DHLProvider.accessToken(in: ["accessToken": "b"]) == "b")
         #expect(DHLProvider.accessToken(in: ["data": ["accessToken": "c"]]) == "c")
+        #expect(DHLProvider.accessToken(in: ["data": ["token": "e"]]) == "e")
         #expect(DHLProvider.accessToken(in: ["token": ["refresh": "r"]]) == nil)
+        #expect(DHLProvider.accessToken(in: ["token": .null]) == nil)
+        #expect(DHLProvider.accessToken(in: ["token": true]) == nil)
+        #expect(DHLProvider.accessToken(in: ["token": "  "]) == nil)
         #expect(DHLProvider.accessToken(in: .null) == nil)
+    }
+
+    @Test func expiryComesFromTheTokenOrTheResponse() {
+        let jwt = makeJWT(["exp": 1_800_003_600])
+        #expect(DHLProvider.tokenExpiry(jwt, in: ["token": .string(jwt), "expires": "2030-01-01T00:00:00Z"])
+            == Date(timeIntervalSince1970: 1_800_003_600))
+        #expect(DHLProvider.tokenExpiry("opaque", in: ["token": "opaque", "expires": "2027-01-15T10:00:00Z"]) == date("2027-01-15T10:00:00Z"))
+        // Zapis bez strefy to UTC, jak w pozostałych polach DHL.
+        #expect(DHLProvider.tokenExpiry("opaque", in: ["token": ["token": "opaque", "expires": "2027-01-15T10:00:00"]])
+            == date("2027-01-15T10:00:00Z"))
+        #expect(DHLProvider.tokenExpiry("opaque", in: ["token": "opaque"]) == nil)
+    }
+
+    @Test func earlyRenewalIsPlannedAtEightyPercentOfTheLifetime() {
+        let issued = Date(timeIntervalSince1970: 1_800_000_000)
+        #expect(DHLProvider.renewAfter(issuedAt: issued, expiry: issued.addingTimeInterval(1800)) == issued.addingTimeInterval(1440))
+        #expect(DHLProvider.renewAfter(issuedAt: issued, expiry: issued) == nil)
+        #expect(DHLProvider.renewAfter(issuedAt: issued, expiry: issued.addingTimeInterval(-60)) == nil)
     }
 
     @Test func wrongCodeIsRejectedWithServerMessage() async throws {
@@ -236,16 +262,66 @@ private func date(_ text: String) -> Date? {
         #expect(transport.requests.isEmpty)
     }
 
-    @Test func unauthorizedTriggersRecoverAndOneRetry() async throws {
-        let transport = FakeTransport()
-        let fresh = makeJWT(["exp": 1_800_007_200])
+    // MARK: Odnawianie sesji
+
+    static let listPath = "user/shipment/v2.1/list/incoming/active/1"
+    static let refreshPath = "auth/refresh?deviceName=MyMultiParcels&deviceId=dev-1"
+
+    /// Odpowiedź `auth/refresh` / `auth/recover`: token leży płasko, inaczej niż przy logowaniu.
+    static func renewed(_ token: String) -> String {
+        #"{"token":"\#(token)","expires":"2027-01-15T10:00:00Z","refresh":"2027-02-14T08:00:00Z"}"#
+    }
+
+    /// Lista paczek, która wpuszcza tylko podany token; każdy inny dostaje HTTP 401.
+    static func guardList(_ transport: FakeTransport, accepting token: String) {
         transport.add { request in
             guard request.url.absoluteString.contains("list/incoming/active/1") else { return nil }
-            let authorized = request.headers["Authorization"] == "Bearer \(fresh)"
+            let authorized = request.headers["Authorization"] == "Bearer \(token)"
             return HTTPResponse(status: authorized ? 200 : 401, url: request.url,
                                 body: Data((authorized ? Self.emptyList : "Unauthorized").utf8))
         }
-        transport.on("POST", "auth/recover", body: #"{"token":{"token":"\#(fresh)"}}"#,
+    }
+
+    static func cookies(_ request: HTTPRequest) -> Set<String> {
+        Set((request.headers["Cookie"] ?? "").components(separatedBy: "; "))
+    }
+
+    @Test func unauthorizedTriggersRefreshAndOneRetry() async throws {
+        let transport = FakeTransport()
+        let fresh = makeJWT(["exp": 1_800_007_200])
+        Self.guardList(transport, accepting: fresh)
+        transport.on("GET", "auth/refresh", body: Self.renewed(fresh))
+        let secrets = AccountSecrets(accessToken: "stale-jwt", deviceID: "dev-1", cookies: ["sid": "abc"])
+        let context = makeContext(transport, secrets: secrets, usesCookies: true)
+
+        let parcels = try await provider.fetchParcels(context)
+
+        #expect(parcels.isEmpty)
+        #expect(transport.requests.map(endpoint) == [Self.listPath, Self.refreshPath, Self.listPath])
+        let refresh = try #require(transport.requests(containing: "auth/refresh").first)
+        #expect(refresh.method == "GET")
+        #expect(refresh.body == nil)
+        #expect(refresh.headers["Authorization"] == "Bearer stale-jwt")
+        #expect(Self.cookies(refresh) == ["sid=abc", "access-token=stale-jwt"])
+        // Serwer nie przysłał nowego ciasteczka — niesie je odnowiony token, tak samo jak nagłówek.
+        let retried = try #require(transport.requests.last)
+        #expect(retried.headers["Authorization"] == "Bearer \(fresh)")
+        #expect(Self.cookies(retried) == ["sid=abc", "access-token=\(fresh)"])
+
+        let stored = await context.secrets.value
+        #expect(stored.accessToken == fresh)
+        #expect(stored.expiresAt == Date(timeIntervalSince1970: 1_800_007_200))
+        #expect(stored.cookies == ["sid": "abc", "access-token": fresh])
+        // 80 % z 7200 s życia tokenu, licząc od chwili odnowienia.
+        #expect(stored.extra["renewAfter"] == "1800005760")
+    }
+
+    @Test func refusedRefreshFallsBackToRecover() async throws {
+        let transport = FakeTransport()
+        let fresh = makeJWT(["exp": 1_800_007_200])
+        Self.guardList(transport, accepting: fresh)
+        transport.on("GET", "auth/refresh", status: 401, body: "Unauthorized")
+        transport.on("POST", "auth/recover", body: Self.renewed(fresh),
                      headers: HTTPHeaders([("Set-Cookie", "access-token=\(fresh); Path=/"), ("Set-Cookie", "rt=next; Path=/")]))
         let secrets = AccountSecrets(accessToken: "stale-jwt", deviceID: "dev-1", cookies: ["sid": "abc"])
         let context = makeContext(transport, secrets: secrets, usesCookies: true)
@@ -253,15 +329,12 @@ private func date(_ text: String) -> Date? {
         let parcels = try await provider.fetchParcels(context)
 
         #expect(parcels.isEmpty)
-        #expect(transport.requests.map(endpoint) == [
-            "user/shipment/v2.1/list/incoming/active/1", "auth/recover", "user/shipment/v2.1/list/incoming/active/1",
-        ])
+        #expect(transport.requests.map(endpoint) == [Self.listPath, Self.refreshPath, "auth/recover", Self.listPath])
         let recover = try #require(transport.requests(containing: "auth/recover").first)
         #expect(recover.method == "POST")
         #expect(recover.bodyJSON == ["deviceName": "MyMultiParcels", "deviceId": "dev-1"])
         #expect(recover.headers["Authorization"] == "Bearer stale-jwt")
-        let cookies = Set((recover.headers["Cookie"] ?? "").components(separatedBy: "; "))
-        #expect(cookies == ["sid=abc", "access-token=stale-jwt"])
+        #expect(Self.cookies(recover) == ["sid=abc", "access-token=stale-jwt"])
         #expect(transport.requests.last?.headers["Authorization"] == "Bearer \(fresh)")
 
         let stored = await context.secrets.value
@@ -270,10 +343,45 @@ private func date(_ text: String) -> Date? {
         #expect(stored.cookies == ["sid": "abc", "access-token": fresh, "rt": "next"])
     }
 
-    @Test func failedRecoverNeedsLogin() async throws {
-        for (status, body) in [(401, "{}"), (200, #"{"token":null}"#)] {
+    @Test func renewalAlsoReadsTheLoginAndLegacyShapes() async throws {
+        let fresh = makeJWT(["exp": 1_800_007_200])
+        for body in [#"{"token":{"token":"\#(fresh)"}}"#, #"{"accessToken":"\#(fresh)"}"#] {
+            let transport = FakeTransport()
+            Self.guardList(transport, accepting: fresh)
+            transport.on("POST", "auth/recover", body: body)
+            let context = makeContext(transport, secrets: AccountSecrets(accessToken: "stale-jwt", deviceID: "dev-1"), usesCookies: true)
+
+            _ = try await provider.fetchParcels(context)
+
+            #expect(await context.secrets.value.accessToken == fresh)
+            #expect(transport.requests(containing: "list/incoming").count == 2)
+        }
+    }
+
+    @Test func refreshedButAlreadyExpiredTokenFallsBackToRecover() async throws {
+        let transport = FakeTransport()
+        let expired = makeJWT(["exp": 1_799_999_000])
+        let fresh = makeJWT(["exp": 1_800_007_200])
+        Self.guardList(transport, accepting: fresh)
+        transport.on("GET", "auth/refresh", body: Self.renewed(expired))
+        transport.on("POST", "auth/recover", body: Self.renewed(fresh))
+        let context = makeContext(transport, secrets: AccountSecrets(accessToken: "stale-jwt", deviceID: "dev-1"), usesCookies: true)
+
+        _ = try await provider.fetchParcels(context)
+
+        #expect(transport.requests.map(endpoint) == [Self.listPath, Self.refreshPath, "auth/recover", Self.listPath])
+        // Ratunkowe odnowienie dostaje najnowszy znany token — w nagłówku i w ciasteczku.
+        let recover = try #require(transport.requests(containing: "auth/recover").first)
+        #expect(recover.headers["Authorization"] == "Bearer \(expired)")
+        #expect(Self.cookies(recover) == ["access-token=\(expired)"])
+        #expect(await context.secrets.value.accessToken == fresh)
+    }
+
+    @Test func refusedRenewalNeedsLogin() async throws {
+        for (status, body) in [(401, "{}"), (403, "{}"), (200, #"{"token":null}"#)] {
             let transport = FakeTransport()
             transport.on("POST", "list/incoming/active/1", status: 401)
+            transport.on("GET", "auth/refresh", status: 401)
             transport.on("POST", "auth/recover", status: status, body: body)
             let secrets = AccountSecrets(accessToken: "stale-jwt", deviceID: "dev-1")
             let context = makeContext(transport, secrets: secrets, usesCookies: true)
@@ -281,23 +389,136 @@ private func date(_ text: String) -> Date? {
                 try await provider.fetchParcels(context)
             }
             #expect(error?.requiresLogin == true)
+            #expect(transport.requests(containing: "auth/refresh").count == 1)
             #expect(transport.requests(containing: "auth/recover").count == 1)
             #expect(transport.requests(containing: "list/incoming").count == 1)
         }
     }
 
-    @Test func stillUnauthorizedAfterRecoverNeedsLogin() async throws {
+    /// Awaria serwera DHL w trakcie odnawiania to błąd chwilowy — konto nie może przez nią wymagać logowania.
+    @Test func serverFailureDuringRenewalIsNotALogout() async throws {
         let transport = FakeTransport()
         transport.on("POST", "list/incoming/active/1", status: 401)
-        transport.on("POST", "auth/recover", body: #"{"accessToken":"fresh-jwt"}"#)
+        transport.on("GET", "auth/refresh", status: 503, body: "Service Unavailable")
+        transport.on("POST", "auth/recover", status: 502, body: "Bad Gateway")
+        let context = makeContext(transport, secrets: AccountSecrets(accessToken: "stale-jwt", deviceID: "dev-1"), usesCookies: true)
+
+        let error = await #expect(throws: HTTPError.self) {
+            try await provider.fetchParcels(context)
+        }
+
+        #expect(error?.statusCode == 502)
+        #expect(await context.secrets.value.accessToken == "stale-jwt")
+    }
+
+    @Test func rateLimitedRenewalIsNotALogout() async throws {
+        for limited in ["auth/refresh", "auth/recover"] {
+            let transport = FakeTransport()
+            transport.on("POST", "list/incoming/active/1", status: 401)
+            transport.on("GET", "auth/refresh", status: limited == "auth/refresh" ? 429 : 401)
+            transport.on("POST", "auth/recover", status: 429)
+            let context = makeContext(transport, secrets: AccountSecrets(accessToken: "stale-jwt", deviceID: "dev-1"), usesCookies: true)
+            let error = await #expect(throws: CarrierError.self) {
+                try await provider.fetchParcels(context)
+            }
+            #expect(error == .rateLimited)
+            #expect(transport.requests(containing: "auth/recover").count == (limited == "auth/recover" ? 1 : 0))
+        }
+    }
+
+    @Test func stillUnauthorizedAfterRenewalNeedsLogin() async throws {
+        let transport = FakeTransport()
+        transport.on("POST", "list/incoming/active/1", status: 401)
+        transport.on("GET", "auth/refresh", body: #"{"token":"fresh-jwt"}"#)
         let context = makeContext(transport, secrets: AccountSecrets(accessToken: "stale-jwt", deviceID: "dev-1"), usesCookies: true)
         let error = await #expect(throws: CarrierError.self) {
             try await provider.fetchParcels(context)
         }
         #expect(error?.requiresLogin == true)
         // Dokładnie jedno odnowienie i jedna ponowna próba.
-        #expect(transport.requests(containing: "auth/recover").count == 1)
+        #expect(transport.requests(containing: "auth/refresh").count == 1)
+        #expect(transport.requests(containing: "auth/recover").isEmpty)
         #expect(transport.requests(containing: "list/incoming").count == 2)
+    }
+
+    // MARK: Odnowienie z wyprzedzeniem
+
+    /// Sekrety z ważnym tokenem (jeszcze 10 minut) i podanym progiem wczesnego odnowienia.
+    static func liveSecrets(_ token: String, renewAfter: String?) -> AccountSecrets {
+        AccountSecrets(accessToken: token, expiresAt: Date(timeIntervalSince1970: 1_800_000_600), deviceID: "dev-1",
+                       extra: renewAfter.map { ["renewAfter": $0] } ?? [:])
+    }
+
+    @Test func tokenDueForRenewalIsRefreshedBeforeTheList() async throws {
+        let transport = FakeTransport()
+        let current = makeJWT(["exp": 1_800_000_600])
+        let fresh = makeJWT(["exp": 1_800_003_600])
+        Self.guardList(transport, accepting: fresh)
+        transport.on("POST", "list/send/active/1", body: Self.emptyList)
+        transport.on("GET", "auth/refresh", body: Self.renewed(fresh))
+        let context = makeContext(transport, secrets: Self.liveSecrets(current, renewAfter: "1799999900"), usesCookies: true)
+
+        _ = try await provider.fetchParcels(context)
+
+        // Żadnego HTTP 401 po drodze: lista dostaje już odnowiony token.
+        #expect(transport.requests.map(endpoint) == [Self.refreshPath, Self.listPath])
+        #expect(transport.requests.first?.headers["Authorization"] == "Bearer \(current)")
+        let stored = await context.secrets.value
+        #expect(stored.accessToken == fresh)
+        #expect(stored.expiresAt == Date(timeIntervalSince1970: 1_800_003_600))
+        #expect(stored.extra["renewAfter"] == "1800002880")
+
+        // Świeży token nie jest odnawiany przy kolejnym sprawdzeniu.
+        _ = try await provider.fetchSentParcels(context)
+        #expect(transport.requests(containing: "auth/refresh").count == 1)
+    }
+
+    @Test func tokenNotDueIsLeftAlone() async throws {
+        let current = makeJWT(["exp": 1_800_000_600])
+        // Przed progiem, bez progu (sesja sprzed tej wersji) i po wygaśnięciu (to obsługuje ścieżka HTTP 401).
+        var expired = Self.liveSecrets(current, renewAfter: "1799999900")
+        expired.expiresAt = Date(timeIntervalSince1970: 1_799_999_990)
+        for secrets in [Self.liveSecrets(current, renewAfter: "1800000300"), Self.liveSecrets(current, renewAfter: nil), expired] {
+            let transport = FakeTransport()
+            Self.guardList(transport, accepting: current)
+            let context = makeContext(transport, secrets: secrets, usesCookies: true)
+
+            _ = try await provider.fetchParcels(context)
+
+            #expect(transport.requests.map(endpoint) == [Self.listPath])
+        }
+    }
+
+    @Test func refusedEarlyRefreshKeepsTheCurrentToken() async throws {
+        let transport = FakeTransport()
+        let current = makeJWT(["exp": 1_800_000_600])
+        Self.guardList(transport, accepting: current)
+        transport.on("GET", "auth/refresh", status: 400, body: "{}")
+        let context = makeContext(transport, secrets: Self.liveSecrets(current, renewAfter: "1799999900"), usesCookies: true)
+
+        _ = try await provider.fetchParcels(context)
+        _ = try await provider.fetchParcels(context)
+
+        // Jedna próba na token; odmowa niczego nie psuje i nie wraca przy każdym sprawdzeniu.
+        #expect(transport.requests.map(endpoint) == [Self.refreshPath, Self.listPath, Self.listPath])
+        #expect(transport.requests(containing: "auth/recover").isEmpty)
+        let stored = await context.secrets.value
+        #expect(stored.accessToken == current)
+        #expect(stored.extra["renewAfter"] == nil)
+    }
+
+    @Test func interruptedEarlyRefreshIsTriedAgainNextTime() async throws {
+        let transport = FakeTransport()
+        let current = makeJWT(["exp": 1_800_000_600])
+        Self.guardList(transport, accepting: current)
+        transport.on("GET", "auth/refresh", status: 429)
+        let context = makeContext(transport, secrets: Self.liveSecrets(current, renewAfter: "1799999900"), usesCookies: true)
+
+        _ = try await provider.fetchParcels(context)
+        _ = try await provider.fetchParcels(context)
+
+        #expect(transport.requests.map(endpoint) == [Self.refreshPath, Self.listPath, Self.refreshPath, Self.listPath])
+        #expect(await context.secrets.value.extra["renewAfter"] == "1799999900")
     }
 
     @Test func followsPagesAndMergesDetailsOverListItems() async throws {

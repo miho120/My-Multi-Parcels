@@ -154,6 +154,10 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var notifySentParcels: Bool = true
     public var iCloudSyncEnabled: Bool = true
     public var testFlightReminder: Bool = true
+    /// Plakietka na zakładce „Numery” w dolnym pasku: liczba kont wymagających ponownego logowania.
+    public var numbersTabBadge: Bool = true
+    /// Czy liczniki paczek przy kontach w zakładce „Numery” obejmują paczki ukryte.
+    public var countHiddenInNumbers: Bool = false
 
     public init() {}
 
@@ -180,6 +184,8 @@ public struct AppSettings: Codable, Equatable, Sendable {
         notifySentParcels = c.value(.notifySentParcels, default: d.notifySentParcels)
         iCloudSyncEnabled = c.value(.iCloudSyncEnabled, default: d.iCloudSyncEnabled)
         testFlightReminder = c.value(.testFlightReminder, default: d.testFlightReminder)
+        numbersTabBadge = c.value(.numbersTabBadge, default: d.numbersTabBadge)
+        countHiddenInNumbers = c.value(.countHiddenInNumbers, default: d.countHiddenInNumbers)
     }
 
     public static let foregroundRefreshOptions: [Int] = [1, 2, 5, 10, 15, 30]

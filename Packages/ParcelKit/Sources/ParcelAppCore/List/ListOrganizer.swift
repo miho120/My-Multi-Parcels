@@ -147,8 +147,7 @@ public enum ListOrganizer {
             if !profiles.isEmpty, !profiles.contains(where: \.isEnabled) {
                 continue
             }
-            let autoHidden = input.settings.hideDeadLabels && ETAEstimator.isDeadLabel(tracked.parcel, now: input.now)
-            let hidden = (override?.isHidden ?? false) || autoHidden
+            let hidden = isHidden(tracked, override: override, settings: input.settings, now: input.now)
             let item = makeItem(tracked, override: override, profiles: profiles, hidden: hidden, input: input, formatter: formatter)
             if hidden {
                 snapshot.hiddenCount += 1
@@ -192,6 +191,14 @@ public enum ListOrganizer {
         snapshot.visibleCount = items.count
         snapshot.sections = group(items, input: input, resolver: resolver)
         return snapshot
+    }
+
+    /// Czy paczka jest ukryta: ręcznie przez użytkownika albo automatycznie jako martwa etykieta.
+    public static func isHidden(_ tracked: TrackedParcel, override: ParcelOverride?, settings: AppSettings, now: Date) -> Bool {
+        if override?.isHidden == true {
+            return true
+        }
+        return settings.hideDeadLabels && ETAEstimator.isDeadLabel(tracked.parcel, now: now)
     }
 
     /// Liczba paczek do odbioru widocznych dla użytkownika — na plakietkę ikony.

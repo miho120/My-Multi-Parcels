@@ -29,6 +29,8 @@ struct SettingsScreen: View {
                         .dsFormRow()
                     listSection
                         .dsFormRow()
+                    numbersSection
+                        .dsFormRow()
                     moreSection
                         .dsFormRow()
                     dataSection
@@ -224,6 +226,19 @@ struct SettingsScreen: View {
             DSSectionLabel(title: "Lista paczek")
         } footer: {
             Text("Doręczone paczki zostają wśród aktywnych przez wybrany czas, potem trafiają do zakończonych. Martwa etykieta to przesyłka utworzona przez sprzedawcę, która od tygodnia nie ruszyła z miejsca. Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje.")
+        }
+    }
+
+    // MARK: Zakładka Numery
+
+    private var numbersSection: some View {
+        Section {
+            Toggle("Plakietka na zakładce Numery", isOn: binding(\.numbersTabBadge))
+            Toggle("Licz ukryte paczki", isOn: binding(\.countHiddenInNumbers))
+        } header: {
+            DSSectionLabel(title: "Zakładka Numery")
+        } footer: {
+            Text("Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.")
         }
     }
 

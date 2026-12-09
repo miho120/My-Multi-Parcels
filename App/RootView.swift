@@ -27,7 +27,7 @@ struct RootView: View {
             Tab("Numery", systemImage: "person.2", value: AppTab.numbers) {
                 NumbersScreen()
             }
-            .badge(store.accountsNeedingLogin.count)
+            .badge(store.numbersBadgeCount)
             Tab("Ustawienia", systemImage: "gearshape", value: AppTab.settings) {
                 SettingsScreen()
             }

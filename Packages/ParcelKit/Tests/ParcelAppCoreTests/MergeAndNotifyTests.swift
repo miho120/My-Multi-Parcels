@@ -320,5 +320,8 @@ import ParcelKit
         #expect(settings.foregroundRefreshMinutes == 10)
         #expect(settings.notificationLevel == .all)
         #expect(settings.keepDeliveredDays == 2)
+        // Ustawienia zakładki „Numery” dodane później: plakietka włączona, ukryte paczki poza licznikami.
+        #expect(settings.numbersTabBadge)
+        #expect(!settings.countHiddenInNumbers)
     }
 }

@@ -191,9 +191,23 @@ public final class AppStore {
         syncStates[accountID] ?? AccountSyncState()
     }
 
-    /// Ile niezakończonych paczek pochodzi z danego konta przewoźnika.
+    /// Ile niezakończonych paczek pochodzi z danego konta przewoźnika (licznik w zakładce „Numery”).
     public func activeParcelCount(forAccount accountID: String) -> Int {
-        parcels.filter { $0.accountIDs.contains(accountID) && !$0.isFinished }.count
+        countedParcels(forAccount: accountID).count
+    }
+
+    /// Niezakończone paczki konta liczone w zakładce „Numery”. Paczki ukryte — ręcznie albo jako martwe
+    /// etykiety — wchodzą do licznika tylko wtedy, gdy użytkownik włączył ich liczenie.
+    private func countedParcels(forAccount accountID: String) -> [TrackedParcel] {
+        let settings = self.settings
+        let now = deps.now()
+        return parcels.filter { tracked in
+            guard tracked.accountIDs.contains(accountID), !tracked.isFinished else { return false }
+            if settings.countHiddenInNumbers {
+                return true
+            }
+            return !ListOrganizer.isHidden(tracked, override: overridesByID[tracked.id], settings: settings, now: now)
+        }
     }
 
     /// Paczki czekające na odbiór — niezależnie od tego, co akurat pokazuje lista (kierunek, filtry, wyszukiwanie).
@@ -201,14 +215,19 @@ public final class AppStore {
         ListOrganizer.badgeCount(listInput())
     }
 
-    /// Ile z niezakończonych paczek konta użytkownik sam nadał.
+    /// Ile z niezakończonych paczek konta użytkownik sam nadał (na tych samych zasadach co licznik konta).
     public func activeSentCount(forAccount accountID: String) -> Int {
-        parcels.filter { $0.accountIDs.contains(accountID) && !$0.isFinished && $0.parcel.isOutgoing }.count
+        countedParcels(forAccount: accountID).filter { $0.parcel.isOutgoing }.count
     }
 
     /// Konta wymagające ponownego logowania.
     public var accountsNeedingLogin: [CarrierAccount] {
         config.accounts.items.filter { $0.state == .needsLogin }
+    }
+
+    /// Liczba na plakietce zakładki „Numery”: konta wymagające ponownego logowania; zero, gdy plakietka jest wyłączona.
+    public var numbersBadgeCount: Int {
+        settings.numbersTabBadge ? accountsNeedingLogin.count : 0
     }
 
     /// Czy powiadomienia dla paczki są włączone po uwzględnieniu wszystkich poziomów ustawień.

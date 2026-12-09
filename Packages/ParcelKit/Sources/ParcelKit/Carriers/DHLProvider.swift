@@ -6,6 +6,10 @@ import Foundation
 /// wymaga świeżego, jednorazowego rozwiązania proof-of-work Altcha. Sesja opiera się na tokenie JWT
 /// oraz ciasteczkach: słoik sesji HTTP jest per konto, a jego zawartość trafia do `secrets.cookies`,
 /// żeby przetrwać ponowne uruchomienie aplikacji.
+///
+/// Token żyje krótko, więc sesję trzeba odnawiać — tak samo jak robi to strona (wg jej publicznego kodu):
+/// `GET auth/refresh` (zwykłe odnowienie, także z wyprzedzeniem), a gdy ono zawiedzie — `POST auth/recover`.
+/// Oba zwracają token w innym kształcie niż logowanie (patrz `accessToken(in:)`).
 public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
     public var carrier: Carrier { .dhl }
 
@@ -22,6 +26,10 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
     static let phonePrefix = "48"
     /// Ciasteczko, z którego `auth/recover` odczytuje wygasły token.
     static let accessTokenCookie = "access-token"
+    /// Strona odnawia token po 80 % czasu jego życia; tę samą zasadę stosujemy przy sprawdzaniu paczek.
+    static let earlyRenewalFraction = 0.8
+    /// Klucz w `secrets.extra`: chwila (sekundy epoki), od której token warto odnowić przed wygaśnięciem.
+    static let renewAfterKey = "renewAfter"
     /// Bezpiecznik na serwer, który nigdy nie wyłącza `hasNextPage`.
     static let maxPages = 50
     static let detailConcurrency = 5
@@ -100,21 +108,58 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
     }
 
     /// Zapisuje token z odpowiedzi logowania / odnowienia razem z bieżącymi ciasteczkami.
-    private func storeToken(from json: JSONValue, _ context: ProviderContext) async -> Bool {
+    ///
+    /// `replacing` to token, który właśnie przestaje obowiązywać: jeśli ciasteczko `access-token` nadal go niesie
+    /// (serwer nie przysłał nowego), dostaje nowy token — ciasteczko i nagłówek nie mogą się rozjechać.
+    private func storeToken(from json: JSONValue, replacing stale: String? = nil, _ context: ProviderContext) async -> Bool {
         guard let token = Self.accessToken(in: json) else { return false }
-        let expiry = JWT.expiry(token)
+        let now = context.now()
+        let expiry = Self.tokenExpiry(token, in: json)
+        let renewAfter = expiry.flatMap { Self.renewAfter(issuedAt: now, expiry: $0) }
+        if let stale, await context.http.cookies.value(named: Self.accessTokenCookie) == stale {
+            await context.http.setCookie(name: Self.accessTokenCookie, value: token, domain: Self.cookieDomain)
+        }
         let cookies = await context.http.cookies.flat
         await context.secrets.update { secrets in
             secrets.accessToken = token
             secrets.expiresAt = expiry
             secrets.cookies = cookies
+            secrets.extra[Self.renewAfterKey] = renewAfter.map { String(Int($0.timeIntervalSince1970)) }
         }
         return true
     }
 
-    /// JWT z odpowiedzi: obecnie `token.token`, w starszych schematach `accessToken` / `data.accessToken`.
+    /// Token z odpowiedzi. Logowanie (`auth/validate-code`) zwraca go w `token.token`, a odnowienie sesji
+    /// (`auth/refresh`, `auth/recover`) — płasko, w polu `token`. Starsze schematy: `accessToken` / `data.accessToken`.
     static func accessToken(in json: JSONValue) -> String? {
-        json.at("token.token").text ?? json["accessToken"].text ?? json.at("data.accessToken").text
+        json.at("token.token").text ?? plainText(json["token"]) ?? json["accessToken"].text
+            ?? json.at("data.token.token").text ?? plainText(json.at("data.token")) ?? json.at("data.accessToken").text
+    }
+
+    /// Tylko prawdziwy napis: `token` bywa też obiektem albo `null`.
+    private static func plainText(_ value: JSONValue) -> String? {
+        guard case .string(let raw) = value else { return nil }
+        return raw.nilIfBlank
+    }
+
+    /// Termin ważności tokenu: z samego JWT, a gdy go tam nie ma — z pola `expires` odpowiedzi.
+    static func tokenExpiry(_ token: String, in json: JSONValue) -> Date? {
+        if let expiry = JWT.expiry(token) {
+            return expiry
+        }
+        for path in ["token.expires", "expires", "data.token.expires", "data.expires"] {
+            if let date = utcDate(json.at(path)) {
+                return date
+            }
+        }
+        return nil
+    }
+
+    /// Chwila, od której token warto odnowić z wyprzedzeniem (`nil`, gdy już wygasł).
+    static func renewAfter(issuedAt: Date, expiry: Date) -> Date? {
+        let lifetime = expiry.timeIntervalSince(issuedAt)
+        guard lifetime > 0 else { return nil }
+        return issuedAt.addingTimeInterval(lifetime * earlyRenewalFraction)
     }
 
     // MARK: Ciasteczka
@@ -132,7 +177,7 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
 
     // MARK: Wywołania API
 
-    /// Wywołanie z tokenem; po HTTP 401 jedno odnowienie sesji (`auth/recover`) i jedna ponowna próba.
+    /// Wywołanie z tokenem; po HTTP 401 jedno odnowienie sesji i jedna ponowna próba.
     private func authorized(_ context: ProviderContext,
                             _ make: @Sendable (String) throws -> HTTPRequest) async throws -> HTTPResponse {
         guard let token = await context.secrets.value.accessToken?.nilIfBlank else {
@@ -141,7 +186,7 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
         let response = try await context.http.send(try make(token))
         guard response.status == 401 else { return response }
 
-        try await recover(context, staleToken: token)
+        try await renew(context, staleToken: token)
         guard let fresh = await context.secrets.value.accessToken?.nilIfBlank else {
             throw CarrierError.needsLogin("Sesja DHL wygasła — zaloguj się ponownie")
         }
@@ -153,27 +198,81 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
     }
 
     /// Odnawia token pojedynczym lotem: równoległe wywołania, które dostały 401, czekają na to samo zadanie.
-    private func recover(_ context: ProviderContext, staleToken: String) async throws {
+    private func renew(_ context: ProviderContext, staleToken: String) async throws {
         for _ in 0..<2 {
             guard await context.secrets.value.accessToken == staleToken else { return }
             try await context.secrets.singleFlight {
                 // Ktoś mógł odnowić token, zanim to zadanie ruszyło.
                 guard await context.secrets.value.accessToken == staleToken else { return }
-                try await self.performRecover(context, staleToken: staleToken)
+                try await self.performRenewal(context, staleToken: staleToken)
             }
         }
     }
 
-    private func performRecover(_ context: ProviderContext, staleToken: String) async throws {
-        await context.http.setCookie(name: Self.accessTokenCookie, value: staleToken, domain: Self.cookieDomain)
+    /// Odnawia sesję tak jak strona mojdhl.pl: najpierw `GET auth/refresh`, a gdy nie da ważnego tokenu —
+    /// `POST auth/recover`. Dopiero odmowa obu oznacza, że trzeba zalogować się od nowa.
+    private func performRenewal(_ context: ProviderContext, staleToken: String) async throws {
+        if try await refreshSession(context, token: staleToken) {
+            return
+        }
+        // `auth/recover` odczytuje wygasły token z ciasteczka. Nieudane odświeżenie mogło zostawić nowszy token.
+        let current = await context.secrets.value.accessToken?.nilIfBlank ?? staleToken
+        await context.http.setCookie(name: Self.accessTokenCookie, value: current, domain: Self.cookieDomain)
         let device = await deviceID(context)
         let body: JSONValue = ["deviceName": .string(Self.deviceName), "deviceId": .string(device)]
-        let response = try await context.http.send(try Self.request("POST", "auth/recover", body: body, token: staleToken))
+        let response = try await context.http.send(try Self.request("POST", "auth/recover", body: body, token: current))
         if response.status == 429 {
             throw CarrierError.rateLimited
         }
-        guard response.isSuccess, await storeToken(from: response.jsonOrNull, context) else {
-            throw CarrierError.needsLogin("Sesja DHL wygasła — zaloguj się ponownie")
+        if response.isSuccess, await storeToken(from: response.jsonOrNull, replacing: current, context) {
+            return
+        }
+        // Awaria serwera to nie wylogowanie: konto zostaje aktywne i spróbuje ponownie przy następnym sprawdzeniu.
+        if response.status >= 500 {
+            throw HTTPError.status(response.status, prefix: Redactor.text(String(response.text.prefix(200))))
+        }
+        throw CarrierError.needsLogin("Sesja DHL wygasła — zaloguj się ponownie")
+    }
+
+    /// `GET auth/refresh` — zwykłe odnowienie tokenu. Zwraca `true`, gdy sesja ma po nim ważny token.
+    private func refreshSession(_ context: ProviderContext, token: String) async throws -> Bool {
+        // Tak jak przy `auth/recover`: ciasteczko z dotychczasowym tokenem, bo słoik nie zawsze dostaje je od serwera.
+        await context.http.setCookie(name: Self.accessTokenCookie, value: token, domain: Self.cookieDomain)
+        let device = await deviceID(context)
+        let query = FormEncoding.encode([("deviceName", Self.deviceName), ("deviceId", device)])
+        let response = try await context.http.send(try Self.request("GET", "auth/refresh?\(query)", token: token))
+        if response.status == 429 {
+            throw CarrierError.rateLimited
+        }
+        guard response.isSuccess, await storeToken(from: response.jsonOrNull, replacing: token, context) else {
+            return false
+        }
+        // Strona traktuje świeżo wydany, ale już nieważny token jak nieudane odświeżenie.
+        if let expiry = await context.secrets.value.expiresAt, expiry <= context.now() {
+            return false
+        }
+        return true
+    }
+
+    /// Odnawia token z wyprzedzeniem, gdy minęło 80 % czasu jego życia — tak jak strona. Dzięki temu sesja
+    /// sprawdzana regularnie nie zależy od ratunkowego `auth/recover`. Niepowodzenie niczego nie psuje:
+    /// obecny token nadal działa, a po HTTP 401 odnowienie ruszy pełną ścieżką.
+    private func renewEarlyIfDue(_ context: ProviderContext) async {
+        let secrets = await context.secrets.value
+        let now = context.now()
+        guard let token = secrets.accessToken?.nilIfBlank, let expiry = secrets.expiresAt, expiry > now,
+              let renewAfter = secrets.extra[Self.renewAfterKey].flatMap({ Double($0) }),
+              now.timeIntervalSince1970 >= renewAfter else { return }
+        let refreshed: Bool
+        do {
+            refreshed = try await refreshSession(context, token: token)
+        } catch {
+            // Brak sieci albo limit żądań: następne sprawdzenie spróbuje jeszcze raz.
+            return
+        }
+        if !refreshed {
+            // Serwer odmówił: jedna próba na token, żeby kolejne sprawdzenia nie ponawiały odrzuconego żądania.
+            await context.secrets.update { $0.extra[Self.renewAfterKey] = nil }
         }
     }
 
@@ -198,6 +297,7 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
 
     private func fetchList(tab: String, _ context: ProviderContext) async throws -> [Parcel] {
         await restoreCookies(context)
+        await renewEarlyIfDue(context)
 
         var shipments: [JSONValue] = []
         var seen = Set<String>()
