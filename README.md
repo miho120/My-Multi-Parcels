@@ -21,8 +21,12 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
   grupowanie po numerze, przewoźniku, terminie albo statusie. Wszystko zapamiętywane między uruchomieniami.
 - **Szczegóły paczki**: historia jako oś czasu, kod odbioru i kod QR (pełny ekran z podbitą jasnością),
   punkt odbioru z nawigacją, przybliżona mapa trasy, nadawca, własna nazwa, ukrywanie.
+- **Zdalne otwieranie skrytki** (InPost Paczkomat, DHL BOX): przycisk w szczegółach paczki gotowej do odbioru.
+  Działa dopiero wtedy, gdy stoisz przy automacie, i zawsze po potwierdzeniu. Szczegóły niżej.
 - **Powiadomienia** o każdej zmianie statusu, z ustawieniami na trzech poziomach: ogólne → numer → paczka.
   Do tego przypomnienie o kończącym się terminie odbioru i plakietka z liczbą paczek do odbioru.
+- **Przypomnienia o miejscu** — dwie osobne opcje: gdy znajdziesz się w pobliżu punktu, w którym czeka paczka,
+  i gdy wrócisz do domu, mając paczki do odbioru. Każda z własną odległością. Szczegóły niżej.
 - **Oczekiwana data dostawy**: z danych przewoźnika, a gdy ich brak — szacowana (dni robocze, polskie święta).
   Na liście stoi jako etykieta po prawej stronie wiersza („Jutro”, „Dziś 12:00–15:00”, „Szac. jutro”): wypełniona,
   gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Etykietę można wyłączyć w ustawieniach
@@ -250,6 +254,57 @@ Alternatywa bez minut GitHuba: **Xcode Cloud** (25 godzin miesięcznie w cenie k
 sekretów). Konfiguruje się go w Xcode (menu *Integrate → Create Workflow*): akcja *Archive* z dystrybucją
 *TestFlight (Internal Testing Only)*.
 
+## Zdalne otwieranie skrytki
+
+Przy paczce gotowej do odbioru w szczegółach pojawia się przycisk **Otwórz skrytkę zdalnie** — jeśli przewoźnik
+pozwala na taki odbiór tej paczki i aplikacja zna położenie automatu.
+
+| Sieć | Zdalne otwieranie | Dlaczego |
+|---|---|---|
+| InPost Paczkomat | tak | to samo polecenie z konta, którego używa aplikacja InPost |
+| DHL BOX | tak | jak wyżej; DHL sam sprawdza odległość i pozwala na 3 otwarcia |
+| DPD Pickup (automaty) | nie | skrytkę otwiera się przez Bluetooth z aplikacji DPD |
+| Allegro One Box | nie | jak wyżej — Bluetooth z aplikacji Allegro |
+| ORLEN Paczka | nie | brak publicznie opisanego polecenia |
+
+Dla sieci bez zdalnego otwierania aplikacja jak dotąd pokazuje kod odbioru i kod QR.
+
+Zabezpieczenia:
+
+- przycisk na ekranie otwierania jest aktywny dopiero **do 100 m od automatu**, przy świeżym (do 15 s) odczycie
+  pozycji o dokładności co najmniej 50 m; aplikacja wysyła przewoźnikowi rzeczywistą pozycję telefonu — nigdy zmyśloną,
+- przed wysłaniem polecenia zawsze jest **pytanie z nazwą automatu**,
+- po otwarciu aplikacja pokazuje numer i położenie skrytki, sama wykrywa zamknięcie drzwiczek i potwierdza odbiór;
+  dopóki skrytka stoi otworem, ekranu nie da się przypadkiem zamknąć,
+- działa tylko dla Twoich paczek z zalogowanego konta — nie dla numerów dodanych ręcznie.
+
+Funkcja korzysta z nieoficjalnych wywołań (opisanych w otwartych projektach społeczności) i **nie została
+sprawdzona na prawdziwym automacie** — pierwszy raz wypróbuj ją, mając pod ręką kod odbioru. Gdyby przewoźnik
+odrzucił polecenie, aplikacja pokaże powód, a paczkę odbierzesz kodem.
+
+## Przypomnienia o miejscu
+
+*Ustawienia → Przypomnienia o miejscu* — dwie niezależne opcje, obie domyślnie wyłączone:
+
+- **W pobliżu punktu odbioru** — gdy telefon znajdzie się w wybranej odległości (200 m – 2 km) od punktu, w którym
+  czeka paczka. Jedno przypomnienie na punkt, z listą paczek i terminem odbioru.
+- **Po powrocie do domu** — gdy wrócisz w okolicę domu (100–500 m), mając paczki do odbioru. Dom ustawiasz
+  bieżącą pozycją albo adresem; mapa pokazuje punkt i okrąg przypomnienia.
+
+Jak to działa i czego się spodziewać:
+
+- okolic pilnuje **system** — aplikacja nie śledzi pozycji i nie musi być otwarta. Wystarcza zgoda na lokalizację
+  „Podczas używania aplikacji”, ale **dokładną**: przy lokalizacji przybliżonej iOS okolic nie obserwuje,
+- przypomnienie pojawia się przy **wejściu** w okolicę i powtarza przy każdym kolejnym, dopóki paczka czeka;
+  przy jeździe samochodem system zauważa wjazd z opóźnieniem, więc warto wybrać większą odległość,
+- system pilnuje ograniczonej liczby okolic — aplikacja zgłasza najwyżej 12 punktów, zaczynając od najbliższych
+  terminów odbioru,
+- położenie punktu podają InPost, DHL, DPD i Allegro; paczki bez współrzędnych liczą się tylko do przypomnienia
+  „po powrocie do domu”,
+- lista czekających paczek aktualizuje się przy odświeżaniu — po odbiorze przypomnienie znika przy najbliższym
+  sprawdzeniu paczek,
+- obowiązują zwykłe ustawienia powiadomień: wyciszony numer albo paczka nie przypominają o sobie.
+
 ## Pierwsze uruchomienie — lista kontrolna
 
 1. Zakładka **Numery** → dodaj numer, nadaj nazwę i kolor.
@@ -325,6 +380,10 @@ workflow — [TestFlight z CI](#testflight-z-ci).
 - Dziennik synchronizacji zapisuje tylko metodę, adres, kod odpowiedzi i czas żądań; numery telefonów są maskowane.
 - Strony śledzenia UPS / DHL / FedEx są otwierane we wbudowanej przeglądarce z osobnym magazynem danych. Strona
   dostaje tylko numer przesyłki i zachowuje się jak w Safari — łącznie z własnymi skryptami i ciasteczkami przewoźnika.
+- Lokalizacja: aplikacja odczytuje pozycję tylko na ekranie zdalnego otwierania skrytki i przy zapisywaniu
+  miejsca „dom”. Pozycję dostaje wyłącznie przewoźnik, w chwili otwierania skrytki. Adres domu leży w osobnym pliku
+  na urządzeniu — nie trafia do iCloud ani do eksportu. Wpisany adres zamieniają na współrzędne Mapy Apple.
+  Przypomnień o miejscu pilnuje system; aplikacja nie dowiaduje się, gdzie jesteś.
 - Widżet dostaje tylko aktywne paczki — bez kodów odbioru, kodów QR, telefonów kurierów i danych logowania.
   Nazwy paczek są oznaczone jako wrażliwe: przy zablokowanym telefonie system może je zasłonić
   (*Ustawienia iOS → Face ID i kod → Dostęp przy zablokowanym ekranie*).

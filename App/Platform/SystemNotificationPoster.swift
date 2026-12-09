@@ -1,3 +1,4 @@
+import CoreLocation
 import Foundation
 import UserNotifications
 import ParcelAppCore
@@ -7,6 +8,22 @@ final class SystemNotificationPoster: NotificationPoster, @unchecked Sendable {
     private let lock = NSLock()
     private let usedKey = "notifications.usedIDs"
     private let usedLimit = 600
+    private var regionsAllowedStorage: Bool = false
+
+    /// Czy aplikacja ma zgodę na dokładną lokalizację. Bez niej system nie pokaże przypomnienia o miejscu,
+    /// więc takich przypomnień w ogóle nie zakładamy. Ustawia to `LocationService`.
+    var regionsAllowed: Bool {
+        get {
+            lock.lock()
+            defer { lock.unlock() }
+            return regionsAllowedStorage
+        }
+        set {
+            lock.lock()
+            regionsAllowedStorage = newValue
+            lock.unlock()
+        }
+    }
 
     func authorizationStatus() async -> UNAuthorizationStatus {
         await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
@@ -36,13 +53,39 @@ final class SystemNotificationPoster: NotificationPoster, @unchecked Sendable {
     func replacePending(withPrefix prefix: String, by notifications: [LocalNotification]) async {
         let center = UNUserNotificationCenter.current()
         let pending = await center.pendingNotificationRequests()
-        let stale = pending.map { $0.identifier }.filter { $0.hasPrefix(prefix) }
-        center.removePendingNotificationRequests(withIdentifiers: stale)
+        let existing: Set<String> = Set(pending.map { $0.identifier }.filter { $0.hasPrefix(prefix) })
         let now = Date()
-        for notification in notifications {
-            guard let fireDate = notification.fireDate, fireDate > now else { continue }
-            let interval = max(1, fireDate.timeIntervalSince(now))
-            let trigger = UNTimeIntervalNotificationTrigger(timeInterval: interval, repeats: false)
+        let allowsRegions: Bool = regionsAllowed
+        let wanted: [LocalNotification] = notifications.filter { notification in
+            if notification.region != nil {
+                return allowsRegions
+            }
+            guard let fireDate = notification.fireDate else { return false }
+            return fireDate > now
+        }
+        // Przypomnienie o miejscu ma identyfikator zależny od treści. Niezmienione zostaje w systemie nietknięte:
+        // założone od nowa mogłoby zadzwonić drugi raz, gdy telefon stoi już w tej okolicy.
+        let kept: Set<String> = Set(wanted.filter { $0.region != nil && existing.contains($0.id) }.map { $0.id })
+        let stale: [String] = existing.subtracting(kept).sorted()
+        if !stale.isEmpty {
+            center.removePendingNotificationRequests(withIdentifiers: stale)
+        }
+        for notification in wanted where !kept.contains(notification.id) {
+            let trigger: UNNotificationTrigger
+            if let region = notification.region {
+                let center2D = CLLocationCoordinate2D(latitude: region.center.latitude, longitude: region.center.longitude)
+                let circle = CLCircularRegion(center: center2D, radius: max(100, region.radius), identifier: notification.id)
+                circle.notifyOnEntry = true
+                circle.notifyOnExit = false
+                // Powtarzane: przypomina przy każdym wejściu w okolicę, dopóki paczka czeka. Gdy paczka zniknie
+                // z listy czekających, kolejne planowanie usunie to przypomnienie.
+                trigger = UNLocationNotificationTrigger(region: circle, repeats: true)
+            } else if let fireDate = notification.fireDate {
+                let interval = max(1, fireDate.timeIntervalSince(now))
+                trigger = UNTimeIntervalNotificationTrigger(timeInterval: interval, repeats: false)
+            } else {
+                continue
+            }
             let request = UNNotificationRequest(identifier: notification.id, content: content(for: notification), trigger: trigger)
             try? await center.add(request)
         }

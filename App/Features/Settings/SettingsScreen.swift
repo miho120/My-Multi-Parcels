@@ -8,6 +8,7 @@ import ParcelAppCore
 struct SettingsScreen: View {
     @Environment(AppStore.self) private var store
     @Environment(AppRouter.self) private var router
+    @Environment(LocationService.self) private var location
     @Environment(\.openURL) private var openURL
 
     @State private var authorization: UNAuthorizationStatus = .notDetermined
@@ -24,6 +25,8 @@ struct SettingsScreen: View {
                     appearanceSection
                         .dsFormRow()
                     notificationSection
+                        .dsFormRow()
+                    placeSection
                         .dsFormRow()
                     refreshSection
                         .dsFormRow()
@@ -162,6 +165,111 @@ struct SettingsScreen: View {
         } footer: {
             Text("Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.")
         }
+    }
+
+    // MARK: Przypomnienia o miejscu
+
+    private var placeRemindersOn: Bool {
+        store.settings.nearPickupReminderEnabled || store.settings.homeReminderEnabled
+    }
+
+    private var placeSection: some View {
+        Section {
+            if placeRemindersOn {
+                locationAccessRow
+                if !store.settings.notificationsEnabled {
+                    Label("Powiadomienia o paczkach są wyłączone — przypomnienia dotyczą tylko numerów i paczek z włączonymi powiadomieniami", systemImage: "bell.slash")
+                        .labelStyle(DSRowLabelStyle(tone: .warning))
+                }
+            }
+            Toggle("W pobliżu punktu odbioru", isOn: placeBinding(\.nearPickupReminderEnabled))
+            if store.settings.nearPickupReminderEnabled {
+                Picker("Odległość od punktu", selection: binding(\.nearPickupRadius)) {
+                    ForEach(AppSettings.nearPickupRadiusOptions, id: \.self) { meters in
+                        Text(PolishText.distance(Double(meters))).tag(meters)
+                    }
+                }
+                .tint(DS.text2)
+            }
+            Toggle("Po powrocie do domu", isOn: placeBinding(\.homeReminderEnabled))
+            if store.settings.homeReminderEnabled {
+                NavigationLink {
+                    HomePlaceScreen()
+                } label: {
+                    LabeledContent("Dom") {
+                        Text(homeText)
+                            .foregroundStyle(store.homePlace == nil ? DS.amberText : DS.text2)
+                            .lineLimit(1)
+                    }
+                }
+                Picker("Odległość od domu", selection: binding(\.homeRadius)) {
+                    ForEach(AppSettings.homeRadiusOptions, id: \.self) { meters in
+                        Text(PolishText.distance(Double(meters))).tag(meters)
+                    }
+                }
+                .tint(DS.text2)
+            }
+        } header: {
+            DSSectionLabel(title: "Przypomnienia o miejscu")
+                .id("settings-places")
+        } footer: {
+            Text("Dwa osobne przypomnienia o paczkach czekających na odbiór: gdy znajdziesz się w pobliżu punktu, w którym leży paczka, i gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”. Przy jeździe samochodem wybierz większą odległość, bo system zauważa wjazd w okolicę z opóźnieniem. Położenie punktu odbioru podają InPost, DHL, DPD i Allegro. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.")
+        }
+    }
+
+    @ViewBuilder
+    private var locationAccessRow: some View {
+        switch location.access {
+        case .allowed:
+            if !location.isPrecise {
+                Button {
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        openURL(url)
+                    }
+                } label: {
+                    Label("Włączona jest tylko przybliżona lokalizacja, a przypomnienia wymagają dokładnej — otwórz Ustawienia", systemImage: "scope")
+                        .labelStyle(DSRowLabelStyle(tone: .warning))
+                }
+            }
+        case .undetermined:
+            Button {
+                location.requestAccessIfNeeded()
+            } label: {
+                Label("Zezwól na dostęp do lokalizacji", systemImage: "location")
+            }
+        case .denied:
+            Button {
+                if let url = URL(string: UIApplication.openSettingsURLString) {
+                    openURL(url)
+                }
+            } label: {
+                Label("Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia", systemImage: "location.slash")
+                    .labelStyle(DSRowLabelStyle(tone: .warning))
+            }
+        case .restricted:
+            Label("Lokalizacja jest zablokowana przez ograniczenia tego urządzenia", systemImage: "location.slash")
+                .labelStyle(DSRowLabelStyle(tone: .warning))
+        }
+    }
+
+    private var homeText: String {
+        guard let home = store.homePlace else { return "Nie ustawiono" }
+        return home.label ?? "Zapisana pozycja"
+    }
+
+    /// Przełącznik przypomnienia o miejscu: przy włączeniu od razu prosi o zgodę na lokalizację.
+    private func placeBinding(_ keyPath: WritableKeyPath<AppSettings, Bool>) -> Binding<Bool> {
+        Binding(
+            get: { store.settings[keyPath: keyPath] },
+            set: { value in
+                store.updateSettings { settings in
+                    settings[keyPath: keyPath] = value
+                }
+                if value {
+                    location.requestAccessIfNeeded()
+                }
+            }
+        )
     }
 
     // MARK: Odświeżanie

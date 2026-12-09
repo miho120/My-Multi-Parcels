@@ -399,6 +399,9 @@ public final class RemoteOpenFlow {
     }
 }
 
+/// Każdy przebieg to osobny obiekt — tożsamość obiektu wystarcza, żeby pokazać go jako arkusz.
+extension RemoteOpenFlow: Identifiable {}
+
 extension AppStore {
     /// Czy przy tej paczce pokazać przycisk zdalnego otwierania skrytki.
     public func canOpenRemotely(_ id: String) -> Bool {
