@@ -288,13 +288,16 @@ odrzucił polecenie, aplikacja pokaże powód, a paczkę odbierzesz kodem.
 
 - **W pobliżu punktu odbioru** — gdy telefon znajdzie się w wybranej odległości (200 m – 2 km) od punktu, w którym
   czeka paczka. Jedno przypomnienie na punkt, z listą paczek i terminem odbioru.
-- **Po powrocie do domu** — gdy wrócisz w okolicę domu (100–500 m), mając paczki do odbioru. Dom ustawiasz
+- **Po powrocie do domu** — gdy wrócisz w okolicę domu (100 m – 2 km), mając paczki do odbioru. Dom ustawiasz
   bieżącą pozycją albo adresem; mapa pokazuje punkt i okrąg przypomnienia.
 
 Jak to działa i czego się spodziewać:
 
 - okolic pilnuje **system** — aplikacja nie śledzi pozycji i nie musi być otwarta. Wystarcza zgoda na lokalizację
   „Podczas używania aplikacji”, ale **dokładną**: przy lokalizacji przybliżonej iOS okolic nie obserwuje,
+- zgodę można rozszerzyć do **„Zawsze”** (*Ustawienia → Przypomnienia o miejscu → Zezwalaj zawsze*). System zadaje
+  to pytanie raz; później przycisk otwiera ustawienia systemu, gdzie opcja „Zawsze” jest do wyboru. Aplikacja
+  i tak odczytuje pozycję tylko na ekranie otwierania skrytki i przy zapisywaniu domu,
 - przypomnienie pojawia się przy **wejściu** w okolicę i powtarza przy każdym kolejnym, dopóki paczka czeka;
   przy jeździe samochodem system zauważa wjazd z opóźnieniem, więc warto wybrać większą odległość,
 - system pilnuje ograniczonej liczby okolic — aplikacja zgłasza najwyżej 12 punktów, zaczynając od najbliższych

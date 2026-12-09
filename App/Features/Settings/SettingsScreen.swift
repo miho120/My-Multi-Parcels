@@ -209,11 +209,12 @@ struct SettingsScreen: View {
                 }
                 .tint(DS.text2)
             }
+            locationLevelRows
         } header: {
             DSSectionLabel(title: "Przypomnienia o miejscu")
                 .id("settings-places")
         } footer: {
-            Text("Dwa osobne przypomnienia o paczkach czekających na odbiór: gdy znajdziesz się w pobliżu punktu, w którym leży paczka, i gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”. Przy jeździe samochodem wybierz większą odległość, bo system zauważa wjazd w okolicę z opóźnieniem. Położenie punktu odbioru podają InPost, DHL, DPD i Allegro. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.")
+            Text("Dwa osobne przypomnienia o paczkach czekających na odbiór: gdy znajdziesz się w pobliżu punktu, w którym leży paczka, i gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Przy jeździe samochodem wybierz większą odległość, bo system zauważa wjazd w okolicę z opóźnieniem. Położenie punktu odbioru podają InPost, DHL, DPD i Allegro. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.")
         }
     }
 
@@ -249,6 +250,27 @@ struct SettingsScreen: View {
         case .restricted:
             Label("Lokalizacja jest zablokowana przez ograniczenia tego urządzenia", systemImage: "location.slash")
                 .labelStyle(DSRowLabelStyle(tone: .warning))
+        }
+    }
+
+    /// Poziom zgody na lokalizację i przycisk rozszerzenia jej do „Zawsze”.
+    @ViewBuilder
+    private var locationLevelRows: some View {
+        if location.access == .allowed {
+            LabeledContent("Dostęp do lokalizacji") {
+                Text(location.isAlways ? "Zawsze" : "Podczas używania aplikacji")
+                    .foregroundStyle(DS.text2)
+            }
+            if !location.isAlways {
+                Button {
+                    // System pyta o „Zawsze” tylko raz — potem zostaje zmiana w Ustawieniach.
+                    if !location.requestAlwaysAccess(), let url = URL(string: UIApplication.openSettingsURLString) {
+                        openURL(url)
+                    }
+                } label: {
+                    Label("Zezwalaj zawsze", systemImage: "location.fill")
+                }
+            }
         }
     }
 
