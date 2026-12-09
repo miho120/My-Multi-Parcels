@@ -1,11 +1,25 @@
 import Foundation
 import ParcelKit
 
+/// Okolica, po wejściu w którą system pokazuje powiadomienie.
+public struct NotificationRegion: Sendable, Equatable {
+    public var center: GeoPoint
+    /// Promień w metrach.
+    public var radius: Double
+
+    public init(center: GeoPoint, radius: Double) {
+        self.center = center
+        self.radius = radius
+    }
+}
+
 /// Lokalne powiadomienie do pokazania lub zaplanowania.
 public struct LocalNotification: Sendable, Equatable, Identifiable {
     public enum Kind: String, Sendable {
         case statusChange
         case pickupReminder
+        /// Przypomnienie o czekających paczkach po wejściu w okolicę punktu odbioru albo domu.
+        case placeReminder
         case info
     }
 
@@ -18,11 +32,14 @@ public struct LocalNotification: Sendable, Equatable, Identifiable {
     public var parcelID: String?
     /// `nil` = pokaż od razu.
     public var fireDate: Date?
+    /// Powiadomienie czeka na wejście telefonu w tę okolicę (zamiast na godzinę). Pilnuje jej system:
+    /// aplikacja nie dostaje pozycji i nie musi działać.
+    public var region: NotificationRegion?
     /// Ważne dla użytkownika teraz (do odbioru, w doręczeniu, problem).
     public var isTimeSensitive: Bool
 
     public init(id: String, kind: Kind, title: String, subtitle: String? = nil, body: String, parcelID: String? = nil,
-                fireDate: Date? = nil, isTimeSensitive: Bool = false) {
+                fireDate: Date? = nil, region: NotificationRegion? = nil, isTimeSensitive: Bool = false) {
         self.id = id
         self.kind = kind
         self.title = title
@@ -30,6 +47,7 @@ public struct LocalNotification: Sendable, Equatable, Identifiable {
         self.body = body
         self.parcelID = parcelID
         self.fireDate = fireDate
+        self.region = region
         self.isTimeSensitive = isTimeSensitive
     }
 }
@@ -198,6 +216,131 @@ public enum NotificationPlanner {
 
     /// Prefiks identyfikatorów przypomnień — po nim aplikacja rozpoznaje i wymienia zaplanowane przypomnienia.
     public static let reminderPrefix = "pickup-reminder."
+
+    // MARK: Przypomnienia o miejscu
+
+    /// Prefiks identyfikatorów przypomnień o miejscu (punkt odbioru w pobliżu, powrót do domu).
+    public static let placePrefix = "place-reminder."
+    /// System ogranicza liczbę okolic pilnowanych naraz, więc bierzemy tylko punkty z najbliższym terminem odbioru.
+    public static let maxPickupPlaces = 12
+
+    /// Przypomnienia o czekających paczkach, które system pokaże po wejściu telefonu w okolicę:
+    /// osobno dla każdego punktu odbioru (`nearPickupReminderEnabled`) i jedno dla domu (`homeReminderEnabled`).
+    ///
+    /// Treść i identyfikator zależą tylko od paczek i ustawień, nie od bieżącej godziny — dzięki temu niezmienione
+    /// przypomnienie zostaje w systemie na swoim miejscu zamiast być przy każdym odświeżeniu zakładane od nowa.
+    public static func placeReminders(parcels: [TrackedParcel], overrides: [String: ParcelOverride], resolver: ProfileResolver,
+                                      settings: AppSettings, home: GeoPoint?, now: Date,
+                                      calendar: Calendar = .current) -> [LocalNotification] {
+        guard settings.nearPickupReminderEnabled || settings.homeReminderEnabled else { return [] }
+        let waiting = parcels.filter { tracked in
+            let parcel = tracked.parcel
+            guard !tracked.isFinished, !parcel.isOutgoing, parcel.status == .readyForPickup else { return false }
+            let profiles = resolver.profiles(for: tracked)
+            if !profiles.isEmpty, !profiles.contains(where: \.isEnabled) { return false }
+            return NotificationPolicy.isEnabled(override: overrides[tracked.id], profiles: profiles, settings: settings)
+        }.sorted { lhs, rhs in
+            let left = lhs.parcel.pickupDeadline ?? .distantFuture
+            let right = rhs.parcel.pickupDeadline ?? .distantFuture
+            return left != right ? left < right : lhs.id < rhs.id
+        }
+        guard !waiting.isEmpty else { return [] }
+        let formatter = DayFormatter(calendar: calendar)
+        var result: [LocalNotification] = []
+
+        if settings.nearPickupReminderEnabled {
+            // Paczki są już ułożone od najbliższego terminu, więc pierwsze grupy to te najpilniejsze.
+            var order: [String] = []
+            var groups: [String: [TrackedParcel]] = [:]
+            for tracked in waiting {
+                guard let location = tracked.parcel.pickupPoint?.location, location.isValid else { continue }
+                let key = placeKey(location)
+                if groups[key] == nil {
+                    order.append(key)
+                }
+                groups[key, default: []].append(tracked)
+            }
+            for key in order.prefix(maxPickupPlaces) {
+                guard let group = groups[key], let first = group.first, let point = first.parcel.pickupPoint,
+                      let location = point.location else { continue }
+                var lines = [pointLabel(first.parcel)]
+                lines.append(contentsOf: parcelLines(group, overrides: overrides))
+                if let deadline = group.compactMap(\.parcel.pickupDeadline).min() {
+                    lines.append("Odbierz do: \(formatter.shortDate(deadline, now: now)), \(formatter.time(deadline))")
+                }
+                let title = "\(PolishText.parcels(group.count)) \(PolishText.plural(group.count, "czeka", "czekają", "czeka")) w pobliżu"
+                let body = lines.joined(separator: "\n")
+                let radius = Double(settings.nearPickupRadius)
+                result.append(LocalNotification(
+                    id: placePrefix + stableID(prefix: "near", key, String(settings.nearPickupRadius), title, body),
+                    kind: .placeReminder,
+                    title: title,
+                    body: body,
+                    parcelID: group.count == 1 ? first.id : nil,
+                    region: NotificationRegion(center: location, radius: radius),
+                    isTimeSensitive: true
+                ))
+            }
+        }
+
+        if settings.homeReminderEnabled, let home, home.isValid {
+            var order: [String] = []
+            var counts: [String: Int] = [:]
+            for tracked in waiting {
+                let label = pointLabel(tracked.parcel)
+                if counts[label] == nil {
+                    order.append(label)
+                }
+                counts[label, default: 0] += 1
+            }
+            var lines = order.prefix(4).map { label in
+                let count = counts[label] ?? 0
+                return count > 1 ? "\(label) · \(PolishText.parcels(count))" : label
+            }
+            if order.count > 4 {
+                lines.append("i jeszcze \(PolishText.plural(order.count - 4, "1 punkt", "\(order.count - 4) punkty", "\(order.count - 4) punktów"))")
+            }
+            let accusative = PolishText.plural(waiting.count, "paczkę", "paczki", "paczek")
+            let title = "Masz \(waiting.count) \(accusative) do odbioru"
+            let body = lines.joined(separator: "\n")
+            result.append(LocalNotification(
+                id: placePrefix + stableID(prefix: "home", placeKey(home), String(settings.homeRadius), title, body),
+                kind: .placeReminder,
+                title: title,
+                body: body,
+                parcelID: waiting.count == 1 ? waiting[0].id : nil,
+                region: NotificationRegion(center: home, radius: Double(settings.homeRadius)),
+                isTimeSensitive: false
+            ))
+        }
+        return result
+    }
+
+    /// Klucz miejsca: współrzędne z dokładnością do ok. 10 m — paczki w tym samym automacie trafiają do jednej grupy.
+    static func placeKey(_ location: GeoPoint) -> String {
+        String(format: "%.4f,%.4f", location.latitude, location.longitude)
+    }
+
+    /// „InPost · WAW123M” albo — bez nazwy punktu — adres; w ostateczności sam przewoźnik.
+    static func pointLabel(_ parcel: Parcel) -> String {
+        let carrier = parcel.carrier.displayName
+        if let name = parcel.pickupPoint?.name?.nilIfBlank {
+            return "\(carrier) · \(name)"
+        }
+        if let address = parcel.pickupPoint?.addressLine {
+            return "\(carrier) · \(address)"
+        }
+        return carrier
+    }
+
+    /// Nazwy paczek z jednego punktu: najwyżej trzy, reszta jako liczba.
+    static func parcelLines(_ group: [TrackedParcel], overrides: [String: ParcelOverride]) -> [String] {
+        var lines = group.prefix(3).map { displayName($0.parcel, override: overrides[$0.id]) }
+        if group.count > 3 {
+            lines.append("i jeszcze \(PolishText.parcels(group.count - 3))")
+        }
+        return lines
+    }
 
     static func displayName(_ parcel: Parcel, override: ParcelOverride?) -> String {
         if let name = override?.customName?.nilIfBlank { return name }
