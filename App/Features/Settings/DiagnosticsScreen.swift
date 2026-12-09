@@ -15,10 +15,15 @@ struct DiagnosticsScreen: View {
     var body: some View {
         List {
             accountsSection
+                .dsFormRow()
             probeSection
+                .dsFormRow()
             logSection
+                .dsFormRow()
             httpSection
+                .dsFormRow()
         }
+        .dsForm()
         .navigationTitle("Dziennik")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -53,14 +58,17 @@ struct DiagnosticsScreen: View {
     }
 
     private var accountsSection: some View {
-        Section("Konta") {
+        Section {
             if store.accounts.isEmpty {
                 Text("Brak kont przewoźników")
-                    .foregroundStyle(.secondary)
+                    .font(DSFont.body)
+                    .foregroundStyle(DS.text3)
             }
             ForEach(store.accounts) { account in
                 accountRow(account)
             }
+        } header: {
+            DSSectionLabel(title: "Konta")
         }
     }
 
@@ -68,24 +76,28 @@ struct DiagnosticsScreen: View {
         let state: AccountSyncState = store.syncState(account.id)
         let profileName: String = store.profile(account.profileID)?.displayName ?? "—"
         return VStack(alignment: .leading, spacing: 4) {
-            HStack {
-                CarrierBadge(carrier: account.carrier, height: 22)
+            HStack(spacing: 8) {
+                CarrierTile(carrier: account.carrier, size: 22)
+                Text(account.carrier.displayName)
+                    .font(DSFont.bodyStrong)
+                    .foregroundStyle(DS.text)
                 Text(profileName)
-                    .font(.subheadline.weight(.semibold))
+                    .font(DSFont.meta)
+                    .foregroundStyle(DS.text3)
                 Spacer()
                 Text(account.state == .needsLogin ? "wymaga logowania" : "aktywne")
-                    .font(.caption)
-                    .foregroundStyle(account.state == .needsLogin ? Color.orange : Color.secondary)
+                    .font(DSFont.meta)
+                    .foregroundStyle(account.state == .needsLogin ? DS.amberText : DS.text3)
             }
             if let date = state.lastSuccessAt {
                 Text("Ostatnie udane sprawdzenie: \(DayFormatter().relativeDayAndTime(date, now: Date())) · \(PolishText.parcels(state.parcelCount))")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .font(DSFont.secondary)
+                    .foregroundStyle(DS.text3)
             }
             if let error = state.lastError {
                 Text(error)
-                    .font(.caption)
-                    .foregroundStyle(Color.red)
+                    .font(DSFont.secondary)
+                    .foregroundStyle(DS.red)
             }
         }
         .padding(.vertical, 2)
@@ -113,7 +125,7 @@ struct DiagnosticsScreen: View {
                 probeRow(result)
             }
         } header: {
-            Text("Test połączeń")
+            DSSectionLabel(title: "Test połączeń")
         } footer: {
             Text("Sprawdza publiczne adresy przewoźników: strony logowania, serwery API i śledzenie po numerze. Niczego nie loguje, nie wysyła SMS-ów i nie używa Twoich numerów telefonów.")
         }
@@ -121,22 +133,24 @@ struct DiagnosticsScreen: View {
 
     private func probeRow(_ result: LiveProbe.Result) -> some View {
         HStack(alignment: .top, spacing: 10) {
-            Image(systemName: result.isOK ? "checkmark.circle.fill" : "xmark.octagon.fill")
-                .foregroundStyle(result.isOK ? Color.green : Color.red)
-                .font(.footnote)
-                .padding(.top, 2)
+            Image(systemName: result.isOK ? "checkmark" : "xmark")
+                .font(Font.caption.weight(.bold))
+                .foregroundStyle(result.isOK ? DS.green : DS.red)
+                .frame(width: 16)
+                .padding(.top, 3)
             VStack(alignment: .leading, spacing: 2) {
                 Text(result.title)
-                    .font(.subheadline.weight(.medium))
+                    .font(DSFont.body)
+                    .foregroundStyle(DS.text)
                 Text(result.detail)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .font(DSFont.secondary)
+                    .foregroundStyle(DS.text3)
                     .textSelection(.enabled)
             }
             Spacer(minLength: 4)
             Text("\(result.durationMs) ms")
-                .font(.caption2.monospacedDigit())
-                .foregroundStyle(.tertiary)
+                .font(DSFont.metaMono)
+                .foregroundStyle(DS.text4)
         }
     }
 
@@ -153,35 +167,40 @@ struct DiagnosticsScreen: View {
     }
 
     private var logSection: some View {
-        Section("Synchronizacja") {
+        Section {
             if store.log.isEmpty {
                 Text("Dziennik jest pusty")
-                    .foregroundStyle(.secondary)
+                    .font(DSFont.body)
+                    .foregroundStyle(DS.text3)
             }
             ForEach(store.log.prefix(120)) { entry in
                 logRow(entry)
             }
+        } header: {
+            DSSectionLabel(title: "Synchronizacja")
         }
     }
 
     private func logRow(_ entry: SyncLogEntry) -> some View {
         HStack(alignment: .top, spacing: 10) {
-            Image(systemName: entry.isError ? "xmark.octagon.fill" : "checkmark.circle.fill")
-                .foregroundStyle(entry.isError ? Color.red : Color.green)
-                .font(.footnote)
-                .padding(.top, 2)
+            Image(systemName: entry.isError ? "xmark" : "checkmark")
+                .font(Font.caption.weight(.bold))
+                .foregroundStyle(entry.isError ? DS.red : DS.green)
+                .frame(width: 16)
+                .padding(.top, 3)
             VStack(alignment: .leading, spacing: 2) {
-                HStack {
+                HStack(alignment: .firstTextBaseline) {
                     Text(entry.title)
-                        .font(.subheadline.weight(.medium))
+                        .font(DSFont.body)
+                        .foregroundStyle(DS.text)
                     Spacer()
                     Text(DayFormatter().relativeDayAndTime(entry.date, now: Date()))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .font(DSFont.meta)
+                        .foregroundStyle(DS.text3)
                 }
                 Text(entry.message)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .font(DSFont.secondary)
+                    .foregroundStyle(DS.text3)
                     .textSelection(.enabled)
             }
         }
@@ -191,13 +210,14 @@ struct DiagnosticsScreen: View {
         Section {
             if httpEntries.isEmpty {
                 Text("Brak zapisanych żądań")
-                    .foregroundStyle(.secondary)
+                    .font(DSFont.body)
+                    .foregroundStyle(DS.text3)
             }
             ForEach(Array(httpEntries.suffix(80).reversed().enumerated()), id: \.offset) { _, entry in
                 httpRow(entry)
             }
         } header: {
-            Text("Ostatnie żądania HTTP")
+            DSSectionLabel(title: "Ostatnie żądania HTTP")
         } footer: {
             Text("Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów.")
         }
@@ -207,23 +227,24 @@ struct DiagnosticsScreen: View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: 6) {
                 Text(entry.method)
-                    .font(.caption.weight(.bold).monospaced())
+                    .font(DSFont.metaMono)
+                    .foregroundStyle(DS.text)
                 Text(statusText(entry))
-                    .font(.caption.weight(.semibold).monospaced())
+                    .font(DSFont.metaMono)
                     .foregroundStyle(statusColor(entry))
                 Spacer()
                 Text("\(entry.durationMs) ms")
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .font(DSFont.metaMono)
+                    .foregroundStyle(DS.text4)
             }
             Text(entry.url)
                 .font(.caption2.monospaced())
-                .foregroundStyle(.secondary)
+                .foregroundStyle(DS.text3)
                 .lineLimit(2)
             if let note = entry.note {
                 Text(note)
                     .font(.caption2)
-                    .foregroundStyle(Color.red)
+                    .foregroundStyle(DS.red)
             }
         }
     }
@@ -236,10 +257,10 @@ struct DiagnosticsScreen: View {
     }
 
     private func statusColor(_ entry: HTTPLogEntry) -> Color {
-        guard let status = entry.status else { return Color.red }
-        if status >= 400 { return Color.red }
-        if status >= 300 { return Color.orange }
-        return Color.green
+        guard let status = entry.status else { return DS.red }
+        if status >= 400 { return DS.red }
+        if status >= 300 { return DS.amberText }
+        return DS.green
     }
 
     /// Raport tekstowy do wklejenia np. w zgłoszeniu błędu. Numery telefonów są zamaskowane.

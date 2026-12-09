@@ -196,6 +196,16 @@ public final class AppStore {
         parcels.filter { $0.accountIDs.contains(accountID) && !$0.isFinished }.count
     }
 
+    /// Paczki czekające na odbiór — niezależnie od tego, co akurat pokazuje lista (kierunek, filtry, wyszukiwanie).
+    public var toPickupCount: Int {
+        ListOrganizer.badgeCount(listInput())
+    }
+
+    /// Ile z niezakończonych paczek konta użytkownik sam nadał.
+    public func activeSentCount(forAccount accountID: String) -> Int {
+        parcels.filter { $0.accountIDs.contains(accountID) && !$0.isFinished && $0.parcel.isOutgoing }.count
+    }
+
     /// Konta wymagające ponownego logowania.
     public var accountsNeedingLogin: [CarrierAccount] {
         config.accounts.items.filter { $0.state == .needsLogin }

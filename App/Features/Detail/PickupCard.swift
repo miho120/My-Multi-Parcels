@@ -47,17 +47,20 @@ struct QRCodeView: View {
     }
 }
 
-/// Odbiór: kod, QR, punkt, termin i nawigacja.
+/// Odbiór albo nadanie: kod, QR, punkt, termin i nawigacja — na jednej wyniesionej powierzchni.
 struct PickupCard: View {
     @Environment(AppRouter.self) private var router
     let detail: ParcelDetailModel
     @State private var showsFullCode: Bool = false
-    @State private var copied: Bool = false
+    @State private var copyCount: Int = 0
+    @State private var showsCopied: Bool = false
 
-    private var skin: CarrierSkin { detail.carrier.skin }
+    private var isOutgoing: Bool {
+        detail.direction == .outgoing
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 16) {
             if let code = detail.pickupCode {
                 codeRow(code)
             }
@@ -65,19 +68,19 @@ struct PickupCard: View {
                 pointRow(point)
             }
             if let deadline = detail.deadlineText {
-                Label(deadline, systemImage: "hourglass")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(detail.isUrgent ? Color.orange : Color.secondary)
+                deadlineRow(deadline)
             }
-            buttons
+            if detail.pickupCode != nil || mapsURL != nil {
+                buttons
+            }
         }
-        .padding(Theme.cardPadding)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .cardBackground()
+        .dsCard()
         .fullScreenCover(isPresented: $showsFullCode) {
             FullCodeScreen(detail: detail)
         }
-        .selectionHaptics(trigger: copied)
+        .selectionHaptics(trigger: copyCount)
         .onChange(of: router.demoPresentation, initial: true) { _, name in
             // Tryb demo: pełnoekranowy kod otwierany na żądanie skryptu robiącego zrzuty.
             if name == "code" {
@@ -89,24 +92,18 @@ struct PickupCard: View {
     }
 
     private func codeRow(_ code: String) -> some View {
-        HStack(alignment: .center, spacing: 14) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Kod odbioru")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                Text(code)
-                    .font(.system(size: 38, weight: .bold, design: .rounded))
-                    .monospacedDigit()
-                    .kerning(3)
+        HStack(alignment: .top, spacing: 14) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(detail.codeLabel)
+                    .font(DSFont.label)
+                    .foregroundStyle(DS.text3)
+                Text(CodeFormat.spaced(code))
+                    .font(.system(size: 40, weight: .semibold, design: .monospaced))
+                    .foregroundStyle(DS.text)
                     .minimumScaleFactor(0.5)
                     .lineLimit(1)
-                Button {
-                    UIPasteboard.general.string = code
-                    copied.toggle()
-                } label: {
-                    Label("Kopiuj", systemImage: "doc.on.doc")
-                        .font(.footnote.weight(.semibold))
-                }
+                    .privacySensitive()
+                    .accessibilityLabel(Text("\(detail.codeLabel) \(code)"))
             }
             Spacer(minLength: 8)
             if let payload = detail.qrPayload {
@@ -114,9 +111,9 @@ struct PickupCard: View {
                     showsFullCode = true
                 } label: {
                     QRCodeView(payload: payload)
-                        .frame(width: 104, height: 104)
+                        .frame(width: 96, height: 96)
                 }
-                .buttonStyle(CardButtonStyle())
+                .buttonStyle(.plain)
                 .accessibilityLabel(Text("Pokaż kod QR na pełnym ekranie"))
             }
         }
@@ -125,22 +122,41 @@ struct PickupCard: View {
     private func pointRow(_ point: PickupPoint) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: "mappin.and.ellipse")
-                .font(.title3)
-                .foregroundStyle(skin.accent)
-                .frame(width: 28)
+                .font(DSFont.body)
+                .foregroundStyle(DS.text3)
+                .frame(width: 20)
             VStack(alignment: .leading, spacing: 2) {
                 if let name = point.name {
                     Text(name)
-                        .font(.subheadline.weight(.semibold))
+                        .font(DSFont.bodyStrong)
+                        .foregroundStyle(DS.text)
                 }
                 Text(address(point))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .font(DSFont.secondary)
+                    .foregroundStyle(DS.text2)
                 if let hint = point.hint {
                     Text(hint)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .font(DSFont.secondary)
+                        .foregroundStyle(DS.text3)
                 }
+            }
+        }
+    }
+
+    private func deadlineRow(_ deadline: String) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "clock")
+                .font(DSFont.body)
+                .foregroundStyle(detail.isUrgent ? DS.red : DS.amberText)
+                .frame(width: 20)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(isOutgoing ? "Odbiorca ma czas do" : "Odbierz do")
+                    .font(DSFont.secondary)
+                    .foregroundStyle(DS.text3)
+                Text(deadline)
+                    .font(DSFont.bodyStrong)
+                    .foregroundStyle(detail.isUrgent ? DS.red : DS.text)
+                    .contentTransition(.numericText())
             }
         }
     }
@@ -158,26 +174,43 @@ struct PickupCard: View {
     }
 
     private var buttons: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 8) {
             if detail.pickupCode != nil {
                 Button {
                     showsFullCode = true
                 } label: {
-                    Label("Pokaż kod", systemImage: "qrcode.viewfinder")
-                        .frame(maxWidth: .infinity)
+                    Label("Pokaż kod", systemImage: "qrcode")
                 }
-                .buttonStyle(.glassProminent)
-                .tint(Theme.brandFill)
+                .buttonStyle(DSButtonStyle(kind: .primary))
             }
             if let url = mapsURL {
                 Link(destination: url) {
-                    Label("Nawiguj", systemImage: "arrow.triangle.turn.up.right.diamond.fill")
-                        .frame(maxWidth: .infinity)
+                    Label("Nawiguj", systemImage: "location")
                 }
-                .buttonStyle(.glass)
+                .buttonStyle(DSButtonStyle(kind: .secondary))
+            }
+            if let code = detail.pickupCode {
+                Button {
+                    copy(code)
+                } label: {
+                    Image(systemName: showsCopied ? "checkmark" : "doc.on.doc")
+                        .contentTransition(.symbolEffect(.replace))
+                        .frame(width: 20)
+                }
+                .buttonStyle(DSButtonStyle(kind: .secondary, expands: false))
+                .accessibilityLabel(Text("Kopiuj kod"))
             }
         }
-        .controlSize(.large)
+    }
+
+    private func copy(_ code: String) {
+        UIPasteboard.general.string = code
+        copyCount += 1
+        showsCopied = true
+        Task {
+            try? await Task.sleep(for: .seconds(1.5))
+            showsCopied = false
+        }
     }
 
     /// Adres do Map Apple: współrzędne punktu albo — gdy ich brak — wyszukiwanie po adresie.
@@ -198,7 +231,8 @@ struct PickupCard: View {
     }
 }
 
-/// Kod odbioru i QR na pełnym ekranie, z podbitą jasnością — do zeskanowania przy automacie.
+/// Kod odbioru albo nadania i QR na pełnym ekranie, z podbitą jasnością — do zeskanowania przy automacie.
+/// Zawsze na białym tle: czytniki automatów gorzej radzą sobie z odwróconym kontrastem.
 struct FullCodeScreen: View {
     @Environment(\.dismiss) private var dismiss
     let detail: ParcelDetailModel
@@ -228,13 +262,16 @@ struct FullCodeScreen: View {
                     .frame(maxWidth: 300, maxHeight: 300)
             }
             if let code = detail.pickupCode {
-                Text(code)
-                    .font(.system(size: 64, weight: .bold, design: .rounded))
-                    .monospacedDigit()
-                    .kerning(6)
-                    .minimumScaleFactor(0.4)
-                    .lineLimit(1)
-                    .foregroundStyle(Color.black)
+                VStack(spacing: 6) {
+                    Text(detail.codeLabel)
+                        .font(Font.subheadline.weight(.medium))
+                        .foregroundStyle(Color.black.opacity(0.55))
+                    Text(CodeFormat.spaced(code))
+                        .font(.system(size: 60, weight: .semibold, design: .monospaced))
+                        .minimumScaleFactor(0.4)
+                        .lineLimit(1)
+                        .foregroundStyle(Color.black)
+                }
             }
             if let name = detail.pickupPoint?.name {
                 Text(name)

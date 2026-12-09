@@ -397,6 +397,8 @@ import ParcelKit
         #expect(dhl.title == "Monitor do biura")
         #expect(dhl.hasCustomName)
         #expect(dhl.summary == "Planowana dostawa: jutro 10:00–14:00")
+        #expect(dhl.summaryCaption == "Planowana dostawa")
+        #expect(dhl.summaryValue == "jutro 10:00–14:00")
         #expect(dhl.pickupCode == nil)
         #expect(dhl.route?.stops.map(\.name) == ["Częstochowa", "Katowice", "Kraków"])
 

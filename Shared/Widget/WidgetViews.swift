@@ -47,20 +47,16 @@ struct ParcelWidgetView: View {
     }
 }
 
-/// Tło widżetu: delikatny gradient w kolorach systemowych kart.
+/// Tło widżetu: to samo neutralne tło co w aplikacji.
 struct WidgetBackdrop: View {
     var body: some View {
-        LinearGradient(
-            colors: [Color(uiColor: .secondarySystemGroupedBackground), Color(uiColor: .systemGroupedBackground)],
-            startPoint: .top,
-            endPoint: .bottom
-        )
+        DS.bg
     }
 }
 
 // MARK: - Mały
 
-/// Jedna paczka — ta, która pierwsza wymaga uwagi.
+/// Liczba paczek, które wymagają uwagi, i pierwsza z nich.
 struct SmallParcelWidget: View {
     let content: WidgetContent
 
@@ -70,50 +66,48 @@ struct SmallParcelWidget: View {
         }
     }
 
+    /// Co liczy duża cyfra: paczki do odbioru, a gdy ich nie ma — paczki w drodze.
+    private var countsPickups: Bool {
+        content.toPickupCount > 0
+    }
+
     private func layout(_ row: WidgetRow) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .center, spacing: 6) {
-                CarrierBadge(carrier: row.carrier, height: 22, columnWidth: 56)
+                StatusRing(status: countsPickups ? ParcelStatus.readyForPickup : ParcelStatus.inTransit, size: 15)
+                Text(countsPickups ? "Do odbioru" : "W drodze")
+                    .font(DSFont.secondaryStrong)
+                    .foregroundStyle(DS.text2)
+                    .lineLimit(1)
                 Spacer(minLength: 0)
-                Image(systemName: row.status.symbol)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(row.status.color)
             }
-            Spacer(minLength: 6)
-            Text(row.title)
-                .font(.subheadline.weight(.semibold))
-                .lineLimit(2)
-                .multilineTextAlignment(.leading)
-                .privacySensitive()
-            Text(row.detailText)
-                .font(.caption.weight(.medium))
-                .foregroundStyle(row.isUrgent ? row.status.color : Color.secondary)
+            Text("\(max(content.primaryCount, 1))")
+                .font(.system(size: 46, weight: .bold))
+                .tracking(-1.5)
+                .foregroundStyle(DS.text)
+                .minimumScaleFactor(0.7)
                 .lineLimit(1)
-                .minimumScaleFactor(0.8)
                 .padding(.top, 2)
-            Spacer(minLength: 6)
-            WidgetStageBar(stage: row.stage, tint: row.status.isProblem ? row.status.color : row.carrier.skin.accent)
-            footer(row)
-                .padding(.top, 6)
+                .widgetAccentable()
+            Spacer(minLength: 4)
+            HStack(alignment: .bottom, spacing: 8) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(row.title)
+                        .font(DSFont.secondaryStrong)
+                        .foregroundStyle(DS.text)
+                        .lineLimit(1)
+                        .privacySensitive()
+                    Text(row.detailText)
+                        .font(DSFont.meta)
+                        .foregroundStyle(row.isUrgent ? DS.red : DS.text2)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
+                Spacer(minLength: 0)
+                CarrierTile(carrier: row.carrier, size: 24)
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-    }
-
-    private func footer(_ row: WidgetRow) -> some View {
-        let more: Int = content.rows.count - 1
-        return HStack(spacing: 4) {
-            if let tag = row.tag {
-                WidgetTagLabel(tag: tag)
-            }
-            Spacer(minLength: 0)
-            if more > 0 {
-                Text("+\(more)")
-                    .fontWeight(.semibold)
-            }
-        }
-        .font(.caption2)
-        .foregroundStyle(.secondary)
-        .lineLimit(1)
     }
 }
 
@@ -149,83 +143,55 @@ struct ParcelListWidget: View {
     }
 }
 
-/// Pigułki „2 do odbioru” i „3 w drodze”.
+/// Nagłówek listy: „Paczki” i podsumowanie „2 do odbioru · 3 w drodze”.
 struct WidgetSummaryBar: View {
     let content: WidgetContent
     let more: Int
 
     var body: some View {
-        HStack(spacing: 6) {
-            if content.toPickupCount > 0 {
-                pill("\(content.toPickupCount) do odbioru", status: .readyForPickup)
-            }
-            if content.onTheWayCount > 0 {
-                pill("\(content.onTheWayCount) w drodze", status: .inTransit)
-            }
-            if content.toPickupCount == 0, content.onTheWayCount == 0 {
-                Text(content.summary)
-                    .font(.caption2.weight(.semibold))
-                    .foregroundStyle(.secondary)
-            }
-            Spacer(minLength: 0)
-            if more > 0 {
-                Text("+\(more)")
-                    .font(.caption2.weight(.semibold))
-                    .foregroundStyle(.secondary)
-            }
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Text("Paczki")
+                .font(DSFont.bodyStrong)
+                .foregroundStyle(DS.text)
+                .widgetAccentable()
+            Spacer(minLength: 4)
+            Text(more > 0 ? "\(content.summary) · +\(more)" : content.summary)
+                .font(DSFont.meta)
+                .foregroundStyle(DS.text3)
         }
         .lineLimit(1)
     }
-
-    private func pill(_ text: String, status: ParcelStatus) -> some View {
-        HStack(spacing: 3) {
-            Image(systemName: status.symbol)
-            Text(text)
-        }
-        .font(.caption2.weight(.semibold))
-        .foregroundStyle(status.color)
-        .padding(.horizontal, 7)
-        .padding(.vertical, 2)
-        .background {
-            Capsule().fill(status.color.opacity(0.16))
-        }
-    }
 }
 
-/// Wiersz listy: plakietka przewoźnika, nazwa, etykieta numeru i termin.
+/// Wiersz listy: kafelek przewoźnika, nazwa, znak statusu z terminem i kropka numeru.
 struct WidgetParcelRow: View {
     let row: WidgetRow
 
     var body: some View {
-        HStack(spacing: 10) {
-            CarrierBadge(carrier: row.carrier, height: 22, columnWidth: 52)
-            VStack(alignment: .leading, spacing: 0) {
+        HStack(spacing: 9) {
+            CarrierTile(carrier: row.carrier, size: 24)
+            VStack(alignment: .leading, spacing: 2) {
                 Text(row.title)
-                    .font(.footnote.weight(.semibold))
+                    .font(DSFont.secondaryStrong)
+                    .foregroundStyle(DS.text)
                     .lineLimit(1)
                     .privacySensitive()
                 detail
             }
             Spacer(minLength: 4)
-            Image(systemName: row.status.symbol)
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(row.status.color)
+            if let tag = row.tag {
+                WidgetTagLabel(tag: tag)
+            }
         }
-        // Wiersz jest odnośnikiem — bez tego tekst przejąłby kolor akcentu.
-        .foregroundStyle(Color.primary)
     }
 
     private var detail: some View {
         HStack(spacing: 4) {
-            if let tag = row.tag {
-                WidgetTagLabel(tag: tag)
-                Text("·")
-            }
+            StatusRing(status: row.status, size: 11)
             Text(row.detailText)
-                .foregroundStyle(row.isUrgent ? row.status.color : Color.secondary)
+                .foregroundStyle(row.isUrgent ? DS.red : DS.text2)
         }
-        .font(.caption2)
-        .foregroundStyle(Color.secondary)
+        .font(DSFont.meta)
         .lineLimit(1)
     }
 }
@@ -235,29 +201,7 @@ struct WidgetTagLabel: View {
     let tag: ProfileTag
 
     var body: some View {
-        HStack(spacing: 3) {
-            Circle()
-                .fill(tag.color)
-                .frame(width: 7, height: 7)
-            Text(tag.name)
-                .fontWeight(.medium)
-        }
-    }
-}
-
-/// Czterostopniowy pasek postępu (nadana → w drodze → w doręczeniu → odebrana).
-struct WidgetStageBar: View {
-    let stage: Int
-    let tint: Color
-
-    var body: some View {
-        HStack(spacing: 3) {
-            ForEach(0..<4, id: \.self) { index in
-                Capsule()
-                    .fill(index <= stage ? tint : Color.primary.opacity(0.12))
-                    .frame(height: 4)
-            }
-        }
+        ProfileTagLabel(name: tag.name, color: tag.color)
     }
 }
 
@@ -267,18 +211,18 @@ struct WidgetEmptyView: View {
     let compact: Bool
 
     var body: some View {
-        VStack(spacing: 5) {
-            Image(systemName: "shippingbox")
-                .font(compact ? Font.title3 : Font.title2)
-                .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 4) {
+            StatusRing(status: ParcelStatus.created, size: compact ? 18 : 20)
+            Spacer(minLength: 0)
             Text(content.summary)
-                .font(.footnote.weight(.semibold))
+                .font(DSFont.bodyStrong)
+                .foregroundStyle(DS.text)
             Text(content.emptyHint)
-                .font(.caption2)
-                .foregroundStyle(.secondary)
+                .font(DSFont.meta)
+                .foregroundStyle(DS.text3)
         }
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .multilineTextAlignment(.leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }
 

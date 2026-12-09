@@ -7,27 +7,31 @@ import ParcelAppCore
 struct ParcelMapCard: View {
     @Environment(\.motionEnabled) private var motionEnabled
     let route: ParcelRoute
-    let tint: Color
 
     @State private var camera: MapCameraPosition = .automatic
     @State private var didAnimate: Bool = false
 
+    /// Trasa w kolorze „w drodze” — tym samym, którym lista oznacza paczki w transporcie.
+    private var tint: Color { DS.accentFill }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Text("Trasa")
-                    .font(.headline)
-                Spacer()
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .firstTextBaseline) {
+                DSSectionLabel(title: "Trasa")
+                Spacer(minLength: 8)
                 Text(caption)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .font(DSFont.secondary)
+                    .foregroundStyle(DS.text3)
+                    .lineLimit(1)
             }
             map
-                .frame(height: 230)
-                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .frame(height: 220)
+                .clipShape(RoundedRectangle(cornerRadius: DS.radius, style: .continuous))
+                .overlay {
+                    RoundedRectangle(cornerRadius: DS.radius, style: .continuous)
+                        .strokeBorder(DS.line, lineWidth: DS.hairline)
+                }
         }
-        .padding(Theme.cardPadding)
-        .cardBackground()
         .onAppear {
             flyIn()
         }

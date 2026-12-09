@@ -22,18 +22,27 @@ struct SettingsScreen: View {
             ScrollViewReader { proxy in
                 Form {
                     appearanceSection
+                        .dsFormRow()
                     notificationSection
+                        .dsFormRow()
                     refreshSection
+                        .dsFormRow()
                     listSection
+                        .dsFormRow()
                     moreSection
+                        .dsFormRow()
                     dataSection
+                        .dsFormRow()
                     aboutSection
+                        .dsFormRow()
                 }
+                .dsForm()
                 .task(id: router.demoAnchor) {
                     await scrollToDemoAnchor(proxy)
                 }
             }
             .navigationTitle("Ustawienia")
+            .toolbarTitleDisplayMode(.inlineLarge)
             .navigationDestination(isPresented: router.demoBinding("api-keys")) {
                 APIKeysScreen()
             }
@@ -81,7 +90,7 @@ struct SettingsScreen: View {
     // MARK: Wygląd
 
     private var appearanceSection: some View {
-        Section("Wygląd") {
+        Section {
             Picker("Motyw", selection: binding(\.theme)) {
                 ForEach(ThemeMode.allCases, id: \.self) { mode in
                     Text(mode.title).tag(mode)
@@ -90,6 +99,8 @@ struct SettingsScreen: View {
             .pickerStyle(.segmented)
             Toggle("Ogranicz animacje", isOn: binding(\.reduceMotion))
             Toggle("Haptyka", isOn: binding(\.hapticsEnabled))
+        } header: {
+            DSSectionLabel(title: "Wygląd")
         }
     }
 
@@ -103,8 +114,8 @@ struct SettingsScreen: View {
                         openURL(url)
                     }
                 } label: {
-                    Label("Powiadomienia są wyłączone w systemie — otwórz Ustawienia", systemImage: "bell.slash.fill")
-                        .foregroundStyle(Color.orange)
+                    Label("Powiadomienia są wyłączone w systemie — otwórz Ustawienia", systemImage: "bell.slash")
+                        .labelStyle(DSRowLabelStyle(tone: .warning))
                 }
             } else if authorization == .notDetermined {
                 Button {
@@ -112,7 +123,7 @@ struct SettingsScreen: View {
                         await requestAuthorization()
                     }
                 } label: {
-                    Label("Zezwól na powiadomienia", systemImage: "bell.badge.fill")
+                    Label("Zezwól na powiadomienia", systemImage: "bell.badge")
                 }
             }
             Toggle("Powiadomienia o paczkach", isOn: binding(\.notificationsEnabled))
@@ -123,6 +134,7 @@ struct SettingsScreen: View {
                     }
                 }
                 Toggle("Nowa paczka na koncie", isOn: binding(\.notifyNewParcel))
+                Toggle("Paczki wysłane", isOn: binding(\.notifySentParcels))
                 Toggle("Kod odbioru w treści powiadomienia", isOn: binding(\.showPickupCodeInNotification))
                 Toggle("Przypomnienie o terminie odbioru", isOn: binding(\.pickupReminderEnabled))
                 if store.settings.pickupReminderEnabled {
@@ -142,9 +154,9 @@ struct SettingsScreen: View {
                 Label("Wyślij testowe powiadomienie", systemImage: "paperplane")
             }
         } header: {
-            Text("Powiadomienia")
+            DSSectionLabel(title: "Powiadomienia")
         } footer: {
-            Text("Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno.")
+            Text("Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.")
         }
     }
 
@@ -179,7 +191,7 @@ struct SettingsScreen: View {
             }
             .disabled(store.isRefreshing)
         } header: {
-            Text("Sprawdzanie paczek")
+            DSSectionLabel(title: "Sprawdzanie paczek")
         } footer: {
             Text("Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.")
         }
@@ -203,7 +215,7 @@ struct SettingsScreen: View {
                 }
             }
         } header: {
-            Text("Lista paczek")
+            DSSectionLabel(title: "Lista paczek")
         } footer: {
             Text("Doręczone paczki zostają wśród aktywnych przez wybrany czas, potem trafiają do zakończonych. Martwa etykieta to przesyłka utworzona przez sprzedawcę, która od tygodnia nie ruszyła z miejsca. Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje.")
         }
@@ -235,7 +247,7 @@ struct SettingsScreen: View {
                 Label("Dziennik synchronizacji", systemImage: "stethoscope")
             }
         } header: {
-            Text("Więcej")
+            DSSectionLabel(title: "Więcej")
         }
     }
 
@@ -271,9 +283,10 @@ struct SettingsScreen: View {
                 showsEraseConfirmation = true
             } label: {
                 Label("Usuń wszystkie dane", systemImage: "trash")
+                    .labelStyle(DSRowLabelStyle(tone: .destructive))
             }
         } header: {
-            Text("Dane")
+            DSSectionLabel(title: "Dane")
         } footer: {
             Text("iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.")
         }
@@ -289,11 +302,10 @@ struct SettingsScreen: View {
                 Toggle("Przypomnij przed wygaśnięciem buildu", isOn: binding(\.testFlightReminder))
             }
             if store.isDemo {
-                Label("Tryb demo — przykładowe dane, bez sieci", systemImage: "sparkles")
-                    .foregroundStyle(.secondary)
+                Label("Tryb demo — przykładowe dane, bez sieci", systemImage: "play.rectangle")
             }
         } header: {
-            Text("O aplikacji")
+            DSSectionLabel(title: "O aplikacji")
         } footer: {
             Text("Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.")
         }
@@ -424,38 +436,43 @@ struct APIKeysScreen: View {
             Section {
                 SecureField("DHL-API-Key", text: $keys.dhlAPIKey)
             } header: {
-                Text("DHL")
+                DSSectionLabel(title: "DHL")
             } footer: {
                 Text("Darmowy klucz „Shipment Tracking – Unified” z developer.dhl.com (250 zapytań dziennie). Paczki z konta DHL (logowanie numerem) działają bez klucza.")
             }
+            .dsFormRow()
             Section {
                 TextField("Client ID", text: $keys.upsClientID)
                 SecureField("Client Secret", text: $keys.upsClientSecret)
             } header: {
-                Text("UPS")
+                DSSectionLabel(title: "UPS")
             } footer: {
                 Text("Dane aplikacji z developer.ups.com (produkt Tracking).")
             }
+            .dsFormRow()
             Section {
                 TextField("API Key", text: $keys.fedexClientID)
                 SecureField("Secret Key", text: $keys.fedexClientSecret)
             } header: {
-                Text("FedEx")
+                DSSectionLabel(title: "FedEx")
             } footer: {
                 Text("Dane projektu z developer.fedex.com (Track API). Bez nich aplikacja śledzi tylko krajowe przesyłki FedEx Polska.")
             }
+            .dsFormRow()
             Section {
                 Button {
                     store.setAPIKeys(keys)
                     saved.toggle()
                 } label: {
-                    Label("Zapisz klucze", systemImage: "checkmark.circle.fill")
+                    Label("Zapisz klucze", systemImage: "checkmark")
                 }
                 .disabled(keys == store.apiKeys)
             } footer: {
                 Text("Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.")
             }
+            .dsFormRow()
         }
+        .dsForm()
         .textInputAutocapitalization(.never)
         .autocorrectionDisabled()
         .navigationTitle("Klucze API")

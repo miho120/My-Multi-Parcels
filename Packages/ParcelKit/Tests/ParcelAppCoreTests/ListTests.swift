@@ -88,9 +88,16 @@ import ParcelKit
     }
 
     @Test func defaultOrderPutsActionableFirst() {
+        // Domyślnie lista jest pogrupowana według statusu — każda z pięciu paczek jest tu na innym etapie.
         let snapshot = ListOrganizer.organize(input())
-        #expect(snapshot.sections.count == 1)
+        #expect(snapshot.sections.map(\.rows.count) == [1, 1, 1, 1, 1])
         #expect(snapshot.rows.map(\.trackingNumber) == ["111", "333", "222", "666", "444"])
+        // Bez grupowania kolejność jest ta sama, tylko w jednej sekcji.
+        var flat = ListPreferences()
+        flat.grouping = .none
+        let ungrouped = ListOrganizer.organize(input(flat))
+        #expect(ungrouped.sections.count == 1)
+        #expect(ungrouped.rows.map(\.trackingNumber) == ["111", "333", "222", "666", "444"])
         #expect(snapshot.visibleCount == 5)
         #expect(snapshot.toPickupCount == 1)
         #expect(snapshot.scopeCounts[.finished] == 2)
@@ -194,11 +201,13 @@ import ParcelKit
 
     @Test func sortOrders() {
         var prefs = ListPreferences()
+        prefs.grouping = .none
         prefs.sort = .name
         #expect(ListOrganizer.organize(input(prefs)).rows.map(\.title) == ["Allegro", "Decathlon", "IKEA", "OLX", "Zalando"])
         prefs.sortDescending = true
         #expect(ListOrganizer.organize(input(prefs)).rows.first?.title == "Zalando")
         prefs = ListPreferences()
+        prefs.grouping = .none
         prefs.sort = .carrier
         #expect(ListOrganizer.organize(input(prefs)).rows.map(\.carrier) == [.dpd, .dpd, .inpost, .inpost, .inpost])
     }
@@ -246,5 +255,16 @@ import ParcelKit
         #expect(ListOrganizer.badgeCount(input(prefs)) == 1)
         let id = Parcel.makeID(carrier: .inpost, number: "111")
         #expect(ListOrganizer.badgeCount(input(overrides: [id: ParcelOverride(id: id, isHidden: true)])) == 0)
+    }
+}
+
+@Suite struct CarrierSkinTests {
+    @Test func everyCarrierHasShortUniqueCode() {
+        let codes = Carrier.allCases.filter { $0 != .other }.map { CarrierSkin.skin(for: $0).code }
+        #expect(Set(codes).count == codes.count)
+        #expect(codes.allSatisfy { (2...3).contains($0.count) && $0 == $0.uppercased() })
+        #expect(CarrierSkin.skin(for: .other).code.isEmpty)
+        #expect(CarrierSkin.skin(for: .gls).codeInkHex == "#FFD101")
+        #expect(CarrierSkin.skin(for: .dpd).codeInkHex == "#FFFFFF")
     }
 }

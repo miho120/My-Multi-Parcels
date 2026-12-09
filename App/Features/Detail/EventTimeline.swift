@@ -3,10 +3,9 @@ import ParcelKit
 import ParcelAppCore
 
 /// Historia przesyłki jako oś czasu; wiersze pojawiają się kaskadowo.
-struct EventTimelineCard: View {
+struct EventTimeline: View {
     @Environment(\.motionEnabled) private var motionEnabled
     let entries: [HistoryEntry]
-    let tint: Color
 
     @State private var isVisible: Bool = false
     @State private var showsAll: Bool = false
@@ -22,13 +21,12 @@ struct EventTimelineCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("Historia")
-                .font(.headline)
+            DSSectionLabel(title: "Historia", count: entries.count)
                 .padding(.bottom, 14)
             ForEach(Array(shownEntries.enumerated()), id: \.element.id) { index, entry in
-                TimelineRow(entry: entry, isLast: index == shownEntries.count - 1, tint: tint)
+                TimelineRow(entry: entry, isLast: index == shownEntries.count - 1)
                     .opacity(isVisible ? 1 : 0)
-                    .offset(y: isVisible ? 0 : 14)
+                    .offset(y: isVisible ? 0 : 10)
                     .animation(rowAnimation(index), value: isVisible)
             }
             if entries.count > Self.collapsedCount {
@@ -37,16 +35,13 @@ struct EventTimelineCard: View {
                         showsAll.toggle()
                     }
                 } label: {
-                    Label(showsAll ? "Pokaż mniej" : "Pokaż wszystkie (\(entries.count))",
-                          systemImage: showsAll ? "chevron.up" : "chevron.down")
-                        .font(.subheadline.weight(.semibold))
+                    Label(showsAll ? "Pokaż mniej" : "Pokaż wszystkie", systemImage: showsAll ? "chevron.up" : "chevron.down")
                 }
-                .padding(.top, 4)
+                .buttonStyle(DSButtonStyle(kind: .secondary, expands: false, height: 36))
+                .padding(.top, 14)
             }
         }
-        .padding(Theme.cardPadding)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .cardBackground()
         .onAppear {
             isVisible = true
         }
@@ -54,65 +49,85 @@ struct EventTimelineCard: View {
 
     private func rowAnimation(_ index: Int) -> Animation? {
         guard motionEnabled else { return nil }
-        return Animation.spring(duration: 0.5, bounce: 0.2).delay(0.08 + Double(index) * 0.06)
+        return Animation.spring(duration: 0.45, bounce: 0.15).delay(0.06 + Double(index) * 0.05)
     }
 }
 
 struct TimelineRow: View {
     let entry: HistoryEntry
     let isLast: Bool
-    let tint: Color
 
-    private var dotColor: Color {
-        if let status = entry.status, status.isProblem {
-            return status.color
-        }
-        return entry.isLatest ? tint : Color.secondary.opacity(0.5)
+    private var isProblem: Bool {
+        entry.status?.isProblem ?? false
     }
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             rail
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(entry.title)
-                    .font(entry.isLatest ? Font.subheadline.weight(.bold) : Font.subheadline.weight(.medium))
-                    .foregroundStyle(entry.isLatest ? Color.primary : Color.primary.opacity(0.85))
+                    .font(entry.isLatest ? DSFont.bodyStrong : DSFont.body)
+                    .foregroundStyle(isProblem ? DS.red : (entry.isLatest ? DS.text : DS.text2))
                     .fixedSize(horizontal: false, vertical: true)
                 if let detail = entry.detail {
                     Text(detail)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .font(DSFont.secondary)
+                        .foregroundStyle(DS.text3)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Text(meta)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                if let place = entry.place {
+                    Text(place)
+                        .font(DSFont.secondary)
+                        .foregroundStyle(DS.text3)
+                }
             }
             .padding(.bottom, isLast ? 0 : 16)
-            Spacer(minLength: 0)
+            Spacer(minLength: 8)
+            Text(when)
+                .font(DSFont.meta)
+                .monospacedDigit()
+                .foregroundStyle(DS.text3)
+                .lineLimit(1)
+                .padding(.top, 2)
         }
     }
 
+    /// Szyna osi: linia łącząca zdarzenia i znacznik — pełny dla najnowszego, pusty dla starszych.
     private var rail: some View {
         ZStack(alignment: .top) {
             Rectangle()
-                .fill(Color.secondary.opacity(0.25))
-                .frame(width: 2)
+                .fill(DS.lineStrong)
+                .frame(width: 1)
                 .frame(maxHeight: .infinity)
-                .padding(.top, 14)
+                .padding(.top, 13)
                 .opacity(isLast ? 0 : 1)
-            Circle()
-                .fill(dotColor)
-                .frame(width: entry.isLatest ? 14 : 10, height: entry.isLatest ? 14 : 10)
-                .overlay {
-                    Circle().strokeBorder(Theme.cardBackground, lineWidth: 2)
-                }
-                .padding(.top, entry.isLatest ? 2 : 4)
+            marker
+                .padding(.top, 5)
         }
-        .frame(width: 16)
+        .frame(width: 11)
     }
 
-    private var meta: String {
+    @ViewBuilder
+    private var marker: some View {
+        if isProblem {
+            Circle()
+                .fill(DS.red)
+                .frame(width: 9, height: 9)
+        } else if entry.isLatest {
+            Circle()
+                .fill(DS.text)
+                .frame(width: 9, height: 9)
+        } else {
+            Circle()
+                .fill(DS.bg)
+                .frame(width: 9, height: 9)
+                .overlay {
+                    Circle().strokeBorder(DS.text4, lineWidth: 1.2)
+                }
+        }
+    }
+
+    private var when: String {
         var parts: [String] = []
         if let day = entry.dayText {
             parts.append(day)
@@ -120,9 +135,6 @@ struct TimelineRow: View {
         if let time = entry.timeText {
             parts.append(time)
         }
-        if let place = entry.place {
-            parts.append(place)
-        }
-        return parts.joined(separator: " · ")
+        return parts.joined(separator: " ")
     }
 }

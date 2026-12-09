@@ -15,9 +15,9 @@ struct RefreshParcelsIntent: AppIntent {
         if summary.skipped {
             text = "Paczki były sprawdzane przed chwilą."
         } else if summary.changes > 0 {
-            text = "Zmiany: \(summary.changes). Do odbioru: \(store.snapshot.toPickupCount)."
+            text = "Zmiany: \(summary.changes). Do odbioru: \(store.toPickupCount)."
         } else {
-            text = "Bez zmian. Do odbioru: \(store.snapshot.toPickupCount)."
+            text = "Bez zmian. Do odbioru: \(store.toPickupCount)."
         }
         return .result(dialog: IntentDialog(stringLiteral: text))
     }

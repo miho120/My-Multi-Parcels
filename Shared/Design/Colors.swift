@@ -36,6 +36,8 @@ extension CarrierSkin {
     var secondary: Color { Color(hex: secondaryHex) }
     var onPrimary: Color { Color(hex: onPrimaryHex) }
     var accent: Color { Color(hex: accentHex) }
+    /// Kolor liter kodu na kafelku przewoźnika.
+    var codeInk: Color { Color(hex: codeInkHex) }
 }
 
 extension ParcelStatus {

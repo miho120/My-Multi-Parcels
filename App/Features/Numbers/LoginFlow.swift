@@ -48,33 +48,30 @@ struct SMSLoginView: View {
     private var codeWasSent: Bool { pending != nil }
 
     var body: some View {
-        Form {
-            Section {
-                VStack(spacing: 14) {
-                    CarrierBadge(carrier: target.carrier, height: 44)
-                    Text(target.profile.displayName)
-                        .font(.headline)
-                    Text(PhoneNumber.formatted(target.profile.phone))
-                        .font(.title3.weight(.semibold))
-                        .monospacedDigit()
+        ScrollView {
+            VStack(alignment: .leading, spacing: 22) {
+                header
+                if codeWasSent {
+                    codeBlock
+                } else {
+                    sendBlock
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
-            } footer: {
+                if let errorText {
+                    Label(errorText, systemImage: "exclamationmark.triangle")
+                        .font(DSFont.body)
+                        .foregroundStyle(DS.red)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 Text("Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.")
+                    .font(DSFont.secondary)
+                    .foregroundStyle(DS.text3)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            if codeWasSent {
-                codeSection
-            } else {
-                sendSection
-            }
-            if let errorText {
-                Section {
-                    Label(errorText, systemImage: "exclamationmark.triangle.fill")
-                        .foregroundStyle(Color.red)
-                }
-            }
+            .padding(.horizontal, DS.margin)
+            .padding(.top, 16)
+            .padding(.bottom, 28)
         }
+        .dsScreenBackground()
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Anuluj") {
@@ -85,58 +82,64 @@ struct SMSLoginView: View {
         .successHaptics(trigger: didSucceed)
     }
 
-    private var sendSection: some View {
-        Section {
-            Button {
-                Task {
-                    await sendCode()
-                }
-            } label: {
-                HStack {
-                    Spacer()
-                    if isWorking {
-                        ProgressView()
-                    } else {
-                        Label("Wyślij kod SMS", systemImage: "message.fill")
-                            .font(.headline)
-                    }
-                    Spacer()
-                }
+    private var header: some View {
+        HStack(spacing: 14) {
+            CarrierTile(carrier: target.carrier, size: 46)
+            VStack(alignment: .leading, spacing: 4) {
+                ProfileTagLabel(name: target.profile.displayName, color: target.profile.color)
+                Text(PhoneNumber.formatted(target.profile.phone))
+                    .font(.system(size: 22, weight: .semibold, design: .monospaced))
+                    .foregroundStyle(DS.text)
             }
-            .disabled(isWorking)
+            Spacer(minLength: 0)
         }
     }
 
-    private var codeSection: some View {
-        Section {
+    private var sendBlock: some View {
+        Button {
+            Task {
+                await sendCode()
+            }
+        } label: {
+            if isWorking {
+                ProgressView()
+                    .tint(DS.bg)
+            } else {
+                Label("Wyślij kod SMS", systemImage: "message")
+            }
+        }
+        .buttonStyle(DSButtonStyle(kind: .primary))
+        .disabled(isWorking)
+    }
+
+    private var codeBlock: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            DSSectionLabel(title: "Kod weryfikacyjny")
             TextField("Kod z SMS-a", text: $code)
                 .keyboardType(.numberPad)
                 .textContentType(.oneTimeCode)
-                .font(.title2.weight(.semibold).monospacedDigit())
+                .font(.system(size: 26, weight: .semibold, design: .monospaced))
                 .multilineTextAlignment(.center)
                 .focused($codeFocused)
+                .frame(height: 58)
+                .dsCard(radius: DS.controlRadius)
             Button {
                 Task {
                     await confirm()
                 }
             } label: {
-                HStack {
-                    Spacer()
-                    if isWorking {
-                        ProgressView()
-                    } else {
-                        Label("Zaloguj", systemImage: "checkmark.circle.fill")
-                            .font(.headline)
-                    }
-                    Spacer()
+                if isWorking {
+                    ProgressView()
+                        .tint(DS.bg)
+                } else {
+                    Text("Zaloguj")
                 }
             }
+            .buttonStyle(DSButtonStyle(kind: .primary))
             .disabled(isWorking || code.trimmingCharacters(in: .whitespaces).count < 4)
             TimelineView(.periodic(from: Date(), by: 1)) { context in
                 resendButton(now: context.date)
             }
-        } header: {
-            Text("Kod weryfikacyjny")
         }
     }
 
@@ -148,9 +151,9 @@ struct SMSLoginView: View {
             }
         } label: {
             Text(remaining > 0 ? "Wyślij ponownie za \(remaining) s" : "Wyślij kod ponownie")
-                .font(.subheadline)
                 .monospacedDigit()
         }
+        .buttonStyle(DSButtonStyle(kind: .secondary))
         .disabled(isWorking || remaining > 0)
     }
 
@@ -219,9 +222,10 @@ struct WebLoginView: View {
     var body: some View {
         VStack(spacing: 0) {
             hint
-            Divider()
+            Hairline()
             browser
         }
+        .dsScreenBackground()
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Anuluj") {
@@ -248,15 +252,18 @@ struct WebLoginView: View {
     }
 
     private var hint: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "lock.shield.fill")
-                .foregroundStyle(Color.green)
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "lock")
+                .font(DSFont.secondaryStrong)
+                .foregroundStyle(DS.green)
+                .padding(.top, 1)
             Text(hintText)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+                .font(DSFont.secondary)
+                .foregroundStyle(DS.text2)
+                .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, Theme.screenPadding)
+        .padding(.horizontal, DS.margin)
         .padding(.vertical, 10)
     }
 
@@ -278,14 +285,14 @@ struct WebLoginView: View {
                 Button("Spróbuj ponownie") {
                     restart()
                 }
-                .buttonStyle(.glassProminent)
-                .tint(Theme.brandFill)
+                .buttonStyle(DSButtonStyle(kind: .primary, expands: false))
             }
         } else if isFinishing {
             VStack(spacing: 12) {
                 ProgressView()
                 Text("Kończę logowanie…")
-                    .foregroundStyle(.secondary)
+                    .font(DSFont.body)
+                    .foregroundStyle(DS.text2)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if let pending, let request = pending.webRequest {

@@ -3,18 +3,8 @@ import UIKit
 import ParcelKit
 import ParcelAppCore
 
-/// Wspólne wymiary i kolory tła.
-enum Theme {
-    static let cardRadius: CGFloat = 22
-    static let cardPadding: CGFloat = 14
-    static let screenPadding: CGFloat = 16
-
-    static var screenBackground: Color { Color(uiColor: .systemGroupedBackground) }
-    static var cardBackground: Color { Color(uiColor: .secondarySystemGroupedBackground) }
-    static var subtleFill: Color { Color(uiColor: .tertiarySystemFill) }
-    /// Wypełnienie wyróżnionych przycisków — to samo w obu motywach, żeby biały tekst zawsze był czytelny.
-    static let brandFill: Color = Color(hex: "#4F46E5")
-}
+// Kolory, typografia i wymiary są w `Shared/Design/Tokens.swift` (wspólne z widżetem).
+// Tutaj: ruch, haptyka i klocki, z których składają się ekrany aplikacji.
 
 // MARK: - Ruch i haptyka
 
@@ -82,44 +72,315 @@ extension View {
         modifier(SuccessHaptics(trigger: trigger))
     }
 
-    /// Karta: zaokrąglone tło w kolorze grupy.
-    func cardBackground(radius: CGFloat = Theme.cardRadius) -> some View {
+    /// Tło ekranu w kolorze systemu wizualnego (pod listą albo przewijaną treścią).
+    func dsScreenBackground() -> some View {
+        background {
+            DS.bg.ignoresSafeArea()
+        }
+    }
+
+    /// Wyniesiona powierzchnia z cienkim obrysem: karta kodu, grupa wierszy, podpowiedź.
+    func dsCard(radius: CGFloat = DS.radius) -> some View {
         background {
             RoundedRectangle(cornerRadius: radius, style: .continuous)
-                .fill(Theme.cardBackground)
+                .fill(DS.surface)
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: radius, style: .continuous)
+                .strokeBorder(DS.line, lineWidth: DS.hairline)
+        }
+    }
+
+    /// Wiersz listy na tle ekranu: bez systemowych separatorów i wcięć — treść sama trzyma marginesy.
+    func dsListRow() -> some View {
+        self
+            .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+            .listRowSeparator(.hidden)
+            .listRowBackground(DS.bg)
+    }
+
+    /// Wiersz formularza na wyniesionej powierzchni (ustawienia, edytory). Działa także na całej sekcji.
+    func dsFormRow() -> some View {
+        self
+            .listRowBackground(DS.surface)
+            .listRowSeparatorTint(DS.line)
+    }
+
+    /// Formularz w systemie wizualnym: tło ekranu, spokojne etykiety wierszy, przełączniki w kolorze akcentu.
+    func dsForm() -> some View {
+        self
+            .scrollContentBackground(.hidden)
+            .dsScreenBackground()
+            .labelStyle(DSRowLabelStyle())
+            .tint(DS.accentFill)
+    }
+}
+
+// MARK: - Klocki
+
+/// Etykieta sekcji: mały, spokojny napis z opcjonalnym licznikiem.
+struct DSSectionLabel: View {
+    let title: String
+    var count: Int?
+
+    var body: some View {
+        HStack(spacing: 7) {
+            Text(title)
+                .foregroundStyle(DS.text3)
+            if let count {
+                Text("\(count)")
+                    .monospacedDigit()
+                    .foregroundStyle(DS.text4)
+                    .contentTransition(.numericText())
+            }
+        }
+        .font(DSFont.label)
+        .textCase(nil)
+    }
+}
+
+/// Przycisk systemu wizualnego: główny (odwrócony kontrast) albo zwykły (wypełnienie kontrolki).
+struct DSButtonStyle: ButtonStyle {
+    enum Kind {
+        case primary
+        case secondary
+        case destructive
+    }
+
+    var kind: Kind = .secondary
+    /// Rozciąga przycisk na całą dostępną szerokość.
+    var expands: Bool = true
+    var height: CGFloat = 44
+
+    func makeBody(configuration: Configuration) -> some View {
+        DSButtonBody(configuration: configuration, kind: kind, expands: expands, height: height)
+    }
+}
+
+/// Wygląd przycisku jako osobny widok — tylko widok może odczytać ze środowiska, czy przycisk jest aktywny.
+private struct DSButtonBody: View {
+    @Environment(\.isEnabled) private var isEnabled
+    let configuration: ButtonStyleConfiguration
+    let kind: DSButtonStyle.Kind
+    let expands: Bool
+    let height: CGFloat
+
+    var body: some View {
+        configuration.label
+            .font(DSFont.bodyStrong)
+            .lineLimit(1)
+            .foregroundStyle(ink)
+            .padding(.horizontal, 14)
+            .frame(maxWidth: expands ? CGFloat.infinity : nil)
+            .frame(height: height)
+            .background {
+                RoundedRectangle(cornerRadius: DS.controlRadius, style: .continuous)
+                    .fill(kind == .primary ? DS.text : DS.fill)
+            }
+            .opacity(opacity)
+            .animation(.snappy(duration: 0.15), value: configuration.isPressed)
+    }
+
+    private var opacity: Double {
+        if !isEnabled { return 0.38 }
+        return configuration.isPressed ? 0.72 : 1
+    }
+
+    private var ink: Color {
+        switch kind {
+        case .primary: return DS.bg
+        case .secondary: return DS.text
+        case .destructive: return DS.red
         }
     }
 }
 
-// MARK: - Liquid Glass
+/// Wiersz listy jako przycisk: podświetlenie całego wiersza przy dotknięciu.
+struct RowButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .background {
+                configuration.isPressed ? DS.surface : Color.clear
+            }
+            .animation(.snappy(duration: 0.15), value: configuration.isPressed)
+    }
+}
 
-/// Chip na systemowym szkle: włączony jest wypełniony kolorem, wyłączony — przezroczysty.
-/// Celowo korzysta ze stylów przycisków `.glass` / `.glassProminent`: własne `glassEffect` w przewijanym
-/// pasku potrafiło w ogóle się nie narysować.
-struct GlassChip<Content: View>: View {
+/// Chip właściwości: mała etykieta na wypełnieniu kontrolki (status, numer, sposób dostawy).
+struct PropertyChip<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        HStack(spacing: 6) {
+            content()
+        }
+        .font(DSFont.label)
+        .foregroundStyle(DS.text)
+        .lineLimit(1)
+        .padding(.horizontal, 10)
+        .frame(height: 30)
+        .background {
+            RoundedRectangle(cornerRadius: DS.chipRadius, style: .continuous)
+                .fill(DS.fill)
+        }
+    }
+}
+
+/// Chip filtra: zaznaczony ma odwrócony kontrast, niezaznaczony — tylko obrys.
+struct FilterChip<Content: View>: View {
     let isOn: Bool
-    let tint: Color
     let action: () -> Void
     @ViewBuilder let content: () -> Content
 
     var body: some View {
-        if isOn {
-            Button(action: action) {
-                label
+        Button(action: action) {
+            HStack(spacing: 6) {
+                content()
             }
-            .buttonStyle(.glassProminent)
-            .tint(tint)
-        } else {
-            Button(action: action) {
-                label
+            .font(DSFont.label)
+            .lineLimit(1)
+            .foregroundStyle(isOn ? DS.bg : DS.text2)
+            .padding(.horizontal, 10)
+            .frame(height: 30)
+            .background {
+                RoundedRectangle(cornerRadius: DS.chipRadius, style: .continuous)
+                    .fill(isOn ? DS.text : Color.clear)
             }
-            .buttonStyle(.glass)
+            .overlay {
+                RoundedRectangle(cornerRadius: DS.chipRadius, style: .continuous)
+                    .strokeBorder(isOn ? Color.clear : DS.lineStrong, lineWidth: DS.hairline)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isOn ? AccessibilityTraits.isSelected : AccessibilityTraits())
+    }
+}
+
+/// Zakładki tekstowe: zaznaczona dostaje wypełnienie, pozostałe są samym napisem.
+struct TextTab: View {
+    let title: String
+    let count: Int
+    let isOn: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text(title)
+                    .foregroundStyle(isOn ? DS.text : DS.text3)
+                if count > 0 {
+                    Text("\(count)")
+                        .monospacedDigit()
+                        .foregroundStyle(isOn ? DS.text3 : DS.text4)
+                        .contentTransition(.numericText())
+                }
+            }
+            .font(DSFont.bodyStrong)
+            .lineLimit(1)
+            .padding(.horizontal, 12)
+            .frame(height: 34)
+            .background {
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(isOn ? DS.fill : Color.clear)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isOn ? AccessibilityTraits.isSelected : AccessibilityTraits())
+    }
+}
+
+/// Etykieta wiersza ustawień: spokojna ikona i tekst w kolorze treści (zamiast systemowego koloru akcentu).
+struct DSRowLabelStyle: LabelStyle {
+    enum Tone {
+        case normal
+        case warning
+        case destructive
+    }
+
+    var tone: Tone = .normal
+
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 12) {
+            configuration.icon
+                .font(DSFont.body)
+                .foregroundStyle(iconColor)
+                .frame(width: 22)
+            configuration.title
+                .foregroundStyle(titleColor)
         }
     }
 
-    private var label: some View {
-        content()
-            .font(.subheadline.weight(.semibold))
-            .lineLimit(1)
+    private var iconColor: Color {
+        switch tone {
+        case .normal: return DS.text3
+        case .warning: return DS.amberText
+        case .destructive: return DS.red
+        }
+    }
+
+    private var titleColor: Color {
+        switch tone {
+        case .normal: return DS.text
+        case .warning: return DS.text
+        case .destructive: return DS.red
+        }
+    }
+}
+
+/// Cienka linia oddzielająca wiersze.
+struct Hairline: View {
+    var body: some View {
+        Rectangle()
+            .fill(DS.line)
+            .frame(height: DS.hairline)
+    }
+}
+
+/// Układ zawijany: elementy stoją w wierszu, a gdy brakuje miejsca — przechodzą do następnego (chipy właściwości).
+struct FlowLayout: Layout {
+    var spacing: CGFloat = 8
+    var lineSpacing: CGFloat = 8
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) -> CGSize {
+        let maxWidth: CGFloat = proposal.width ?? CGFloat.greatestFiniteMagnitude
+        let frames: [CGRect] = arrange(maxWidth: maxWidth, subviews: subviews)
+        var width: CGFloat = 0
+        var height: CGFloat = 0
+        for frame in frames {
+            width = max(width, frame.maxX)
+            height = max(height, frame.maxY)
+        }
+        return CGSize(width: width, height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) {
+        let frames: [CGRect] = arrange(maxWidth: bounds.width, subviews: subviews)
+        for (index, subview) in subviews.enumerated() {
+            let frame: CGRect = frames[index]
+            subview.place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY),
+                          proposal: ProposedViewSize(width: frame.width, height: frame.height))
+        }
+    }
+
+    private func arrange(maxWidth: CGFloat, subviews: Subviews) -> [CGRect] {
+        var frames: [CGRect] = []
+        var x: CGFloat = 0
+        var y: CGFloat = 0
+        var rowHeight: CGFloat = 0
+        for subview in subviews {
+            let size: CGSize = subview.sizeThatFits(ProposedViewSize.unspecified)
+            let width: CGFloat = min(size.width, maxWidth)
+            if x > 0, x + width > maxWidth {
+                x = 0
+                y += rowHeight + lineSpacing
+                rowHeight = 0
+            }
+            frames.append(CGRect(x: x, y: y, width: width, height: size.height))
+            x += width + spacing
+            rowHeight = max(rowHeight, size.height)
+        }
+        return frames
     }
 }

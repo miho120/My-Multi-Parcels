@@ -16,6 +16,7 @@ struct ParcelListScreen: View {
         NavigationStack(path: $router.parcelPath) {
             listContent
                 .navigationTitle("Paczki")
+                .toolbarTitleDisplayMode(.inlineLarge)
                 .navigationDestination(for: ParcelLink.self) { link in
                     ParcelDetailScreen(parcelID: link.id)
                         .navigationTransition(.zoom(sourceID: link.id, in: zoomNamespace))
@@ -42,11 +43,11 @@ struct ParcelListScreen: View {
         List {
             if !store.accountsNeedingLogin.isEmpty {
                 LoginNeededBanner()
-                    .plainCardRow()
+                    .dsListRow()
             }
             if store.snapshot.isEmpty {
                 EmptyParcelsView()
-                    .plainCardRow()
+                    .dsListRow()
             }
             ForEach(store.snapshot.sections) { section in
                 Section {
@@ -57,22 +58,22 @@ struct ParcelListScreen: View {
                     }
                 } header: {
                     if store.listPrefs.grouping != .none {
-                        ParcelSectionHeader(section: section) {
+                        ParcelSectionHeader(section: section, direction: store.listPrefs.direction) {
                             withMotion(motionEnabled) {
                                 store.toggleSection(section.id)
                             }
                         }
                     }
                 }
+                .listSectionSeparator(.hidden)
             }
             listFooter
-                .plainCardRow()
+                .dsListRow()
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
-        .background {
-            Theme.screenBackground.ignoresSafeArea()
-        }
+        .environment(\.defaultMinListRowHeight, 10)
+        .dsScreenBackground()
         .safeAreaInset(edge: .top, spacing: 0) {
             // Przy pierwszym uruchomieniu (bez paczek i numerów) filtry nie mają czego filtrować.
             if !store.parcels.isEmpty || !store.profiles.isEmpty {
@@ -90,18 +91,18 @@ struct ParcelListScreen: View {
         Button {
             router.parcelPath.append(ParcelLink(id: row.id))
         } label: {
-            ParcelCard(row: row)
+            ParcelRow(row: row)
         }
-        .buttonStyle(CardButtonStyle())
+        .buttonStyle(RowButtonStyle())
         .matchedTransitionSource(id: row.id, in: zoomNamespace)
-        .plainCardRow()
+        .dsListRow()
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
             Button {
                 toggleHidden(row)
             } label: {
                 Label(row.isHidden ? "Pokaż" : "Ukryj", systemImage: row.isHidden ? "eye" : "eye.slash")
             }
-            .tint(Color.gray)
+            .tint(DS.text3)
         }
         .swipeActions(edge: .leading, allowsFullSwipe: false) {
             Button {
@@ -109,7 +110,7 @@ struct ParcelListScreen: View {
             } label: {
                 Label("Nazwa", systemImage: "pencil")
             }
-            .tint(Color.indigo)
+            .tint(DS.accentFill)
         }
         .contextMenu {
             rowMenu(row)
@@ -137,7 +138,7 @@ struct ParcelListScreen: View {
             Button {
                 UIPasteboard.general.string = code
             } label: {
-                Label("Kopiuj kod odbioru", systemImage: "key")
+                Label(row.direction == .outgoing ? "Kopiuj kod nadania" : "Kopiuj kod odbioru", systemImage: "key")
             }
         }
         if row.isManual {
@@ -166,10 +167,10 @@ struct ParcelListScreen: View {
                 }
             } label: {
                 Label("Ukryte: \(store.snapshot.hiddenCount) — pokaż", systemImage: "eye.slash")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .font(DSFont.secondary)
+                    .foregroundStyle(DS.text3)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 6)
+                    .padding(.top, 14)
             }
             .buttonStyle(.plain)
         }
@@ -194,67 +195,59 @@ struct ParcelListScreen: View {
     }
 }
 
-extension View {
-    /// Wiersz listy bez separatorów i tła — treść sama rysuje kartę.
-    func plainCardRow() -> some View {
-        self
-            .listRowInsets(EdgeInsets(top: 6, leading: Theme.screenPadding, bottom: 6, trailing: Theme.screenPadding))
-            .listRowSeparator(.hidden)
-            .listRowBackground(Color.clear)
-    }
-}
-
-/// Lekkie „wciśnięcie” karty przy dotknięciu.
-struct CardButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.975 : 1)
-            .animation(.snappy(duration: 0.2), value: configuration.isPressed)
-    }
-}
-
 /// Nagłówek grupy: znak, tytuł, licznik i zwijanie.
 struct ParcelSectionHeader: View {
     let section: ParcelSection
+    var direction: ParcelDirection = .incoming
     let toggle: () -> Void
 
     var body: some View {
         Button(action: toggle) {
-            HStack(spacing: 8) {
+            HStack(spacing: 7) {
                 icon
-                Text(section.title)
-                    .font(.headline)
-                    .foregroundStyle(.primary)
-                Text("\(section.rows.count)")
-                    .font(.subheadline.weight(.semibold))
-                    .monospacedDigit()
-                    .foregroundStyle(.secondary)
-                    .contentTransition(.numericText())
+                DSSectionLabel(title: section.title, count: section.rows.count)
                 Spacer()
                 Image(systemName: "chevron.down")
-                    .font(.footnote.weight(.bold))
-                    .foregroundStyle(.tertiary)
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(DS.text4)
                     .rotationEffect(.degrees(section.isCollapsed ? -90 : 0))
             }
-            .padding(.vertical, 4)
+            .padding(.horizontal, DS.margin)
+            .padding(.top, 14)
+            .padding(.bottom, 6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background {
+                DS.bg
+            }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .textCase(nil)
+        .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
     }
 
+    /// Znak grupy: status (dla grup po statusie), kafelek przewoźnika albo kropka numeru.
     @ViewBuilder
     private var icon: some View {
         if let carrier = section.carrier {
-            CarrierDot(carrier: carrier, size: 24)
+            CarrierTile(carrier: carrier, size: 18)
         } else if let hex = section.colorHex {
             Circle()
-                .fill(Color(hex: hex).gradient)
-                .frame(width: 14, height: 14)
+                .fill(Color(hex: hex))
+                .frame(width: 8, height: 8)
+        } else if let status = sectionStatus {
+            StatusRing(status: status, direction: direction, size: 13)
         } else if let symbol = section.symbol {
             Image(systemName: symbol)
-                .foregroundStyle(.secondary)
+                .font(DSFont.meta)
+                .foregroundStyle(DS.text3)
         }
+    }
+
+    /// Status reprezentujący grupę „po statusie” (identyfikator sekcji to `status:<ranga>`).
+    private var sectionStatus: ParcelStatus? {
+        guard section.id.hasPrefix("status:") else { return nil }
+        return section.rows.first?.status
     }
 }
 
@@ -269,23 +262,22 @@ struct RefreshStatusLine: View {
                     .controlSize(.small)
                 Text("Sprawdzam paczki…")
             } else if let date = store.lastRefreshAt {
-                Image(systemName: "checkmark.circle")
                 TimelineView(.periodic(from: Date(), by: 30)) { context in
                     Text("Sprawdzono \(DayFormatter().ago(date, now: context.date))")
                 }
             } else if store.isDemo {
-                Image(systemName: "sparkles")
                 Text("Tryb demo — przykładowe dane")
             }
         }
-        .font(.footnote)
-        .foregroundStyle(.secondary)
+        .font(DSFont.meta)
+        .foregroundStyle(DS.text4)
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 4)
+        .padding(.top, 18)
+        .padding(.bottom, 8)
     }
 }
 
-/// Baner: któreś konto wymaga ponownego logowania.
+/// Wiersz-ostrzeżenie: któreś konto wymaga ponownego logowania.
 struct LoginNeededBanner: View {
     @Environment(AppStore.self) private var store
     @Environment(AppRouter.self) private var router
@@ -294,40 +286,37 @@ struct LoginNeededBanner: View {
         Button {
             router.tab = .numbers
         } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "person.badge.key.fill")
-                    .font(.title3)
-                    .foregroundStyle(Color.orange)
-                    .symbolEffect(.wiggle, options: .nonRepeating)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Wymagane ponowne logowanie")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.primary)
-                    Text(names)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(2)
-                }
-                Spacer()
+            HStack(spacing: 10) {
+                Image(systemName: "exclamationmark.triangle")
+                    .font(DSFont.bodyStrong)
+                    .foregroundStyle(DS.amberText)
+                Text(message)
+                    .font(DSFont.secondary)
+                    .foregroundStyle(DS.text2)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+                Spacer(minLength: 4)
                 Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.bold))
-                    .foregroundStyle(.tertiary)
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(DS.text4)
             }
-            .padding(Theme.cardPadding)
-            .background {
-                RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous)
-                    .fill(Color.orange.opacity(0.14))
-            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 11)
+            .dsCard(radius: DS.controlRadius)
+            .padding(.horizontal, DS.margin - 2)
+            .padding(.top, 4)
+            .padding(.bottom, 6)
         }
-        .buttonStyle(CardButtonStyle())
+        .buttonStyle(.plain)
     }
 
-    private var names: String {
+    private var message: String {
         let carriers: [String] = store.accountsNeedingLogin.map { $0.carrier.displayName }
         var unique: [String] = []
         for name in carriers where !unique.contains(name) {
             unique.append(name)
         }
-        return unique.joined(separator: ", ")
+        let verb: String = unique.count == 1 ? "wymaga" : "wymagają"
+        return "\(unique.joined(separator: ", ")) \(verb) ponownego logowania"
     }
 }

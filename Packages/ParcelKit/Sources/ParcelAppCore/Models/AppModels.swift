@@ -287,7 +287,7 @@ public enum StatusScope: String, Codable, CaseIterable, Sendable {
 public struct ListPreferences: Codable, Equatable, Sendable {
     public var sort: ParcelSortOrder = .eta
     public var sortDescending: Bool = false
-    public var grouping: GroupKey = .none
+    public var grouping: GroupKey = .status
     public var scope: StatusScope = .active
     /// Która lista jest otwarta: paczki do użytkownika czy nadane przez niego.
     public var direction: ParcelDirection = .incoming

@@ -152,6 +152,10 @@ public struct ParcelDetailModel: Sendable, Equatable {
     public var stage: Int
     /// Jedno zdanie pod statusem: termin, miejsce odbioru albo data doręczenia.
     public var summary: String?
+    /// Podpis terminu dostawy („Planowana dostawa”, „Szacowana dostawa”); `nil`, gdy przewoźnik i wyliczenie milczą.
+    public var summaryCaption: String?
+    /// Sam termin („jutro 10:00–14:00”) albo — bez terminu — to, co wiersz listy pokazuje obok statusu.
+    public var summaryValue: String?
     public var isUrgent: Bool
     public var tags: [ProfileTag]
     public var pickupCode: String?
@@ -189,6 +193,8 @@ public enum DetailBuilder {
         }
 
         var summary = row.timeText
+        var summaryCaption: String?
+        var summaryValue = row.timeText
         if parcel.status == .readyForPickup, let name = parcel.pickupPoint?.name?.nilIfBlank {
             summary = [name, row.timeText].compactMap { $0 }.joined(separator: " · ")
         } else if let eta = row.eta {
@@ -198,6 +204,8 @@ public enum DetailBuilder {
                 text = formatter.fullDate(eta.from)
             }
             summary = "\(prefix): \(text)"
+            summaryCaption = prefix
+            summaryValue = text
         }
 
         var facts: [DetailFact] = []
@@ -265,6 +273,8 @@ public enum DetailBuilder {
             statusText: row.statusText,
             stage: row.stage,
             summary: summary,
+            summaryCaption: summaryCaption,
+            summaryValue: summaryValue,
             isUrgent: row.isUrgent,
             tags: row.tags,
             pickupCode: showCode ? parcel.pickupCode?.nilIfBlank : nil,

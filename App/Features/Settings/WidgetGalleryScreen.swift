@@ -29,17 +29,20 @@ struct WidgetGalleryScreen: View {
                 preview(.large, content: content)
                 notes
             }
-            .padding(Theme.screenPadding)
+            .padding(.horizontal, DS.margin)
+            .padding(.top, 8)
+            .padding(.bottom, 28)
         }
-        .background(Theme.screenBackground)
+        .dsScreenBackground()
         .navigationTitle("Widżety")
         .navigationBarTitleDisplayMode(.inline)
     }
 
     private var intro: some View {
         Text("Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez otwierania aplikacji.")
-            .font(.subheadline)
-            .foregroundStyle(.secondary)
+            .font(DSFont.body)
+            .foregroundStyle(DS.text2)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     private func preview(_ size: ParcelWidgetSize, content: WidgetContent) -> some View {
@@ -55,26 +58,25 @@ struct WidgetGalleryScreen: View {
                 .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                 .overlay {
                     RoundedRectangle(cornerRadius: 24, style: .continuous)
-                        .strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.5)
+                        .strokeBorder(DS.lineStrong, lineWidth: DS.hairline)
                 }
-                .shadow(color: Color.black.opacity(0.10), radius: 12, y: 5)
                 .allowsHitTesting(false)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text("Podgląd widżetu: \(size.title)"))
             VStack(alignment: .leading, spacing: 1) {
                 Text(size.title)
-                    .font(.subheadline.weight(.semibold))
+                    .font(DSFont.bodyStrong)
+                    .foregroundStyle(DS.text)
                 Text(size.caption)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .font(DSFont.secondary)
+                    .foregroundStyle(DS.text3)
             }
         }
     }
 
     private var steps: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Jak dodać")
-                .font(.subheadline.weight(.semibold))
+            DSSectionLabel(title: "Jak dodać")
             step(1, "Przytrzymaj puste miejsce na ekranie początkowym.")
             step(2, "Stuknij „Edytuj”, potem „Dodaj widżet”.")
             step(3, "Wybierz Multi Parcels i rozmiar.")
@@ -85,14 +87,12 @@ struct WidgetGalleryScreen: View {
     private func step(_ number: Int, _ text: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             Text("\(number)")
-                .font(.caption.weight(.bold))
-                .foregroundStyle(Color.white)
-                .frame(width: 20, height: 20)
-                .background {
-                    Circle().fill(Theme.brandFill)
-                }
+                .font(DSFont.metaMono)
+                .foregroundStyle(DS.text3)
+                .frame(width: 14, alignment: .leading)
             Text(text)
-                .font(.footnote)
+                .font(DSFont.secondary)
+                .foregroundStyle(DS.text2)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -104,20 +104,20 @@ struct WidgetGalleryScreen: View {
             note("arrow.clockwise", "Statusy odświeżają się razem z aplikacją; terminy („dziś”, „jutro”) widżet przelicza sam.")
             note("lock.iphone", "Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.")
         }
-        .padding(Theme.cardPadding)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .cardBackground()
+        .dsCard()
     }
 
     private func note(_ symbol: String, _ text: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
             Image(systemName: symbol)
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .font(DSFont.secondary)
+                .foregroundStyle(DS.text3)
                 .frame(width: 22)
             Text(text)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+                .font(DSFont.secondary)
+                .foregroundStyle(DS.text2)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }

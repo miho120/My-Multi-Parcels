@@ -2,29 +2,65 @@ import SwiftUI
 import ParcelKit
 import ParcelAppCore
 
-/// Pasek chipów w Liquid Glass: zakres statusów oraz włączanie i wyłączanie numerów telefonów na liście.
+/// Nagłówek listy: zakładki „Odbierane | Wysłane”, a pod nimi chipy zakresu statusów i numerów telefonów.
 struct FilterChipsBar: View {
     @Environment(AppStore.self) private var store
     @Environment(\.motionEnabled) private var motionEnabled
 
     var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            directionTabs
+            chips
+        }
+        .background {
+            DS.bg
+        }
+    }
+
+    // MARK: Kierunek
+
+    private var directionTabs: some View {
+        HStack(spacing: 4) {
+            ForEach(ParcelDirection.allCases, id: \.self) { direction in
+                TextTab(title: direction.title,
+                        count: store.snapshot.directionCounts[direction] ?? 0,
+                        isOn: store.listPrefs.direction == direction) {
+                    withMotion(motionEnabled) {
+                        store.updateListPrefs { prefs in
+                            prefs.direction = direction
+                        }
+                    }
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, DS.margin - 6)
+        .padding(.top, 4)
+    }
+
+    // MARK: Chipy
+
+    private var chips: some View {
         ScrollViewReader { proxy in
             ScrollView(.horizontal) {
-                HStack(spacing: 8) {
+                HStack(spacing: 6) {
                     ForEach(StatusScope.allCases, id: \.self) { scope in
                         scopeChip(scope)
                             .id(scope)
                     }
                     if !store.profiles.isEmpty {
-                        Divider()
-                            .frame(height: 22)
+                        Rectangle()
+                            .fill(DS.lineStrong)
+                            .frame(width: 1, height: 18)
+                            .padding(.horizontal, 4)
                         ForEach(store.profiles) { profile in
                             profileChip(profile)
                         }
                     }
                 }
-                .padding(.horizontal, Theme.screenPadding)
-                .padding(.vertical, 8)
+                .padding(.horizontal, DS.margin)
+                .padding(.top, 8)
+                .padding(.bottom, 10)
             }
             .scrollIndicators(.hidden)
             .onChange(of: store.listPrefs.scope, initial: true) { _, scope in
@@ -39,48 +75,49 @@ struct FilterChipsBar: View {
     private func scopeChip(_ scope: StatusScope) -> some View {
         let selected: Bool = store.listPrefs.scope == scope
         let count: Int = store.snapshot.scopeCounts[scope] ?? 0
-        return GlassChip(isOn: selected, tint: Theme.brandFill) {
+        let showsCount: Bool = count > 0 && scope != .active && scope != .all
+        return FilterChip(isOn: selected) {
             withMotion(motionEnabled) {
                 store.updateListPrefs { $0.scope = scope }
             }
         } content: {
-            HStack(spacing: 6) {
-                Image(systemName: scope.symbol)
-                Text(scope.title)
-                if count > 0 {
-                    Text("\(count)")
-                        .monospacedDigit()
-                        .contentTransition(.numericText())
-                        .opacity(0.7)
-                }
+            Text(scope.title(for: store.listPrefs.direction))
+            if showsCount {
+                Text("\(count)")
+                    .monospacedDigit()
+                    .contentTransition(.numericText())
+                    .opacity(0.55)
             }
-            .foregroundStyle(selected ? Color.white : Color.primary)
         }
-        .accessibilityAddTraits(selected ? AccessibilityTraits.isSelected : AccessibilityTraits())
     }
 
     /// Chip numeru: dotknięcie włącza albo wyłącza paczki tego numeru na liście.
     private func profileChip(_ profile: PhoneProfile) -> some View {
         let enabled: Bool = profile.isEnabled
-        let count: Int = store.snapshot.profileCounts[profile.id] ?? 0
-        return GlassChip(isOn: enabled, tint: profile.color) {
+        return Button {
             withMotion(motionEnabled) {
                 store.setProfileEnabled(profile.id, !enabled)
             }
-        } content: {
+        } label: {
             HStack(spacing: 6) {
-                Image(systemName: enabled ? "checkmark.circle.fill" : "circle")
+                Circle()
+                    .fill(enabled ? profile.color : DS.text4)
+                    .frame(width: 7, height: 7)
                 Text(profile.displayName)
                     .strikethrough(!enabled)
-                if enabled && count > 0 {
-                    Text("\(count)")
-                        .monospacedDigit()
-                        .contentTransition(.numericText())
-                        .opacity(0.7)
-                }
             }
-            .foregroundStyle(enabled ? Color.readable(onHex: profile.colorHex) : Color.secondary)
+            .font(DSFont.label)
+            .lineLimit(1)
+            .foregroundStyle(enabled ? DS.text : DS.text4)
+            .padding(.horizontal, 10)
+            .frame(height: 30)
+            .overlay {
+                RoundedRectangle(cornerRadius: DS.chipRadius, style: .continuous)
+                    .strokeBorder(DS.lineStrong, lineWidth: DS.hairline)
+            }
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
         .accessibilityLabel(Text("\(profile.displayName): \(enabled ? "widoczny" : "wyłączony")"))
     }
 }

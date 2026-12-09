@@ -56,6 +56,32 @@ public struct CarrierSkin: Sendable, Hashable {
     }
 }
 
+extension CarrierSkin {
+    /// Krótki kod przewoźnika na kafelku (jak kody lotnisk): równy, zwarty i rozpoznawalny w gęstej liście.
+    public var code: String {
+        switch carrier {
+        case .inpost: return "INP"
+        case .dpd: return "DPD"
+        case .dhl: return "DHL"
+        case .orlen: return "ORL"
+        case .gls: return "GLS"
+        case .pocztex: return "PX"
+        case .ups: return "UPS"
+        case .fedex: return "FDX"
+        case .allegro: return "ALG"
+        case .other: return ""
+        }
+    }
+
+    /// Kolor liter kodu na tle `primaryHex` — drugi kolor marki tam, gdzie marka ma dwa wyraziste.
+    public var codeInkHex: String {
+        switch carrier {
+        case .gls, .fedex: return secondaryHex
+        default: return onPrimaryHex
+        }
+    }
+}
+
 extension ParcelStatus {
     /// Symbol SF pokazywany przy statusie.
     public var symbol: String {

@@ -2,83 +2,152 @@ import SwiftUI
 import ParcelKit
 import ParcelAppCore
 
-/// Nagłówek szczegółów: plakietka przewoźnika, nazwa, status, termin i pasek postępu
-/// na animowanym gradiencie w barwach przewoźnika.
+/// Nagłówek szczegółów: linia identyfikatora, kafelek przewoźnika z nazwą paczki i chipy właściwości.
 struct DetailHeader: View {
     let detail: ParcelDetailModel
 
-    private var skin: CarrierSkin { detail.carrier.skin }
+    private struct ChipItem: Identifiable {
+        let id: String
+        let text: String
+    }
+
+    private var number: String? {
+        detail.facts.first { $0.id == "number" }?.value
+    }
+
+    /// Przewoźnik i numer przesyłki — drobna linia nad tytułem, jak identyfikator zgłoszenia.
+    private var idText: String {
+        var parts: [String] = [detail.carrier.displayName]
+        if let number {
+            parts.append(CodeFormat.grouped(number))
+        }
+        return parts.joined(separator: "  ·  ")
+    }
+
+    /// Fakty, które warto widzieć od razu, bez przewijania do tabeli danych.
+    private var chipItems: [ChipItem] {
+        var items: [ChipItem] = []
+        for fact in detail.facts {
+            switch fact.id {
+            case "method":
+                items.append(ChipItem(id: fact.id, text: fact.value))
+            case "size":
+                items.append(ChipItem(id: fact.id, text: "Rozmiar \(fact.value)"))
+            case "cod":
+                items.append(ChipItem(id: fact.id, text: "Pobranie \(fact.value)"))
+            default:
+                break
+            }
+        }
+        return items
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 8) {
-                CarrierBadge(carrier: detail.carrier, height: 32)
-                Spacer(minLength: 8)
-                ForEach(detail.tags) { tag in
-                    AliasCapsule(tag: tag)
-                }
+            idLine
+            HStack(alignment: .center, spacing: 12) {
+                CarrierTile(carrier: detail.carrier, size: 40)
+                Text(detail.title)
+                    .font(DSFont.title)
+                    .foregroundStyle(DS.text)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            Text(detail.title)
-                .font(.title2.weight(.bold))
-                .foregroundStyle(.primary)
-                .fixedSize(horizontal: false, vertical: true)
-            StatusPill(status: detail.status, text: detail.statusText, prominent: true)
-            if let summary = detail.summary {
-                Label(summary, systemImage: detail.isUrgent ? "hourglass" : "calendar")
-                    .font(.headline)
-                    .foregroundStyle(detail.isUrgent ? Color.orange : Color.primary)
+            chips
+            // Termin z karty odbioru albo z karty dostawy nie jest tu powtarzany.
+            if detail.summaryCaption == nil, detail.deadlineText == nil, let value = detail.summaryValue {
+                Text(value)
+                    .font(DSFont.body)
+                    .foregroundStyle(detail.isUrgent ? DS.red : DS.text2)
                     .contentTransition(.numericText())
             }
-            ProgressTrack(status: detail.status, tint: skin.accent, showsLabels: true)
-                .padding(.top, 2)
         }
-        .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background {
-            MeshHeaderBackground(skin: skin)
+    }
+
+    private var idLine: some View {
+        HStack(spacing: 8) {
+            Capsule()
+                .fill(detail.carrier.skin.accent)
+                .frame(width: 3, height: 13)
+            Text(idText)
+                .font(DSFont.metaMono)
+                .foregroundStyle(DS.text3)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
         }
-        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 28, style: .continuous)
-                .strokeBorder(skin.primary.opacity(0.30), lineWidth: 1)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(detail.carrier.displayName))
+    }
+
+    private var chips: some View {
+        FlowLayout(spacing: 8, lineSpacing: 8) {
+            PropertyChip {
+                StatusRing(status: detail.status, direction: detail.direction, size: 15)
+                Text(detail.statusText)
+            }
+            ForEach(detail.tags) { tag in
+                PropertyChip {
+                    Circle()
+                        .fill(tag.color)
+                        .frame(width: 7, height: 7)
+                    Text(tag.name)
+                }
+            }
+            if detail.direction == .outgoing {
+                PropertyChip {
+                    Image(systemName: "arrow.up.right")
+                        .foregroundStyle(DS.text3)
+                    Text("Wysłana")
+                }
+            }
+            ForEach(chipItems) { item in
+                PropertyChip {
+                    Text(item.text)
+                }
+            }
+            if detail.isManual {
+                PropertyChip {
+                    Image(systemName: "number")
+                        .foregroundStyle(DS.text3)
+                    Text("Dodana ręcznie")
+                }
+            }
+            if detail.isHidden {
+                PropertyChip {
+                    Image(systemName: "eye.slash")
+                        .foregroundStyle(DS.text3)
+                    Text("Ukryta")
+                }
+            }
         }
     }
 }
 
-/// Tło nagłówka: siatka gradientu 3×3 w kolorach marki, powoli „oddychająca”.
-struct MeshHeaderBackground: View {
-    @Environment(\.motionEnabled) private var motionEnabled
-    let skin: CarrierSkin
+/// Termin dostawy paczki w drodze: duża data i przebieg trasy.
+struct DeliverySummaryCard: View {
+    let caption: String
+    let value: String
+    var routeText: String?
 
     var body: some View {
-        ZStack {
-            Theme.cardBackground
-            if motionEnabled {
-                TimelineView(.animation(minimumInterval: 1.0 / 20.0)) { context in
-                    mesh(time: context.date.timeIntervalSinceReferenceDate)
-                }
-            } else {
-                mesh(time: 0)
+        VStack(alignment: .leading, spacing: 8) {
+            Text(caption)
+                .font(DSFont.label)
+                .foregroundStyle(DS.text3)
+            Text(value)
+                .font(Font.title2.weight(.semibold))
+                .foregroundStyle(DS.text)
+                .contentTransition(.numericText())
+                .fixedSize(horizontal: false, vertical: true)
+            if let routeText {
+                Text(routeText)
+                    .font(DSFont.secondary)
+                    .foregroundStyle(DS.text2)
+                    .lineLimit(2)
             }
         }
-    }
-
-    private func mesh(time: Double) -> some View {
-        let a: Float = Float(sin(time * 0.45)) * 0.14
-        let b: Float = Float(cos(time * 0.33)) * 0.12
-        let c: Float = Float(sin(time * 0.27 + 1.3)) * 0.16
-        let points: [SIMD2<Float>] = [
-            SIMD2<Float>(0, 0), SIMD2<Float>(0.5 + a, 0), SIMD2<Float>(1, 0),
-            SIMD2<Float>(0, 0.5 + b), SIMD2<Float>(0.5 + c, 0.5 - a), SIMD2<Float>(1, 0.5 - b),
-            SIMD2<Float>(0, 1), SIMD2<Float>(0.5 - a, 1), SIMD2<Float>(1, 1),
-        ]
-        let primary: Color = skin.primary
-        let secondary: Color = skin.secondary
-        let colors: [Color] = [
-            primary.opacity(0.55), primary.opacity(0.30), secondary.opacity(0.22),
-            primary.opacity(0.28), primary.opacity(0.06), secondary.opacity(0.10),
-            secondary.opacity(0.14), primary.opacity(0.04), primary.opacity(0.24),
-        ]
-        return MeshGradient(width: 3, height: 3, points: points, colors: colors)
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .dsCard()
     }
 }
