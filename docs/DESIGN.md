@@ -63,9 +63,11 @@ paczki (`CarrierTile`).
 
 ### Ikona aplikacji
 
-Ikona mówi tym samym językiem co interfejs: grafitowe tło trybu ciemnego, neutralna paczka z trzech płaskich
-ścianek i kolor wyłącznie w znaczeniu — pierścień wokół paczki to jej droga w barwach statusów z listy
-(indygo = w drodze, bursztyn = do odbioru, zieleń = odebrana). Źródło: `tools/assets/icon.svg`.
+Biała pinezka z wyciętą paczką na tle w kolorze akcentu i bursztynowa kropka w rogu. Znaczy to samo, co
+aplikacja robi najlepiej: paczka czeka w punkcie po drodze i aplikacja o niej przypomina. Bursztyn jest tu
+w swoim znaczeniu z listy (stan „do odbioru”). Źródło: `tools/assets/icon.svg`; ikonę i znak `AppMark` (ekran
+blokady, samouczek, „O aplikacji”) renderuje `python3 tools/make_app_icon.py`. Grafiki do App Store i strona
+biorą ikonę z tych samych plików.
 
 ### Znak statusu
 

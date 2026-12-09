@@ -1,30 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <!-- Ikona aplikacji w języku jej interfejsu: grafitowe tło trybu ciemnego, neutralna paczka i kolor tylko tam,
-       gdzie coś znaczy. Pierścień to droga paczki w kolorach statusów z listy: w drodze (indygo), do odbioru
-       (bursztyn), odebrana (zieleń). Po zmianie: node tools/render_svg.js tools/assets/icon.svg <png> 1024 1024 '#000'. -->
+  <!-- Ikona aplikacji: biała pinezka z wyciętą paczką na tle w kolorze akcentu i bursztynowa kropka przypomnienia
+       (bursztyn to w aplikacji stan "do odbioru"). Znaczy: paczka czeka w punkcie po drodze.
+       Po zmianie: python3 tools/make_app_icon.py (ikona aplikacji i znak AppMark używany w aplikacji). -->
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#232326"/>
-      <stop offset="1" stop-color="#121213"/>
+    <linearGradient id="mp-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#727CF6"/>
+      <stop offset="1" stop-color="#4B55CB"/>
     </linearGradient>
+    <!-- wycięcia w pinezce: paczka i odstęp wokół kropki; taśma paczki zostaje biała -->
+    <mask id="mp-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect width="1024" height="1024" fill="#000"/>
+      <path d="M502 866 C502 866 262 638.3 262 452 A240 240 0 1 1 742 452 C742 638.3 502 866 502 866 Z" fill="#fff"/>
+      <rect x="399" y="349" width="206" height="206" rx="52.5" fill="#000"/>
+      <path d="M502 360.3 V425.2" stroke="#fff" stroke-width="28" stroke-linecap="round"/>
+      <circle cx="682" cy="266" r="118" fill="#000"/>
+    </mask>
   </defs>
-  <rect width="1024" height="1024" fill="url(#bg)"/>
-
-  <!-- pierścień statusów -->
-  <g fill="none" stroke-width="58">
-    <path d="M537.5 146.9 A366 366 0 0 1 562.9 874.4" stroke="#6D77F2"/>
-    <path d="M512.0 878.0 A366 366 0 0 1 146.0 507.4" stroke="#F0B429"/>
-    <path d="M150.2 456.5 A366 366 0 0 1 486.5 146.9" stroke="#3DB37A"/>
-  </g>
-
-  <!-- paczka: trzy ścianki w trzech tonach, szwy w kolorze tła -->
-  <g stroke="#1A1A1C" stroke-width="11" stroke-linejoin="round">
-    <polygon points="307.6,398.0 512.0,516.0 512.0,752.0 307.6,634.0" fill="#E4E5EA"/>
-    <polygon points="512.0,516.0 716.4,398.0 716.4,634.0 512.0,752.0" fill="#C6C8D0"/>
-    <polygon points="512.0,280.0 716.4,398.0 512.0,516.0 307.6,398.0" fill="#FFFFFF"/>
-  </g>
-
-  <!-- taśma ton w ton -->
-  <polygon points="593.8,327.2 634.6,350.8 430.2,468.8 389.4,445.2" fill="#DADCE3"/>
-  <polygon points="389.4,445.2 430.2,468.8 430.2,539.6 389.4,516.0" fill="#C4C7D0"/>
+  <rect width="1024" height="1024" fill="url(#mp-bg)"/>
+  <rect width="1024" height="1024" fill="#FFFFFF" mask="url(#mp-cut)"/>
+  <circle cx="682" cy="266" r="70" fill="#FFC53D"/>
 </svg>

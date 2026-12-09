@@ -53,19 +53,17 @@ struct LockScreen: View {
     }
 }
 
-/// Znak aplikacji rysowany w kodzie: paczka na ciemnym kafelku, jak na ikonie.
+/// Znak aplikacji: ten sam rysunek co na ikonie (pinezka z paczką i kropką przypomnienia).
+/// Obraz powstaje razem z ikoną: `tools/make_app_icon.py`.
 struct AppMark: View {
     var size: CGFloat = 72
 
     var body: some View {
-        RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
-            .fill(Color(uiColor: UIColor(rgb: 0x1C1C1E)))
+        Image("AppMark")
+            .resizable()
+            .interpolation(.high)
             .frame(width: size, height: size)
-            .overlay {
-                Image(systemName: "shippingbox.fill")
-                    .font(.system(size: size * 0.46, weight: .medium))
-                    .foregroundStyle(Color.white)
-            }
+            .clipShape(RoundedRectangle(cornerRadius: size * 0.24, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
                     .strokeBorder(DS.lineStrong, lineWidth: DS.hairline)
