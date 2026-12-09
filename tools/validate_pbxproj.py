@@ -14,10 +14,15 @@ PBXPROJ = os.path.join(PROJECT, "project.pbxproj")
 SCHEME = os.path.join(PROJECT, "xcshareddata", "xcschemes", "MyMultiParcels.xcscheme")
 
 KNOWN_ISA = {
-    "PBXBuildFile", "PBXFileReference", "PBXFileSystemSynchronizedRootGroup", "PBXFrameworksBuildPhase", "PBXGroup",
-    "PBXNativeTarget", "PBXProject", "PBXResourcesBuildPhase", "PBXSourcesBuildPhase", "XCBuildConfiguration",
+    "PBXBuildFile", "PBXContainerItemProxy", "PBXCopyFilesBuildPhase", "PBXFileReference",
+    "PBXFileSystemSynchronizedRootGroup", "PBXFrameworksBuildPhase", "PBXGroup", "PBXNativeTarget", "PBXProject",
+    "PBXResourcesBuildPhase", "PBXSourcesBuildPhase", "PBXTargetDependency", "XCBuildConfiguration",
     "XCConfigurationList", "XCLocalSwiftPackageReference", "XCSwiftPackageProductDependency",
 }
+APP_TYPE = "com.apple.product-type.application"
+EXTENSION_TYPE = "com.apple.product-type.app-extension"
+# Foldery synchronizowane, które kompilują się do więcej niż jednego celu, nie mogą zawierać punktu wejścia.
+SYNC_FOLDERS = ("App", "Shared", "Widget")
 UNQUOTED = re.compile(r"[A-Za-z0-9_./$]+")
 OBJECT_ID = re.compile(r"^[0-9A-F]{24}$")
 
@@ -172,25 +177,55 @@ def main():
     check(project.get("preferredProjectObjectVersion") == "77", "brak preferredProjectObjectVersion = 77")
 
     targets = of("PBXNativeTarget")
-    check(len(targets) == 1, "oczekiwano dokładnie jednego celu")
+    apps = {k: v for k, v in targets.items() if v.get("productType") == APP_TYPE}
+    extensions = {k: v for k, v in targets.items() if v.get("productType") == EXTENSION_TYPE}
+    check(len(apps) == 1, "oczekiwano dokładnie jednego celu aplikacji")
+    check(len(apps) + len(extensions) == len(targets), "cel o nieznanym productType")
     sync_groups = of("PBXFileSystemSynchronizedRootGroup")
+    used_dependencies = []
+    all_phases = []
     for target_id, target in targets.items():
-        check(target_id in project.get("targets", []), "cel nie jest wymieniony w PBXProject.targets")
+        label = target.get("name")
+        check(target_id in project.get("targets", []), f"{label}: cel nie jest wymieniony w PBXProject.targets")
         groups = target.get("fileSystemSynchronizedGroups", [])
-        check(groups and all(g in sync_groups for g in groups), "cel nie wymienia grupy synchronizowanej")
+        check(groups and all(g in sync_groups for g in groups), f"{label}: cel nie wymienia grupy synchronizowanej")
+        all_phases += target.get("buildPhases", [])
         phases = [objects.get(p, {}).get("isa") for p in target.get("buildPhases", [])]
         for needed in ("PBXSourcesBuildPhase", "PBXFrameworksBuildPhase", "PBXResourcesBuildPhase"):
-            check(needed in phases, f"cel nie ma fazy {needed}")
-        check(target.get("productType") == "com.apple.product-type.application", "zły productType")
+            check(needed in phases, f"{label}: cel nie ma fazy {needed}")
+        product = objects.get(target.get("productReference"), {})
+        wanted = "wrapper.application" if target_id in apps else "wrapper.app-extension"
+        check(product.get("explicitFileType") == wanted, f"{label}: produkt ma zły explicitFileType")
         dependencies = target.get("packageProductDependencies", [])
-        check(len(dependencies) >= 1, "cel nie ma zależności od pakietu")
+        check(len(dependencies) >= 1, f"{label}: cel nie ma zależności od pakietu")
+        used_dependencies += dependencies
         frameworks = [p for p in target.get("buildPhases", []) if objects.get(p, {}).get("isa") == "PBXFrameworksBuildPhase"]
         linked = set()
         for phase in frameworks:
             for build_file in objects[phase].get("files", []):
                 linked.add(objects.get(build_file, {}).get("productRef"))
         for dependency in dependencies:
-            check(dependency in linked, f"produkt pakietu {dependency} nie jest w fazie Frameworks (brak productRef)")
+            check(dependency in linked, f"{label}: produkt pakietu {dependency} nie jest w fazie Frameworks (brak productRef)")
+    check(len(all_phases) == len(set(all_phases)), "ta sama faza budowania należy do dwóch celów")
+    check(len(used_dependencies) == len(set(used_dependencies)), "ten sam obiekt zależności pakietu należy do dwóch celów")
+
+    # Rozszerzenia muszą być zbudowane przed aplikacją i skopiowane do jej katalogu PlugIns.
+    for app in apps.values():
+        needed = {objects.get(d, {}).get("target") for d in app.get("dependencies", [])}
+        embedded = set()
+        for phase_id in app.get("buildPhases", []):
+            phase = objects.get(phase_id, {})
+            if phase.get("isa") == "PBXCopyFilesBuildPhase" and phase.get("dstSubfolderSpec") == "13":
+                for build_file in phase.get("files", []):
+                    embedded.add(objects.get(build_file, {}).get("fileRef"))
+        for extension_id, extension in extensions.items():
+            name = extension.get("name")
+            check(extension_id in needed, f"aplikacja nie zależy od celu {name}")
+            check(extension.get("productReference") in embedded, f"{name} nie jest osadzany w aplikacji (Embed Foundation Extensions)")
+    for dependency in of("PBXTargetDependency").values():
+        proxy = objects.get(dependency.get("targetProxy"), {})
+        check(proxy.get("remoteGlobalIDString") == dependency.get("target"), "PBXContainerItemProxy wskazuje inny cel niż zależność")
+        check(proxy.get("containerPortal") == root_id, "PBXContainerItemProxy.containerPortal != projekt")
 
     for group in sync_groups.values():
         path = os.path.join(ROOT, group.get("path", ""))
@@ -225,40 +260,81 @@ def main():
     for config_list in of("XCConfigurationList").values():
         names = sorted(objects[c].get("name") for c in config_list.get("buildConfigurations", []) if c in objects)
         check(names == ["Debug", "Release"], f"lista konfiguracji bez pary Debug/Release: {names}")
-    target_lists = [t.get("buildConfigurationList") for t in targets.values()]
-    for list_id in target_lists:
-        for config_id in objects.get(list_id, {}).get("buildConfigurations", []):
+    versions = set()
+    for target_id, target in targets.items():
+        is_extension = target_id in extensions
+        for config_id in objects.get(target.get("buildConfigurationList"), {}).get("buildConfigurations", []):
             config = configurations.get(config_id, {})
             settings = config.get("buildSettings", {})
-            name = config.get("name")
+            name = f"{target.get('name')} {config.get('name')}"
+            versions.add((config.get("name"), settings.get("MARKETING_VERSION"), settings.get("CURRENT_PROJECT_VERSION"),
+                          settings.get("IPHONEOS_DEPLOYMENT_TARGET")))
             check("baseConfigurationReference" in config, f"{name}: brak baseConfigurationReference (Signing.xcconfig)")
             for key in ("INFOPLIST_FILE", "CODE_SIGN_ENTITLEMENTS"):
                 path = settings.get(key, "")
                 check(os.path.isfile(os.path.join(ROOT, path)), f"{name}: {key} wskazuje nieistniejący plik {path}")
-                check(not path.startswith("App/"), f"{name}: {key} nie może leżeć w folderze synchronizowanym App/")
+                check(not path.startswith(tuple(f + "/" for f in SYNC_FOLDERS)), f"{name}: {key} nie może leżeć w folderze synchronizowanym")
             check(settings.get("GENERATE_INFOPLIST_FILE") == "YES", f"{name}: GENERATE_INFOPLIST_FILE != YES")
             check(settings.get("TARGETED_DEVICE_FAMILY") == "1", f"{name}: aplikacja ma być tylko na iPhone'a")
             check(settings.get("SWIFT_VERSION") == "5.0", f"{name}: SWIFT_VERSION != 5.0")
-            check("PRODUCT_BUNDLE_IDENTIFIER" not in settings, f"{name}: identyfikator pakietu ma pochodzić z Signing.xcconfig")
+            if is_extension:
+                # Identyfikator rozszerzenia musi zaczynać się od identyfikatora aplikacji.
+                check(settings.get("PRODUCT_BUNDLE_IDENTIFIER", "").startswith("$(inherited)."),
+                      f"{name}: identyfikator rozszerzenia ma mieć postać $(inherited).Nazwa")
+                check(settings.get("SKIP_INSTALL") == "YES", f"{name}: rozszerzenie wymaga SKIP_INSTALL = YES")
+                check("@executable_path/../../Frameworks" in settings.get("LD_RUNPATH_SEARCH_PATHS", []),
+                      f"{name}: brak ścieżki @executable_path/../../Frameworks")
+                plist = open(os.path.join(ROOT, settings.get("INFOPLIST_FILE", "")), encoding="utf-8").read()
+                check("NSExtensionPointIdentifier" in plist, f"{name}: Info.plist rozszerzenia bez NSExtensionPointIdentifier")
+            else:
+                check("PRODUCT_BUNDLE_IDENTIFIER" not in settings, f"{name}: identyfikator pakietu ma pochodzić z Signing.xcconfig")
+            entitlements = open(os.path.join(ROOT, settings.get("CODE_SIGN_ENTITLEMENTS", "")), encoding="utf-8").read()
+            check("com.apple.security.application-groups" in entitlements, f"{name}: brak grupy aplikacji w uprawnieniach")
+            # Dzięki temu automatyczne podpisywanie samo rejestruje grupę aplikacji na koncie dewelopera.
+            check(settings.get("REGISTER_APP_GROUPS") == "YES", f"{name}: brak REGISTER_APP_GROUPS = YES")
             for forbidden in ("SWIFT_DEFAULT_ACTOR_ISOLATION", "SWIFT_APPROACHABLE_CONCURRENCY"):
                 check(forbidden not in settings, f"{name}: {forbidden} nie powinno być ustawione")
 
+    # Aplikacja i rozszerzenie muszą mieć te same numery wersji (inaczej App Store Connect odrzuci build).
+    for configuration in ("Debug", "Release"):
+        check(len({v for v in versions if v[0] == configuration}) == 1, f"{configuration}: cele mają różne wersje")
+
     scheme = open(SCHEME, encoding="utf-8").read()
     blueprints = set(re.findall(r'BlueprintIdentifier = "([0-9A-F]+)"', scheme))
-    check(blueprints == set(targets.keys()), f"BlueprintIdentifier w schemacie ({blueprints}) != identyfikator celu")
+    check(blueprints == set(apps.keys()), f"BlueprintIdentifier w schemacie ({blueprints}) != identyfikator celu aplikacji")
 
-    # Pliki, których nie wolno trzymać w App/ (zdublowałyby produkty budowania).
-    for directory, _, files in os.walk(os.path.join(ROOT, "App")):
-        for name in files:
-            if name == "Info.plist" or name.endswith(".entitlements"):
-                errors.append(f"{os.path.relpath(os.path.join(directory, name), ROOT)}: ten plik musi leżeć w Config/")
+    signing = open(os.path.join(ROOT, "Config", "Signing.xcconfig"), encoding="utf-8").read()
+    for key in ("PRODUCT_BUNDLE_IDENTIFIER", "APP_GROUP_IDENTIFIER", "DEVELOPMENT_TEAM"):
+        check(re.search(rf"^{key}\s*=", signing, re.M) is not None, f"Signing.xcconfig: brak {key}")
+
+    # Pliki, których nie wolno trzymać w folderach synchronizowanych (zdublowałyby produkty budowania),
+    # i punkty wejścia: `@main` wolno mieć tylko w folderze należącym do jednego celu.
+    membership = {}
+    for target in targets.values():
+        for group_id in target.get("fileSystemSynchronizedGroups", []):
+            membership.setdefault(objects.get(group_id, {}).get("path"), []).append(target.get("name"))
+    for folder in SYNC_FOLDERS:
+        check(folder in membership, f"folder {folder}/ nie należy do żadnego celu")
+        mains = 0
+        for directory, _, files in os.walk(os.path.join(ROOT, folder)):
+            for name in files:
+                path = os.path.join(directory, name)
+                if name.endswith(".plist") or name.endswith(".entitlements"):
+                    errors.append(f"{os.path.relpath(path, ROOT)}: ten plik musi leżeć w Config/")
+                if name.endswith(".swift") and re.search(r"^@main\b", open(path, encoding="utf-8").read(), re.M):
+                    mains += 1
+        if len(membership.get(folder, [])) > 1:
+            check(mains == 0, f"{folder}/ jest wspólny dla kilku celów, a zawiera @main")
+        else:
+            check(mains == 1, f"{folder}/ powinien mieć dokładnie jeden punkt wejścia @main (jest {mains})")
 
     if errors:
         print("project.pbxproj — znalezione problemy:")
         for message in errors:
             print(f"  - {message}")
         return 1
-    print(f"project.pbxproj OK: {len(objects)} obiektów, cel {next(iter(targets.values()))['name']}")
+    names = ", ".join(sorted(t["name"] for t in targets.values()))
+    print(f"project.pbxproj OK: {len(objects)} obiektów, cele: {names}")
     return 0
 
 

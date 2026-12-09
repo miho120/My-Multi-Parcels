@@ -40,6 +40,9 @@ struct SettingsScreen: View {
             .navigationDestination(isPresented: router.demoBinding("diagnostics")) {
                 DiagnosticsScreen()
             }
+            .navigationDestination(isPresented: router.demoBinding("widgets")) {
+                WidgetGalleryScreen()
+            }
             .task {
                 await loadAuthorization()
             }
@@ -217,6 +220,11 @@ struct SettingsScreen: View {
     private var moreSection: some View {
         Section {
             NavigationLink {
+                WidgetGalleryScreen()
+            } label: {
+                Label("Widżety", systemImage: "square.grid.2x2")
+            }
+            NavigationLink {
                 APIKeysScreen()
             } label: {
                 Label("Śledzenie po numerze (klucze API)", systemImage: "key.horizontal")
@@ -227,7 +235,7 @@ struct SettingsScreen: View {
                 Label("Dziennik synchronizacji", systemImage: "stethoscope")
             }
         } header: {
-            Text("Zaawansowane")
+            Text("Więcej")
         }
     }
 

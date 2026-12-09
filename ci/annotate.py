@@ -8,9 +8,11 @@ log_path, out_dir = sys.argv[1], sys.argv[2]
 root = os.getcwd().rstrip("/") + "/"
 pattern = re.compile(r"^(?P<file>/[^:]+):(?P<line>\d+):(?P<col>\d+): (?P<kind>error|warning): (?P<message>.*)$")
 generic = re.compile(r"^(?:error|xcodebuild: error|ld: error|clang: error): (?P<message>.*)$")
+# Ostrzeżenia bez pliku: system budowania, linker, podpisywanie, katalog zasobów.
+loose = re.compile(r"^(?:warning|ld: warning|note: warning): (?P<message>.*)$")
 
 lines = open(log_path, encoding="utf-8", errors="replace").read().splitlines()
-errors, warnings, seen = [], [], set()
+errors, warnings, build_warnings, seen = [], [], [], set()
 for index, line in enumerate(lines):
     match = pattern.match(line)
     if match:
@@ -29,6 +31,11 @@ for index, line in enumerate(lines):
     if match and ("", "", "", match.group("message")) not in seen:
         seen.add(("", "", "", match.group("message")))
         errors.append(dict(file="", line="0", col="0", message=match.group("message"), context=[]))
+        continue
+    match = loose.match(line)
+    if match and ("w", "", "", match.group("message")) not in seen:
+        seen.add(("w", "", "", match.group("message")))
+        build_warnings.append(match.group("message"))
 
 
 def render(entries):
@@ -42,9 +49,12 @@ def render(entries):
 
 
 open(os.path.join(out_dir, "errors.txt"), "w", encoding="utf-8").write(render(errors))
-app_warnings = [w for w in warnings if w["file"].startswith(("App/", "Packages/"))]
+app_warnings = [w for w in warnings if w["file"].startswith(("App/", "Shared/", "Widget/", "Packages/"))]
 open(os.path.join(out_dir, "warnings.txt"), "w", encoding="utf-8").write(render(app_warnings))
+open(os.path.join(out_dir, "build-warnings.txt"), "w", encoding="utf-8").write("\n".join(build_warnings) + ("\n" if build_warnings else ""))
 summary = [f"# Build: {len(errors)} błędów, {len(app_warnings)} ostrzeżeń", ""]
+if build_warnings:
+    summary += [f"Ostrzeżenia systemu budowania: {len(build_warnings)} (build-warnings.txt)", ""]
 summary += [f"- `{e['file']}:{e['line']}` {e['message']}" for e in errors[:80]]
 open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8").write("\n".join(summary) + "\n")
 step_summary = os.environ.get("GITHUB_STEP_SUMMARY")

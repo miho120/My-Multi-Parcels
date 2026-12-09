@@ -47,6 +47,20 @@ struct RootView: View {
                 leaveForeground()
             }
         }
+        .onOpenURL { url in
+            open(url)
+        }
+    }
+
+    /// Odnośniki z widżetu: lista paczek albo szczegóły wskazanej paczki.
+    private func open(_ url: URL) {
+        guard let target = WidgetLink.target(of: url) else { return }
+        if case .parcel(let id) = target, store.tracked(id) != nil {
+            router.open(parcelID: id)
+        } else {
+            router.tab = .parcels
+            router.parcelPath = []
+        }
     }
 
     /// Odświeża przy wejściu na ekran, a potem co ustawiony odstęp, dopóki aplikacja jest aktywna.

@@ -60,6 +60,11 @@ public protocol NotificationPoster: Sendable {
     func setBadge(_ count: Int) async
 }
 
+/// Przekazuje dane widżetowi ekranu początkowego (na iOS: plik we wspólnym katalogu grupy aplikacji).
+public protocol WidgetPublisher: Sendable {
+    func publish(_ data: WidgetData)
+}
+
 // MARK: - Atrapy w pamięci (testy, tryb demo)
 
 public final class MemoryFileStore: FileStore, @unchecked Sendable {

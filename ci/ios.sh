@@ -57,6 +57,26 @@ if [ "$BUILD_STATUS" -ne 0 ]; then
 fi
 echo "Build OK"
 
+# Widżet: rozszerzenie musi leżeć w aplikacji i mieć identyfikator zaczynający się od identyfikatora aplikacji.
+APPEX="$DERIVED/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/PlugIns/MyMultiParcelsWidget.appex"
+{
+  if [ -d "$APPEX" ]; then
+    echo "appex: OK"
+    plutil -p "$APPEX/Info.plist" | grep -E "CFBundleIdentifier|CFBundleDisplayName|CFBundleShortVersionString|CFBundleVersion|AppGroupIdentifier|NSExtensionPointIdentifier|MinimumOSVersion"
+    echo "app:"
+    plutil -p "$DERIVED/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/Info.plist" | grep -E "CFBundleIdentifier|CFBundleShortVersionString|CFBundleVersion|AppGroupIdentifier"
+    ls "$APPEX"
+  else
+    echo "appex: BRAK ($APPEX)"
+  fi
+} > "$OUT/widget.txt" 2>&1
+cat "$OUT/widget.txt"
+if [ ! -d "$APPEX" ]; then
+  echo "::error::Rozszerzenie z widżetem nie zostało osadzone w aplikacji"
+  echo "Brak MyMultiParcelsWidget.appex w PlugIns" >> "$OUT/errors.txt"
+  exit 1
+fi
+
 echo "::group::Testy pakietu na macOS"
 if swift test --package-path Packages/ParcelKit > "$OUT/package-tests.log" 2>&1; then
   tail -n 3 "$OUT/package-tests.log"

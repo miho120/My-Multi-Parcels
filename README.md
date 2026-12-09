@@ -23,6 +23,8 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
 - **Motyw** systemowy / jasny / ciemny, wygląd iOS 26 (Liquid Glass), animacje (z opcją ograniczenia ruchu).
 - **iCloud**: numery, aliasy, ustawienia i paczki ręczne synchronizują się między urządzeniami.
   Tokeny logowania zostają wyłącznie w pęku kluczy urządzenia.
+- **Widżety** na ekran początkowy (mały, średni, duży) i ekran blokady: paczki do odbioru i w drodze
+  ze wszystkich numerów, z etykietą numeru i terminem; stuknięcie otwiera paczkę w aplikacji.
 - **Skróty**: akcja „Odśwież paczki” do własnych automatyzacji.
 - Eksport/import konfiguracji, dziennik synchronizacji, tryb demo.
 
@@ -71,12 +73,22 @@ Wymagania: Xcode 27 (projekt otworzy się też w Xcode 26), iOS 26 lub nowszy, p
    ```sh
    cp Config/Local.xcconfig.example Config/Local.xcconfig
    ```
-2. W `Config/Local.xcconfig` wpisz swój identyfikator zespołu (`DEVELOPMENT_TEAM`) i — jeśli chcesz — własny
-   `PRODUCT_BUNDLE_IDENTIFIER`. Plik jest w `.gitignore`, więc `git pull` nie będzie z nim kolidował.
+2. W `Config/Local.xcconfig` wpisz swój identyfikator zespołu (`DEVELOPMENT_TEAM`). Plik jest w `.gitignore`,
+   więc `git pull` nie będzie z nim kolidował.
 3. Otwórz `MyMultiParcels.xcodeproj`, wybierz swój telefon i uruchom (⌘R).
-   Xcode sam utworzy profil z uprawnieniem iCloud (key-value storage).
+   Xcode sam utworzy profile z uprawnieniami iCloud (key-value storage) i grupy aplikacji.
 4. TestFlight: *Product → Archive → Distribute App → TestFlight (Internal Only)*.
    Build TestFlight działa 90 dni — aplikacja przypomni tydzień przed końcem.
+
+Projekt ma dwa cele: aplikację i rozszerzenie z widżetem (`MyMultiParcelsWidget`, osadzane w aplikacji).
+Aplikacja przekazuje widżetowi listę paczek przez **grupę aplikacji** `group.com.miho120.MyMultiParcels`:
+
+- Jeśli Xcode zgłosi, że profil nie obejmuje grupy aplikacji: zaznacz cel *MyMultiParcels*, otwórz
+  *Signing & Capabilities → App Groups* i odśwież listę (albo zaznacz grupę) — Xcode zarejestruje ją na Twoim
+  koncie. To samo dla celu *MyMultiParcelsWidget*.
+- Własny identyfikator aplikacji? W `Config/Local.xcconfig` ustaw razem `PRODUCT_BUNDLE_IDENTIFIER`
+  i `APP_GROUP_IDENTIFIER` (np. `group.pl.twojanazwa.MyMultiParcels`). Widżet dostaje identyfikator aplikacji
+  z końcówką `.Widget` automatycznie.
 
 Tryb demo (przykładowe dane, bez sieci): uruchom z argumentami `-demo 1`
 (*Product → Scheme → Edit Scheme → Run → Arguments*). Dodatkowy argument `-screen <nazwa>` otwiera od razu wybrany
@@ -101,6 +113,8 @@ token aplikacji ORLEN i śledzenie po numerze. Test niczego nie loguje i nie wys
 4. Wróć do zakładki **Paczki** i pociągnij listę w dół, żeby odświeżyć.
 5. W *Ustawienia → Sprawdzanie paczek* ustaw odstępy odświeżania.
 6. (Zalecane) W aplikacji **Skróty** dodaj automatyzację z akcją „Odśwież paczki” — patrz niżej.
+7. Dodaj **widżet**: przytrzymaj ekran początkowy → *Edytuj* → *Dodaj widżet* → Multi Parcels
+   (podgląd i instrukcja: *Ustawienia → Widżety*).
 
 Logowań nie dało się przetestować automatycznie (wymagają Twoich kodów SMS i haseł). Są przeniesione z działających
 integracji i pokryte testami na nagranych odpowiedziach; gdyby któreś nie zadziałało, przyczynę pokaże dziennik
@@ -123,15 +137,20 @@ Automatyzacje, które wyraźnie poprawiają szybkość powiadomień (*Skróty �
 
 Przypomnienia o terminie odbioru są planowane z wyprzedzeniem i działają także bez sieci.
 
+Widżet działa na tej samej zasadzie: nowe statusy dostaje wtedy, gdy aplikacja je pobierze, ale terminy
+(„dziś”, „jutro”, „termin odbioru minął”) przelicza sam co godzinę, a doręczone paczki same z niego znikają.
+
 ## Architektura
 
 ```
-MyMultiParcels.xcodeproj   projekt pisany ręcznie (folder synchronizowany App/, lokalny pakiet)
-Config/                    Info.plist, entitlements, Signing.xcconfig (+ lokalny Local.xcconfig)
+MyMultiParcels.xcodeproj   projekt pisany ręcznie (foldery synchronizowane, lokalny pakiet, dwa cele)
+Config/                    Info.plist i entitlements obu celów, Signing.xcconfig (+ lokalny Local.xcconfig)
 App/                       widoki SwiftUI i cienkie adaptery iOS (Keychain, iCloud, powiadomienia, zadania w tle)
+Widget/                    rozszerzenie WidgetKit: oś czasu i wybór układu dla rodziny widżetu
+Shared/                    kod i zasoby wspólne dla aplikacji i widżetu: widoki widżetu, logotypy, kolory
 Packages/ParcelKit/
   Sources/ParcelKit        modele, HTTP, krypto, przewoźnicy, śledzenie po numerze, termin dostawy, geografia
-  Sources/ParcelAppCore    stan aplikacji, lista, scalanie, powiadomienia, synchronizacja iCloud, dane demo
+  Sources/ParcelAppCore    stan aplikacji, lista, scalanie, powiadomienia, synchronizacja iCloud, dane widżetu, demo
   Sources/parcelctl        narzędzie wiersza poleceń
   Tests/                   testy na nagranych odpowiedziach przewoźników
 ci/, .github/workflows/    budowanie i testy
@@ -155,6 +174,9 @@ liczą się dziesięciokrotnie. `[ios-shots:list,detail]` ogranicza zrzuty do wy
 - Tokeny, ciasteczka sesji i klucze API są w pęku kluczy urządzenia (bez synchronizacji iCloud) i nie trafiają
   do eksportu konfiguracji ani do dziennika.
 - Dziennik synchronizacji zapisuje tylko metodę, adres, kod odpowiedzi i czas żądań; numery telefonów są maskowane.
+- Widżet dostaje tylko aktywne paczki — bez kodów odbioru, kodów QR, telefonów kurierów i danych logowania.
+  Nazwy paczek są oznaczone jako wrażliwe: przy zablokowanym telefonie system może je zasłonić
+  (*Ustawienia iOS → Face ID i kod → Dostęp przy zablokowanym ekranie*).
 
 ## Uwagi
 

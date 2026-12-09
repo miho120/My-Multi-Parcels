@@ -5,7 +5,7 @@ import ParcelAppCore
 /// Historia przesyłki jako oś czasu; wiersze pojawiają się kaskadowo.
 struct EventTimelineCard: View {
     @Environment(\.motionEnabled) private var motionEnabled
-    let entries: [TimelineEntry]
+    let entries: [HistoryEntry]
     let tint: Color
 
     @State private var isVisible: Bool = false
@@ -13,7 +13,7 @@ struct EventTimelineCard: View {
 
     private static let collapsedCount: Int = 6
 
-    private var shownEntries: [TimelineEntry] {
+    private var shownEntries: [HistoryEntry] {
         if showsAll || entries.count <= Self.collapsedCount {
             return entries
         }
@@ -59,7 +59,7 @@ struct EventTimelineCard: View {
 }
 
 struct TimelineRow: View {
-    let entry: TimelineEntry
+    let entry: HistoryEntry
     let isLast: Bool
     let tint: Color
 

@@ -9,19 +9,59 @@
 /* Begin PBXBuildFile section */
 		4D4D5000000000000000000E /* ParcelKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4D4D50000000000000000017 /* ParcelKit */; };
 		4D4D5000000000000000000F /* ParcelAppCore in Frameworks */ = {isa = PBXBuildFile; productRef = 4D4D50000000000000000018 /* ParcelAppCore */; };
+		4D4D50000000000000000022 /* ParcelKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4D4D50000000000000000026 /* ParcelKit */; };
+		4D4D50000000000000000023 /* ParcelAppCore in Frameworks */ = {isa = PBXBuildFile; productRef = 4D4D50000000000000000027 /* ParcelAppCore */; };
+		4D4D50000000000000000029 /* MyMultiParcelsWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4D4D5000000000000000001D /* MyMultiParcelsWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4D4D5000000000000000002B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4D4D50000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4D4D5000000000000000001E;
+			remoteInfo = MyMultiParcelsWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		4D4D5000000000000000002A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				4D4D50000000000000000029 /* MyMultiParcelsWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		4D4D50000000000000000006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		4D4D50000000000000000007 /* MyMultiParcels.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MyMultiParcels.entitlements; sourceTree = "<group>"; };
 		4D4D50000000000000000008 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		4D4D50000000000000000009 /* MyMultiParcels.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MyMultiParcels.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4D4D5000000000000000001B /* WidgetInfo.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = WidgetInfo.plist; sourceTree = "<group>"; };
+		4D4D5000000000000000001C /* MyMultiParcelsWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MyMultiParcelsWidget.entitlements; sourceTree = "<group>"; };
+		4D4D5000000000000000001D /* MyMultiParcelsWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MyMultiParcelsWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		4D4D50000000000000000004 /* App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = App;
+			sourceTree = "<group>";
+		};
+		4D4D50000000000000000019 /* Widget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		4D4D5000000000000000001A /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -36,6 +76,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4D4D50000000000000000020 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D4D50000000000000000022 /* ParcelKit in Frameworks */,
+				4D4D50000000000000000023 /* ParcelAppCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -43,6 +92,8 @@
 			isa = PBXGroup;
 			children = (
 				4D4D50000000000000000004 /* App */,
+				4D4D5000000000000000001A /* Shared */,
+				4D4D50000000000000000019 /* Widget */,
 				4D4D50000000000000000005 /* Config */,
 				4D4D50000000000000000003 /* Products */,
 			);
@@ -52,6 +103,7 @@
 			isa = PBXGroup;
 			children = (
 				4D4D50000000000000000009 /* MyMultiParcels.app */,
+				4D4D5000000000000000001D /* MyMultiParcelsWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -62,6 +114,8 @@
 				4D4D50000000000000000006 /* Info.plist */,
 				4D4D50000000000000000007 /* MyMultiParcels.entitlements */,
 				4D4D50000000000000000008 /* Signing.xcconfig */,
+				4D4D5000000000000000001B /* WidgetInfo.plist */,
+				4D4D5000000000000000001C /* MyMultiParcelsWidget.entitlements */,
 			);
 			path = Config;
 			sourceTree = "<group>";
@@ -76,13 +130,16 @@
 				4D4D5000000000000000000B /* Sources */,
 				4D4D5000000000000000000C /* Frameworks */,
 				4D4D5000000000000000000D /* Resources */,
+				4D4D5000000000000000002A /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				4D4D5000000000000000002C /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				4D4D50000000000000000004 /* App */,
+				4D4D5000000000000000001A /* Shared */,
 			);
 			name = MyMultiParcels;
 			packageProductDependencies = (
@@ -92,6 +149,31 @@
 			productName = MyMultiParcels;
 			productReference = 4D4D50000000000000000009 /* MyMultiParcels.app */;
 			productType = "com.apple.product-type.application";
+		};
+		4D4D5000000000000000001E /* MyMultiParcelsWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4D4D50000000000000000024 /* Build configuration list for PBXNativeTarget "MyMultiParcelsWidget" */;
+			buildPhases = (
+				4D4D5000000000000000001F /* Sources */,
+				4D4D50000000000000000020 /* Frameworks */,
+				4D4D50000000000000000021 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				4D4D50000000000000000019 /* Widget */,
+				4D4D5000000000000000001A /* Shared */,
+			);
+			name = MyMultiParcelsWidget;
+			packageProductDependencies = (
+				4D4D50000000000000000026 /* ParcelKit */,
+				4D4D50000000000000000027 /* ParcelAppCore */,
+			);
+			productName = MyMultiParcelsWidget;
+			productReference = 4D4D5000000000000000001D /* MyMultiParcelsWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -104,6 +186,9 @@
 				LastUpgradeCheck = 2600;
 				TargetAttributes = {
 					4D4D5000000000000000000A = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					4D4D5000000000000000001E = {
 						CreatedOnToolsVersion = 26.0;
 					};
 				};
@@ -127,12 +212,20 @@
 			projectRoot = "";
 			targets = (
 				4D4D5000000000000000000A /* MyMultiParcels */,
+				4D4D5000000000000000001E /* MyMultiParcelsWidget */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		4D4D5000000000000000000D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4D4D50000000000000000021 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -149,7 +242,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4D4D5000000000000000001F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4D4D5000000000000000002C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4D4D5000000000000000001E /* MyMultiParcelsWidget */;
+			targetProxy = 4D4D5000000000000000002B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		4D4D50000000000000000012 /* Debug */ = {
@@ -296,6 +404,7 @@
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -331,6 +440,69 @@
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		4D4D50000000000000000025 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4D4D50000000000000000008 /* Signing.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/MyMultiParcelsWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/WidgetInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Multi Parcels";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(inherited).Widget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		4D4D50000000000000000028 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4D4D50000000000000000008 /* Signing.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/MyMultiParcelsWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/WidgetInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Multi Parcels";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(inherited).Widget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -362,6 +534,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		4D4D50000000000000000024 /* Build configuration list for PBXNativeTarget "MyMultiParcelsWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4D4D50000000000000000025 /* Debug */,
+				4D4D50000000000000000028 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -377,6 +558,14 @@
 			productName = ParcelKit;
 		};
 		4D4D50000000000000000018 /* ParcelAppCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ParcelAppCore;
+		};
+		4D4D50000000000000000026 /* ParcelKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ParcelKit;
+		};
+		4D4D50000000000000000027 /* ParcelAppCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = ParcelAppCore;
 		};

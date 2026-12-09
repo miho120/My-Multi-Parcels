@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import WidgetKit
 import ParcelKit
 import ParcelAppCore
 
@@ -37,8 +38,10 @@ struct CarrierBadge: View {
     @ViewBuilder
     private var badge: some View {
         if let image = UIImage(named: carrier.skin.logoAsset) {
+            // W widżecie z akcentem kolorystycznym (przyciemniony ekran początkowy) logotyp zostaje w swoich kolorach.
             Image(uiImage: image)
                 .resizable()
+                .widgetAccentedRenderingMode(.fullColor)
                 .scaledToFit()
         } else {
             fallback
