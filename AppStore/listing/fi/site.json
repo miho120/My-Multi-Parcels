@@ -22,7 +22,7 @@
     {
       "h": "Lyhyesti",
       "p": [
-        "Multi Parcelsilla ei ole omaa palvelinta. Sovelluksen tekijä ei kerää tietojasi, ei pääse niihin käsiksi eikä luovuta niitä kenellekään. Sovelluksessa ei ole mainoksia eikä seurantatyökaluja."
+        "Multi Parcels -sovelluksella ei ole omaa palvelinta. Sovelluksen kehittäjä ei kerää tietojasi, ei pääse niihin käsiksi eikä luovuta niitä kenellekään. Sovelluksessa ei ole mainoksia eikä seurantatyökaluja."
       ]
     },
     {
@@ -35,7 +35,7 @@
     {
       "h": "iCloud",
       "p": [
-        "Jos jätät synkronoinnin päälle, numerot, niiden nimet, asetukset, tililista ja käsin lisätyt paketit tallentuvat yksityiseen iCloudiisi. Se on sinun Apple-tilisi - sovelluksen tekijä ei pääse siihen käsiksi. Synkronoinnin voit kytkeä pois sovelluksen asetuksista."
+        "Jos jätät synkronoinnin päälle, numerot, niiden nimet, asetukset, tililista ja käsin lisätyt paketit tallentuvat yksityiseen iCloudiisi. Se on sinun Apple-tilisi - sovelluksen kehittäjä ei pääse siihen käsiksi. Synkronoinnin voit kytkeä pois sovelluksen asetuksista."
       ]
     },
     {
@@ -68,7 +68,7 @@
     {
       "h": "Diagnostiikka",
       "p": [
-        "Diagnostiikkaraportti syntyy puhelimessa ja poistuu sieltä vain, jos lähetät sen itse jollekulle. Puhelinnumerot ja koodit on piilotettu siitä."
+        "Diagnostiikkaraportti syntyy puhelimessa ja poistuu sieltä vain, jos lähetät sen itse jollekulle. Puhelinnumerot ja koodit on siinä piilotettu."
       ]
     },
     {
@@ -97,7 +97,7 @@
       },
       {
         "q": "Voinko noutaa läheiseni paketteja?",
-        "a": "Kyllä, hänen luvallaan. Lisää hänen puhelinnumeronsa erillisenä numerona ja kirjaudu hänen tililleen kuljetusyhtiöllä, esimerkiksi SMS-koodilla, jonka hän saa. Hänen pakettinsa näkyvät sinulla omalla nimellään ja värillään, ja muistutukset auttavat noutamaan ne matkan varrelta."
+        "a": "Kyllä, hänen luvallaan. Lisää hänen puhelinnumeronsa erillisenä numerona ja kirjaudu hänen kuljetusyhtiötililleen, esimerkiksi SMS-koodilla, jonka hän saa. Hänen pakettinsa näkyvät sinulla omalla nimellään ja värillään, ja muistutukset auttavat noutamaan ne matkan varrelta."
       },
       {
         "q": "Kuljetusyhtiö pyytää kirjautumaan uudelleen",
@@ -109,7 +109,7 @@
       },
       {
         "q": "Miten jaan paketin?",
-        "a": "Avaa paketti ja valitse Jaa paketti. Toinen henkilö avaa tiedoston Multi Parcelsissa tai skannaa QR-koodin."
+        "a": "Avaa paketti ja valitse Jaa paketti. Toinen henkilö avaa tiedoston Multi Parcels -sovelluksessa tai skannaa QR-koodin."
       },
       {
         "q": "Onko tämä kuljetusyhtiön virallinen sovellus?",

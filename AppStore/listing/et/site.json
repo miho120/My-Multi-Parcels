@@ -15,14 +15,14 @@
     "languages": "Keeled",
     "home": "Avaleht",
     "independent": "Sõltumatu rakendus. Ei ole seotud ühegi vedajaga. Ettevõtete nimed kuuluvad nende omanikele.",
-    "requires": "Vajab iOS 26. Ainult iPhone.",
+    "requires": "Vajab iOS 26. Ainult iPhone’ile.",
     "updated": "Viimati muudetud"
   },
   "privacy": [
     {
       "h": "Lühidalt",
       "p": [
-        "Multi Parcelsil ei ole oma serverit. Rakenduse autor ei kogu sinu andmeid, ei pääse neile ligi ega anna neid kellelegi edasi. Rakenduses ei ole reklaame ega jälgimisvahendeid."
+        "Multi Parcelsil ei ole oma serverit. Rakenduse arendaja ei kogu sinu andmeid, ei pääse neile ligi ega anna neid kellelegi edasi. Rakenduses ei ole reklaame ega jälgimisvahendeid."
       ]
     },
     {
@@ -35,7 +35,7 @@
     {
       "h": "iCloud",
       "p": [
-        "Kui jätad sünkroonimise sisse, liiguvad numbrid, nende nimed, seaded, kontode loend ja käsitsi lisatud pakid sinu privaatsesse iCloudi. See on sinu Apple’i konto - rakenduse autoril sellele ligipääsu ei ole. Sünkroonimise saad välja lülitada rakenduse seadetes."
+        "Kui jätad sünkroonimise sisse, liiguvad numbrid, nende nimed, seaded, kontode loend ja käsitsi lisatud pakid sinu privaatsesse iCloudi. See on sinu Apple’i konto - rakenduse arendajal sellele ligipääsu ei ole. Sünkroonimise saad välja lülitada rakenduse seadetes."
       ]
     },
     {
@@ -62,7 +62,7 @@
     {
       "h": "Paki jagamine",
       "p": [
-        "Pakki jagades valid ise, kellele ja kuidas selle saadad. Sõnum sisaldab selle ühe paki andmeid. Uksekood ja sinu telefoninumber lisatakse ainult siis, kui need ise märgid."
+        "Pakki jagades valid ise, kellele ja kuidas selle saadad. Sõnum sisaldab selle ühe paki andmeid. Uksekood ja sinu telefoninumber lisatakse ainult siis, kui need ise ära märgid."
       ]
     },
     {
@@ -97,7 +97,7 @@
       },
       {
         "q": "Kas saan lähedase pakke välja võtta?",
-        "a": "Jah, tema nõusolekul. Lisa tema telefoninumber eraldi numbrina ja logi sisse tema kontole vedaja juures, näiteks SMS-koodiga, mille ta saab. Tema pakid ilmuvad sinu juurde oma nime ja värviga ning meeldetuletused aitavad need tee pealt ära võtta."
+        "a": "Jah, tema nõusolekul. Lisa tema telefoninumber eraldi numbrina ja logi sisse tema kontole vedaja juures, näiteks SMS-koodiga, mille ta saab. Tema pakid ilmuvad sinu loendisse oma nime ja värviga ning meeldetuletused aitavad need tee pealt ära võtta."
       },
       {
         "q": "Vedaja palub uuesti sisse logida",

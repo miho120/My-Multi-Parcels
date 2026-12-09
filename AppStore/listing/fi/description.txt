@@ -1,4 +1,4 @@
-Multi Parcels seuraa pakettejasi automaattisesti - monelta kuljetusyhtiöltä ja useasta puhelinnumerosta, yhdellä listalla. Ja se muistuttaa noudosta juuri silloin, kun paketti on matkasi varrella: automaatilla, jossa se odottaa, tai juuri ennen kotiovea.
+Multi Parcels seuraa pakettejasi automaattisesti - monelta kuljetusyhtiöltä ja useasta puhelinnumerosta, yhdellä listalla. Ja se muistuttaa noudosta silloin, kun paketti on matkasi varrella: automaatilla, jossa se odottaa, tai juuri ennen kotiovea.
 
 Yhdistät kuljetusyhtiöiden tilit kerran, ja paketit ilmestyvät listalle itsestään. Seurantakoodeja ei tarvitse näppäillä, eikä sovelluksesta toiseen tarvitse hyppiä. Lisää myös läheisesi numero, hänen luvallaan - näet hänen pakettinsa omassa puhelimessasi ja noudat ne matkan varrelta, ennen kuin astut ovesta sisään.
 
@@ -25,4 +25,4 @@ TIETOSUOJA
 Sovelluksella ei ole omaa palvelinta. Kirjautumistiedot pysyvät puhelimesi avainnipussa ja paketit laitteessasi. Numerot ja asetukset voivat siirtyä laitteidesi välillä oman iCloudisi kautta. Ei mainoksia, eikä sinua seurata.
 
 HYVÄ TIETÄÄ
-Multi Parcels on riippumaton sovellus. Se ei ole sidoksissa mihinkään kuljetusyhtiöön eikä minkään kuljetusyhtiön tukema. Yritysten nimet kuuluvat omistajilleen ja näkyvät vain siksi, että olisi selvää, kenen paketteja voi seurata. Sovellus on yhteydessä kuljetusyhtiöihin samalla tavalla kuin niiden omat sovellukset, joten kun kuljetusyhtiö muuttaa jotain, osa toiminnoista voi olla hetken poissa käytöstä.
+Multi Parcels on riippumaton sovellus. Se ei ole sidoksissa mihinkään kuljetusyhtiöön eikä minkään kuljetusyhtiön tukema. Yritysten nimet kuuluvat omistajilleen ja näkyvät vain, jotta olisi selvää, kenen paketteja voi seurata. Sovellus on yhteydessä kuljetusyhtiöihin samalla tavalla kuin niiden omat sovellukset, joten kun kuljetusyhtiö muuttaa jotain, osa toiminnoista voi olla hetken poissa käytöstä.

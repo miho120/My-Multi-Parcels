@@ -1,5 +1,5 @@
 - Paki jagamine kellegi teisega - faili, sõnumi või QR-koodiga
 - Rakenduse lukk Face ID-ga
-- 23 liidesekeelt
+- Kasutajaliides 23 keeles
 - Seaded on jaotatud kategooriatesse
 - Tutvustus esimesel käivitamisel

@@ -22,7 +22,7 @@
     {
       "h": "Röviden",
       "p": [
-        "A Multi Parcelsnek nincs saját szervere. Az app készítője nem gyűjti az Ön adatait, nem fér hozzájuk, és senkinek sem adja át őket. Az appban nincsenek reklámok és nyomkövető eszközök."
+        "A Multi Parcelsnek nincs saját szervere. Az app fejlesztője nem gyűjti az Ön adatait, nem fér hozzájuk, és senkinek sem adja át őket. Az appban nincsenek sem reklámok, sem nyomkövető eszközök."
       ]
     },
     {
@@ -35,7 +35,7 @@
     {
       "h": "iCloud",
       "p": [
-        "Ha bekapcsolva hagyja a szinkronizálást, a számok, a nevük, a beállítások, a fiókok listája és a kézzel hozzáadott csomagok a privát iCloudjába kerülnek. Ez az Ön Apple-fiókja - az app készítője nem fér hozzá. A szinkronizálást az app beállításaiban kapcsolhatja ki."
+        "Ha bekapcsolva hagyja a szinkronizálást, a számok, a nevük, a beállítások, a fiókok listája és a kézzel hozzáadott csomagok a privát iCloudjába kerülnek. Ez az Ön Apple-fiókja - az app fejlesztője nem fér hozzá. A szinkronizálást az app beállításaiban kapcsolhatja ki."
       ]
     },
     {
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "h": "Helyadatok",
+      "h": "Helymeghatározás",
       "p": [
         "Az app csak akkor kér helyhozzáférést, ha bekapcsolja a helyalapú emlékeztetőket (átvételi pont közelében vagy hazaérkezéskor) vagy a rekesz távoli nyitását. A helyzet ellenőrzése a telefonon történik.",
         "Kivétel: amikor távolról nyit ki egy rekeszt, a helyzete a futárcéghez kerül, mert annak szolgáltatása ezt megköveteli."
@@ -97,7 +97,7 @@
       },
       {
         "q": "Átvehetem egy családtagom csomagjait?",
-        "a": "Igen, az ő beleegyezésével. Adja hozzá a telefonszámát külön számként, és jelentkezzen be a futárcégnél lévő fiókjába, például azzal az SMS-kóddal, amelyet ő kap meg. A csomagjai saját névvel és színnel jelennek meg Önnél, az emlékeztetők pedig segítenek útközben átvenni őket."
+        "a": "Igen, az ő beleegyezésével. Adja hozzá a családtagja telefonszámát külön számként, és jelentkezzen be az ő fiókjába a futárcégnél, például azzal az SMS-kóddal, amelyet ő kap meg. A csomagjai saját névvel és színnel jelennek meg Önnél, az emlékeztetők pedig segítenek útközben átvenni őket."
       },
       {
         "q": "A futárcég újbóli bejelentkezést kér",

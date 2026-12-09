@@ -943,7 +943,7 @@ Näytä listalla
 Pokaż
 Näytä
 Pokaż kod
-Näytä koodi
+Koodi
 Pokaż kod QR na pełnym ekranie
 Näytä QR-koodi koko näytöllä
 Pokaż mniej

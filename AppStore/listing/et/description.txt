@@ -25,4 +25,4 @@ PRIVAATSUS
 Rakendusel ei ole oma serverit. Sisselogimisandmed jäävad sinu telefoni võtmehoidjasse ja pakid seadmesse. Numbrid ja seaded võivad seadmete vahel liikuda sinu enda iCloudi kaudu. Reklaame ei ole ja sind ei jälgita.
 
 HEA TEADA
-Multi Parcels on sõltumatu rakendus. See ei ole ühegi vedajaga seotud ega ühegi vedaja toetatud. Ettevõtete nimed kuuluvad nende omanikele ja on siin ainult selleks, et oleks näha, kelle pakke saab jälgida. Rakendus suhtleb vedajatega samamoodi nagu nende enda rakendused, nii et kui vedaja midagi muudab, võib osa funktsioone ajutiselt mitte töötada.
+Multi Parcels on sõltumatu rakendus. See ei ole seotud ühegi vedajaga ja ükski vedaja seda ei toeta. Ettevõtete nimed kuuluvad nende omanikele ja on siin ainult selleks, et oleks näha, kelle pakke saab jälgida. Rakendus suhtleb vedajatega samamoodi nagu nende enda rakendused, nii et kui vedaja midagi muudab, võib osa funktsioone ajutiselt mitte töötada.
