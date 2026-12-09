@@ -235,15 +235,20 @@ public enum DetailBuilder {
         if parcel.pickupPoint == nil {
             fact("destination", "Miejsce przeznaczenia", parcel.destinationPlace, "mappin")
         }
+        // Etykieta mówi, co jest w wartości: numer telefonu tylko wtedy, gdy paczka jest do jakiegoś przypisana.
+        let sourceLabel: String
         let sourceText: String
-        if tracked.isManual && tracked.accountIDs.isEmpty {
-            sourceText = "Dodana ręcznie"
-        } else if profiles.isEmpty {
-            sourceText = "Konto przewoźnika"
-        } else {
+        if !profiles.isEmpty {
+            sourceLabel = "Numer telefonu"
             sourceText = profiles.map { "\($0.displayName) (\(PhoneNumber.formatted($0.phone)))" }.joined(separator: ", ")
+        } else if tracked.isManual && tracked.accountIDs.isEmpty {
+            sourceLabel = "Źródło"
+            sourceText = "Dodana ręcznie"
+        } else {
+            sourceLabel = "Źródło"
+            sourceText = "Konto przewoźnika"
         }
-        fact("source", "Numer telefonu", sourceText, "phone.badge.checkmark")
+        fact("source", sourceLabel, sourceText, "phone.badge.checkmark")
         fact("updated", "Ostatnie sprawdzenie", formatter.ago(tracked.lastSeenAt, now: now), "arrow.clockwise")
 
         var timeline: [HistoryEntry] = []

@@ -51,6 +51,8 @@ struct AddParcelSheet: View {
             }
             .scrollContentBackground(.hidden)
             .dsScreenBackground()
+            .contentMargins(.top, 6, for: .scrollContent)
+            .listSectionSpacing(.compact)
             .navigationTitle("Dodaj paczkę")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -220,6 +222,7 @@ struct AddParcelSheet: View {
                         Text(profile.displayName).tag(profile.id)
                     }
                 }
+                .tint(DS.text2)
                 .dsFormRow()
             }
         } header: {

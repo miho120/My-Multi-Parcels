@@ -181,6 +181,7 @@ struct NumbersScreen: View {
             .buttonStyle(.plain)
             Toggle("Pokazuj na liście", isOn: enabledBinding(profile))
                 .labelsHidden()
+                .tint(DS.accentFill)
         }
         .padding(.horizontal, DS.margin)
         .padding(.top, 20)

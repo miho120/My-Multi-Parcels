@@ -12,10 +12,12 @@ struct StageTrack: View {
     @State private var revealed: Bool = false
 
     private var labels: [String] {
+        // Paczka czekająca w punkcie nie jest już „w doręczeniu”.
+        let waiting: Bool = status == .readyForPickup
         if direction == .outgoing {
-            return ["Nadana", "W drodze", "W doręczeniu", "U odbiorcy"]
+            return ["Nadana", "W drodze", waiting ? "Czeka na odbiór" : "W doręczeniu", "U odbiorcy"]
         }
-        return ["Nadana", "W drodze", "W doręczeniu", "Odebrana"]
+        return ["Nadana", "W drodze", waiting ? "Do odbioru" : "W doręczeniu", "Odebrana"]
     }
 
     /// Etap, na którym paczka jest teraz (0…3); `-1`, gdy jeszcze nie ruszyła.

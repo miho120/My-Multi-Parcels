@@ -69,11 +69,16 @@ Dla paczek **wysłanych** znaczenie odwraca się tam, gdzie odwraca się rola: �
 
 - **Lista**: płaskie wiersze w dwóch liniach (nazwa + znacznik numeru; znak statusu, status · termin, kod),
   pogrupowane według statusu; zakładki tekstowe „Odbierane | Wysłane”, pod nimi chipy zakresu i numerów.
+  Druga linia nie powtarza się: gdy termin mówi wszystko („Odbierz dziś do 12:57”, „Do nadania”,
+  „Doręczona wczoraj”), nazwa statusu znika. Kod odbioru nigdy nie jest ucinany. Nieprzeczytana zmiana to
+  znaczek na rogu kafelka przewoźnika (nie kropka przy nazwie — ta należy do numeru telefonu).
 - **Szczegóły**: linia identyfikatora (przewoźnik · numer, krój o stałej szerokości), kafelek z tytułem, chipy
   właściwości, karta kodu albo terminu na wyniesionej powierzchni, czteroodcinkowy pasek etapów, oś czasu,
   dane w wierszach „etykieta — wartość”.
 - **Ustawienia i formularze**: grupy na wyniesionej powierzchni, spokojne ikony, przełączniki w kolorze akcentu.
 - **Nawigacja**: natywne paski iOS 26 (szklane przyciski, pływający pasek zakładek) — bez własnych imitacji.
+  Chrom jest neutralny: ikony pasków, „Anuluj”/„Zapisz” i wartości w menu mają kolor tekstu. Akcent zostaje
+  dla znaczeń — „w drodze”, nieprzeczytana zmiana, włączony przełącznik.
 - **Widżet**: te same klocki (kafelek, znak statusu, znacznik numeru) na tym samym tle.
 
 ### Ruch

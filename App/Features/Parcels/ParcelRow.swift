@@ -9,13 +9,18 @@ struct ParcelRow: View {
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
             CarrierTile(carrier: row.carrier, size: 34)
-            VStack(alignment: .leading, spacing: 5) {
+                .overlay(alignment: .topTrailing) {
+                    if row.isUnread {
+                        unreadBadge
+                    }
+                }
+            VStack(alignment: .leading, spacing: 3) {
                 titleLine
                 statusLine
             }
         }
         .padding(.horizontal, DS.margin)
-        .padding(.vertical, 9)
+        .padding(.vertical, 7)
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())
         .opacity(row.isHidden ? 0.5 : 1)
@@ -27,15 +32,32 @@ struct ParcelRow: View {
         row.timeKind == .finished
     }
 
+    /// Status mówi to samo co termin („Gotowa do odbioru” obok „Odbierz dziś do 12:57”) — zostaje sam termin.
+    private var timeSaysItAll: Bool {
+        if isFinished { return true }
+        switch row.status {
+        case .readyForPickup, .created: return true
+        default: return false
+        }
+    }
+
+    /// Nieprzeczytana zmiana: znaczek na rogu kafelka, żeby nie mylił się z kropką numeru.
+    private var unreadBadge: some View {
+        Circle()
+            .fill(DS.accent)
+            .frame(width: 8, height: 8)
+            .padding(2)
+            .background {
+                Circle()
+                    .fill(DS.bg)
+            }
+            .offset(x: 4, y: -4)
+            .transition(.scale.combined(with: .opacity))
+            .accessibilityLabel(Text("Nowa zmiana"))
+    }
+
     private var titleLine: some View {
         HStack(alignment: .center, spacing: 7) {
-            if row.isUnread {
-                Circle()
-                    .fill(DS.accent)
-                    .frame(width: 7, height: 7)
-                    .transition(.scale.combined(with: .opacity))
-                    .accessibilityLabel(Text("Nowa zmiana"))
-            }
             Text(row.title)
                 .font(row.isUnread ? DSFont.rowTitleStrong : DSFont.rowTitle)
                 .foregroundStyle(isFinished ? DS.text2 : DS.text)
@@ -68,15 +90,17 @@ struct ParcelRow: View {
             }
         }
         .font(DSFont.secondary)
+        // Stała wysokość: wiersz z kodem i bez kodu ma ten sam rytm.
+        .frame(minHeight: 22)
     }
 
     /// Status i termin; gdy brakuje miejsca, ustępuje status — termin jest ważniejszy.
     @ViewBuilder
     private var statusTexts: some View {
-        if isFinished, let time = row.timeText {
-            // „Doręczona wczoraj” mówi już wszystko — nazwa statusu byłaby powtórzeniem.
+        if timeSaysItAll, let time = row.timeText {
+            // „Doręczona wczoraj”, „Odbierz dziś do 12:57”, „Do nadania” — nazwa statusu byłaby powtórzeniem.
             Text(time)
-                .foregroundStyle(DS.text3)
+                .foregroundStyle(row.isUrgent ? DS.red : (isFinished ? DS.text3 : DS.text2))
                 .lineLimit(1)
         } else {
             Text(row.statusText)
@@ -103,12 +127,15 @@ struct CodePill: View {
             .font(DSFont.mono)
             .foregroundStyle(DS.text)
             .lineLimit(1)
+            // Kod nigdy nie jest ucinany — ustępuje tekst obok.
+            .fixedSize()
             .padding(.horizontal, 7)
-            .padding(.vertical, 4)
+            .padding(.vertical, 2)
             .background {
-                RoundedRectangle(cornerRadius: 7, style: .continuous)
+                RoundedRectangle(cornerRadius: 6, style: .continuous)
                     .fill(DS.fill)
             }
+            .layoutPriority(2)
             .privacySensitive()
             .accessibilityLabel(Text("Kod \(code)"))
     }

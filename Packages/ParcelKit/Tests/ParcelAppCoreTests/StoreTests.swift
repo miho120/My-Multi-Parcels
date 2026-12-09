@@ -392,6 +392,9 @@ import ParcelKit
         #expect(ready.facts.first { $0.id == "number" }?.isCopyable == true)
         #expect(ready.tags.map(\.name) == ["Prywatny"])
         #expect(ready.route?.stops.count == 1)
+        let readySource = try #require(ready.facts.first { $0.id == "source" })
+        #expect(readySource.label == "Numer telefonu")
+        #expect(readySource.value.hasPrefix("Prywatny ("))
 
         let dhl = try #require(store.detail(for: "dhl:12345678901"))
         #expect(dhl.title == "Monitor do biura")
@@ -405,5 +408,13 @@ import ParcelKit
         let fedex = try #require(store.detail(for: "fedex:794612345678"))
         #expect(fedex.needsCarrierSite)
         #expect(fedex.isManual)
+        // Etykieta źródła opisuje wartość: numer telefonu tylko wtedy, gdy paczka jest do jakiegoś przypisana.
+        let fedexSource = try #require(fedex.facts.first { $0.id == "source" })
+        if fedex.tags.isEmpty {
+            #expect(fedexSource.label == "Źródło")
+            #expect(fedexSource.value == "Dodana ręcznie")
+        } else {
+            #expect(fedexSource.label == "Numer telefonu")
+        }
     }
 }

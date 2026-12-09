@@ -49,23 +49,21 @@ struct ParcelListScreen: View {
                 EmptyParcelsView()
                     .dsListRow()
             }
+            // Nagłówki grup to zwykłe wiersze: odstępy ustala projekt, a nie systemowy styl sekcji.
             ForEach(store.snapshot.sections) { section in
-                Section {
-                    if !section.isCollapsed {
-                        ForEach(section.rows) { row in
-                            rowView(row)
+                if store.listPrefs.grouping != .none {
+                    ParcelSectionHeader(section: section, direction: store.listPrefs.direction) {
+                        withMotion(motionEnabled) {
+                            store.toggleSection(section.id)
                         }
                     }
-                } header: {
-                    if store.listPrefs.grouping != .none {
-                        ParcelSectionHeader(section: section, direction: store.listPrefs.direction) {
-                            withMotion(motionEnabled) {
-                                store.toggleSection(section.id)
-                            }
-                        }
+                    .dsListRow()
+                }
+                if !section.isCollapsed {
+                    ForEach(section.rows) { row in
+                        rowView(row)
                     }
                 }
-                .listSectionSeparator(.hidden)
             }
             listFooter
                 .dsListRow()
@@ -213,17 +211,13 @@ struct ParcelSectionHeader: View {
                     .rotationEffect(.degrees(section.isCollapsed ? -90 : 0))
             }
             .padding(.horizontal, DS.margin)
-            .padding(.top, 14)
-            .padding(.bottom, 6)
+            .padding(.top, 16)
+            .padding(.bottom, 5)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background {
-                DS.bg
-            }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .textCase(nil)
-        .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+        .accessibilityAddTraits(.isHeader)
     }
 
     /// Znak grupy: status (dla grup po statusie), kafelek przewoźnika albo kropka numeru.
@@ -305,7 +299,7 @@ struct LoginNeededBanner: View {
             .dsCard(radius: DS.controlRadius)
             .padding(.horizontal, DS.margin - 2)
             .padding(.top, 4)
-            .padding(.bottom, 6)
+            .padding(.bottom, 2)
         }
         .buttonStyle(.plain)
     }

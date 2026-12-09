@@ -133,6 +133,7 @@ struct SettingsScreen: View {
                         Text(level.title).tag(level)
                     }
                 }
+                .tint(DS.text2)
                 Toggle("Nowa paczka na koncie", isOn: binding(\.notifyNewParcel))
                 Toggle("Paczki wysłane", isOn: binding(\.notifySentParcels))
                 Toggle("Kod odbioru w treści powiadomienia", isOn: binding(\.showPickupCodeInNotification))
@@ -143,6 +144,7 @@ struct SettingsScreen: View {
                             Text(PolishText.hours(hours)).tag(hours)
                         }
                     }
+                    .tint(DS.text2)
                 }
             }
             Toggle("Plakietka z liczbą paczek do odbioru", isOn: binding(\.badgeEnabled))
@@ -169,12 +171,14 @@ struct SettingsScreen: View {
                     Text(PolishText.interval(minutes: minutes)).tag(minutes)
                 }
             }
+            .tint(DS.text2)
             .id("settings-refresh")
             Picker("W tle", selection: binding(\.backgroundRefreshMinutes)) {
                 ForEach(AppSettings.backgroundRefreshOptions, id: \.self) { minutes in
                     Text(PolishText.interval(minutes: minutes)).tag(minutes)
                 }
             }
+            .tint(DS.text2)
             Button {
                 let appStore = store
                 Task {
@@ -206,6 +210,7 @@ struct SettingsScreen: View {
                     Text(keepText(days)).tag(days)
                 }
             }
+            .tint(DS.text2)
             Toggle("Ukrywaj martwe etykiety", isOn: binding(\.hideDeadLabels))
             Toggle("Szacuj termin dostawy", isOn: binding(\.showEstimates))
             Toggle("Mapa trasy w szczegółach", isOn: binding(\.showMap))
@@ -214,6 +219,7 @@ struct SettingsScreen: View {
                     Text(PolishText.days(days)).tag(days)
                 }
             }
+            .tint(DS.text2)
         } header: {
             DSSectionLabel(title: "Lista paczek")
         } footer: {

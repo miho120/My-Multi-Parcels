@@ -22,21 +22,19 @@ struct RootView: View {
         TabView(selection: $router.tab) {
             Tab("Paczki", systemImage: "shippingbox", value: AppTab.parcels) {
                 ParcelListScreen()
-                    .tint(DS.accent)
             }
             .badge(store.toPickupCount)
             Tab("Numery", systemImage: "person.2", value: AppTab.numbers) {
                 NumbersScreen()
-                    .tint(DS.accent)
             }
             .badge(store.accountsNeedingLogin.count)
             Tab("Ustawienia", systemImage: "gearshape", value: AppTab.settings) {
                 SettingsScreen()
-                    .tint(DS.accent)
             }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
-        // Pasek zakładek jest neutralny: zaznaczona zakładka ma kolor tekstu, akcent zostaje dla treści ekranów.
+        // Chrom jest neutralny: zakładki i przyciski pasków mają kolor tekstu. Akcent niesie znaczenie
+        // (status „w drodze”, nieprzeczytana zmiana, włączony przełącznik), więc nie rozdajemy go ikonom.
         .tint(DS.text)
         .preferredColorScheme(colorScheme)
         .environment(\.motionEnabled, !(store.settings.reduceMotion || systemReduceMotion))

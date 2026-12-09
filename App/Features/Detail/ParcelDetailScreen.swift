@@ -388,6 +388,9 @@ struct FactsList: View {
                 .font(fact.isCopyable ? DSFont.mono : Font.subheadline.weight(.medium))
                 .foregroundStyle(DS.text)
                 .multilineTextAlignment(.trailing)
+                // Numery i telefony zostają w jednym wierszu — długi numer się zwęża, zamiast łamać.
+                .lineLimit(fact.isCopyable ? 1 : 3)
+                .minimumScaleFactor(fact.isCopyable ? 0.6 : 1)
             if fact.isCopyable {
                 Image(systemName: copiedID == fact.id ? "checkmark" : "doc.on.doc")
                     .font(DSFont.meta)
