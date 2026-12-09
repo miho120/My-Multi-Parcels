@@ -575,7 +575,7 @@ Primero pide un código SMS
 Najważniejsza paczka
 El paquete más importante
 Nawiguj
-Cómo llegar
+Ruta
 Nazwa
 Nombre
 Nazwa paczki
@@ -943,7 +943,7 @@ Mostrar en la lista
 Pokaż
 Mostrar
 Pokaż kod
-Mostrar código
+Ver código
 Pokaż kod QR na pełnym ekranie
 Mostrar el código QR a pantalla completa
 Pokaż mniej

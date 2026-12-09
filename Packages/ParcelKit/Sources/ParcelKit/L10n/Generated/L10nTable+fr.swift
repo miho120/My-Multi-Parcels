@@ -943,7 +943,7 @@ Afficher dans la liste
 Pokaż
 Afficher
 Pokaż kod
-Afficher le code
+Code
 Pokaż kod QR na pełnym ekranie
 Afficher le code QR en plein écran
 Pokaż mniej

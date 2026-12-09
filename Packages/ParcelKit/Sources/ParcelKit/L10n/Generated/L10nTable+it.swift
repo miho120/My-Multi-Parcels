@@ -943,7 +943,7 @@ Mostra nell’elenco
 Pokaż
 Mostra
 Pokaż kod
-Mostra codice
+Codice
 Pokaż kod QR na pełnym ekranie
 Mostra il codice QR a tutto schermo
 Pokaż mniej

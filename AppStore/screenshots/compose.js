@@ -143,8 +143,8 @@ async function main() {
       await pageHandle.evaluate(() => document.fonts.ready);
       const fit = await fitCaption(pageHandle);
       if (!fit.fits || fit.lines > 2) problems.push(`${lang}: hasło planszy ${index + 1} nie mieści się (${c.slides[index].title})`);
-      const clipped = await pageHandle.evaluate(() => [...document.querySelectorAll('.btn span, .tabbar .tab span, .sheet h3, .lock h3, .props div, .notif .top span')]
-        .filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent));
+      const clipped = await pageHandle.evaluate(() => [...document.querySelectorAll('.btn span, .tabbar .tab span, .sheet h3, .lock h3, .props div, .notif .top span, .widget .wd, .widget .wt, .wrow .t, .row .st, .row .title')]
+        .filter((el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1).map((el) => el.textContent));
       for (const text of clipped) problems.push(`${lang}: plansza ${index + 1}, tekst ucięty: „${text}”`);
       if (opts.check) continue;
       const dir = path.join(opts.out, lang);

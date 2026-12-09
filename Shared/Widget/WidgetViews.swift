@@ -100,7 +100,7 @@ struct SmallParcelWidget: View {
                     Text(row.detailText)
                         .font(DSFont.meta)
                         .foregroundStyle(row.isUrgent ? DS.red : DS.text2)
-                        .lineLimit(1)
+                        .lineLimit(2)
                         .minimumScaleFactor(0.8)
                 }
                 Spacer(minLength: 0)
