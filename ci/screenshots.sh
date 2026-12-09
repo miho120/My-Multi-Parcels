@@ -35,7 +35,12 @@ fi
 xcrun simctl boot "$DEVICE" 2>/dev/null || true
 xcrun simctl bootstatus "$DEVICE" -b >/dev/null
 xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
-xcrun simctl install "$DEVICE" "$APP"
+xcrun simctl install "$DEVICE" "$APP" > "$SHOTS/../install.txt" 2>&1
+echo "simctl install: $?" >> "$SHOTS/../install.txt"
+cat "$SHOTS/../install.txt"
+# Informacyjnie: czy system zarejestrował rozszerzenie z widżetem (build CI nie jest podpisany, więc może go pominąć).
+xcrun simctl spawn "$DEVICE" pluginkit -m -p com.apple.widgetkit-extension 2>&1 | grep -i "$BUNDLE_ID" \
+  > "$SHOTS/../widget-registered.txt" || echo "nie zarejestrowano" > "$SHOTS/../widget-registered.txt"
 
 DATA=$(xcrun simctl get_app_container "$DEVICE" "$BUNDLE_ID" data 2>/dev/null || true)
 MARKER=""
@@ -43,7 +48,7 @@ if [ -n "$DATA" ]; then
   MARKER="$DATA/Library/Caches/demo-screen.txt"
 fi
 
-SCREENS="${SCREENS:-list list-grouped list-numbers list-finished list-allegro detail detail-order detail-timeline detail-transit detail-map detail-actions code numbers number-edit login-sms settings settings-refresh settings-data api-keys diagnostics add add-filled empty empty-numbers}"
+SCREENS="${SCREENS:-list list-grouped list-numbers list-finished list-allegro detail detail-order detail-timeline detail-transit detail-map detail-actions code numbers number-edit login-sms settings settings-refresh settings-data widgets api-keys diagnostics add add-filled empty empty-numbers}"
 SETTLE="${SETTLE:-2.5}"
 
 launch_app() {

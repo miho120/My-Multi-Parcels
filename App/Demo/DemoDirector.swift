@@ -115,7 +115,7 @@ final class DemoDirector {
         case "settings-refresh", "settings-data":
             router.tab = .settings
             router.demoAnchor = screen
-        case "api-keys", "diagnostics":
+        case "api-keys", "diagnostics", "widgets":
             router.tab = .settings
             await present(screen)
         case "add":

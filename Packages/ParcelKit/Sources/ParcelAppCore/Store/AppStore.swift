@@ -10,18 +10,20 @@ public struct AppDependencies: Sendable {
     public var notifications: NotificationPoster
     public var engine: RefreshEngine
     public var httpLog: HTTPLogBuffer?
+    public var widget: WidgetPublisher?
     public var now: @Sendable () -> Date
     public var calendar: Calendar
 
     public init(files: FileStore, secrets: SecretStore, cloud: KeyValueSync?, notifications: NotificationPoster,
-                engine: RefreshEngine, httpLog: HTTPLogBuffer? = nil, now: @escaping @Sendable () -> Date = { Date() },
-                calendar: Calendar = .current) {
+                engine: RefreshEngine, httpLog: HTTPLogBuffer? = nil, widget: WidgetPublisher? = nil,
+                now: @escaping @Sendable () -> Date = { Date() }, calendar: Calendar = .current) {
         self.files = files
         self.secrets = secrets
         self.cloud = cloud
         self.notifications = notifications
         self.engine = engine
         self.httpLog = httpLog
+        self.widget = widget
         self.now = now
         self.calendar = calendar
     }
@@ -92,6 +94,7 @@ public final class AppStore {
     @ObservationIgnored private var manualBaselines: Set<String>
     @ObservationIgnored private var overridesByID: [String: ParcelOverride] = [:]
     @ObservationIgnored private var parcelIndex: [String: Int] = [:]
+    @ObservationIgnored private var publishedWidgetData: WidgetData?
 
     static let stateFile = "state.json"
     static let parcelsFile = "parcels.json"
@@ -898,10 +901,27 @@ public final class AppStore {
     /// Przelicza listę do wyświetlenia. Wywoływane po każdej zmianie danych oraz co minutę przez widok
     /// (żeby „dziś / jutro” i odliczanie terminów były aktualne).
     public func rebuild() {
-        let fresh = ListOrganizer.organize(listInput())
+        let input = listInput()
+        let fresh = ListOrganizer.organize(input)
         if fresh != snapshot {
             snapshot = fresh
         }
+        publishWidgetData(input)
+    }
+
+    /// Treść widżetu dla bieżących danych (podgląd w ustawieniach).
+    public func widgetContent() -> WidgetContent {
+        let input = listInput()
+        return WidgetContent.make(data: WidgetData.make(from: input), now: input.now, calendar: input.calendar)
+    }
+
+    /// Zostawia widżetowi aktualne paczki — tylko wtedy, gdy coś się w nich zmieniło.
+    private func publishWidgetData(_ input: ListInput) {
+        guard !isDemo, let widget = deps.widget else { return }
+        let data = WidgetData.make(from: input)
+        guard data != publishedWidgetData else { return }
+        publishedWidgetData = data
+        widget.publish(data)
     }
 
     private func appendLog(_ entry: SyncLogEntry, save: Bool = true) {

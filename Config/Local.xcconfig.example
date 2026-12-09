@@ -1,3 +1,7 @@
 // Skopiuj ten plik jako Config/Local.xcconfig i wpisz swój Team ID
 // (developer.apple.com → Membership details → Team ID).
 DEVELOPMENT_TEAM = ABCDE12345
+
+// Opcjonalnie: własny identyfikator aplikacji. Zmień wtedy także grupę aplikacji (wspólny katalog aplikacji i widżetu).
+// PRODUCT_BUNDLE_IDENTIFIER = pl.twojanazwa.MyMultiParcels
+// APP_GROUP_IDENTIFIER = group.pl.twojanazwa.MyMultiParcels

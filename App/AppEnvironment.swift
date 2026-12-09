@@ -44,7 +44,8 @@ final class AppEnvironment {
             let httpLog = HTTPLogBuffer()
             let engine = RefreshEngine.live(transport: URLSessionTransport(), secretStore: secrets, recorder: httpLog)
             let deps = AppDependencies(files: JSONFileStore(), secrets: secrets, cloud: UbiquitousKVS(),
-                                       notifications: poster, engine: engine, httpLog: httpLog)
+                                       notifications: poster, engine: engine, httpLog: httpLog,
+                                       widget: AppGroupWidgetPublisher())
             self.store = AppStore(deps: deps)
         }
     }

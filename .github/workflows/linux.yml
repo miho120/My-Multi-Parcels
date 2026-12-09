@@ -29,9 +29,9 @@ jobs:
       - name: Testy
         working-directory: Packages/ParcelKit
         run: swift test
-      - name: Składnia plików aplikacji
+      - name: Składnia plików aplikacji i widżetu
         run: |
-          find App -name '*.swift' -print0 | xargs -0 -r swiftc -frontend -parse
+          find App Shared Widget -name '*.swift' -print0 | xargs -0 -r swiftc -frontend -parse
 
   project:
     name: Projekt Xcode
