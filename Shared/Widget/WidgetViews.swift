@@ -202,7 +202,6 @@ struct WidgetParcelRow: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(row.title)
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.primary)
                     .lineLimit(1)
                     .privacySensitive()
                 detail
@@ -212,6 +211,8 @@ struct WidgetParcelRow: View {
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(row.status.color)
         }
+        // Wiersz jest odnośnikiem — bez tego tekst przejąłby kolor akcentu.
+        .foregroundStyle(Color.primary)
     }
 
     private var detail: some View {
@@ -224,7 +225,7 @@ struct WidgetParcelRow: View {
                 .foregroundStyle(row.isUrgent ? row.status.color : Color.secondary)
         }
         .font(.caption2)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(Color.secondary)
         .lineLimit(1)
     }
 }
