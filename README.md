@@ -24,6 +24,9 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
 - **Powiadomienia** o każdej zmianie statusu, z ustawieniami na trzech poziomach: ogólne → numer → paczka.
   Do tego przypomnienie o kończącym się terminie odbioru i plakietka z liczbą paczek do odbioru.
 - **Oczekiwana data dostawy**: z danych przewoźnika, a gdy ich brak — szacowana (dni robocze, polskie święta).
+  Na liście stoi jako etykieta po prawej stronie wiersza („Jutro”, „Dziś 12:00–15:00”, „Szac. jutro”): wypełniona,
+  gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Etykietę można wyłączyć w ustawieniach
+  (*Lista paczek → Etykieta z terminem dostawy*) — termin wraca wtedy do linii statusu.
 - **Ręczne dodawanie** paczki po numerze, z rozpoznawaniem przewoźnika — jako odbieranej albo wysyłanej.
 - **Własny system wizualny** (opis: [docs/DESIGN.md](docs/DESIGN.md)): neutralna, prawie monochromatyczna baza,
   kolor tylko tam, gdzie coś znaczy, barwy przewoźników jako akcent. Motyw systemowy / jasny / ciemny,

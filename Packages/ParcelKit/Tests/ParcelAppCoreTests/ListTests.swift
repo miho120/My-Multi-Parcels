@@ -121,6 +121,61 @@ import ParcelKit
         #expect(rows[4].stage == 3)
     }
 
+    @Test func etaLabelCarriesTheDeliveryDate() {
+        let rows = ListOrganizer.organize(input()).rows
+        // Kod odbioru, paczka bez terminu i paczka doręczona nie mają etykiety; termin w linii statusu zostaje bez zmian.
+        #expect(rows.map(\.etaLabel) == [nil, "Dziś", "Pojutrze", nil, nil])
+        #expect(rows.map(\.timeText) == ["Odbierz do jutra, 16:00", "Dziś", "Pojutrze", "Czeka na nadanie", "Doręczona wczoraj"])
+        #expect(rows[0].pickupCode == "123456")
+    }
+
+    @Test func etaLabelCanBeTurnedOff() {
+        var base = input()
+        base.settings.showETALabel = false
+        let rows = ListOrganizer.organize(base).rows
+        #expect(rows.allSatisfy { $0.etaLabel == nil })
+        #expect(rows[1].timeText == "Dziś")
+        #expect(rows[2].timeKind == .eta)
+        #expect(rows[2].eta != nil)
+    }
+
+    @Test func etaLabelMarksEstimatesAndFollowsTheirSetting() {
+        var base = input()
+        // Nieudana próba doręczenia bez terminu od przewoźnika: aplikacja szacuje następny dzień roboczy.
+        base.parcels = [track(makeParcel(.dpd, "900", .exception, sender: "Empik"), accounts: ["a2"])]
+        var row = ListOrganizer.organize(base).rows[0]
+        #expect(row.etaLabel == "Szac. jutro")
+        #expect(row.timeKind == .estimated)
+        #expect(row.eta?.isEstimated == true)
+        #expect(row.isUrgent)
+        base.settings.showEstimates = false
+        row = ListOrganizer.organize(base).rows[0]
+        #expect(row.etaLabel == nil)
+        #expect(row.eta == nil)
+    }
+
+    @Test func etaLabelShowsTheCarrierDateBeforeDispatchButYieldsToTheCode() {
+        var base = input()
+        // Etykieta nadawcza z terminem od przewoźnika: status mówi „Czeka na nadanie”, etykieta — kiedy dotrze.
+        var announced = makeParcel(.inpost, "901", .created, sender: "OLX", changed: testNow.addingTimeInterval(-3600))
+        announced.etaFrom = warsaw(2026, 12, 11)
+        // Paczka do nadania z kodem: miejsce po prawej zajmuje kod.
+        var toSend = makeSent(.inpost, "902", .created, recipient: "Jan", changed: testNow.addingTimeInterval(-3600))
+        toSend.etaFrom = warsaw(2026, 12, 11)
+        toSend.pickupCode = "654321"
+        base.parcels = [track(announced, accounts: ["a1"]), track(toSend, accounts: ["a1"])]
+        let incoming = ListOrganizer.organize(base).rows
+        #expect(incoming.map(\.trackingNumber) == ["901"])
+        #expect(incoming[0].etaLabel == "Pt., 11 gru")
+        #expect(incoming[0].timeText == "Czeka na nadanie")
+        #expect(incoming[0].timeKind == .info)
+        base.prefs.direction = .outgoing
+        let outgoing = ListOrganizer.organize(base).rows
+        #expect(outgoing.map(\.trackingNumber) == ["902"])
+        #expect(outgoing[0].pickupCode == "654321")
+        #expect(outgoing[0].etaLabel == nil)
+    }
+
     @Test func scopes() {
         var prefs = ListPreferences()
         prefs.scope = .finished

@@ -150,6 +150,8 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var showMap: Bool = true
     /// Pokazuj szacowany termin, gdy przewoźnik go nie podał.
     public var showEstimates: Bool = true
+    /// Termin dostawy na liście paczek jako osobna etykieta po prawej stronie wiersza (zamiast tekstu w linii statusu).
+    public var showETALabel: Bool = true
     /// Powiadamiaj także o paczkach nadanych przez użytkownika.
     public var notifySentParcels: Bool = true
     public var iCloudSyncEnabled: Bool = true
@@ -181,6 +183,7 @@ public struct AppSettings: Codable, Equatable, Sendable {
         hapticsEnabled = c.value(.hapticsEnabled, default: d.hapticsEnabled)
         showMap = c.value(.showMap, default: d.showMap)
         showEstimates = c.value(.showEstimates, default: d.showEstimates)
+        showETALabel = c.value(.showETALabel, default: d.showETALabel)
         notifySentParcels = c.value(.notifySentParcels, default: d.notifySentParcels)
         iCloudSyncEnabled = c.value(.iCloudSyncEnabled, default: d.iCloudSyncEnabled)
         testFlightReminder = c.value(.testFlightReminder, default: d.testFlightReminder)

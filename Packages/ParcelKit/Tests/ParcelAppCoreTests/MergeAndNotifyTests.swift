@@ -323,5 +323,7 @@ import ParcelKit
         // Ustawienia zakładki „Numery” dodane później: plakietka włączona, ukryte paczki poza licznikami.
         #expect(settings.numbersTabBadge)
         #expect(!settings.countHiddenInNumbers)
+        // Etykieta z terminem dostawy na liście jest domyślnie włączona.
+        #expect(settings.showETALabel)
     }
 }

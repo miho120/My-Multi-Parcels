@@ -215,6 +215,7 @@ struct SettingsScreen: View {
             .tint(DS.text2)
             Toggle("Ukrywaj martwe etykiety", isOn: binding(\.hideDeadLabels))
             Toggle("Szacuj termin dostawy", isOn: binding(\.showEstimates))
+            Toggle("Etykieta z terminem dostawy", isOn: binding(\.showETALabel))
             Toggle("Mapa trasy w szczegółach", isOn: binding(\.showMap))
             Picker("Historia paczek", selection: binding(\.historyDays)) {
                 ForEach(AppSettings.historyOptions, id: \.self) { days in
@@ -225,7 +226,7 @@ struct SettingsScreen: View {
         } header: {
             DSSectionLabel(title: "Lista paczek")
         } footer: {
-            Text("Doręczone paczki zostają wśród aktywnych przez wybrany czas, potem trafiają do zakończonych. Martwa etykieta to przesyłka utworzona przez sprzedawcę, która od tygodnia nie ruszyła z miejsca. Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje.")
+            Text("Doręczone paczki zostają wśród aktywnych przez wybrany czas, potem trafiają do zakończonych. Martwa etykieta to przesyłka utworzona przez sprzedawcę, która od tygodnia nie ruszyła z miejsca. Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.")
         }
     }
 

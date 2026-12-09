@@ -50,6 +50,9 @@ public struct ParcelRowModel: Identifiable, Hashable, Sendable {
     public var tags: [ProfileTag]
     /// Kod do pokazania na liście: kod odbioru paczki czekającej w punkcie albo kod nadania paczki do wysłania.
     public var pickupCode: String?
+    /// Termin dostawy do pokazania jako etykieta po prawej stronie wiersza („Jutro”, „Szac. pt., 11 gru”).
+    /// Puste, gdy etykieta jest wyłączona w ustawieniach, paczka nie ma terminu albo jej miejsce zajmuje kod.
+    public var etaLabel: String?
     public var pickupPointName: String?
     public var isHidden: Bool
     public var isManual: Bool
@@ -308,6 +311,13 @@ public enum ListOrganizer {
         }
         // Kod na liście: dla paczki odbieranej — gdy czeka w punkcie; dla nadawanej — dopóki nie została nadana.
         let codeStatus: ParcelStatus = outgoing ? .created : .readyForPickup
+        let code = parcel.status == codeStatus ? parcel.pickupCode?.nilIfBlank : nil
+        // Etykieta z terminem stoi tam, gdzie kod, więc nie pokazuje się razem z nim. `timeText` zostaje bez zmian —
+        // korzystają z niego widżet i szczegóły paczki, a wiersz listy sam pomija termin powtórzony w etykiecie.
+        var etaLabel: String?
+        if input.settings.showETALabel, code == nil, let eta {
+            etaLabel = PolishText.capitalized(formatter.etaText(eta, now: now))
+        }
         let row = ParcelRowModel(
             id: tracked.id,
             carrier: parcel.carrier,
@@ -324,7 +334,8 @@ public enum ListOrganizer {
             timeKind: timeKind,
             isUrgent: urgent,
             tags: tags,
-            pickupCode: parcel.status == codeStatus ? parcel.pickupCode?.nilIfBlank : nil,
+            pickupCode: code,
+            etaLabel: etaLabel,
             pickupPointName: parcel.pickupPoint?.name?.nilIfBlank,
             isHidden: hidden,
             isManual: tracked.isManual && tracked.accountIDs.isEmpty,

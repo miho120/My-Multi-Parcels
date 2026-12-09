@@ -2,7 +2,8 @@ import SwiftUI
 import ParcelKit
 import ParcelAppCore
 
-/// Wiersz paczki: znak przewoźnika, nazwa ze znacznikiem numeru, a pod spodem status, termin i kod.
+/// Wiersz paczki: znak przewoźnika, nazwa ze znacznikiem numeru, a pod spodem status i termin,
+/// po prawej kod albo etykieta z terminem dostawy.
 struct ParcelRow: View {
     let row: ParcelRowModel
 
@@ -39,6 +40,16 @@ struct ParcelRow: View {
         case .readyForPickup, .created: return true
         default: return false
         }
+    }
+
+    /// Termin dostawy stoi w etykiecie po prawej — w linii statusu nie jest powtarzany.
+    private var etaInLabel: Bool {
+        row.pickupCode == nil && row.etaLabel != nil && (row.timeKind == .eta || row.timeKind == .estimated)
+    }
+
+    /// Termin pokazywany obok statusu.
+    private var inlineTime: String? {
+        etaInLabel ? nil : row.timeText
     }
 
     /// Nieprzeczytana zmiana: znaczek na rogu znaku przewoźnika, żeby nie mylił się z kropką numeru.
@@ -87,10 +98,12 @@ struct ParcelRow: View {
             Spacer(minLength: 6)
             if let code = row.pickupCode {
                 CodePill(code: code)
+            } else if let label = row.etaLabel {
+                ETAPill(text: label, isEstimated: row.eta?.isEstimated ?? false)
             }
         }
         .font(DSFont.secondary)
-        // Stała wysokość: wiersz z kodem i bez kodu ma ten sam rytm.
+        // Stała wysokość: wiersz z kodem, z etykietą terminu i bez nich ma ten sam rytm.
         .frame(minHeight: 22)
     }
 
@@ -104,9 +117,10 @@ struct ParcelRow: View {
                 .lineLimit(1)
         } else {
             Text(row.statusText)
-                .foregroundStyle(DS.text2)
+                // Kolor problemu niósł dotąd termin; gdy termin przeszedł do etykiety, przejmuje go status.
+                .foregroundStyle(etaInLabel && row.isUrgent ? DS.red : DS.text2)
                 .lineLimit(1)
-            if let time = row.timeText {
+            if let time = inlineTime {
                 Text("·")
                     .foregroundStyle(DS.text4)
                 Text(time)
@@ -138,5 +152,38 @@ struct CodePill: View {
             .layoutPriority(2)
             .privacySensitive()
             .accessibilityLabel(Text("Kod \(code)"))
+    }
+}
+
+/// Termin dostawy w wierszu: wypełniona etykieta, gdy podał go przewoźnik; sam obrys, gdy to szacunek aplikacji.
+struct ETAPill: View {
+    let text: String
+    let isEstimated: Bool
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 4) {
+            Image(systemName: "calendar")
+                .imageScale(.small)
+                .foregroundStyle(isEstimated ? DS.text3 : DS.text2)
+            Text(text)
+                .lineLimit(1)
+        }
+        .font(DSFont.meta)
+        .foregroundStyle(isEstimated ? DS.text2 : DS.text)
+        .padding(.horizontal, 7)
+        .padding(.vertical, 3)
+        .background {
+            if isEstimated {
+                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                    .strokeBorder(DS.lineStrong, lineWidth: 1)
+            } else {
+                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                    .fill(DS.fill)
+            }
+        }
+        // Termin ma pierwszeństwo przed opisem statusu; przy bardzo dużym tekście sam się skraca, zamiast wypychać wiersz.
+        .layoutPriority(2)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Dostawa: \(text)"))
     }
 }
