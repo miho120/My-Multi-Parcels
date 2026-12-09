@@ -10,6 +10,7 @@ struct ParcelListScreen: View {
     @Namespace private var zoomNamespace
     @State private var searchText: String = ""
     @State private var renameTarget: ParcelRowModel?
+    @State private var refresher = PullRefreshModel()
 
     var body: some View {
         @Bindable var router = router
@@ -41,6 +42,10 @@ struct ParcelListScreen: View {
 
     private var listContent: some View {
         List {
+            if refresher.isRefreshing {
+                PullRefreshRow()
+                    .dsListRow()
+            }
             if !store.accountsNeedingLogin.isEmpty {
                 LoginNeededBanner()
                     .dsListRow()
@@ -71,15 +76,23 @@ struct ParcelListScreen: View {
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
         .environment(\.defaultMinListRowHeight, 10)
+        // Własny gest zamiast `refreshable`: systemowy wskaźnik rysuje pasek nawigacji
+        // i przy tym układzie tytułu wypada on na polu wyszukiwania. Modyfikator stoi przed
+        // nagłówkiem z filtrami, bo śledzi pierwszy przewijany widok w swoim poddrzewie —
+        // a filtry przewijają się w poziomie.
+        .pullToRefresh(refresher) {
+            await refreshNow()
+        }
         .dsScreenBackground()
         .safeAreaInset(edge: .top, spacing: 0) {
-            // Przy pierwszym uruchomieniu (bez paczek i numerów) filtry nie mają czego filtrować.
-            if !store.parcels.isEmpty || !store.profiles.isEmpty {
-                FilterChipsBar()
+            VStack(spacing: 0) {
+                // Przy pierwszym uruchomieniu (bez paczek i numerów) filtry nie mają czego filtrować.
+                if !store.parcels.isEmpty || !store.profiles.isEmpty {
+                    FilterChipsBar()
+                }
             }
-        }
-        .refreshable {
-            _ = await store.refresh(reason: .manual)
+            .frame(maxWidth: .infinity)
+            .pullRefreshProgress(refresher)
         }
         .animation(motionEnabled ? Animation.snappy(duration: 0.35) : nil, value: store.snapshot)
         .selectionHaptics(trigger: store.listPrefs)
@@ -150,6 +163,10 @@ struct ParcelListScreen: View {
         }
     }
 
+    private func refreshNow() async {
+        _ = await store.refresh(reason: .manual)
+    }
+
     private func toggleHidden(_ row: ParcelRowModel) {
         withMotion(motionEnabled) {
             store.setHidden(row.id, !row.isHidden)
@@ -177,7 +194,18 @@ struct ParcelListScreen: View {
             }
             .buttonStyle(.plain)
         }
-        RefreshStatusLine()
+        // Dotknięcie stopki sprawdza paczki od razu — także jako czynność VoiceOver,
+        // bo własny gest nie ma systemowego odpowiednika dla czytnika ekranu.
+        Button {
+            refresher.start(animated: motionEnabled) {
+                await refreshNow()
+            }
+        } label: {
+            RefreshStatusLine()
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint(Text("Sprawdza paczki teraz"))
     }
 
     // MARK: Pasek narzędzi
