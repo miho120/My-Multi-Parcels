@@ -1,5 +1,28 @@
 {
   "sourceLanguage": "pl",
-  "strings": {},
+  "strings": {
+    "Odśwież paczki": {
+      "extractionState": "manual",
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odśwież paczki"
+          }
+        }
+      }
+    },
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach."
+          }
+        }
+      }
+    }
+  },
   "version": "1.0"
 }

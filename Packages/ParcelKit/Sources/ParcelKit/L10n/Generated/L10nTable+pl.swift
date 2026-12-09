@@ -48,6 +48,12 @@ i jeszcze %@ punkty
 i jeszcze %@ punktów
 #more.points#one
 i jeszcze %@ punkt
+#numbers#few
+%@ numery
+#numbers#many
+%@ numerów
+#numbers#one
+%@ numer
 #parcels#few
 %@ paczki
 #parcels#many

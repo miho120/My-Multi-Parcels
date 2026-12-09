@@ -15,9 +15,9 @@ struct StageTrack: View {
         // Paczka czekająca w punkcie nie jest już „w doręczeniu”.
         let waiting: Bool = status == .readyForPickup
         if direction == .outgoing {
-            return ["Nadana", "W drodze", waiting ? "Czeka na odbiór" : "W doręczeniu", "U odbiorcy"]
+            return [L("Nadana"), L("W drodze"), waiting ? L("Czeka na odbiór") : L("W doręczeniu"), L("U odbiorcy")]
         }
-        return ["Nadana", "W drodze", waiting ? "Do odbioru" : "W doręczeniu", "Odebrana"]
+        return [L("Nadana"), L("W drodze"), waiting ? L("Do odbioru") : L("W doręczeniu"), L("Odebrana")]
     }
 
     /// Etap, na którym paczka jest teraz (0…3); `-1`, gdy jeszcze nie ruszyła.
@@ -46,7 +46,7 @@ struct StageTrack: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Postęp: \(status.label)"))
+        .accessibilityLabel(Text(L("Postęp: \(status.label)")))
     }
 
     private func segment(_ index: Int) -> some View {

@@ -13,11 +13,11 @@ struct RefreshParcelsIntent: AppIntent {
         let summary = await store.refresh(reason: .shortcut)
         let text: String
         if summary.skipped {
-            text = "Paczki były sprawdzane przed chwilą."
+            text = L("Paczki były sprawdzane przed chwilą.")
         } else if summary.changes > 0 {
-            text = "Zmiany: \(summary.changes). Do odbioru: \(store.toPickupCount)."
+            text = L("Zmiany: \(summary.changes). Do odbioru: \(store.toPickupCount).")
         } else {
-            text = "Bez zmian. Do odbioru: \(store.toPickupCount)."
+            text = L("Bez zmian. Do odbioru: \(store.toPickupCount).")
         }
         return .result(dialog: IntentDialog(stringLiteral: text))
     }

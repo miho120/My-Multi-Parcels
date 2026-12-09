@@ -7,10 +7,13 @@ import ParcelAppCore
 struct LaunchOptions {
     var isDemo: Bool
     var screen: String?
+    /// Język trybu demo (`-lang de`) — do zrzutów ekranu w każdym języku.
+    var language: String?
 
     static var current: LaunchOptions {
         let defaults = UserDefaults.standard
-        return LaunchOptions(isDemo: defaults.bool(forKey: "demo"), screen: defaults.string(forKey: "screen"))
+        return LaunchOptions(isDemo: defaults.bool(forKey: "demo"), screen: defaults.string(forKey: "screen"),
+                             language: defaults.string(forKey: "lang"))
     }
 }
 
@@ -22,6 +25,8 @@ final class AppEnvironment {
     let launch: LaunchOptions
     let store: AppStore
     let router: AppRouter
+    /// Język, blokada, samouczek i paczki przychodzące z udostępnienia.
+    let session: AppSession
     let poster: SystemNotificationPoster
     /// Pozycja telefonu na żądanie (zdalne otwieranie skrytki, miejsce „dom”) i stan zgody na lokalizację.
     let location: LocationService
@@ -40,23 +45,33 @@ final class AppEnvironment {
         poster.regionsAllowed = location.canMonitorPlaces
         let router = AppRouter()
         self.router = router
+        let language: AppLanguage
         if launch.isDemo {
+            // Język trzeba ustawić, zanim powstaną dane demonstracyjne — ich teksty są tłumaczone przy tworzeniu.
+            language = LanguageChoice.resolve(stored: launch.language, preferred: Locale.preferredLanguages)
+            L10n.use(language)
             let store = AppStore.demo()
             self.store = store
             self.demoDirector = DemoDirector(store: store, router: router)
         } else {
             self.demoDirector = nil
+            let files = JSONFileStore()
+            language = LanguageChoice.resolve(stored: DeviceSettings.load(from: files).languageCode,
+                                              preferred: Locale.preferredLanguages)
+            L10n.use(language)
             let secrets = KeychainSecretStore(service: Bundle.main.bundleIdentifier ?? "MyMultiParcels")
             let httpLog = HTTPLogBuffer()
             // UPS, DHL i FedEx są śledzone przez strony przewoźników otwierane w przeglądarce aplikacji.
             let engine = RefreshEngine.live(transport: URLSessionTransport(), secretStore: secrets, recorder: httpLog,
                                             browser: CarrierPageBrowser(recorder: httpLog))
-            let deps = AppDependencies(files: JSONFileStore(), secrets: secrets, cloud: UbiquitousKVS(),
+            let deps = AppDependencies(files: files, secrets: secrets, cloud: UbiquitousKVS(),
                                        notifications: poster, engine: engine, httpLog: httpLog,
                                        widget: AppGroupWidgetPublisher())
             self.store = AppStore(deps: deps)
         }
         let store = self.store
+        self.session = AppSession(store: store, router: router, language: language)
+        demoDirector?.session = session
         location.onAccessChange = {
             poster.regionsAllowed = location.canMonitorPlaces
             Task {
@@ -67,6 +82,8 @@ final class AppEnvironment {
 
     /// Jednorazowy start usług zależnych od systemu: obserwacja iCloud i pierwsza synchronizacja ustawień.
     func start() {
+        // Pliki przygotowane do udostępnienia zawierają kody odbioru — nie zostają po poprzednim uruchomieniu.
+        ShareFiles.clean()
         guard !launch.isDemo, cloudObserver == nil else { return }
         let store = self.store
         cloudObserver = NotificationCenter.default.addObserver(
@@ -94,8 +111,8 @@ final class AppEnvironment {
                 let reminder = LocalNotification(
                     id: "testflight.expiry",
                     kind: .info,
-                    title: "Build TestFlight wkrótce wygaśnie",
-                    body: "Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.",
+                    title: L("Build TestFlight wkrótce wygaśnie"),
+                    body: L("Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode."),
                     fireDate: expiry.addingTimeInterval(-7 * 24 * 3600)
                 )
                 reminders.append(reminder)

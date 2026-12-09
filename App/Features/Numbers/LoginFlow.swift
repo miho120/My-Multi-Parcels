@@ -23,8 +23,8 @@ struct LoginFlowSheet: View {
         case .web:
             WebLoginView(target: target)
         case .none:
-            ContentUnavailableView("Brak logowania", systemImage: "person.slash",
-                                   description: Text("Paczki tego przewoźnika dodasz ręcznie po numerze przesyłki."))
+            ContentUnavailableView(L("Brak logowania"), systemImage: "person.slash",
+                                   description: Text(L("Paczki tego przewoźnika dodasz ręcznie po numerze przesyłki.")))
         }
     }
 }
@@ -62,7 +62,7 @@ struct SMSLoginView: View {
                         .foregroundStyle(DS.red)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Text("Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.")
+                Text(L("Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu."))
                     .font(DSFont.secondary)
                     .foregroundStyle(DS.text3)
                     .fixedSize(horizontal: false, vertical: true)
@@ -74,7 +74,7 @@ struct SMSLoginView: View {
         .dsScreenBackground()
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button("Anuluj") {
+                Button(L("Anuluj")) {
                     dismiss()
                 }
             }
@@ -105,7 +105,7 @@ struct SMSLoginView: View {
                 ProgressView()
                     .tint(DS.bg)
             } else {
-                Label("Wyślij kod SMS", systemImage: "message")
+                Label(L("Wyślij kod SMS"), systemImage: "message")
             }
         }
         .buttonStyle(DSButtonStyle(kind: .primary))
@@ -114,8 +114,8 @@ struct SMSLoginView: View {
 
     private var codeBlock: some View {
         VStack(alignment: .leading, spacing: 12) {
-            DSSectionLabel(title: "Kod weryfikacyjny")
-            TextField("Kod z SMS-a", text: $code)
+            DSSectionLabel(title: L("Kod weryfikacyjny"))
+            TextField(L("Kod z SMS-a"), text: $code)
                 .keyboardType(.numberPad)
                 .textContentType(.oneTimeCode)
                 .font(.system(size: 26, weight: .semibold, design: .monospaced))
@@ -132,7 +132,7 @@ struct SMSLoginView: View {
                     ProgressView()
                         .tint(DS.bg)
                 } else {
-                    Text("Zaloguj")
+                    Text(L("Zaloguj"))
                 }
             }
             .buttonStyle(DSButtonStyle(kind: .primary))
@@ -150,7 +150,7 @@ struct SMSLoginView: View {
                 await sendCode()
             }
         } label: {
-            Text(remaining > 0 ? "Wyślij ponownie za \(remaining) s" : "Wyślij kod ponownie")
+            Text(remaining > 0 ? L("Wyślij ponownie za \(remaining) s") : L("Wyślij kod ponownie"))
                 .monospacedDigit()
         }
         .buttonStyle(DSButtonStyle(kind: .secondary))
@@ -228,7 +228,7 @@ struct WebLoginView: View {
         .dsScreenBackground()
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button("Anuluj") {
+                Button(L("Anuluj")) {
                     dismiss()
                 }
             }
@@ -239,7 +239,7 @@ struct WebLoginView: View {
                     Button {
                         restart()
                     } label: {
-                        Label("Od nowa", systemImage: "arrow.clockwise")
+                        Label(L("Od nowa"), systemImage: "arrow.clockwise")
                     }
                 }
             }
@@ -269,20 +269,20 @@ struct WebLoginView: View {
 
     private var hintText: String {
         if target.carrier.isMarketplace {
-            return "\(target.carrier.loginHint). To oryginalna strona \(target.carrier.displayName) — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo."
+            return L("\(target.carrier.loginHint). To oryginalna strona \(target.carrier.displayName) — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.")
         }
-        return "\(target.carrier.loginHint). Numer: \(PhoneNumber.formatted(target.profile.phone)). To oryginalna strona przewoźnika — hasło nie trafia do aplikacji."
+        return L("\(target.carrier.loginHint). Numer: \(PhoneNumber.formatted(target.profile.phone)). To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.")
     }
 
     @ViewBuilder
     private var browser: some View {
         if let errorText {
             ContentUnavailableView {
-                Label("Logowanie nie powiodło się", systemImage: "exclamationmark.triangle")
+                Label(L("Logowanie nie powiodło się"), systemImage: "exclamationmark.triangle")
             } description: {
                 Text(errorText)
             } actions: {
-                Button("Spróbuj ponownie") {
+                Button(L("Spróbuj ponownie")) {
                     restart()
                 }
                 .buttonStyle(DSButtonStyle(kind: .primary, expands: false))
@@ -290,7 +290,7 @@ struct WebLoginView: View {
         } else if isFinishing {
             VStack(spacing: 12) {
                 ProgressView()
-                Text("Kończę logowanie…")
+                Text(L("Kończę logowanie…"))
                     .font(DSFont.body)
                     .foregroundStyle(DS.text2)
             }

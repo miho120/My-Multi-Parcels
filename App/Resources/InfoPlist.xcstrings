@@ -1,5 +1,50 @@
 {
   "sourceLanguage": "pl",
-  "strings": {},
+  "strings": {
+    "CFBundleDisplayName": {
+      "extractionState": "manual",
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels"
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels używa Face ID, żeby aplikację z kodami odbioru paczek mogła otworzyć tylko uprawniona osoba."
+          }
+        }
+      }
+    },
+    "NSLocationAlwaysAndWhenInUseUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ze zgodą „Zawsze” Multi Parcels może przypominać o czekających paczkach w pobliżu punktu odbioru albo po powrocie do domu także wtedy, gdy aplikacja nie jest otwarta. Pozycję odczytuje tylko przy zdalnym otwieraniu skrytki i przy zapisywaniu miejsca „dom”."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels używa lokalizacji, żeby zdalnie otworzyć skrytkę dopiero wtedy, gdy stoisz przy automacie, oraz żeby przypomnieć o czekających paczkach w pobliżu punktu odbioru albo po powrocie do domu."
+          }
+        }
+      }
+    }
+  },
   "version": "1.0"
 }

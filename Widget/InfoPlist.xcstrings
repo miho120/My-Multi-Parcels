@@ -1,5 +1,17 @@
 {
   "sourceLanguage": "pl",
-  "strings": {},
+  "strings": {
+    "CFBundleDisplayName": {
+      "extractionState": "manual",
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels"
+          }
+        }
+      }
+    }
+  },
   "version": "1.0"
 }

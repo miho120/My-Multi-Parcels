@@ -23,6 +23,11 @@ public enum Phrases {
         LN("accounts", count)
     }
 
+    /// Numery telefonu: „1 numer”, „3 numery”.
+    public static func numbers(_ count: Int) -> String {
+        LN("numbers", count)
+    }
+
     /// Opis odstępu odświeżania, np. „co 5 min”, „co 2 godz.”.
     public static func interval(minutes: Int) -> String {
         if minutes <= 0 { return L("Wyłączone") }

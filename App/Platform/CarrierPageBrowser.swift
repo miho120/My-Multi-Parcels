@@ -254,7 +254,7 @@ private final class CarrierPageLoad: NSObject, WKNavigationDelegate, WKScriptMes
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
-        finish(.failure(WebCaptureError.noData(progress.failureMessage("przestała działać w trakcie ładowania"))))
+        finish(.failure(WebCaptureError.noData(progress.failureMessage(L("przestała działać w trakcie ładowania")))))
     }
 
     private func pageFailed(_ error: Error) {
@@ -262,7 +262,7 @@ private final class CarrierPageLoad: NSObject, WKNavigationDelegate, WKScriptMes
         // Przerwane przejście (przekierowanie w trakcie ładowania, odrzucony odnośnik) nie jest awarią strony.
         if details.domain == NSURLErrorDomain, details.code == NSURLErrorCancelled { return }
         if details.domain == "WebKitErrorDomain", details.code == 102 { return }
-        finish(.failure(WebCaptureError.noData(progress.failureMessage("nie dała się otworzyć: \(details.localizedDescription)"))))
+        finish(.failure(WebCaptureError.noData(progress.failureMessage(L("nie dała się otworzyć: \(details.localizedDescription)")))))
     }
 }
 

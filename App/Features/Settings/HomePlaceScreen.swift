@@ -35,7 +35,7 @@ struct HomePlaceScreen: View {
                     Button(role: .destructive) {
                         store.setHomePlace(nil)
                     } label: {
-                        Label("Usuń zapisane miejsce", systemImage: "trash")
+                        Label(L("Usuń zapisane miejsce"), systemImage: "trash")
                             .labelStyle(DSRowLabelStyle(tone: .destructive))
                     }
                 }
@@ -43,9 +43,9 @@ struct HomePlaceScreen: View {
             }
         }
         .dsForm()
-        .navigationTitle("Dom")
+        .navigationTitle(L("Dom"))
         .navigationBarTitleDisplayMode(.inline)
-        .alert("Dom", isPresented: messageBinding) {
+        .alert(L("Dom"), isPresented: messageBinding) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(message ?? "")
@@ -59,7 +59,7 @@ struct HomePlaceScreen: View {
         Section {
             if let home = store.homePlace {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text(home.label ?? "Zapisana pozycja")
+                    Text(home.label ?? L("Zapisana pozycja"))
                         .font(DSFont.bodyStrong)
                         .foregroundStyle(DS.text)
                     HomeMapPreview(center: home.location, radius: Double(store.settings.homeRadius))
@@ -68,12 +68,12 @@ struct HomePlaceScreen: View {
                         .id("\(home.location.latitude),\(home.location.longitude),\(store.settings.homeRadius)")
                 }
             } else {
-                Label("Nie ustawiono", systemImage: "house")
+                Label(L("Nie ustawiono"), systemImage: "house")
             }
         } header: {
-            DSSectionLabel(title: "Zapisane miejsce")
+            DSSectionLabel(title: L("Zapisane miejsce"))
         } footer: {
-            Text("Okrąg na mapie to okolica, po wejściu w którą dostaniesz przypomnienie. Jej wielkość zmienisz w ustawieniach („Odległość od domu”).")
+            Text(L("Okrąg na mapie to okolica, po wejściu w którą dostaniesz przypomnienie. Jej wielkość zmienisz w ustawieniach („Odległość od domu”)."))
         }
     }
 
@@ -85,7 +85,7 @@ struct HomePlaceScreen: View {
                 }
             } label: {
                 HStack {
-                    Label("Użyj bieżącej lokalizacji", systemImage: "location")
+                    Label(L("Użyj bieżącej lokalizacji"), systemImage: "location")
                     Spacer()
                     if isLocating {
                         ProgressView()
@@ -99,18 +99,18 @@ struct HomePlaceScreen: View {
                         openURL(url)
                     }
                 } label: {
-                    Label("Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia", systemImage: "location.slash")
+                    Label(L("Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia"), systemImage: "location.slash")
                         .labelStyle(DSRowLabelStyle(tone: .warning))
                 }
             }
         } footer: {
-            Text("Stań w domu albo tuż przed nim i zapisz pozycję telefonu.")
+            Text(L("Stań w domu albo tuż przed nim i zapisz pozycję telefonu."))
         }
     }
 
     private var addressSection: some View {
         Section {
-            TextField("Ulica i numer, miasto", text: $address)
+            TextField(L("Ulica i numer, miasto"), text: $address)
                 .textContentType(.fullStreetAddress)
                 .submitLabel(.search)
                 .onSubmit {
@@ -124,7 +124,7 @@ struct HomePlaceScreen: View {
                 }
             } label: {
                 HStack {
-                    Label("Znajdź adres", systemImage: "magnifyingglass")
+                    Label(L("Znajdź adres"), systemImage: "magnifyingglass")
                     Spacer()
                     if isSearching {
                         ProgressView()
@@ -133,9 +133,9 @@ struct HomePlaceScreen: View {
             }
             .disabled(trimmedAddress.count < 3 || isSearching || isLocating)
         } header: {
-            DSSectionLabel(title: "Albo wpisz adres")
+            DSSectionLabel(title: L("Albo wpisz adres"))
         } footer: {
-            Text("Adres zamieniają na współrzędne Mapy Apple. Sprawdź na mapie powyżej, czy znaleziony punkt to Twój dom.")
+            Text(L("Adres zamieniają na współrzędne Mapy Apple. Sprawdź na mapie powyżej, czy znaleziony punkt to Twój dom."))
         }
     }
 
@@ -154,26 +154,26 @@ struct HomePlaceScreen: View {
 
     private func useCurrentLocation() async {
         if location.access == .denied || location.access == .restricted {
-            message = "Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres."
+            message = L("Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.")
             return
         }
         isLocating = true
         defer { isLocating = false }
         guard let fix = await location.currentFix(accuracy: 65, timeout: 15) else {
             message = location.access == .allowed
-                ? "Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres."
-                : "Bez zgody na lokalizację wpisz adres ręcznie."
+                ? L("Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.")
+                : L("Bez zgody na lokalizację wpisz adres ręcznie.")
             return
         }
         guard fix.accuracy <= 200 else {
             let hint: String = location.isPrecise
-                ? "Spróbuj ponownie bliżej okna albo wpisz adres."
-                : "Aplikacja ma dostęp tylko do przybliżonej lokalizacji — włącz „Dokładna lokalizacja” w ustawieniach systemu albo wpisz adres."
-            message = "Odczyt pozycji jest zbyt niedokładny (±\(Phrases.distance(fix.accuracy))). \(hint)"
+                ? L("Spróbuj ponownie bliżej okna albo wpisz adres.")
+                : L("Aplikacja ma dostęp tylko do przybliżonej lokalizacji — włącz „Dokładna lokalizacja” w ustawieniach systemu albo wpisz adres.")
+            message = L("Odczyt pozycji jest zbyt niedokładny (±\(Phrases.distance(fix.accuracy))). \(hint)")
             return
         }
         let label: String? = await Self.addressLabel(for: fix.location)
-        store.setHomePlace(SavedPlace(location: fix.location, label: label ?? "Zapisana pozycja", savedAt: Date()))
+        store.setHomePlace(SavedPlace(location: fix.location, label: label ?? L("Zapisana pozycja"), savedAt: Date()))
         savedCount += 1
     }
 
@@ -183,26 +183,26 @@ struct HomePlaceScreen: View {
         isSearching = true
         defer { isSearching = false }
         guard let request = MKGeocodingRequest(addressString: query) else {
-            message = "Nie udało się odczytać tego adresu."
+            message = L("Nie udało się odczytać tego adresu.")
             return
         }
         do {
             let items: [MKMapItem] = try await request.mapItems
             guard let item = items.first else {
-                message = "Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy."
+                message = L("Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.")
                 return
             }
             let coordinate: CLLocationCoordinate2D = item.location.coordinate
             let point = GeoPoint(latitude: coordinate.latitude, longitude: coordinate.longitude)
             guard point.isValid else {
-                message = "Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy."
+                message = L("Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.")
                 return
             }
             store.setHomePlace(SavedPlace(location: point, label: Self.label(for: item) ?? query, savedAt: Date()))
             address = ""
             savedCount += 1
         } catch {
-            message = "Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie."
+            message = L("Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.")
         }
     }
 
@@ -232,7 +232,7 @@ private struct HomeMapPreview: View {
         let span: Double = max(radius * 4, 500)
         let region = MKCoordinateRegion(center: coordinate, latitudinalMeters: span, longitudinalMeters: span)
         let start: MapCameraPosition = MapCameraPosition.region(region)
-        let title: String = "Dom"
+        let title: String = L("Dom")
         return Map(initialPosition: start) {
             MapCircle(center: coordinate, radius: radius)
                 .foregroundStyle(DS.accentFill.opacity(0.18))
@@ -242,6 +242,6 @@ private struct HomeMapPreview: View {
         }
         .mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll))
         .allowsHitTesting(false)
-        .accessibilityLabel(Text("Mapa zapisanego miejsca"))
+        .accessibilityLabel(Text(L("Mapa zapisanego miejsca")))
     }
 }

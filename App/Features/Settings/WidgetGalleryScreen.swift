@@ -34,12 +34,12 @@ struct WidgetGalleryScreen: View {
             .padding(.bottom, 28)
         }
         .dsScreenBackground()
-        .navigationTitle("Widżety")
+        .navigationTitle(L("Widżety"))
         .navigationBarTitleDisplayMode(.inline)
     }
 
     private var intro: some View {
-        Text("Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez otwierania aplikacji.")
+        Text(L("Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez otwierania aplikacji."))
             .font(DSFont.body)
             .foregroundStyle(DS.text2)
             .fixedSize(horizontal: false, vertical: true)
@@ -62,7 +62,7 @@ struct WidgetGalleryScreen: View {
                 }
                 .allowsHitTesting(false)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(Text("Podgląd widżetu: \(size.title)"))
+                .accessibilityLabel(Text(L("Podgląd widżetu: \(size.title)")))
             VStack(alignment: .leading, spacing: 1) {
                 Text(size.title)
                     .font(DSFont.bodyStrong)
@@ -76,10 +76,10 @@ struct WidgetGalleryScreen: View {
 
     private var steps: some View {
         VStack(alignment: .leading, spacing: 10) {
-            DSSectionLabel(title: "Jak dodać")
-            step(1, "Przytrzymaj puste miejsce na ekranie początkowym.")
-            step(2, "Stuknij „Edytuj”, potem „Dodaj widżet”.")
-            step(3, "Wybierz Multi Parcels i rozmiar.")
+            DSSectionLabel(title: L("Jak dodać"))
+            step(1, L("Przytrzymaj puste miejsce na ekranie początkowym."))
+            step(2, L("Stuknij „Edytuj”, potem „Dodaj widżet”."))
+            step(3, L("Wybierz Multi Parcels i rozmiar."))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -99,10 +99,10 @@ struct WidgetGalleryScreen: View {
 
     private var notes: some View {
         VStack(alignment: .leading, spacing: 10) {
-            note("list.bullet.rectangle", "Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.")
-            note("lock", "Kody odbioru nie trafiają do widżetu — stuknij paczkę, żeby zobaczyć kod w aplikacji.")
-            note("arrow.clockwise", "Statusy odświeżają się razem z aplikacją; terminy („dziś”, „jutro”) widżet przelicza sam.")
-            note("lock.iphone", "Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.")
+            note("list.bullet.rectangle", L("Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów."))
+            note("lock", L("Kody odbioru nie trafiają do widżetu — stuknij paczkę, żeby zobaczyć kod w aplikacji."))
+            note("arrow.clockwise", L("Statusy odświeżają się razem z aplikacją; terminy („dziś”, „jutro”) widżet przelicza sam."))
+            note("lock.iphone", L("Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels."))
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -27,11 +27,11 @@ struct RemoteOpenSheet: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .dsScreenBackground()
-            .navigationTitle("Zdalne otwieranie")
+            .navigationTitle(L("Zdalne otwieranie"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Zamknij") {
+                    Button(L("Zamknij")) {
                         dismiss()
                     }
                     .disabled(flow.blocksDismissal)
@@ -54,23 +54,23 @@ struct RemoteOpenSheet: View {
         }
         .successHaptics(trigger: successCount)
         .confirmationDialog(confirmationTitle, isPresented: $showsConfirmation, titleVisibility: .visible) {
-            Button("Otwórz skrytkę") {
+            Button(L("Otwórz skrytkę")) {
                 let fix: DeviceFix? = location.fix
                 Task {
                     await flow.open(fix: fix)
                 }
             }
-            Button("Anuluj", role: .cancel) {}
+            Button(L("Anuluj"), role: .cancel) {}
         } message: {
-            Text("Skrytka otworzy się od razu. Upewnij się, że stoisz przy tym automacie.")
+            Text(L("Skrytka otworzy się od razu. Upewnij się, że stoisz przy tym automacie."))
         }
     }
 
     private var confirmationTitle: String {
         if let name = flow.pointName {
-            return "Otworzyć skrytkę w automacie \(name)?"
+            return L("Otworzyć skrytkę w automacie \(name)?")
         }
-        return "Otworzyć skrytkę w automacie \(flow.carrier.displayName)?"
+        return L("Otworzyć skrytkę w automacie \(flow.carrier.displayName)?")
     }
 
     // MARK: Nagłówek
@@ -79,7 +79,7 @@ struct RemoteOpenSheet: View {
         HStack(alignment: .center, spacing: 12) {
             CarrierIcon(carrier: flow.carrier, size: 40)
             VStack(alignment: .leading, spacing: 2) {
-                Text(flow.pointName ?? "Automat \(flow.carrier.displayName)")
+                Text(flow.pointName ?? L("Automat \(flow.carrier.displayName)"))
                     .font(DSFont.heading)
                     .foregroundStyle(DS.text)
                 Text(CodeFormat.grouped(flow.shipmentNumber))
@@ -103,13 +103,13 @@ struct RemoteOpenSheet: View {
                 readyContent(flow.proximity(of: location.fix))
             }
         case .sending:
-            progressCard("Wysyłam polecenie do \(flow.carrier.displayName)…")
+            progressCard(L("Wysyłam polecenie do \(flow.carrier.displayName)…"))
         case .waitingForDoor:
-            progressCard("Automat otwiera skrytkę…")
+            progressCard(L("Automat otwiera skrytkę…"))
         case .open:
             openContent
         case .checkingClosed:
-            progressCard("Sprawdzam, czy skrytka jest zamknięta…")
+            progressCard(L("Sprawdzam, czy skrytka jest zamknięta…"))
         case .notClosed:
             notClosedContent
         case .finished:
@@ -125,11 +125,11 @@ struct RemoteOpenSheet: View {
             Button {
                 showsConfirmation = true
             } label: {
-                Label("Otwórz skrytkę", systemImage: "lock.open")
+                Label(L("Otwórz skrytkę"), systemImage: "lock.open")
             }
             .buttonStyle(DSButtonStyle(kind: .primary, height: 50))
             .disabled(location.access != .allowed || !verdict.allowsOpening)
-            Text("Przycisk działa do \(Phrases.distance(RemoteOpenPolicy.maxDistance)) od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.")
+            Text(L("Przycisk działa do \(Phrases.distance(RemoteOpenPolicy.maxDistance)) od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu."))
                 .font(DSFont.secondary)
                 .foregroundStyle(DS.text3)
         }
@@ -144,7 +144,7 @@ struct RemoteOpenSheet: View {
                           tint: verdict.allowsOpening ? DS.green : DS.amberText, text: verdict.message)
                 if !location.isPrecise {
                     statusRow(icon: "scope", tint: DS.amberText,
-                              text: "Aplikacja ma dostęp tylko do przybliżonej lokalizacji. Włącz „Dokładna lokalizacja” w ustawieniach systemu.")
+                              text: L("Aplikacja ma dostęp tylko do przybliżonej lokalizacji. Włącz „Dokładna lokalizacja” w ustawieniach systemu."))
                     settingsButton
                 }
             }
@@ -153,14 +153,14 @@ struct RemoteOpenSheet: View {
             .dsCard()
         case .undetermined:
             statusRow(icon: "location.circle", tint: DS.text3,
-                      text: "Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie.")
+                      text: L("Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie."))
                 .padding(16)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .dsCard()
         case .denied:
             VStack(alignment: .leading, spacing: 12) {
                 statusRow(icon: "location.slash", tint: DS.red,
-                          text: "Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz przy automacie.")
+                          text: L("Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz przy automacie."))
                 settingsButton
             }
             .padding(16)
@@ -168,7 +168,7 @@ struct RemoteOpenSheet: View {
             .dsCard()
         case .restricted:
             statusRow(icon: "location.slash", tint: DS.red,
-                      text: "Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.")
+                      text: L("Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu."))
                 .padding(16)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .dsCard()
@@ -194,7 +194,7 @@ struct RemoteOpenSheet: View {
                 openURL(url)
             }
         } label: {
-            Label("Otwórz ustawienia systemu", systemImage: "gear")
+            Label(L("Otwórz ustawienia systemu"), systemImage: "gear")
         }
         .buttonStyle(DSButtonStyle(kind: .secondary))
     }
@@ -215,11 +215,11 @@ struct RemoteOpenSheet: View {
     private var openContent: some View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 8) {
-                Label("Skrytka otwarta", systemImage: "lock.open.fill")
+                Label(L("Skrytka otwarta"), systemImage: "lock.open.fill")
                     .font(DSFont.label)
                     .foregroundStyle(DS.green)
                 compartmentText
-                Text("Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.")
+                Text(L("Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta."))
                     .font(DSFont.body)
                     .foregroundStyle(DS.text2)
                     .fixedSize(horizontal: false, vertical: true)
@@ -233,7 +233,7 @@ struct RemoteOpenSheet: View {
                     await flow.confirmClosed()
                 }
             } label: {
-                Label("Paczka wyjęta, skrytka zamknięta", systemImage: "checkmark")
+                Label(L("Paczka wyjęta, skrytka zamknięta"), systemImage: "checkmark")
             }
             .buttonStyle(DSButtonStyle(kind: .primary, height: 50))
             reopenButton
@@ -243,7 +243,7 @@ struct RemoteOpenSheet: View {
     @ViewBuilder
     private var compartmentText: some View {
         if let name = flow.compartment?.name {
-            Text("Skrytka \(name)")
+            Text(L("Skrytka \(name)"))
                 .font(.system(size: 34, weight: .semibold))
                 .foregroundStyle(DS.text)
                 .minimumScaleFactor(0.6)
@@ -272,7 +272,7 @@ struct RemoteOpenSheet: View {
                     await flow.reopen(fix: fix)
                 }
             } label: {
-                Label("Otwórz ponownie", systemImage: "arrow.clockwise")
+                Label(L("Otwórz ponownie"), systemImage: "arrow.clockwise")
             }
             .buttonStyle(DSButtonStyle(kind: .secondary))
         }
@@ -282,7 +282,7 @@ struct RemoteOpenSheet: View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 8) {
                 statusRow(icon: "exclamationmark.triangle.fill", tint: DS.amberText,
-                          text: "Automat nadal widzi otwartą skrytkę. Dociśnij drzwiczki, aż się zatrzasną.")
+                          text: L("Automat nadal widzi otwartą skrytkę. Dociśnij drzwiczki, aż się zatrzasną."))
                 compartmentText
             }
             .padding(16)
@@ -294,14 +294,14 @@ struct RemoteOpenSheet: View {
                     await flow.confirmClosed()
                 }
             } label: {
-                Label("Sprawdź ponownie", systemImage: "arrow.clockwise")
+                Label(L("Sprawdź ponownie"), systemImage: "arrow.clockwise")
             }
             .buttonStyle(DSButtonStyle(kind: .primary, height: 50))
             reopenButton
             Button {
                 dismiss()
             } label: {
-                Text("Zamknij")
+                Text(L("Zamknij"))
             }
             .buttonStyle(DSButtonStyle(kind: .secondary))
         }
@@ -309,14 +309,14 @@ struct RemoteOpenSheet: View {
 
     private var finishedContent: some View {
         VStack(alignment: .leading, spacing: 16) {
-            statusRow(icon: "checkmark.circle.fill", tint: DS.green, text: "Gotowe — paczka odebrana, skrytka zamknięta.")
+            statusRow(icon: "checkmark.circle.fill", tint: DS.green, text: L("Gotowe — paczka odebrana, skrytka zamknięta."))
                 .padding(16)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .dsCard()
             Button {
                 dismiss()
             } label: {
-                Text("Zamknij")
+                Text(L("Zamknij"))
             }
             .buttonStyle(DSButtonStyle(kind: .primary, height: 50))
         }
@@ -331,13 +331,13 @@ struct RemoteOpenSheet: View {
             Button {
                 flow.reset()
             } label: {
-                Label("Spróbuj ponownie", systemImage: "arrow.clockwise")
+                Label(L("Spróbuj ponownie"), systemImage: "arrow.clockwise")
             }
             .buttonStyle(DSButtonStyle(kind: .primary, height: 50))
             Button {
                 dismiss()
             } label: {
-                Text("Zamknij")
+                Text(L("Zamknij"))
             }
             .buttonStyle(DSButtonStyle(kind: .secondary))
         }

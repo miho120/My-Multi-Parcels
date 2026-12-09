@@ -26,11 +26,28 @@ import ParcelKit
         #expect(decoded.id == shared.id)
     }
 
+    @Test func findsLinkInsidePastedMessage() throws {
+        let shared = sample()
+        let link = try #require(ParcelShareCodec.link(for: shared))
+        let message = ParcelShareCodec.text(for: shared, now: testNow, calendar: testCalendar) + "\nDzięki!"
+        let found = try #require(ParcelShareCodec.link(in: message))
+        #expect(found == link)
+        let decoded = try ParcelShareCodec.decode(link: found, now: testNow)
+        #expect(decoded.number == shared.number)
+
+        // Znak tuż za odnośnikiem (kropka, nawias) nie należy do danych.
+        let wrapped = try #require(ParcelShareCodec.link(in: "(\(link.absoluteString))."))
+        #expect(wrapped == link)
+        #expect(ParcelShareCodec.link(in: "620000000000000000482913") == nil)
+        #expect(ParcelShareCodec.link(in: "mymultiparcels://share?d=") == nil)
+        #expect(ParcelShareCodec.link(in: String(repeating: "a", count: ParcelShareCodec.maxBytes * 5)) == nil)
+    }
+
     @Test func linkRoundTripAndRecognition() throws {
         let shared = sample()
         let link = try #require(ParcelShareCodec.link(for: shared))
         #expect(link.scheme == "mymultiparcels")
-        #expect(link.host == "parcel")
+        #expect(link.host == "share")
         #expect(ParcelShareCodec.canOpen(link))
         // Odnośnik musi przejść przez SMS i komunikatory: tylko znaki bezpieczne w adresie.
         let payload = try #require(URLComponents(url: link, resolvingAgainstBaseURL: false)?.queryItems?.first?.value)
@@ -42,16 +59,16 @@ import ParcelKit
 
         #expect(ParcelShareCodec.canOpen(URL(fileURLWithPath: "/tmp/Paczka-InPost-482913.MMPARCEL")))
         #expect(!ParcelShareCodec.canOpen(URL(fileURLWithPath: "/tmp/config.json")))
-        #expect(!ParcelShareCodec.canOpen(URL(string: "mymultiparcels://widget?id=1")!))
+        #expect(!ParcelShareCodec.canOpen(URL(string: "mymultiparcels://parcel?id=inpost:1")!))
         #expect(!ParcelShareCodec.canOpen(URL(string: "https://example.com/parcel?d=abc")!))
         #expect(throws: ParcelShareError.notAShare) {
             try ParcelShareCodec.decode(link: URL(string: "https://example.com/parcel?d=abc")!, now: testNow)
         }
         #expect(throws: ParcelShareError.notAShare) {
-            try ParcelShareCodec.decode(link: URL(string: "mymultiparcels://parcel")!, now: testNow)
+            try ParcelShareCodec.decode(link: URL(string: "mymultiparcels://share")!, now: testNow)
         }
         #expect(throws: ParcelShareError.damaged) {
-            try ParcelShareCodec.decode(link: URL(string: "mymultiparcels://parcel?d=%25%25")!, now: testNow)
+            try ParcelShareCodec.decode(link: URL(string: "mymultiparcels://share?d=%25%25")!, now: testNow)
         }
     }
 
@@ -85,7 +102,7 @@ import ParcelKit
         }
         let huge = Data(repeating: UInt8(ascii: " "), count: ParcelShareCodec.maxBytes + 1)
         #expect(throws: ParcelShareError.tooLarge) { try ParcelShareCodec.decode(huge, now: testNow) }
-        let longLink = URL(string: "mymultiparcels://parcel?d=" + String(repeating: "A", count: ParcelShareCodec.maxBytes * 2 + 4))!
+        let longLink = URL(string: "mymultiparcels://share?d=" + String(repeating: "A", count: ParcelShareCodec.maxBytes * 2 + 4))!
         #expect(throws: ParcelShareError.tooLarge) { try ParcelShareCodec.decode(link: longLink, now: testNow) }
     }
 
@@ -127,7 +144,7 @@ import ParcelKit
         #expect(lines.contains { $0.hasPrefix("Odbierz do: ") && $0.hasSuffix("18:00") })
         #expect(lines.contains("Numer przesyłki: 620000000000000000482913"))
         let last = try #require(lines.last)
-        #expect(last.hasPrefix("Otwórz w Multi Parcels: mymultiparcels://parcel?d="))
+        #expect(last.hasPrefix("Otwórz w Multi Parcels: mymultiparcels://share?d="))
         let link = try #require(URL(string: String(last.dropFirst("Otwórz w Multi Parcels: ".count))))
         let reopened = try ParcelShareCodec.decode(link: link, now: testNow)
         #expect(reopened.pickupCode == "482913")

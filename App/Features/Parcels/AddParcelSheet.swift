@@ -6,6 +6,7 @@ import ParcelAppCore
 struct AddParcelSheet: View {
     @Environment(AppStore.self) private var store
     @Environment(AppRouter.self) private var router
+    @Environment(AppSession.self) private var session
     @Environment(\.dismiss) private var dismiss
     @Environment(\.motionEnabled) private var motionEnabled
 
@@ -53,16 +54,16 @@ struct AddParcelSheet: View {
             .dsScreenBackground()
             .contentMargins(.top, 6, for: .scrollContent)
             .listSectionSpacing(.compact)
-            .navigationTitle("Dodaj paczkę")
+            .navigationTitle(L("Dodaj paczkę"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Anuluj") {
+                    Button(L("Anuluj")) {
                         dismiss()
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Dodaj") {
+                    Button(L("Dodaj")) {
                         add()
                     }
                     .disabled(!canAdd)
@@ -74,24 +75,40 @@ struct AddParcelSheet: View {
                 if router.demoPresentation == "add-filled" {
                     // Tryb demo: wypełniony formularz bez klawiatury, żeby zrzut pokazał cały arkusz.
                     number = "1Z999AA10123456784"
-                    name = "Słuchawki z USA"
+                    name = L("Słuchawki z USA")
                 } else if router.demoPresentation == "add-sent" {
                     direction = .outgoing
                     number = "0000777888999D"
-                    name = "Zwrot do sklepu"
+                    name = L("Zwrot do sklepu")
                 } else {
                     numberFocused = true
                 }
             }
         }
         .presentationDetents([.large])
+        .onChange(of: number) { _, value in
+            openSharedParcel(in: value)
+        }
+    }
+
+    /// Wklejona wiadomość z udostępnioną paczką (z odnośnikiem `mymultiparcels://…`) otwiera podgląd tej paczki.
+    private func openSharedParcel(in text: String) {
+        guard let link = ParcelShareCodec.link(in: text) else { return }
+        number = ""
+        dismiss()
+        let session: AppSession = session
+        Task { @MainActor in
+            // Podgląd udostępnionej paczki pokazuje się po zamknięciu tego arkusza.
+            try? await Task.sleep(for: .milliseconds(500))
+            _ = session.open(link)
+        }
     }
 
     private var directionSection: some View {
         Section {
-            Picker("Kierunek", selection: $direction) {
-                Text("Odbieram").tag(ParcelDirection.incoming)
-                Text("Wysyłam").tag(ParcelDirection.outgoing)
+            Picker(L("Kierunek"), selection: $direction) {
+                Text(L("Odbieram")).tag(ParcelDirection.incoming)
+                Text(L("Wysyłam")).tag(ParcelDirection.outgoing)
             }
             .pickerStyle(.segmented)
             .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
@@ -102,7 +119,7 @@ struct AddParcelSheet: View {
     private var numberSection: some View {
         Section {
             HStack(spacing: 10) {
-                TextField("Numer przesyłki", text: $number)
+                TextField(L("Numer przesyłki"), text: $number)
                     .font(.body.monospaced())
                     .textInputAutocapitalization(.characters)
                     .autocorrectionDisabled()
@@ -120,7 +137,7 @@ struct AddParcelSheet: View {
             }
             .dsFormRow()
         } header: {
-            DSSectionLabel(title: "Numer przesyłki")
+            DSSectionLabel(title: L("Numer przesyłki"))
         } footer: {
             Text(numberHint)
                 .foregroundStyle(DS.text3)
@@ -129,9 +146,9 @@ struct AddParcelSheet: View {
 
     private var numberHint: String {
         if direction == .outgoing {
-            return "Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu."
+            return L("Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.")
         }
-        return "Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, której nie ma na żadnym z Twoich kont."
+        return L("Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, której nie ma na żadnym z Twoich kont. Możesz też wkleić wiadomość z paczką udostępnioną przez inną osobę.")
     }
 
     private var carrierSection: some View {
@@ -144,7 +161,7 @@ struct AddParcelSheet: View {
             .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
             .listRowBackground(Color.clear)
         } header: {
-            DSSectionLabel(title: "Przewoźnik")
+            DSSectionLabel(title: L("Przewoźnik"))
         } footer: {
             Text(carrierHint)
                 .foregroundStyle(DS.text3)
@@ -161,7 +178,7 @@ struct AddParcelSheet: View {
         } label: {
             VStack(spacing: 6) {
                 CarrierIcon(carrier: item, size: 26)
-                Text(item == .other ? "Inny" : item.displayName)
+                Text(item == .other ? L("Inny") : item.displayName)
                     .font(.caption2.weight(.medium))
                     .foregroundStyle(selected ? DS.text : DS.text2)
                     .lineLimit(1)
@@ -195,36 +212,36 @@ struct AddParcelSheet: View {
 
     private var carrierHint: String {
         guard let carrier else {
-            return "Wpisz numer — spróbuję rozpoznać przewoźnika."
+            return L("Wpisz numer — spróbuję rozpoznać przewoźnika.")
         }
         let manual = ManualParcel(carrier: carrier, number: cleanedNumber.isEmpty ? "0" : cleanedNumber, profileID: nil, addedAt: Date(),
                                   direction: direction)
         guard store.canAutoTrack(manual) else {
-            return "\(carrier.displayName): brak publicznego śledzenia po numerze — paczka będzie na liście z linkiem do strony przewoźnika."
+            return L("\(carrier.displayName): brak publicznego śledzenia po numerze — paczka będzie na liście z linkiem do strony przewoźnika.")
         }
         guard store.usesCarrierSite(manual) else {
-            return "\(carrier.displayName): status będzie sprawdzany automatycznie."
+            return L("\(carrier.displayName): status będzie sprawdzany automatycznie.")
         }
         // UPS, DHL i FedEx: status czytany ze strony przewoźnika, a w tle tylko przez własny klucz API.
         let keys: APIKeys = store.apiKeys
         switch carrier {
         case .dhl where keys.hasDHL, .ups where keys.hasUPS, .fedex where keys.hasFedEx:
-            return "\(carrier.displayName): status będzie sprawdzany automatycznie — na stronie przewoźnika, a w tle Twoim kluczem API."
+            return L("\(carrier.displayName): status będzie sprawdzany automatycznie — na stronie przewoźnika, a w tle Twoim kluczem API.")
         case .fedex:
-            return "FedEx: przesyłki krajowe są sprawdzane automatycznie, międzynarodowe na stronie przewoźnika — gdy aplikacja jest otwarta."
+            return L("FedEx: przesyłki krajowe są sprawdzane automatycznie, międzynarodowe na stronie przewoźnika — gdy aplikacja jest otwarta.")
         default:
-            return "\(carrier.displayName): status będzie sprawdzany na stronie przewoźnika — gdy aplikacja jest otwarta. Sprawdzanie w tle wymaga własnego klucza API (Ustawienia → Śledzenie po numerze)."
+            return L("\(carrier.displayName): status będzie sprawdzany na stronie przewoźnika — gdy aplikacja jest otwarta. Sprawdzanie w tle wymaga własnego klucza API (Ustawienia → Śledzenie po numerze).")
         }
     }
 
     private var detailsSection: some View {
         Section {
-            TextField(direction == .outgoing ? "Nazwa, np. „Zwrot butów” (opcjonalnie)" : "Nazwa, np. „Buty dla Ani” (opcjonalnie)",
+            TextField(direction == .outgoing ? L("Nazwa, np. „Zwrot butów” (opcjonalnie)") : L("Nazwa, np. „Buty dla Ani” (opcjonalnie)"),
                       text: $name)
                 .dsFormRow()
             if !store.profiles.isEmpty {
-                Picker("Numer telefonu", selection: $profileID) {
-                    Text("Bez przypisania").tag("")
+                Picker(L("Numer telefonu"), selection: $profileID) {
+                    Text(L("Bez przypisania")).tag("")
                     ForEach(store.profiles) { profile in
                         Text(profile.displayName).tag(profile.id)
                     }
@@ -233,7 +250,7 @@ struct AddParcelSheet: View {
                 .dsFormRow()
             }
         } header: {
-            DSSectionLabel(title: "Szczegóły")
+            DSSectionLabel(title: L("Szczegóły"))
         }
     }
 
@@ -298,22 +315,22 @@ struct RenameSheet: View {
                         }
                         .dsFormRow()
                 } footer: {
-                    Text("Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw puste, żeby wrócić do domyślnej.")
+                    Text(L("Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw puste, żeby wrócić do domyślnej."))
                         .foregroundStyle(DS.text3)
                 }
             }
             .scrollContentBackground(.hidden)
             .dsScreenBackground()
-            .navigationTitle("Nazwa paczki")
+            .navigationTitle(L("Nazwa paczki"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Anuluj") {
+                    Button(L("Anuluj")) {
                         dismiss()
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Zapisz") {
+                    Button(L("Zapisz")) {
                         save()
                     }
                 }

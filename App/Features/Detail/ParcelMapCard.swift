@@ -17,7 +17,7 @@ struct ParcelMapCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                DSSectionLabel(title: "Trasa")
+                DSSectionLabel(title: L("Trasa"))
                 Spacer(minLength: 8)
                 Text(caption)
                     .font(DSFont.secondary)

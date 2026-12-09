@@ -10,6 +10,7 @@ struct MyMultiParcelsApp: App {
             RootView()
                 .environment(AppEnvironment.shared.store)
                 .environment(AppEnvironment.shared.router)
+                .environment(AppEnvironment.shared.session)
                 .environment(AppEnvironment.shared.location)
         }
     }

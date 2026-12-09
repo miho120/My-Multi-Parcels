@@ -21,7 +21,7 @@ struct EventTimeline: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            DSSectionLabel(title: "Historia", count: entries.count)
+            DSSectionLabel(title: L("Historia"), count: entries.count)
                 .padding(.bottom, 14)
             ForEach(Array(shownEntries.enumerated()), id: \.element.id) { index, entry in
                 TimelineRow(entry: entry, isLast: index == shownEntries.count - 1)
@@ -35,7 +35,7 @@ struct EventTimeline: View {
                         showsAll.toggle()
                     }
                 } label: {
-                    Label(showsAll ? "Pokaż mniej" : "Pokaż wszystkie", systemImage: showsAll ? "chevron.up" : "chevron.down")
+                    Label(showsAll ? L("Pokaż mniej") : L("Pokaż wszystkie"), systemImage: showsAll ? "chevron.up" : "chevron.down")
                 }
                 .buttonStyle(DSButtonStyle(kind: .secondary, expands: false, height: 36))
                 .padding(.top, 14)

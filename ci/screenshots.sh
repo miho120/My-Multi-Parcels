@@ -48,7 +48,7 @@ if [ -n "$DATA" ]; then
   MARKER="$DATA/Library/Caches/demo-screen.txt"
 fi
 
-SCREENS="${SCREENS:-list list-sent list-hidden list-grouped list-numbers list-finished list-allegro detail detail-sent detail-order detail-timeline detail-transit detail-map detail-actions code numbers number-edit login-sms settings settings-refresh settings-data widgets api-keys diagnostics add add-filled add-sent empty empty-numbers}"
+SCREENS="${SCREENS:-list list-sent list-hidden list-grouped list-numbers list-finished list-allegro detail detail-sent detail-order detail-timeline detail-transit detail-map detail-actions code numbers number-edit login-sms settings settings-notifications settings-places settings-list settings-refresh settings-appearance settings-language settings-security settings-numbers settings-carplay settings-data settings-about widgets api-keys diagnostics add add-filled add-sent share share-qr share-incoming list-shared lock onboarding onboarding-try onboarding-number onboarding-carriers onboarding-notifications onboarding-security onboarding-done empty empty-numbers}"
 SETTLE="${SETTLE:-2.5}"
 
 launch_app() {

@@ -118,7 +118,7 @@ struct FilterChipsBar: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(Text("\(profile.displayName): \(enabled ? "widoczny" : "wyłączony")"))
+        .accessibilityLabel(Text(enabled ? L("\(profile.displayName): widoczny") : L("\(profile.displayName): wyłączony")))
     }
 }
 
@@ -138,31 +138,31 @@ struct ListOptionsMenu: View {
                         store.markAllSeen()
                     }
                 } label: {
-                    Label("Oznacz wszystkie jako przeczytane", systemImage: "checkmark.circle")
+                    Label(L("Oznacz wszystkie jako przeczytane"), systemImage: "checkmark.circle")
                 }
             }
         } label: {
-            Label("Sortowanie i filtry",
+            Label(L("Sortowanie i filtry"),
                   systemImage: store.listPrefs.hasActiveFilters ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease")
         }
     }
 
     private var sortSection: some View {
-        Section("Sortowanie") {
-            Picker("Sortuj według", selection: sortBinding) {
+        Section(L("Sortowanie")) {
+            Picker(L("Sortuj według"), selection: sortBinding) {
                 ForEach(ParcelSortOrder.allCases, id: \.self) { order in
                     Label(order.title, systemImage: order.symbol).tag(order)
                 }
             }
             Toggle(isOn: descendingBinding) {
-                Label("Odwrócona kolejność", systemImage: "arrow.up.arrow.down")
+                Label(L("Odwrócona kolejność"), systemImage: "arrow.up.arrow.down")
             }
         }
     }
 
     private var groupSection: some View {
-        Section("Grupowanie") {
-            Picker("Grupuj według", selection: groupBinding) {
+        Section(L("Grupowanie")) {
+            Picker(L("Grupuj według"), selection: groupBinding) {
                 ForEach(GroupKey.allCases, id: \.self) { key in
                     Label(key.title, systemImage: key.symbol).tag(key)
                 }
@@ -171,7 +171,7 @@ struct ListOptionsMenu: View {
     }
 
     private var filterSection: some View {
-        Section("Filtry") {
+        Section(L("Filtry")) {
             Menu {
                 ForEach(carriersInUse, id: \.self) { carrier in
                     Toggle(isOn: carrierBinding(carrier)) {
@@ -179,10 +179,10 @@ struct ListOptionsMenu: View {
                     }
                 }
             } label: {
-                Label("Przewoźnicy", systemImage: "truck.box")
+                Label(L("Przewoźnicy"), systemImage: "truck.box")
             }
             Toggle(isOn: hiddenBinding) {
-                Label("Pokaż ukryte (\(store.snapshot.hiddenCount))", systemImage: "eye.slash")
+                Label(L("Pokaż ukryte (\(store.snapshot.hiddenCount))"), systemImage: "eye.slash")
             }
             if store.listPrefs.hasActiveFilters {
                 Button(role: .destructive) {
@@ -190,7 +190,7 @@ struct ListOptionsMenu: View {
                         store.clearFilters()
                     }
                 } label: {
-                    Label("Wyczyść filtry", systemImage: "xmark.circle")
+                    Label(L("Wyczyść filtry"), systemImage: "xmark.circle")
                 }
             }
         }

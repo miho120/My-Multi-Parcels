@@ -14,17 +14,17 @@ enum ParcelWidgetSize: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .small: return "Mały"
-        case .medium: return "Średni"
-        case .large: return "Duży"
+        case .small: return L("Mały")
+        case .medium: return L("Średni")
+        case .large: return L("Duży")
         }
     }
 
     var caption: String {
         switch self {
-        case .small: return "Najważniejsza paczka"
-        case .medium: return "Podsumowanie i najbliższe paczki"
-        case .large: return "Cała lista aktywnych"
+        case .small: return L("Najważniejsza paczka")
+        case .medium: return L("Podsumowanie i najbliższe paczki")
+        case .large: return L("Cała lista aktywnych")
         }
     }
 }
@@ -75,7 +75,7 @@ struct SmallParcelWidget: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .center, spacing: 6) {
                 StatusRing(status: countsPickups ? ParcelStatus.readyForPickup : ParcelStatus.inTransit, size: 15)
-                Text(countsPickups ? "Do odbioru" : "W drodze")
+                Text(countsPickups ? L("Do odbioru") : L("W drodze"))
                     .font(DSFont.secondaryStrong)
                     .foregroundStyle(DS.text2)
                     .lineLimit(1)
@@ -150,7 +150,7 @@ struct WidgetSummaryBar: View {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text("Paczki")
+            Text(L("Paczki"))
                 .font(DSFont.bodyStrong)
                 .foregroundStyle(DS.text)
                 .widgetAccentable()

@@ -153,6 +153,6 @@ struct PullRefreshRow: View {
             .frame(maxWidth: .infinity)
             .padding(.top, 14)
             .padding(.bottom, 6)
-            .accessibilityLabel(Text("Sprawdzam paczki"))
+            .accessibilityLabel(Text(L("Sprawdzam paczki")))
     }
 }

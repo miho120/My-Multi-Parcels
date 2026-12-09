@@ -2,10 +2,11 @@ import SwiftUI
 import ParcelKit
 import ParcelAppCore
 
-/// Główny widok: trzy zakładki i wspólne zachowania (motyw, odświeżanie, tryb demo).
+/// Główny widok: trzy zakładki i wspólne zachowania (motyw, język, blokada, odświeżanie, tryb demo).
 struct RootView: View {
     @Environment(AppStore.self) private var store
     @Environment(AppRouter.self) private var router
+    @Environment(AppSession.self) private var session
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
 
@@ -18,25 +19,22 @@ struct RootView: View {
     }
 
     var body: some View {
-        @Bindable var router = router
-        TabView(selection: $router.tab) {
-            Tab("Paczki", systemImage: "shippingbox", value: AppTab.parcels) {
-                ParcelListScreen()
-            }
-            .badge(store.toPickupCount)
-            Tab("Numery", systemImage: "person.2", value: AppTab.numbers) {
-                NumbersScreen()
-            }
-            .badge(store.numbersBadgeCount)
-            Tab("Ustawienia", systemImage: "gearshape", value: AppTab.settings) {
-                SettingsScreen()
+        @Bindable var session = session
+        ZStack {
+            tabs
+                // Zmiana języka przebudowuje wszystkie ekrany — teksty powstają przy rysowaniu widoku.
+                .id(session.language)
+            if session.lock.isCovered {
+                // Zasłona w samym widoku działa od pierwszej klatki; osobne okno (LockWindow) przykrywa też arkusze.
+                LockScreen()
+                    .zIndex(1)
             }
         }
-        .tabBarMinimizeBehavior(.onScrollDown)
         // Chrom jest neutralny: zakładki i przyciski pasków mają kolor tekstu. Akcent niesie znaczenie
         // (status „w drodze”, nieprzeczytana zmiana, włączony przełącznik), więc nie rozdajemy go ikonom.
         .tint(DS.text)
         .preferredColorScheme(colorScheme)
+        .environment(\.locale, Locale(identifier: session.language.localeIdentifier))
         .environment(\.motionEnabled, !(store.settings.reduceMotion || systemReduceMotion))
         .environment(\.hapticsEnabled, store.settings.hapticsEnabled)
         .task {
@@ -45,18 +43,66 @@ struct RootView: View {
         .task(id: scenePhase) {
             await runForegroundLoop()
         }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .background {
-                leaveForeground()
-            }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            sceneChanged(phase)
         }
         .onOpenURL { url in
             open(url)
         }
+        .fullScreenCover(isPresented: $session.showsOnboarding) {
+            OnboardingScreen()
+                .environment(store)
+                .environment(router)
+                .environment(session)
+                .preferredColorScheme(colorScheme)
+                .tint(DS.text)
+        }
+        .sheet(item: $session.incomingShare) { share in
+            IncomingShareSheet(share: share)
+                .environment(store)
+                .environment(session)
+                .preferredColorScheme(colorScheme)
+                .tint(DS.text)
+        }
+        .alert("Multi Parcels", isPresented: noticeBinding) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(session.notice ?? "")
+        }
     }
 
-    /// Odnośniki z widżetu: lista paczek albo szczegóły wskazanej paczki.
+    private var tabs: some View {
+        @Bindable var router = router
+        return TabView(selection: $router.tab) {
+            Tab(L("Paczki"), systemImage: "shippingbox", value: AppTab.parcels) {
+                ParcelListScreen()
+            }
+            .badge(store.toPickupCount)
+            Tab(L("Numery"), systemImage: "person.2", value: AppTab.numbers) {
+                NumbersScreen()
+            }
+            .badge(store.numbersBadgeCount)
+            Tab(L("Ustawienia"), systemImage: "gearshape", value: AppTab.settings) {
+                SettingsScreen()
+            }
+        }
+        .tabBarMinimizeBehavior(.onScrollDown)
+    }
+
+    private var noticeBinding: Binding<Bool> {
+        Binding(
+            get: { session.notice != nil },
+            set: { shown in
+                if !shown {
+                    session.notice = nil
+                }
+            }
+        )
+    }
+
+    /// Odnośniki: udostępniona paczka (plik albo `mymultiparcels://share`) oraz widżet (lista albo szczegóły paczki).
     private func open(_ url: URL) {
+        if session.open(url) { return }
         guard let target = WidgetLink.target(of: url) else { return }
         if case .parcel(let id) = target, store.tracked(id) != nil {
             router.open(parcelID: id)
@@ -66,10 +112,27 @@ struct RootView: View {
         }
     }
 
+    private func sceneChanged(_ phase: ScenePhase) {
+        switch phase {
+        case .active:
+            session.sceneBecameActive()
+        case .inactive:
+            session.sceneBecameInactive()
+        case .background:
+            session.sceneEnteredBackground()
+            leaveForeground()
+        @unknown default:
+            break
+        }
+    }
+
     /// Odświeża przy wejściu na ekran, a potem co ustawiony odstęp, dopóki aplikacja jest aktywna.
     private func runForegroundLoop() async {
         guard scenePhase == .active, !store.isDemo else { return }
-        AppEnvironment.shared.askForNotificationsIfNeeded()
+        // W samouczku o zgodę na powiadomienia pyta jego własny ekran.
+        if !session.showsOnboarding {
+            AppEnvironment.shared.askForNotificationsIfNeeded()
+        }
         _ = await store.refresh(reason: .appOpened)
         while !Task.isCancelled {
             let minutes: Int = max(1, store.settings.foregroundRefreshMinutes)

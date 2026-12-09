@@ -98,13 +98,13 @@ public enum ParcelShareError: Error, Equatable, Sendable {
     }
 }
 
-/// Zapis i odczyt udostępnianej paczki: plik `.mmparcel`, odnośnik `mymultiparcels://parcel?d=…` i zwykły tekst.
+/// Zapis i odczyt udostępnianej paczki: plik `.mmparcel`, odnośnik `mymultiparcels://share?d=…` i zwykły tekst.
 ///
 /// Dane przychodzą od innej osoby, więc odczyt niczemu nie ufa: limit rozmiaru, znane pola, przycięte teksty,
 /// sprawdzone zakresy. Nic z tego nie jest wykonywane ani używane do logowania — to tylko opis paczki.
 public enum ParcelShareCodec {
     public static let scheme = "mymultiparcels"
-    public static let host = "parcel"
+    public static let host = "share"
     public static let fileExtension = "mmparcel"
     /// Identyfikator typu pliku zadeklarowany w Info.plist aplikacji.
     public static let contentType = "app.mymultiparcels.shared-parcel"
@@ -211,7 +211,17 @@ public enum ParcelShareCodec {
         return url.scheme?.lowercased() == scheme && url.host?.lowercased() == host
     }
 
-    /// Odczyt z odnośnika `mymultiparcels://parcel?d=…`.
+    /// Odnośnik do udostępnionej paczki znaleziony w dowolnym tekście (np. w wklejonej wiadomości).
+    public static func link(in text: String) -> URL? {
+        let prefix = "\(scheme)://\(host)?d="
+        guard text.utf8.count <= maxBytes * 4, let range = text.range(of: prefix, options: .caseInsensitive) else { return nil }
+        let allowed = Set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_")
+        let payload = text[range.upperBound...].prefix { allowed.contains($0) }
+        guard !payload.isEmpty else { return nil }
+        return URL(string: prefix + payload)
+    }
+
+    /// Odczyt z odnośnika `mymultiparcels://share?d=…`.
     public static func decode(link url: URL, now: Date) throws -> SharedParcel {
         guard !url.isFileURL, url.scheme?.lowercased() == scheme, url.host?.lowercased() == host,
               let components = URLComponents(url: url, resolvingAgainstBaseURL: false),

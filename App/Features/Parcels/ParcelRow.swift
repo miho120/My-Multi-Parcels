@@ -64,7 +64,7 @@ struct ParcelRow: View {
             }
             .offset(x: 4, y: -4)
             .transition(.scale.combined(with: .opacity))
-            .accessibilityLabel(Text("Nowa zmiana"))
+            .accessibilityLabel(Text(L("Nowa zmiana")))
     }
 
     private var titleLine: some View {
@@ -77,7 +77,7 @@ struct ParcelRow: View {
                 Image(systemName: "number")
                     .font(DSFont.meta)
                     .foregroundStyle(DS.text4)
-                    .accessibilityLabel(Text("Dodana ręcznie"))
+                    .accessibilityLabel(Text(L("Dodana ręcznie")))
             }
             if row.isHidden {
                 Image(systemName: "eye.slash")
@@ -151,7 +151,7 @@ struct CodePill: View {
             }
             .layoutPriority(2)
             .privacySensitive()
-            .accessibilityLabel(Text("Kod \(code)"))
+            .accessibilityLabel(Text(L("Kod \(code)")))
     }
 }
 
@@ -184,6 +184,6 @@ struct ETAPill: View {
         // Termin ma pierwszeństwo przed opisem statusu; przy bardzo dużym tekście sam się skraca, zamiast wypychać wiersz.
         .layoutPriority(2)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Dostawa: \(text)"))
+        .accessibilityLabel(Text(L("Dostawa: \(text)")))
     }
 }

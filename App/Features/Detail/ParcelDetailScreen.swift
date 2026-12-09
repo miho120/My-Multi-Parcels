@@ -13,6 +13,7 @@ struct ParcelDetailScreen: View {
 
     @State private var showsRename: Bool = false
     @State private var showsRemoveConfirmation: Bool = false
+    @State private var shareTarget: ShareTarget?
     @State private var celebration: Int = 0
 
     var body: some View {
@@ -29,8 +30,8 @@ struct ParcelDetailScreen: View {
         if let detail = store.detail(for: parcelID) {
             loaded(detail)
         } else {
-            ContentUnavailableView("Paczka niedostępna", systemImage: "shippingbox",
-                                   description: Text("Ta paczka została usunięta z listy."))
+            ContentUnavailableView(L("Paczka niedostępna"), systemImage: "shippingbox",
+                                   description: Text(L("Ta paczka została usunięta z listy.")))
         }
     }
 
@@ -87,12 +88,22 @@ struct ParcelDetailScreen: View {
         .sheet(isPresented: $showsRename) {
             RenameSheet(parcelID: detail.id, currentName: detail.hasCustomName ? detail.title : "", suggestion: detail.title)
         }
-        .confirmationDialog("Usunąć paczkę z listy?", isPresented: $showsRemoveConfirmation, titleVisibility: .visible) {
-            Button("Usuń paczkę", role: .destructive) {
+        .sheet(item: $shareTarget) { target in
+            ShareParcelSheet(parcelID: target.id)
+                .environment(store)
+                .environment(router)
+        }
+        .onChange(of: router.demoPresentation, initial: true) { _, name in
+            if store.isDemo, name == "share" || name == "share-qr" {
+                shareTarget = ShareTarget(id: detail.id)
+            }
+        }
+        .confirmationDialog(L("Usunąć paczkę z listy?"), isPresented: $showsRemoveConfirmation, titleVisibility: .visible) {
+            Button(L("Usuń paczkę"), role: .destructive) {
                 store.removeManualParcel(detail.id)
                 dismiss()
             }
-            Button("Anuluj", role: .cancel) {}
+            Button(L("Anuluj"), role: .cancel) {}
         }
         .successHaptics(trigger: celebration)
     }
@@ -136,17 +147,17 @@ struct ParcelDetailScreen: View {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Image(systemName: "info.circle")
                     .foregroundStyle(DS.text3)
-                Text("Bez automatycznego śledzenia")
+                Text(L("Bez automatycznego śledzenia"))
                     .foregroundStyle(DS.text)
             }
             .font(DSFont.bodyStrong)
-            Text("Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.")
+            Text(L("Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika."))
                 .font(DSFont.secondary)
                 .foregroundStyle(DS.text2)
                 .fixedSize(horizontal: false, vertical: true)
             if let url = detail.trackingURL {
                 Link(destination: url) {
-                    Label("Otwórz stronę przewoźnika", systemImage: "arrow.up.right")
+                    Label(L("Otwórz stronę przewoźnika"), systemImage: "arrow.up.right")
                 }
                 .buttonStyle(DSButtonStyle(kind: .secondary, expands: false, height: 36))
                 .padding(.top, 2)
@@ -159,13 +170,17 @@ struct ParcelDetailScreen: View {
 
     private func actionsCard(_ detail: ParcelDetailModel) -> some View {
         VStack(spacing: 0) {
-            ActionRow(title: "Zmień nazwę", symbol: "pencil") {
+            ActionRow(title: L("Udostępnij paczkę"), symbol: "square.and.arrow.up") {
+                shareTarget = ShareTarget(id: detail.id)
+            }
+            ActionDivider()
+            ActionRow(title: L("Zmień nazwę"), symbol: "pencil") {
                 showsRename = true
             }
             ActionDivider()
             notificationRow(detail)
             ActionDivider()
-            ActionRow(title: detail.isHidden ? "Pokaż na liście" : "Ukryj paczkę", symbol: detail.isHidden ? "eye" : "eye.slash") {
+            ActionRow(title: detail.isHidden ? L("Pokaż na liście") : L("Ukryj paczkę"), symbol: detail.isHidden ? "eye" : "eye.slash") {
                 withMotion(motionEnabled) {
                     store.setHidden(detail.id, !detail.isHidden)
                 }
@@ -173,7 +188,7 @@ struct ParcelDetailScreen: View {
             if let url = detail.trackingURL {
                 ActionDivider()
                 Link(destination: url) {
-                    ActionRowLabel(title: "Śledzenie na stronie przewoźnika", symbol: "safari", trailingSymbol: "arrow.up.right")
+                    ActionRowLabel(title: L("Śledzenie na stronie przewoźnika"), symbol: "safari", trailingSymbol: "arrow.up.right")
                 }
                 .buttonStyle(.plain)
             }
@@ -183,7 +198,7 @@ struct ParcelDetailScreen: View {
             }
             if detail.isManual {
                 ActionDivider()
-                ActionRow(title: "Usuń paczkę", symbol: "trash", isDestructive: true) {
+                ActionRow(title: L("Usuń paczkę"), symbol: "trash", isDestructive: true) {
                     showsRemoveConfirmation = true
                 }
             }
@@ -198,14 +213,14 @@ struct ParcelDetailScreen: View {
                 .foregroundStyle(DS.text3)
                 .frame(width: 22)
                 .contentTransition(.symbolEffect(.replace))
-            Text("Powiadomienia")
+            Text(L("Powiadomienia"))
                 .font(DSFont.body)
                 .foregroundStyle(DS.text)
             Spacer()
-            Picker("Powiadomienia", selection: notificationBinding(detail)) {
-                Text("Jak dla numeru").tag(NotificationMode.inherit)
-                Text("Włączone").tag(NotificationMode.on)
-                Text("Wyłączone").tag(NotificationMode.off)
+            Picker(L("Powiadomienia"), selection: notificationBinding(detail)) {
+                Text(L("Jak dla numeru")).tag(NotificationMode.inherit)
+                Text(L("Włączone")).tag(NotificationMode.on)
+                Text(L("Wyłączone")).tag(NotificationMode.off)
             }
             .labelsHidden()
             .pickerStyle(.menu)
@@ -224,12 +239,12 @@ struct ParcelDetailScreen: View {
                 .font(DSFont.body)
                 .foregroundStyle(DS.text3)
                 .frame(width: 22)
-            Text("Numer telefonu")
+            Text(L("Numer telefonu"))
                 .font(DSFont.body)
                 .foregroundStyle(DS.text)
             Spacer()
-            Picker("Numer telefonu", selection: profileBinding(detail)) {
-                Text("Bez przypisania").tag("")
+            Picker(L("Numer telefonu"), selection: profileBinding(detail)) {
+                Text(L("Bez przypisania")).tag("")
                 ForEach(store.profiles) { profile in
                     Text(profile.displayName).tag(profile.id)
                 }
@@ -265,29 +280,34 @@ struct ParcelDetailScreen: View {
     private func detailMenu(_ detail: ParcelDetailModel) -> some View {
         Menu {
             Button {
+                shareTarget = ShareTarget(id: detail.id)
+            } label: {
+                Label(L("Udostępnij paczkę"), systemImage: "square.and.arrow.up")
+            }
+            Button {
                 showsRename = true
             } label: {
-                Label("Zmień nazwę", systemImage: "pencil")
+                Label(L("Zmień nazwę"), systemImage: "pencil")
             }
             Button {
                 withMotion(motionEnabled) {
                     store.setHidden(detail.id, !detail.isHidden)
                 }
             } label: {
-                Label(detail.isHidden ? "Pokaż na liście" : "Ukryj paczkę", systemImage: detail.isHidden ? "eye" : "eye.slash")
+                Label(detail.isHidden ? L("Pokaż na liście") : L("Ukryj paczkę"), systemImage: detail.isHidden ? "eye" : "eye.slash")
             }
             if let number = store.tracked(detail.id)?.parcel.trackingNumber {
                 ShareLink(item: number) {
-                    Label("Udostępnij numer", systemImage: "square.and.arrow.up")
+                    Label(L("Wyślij sam numer przesyłki"), systemImage: "number")
                 }
             }
             if let url = detail.trackingURL {
                 Link(destination: url) {
-                    Label("Strona przewoźnika", systemImage: "safari")
+                    Label(L("Strona przewoźnika"), systemImage: "safari")
                 }
             }
         } label: {
-            Label("Więcej", systemImage: "ellipsis")
+            Label(L("Więcej"), systemImage: "ellipsis")
         }
     }
 }
@@ -350,7 +370,7 @@ struct FactsList: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            DSSectionLabel(title: "Szczegóły")
+            DSSectionLabel(title: L("Szczegóły"))
                 .padding(.bottom, 6)
             ForEach(Array(facts.enumerated()), id: \.element.id) { index, fact in
                 if index > 0 {

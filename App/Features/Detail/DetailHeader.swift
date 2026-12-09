@@ -32,9 +32,9 @@ struct DetailHeader: View {
             case "method":
                 items.append(ChipItem(id: fact.id, text: fact.value))
             case "size":
-                items.append(ChipItem(id: fact.id, text: "Rozmiar \(fact.value)"))
+                items.append(ChipItem(id: fact.id, text: L("Rozmiar \(fact.value)")))
             case "cod":
-                items.append(ChipItem(id: fact.id, text: "Pobranie \(fact.value)"))
+                items.append(ChipItem(id: fact.id, text: L("Pobranie \(fact.value)")))
             default:
                 break
             }
@@ -97,7 +97,7 @@ struct DetailHeader: View {
                 PropertyChip {
                     Image(systemName: "arrow.up.right")
                         .foregroundStyle(DS.text3)
-                    Text("Wysłana")
+                    Text(L("Wysłana"))
                 }
             }
             ForEach(chipItems) { item in
@@ -109,14 +109,14 @@ struct DetailHeader: View {
                 PropertyChip {
                     Image(systemName: "number")
                         .foregroundStyle(DS.text3)
-                    Text("Dodana ręcznie")
+                    Text(L("Dodana ręcznie"))
                 }
             }
             if detail.isHidden {
                 PropertyChip {
                     Image(systemName: "eye.slash")
                         .foregroundStyle(DS.text3)
-                    Text("Ukryta")
+                    Text(L("Ukryta"))
                 }
             }
         }
