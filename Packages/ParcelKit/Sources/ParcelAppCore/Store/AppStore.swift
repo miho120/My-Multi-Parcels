@@ -92,6 +92,10 @@ public final class AppStore {
     @ObservationIgnored public let deps: AppDependencies
     @ObservationIgnored private var manualAttempts: [String: Date]
     @ObservationIgnored private var manualBaselines: Set<String>
+    /// Paczki ręczne czekające na sprawdzenie przez stronę przewoźnika (poza zwykłym odświeżaniem).
+    @ObservationIgnored private var browserQueue: [ManualParcel] = []
+    @ObservationIgnored private var browserCurrentID: String?
+    @ObservationIgnored private var browserTask: Task<Void, Never>?
     @ObservationIgnored private var overridesByID: [String: ParcelOverride] = [:]
     @ObservationIgnored private var parcelIndex: [String: Int] = [:]
     @ObservationIgnored private var publishedWidgetData: WidgetData?
@@ -601,9 +605,22 @@ public final class AppStore {
         }
         let now = deps.now()
         let dueAccounts = config.accounts.items.filter { isDue($0, reason: reason, now: now) }
-        let dueManual = dueManualParcels(reason: reason, now: now)
+        var dueManual = dueManualParcels(reason: reason, now: now)
+        // Strony przewoźników ładują się po kilka–kilkanaście sekund, więc przy aplikacji na ekranie takie paczki
+        // idą osobną kolejką i nie wstrzymują reszty. W tle strona nie jest otwierana: paczki zostają w zwykłym
+        // przebiegu, gdzie od razu odpowiada za nie klucz API (zapas) albo są odkładane do następnego otwarcia.
+        var viaBrowser: [ManualParcel] = []
+        if Self.allowsBrowser(reason) {
+            viaBrowser = dueManual.filter { deps.engine.usesBrowser($0, keys: apiKeys) }
+            let ids = Set(viaBrowser.map(\.id))
+            dueManual.removeAll { ids.contains($0.id) }
+        }
+        for manual in dueManual + viaBrowser {
+            manualAttempts[manual.id] = now
+        }
+        enqueueBrowserTracking(viaBrowser)
         guard !dueAccounts.isEmpty || !dueManual.isEmpty else {
-            summary.skipped = true
+            summary.skipped = viaBrowser.isEmpty
             return summary
         }
         isRefreshing = true
@@ -611,9 +628,6 @@ public final class AppStore {
             var state = syncStates[account.id] ?? AccountSyncState()
             state.lastAttemptAt = now
             syncStates[account.id] = state
-        }
-        for manual in dueManual {
-            manualAttempts[manual.id] = now
         }
         let report = await deps.engine.refresh(accounts: dueAccounts, manual: dueManual, keys: apiKeys)
         summary = await apply(report)
@@ -641,6 +655,53 @@ public final class AppStore {
         let outcome = await deps.engine.track(manual, keys: apiKeys)
         let now = deps.now()
         return await apply(RefreshReport(accounts: [], manual: [outcome], startedAt: now, finishedAt: now))
+    }
+
+    // MARK: Paczki sprawdzane przez stronę przewoźnika
+
+    /// Powody odświeżania, przy których aplikacja jest na ekranie i może otworzyć stronę przewoźnika.
+    static func allowsBrowser(_ reason: RefreshReason) -> Bool {
+        switch reason {
+        case .manual, .appOpened, .foreground: return true
+        case .background, .shortcut: return false
+        }
+    }
+
+    /// Dokłada paczki do kolejki sprawdzanej po jednej stronie naraz. Paczka czekająca albo właśnie sprawdzana
+    /// nie jest dokładana drugi raz.
+    func enqueueBrowserTracking(_ items: [ManualParcel]) {
+        var known = Set(browserQueue.map(\.id))
+        if let browserCurrentID {
+            known.insert(browserCurrentID)
+        }
+        for item in items where known.insert(item.id).inserted {
+            browserQueue.append(item)
+        }
+        guard browserTask == nil, !browserQueue.isEmpty else { return }
+        browserTask = Task { [weak self] in
+            await self?.runBrowserTracking()
+        }
+    }
+
+    private func runBrowserTracking() async {
+        while !browserQueue.isEmpty {
+            let queued = browserQueue.removeFirst()
+            // Paczka mogła w międzyczasie zniknąć z listy albo dostać inny numer.
+            guard let manual = manualParcel(queued.id) else { continue }
+            browserCurrentID = manual.id
+            let outcome = await deps.engine.track(manual, keys: apiKeys)
+            browserCurrentID = nil
+            let now = deps.now()
+            _ = await apply(RefreshReport(accounts: [], manual: [outcome], startedAt: now, finishedAt: now))
+        }
+        browserTask = nil
+    }
+
+    /// Czeka, aż kolejka stron przewoźników się opróżni (testy).
+    func waitForBrowserTracking() async {
+        while let task = browserTask {
+            await task.value
+        }
     }
 
     func apply(_ report: RefreshReport) async -> RefreshSummary {
@@ -704,6 +765,10 @@ public final class AppStore {
                 if outcome.parcel != nil {
                     manualBaselines.insert(outcome.manual.id)
                 }
+            } else if outcome.deferred {
+                // Nie było próby (strona przewoźnika działa tylko przy aplikacji na ekranie) — następne otwarcie
+                // sprawdza paczkę od razu, bez czekania na zwykły odstęp.
+                manualAttempts[outcome.manual.id] = nil
             } else if let message = outcome.errorMessage {
                 summary.failures += 1
                 entries.append(SyncLogEntry(date: now, carrier: outcome.manual.carrier,

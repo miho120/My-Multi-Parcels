@@ -190,6 +190,85 @@ import ParcelKit
         #expect(store.manualParcels.isEmpty)
     }
 
+    @Test func parcelsCheckedOnTheCarrierSiteDoNotHoldUpTheRefresh() async throws {
+        let gate = Gate()
+        let ups = FakeTracker(.ups, parcel: makeParcel(.ups, "1Z999AA10123456784", .inTransit), usesBrowser: true, gate: gate)
+        let dpd = FakeTracker(.dpd, parcel: makeParcel(.dpd, "0000123456789U", .inTransit))
+        let harness = Harness(trackers: [ups, dpd])
+        let store = harness.makeStore()
+        let upsID = try store.addManualParcel(carrier: .ups, number: "1Z999AA10123456784")
+        let dpdID = try store.addManualParcel(carrier: .dpd, number: "0000123456789U")
+
+        // Zwykłe odświeżanie kończy się, zanim strona przewoźnika odpowie.
+        let summary = await store.refresh(reason: .manual)
+        #expect(!summary.skipped)
+        #expect(!store.isRefreshing)
+        #expect(store.tracked(dpdID)?.parcel.status == .inTransit)
+        #expect(store.tracked(upsID)?.parcel.status == .unknown)
+
+        // Ponowne odświeżenie w trakcie nie otwiera strony drugi raz.
+        harness.clock.advance(30)
+        await store.refresh(reason: .manual)
+        #expect(dpd.calls == 2)
+
+        await gate.open()
+        await store.waitForBrowserTracking()
+        #expect(store.tracked(upsID)?.parcel.status == .inTransit)
+        #expect(ups.calls == 1)
+        #expect(store.log.filter(\.isError).isEmpty)
+
+        // Gdy do sprawdzenia jest tylko strona przewoźnika, odświeżanie też nie jest „pominięte”.
+        store.removeManualParcel(dpdID)
+        harness.clock.advance(30)
+        ups.set(makeParcel(.ups, "1Z999AA10123456784", .outForDelivery))
+        #expect(!(await store.refresh(reason: .manual)).skipped)
+        await store.waitForBrowserTracking()
+        #expect(store.tracked(upsID)?.parcel.status == .outForDelivery)
+        #expect(ups.calls == 2)
+        // Za wcześnie na kolejną próbę.
+        #expect(await store.refresh(reason: .manual).skipped)
+        await store.waitForBrowserTracking()
+        #expect(ups.calls == 2)
+    }
+
+    @Test func carrierSiteIsLeftForTheNextOpeningWhenTheAppIsInBackground() async throws {
+        let ups = FakeTracker(.ups, parcel: makeParcel(.ups, "1Z999AA10123456784", .inTransit), usesBrowser: true)
+        let harness = Harness(trackers: [ups])
+        let store = harness.makeStore()
+        let id = try store.addManualParcel(carrier: .ups, number: "1Z999AA10123456784")
+
+        // W tle strona nie jest otwierana: bez błędu w dzienniku i bez liczenia porażki.
+        ups.fail(WebCaptureError.unavailable)
+        let background = await store.refresh(reason: .background)
+        #expect(background.failures == 0)
+        #expect(store.log.isEmpty)
+        #expect(store.tracked(id)?.parcel.status == .unknown)
+        #expect(ups.calls == 1)
+
+        // Otwarcie aplikacji sprawdza paczkę od razu, bez czekania na zwykły odstęp.
+        ups.fail(nil)
+        await store.refresh(reason: .appOpened)
+        await store.waitForBrowserTracking()
+        #expect(store.tracked(id)?.parcel.status == .inTransit)
+        #expect(ups.calls == 2)
+    }
+
+    @Test func carrierSiteFailureIsLogged() async throws {
+        let ups = FakeTracker(.ups, usesBrowser: true)
+        ups.fail(WebCaptureError.noData("Strona UPS nie pobrała danych śledzenia"))
+        let harness = Harness(trackers: [ups])
+        let store = harness.makeStore()
+        _ = try store.addManualParcel(carrier: .ups, number: "1Z999AA10123456784")
+
+        await store.refresh(reason: .manual)
+        await store.waitForBrowserTracking()
+        let entry = try #require(store.log.first)
+        #expect(entry.isError)
+        #expect(entry.carrier == .ups)
+        #expect(entry.message == "Strona UPS nie pobrała danych śledzenia")
+        #expect(store.log.count == 1)
+    }
+
     @Test func manualWithoutTrackerNeedsCarrierSite() throws {
         let store = Harness().makeStore()
         let id = try store.addManualParcel(carrier: .gls, number: "51234567890")
