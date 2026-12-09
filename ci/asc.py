@@ -23,6 +23,7 @@ puste — certyfikat jednorazowy, unieważniany po przebiegu). Skrypt nigdy nie 
 
 import base64
 import calendar
+import datetime
 import email.utils
 import hashlib
 import hmac
@@ -840,6 +841,30 @@ def cleanup(report, directory, client, stale=True):
 # ---------------------------------------------------------------------------------------------------------
 # Test wstępny
 
+BUILD_STATES = {"PROCESSING": "Apple jeszcze go przetwarza", "VALID": "gotowy w TestFlight",
+                "FAILED": "przetwarzanie u Apple nie powiodło się", "INVALID": "odrzucony przez Apple"}
+
+
+def latest_build(client, app_id):
+    """Opis ostatnio wysłanego builda aplikacji albo None (nie ma buildów, Apple nie odpowiedział).
+    Dzięki temu tryb „check” pokazuje, czy poprzednia wysyłka doszła i na jakim jest etapie."""
+    status, body = client.get("/v1/builds", {"filter[app]": app_id, "sort": "-uploadedDate", "limit": "1",
+                                             "fields[builds]": "version,uploadedDate,processingState,expired"})
+    data = (body or {}).get("data") or [] if status == 200 else []
+    if not data:
+        return None
+    attributes = data[0].get("attributes") or {}
+    uploaded = attributes.get("uploadedDate") or ""
+    try:
+        moment = datetime.datetime.fromisoformat(uploaded).astimezone(datetime.timezone.utc)
+        uploaded = moment.strftime("%Y-%m-%d %H:%M UTC")
+    except ValueError:
+        pass
+    state = attributes.get("processingState") or "?"
+    return "%s, wysłany %s — %s%s" % (attributes.get("version") or "?", uploaded or "?",
+                                      BUILD_STATES.get(state, state), " (wygasł)" if attributes.get("expired") else "")
+
+
 def preflight(env, report, client_factory=None, store=None):
     """Sprawdza wszystko, co da się sprawdzić bez runnera macOS. Zwraca kod wyjścia (0 = można budować)."""
     missing = [name for name in REQUIRED if not (env.get(name) or "").strip()]
@@ -889,6 +914,9 @@ def preflight(env, report, client_factory=None, store=None):
             return 1
         report.info("Aplikacja w App Store Connect: %s (%s)"
                     % ((apps[0].get("attributes") or {}).get("name", "?"), bundle_id))
+        build = latest_build(client, apps[0].get("id"))
+        if build:
+            report.info("Ostatni build w App Store Connect: %s" % build)
     else:
         report.warning("Nie udało się sprawdzić aplikacji w App Store Connect (odpowiedź %s) — próbuję dalej."
                        % (status or "brak"))

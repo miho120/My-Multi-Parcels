@@ -351,10 +351,18 @@ upload_with_altool() {
     --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" > "$OUT/upload-altool.log" 2>&1
   local status=$?
   tail -n 30 "$OUT/upload-altool.log"
-  # altool potrafi zakończyć się kodem 0 mimo błędu, więc decyduje także treść.
-  if [ "$status" -eq 0 ] && ! grep -qE "\*\*\* Error|ERROR[: ]|Failed to upload|Unable to upload" "$OUT/upload-altool.log"; then
+  # O wyniku decyduje podsumowanie altool, a nie kod wyjścia ani pojedyncze linie: udana wysyłka ma w logu
+  # linie „ERROR:” (np. o pliku wznowienia), a starsze wersje kończyły się kodem 0 mimo błędu.
+  if grep -q "UPLOAD SUCCEEDED" "$OUT/upload-altool.log"; then
     return 0
   fi
+  if grep -qE "UPLOAD FAILED|\*\*\* Error|Failed to upload|Unable to upload|ERROR ITMS-" "$OUT/upload-altool.log"; then
+    return 1
+  fi
+  if [ "$status" -eq 0 ] && grep -q "No errors uploading" "$OUT/upload-altool.log"; then
+    return 0
+  fi
+  # Wynik niejasny: rozstrzygnie druga droga — albo wyśle build, albo Apple odpowie, że już go ma.
   return 1
 }
 
@@ -381,11 +389,19 @@ if [ "$UPLOAD_STATUS" -ne 0 ]; then
   if [ "$UPLOAD_STATUS" -eq 2 ]; then
     echo "Ten Xcode nie ma altool — wysyłam przez xcodebuild"
   else
-    annotate warning "altool nie wysłał builda — próbuję drugą drogą (xcodebuild)."
+    annotate warning "altool nie potwierdził wysyłki — próbuję drugą drogą (xcodebuild)."
   fi
   UPLOADED_BY="xcodebuild"
   upload_with_xcodebuild
-  UPLOAD_STATUS=$?
+  XCODE_UPLOAD_STATUS=$?
+  if [ "$XCODE_UPLOAD_STATUS" -ne 0 ] && [ "$UPLOAD_STATUS" -ne 2 ] \
+      && grep -qE "Redundant Binary Upload|already uploaded a build with build number" "$OUT/upload-xcodebuild.log"; then
+    # Numer builda to znacznik czasu tego przebiegu. Skoro Apple ma już build o tym numerze, dostarczył go altool.
+    echo "App Store Connect ma już build ${ARCHIVED_BUILD} — dostarczył go altool"
+    XCODE_UPLOAD_STATUS=0
+    UPLOADED_BY="altool, potwierdzone przez App Store Connect"
+  fi
+  UPLOAD_STATUS="$XCODE_UPLOAD_STATUS"
 fi
 echo "::endgroup::"
 if [ "$UPLOAD_STATUS" -ne 0 ]; then

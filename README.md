@@ -173,7 +173,8 @@ Wymagane płatne konto Apple Developer.
 7. **Wysyłka**: *Actions → TestFlight → Run workflow* (gałąź `main`) — działa też z aplikacji GitHub w telefonie.
    Druga droga: commit na `main` z `[testflight]` w komunikacie. Po ok. 10 minutach build jest w App Store
    Connect, po kolejnych 5–15 minutach przetwarzania — w TestFlight. Tryb `check` w *Run workflow* wykonuje
-   sam test wstępny: sprawdza konfigurację konta bez zużywania minut macOS.
+   sam test wstępny: sprawdza konfigurację konta bez zużywania minut macOS i pokazuje ostatni wysłany build
+   razem ze stanem (przetwarzany / gotowy w TestFlight).
 8. **Testerzy**: App Store Connect → aplikacja → *TestFlight → Internal Testing → +* → utwórz grupę, dodaj siebie
    i włącz automatyczną dystrybucję. Na iPhonie zainstaluj TestFlight i przyjmij zaproszenie; kolejne buildy
    pojawią się same.
@@ -191,8 +192,9 @@ i `group.pl.twojanazwa.MyMultiParcels`) — zawsze obie razem.
   nie kosztuje minut macOS.
 - Zadanie **Archiwum i wysyłka** (`ci/testflight.sh`): certyfikat z zapisu i świeże profile, tym razem do użycia
   (tymczasowy pęk kluczy), `xcodebuild archive` w konfiguracji `Release` z podpisem ręcznym, kontrola uprawnień
-  w archiwum (bez grupy aplikacji i iCloud build nie wychodzi), eksport pliku `.ipa` i wysyłka (`altool`,
-  w razie błędu `xcodebuild`). Po nieudanym przebiegu pełne logi są w artefakcie `testflight-logs` (3 dni).
+  w archiwum (bez grupy aplikacji i iCloud build nie wychodzi), eksport pliku `.ipa` i wysyłka (`altool`;
+  gdy nie potwierdzi wysyłki — `xcodebuild`). Po nieudanym przebiegu pełne logi są w artefakcie
+  `testflight-logs` (3 dni).
 - Xcode nie loguje się do Apple i niczym nie zarządza — podpisuje lokalnie tym, co przygotował `ci/asc.py`.
   Styl podpisu jest w `Config/Signing.xcconfig` (`Automatic` dla pracy w Xcode); CI nadpisuje go na `Manual`
   w generowanym `Local.xcconfig`.
