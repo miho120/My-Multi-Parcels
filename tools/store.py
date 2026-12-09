@@ -55,7 +55,7 @@ KEYWORDS_MINIMUM = 80
 BRANDS = ["inpost", "dpd", "dhl", "gls", "orlen", "pocztex", "allegro", "ups", "fedex", "poczta polska"]
 CARRIERS_IN_DESCRIPTION = ["InPost", "DPD", "DHL", "GLS", "ORLEN Paczka", "Pocztex", "Allegro", "UPS", "FedEx"]
 LONG_DASHES = "—–‒―−"
-SLIDES = 6
+SLIDES = 7
 
 
 def read(path):

@@ -1,5 +1,10 @@
 {
-  "tagline": "Alle Pakete von mehreren Telefonnummern in einer Liste.",
+  "seo": {
+    "title": "Multi Parcels - automatische Paketverfolgung für das iPhone",
+    "description": "iPhone-App für automatische Sendungsverfolgung über Paketdienst-Konten und mehrere Nummern. Erinnerung am Automaten und auf dem Heimweg. Keine Werbung.",
+    "heading": "Automatische Paketverfolgung für viele Paketdienste"
+  },
+  "tagline": "Verbinde deine Paketdienst-Konten einmal, und die Pakete erscheinen von selbst - von mehreren Telefonnummern, in einer Liste. Die App erinnert dich ans Abholen, wenn du am Paketautomaten vorbeikommst oder nach Hause kommst.",
   "labels": {
     "features": "Funktionen",
     "privacy": "Datenschutzerklärung",
@@ -43,7 +48,7 @@
     {
       "h": "Standort",
       "p": [
-        "Die App fragt nur dann nach deinem Standort, wenn du Erinnerungen in der Nähe eines Abholpunkts oder das Öffnen von Fächern aus der Ferne einschaltest. Dein Standort wird auf dem iPhone geprüft.",
+        "Die App fragt nur dann nach deinem Standort, wenn du ortsabhängige Erinnerungen (in der Nähe eines Abholpunkts oder bei Ankunft zu Hause) oder das Öffnen von Fächern aus der Ferne einschaltest. Dein Standort wird auf dem iPhone geprüft.",
         "Eine Ausnahme: Wenn du ein Fach aus der Ferne öffnest, wird dein Standort an den Paketdienst gesendet, weil dessen Service das verlangt."
       ]
     },
@@ -85,6 +90,14 @@
       {
         "q": "Wie füge ich Pakete hinzu?",
         "a": "Füge eine Telefonnummer hinzu und melde dich dann bei einem Paketdienst an. Die Pakete erscheinen automatisch. Eine einzelne Sendung kannst du auch per Sendungsnummer hinzufügen."
+      },
+      {
+        "q": "Wie funktionieren die Erinnerungen ans Abholen?",
+        "a": "Die App erinnert dich in drei Situationen an ein Paket: wenn du in der Nähe des Paketautomaten oder Abholpunkts bist, an dem es wartet, wenn du nach Hause kommst und wenn die Abholfrist bald abläuft. Das schaltest du in den Einstellungen ein: „Mitteilungen“ und „Ortsabhängige Erinnerungen“. Die Bereiche überwacht das System auf deinem iPhone - die App verfolgt deinen Standort nicht und muss nicht geöffnet sein."
+      },
+      {
+        "q": "Kann ich Pakete für jemanden abholen, der mir nahesteht?",
+        "a": "Ja, wenn die Person einverstanden ist. Füge ihre Telefonnummer als eigene Nummer hinzu und melde dich in ihrem Konto beim Paketdienst an, zum Beispiel mit dem SMS-Code, den sie bekommt. Dann erscheinen ihre Pakete bei dir mit eigenem Namen und eigener Farbe, und die Erinnerungen helfen dir, sie auf dem Weg abzuholen."
       },
       {
         "q": "Ein Paketdienst verlangt eine erneute Anmeldung",

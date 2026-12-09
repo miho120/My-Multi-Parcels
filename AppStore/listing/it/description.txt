@@ -1,0 +1,28 @@
+Multi Parcels traccia i tuoi pacchi in automatico - di tanti corrieri e di più numeri di telefono, in un unico elenco. E ti ricorda di ritirarli quando sei di strada: accanto al locker dove ti aspetta un pacco, oppure poco prima di arrivare a casa.
+
+Ti basta collegare una volta gli account dei corrieri e i pacchi si aggiungono da soli. Senza ricopiare numeri di tracciamento e senza passare da un’app all’altra. Collega anche il numero di un familiare, con il suo consenso - vedi i suoi pacchi sul tuo telefono e li ritiri strada facendo, prima di rientrare a casa.
+
+COSA FA
+- Tracciamento automatico dei pacchi dagli account dei corrieri - le nuove spedizioni compaiono da sole
+- Più numeri di telefono insieme: personale, di lavoro, di famiglia - ognuno con il suo nome e il suo colore
+- Un promemoria quando passi dal locker o dal punto di ritiro dove ti aspetta un pacco
+- Un promemoria al rientro a casa, se c’è ancora qualcosa da ritirare
+- Un promemoria prima che scada il termine di ritiro
+- Codice di ritiro e codice QR sempre a portata di mano
+- Una notifica a ogni cambio di stato della spedizione
+- Pacchi spediti e resi accanto a quelli in arrivo
+- Tracciamento per numero, quando non hai un account presso il corriere
+- Condivisione di un pacco con un’altra persona - con o senza codice di ritiro
+- Blocco app con Face ID, widget per la schermata Home e la schermata di blocco
+- 23 lingue
+
+CORRIERI
+L’app è pensata per i pacchi in Polonia.
+In automatico, dopo aver collegato l’account: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Con il numero di tracciamento: anche UPS e FedEx.
+
+PRIVACY
+L’app non ha un server proprio. I dati di accesso restano nel portachiavi del tuo telefono e i pacchi sul dispositivo. Numeri e impostazioni possono passare da un dispositivo all’altro tramite il tuo iCloud. Niente pubblicità e nessun tracciamento di quello che fai.
+
+DA SAPERE
+Multi Parcels è un’app indipendente. Non è collegata a nessun corriere né sostenuta da uno di loro. I nomi delle aziende appartengono ai rispettivi proprietari e compaiono solo per indicare di chi sono i pacchi che puoi tracciare. L’app si collega ai corrieri come fanno le loro app, quindi quando un corriere cambia qualcosa, alcune funzioni possono non essere disponibili per un po’.

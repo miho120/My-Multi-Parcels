@@ -1,0 +1,121 @@
+{
+  "seo": {
+    "title": "Multi Parcels - automatisk pakkesporing, app til iPhone",
+    "description": "En iPhone-app, der selv sporer dine pakker - fra dine transportørkonti og flere numre. Minder dig om dem ved pakkeboksen og på vej hjem. Ingen reklamer.",
+    "heading": "Automatisk pakkesporing fra mange transportører"
+  },
+  "tagline": "Forbind dine transportørkonti én gang, så dukker pakkerne op af sig selv - fra flere telefonnumre, på én liste. Appen minder dig om at hente dem, når du passerer pakkeboksen eller kommer hjem.",
+  "labels": {
+    "features": "Det kan appen",
+    "privacy": "Privatlivspolitik",
+    "support": "Hjælp",
+    "contact": "Kontakt",
+    "store": "Hent i App Store",
+    "soon": "Snart i App Store",
+    "languages": "Sprog",
+    "home": "Forside",
+    "independent": "Uafhængig app. Ikke tilknyttet nogen transportør. Firmanavnene tilhører deres ejere.",
+    "requires": "Kræver iOS 26. Kun til iPhone.",
+    "updated": "Senest ændret"
+  },
+  "privacy": [
+    {
+      "h": "Kort fortalt",
+      "p": [
+        "Multi Parcels har ingen egen server. Appens udvikler indsamler ikke dine data, har ikke adgang til dem og giver dem ikke videre til nogen. Der er ingen reklamer og ingen sporingsværktøjer i appen."
+      ]
+    },
+    {
+      "h": "Det bliver på telefonen",
+      "p": [
+        "Telefonnumre og deres navne, pakkelisten med historik, indstillinger og det sted, du har markeret som hjem, er gemt på din enhed.",
+        "Logins til transportørkonti ligger i nøgleringen i iOS og forlader ikke denne enhed."
+      ]
+    },
+    {
+      "h": "iCloud",
+      "p": [
+        "Hvis du lader synkronisering være slået til, bliver dine numre, deres navne, indstillinger, listen over konti og pakker, du har tilføjet manuelt, gemt i din private iCloud. Det er din Apple-konto - appens udvikler har ikke adgang til den. Du slår synkronisering fra i appens indstillinger."
+      ]
+    },
+    {
+      "h": "Forbindelser til transportører",
+      "p": [
+        "For at vise dine pakker opretter appen forbindelse direkte til tjenesterne hos de transportører, du logger ind hos, eller hvis pakkenummer du indtaster. De får det samme, som du oplyser i deres egne apps: telefonnummer eller e-mail, koden fra SMS og pakkenumre.",
+        "Hver transportør behandler disse data efter sin egen privatlivspolitik."
+      ]
+    },
+    {
+      "h": "Lokalitet",
+      "p": [
+        "Appen beder kun om din lokalitet, hvis du slår lokalitetspåmindelser (nær et afhentningssted, eller når du kommer hjem) eller fjernåbning af rummet i en pakkeboks til. Din position bliver tjekket på telefonen.",
+        "Undtagelse: Når du åbner et rum på afstand, bliver din position sendt til transportøren, fordi transportørens tjeneste kræver det."
+      ]
+    },
+    {
+      "h": "Notifikationer og Face ID",
+      "p": [
+        "Notifikationer bliver lavet på telefonen - appen har ingen notifikationsserver.",
+        "Face ID og Touch ID bliver tjekket af iOS. Appen får kun svaret: ja eller nej."
+      ]
+    },
+    {
+      "h": "Deling af en pakke",
+      "p": [
+        "Når du deler en pakke, vælger du selv, hvem du sender den til, og hvordan. Beskeden indeholder oplysningerne om netop den ene pakke. Afhentningskoden og dit telefonnummer kommer kun med, hvis du vælger det til."
+      ]
+    },
+    {
+      "h": "Diagnostik",
+      "p": [
+        "Diagnostikrapporten bliver lavet på telefonen og forlader den kun, hvis du selv sender den til nogen. Telefonnumre og koder er skjult i den."
+      ]
+    },
+    {
+      "h": "Sletning af data",
+      "p": [
+        "Slet appen, så forsvinder dataene fra telefonen. Kopien i iCloud sletter du i iCloud-indstillingerne. Konti hos transportører er noget andet - dem sletter du hos transportøren."
+      ]
+    },
+    {
+      "h": "Ændringer",
+      "p": [
+        "Når noget ændrer sig, kommer der en ny version med en ny dato på denne side."
+      ]
+    }
+  ],
+  "support": {
+    "intro": "De mest almindelige spørgsmål. Finder du ikke svaret her, så skriv.",
+    "faq": [
+      {
+        "q": "Hvordan tilføjer jeg pakker?",
+        "a": "Tilføj et telefonnummer, og log derefter ind hos en transportør. Pakkerne dukker op af sig selv. En enkelt forsendelse kan du også tilføje med pakkenummeret."
+      },
+      {
+        "q": "Hvordan virker påmindelserne om afhentning?",
+        "a": "Appen minder dig om en pakke i tre situationer: når du er i nærheden af den pakkeboks eller det afhentningssted, hvor den venter, når du kommer hjem, og når afhentningsfristen er ved at udløbe. Du slår det til i Indstillinger: Notifikationer og Lokalitetspåmindelser. Telefonens system holder øje med områderne - appen sporer ikke din position og behøver ikke være åben."
+      },
+      {
+        "q": "Kan jeg hente pakker for et familiemedlem?",
+        "a": "Ja, med vedkommendes samtykke. Tilføj personens telefonnummer som et separat nummer, og log ind på personens konto hos transportøren, for eksempel med den SMS-kode, vedkommende modtager. Pakkerne dukker op hos dig med eget navn og egen farve, og påmindelserne hjælper dig med at hente dem på vejen."
+      },
+      {
+        "q": "En transportør beder mig logge ind igen",
+        "a": "Sessioner hos transportørerne udløber. Gå til fanen Numre, og log ind igen."
+      },
+      {
+        "q": "Jeg kan ikke se min pakke",
+        "a": "Tjek, at nummeret og transportørkontoen er slået til, og træk listen ned for at opdatere den. Nogle transportører viser først pakken, når den er afsendt."
+      },
+      {
+        "q": "Hvordan deler jeg en pakke?",
+        "a": "Åbn pakken, og vælg Del pakke. Den anden person åbner filen i Multi Parcels eller scanner QR-koden."
+      },
+      {
+        "q": "Er det en officiel app fra en transportør?",
+        "a": "Nej. Multi Parcels er en uafhængig app, som ikke er tilknyttet nogen transportør."
+      }
+    ],
+    "write": "Skriv til"
+  }
+}

@@ -2,6 +2,1959 @@
 // swiftlint:disable all
 extension L10nTables {
     static let sk: String = #"""
-
+%@ (eksperymentalnie)
+%@ (experimentálne)
+%@ (paczka %@ z %@)
+%@ (zásielka %@ z %@)
+%@ do odbioru
+%@ na vyzdvihnutie
+%@ godz.
+%@ h
+%@ godz. temu
+pred %@ h
+%@ km
+%@ km
+%@ m
+%@ m
+%@ min
+%@ min
+%@ min temu
+pred %@ min
+%@ w drodze
+%@ na ceste
+%@ wymaga ponownego logowania
+%@ vyžaduje opätovné prihlásenie
+%@ wymagają ponownego logowania
+%@ vyžadujú opätovné prihlásenie
+%@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
+%@. Číslo: %@. Toto je originálna stránka dopravcu - heslo sa do aplikácie nedostane.
+%@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
+%@. Toto je originálna stránka %@ - heslo sa do aplikácie nedostane. Po prihlásení sa okno samo zavrie.
+%@. skrytka od góry
+%@. schránka zhora
+%@: brak publicznego śledzenia po numerze — paczka będzie na liście z linkiem do strony przewoźnika.
+%@: verejné sledovanie podľa čísla nie je dostupné - zásielka bude v zozname s odkazom na stránku dopravcu.
+%@: status będzie sprawdzany automatycznie — na stronie przewoźnika, a w tle Twoim kluczem API.
+%@: stav sa bude kontrolovať automaticky - na stránke dopravcu a na pozadí vaším kľúčom API.
+%@: status będzie sprawdzany automatycznie.
+%@: stav sa bude kontrolovať automaticky.
+%@: status będzie sprawdzany na stronie przewoźnika — gdy aplikacja jest otwarta. Sprawdzanie w tle wymaga własnego klucza API (Ustawienia → Śledzenie po numerze).
+%@: stav sa bude kontrolovať na stránke dopravcu - keď je aplikácia otvorená. Kontrola na pozadí vyžaduje vlastný kľúč API (Nastavenia → Sledovanie podľa čísla).
+%@: widoczny
+%@: viditeľné
+%@: wyłączony
+%@: vypnuté
+API odpowiada 401 bez sesji — adres i nagłówki bez zmian
+API odpovedá 401 bez relácie - adresa a hlavičky bez zmeny
+API paczek bez tokenu
+API zásielok bez tokenu
+API zamówień bez sesji
+API objednávok bez relácie
+Adres
+Adresa
+Adres zamieniają na współrzędne Mapy Apple. Sprawdź na mapie powyżej, czy znaleziony punkt to Twój dom.
+Adresu prevádzajú na súradnice Apple Mapy. Na mape vyššie skontrolujte, či je nájdený bod naozaj váš domov.
+Adresat nieobecny — kolejna próba następnego dnia roboczego
+Adresát nezastihnutý - ďalší pokus v nasledujúci pracovný deň
+Aktywne
+Aktívne
+Albo wpisz adres
+Alebo zadajte adresu
+Allegro — %@
+Allegro - %@
+Anulowana
+Zrušená
+Anulowana %@
+Zrušená %@
+Anulowano etykietę
+Štítok zrušený
+Anulowano przekierowanie
+Presmerovanie zrušené
+Anuluj
+Zrušiť
+Aplikacja
+Aplikácia
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
+Aplikácia Multi Parcels na obrazovke CarPlay zobrazuje zoznam zásielok a kartu zásielky, naviguje k výdajnému miestu a otvára schránku.
+Aplikacja jest zablokowana
+Aplikácia je uzamknutá
+Aplikacja ma dostęp tylko do przybliżonej lokalizacji — włącz „Dokładna lokalizacja” w ustawieniach systemu albo wpisz adres.
+Aplikácia má prístup len k približnej polohe - zapnite „Presná poloha“ v nastaveniach systému alebo zadajte adresu.
+Aplikacja ma dostęp tylko do przybliżonej lokalizacji. Włącz „Dokładna lokalizacja” w ustawieniach systemu.
+Aplikácia má prístup len k približnej polohe. Zapnite „Presná poloha“ v nastaveniach systému.
+Aplikacja nie jest powiązana z żadnym przewoźnikiem. Nazwy i znaki przewoźników należą do ich właścicieli i służą tylko do wskazania, skąd pochodzi paczka.
+Aplikácia nie je spojená so žiadnym dopravcom. Názvy a ochranné známky dopravcov patria ich vlastníkom a slúžia len na označenie, odkiaľ zásielka pochádza.
+Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz przy automacie.
+Aplikácia nemá prístup k polohe, takže nemôže overiť, či stojíte pri balíkomate.
+Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
+Aplikácia nemá prístup k polohe. Zapnite ho v nastaveniach systému alebo zadajte adresu.
+Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
+Aplikácia použije jazyk telefónu, a ak ho nepodporuje, angličtinu.
+Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
+Aplikáciu otvorí až %@. V prepínači aplikácií vidno namiesto zásielok prázdnu obrazovku. Ak biometria zlyhá, systém si vypýta kód zariadenia.
+Automat %@
+Balíkomat %@
+Automat nadal widzi otwartą skrytkę. Dociśnij drzwiczki, aż się zatrzasną.
+Balíkomat stále hlási otvorenú schránku. Pritlačte dvierka, kým nezaklapnú.
+Automat nie ma teraz łączności. Użyj kodu odbioru albo kodu QR na ekranie automatu.
+Balíkomat je teraz bez spojenia. Použite výdajný kód alebo QR kód na obrazovke balíkomatu.
+Automat nie otworzył skrytki. Spróbuj ponownie albo użyj kodu odbioru na ekranie automatu.
+Balíkomat schránku neotvoril. Skúste to znova alebo použite výdajný kód na obrazovke balíkomatu.
+Automat nie potwierdził otwarcia skrytki. Jeśli drzwiczki się otworzyły, wyjmij paczkę i je zamknij; jeśli nie — spróbuj ponownie albo użyj kodu odbioru.
+Balíkomat nepotvrdil otvorenie schránky. Ak sa dvierka otvorili, vyberte zásielku a zatvorte ich. Ak nie, skúste to znova alebo použite výdajný kód.
+Automat nie zareagował na polecenie. Spróbuj ponownie albo użyj kodu odbioru na ekranie automatu.
+Balíkomat na príkaz nezareagoval. Skúste to znova alebo použite výdajný kód na obrazovke balíkomatu.
+Automat nie znalazł skrytki z tą paczką. Użyj kodu odbioru na ekranie automatu.
+Balíkomat nenašiel schránku s touto zásielkou. Použite výdajný kód na obrazovke balíkomatu.
+Automat otwiera skrytkę…
+Balíkomat otvára schránku…
+Automat paczkowy
+Balíkomat
+Bez automatycznego śledzenia
+Bez automatického sledovania
+Bez grupowania
+Bez zoskupenia
+Bez numeru
+Bez čísla
+Bez przypisania
+Nepriradené
+Bez terminu
+Bez termínu
+Bez zgody na lokalizację wpisz adres ręcznie.
+Bez povolenia polohy zadajte adresu ručne.
+Bez zmian. Do odbioru: %@.
+Bez zmien. Na vyzdvihnutie: %@.
+Blokada %@
+Zámok cez %@
+Blokada aplikacji
+Zámok aplikácie
+Blokada chroni to, co widać po otwarciu aplikacji. Powiadomienia i ekran samochodu są poza nią — tu wybierasz, czy mogą pokazywać kody odbioru. Widżet nigdy ich nie pokazuje.
+Zámok chráni to, čo vidno po otvorení aplikácie. Hlásenia a obrazovka auta sú mimo neho - tu si vyberiete, či môžu zobrazovať výdajné kódy. Widget ich nezobrazuje nikdy.
+Blokada jest włączona
+Zámok je zapnutý
+Blokada kodem urządzenia
+Zámok kódom zariadenia
+Blokadę i czas, po którym wraca, zmienisz w Ustawieniach.
+Zámok a čas, po ktorom sa znova zapne, zmeníte v Nastaveniach.
+Blokadę włączysz w Ustawieniach
+Zámok zapnete v Nastaveniach
+Blokuj ponownie
+Znova uzamknúť
+Brak dostępnej drogi śledzenia %@ po numerze
+Nie je dostupný žiadny spôsob sledovania %@ podľa čísla
+Brak informacji o przesyłce
+Žiadne informácie o zásielke
+Brak kodu autoryzacji w adresie zwrotnym
+V návratovej adrese chýba autorizačný kód
+Brak kont przewoźników
+Žiadne účty u dopravcov
+Brak logowania
+Bez prihlásenia
+Brak możliwości doręczenia
+Doručenie nie je možné
+Brak paczek
+Žiadne zásielky
+Brak paczek w drodze
+Žiadne zásielky na ceste
+Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.
+Žiadne spojenie s dopravcom. Skontrolujte internet a skúste to znova.
+Brak wysłanych
+Žiadne odoslané
+Brak zapisanej sesji — zaloguj się ponownie
+Chýba uložená relácia - prihláste sa znova
+Brak zapisanych żądań
+Žiadne zaznamenané požiadavky
+Build TestFlight ważny do
+Build TestFlight platí do
+Build TestFlight wkrótce wygaśnie
+Build TestFlight čoskoro vyprší
+Buty zimowe
+Zimné topánky
+Buty zimowe: gotowa do odbioru
+Zimné topánky: pripravená na vyzdvihnutie
+Bądź na bieżąco
+Buďte v obraze
+BŁĄD
+CHYBA
+Błąd połączenia: %@
+Chyba pripojenia: %@
+Błąd: %@
+Chyba: %@
+Cała lista aktywnych
+Celý zoznam aktívnych
+Ciemny
+Tmavý
+Co jest na liście
+Čo je v zozname
+Czeka na nadanie
+Čaká na podanie
+Czeka na odbiorcę
+Čaká na príjemcu
+Czeka na odbiorcę od %@
+Čaká na príjemcu od %@
+Czeka na odbiorcę w: %@
+Čaká na príjemcu na mieste: %@
+Czeka na odbiór
+Čaká na vyzdvihnutie
+Czeka na odbiór w PaczkoPunkcie
+Čaká na vyzdvihnutie v PaczkoPunkte
+Czeka na odbiór w oddziale
+Čaká na vyzdvihnutie v depe
+Czeka na pierwsze sprawdzenie
+Čaká na prvú kontrolu
+Czeka od %@
+Čaká od %@
+Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
+Čaká v balíkomate. Výdajný kód máte hneď v zozname a termín vyzdvihnutia poruke.
+Czeka w punkcie odbioru
+Čaká na výdajnom mieste
+Czeka w: %@
+Čaká na mieste: %@
+Czekam na świeży odczyt pozycji…
+Čakám na aktuálny údaj o polohe…
+DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
+DHL schránku neotvoril%@. Použite výdajný kód na obrazovke balíkomatu.
+DHL nie wysłał kodu SMS — spróbuj ponownie
+DHL neposlal SMS kód - skúste to znova
+DHL nie zwrócił tokenu — spróbuj ponownie
+DHL nevrátil token - skúste to znova
+DPD nie przyjął prośby o kod SMS — sprawdź numer telefonu
+DPD neprijal žiadosť o SMS kód - skontrolujte telefónne číslo
+DPD odrzucił logowanie — poproś o nowy kod SMS
+DPD zamietol prihlásenie - vyžiadajte si nový SMS kód
+Dalej
+Ďalej
+Dane
+Údaje
+Dane dostępowe API %@ zostały odrzucone
+Prístupové údaje API %@ boli zamietnuté
+Dane i iCloud
+Údaje a iCloud
+Dane przesyłki zarejestrowane
+Údaje o zásielke zaregistrované
+Data nadania
+Dátum podania
+Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
+Pre túto zásielku nie je dostupný zdroj stavu. Skontrolujete ju na stránke dopravcu.
+Do nadania
+Na podanie
+Do odbioru
+Na vyzdvihnutie
+Dodaj
+Pridať
+Dodaj do moich paczek
+Pridať medzi moje zásielky
+Dodaj numer
+Pridať číslo
+Dodaj numer i przewoźników w aplikacji na iPhonie.
+Pridajte číslo a dopravcov v aplikácii na iPhone.
+Dodaj numer i zaloguj się do przewoźnika.
+Pridajte číslo a prihláste sa k dopravcovi.
+Dodaj numer telefonu
+Pridajte telefónne číslo
+Dodaj paczkę
+Pridať zásielku
+Dodaj paczkę po numerze
+Pridať zásielku podľa čísla
+Dodaj przewoźnika
+Pridať dopravcu
+Dodaj swoje numery i zaloguj się do przewoźników — paczki pojawią się tu same, bez wpisywania numerów przesyłek.
+Pridajte svoje čísla a prihláste sa k dopravcom - zásielky sa tu zobrazia samy, bez zadávania čísel zásielok.
+Dodaj swój numer telefonu
+Pridajte svoje telefónne číslo
+Dodana ręcznie
+Pridaná ručne
+Dokumenty od księgowej
+Doklady od účtovníčky
+Dom
+Domov
+Domyślnie wyłączone: ekran samochodu widzą pasażerowie. Zdalne otwarcie skrytki działa tak jak w telefonie — tylko przy automacie (do %@), po potwierdzeniu i przy odblokowanej aplikacji.
+Predvolene vypnuté: obrazovku auta vidia spolujazdci. Otvorenie schránky na diaľku funguje rovnako ako v telefóne - len pri balíkomate (do %@), po potvrdení a s odomknutou aplikáciou.
+Doręczenie %@ %@
+Doručenie %@ %@
+Doręczona
+Doručená
+Doręczona %@
+Doručená %@
+Doręczona odbiorcy
+Doručená príjemcovi
+Doręczone
+Doručené
+Doręczone paczki zostają wśród aktywnych przez wybrany czas, potem trafiają do zakończonych. Martwa etykieta to przesyłka utworzona przez sprzedawcę, która od tygodnia nie ruszyła z miejsca.
+Doručené zásielky zostávajú medzi aktívnymi zvolený čas, potom sa presunú medzi ukončené. Mŕtvy štítok je zásielka vytvorená predajcom, ktorá sa už týždeň nepohla z miesta.
+Doręczone wśród aktywnych
+Doručené medzi aktívnymi
+Doręczone, terminy, historia
+Doručené, termíny, história
+Doręczono
+Doručené
+Dostaniesz powiadomienie, gdy kurier wyjedzie, paczka trafi do automatu albo kończy się termin odbioru.
+Dostanete hlásenie, keď kuriér vyrazí, zásielka dorazí do balíkomatu alebo sa končí termín vyzdvihnutia.
+Dostarczona
+Doručená
+Dostawa: %@
+Doručenie: %@
+Dostęp do lokalizacji
+Prístup k polohe
+Dotknij paczki
+Klepnite na zásielku
+Dołącz kod odbioru
+Priložiť výdajný kód
+Dołącz mój numer: %@
+Priložiť moje číslo: %@
+Druga osoba otwiera plik albo skanuje kod i paczka pojawia się w jej Multi Parcels. Bez aplikacji przeczyta wszystko w wiadomości tekstowej.
+Druhá osoba otvorí súbor alebo naskenuje kód a zásielka sa zobrazí v jej Multi Parcels. Bez aplikácie si všetko prečíta v textovej správe.
+Duży
+Veľký
+Dziennik
+Denník
+Dziennik jest pusty
+Denník je prázdny
+Dziennik synchronizacji
+Denník synchronizácie
+Dziś
+Dnes
+Dziś 12:00–15:00
+Dnes 12:00–15:00
+E-mail i hasło konta z aplikacji Pocztex
+E-mail a heslo účtu z aplikácie Pocztex
+Edycja numeru
+Úprava čísla
+Ekran początkowy i ekran blokady
+Plocha a zamknutá plocha
+Eksportuj konfigurację do pliku
+Exportovať konfiguráciu do súboru
+Etykieta z terminem dostawy
+Štítok s termínom doručenia
+FedEx: przesyłki krajowe są sprawdzane automatycznie, międzynarodowe na stronie przewoźnika — gdy aplikacja jest otwarta.
+FedEx: vnútroštátne zásielky sa kontrolujú automaticky, medzinárodné na stránke dopravcu - keď je aplikácia otvorená.
+Filtry
+Filtre
+Firma
+Firma
+GLS odrzucił logowanie (%@) — spróbuj ponownie
+GLS zamietol prihlásenie (%@) - skúste to znova
+Gdy aplikacja jest otwarta
+Keď je aplikácia otvorená
+Gotowa do odbioru
+Pripravená na vyzdvihnutie
+Gotowa do odbioru w automacie
+Pripravená v balíkomate
+Gotowa do odbioru w punkcie
+Pripravená na výdajnom mieste
+Gotowa do wysłania
+Pripravená na odoslanie
+Gotowe
+Hotovo
+Gotowe — paczka odebrana, skrytka zamknięta.
+Hotovo - zásielka vyzdvihnutá, schránka zatvorená.
+Grupowanie
+Zoskupenie
+Grupuj według
+Zoskupiť podľa
+Haptyka
+Haptika
+Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
+Heslá a kódy idú priamo k dopravcovi. Aplikácia ukladá len token relácie, a to v kľúčenke tohto telefónu. Zásielky iných dopravcov pridáte podľa čísla zásielky.
+Historia
+História
+Historia jest pusta.
+História je prázdna.
+Historia paczek
+História zásielok
+Ikona i test
+Ikona a test
+Importuj konfigurację z pliku
+Importovať konfiguráciu zo súboru
+InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.
+InPost už má otvorenú reláciu vyzdvihnutia tejto zásielky. Chvíľu počkajte a skúste to znova.
+InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.
+InPost neposkytol výdajný kód tejto zásielky, takže ju nemožno otvoriť na diaľku.
+InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek.
+InPost už túto zásielku na účte nezobrazuje - obnovte zoznam zásielok.
+InPost nie pozwala teraz odebrać tej paczki zdalnie. Użyj kodu odbioru na ekranie automatu.
+InPost teraz neumožňuje vyzdvihnúť túto zásielku na diaľku. Použite výdajný kód na obrazovke balíkomatu.
+InPost nie pozwala teraz otworzyć tej skrytki zdalnie. Użyj kodu odbioru na ekranie automatu.
+InPost teraz neumožňuje otvoriť túto schránku na diaľku. Použite výdajný kód na obrazovke balíkomatu.
+InPost odmówił otwarcia skrytki: %@
+InPost odmietol otvoriť schránku: %@
+InPost odrzucił logowanie — spróbuj zalogować się ponownie
+InPost zamietol prihlásenie - skúste sa prihlásiť znova
+InPost · WAW123M · odbierz do jutra, 18:00
+InPost · WAW123M · vyzdvihnite do zajtra, 18:00
+Informacje
+Informácie
+Inny
+Iný
+Inny status
+Iný stav
+Jak często
+Ako často
+Jak dla numeru
+Podľa čísla
+Jak dodać
+Ako pridať
+Jak to działa
+Ako to funguje
+Jak w ustawieniach
+Podľa nastavení
+Jako tekst
+Ako text
+Jasny
+Svetlý
+Jesteś %@ od automatu. Zdalne otwieranie działa do %@.
+Ste %@ od balíkomatu. Otváranie na diaľku funguje do %@.
+Jesteś przy automacie (%@).
+Ste pri balíkomate (%@).
+Jutro
+Zajtra
+Język
+Jazyk
+Język okien systemowych — otwórz Ustawienia
+Jazyk systémových okien - otvorte Nastavenia
+Język: %@
+Jazyk: %@
+Języki
+Jazyky
+Kawa
+Káva
+Każda zmiana statusu
+Každá zmena stavu
+Każdy numer (np. prywatny i firmowy) dostaje własną nazwę i kolor. Potem logujesz się nim do przewoźników, a paczki z obu numerów trafiają na jedną listę.
+Každé číslo (napr. súkromné a firemné) dostane vlastný názov a farbu. Potom sa ním prihlásite k dopravcom a zásielky z oboch čísel sa zobrazia v jednom zozname.
+Kierunek
+Smer
+Kilka numerów naraz: prywatny, firmowy, rodziny
+Viac čísel naraz: súkromné, firemné, rodinné
+Klucz API DHL został odrzucony
+Kľúč API DHL bol zamietnutý
+Klucze API
+Kľúče API
+Klucze API — opcjonalnie
+Kľúče API - voliteľné
+Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
+Kľúče sa uchovávajú výlučne v kľúčenke tohto zariadenia.
+Kod %@
+Kód %@
+Kod QR
+QR kód
+Kod QR z udostępnianą paczką
+QR kód so zdieľanou zásielkou
+Kod nadania
+Podací kód
+Kod odbioru
+Výdajný kód
+Kod odbioru działa jak klucz do paczki. Z blokadą aplikację otworzysz tylko Ty: przez %@.
+Výdajný kód funguje ako kľúč k zásielke. So zámkom otvoríte aplikáciu len vy: cez %@.
+Kod odbioru w treści powiadomienia
+Výdajný kód v texte hlásenia
+Kod odbioru: %@
+Výdajný kód: %@
+Kod weryfikacyjny
+Overovací kód
+Kod z SMS-a
+Kód z SMS
+Kody odbioru nie trafiają do widżetu — stuknij paczkę, żeby zobaczyć kod w aplikacji.
+Výdajné kódy sa vo widgete nezobrazujú - klepnite na zásielku a kód uvidíte v aplikácii.
+Kody odbioru poza aplikacją
+Výdajné kódy mimo aplikácie
+Kody odbioru w CarPlay
+Výdajné kódy v CarPlay
+Kolor znacznika
+Farba značky
+Konta
+Účty
+Konta, połączenia, ostatnie żądania
+Účty, pripojenia, posledné požiadavky
+Konto przewoźnika
+Účet u dopravcu
+Kopia w pliku
+Kópia v súbore
+Kopiuj kod
+Kopírovať kód
+Kopiuj kod nadania
+Kopírovať podací kód
+Kopiuj kod odbioru
+Kopírovať výdajný kód
+Kopiuj numer przesyłki
+Kopírovať číslo zásielky
+Kopiuj raport
+Kopírovať report
+Kończę logowanie…
+Dokončujem prihlásenie…
+Krok %@ z %@
+Krok %@ z %@
+Książki
+Knihy
+Kto ma kod odbioru, może odebrać paczkę. Wysyłaj go tylko zaufanej osobie.
+Kto má výdajný kód, môže zásielku vyzdvihnúť. Posielajte ho len dôveryhodnej osobe.
+Kurier
+Kuriér
+Kurier jest w drodze do Ciebie
+Kuriér je na ceste k vám
+Kurier jest w drodze do odbiorcy
+Kuriér je na ceste k príjemcovi
+Kurier pod drzwi
+Kuriér na adresu
+Kurier w drodze do punktu
+Kuriér na ceste na výdajné miesto
+Kurier wyjechał. O takich zmianach dostajesz powiadomienie.
+Kuriér vyrazil. O takýchto zmenách dostanete hlásenie.
+Kurier: %@
+Kuriér: %@
+Licz ukryte paczki
+Počítať skryté zásielky
+Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.
+Limit otvorení tejto schránky na diaľku je vyčerpaný. Použite výdajný kód na obrazovke balíkomatu.
+Lista paczek
+Zoznam zásielok
+Login i hasło konta Allegro
+Meno a heslo účtu Allegro
+Loginy i kody zostają tylko na Twoim telefonie
+Prihlasovacie údaje a kódy zostávajú len vo vašom telefóne
+Logo przewoźników
+Logá dopravcov
+Logowanie do %@ nie jest obsługiwane
+Prihlásenie do %@ nie je podporované
+Logowanie nie powiodło się
+Prihlásenie zlyhalo
+Logowanie odrzucone
+Prihlásenie zamietnuté
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
+Prihlasujete sa rovnako ako v aplikácii dopravcu: kód príde v SMS na toto číslo. Kód a tokeny zostávajú výlučne v kľúčenke tohto telefónu.
+Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
+Poloha je pre aplikáciu vypnutá - otvorte Nastavenia
+Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
+Polohu blokujú obmedzenia tohto zariadenia
+Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.
+Polohu blokujú obmedzenia tohto zariadenia. Použite výdajný kód na obrazovke balíkomatu.
+Mapa trasy w szczegółach
+Mapa trasy v podrobnostiach
+Mapa zapisanego miejsca
+Mapa uloženého miesta
+Mały
+Malý
+Miejsce nadania
+Miesto podania
+Miejsce przeznaczenia
+Miesto určenia
+Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.
+Čas na vyzdvihnutie uplynul a balíkomat stále hlási otvorenú schránku.
+Monitor
+Monitor
+Monitor do biura
+Monitor do kancelárie
+Motyw
+Motív
+Możliwe opóźnienie doręczenia
+Možné oneskorenie doručenia
+Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
+Multi Parcels využíva neoficiálne API dopravcov - tie isté, ktoré používajú ich aplikácie. Keď niečo prestane fungovať, pozrite sa do denníka synchronizácie.
+Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
+Multi Parcels spája zásielky z viacerých telefónnych čísel a od rôznych dopravcov do jedného zoznamu - s výdajnými kódmi, termínmi a hláseniami.
+Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
+Na zamknutej ploche: podržte prst na obrazovke, klepnite na „Prispôsobiť“ a pridajte widget Multi Parcels.
+Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
+Na obrazovke widgetov CarPlay pridajte widget „Zásielky“ - zobrazuje zásielky na vyzdvihnutie a na ceste.
+Nadana
+Podaná
+Nadana przez Ciebie
+Odoslaná vami
+Nadana w PaczkoPunkcie
+Podaná v PaczkoPunkte
+Nadano
+Podané
+Nadawca
+Odosielateľ
+Nadawca przygotowuje przesyłkę
+Odosielateľ pripravuje zásielku
+Najbliższe dni
+Najbližšie dni
+Najpierw poproś o kod SMS
+Najprv si vyžiadajte SMS kód
+Najważniejsza paczka
+Najdôležitejšia zásielka
+Nawiguj
+Navigovať
+Nazwa
+Názov
+Nazwa paczki
+Názov zásielky
+Nazwa pojawia się przy paczkach jako znacznik z kolorową kropką.
+Názov sa zobrazuje pri zásielkach ako značka s farebnou bodkou.
+Nazwa u przewoźnika
+Názov u dopravcu
+Nazwa, np. Prywatny, Firma
+Názov, napr. Súkromné, Firma
+Nazwa, np. „Buty dla Ani” (opcjonalnie)
+Názov, napr. „Topánky pre Aničku“ (voliteľné)
+Nazwa, np. „Zwrot butów” (opcjonalnie)
+Názov, napr. „Vrátenie topánok“ (voliteľné)
+Nic nie czeka na nadanie.
+Nič nečaká na podanie.
+Nic nie czeka na odbiór.
+Nič nečaká na vyzdvihnutie.
+Nic nie jest w drodze
+Nič nie je na ceste
+Nie
+Nie
+Nie dodawaj
+Nepridávať
+Nie masz teraz żadnej paczki w drodze.
+Momentálne nemáte žiadnu zásielku na ceste.
+Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
+Momentálne nemáte žiadnu odoslanú zásielku. Zásielky podané z vašich účtov sa tu zobrazia samy.
+Nie teraz
+Teraz nie
+Nie udało się odczytać pliku konfiguracji
+Súbor s konfiguráciou sa nepodarilo načítať
+Nie udało się odczytać tego adresu.
+Túto adresu sa nepodarilo rozpoznať.
+Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
+Zdieľanú zásielku sa nepodarilo načítať - požiadajte o opätovné odoslanie.
+Nie udało się otworzyć skrytki.
+Schránku sa nepodarilo otvoriť.
+Nie udało się potwierdzić tożsamości.
+Totožnosť sa nepodarilo overiť.
+Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery.
+Otvorenie schránky sa nepodarilo pripraviť. Obnovte zásielky alebo sa znova prihláste k dopravcovi na karte Čísla.
+Nie udało się przygotować pliku.
+Súbor sa nepodarilo pripraviť.
+Nie udało się sprawdzić drzwiczek: %@
+Dvierka sa nepodarilo skontrolovať: %@
+Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
+Polohu sa nepodarilo zistiť. Skúste to znova bližšie pri okne alebo zadajte adresu.
+Nie udało się zapisać pliku: %@
+Súbor sa nepodarilo uložiť: %@
+Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
+Adresu sa nepodarilo nájsť. Skontrolujte pripojenie na internet a skúste to znova.
+Nie ustawiono
+Nenastavené
+Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
+Takáto adresa sa nenašla. Doplňte mesto alebo PSČ.
+Niedoręczona
+Nedoručená
+Nieoczekiwana odpowiedź przewoźnika: %@
+Neočakávaná odpoveď dopravcu: %@
+Nieoczekiwana treść odpowiedzi (HTTP %@): %@
+Neočakávaný obsah odpovede (HTTP %@): %@
+Nieodebrana
+Nevyzdvihnutá
+Niepoprawny kod SMS
+Nesprávny SMS kód
+Niepoprawny numer telefonu
+Nesprávne telefónne číslo
+Nieprawidłowa odpowiedź serwera
+Neplatná odpoveď servera
+Nieprawidłowy kod SMS
+Nesprávny SMS kód
+Nieprawidłowy numer telefonu — podaj 9 cyfr
+Nesprávne telefónne číslo - zadajte 9 číslic
+Nieudana próba doręczenia
+Neúspešný pokus o doručenie
+Nieudany odbiór
+Neúspešné vyzdvihnutie
+Niezgodny parametr state — spróbuj zalogować się ponownie
+Parameter state nesedí - skúste sa prihlásiť znova
+Nieznany błąd
+Neznáma chyba
+Nowa paczka
+Nová zásielka
+Nowa paczka na koncie
+Nová zásielka na účte
+Nowa przesyłka wysłana
+Nová odoslaná zásielka
+Nowa zmiana
+Nová zmena
+Nowe paczki pojawią się tu same.
+Nové zásielky sa tu zobrazia samy.
+Nowe przesyłki pojawią się tu same.
+Nové zásielky sa tu zobrazia samy.
+Nowy numer
+Nové číslo
+Numer
+Číslo
+Numer dodasz w zakładce Numery
+Číslo pridáte na karte Čísla
+Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Numery. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
+Číslo odosielateľa bude značkou tejto zásielky vo vašom zozname. Na kartu Čísla sa nepridá. Stav sa bude obnovovať, ak dopravca umožňuje sledovanie podľa čísla zásielky.
+Numer przesyłki
+Číslo zásielky
+Numer przesyłki: %@
+Číslo zásielky: %@
+Numer telefonu
+Telefónne číslo
+Numer telefonu i hasło konta myGLS
+Telefónne číslo a heslo účtu myGLS
+Numer telefonu i kod SMS
+Telefónne číslo a SMS kód
+Numer telefonu i kod SMS na stronie InPost
+Telefónne číslo a SMS kód na stránke InPost
+Numer telefonu powinien mieć 9 cyfr
+Telefónne číslo by malo mať 9 číslic
+Numer zamówienia
+Číslo objednávky
+Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie wysyłamy.
+Číslo zostáva v aplikácii a, ak chcete, aj vo vašom iCloude. Nikomu ho neposielame.
+Numery
+Čísla
+O aplikacji
+O aplikácii
+O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
+O čom a pre ktoré čísla chcete dostávať hlásenia, nastavíte neskôr. Sú tu aj pripomienky, keď budete v blízkosti výdajného miesta alebo sa vrátite domov.
+ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
+ORLEN Paczka neprijal žiadosť o SMS kód - skontrolujte telefónne číslo
+Obiektyw z USA
+Objektív z USA
+Oczekiwana dostawa
+Očakávané doručenie
+Oczekuje na nadanie
+Čaká na podanie
+Oczekuje na odbiór
+Čaká na vyzdvihnutie
+Od
+Od
+Od nowa
+Odznova
+Od razu
+Ihneď
+Odbieram
+Prijímam
+Odbierane
+Prijímané
+Odbierz do
+Vyzdvihnúť do
+Odbierz do %@
+Vyzdvihnite do %@
+Odbierz do jutra, %@
+Vyzdvihnite do zajtra, %@
+Odbierz do jutra, 18:00
+Vyzdvihnite do zajtra, 18:00
+Odbierz do pojutrza, %@
+Vyzdvihnite do pozajtra, %@
+Odbierz do: %@
+Vyzdvihnúť do: %@
+Odbierz dziś do %@
+Vyzdvihnite dnes do %@
+Odbierz paczkę
+Vyzdvihnite zásielku
+Odbiorca
+Príjemca
+Odbiorca ma czas do
+Príjemca má čas do
+Odbiorca odbierze w
+Príjemca vyzdvihne v
+Odbiór
+Vyzdvihnutie
+Odbiór od nadawcy
+Prevzatie od odosielateľa
+Odbiór własny w oddziale
+Osobný odber v depe
+Odblokuj
+Odomknúť
+Odblokuj Multi Parcels
+Odomknúť Multi Parcels
+Odblokuj aplikację na iPhonie
+Odomknite aplikáciu na iPhone
+Odblokuj przez %@
+Odomknúť cez %@
+Odczyt pozycji jest zbyt niedokładny (±%@). %@
+Údaj o polohe je príliš nepresný (±%@). %@
+Odebrana
+Vyzdvihnutá
+Odebrana (zdalne otwarcie)
+Vyzdvihnutá (otvorenie na diaľku)
+Odebrana od Nadawcy
+Prevzatá od odosielateľa
+Odebrana od klienta
+Prevzatá od zákazníka
+Odebrana od nadawcy
+Prevzatá od odosielateľa
+Odebrana przez kuriera
+Prevzatá kuriérom
+Odebrana w punkcie
+Vyzdvihnutá na výdajnom mieste
+Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
+Vyzdvihnutá. Zásielka sa presunie do histórie a nezahlcuje zoznam.
+Odległość od domu
+Vzdialenosť od domova
+Odległość od punktu
+Vzdialenosť od miesta
+Odmowa przyjęcia
+Odmietnuté prevzatie
+Odprawa celna zakończona
+Colné odbavenie dokončené
+Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.
+Interval na pozadí je len žiadosť pre systém: iOS sám rozhoduje, kedy aplikáciu prebudí - zvyčajne niekoľkokrát denne, a po vynútenom ukončení aplikácie vôbec. Častejšiu kontrolu zabezpečí automatizácia v aplikácii Skratky s akciou „Obnoviť zásielky“.
+Odwrócona kolejność
+Opačné poradie
+Odśwież
+Obnoviť
+Oferta wybrana
+Ponuka vybraná
+Ogranicz animacje
+Obmedziť animácie
+Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
+Systémové okná (povolenia, hárok zdieľania) používajú jazyk nastavený pre aplikáciu v nastaveniach iPhonu.
+Okrąg na mapie to okolica, po wejściu w którą dostaniesz przypomnienie. Jej wielkość zmienisz w ustawieniach („Odległość od domu”).
+Kruh na mape je okolie, po vstupe do ktorého dostanete pripomienku. Jeho veľkosť zmeníte v nastaveniach („Vzdialenosť od domova“).
+Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
+Voliteľné. Údaje aplikácie z developer.ups.com (produkt Tracking) - UPS ich vydáva len držiteľom čísla účtu odosielateľa.
+Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
+Voliteľné. Údaje projektu z developer.fedex.com (Track API). Vnútroštátne zásielky FedEx Polska sa aj bez nich kontrolujú na pozadí.
+Opcjonalnie. Darmowy klucz „Shipment Tracking – Unified” z developer.dhl.com (250 zapytań dziennie). Paczki z konta DHL (logowanie numerem) działają bez klucza.
+Voliteľné. Bezplatný kľúč „Shipment Tracking – Unified“ z developer.dhl.com (250 požiadaviek denne). Zásielky z účtu DHL (prihlásenie číslom) fungujú bez kľúča.
+Opóźnienie doręczenia
+Oneskorenie doručenia
+Opóźnienie w magazynie
+Oneskorenie v sklade
+Ostatnia zmiana
+Posledná zmena
+Ostatnie sprawdzenie
+Posledná kontrola
+Ostatnie udane sprawdzenie: %@ · %@
+Posledná úspešná kontrola: %@ · %@
+Ostatnie żądania HTTP
+Posledné požiadavky HTTP
+Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
+Otvoriť schránku v %@? Urobte to, až keď stojíte pri balíkomate.
+Otworzyć skrytkę w automacie %@?
+Otvoriť schránku v balíkomate %@?
+Otwórz aplikację
+Otvorte aplikáciu
+Otwórz ponownie
+Otvoriť znova
+Otwórz skrytkę
+Otvoriť schránku
+Otwórz skrytkę zdalnie
+Otvoriť schránku na diaľku
+Otwórz stronę przewoźnika
+Otvoriť stránku dopravcu
+Otwórz ustawienia systemu
+Otvoriť nastavenia systému
+Otwórz w Multi Parcels: %@
+Otvoriť v Multi Parcels: %@
+Oznacz wszystkie jako przeczytane
+Označiť všetky ako prečítané
+Paczka
+Zásielka
+Paczka %@
+Zásielka %@
+Paczka czeka na odbiór
+Zásielka čaká na vyzdvihnutie
+Paczka do %@
+Zásielka pre %@
+Paczka jest w drodze. Aplikacja sama sprawdza status i pokazuje, kiedy się jej spodziewać.
+Zásielka je na ceste. Aplikácia sama kontroluje stav a ukazuje, kedy ju môžete čakať.
+Paczka magazynowana w PaczkoPunkcie
+Zásielka uskladnená v PaczkoPunkte
+Paczka magazynowana w tymczasowym automacie Paczkomat
+Zásielka uskladnená v dočasnom balíkomate Paczkomat
+Paczka nadana
+Zásielka podaná
+Paczka nadana w automacie Paczkomat
+Zásielka podaná v balíkomate Paczkomat
+Paczka niedostępna
+Zásielka nie je dostupná
+Paczka nieodebrana – czeka w Oddziale
+Zásielka nevyzdvihnutá – čaká v depe
+Paczka od %@
+Zásielka od %@
+Paczka opuściła filię
+Zásielka opustila pobočku
+Paczka trafi na Twoją listę jako udostępniona. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
+Zásielka sa pridá do vášho zoznamu ako zdieľaná. Stav sa bude obnovovať, ak dopravca umožňuje sledovanie podľa čísla zásielky.
+Paczka w drodze do pierwotnie wybranego automatu Paczkomat
+Zásielka na ceste do pôvodne zvoleného balíkomatu Paczkomat
+Paczka w sortowni
+Zásielka v triediarni
+Paczka wyjęta, skrytka zamknięta
+Zásielka vybratá, schránka zatvorená
+Paczki
+Zásielky
+Paczki DHL, UPS i FedEx dodane po numerze są sprawdzane bez kluczy: aplikacja czyta status z publicznej strony przewoźnika, gdy jest otwarta. Klucze to zapas — z nimi paczki są sprawdzane także w tle i wtedy, gdy strona przewoźnika nie odpowie.
+Zásielky DHL, UPS a FedEx pridané podľa čísla sa kontrolujú bez kľúčov: aplikácia číta stav z verejnej stránky dopravcu, keď je otvorená. Kľúče sú záloha - s nimi sa zásielky kontrolujú aj na pozadí a vtedy, keď stránka dopravcu neodpovie.
+Paczki były sprawdzane przed chwilą.
+Zásielky boli skontrolované pred chvíľou.
+Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez otwierania aplikacji.
+Zásielky na vyzdvihnutie aj na ceste priamo na ploche a zamknutej ploche - bez otvárania aplikácie.
+Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
+Zásielky na vyzdvihnutie a na ceste - zo všetkých čísel naraz.
+Paczki na ekranie samochodu
+Zásielky na obrazovke auta
+Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
+Zásielky podané z účtov InPost, DHL, DPD, ORLEN a Pocztex sa zobrazia samy. Tu pridáte zásielku podanú inak, napr. vrátenie do obchodu.
+Paczki pojawią się po pierwszym odświeżeniu.
+Zásielky sa zobrazia po prvom obnovení.
+Paczki tego przewoźnika dodasz ręcznie po numerze przesyłki.
+Zásielky tohto dopravcu pridáte ručne podľa čísla zásielky.
+Paczki wysłane
+Odoslané zásielky
+Paczki wysłane: %@
+Odoslané zásielky: %@
+Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, której nie ma na żadnym z Twoich kont. Możesz też wkleić wiadomość z paczką udostępnioną przez inną osobę.
+Zásielky z účtov u dopravcov sa zobrazia samy. Tu pridáte zásielku, ktorá nie je na žiadnom z vašich účtov. Môžete tiež vložiť správu so zásielkou, ktorú s vami niekto zdieľal.
+Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
+Zásielku môžete s niekým zdieľať - s výdajným kódom alebo bez neho
+Plakietka i liczniki paczek
+Odznak a počítadlá zásielok
+Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
+Odznak na dolnej lište ukazuje, koľko účtov vyžaduje opätovné prihlásenie. Počítadlá zásielok pri účtoch vynechávajú skryté zásielky (tie, ktoré ste skryli vy, a mŕtve štítky), kým nezapnete ich počítanie.
+Plakietka na zakładce Numery
+Odznak na karte Čísla
+Plakietka z liczbą paczek do odbioru
+Odznak s počtom zásielok na vyzdvihnutie
+Planowana dostawa
+Plánované doručenie
+Po 15 minutach
+Po 15 minútach
+Po 5 minutach
+Po 5 minútach
+Po minucie
+Po minúte
+Po powrocie do domu
+Po návrate domov
+Po wyłączeniu zamiast logo przewoźnika zobaczysz kafelek z jego skrótem. Zmiana jest widoczna po ponownym otwarciu ekranu.
+Po vypnutí uvidíte namiesto loga dopravcu dlaždicu s jeho skratkou. Zmena sa prejaví po opätovnom otvorení obrazovky.
+Pobranie
+Dobierka
+Pobranie %@
+Dobierka %@
+Poczta Polska — %@
+Poczta Polska - %@
+Poczta Polska: %@
+Poczta Polska: %@
+Pocztex odrzucił logowanie (%@) — spróbuj ponownie
+Pocztex zamietol prihlásenie (%@) - skúste to znova
+Pocztex — %@
+Pocztex - %@
+Podczas używania aplikacji
+Počas používania aplikácie
+Podgląd
+Náhľad
+Podgląd widżetu: %@
+Náhľad widgetu: %@
+Podsumowanie i najbliższe paczki
+Súhrn a najbližšie zásielky
+Podłącz iPhone’a do samochodu z CarPlay.
+Pripojte iPhone k autu s CarPlay.
+Pokazuj na liście
+Zobrazovať v zozname
+Pokaż
+Zobraziť
+Pokaż kod
+Zobraziť kód
+Pokaż kod QR na pełnym ekranie
+Zobraziť QR kód na celej obrazovke
+Pokaż mniej
+Zobraziť menej
+Pokaż na liście
+Zobraziť v zozname
+Pokaż paczkę
+Zobraziť zásielku
+Pokaż samouczek jeszcze raz
+Zobraziť sprievodcu znova
+Pokaż ukryte (%@)
+Zobraziť skryté (%@)
+Pokaż wszystkie
+Zobraziť všetky
+Pomiń
+Preskočiť
+Postęp: %@
+Priebeh: %@
+Powiadamiaj o
+Upozorňovať na
+Powiadomienia
+Hlásenia
+Powiadomienia o paczkach
+Hlásenia o zásielkach
+Powiadomienia o paczkach są wyłączone — przypomnienia dotyczą tylko numerów i paczek z włączonymi powiadomieniami
+Hlásenia o zásielkach sú vypnuté - pripomienky sa týkajú len čísel a zásielok so zapnutými hláseniami
+Powiadomienia są wyłączone w systemie — otwórz Ustawienia
+Hlásenia sú v systéme vypnuté - otvorte Nastavenia
+Powiadomienia są wyłączone w ustawieniach systemu.
+Hlásenia sú vypnuté v nastaveniach systému.
+Powiadomienia są włączone
+Hlásenia sú zapnuté
+Powiadomienia włączysz w Ustawieniach
+Hlásenia zapnete v Nastaveniach
+Powiadomienie o każdej zmianie statusu
+Hlásenie o každej zmene stavu
+Powrót do oddziału
+Návrat do depa
+Poza aplikacją
+Mimo aplikácie
+Pozycja jest zbyt niedokładna (±%@). Wyjdź spod dachu albo odczekaj chwilę.
+Poloha je príliš nepresná (±%@). Vyjdite spod strechy alebo chvíľu počkajte.
+Położenie
+Umiestnenie
+Połącz
+Pripojiť
+Połącz przewoźników
+Pripojte dopravcov
+Połączono
+Pripojené
+Prezent dla Oli
+Darček pre Zuzku
+Problem z doręczeniem
+Problém s doručením
+Problem z przesyłką
+Problém so zásielkou
+Prowadź do punktu
+Navigovať na miesto
+Prywatny
+Súkromné
+Przejdź do paczek
+Prejsť na zásielky
+Przekazana kurierowi
+Odovzdaná kuriérovi
+Przekazanie do magazynu przesyłek niedoręczalnych
+Odovzdaná do skladu nedoručiteľných zásielok
+Przekazano do doręczenia
+Odovzdaná na doručenie
+Przekierowana
+Presmerovaná
+Przekierowano do automatu Paczkomat
+Presmerovaná do balíkomatu Paczkomat
+Przekierowano na inny adres
+Presmerovaná na inú adresu
+Przekroczono czas oczekiwania
+Časový limit vypršal
+Przekroczono czas oczekiwania na odpowiedź przewoźnika
+Vypršal časový limit na odpoveď dopravcu
+Przerwano
+Prerušené
+Przesuwa przykładową paczkę do następnego etapu
+Posunie vzorovú zásielku do ďalšej fázy
+Przesyłka %@
+Zásielka %@
+Przesyłka dotarła do sortowni
+Zásielka dorazila do triediarne
+Przesyłka nadana
+Zásielka podaná
+Przesyłka ponadgabarytowa
+Nadrozmerná zásielka
+Przesyłka utworzona
+Zásielka vytvorená
+Przesyłka wielopaczkowa
+Viackusová zásielka
+Przesyłka zaginiona
+Stratená zásielka
+Przewidywana dostawa: pojutrze
+Predpokladané doručenie: pozajtra
+Przewoźnicy
+Dopravcovia
+Przewoźnik
+Dopravca
+Przewoźnik chwilowo ogranicza zapytania — spróbuj później
+Dopravca dočasne obmedzuje požiadavky - skúste to neskôr
+Przewoźnik nie jest obsługiwany
+Dopravca nie je podporovaný
+Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i spróbuj ponownie.
+Dopravca vyhodnotil, že ste príliš ďaleko od balíkomatu. Podíďte bližšie a skúste to znova.
+Przewoźników połączysz w zakładce Numery
+Dopravcov pripojíte na karte Čísla
+Przy wejściu do pasażu
+Pri vchode do pasáže
+Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
+Tlačidlo funguje do %@ od balíkomatu. Aplikácia pošle dopravcovi číslo zásielky a vašu skutočnú polohu - tým istým neoficiálnym spojením, aké používa jeho aplikácia. Ak by sa niečo pokazilo, zadajte výdajný kód na obrazovke balíkomatu.
+Przygotowana do nadania
+Pripravená na podanie
+Przygotowana przez Nadawcę
+Pripravená odosielateľom
+Przygotowano dokumenty zwrotne
+Dokumenty na vrátenie pripravené
+Przygotowano oferty
+Ponuky pripravené
+Przyjęta w Oddziale Docelowym
+Prijatá v cieľovom depe
+Przyjęta w Sortowni
+Prijatá v triediarni
+Przyjęta w oddziale
+Prijatá v depe
+Przyjęta w oddziale DPD
+Prijatá v depe DPD
+Przyjęta w oddziale InPost
+Prijatá v depe InPost
+Przyjęta w węźle
+Prijatá v prekladisku
+Przykładowe paczki zamiast Twoich. Twoje dane zostają nietknięte, a aplikacja nie łączy się z siecią.
+Vzorové zásielky namiesto vašich. Vaše údaje zostanú nedotknuté a aplikácia sa nepripája k sieti.
+Przypomnienia o miejscu
+Pripomienky podľa polohy
+Przypomnienie o czekającej paczce
+Pripomienka čakajúcej zásielky
+Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
+Pripomienka čakajúcich zásielok, keď sa vrátite domov. Okolie stráži systém - aplikácia nesleduje vašu polohu a nemusí byť otvorená. Stačí povolenie presnej polohy „Počas používania aplikácie“, a ak chcete, môžete udeliť aj „Vždy“. Po vyzdvihnutí zásielky pripomienka zmizne pri najbližšej kontrole zásielok. Adresa domova zostáva výlučne v tomto zariadení.
+Przypomnienie o terminie odbioru
+Pripomienka termínu vyzdvihnutia
+Przypomnienie, gdy znajdziesz się w pobliżu punktu, w którym czeka paczka. Położenie punktu podają InPost, DHL, DPD i Allegro. Przy jeździe samochodem wybierz większą odległość, bo system zauważa wjazd w okolicę z opóźnieniem.
+Pripomienka, keď sa ocitnete v blízkosti miesta, kde čaká zásielka. Polohu miesta poskytujú InPost, DHL, DPD a Allegro. Pri jazde autom zvoľte väčšiu vzdialenosť, pretože systém zaznamená vjazd do okolia s oneskorením.
+Przypomnij przed terminem
+Pripomenúť pred termínom
+Przypomnij przed wygaśnięciem buildu
+Pripomenúť pred vypršaním buildu
+Przytrzymaj puste miejsce na ekranie początkowym.
+Podržte prst na prázdnom mieste na ploche.
+Punkt odbioru
+Výdajné miesto
+Punkt odbioru: %@
+Výdajné miesto: %@
+Później
+Neskôr
+Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
+Zvyšok nastavíte, keď budete chcieť. Toto už máte:
+Rodzina
+Rodina
+Rozmiar
+Veľkosť
+Rozmiar %@
+Veľkosť %@
+Ruch i dotyk
+Pohyb a dotyk
+Sesja Allegro wygasła — zaloguj się ponownie
+Relácia Allegro vypršala - prihláste sa znova
+Sesja DHL wygasła — zaloguj się ponownie
+Relácia DHL vypršala - prihláste sa znova
+Sesja DPD wygasła — zaloguj się ponownie
+Relácia DPD vypršala - prihláste sa znova
+Sesja GLS wygasła — zaloguj się ponownie
+Relácia GLS vypršala - prihláste sa znova
+Sesja InPost wygasła — zaloguj się ponownie
+Relácia InPost vypršala - prihláste sa znova
+Sesja ORLEN Paczka wygasła — zaloguj się ponownie
+Relácia ORLEN Paczka vypršala - prihláste sa znova
+Sesja Pocztex wygasła — zaloguj się ponownie
+Relácia Pocztex vypršala - prihláste sa znova
+Sesja konta %@ wygasła. Otwórz aplikację i zaloguj się, żeby dalej śledzić paczki.
+Relácia účtu %@ vypršala. Otvorte aplikáciu a prihláste sa, aby ste mohli ďalej sledovať zásielky.
+Sesja odbioru wygasła. Spróbuj ponownie.
+Relácia vyzdvihnutia vypršala. Skúste to znova.
+Sesja wygasła — zaloguj się ponownie
+Relácia vypršala - prihláste sa znova
+Sklep fotograficzny
+Fotopredajňa
+Sklep sportowy
+Športový obchod
+Skrytka
+Schránka
+Skrytka %@
+Schránka %@
+Skrytka otwarta
+Schránka otvorená
+Skrytka otworzy się od razu. Upewnij się, że stoisz przy tym automacie.
+Schránka sa otvorí ihneď. Uistite sa, že stojíte pri tomto balíkomate.
+Skrytka zamknięta
+Schránka zatvorená
+Sortowanie
+Zoradenie
+Sortowanie i filtry
+Zoradenie a filtre
+Sortuj według
+Zoradiť podľa
+Sposób doręczenia
+Spôsob doručenia
+Sprawdza paczki teraz
+Skontroluje zásielky teraz
+Sprawdza publiczne adresy przewoźników: strony logowania, serwery API i śledzenie po numerze. Niczego nie loguje, nie wysyła SMS-ów i nie używa Twoich numerów telefonów.
+Kontroluje verejné adresy dopravcov: prihlasovacie stránky, servery API a sledovanie podľa čísla. Nikam sa neprihlasuje, neposiela SMS a nepoužíva vaše telefónne čísla.
+Sprawdzam paczki
+Kontrolujem zásielky
+Sprawdzam paczki…
+Kontrolujem zásielky…
+Sprawdzam, czy skrytka jest zamknięta…
+Overujem, či je schránka zatvorená…
+Sprawdzam, czy stoisz przy automacie…
+Overujem, či stojíte pri balíkomate…
+Sprawdzanie paczek
+Kontrola zásielok
+Sprawdzanie wstrzymane
+Kontrola pozastavená
+Sprawdzono %@
+Skontrolované %@
+Sprawdź ponownie
+Skontrolovať znova
+Sprawdź połączenia
+Skontrolovať pripojenia
+Sprawdź teraz
+Skontrolovať teraz
+Sprzedawca pakuje zamówienie
+Predajca balí objednávku
+Sprzedawca: %@
+Predajca: %@
+Spróbuj ponownie
+Skúsiť znova
+Spróbuj ponownie bliżej okna albo wpisz adres.
+Skúste to znova bližšie pri okne alebo zadajte adresu.
+Status
+Stav
+Status nieznany
+Neznámy stav
+Statusy odświeżają się razem z aplikacją; terminy („dziś”, „jutro”) widżet przelicza sam.
+Stavy sa obnovujú spolu s aplikáciou; termíny („dnes“, „zajtra“) si widget prepočítava sám.
+Stań w domu albo tuż przed nim i zapisz pozycję telefonu.
+Postavte sa doma alebo tesne pred domom a uložte polohu telefónu.
+Strona %@ %@ (%@)
+Stránka %@ %@ (%@)
+Strona przewoźnika
+Stránka dopravcu
+Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
+Stránka dopravcu sa kontroluje len pri otvorenej aplikácii
+Stuknij „Edytuj”, potem „Dodaj widżet”.
+Klepnite na „Upraviť“, potom na „Pridať widget“.
+Synchronizacja
+Synchronizácia
+Synchronizacja wyłączona
+Synchronizácia vypnutá
+Synchronizacja włączona
+Synchronizácia zapnutá
+Synchronizuj konfigurację przez iCloud
+Synchronizovať konfiguráciu cez iCloud
+Synchronizuj teraz
+Synchronizovať teraz
+Systemowy
+Systémový
+Systemowy (%@)
+Systémový (%@)
+Szac. pojutrze
+Odh. pozajtra
+Szacowana dostawa
+Odhadované doručenie
+Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
+Odhadovaný termín (označený „odh.“) vypočíta aplikácia sama, keď ho dopravca neuvádza. Štítok s termínom doručenia je na pravej strane riadka: vyplnený, keď termín uviedol dopravca, len s obrysom, keď ide o odhad. Po jeho vypnutí sa termín vráti do riadka so stavom.
+Szacuj termin dostawy
+Odhadovať termín doručenia
+Szczegóły
+Podrobnosti
+Szczegóły paczki
+Podrobnosti zásielky
+Szukaj paczki, nadawcy, numeru
+Hľadať zásielku, odosielateľa, číslo
+Słuchawki bezprzewodowe z redukcją szumów
+Bezdrôtové slúchadlá s potlačením hluku
+Słuchawki z USA
+Slúchadlá z USA
+Ta paczka jest już na liście
+Táto zásielka je už v zozname
+Ta paczka wymaga opłaty. Opłać ją u przewoźnika, a potem otwórz skrytkę.
+Táto zásielka vyžaduje platbu. Zaplaťte ju u dopravcu a potom otvorte schránku.
+Ta paczka została usunięta z listy.
+Táto zásielka bola odstránená zo zoznamu.
+Tak będą wyglądały powiadomienia o zmianie statusu paczki.
+Takto budú vyzerať hlásenia o zmene stavu zásielky.
+Tej paczki nie da się teraz otworzyć zdalnie.
+Túto zásielku teraz nemožno otvoriť na diaľku.
+Tej skrytki nie da się teraz otworzyć z aplikacji. Użyj kodu odbioru na ekranie automatu.
+Túto schránku teraz nemožno otvoriť z aplikácie. Použite výdajný kód na obrazovke balíkomatu.
+Telefon kuriera
+Telefón kuriéra
+Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu.
+Tento balíkomat nepodporuje otváranie na diaľku. Použite výdajný kód na obrazovke balíkomatu.
+Ten numer jest już dodany
+Toto číslo je už pridané
+Ten plik nie zawiera konfiguracji Multi Parcels.
+Tento súbor neobsahuje konfiguráciu Multi Parcels.
+Ten przewoźnik nie loguje kodem SMS
+Tento dopravca nepodporuje prihlásenie SMS kódom
+Ten przewoźnik nie loguje się przez stronę
+Tento dopravca nepodporuje prihlásenie cez stránku
+Ten serwis nie loguje się sesją strony
+Táto služba nepodporuje prihlásenie reláciou stránky
+Termin
+Termín
+Termin dostawy
+Termín doručenia
+Termin odbioru mija %@
+Termín vyzdvihnutia uplynie %@
+Termin odbioru minął
+Termín vyzdvihnutia uplynul
+Test połączeń
+Test pripojení
+To nie jest paczka udostępniona z Multi Parcels.
+Toto nie je zásielka zdieľaná z Multi Parcels.
+To przykładowa paczka. Dotknij jej, żeby przesunąć ją do następnego etapu.
+Toto je vzorová zásielka. Klepnite na ňu a posuniete ju do ďalšej fázy.
+To urządzenie nie ma ustawionego kodu ani Face ID / Touch ID. Ustaw je w ustawieniach systemu, żeby włączyć blokadę.
+Toto zariadenie nemá nastavený kód ani Face ID / Touch ID. Nastavte ich v nastaveniach systému, aby ste mohli zapnúť zámok.
+Trasa
+Trasa
+Tryb demo — przykładowe dane
+Demo režim - vzorové údaje
+Tryb demo — przykładowe dane, bez sieci
+Demo režim - vzorové údaje, bez siete
+Tryb demonstracyjny
+Demo režim
+Tryb demonstracyjny — brak połączeń sieciowych
+Demo režim - žiadne sieťové pripojenia
+Twój numer będzie etykietą tej paczki na liście drugiej osoby.
+Vaše číslo bude značkou tejto zásielky v zozname druhej osoby.
+Tylko najważniejsze
+Len najdôležitejšie
+Tylko ręczne dodawanie po numerze
+Len ručné pridanie podľa čísla
+Tym numerem logujesz się do przewoźników. Potem możesz dodać kolejne — każdy dostaje własną nazwę i kolor.
+Týmto číslom sa prihlasujete k dopravcom. Neskôr môžete pridať ďalšie - každé dostane vlastný názov a farbu.
+Tę paczkę masz już na liście ze swojego konta przewoźnika.
+Túto zásielku už máte v zozname zo svojho účtu u dopravcu.
+Tę paczkę udostępniono z nowszej wersji aplikacji. Zaktualizuj Multi Parcels i spróbuj ponownie.
+Táto zásielka bola zdieľaná z novšej verzie aplikácie. Aktualizujte Multi Parcels a skúste to znova.
+U odbiorcy
+U príjemcu
+UPS, FedEx i inni przewoźnicy bez logowania: dodaj paczkę ręcznie po numerze przesyłki w zakładce „Paczki”.
+UPS, FedEx a ďalší dopravcovia bez prihlásenia: zásielku pridajte ručne podľa čísla zásielky na karte „Zásielky“.
+Udostępnij paczkę
+Zdieľať zásielku
+Udostępnij plik konfiguracji
+Zdieľať súbor s konfiguráciou
+Udostępniona
+Zdieľaná
+Udostępniona paczka
+Zdieľaná zásielka
+Udostępniona paczka jest za duża, żeby ją wczytać.
+Zdieľaná zásielka je príliš veľká na načítanie.
+Udostępniona przez
+Zdieľa s vami
+Udostępnione
+Zdieľané
+Ukryj
+Skryť
+Ukryj kod QR
+Skryť QR kód
+Ukryj paczkę
+Skryť zásielku
+Ukryta
+Skrytá
+Ukryte: %@ — pokaż
+Skryté: %@ - zobraziť
+Ukryte: %@ — schowaj
+Skryté: %@ - skryť
+Ukryty — pokaż w ustawieniach aplikacji
+Skrytý - povoľte v nastaveniach aplikácie
+Ukrywaj martwe etykiety
+Skrývať mŕtve štítky
+Ulica i numer, miasto
+Ulica a číslo, mesto
+Umieszczona w automacie Paczkomat (odbiorczym)
+Uložená v balíkomate Paczkomat (výdajnom)
+Upłynął termin odbioru
+Termín vyzdvihnutia uplynul
+Upłynął termin odbioru paczki magazynowanej
+Termín vyzdvihnutia uskladnenej zásielky uplynul
+Ustalam Twoją pozycję…
+Zisťujem vašu polohu…
+Ustawienia
+Nastavenia
+Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
+Všeobecné nastavenia. Každé číslo (karta Čísla) a každú zásielku (podrobnosti zásielky) môžete nastaviť osobitne. „Odoslané zásielky“ sú zmeny stavu zásielok, ktoré posielate vy.
+Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach.
+Nastavenie pre všetky zásielky tohto čísla. Jednotlivú zásielku môžete nastaviť osobitne v jej podrobnostiach.
+Usunięta u przewoźnika
+Odstránená u dopravcu
+Usunąć numer i jego konta przewoźników?
+Odstrániť číslo aj jeho účty u dopravcov?
+Usunąć paczkę z listy?
+Odstrániť zásielku zo zoznamu?
+Usunąć wszystkie dane aplikacji?
+Vymazať všetky údaje aplikácie?
+Usuń numer
+Odstrániť číslo
+Usuń numery, konta i paczki
+Vymazať čísla, účty a zásielky
+Usuń paczkę
+Odstrániť zásielku
+Usuń wszystkie dane
+Vymazať všetky údaje
+Usuń zapisane miejsce
+Vymazať uložené miesto
+Utworzona
+Vytvorená
+Użyj bieżącej lokalizacji
+Použiť aktuálnu polohu
+W automacie nadawczym
+V podacom balíkomate
+W doręczeniu
+V doručovaní
+W drodze
+Na ceste
+W drodze do automatu
+Na ceste do balíkomatu
+W drodze do oddziału nadawczego InPost
+Na ceste do podacieho depa InPost
+W drodze do punktu
+Na ceste na výdajné miesto
+W drodze do punktu odbioru
+Na ceste na výdajné miesto
+W drodze do wybranego automatu Paczkomat
+Na ceste do zvoleného balíkomatu Paczkomat
+W drodze — odprawa celna zakończona
+Na ceste - colné odbavenie dokončené
+W magazynie DHL
+V sklade DHL
+W magazynie GLS
+V sklade GLS
+W oddziale doręczającym
+V doručovacom depe
+W pobliżu punktu odbioru
+V blízkosti výdajného miesta
+W przygotowaniu
+Pripravuje sa
+W sortowni
+V triediarni
+W tle
+Na pozadí
+W transporcie
+V preprave
+W trasie
+Na trase
+Wersja
+Verzia
+Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
+Widget zobrazuje to isté čo zoznam „Aktívne“: bez skrytých zásielok a zásielok z vypnutých čísel.
+Widżet pokaże paczki na ekranie początkowym i w CarPlay
+Widget zobrazí zásielky na ploche a v CarPlay
+Widżet w CarPlay działa od razu (iOS 26). Pełna aplikacja na ekranie samochodu wymaga zgody Apple na CarPlay dla tej aplikacji — do tego czasu jej ikona nie pojawi się w aucie.
+Widget v CarPlay funguje hneď (iOS 26). Plná aplikácia na obrazovke auta vyžaduje, aby Apple schválil CarPlay pre túto aplikáciu - dovtedy sa jej ikona v aute nezobrazí.
+Widżety
+Widgety
+Więcej
+Viac
+Wpisz kod z SMS-a
+Zadajte kód z SMS
+Wpisz numer przesyłki
+Zadajte číslo zásielky
+Wpisz numer — spróbuję rozpoznać przewoźnika.
+Zadajte číslo - skúsim rozpoznať dopravcu.
+Wraca do Ciebie
+Vracia sa k vám
+Wróć
+Späť
+Wróć do listy
+Späť na zoznam
+Wstecz
+Späť
+Wstrzymaj sprawdzanie
+Pozastaviť kontrolu
+Wszystkie
+Všetky
+Wszystkie paczki w jednym miejscu
+Všetky zásielky na jednom mieste
+Wszystkie paczki z wielu numerów w jednym miejscu
+Všetky zásielky z viacerých čísel na jednom mieste
+Wybierz Multi Parcels i rozmiar.
+Vyberte Multi Parcels a veľkosť.
+Wyczyść dziennik
+Vymazať denník
+Wyczyść filtry
+Zrušiť filtre
+Wydana do doręczenia
+Odovzdaná na doručenie
+Wydana kurierowi do doręczenia
+Odovzdaná kuriérovi na doručenie
+Wygląd
+Vzhľad
+Wyjmij paczkę i zamknij drzwiczki.
+Vyberte zásielku a zatvorte dvierka.
+Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
+Vyberte zásielku a zatvorte dvierka. Aplikácia sama zistí, že schránka je zatvorená.
+Wyloguj
+Odhlásiť sa
+Wyloguj i usuń konto
+Odhlásiť sa a odstrániť účet
+Wymaga uwagi
+Vyžaduje pozornosť
+Wymagane ponowne logowanie
+Vyžaduje sa opätovné prihlásenie
+Wysyłam
+Posielam
+Wysyłam polecenie do %@…
+Posielam príkaz dopravcovi %@…
+Wysłana
+Odoslaná
+Wysłana z Sortowni
+Odoslaná z triediarne
+Wysłane
+Odoslané
+Wyłącz blokadę Multi Parcels
+Vypnúť zámok Multi Parcels
+Wyłączona
+Vypnutý
+Wyłączone
+Vypnuté
+Wyślij do aplikacji
+Poslať do aplikácie
+Wyślij kod SMS
+Poslať SMS kód
+Wyślij kod ponownie
+Poslať kód znova
+Wyślij ponownie za %@ s
+Poslať znova o %@ s
+Wyślij sam numer przesyłki
+Poslať len číslo zásielky
+Wyślij testowe powiadomienie
+Poslať testovacie hlásenie
+Wznów sprawdzanie
+Pokračovať v kontrole
+Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw puste, żeby wrócić do domyślnej.
+Vlastný názov nahradí meno odosielateľa v zozname a v hláseniach. Ak chcete obnoviť predvolený, nechajte pole prázdne.
+Włącz blokadę Multi Parcels
+Zapnúť zámok Multi Parcels
+Włącz powiadomienia
+Zapnúť hlásenia
+Włączona jest tylko przybliżona lokalizacja, a przypomnienia wymagają dokładnej — otwórz Ustawienia
+Zapnutá je len približná poloha, no pripomienky vyžadujú presnú - otvorte Nastavenia
+Włączone
+Zapnuté
+Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
+O týždeň sa táto verzia Multi Parcels prestane spúšťať. Nahrajte nový build z Xcode.
+Zablokuj aplikację
+Uzamknite aplikáciu
+Zacznij od numeru telefonu
+Začnite telefónnym číslom
+Zaczynamy
+Začíname
+Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Numery.
+Konfigurácia je importovaná. Prihláste sa znova k dopravcom na karte Čísla.
+Zakończone
+Ukončené
+Zakładka Numery
+Karta Čísla
+Zalogowano
+Prihlásené
+Zaloguj
+Prihlásiť sa
+Zaloguj do przewoźnika
+Prihlásiť sa k dopravcovi
+Zaloguj ponownie
+Prihlásiť sa znova
+Zaloguj się do Allegro ponownie
+Prihláste sa znova do Allegro
+Zaloguj się do DHL ponownie
+Prihláste sa znova do DHL
+Zaloguj się do GLS ponownie
+Prihláste sa znova do GLS
+Zaloguj się do ORLEN Paczka kodem SMS
+Prihláste sa do ORLEN Paczka SMS kódom
+Zaloguj się do Pocztex ponownie
+Prihláste sa znova do Pocztex
+Zaloguj się ponownie
+Prihláste sa znova
+Zaloguj się tak jak w aplikacji przewoźnika: kodem SMS albo hasłem. Paczki pojawią się same, bez wpisywania numerów przesyłek.
+Prihláste sa rovnako ako v aplikácii dopravcu: SMS kódom alebo heslom. Zásielky sa zobrazia samy, bez zadávania čísel zásielok.
+Zamknij
+Zavrieť
+Zamknij aplikację i otwórz ją ponownie, żeby zmiana zadziałała.
+Zatvorte aplikáciu a znova ju otvorte, aby sa zmena prejavila.
+Zamówienie złożone
+Objednávka vytvorená
+Zapisana pozycja
+Uložená poloha
+Zapisane miejsce
+Uložené miesto
+Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów. „WWW” to strona przewoźnika otwarta do śledzenia po numerze.
+Zaznamenáva sa len metóda, adresa, kód odpovede a čas - bez hlavičiek, obsahu a tokenov. „WWW“ je stránka dopravcu otvorená na sledovanie podľa čísla.
+Zapisz
+Uložiť
+Zapisz klucze
+Uložiť kľúče
+Zareklamowana w automacie Paczkomat
+Reklamovaná v balíkomate Paczkomat
+Zawsze
+Vždy
+Zawsze włączone
+Vždy zapnuté
+Zbyt wiele przekierowań
+Príliš veľa presmerovaní
+Zdalne otwieranie
+Otváranie na diaľku
+Zeskanuj aparatem drugiego telefonu
+Naskenujte fotoaparátom druhého telefónu
+Zezwalaj zawsze
+Vždy povoliť
+Zezwól na dostęp do lokalizacji
+Povoliť prístup k polohe
+Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie.
+Povoľte prístup k polohe - schránku možno otvoriť len vtedy, keď stojíte pri balíkomate.
+Zezwól na powiadomienia
+Povoliť hlásenia
+Zmiana %@
+Zmena %@
+Zmiana działa od razu — także w powiadomieniach i widżecie. Statusy opisane przez przewoźnika słowami spoza słownika aplikacji zostają w oryginale.
+Zmena sa prejaví ihneď - aj v hláseniach a vo widgete. Stavy, ktoré dopravca opíše slovami mimo slovníka aplikácie, zostávajú v origináli.
+Zmiany statusu
+Zmeny stavu
+Zmiany: %@. Do odbioru: %@.
+Zmeny: %@. Na vyzdvihnutie: %@.
+Zmieniono termin doręczenia
+Termín doručenia zmenený
+Zmień nazwę
+Premenovať
+Znajdź adres
+Nájsť adresu
+Zobacz, jak to działa
+Pozrite sa, ako to funguje
+Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
+Odhlásime vás od všetkých dopravcov. Túto akciu nemožno vrátiť späť.
+Zsynchronizowano z iCloud.
+Synchronizované s iCloudom.
+Zwrot butów
+Vrátenie topánok
+Zwrot do nadawcy
+Vrátenie odosielateľovi
+Zwrot do sklepu
+Vrátenie do obchodu
+Zwroty i anulowane
+Vrátené a zrušené
+Zwrócona %@
+Vrátená %@
+Zwrócona do nadawcy
+Vrátená odosielateľovi
+adres istnieje, wymaga logowania (HTTP %@)
+adresa existuje, vyžaduje prihlásenie (HTTP %@)
+aktywne
+aktívny
+brak
+chýba
+brak access_token
+chýba access_token
+brak access_token w odpowiedzi %@
+v odpovedi %@ chýba access_token
+brak adresu odbioru zdalnego InPost
+chýba adresa vyzdvihnutia na diaľku InPost
+brak kodu autoryzacji DPD
+chýba autorizačný kód DPD
+brak listy paczek nadanych
+chýba zoznam podaných zásielok
+brak odpowiedzi serwera logowania GLS
+prihlasovací server GLS neodpovedá
+brak refresh_token w odpowiedzi logowania GLS
+v prihlasovacej odpovedi GLS chýba refresh_token
+brak sesji odbioru InPost
+chýba relácia vyzdvihnutia InPost
+brak tokenu aplikacji ORLEN Paczka
+chýba token aplikácie ORLEN Paczka
+brak trackera dla %@
+chýba tracker pre %@
+brak wyniku w odpowiedzi Poczty Polskiej
+v odpovedi služby Poczta Polska chýba výsledok
+brak wyzwania Altcha w odpowiedzi DHL
+v odpovedi DHL chýba výzva Altcha
+błąd
+chyba
+co %@ godz.
+raz za %@ h
+co %@ min
+raz za %@ min
+co godzinę
+raz za hodinu
+cze
+jún
+czerwca
+júna
+czw.
+št
+czwartek
+štvrtok
+date.day.time
+%1$@ o %2$@
+date.full
+%1$@ %2$@. %3$@ %4$@
+date.short
+%1$@ %2$@. %3$@
+date.short.year
+%1$@ %2$@. %3$@ %4$@
+distance.km.decimal
+%1$@,%2$@ km
+do %@
+pre %@
+dziś
+dnes
+gru
+dec
+grudnia
+decembra
+iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
+iCloud uchováva čísla, aliasy, nastavenia, zoznam účtov a ručne pridané zásielky. Prihlasovacie tokeny nikdy neopustia kľúčenku tohto zariadenia - na novom telefóne sa k dopravcom prihlásite znova.
+inny adres tokenów: %@
+iná adresa tokenov: %@
+jutro
+zajtra
+kod urządzenia
+kód zariadenia
+kolumna %@
+stĺpec %@
+kwi
+apr
+kwietnia
+apríla
+lip
+júl
+lipca
+júla
+lis
+nov
+lista zamówień Allegro ma nieznany kształt
+zoznam objednávok Allegro má neznámy formát
+listopada
+novembra
+lut
+feb
+lutego
+februára
+maj
+máj
+maja
+mája
+mar
+mar
+marca
+marca
+nie dała się otworzyć: %@
+sa nedala otvoriť: %@
+nie pobrała danych śledzenia w %@ s
+nenačítala údaje o sledovaní do %@ s
+nie udało się rozwiązać wyzwania Altcha DHL
+výzvu Altcha DHL sa nepodarilo vyriešiť
+nie udało się zbudować adresu zapytania
+adresu požiadavky sa nepodarilo zostaviť
+nie znaleziono rozwiązania (maxnumber %@)
+riešenie sa nenašlo (maxnumber %@)
+niedz.
+ne
+niedziela
+nedeľa
+niepoprawny adres Allegro
+nesprávna adresa Allegro
+niepoprawny adres żądania DPD
+nesprávna adresa požiadavky DPD
+niepoprawny adres żądania InPost
+nesprávna adresa požiadavky InPost
+niepoprawny adres żądania ORLEN Paczka
+nesprávna adresa požiadavky ORLEN Paczka
+niepoprawny adres: %@
+nesprávna adresa: %@
+niepoprawny sekret aplikacji ORLEN Paczka
+nesprávny tajný kľúč aplikácie ORLEN Paczka
+nieprawidłowy adres DHL
+nesprávna adresa DHL
+nieprawidłowy adres GLS
+nesprávna adresa GLS
+nieprawidłowy adres Pocztex
+nesprávna adresa Pocztex
+nieprawidłowy adres logowania GLS
+nesprávna prihlasovacia adresa GLS
+nieprawidłowy adres logowania Pocztex
+nesprávna prihlasovacia adresa Pocztex
+od %@
+od %@
+odpowiedź FedEx nie jest obiektem JSON
+odpoveď FedEx nie je objekt JSON
+odpowiedź InPost nie jest obiektem JSON
+odpoveď InPost nie je objekt JSON
+odpowiedź ORLEN Paczki nie jest poprawnym JSONP
+odpoveď služby ORLEN Paczka nie je platný JSONP
+odpowiedź bez wyzwania Altcha
+odpoveď bez výzvy Altcha
+odpowiedź nie jest obiektem
+odpoveď nie je objekt
+odpowiedź strony: HTTP %@
+odpoveď stránky: HTTP %@
+paź
+okt
+października
+októbra
+piątek
+piatok
+po terminie
+po termíne
+pojutrze
+pozajtra
+pon.
+po
+poniedziałek
+pondelok
+przed chwilą
+pred chvíľou
+przestała działać w trakcie ładowania
+prestala fungovať počas načítavania
+pt.
+pi
+pusty obiekt
+prázdny objekt
+realm DPD odpowiada, adres tokenów bez zmian
+realm DPD odpovedá, adresa tokenov bez zmeny
+rozwiązane: n = %@ z %@
+vyriešené: n = %@ z %@
+rząd %@
+rad %@
+serwer logowania
+prihlasovací server
+serwer odpowiada (nieoczekiwanie znalazł przesyłkę: %@)
+server odpovedá (nečakane našiel zásielku: %@)
+serwer odpowiada: nieznany numer → brak przesyłki
+server odpovedá: neznáme číslo → žiadna zásielka
+sie
+aug
+sierpnia
+augusta
+sob.
+so
+sobota
+sobota
+strona %@
+strana %@
+strona %@ zwróciła treść inną niż dane śledzenia: %@
+stránka %@ vrátila iný obsah než údaje o sledovaní: %@
+strona DHL nie zwróciła danych paczki (%@)
+stránka DHL nevrátila údaje o zásielke (%@)
+strona DHL zwróciła dane w nieznanym kształcie: %@
+stránka DHL vrátila údaje v neznámom formáte: %@
+strona FedEx nie zwróciła danych paczki (%@)
+stránka FedEx nevrátila údaje o zásielke (%@)
+strona FedEx zwróciła dane w nieznanym kształcie: %@
+stránka FedEx vrátila údaje v neznámom formáte: %@
+strona UPS nie zwróciła danych paczki (statusCode %@; %@)
+stránka UPS nevrátila údaje o zásielke (statusCode %@; %@)
+strona UPS zwróciła dane w nieznanym kształcie: %@
+stránka UPS vrátila údaje v neznámom formáte: %@
+strona logowania
+prihlasovacia stránka
+strona logowania działa (%@, %@ kB)
+prihlasovacia stránka funguje (%@, %@ kB)
+strona logowania myGLS
+prihlasovacia stránka myGLS
+strona nie odpowiedziała
+stránka neodpovedala
+strona nie wysłała żadnych zapytań
+stránka neodoslala žiadne požiadavky
+strona z %@ nie wygląda jak formularz logowania: %@
+stránka z %@ nevyzerá ako prihlasovací formulár: %@
+sty
+jan
+stycznia
+januára
+szac. %@
+odh. %@
+teraz
+teraz
+token aplikacji
+token aplikácie
+token aplikacji wydany, ważny %@ s
+token aplikácie vydaný, platí %@ s
+wczoraj
+včera
+wrz
+sep
+września
+septembra
+wt.
+ut
+wtorek
+utorok
+wymaga logowania
+vyžaduje prihlásenie
+wysłane: %@
+odoslané: %@
+wyzwanie Altcha (proof-of-work)
+výzva Altcha (proof-of-work)
+za %@ godz.
+o %@ h
+za %@ min
+o %@ min
+zamówienie
+objednávka
+zapora antybotowa (captcha) zamiast odpowiedzi API
+ochrana proti botom (captcha) namiesto odpovede API
+zapytania strony: %@%@
+požiadavky stránky: %@%@
+zapytanie o dane nie dostało odpowiedzi
+požiadavka na údaje zostala bez odpovede
+zł
+zł
+Śledzenie DHL po numerze wymaga własnego klucza API DHL — dodaj go w Ustawieniach
+Sledovanie DHL podľa čísla vyžaduje vlastný kľúč API DHL - pridajte ho v Nastaveniach
+Śledzenie FedEx przez oficjalne API wymaga własnych danych dewelopera FedEx (Client ID i Client Secret) — dodaj je w Ustawieniach
+Sledovanie FedEx cez oficiálne API vyžaduje vlastné vývojárske údaje FedEx (Client ID a Client Secret) - pridajte ich v Nastaveniach
+Śledzenie UPS po numerze wymaga własnych danych dewelopera UPS (Client ID i Client Secret) — dodaj je w Ustawieniach
+Sledovanie UPS podľa čísla vyžaduje vlastné vývojárske údaje UPS (Client ID a Client Secret) - pridajte ich v Nastaveniach
+Śledzenie na stronie przewoźnika
+Sledovanie na stránke dopravcu
+Śledzenie po numerze
+Sledovanie podľa čísla
+Średni
+Stredný
+śledzenie po numerze
+sledovanie podľa čísla
+śr.
+st
+środa
+streda
+Źródło
+Zdroj
+Żadna paczka nie jest teraz w drodze.
+Žiadna zásielka teraz nie je na ceste.
+Żadna paczka nie pasuje do wybranych filtrów.
+Vybraným filtrom nezodpovedá žiadna zásielka.
+Żadna wysłana paczka nie jest teraz w drodze.
+Žiadna odoslaná zásielka teraz nie je na ceste.
+#accounts#few
+%@ účty
+#accounts#one
+%@ účet
+#accounts#other
+%@ účtov
+#days#few
+%@ dni
+#days#one
+%@ deň
+#days#other
+%@ dní
+#days.ago#few
+pred %@ dňami
+#days.ago#one
+pred %@ dňom
+#days.ago#other
+pred %@ dňami
+#in.days#few
+o %@ dni
+#in.days#one
+o %@ deň
+#in.days#other
+o %@ dní
+#more.parcels#few
+a ešte %@ zásielky
+#more.parcels#one
+a ešte %@ zásielka
+#more.parcels#other
+a ešte %@ zásielok
+#more.points#few
+a ešte %@ miesta
+#more.points#one
+a ešte %@ miesto
+#more.points#other
+a ešte %@ miest
+#numbers#few
+%@ čísla
+#numbers#one
+%@ číslo
+#numbers#other
+%@ čísel
+#parcels#few
+%@ zásielky
+#parcels#one
+%@ zásielka
+#parcels#other
+%@ zásielok
+#parcels.to.collect#few
+Máte %@ zásielky na vyzdvihnutie
+#parcels.to.collect#one
+Máte %@ zásielku na vyzdvihnutie
+#parcels.to.collect#other
+Máte %@ zásielok na vyzdvihnutie
+#parcels.waiting.nearby#few
+%@ zásielky čakajú nablízku
+#parcels.waiting.nearby#one
+%@ zásielka čaká nablízku
+#parcels.waiting.nearby#other
+%@ zásielok čaká nablízku
 """#
 }

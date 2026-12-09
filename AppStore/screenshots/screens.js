@@ -28,6 +28,8 @@ function qr() {
   return `<svg viewBox="0 0 ${n} ${n}" fill="#0c0c0d" shape-rendering="crispEdges">${cells}</svg>`;
 }
 
+const DPD_POINT = 'PL11033';
+
 const stroke = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
 const ICON = {
   search: `<svg viewBox="0 0 20 20" ${stroke} stroke-width="2.2"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>`,
@@ -48,6 +50,8 @@ const ICON = {
   send: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.7"><path d="M9 11.500V2.500M5.500 5.500L9 2l3.500 3.500M3.500 9.500v4.500a1.500 1.500 0 001.500 1.500h8a1.500 1.500 0 001.500-1.500V9.500"/></svg>`,
   text: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.6"><path d="M3 4.500h12a1 1 0 011 1v6a1 1 0 01-1 1H8l-3.500 3v-3H3a1 1 0 01-1-1v-6a1 1 0 011-1z"/></svg>`,
   padlock: `<svg class="padlock" viewBox="0 0 20 20" ${stroke} stroke-width="1.8"><rect x="4" y="9" width="12" height="8.500" rx="2.200"/><path d="M6.800 9V6.500a3.200 3.200 0 016.400 0V9"/></svg>`,
+  torch: `<svg viewBox="0 0 20 20" ${stroke} stroke-width="1.6"><path d="M7 2.500h6v2.800l-1.500 2.400V16a1.500 1.500 0 01-3 0V7.700L7 5.300z"/><path d="M10 9.800v1.600"/></svg>`,
+  camera: `<svg viewBox="0 0 20 20" ${stroke} stroke-width="1.6"><path d="M3 7a1.500 1.500 0 011.500-1.500h2L7.700 3.800h4.600l1.200 1.700h2A1.500 1.500 0 0117 7v7.500a1.500 1.500 0 01-1.500 1.500h-11A1.500 1.500 0 013 14.500z"/><circle cx="10" cy="10.600" r="2.800"/></svg>`,
   status: `<svg viewBox="0 0 76 13" fill="currentColor"><rect x="0" y="8" width="3.200" height="5" rx=".8"/><rect x="5" y="5.500" width="3.200" height="7.500" rx=".8"/><rect x="10" y="3" width="3.200" height="10" rx=".8"/><rect x="15" y="0" width="3.200" height="13" rx=".8"/><path d="M33.500 2.300c2.600 0 4.900 1 6.600 2.700l-1.300 1.400a7.400 7.400 0 00-10.600 0l-1.300-1.400a9.300 9.300 0 016.600-2.700zm0 3.700c1.500 0 2.900.6 3.900 1.600l-1.300 1.400a3.700 3.700 0 00-5.200 0l-1.300-1.400c1-1 2.400-1.600 3.900-1.600zm0 3.700c.6 0 1.100.2 1.500.6l-1.500 1.700-1.500-1.700c.4-.4.900-.6 1.500-.6z"/><rect x="48.500" y=".500" width="23" height="12" rx="3.600" fill="none" stroke="currentColor" opacity=".4"/><rect x="50.300" y="2.300" width="19.400" height="8.400" rx="2.200"/><path d="M73.300 4.500v4c.9-.3 1.500-1.100 1.500-2s-.6-1.700-1.500-2z" opacity=".45"/></svg>`,
 };
 
@@ -98,14 +102,14 @@ function listRows(c) {
   return {
     ready: [
       { carrier: 'inpost', title: d.shoes, profile: 'home', status: 'ready', text: c.tf('Odbierz dziś do %@', '13:16'), warn: true, code: '731 905' },
-      { carrier: 'orlen', title: d.books, profile: 'work', status: 'ready', text: c.tf('Odbierz do jutra, %@', '18:00'), code: '482 913' },
+      { carrier: 'dpd', title: d.books, profile: 'family', status: 'ready', text: c.tf('Odbierz do jutra, %@', '18:00'), code: '482 913' },
     ],
     delivery: [
-      { carrier: 'dpd', title: d.catfood, profile: 'family', status: 'delivery', text: c.t('Wydana do doręczenia') },
+      { carrier: 'gls', title: d.catfood, profile: 'home', status: 'delivery', text: c.t('Wydana do doręczenia') },
     ],
     transit: [
-      { carrier: 'gls', title: d.bike, profile: 'work', status: 'transit', text: c.t('W drodze') },
-      { carrier: 'dhl', title: d.headphones, profile: 'home', status: 'transit', text: c.t('W drodze') },
+      { carrier: 'orlen', title: d.bike, profile: 'work', status: 'transit', text: c.t('W drodze') },
+      { carrier: 'dhl', title: d.headphones, profile: 'work', status: 'transit', text: c.t('W drodze') },
       { carrier: 'pocztex', title: d.lamp, profile: 'family', status: 'transit', text: c.t('W drodze') },
       { carrier: 'inpost', title: d.gift, profile: 'home', status: 'transit', text: c.t('W drodze') },
     ],
@@ -173,9 +177,9 @@ function numbersScreen(c) {
   const add = `<div class="addrow">${ICON.plus}<span>${esc(c.t('Dodaj przewoźnika'))}</span></div>`;
   return `<div class="screen light">${statusBar()}<div class="page">
     <div class="navrow"><h2>${esc(c.t('Numery'))}</h2><div class="btns"><div class="round">${ICON.plus}</div></div></div>
-    ${head(p.home)}${account('allegro', 1)}${account('dpd', 2, 1)}${account('inpost', 3, 1)}${account('orlen', 1)}${add}
-    ${head(p.work)}${account('dhl', 1)}${account('gls', 1)}${account('inpost', 2)}${add}
-    ${head(p.family)}${account('pocztex', 1)}
+    ${head(p.home)}${account('allegro', 1)}${account('gls', 2, 1)}${account('inpost', 3, 1)}${add}
+    ${head(p.work)}${account('dhl', 1)}${account('inpost', 2)}${account('orlen', 1)}${add}
+    ${head(p.family)}${account('dpd', 1)}${account('pocztex', 1)}
   </div>${tabBar(c, 'numbers')}</div>`;
 }
 
@@ -221,11 +225,37 @@ function lockScreen(c) {
       <div class="btn primary">${ICON.padlock}<span>${esc(c.tf('Odblokuj przez %@', 'Face ID'))}</span></div></div></div>`;
 }
 
+// Ekran blokady z trzema przypomnieniami aplikacji. Tytuły i treści składają się z tych samych tekstów,
+// z których buduje je aplikacja (Notifications.swift): punkt w pobliżu, powrót do domu, termin odbioru.
+function remindersScreen(c) {
+  const p = profiles(c);
+  const rows = listRows(c).ready;
+  const point = 'WAW123M';
+  const today = c.tf('date.short', c.t('śr.'), '9', c.t('gru'));
+  const date = new Intl.DateTimeFormat(c.lang, { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(2026, 11, 9));
+  const card = (when, title, subtitle, lines) => `<div class="notif"><div class="ic">${c.icon}</div><div class="tx">
+    <div class="top"><b>${esc(title)}</b><span>${esc(when)}</span></div>
+    ${subtitle ? `<div class="sub">${esc(subtitle)}</div>` : ''}${lines.map((line) => `<p>${esc(line)}</p>`).join('')}</div></div>`;
+  return `<div class="screen dark"><div class="lockwall"><div class="wallmap">${mapDrawing(true)}</div>${statusBar()}
+    <div class="lockhead">${ICON.padlock}<div class="date">${esc(date)}</div><div class="bigtime">9:41</div></div>
+    <div class="notifs">
+      ${card(c.t('teraz'), c.plural('parcels.waiting.nearby', 1), null,
+        [`InPost · ${point}`, rows[0].title, c.tf('Odbierz do: %@', c.tf('date.day.time', today, '13:16'))])}
+      ${card(c.tf('%@ min temu', '25'), `${CARRIERS.dpd.name} · ${c.t('Odbierz paczkę')}`, p.family.name,
+        [rows[1].title, `${c.tf('Termin odbioru mija %@', c.tf('date.day.time', c.t('jutro'), '18:00'))} · ${DPD_POINT}`])}
+      ${card(c.t('wczoraj'), c.plural('parcels.to.collect', 2), null, [`InPost · ${point}`, `${CARRIERS.dpd.name} · ${DPD_POINT}`])}
+    </div>
+    <div class="lockfoot"><div class="lbtn">${ICON.torch}</div><div class="lbtn">${ICON.camera}</div></div>
+    <div class="homebar"></div>
+  </div></div>`;
+}
+
 // Kolejność plansz = kolejność w App Store. `raw` to nazwa prawdziwego zrzutu z ci/screenshots.sh,
 // którym można zastąpić makietę (compose.js --raw <katalog>).
 const SLIDES = [
   { id: 'list', raw: 'list-light', glow: ['#6D77F2', '#3DB37A'], turn: 0, screen: (c) => listScreen(c, 'light') },
   { id: 'numbers', raw: 'numbers-light', glow: ['#0A84FF', '#F0B429'], turn: 240, screen: numbersScreen },
+  { id: 'reminders', raw: null, glow: ['#F0B429', '#3DB37A'], turn: 150, screen: remindersScreen },
   { id: 'code', raw: 'detail-light', glow: ['#F0B429', '#6D77F2'], turn: 120, screen: detailScreen },
   { id: 'widgets', raw: null, glow: ['#3DB37A', '#6D77F2'], turn: 60, screen: widgetsScreen },
   { id: 'share', raw: 'share-light', glow: ['#6D77F2', '#F0B429'], turn: 180, screen: shareScreen },

@@ -1,0 +1,5 @@
+- Dijeljenje paketa s drugom osobom - kao datoteka, poruka ili QR kôd
+- Zaključavanje aplikacije uz Face ID
+- 23 jezika sučelja
+- Postavke posložene po kategorijama
+- Uvodni vodič pri prvom pokretanju

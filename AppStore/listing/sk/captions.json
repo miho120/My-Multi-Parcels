@@ -2,15 +2,19 @@
   "slides": [
     {
       "title": "Všetky zásielky. Jeden zoznam.",
-      "text": "Viac telefónnych čísel a veľa dopravcov na jednom mieste."
+      "text": "Automatické sledovanie balíkov od mnohých dopravcov a z viacerých čísel."
+    },
+    {
+      "title": "Zásielky sa pridávajú samy",
+      "text": "Pripojte dopravcov raz - na svojom čísle, firemnom aj čísle blízkych."
+    },
+    {
+      "title": "Vyzdvihnite po ceste",
+      "text": "Pripomienka, keď ste pri balíkomate so zásielkou alebo sa vraciate domov."
     },
     {
       "title": "Výdajný kód poruke",
       "text": "Kód, QR, termín a cesta k balíkomatu na jednej obrazovke."
-    },
-    {
-      "title": "Každé číslo zvlášť",
-      "text": "Súkromné, firemné, rodinné - s vlastným názvom a farbou."
     },
     {
       "title": "Zásielky priamo na ploche",
@@ -18,11 +22,11 @@
     },
     {
       "title": "Pošlite zásielku ďalej",
-      "text": "Zdieľajte ju s blízkymi - s výdajným kódom alebo bez neho."
+      "text": "Zdieľajte ju s blízkymi - s výdajným kódom aj bez neho."
     },
     {
       "title": "Vaše údaje zostávajú u vás",
-      "text": "Bez vlastného servera a bez reklám. So zámkom cez Face ID."
+      "text": "Bez vlastného servera a reklám. So zámkom cez Face ID."
     }
   ],
   "demo": {

@@ -1,0 +1,1 @@
+spårning,leverans,frakt,försändelse,kolli,paketskåp,hämta,beställning,order,retur,mina,mitt,tracking

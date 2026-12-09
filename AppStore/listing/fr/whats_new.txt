@@ -1,0 +1,5 @@
+- Partage d’un colis avec quelqu’un d’autre - par fichier, par message ou par code QR
+- Verrouillage de l’app par Face ID
+- Interface en 23 langues
+- Réglages classés par catégories
+- Tutoriel au premier lancement

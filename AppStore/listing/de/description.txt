@@ -1,22 +1,24 @@
-Multi Parcels sammelt die Pakete von mehreren Telefonnummern und vielen Paketdiensten in einer Liste.
+Multi Parcels verfolgt deine Pakete automatisch - von vielen Paketdiensten und mehreren Telefonnummern, in einer Liste. Und die App erinnert dich ans Abholen, wenn es gerade auf deinem Weg liegt: am Paketautomaten, in dem ein Paket wartet, oder kurz bevor du zu Hause bist.
 
-Du hast eine private und eine berufliche Nummer? Du holst auch Pakete für die Familie ab? Dann musst du nicht mehr in mehreren Apps nachsehen. Alles steht an einem Ort - mit Abholcode, Abholfrist und Karte.
+Du verbindest deine Paketdienst-Konten einmal, und die Pakete erscheinen von selbst. Kein Abtippen von Sendungsnummern, kein Wechseln zwischen mehreren Apps. Verbinde auch die Nummer von jemandem aus der Familie, wenn die Person einverstanden ist - dann siehst du ihre Pakete bei dir und holst sie auf dem Heimweg ab, noch bevor du zur Tür hereinkommst.
 
 FUNKTIONEN
-- Mehrere Telefonnummern zugleich, jede mit eigenem Namen und eigener Farbe
-- Pakete aus deinen Paketdienst-Konten erscheinen automatisch, ohne dass du Sendungsnummern eintippst
+- Automatische Sendungsverfolgung über deine Paketdienst-Konten - neue Pakete erscheinen von selbst
+- Mehrere Telefonnummern zugleich: privat, beruflich, Familie - jede mit eigenem Namen und eigener Farbe
+- Erinnerung, wenn du am Paketautomaten oder Abholpunkt vorbeikommst, an dem ein Paket wartet
+- Erinnerung, wenn du nach Hause kommst und noch etwas abzuholen ist
+- Erinnerung, bevor die Abholfrist abläuft
 - Abholcode und QR-Code immer griffbereit
-- Mitteilung bei jeder Statusänderung
-- Erinnerung, wenn du in der Nähe des Abholpunkts bist oder nach Hause kommst
+- Mitteilung bei jeder Änderung des Sendungsstatus
 - Ausgehende Pakete und Retouren neben den eingehenden
+- Tracking per Sendungsnummer, wenn du kein Konto beim Paketdienst hast
 - Paket mit jemand anderem teilen - mit oder ohne Abholcode
-- App-Sperre mit Face ID
-- Widgets für Home- und Sperrbildschirm
+- Widgets für Home- und Sperrbildschirm, App-Sperre mit Face ID
 - 23 Sprachen
 
 PAKETDIENSTE
 Die App ist für Pakete in Polen gemacht.
-Mit Anmeldung in deinem Konto: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Automatisch, sobald du ein Konto verbindest: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Per Sendungsnummer: auch UPS und FedEx.
 
 DATENSCHUTZ

@@ -1,0 +1,28 @@
+Multi Parcels sporer dine pakker automatisk - fra mange transportører og flere telefonnumre, på én liste. Og appen minder dig om at hente dem, når du alligevel kommer forbi: ved pakkeboksen, hvor en pakke venter, eller lige før du er hjemme.
+
+Du forbinder dine transportørkonti én gang, og så dukker pakkerne op af sig selv. Du slipper for at taste pakkenumre ind og for at skifte mellem flere apps. Tilføj også et familiemedlems nummer, hvis vedkommende er med på det - så ser du også de pakker på din telefon og kan hente dem på vejen, før du går ind ad døren.
+
+DET KAN APPEN
+- Automatisk pakkesporing via dine transportørkonti - nye forsendelser dukker op af sig selv
+- Flere telefonnumre på én gang: privat, arbejde, familie - hvert med sit eget navn og sin egen farve
+- Påmindelse, når du passerer pakkeboksen eller afhentningsstedet, hvor en pakke venter
+- Påmindelse, når du kommer hjem, hvis noget stadig venter på afhentning
+- Påmindelse, før afhentningsfristen udløber
+- Afhentningskode og QR-kode altid lige ved hånden
+- Notifikation ved hver statusændring
+- Sendte pakker og returpakker ved siden af dem, du modtager
+- Track & trace med pakkenummer, når du ikke har en konto hos transportøren
+- Del en pakke med en anden - med eller uden afhentningskode
+- Widgets til hjemmeskærmen og den låste skærm, lås med Face ID
+- 23 sprog
+
+TRANSPORTØRER
+Appen er lavet til pakker i Polen.
+Automatisk, når du har forbundet en konto: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Med pakkenummer: også UPS og FedEx.
+
+PRIVATLIV
+Appen har ingen egen server. Dine logins bliver i telefonens nøglering, og pakkerne bliver på enheden. Numre og indstillinger kan følge med mellem dine enheder via din egen iCloud. Ingen reklamer og ingen sporing af dig.
+
+GODT AT VIDE
+Multi Parcels er en uafhængig app. Den er ikke tilknyttet nogen transportør og bliver ikke støttet af nogen af dem. Firmanavnene tilhører deres ejere og er kun nævnt for at vise, hvis pakker du kan spore. Appen opretter forbindelse til transportørerne på samme måde som deres egne apps, så hvis en transportør ændrer noget, kan nogle funktioner holde op med at virke i en periode.

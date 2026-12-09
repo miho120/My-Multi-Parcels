@@ -1,0 +1,5 @@
+- Dela ett paket med någon annan - som fil, som meddelande eller med QR-kod
+- Applås med Face ID
+- Appen finns på 23 språk
+- Inställningarna är ordnade i kategorier
+- En kort introduktion första gången du öppnar appen

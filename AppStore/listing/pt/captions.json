@@ -1,0 +1,41 @@
+{
+  "slides": [
+    {
+      "title": "Todas as encomendas. Uma lista.",
+      "text": "Seguimento automático de encomendas de várias transportadoras e números."
+    },
+    {
+      "title": "As encomendas aparecem sozinhas",
+      "text": "Ligue as transportadoras uma vez - número pessoal, do trabalho e de familiares."
+    },
+    {
+      "title": "Recolha pelo caminho",
+      "text": "Lembrete quando passa pelo cacifo onde está a encomenda ou chega a casa."
+    },
+    {
+      "title": "Código de recolha à mão",
+      "text": "Código, QR, prazo e caminho até ao cacifo num só ecrã."
+    },
+    {
+      "title": "Encomendas no ecrã principal",
+      "text": "Os widgets mostram o que há para recolher e o que está em trânsito."
+    },
+    {
+      "title": "Passe a encomenda a alguém",
+      "text": "Partilhe-a com familiares e amigos - com ou sem o código de recolha."
+    },
+    {
+      "title": "Os seus dados ficam consigo",
+      "text": "Sem servidor próprio e sem publicidade. Com bloqueio por Face ID."
+    }
+  ],
+  "demo": {
+    "shoes": "Ténis de corrida",
+    "books": "Livros",
+    "catfood": "Ração para gato",
+    "bike": "Peças de bicicleta",
+    "headphones": "Auscultadores",
+    "lamp": "Candeeiro de mesa",
+    "gift": "Prenda para a Ana"
+  }
+}

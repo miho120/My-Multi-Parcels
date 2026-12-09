@@ -1,0 +1,41 @@
+{
+  "slides": [
+    {
+      "title": "Tus paquetes. Una sola lista.",
+      "text": "Seguimiento automático - muchos transportistas, varios números de teléfono."
+    },
+    {
+      "title": "Los paquetes se añaden solos",
+      "text": "Conecta tus cuentas una vez - tu número, el del trabajo y los de tu familia."
+    },
+    {
+      "title": "Recógelo de camino",
+      "text": "Un recordatorio al pasar junto a la taquilla con tu paquete o al volver a casa."
+    },
+    {
+      "title": "Código de recogida a mano",
+      "text": "Código, QR, plazo y ruta a la taquilla en una sola pantalla."
+    },
+    {
+      "title": "En tu pantalla de inicio",
+      "text": "Los widgets muestran qué paquetes esperan y cuáles vienen en camino."
+    },
+    {
+      "title": "Comparte un paquete",
+      "text": "Con tu familia o tus amigos - con o sin código de recogida."
+    },
+    {
+      "title": "Tus datos se quedan contigo",
+      "text": "Sin servidor propio y sin anuncios. Con bloqueo por Face ID."
+    }
+  ],
+  "demo": {
+    "shoes": "Zapatillas running",
+    "books": "Libros",
+    "catfood": "Pienso para gatos",
+    "bike": "Recambios de bici",
+    "headphones": "Auriculares",
+    "lamp": "Lámpara de mesa",
+    "gift": "Regalo para Lucía"
+  }
+}

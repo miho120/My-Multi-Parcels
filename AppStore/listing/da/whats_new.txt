@@ -1,0 +1,5 @@
+- Del en pakke med en anden - som fil, som besked eller med en QR-kode
+- Applås med Face ID
+- Appen findes på 23 sprog
+- Indstillingerne er ordnet i kategorier
+- En kort introduktion, første gang du åbner appen

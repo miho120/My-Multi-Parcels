@@ -1,5 +1,6 @@
 {
   "strings": {
+    "%@ (eksperymentalnie)": "%@ (experimental)",
     "%@ (paczka %@ z %@)": "%@ (coletul %@ din %@)",
     "%@ do odbioru": "%@ de ridicat",
     "%@ godz.": "%@ h",

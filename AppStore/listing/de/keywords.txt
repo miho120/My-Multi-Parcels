@@ -1,1 +1,1 @@
-sendungsverfolgung,paketverfolgung,paket,verfolgen,tracking,tracker,sendung,lieferung,retoure,kurier
+sendungsverfolgung,paket,sendung,tracking,tracker,lieferung,kurier,abholcode,retoure,status,polen,qr

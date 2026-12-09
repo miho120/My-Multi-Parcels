@@ -1,5 +1,10 @@
 {
-  "tagline": "Všechny zásilky z několika telefonních čísel v jednom seznamu.",
+  "seo": {
+    "title": "Multi Parcels - automatické sledování zásilek pro iPhone",
+    "description": "Aplikace pro iPhone, která sama sleduje zásilky z účtů u dopravců a z několika čísel. Připomene vyzvednutí u boxu i cestou domů. Bez reklam.",
+    "heading": "Automatické sledování zásilek od mnoha dopravců"
+  },
+  "tagline": "Připojte účty u dopravců jednou a zásilky se pak přidávají samy - z několika telefonních čísel, v jednom seznamu. Aplikace připomene vyzvednutí, když míjíte box nebo se vracíte domů.",
   "labels": {
     "features": "Co umí",
     "privacy": "Zásady ochrany soukromí",
@@ -43,7 +48,7 @@
     {
       "h": "Poloha",
       "p": [
-        "Aplikace žádá o polohu, jen když zapnete připomenutí poblíž výdejního místa nebo otevření schránky na dálku. Poloha se ověřuje v telefonu.",
+        "Aplikace žádá o polohu, jen když zapnete připomenutí podle místa (poblíž výdejního místa nebo po návratu domů) nebo otevření schránky na dálku. Poloha se ověřuje v telefonu.",
         "Výjimka: když otevíráte schránku na dálku, vaše poloha se odešle dopravci, protože to jeho služba vyžaduje."
       ]
     },
@@ -85,6 +90,14 @@
       {
         "q": "Jak přidám zásilky?",
         "a": "Přidejte telefonní číslo a pak se přihlaste k dopravci. Zásilky se objeví samy. Jednotlivou zásilku přidáte i podle čísla zásilky."
+      },
+      {
+        "q": "Jak fungují připomenutí vyzvednutí?",
+        "a": "Aplikace připomene zásilku ve třech situacích: když jste poblíž boxu nebo výdejního místa, kde čeká, když se vracíte domů a když se blíží konec termínu vyzvednutí. Zapnete je v Nastavení: „Oznámení“ a „Připomenutí podle místa“. Oblasti hlídá systém telefonu - aplikace vaši polohu nesleduje a nemusí být otevřená."
+      },
+      {
+        "q": "Můžu vyzvedávat zásilky někoho blízkého?",
+        "a": "Ano, s jeho souhlasem. Přidejte jeho telefonní číslo jako samostatné číslo a přihlaste se k jeho účtu u dopravce, například kódem z SMS, který mu přijde. Jeho zásilky se u vás objeví s vlastním názvem a barvou a připomenutí vám pomohou vyzvednout je po cestě."
       },
       {
         "q": "Dopravce žádá nové přihlášení",

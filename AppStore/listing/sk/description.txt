@@ -1,22 +1,24 @@
-Multi Parcels spája zásielky z viacerých telefónnych čísel a od mnohých dopravcov do jedného zoznamu.
+Multi Parcels automaticky sleduje zásielky od mnohých dopravcov a z viacerých telefónnych čísel - v jednom zozname. A vyzdvihnutie pripomenie vtedy, keď to máte po ceste: pri balíkomate, kde zásielka čaká, alebo tesne pred domom.
 
-Máte súkromné aj firemné číslo? Vyzdvihujete zásielky pre rodinu? Už nemusíte prepínať medzi viacerými aplikáciami. Všetko vidíte na jednom mieste - s výdajným kódom, termínom a mapou.
+Účty u dopravcov pripojíte raz a zásielky sa potom pridávajú samy. Bez prepisovania čísel zásielok a bez prepínania medzi aplikáciami. Pripojte aj číslo niekoho blízkeho, s jeho súhlasom - jeho zásielky uvidíte u seba a vyzdvihnete ich po ceste, skôr než prídete domov.
 
 ČO DOKÁŽE
-- Viac telefónnych čísel naraz, každé s vlastným názvom a farbou
-- Zásielky z účtov u dopravcov sa zobrazia samy, bez prepisovania čísel
+- Automatické sledovanie zásielok z účtov u dopravcov - nové zásielky sa zobrazia samy
+- Viac telefónnych čísel naraz: súkromné, firemné, rodinné - každé s vlastným názvom a farbou
+- Pripomienka, keď idete okolo balíkomatu alebo výdajného miesta, kde čaká zásielka
+- Pripomienka pri návrate domov, ak niečo ešte čaká na vyzdvihnutie
+- Pripomienka pred koncom termínu vyzdvihnutia
 - Výdajný kód a QR kód vždy poruke
-- Hlásenie o každej zmene stavu
-- Pripomienka, keď ste blízko výdajného miesta alebo sa vraciate domov
+- Hlásenie o každej zmene stavu zásielky
 - Odoslané zásielky a vratky vedľa prijímaných
+- Sledovanie podľa čísla zásielky, keď u dopravcu nemáte účet
 - Zdieľanie zásielky s niekým ďalším - s výdajným kódom alebo bez neho
-- Zámok cez Face ID
-- Widgety na ploche a zamknutej ploche
+- Widgety na ploche a zamknutej ploche, zámok cez Face ID
 - 23 jazykov
 
 DOPRAVCOVIA
 Aplikácia je zameraná na zásielky v Poľsku.
-Po prihlásení do účtu: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Automaticky, po pripojení účtu: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Podľa čísla zásielky: aj UPS a FedEx.
 
 SÚKROMIE

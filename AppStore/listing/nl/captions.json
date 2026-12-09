@@ -1,0 +1,41 @@
+{
+  "slides": [
+    {
+      "title": "Al je pakketten. Eén lijst.",
+      "text": "Automatische track & trace voor veel vervoerders en meerdere nummers."
+    },
+    {
+      "title": "Pakketten verschijnen vanzelf",
+      "text": "Koppel je accounts één keer - voor je eigen nummer, je werk en je gezin."
+    },
+    {
+      "title": "Onderweg even afhalen",
+      "text": "Een herinnering als je de automaat met je pakket passeert of thuiskomt."
+    },
+    {
+      "title": "Afhaalcode bij de hand",
+      "text": "Code, QR, afhaaltermijn en de route naar de automaat op één scherm."
+    },
+    {
+      "title": "Pakketten op je beginscherm",
+      "text": "Widgets laten zien wat klaarligt en wat onderweg is."
+    },
+    {
+      "title": "Geef een pakket door",
+      "text": "Deel het met je familie - met of zonder afhaalcode."
+    },
+    {
+      "title": "Je gegevens blijven bij jou",
+      "text": "Geen eigen server, geen reclame. Vergrendeling met Face ID."
+    }
+  ],
+  "demo": {
+    "shoes": "Hardloopschoenen",
+    "books": "Boeken",
+    "catfood": "Kattenvoer",
+    "bike": "Fietsonderdelen",
+    "headphones": "Koptelefoon",
+    "lamp": "Bureaulamp",
+    "gift": "Cadeau voor Emma"
+  }
+}

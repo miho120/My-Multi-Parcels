@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - automatyczne śledzenie paczek na iPhone",
-    "description": "Aplikacja na iPhone, która sama śledzi paczki z kont przewoźników i z kilku numerów telefonu. Kod odbioru, powiadomienia, widżety. Bez reklam.",
+    "description": "Aplikacja na iPhone, która sama śledzi paczki z kont przewoźników i z kilku numerów. Przypomni o odbiorze przy automacie i w drodze do domu. Bez reklam.",
     "heading": "Automatyczne śledzenie paczek od wielu przewoźników"
   },
-  "tagline": "Połącz konta przewoźników raz, a paczki dodają się same - z kilku numerów telefonu, na jednej liście.",
+  "tagline": "Połącz konta przewoźników raz, a paczki dodają się same - z kilku numerów telefonu, na jednej liście. Aplikacja przypomni o odbiorze, gdy mijasz automat albo wracasz do domu.",
   "labels": {
     "features": "Co potrafi",
     "privacy": "Polityka prywatności",
@@ -48,7 +48,7 @@
     {
       "h": "Lokalizacja",
       "p": [
-        "Aplikacja pyta o lokalizację tylko wtedy, gdy włączysz przypomnienia w pobliżu punktu odbioru albo zdalne otwieranie skrytki. Położenie jest sprawdzane na telefonie.",
+        "Aplikacja pyta o lokalizację tylko wtedy, gdy włączysz przypomnienia o miejscu (w pobliżu punktu odbioru albo po powrocie do domu) albo zdalne otwieranie skrytki. Położenie jest sprawdzane na telefonie.",
         "Wyjątek: gdy zdalnie otwierasz skrytkę, Twoje położenie trafia do przewoźnika, bo wymaga tego jego usługa."
       ]
     },
@@ -90,6 +90,14 @@
       {
         "q": "Jak dodać paczki?",
         "a": "Dodaj numer telefonu, a potem zaloguj się do przewoźnika. Paczki pojawią się same. Pojedynczą przesyłkę dodasz też po numerze."
+      },
+      {
+        "q": "Jak działają przypomnienia o odbiorze?",
+        "a": "Aplikacja przypomni o paczce w trzech sytuacjach: gdy jesteś blisko automatu albo punktu, w którym czeka, gdy wracasz do domu i gdy zbliża się koniec terminu odbioru. Włączysz to w Ustawieniach: Powiadomienia i Przypomnienia o miejscu. Okolic pilnuje system telefonu - aplikacja nie śledzi Twojej pozycji i nie musi być otwarta."
+      },
+      {
+        "q": "Czy mogę odbierać paczki bliskiej osoby?",
+        "a": "Tak, za jej zgodą. Dodaj jej numer telefonu jako osobny numer i zaloguj się na jej konto u przewoźnika, na przykład kodem z SMS-a, który dostanie. Jej paczki pojawią się u Ciebie z własną nazwą i kolorem, a przypomnienia pomogą odebrać je po drodze."
       },
       {
         "q": "Przewoźnik prosi o ponowne logowanie",

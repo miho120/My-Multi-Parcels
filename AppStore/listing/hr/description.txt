@@ -1,0 +1,28 @@
+Multi Parcels automatski prati pakete od mnogih prijevoznika i s više telefonskih brojeva - na jednom popisu. I podsjeća na preuzimanje baš kad vam je usput: pokraj paketomata u kojem čeka paket ili tik pred kućom.
+
+Račune kod prijevoznika povežete jednom i paketi se dodaju sami. Bez upisivanja brojeva pošiljaka i bez prebacivanja iz aplikacije u aplikaciju. Dodajte i broj bliske osobe, uz njezin pristanak - njezine pakete vidite na svom telefonu i preuzmete ih usput, prije nego što uđete u kuću.
+
+ŠTO SVE MOŽE
+- Automatsko praćenje paketa s računa kod prijevoznika - nove pošiljke pojavljuju se same
+- Više telefonskih brojeva odjednom: privatni, poslovni, obiteljski - svaki s vlastitim nazivom i bojom
+- Podsjetnik kad prolazite pokraj paketomata ili mjesta preuzimanja na kojem čeka paket
+- Podsjetnik po povratku kući ako nešto još čeka preuzimanje
+- Podsjetnik prije isteka roka za preuzimanje
+- Kôd za preuzimanje i QR kôd uvijek pri ruci
+- Obavijest o svakoj promjeni statusa pošiljke
+- Poslani paketi i povrati uz one koje primate
+- Praćenje po broju pošiljke kad nemate račun kod prijevoznika
+- Dijeljenje paketa s drugom osobom - s kodom za preuzimanje ili bez njega
+- Widgeti na početnom i zaključanom zaslonu, zaključavanje uz Face ID
+- 23 jezika
+
+PRIJEVOZNICI
+Aplikacija je napravljena za pakete u Poljskoj.
+Automatski, nakon povezivanja računa: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Po broju pošiljke: također UPS i FedEx.
+
+PRIVATNOST
+Aplikacija nema vlastiti poslužitelj. Podaci za prijavu ostaju u privjesku ključeva vašeg telefona, a paketi na uređaju. Brojeve i postavke između uređaja može prenositi vaš iCloud. Bez oglasa i bez praćenja korisnika.
+
+VAŽNO
+Multi Parcels je neovisna aplikacija. Nije povezana ni s jednim prijevoznikom niti je ijedan od njih podržava. Nazivi tvrtki pripadaju njihovim vlasnicima i navode se samo zato da se zna čije pakete možete pratiti. Aplikacija se s prijevoznicima povezuje isto kao i njihove vlastite aplikacije, pa kad neki prijevoznik nešto promijeni, dio funkcija može privremeno prestati raditi.

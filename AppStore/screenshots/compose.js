@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Składa grafiki do App Store: 6 plansz 1320 x 2868 (iPhone 6,9 cala) w każdym języku.
+// Składa grafiki do App Store: 7 plansz 1320 x 2868 (iPhone 6,9 cala) w każdym języku.
 //
 //   node AppStore/screenshots/compose.js                  wszystkie języki
 //   node AppStore/screenshots/compose.js --lang pl,en     wybrane języki
@@ -44,7 +44,7 @@ function context(lang, problems) {
   const listing = readJSON(path.join(ROOT, 'AppStore', 'listing', lang, 'captions.json'));
   const rules = new Intl.PluralRules(lang);
   const t = (key) => {
-    if (lang === 'pl') return key;
+    if (lang === 'pl') return catalog.strings[key] || key;
     const value = catalog.strings[key];
     if (!value) { problems.push(`${lang}: brak tłumaczenia „${key}”`); return key; }
     return value;
@@ -143,7 +143,7 @@ async function main() {
       await pageHandle.evaluate(() => document.fonts.ready);
       const fit = await fitCaption(pageHandle);
       if (!fit.fits || fit.lines > 2) problems.push(`${lang}: hasło planszy ${index + 1} nie mieści się (${c.slides[index].title})`);
-      const clipped = await pageHandle.evaluate(() => [...document.querySelectorAll('.btn span, .tabbar .tab span, .sheet h3, .lock h3, .props div')]
+      const clipped = await pageHandle.evaluate(() => [...document.querySelectorAll('.btn span, .tabbar .tab span, .sheet h3, .lock h3, .props div, .notif .top span')]
         .filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent));
       for (const text of clipped) problems.push(`${lang}: plansza ${index + 1}, tekst ucięty: „${text}”`);
       if (opts.check) continue;
@@ -152,6 +152,13 @@ async function main() {
       const file = path.join(dir, `${String(index + 1).padStart(2, '0')}-${slide.id}.png`);
       await pageHandle.screenshot({ path: file, type: 'png' });
       written.push(file);
+    }
+    if (!opts.check && !opts.slides) {
+      // Po zmianie kolejności plansz w katalogu zostają pliki ze starymi numerami.
+      const dir = path.join(opts.out, lang);
+      for (const name of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
+        if (/^\d\d-.+\.png$/.test(name) && !written.includes(path.join(dir, name))) fs.unlinkSync(path.join(dir, name));
+      }
     }
     console.log(`${lang}: gotowe`);
   }

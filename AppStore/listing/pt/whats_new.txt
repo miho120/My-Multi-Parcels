@@ -1,0 +1,5 @@
+- Partilha de uma encomenda com outra pessoa - por ficheiro, mensagem ou código QR
+- Bloqueio da aplicação com Face ID
+- Interface em 23 idiomas
+- Definições organizadas por categorias
+- Tutorial na primeira utilização

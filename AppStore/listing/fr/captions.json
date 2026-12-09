@@ -1,0 +1,41 @@
+{
+  "slides": [
+    {
+      "title": "Tous vos colis. Une liste.",
+      "text": "Suivi de colis automatique - de nombreux transporteurs, plusieurs numéros."
+    },
+    {
+      "title": "Les colis s’ajoutent tout seuls",
+      "text": "Connectez vos comptes une fois - votre numéro, le pro et ceux de vos proches."
+    },
+    {
+      "title": "Retirez vos colis en chemin",
+      "text": "Un rappel devant la consigne où attend votre colis, ou en rentrant chez vous."
+    },
+    {
+      "title": "Code de retrait sous la main",
+      "text": "Code, QR, délai et itinéraire vers la consigne sur un seul écran."
+    },
+    {
+      "title": "Vos colis sur l’écran d’accueil",
+      "text": "Les widgets affichent les colis à retirer et ceux en transit."
+    },
+    {
+      "title": "Partagez un colis",
+      "text": "Envoyez-le à vos proches - avec ou sans code de retrait."
+    },
+    {
+      "title": "Vos données restent chez vous",
+      "text": "Sans serveur propre et sans pub. Avec verrouillage par Face ID."
+    }
+  ],
+  "demo": {
+    "shoes": "Baskets de running",
+    "books": "Livres",
+    "catfood": "Croquettes du chat",
+    "bike": "Pièces de vélo",
+    "headphones": "Casque audio",
+    "lamp": "Lampe de bureau",
+    "gift": "Cadeau pour Léa"
+  }
+}

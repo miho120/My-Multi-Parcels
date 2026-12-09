@@ -298,7 +298,7 @@ struct NumbersScreen: View {
                     loginTarget = LoginTarget(carrier: carrier, profile: profile)
                 } label: {
                     Label {
-                        Text(carrier.isExperimental ? "\(carrier.displayName) (eksperymentalnie)" : carrier.displayName)
+                        Text(carrier.isExperimental ? L("\(carrier.displayName) (eksperymentalnie)") : carrier.displayName)
                     } icon: {
                         if let image = CarrierIcon.menuImage(for: carrier) {
                             Image(uiImage: image)

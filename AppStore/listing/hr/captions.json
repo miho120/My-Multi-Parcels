@@ -1,0 +1,41 @@
+{
+  "slides": [
+    {
+      "title": "Svi paketi. Jedan popis.",
+      "text": "Automatski prati pošiljke od mnogih prijevoznika i s više brojeva."
+    },
+    {
+      "title": "Paketi se dodaju sami",
+      "text": "Povežite prijevoznike jednom - za svoj broj, poslovni i brojeve najbližih."
+    },
+    {
+      "title": "Preuzmite usput",
+      "text": "Podsjetnik na paket kad prolazite pokraj paketomata ili se vraćate kući."
+    },
+    {
+      "title": "Kôd za preuzimanje pri ruci",
+      "text": "Kôd, QR, rok i put do paketomata na jednom zaslonu."
+    },
+    {
+      "title": "Paketi na početnom zaslonu",
+      "text": "Widgeti pokazuju što čeka, a što je na putu."
+    },
+    {
+      "title": "Podijelite paket",
+      "text": "Pošaljite ga najbližima - s kodom za preuzimanje ili bez njega."
+    },
+    {
+      "title": "Vaši podaci ostaju kod vas",
+      "text": "Bez vlastitog poslužitelja i bez oglasa. Sa zaključavanjem uz Face ID."
+    }
+  ],
+  "demo": {
+    "shoes": "Tenisice za trčanje",
+    "books": "Knjige",
+    "catfood": "Hrana za mačke",
+    "bike": "Dijelovi za bicikl",
+    "headphones": "Slušalice",
+    "lamp": "Stolna lampa",
+    "gift": "Poklon za Maju"
+  }
+}

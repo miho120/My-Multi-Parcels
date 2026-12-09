@@ -1,5 +1,10 @@
 {
-  "tagline": "Všetky zásielky z viacerých telefónnych čísel v jednom zozname.",
+  "seo": {
+    "title": "Multi Parcels - automatické sledovanie zásielok pre iPhone",
+    "description": "Aplikácia pre iPhone, ktorá sama sleduje zásielky z účtov u dopravcov a z viacerých čísel. Pripomenie ich pri balíkomate aj cestou domov. Bez reklám.",
+    "heading": "Automatické sledovanie zásielok od mnohých dopravcov"
+  },
+  "tagline": "Pripojte účty u dopravcov raz a zásielky sa potom pridávajú samy - z viacerých telefónnych čísel, v jednom zozname. Aplikácia pripomenie vyzdvihnutie, keď idete okolo balíkomatu alebo sa vraciate domov.",
   "labels": {
     "features": "Čo dokáže",
     "privacy": "Zásady ochrany súkromia",
@@ -43,7 +48,7 @@
     {
       "h": "Poloha",
       "p": [
-        "Aplikácia žiada o polohu len vtedy, keď zapnete pripomienky v blízkosti výdajného miesta alebo otváranie schránky na diaľku. Poloha sa overuje v telefóne.",
+        "Aplikácia žiada o polohu len vtedy, keď zapnete pripomienky podľa polohy (v blízkosti výdajného miesta alebo po návrate domov) alebo otváranie schránky na diaľku. Poloha sa overuje v telefóne.",
         "Výnimka: keď otvárate schránku na diaľku, vaša poloha sa odošle dopravcovi, pretože to jeho služba vyžaduje."
       ]
     },
@@ -85,6 +90,14 @@
       {
         "q": "Ako pridám zásielky?",
         "a": "Pridajte telefónne číslo a potom sa prihláste k dopravcovi. Zásielky sa zobrazia samy. Jednotlivú zásielku pridáte aj podľa čísla zásielky."
+      },
+      {
+        "q": "Ako fungujú pripomienky vyzdvihnutia?",
+        "a": "Aplikácia pripomenie zásielku v troch situáciách: keď ste v blízkosti balíkomatu alebo výdajného miesta, kde čaká, keď sa vraciate domov a keď sa blíži koniec termínu vyzdvihnutia. Zapnete ich v Nastaveniach: „Hlásenia“ a „Pripomienky podľa polohy“. Okolie stráži systém telefónu - aplikácia nesleduje vašu polohu a nemusí byť otvorená."
+      },
+      {
+        "q": "Môžem vyzdvihovať zásielky niekoho blízkeho?",
+        "a": "Áno, s jeho súhlasom. Pridajte jeho telefónne číslo ako samostatné číslo a prihláste sa do jeho účtu u dopravcu, napríklad kódom z SMS, ktorý dostane. Jeho zásielky sa u vás zobrazia s vlastným názvom a farbou a pripomienky vám pomôžu vyzdvihnúť ich po ceste."
       },
       {
         "q": "Dopravca žiada nové prihlásenie",

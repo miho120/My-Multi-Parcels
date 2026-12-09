@@ -1,0 +1,41 @@
+{
+  "slides": [
+    {
+      "title": "Alle pakker. Én liste.",
+      "text": "Automatisk pakkesporing fra mange transportører og flere numre."
+    },
+    {
+      "title": "Pakker dukker op af sig selv",
+      "text": "Forbind transportørkonti én gang - på dit nummer, arbejdets og familiens."
+    },
+    {
+      "title": "Hent pakken på vejen",
+      "text": "Påmindelse, når du passerer pakkeboksen med din pakke eller kommer hjem."
+    },
+    {
+      "title": "Afhentningskoden ved hånden",
+      "text": "Kode, QR, afhentningsfrist og vejen til pakkeboksen på én skærm."
+    },
+    {
+      "title": "Pakker på hjemmeskærmen",
+      "text": "Widgets viser, hvad der venter, og hvad der er på vej."
+    },
+    {
+      "title": "Lad en anden hente pakken",
+      "text": "Del den med familien - med eller uden afhentningskode."
+    },
+    {
+      "title": "Dine data bliver hos dig",
+      "text": "Ingen egen server, ingen reklamer. Lås med Face ID."
+    }
+  ],
+  "demo": {
+    "shoes": "Løbesko",
+    "books": "Bøger",
+    "catfood": "Kattemad",
+    "bike": "Cykeldele",
+    "headphones": "Høretelefoner",
+    "lamp": "Skrivebordslampe",
+    "gift": "Gave til Ida"
+  }
+}

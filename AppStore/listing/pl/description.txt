@@ -1,13 +1,15 @@
-Multi Parcels automatycznie śledzi paczki od wielu przewoźników i z kilku numerów telefonu - na jednej liście.
+Multi Parcels automatycznie śledzi paczki od wielu przewoźników i z kilku numerów telefonu - na jednej liście. I przypomina o odbiorze wtedy, gdy masz po drodze: obok automatu, w którym czeka paczka, albo tuż przed domem.
 
-Łączysz konta przewoźników raz, a paczki dodają się same. Bez przepisywania numerów przesyłek i bez zaglądania do kilku aplikacji. Numer prywatny, firmowy, rodziny - wszystko w jednym miejscu, z kodem odbioru, terminem i mapą.
+Łączysz konta przewoźników raz, a paczki dodają się same. Bez przepisywania numerów przesyłek i bez zaglądania do kilku aplikacji. Podłącz też numer bliskiej osoby, za jej zgodą - jej paczki zobaczysz u siebie i odbierzesz po drodze, zanim wejdziesz do domu.
 
 CO POTRAFI
 - Automatyczne śledzenie paczek z kont przewoźników - nowe przesyłki pojawiają się same
-- Kilka numerów telefonu naraz, każdy z własną nazwą i kolorem
+- Kilka numerów telefonu naraz: prywatny, firmowy, rodziny - każdy z własną nazwą i kolorem
+- Przypomnienie, gdy mijasz automat albo punkt, w którym czeka paczka
+- Przypomnienie przy powrocie do domu, jeśli coś jeszcze czeka na odbiór
+- Przypomnienie przed końcem terminu odbioru
 - Kod odbioru i kod QR zawsze pod ręką
 - Powiadomienie o każdej zmianie statusu przesyłki
-- Przypomnienie, gdy jesteś blisko punktu odbioru albo wracasz do domu
 - Paczki wysłane i zwroty obok odbieranych
 - Śledzenie po numerze przesyłki, gdy nie masz konta u przewoźnika
 - Udostępnianie paczki innej osobie - z kodem odbioru albo bez

@@ -1,1 +1,1 @@
-Soukromé číslo, pracovní, rodinné - všechny zásilky v jednom seznamu. S výdejním kódem, termínem a oznámením o každé změně.
+Připojte účty u dopravců jednou a zásilky se pak přidávají samy - z několika čísel, v jednom seznamu. Aplikace připomene vyzvednutí u boxu nebo cestou domů.

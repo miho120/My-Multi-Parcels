@@ -1,0 +1,41 @@
+{
+  "slides": [
+    {
+      "title": "Alla paket. En lista.",
+      "text": "Automatisk paketspårning från många transportörer och flera nummer."
+    },
+    {
+      "title": "Paketen dyker upp av sig själva",
+      "text": "Anslut transportörskonton en gång - för ditt nummer, jobbets och familjens."
+    },
+    {
+      "title": "Hämta på vägen",
+      "text": "Påminnelse när du passerar automaten med ditt paket eller kommer hem."
+    },
+    {
+      "title": "Hämtkoden nära till hands",
+      "text": "Kod, QR, sista hämtdag och vägen till paketautomaten på en skärm."
+    },
+    {
+      "title": "Paketen på hemskärmen",
+      "text": "Widgetar visar vad som väntar och vad som är på väg."
+    },
+    {
+      "title": "Låt någon annan hämta",
+      "text": "Dela paketet med familjen - med eller utan hämtkod."
+    },
+    {
+      "title": "Dina data stannar hos dig",
+      "text": "Ingen egen server, ingen reklam. Lås med Face ID."
+    }
+  ],
+  "demo": {
+    "shoes": "Löparskor",
+    "books": "Böcker",
+    "catfood": "Kattmat",
+    "bike": "Cykeldelar",
+    "headphones": "Hörlurar",
+    "lamp": "Skrivbordslampa",
+    "gift": "Present till Maja"
+  }
+}

@@ -8,7 +8,7 @@ prywatności i lista kroków do wykonania w App Store Connect.
 | Katalog | Zawartość |
 | --- | --- |
 | `listing/<język>/` | Teksty: `name`, `subtitle`, `promo`, `keywords`, `description`, `whats_new`, hasła plansz (`captions.json`) i teksty strony WWW (`site.json`). Wzorcem jest `pl`. |
-| `screenshots/` | Generator grafik: 6 plansz 1320 x 2868 (iPhone 6,9 cala) w każdym języku. Wynik w `screenshots/out/` (poza repozytorium). |
+| `screenshots/` | Generator grafik: 7 plansz 1320 x 2868 (iPhone 6,9 cala) w każdym języku. Wynik w `screenshots/out/` (poza repozytorium). |
 | `site/` | Gotowa strona WWW (opis, polityka prywatności, pomoc) we wszystkich językach. Wystarczy wgrać na dowolny hosting plików statycznych. |
 | `site-src/` | Arkusz stylów strony. |
 | `config.json` | Adres kontaktowy, adres strony, link i numer aplikacji w App Store, data polityki prywatności, informacja, czy aplikacja jest darmowa. |
@@ -51,7 +51,8 @@ Tekst promocyjny się nie liczy, a opisu sklep nie przeszukuje (czyta go za to G
 - **Hasła na planszach** powtarzają frazy z nazwy i podtytułu. Nie jest pewne, czy Apple czyta tekst z grafik,
   ale nic to nie kosztuje, a plansze i tak są pierwszą rzeczą, którą widać w wynikach.
 - Pierwsze trzy plansze widać w wynikach wyszukiwania bez wchodzenia na stronę aplikacji, więc są to: lista
-  paczek, „paczki dodają się same” i kod odbioru.
+  paczek, „paczki dodają się same” i przypomnienia o odbiorze (ekran blokady z powiadomieniami: w pobliżu
+  automatu, przed terminem, po powrocie do domu). Dalej: kod odbioru, widżety, udostępnianie, prywatność.
 - O pozycji decydują też pobrania i oceny. Tego nie da się przygotować z góry - po starcie warto poprosić
   pierwszych użytkowników o ocenę. Aplikacja sama o ocenę nie prosi; można to dodać później.
 

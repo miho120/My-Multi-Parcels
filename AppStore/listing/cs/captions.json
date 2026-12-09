@@ -2,15 +2,19 @@
   "slides": [
     {
       "title": "Všechny zásilky. Jeden seznam.",
-      "text": "Více telefonních čísel a mnoho dopravců na jednom místě."
+      "text": "Automatické sledování zásilek od mnoha dopravců a z několika čísel."
+    },
+    {
+      "title": "Zásilky se přidávají samy",
+      "text": "Připojte dopravce jednou - na svém čísle, pracovním i čísle blízkých."
+    },
+    {
+      "title": "Vyzvedněte po cestě",
+      "text": "Připomenutí, když míjíte box se zásilkou nebo se vracíte domů."
     },
     {
       "title": "Výdejní kód po ruce",
       "text": "Kód, QR, termín a cesta k boxu na jedné obrazovce."
-    },
-    {
-      "title": "Každé číslo zvlášť",
-      "text": "Soukromé, pracovní, rodinné - s vlastním názvem a barvou."
     },
     {
       "title": "Zásilky přímo na ploše",
