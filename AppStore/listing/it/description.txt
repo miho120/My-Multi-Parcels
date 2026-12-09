@@ -1,4 +1,4 @@
-Multi Parcels traccia i tuoi pacchi in automatico - di tanti corrieri e di più numeri di telefono, in un unico elenco. E ti ricorda di ritirarli quando sei di strada: accanto al locker dove ti aspetta un pacco, oppure poco prima di arrivare a casa.
+Multi Parcels traccia i tuoi pacchi in automatico - di tanti corrieri e di più numeri di telefono, in un unico elenco. E ti ricorda di ritirarli quando sei di strada: vicino al locker dove ti aspetta un pacco, oppure poco prima di arrivare a casa.
 
 Ti basta collegare una volta gli account dei corrieri e i pacchi si aggiungono da soli. Senza ricopiare numeri di tracciamento e senza passare da un’app all’altra. Collega anche il numero di un familiare, con il suo consenso - vedi i suoi pacchi sul tuo telefono e li ritiri strada facendo, prima di rientrare a casa.
 
@@ -25,4 +25,4 @@ PRIVACY
 L’app non ha un server proprio. I dati di accesso restano nel portachiavi del tuo telefono e i pacchi sul dispositivo. Numeri e impostazioni possono passare da un dispositivo all’altro tramite il tuo iCloud. Niente pubblicità e nessun tracciamento di quello che fai.
 
 DA SAPERE
-Multi Parcels è un’app indipendente. Non è collegata a nessun corriere né sostenuta da uno di loro. I nomi delle aziende appartengono ai rispettivi proprietari e compaiono solo per indicare di chi sono i pacchi che puoi tracciare. L’app si collega ai corrieri come fanno le loro app, quindi quando un corriere cambia qualcosa, alcune funzioni possono non essere disponibili per un po’.
+Multi Parcels è un’app indipendente. Non è collegata a nessun corriere e non è sostenuta da nessuno di loro. I nomi delle aziende appartengono ai rispettivi proprietari e compaiono solo per indicare di chi sono i pacchi che puoi tracciare. L’app si collega ai corrieri come fanno le loro app, quindi quando un corriere cambia qualcosa, alcune funzioni possono non essere disponibili per un po’.

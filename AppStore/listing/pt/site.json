@@ -4,7 +4,7 @@
     "description": "App para iPhone que segue encomendas sozinha, das contas das transportadoras e de vários números. Lembretes no cacifo e a caminho de casa. Sem publicidade.",
     "heading": "Seguimento automático de encomendas de várias transportadoras"
   },
-  "tagline": "Ligue as contas das transportadoras uma vez e as encomendas aparecem sozinhas - de vários números de telefone, numa só lista. A aplicação lembra-lhe a recolha quando passa pelo cacifo ou chega a casa.",
+  "tagline": "Ligue as contas das transportadoras uma vez e as encomendas aparecem sozinhas - de vários números de telefone, numa só lista. A aplicação envia um lembrete de recolha quando passa pelo cacifo ou chega a casa.",
   "labels": {
     "features": "O que faz",
     "privacy": "Política de privacidade",
@@ -74,7 +74,7 @@
     {
       "h": "Eliminação dos dados",
       "p": [
-        "Apague a aplicação e os dados desaparecem do telemóvel. A cópia no iCloud apaga-se nas definições do iCloud. As contas nas transportadoras são independentes - eliminam-se junto de cada transportadora."
+        "Apague a aplicação e os dados desaparecem do telemóvel. A cópia no iCloud apaga-se nas definições do iCloud. As contas nas transportadoras são separadas - eliminam-se junto de cada transportadora."
       ]
     },
     {
@@ -93,7 +93,7 @@
       },
       {
         "q": "Como funcionam os lembretes de recolha?",
-        "a": "A aplicação lembra-lhe uma encomenda em três situações: quando está perto do cacifo ou do ponto de recolha onde ela está à espera, quando chega a casa e quando o prazo de recolha está a terminar. Ative-os nas Definições: Notificações e Lembretes por localização. Quem vigia as zonas é o sistema do telemóvel - a aplicação não segue a sua posição e não precisa de estar aberta."
+        "a": "A aplicação envia um lembrete sobre a encomenda em três situações: quando está perto do cacifo ou do ponto de recolha onde ela está à espera, quando chega a casa e quando o prazo de recolha está a terminar. Ative os lembretes nas Definições: Notificações e Lembretes por localização. Quem vigia as zonas é o sistema do telemóvel - a aplicação não segue a sua posição e não precisa de estar aberta."
       },
       {
         "q": "Posso recolher as encomendas de um familiar?",

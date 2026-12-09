@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Multi Parcels - app de suivi de colis automatique sur iPhone",
-    "description": "Une app iPhone qui suit vos colis toute seule, via vos comptes transporteurs et plusieurs numéros. Rappels devant la consigne et en rentrant. Sans pub.",
+    "description": "Une app iPhone qui suit vos colis toute seule, via vos comptes transporteurs et plusieurs numéros. Rappels près de la consigne et en rentrant. Sans pub.",
     "heading": "Suivi de colis automatique chez de nombreux transporteurs"
   },
   "tagline": "Connectez vos comptes transporteurs une fois, et les colis s’ajoutent tout seuls - de plusieurs numéros de téléphone, dans une seule liste. L’app vous rappelle de les retirer quand vous passez devant la consigne ou que vous rentrez chez vous.",
@@ -62,7 +62,7 @@
     {
       "h": "Partage d’un colis",
       "p": [
-        "Quand vous partagez un colis, c’est vous qui choisissez à qui vous l’envoyez et comment. Le message contient les données de ce seul colis. Le code de retrait et votre numéro de téléphone n’y sont joints que si vous cochez ces options."
+        "Quand vous partagez un colis, c’est vous qui choisissez à qui vous l’envoyez et comment. Le message contient les données de ce seul colis. Le code de retrait et votre numéro de téléphone n’y sont joints que si vous activez ces options."
       ]
     },
     {

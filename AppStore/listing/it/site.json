@@ -11,7 +11,7 @@
     "support": "Assistenza",
     "contact": "Contatti",
     "store": "Scarica su App Store",
-    "soon": "Presto su App Store",
+    "soon": "Prossimamente su App Store",
     "languages": "Lingue",
     "home": "Home",
     "independent": "App indipendente. Non è collegata a nessun corriere. I nomi delle aziende appartengono ai rispettivi proprietari.",
@@ -22,20 +22,20 @@
     {
       "h": "In breve",
       "p": [
-        "Multi Parcels non ha un server proprio. Lo sviluppatore dell’app non raccoglie i tuoi dati, non può accedervi e non li passa a nessuno. Nell’app non ci sono pubblicità né strumenti di tracciamento."
+        "Multi Parcels non ha un server proprio. Lo sviluppatore dell’app non raccoglie i tuoi dati, non vi ha accesso e non li passa a nessuno. Nell’app non ci sono pubblicità né strumenti di tracciamento."
       ]
     },
     {
       "h": "Cosa resta sul telefono",
       "p": [
         "I numeri di telefono e i loro nomi, l’elenco dei pacchi con la cronologia, le impostazioni e il luogo indicato come casa sono salvati sul tuo dispositivo.",
-        "I dati di accesso agli account dei corrieri stanno nel portachiavi di iOS e non lasciano questo dispositivo."
+        "I dati di accesso agli account dei corrieri sono nel portachiavi di iOS e non lasciano questo dispositivo."
       ]
     },
     {
       "h": "iCloud",
       "p": [
-        "Se lasci attiva la sincronizzazione, i numeri, i loro nomi, le impostazioni, l’elenco degli account e i pacchi aggiunti a mano finiscono nel tuo iCloud privato. È il tuo account Apple - lo sviluppatore dell’app non può accedervi. Puoi disattivare la sincronizzazione nelle impostazioni dell’app."
+        "Se lasci attiva la sincronizzazione, i numeri, i loro nomi, le impostazioni, l’elenco degli account e i pacchi aggiunti a mano finiscono nel tuo iCloud privato. È il tuo account Apple - lo sviluppatore dell’app non vi ha accesso. Puoi disattivare la sincronizzazione nelle impostazioni dell’app."
       ]
     },
     {
@@ -93,7 +93,7 @@
       },
       {
         "q": "Come funzionano i promemoria di ritiro?",
-        "a": "L’app ti ricorda un pacco in tre situazioni: quando sei vicino al locker o al punto di ritiro dove ti aspetta, quando torni a casa e quando sta per scadere il termine di ritiro. Li attivi in Impostazioni: Notifiche e Promemoria per luogo. A tenere d’occhio le zone è il sistema del telefono - l’app non traccia la tua posizione e non deve restare aperta."
+        "a": "L’app ti ricorda un pacco in tre situazioni: quando sei vicino al locker o al punto di ritiro dove ti aspetta, quando torni a casa e quando sta per scadere il termine di ritiro. Puoi attivare i promemoria in Impostazioni: Notifiche e Promemoria per luogo. A tenere d’occhio le zone è il sistema del telefono - l’app non traccia la tua posizione e non deve restare aperta."
       },
       {
         "q": "Posso ritirare i pacchi di un familiare?",

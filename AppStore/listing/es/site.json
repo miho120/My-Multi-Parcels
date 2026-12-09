@@ -22,7 +22,7 @@
     {
       "h": "En resumen",
       "p": [
-        "Multi Parcels no tiene servidor propio. El desarrollador de la app no recoge tus datos, no tiene acceso a ellos y no se los cede a nadie. En la app no hay anuncios ni herramientas de rastreo."
+        "Multi Parcels no tiene servidor propio. El desarrollador de la app no recopila tus datos, no tiene acceso a ellos y no se los cede a nadie. En la app no hay anuncios ni herramientas de rastreo."
       ]
     },
     {
@@ -62,7 +62,7 @@
     {
       "h": "Compartir un paquete",
       "p": [
-        "Cuando compartes un paquete, tú eliges a quién se lo envías y cómo. El mensaje contiene los datos de ese único paquete. El código de recogida y tu número de teléfono solo se incluyen si lo marcas."
+        "Cuando compartes un paquete, tú eliges a quién se lo envías y cómo. El mensaje contiene los datos de ese único paquete. El código de recogida y tu número de teléfono solo se incluyen si activas esas opciones."
       ]
     },
     {
