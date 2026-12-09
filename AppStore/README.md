@@ -152,3 +152,6 @@ node AppStore/screenshots/compose.js --lang de --raw raw
   ogólne, ale bez sprawdzenia w rejestrach znaków - przed publikacją na danym rynku warto to potwierdzić.
 - **Przypomnienie w pobliżu punktu** działa tylko u przewoźników, którzy podają położenie punktu (InPost,
   DHL, DPD, Allegro). Opis mówi ogólnie „automat albo punkt, w którym czeka paczka”.
+- **Ikona.** Pinezka z paczką to motyw powszechny w branży (jest w wielu zestawach gotowych ikon), więc
+  ikona jest własnym rysunkiem, ale nie jest mocno odróżniająca. Nie była porównywana z bazami znaków
+  towarowych - przed publikacją warto przejrzeć TMview (wyszukiwanie obrazem) razem ze sprawdzeniem nazwy.
