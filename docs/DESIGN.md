@@ -88,7 +88,10 @@ Dla paczek **wysłanych** znaczenie odwraca się tam, gdzie odwraca się rola: �
 - **Lista**: płaskie wiersze w dwóch liniach (nazwa + znacznik numeru; znak statusu, status · termin, kod),
   pogrupowane według statusu; zakładki tekstowe „Odbierane | Wysłane”, pod nimi chipy zakresu i numerów.
   Druga linia nie powtarza się: gdy termin mówi wszystko („Odbierz dziś do 12:57”, „Do nadania”,
-  „Doręczona wczoraj”), nazwa statusu znika. Kod odbioru nigdy nie jest ucinany. Nieprzeczytana zmiana to
+  „Doręczona wczoraj”), nazwa statusu znika. Kod odbioru nigdy nie jest ucinany. Termin dostawy paczki w drodze
+  stoi po prawej, w miejscu kodu, jako etykieta z ikoną kalendarza: wypełniona (`fill`) dla terminu od przewoźnika,
+  z samym obrysem (`lineStrong`) i dopiskiem „Szac.” dla szacunku aplikacji; kod ma pierwszeństwo, a po wyłączeniu
+  etykiety w ustawieniach termin wraca do linii statusu („status · termin”). Nieprzeczytana zmiana to
   znaczek na rogu znaku przewoźnika (nie kropka przy nazwie — ta należy do numeru telefonu).
 - **Szczegóły**: linia identyfikatora (przewoźnik · numer, krój o stałej szerokości), znak z tytułem, chipy
   właściwości, karta kodu albo terminu na wyniesionej powierzchni, czteroodcinkowy pasek etapów, oś czasu,
