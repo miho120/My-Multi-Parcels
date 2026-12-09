@@ -84,7 +84,7 @@ struct SMSLoginView: View {
 
     private var header: some View {
         HStack(spacing: 14) {
-            CarrierTile(carrier: target.carrier, size: 46)
+            CarrierIcon(carrier: target.carrier, size: 46)
             VStack(alignment: .leading, spacing: 4) {
                 ProfileTagLabel(name: target.profile.displayName, color: target.profile.color)
                 Text(PhoneNumber.formatted(target.profile.phone))

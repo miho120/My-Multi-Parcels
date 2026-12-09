@@ -153,6 +153,59 @@ import ParcelKit
         #expect(snapshot.rows.first { $0.id == id }?.isHidden == true)
     }
 
+    /// Stopka „Ukryte: N” liczy tylko paczki z bieżącego widoku i nie zmienia się po ich pokazaniu.
+    @Test func hiddenCountFollowsTheView() {
+        let id = Parcel.makeID(carrier: .dpd, number: "222")
+        let overrides = [id: ParcelOverride(id: id, isHidden: true)]
+        func counts(_ change: (inout ListPreferences) -> Void = { _ in }, search: String = "") -> [Int] {
+            var result: [Int] = []
+            for shown in [false, true] {
+                var prefs = ListPreferences()
+                change(&prefs)
+                prefs.showHidden = shown
+                var base = input(prefs, overrides: overrides)
+                base.searchText = search
+                let snapshot = ListOrganizer.organize(base)
+                #expect(snapshot.hiddenCount == 1)
+                #expect(snapshot.rows.contains { $0.id == id } == (shown && snapshot.hiddenInViewCount == 1))
+                result.append(snapshot.hiddenInViewCount)
+            }
+            return result
+        }
+        // Paczka w drodze: widoczna w „Aktywnych” i „W drodze”, nie w „Do odbioru”, „Historii” ani w „Wysłanych”.
+        #expect(counts() == [1, 1])
+        #expect(counts({ $0.scope = .onTheWay }) == [1, 1])
+        #expect(counts({ $0.scope = .toPickup }) == [0, 0])
+        #expect(counts({ $0.scope = .finished }) == [0, 0])
+        #expect(counts({ $0.direction = .outgoing }) == [0, 0])
+        // Filtry numeru i przewoźnika oraz wyszukiwanie zawężają tak samo jak listę.
+        #expect(counts({ $0.carriers = [.inpost] }) == [0, 0])
+        #expect(counts({ $0.carriers = [.dpd] }) == [1, 1])
+        #expect(counts({ $0.profileIDs = ["p1"] }) == [0, 0])
+        #expect(counts({ $0.profileIDs = ["p2"] }) == [1, 1])
+        #expect(counts(search: "zalando") == [1, 1])
+        #expect(counts(search: "ikea") == [0, 0])
+    }
+
+    /// Schowanie ukrytych nie zmienia liczników chipów ani kolejności pozostałych wierszy.
+    @Test func concealedParcelsStayOutOfCounters() {
+        let id = Parcel.makeID(carrier: .dpd, number: "222")
+        let overrides = [id: ParcelOverride(id: id, isHidden: true)]
+        let with = ListOrganizer.organize(input(overrides: overrides))
+        var parcels = sampleParcels()
+        parcels.removeAll { $0.id == id }
+        var without = input()
+        without.parcels = parcels
+        let reference = ListOrganizer.organize(without)
+        #expect(with.rows.map(\.id) == reference.rows.map(\.id))
+        #expect(with.scopeCounts == reference.scopeCounts)
+        #expect(with.directionCounts == reference.directionCounts)
+        #expect(with.carrierCounts == reference.carrierCounts)
+        #expect(with.profileCounts == reference.profileCounts)
+        #expect(with.hiddenInViewCount == 1)
+        #expect(reference.hiddenInViewCount == 0)
+    }
+
     @Test func deadLabelsAreAutoHidden() {
         var base = input()
         var label = makeParcel(.inpost, "777", .created)

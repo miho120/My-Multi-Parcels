@@ -1,56 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Ikona aplikacji w języku jej interfejsu: grafitowe tło trybu ciemnego, neutralna paczka i kolor tylko tam,
+       gdzie coś znaczy. Pierścień to droga paczki w kolorach statusów z listy: w drodze (indygo), do odbioru
+       (bursztyn), odebrana (zieleń). Po zmianie: node tools/render_svg.js tools/assets/icon.svg <png> 1024 1024 '#000'. -->
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6D6BFF"/>
-      <stop offset="0.55" stop-color="#4B3FE4"/>
-      <stop offset="1" stop-color="#3A1FB8"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232326"/>
+      <stop offset="1" stop-color="#121213"/>
     </linearGradient>
-    <radialGradient id="glow" cx="0.22" cy="0.14" r="0.85">
-      <stop offset="0" stop-color="#A9B4FF" stop-opacity="0.75"/>
-      <stop offset="0.55" stop-color="#8E8BFF" stop-opacity="0.12"/>
-      <stop offset="1" stop-color="#8E8BFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#F3F4FF"/>
-    </linearGradient>
-    <linearGradient id="left" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#E4E7FF"/>
-      <stop offset="1" stop-color="#CFD4FF"/>
-    </linearGradient>
-    <linearGradient id="right" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#C3C8FF"/>
-      <stop offset="1" stop-color="#A9AEF8"/>
-    </linearGradient>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="26"/>
-    </filter>
   </defs>
   <rect width="1024" height="1024" fill="url(#bg)"/>
-  <rect width="1024" height="1024" fill="url(#glow)"/>
-  <circle cx="900" cy="940" r="330" fill="#2A1596" opacity="0.28"/>
 
-  <g transform="translate(512 548) scale(1.15) translate(-512 -560)">
-  <!-- cień pudełka -->
-  <ellipse cx="512" cy="822" rx="300" ry="58" fill="#1B0E6E" opacity="0.55" filter="url(#shadow)"/>
-
-  <!-- pudełko izometryczne -->
-  <g stroke-linejoin="round" stroke-width="30">
-    <polygon points="234,410 512,560 512,850 234,700" fill="url(#left)" stroke="url(#left)"/>
-    <polygon points="512,560 790,410 790,700 512,850" fill="url(#right)" stroke="url(#right)"/>
-    <polygon points="512,260 790,410 512,560 234,410" fill="url(#top)" stroke="url(#top)"/>
+  <!-- pierścień statusów -->
+  <g fill="none" stroke-width="58">
+    <path d="M537.5 146.9 A366 366 0 0 1 562.9 874.4" stroke="#6D77F2"/>
+    <path d="M512.0 878.0 A366 366 0 0 1 146.0 507.4" stroke="#F0B429"/>
+    <path d="M150.2 456.5 A366 366 0 0 1 486.5 146.9" stroke="#3DB37A"/>
   </g>
 
-  <!-- taśma -->
-  <polygon points="414,313 692,463 636,493 358,343" fill="#FFB224"/>
-  <polygon points="692,463 636,493 636,613 692,583" fill="#F08C00"/>
+  <!-- paczka: trzy ścianki w trzech tonach, szwy w kolorze tła -->
+  <g stroke="#1A1A1C" stroke-width="11" stroke-linejoin="round">
+    <polygon points="307.6,398.0 512.0,516.0 512.0,752.0 307.6,634.0" fill="#E4E5EA"/>
+    <polygon points="512.0,516.0 716.4,398.0 716.4,634.0 512.0,752.0" fill="#C6C8D0"/>
+    <polygon points="512.0,280.0 716.4,398.0 512.0,516.0 307.6,398.0" fill="#FFFFFF"/>
+  </g>
 
-  <!-- etykiety numerów na lewej ścianie -->
-  <g transform="matrix(1,0.5396,0,1,234,410)">
-    <rect x="34" y="76" width="196" height="64" rx="32" fill="#12B5A6"/>
-    <circle cx="66" cy="108" r="13" fill="#FFFFFF" opacity="0.95"/>
-    <rect x="34" y="162" width="144" height="64" rx="32" fill="#FF5C7A"/>
-    <circle cx="66" cy="194" r="13" fill="#FFFFFF" opacity="0.95"/>
-  </g>
-  </g>
+  <!-- taśma ton w ton -->
+  <polygon points="593.8,327.2 634.6,350.8 430.2,468.8 389.4,445.2" fill="#DADCE3"/>
+  <polygon points="389.4,445.2 430.2,468.8 430.2,539.6 389.4,516.0" fill="#C4C7D0"/>
 </svg>

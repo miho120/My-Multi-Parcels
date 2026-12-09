@@ -75,8 +75,11 @@ public struct ParcelSection: Identifiable, Hashable, Sendable {
 public struct ListSnapshot: Sendable, Equatable {
     public var sections: [ParcelSection] = []
     public var visibleCount: Int = 0
-    /// Paczki ukryte przez użytkownika lub automatycznie (martwe etykiety).
+    /// Paczki ukryte przez użytkownika lub automatycznie (martwe etykiety) — wszystkie, niezależnie od filtrów.
     public var hiddenCount: Int = 0
+    /// Ukryte paczki pasujące do bieżącego widoku (kierunek, numer, przewoźnik, szukana fraza, zakres) —
+    /// tyle wierszy pojawia się i znika po przełączeniu „pokaż ukryte”. Nie zależy od tego, czy są akurat pokazane.
+    public var hiddenInViewCount: Int = 0
     public var toPickupCount: Int = 0
     /// Aktywne paczki w każdym kierunku — do przełącznika „Odbierane / Wysłane”.
     public var directionCounts: [ParcelDirection: Int] = [:]
@@ -134,6 +137,9 @@ public enum ListOrganizer {
 
         var items: [Item] = []
         items.reserveCapacity(input.parcels.count)
+        // Ukryte paczki, których lista teraz nie pokazuje: nie trafiają do wierszy ani liczników chipów,
+        // ale przechodzą przez te same filtry, żeby było wiadomo, ile z nich należy do bieżącego widoku.
+        var concealed: [Item] = []
         for tracked in input.parcels {
             let override = input.overrides[tracked.id]
             let profiles = resolver.profiles(for: tracked)
@@ -143,11 +149,14 @@ public enum ListOrganizer {
             }
             let autoHidden = input.settings.hideDeadLabels && ETAEstimator.isDeadLabel(tracked.parcel, now: input.now)
             let hidden = (override?.isHidden ?? false) || autoHidden
+            let item = makeItem(tracked, override: override, profiles: profiles, hidden: hidden, input: input, formatter: formatter)
             if hidden {
                 snapshot.hiddenCount += 1
-                if !input.prefs.showHidden { continue }
+                if !input.prefs.showHidden {
+                    concealed.append(item)
+                    continue
+                }
             }
-            let item = makeItem(tracked, override: override, profiles: profiles, hidden: hidden, input: input, formatter: formatter)
             items.append(item)
         }
 
@@ -164,16 +173,8 @@ public enum ListOrganizer {
             snapshot.carrierCounts[item.row.carrier, default: 0] += 1
         }
 
-        if !input.prefs.profileIDs.isEmpty {
-            items = items.filter { item in item.profileIDs.contains(where: input.prefs.profileIDs.contains) }
-        }
-        if !input.prefs.carriers.isEmpty {
-            items = items.filter { input.prefs.carriers.contains($0.row.carrier) }
-        }
         let query = StatusNormalizer.fold(input.searchText).trimmingCharacters(in: .whitespaces)
-        if !query.isEmpty {
-            items = items.filter { $0.searchText.contains(query) }
-        }
+        items = items.filter { narrowed($0, input: input, query: query) }
 
         for scope in StatusScope.allCases {
             snapshot.scopeCounts[scope] = items.reduce(0) { $0 + (matches($1, scope: scope, input: input) ? 1 : 0) }
@@ -181,6 +182,12 @@ public enum ListOrganizer {
         snapshot.toPickupCount = snapshot.scopeCounts[.toPickup] ?? 0
 
         items = items.filter { matches($0, scope: input.prefs.scope, input: input) }
+        let concealedInView = concealed.reduce(0) { count, item in
+            let inView = item.row.direction == input.prefs.direction && narrowed(item, input: input, query: query)
+                && matches(item, scope: input.prefs.scope, input: input)
+            return count + (inView ? 1 : 0)
+        }
+        snapshot.hiddenInViewCount = concealedInView + items.reduce(0) { $0 + ($1.row.isHidden ? 1 : 0) }
         items.sort { lhs, rhs in ordered(lhs, rhs, prefs: input.prefs) }
         snapshot.visibleCount = items.count
         snapshot.sections = group(items, input: input, resolver: resolver)
@@ -359,6 +366,17 @@ public enum ListOrganizer {
     }
 
     // MARK: Zakres
+
+    /// Zawężenie do wybranych numerów i przewoźników oraz do szukanej frazy (już znormalizowanej).
+    static func narrowed(_ item: Item, input: ListInput, query: String) -> Bool {
+        if !input.prefs.profileIDs.isEmpty, !item.profileIDs.contains(where: input.prefs.profileIDs.contains) {
+            return false
+        }
+        if !input.prefs.carriers.isEmpty, !input.prefs.carriers.contains(item.row.carrier) {
+            return false
+        }
+        return query.isEmpty || item.searchText.contains(query)
+    }
 
     static func matches(_ item: Item, scope: StatusScope, input: ListInput) -> Bool {
         let tracked = item.tracked

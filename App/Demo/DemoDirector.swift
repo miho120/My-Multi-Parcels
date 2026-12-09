@@ -86,6 +86,17 @@ final class DemoDirector {
             store.updateListPrefs { prefs in
                 prefs.direction = .outgoing
             }
+        case "list-hidden":
+            // Krótka lista z pokazaną ukrytą paczką — stopka „Ukryte: N — schowaj” mieści się na zrzucie.
+            let hiddenIDs: Set<String> = Set(store.overrides.values.filter { $0.isHidden }.map { $0.id })
+            let carrier: Carrier? = store.parcels.first { hiddenIDs.contains($0.id) }?.parcel.carrier
+            store.updateListPrefs { prefs in
+                prefs.scope = .onTheWay
+                prefs.showHidden = true
+                if let carrier {
+                    prefs.carriers = [carrier]
+                }
+            }
         case "list-allegro":
             store.updateListPrefs { prefs in
                 prefs.scope = .all
@@ -181,7 +192,7 @@ final class DemoDirector {
 /// Nazwy ekranów demo i nasłuch powiadomień Darwin, którymi skrypt CI przełącza ekrany.
 enum DemoScreens {
     static let all: [String] = [
-        "list", "list-sent", "list-grouped", "list-numbers", "list-finished", "list-allegro",
+        "list", "list-sent", "list-hidden", "list-grouped", "list-numbers", "list-finished", "list-allegro",
         "detail", "detail-sent", "detail-order", "detail-timeline", "detail-transit", "detail-map", "detail-actions", "code",
         "numbers", "number-edit", "login-sms",
         "settings", "settings-refresh", "settings-data", "widgets", "api-keys", "diagnostics",
