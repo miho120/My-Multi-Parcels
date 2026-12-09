@@ -140,6 +140,8 @@ struct NumbersScreen: View {
 
     /// Wcięcie wierszy kont: pod nazwą numeru, za kolorową kropką.
     private static let accountIndent: CGFloat = DS.margin + 20
+    /// Bok znaku przewoźnika w wierszu konta (i miejsca na „+” pod spodem, żeby teksty stały w jednej kolumnie).
+    private static let iconSize: CGFloat = 34
 
     private func profileSection(_ profile: PhoneProfile) -> some View {
         let accounts: [CarrierAccount] = store.accounts(forProfile: profile.id)
@@ -200,7 +202,7 @@ struct NumbersScreen: View {
     private func accountRow(_ account: CarrierAccount, profile: PhoneProfile) -> some View {
         let state: AccountSyncState = store.syncState(account.id)
         return HStack(spacing: 12) {
-            CarrierTile(carrier: account.carrier, size: 30)
+            CarrierIcon(carrier: account.carrier, size: Self.iconSize)
                 .opacity(account.isEnabled ? 1 : 0.45)
             VStack(alignment: .leading, spacing: 2) {
                 Text(account.carrier.displayName)
@@ -295,15 +297,22 @@ struct NumbersScreen: View {
                 Button {
                     loginTarget = LoginTarget(carrier: carrier, profile: profile)
                 } label: {
-                    Label(carrier.isExperimental ? "\(carrier.displayName) (eksperymentalnie)" : carrier.displayName,
-                          systemImage: carrier.skin.symbol)
+                    Label {
+                        Text(carrier.isExperimental ? "\(carrier.displayName) (eksperymentalnie)" : carrier.displayName)
+                    } icon: {
+                        if let image = CarrierIcon.menuImage(for: carrier) {
+                            Image(uiImage: image)
+                        } else {
+                            Image(systemName: carrier.skin.symbol)
+                        }
+                    }
                 }
             }
         } label: {
             HStack(spacing: 12) {
                 Image(systemName: "plus")
                     .font(DSFont.bodyStrong)
-                    .frame(width: 30, height: 30)
+                    .frame(width: Self.iconSize, height: Self.iconSize)
                 Text(existing.isEmpty ? "Zaloguj do przewoźnika" : "Dodaj przewoźnika")
                     .font(DSFont.body)
                 Spacer(minLength: 0)
