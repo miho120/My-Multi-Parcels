@@ -197,6 +197,41 @@ import ParcelKit
         #expect(harness.makeStore().homePlace == nil)
     }
 
+    @Test @MainActor func overlappingUpdatesRunOneAfterAnother() async throws {
+        let harness = Harness(providers: [FakeProvider(.inpost, parcels: [ready("1", at: lockerA).parcel])])
+        let poster = GatedPoster()
+        var deps = harness.deps
+        deps.notifications = poster
+        let store = AppStore(deps: deps)
+        try harness.addAccount(store, carrier: .inpost)
+        await store.refresh(reason: .manual)
+        poster.reset()
+
+        poster.block()
+        let first = Task { await store.updateRemindersAndBadge() }
+        await poster.entered.wait()
+        // Drugie planowanie zlecone, gdy pierwsze stoi w połowie: nie może zacząć, dopóki tamto nie skończy.
+        store.updateSettings {
+            $0.nearPickupReminderEnabled = true
+        }
+        let second = Task { await store.updateRemindersAndBadge() }
+        for _ in 0..<50 {
+            await Task.yield()
+        }
+        #expect(poster.events == ["begin pickup-reminder."])
+        await poster.gate.open()
+        await first.value
+        await second.value
+        let events = poster.events
+        #expect(events.count >= 8)
+        for index in stride(from: 0, to: events.count - 1, by: 2) {
+            #expect(events[index].hasPrefix("begin "))
+            #expect(events[index + 1] == events[index].replacingOccurrences(of: "begin ", with: "end "))
+        }
+        // Ostatni przebieg widział już włączoną opcję.
+        #expect(poster.lastPlaces.count == 1)
+    }
+
     @Test @MainActor func eraseForgetsHome() async throws {
         let harness = Harness()
         let store = harness.makeStore()
@@ -205,5 +240,71 @@ import ParcelKit
         store.eraseAll()
         #expect(store.homePlace == nil)
         #expect(harness.files.read(AppStore.placesFile) == nil)
+    }
+}
+
+/// Atrapa powiadomień, która potrafi zatrzymać się w środku wymiany zaplanowanych przypomnień.
+final class GatedPoster: NotificationPoster, @unchecked Sendable {
+    let gate = Gate()
+    let entered = Gate()
+    private let lock = NSLock()
+    private var log: [String] = []
+    private var shouldBlock = false
+    private var places: [LocalNotification] = []
+
+    var events: [String] {
+        lock.lock()
+        defer { lock.unlock() }
+        return log
+    }
+
+    var lastPlaces: [LocalNotification] {
+        lock.lock()
+        defer { lock.unlock() }
+        return places
+    }
+
+    func reset() {
+        lock.lock()
+        log = []
+        lock.unlock()
+    }
+
+    /// Następna wymiana zatrzyma się do otwarcia `gate`.
+    func block() {
+        lock.lock()
+        shouldBlock = true
+        lock.unlock()
+    }
+
+    func deliver(_ notifications: [LocalNotification]) async {}
+
+    func replacePending(withPrefix prefix: String, by notifications: [LocalNotification]) async {
+        let blocks = begin(prefix, notifications)
+        if blocks {
+            await entered.open()
+            await gate.wait()
+        }
+        finish(prefix)
+    }
+
+    func setBadge(_ count: Int) async {}
+
+    private func begin(_ prefix: String, _ notifications: [LocalNotification]) -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        log.append("begin \(prefix)")
+        if prefix == NotificationPlanner.placePrefix {
+            places = notifications
+        }
+        let blocks = shouldBlock
+        shouldBlock = false
+        return blocks
+    }
+
+    private func finish(_ prefix: String) {
+        lock.lock()
+        log.append("end \(prefix)")
+        lock.unlock()
     }
 }

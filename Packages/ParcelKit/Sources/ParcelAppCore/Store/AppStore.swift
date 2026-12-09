@@ -98,6 +98,8 @@ public final class AppStore {
     @ObservationIgnored private var browserQueue: [ManualParcel] = []
     @ObservationIgnored private var browserCurrentID: String?
     @ObservationIgnored private var browserTask: Task<Void, Never>?
+    /// Ostatnio zlecone planowanie przypomnień — następne czeka na jego koniec.
+    @ObservationIgnored private var reminderUpdate: Task<Void, Never>?
     @ObservationIgnored private var overridesByID: [String: ParcelOverride] = [:]
     @ObservationIgnored private var parcelIndex: [String: Int] = [:]
     @ObservationIgnored private var publishedWidgetData: WidgetData?
@@ -849,6 +851,19 @@ public final class AppStore {
     /// Planuje przypomnienia o terminie odbioru i ustawia plakietkę ikony.
     public func updateRemindersAndBadge() async {
         guard !isDemo else { return }
+        // Planowanie najpierw czyta zaplanowane powiadomienia, a dopiero potem je wymienia. Dwa przebiegi naraz
+        // zostawiłyby w systemie przypomnienia z obu stanów, więc każdy następny czeka na poprzedni
+        // i układa plan z danych aktualnych w chwili, gdy przychodzi jego kolej.
+        let previous = reminderUpdate
+        let update = Task { @MainActor [weak self] in
+            await previous?.value
+            await self?.planRemindersAndBadge()
+        }
+        reminderUpdate = update
+        await update.value
+    }
+
+    private func planRemindersAndBadge() async {
         let now = deps.now()
         let reminders = NotificationPlanner.pickupReminders(parcels: parcels, overrides: overridesByID, resolver: resolver,
                                                             settings: settings, now: now, calendar: deps.calendar)
