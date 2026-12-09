@@ -156,19 +156,24 @@ struct ParcelListScreen: View {
         }
     }
 
+    /// Stopka listy: przełącznik ukrytych paczek z bieżącego widoku (w obie strony) i czas ostatniego sprawdzenia.
     @ViewBuilder
     private var listFooter: some View {
-        if store.snapshot.hiddenCount > 0 && !store.listPrefs.showHidden {
+        let hidden: Int = store.snapshot.hiddenInViewCount
+        if hidden > 0 {
+            let shown: Bool = store.listPrefs.showHidden
             Button {
                 withMotion(motionEnabled) {
-                    store.updateListPrefs { $0.showHidden = true }
+                    store.updateListPrefs { $0.showHidden.toggle() }
                 }
             } label: {
-                Label("Ukryte: \(store.snapshot.hiddenCount) — pokaż", systemImage: "eye.slash")
+                Label(shown ? "Ukryte: \(hidden) — schowaj" : "Ukryte: \(hidden) — pokaż",
+                      systemImage: shown ? "eye" : "eye.slash")
                     .font(DSFont.secondary)
                     .foregroundStyle(DS.text3)
                     .frame(maxWidth: .infinity)
                     .padding(.top, 14)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
         }
