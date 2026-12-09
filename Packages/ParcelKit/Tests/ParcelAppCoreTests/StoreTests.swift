@@ -305,6 +305,50 @@ import ParcelKit
         #expect(throws: StoreError.importFailed) { try other.importConfig(Data("{}".utf8)) }
     }
 
+    @Test func numbersCountersSkipHiddenParcelsUnlessAsked() async throws {
+        var label = makeParcel(.inpost, "333", .created)
+        label.events = [TrackingEvent(date: testNow.addingTimeInterval(-9 * 86_400), title: "Utworzona", status: .created)]
+        label.finalize()
+        let provider = FakeSentProvider(.inpost, parcels: [
+            makeParcel(.inpost, "111", .inTransit), makeParcel(.inpost, "222", .readyForPickup), label,
+        ])
+        provider.setSent([makeSent(.inpost, "444", .inTransit), makeSent(.inpost, "555", .inTransit)])
+        let harness = Harness(providers: [provider])
+        let store = harness.makeStore()
+        let account = try harness.addAccount(store, carrier: .inpost)
+        await store.refresh(reason: .manual)
+        #expect(store.parcels.count == 5)
+
+        // Martwą etykietę (333) aplikacja ukrywa sama; dwie paczki chowa użytkownik.
+        for number in ["222", "555"] {
+            let tracked = try #require(store.parcels.first { $0.parcel.trackingNumber == number })
+            store.setHidden(tracked.id, true)
+        }
+        #expect(store.activeParcelCount(forAccount: account.id) == 2)
+        #expect(store.activeSentCount(forAccount: account.id) == 1)
+
+        store.updateSettings { $0.countHiddenInNumbers = true }
+        #expect(store.activeParcelCount(forAccount: account.id) == 5)
+        #expect(store.activeSentCount(forAccount: account.id) == 2)
+
+        // Bez automatycznego ukrywania martwa etykieta wraca do licznika.
+        store.updateSettings { settings in
+            settings.countHiddenInNumbers = false
+            settings.hideDeadLabels = false
+        }
+        #expect(store.activeParcelCount(forAccount: account.id) == 3)
+        #expect(store.activeSentCount(forAccount: account.id) == 1)
+    }
+
+    @Test func numbersBadgeFollowsTheSetting() {
+        let store = AppStore.demo(now: { testNow }, calendar: testCalendar)
+        #expect(store.numbersBadgeCount == 1)
+        store.updateSettings { $0.numbersTabBadge = false }
+        #expect(store.numbersBadgeCount == 0)
+        // Samo konto dalej wymaga logowania — znika tylko plakietka.
+        #expect(store.accountsNeedingLogin.count == 1)
+    }
+
     @Test func filtersPersistAndClear() throws {
         let store = Harness().makeStore()
         let profile = try store.addProfile(phone: "600100200", alias: "Prywatny")
