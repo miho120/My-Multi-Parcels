@@ -1,0 +1,5 @@
+- Share a parcel with someone else - as a file, a message or a QR code
+- Face ID app lock
+- 23 interface languages
+- Settings sorted into categories
+- A short tutorial on first launch

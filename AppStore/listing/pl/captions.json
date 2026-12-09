@@ -1,0 +1,41 @@
+{
+  "slides": [
+    {
+      "title": "Wszystkie paczki. Jedna lista.",
+      "text": "Automatyczne śledzenie paczek od wielu przewoźników i z kilku numerów."
+    },
+    {
+      "title": "Paczki dodają się same",
+      "text": "Połącz konta przewoźników raz - na swoim numerze, firmowym i numerze bliskich."
+    },
+    {
+      "title": "Odbierz po drodze",
+      "text": "Przypomnienie o odbiorze, gdy mijasz automat z paczką albo wracasz do domu."
+    },
+    {
+      "title": "Kod odbioru pod ręką",
+      "text": "Kod, QR, termin i droga do automatu na jednym ekranie."
+    },
+    {
+      "title": "Paczki na ekranie początkowym",
+      "text": "Widżety pokazują, co czeka i co jest w drodze."
+    },
+    {
+      "title": "Podaj paczkę dalej",
+      "text": "Udostępnij ją bliskim - z kodem odbioru albo bez."
+    },
+    {
+      "title": "Twoje dane zostają u Ciebie",
+      "text": "Bez własnego serwera i bez reklam. Z blokadą Face ID."
+    }
+  ],
+  "demo": {
+    "shoes": "Buty do biegania",
+    "books": "Książki",
+    "catfood": "Karma dla kota",
+    "bike": "Części do roweru",
+    "headphones": "Słuchawki",
+    "lamp": "Lampa na biurko",
+    "gift": "Prezent dla Oli"
+  }
+}

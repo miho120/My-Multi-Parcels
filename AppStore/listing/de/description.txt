@@ -1,0 +1,28 @@
+Multi Parcels verfolgt deine Pakete automatisch - von vielen Paketdiensten und mehreren Telefonnummern, in einer Liste. Und die App erinnert dich ans Abholen, wenn es gerade auf deinem Weg liegt: am Paketautomaten, in dem ein Paket wartet, oder kurz bevor du zu Hause bist.
+
+Du verbindest deine Paketdienst-Konten einmal, und die Pakete erscheinen von selbst. Kein Abtippen von Sendungsnummern, kein Wechseln zwischen mehreren Apps. Verbinde auch die Nummer von jemandem aus der Familie, wenn die Person einverstanden ist - dann siehst du ihre Pakete bei dir und holst sie auf dem Heimweg ab, noch bevor du zur Tür hereinkommst.
+
+FUNKTIONEN
+- Automatische Sendungsverfolgung über deine Paketdienst-Konten - neue Pakete erscheinen von selbst
+- Mehrere Telefonnummern zugleich: privat, beruflich, Familie - jede mit eigenem Namen und eigener Farbe
+- Erinnerung, wenn du am Paketautomaten oder Abholpunkt vorbeikommst, an dem ein Paket wartet
+- Erinnerung, wenn du nach Hause kommst und noch etwas abzuholen ist
+- Erinnerung, bevor die Abholfrist abläuft
+- Abholcode und QR-Code immer griffbereit
+- Mitteilung bei jeder Änderung des Sendungsstatus
+- Ausgehende Pakete und Retouren neben den eingehenden
+- Tracking per Sendungsnummer, wenn du kein Konto beim Paketdienst hast
+- Paket mit jemand anderem teilen - mit oder ohne Abholcode
+- Widgets für Home- und Sperrbildschirm, App-Sperre mit Face ID
+- 23 Sprachen
+
+PAKETDIENSTE
+Die App ist für Pakete in Polen gemacht.
+Automatisch, sobald du ein Konto verbindest: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Per Sendungsnummer: auch UPS und FedEx.
+
+DATENSCHUTZ
+Die App hat keinen eigenen Server. Deine Zugangsdaten bleiben im Schlüsselbund deines iPhone und deine Pakete auf dem Gerät. Nummern und Einstellungen lassen sich über deine iCloud zwischen deinen Geräten synchronisieren. Keine Werbung, kein Tracking.
+
+GUT ZU WISSEN
+Multi Parcels ist eine unabhängige App. Sie ist mit keinem Paketdienst verbunden und wird von keinem unterstützt. Die Firmennamen gehören ihren jeweiligen Inhabern und stehen hier nur, damit klar ist, wessen Pakete du verfolgen kannst. Die App verbindet sich mit den Paketdiensten genauso wie deren eigene Apps. Wenn ein Paketdienst etwas ändert, können einzelne Funktionen deshalb vorübergehend ausfallen.

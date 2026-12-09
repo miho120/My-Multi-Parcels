@@ -1,0 +1,121 @@
+{
+  "seo": {
+    "title": "Multi Parcels - aplikacija za sledenje pošiljk za iPhone",
+    "description": "Aplikacija za iPhone, ki sama sledi paketom iz računov pri prevoznikih in z več številk. Na prevzem opomni pri paketomatu in na poti domov. Brez oglasov.",
+    "heading": "Samodejno sledenje pošiljk različnih prevoznikov"
+  },
+  "tagline": "Račune pri prevoznikih povežete enkrat in paketi se dodajajo sami - z več telefonskih številk, na enem seznamu. Aplikacija vas opomni na prevzem, ko greste mimo paketomata ali se vračate domov.",
+  "labels": {
+    "features": "Kaj zmore",
+    "privacy": "Pravilnik o zasebnosti",
+    "support": "Pomoč",
+    "contact": "Kontakt",
+    "store": "Prenesite iz trgovine App Store",
+    "soon": "Kmalu v trgovini App Store",
+    "languages": "Jeziki",
+    "home": "Domača stran",
+    "independent": "Neodvisna aplikacija. Ni povezana z nobenim prevoznikom. Imena podjetij pripadajo njihovim lastnikom.",
+    "requires": "Zahteva iOS 26. Samo za iPhone.",
+    "updated": "Zadnja sprememba"
+  },
+  "privacy": [
+    {
+      "h": "Na kratko",
+      "p": [
+        "Multi Parcels nima lastnega strežnika. Razvijalec aplikacije ne zbira vaših podatkov, nima dostopa do njih in jih nikomur ne posreduje. V aplikaciji ni ne oglasov ne orodij za sledenje uporabnikom."
+      ]
+    },
+    {
+      "h": "Kaj ostane v telefonu",
+      "p": [
+        "Telefonske številke in njihova imena, seznam paketov z zgodovino, nastavitve in lokacija, označena kot dom, so shranjeni v vaši napravi.",
+        "Prijavni podatki za račune pri prevoznikih so v verigi ključev sistema iOS in te naprave ne zapustijo."
+      ]
+    },
+    {
+      "h": "iCloud",
+      "p": [
+        "Če pustite sinhronizacijo vklopljeno, se številke, njihova imena, nastavitve, seznam računov in ročno dodani paketi shranijo v vaš zasebni iCloud. To je vaš račun Apple - razvijalec aplikacije do njega nima dostopa. Sinhronizacijo izklopite v nastavitvah aplikacije."
+      ]
+    },
+    {
+      "h": "Povezave s prevozniki",
+      "p": [
+        "Da lahko prikaže pakete, se aplikacija poveže neposredno s storitvami prevoznikov, pri katerih se prijavite ali katerih sledilno številko vnesete. Tja gre isto, kar vnesete v njihovih lastnih aplikacijah: telefonska številka ali e-poštni naslov, koda iz sporočila SMS, sledilne številke.",
+        "Vsak prevoznik te podatke obdeluje po svojem pravilniku o zasebnosti."
+      ]
+    },
+    {
+      "h": "Lokacija",
+      "p": [
+        "Aplikacija zaprosi za dostop do lokacije samo, če vklopite lokacijske opomnike (v bližini prevzemne točke ali ob vrnitvi domov) ali odpiranje predala na daljavo. Položaj se preverja v telefonu.",
+        "Izjema: ko predal odpirate na daljavo, se vaš položaj pošlje prevozniku, ker to zahteva njegova storitev."
+      ]
+    },
+    {
+      "h": "Obvestila in Face ID",
+      "p": [
+        "Obvestila nastanejo v telefonu - aplikacija nima strežnika za obvestila.",
+        "Face ID in Touch ID preverja sistem iOS. Aplikacija dobi samo odgovor: da ali ne."
+      ]
+    },
+    {
+      "h": "Deljenje paketa",
+      "p": [
+        "Ko delite paket, sami izberete, komu in kako ga pošljete. Sporočilo vsebuje podatke samo tega enega paketa. Koda za prevzem in vaša telefonska številka sta priloženi le, če to označite."
+      ]
+    },
+    {
+      "h": "Diagnostika",
+      "p": [
+        "Diagnostično poročilo nastane v telefonu in ga zapusti samo, če ga sami komu pošljete. Telefonske številke in kode so v njem skrite."
+      ]
+    },
+    {
+      "h": "Brisanje podatkov",
+      "p": [
+        "Izbrišite aplikacijo in podatki izginejo iz telefona. Kopijo v storitvi iCloud izbrišete v nastavitvah iCloud. Računi pri prevoznikih so ločeni - izbrišete jih pri prevozniku."
+      ]
+    },
+    {
+      "h": "Spremembe",
+      "p": [
+        "Ko se kaj spremeni, se na tej strani pojavi nova različica z novim datumom."
+      ]
+    }
+  ],
+  "support": {
+    "intro": "Najpogostejša vprašanja. Če odgovora ni tukaj, nam pišite.",
+    "faq": [
+      {
+        "q": "Kako dodam pakete?",
+        "a": "Dodajte telefonsko številko in se nato prijavite pri prevozniku. Paketi se prikažejo sami. Posamezno pošiljko lahko dodate tudi s sledilno številko."
+      },
+      {
+        "q": "Kako delujejo opomniki na prevzem?",
+        "a": "Aplikacija vas na paket opomni v treh primerih: ko ste blizu paketomata ali prevzemne točke, kjer čaka, ko se vrnete domov in ko se izteka rok za prevzem. To vklopite v Nastavitvah: Obvestila in Lokacijski opomniki. Območja spremlja sistem telefona - aplikacija ne sledi vašemu položaju in ni treba, da je odprta."
+      },
+      {
+        "q": "Ali lahko prevzemam pakete bližnje osebe?",
+        "a": "Da, z njenim soglasjem. Njeno telefonsko številko dodajte kot ločeno številko in se prijavite v njen račun pri prevozniku, na primer s kodo iz sporočila SMS, ki jo bo prejela. Njeni paketi se pri vas prikažejo s svojim imenom in barvo, opomniki pa vam pomagajo, da jih prevzamete spotoma."
+      },
+      {
+        "q": "Prevoznik zahteva vnovično prijavo",
+        "a": "Seje pri prevoznikih potečejo. Odprite zavihek Številke in se prijavite znova."
+      },
+      {
+        "q": "Ne vidim svojega paketa",
+        "a": "Preverite, ali sta številka in račun pri prevozniku vklopljena, in povlecite seznam navzdol, da ga osvežite. Nekateri prevozniki paket prikažejo šele po oddaji."
+      },
+      {
+        "q": "Kako delim paket?",
+        "a": "Odprite paket in izberite Deli paket. Druga oseba datoteko odpre v aplikaciji Multi Parcels ali skenira kodo QR."
+      },
+      {
+        "q": "Ali je to uradna aplikacija prevoznika?",
+        "a": "Ne. Multi Parcels je neodvisna aplikacija, ki ni povezana z nobenim prevoznikom."
+      }
+    ],
+    "write": "Pišite na naslov"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "seo": {
+    "title": "Multi Parcels - spåra paket automatiskt, app för iPhone",
+    "description": "En iPhone-app som själv spårar dina paket - från dina transportörskonton och flera nummer. Påminner vid paketautomaten och på vägen hem. Ingen reklam.",
+    "heading": "Automatisk paketspårning från många transportörer"
+  },
+  "tagline": "Anslut dina transportörskonton en gång, så dyker paketen upp av sig själva - från flera telefonnummer, i en enda lista. Appen påminner dig om att hämta dem när du passerar paketautomaten eller kommer hem.",
+  "labels": {
+    "features": "Det här kan appen",
+    "privacy": "Integritetspolicy",
+    "support": "Hjälp",
+    "contact": "Kontakt",
+    "store": "Hämta i App Store",
+    "soon": "Snart i App Store",
+    "languages": "Språk",
+    "home": "Startsida",
+    "independent": "Oberoende app. Inte knuten till någon transportör. Företagsnamnen tillhör sina ägare.",
+    "requires": "Kräver iOS 26. Endast för iPhone.",
+    "updated": "Senast ändrad"
+  },
+  "privacy": [
+    {
+      "h": "Kort sagt",
+      "p": [
+        "Multi Parcels har ingen egen server. Appens utvecklare samlar inte in dina uppgifter, kommer inte åt dem och lämnar dem inte vidare till någon. Appen har ingen reklam och inga spårningsverktyg."
+      ]
+    },
+    {
+      "h": "Det här stannar på telefonen",
+      "p": [
+        "Telefonnummer och deras namn, paketlistan med historik, inställningar och platsen du har markerat som hem sparas på din enhet.",
+        "Inloggningar till transportörskonton ligger i nyckelringen i iOS och lämnar inte den här enheten."
+      ]
+    },
+    {
+      "h": "iCloud",
+      "p": [
+        "Om du låter synkroniseringen vara på hamnar dina nummer, deras namn, inställningar, listan över konton och paket som du har lagt till manuellt i ditt privata iCloud. Det är ditt Apple-konto - appens utvecklare kommer inte åt det. Synkroniseringen stänger du av i appens inställningar."
+      ]
+    },
+    {
+      "h": "Anslutningar till transportörer",
+      "p": [
+        "För att visa dina paket ansluter appen direkt till tjänsterna hos de transportörer som du loggar in hos eller vars spårningsnummer du anger. Dit skickas samma uppgifter som du anger i deras egna appar: telefonnummer eller e-postadress, koden från SMS och spårningsnummer.",
+        "Varje transportör behandlar uppgifterna enligt sin egen integritetspolicy."
+      ]
+    },
+    {
+      "h": "Plats",
+      "p": [
+        "Appen frågar efter din plats bara om du slår på platspåminnelser (nära ett utlämningsställe eller när du kommer hem) eller fjärröppning av luckan i en paketautomat. Din position kontrolleras på telefonen.",
+        "Undantag: när du fjärröppnar en lucka skickas din position till transportören, eftersom transportörens tjänst kräver det."
+      ]
+    },
+    {
+      "h": "Notiser och Face ID",
+      "p": [
+        "Notiserna skapas på telefonen - appen har ingen notisserver.",
+        "Face ID och Touch ID kontrolleras av iOS. Appen får bara svaret: ja eller nej."
+      ]
+    },
+    {
+      "h": "Dela paket",
+      "p": [
+        "När du delar ett paket väljer du själv vem du skickar det till och hur. Meddelandet innehåller uppgifterna om just det paketet. Hämtkoden och ditt telefonnummer följer bara med om du markerar det."
+      ]
+    },
+    {
+      "h": "Diagnostik",
+      "p": [
+        "Diagnostikrapporten skapas på telefonen och lämnar den bara om du själv skickar den till någon. Telefonnummer och koder är dolda i den."
+      ]
+    },
+    {
+      "h": "Radera data",
+      "p": [
+        "Radera appen, så försvinner uppgifterna från telefonen. Kopian i iCloud raderar du i iCloud-inställningarna. Konton hos transportörer är fristående - dem raderar du hos transportören."
+      ]
+    },
+    {
+      "h": "Ändringar",
+      "p": [
+        "När något ändras kommer en ny version med nytt datum på den här sidan."
+      ]
+    }
+  ],
+  "support": {
+    "intro": "De vanligaste frågorna. Hittar du inte svaret här, så hör av dig.",
+    "faq": [
+      {
+        "q": "Hur lägger jag till paket?",
+        "a": "Lägg till ett telefonnummer och logga sedan in hos en transportör. Paketen dyker upp av sig själva. Ett enstaka paket kan du också lägga till med spårningsnumret."
+      },
+      {
+        "q": "Hur fungerar påminnelserna om att hämta paket?",
+        "a": "Appen påminner dig om ett paket i tre lägen: när du är nära paketautomaten eller utlämningsstället där det väntar, när du kommer hem och när hämttiden snart går ut. Du slår på det i Inställningar: Notiser och Platspåminnelser. Telefonens system bevakar områdena - appen spårar inte din position och behöver inte vara öppen."
+      },
+      {
+        "q": "Kan jag hämta paket åt en familjemedlem?",
+        "a": "Ja, om personen samtycker. Lägg till telefonnumret som ett eget nummer och logga in på personens konto hos transportören, till exempel med SMS-koden som personen får. Paketen dyker upp hos dig med eget namn och egen färg, och påminnelserna hjälper dig att hämta dem på vägen."
+      },
+      {
+        "q": "En transportör ber mig logga in igen",
+        "a": "Sessionerna hos transportörerna går ut. Gå till fliken Nummer och logga in igen."
+      },
+      {
+        "q": "Jag ser inte mitt paket",
+        "a": "Kontrollera att numret och transportörskontot är påslagna och dra listan nedåt för att uppdatera den. Vissa transportörer visar paketet först när det har lämnats in."
+      },
+      {
+        "q": "Hur delar jag ett paket?",
+        "a": "Öppna paketet och välj Dela paket. Den andra personen öppnar filen i Multi Parcels eller skannar QR-koden."
+      },
+      {
+        "q": "Är det här en transportörs officiella app?",
+        "a": "Nej. Multi Parcels är en oberoende app som inte är knuten till någon transportör."
+      }
+    ],
+    "write": "Skriv till"
+  }
+}

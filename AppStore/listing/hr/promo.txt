@@ -1,0 +1,1 @@
+Povežite račune kod prijevoznika jednom i paketi se dodaju sami - s više brojeva, na jednom popisu. Podsjetnik stiže kad prolazite pokraj paketomata ili se vraćate kući.

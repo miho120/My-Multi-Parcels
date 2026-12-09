@@ -1,0 +1,41 @@
+{
+  "slides": [
+    {
+      "title": "Toate coletele. O singură listă.",
+      "text": "Colete urmărite automat, de la mulți transportatori și de pe mai multe numere."
+    },
+    {
+      "title": "Coletele apar singure",
+      "text": "Conectați conturile o dată - pe numărul personal, de serviciu și al celor apropiați."
+    },
+    {
+      "title": "Ridicați coletul în drum",
+      "text": "Reamintire când treceți pe lângă lockerul cu coletul dvs. sau mergeți spre casă."
+    },
+    {
+      "title": "Cod de ridicare la îndemână",
+      "text": "Cod, QR, termen și drumul până la locker, pe un singur ecran."
+    },
+    {
+      "title": "Colete pe ecranul principal",
+      "text": "Widgeturile arată ce așteaptă și ce este în tranzit."
+    },
+    {
+      "title": "Dați coletul mai departe",
+      "text": "Partajați-l cu cei apropiați - cu sau fără codul de ridicare."
+    },
+    {
+      "title": "Datele rămân la dumneavoastră",
+      "text": "Fără server propriu, fără reclame. Blocare cu Face ID."
+    }
+  ],
+  "demo": {
+    "shoes": "Pantofi sport",
+    "books": "Cărți",
+    "catfood": "Mâncare de pisici",
+    "bike": "Piese de bicicletă",
+    "headphones": "Căști",
+    "lamp": "Lampă de birou",
+    "gift": "Cadou pentru Ana"
+  }
+}

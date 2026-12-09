@@ -1,0 +1,28 @@
+Multi Parcels tracks your parcels automatically - from many carriers and several phone numbers, in one list. And it reminds you to collect them when you are passing by: next to the locker where a parcel is waiting, or just before you get home.
+
+Connect your carrier accounts once and parcels add themselves. No tracking numbers to type, no jumping between apps. Add a family member's number too, with their consent - you see their parcels on your phone and collect them on the way, before you walk in the door.
+
+WHAT IT DOES
+- Automatic parcel tracking from your carrier accounts - new deliveries show up by themselves
+- Several phone numbers at once: personal, work, family - each with its own name and colour
+- A reminder when you pass the locker or pickup point where a parcel is waiting
+- A reminder when you get home, if something is still waiting to be collected
+- A reminder before the pickup deadline runs out
+- Pickup code and QR code always at hand
+- A notification for every delivery status change
+- Sent parcels and returns next to the ones you receive
+- Track by tracking number when you have no account with the carrier
+- Share a parcel with someone else - with or without the pickup code
+- Widgets for the Home Screen and Lock Screen, Face ID lock
+- 23 languages
+
+CARRIERS
+The app is made for parcels in Poland.
+Automatically, once you connect an account: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+By tracking number: UPS and FedEx as well.
+
+PRIVACY
+The app has no server of its own. Logins stay in the keychain of your phone and parcels stay on your device. Your numbers and settings can travel between devices through your own iCloud. No ads, no tracking.
+
+GOOD TO KNOW
+Multi Parcels is an independent app. It is not affiliated with or endorsed by any carrier. Company names belong to their owners and appear only to show whose parcels you can track. The app talks to carriers the same way their own apps do, so when a carrier changes something, some features may stop working for a while.

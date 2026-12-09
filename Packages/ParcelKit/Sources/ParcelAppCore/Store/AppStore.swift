@@ -54,6 +54,20 @@ public struct RefreshSummary: Sendable, Equatable {
     public init() {}
 }
 
+/// Wynik dodania udostępnionej paczki.
+public enum SharedImportResult: Equatable, Sendable {
+    case added(String)
+    case updated(String)
+    /// Paczka jest już na liście z własnego konta przewoźnika — nic nie zmieniono.
+    case alreadyTracked(String)
+
+    public var parcelID: String {
+        switch self {
+        case .added(let id), .updated(let id), .alreadyTracked(let id): return id
+        }
+    }
+}
+
 public enum StoreError: Error, Equatable, CustomStringConvertible {
     case invalidPhone
     case duplicatePhone
@@ -63,11 +77,11 @@ public enum StoreError: Error, Equatable, CustomStringConvertible {
 
     public var description: String {
         switch self {
-        case .invalidPhone: return "Numer telefonu powinien mieć 9 cyfr"
-        case .duplicatePhone: return "Ten numer jest już dodany"
-        case .invalidNumber: return "Wpisz numer przesyłki"
-        case .duplicateParcel: return "Ta paczka jest już na liście"
-        case .importFailed: return "Nie udało się odczytać pliku konfiguracji"
+        case .invalidPhone: return L("Numer telefonu powinien mieć 9 cyfr")
+        case .duplicatePhone: return L("Ten numer jest już dodany")
+        case .invalidNumber: return L("Wpisz numer przesyłki")
+        case .duplicateParcel: return L("Ta paczka jest już na liście")
+        case .importFailed: return L("Nie udało się odczytać pliku konfiguracji")
         }
     }
 }
@@ -89,6 +103,8 @@ public final class AppStore {
     public private(set) var apiKeys: APIKeys
     /// Dom użytkownika — dla przypomnienia po powrocie. Zapisany tylko na tym urządzeniu.
     public private(set) var homePlace: SavedPlace?
+    /// Ustawienia tego urządzenia (blokada, język, samouczek) — poza synchronizacją iCloud.
+    public private(set) var device: DeviceSettings
     public let isDemo: Bool
 
     @ObservationIgnored public let deps: AppDependencies
@@ -151,6 +167,7 @@ public final class AppStore {
         } else {
             homePlace = nil
         }
+        device = DeviceSettings.load(from: deps.files)
         reconcileAccountStates()
         reindex()
         rebuild()
@@ -271,7 +288,8 @@ public final class AppStore {
             guard let record = tracked(id) else { return nil }
             let formatter = DayFormatter(calendar: deps.calendar)
             return ListOrganizer.makeItem(record, override: overridesByID[id], profiles: profiles(for: record),
-                                          hidden: overridesByID[id]?.isHidden ?? false, input: listInput(), formatter: formatter).row
+                                          hidden: overridesByID[id]?.isHidden ?? false, input: listInput(), formatter: formatter,
+                                          sharedOrigin: resolver.sharedOrigin(for: record)).row
         }()
     }
 
@@ -376,7 +394,7 @@ public final class AppStore {
         syncStates[account.id] = state
         let saved = account
         mutate { config, now in config.accounts.upsert(saved, at: now) }
-        appendLog(SyncLogEntry(date: deps.now(), carrier: saved.carrier, title: accountTitle(saved), message: "Zalogowano"))
+        appendLog(SyncLogEntry(date: deps.now(), carrier: saved.carrier, title: accountTitle(saved), message: L("Zalogowano")))
         return saved
     }
 
@@ -512,6 +530,69 @@ public final class AppStore {
         }
     }
 
+    // MARK: Udostępnianie
+
+    /// Stan paczki do przekazania innej osobie (AirDrop, komunikator, SMS, kod QR).
+    public func sharedParcel(_ id: String, options: ParcelShareOptions = ParcelShareOptions()) -> SharedParcel? {
+        guard let record = tracked(id) else { return nil }
+        let parcel = record.parcel
+        let name = overridesByID[id]?.customName?.nilIfBlank ?? parcel.carrierTitle?.nilIfBlank
+        // Numer telefonu, do którego paczka jest przypisana u udostępniającego; cudzego numeru nie przekazujemy dalej.
+        let phone = options.includesPhone ? profiles(for: record).first?.phone : nil
+        return SharedParcel(
+            carrier: parcel.carrier, number: parcel.trackingNumber, name: name, status: parcel.status,
+            statusText: parcel.statusText?.nilIfBlank
+                ?? StatusNormalizer.displayText(raw: parcel.rawStatus, carrier: parcel.carrier, status: parcel.status),
+            sender: parcel.sender?.nilIfBlank,
+            pickupCode: options.includesPickupCode ? parcel.pickupCode?.nilIfBlank : nil,
+            qrCode: options.includesPickupCode ? parcel.qrCode?.nilIfBlank : nil,
+            pickupDeadline: parcel.pickupDeadline, pickupPoint: parcel.pickupPoint, phone: phone, sharedAt: deps.now())
+    }
+
+    /// Dodaje paczkę udostępnioną przez inną osobę. Numer tej osoby jest etykietą na liście paczek,
+    /// ale nie staje się numerem w zakładce „Numery”.
+    @discardableResult
+    public func importShared(_ shared: SharedParcel) -> SharedImportResult {
+        let id = shared.id
+        let now = deps.now()
+        // Paczkę z własnego konta przewoźnika znamy lepiej niż z cudzego opisu.
+        if let existing = tracked(id), !existing.accountIDs.isEmpty {
+            return .alreadyTracked(id)
+        }
+        let snapshot = shared.makeParcel()
+        let result: SharedImportResult
+        if let index = parcels.firstIndex(where: { $0.id == id }) {
+            parcels[index].parcel = ParcelMerger.applyingShared(snapshot, to: parcels[index].parcel)
+            parcels[index].isManual = true
+            parcels[index].goneAt = nil
+            parcels[index].changedAt = now
+            result = .updated(id)
+        } else {
+            var record = TrackedParcel(parcel: snapshot, isManual: true, firstSeenAt: now)
+            record.changedAt = now
+            parcels.append(record)
+            result = .added(id)
+        }
+        reindex()
+        saveParcels()
+        let origin = SharedOrigin(phone: shared.phone, sharedAt: shared.sharedAt)
+        mutate { config, now in
+            var manual = config.manual.items.first { $0.id == id }
+                ?? ManualParcel(carrier: shared.carrier, number: shared.number, addedAt: now)
+            manual.sharedFrom = origin
+            config.manual.upsert(manual, at: now)
+            if let name = shared.name?.nilIfBlank {
+                var override = config.overrides.items.first { $0.id == id } ?? ParcelOverride(id: id)
+                if override.customName?.nilIfBlank == nil {
+                    override.customName = name
+                    config.overrides.upsert(override, at: now)
+                }
+            }
+        }
+        rebuild()
+        return result
+    }
+
     // MARK: Lista i ustawienia
 
     public func setSearchText(_ text: String) {
@@ -569,6 +650,21 @@ public final class AppStore {
         if settings.iCloudSyncEnabled, !cloudWasEnabled {
             syncWithCloud()
         }
+        Task { await self.updateRemindersAndBadge() }
+    }
+
+    /// Zmienia ustawienia tego urządzenia (blokada, język, samouczek, CarPlay).
+    public func updateDevice(_ change: (inout DeviceSettings) -> Void) {
+        var updated = device
+        change(&updated)
+        guard updated != device else { return }
+        device = updated
+        saveDevice()
+    }
+
+    /// Po zmianie języka: lista, widżet i zaplanowane przypomnienia dostają teksty w nowym języku.
+    public func languageDidChange() {
+        rebuild()
         Task { await self.updateRemindersAndBadge() }
     }
 
@@ -759,15 +855,15 @@ public final class AppStore {
                 }
                 state.parcelCount = parcels.count
                 let sentCount = parcels.reduce(0) { $0 + ($1.isOutgoing ? 1 : 0) }
-                var message = PolishText.parcels(parcels.count - sentCount)
+                var message = Phrases.parcels(parcels.count - sentCount)
                 if sentCount > 0 {
-                    message += " · wysłane: \(sentCount)"
+                    message += " · " + L("wysłane: \(sentCount)")
                 }
                 entries.append(SyncLogEntry(date: now, carrier: outcome.carrier, title: title, message: message,
                                             durationMs: outcome.durationMs))
                 if let sentError = outcome.sentErrorMessage {
                     entries.append(SyncLogEntry(date: now, carrier: outcome.carrier, title: title,
-                                                message: "Paczki wysłane: \(sentError)", isError: true))
+                                                message: L("Paczki wysłane: \(sentError)"), isError: true))
                 }
             } else {
                 summary.failures += 1
@@ -780,7 +876,7 @@ public final class AppStore {
                     relogin.append(account)
                 }
                 entries.append(SyncLogEntry(date: now, carrier: outcome.carrier, title: title,
-                                            message: outcome.errorMessage ?? "Nieznany błąd", isError: true,
+                                            message: outcome.errorMessage ?? L("Nieznany błąd"), isError: true,
                                             durationMs: outcome.durationMs))
             }
             syncStates[outcome.accountID] = state
@@ -837,8 +933,8 @@ public final class AppStore {
             notifications.append(LocalNotification(
                 id: NotificationPlanner.stableID(prefix: "relogin", account.id, String(Int(now.timeIntervalSince1970 / 86_400))),
                 kind: .info,
-                title: "\(account.carrier.displayName) · Zaloguj się ponownie",
-                body: "Sesja konta \(accountTitle(account)) wygasła. Otwórz aplikację i zaloguj się, żeby dalej śledzić paczki."))
+                title: "\(account.carrier.displayName) · \(L("Zaloguj się ponownie"))",
+                body: L("Sesja konta \(accountTitle(account)) wygasła. Otwórz aplikację i zaloguj się, żeby dalej śledzić paczki.")))
         }
         summary.notifications = notifications.count
         if !notifications.isEmpty {
@@ -995,6 +1091,11 @@ public final class AppStore {
         lastRefreshAt = nil
         homePlace = nil
         savePlaces()
+        // Język zostaje — to preferencja telefonu, nie dane. Blokada i samouczek wracają do stanu początkowego.
+        var freshDevice = DeviceSettings()
+        freshDevice.languageCode = device.languageCode
+        device = freshDevice
+        saveDevice()
         reindex()
         rebuildOverrides()
         saveParcels()
@@ -1102,6 +1203,13 @@ public final class AppStore {
         guard !isDemo else { return }
         if let data = try? AppJSON.encode(parcels) {
             try? deps.files.write(Self.parcelsFile, data)
+        }
+    }
+
+    private func saveDevice() {
+        guard !isDemo else { return }
+        if let data = try? AppJSON.encode(device) {
+            try? deps.files.write(DeviceSettings.fileName, data)
         }
     }
 

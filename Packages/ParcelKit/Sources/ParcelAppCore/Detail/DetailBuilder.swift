@@ -47,7 +47,7 @@ public enum RouteBuilder {
 
         var destination: PlaceResolver.Match?
         if let point = parcel.pickupPoint, let location = point.location, location.isValid {
-            destination = PlaceResolver.Match(name: point.name?.nilIfBlank ?? point.city?.nilIfBlank ?? "Punkt odbioru", location: location)
+            destination = PlaceResolver.Match(name: point.name?.nilIfBlank ?? point.city?.nilIfBlank ?? L("Punkt odbioru"), location: location)
         } else if let match = PlaceResolver.resolve(parcel.pickupPoint?.city) {
             destination = match
         } else if let match = PlaceResolver.resolve(parcel.destinationPlace) {
@@ -180,13 +180,14 @@ public struct ParcelDetailModel: Sendable, Equatable {
 
 public enum DetailBuilder {
     public static func make(tracked: TrackedParcel, override: ParcelOverride?, profiles: [PhoneProfile], settings: AppSettings,
-                            canAutoTrack: Bool, now: Date, calendar: Calendar = .current) -> ParcelDetailModel {
+                            canAutoTrack: Bool, now: Date, calendar: Calendar = .current,
+                            sharedOrigin: SharedOrigin? = nil) -> ParcelDetailModel {
         let parcel = tracked.parcel
         let formatter = DayFormatter(calendar: calendar)
         let input = ListInput(parcels: [], settings: settings, now: now, calendar: calendar)
         let hidden = override?.isHidden ?? false
         let row = ListOrganizer.makeItem(tracked, override: override, profiles: profiles, hidden: hidden, input: input,
-                                         formatter: formatter).row
+                                         formatter: formatter, sharedOrigin: sharedOrigin).row
 
         let outgoing = parcel.isOutgoing
         var deadlineText: String?
@@ -200,7 +201,7 @@ public enum DetailBuilder {
         if parcel.status == .readyForPickup, let name = parcel.pickupPoint?.name?.nilIfBlank {
             summary = [name, row.timeText].compactMap { $0 }.joined(separator: " · ")
         } else if let eta = row.eta {
-            let prefix = eta.isEstimated ? "Szacowana dostawa" : "Planowana dostawa"
+            let prefix = eta.isEstimated ? L("Szacowana dostawa") : L("Planowana dostawa")
             var text = formatter.etaText(ETAEstimate(from: eta.from, to: eta.to, source: .carrier, hasTime: eta.hasTime), now: now)
             if formatter.dayOffset(of: eta.from, from: now) > 2 || formatter.dayOffset(of: eta.from, from: now) < -1 {
                 text = formatter.fullDate(eta.from)
@@ -216,49 +217,53 @@ public enum DetailBuilder {
             facts.append(DetailFact(id: id, label: label, value: value, symbol: symbol, isCopyable: copyable))
         }
         if outgoing {
-            fact("recipient", "Odbiorca", parcel.recipient, "person.crop.circle")
+            fact("recipient", L("Odbiorca"), parcel.recipient, "person.crop.circle")
         }
-        fact("sender", "Nadawca", parcel.sender, "person.crop.circle")
-        fact("direction", "Kierunek", outgoing ? "Nadana przez Ciebie" : nil, "arrow.up.right")
-        fact("number", parcel.isOrderPlaceholder ? "Numer zamówienia" : "Numer przesyłki", parcel.trackingNumber, "number",
+        fact("sender", L("Nadawca"), parcel.sender, "person.crop.circle")
+        fact("direction", L("Kierunek"), outgoing ? L("Nadana przez Ciebie") : nil, "arrow.up.right")
+        fact("number", parcel.isOrderPlaceholder ? L("Numer zamówienia") : L("Numer przesyłki"), parcel.trackingNumber, "number",
              copyable: true)
-        fact("carrier", "Przewoźnik", parcel.carrier.displayName, "truck.box")
+        fact("carrier", L("Przewoźnik"), parcel.carrier.displayName, "truck.box")
         if override?.customName?.nilIfBlank != nil {
-            fact("carrierTitle", "Nazwa u przewoźnika", parcel.carrierTitle, "tag")
+            fact("carrierTitle", L("Nazwa u przewoźnika"), parcel.carrierTitle, "tag")
         }
-        fact("method", "Sposób doręczenia", parcel.deliveryMethod.map(methodLabel), "arrow.triangle.branch")
-        fact("size", "Rozmiar", parcel.sizeLabel, "shippingbox")
-        fact("cod", "Pobranie", parcel.codAmount, "banknote")
-        fact("shipped", "Nadano", parcel.shippedAt.map { formatter.relativeDayAndTime($0, now: now) }, "paperplane")
-        fact("delivered", "Doręczono", parcel.deliveredAt.map { formatter.relativeDayAndTime($0, now: now) }, "checkmark.circle")
-        fact("courier", "Kurier", parcel.courierName, "person")
-        fact("courierPhone", "Telefon kuriera", parcel.courierPhone, "phone", copyable: true)
-        fact("origin", "Miejsce nadania", parcel.originPlace, "mappin.and.ellipse")
+        fact("method", L("Sposób doręczenia"), parcel.deliveryMethod.map(methodLabel), "arrow.triangle.branch")
+        fact("size", L("Rozmiar"), parcel.sizeLabel, "shippingbox")
+        fact("cod", L("Pobranie"), parcel.codAmount, "banknote")
+        fact("shipped", L("Nadano"), parcel.shippedAt.map { formatter.relativeDayAndTime($0, now: now) }, "paperplane")
+        fact("delivered", L("Doręczono"), parcel.deliveredAt.map { formatter.relativeDayAndTime($0, now: now) }, "checkmark.circle")
+        fact("courier", L("Kurier"), parcel.courierName, "person")
+        fact("courierPhone", L("Telefon kuriera"), parcel.courierPhone, "phone", copyable: true)
+        fact("origin", L("Miejsce nadania"), parcel.originPlace, "mappin.and.ellipse")
         if parcel.pickupPoint == nil {
-            fact("destination", "Miejsce przeznaczenia", parcel.destinationPlace, "mappin")
+            fact("destination", L("Miejsce przeznaczenia"), parcel.destinationPlace, "mappin")
         }
         // Etykieta mówi, co jest w wartości: numer telefonu tylko wtedy, gdy paczka jest do jakiegoś przypisana.
         let sourceLabel: String
         let sourceText: String
         if !profiles.isEmpty {
-            sourceLabel = "Numer telefonu"
+            sourceLabel = L("Numer telefonu")
             sourceText = profiles.map { "\($0.displayName) (\(PhoneNumber.formatted($0.phone)))" }.joined(separator: ", ")
+        } else if let sharedOrigin {
+            sourceLabel = L("Udostępniona przez")
+            let day = formatter.relativeDay(sharedOrigin.sharedAt, now: now)
+            sourceText = sharedOrigin.phone.map { "\(PhoneNumber.formatted($0)) · \(day)" } ?? day
         } else if tracked.isManual && tracked.accountIDs.isEmpty {
-            sourceLabel = "Źródło"
-            sourceText = "Dodana ręcznie"
+            sourceLabel = L("Źródło")
+            sourceText = L("Dodana ręcznie")
         } else {
-            sourceLabel = "Źródło"
-            sourceText = "Konto przewoźnika"
+            sourceLabel = L("Źródło")
+            sourceText = L("Konto przewoźnika")
         }
         fact("source", sourceLabel, sourceText, "phone.badge.checkmark")
-        fact("updated", "Ostatnie sprawdzenie", formatter.ago(tracked.lastSeenAt, now: now), "arrow.clockwise")
+        fact("updated", L("Ostatnie sprawdzenie"), formatter.ago(tracked.lastSeenAt, now: now), "arrow.clockwise")
 
         var timeline: [HistoryEntry] = []
         for (index, event) in parcel.events.enumerated() {
             timeline.append(HistoryEntry(
                 id: "\(index)-\(event.code ?? "")-\(Int(event.date?.timeIntervalSince1970 ?? 0))",
-                title: event.title,
-                detail: event.detail?.nilIfBlank,
+                title: LT(event.title),
+                detail: event.detail?.nilIfBlank.map(LT),
                 place: event.place?.nilIfBlank,
                 dayText: event.date.map { formatter.relativeDay($0, now: now) },
                 timeText: event.date.map(formatter.time),
@@ -286,7 +291,7 @@ public enum DetailBuilder {
             tags: row.tags,
             pickupCode: showCode ? parcel.pickupCode?.nilIfBlank : nil,
             qrPayload: showCode ? parcel.qrCode?.nilIfBlank : nil,
-            codeLabel: outgoing ? "Kod nadania" : "Kod odbioru",
+            codeLabel: outgoing ? L("Kod nadania") : L("Kod odbioru"),
             pickupPoint: parcel.pickupPoint,
             deadlineText: deadlineText,
             facts: facts,
@@ -303,9 +308,9 @@ public enum DetailBuilder {
 
     static func methodLabel(_ method: DeliveryMethod) -> String {
         switch method {
-        case .locker: return "Automat paczkowy"
-        case .pickupPoint: return "Punkt odbioru"
-        case .door: return "Kurier pod drzwi"
+        case .locker: return L("Automat paczkowy")
+        case .pickupPoint: return L("Punkt odbioru")
+        case .door: return L("Kurier pod drzwi")
         }
     }
 }
@@ -317,7 +322,7 @@ extension AppStore {
         let manual = manualParcel(id)
         var model = DetailBuilder.make(tracked: record, override: overrides[id], profiles: profiles(for: record),
                                        settings: settings, canAutoTrack: manual.map(canAutoTrack) ?? true, now: deps.now(),
-                                       calendar: deps.calendar)
+                                       calendar: deps.calendar, sharedOrigin: resolver.sharedOrigin(for: record))
         model.canOpenRemotely = canOpenRemotely(id)
         return model
     }

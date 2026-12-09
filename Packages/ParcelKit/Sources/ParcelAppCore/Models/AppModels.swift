@@ -81,15 +81,18 @@ public struct ManualParcel: Codable, Identifiable, Hashable, Sendable {
     public var addedAt: Date
     /// `true`, gdy użytkownik dodał numer paczki, którą sam nadał (brak pola = paczka do użytkownika).
     public var outgoing: Bool?
+    /// Paczka przyszła z udostępnienia od innej osoby (brak pola = dodana zwyczajnie po numerze).
+    public var sharedFrom: SharedOrigin?
 
     public init(carrier: Carrier, number: String, profileID: String? = nil, addedAt: Date,
-                direction: ParcelDirection = .incoming) {
+                direction: ParcelDirection = .incoming, sharedFrom: SharedOrigin? = nil) {
         self.id = Parcel.makeID(carrier: carrier, number: number)
         self.carrier = carrier
         self.number = number
         self.profileID = profileID
         self.addedAt = addedAt
         self.outgoing = direction == .outgoing ? true : nil
+        self.sharedFrom = sharedFrom
     }
 
     public var direction: ParcelDirection { outgoing == true ? .outgoing : .incoming }
@@ -102,9 +105,9 @@ public enum ThemeMode: String, Codable, CaseIterable, Sendable {
 
     public var title: String {
         switch self {
-        case .system: return "Systemowy"
-        case .light: return "Jasny"
-        case .dark: return "Ciemny"
+        case .system: return L("Systemowy")
+        case .light: return L("Jasny")
+        case .dark: return L("Ciemny")
         }
     }
 }
@@ -118,8 +121,8 @@ public enum NotificationLevel: String, Codable, CaseIterable, Sendable {
 
     public var title: String {
         switch self {
-        case .all: return "Każda zmiana statusu"
-        case .important: return "Tylko najważniejsze"
+        case .all: return L("Każda zmiana statusu")
+        case .important: return L("Tylko najważniejsze")
         }
     }
 }
@@ -236,11 +239,11 @@ public enum ParcelSortOrder: String, Codable, CaseIterable, Sendable {
 
     public var title: String {
         switch self {
-        case .eta: return "Oczekiwana dostawa"
-        case .shipped: return "Data nadania"
-        case .lastChange: return "Ostatnia zmiana"
-        case .carrier: return "Przewoźnik"
-        case .name: return "Nazwa"
+        case .eta: return L("Oczekiwana dostawa")
+        case .shipped: return L("Data nadania")
+        case .lastChange: return L("Ostatnia zmiana")
+        case .carrier: return L("Przewoźnik")
+        case .name: return L("Nazwa")
         }
     }
 
@@ -264,11 +267,11 @@ public enum GroupKey: String, Codable, CaseIterable, Sendable {
 
     public var title: String {
         switch self {
-        case .none: return "Bez grupowania"
-        case .profile: return "Numer telefonu"
-        case .carrier: return "Przewoźnik"
-        case .date: return "Termin dostawy"
-        case .status: return "Status"
+        case .none: return L("Bez grupowania")
+        case .profile: return L("Numer telefonu")
+        case .carrier: return L("Przewoźnik")
+        case .date: return L("Termin dostawy")
+        case .status: return L("Status")
         }
     }
 
@@ -293,11 +296,11 @@ public enum StatusScope: String, Codable, CaseIterable, Sendable {
 
     public var title: String {
         switch self {
-        case .active: return "Aktywne"
-        case .toPickup: return "Do odbioru"
-        case .onTheWay: return "W drodze"
-        case .finished: return "Historia"
-        case .all: return "Wszystkie"
+        case .active: return L("Aktywne")
+        case .toPickup: return L("Do odbioru")
+        case .onTheWay: return L("W drodze")
+        case .finished: return L("Historia")
+        case .all: return L("Wszystkie")
         }
     }
 
@@ -313,7 +316,7 @@ public enum StatusScope: String, Codable, CaseIterable, Sendable {
 
     /// Na liście paczek wysłanych „do odbioru” zastępuje „do nadania”: to wtedy użytkownik ma coś do zrobienia.
     public func title(for direction: ParcelDirection) -> String {
-        self == .toPickup && direction == .outgoing ? "Do nadania" : title
+        self == .toPickup && direction == .outgoing ? L("Do nadania") : title
     }
 
     public func symbol(for direction: ParcelDirection) -> String {

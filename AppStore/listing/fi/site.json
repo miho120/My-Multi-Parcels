@@ -1,0 +1,121 @@
+{
+  "seo": {
+    "title": "Multi Parcels - automaattinen paketin seuranta iPhonelle",
+    "description": "iPhone-sovellus seuraa paketteja itsestään kuljetusyhtiöiden tileiltä ja monesta numerosta. Muistuttaa noudosta automaatilla ja kotimatkalla. Ei mainoksia.",
+    "heading": "Automaattinen pakettien seuranta monelta kuljetusyhtiöltä"
+  },
+  "tagline": "Yhdistä kuljetusyhtiöiden tilit kerran, ja paketit ilmestyvät itsestään - useasta puhelinnumerosta yhdelle listalle. Sovellus muistuttaa noudosta, kun ohitat automaatin tai palaat kotiin.",
+  "labels": {
+    "features": "Mitä sovellus osaa",
+    "privacy": "Tietosuojakäytäntö",
+    "support": "Tuki",
+    "contact": "Yhteystiedot",
+    "store": "Lataa App Storesta",
+    "soon": "Tulossa pian App Storeen",
+    "languages": "Kielet",
+    "home": "Etusivu",
+    "independent": "Riippumaton sovellus. Ei sidoksissa mihinkään kuljetusyhtiöön. Yritysten nimet kuuluvat omistajilleen.",
+    "requires": "Vaatii iOS 26:n. Vain iPhonelle.",
+    "updated": "Päivitetty viimeksi"
+  },
+  "privacy": [
+    {
+      "h": "Lyhyesti",
+      "p": [
+        "Multi Parcels -sovelluksella ei ole omaa palvelinta. Sovelluksen kehittäjä ei kerää tietojasi, ei pääse niihin käsiksi eikä luovuta niitä kenellekään. Sovelluksessa ei ole mainoksia eikä seurantatyökaluja."
+      ]
+    },
+    {
+      "h": "Mikä pysyy puhelimessa",
+      "p": [
+        "Puhelinnumerot ja niiden nimet, pakettilista historioineen, asetukset ja kodiksi merkitty paikka on tallennettu laitteeseesi.",
+        "Kuljetusyhtiöiden tilien kirjautumistiedot ovat iOS:n avainnipussa eivätkä poistu tästä laitteesta."
+      ]
+    },
+    {
+      "h": "iCloud",
+      "p": [
+        "Jos jätät synkronoinnin päälle, numerot, niiden nimet, asetukset, tililista ja käsin lisätyt paketit tallentuvat yksityiseen iCloudiisi. Se on sinun Apple-tilisi - sovelluksen kehittäjä ei pääse siihen käsiksi. Synkronoinnin voit kytkeä pois sovelluksen asetuksista."
+      ]
+    },
+    {
+      "h": "Yhteydet kuljetusyhtiöihin",
+      "p": [
+        "Jotta paketit voidaan näyttää, sovellus ottaa yhteyden suoraan niiden kuljetusyhtiöiden palveluihin, joihin kirjaudut tai joiden seurantakoodin annat. Sinne välittyy sama, minkä annat niiden omissa sovelluksissa: puhelinnumero tai sähköpostiosoite, SMS-koodi ja seurantakoodit.",
+        "Jokainen kuljetusyhtiö käsittelee näitä tietoja oman tietosuojakäytäntönsä mukaisesti."
+      ]
+    },
+    {
+      "h": "Sijainti",
+      "p": [
+        "Sovellus pyytää sijaintia vain, jos otat käyttöön sijaintimuistutukset (noutopisteen lähellä tai kotiin palatessa) tai lokeron etäavauksen. Sijainti tarkistetaan puhelimessa.",
+        "Poikkeus: kun avaat lokeron etänä, sijaintisi välittyy kuljetusyhtiölle, koska sen palvelu vaatii sitä."
+      ]
+    },
+    {
+      "h": "Ilmoitukset ja Face ID",
+      "p": [
+        "Ilmoitukset syntyvät puhelimessa - sovelluksella ei ole ilmoituspalvelinta.",
+        "Face ID:n ja Touch ID:n tarkistaa iOS. Sovellus saa vain vastauksen: kyllä tai ei."
+      ]
+    },
+    {
+      "h": "Paketin jakaminen",
+      "p": [
+        "Kun jaat paketin, päätät itse, kenelle ja miten sen lähetät. Viesti sisältää tämän yhden paketin tiedot. Noutokoodi ja puhelinnumerosi liitetään mukaan vain, jos valitset ne."
+      ]
+    },
+    {
+      "h": "Diagnostiikka",
+      "p": [
+        "Diagnostiikkaraportti syntyy puhelimessa ja poistuu sieltä vain, jos lähetät sen itse jollekulle. Puhelinnumerot ja koodit on siinä piilotettu."
+      ]
+    },
+    {
+      "h": "Tietojen poistaminen",
+      "p": [
+        "Poista sovellus, niin tiedot häviävät puhelimesta. iCloudissa olevan kopion voit poistaa iCloudin asetuksista. Kuljetusyhtiöiden tilit ovat erillisiä - ne poistetaan kuljetusyhtiön kautta."
+      ]
+    },
+    {
+      "h": "Muutokset",
+      "p": [
+        "Kun jokin muuttuu, tälle sivulle tulee uusi versio uudella päivämäärällä."
+      ]
+    }
+  ],
+  "support": {
+    "intro": "Yleisimmät kysymykset. Jos vastausta ei löydy täältä, kirjoita meille.",
+    "faq": [
+      {
+        "q": "Miten lisään paketteja?",
+        "a": "Lisää puhelinnumero ja kirjaudu sitten kuljetusyhtiön tilille. Paketit ilmestyvät itsestään. Yksittäisen lähetyksen voit lisätä myös seurantakoodilla."
+      },
+      {
+        "q": "Miten noutomuistutukset toimivat?",
+        "a": "Sovellus muistuttaa paketista kolmessa tilanteessa: kun olet lähellä automaattia tai noutopistettä, jossa paketti odottaa, kun palaat kotiin ja kun noutoaika on päättymässä. Muistutukset otat käyttöön Asetuksissa: Ilmoitukset ja Sijaintimuistutukset. Alueita valvoo puhelimen järjestelmä - sovellus ei seuraa sijaintiasi, eikä sen tarvitse olla auki."
+      },
+      {
+        "q": "Voinko noutaa läheiseni paketteja?",
+        "a": "Kyllä, hänen luvallaan. Lisää hänen puhelinnumeronsa erillisenä numerona ja kirjaudu hänen kuljetusyhtiötililleen, esimerkiksi SMS-koodilla, jonka hän saa. Hänen pakettinsa näkyvät sinulla omalla nimellään ja värillään, ja muistutukset auttavat noutamaan ne matkan varrelta."
+      },
+      {
+        "q": "Kuljetusyhtiö pyytää kirjautumaan uudelleen",
+        "a": "Kuljetusyhtiöiden istunnot vanhenevat. Avaa Numerot-välilehti ja kirjaudu uudelleen."
+      },
+      {
+        "q": "En näe pakettiani",
+        "a": "Tarkista, että numero ja kuljetusyhtiön tili ovat päällä, ja päivitä lista vetämällä sitä alaspäin. Jotkin kuljetusyhtiöt näyttävät paketin vasta, kun se on lähetetty."
+      },
+      {
+        "q": "Miten jaan paketin?",
+        "a": "Avaa paketti ja valitse Jaa paketti. Toinen henkilö avaa tiedoston Multi Parcels -sovelluksessa tai skannaa QR-koodin."
+      },
+      {
+        "q": "Onko tämä kuljetusyhtiön virallinen sovellus?",
+        "a": "Ei. Multi Parcels on riippumaton sovellus, joka ei ole sidoksissa mihinkään kuljetusyhtiöön."
+      }
+    ],
+    "write": "Kirjoita osoitteeseen"
+  }
+}

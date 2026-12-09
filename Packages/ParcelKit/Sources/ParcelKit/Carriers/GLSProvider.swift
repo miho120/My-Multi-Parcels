@@ -91,7 +91,7 @@ public struct GLSProvider: WebLoginProvider {
             ("scope", Self.idScopes),
         ], context)
         guard let firstRefreshToken = idTokens["refresh_token"].text else {
-            throw CarrierError.unexpectedResponse("brak refresh_token w odpowiedzi logowania GLS")
+            throw CarrierError.unexpectedResponse(L("brak refresh_token w odpowiedzi logowania GLS"))
         }
 
         // Krok 2: od razu wymiana tokenu odświeżania na token o zakresie API.
@@ -120,7 +120,7 @@ public struct GLSProvider: WebLoginProvider {
             if status == 429 {
                 throw CarrierError.rateLimited
             }
-            throw CarrierError.loginRejected("GLS odrzucił logowanie (\(code ?? "HTTP \(status)")) — spróbuj ponownie")
+            throw CarrierError.loginRejected(L("GLS odrzucił logowanie (\(code ?? "HTTP \(status)")) — spróbuj ponownie"))
         }
     }
 
@@ -152,9 +152,9 @@ public struct GLSProvider: WebLoginProvider {
     private func requestTokens(_ fields: [(String, String)], _ context: ProviderContext) async throws -> TokenOutcome {
         let address = "\(Self.authBaseURL)/\(Self.tenant)/oauth2/v2.0/token?p=\(FormEncoding.escape(Self.signInPolicy))"
         guard let url = URL(string: address) else {
-            throw CarrierError.unexpectedResponse("nieprawidłowy adres logowania GLS")
+            throw CarrierError.unexpectedResponse(L("nieprawidłowy adres logowania GLS"))
         }
-        var lastError: Error = CarrierError.unexpectedResponse("brak odpowiedzi serwera logowania GLS")
+        var lastError: Error = CarrierError.unexpectedResponse(L("brak odpowiedzi serwera logowania GLS"))
         for attempt in 0..<Self.tokenAttempts {
             if attempt > 0 {
                 await pause(TimeInterval(2 * attempt))
@@ -187,7 +187,7 @@ public struct GLSProvider: WebLoginProvider {
     /// Odświeża token API. Nowy token wymaga ponownej rejestracji sesji.
     private func refreshTokens(_ context: ProviderContext) async throws {
         guard let refreshToken = await context.secrets.value.refreshToken?.nilIfBlank else {
-            throw CarrierError.needsLogin("Zaloguj się do GLS ponownie")
+            throw CarrierError.needsLogin(L("Zaloguj się do GLS ponownie"))
         }
         let outcome = try await requestTokens([
             ("grant_type", "refresh_token"),
@@ -202,7 +202,7 @@ public struct GLSProvider: WebLoginProvider {
         case .rejected(let status, let code):
             switch status {
             case 400, 401, 403:
-                throw CarrierError.needsLogin("Sesja GLS wygasła — zaloguj się ponownie")
+                throw CarrierError.needsLogin(L("Sesja GLS wygasła — zaloguj się ponownie"))
             case 429:
                 throw CarrierError.rateLimited
             default:
@@ -269,10 +269,10 @@ public struct GLSProvider: WebLoginProvider {
         let secrets = await context.secrets.value
         guard secrets.extra[Self.sessionRegisteredKey] != session else { return }
         guard let token = secrets.accessToken?.nilIfBlank else {
-            throw CarrierError.needsLogin("Zaloguj się do GLS ponownie")
+            throw CarrierError.needsLogin(L("Zaloguj się do GLS ponownie"))
         }
         guard let url = URL(string: Self.sessionURL) else {
-            throw CarrierError.unexpectedResponse("nieprawidłowy adres GLS")
+            throw CarrierError.unexpectedResponse(L("nieprawidłowy adres GLS"))
         }
         let body: JSONValue = [
             "deviceName": .string(Self.deviceName),
@@ -284,7 +284,7 @@ public struct GLSProvider: WebLoginProvider {
         let response = try await context.http.send(request)
         if response.status == 401 {
             guard mayRefresh else {
-                throw CarrierError.needsLogin("Sesja GLS wygasła — zaloguj się ponownie")
+                throw CarrierError.needsLogin(L("Sesja GLS wygasła — zaloguj się ponownie"))
             }
             try await refreshTokens(context)
             return try await registerSessionIfNeeded(context, mayRefresh: false)
@@ -327,7 +327,7 @@ public struct GLSProvider: WebLoginProvider {
         -> (response: HTTPResponse, token: String, sessionID: String) {
         let session = await sessionID(context)
         guard let token = await context.secrets.value.accessToken?.nilIfBlank else {
-            throw CarrierError.needsLogin("Zaloguj się do GLS ponownie")
+            throw CarrierError.needsLogin(L("Zaloguj się do GLS ponownie"))
         }
         let request = Self.signedRequest(method, url, body: nil, token: token, sessionID: session,
                                          timestamp: context.now(), nonce: context.random.uuidString())
@@ -339,7 +339,7 @@ public struct GLSProvider: WebLoginProvider {
     /// oraz HTTP 401 (jedno odświeżenie tokenu i jedna ponowna próba).
     private func call(_ method: String, _ address: String, _ context: ProviderContext) async throws -> HTTPResponse {
         guard let url = URL(string: address) else {
-            throw CarrierError.unexpectedResponse("nieprawidłowy adres GLS")
+            throw CarrierError.unexpectedResponse(L("nieprawidłowy adres GLS"))
         }
         try await prepare(context)
         let first = try await sendSigned(method, url, context)
@@ -363,7 +363,7 @@ public struct GLSProvider: WebLoginProvider {
             try await prepare(context)
             let retried = try await sendSigned(method, url, context).response
             if retried.status == 401 {
-                throw CarrierError.needsLogin("Sesja GLS wygasła — zaloguj się ponownie")
+                throw CarrierError.needsLogin(L("Sesja GLS wygasła — zaloguj się ponownie"))
             }
             return retried
         }

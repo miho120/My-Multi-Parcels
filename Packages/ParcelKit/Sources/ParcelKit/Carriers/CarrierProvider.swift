@@ -15,10 +15,10 @@ public enum CarrierError: Error, Sendable, Equatable, CustomStringConvertible {
 
     public var description: String {
         switch self {
-        case .needsLogin(let message): return message.nilIfBlank ?? "Wymagane ponowne logowanie"
-        case .loginRejected(let message): return message.nilIfBlank ?? "Logowanie odrzucone"
-        case .rateLimited: return "Przewoźnik chwilowo ogranicza zapytania — spróbuj później"
-        case .unexpectedResponse(let message): return "Nieoczekiwana odpowiedź przewoźnika: \(message)"
+        case .needsLogin(let message): return message.nilIfBlank ?? L("Wymagane ponowne logowanie")
+        case .loginRejected(let message): return message.nilIfBlank ?? L("Logowanie odrzucone")
+        case .rateLimited: return L("Przewoźnik chwilowo ogranicza zapytania — spróbuj później")
+        case .unexpectedResponse(let message): return L("Nieoczekiwana odpowiedź przewoźnika: \(message)")
         case .unsupported(let message): return message
         }
     }
@@ -34,7 +34,7 @@ extension Error {
     public var userMessage: String {
         if let carrier = self as? CarrierError { return carrier.description }
         if let http = self as? HTTPError { return http.description }
-        if self is CancellationError { return "Przerwano" }
+        if self is CancellationError { return L("Przerwano") }
         return String(describing: self)
     }
 }
@@ -209,10 +209,10 @@ enum OAuthSupport {
             throw CarrierError.loginRejected(description)
         }
         if let state = items["state"], !expectedState.isEmpty, state != expectedState {
-            throw CarrierError.loginRejected("Niezgodny parametr state — spróbuj zalogować się ponownie")
+            throw CarrierError.loginRejected(L("Niezgodny parametr state — spróbuj zalogować się ponownie"))
         }
         guard let code = items["code"]?.nilIfBlank else {
-            throw CarrierError.loginRejected("Brak kodu autoryzacji w adresie zwrotnym")
+            throw CarrierError.loginRejected(L("Brak kodu autoryzacji w adresie zwrotnym"))
         }
         return code
     }
@@ -220,7 +220,7 @@ enum OAuthSupport {
     /// Zapisuje odpowiedź tokenową (`access_token`, `refresh_token`, `expires_in`…) w sekretach.
     static func storeTokens(_ json: JSONValue, in context: ProviderContext, defaultLifetime: TimeInterval) async throws {
         guard let access = json["access_token"].text else {
-            throw CarrierError.unexpectedResponse("brak access_token")
+            throw CarrierError.unexpectedResponse(L("brak access_token"))
         }
         let refresh = json["refresh_token"].text
         let lifetime = json["expires_in"].double ?? defaultLifetime

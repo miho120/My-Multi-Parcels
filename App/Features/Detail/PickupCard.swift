@@ -89,10 +89,10 @@ struct PickupCard: View {
         .sheet(item: $openFlow) { flow in
             RemoteOpenSheet(flow: flow)
         }
-        .alert("Zdalne otwieranie", isPresented: $showsOpenUnavailable) {
+        .alert(L("Zdalne otwieranie"), isPresented: $showsOpenUnavailable) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery.")
+            Text(L("Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery."))
         }
         .selectionHaptics(trigger: copyCount)
         .onChange(of: router.demoPresentation, initial: true) { _, name in
@@ -128,7 +128,7 @@ struct PickupCard: View {
                         .frame(width: 96, height: 96)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(Text("Pokaż kod QR na pełnym ekranie"))
+                .accessibilityLabel(Text(L("Pokaż kod QR na pełnym ekranie")))
             }
         }
     }
@@ -142,7 +142,7 @@ struct PickupCard: View {
             VStack(alignment: .leading, spacing: 2) {
                 if isOutgoing {
                     // Nadawca nadaje gdziekolwiek — ten punkt to miejsce, w którym paczkę odbierze adresat.
-                    Text("Odbiorca odbierze w")
+                    Text(L("Odbiorca odbierze w"))
                         .font(DSFont.secondary)
                         .foregroundStyle(DS.text3)
                 }
@@ -170,7 +170,7 @@ struct PickupCard: View {
                 .foregroundStyle(detail.isUrgent ? DS.red : DS.amberText)
                 .frame(width: 20)
             VStack(alignment: .leading, spacing: 2) {
-                Text(isOutgoing ? "Odbiorca ma czas do" : "Odbierz do")
+                Text(isOutgoing ? L("Odbiorca ma czas do") : L("Odbierz do"))
                     .font(DSFont.secondary)
                     .foregroundStyle(DS.text3)
                 Text(deadline)
@@ -199,13 +199,13 @@ struct PickupCard: View {
                 Button {
                     showsFullCode = true
                 } label: {
-                    Label("Pokaż kod", systemImage: "qrcode")
+                    Label(L("Pokaż kod"), systemImage: "qrcode")
                 }
                 .buttonStyle(DSButtonStyle(kind: .primary))
             }
             if let url = navigationURL {
                 Link(destination: url) {
-                    Label("Nawiguj", systemImage: "location")
+                    Label(L("Nawiguj"), systemImage: "location")
                 }
                 .buttonStyle(DSButtonStyle(kind: .secondary))
             }
@@ -218,7 +218,7 @@ struct PickupCard: View {
                         .frame(width: 20)
                 }
                 .buttonStyle(DSButtonStyle(kind: .secondary, expands: false))
-                .accessibilityLabel(Text("Kopiuj kod"))
+                .accessibilityLabel(Text(L("Kopiuj kod")))
             }
         }
     }
@@ -232,7 +232,7 @@ struct PickupCard: View {
                 showsOpenUnavailable = true
             }
         } label: {
-            Label("Otwórz skrytkę zdalnie", systemImage: "lock.open")
+            Label(L("Otwórz skrytkę zdalnie"), systemImage: "lock.open")
         }
         .buttonStyle(DSButtonStyle(kind: .secondary))
     }
@@ -293,7 +293,7 @@ struct FullCodeScreen: View {
                             Circle().fill(Color.black.opacity(0.08))
                         }
                 }
-                .accessibilityLabel(Text("Zamknij"))
+                .accessibilityLabel(Text(L("Zamknij")))
             }
             Spacer(minLength: 0)
             if let payload = detail.qrPayload {

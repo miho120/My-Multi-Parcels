@@ -1,6 +1,7 @@
 import CoreLocation
 import Foundation
 import UserNotifications
+import ParcelKit
 import ParcelAppCore
 
 /// Lokalne powiadomienia przez `UNUserNotificationCenter`.
@@ -99,7 +100,7 @@ final class SystemNotificationPoster: NotificationPoster, @unchecked Sendable {
     func sendTest() async {
         let content = UNMutableNotificationContent()
         content.title = "Multi Parcels"
-        content.body = "Tak będą wyglądały powiadomienia o zmianie statusu paczki."
+        content.body = L("Tak będą wyglądały powiadomienia o zmianie statusu paczki.")
         content.sound = .default
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 2, repeats: false)
         let request = UNNotificationRequest(identifier: "test.\(UUID().uuidString)", content: content, trigger: trigger)

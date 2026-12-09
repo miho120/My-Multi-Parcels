@@ -1,0 +1,28 @@
+Multi Parcels, c’est le suivi de colis automatique - de nombreux transporteurs, plusieurs numéros de téléphone, une seule liste. Et l’app vous rappelle de retirer un colis quand c’est sur votre chemin : près de la consigne où il vous attend, ou juste avant d’arriver chez vous.
+
+Vous connectez vos comptes transporteurs une fois, et les colis s’ajoutent tout seuls. Plus besoin de recopier des numéros de suivi ni de passer d’une app à l’autre. Ajoutez aussi le numéro d’un proche, avec son accord - vous voyez ses colis sur votre téléphone et vous les retirez en chemin, avant de rentrer.
+
+CE QUE FAIT L’APP
+- Suivi automatique des colis depuis vos comptes transporteurs - les nouveaux apparaissent tout seuls
+- Plusieurs numéros de téléphone à la fois : personnel, travail, famille - chacun avec son nom et sa couleur
+- Un rappel quand vous passez près de la consigne ou du point de retrait où un colis vous attend
+- Un rappel quand vous rentrez chez vous, s’il reste un colis à retirer
+- Un rappel avant la fin du délai de retrait
+- Code de retrait et code QR toujours sous la main
+- Une notification à chaque changement de statut d’un colis
+- Colis envoyés et retours à côté de ceux que vous recevez
+- Pas de compte chez le transporteur ? Le numéro de suivi suffit
+- Partage d’un colis avec quelqu’un d’autre - avec ou sans code de retrait
+- Widgets pour l’écran d’accueil et l’écran verrouillé, verrouillage par Face ID
+- 23 langues
+
+TRANSPORTEURS
+L’app est conçue pour les colis en Pologne.
+Automatiquement, une fois le compte connecté : InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Avec le numéro de suivi : UPS et FedEx aussi.
+
+CONFIDENTIALITÉ
+L’app n’a pas son propre serveur. Vos identifiants restent dans le trousseau de votre téléphone, et vos colis sur l’appareil. Vos numéros et vos réglages peuvent passer d’un appareil à l’autre via votre propre iCloud. Sans publicité ni pistage.
+
+À SAVOIR
+Multi Parcels est une app indépendante. Elle n’est affiliée à aucun transporteur et n’est soutenue par aucun d’entre eux. Les noms des sociétés appartiennent à leurs propriétaires et ne sont cités que pour indiquer quels colis vous pouvez suivre. L’app se connecte aux transporteurs comme le font leurs propres apps : si un transporteur change quelque chose, certaines fonctions peuvent ne plus marcher pendant un moment.

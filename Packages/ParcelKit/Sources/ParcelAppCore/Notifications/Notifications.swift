@@ -118,40 +118,40 @@ public enum NotificationPlanner {
                                    settings: AppSettings, now: Date, formatter: DayFormatter) -> LocalNotification {
         let parcel = change.parcel
         let name = displayName(parcel, override: override)
-        let statusText = parcel.statusText?.nilIfBlank
-            ?? StatusNormalizer.displayText(raw: parcel.rawStatus, carrier: parcel.carrier, status: parcel.status)
+        let statusText = LT(parcel.statusText?.nilIfBlank
+            ?? StatusNormalizer.displayText(raw: parcel.rawStatus, carrier: parcel.carrier, status: parcel.status))
         let outgoing = parcel.isOutgoing
         let title: String
         switch change.kind {
-        case .added: title = "\(parcel.carrier.displayName) · \(outgoing ? "Nowa przesyłka wysłana" : "Nowa paczka")"
+        case .added: title = "\(parcel.carrier.displayName) · \(outgoing ? L("Nowa przesyłka wysłana") : L("Nowa paczka"))"
         case .statusChanged: title = "\(parcel.carrier.displayName) · \(statusLabel(parcel))"
         }
         var lines: [String] = []
         switch parcel.status {
         case .readyForPickup where outgoing:
             if let point = parcel.pickupPoint?.name?.nilIfBlank {
-                lines.append("Czeka na odbiorcę w: \(point)")
+                lines.append(L("Czeka na odbiorcę w: \(point)"))
             }
         case .outForDelivery where outgoing:
-            lines.append("Kurier jest w drodze do odbiorcy")
+            lines.append(L("Kurier jest w drodze do odbiorcy"))
         case .readyForPickup:
             if let point = parcel.pickupPoint?.name?.nilIfBlank {
-                lines.append("Czeka w: \(point)")
+                lines.append(L("Czeka w: \(point)"))
             }
             if settings.showPickupCodeInNotification, let code = parcel.pickupCode?.nilIfBlank {
-                lines.append("Kod odbioru: \(code)")
+                lines.append(L("Kod odbioru: \(code)"))
             }
             if let deadline = parcel.pickupDeadline {
                 lines.append(formatter.pickupDeadline(deadline, now: now))
             }
         case .outForDelivery:
             if let from = parcel.etaFrom, let to = parcel.etaTo, to > from {
-                lines.append("Doręczenie \(formatter.relativeDay(from, now: now)) \(formatter.timeWindow(from: from, to: to))")
+                lines.append(L("Doręczenie \(formatter.relativeDay(from, now: now)) \(formatter.timeWindow(from: from, to: to))"))
             } else {
-                lines.append("Kurier jest w drodze do Ciebie")
+                lines.append(L("Kurier jest w drodze do Ciebie"))
             }
             if let courier = parcel.courierPhone?.nilIfBlank {
-                lines.append("Kurier: \(courier)")
+                lines.append(L("Kurier: \(courier)"))
             }
         default:
             if statusText != parcel.status.label {
@@ -196,14 +196,15 @@ public enum NotificationPlanner {
             let profiles = resolver.profiles(for: tracked)
             if !profiles.isEmpty, !profiles.contains(where: \.isEnabled) { continue }
             guard NotificationPolicy.isEnabled(override: override, profiles: profiles, settings: settings) else { continue }
-            var body = "\(displayName(parcel, override: override))\nTermin odbioru mija \(formatter.relativeDayAndTime(deadline, now: fireDate))"
+            var body = displayName(parcel, override: override) + "\n"
+                + L("Termin odbioru mija \(formatter.relativeDayAndTime(deadline, now: fireDate))")
             if let point = parcel.pickupPoint?.name?.nilIfBlank {
                 body += " · \(point)"
             }
             result.append(LocalNotification(
                 id: reminderPrefix + stableID(prefix: "r", tracked.id, String(Int(deadline.timeIntervalSince1970))),
                 kind: .pickupReminder,
-                title: "\(parcel.carrier.displayName) · Odbierz paczkę",
+                title: "\(parcel.carrier.displayName) · \(L("Odbierz paczkę"))",
                 subtitle: profiles.isEmpty ? nil : profiles.map(\.displayName).joined(separator: ", "),
                 body: body,
                 parcelID: tracked.id,
@@ -266,9 +267,9 @@ public enum NotificationPlanner {
                 var lines = [pointLabel(first.parcel)]
                 lines.append(contentsOf: parcelLines(group, overrides: overrides))
                 if let deadline = group.compactMap(\.parcel.pickupDeadline).min() {
-                    lines.append("Odbierz do: \(formatter.shortDate(deadline, now: now)), \(formatter.time(deadline))")
+                    lines.append(L("Odbierz do: \(Lf("date.day.time", formatter.shortDate(deadline, now: now), formatter.time(deadline)))"))
                 }
-                let title = "\(PolishText.parcels(group.count)) \(PolishText.plural(group.count, "czeka", "czekają", "czeka")) w pobliżu"
+                let title = LN("parcels.waiting.nearby", group.count)
                 let body = lines.joined(separator: "\n")
                 let radius = Double(settings.nearPickupRadius)
                 result.append(LocalNotification(
@@ -295,13 +296,12 @@ public enum NotificationPlanner {
             }
             var lines = order.prefix(4).map { label in
                 let count = counts[label] ?? 0
-                return count > 1 ? "\(label) · \(PolishText.parcels(count))" : label
+                return count > 1 ? "\(label) · \(Phrases.parcels(count))" : label
             }
             if order.count > 4 {
-                lines.append("i jeszcze \(PolishText.plural(order.count - 4, "1 punkt", "\(order.count - 4) punkty", "\(order.count - 4) punktów"))")
+                lines.append(LN("more.points", order.count - 4))
             }
-            let accusative = PolishText.plural(waiting.count, "paczkę", "paczki", "paczek")
-            let title = "Masz \(waiting.count) \(accusative) do odbioru"
+            let title = LN("parcels.to.collect", waiting.count)
             let body = lines.joined(separator: "\n")
             result.append(LocalNotification(
                 id: placePrefix + stableID(prefix: "home", placeKey(home), String(settings.homeRadius), title, body),
@@ -337,7 +337,7 @@ public enum NotificationPlanner {
     static func parcelLines(_ group: [TrackedParcel], overrides: [String: ParcelOverride]) -> [String] {
         var lines = group.prefix(3).map { displayName($0.parcel, override: overrides[$0.id]) }
         if group.count > 3 {
-            lines.append("i jeszcze \(PolishText.parcels(group.count - 3))")
+            lines.append(LN("more.parcels", group.count - 3))
         }
         return lines
     }
@@ -345,17 +345,19 @@ public enum NotificationPlanner {
     static func displayName(_ parcel: Parcel, override: ParcelOverride?) -> String {
         if let name = override?.customName?.nilIfBlank { return name }
         if let title = parcel.carrierTitle?.nilIfBlank { return title }
-        if let other = parcel.counterparty { return "Paczka \(parcel.isOutgoing ? "do" : "od") \(other)" }
-        return "Paczka \(ListOrganizer.shortNumber(parcel.trackingNumber))"
+        if let other = parcel.counterparty {
+            return parcel.isOutgoing ? L("Paczka do \(other)") : L("Paczka od \(other)")
+        }
+        return L("Paczka \(ListOrganizer.shortNumber(parcel.trackingNumber))")
     }
 
     /// Nazwa statusu w tytule powiadomienia; dla paczki nadanej z punktu widzenia nadawcy.
     static func statusLabel(_ parcel: Parcel) -> String {
         guard parcel.isOutgoing else { return parcel.status.label }
         switch parcel.status {
-        case .readyForPickup: return "Czeka na odbiorcę"
-        case .delivered: return "Doręczona odbiorcy"
-        case .returned: return "Wraca do Ciebie"
+        case .readyForPickup: return L("Czeka na odbiorcę")
+        case .delivered: return L("Doręczona odbiorcy")
+        case .returned: return L("Wraca do Ciebie")
         default: return parcel.status.label
         }
     }

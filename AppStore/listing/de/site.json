@@ -1,0 +1,121 @@
+{
+  "seo": {
+    "title": "Multi Parcels - automatische Paketverfolgung für das iPhone",
+    "description": "iPhone-App für automatische Sendungsverfolgung über Paketdienst-Konten und mehrere Nummern. Erinnerung am Automaten und auf dem Heimweg. Keine Werbung.",
+    "heading": "Automatische Paketverfolgung für viele Paketdienste"
+  },
+  "tagline": "Verbinde deine Paketdienst-Konten einmal, und die Pakete erscheinen von selbst - von mehreren Telefonnummern, in einer Liste. Die App erinnert dich ans Abholen, wenn du am Paketautomaten vorbeikommst oder nach Hause kommst.",
+  "labels": {
+    "features": "Funktionen",
+    "privacy": "Datenschutzerklärung",
+    "support": "Hilfe",
+    "contact": "Kontakt",
+    "store": "Laden im App Store",
+    "soon": "Bald im App Store",
+    "languages": "Sprachen",
+    "home": "Startseite",
+    "independent": "Unabhängige App. Sie ist mit keinem Paketdienst verbunden. Die Firmennamen gehören ihren jeweiligen Inhabern.",
+    "requires": "Erfordert iOS 26. Nur für iPhone.",
+    "updated": "Zuletzt geändert"
+  },
+  "privacy": [
+    {
+      "h": "Kurz gesagt",
+      "p": [
+        "Multi Parcels hat keinen eigenen Server. Der Entwickler der App sammelt deine Daten nicht, hat keinen Zugriff darauf und gibt sie an niemanden weiter. In der App gibt es weder Werbung noch Tracking-Tools."
+      ]
+    },
+    {
+      "h": "Was auf deinem iPhone bleibt",
+      "p": [
+        "Telefonnummern und ihre Namen, die Paketliste mit Verlauf, die Einstellungen und der als Zuhause markierte Ort sind auf deinem Gerät gespeichert.",
+        "Die Zugangsdaten für deine Paketdienst-Konten liegen im iOS-Schlüsselbund und verlassen dieses Gerät nicht."
+      ]
+    },
+    {
+      "h": "iCloud",
+      "p": [
+        "Wenn du die Synchronisierung eingeschaltet lässt, landen deine Nummern, ihre Namen, die Einstellungen, die Liste der Konten und manuell hinzugefügte Pakete in deiner privaten iCloud. Das ist dein Apple Account - der Entwickler der App hat darauf keinen Zugriff. Die Synchronisierung kannst du in den Einstellungen der App ausschalten."
+      ]
+    },
+    {
+      "h": "Verbindungen zu den Paketdiensten",
+      "p": [
+        "Um deine Pakete anzuzeigen, verbindet sich die App direkt mit den Systemen der Paketdienste, bei denen du dich anmeldest oder von denen du eine Sendungsnummer eingibst. Sie erhalten dasselbe, was du auch in ihren eigenen Apps angibst: Telefonnummer oder E-Mail-Adresse, den SMS-Code, Sendungsnummern.",
+        "Jeder Paketdienst verarbeitet diese Daten nach seiner eigenen Datenschutzerklärung."
+      ]
+    },
+    {
+      "h": "Standort",
+      "p": [
+        "Die App fragt nur dann nach deinem Standort, wenn du ortsabhängige Erinnerungen (in der Nähe eines Abholpunkts oder bei Ankunft zu Hause) oder das Öffnen von Fächern aus der Ferne einschaltest. Dein Standort wird auf dem iPhone geprüft.",
+        "Eine Ausnahme: Wenn du ein Fach aus der Ferne öffnest, wird dein Standort an den Paketdienst gesendet, weil dessen Service das verlangt."
+      ]
+    },
+    {
+      "h": "Mitteilungen und Face ID",
+      "p": [
+        "Mitteilungen entstehen auf dem iPhone - die App hat keinen Server für Mitteilungen.",
+        "Face ID und Touch ID prüft iOS. Die App bekommt nur die Antwort: ja oder nein."
+      ]
+    },
+    {
+      "h": "Paket teilen",
+      "p": [
+        "Wenn du ein Paket teilst, entscheidest du selbst, an wen und wie du es sendest. Die Nachricht enthält die Daten dieses einen Pakets. Der Abholcode und deine Telefonnummer werden nur mitgesendet, wenn du das auswählst."
+      ]
+    },
+    {
+      "h": "Diagnose",
+      "p": [
+        "Der Diagnosebericht entsteht auf dem iPhone und verlässt es nur, wenn du ihn selbst jemandem schickst. Telefonnummern und Codes sind darin unkenntlich gemacht."
+      ]
+    },
+    {
+      "h": "Daten löschen",
+      "p": [
+        "Wenn du die App löschst, verschwinden die Daten vom iPhone. Die Kopie in iCloud löschst du in den iCloud-Einstellungen. Die Konten bei den Paketdiensten sind davon getrennt - du löschst sie beim jeweiligen Paketdienst."
+      ]
+    },
+    {
+      "h": "Änderungen",
+      "p": [
+        "Wenn sich etwas ändert, erscheint auf dieser Seite eine neue Version mit neuem Datum."
+      ]
+    }
+  ],
+  "support": {
+    "intro": "Die häufigsten Fragen. Wenn du hier keine Antwort findest, schreib uns.",
+    "faq": [
+      {
+        "q": "Wie füge ich Pakete hinzu?",
+        "a": "Füge eine Telefonnummer hinzu und melde dich dann bei einem Paketdienst an. Die Pakete erscheinen automatisch. Eine einzelne Sendung kannst du auch per Sendungsnummer hinzufügen."
+      },
+      {
+        "q": "Wie funktionieren die Erinnerungen ans Abholen?",
+        "a": "Die App erinnert dich in drei Situationen an ein Paket: wenn du in der Nähe des Paketautomaten oder Abholpunkts bist, an dem es wartet, wenn du nach Hause kommst und wenn die Abholfrist bald abläuft. Das schaltest du in den Einstellungen ein: „Mitteilungen“ und „Ortsabhängige Erinnerungen“. Die Bereiche überwacht das System auf deinem iPhone - die App verfolgt deinen Standort nicht und muss nicht geöffnet sein."
+      },
+      {
+        "q": "Kann ich Pakete für jemanden abholen, der mir nahesteht?",
+        "a": "Ja, wenn die Person einverstanden ist. Füge ihre Telefonnummer als eigene Nummer hinzu und melde dich in ihrem Konto beim Paketdienst an, zum Beispiel mit dem SMS-Code, den sie bekommt. Dann erscheinen ihre Pakete bei dir mit eigenem Namen und eigener Farbe, und die Erinnerungen helfen dir, sie auf dem Weg abzuholen."
+      },
+      {
+        "q": "Ein Paketdienst verlangt eine erneute Anmeldung",
+        "a": "Die Sitzungen bei den Paketdiensten laufen ab. Öffne den Tab „Nummern“ und melde dich noch einmal an."
+      },
+      {
+        "q": "Ich sehe mein Paket nicht",
+        "a": "Prüfe, ob die Nummer und das Paketdienst-Konto eingeschaltet sind, und zieh die Liste nach unten, um sie zu aktualisieren. Manche Paketdienste zeigen ein Paket erst an, nachdem es aufgegeben wurde."
+      },
+      {
+        "q": "Wie teile ich ein Paket?",
+        "a": "Öffne das Paket und wähle „Paket teilen“. Die andere Person öffnet die Datei in Multi Parcels oder scannt den QR-Code."
+      },
+      {
+        "q": "Ist das die offizielle App eines Paketdienstes?",
+        "a": "Nein. Multi Parcels ist eine unabhängige App und mit keinem Paketdienst verbunden."
+      }
+    ],
+    "write": "Schreib an"
+  }
+}

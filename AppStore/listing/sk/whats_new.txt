@@ -1,0 +1,5 @@
+- Zdieľanie zásielky s niekým ďalším - súborom, správou alebo QR kódom
+- Zámok aplikácie cez Face ID
+- 23 jazykov rozhrania
+- Nastavenia rozdelené do kategórií
+- Sprievodca pri prvom spustení

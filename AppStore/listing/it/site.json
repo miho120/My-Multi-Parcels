@@ -1,0 +1,121 @@
+{
+  "seo": {
+    "title": "Multi Parcels - app di tracciamento pacchi per iPhone",
+    "description": "App per iPhone che traccia i pacchi da sola, dagli account dei corrieri e da più numeri. Ti ricorda il ritiro al locker e verso casa. Niente pubblicità.",
+    "heading": "Tracciamento automatico dei pacchi di tanti corrieri"
+  },
+  "tagline": "Collega una volta gli account dei corrieri e i pacchi si aggiungono da soli - da più numeri di telefono, in un unico elenco. L’app ti ricorda il ritiro quando passi dal locker o torni a casa.",
+  "labels": {
+    "features": "Cosa fa",
+    "privacy": "Informativa sulla privacy",
+    "support": "Assistenza",
+    "contact": "Contatti",
+    "store": "Scarica su App Store",
+    "soon": "Prossimamente su App Store",
+    "languages": "Lingue",
+    "home": "Home",
+    "independent": "App indipendente. Non è collegata a nessun corriere. I nomi delle aziende appartengono ai rispettivi proprietari.",
+    "requires": "Richiede iOS 26. Solo per iPhone.",
+    "updated": "Ultimo aggiornamento"
+  },
+  "privacy": [
+    {
+      "h": "In breve",
+      "p": [
+        "Multi Parcels non ha un server proprio. Lo sviluppatore dell’app non raccoglie i tuoi dati, non vi ha accesso e non li passa a nessuno. Nell’app non ci sono pubblicità né strumenti di tracciamento."
+      ]
+    },
+    {
+      "h": "Cosa resta sul telefono",
+      "p": [
+        "I numeri di telefono e i loro nomi, l’elenco dei pacchi con la cronologia, le impostazioni e il luogo indicato come casa sono salvati sul tuo dispositivo.",
+        "I dati di accesso agli account dei corrieri sono nel portachiavi di iOS e non lasciano questo dispositivo."
+      ]
+    },
+    {
+      "h": "iCloud",
+      "p": [
+        "Se lasci attiva la sincronizzazione, i numeri, i loro nomi, le impostazioni, l’elenco degli account e i pacchi aggiunti a mano finiscono nel tuo iCloud privato. È il tuo account Apple - lo sviluppatore dell’app non vi ha accesso. Puoi disattivare la sincronizzazione nelle impostazioni dell’app."
+      ]
+    },
+    {
+      "h": "Collegamenti con i corrieri",
+      "p": [
+        "Per mostrare i pacchi, l’app si collega direttamente ai servizi dei corrieri a cui accedi o di cui inserisci un numero di tracciamento. A loro arriva quello che inserisci anche nelle loro app: numero di telefono o e-mail, codice ricevuto via SMS, numeri di tracciamento.",
+        "Ogni corriere tratta questi dati secondo la propria informativa sulla privacy."
+      ]
+    },
+    {
+      "h": "Posizione",
+      "p": [
+        "L’app chiede la posizione solo se attivi i promemoria per luogo (vicino a un punto di ritiro o al rientro a casa) oppure l’apertura da remoto dello scomparto. La posizione viene controllata sul telefono.",
+        "Un’eccezione: quando apri uno scomparto da remoto, la tua posizione viene inviata al corriere, perché il suo servizio lo richiede."
+      ]
+    },
+    {
+      "h": "Notifiche e Face ID",
+      "p": [
+        "Le notifiche vengono create sul telefono - l’app non ha un server per le notifiche.",
+        "Face ID e Touch ID sono verificati da iOS. L’app riceve solo la risposta: sì o no."
+      ]
+    },
+    {
+      "h": "Condivisione di un pacco",
+      "p": [
+        "Quando condividi un pacco, scegli tu a chi mandarlo e come. Il messaggio contiene i dati di quel solo pacco. Il codice di ritiro e il tuo numero di telefono vengono inclusi solo se li selezioni."
+      ]
+    },
+    {
+      "h": "Diagnostica",
+      "p": [
+        "Il report di diagnostica viene creato sul telefono e ne esce solo se sei tu a inviarlo a qualcuno. Al suo interno numeri di telefono e codici sono nascosti."
+      ]
+    },
+    {
+      "h": "Eliminazione dei dati",
+      "p": [
+        "Elimina l’app e i dati spariscono dal telefono. La copia su iCloud si elimina dalle impostazioni di iCloud. Gli account presso i corrieri sono a parte - si eliminano presso il corriere."
+      ]
+    },
+    {
+      "h": "Modifiche",
+      "p": [
+        "Quando qualcosa cambia, su questa pagina compare una nuova versione con una nuova data."
+      ]
+    }
+  ],
+  "support": {
+    "intro": "Le domande più frequenti. Se qui non trovi la risposta, scrivici.",
+    "faq": [
+      {
+        "q": "Come si aggiungono i pacchi?",
+        "a": "Aggiungi un numero di telefono, poi accedi a un corriere. I pacchi compaiono da soli. Puoi anche aggiungere una singola spedizione con il suo numero di tracciamento."
+      },
+      {
+        "q": "Come funzionano i promemoria di ritiro?",
+        "a": "L’app ti ricorda un pacco in tre situazioni: quando sei vicino al locker o al punto di ritiro dove ti aspetta, quando torni a casa e quando sta per scadere il termine di ritiro. Puoi attivare i promemoria in Impostazioni: Notifiche e Promemoria per luogo. A tenere d’occhio le zone è il sistema del telefono - l’app non traccia la tua posizione e non deve restare aperta."
+      },
+      {
+        "q": "Posso ritirare i pacchi di un familiare?",
+        "a": "Sì, con il suo consenso. Aggiungi il suo numero di telefono come numero a parte e accedi al suo account presso il corriere, per esempio con il codice SMS che riceverà. I suoi pacchi compaiono sul tuo telefono con un nome e un colore propri, e i promemoria ti aiutano a ritirarli strada facendo."
+      },
+      {
+        "q": "Un corriere chiede di accedere di nuovo",
+        "a": "Le sessioni dei corrieri scadono. Apri la scheda Numeri e accedi di nuovo."
+      },
+      {
+        "q": "Non vedo il mio pacco",
+        "a": "Controlla che il numero e l’account del corriere siano attivi, poi trascina l’elenco verso il basso per aggiornarlo. Alcuni corrieri mostrano il pacco solo dopo che è stato spedito."
+      },
+      {
+        "q": "Come si condivide un pacco?",
+        "a": "Apri il pacco e scegli Condividi pacco. L’altra persona apre il file in Multi Parcels oppure inquadra il codice QR."
+      },
+      {
+        "q": "È l’app ufficiale di un corriere?",
+        "a": "No. Multi Parcels è un’app indipendente, non collegata a nessun corriere."
+      }
+    ],
+    "write": "Scrivi all’indirizzo"
+  }
+}

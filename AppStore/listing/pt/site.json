@@ -1,0 +1,121 @@
+{
+  "seo": {
+    "title": "Multi Parcels - app para seguir encomendas no iPhone",
+    "description": "App para iPhone que segue encomendas sozinha, das contas das transportadoras e de vários números. Lembretes no cacifo e a caminho de casa. Sem publicidade.",
+    "heading": "Seguimento automático de encomendas de várias transportadoras"
+  },
+  "tagline": "Ligue as contas das transportadoras uma vez e as encomendas aparecem sozinhas - de vários números de telefone, numa só lista. A aplicação envia um lembrete de recolha quando passa pelo cacifo ou chega a casa.",
+  "labels": {
+    "features": "O que faz",
+    "privacy": "Política de privacidade",
+    "support": "Ajuda",
+    "contact": "Contacto",
+    "store": "Descarregar na App Store",
+    "soon": "Brevemente na App Store",
+    "languages": "Idiomas",
+    "home": "Página inicial",
+    "independent": "Aplicação independente. Não está associada a nenhuma transportadora. Os nomes das empresas pertencem aos respetivos proprietários.",
+    "requires": "Requer iOS 26. Apenas para iPhone.",
+    "updated": "Última atualização"
+  },
+  "privacy": [
+    {
+      "h": "Em resumo",
+      "p": [
+        "O Multi Parcels não tem servidor próprio. O programador da aplicação não recolhe os seus dados, não tem acesso a eles e não os transmite a ninguém. A aplicação não tem publicidade nem ferramentas de rastreio."
+      ]
+    },
+    {
+      "h": "O que fica no telemóvel",
+      "p": [
+        "Os números de telefone e os respetivos nomes, a lista de encomendas com o histórico, as definições e o local marcado como casa ficam guardados no seu dispositivo.",
+        "Os dados de início de sessão nas contas das transportadoras ficam no porta-chaves do iOS e não saem deste dispositivo."
+      ]
+    },
+    {
+      "h": "iCloud",
+      "p": [
+        "Se deixar a sincronização ativada, os números, os respetivos nomes, as definições, a lista de contas e as encomendas adicionadas manualmente vão para o seu iCloud privado. É a sua conta Apple - o programador da aplicação não tem acesso a ela. Pode desativar a sincronização nas definições da aplicação."
+      ]
+    },
+    {
+      "h": "Ligações às transportadoras",
+      "p": [
+        "Para mostrar as encomendas, a aplicação liga-se diretamente aos serviços das transportadoras em que inicia sessão ou cujo número de seguimento introduz. Chega-lhes o mesmo que indica nas aplicações delas: número de telefone ou e-mail, código do SMS, números de seguimento.",
+        "Cada transportadora trata estes dados de acordo com a sua própria política de privacidade."
+      ]
+    },
+    {
+      "h": "Localização",
+      "p": [
+        "A aplicação só pede a localização se ativar os lembretes por localização (perto de um ponto de recolha ou ao chegar a casa) ou a abertura remota do compartimento. A posição é verificada no telemóvel.",
+        "Uma exceção: quando abre um compartimento remotamente, a sua posição é enviada à transportadora, porque o serviço dela assim o exige."
+      ]
+    },
+    {
+      "h": "Notificações e Face ID",
+      "p": [
+        "As notificações são criadas no telemóvel - a aplicação não tem servidor de notificações.",
+        "O Face ID e o Touch ID são verificados pelo iOS. A aplicação recebe apenas a resposta: sim ou não."
+      ]
+    },
+    {
+      "h": "Partilha de uma encomenda",
+      "p": [
+        "Quando partilha uma encomenda, é você quem escolhe a quem a envia e como. A mensagem contém os dados apenas dessa encomenda. O código de recolha e o seu número de telefone só são incluídos se os selecionar."
+      ]
+    },
+    {
+      "h": "Diagnóstico",
+      "p": [
+        "O relatório de diagnóstico é criado no telemóvel e só sai dele se for você a enviá-lo a alguém. Os números de telefone e os códigos aparecem ocultos no relatório."
+      ]
+    },
+    {
+      "h": "Eliminação dos dados",
+      "p": [
+        "Apague a aplicação e os dados desaparecem do telemóvel. A cópia no iCloud apaga-se nas definições do iCloud. As contas nas transportadoras são separadas - eliminam-se junto de cada transportadora."
+      ]
+    },
+    {
+      "h": "Alterações",
+      "p": [
+        "Quando algo mudar, esta página passa a mostrar uma nova versão com uma nova data."
+      ]
+    }
+  ],
+  "support": {
+    "intro": "As perguntas mais frequentes. Se não encontrar aqui a resposta, escreva-nos.",
+    "faq": [
+      {
+        "q": "Como adiciono encomendas?",
+        "a": "Adicione um número de telefone e depois inicie sessão numa transportadora. As encomendas aparecem sozinhas. Também pode adicionar uma única encomenda pelo número de seguimento."
+      },
+      {
+        "q": "Como funcionam os lembretes de recolha?",
+        "a": "A aplicação envia um lembrete sobre a encomenda em três situações: quando está perto do cacifo ou do ponto de recolha onde ela está à espera, quando chega a casa e quando o prazo de recolha está a terminar. Ative os lembretes nas Definições: Notificações e Lembretes por localização. Quem vigia as zonas é o sistema do telemóvel - a aplicação não segue a sua posição e não precisa de estar aberta."
+      },
+      {
+        "q": "Posso recolher as encomendas de um familiar?",
+        "a": "Sim, com o consentimento dessa pessoa. Adicione o número de telefone dela como um número separado e inicie sessão na conta que ela tem na transportadora, por exemplo com o código do SMS que ela vai receber. As encomendas dela aparecem no seu telemóvel com nome e cor próprios, e os lembretes ajudam a recolhê-las pelo caminho."
+      },
+      {
+        "q": "A transportadora pede para iniciar sessão novamente",
+        "a": "As sessões das transportadoras expiram. Abra o separador Números e inicie sessão novamente."
+      },
+      {
+        "q": "Não vejo a minha encomenda",
+        "a": "Verifique se o número e a conta da transportadora estão ativados e puxe a lista para baixo para a atualizar. Algumas transportadoras só mostram a encomenda depois de esta ser enviada."
+      },
+      {
+        "q": "Como partilho uma encomenda?",
+        "a": "Abra a encomenda e escolha Partilhar encomenda. A outra pessoa abre o ficheiro no Multi Parcels ou lê o código QR."
+      },
+      {
+        "q": "Esta é a aplicação oficial de uma transportadora?",
+        "a": "Não. O Multi Parcels é uma aplicação independente, sem ligação a nenhuma transportadora."
+      }
+    ],
+    "write": "Escreva para"
+  }
+}

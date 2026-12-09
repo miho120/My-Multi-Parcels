@@ -1,0 +1,121 @@
+{
+  "seo": {
+    "title": "Multi Parcels - automatisch pakket volgen, app voor iPhone",
+    "description": "iPhone-app die je pakketten zelf volgt, via je accounts bij vervoerders en meerdere nummers. Herinnering bij de automaat en op weg naar huis. Geen reclame.",
+    "heading": "Automatisch pakketten volgen bij veel vervoerders"
+  },
+  "tagline": "Koppel je accounts bij vervoerders één keer en je pakketten verschijnen vanzelf - van meerdere telefoonnummers, in één lijst. De app herinnert je aan het afhalen als je de automaat passeert of thuiskomt.",
+  "labels": {
+    "features": "Wat de app kan",
+    "privacy": "Privacybeleid",
+    "support": "Hulp",
+    "contact": "Contact",
+    "store": "Download in de App Store",
+    "soon": "Binnenkort in de App Store",
+    "languages": "Talen",
+    "home": "Startpagina",
+    "independent": "Onafhankelijke app. Niet gelieerd aan een vervoerder. Bedrijfsnamen zijn van hun eigenaren.",
+    "requires": "Vereist iOS 26. Alleen voor iPhone.",
+    "updated": "Laatst gewijzigd"
+  },
+  "privacy": [
+    {
+      "h": "In het kort",
+      "p": [
+        "Multi Parcels heeft geen eigen server. De maker van de app verzamelt je gegevens niet, kan er niet bij en geeft ze aan niemand door. De app bevat geen reclame en geen trackers."
+      ]
+    },
+    {
+      "h": "Wat op je telefoon blijft",
+      "p": [
+        "Telefoonnummers en hun namen, de lijst met pakketten en hun geschiedenis, instellingen en de plek die je als thuis hebt gemarkeerd, staan op je apparaat.",
+        "Inloggegevens voor accounts bij vervoerders staan in de iOS-sleutelhanger en verlaten dit apparaat niet."
+      ]
+    },
+    {
+      "h": "iCloud",
+      "p": [
+        "Als je synchronisatie aan laat staan, gaan je nummers, hun namen, instellingen, de lijst met accounts en handmatig toegevoegde pakketten naar je eigen privé-iCloud. Dat is jouw Apple-account - de maker van de app kan er niet bij. Synchronisatie zet je uit in de instellingen van de app."
+      ]
+    },
+    {
+      "h": "Verbindingen met vervoerders",
+      "p": [
+        "Om je pakketten te tonen, maakt de app rechtstreeks verbinding met de diensten van de vervoerders waar je inlogt of waarvan je een trackingnummer invoert. Daar komt hetzelfde terecht als wat je in hun eigen apps invult: je telefoonnummer of e-mailadres, de code uit de sms en trackingnummers.",
+        "Elke vervoerder verwerkt deze gegevens volgens zijn eigen privacybeleid."
+      ]
+    },
+    {
+      "h": "Locatie",
+      "p": [
+        "De app vraagt alleen om je locatie als je locatieherinneringen (in de buurt van een afhaalpunt of bij thuiskomst) of het op afstand openen van een kluisje aanzet. Je positie wordt op je telefoon gecontroleerd.",
+        "Uitzondering: als je een kluisje op afstand opent, gaat je positie naar de vervoerder, omdat zijn dienst dat vereist."
+      ]
+    },
+    {
+      "h": "Meldingen en Face ID",
+      "p": [
+        "Meldingen worden op je telefoon gemaakt - de app heeft geen meldingsserver.",
+        "Face ID en Touch ID worden door iOS gecontroleerd. De app krijgt alleen het antwoord: ja of nee."
+      ]
+    },
+    {
+      "h": "Een pakket delen",
+      "p": [
+        "Als je een pakket deelt, kies je zelf naar wie en hoe je het stuurt. Het bericht bevat de gegevens van dat ene pakket. De afhaalcode en je telefoonnummer gaan alleen mee als je dat aanvinkt."
+      ]
+    },
+    {
+      "h": "Diagnose",
+      "p": [
+        "Het diagnoserapport wordt op je telefoon gemaakt en verlaat die alleen als je het zelf naar iemand stuurt. Telefoonnummers en codes zijn erin verborgen."
+      ]
+    },
+    {
+      "h": "Gegevens verwijderen",
+      "p": [
+        "Verwijder de app en de gegevens zijn van je telefoon verdwenen. De kopie in iCloud verwijder je in de iCloud-instellingen. Accounts bij vervoerders staan daar los van - die verwijder je bij de vervoerder."
+      ]
+    },
+    {
+      "h": "Wijzigingen",
+      "p": [
+        "Als er iets verandert, komt op deze pagina een nieuwe versie met een nieuwe datum."
+      ]
+    }
+  ],
+  "support": {
+    "intro": "De meestgestelde vragen. Staat het antwoord er niet bij, stuur dan een bericht.",
+    "faq": [
+      {
+        "q": "Hoe voeg ik pakketten toe?",
+        "a": "Voeg een telefoonnummer toe en log daarna in bij een vervoerder. Je pakketten verschijnen vanzelf. Een losse zending kun je ook toevoegen met het trackingnummer."
+      },
+      {
+        "q": "Hoe werken de herinneringen om af te halen?",
+        "a": "De app herinnert je in drie situaties aan een pakket: als je in de buurt bent van de automaat of het afhaalpunt waar het klaarligt, als je thuiskomt en als de afhaaltermijn bijna verloopt. Je zet dit aan in Instellingen: Meldingen en Locatieherinneringen. Het systeem van je telefoon bewaakt de gebieden - de app volgt je positie niet en hoeft niet geopend te zijn."
+      },
+      {
+        "q": "Kan ik pakketten van een gezinslid afhalen?",
+        "a": "Ja, met toestemming van je gezinslid. Voeg het telefoonnummer toe als apart nummer en log in op het account van je gezinslid bij de vervoerder, bijvoorbeeld met de sms-code die hij of zij ontvangt. De pakketten verschijnen bij jou met een eigen naam en kleur, en de herinneringen helpen je om ze onderweg af te halen."
+      },
+      {
+        "q": "Een vervoerder vraagt me opnieuw in te loggen",
+        "a": "Sessies bij vervoerders verlopen. Ga naar het tabblad Nummers en log opnieuw in."
+      },
+      {
+        "q": "Ik zie mijn pakket niet",
+        "a": "Controleer of het nummer en het account bij de vervoerder aanstaan en trek de lijst omlaag om te verversen. Sommige vervoerders tonen een pakket pas nadat het is verzonden."
+      },
+      {
+        "q": "Hoe deel ik een pakket?",
+        "a": "Open het pakket en kies Deel pakket. De ander opent het bestand in Multi Parcels of scant de QR-code."
+      },
+      {
+        "q": "Is dit de officiële app van een vervoerder?",
+        "a": "Nee. Multi Parcels is een onafhankelijke app en is niet gelieerd aan een vervoerder."
+      }
+    ],
+    "write": "Mail naar"
+  }
+}

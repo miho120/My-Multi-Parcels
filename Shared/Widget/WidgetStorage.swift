@@ -1,4 +1,5 @@
 import Foundation
+import ParcelKit
 import ParcelAppCore
 
 /// Wspólny katalog aplikacji i widżetu (grupa aplikacji) z plikiem danych widżetu.
@@ -24,6 +25,14 @@ enum WidgetStorage {
     static func load() -> WidgetData? {
         guard let url = fileURL, let data = try? Data(contentsOf: url) else { return nil }
         return try? AppJSON.decode(WidgetData.self, from: data)
+    }
+
+    /// Wczytuje dane i ustawia język interfejsu wybrany w aplikacji (bez danych — najlepiej pasujący do systemu).
+    /// Widżet działa w osobnym procesie, więc język musi ustawić sam, zanim ułoży jakikolwiek tekst.
+    static func loadApplyingLanguage() -> WidgetData? {
+        let data: WidgetData? = load()
+        L10n.use(WidgetData.language(of: data, preferred: Locale.preferredLanguages))
+        return data
     }
 
     /// Zapisuje dane widżetu. Zwraca `true` tylko wtedy, gdy zawartość pliku się zmieniła.

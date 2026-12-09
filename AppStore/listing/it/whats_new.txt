@@ -1,0 +1,5 @@
+- Condivisione di un pacco con un’altra persona - con un file, un messaggio o un codice QR
+- Blocco app con Face ID
+- Interfaccia in 23 lingue
+- Impostazioni ordinate per categorie
+- Tutorial al primo avvio

@@ -3,9 +3,16 @@ import ParcelKit
 
 /// Kolorowa etykieta numeru telefonu na karcie paczki.
 public struct ProfileTag: Hashable, Sendable, Identifiable {
+    /// Początek identyfikatora etykiety paczki udostępnionej przez inną osobę.
+    public static let sharedPrefix = "shared:"
+    public static let sharedColorHex = "#8E8E93"
+
     public var id: String
     public var name: String
     public var colorHex: String
+
+    /// Etykieta z numerem osoby, która udostępniła paczkę — nie numerem użytkownika.
+    public var isShared: Bool { id.hasPrefix(ProfileTag.sharedPrefix) }
 
     public init(id: String, name: String, colorHex: String) {
         self.id = id
@@ -59,6 +66,9 @@ public struct ParcelRowModel: Identifiable, Hashable, Sendable {
     public var isUnread: Bool
     public var hasCustomName: Bool
     public var eta: ETAEstimate?
+
+    /// Paczka udostępniona przez inną osobę (etykieta pokazuje jej numer).
+    public var isShared: Bool { tags.contains(where: \.isShared) }
 }
 
 /// Sekcja listy (grupa paczek).
@@ -151,7 +161,8 @@ public enum ListOrganizer {
                 continue
             }
             let hidden = isHidden(tracked, override: override, settings: input.settings, now: input.now)
-            let item = makeItem(tracked, override: override, profiles: profiles, hidden: hidden, input: input, formatter: formatter)
+            let item = makeItem(tracked, override: override, profiles: profiles, hidden: hidden, input: input, formatter: formatter,
+                                sharedOrigin: resolver.sharedOrigin(for: tracked))
             if hidden {
                 snapshot.hiddenCount += 1
                 if !input.prefs.showHidden {
@@ -226,19 +237,19 @@ public enum ListOrganizer {
     }
 
     static func makeItem(_ tracked: TrackedParcel, override: ParcelOverride?, profiles: [PhoneProfile], hidden: Bool,
-                         input: ListInput, formatter: DayFormatter) -> Item {
+                         input: ListInput, formatter: DayFormatter, sharedOrigin: SharedOrigin? = nil) -> Item {
         let parcel = tracked.parcel
         let now = input.now
         let customName = override?.customName?.nilIfBlank
         let outgoing = parcel.isOutgoing
         let title = customName ?? parcel.carrierTitle?.nilIfBlank ?? parcel.counterparty
-            ?? "\(outgoing ? "Przesyłka" : "Paczka") \(parcel.carrier.displayName)"
+            ?? (outgoing ? L("Przesyłka \(parcel.carrier.displayName)") : L("Paczka \(parcel.carrier.displayName)"))
         var subtitleParts: [String] = []
         if let counterparty = parcel.counterparty, counterparty != title {
-            subtitleParts.append("\(outgoing ? "do" : "od") \(counterparty)")
+            subtitleParts.append(outgoing ? L("do \(counterparty)") : L("od \(counterparty)"))
         }
         // Identyfikator zamówienia nic użytkownikowi nie mówi — numer pojawi się po nadaniu.
-        subtitleParts.append(parcel.isOrderPlaceholder ? "zamówienie" : shortNumber(parcel.trackingNumber))
+        subtitleParts.append(parcel.isOrderPlaceholder ? L("zamówienie") : shortNumber(parcel.trackingNumber))
         let finished = tracked.isFinished
 
         var eta: ETAEstimate?
@@ -253,59 +264,64 @@ public enum ListOrganizer {
         var timeKind = RowTimeKind.info
         var urgent = parcel.status == .exception
         if tracked.goneAt != nil, !parcel.status.isTerminal {
-            timeText = "Usunięta u przewoźnika"
+            timeText = L("Usunięta u przewoźnika")
             timeKind = .finished
         } else {
             switch parcel.status {
             case .readyForPickup where outgoing:
                 // Paczka czeka na odbiorcę — użytkownik nie ma tu nic do zrobienia.
                 if let stored = parcel.storedAt ?? parcel.statusChangedAt {
-                    timeText = "Czeka na odbiorcę od \(formatter.relativeDay(stored, now: now))"
+                    timeText = L("Czeka na odbiorcę od \(formatter.relativeDay(stored, now: now))")
                 } else {
-                    timeText = "Czeka na odbiorcę"
+                    timeText = L("Czeka na odbiorcę")
                 }
             case .readyForPickup:
                 if let deadline = parcel.pickupDeadline {
                     let hoursLeft = deadline.timeIntervalSince(now) / 3600
                     urgent = hoursLeft <= 24
                     if hoursLeft <= 0 {
-                        timeText = "Termin odbioru minął"
+                        timeText = L("Termin odbioru minął")
                     } else {
                         timeText = formatter.pickupDeadline(deadline, now: now)
                     }
                     timeKind = .deadline
                 } else if let stored = parcel.storedAt ?? parcel.statusChangedAt {
-                    timeText = "Czeka od \(formatter.relativeDay(stored, now: now))"
+                    timeText = L("Czeka od \(formatter.relativeDay(stored, now: now))")
                 } else {
-                    timeText = "Czeka na odbiór"
+                    timeText = L("Czeka na odbiór")
                 }
             case .delivered:
                 if let date = parcel.deliveredAt ?? parcel.statusChangedAt {
-                    timeText = "Doręczona \(formatter.relativeDay(date, now: now))"
+                    timeText = L("Doręczona \(formatter.relativeDay(date, now: now))")
                 }
                 timeKind = .finished
             case .returned:
-                timeText = parcel.statusChangedAt.map { "Zwrócona \(formatter.relativeDay($0, now: now))" }
+                timeText = parcel.statusChangedAt.map { L("Zwrócona \(formatter.relativeDay($0, now: now))") }
                 timeKind = .finished
             case .cancelled:
-                timeText = parcel.statusChangedAt.map { "Anulowana \(formatter.relativeDay($0, now: now))" }
+                timeText = parcel.statusChangedAt.map { L("Anulowana \(formatter.relativeDay($0, now: now))") }
                 timeKind = .finished
             case .created:
-                timeText = outgoing ? "Do nadania" : "Czeka na nadanie"
+                timeText = outgoing ? L("Do nadania") : L("Czeka na nadanie")
             case .inTransit, .outForDelivery, .exception, .unknown:
                 if let eta {
-                    timeText = PolishText.capitalized(formatter.etaText(eta, now: now))
+                    timeText = Phrases.capitalized(formatter.etaText(eta, now: now))
                     timeKind = eta.isEstimated ? .estimated : .eta
                 } else if let changed = parcel.statusChangedAt {
-                    timeText = "Zmiana \(formatter.ago(changed, now: now))"
+                    timeText = L("Zmiana \(formatter.ago(changed, now: now))")
                 }
             }
         }
 
-        let tags = profiles.map { ProfileTag(id: $0.id, name: $0.displayName, colorHex: $0.colorHex) }
+        var tags = profiles.map { ProfileTag(id: $0.id, name: $0.displayName, colorHex: $0.colorHex) }
+        // Paczka udostępniona przez kogoś: zamiast własnego numeru pokazujemy numer tej osoby.
+        if tags.isEmpty, let origin = sharedOrigin {
+            tags = [ProfileTag(id: ProfileTag.sharedPrefix + (origin.phone ?? ""), name: origin.label, colorHex: ProfileTag.sharedColorHex)]
+        }
         // Opis od przewoźnika bywa długi („Umieszczona w automacie Paczkomat…”) — na etykiecie statusu zostaje wtedy
         // krótka nazwa znormalizowanego statusu, a pełny opis jest na osi czasu.
-        var statusText = parcel.statusText?.nilIfBlank ?? StatusNormalizer.displayText(raw: parcel.rawStatus, carrier: parcel.carrier, status: parcel.status)
+        var statusText = LT(parcel.statusText?.nilIfBlank
+            ?? StatusNormalizer.displayText(raw: parcel.rawStatus, carrier: parcel.carrier, status: parcel.status))
         if statusText.count > ListOrganizer.statusTextLimit {
             statusText = parcel.status.label
         }
@@ -316,7 +332,7 @@ public enum ListOrganizer {
         // korzystają z niego widżet i szczegóły paczki, a wiersz listy sam pomija termin powtórzony w etykiecie.
         var etaLabel: String?
         if input.settings.showETALabel, code == nil, let eta {
-            etaLabel = PolishText.capitalized(formatter.etaText(eta, now: now))
+            etaLabel = Phrases.capitalized(formatter.etaText(eta, now: now))
         }
         let row = ParcelRowModel(
             id: tracked.id,
@@ -479,13 +495,13 @@ public enum ListOrganizer {
 
         func title(for direction: ParcelDirection) -> String {
             switch self {
-            case .pickup: return direction == .outgoing ? "Do nadania" : "Do odbioru"
-            case .today: return "Dziś"
-            case .tomorrow: return "Jutro"
-            case .soon: return "Najbliższe dni"
-            case .later: return "Później"
-            case .noDate: return "Bez terminu"
-            case .finished: return "Zakończone"
+            case .pickup: return direction == .outgoing ? L("Do nadania") : L("Do odbioru")
+            case .today: return L("Dziś")
+            case .tomorrow: return L("Jutro")
+            case .soon: return L("Najbliższe dni")
+            case .later: return L("Później")
+            case .noDate: return L("Bez terminu")
+            case .finished: return L("Zakończone")
             }
         }
 
@@ -516,15 +532,15 @@ public enum ListOrganizer {
     static func statusSectionTitle(rank: Int, direction: ParcelDirection = .incoming) -> (title: String, symbol: String) {
         let outgoing = direction == .outgoing
         switch rank {
-        case 0: return outgoing ? ("Do nadania", ParcelStatus.created.symbol) : ("Do odbioru", ParcelStatus.readyForPickup.symbol)
-        case 1: return ("Wymaga uwagi", ParcelStatus.exception.symbol)
-        case 2: return ("W doręczeniu", ParcelStatus.outForDelivery.symbol)
-        case 3: return ("W drodze", ParcelStatus.inTransit.symbol)
-        case 4: return outgoing ? ("Czeka na odbiorcę", ParcelStatus.readyForPickup.symbol)
-                                : ("Czeka na nadanie", ParcelStatus.created.symbol)
-        case 5: return ("Status nieznany", ParcelStatus.unknown.symbol)
-        case 6: return ("Doręczone", ParcelStatus.delivered.symbol)
-        default: return ("Zwroty i anulowane", ParcelStatus.returned.symbol)
+        case 0: return outgoing ? (L("Do nadania"), ParcelStatus.created.symbol) : (L("Do odbioru"), ParcelStatus.readyForPickup.symbol)
+        case 1: return (L("Wymaga uwagi"), ParcelStatus.exception.symbol)
+        case 2: return (L("W doręczeniu"), ParcelStatus.outForDelivery.symbol)
+        case 3: return (L("W drodze"), ParcelStatus.inTransit.symbol)
+        case 4: return outgoing ? (L("Czeka na odbiorcę"), ParcelStatus.readyForPickup.symbol)
+                                : (L("Czeka na nadanie"), ParcelStatus.created.symbol)
+        case 5: return (L("Status nieznany"), ParcelStatus.unknown.symbol)
+        case 6: return (L("Doręczone"), ParcelStatus.delivered.symbol)
+        default: return (L("Zwroty i anulowane"), ParcelStatus.returned.symbol)
         }
     }
 
@@ -551,8 +567,15 @@ public enum ListOrganizer {
                 sections.append(section(id: "profile:\(profile.id)", title: profile.displayName, colorHex: profile.colorHex,
                                         symbol: "phone.fill", members))
             }
+            // Paczki udostępnione przez inne osoby: osobna grupa, bo ich numery nie należą do użytkownika.
+            let shared = remaining.filter { $0.row.isShared }
+            if !shared.isEmpty {
+                remaining.removeAll { $0.row.isShared }
+                sections.append(section(id: "profile:shared", title: L("Udostępnione"), colorHex: ProfileTag.sharedColorHex,
+                                        symbol: "square.and.arrow.down", shared))
+            }
             if !remaining.isEmpty {
-                sections.append(section(id: "profile:none", title: "Bez numeru", symbol: "number", remaining))
+                sections.append(section(id: "profile:none", title: L("Bez numeru"), symbol: "number", remaining))
             }
             return sections
         case .carrier:
@@ -586,6 +609,7 @@ public struct ProfileResolver: Sendable {
     private let accountProfile: [String: String]
     private let manualProfile: [String: String]
     private let profileByPhone: [String: String]
+    private let sharedOrigins: [String: SharedOrigin]
 
     public init(profiles: [PhoneProfile], accounts: [CarrierAccount], manual: [ManualParcel]) {
         sortedProfiles = profiles.sorted { lhs, rhs in
@@ -603,11 +627,25 @@ public struct ProfileResolver: Sendable {
             }
         }
         manualProfile = byManual
+        var shared: [String: SharedOrigin] = [:]
+        for parcel in manual {
+            if let origin = parcel.sharedFrom {
+                shared[parcel.id] = origin
+            }
+        }
+        sharedOrigins = shared
         var byPhone: [String: String] = [:]
         for profile in profiles where byPhone[profile.phone] == nil {
             byPhone[profile.phone] = profile.id
         }
         profileByPhone = byPhone
+    }
+
+    /// Skąd przyszła paczka dodana z udostępnienia; `nil` dla pozostałych oraz dla paczek, które użytkownik
+    /// ma też na własnym koncie przewoźnika.
+    public func sharedOrigin(for tracked: TrackedParcel) -> SharedOrigin? {
+        guard tracked.accountIDs.isEmpty else { return nil }
+        return sharedOrigins[tracked.id]
     }
 
     /// Numery paczki w kolejności ustawionej przez użytkownika.

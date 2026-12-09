@@ -1,0 +1,1 @@
+Połącz konta przewoźników raz, a paczki dodają się same - z kilku numerów, na jednej liście. Aplikacja przypomni o odbiorze, gdy mijasz automat albo wracasz do domu.

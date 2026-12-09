@@ -1,0 +1,41 @@
+{
+  "slides": [
+    {
+      "title": "Visas pakas. Viens saraksts.",
+      "text": "Automātiska paku izsekošana - daudzi pārvadātāji un vairāki numuri."
+    },
+    {
+      "title": "Pakas parādās pašas",
+      "text": "Pievienojiet pārvadātājus vienreiz - savam, darba un tuvinieku numuram."
+    },
+    {
+      "title": "Saņemiet pa ceļam",
+      "text": "Atgādinājums, ejot garām pakomātam, kurā gaida paka, vai dodoties mājup."
+    },
+    {
+      "title": "Saņemšanas kods pa rokai",
+      "text": "Kods, QR, termiņš un ceļš līdz pakomātam vienā ekrānā."
+    },
+    {
+      "title": "Pakas sākuma ekrānā",
+      "text": "Logrīki rāda, kas gaida un kas ir ceļā."
+    },
+    {
+      "title": "Nododiet paku tālāk",
+      "text": "Kopīgojiet to ar tuviniekiem - ar saņemšanas kodu vai bez tā."
+    },
+    {
+      "title": "Jūsu dati paliek pie jums",
+      "text": "Bez sava servera un bez reklāmām. Ar Face ID bloķēšanu."
+    }
+  ],
+  "demo": {
+    "shoes": "Skriešanas apavi",
+    "books": "Grāmatas",
+    "catfood": "Kaķu barība",
+    "bike": "Velosipēda daļas",
+    "headphones": "Austiņas",
+    "lamp": "Galda lampa",
+    "gift": "Dāvana Līgai"
+  }
+}

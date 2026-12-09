@@ -1,0 +1,41 @@
+{
+  "slides": [
+    {
+      "title": "Kaikki paketit. Yksi lista.",
+      "text": "Automaattinen paketin seuranta - monta kuljetusyhtiötä, monta numeroa."
+    },
+    {
+      "title": "Paketit ilmestyvät itsestään",
+      "text": "Yhdistä kuljetusyhtiöt kerran: oma numero, työnumero ja läheisten numerot."
+    },
+    {
+      "title": "Nouda matkan varrelta",
+      "text": "Muistutus, kun ohitat automaatin, jossa pakettisi odottaa, tai palaat kotiin."
+    },
+    {
+      "title": "Noutokoodi aina käsillä",
+      "text": "Koodi, QR, noutoaika ja reitti automaatille samalla näytöllä."
+    },
+    {
+      "title": "Paketit Koti-valikossa",
+      "text": "Widgetit näyttävät, mikä odottaa noutoa ja mikä on matkalla."
+    },
+    {
+      "title": "Jaa paketti eteenpäin",
+      "text": "Jaa se läheisille - noutokoodin kanssa tai ilman."
+    },
+    {
+      "title": "Tietosi pysyvät sinulla",
+      "text": "Ei omaa palvelinta, ei mainoksia. Lukitus Face ID:llä."
+    }
+  ],
+  "demo": {
+    "shoes": "Juoksukengät",
+    "books": "Kirjat",
+    "catfood": "Kissanruoka",
+    "bike": "Pyörän osat",
+    "headphones": "Kuulokkeet",
+    "lamp": "Pöytälamppu",
+    "gift": "Lahja Ainolle"
+  }
+}

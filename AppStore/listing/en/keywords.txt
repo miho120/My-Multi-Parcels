@@ -1,0 +1,1 @@
+courier,locker,pickup,code,shipment,order,post,mail,returns,track,status,number,poland,sms,qr,widget

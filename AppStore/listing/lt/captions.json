@@ -1,0 +1,41 @@
+{
+  "slides": [
+    {
+      "title": "Visos siuntos. Vienas sąrašas.",
+      "text": "Automatinis siuntų sekimas - daug vežėjų ir keli numeriai."
+    },
+    {
+      "title": "Siuntos atsiranda pačios",
+      "text": "Prijunkite vežėjus vieną kartą - savo, darbo ir artimųjų numeriams."
+    },
+    {
+      "title": "Atsiimkite pakeliui",
+      "text": "Priminimas, kai einate pro paštomatą, kur laukia siunta, ar grįžtate namo."
+    },
+    {
+      "title": "Atsiėmimo kodas po ranka",
+      "text": "Kodas, QR, terminas ir kelias iki paštomato viename ekrane."
+    },
+    {
+      "title": "Siuntos pradžios ekrane",
+      "text": "Valdikliai rodo, kas laukia ir kas pakeliui."
+    },
+    {
+      "title": "Perduokite siuntą kitam",
+      "text": "Bendrinkite ją su artimaisiais - su atsiėmimo kodu arba be jo."
+    },
+    {
+      "title": "Jūsų duomenys lieka pas jus",
+      "text": "Be savo serverio ir be reklamų. Su „Face ID“ užraktu."
+    }
+  ],
+  "demo": {
+    "shoes": "Bėgimo bateliai",
+    "books": "Knygos",
+    "catfood": "Kačių ėdalas",
+    "bike": "Dviračio dalys",
+    "headphones": "Ausinės",
+    "lamp": "Stalinė lempa",
+    "gift": "Dovana Ievai"
+  }
+}

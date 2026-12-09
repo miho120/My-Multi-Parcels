@@ -73,7 +73,8 @@ struct CarrierIcon: View {
     private static let cornerRatio: CGFloat = 0.28
 
     static func image(for carrier: Carrier) -> UIImage? {
-        UIImage(named: "icon-" + carrier.rawValue)
+        guard BrandMarks.isEnabled else { return nil }
+        return UIImage(named: "icon-" + carrier.rawValue)
     }
 
     /// Znak pomniejszony do pozycji menu. Menu systemowe rysuje obraz w jego własnym rozmiarze i nie przycina
@@ -108,7 +109,7 @@ struct CarrierBadge: View {
 
     @ViewBuilder
     private var badge: some View {
-        if let image = UIImage(named: carrier.skin.logoAsset) {
+        if BrandMarks.isEnabled, let image = UIImage(named: carrier.skin.logoAsset) {
             Image(uiImage: image)
                 .resizable()
                 .widgetAccentedRenderingMode(.fullColor)

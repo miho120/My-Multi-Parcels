@@ -1,0 +1,69 @@
+{
+  "strings": {
+    "date.short": "%1$@, %2$@ %3$@",
+    "date.short.year": "%1$@, %2$@ %3$@ %4$@",
+    "date.full": "%1$@, %2$@ %3$@ %4$@",
+    "date.day.time": "%1$@, %2$@",
+    "distance.km.decimal": "%1$@,%2$@ km"
+  },
+  "plurals": {
+    "parcels": {
+      "one": "%@ paczka",
+      "few": "%@ paczki",
+      "many": "%@ paczek"
+    },
+    "days": {
+      "one": "%@ dzień",
+      "few": "%@ dni",
+      "many": "%@ dni"
+    },
+    "accounts": {
+      "one": "%@ konto",
+      "few": "%@ konta",
+      "many": "%@ kont"
+    },
+    "numbers": {
+      "one": "%@ numer",
+      "few": "%@ numery",
+      "many": "%@ numerów"
+    },
+    "days.ago": {
+      "one": "%@ dzień temu",
+      "few": "%@ dni temu",
+      "many": "%@ dni temu"
+    },
+    "in.days": {
+      "one": "za %@ dzień",
+      "few": "za %@ dni",
+      "many": "za %@ dni"
+    },
+    "parcels.waiting.nearby": {
+      "one": "%@ paczka czeka w pobliżu",
+      "few": "%@ paczki czekają w pobliżu",
+      "many": "%@ paczek czeka w pobliżu"
+    },
+    "more.points": {
+      "one": "i jeszcze %@ punkt",
+      "few": "i jeszcze %@ punkty",
+      "many": "i jeszcze %@ punktów"
+    },
+    "parcels.to.collect": {
+      "one": "Masz %@ paczkę do odbioru",
+      "few": "Masz %@ paczki do odbioru",
+      "many": "Masz %@ paczek do odbioru"
+    },
+    "more.parcels": {
+      "one": "i jeszcze %@ paczka",
+      "few": "i jeszcze %@ paczki",
+      "many": "i jeszcze %@ paczek"
+    }
+  },
+  "system": {
+    "CFBundleDisplayName": "Multi Parcels",
+    "NSFaceIDUsageDescription": "Multi Parcels używa Face ID, żeby aplikację z kodami odbioru paczek mogła otworzyć tylko uprawniona osoba.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "Ze zgodą „Zawsze” Multi Parcels może przypominać o czekających paczkach w pobliżu punktu odbioru albo po powrocie do domu także wtedy, gdy aplikacja nie jest otwarta. Pozycję odczytuje tylko przy zdalnym otwieraniu skrytki i przy zapisywaniu miejsca „dom”.",
+    "NSLocationWhenInUseUsageDescription": "Multi Parcels używa lokalizacji, żeby zdalnie otworzyć skrytkę dopiero wtedy, gdy stoisz przy automacie, oraz żeby przypomnieć o czekających paczkach w pobliżu punktu odbioru albo po powrocie do domu.",
+    "Odśwież paczki": "Odśwież paczki",
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach."
+  }
+}

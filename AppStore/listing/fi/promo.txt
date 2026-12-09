@@ -1,0 +1,1 @@
+Yhdistä kuljetusyhtiöiden tilit kerran, ja paketit ilmestyvät itsestään - monta numeroa, yksi lista. Sovellus muistuttaa noudosta, kun ohitat automaatin tai tulet kotiin.

@@ -24,7 +24,7 @@ struct DiagnosticsScreen: View {
                 .dsFormRow()
         }
         .dsForm()
-        .navigationTitle("Dziennik")
+        .navigationTitle(L("Dziennik"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -33,17 +33,17 @@ struct DiagnosticsScreen: View {
                         UIPasteboard.general.string = reportText
                         copied.toggle()
                     } label: {
-                        Label("Kopiuj raport", systemImage: "doc.on.doc")
+                        Label(L("Kopiuj raport"), systemImage: "doc.on.doc")
                     }
                     Button(role: .destructive) {
                         store.clearLog()
                         store.deps.httpLog?.clear()
                         httpEntries = []
                     } label: {
-                        Label("Wyczyść dziennik", systemImage: "trash")
+                        Label(L("Wyczyść dziennik"), systemImage: "trash")
                     }
                 } label: {
-                    Label("Więcej", systemImage: "ellipsis")
+                    Label(L("Więcej"), systemImage: "ellipsis")
                 }
             }
         }
@@ -62,7 +62,7 @@ struct DiagnosticsScreen: View {
     private var accountsSection: some View {
         Section {
             if store.accounts.isEmpty {
-                Text("Brak kont przewoźników")
+                Text(L("Brak kont przewoźników"))
                     .font(DSFont.body)
                     .foregroundStyle(DS.text3)
             }
@@ -70,7 +70,7 @@ struct DiagnosticsScreen: View {
                 accountRow(account)
             }
         } header: {
-            DSSectionLabel(title: "Konta")
+            DSSectionLabel(title: L("Konta"))
         }
     }
 
@@ -87,12 +87,12 @@ struct DiagnosticsScreen: View {
                     .font(DSFont.meta)
                     .foregroundStyle(DS.text3)
                 Spacer()
-                Text(account.state == .needsLogin ? "wymaga logowania" : "aktywne")
+                Text(account.state == .needsLogin ? L("wymaga logowania") : L("aktywne"))
                     .font(DSFont.meta)
                     .foregroundStyle(account.state == .needsLogin ? DS.amberText : DS.text3)
             }
             if let date = state.lastSuccessAt {
-                Text("Ostatnie udane sprawdzenie: \(DayFormatter().relativeDayAndTime(date, now: Date())) · \(PolishText.parcels(state.parcelCount))")
+                Text(L("Ostatnie udane sprawdzenie: \(DayFormatter().relativeDayAndTime(date, now: Date())) · \(Phrases.parcels(state.parcelCount))"))
                     .font(DSFont.secondary)
                     .foregroundStyle(DS.text3)
             }
@@ -115,7 +115,7 @@ struct DiagnosticsScreen: View {
                 }
             } label: {
                 HStack {
-                    Label("Sprawdź połączenia", systemImage: "antenna.radiowaves.left.and.right")
+                    Label(L("Sprawdź połączenia"), systemImage: "antenna.radiowaves.left.and.right")
                     Spacer()
                     if isProbing {
                         ProgressView()
@@ -127,9 +127,9 @@ struct DiagnosticsScreen: View {
                 probeRow(result)
             }
         } header: {
-            DSSectionLabel(title: "Test połączeń")
+            DSSectionLabel(title: L("Test połączeń"))
         } footer: {
-            Text("Sprawdza publiczne adresy przewoźników: strony logowania, serwery API i śledzenie po numerze. Niczego nie loguje, nie wysyła SMS-ów i nie używa Twoich numerów telefonów.")
+            Text(L("Sprawdza publiczne adresy przewoźników: strony logowania, serwery API i śledzenie po numerze. Niczego nie loguje, nie wysyła SMS-ów i nie używa Twoich numerów telefonów."))
         }
     }
 
@@ -171,7 +171,7 @@ struct DiagnosticsScreen: View {
     private var logSection: some View {
         Section {
             if store.log.isEmpty {
-                Text("Dziennik jest pusty")
+                Text(L("Dziennik jest pusty"))
                     .font(DSFont.body)
                     .foregroundStyle(DS.text3)
             }
@@ -179,7 +179,7 @@ struct DiagnosticsScreen: View {
                 logRow(entry)
             }
         } header: {
-            DSSectionLabel(title: "Synchronizacja")
+            DSSectionLabel(title: L("Synchronizacja"))
         }
     }
 
@@ -211,7 +211,7 @@ struct DiagnosticsScreen: View {
     private var httpSection: some View {
         Section {
             if httpEntries.isEmpty {
-                Text("Brak zapisanych żądań")
+                Text(L("Brak zapisanych żądań"))
                     .font(DSFont.body)
                     .foregroundStyle(DS.text3)
             }
@@ -220,9 +220,9 @@ struct DiagnosticsScreen: View {
                 httpRow(entry)
             }
         } header: {
-            DSSectionLabel(title: "Ostatnie żądania HTTP")
+            DSSectionLabel(title: L("Ostatnie żądania HTTP"))
         } footer: {
-            Text("Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów. „WWW” to strona przewoźnika otwarta do śledzenia po numerze.")
+            Text(L("Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów. „WWW” to strona przewoźnika otwarta do śledzenia po numerze."))
         }
     }
 
@@ -259,7 +259,7 @@ struct DiagnosticsScreen: View {
         if let status = entry.status {
             return "\(status)"
         }
-        return "błąd"
+        return L("błąd")
     }
 
     private func statusColor(_ entry: HTTPLogEntry) -> Color {
@@ -279,12 +279,12 @@ struct DiagnosticsScreen: View {
         }
         lines.append("")
         for entry in store.log.prefix(60) {
-            lines.append("\(entry.date.formatted(date: .numeric, time: .standard)) \(entry.isError ? "BŁĄD" : "ok") \(entry.title): \(entry.message)")
+            lines.append("\(entry.date.formatted(date: .numeric, time: .standard)) \(entry.isError ? L("BŁĄD") : "ok") \(entry.title): \(entry.message)")
         }
         if !probeResults.isEmpty {
             lines.append("")
             for result in probeResults {
-                lines.append("\(result.isOK ? "ok" : "BŁĄD") \(result.title): \(result.detail)")
+                lines.append("\(result.isOK ? "ok" : L("BŁĄD")) \(result.title): \(result.detail)")
             }
         }
         lines.append("")

@@ -1,0 +1,1 @@
+Pievienojiet pārvadātāju kontus vienreiz, un pakas parādās pašas - no vairākiem numuriem, vienā sarakstā. Lietotne atgādinās tās saņemt, ejot garām pakomātam vai mājup.

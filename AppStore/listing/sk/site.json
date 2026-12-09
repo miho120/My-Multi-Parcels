@@ -1,0 +1,121 @@
+{
+  "seo": {
+    "title": "Multi Parcels - automatické sledovanie zásielok pre iPhone",
+    "description": "Aplikácia pre iPhone, ktorá sama sleduje zásielky z účtov u dopravcov a z viacerých čísel. Pripomenie ich pri balíkomate aj cestou domov. Bez reklám.",
+    "heading": "Automatické sledovanie zásielok od mnohých dopravcov"
+  },
+  "tagline": "Pripojte účty u dopravcov raz a zásielky sa potom pridávajú samy - z viacerých telefónnych čísel, v jednom zozname. Aplikácia pripomenie vyzdvihnutie, keď idete okolo balíkomatu alebo sa vraciate domov.",
+  "labels": {
+    "features": "Čo dokáže",
+    "privacy": "Zásady ochrany súkromia",
+    "support": "Podpora",
+    "contact": "Kontakt",
+    "store": "Stiahnuť v App Store",
+    "soon": "Čoskoro v App Store",
+    "languages": "Jazyky",
+    "home": "Úvodná stránka",
+    "independent": "Nezávislá aplikácia. Nie je spojená so žiadnym dopravcom. Názvy firiem patria ich vlastníkom.",
+    "requires": "Vyžaduje iOS 26. Len pre iPhone.",
+    "updated": "Posledná zmena"
+  },
+  "privacy": [
+    {
+      "h": "V skratke",
+      "p": [
+        "Multi Parcels nemá vlastný server. Vývojár aplikácie vaše údaje nezbiera, nemá k nim prístup a nikomu ich neposkytuje. V aplikácii nie sú reklamy ani sledovacie nástroje."
+      ]
+    },
+    {
+      "h": "Čo zostáva v telefóne",
+      "p": [
+        "Telefónne čísla a ich názvy, zoznam zásielok s históriou, nastavenia a miesto označené ako domov sú uložené vo vašom zariadení.",
+        "Prihlasovacie údaje k účtom u dopravcov sú v kľúčenke iOS a toto zariadenie neopúšťajú."
+      ]
+    },
+    {
+      "h": "iCloud",
+      "p": [
+        "Ak necháte synchronizáciu zapnutú, čísla, ich názvy, nastavenia, zoznam účtov a ručne pridané zásielky sa ukladajú do vášho súkromného iCloudu. Je to váš účet Apple - vývojár aplikácie k nemu nemá prístup. Synchronizáciu vypnete v nastaveniach aplikácie."
+      ]
+    },
+    {
+      "h": "Spojenie s dopravcami",
+      "p": [
+        "Aby aplikácia mohla zásielky zobraziť, pripája sa priamo k službám dopravcov, ku ktorým sa prihlásite alebo ktorých číslo zásielky zadáte. Dostane sa k nim to isté, čo zadávate v ich vlastných aplikáciách: telefónne číslo alebo e-mail, kód z SMS, čísla zásielok.",
+        "Každý dopravca spracúva tieto údaje podľa vlastných zásad ochrany súkromia."
+      ]
+    },
+    {
+      "h": "Poloha",
+      "p": [
+        "Aplikácia žiada o polohu len vtedy, keď zapnete pripomienky podľa polohy (v blízkosti výdajného miesta alebo po návrate domov) alebo otváranie schránky na diaľku. Poloha sa overuje v telefóne.",
+        "Výnimka: keď otvárate schránku na diaľku, vaša poloha sa odošle dopravcovi, pretože to jeho služba vyžaduje."
+      ]
+    },
+    {
+      "h": "Hlásenia a Face ID",
+      "p": [
+        "Hlásenia vznikajú v telefóne - aplikácia nemá server na hlásenia.",
+        "Face ID a Touch ID overuje systém iOS. Aplikácia dostane len odpoveď: áno alebo nie."
+      ]
+    },
+    {
+      "h": "Zdieľanie zásielky",
+      "p": [
+        "Keď zásielku zdieľate, je len na vás, komu a ako ju pošlete. Správa obsahuje údaje len o tejto jednej zásielke. Výdajný kód a vaše telefónne číslo sa priložia len vtedy, keď to zvolíte."
+      ]
+    },
+    {
+      "h": "Diagnostika",
+      "p": [
+        "Diagnostický report vzniká v telefóne a opustí ho len vtedy, keď ho niekomu pošlete vy. Telefónne čísla a kódy sú v ňom skryté."
+      ]
+    },
+    {
+      "h": "Vymazanie údajov",
+      "p": [
+        "Vymažte aplikáciu a údaje z telefónu zmiznú. Kópiu v iCloude vymažete v nastaveniach iCloudu. Účty u dopravcov sú samostatné - tie sa mažú u dopravcu."
+      ]
+    },
+    {
+      "h": "Zmeny",
+      "p": [
+        "Keď sa niečo zmení, na tejto stránke sa objaví nová verzia s novým dátumom."
+      ]
+    }
+  ],
+  "support": {
+    "intro": "Najčastejšie otázky. Ak tu odpoveď nenájdete, napíšte nám.",
+    "faq": [
+      {
+        "q": "Ako pridám zásielky?",
+        "a": "Pridajte telefónne číslo a potom sa prihláste k dopravcovi. Zásielky sa zobrazia samy. Jednotlivú zásielku pridáte aj podľa čísla zásielky."
+      },
+      {
+        "q": "Ako fungujú pripomienky vyzdvihnutia?",
+        "a": "Aplikácia pripomenie zásielku v troch situáciách: keď ste v blízkosti balíkomatu alebo výdajného miesta, kde čaká, keď sa vraciate domov a keď sa blíži koniec termínu vyzdvihnutia. Zapnete ich v Nastaveniach: „Hlásenia“ a „Pripomienky podľa polohy“. Okolie stráži systém telefónu - aplikácia nesleduje vašu polohu a nemusí byť otvorená."
+      },
+      {
+        "q": "Môžem vyzdvihovať zásielky niekoho blízkeho?",
+        "a": "Áno, s jeho súhlasom. Pridajte jeho telefónne číslo ako samostatné číslo a prihláste sa do jeho účtu u dopravcu, napríklad kódom z SMS, ktorý dostane. Jeho zásielky sa u vás zobrazia s vlastným názvom a farbou a pripomienky vám pomôžu vyzdvihnúť ich po ceste."
+      },
+      {
+        "q": "Dopravca žiada nové prihlásenie",
+        "a": "Relácie u dopravcov časom vypršia. Otvorte kartu Čísla a prihláste sa znova."
+      },
+      {
+        "q": "Nevidím svoju zásielku",
+        "a": "Skontrolujte, či sú číslo aj účet u dopravcu zapnuté, a potiahnite zoznam nadol, aby sa obnovil. Niektorí dopravcovia zobrazia zásielku až po podaní."
+      },
+      {
+        "q": "Ako zdieľať zásielku?",
+        "a": "Otvorte zásielku a zvoľte „Zdieľať zásielku“. Druhá osoba otvorí súbor v Multi Parcels alebo naskenuje QR kód."
+      },
+      {
+        "q": "Je to oficiálna aplikácia dopravcu?",
+        "a": "Nie. Multi Parcels je nezávislá aplikácia, ktorá nie je spojená so žiadnym dopravcom."
+      }
+    ],
+    "write": "Napíšte na adresu"
+  }
+}

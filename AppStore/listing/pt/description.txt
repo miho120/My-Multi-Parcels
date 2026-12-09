@@ -1,0 +1,28 @@
+O Multi Parcels segue as suas encomendas automaticamente - de várias transportadoras e de vários números de telefone, numa só lista. E envia-lhe um lembrete de recolha quando vai de passagem: junto ao cacifo onde uma encomenda está à espera, ou mesmo antes de chegar a casa.
+
+Ligue as contas das transportadoras uma vez e as encomendas passam a aparecer sozinhas. Sem copiar números de seguimento e sem andar a saltar de aplicação em aplicação. Ligue também o número de um familiar, com o consentimento dessa pessoa - vê as encomendas dela no seu telemóvel e recolhe-as pelo caminho, antes de entrar em casa.
+
+O QUE FAZ
+- Seguimento automático de encomendas a partir das contas das transportadoras - as novas aparecem sozinhas
+- Vários números de telefone ao mesmo tempo: pessoal, trabalho, família - cada um com o seu nome e a sua cor
+- Lembrete quando passa pelo cacifo ou pelo ponto de recolha onde uma encomenda está à espera
+- Lembrete ao chegar a casa, se ainda houver alguma coisa para recolher
+- Lembrete antes de o prazo de recolha terminar
+- Código de recolha e código QR sempre à mão
+- Notificação a cada alteração de estado da encomenda
+- Encomendas enviadas e devoluções ao lado das que recebe
+- Seguimento por número, quando não tem conta na transportadora
+- Partilha de uma encomenda com outra pessoa - com ou sem o código de recolha
+- Widgets no ecrã principal e no ecrã bloqueado, bloqueio com Face ID
+- 23 idiomas
+
+TRANSPORTADORAS
+A aplicação foi feita a pensar nas encomendas na Polónia.
+Automaticamente, depois de ligar a conta: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Pelo número de seguimento: também UPS e FedEx.
+
+PRIVACIDADE
+A aplicação não tem servidor próprio. Os dados de início de sessão ficam no porta-chaves do seu telemóvel e as encomendas ficam no dispositivo. Os números e as definições podem passar de um dispositivo para outro através do seu iCloud. Sem publicidade e sem rastreio do que faz.
+
+IMPORTANTE
+O Multi Parcels é uma aplicação independente. Não está associado a nenhuma transportadora nem é apoiado por nenhuma delas. Os nomes das empresas pertencem aos respetivos proprietários e aparecem apenas para indicar de quem são as encomendas que pode seguir. A aplicação liga-se às transportadoras da mesma forma que as aplicações delas, por isso, quando uma transportadora muda alguma coisa, algumas funções podem deixar de funcionar durante algum tempo.

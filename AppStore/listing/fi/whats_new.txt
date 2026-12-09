@@ -1,0 +1,5 @@
+- Paketin jakaminen toiselle - tiedostona, viestinä tai QR-koodilla
+- Sovelluksen lukitus Face ID:llä
+- 23 käyttöliittymäkieltä
+- Asetukset järjestetty luokkiin
+- Esittely ensimmäisellä käynnistyskerralla

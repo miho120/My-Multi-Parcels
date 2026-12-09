@@ -1,0 +1,41 @@
+{
+  "slides": [
+    {
+      "title": "Tutti i pacchi. Un solo elenco.",
+      "text": "Tracciamento pacchi automatico, di tanti corrieri e di più numeri."
+    },
+    {
+      "title": "I pacchi si aggiungono da soli",
+      "text": "Collega i corrieri una volta - numero personale, di lavoro e dei familiari."
+    },
+    {
+      "title": "Ritira strada facendo",
+      "text": "Promemoria quando passi dal locker dove ti aspetta un pacco o torni a casa."
+    },
+    {
+      "title": "Codice di ritiro sottomano",
+      "text": "Codice, QR, termine e strada per il locker in un’unica schermata."
+    },
+    {
+      "title": "Pacchi sulla schermata Home",
+      "text": "I widget mostrano cosa c’è da ritirare e cosa è in transito."
+    },
+    {
+      "title": "Passa il pacco a qualcuno",
+      "text": "Condividilo con familiari e amici - con o senza codice di ritiro."
+    },
+    {
+      "title": "I tuoi dati restano con te",
+      "text": "Nessun server nostro, niente pubblicità. E c’è il blocco con Face ID."
+    }
+  ],
+  "demo": {
+    "shoes": "Scarpe da corsa",
+    "books": "Libri",
+    "catfood": "Cibo per gatti",
+    "bike": "Ricambi bici",
+    "headphones": "Cuffie",
+    "lamp": "Lampada da tavolo",
+    "gift": "Regalo per Giulia"
+  }
+}

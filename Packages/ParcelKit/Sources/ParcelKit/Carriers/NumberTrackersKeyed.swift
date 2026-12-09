@@ -18,19 +18,19 @@ public struct DHLUnifiedNumberTracker: NumberTracker {
 
     public func track(number: String, keys: APIKeys, http: HTTPSession) async throws -> Parcel? {
         guard let apiKey = keys.dhlAPIKey.nilIfBlank else {
-            throw CarrierError.unsupported("Śledzenie DHL po numerze wymaga własnego klucza API DHL — dodaj go w Ustawieniach")
+            throw CarrierError.unsupported(L("Śledzenie DHL po numerze wymaga własnego klucza API DHL — dodaj go w Ustawieniach"))
         }
         let cleaned = CarrierDetector.clean(number)
         guard !cleaned.isEmpty else { return nil }
         // `language=pl` to tylko preferencja: DHL odpowiada po polsku tam, gdzie ma tłumaczenie.
         let query = [("trackingNumber", cleaned), ("language", "pl")]
         guard let url = FormEncoding.url("https://api-eu.dhl.com/track/shipments", query: query) else {
-            throw CarrierError.unexpectedResponse("nie udało się zbudować adresu zapytania")
+            throw CarrierError.unexpectedResponse(L("nie udało się zbudować adresu zapytania"))
         }
         let response = try await http.send(.get(url, headers: ["Accept": "application/json", "DHL-API-Key": apiKey]))
         switch response.status {
         case 404: return nil
-        case 401, 403: throw CarrierError.unsupported("Klucz API DHL został odrzucony")
+        case 401, 403: throw CarrierError.unsupported(L("Klucz API DHL został odrzucony"))
         default: try TrackerSupport.requireSuccess(response)
         }
         return try Self.parcel(from: response.json(), number: cleaned)
@@ -124,7 +124,7 @@ public struct UPSNumberTracker: NumberTracker {
     public func track(number: String, keys: APIKeys, http: HTTPSession) async throws -> Parcel? {
         guard let clientID = keys.upsClientID.nilIfBlank, let clientSecret = keys.upsClientSecret.nilIfBlank else {
             throw CarrierError.unsupported(
-                "Śledzenie UPS po numerze wymaga własnych danych dewelopera UPS (Client ID i Client Secret) — dodaj je w Ustawieniach"
+                L("Śledzenie UPS po numerze wymaga własnych danych dewelopera UPS (Client ID i Client Secret) — dodaj je w Ustawieniach")
             )
         }
         let cleaned = CarrierDetector.clean(number)
@@ -239,7 +239,7 @@ public struct FedExNumberTracker: NumberTracker {
     public func track(number: String, keys: APIKeys, http: HTTPSession) async throws -> Parcel? {
         guard let clientID = keys.fedexClientID.nilIfBlank, let clientSecret = keys.fedexClientSecret.nilIfBlank else {
             throw CarrierError.unsupported(
-                "Śledzenie FedEx przez oficjalne API wymaga własnych danych dewelopera FedEx (Client ID i Client Secret) — dodaj je w Ustawieniach"
+                L("Śledzenie FedEx przez oficjalne API wymaga własnych danych dewelopera FedEx (Client ID i Client Secret) — dodaj je w Ustawieniach")
             )
         }
         let cleaned = CarrierDetector.clean(number)
@@ -346,7 +346,7 @@ public struct FedExNumberTracker: NumberTracker {
 /// Odpowiedź tokenowa OAuth 2 „client credentials” (UPS, FedEx).
 enum ClientCredentials {
     static func rejectedMessage(carrierName: String) -> String {
-        "Dane dostępowe API \(carrierName) zostały odrzucone"
+        L("Dane dostępowe API \(carrierName) zostały odrzucone")
     }
 
     /// Wyciąga `access_token`. Odmowa (400/401/403 — `invalid_client` i podobne) to błędne dane użytkownika,
@@ -357,7 +357,7 @@ enum ClientCredentials {
         default: try TrackerSupport.requireSuccess(response)
         }
         guard let token = try response.json()["access_token"].text else {
-            throw CarrierError.unexpectedResponse("brak access_token w odpowiedzi \(carrierName)")
+            throw CarrierError.unexpectedResponse(L("brak access_token w odpowiedzi \(carrierName)"))
         }
         return token
     }

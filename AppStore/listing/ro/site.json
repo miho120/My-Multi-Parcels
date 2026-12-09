@@ -1,0 +1,121 @@
+{
+  "seo": {
+    "title": "Multi Parcels - aplicație de urmărire colete pentru iPhone",
+    "description": "Aplicație de iPhone care urmărește singură coletele din conturile de transportator și de pe mai multe numere. Reamintiri la locker și în drum spre casă.",
+    "heading": "Urmărire automată a coletelor de la mai mulți transportatori"
+  },
+  "tagline": "Conectați conturile de transportator o singură dată, iar coletele apar singure - de pe mai multe numere de telefon, într-o singură listă. Aplicația vă reamintește să le ridicați când treceți pe lângă locker sau mergeți spre casă.",
+  "labels": {
+    "features": "Ce știe să facă",
+    "privacy": "Politica de confidențialitate",
+    "support": "Ajutor",
+    "contact": "Contact",
+    "store": "Descărcați din App Store",
+    "soon": "În curând în App Store",
+    "languages": "Limbi",
+    "home": "Pagina principală",
+    "independent": "Aplicație independentă. Nu este afiliată niciunui transportator. Numele companiilor aparțin proprietarilor lor.",
+    "requires": "Necesită iOS 26. Doar pentru iPhone.",
+    "updated": "Ultima actualizare"
+  },
+  "privacy": [
+    {
+      "h": "Pe scurt",
+      "p": [
+        "Multi Parcels nu are server propriu. Dezvoltatorul aplicației nu vă colectează datele, nu are acces la ele și nu le transmite nimănui. În aplicație nu există reclame și nici instrumente de urmărire."
+      ]
+    },
+    {
+      "h": "Ce rămâne pe telefon",
+      "p": [
+        "Numerele de telefon și numele lor, lista de colete cu istoricul ei, configurările și locul marcat ca „acasă” sunt salvate pe dispozitivul dvs.",
+        "Datele de autentificare pentru conturile de transportator sunt păstrate în portcheiul iOS și nu părăsesc acest dispozitiv."
+      ]
+    },
+    {
+      "h": "iCloud",
+      "p": [
+        "Dacă lăsați sincronizarea activată, numerele, numele lor, configurările, lista de conturi și coletele adăugate manual ajung în iCloud-ul dvs. privat. Este contul dvs. Apple - dezvoltatorul aplicației nu are acces la el. Sincronizarea o puteți dezactiva din configurările aplicației."
+      ]
+    },
+    {
+      "h": "Conexiuni cu transportatorii",
+      "p": [
+        "Ca să vă arate coletele, aplicația se conectează direct la serviciile transportatorilor la care vă autentificați sau al căror număr de urmărire îl introduceți. Acolo ajung aceleași date pe care le introduceți în aplicațiile lor: numărul de telefon sau adresa de e-mail, codul din SMS, numerele de urmărire.",
+        "Fiecare transportator prelucrează aceste date conform propriei politici de confidențialitate."
+      ]
+    },
+    {
+      "h": "Localizare",
+      "p": [
+        "Aplicația cere acces la localizare doar dacă activați reamintirile după loc (lângă un punct de ridicare sau la întoarcerea acasă) ori deschiderea de la distanță a compartimentului. Poziția este verificată pe telefon.",
+        "Excepție: când deschideți un compartiment de la distanță, poziția dvs. ajunge la transportator, pentru că serviciul lui o cere."
+      ]
+    },
+    {
+      "h": "Notificări și Face ID",
+      "p": [
+        "Notificările sunt create pe telefon - aplicația nu are un server de notificări.",
+        "Face ID și Touch ID sunt verificate de iOS. Aplicația primește doar răspunsul: da sau nu."
+      ]
+    },
+    {
+      "h": "Partajarea unui colet",
+      "p": [
+        "Când partajați un colet, dvs. alegeți cui și cum îl trimiteți. Mesajul conține datele acelui singur colet. Codul de ridicare și numărul dvs. de telefon sunt incluse doar dacă le bifați."
+      ]
+    },
+    {
+      "h": "Diagnosticare",
+      "p": [
+        "Raportul de diagnosticare este creat pe telefon și pleacă de pe el doar dacă îl trimiteți dvs. cuiva. Numerele de telefon și codurile sunt ascunse în raport."
+      ]
+    },
+    {
+      "h": "Ștergerea datelor",
+      "p": [
+        "Ștergeți aplicația și datele dispar de pe telefon. Copia din iCloud o ștergeți din configurările iCloud. Conturile de la transportatori sunt separate - se șterg la transportator."
+      ]
+    },
+    {
+      "h": "Modificări",
+      "p": [
+        "Când se schimbă ceva, pe această pagină apare o versiune nouă, cu o dată nouă."
+      ]
+    }
+  ],
+  "support": {
+    "intro": "Cele mai frecvente întrebări. Dacă nu găsiți răspunsul aici, scrieți-ne.",
+    "faq": [
+      {
+        "q": "Cum adaug colete?",
+        "a": "Adăugați un număr de telefon, apoi autentificați-vă la transportator. Coletele apar singure. Un singur colet îl puteți adăuga și după numărul de urmărire."
+      },
+      {
+        "q": "Cum funcționează reamintirile de ridicare?",
+        "a": "Aplicația vă reamintește de colet în trei situații: când sunteți aproape de lockerul sau de punctul în care așteaptă, când vă întoarceți acasă și când se apropie sfârșitul termenului de ridicare. Le activați în Configurări: Notificări și Reamintiri după loc. Zonele sunt supravegheate de sistemul telefonului - aplicația nu vă urmărește poziția și nu trebuie să fie deschisă."
+      },
+      {
+        "q": "Pot ridica coletele unei persoane apropiate?",
+        "a": "Da, cu acordul ei. Adăugați numărul ei de telefon ca număr separat și autentificați-vă în contul ei de la transportator, de exemplu cu codul din SMS pe care îl primește. Coletele ei apar la dvs. cu propriul nume și propria culoare, iar reamintirile vă ajută să le ridicați în drum."
+      },
+      {
+        "q": "Transportatorul cere o nouă autentificare",
+        "a": "Sesiunile transportatorilor expiră. Deschideți fila Numere și autentificați-vă din nou."
+      },
+      {
+        "q": "Nu îmi văd coletul",
+        "a": "Verificați dacă numărul și contul de transportator sunt activate și trageți lista în jos ca să o reîmprospătați. Unii transportatori afișează coletul abia după ce a fost expediat."
+      },
+      {
+        "q": "Cum partajez un colet?",
+        "a": "Deschideți coletul și alegeți Partajați coletul. Cealaltă persoană deschide fișierul în Multi Parcels sau scanează codul QR."
+      },
+      {
+        "q": "Este aplicația oficială a unui transportator?",
+        "a": "Nu. Multi Parcels este o aplicație independentă, neafiliată niciunui transportator."
+      }
+    ],
+    "write": "Scrieți la adresa"
+  }
+}

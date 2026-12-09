@@ -1,0 +1,28 @@
+Multi Parcels automatycznie śledzi paczki od wielu przewoźników i z kilku numerów telefonu - na jednej liście. I przypomina o odbiorze wtedy, gdy masz po drodze: obok automatu, w którym czeka paczka, albo tuż przed domem.
+
+Łączysz konta przewoźników raz, a paczki dodają się same. Bez przepisywania numerów przesyłek i bez zaglądania do kilku aplikacji. Podłącz też numer bliskiej osoby, za jej zgodą - jej paczki zobaczysz u siebie i odbierzesz po drodze, zanim wejdziesz do domu.
+
+CO POTRAFI
+- Automatyczne śledzenie paczek z kont przewoźników - nowe przesyłki pojawiają się same
+- Kilka numerów telefonu naraz: prywatny, firmowy, rodziny - każdy z własną nazwą i kolorem
+- Przypomnienie, gdy mijasz automat albo punkt, w którym czeka paczka
+- Przypomnienie przy powrocie do domu, jeśli coś jeszcze czeka na odbiór
+- Przypomnienie przed końcem terminu odbioru
+- Kod odbioru i kod QR zawsze pod ręką
+- Powiadomienie o każdej zmianie statusu przesyłki
+- Paczki wysłane i zwroty obok odbieranych
+- Śledzenie po numerze przesyłki, gdy nie masz konta u przewoźnika
+- Udostępnianie paczki innej osobie - z kodem odbioru albo bez
+- Widżety na ekranie początkowym i ekranie blokady, blokada Face ID
+- 23 języki
+
+PRZEWOŹNICY
+Aplikacja jest zrobiona z myślą o paczkach w Polsce.
+Automatycznie, po połączeniu konta: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Po numerze przesyłki: także UPS i FedEx.
+
+PRYWATNOŚĆ
+Aplikacja nie ma własnego serwera. Loginy zostają w pęku kluczy Twojego telefonu, a paczki - na urządzeniu. Numery i ustawienia może przenosić między urządzeniami Twój iCloud. Bez reklam i bez śledzenia.
+
+WAŻNE
+Multi Parcels to niezależna aplikacja. Nie jest powiązana z żadnym przewoźnikiem ani przez żadnego z nich wspierana. Nazwy firm należą do ich właścicieli i pojawiają się tylko po to, żeby było wiadomo, czyje paczki można śledzić. Aplikacja łączy się z przewoźnikami tak jak ich własne aplikacje, więc gdy przewoźnik coś zmieni, część funkcji może chwilowo nie działać.

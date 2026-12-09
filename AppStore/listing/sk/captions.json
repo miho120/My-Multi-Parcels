@@ -1,0 +1,41 @@
+{
+  "slides": [
+    {
+      "title": "Všetky zásielky. Jeden zoznam.",
+      "text": "Automatické sledovanie balíkov od mnohých dopravcov a z viacerých čísel."
+    },
+    {
+      "title": "Zásielky sa pridávajú samy",
+      "text": "Pripojte dopravcov raz - na svojom čísle, firemnom aj čísle blízkych."
+    },
+    {
+      "title": "Vyzdvihnite po ceste",
+      "text": "Pripomienka, keď ste pri balíkomate so zásielkou alebo sa vraciate domov."
+    },
+    {
+      "title": "Výdajný kód poruke",
+      "text": "Kód, QR, termín a cesta k balíkomatu na jednej obrazovke."
+    },
+    {
+      "title": "Zásielky priamo na ploche",
+      "text": "Widgety ukazujú, čo čaká a čo je na ceste."
+    },
+    {
+      "title": "Pošlite zásielku ďalej",
+      "text": "Zdieľajte ju s blízkymi - s výdajným kódom aj bez neho."
+    },
+    {
+      "title": "Vaše údaje zostávajú u vás",
+      "text": "Bez vlastného servera a reklám. So zámkom cez Face ID."
+    }
+  ],
+  "demo": {
+    "shoes": "Bežecké tenisky",
+    "books": "Knihy",
+    "catfood": "Krmivo pre mačku",
+    "bike": "Diely na bicykel",
+    "headphones": "Slúchadlá",
+    "lamp": "Stolná lampa",
+    "gift": "Darček pre Zuzku"
+  }
+}

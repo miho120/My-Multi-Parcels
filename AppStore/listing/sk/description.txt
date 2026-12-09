@@ -1,0 +1,28 @@
+Multi Parcels automaticky sleduje zásielky od mnohých dopravcov a z viacerých telefónnych čísel - v jednom zozname. A vyzdvihnutie pripomenie vtedy, keď to máte po ceste: pri balíkomate, kde zásielka čaká, alebo tesne pred domom.
+
+Účty u dopravcov pripojíte raz a zásielky sa potom pridávajú samy. Bez prepisovania čísel zásielok a bez prepínania medzi aplikáciami. Pripojte aj číslo niekoho blízkeho, s jeho súhlasom - jeho zásielky uvidíte u seba a vyzdvihnete ich po ceste, skôr než prídete domov.
+
+ČO DOKÁŽE
+- Automatické sledovanie zásielok z účtov u dopravcov - nové zásielky sa zobrazia samy
+- Viac telefónnych čísel naraz: súkromné, firemné, rodinné - každé s vlastným názvom a farbou
+- Pripomienka, keď idete okolo balíkomatu alebo výdajného miesta, kde čaká zásielka
+- Pripomienka pri návrate domov, ak niečo ešte čaká na vyzdvihnutie
+- Pripomienka pred koncom termínu vyzdvihnutia
+- Výdajný kód a QR kód vždy poruke
+- Hlásenie o každej zmene stavu zásielky
+- Odoslané zásielky a vratky vedľa prijímaných
+- Sledovanie podľa čísla zásielky, keď u dopravcu nemáte účet
+- Zdieľanie zásielky s niekým ďalším - s výdajným kódom alebo bez neho
+- Widgety na ploche a zamknutej ploche, zámok cez Face ID
+- 23 jazykov
+
+DOPRAVCOVIA
+Aplikácia je zameraná na zásielky v Poľsku.
+Automaticky, po pripojení účtu: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Podľa čísla zásielky: aj UPS a FedEx.
+
+SÚKROMIE
+Aplikácia nemá vlastný server. Prihlasovacie údaje zostávajú v kľúčenke vášho telefónu a zásielky v zariadení. Čísla a nastavenia môže medzi zariadeniami prenášať váš iCloud. Bez reklám a bez sledovania.
+
+DÔLEŽITÉ
+Multi Parcels je nezávislá aplikácia. Nie je spojená so žiadnym dopravcom a žiadny z nich ju nepodporuje. Názvy firiem patria ich vlastníkom a sú tu uvedené len preto, aby bolo jasné, čie zásielky možno sledovať. Aplikácia sa k dopravcom pripája rovnako ako ich vlastné aplikácie, takže keď dopravca niečo zmení, niektoré funkcie môžu dočasne prestať fungovať.

@@ -10,13 +10,14 @@ struct ParcelListScreen: View {
     @Namespace private var zoomNamespace
     @State private var searchText: String = ""
     @State private var renameTarget: ParcelRowModel?
+    @State private var shareTarget: ShareTarget?
     @State private var refresher = PullRefreshModel()
 
     var body: some View {
         @Bindable var router = router
         NavigationStack(path: $router.parcelPath) {
             listContent
-                .navigationTitle("Paczki")
+                .navigationTitle(L("Paczki"))
                 .toolbarTitleDisplayMode(.inlineLarge)
                 .navigationDestination(for: ParcelLink.self) { link in
                     ParcelDetailScreen(parcelID: link.id)
@@ -25,7 +26,7 @@ struct ParcelListScreen: View {
                 .toolbar {
                     toolbarContent
                 }
-                .searchable(text: $searchText, prompt: Text("Szukaj paczki, nadawcy, numeru"))
+                .searchable(text: $searchText, prompt: Text(L("Szukaj paczki, nadawcy, numeru")))
                 .onChange(of: searchText) { _, value in
                     store.setSearchText(value)
                 }
@@ -34,6 +35,9 @@ struct ParcelListScreen: View {
                 }
                 .sheet(item: $renameTarget) { row in
                     RenameSheet(parcelID: row.id, currentName: row.hasCustomName ? row.title : "", suggestion: row.title)
+                }
+                .sheet(item: $shareTarget) { target in
+                    ShareParcelSheet(parcelID: target.id)
                 }
         }
     }
@@ -111,7 +115,7 @@ struct ParcelListScreen: View {
             Button {
                 toggleHidden(row)
             } label: {
-                Label(row.isHidden ? "Pokaż" : "Ukryj", systemImage: row.isHidden ? "eye" : "eye.slash")
+                Label(row.isHidden ? L("Pokaż") : L("Ukryj"), systemImage: row.isHidden ? "eye" : "eye.slash")
             }
             .tint(DS.text3)
         }
@@ -119,7 +123,7 @@ struct ParcelListScreen: View {
             Button {
                 renameTarget = row
             } label: {
-                Label("Nazwa", systemImage: "pencil")
+                Label(L("Nazwa"), systemImage: "pencil")
             }
             .tint(DS.accentFill)
         }
@@ -131,25 +135,30 @@ struct ParcelListScreen: View {
     @ViewBuilder
     private func rowMenu(_ row: ParcelRowModel) -> some View {
         Button {
+            shareTarget = ShareTarget(id: row.id)
+        } label: {
+            Label(L("Udostępnij paczkę"), systemImage: "square.and.arrow.up")
+        }
+        Button {
             renameTarget = row
         } label: {
-            Label("Zmień nazwę", systemImage: "pencil")
+            Label(L("Zmień nazwę"), systemImage: "pencil")
         }
         Button {
             toggleHidden(row)
         } label: {
-            Label(row.isHidden ? "Pokaż na liście" : "Ukryj paczkę", systemImage: row.isHidden ? "eye" : "eye.slash")
+            Label(row.isHidden ? L("Pokaż na liście") : L("Ukryj paczkę"), systemImage: row.isHidden ? "eye" : "eye.slash")
         }
         Button {
             UIPasteboard.general.string = row.trackingNumber
         } label: {
-            Label("Kopiuj numer przesyłki", systemImage: "doc.on.doc")
+            Label(L("Kopiuj numer przesyłki"), systemImage: "doc.on.doc")
         }
         if let code = row.pickupCode {
             Button {
                 UIPasteboard.general.string = code
             } label: {
-                Label(row.direction == .outgoing ? "Kopiuj kod nadania" : "Kopiuj kod odbioru", systemImage: "key")
+                Label(row.direction == .outgoing ? L("Kopiuj kod nadania") : L("Kopiuj kod odbioru"), systemImage: "key")
             }
         }
         if row.isManual {
@@ -158,7 +167,7 @@ struct ParcelListScreen: View {
                     store.removeManualParcel(row.id)
                 }
             } label: {
-                Label("Usuń paczkę", systemImage: "trash")
+                Label(L("Usuń paczkę"), systemImage: "trash")
             }
         }
     }
@@ -184,7 +193,7 @@ struct ParcelListScreen: View {
                     store.updateListPrefs { $0.showHidden.toggle() }
                 }
             } label: {
-                Label(shown ? "Ukryte: \(hidden) — schowaj" : "Ukryte: \(hidden) — pokaż",
+                Label(shown ? L("Ukryte: \(hidden) — schowaj") : L("Ukryte: \(hidden) — pokaż"),
                       systemImage: shown ? "eye" : "eye.slash")
                     .font(DSFont.secondary)
                     .foregroundStyle(DS.text3)
@@ -205,7 +214,7 @@ struct ParcelListScreen: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityHint(Text("Sprawdza paczki teraz"))
+        .accessibilityHint(Text(L("Sprawdza paczki teraz")))
     }
 
     // MARK: Pasek narzędzi
@@ -220,7 +229,7 @@ struct ParcelListScreen: View {
             Button {
                 router.showsAddParcel = true
             } label: {
-                Label("Dodaj paczkę", systemImage: "plus")
+                Label(L("Dodaj paczkę"), systemImage: "plus")
             }
         }
     }
@@ -287,13 +296,13 @@ struct RefreshStatusLine: View {
             if store.isRefreshing {
                 ProgressView()
                     .controlSize(.small)
-                Text("Sprawdzam paczki…")
+                Text(L("Sprawdzam paczki…"))
             } else if let date = store.lastRefreshAt {
                 TimelineView(.periodic(from: Date(), by: 30)) { context in
-                    Text("Sprawdzono \(DayFormatter().ago(date, now: context.date))")
+                    Text(L("Sprawdzono \(DayFormatter().ago(date, now: context.date))"))
                 }
             } else if store.isDemo {
-                Text("Tryb demo — przykładowe dane")
+                Text(L("Tryb demo — przykładowe dane"))
             }
         }
         .font(DSFont.meta)
@@ -343,7 +352,7 @@ struct LoginNeededBanner: View {
         for name in carriers where !unique.contains(name) {
             unique.append(name)
         }
-        let verb: String = unique.count == 1 ? "wymaga" : "wymagają"
-        return "\(unique.joined(separator: ", ")) \(verb) ponownego logowania"
+        let names: String = unique.joined(separator: ", ")
+        return unique.count == 1 ? L("\(names) wymaga ponownego logowania") : L("\(names) wymagają ponownego logowania")
     }
 }

@@ -1,0 +1,41 @@
+{
+  "slides": [
+    {
+      "title": "Alle Pakete. Eine Liste.",
+      "text": "Pakete automatisch verfolgen - viele Paketdienste, mehrere Nummern."
+    },
+    {
+      "title": "Pakete erscheinen von selbst",
+      "text": "Verbinde deine Paketdienst-Konten einmal - für Privat, Arbeit und Familie."
+    },
+    {
+      "title": "Im Vorbeigehen abholen",
+      "text": "Erinnerung am Automaten mit deinem Paket und wenn du nach Hause kommst."
+    },
+    {
+      "title": "Abholcode griffbereit",
+      "text": "Code, QR, Abholfrist und Weg zum Automaten auf einen Blick."
+    },
+    {
+      "title": "Pakete auf dem Home-Bildschirm",
+      "text": "Widgets zeigen, was abholbereit und was unterwegs ist."
+    },
+    {
+      "title": "Paket weitergeben",
+      "text": "Teile es mit Familie und Freunden - mit oder ohne Abholcode."
+    },
+    {
+      "title": "Deine Daten bleiben bei dir",
+      "text": "Kein eigener Server, keine Werbung. Mit App-Sperre per Face ID."
+    }
+  ],
+  "demo": {
+    "shoes": "Laufschuhe",
+    "books": "Bücher",
+    "catfood": "Katzenfutter",
+    "bike": "Fahrradteile",
+    "headphones": "Kopfhörer",
+    "lamp": "Schreibtischlampe",
+    "gift": "Geschenk für Anna"
+  }
+}

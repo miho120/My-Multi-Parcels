@@ -30,3 +30,10 @@ node_modules/
 
 # Robocze kopie narzędzi
 .claude/
+
+# Robocze porcje tłumaczeń (tools/l10n_work.py)
+Localization/_work/
+
+# Wyniki generowane dla App Store (node AppStore/screenshots/compose.js, python3 tools/store.py export)
+AppStore/screenshots/out/
+AppStore/fastlane/

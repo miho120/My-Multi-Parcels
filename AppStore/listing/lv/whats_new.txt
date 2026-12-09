@@ -1,0 +1,5 @@
+- Pakas kopīgošana ar citu cilvēku - kā fails, ziņa vai QR kods
+- Lietotnes bloķēšana ar Face ID
+- 23 saskarnes valodas
+- Iestatījumi sakārtoti kategorijās
+- Pamācība, pirmoreiz atverot lietotni

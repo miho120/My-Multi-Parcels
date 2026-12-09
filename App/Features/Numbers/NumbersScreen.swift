@@ -59,14 +59,14 @@ struct NumbersScreen: View {
             .scrollContentBackground(.hidden)
             .environment(\.defaultMinListRowHeight, 10)
             .dsScreenBackground()
-            .navigationTitle("Numery")
+            .navigationTitle(L("Numery"))
             .toolbarTitleDisplayMode(.inlineLarge)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         editorTarget = ProfileEditorTarget.new
                     } label: {
-                        Label("Dodaj numer", systemImage: "plus")
+                        Label(L("Dodaj numer"), systemImage: "plus")
                     }
                 }
             }
@@ -106,15 +106,15 @@ struct NumbersScreen: View {
             Image(systemName: "phone.badge.plus")
                 .font(.system(size: 34, weight: .regular))
                 .foregroundStyle(DS.text3)
-            Text("Dodaj numer telefonu")
+            Text(L("Dodaj numer telefonu"))
                 .font(DSFont.heading)
                 .foregroundStyle(DS.text)
-            Text("Każdy numer (np. prywatny i firmowy) dostaje własną nazwę i kolor. Potem logujesz się nim do przewoźników, a paczki z obu numerów trafiają na jedną listę.")
+            Text(L("Każdy numer (np. prywatny i firmowy) dostaje własną nazwę i kolor. Potem logujesz się nim do przewoźników, a paczki z obu numerów trafiają na jedną listę."))
                 .font(DSFont.body)
                 .foregroundStyle(DS.text2)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("Dodaj numer") {
+            Button(L("Dodaj numer")) {
                 editorTarget = ProfileEditorTarget.new
             }
             .buttonStyle(DSButtonStyle(kind: .primary, expands: false))
@@ -126,7 +126,7 @@ struct NumbersScreen: View {
     }
 
     private var footerNote: some View {
-        Text("UPS, FedEx i inni przewoźnicy bez logowania: dodaj paczkę ręcznie po numerze przesyłki w zakładce „Paczki”.")
+        Text(L("UPS, FedEx i inni przewoźnicy bez logowania: dodaj paczkę ręcznie po numerze przesyłki w zakładce „Paczki”."))
             .font(DSFont.secondary)
             .foregroundStyle(DS.text3)
             .fixedSize(horizontal: false, vertical: true)
@@ -181,7 +181,7 @@ struct NumbersScreen: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            Toggle("Pokazuj na liście", isOn: enabledBinding(profile))
+            Toggle(L("Pokazuj na liście"), isOn: enabledBinding(profile))
                 .labelsHidden()
                 .tint(DS.accentFill)
         }
@@ -215,7 +215,7 @@ struct NumbersScreen: View {
             }
             Spacer(minLength: 8)
             if account.state == .needsLogin {
-                Button("Zaloguj") {
+                Button(L("Zaloguj")) {
                     loginTarget = LoginTarget(carrier: account.carrier, profile: profile, existingAccountID: account.id)
                 }
                 .buttonStyle(DSButtonStyle(kind: .primary, expands: false, height: 32))
@@ -230,7 +230,7 @@ struct NumbersScreen: View {
                 store.removeAccount(account.id)
                 LoginWebData.remove(accountID: account.id)
             } label: {
-                Label("Wyloguj", systemImage: "rectangle.portrait.and.arrow.right")
+                Label(L("Wyloguj"), systemImage: "rectangle.portrait.and.arrow.right")
             }
         }
         .contextMenu {
@@ -246,37 +246,37 @@ struct NumbersScreen: View {
                 _ = await appStore.refreshAccount(account.id)
             }
         } label: {
-            Label("Sprawdź teraz", systemImage: "arrow.clockwise")
+            Label(L("Sprawdź teraz"), systemImage: "arrow.clockwise")
         }
         Button {
             loginTarget = LoginTarget(carrier: account.carrier, profile: profile, existingAccountID: account.id)
         } label: {
-            Label("Zaloguj ponownie", systemImage: "person.badge.key")
+            Label(L("Zaloguj ponownie"), systemImage: "person.badge.key")
         }
         Button {
             store.setAccountEnabled(account.id, !account.isEnabled)
         } label: {
-            Label(account.isEnabled ? "Wstrzymaj sprawdzanie" : "Wznów sprawdzanie",
+            Label(account.isEnabled ? L("Wstrzymaj sprawdzanie") : L("Wznów sprawdzanie"),
                   systemImage: account.isEnabled ? "pause.circle" : "play.circle")
         }
         Button(role: .destructive) {
             store.removeAccount(account.id)
             LoginWebData.remove(accountID: account.id)
         } label: {
-            Label("Wyloguj i usuń konto", systemImage: "trash")
+            Label(L("Wyloguj i usuń konto"), systemImage: "trash")
         }
     }
 
     private func statusText(_ account: CarrierAccount, _ state: AccountSyncState) -> String {
-        if account.state == .needsLogin { return "Sesja wygasła — zaloguj się ponownie" }
-        if !account.isEnabled { return "Sprawdzanie wstrzymane" }
-        if let error = state.lastError { return "Błąd: \(error)" }
-        guard let checked = state.lastSuccessAt else { return "Czeka na pierwsze sprawdzenie" }
+        if account.state == .needsLogin { return L("Sesja wygasła — zaloguj się ponownie") }
+        if !account.isEnabled { return L("Sprawdzanie wstrzymane") }
+        if let error = state.lastError { return L("Błąd: \(error)") }
+        guard let checked = state.lastSuccessAt else { return L("Czeka na pierwsze sprawdzenie") }
         let count: Int = store.activeParcelCount(forAccount: account.id)
         let sent: Int = store.activeSentCount(forAccount: account.id)
-        var parts: [String] = [count == 0 ? "Brak paczek w drodze" : PolishText.parcels(count)]
+        var parts: [String] = [count == 0 ? L("Brak paczek w drodze") : Phrases.parcels(count)]
         if sent > 0 {
-            parts.append("wysłane: \(sent)")
+            parts.append(L("wysłane: \(sent)"))
         }
         parts.append(DayFormatter().ago(checked, now: Date()))
         return parts.joined(separator: " · ")
@@ -298,7 +298,7 @@ struct NumbersScreen: View {
                     loginTarget = LoginTarget(carrier: carrier, profile: profile)
                 } label: {
                     Label {
-                        Text(carrier.isExperimental ? "\(carrier.displayName) (eksperymentalnie)" : carrier.displayName)
+                        Text(carrier.isExperimental ? L("\(carrier.displayName) (eksperymentalnie)") : carrier.displayName)
                     } icon: {
                         if let image = CarrierIcon.menuImage(for: carrier) {
                             Image(uiImage: image)
@@ -313,7 +313,7 @@ struct NumbersScreen: View {
                 Image(systemName: "plus")
                     .font(DSFont.bodyStrong)
                     .frame(width: Self.iconSize, height: Self.iconSize)
-                Text(existing.isEmpty ? "Zaloguj do przewoźnika" : "Dodaj przewoźnika")
+                Text(existing.isEmpty ? L("Zaloguj do przewoźnika") : L("Dodaj przewoźnika"))
                     .font(DSFont.body)
                 Spacer(minLength: 0)
             }
@@ -349,17 +349,17 @@ struct ProfileEditorSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Numer telefonu", text: $phone)
+                    TextField(L("Numer telefonu"), text: $phone)
                         .keyboardType(.phonePad)
                         .textContentType(.telephoneNumber)
                         .monospacedDigit()
                         .dsFormRow()
-                    TextField("Nazwa, np. Prywatny, Firma", text: $alias)
+                    TextField(L("Nazwa, np. Prywatny, Firma"), text: $alias)
                         .dsFormRow()
                 } header: {
-                    DSSectionLabel(title: "Numer")
+                    DSSectionLabel(title: L("Numer"))
                 } footer: {
-                    Text("Nazwa pojawia się przy paczkach jako znacznik z kolorową kropką.")
+                    Text(L("Nazwa pojawia się przy paczkach jako znacznik z kolorową kropką."))
                 }
                 Section {
                     palette
@@ -367,18 +367,18 @@ struct ProfileEditorSheet: View {
                     preview
                         .dsFormRow()
                 } header: {
-                    DSSectionLabel(title: "Kolor znacznika")
+                    DSSectionLabel(title: L("Kolor znacznika"))
                 }
                 Section {
-                    Picker("Powiadomienia", selection: $notifications) {
-                        Text("Jak w ustawieniach").tag(NotificationMode.inherit)
-                        Text("Zawsze włączone").tag(NotificationMode.on)
-                        Text("Wyłączone").tag(NotificationMode.off)
+                    Picker(L("Powiadomienia"), selection: $notifications) {
+                        Text(L("Jak w ustawieniach")).tag(NotificationMode.inherit)
+                        Text(L("Zawsze włączone")).tag(NotificationMode.on)
+                        Text(L("Wyłączone")).tag(NotificationMode.off)
                     }
                     .tint(DS.text2)
                     .dsFormRow()
                 } footer: {
-                    Text("Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach.")
+                    Text(L("Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach."))
                 }
                 if let errorText {
                     Section {
@@ -389,7 +389,7 @@ struct ProfileEditorSheet: View {
                 }
                 if !isNew {
                     Section {
-                        Button("Usuń numer", role: .destructive) {
+                        Button(L("Usuń numer"), role: .destructive) {
                             showsDeleteConfirmation = true
                         }
                         .dsFormRow()
@@ -398,30 +398,30 @@ struct ProfileEditorSheet: View {
             }
             .scrollContentBackground(.hidden)
             .dsScreenBackground()
-            .navigationTitle(isNew ? "Nowy numer" : "Edycja numeru")
+            .navigationTitle(isNew ? L("Nowy numer") : L("Edycja numeru"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Anuluj") {
+                    Button(L("Anuluj")) {
                         dismiss()
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Zapisz") {
+                    Button(L("Zapisz")) {
                         save()
                     }
                     .disabled(!PhoneNumber.isValid(phone))
                 }
             }
-            .confirmationDialog("Usunąć numer i jego konta przewoźników?", isPresented: $showsDeleteConfirmation,
+            .confirmationDialog(L("Usunąć numer i jego konta przewoźników?"), isPresented: $showsDeleteConfirmation,
                                 titleVisibility: .visible) {
-                Button("Usuń numer", role: .destructive) {
+                Button(L("Usuń numer"), role: .destructive) {
                     if let profile = target.profile {
                         store.deleteProfile(profile.id)
                     }
                     dismiss()
                 }
-                Button("Anuluj", role: .cancel) {}
+                Button(L("Anuluj"), role: .cancel) {}
             }
             .onAppear {
                 load()
@@ -452,7 +452,7 @@ struct ProfileEditorSheet: View {
 
     private var preview: some View {
         HStack {
-            Text("Podgląd")
+            Text(L("Podgląd"))
                 .foregroundStyle(DS.text3)
             Spacer()
             ProfileTagLabel(name: previewName, color: Color(hex: colorHex))

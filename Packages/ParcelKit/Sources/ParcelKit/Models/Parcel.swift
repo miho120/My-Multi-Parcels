@@ -59,8 +59,8 @@ public enum ParcelDirection: String, Codable, CaseIterable, Sendable, Hashable {
 
     public var title: String {
         switch self {
-        case .incoming: return "Odbierane"
-        case .outgoing: return "Wysłane"
+        case .incoming: return L("Odbierane")
+        case .outgoing: return L("Wysłane")
         }
     }
 

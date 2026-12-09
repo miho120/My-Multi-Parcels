@@ -1,0 +1,370 @@
+import Foundation
+import Testing
+@testable import ParcelAppCore
+import ParcelKit
+
+@Suite struct AppLockTests {
+    @Test func lockedAtLaunchOnlyWhenEnabled() {
+        #expect(AppLockState(enabled: true).isLocked)
+        #expect(AppLockState(enabled: true).isCovered)
+        #expect(!AppLockState(enabled: false).isLocked)
+        #expect(!AppLockState(enabled: false).isCovered)
+    }
+
+    @Test func unlockThenShortAbsenceStaysUnlocked() {
+        var state = AppLockState(enabled: true)
+        state.apply(.success)
+        #expect(!state.isLocked && !state.isCovered)
+
+        // Przełącznik aplikacji: treść zasłonięta, ale bez blokady.
+        state.becameInactive(enabled: true)
+        #expect(state.isCovered && !state.isLocked)
+        state.becameActive(enabled: true, delay: 60, now: testNow)
+        #expect(!state.isCovered && !state.isLocked)
+
+        state.becameInactive(enabled: true)
+        state.enteredBackground(enabled: true, now: testNow)
+        state.becameActive(enabled: true, delay: 60, now: testNow.addingTimeInterval(59))
+        #expect(!state.isLocked && !state.isCovered)
+    }
+
+    @Test func locksAfterDelayAndImmediately() {
+        var state = AppLockState(enabled: true)
+        state.unlock()
+        state.enteredBackground(enabled: true, now: testNow)
+        // Drugie zdarzenie tła nie przesuwa chwili wyjścia.
+        state.enteredBackground(enabled: true, now: testNow.addingTimeInterval(50))
+        state.becameActive(enabled: true, delay: 60, now: testNow.addingTimeInterval(60))
+        #expect(state.isLocked && state.isCovered)
+
+        state.unlock()
+        state.enteredBackground(enabled: true, now: testNow)
+        state.becameActive(enabled: true, delay: 0, now: testNow)
+        #expect(state.isLocked)
+
+        // Cofnięcie zegara nie omija blokady.
+        state.unlock()
+        state.enteredBackground(enabled: true, now: testNow)
+        state.becameActive(enabled: true, delay: 900, now: testNow.addingTimeInterval(-3600))
+        #expect(state.isLocked)
+    }
+
+    @Test func systemPromptDoesNotRelock() {
+        // Okno Face ID robi z aplikacji „nieaktywną”, ale nie przenosi jej do tła.
+        var state = AppLockState(enabled: true)
+        state.becameInactive(enabled: true)
+        state.apply(.success)
+        state.becameActive(enabled: true, delay: 0, now: testNow)
+        #expect(!state.isLocked && !state.isCovered)
+    }
+
+    @Test func outcomes() {
+        var state = AppLockState(enabled: true)
+        state.apply(.cancelled)
+        #expect(state.isLocked)
+        state.apply(.failed("x"))
+        #expect(state.isLocked)
+        // Urządzenie bez kodu nie może zamknąć użytkownika na zewnątrz.
+        state.apply(.unavailable)
+        #expect(!state.isLocked)
+    }
+
+    @Test func disablingClearsEverything() {
+        var state = AppLockState(enabled: true)
+        state.settingChanged(enabled: false)
+        #expect(!state.isLocked && !state.isCovered)
+        state.becameInactive(enabled: false)
+        state.enteredBackground(enabled: false, now: testNow)
+        state.becameActive(enabled: false, delay: 0, now: testNow.addingTimeInterval(999))
+        #expect(!state.isLocked && !state.isCovered)
+        state.lock(enabled: false)
+        #expect(!state.isLocked)
+
+        // Włączenie w ustawieniach nie blokuje od razu — użytkownik właśnie się potwierdził.
+        state.settingChanged(enabled: true)
+        #expect(!state.isLocked)
+        state.lock(enabled: true)
+        #expect(state.isLocked && state.isCovered)
+    }
+
+    @Test func labels() {
+        #expect(AppLockDelay.allCases.map(\.rawValue) == [0, 60, 300, 900])
+        #expect(AppLockDelay.immediately.label == "Od razu")
+        #expect(BiometryKind.faceID.toggleTitle == "Blokada Face ID")
+        #expect(BiometryKind.touchID.unlockTitle == "Odblokuj przez Touch ID")
+        #expect(BiometryKind.passcode.toggleTitle == "Blokada kodem urządzenia")
+        #expect(BiometryKind.passcode.unlockTitle == "Odblokuj")
+        #expect(BiometryKind.passcode.isAvailable)
+        #expect(!BiometryKind.unavailable.isAvailable)
+        #expect(BiometryKind.faceID.symbol == "faceid")
+    }
+}
+
+@MainActor
+@Suite struct DeviceSettingsTests {
+    @Test func defaultsAndTolerantDecoding() throws {
+        let fresh = DeviceSettings()
+        #expect(fresh.language == nil)
+        #expect(!fresh.appLockEnabled && !fresh.onboardingCompleted && !fresh.carPlayShowsCodes)
+        #expect(fresh.lockDelay == .immediately)
+
+        let partial = try AppJSON.decode(DeviceSettings.self, from: Data(#"{"appLockEnabled":true}"#.utf8))
+        #expect(partial.appLockEnabled)
+        #expect(partial.languageCode == nil)
+
+        // Nieznany język i dziwny czas blokady wracają do wartości domyślnych.
+        let odd = try AppJSON.decode(DeviceSettings.self, from: Data(#"{"languageCode":"xx","appLockDelay":7,"appLockEnabled":"tak"}"#.utf8))
+        #expect(odd.language == nil)
+        #expect(odd.lockDelay == .immediately)
+        #expect(!odd.appLockEnabled)
+
+        var chosen = DeviceSettings()
+        chosen.language = .uk
+        chosen.lockDelay = .fiveMinutes
+        let encoded = try AppJSON.encode(chosen)
+        let round = try AppJSON.decode(DeviceSettings.self, from: encoded)
+        #expect(round == chosen)
+        #expect(round.languageCode == "uk")
+        #expect(round.appLockDelay == 300)
+    }
+
+    @Test func storePersistsDeviceSettingsLocallyOnly() throws {
+        let harness = Harness()
+        var store = harness.makeStore()
+        #expect(store.device == DeviceSettings())
+        store.updateDevice { device in
+            device.appLockEnabled = true
+            device.lockDelay = .oneMinute
+            device.language = .de
+            device.onboardingCompleted = true
+            device.carPlayShowsCodes = true
+        }
+        #expect(DeviceSettings.load(from: harness.files).appLockEnabled)
+
+        store = harness.makeStore()
+        #expect(store.device.appLockEnabled)
+        #expect(store.device.lockDelay == .oneMinute)
+        #expect(store.device.language == .de)
+        #expect(store.device.onboardingCompleted)
+
+        // Ustawienia urządzenia nie trafiają do iCloud ani do eksportu konfiguracji.
+        store.syncWithCloud()
+        let exported = try #require(store.exportConfig())
+        let text = String(decoding: exported, as: UTF8.self)
+        #expect(!text.contains("appLockEnabled"))
+        #expect(!text.contains("languageCode"))
+        for value in harness.cloud.allValues {
+            #expect(!String(decoding: value, as: UTF8.self).contains("appLockEnabled"))
+        }
+
+        // Usunięcie danych zeruje blokadę i samouczek, ale zostawia język telefonu.
+        store.eraseAll()
+        #expect(!store.device.appLockEnabled)
+        #expect(!store.device.onboardingCompleted)
+        #expect(!store.device.carPlayShowsCodes)
+        #expect(store.device.language == .de)
+        #expect(harness.makeStore().device.language == .de)
+    }
+
+    @Test func languageChoice() {
+        #expect(LanguageChoice.resolve(stored: "cs", preferred: ["pl-PL"]) == .cs)
+        #expect(LanguageChoice.resolve(stored: nil, preferred: ["uk-UA", "pl-PL"]) == .uk)
+        #expect(LanguageChoice.resolve(stored: "xx", preferred: ["de-AT"]) == .de)
+        #expect(LanguageChoice.resolve(stored: nil, preferred: ["ja-JP"]) == .en)
+        #expect(LanguageChoice.resolve(stored: nil, preferred: []) == .en)
+        let ordered = LanguageChoice.ordered
+        #expect(ordered.prefix(2) == [.pl, .en])
+        #expect(Set(ordered) == Set(AppLanguage.allCases))
+        #expect(ordered.count == AppLanguage.allCases.count)
+    }
+
+    @Test func widgetFollowsAppLanguage() throws {
+        let input = ListInput(parcels: [], now: testNow, calendar: testCalendar)
+        #expect(WidgetData.make(from: input).language == "pl")
+        let english = L10n.$override.withValue(.en) { WidgetData.make(from: input) }
+        #expect(english.language == "en")
+        #expect(WidgetData.language(of: english, preferred: ["pl-PL"]) == .en)
+        #expect(WidgetData.language(of: nil, preferred: ["sk-SK"]) == .sk)
+        // Plik zapisany przez starszą wersję nie ma pola języka.
+        let old = try AppJSON.decode(WidgetData.self, from: Data(#"{"parcels":[],"overrides":[],"profiles":[],"accounts":[],"manual":[],"settings":{}}"#.utf8))
+        #expect(old.language == nil)
+        #expect(WidgetData.language(of: old, preferred: ["fr-FR"]) == .fr)
+    }
+}
+
+@Suite struct OnboardingTests {
+    typealias Step = OnboardingFlow.Step
+    let full = OnboardingFlow.Context(hasNumber: true, lockAvailable: true)
+    let bare = OnboardingFlow.Context(hasNumber: false, lockAvailable: false)
+
+    @Test func stepsDependOnContext() {
+        #expect(OnboardingFlow.steps(full) == [.welcome, .tryIt, .number, .carriers, .notifications, .security, .done])
+        #expect(OnboardingFlow.steps(bare) == [.welcome, .tryIt, .number, .notifications, .done])
+    }
+
+    @Test func walksForwardAndBack() {
+        var flow = OnboardingFlow()
+        #expect(flow.isFirst && flow.progress(bare) == 0)
+        var visited: [Step] = [flow.step]
+        while flow.advance(bare) {
+            visited.append(flow.step)
+        }
+        #expect(visited == [.welcome, .tryIt, .number, .notifications, .done])
+        #expect(flow.isLast && flow.progress(bare) == 1)
+        let movedPastEnd = flow.advance(bare)
+        #expect(!movedPastEnd)
+
+        flow.back(bare)
+        #expect(flow.step == .notifications)
+        // Numer dodany w trakcie: pojawia się ekran przewoźników — także przy cofaniu.
+        flow.back(full)
+        #expect(flow.step == .carriers)
+        flow.back(full)
+        flow.back(full)
+        flow.back(full)
+        flow.back(full)
+        #expect(flow.step == .welcome)
+    }
+
+    @Test func addingNumberMidwayOpensCarriers() {
+        var flow = OnboardingFlow()
+        flow.advance(bare)
+        flow.advance(bare)
+        #expect(flow.step == .number)
+        #expect(flow.index(bare) == 2 && flow.count(bare) == 5)
+        flow.advance(full)
+        #expect(flow.step == .carriers)
+        #expect(flow.index(full) == 3 && flow.count(full) == 7)
+        flow.advance(full)
+        flow.advance(full)
+        #expect(flow.step == .security)
+    }
+
+    @Test func shownOnlyOnFirstLaunch() {
+        var device = DeviceSettings()
+        #expect(OnboardingFlow.shouldShow(device: device, hasData: false, isDemo: false))
+        #expect(!OnboardingFlow.shouldShow(device: device, hasData: true, isDemo: false))
+        #expect(!OnboardingFlow.shouldShow(device: device, hasData: false, isDemo: true))
+        device.onboardingCompleted = true
+        #expect(!OnboardingFlow.shouldShow(device: device, hasData: false, isDemo: false))
+    }
+
+    @Test func demoParcelWalksThroughStages() {
+        let stages = OnboardingDemo.stages(now: testNow, calendar: testCalendar)
+        #expect(stages.map(\.id) == [0, 1, 2, 3])
+        #expect(stages.map(\.row.status) == [.inTransit, .outForDelivery, .readyForPickup, .delivered])
+        #expect(stages.map(\.row.stage) == [1, 2, 2, 3])
+        #expect(stages.allSatisfy { $0.row.title == "Buty zimowe" && !$0.caption.isEmpty })
+        #expect(Set(stages.map(\.row.id)).count == 1)
+        #expect(stages[0].row.pickupCode == nil)
+        #expect(stages[2].row.pickupCode == "482913")
+        #expect(stages[2].row.pickupPointName == "WAW123M")
+        #expect(stages[3].row.pickupCode == nil)
+        #expect(stages[0].row.tags.map(\.name) == ["Prywatny"])
+        // W innym języku przykład też jest przetłumaczony (tu: brak tabeli, więc tekst źródłowy), a nie pusty.
+        let english = L10n.$override.withValue(.en) { OnboardingDemo.stages(now: testNow, calendar: testCalendar) }
+        #expect(english.count == 4)
+    }
+}
+
+@MainActor
+@Suite struct CarPlayTests {
+    private func parcels() -> [Parcel] {
+        var ready = makeParcel(.inpost, "620000000000000000482913", .readyForPickup, raw: "READY_TO_PICKUP", sender: "Sklep Biegacza")
+        ready.pickupCode = "482913"
+        ready.pickupDeadline = warsaw(2026, 12, 9, 18)
+        ready.pickupPoint = PickupPoint(name: "WAW123M", street: "Polna 5", postalCode: "00-001", city: "Warszawa",
+                                        location: GeoPoint(latitude: 52.2297, longitude: 21.0122))
+        let courier = makeParcel(.inpost, "620000000000000000111111", .outForDelivery, raw: "OUT_FOR_DELIVERY", sender: "Księgarnia")
+        let moving = makeParcel(.inpost, "620000000000000000222222", .inTransit, raw: "SENT_FROM_SOURCE_BRANCH", sender: "Apteka")
+        let done = makeParcel(.inpost, "620000000000000000333333", .delivered, raw: "DELIVERED", changed: testNow.addingTimeInterval(-10 * 86_400))
+        return [moving, done, courier, ready]
+    }
+
+    @Test func listGroupsByWhatMattersInTheCar() async throws {
+        let provider = FakeSentProvider(.inpost, parcels: parcels())
+        provider.setSent([makeSent(.inpost, "620000000000000000444444", .inTransit, raw: "SENT_FROM_SOURCE_BRANCH", recipient: "Anna")])
+        let harness = Harness(providers: [provider])
+        let store = harness.makeStore()
+        try harness.addAccount(store, carrier: .inpost)
+        _ = await store.refresh(reason: .manual)
+
+        // Filtry z listy w telefonie nie zmieniają tego, co widać w aucie.
+        store.updateListPrefs { prefs in
+            prefs.scope = .finished
+            prefs.direction = .outgoing
+        }
+        store.setSearchText("nic takiego")
+
+        let content = store.carPlayContent()
+        #expect(content.title == "Paczki")
+        #expect(content.sections.map(\.id) == ["pickup", "delivery", "transit", "sent"])
+        #expect(content.sections.map(\.title) == ["Do odbioru", "W doręczeniu", "W drodze", "Wysłane"])
+        #expect(content.rowCount == 4)
+        let pickup = try #require(content.sections.first?.rows.first)
+        #expect(pickup.title == "Sklep Biegacza")
+        #expect(pickup.detail.hasPrefix("InPost · WAW123M"))
+        // Kod odbioru nigdy nie trafia na listę.
+        #expect(content.sections.flatMap(\.rows).allSatisfy { !$0.detail.contains("482913") && !$0.title.contains("482913") })
+
+        let trimmed = store.carPlayContent(maxSections: 2, maxRows: 1)
+        #expect(trimmed.sections.map(\.id) == ["pickup"])
+        #expect(trimmed.rowCount == 1)
+    }
+
+    @Test func emptyStates() throws {
+        let harness = Harness()
+        let store = harness.makeStore()
+        var content = store.carPlayContent()
+        #expect(content.sections.isEmpty)
+        #expect(content.emptyTitle == "Brak paczek")
+        #expect(content.emptySubtitle == "Dodaj numer i przewoźników w aplikacji na iPhonie.")
+        try store.addProfile(phone: "600100200", alias: "Prywatny")
+        content = store.carPlayContent()
+        #expect(content.emptyTitle == "Nic nie jest w drodze")
+    }
+
+    @Test func detailHidesCodeUnlessAllowedAndUnlocked() async throws {
+        let provider = FakeProvider(.inpost, parcels: parcels())
+        let harness = Harness(providers: [provider])
+        let store = harness.makeStore()
+        try harness.addAccount(store, carrier: .inpost)
+        _ = await store.refresh(reason: .manual)
+        let id = Parcel.makeID(carrier: .inpost, number: "620000000000000000482913")
+
+        var detail = try #require(store.carPlayDetail(for: id, isLocked: false))
+        #expect(detail.title == "Sklep Biegacza")
+        #expect(detail.facts.count <= CarPlayModel.maxFacts)
+        #expect(detail.facts.first { $0.id == "status" }?.value == "Gotowa do odbioru")
+        #expect(detail.facts.first { $0.id == "point" }?.value == "WAW123M")
+        #expect(detail.facts.first { $0.id == "address" }?.value == "Polna 5, 00-001 Warszawa")
+        #expect(detail.facts.first { $0.id == "deadline" } != nil)
+        #expect(detail.facts.first { $0.id == "number" }?.value == "…00482913")
+        #expect(detail.facts.first { $0.id == "code" }?.value.contains("482913") == false)
+        #expect(detail.canNavigate)
+        #expect(detail.destinationName == "WAW123M")
+        #expect(detail.openConfirmation.contains("WAW123M"))
+
+        store.updateDevice { $0.carPlayShowsCodes = true }
+        detail = try #require(store.carPlayDetail(for: id, isLocked: false))
+        #expect(detail.facts.first { $0.id == "code" }?.value == "482913")
+
+        // Zablokowana aplikacja: bez kodu i bez otwierania skrytki.
+        detail = try #require(store.carPlayDetail(for: id, isLocked: true))
+        #expect(detail.facts.first { $0.id == "code" }?.value == "Odblokuj aplikację na iPhonie")
+        #expect(!detail.canOpenRemotely)
+
+        let moving = try #require(store.carPlayDetail(for: Parcel.makeID(carrier: .inpost, number: "620000000000000000222222"), isLocked: false))
+        #expect(!moving.canNavigate)
+        #expect(moving.facts.first { $0.id == "code" } == nil)
+        #expect(store.carPlayDetail(for: "nie-ma", isLocked: false) == nil)
+    }
+
+    @Test func lockedDetailNeverOffersOpening() {
+        var model = DetailBuilder.make(tracked: track(parcels()[3], accounts: ["a"]), override: nil, profiles: [],
+                                       settings: AppSettings(), canAutoTrack: true, now: testNow, calendar: testCalendar)
+        model.canOpenRemotely = true
+        #expect(CarPlayModel.detail(model, showsCodes: false, isLocked: false).canOpenRemotely)
+        #expect(!CarPlayModel.detail(model, showsCodes: true, isLocked: true).canOpenRemotely)
+    }
+}

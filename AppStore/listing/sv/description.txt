@@ -1,0 +1,28 @@
+Multi Parcels spårar dina paket automatiskt - från många transportörer och flera telefonnummer, i en enda lista. Och appen påminner dig om att hämta dem när du ändå har vägarna förbi: vid paketautomaten där ett paket väntar, eller precis innan du är hemma.
+
+Du ansluter dina transportörskonton en gång, sedan dyker paketen upp av sig själva. Du slipper skriva av spårningsnummer och hoppa mellan flera appar. Lägg också till numret till någon i familjen, om personen går med på det - då ser du även de paketen hos dig och kan hämta dem på vägen, innan du kliver in genom dörren.
+
+DET HÄR KAN APPEN
+- Automatisk paketspårning via dina transportörskonton - nya försändelser dyker upp av sig själva
+- Flera telefonnummer samtidigt: privat, jobb, familj - vart och ett med eget namn och egen färg
+- Påminnelse när du passerar paketautomaten eller utlämningsstället där ett paket väntar
+- Påminnelse när du kommer hem, om något fortfarande väntar på att hämtas
+- Påminnelse innan hämttiden går ut
+- Hämtkod och QR-kod alltid nära till hands
+- Notis vid varje statusändring
+- Skickade paket och returer bredvid dem du tar emot
+- Spåra paket med spårningsnummer när du inte har något konto hos transportören
+- Dela ett paket med någon annan - med eller utan hämtkod
+- Widgetar för hemskärmen och låsskärmen, lås med Face ID
+- 23 språk
+
+TRANSPORTÖRER
+Appen är gjord för paket i Polen.
+Automatiskt, när du har anslutit ett konto: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Med spårningsnummer: även UPS och FedEx.
+
+INTEGRITET
+Appen har ingen egen server. Dina inloggningar stannar i telefonens nyckelring och paketen på enheten. Nummer och inställningar kan följa med mellan dina enheter via ditt eget iCloud. Ingen reklam och ingen som spårar dig.
+
+BRA ATT VETA
+Multi Parcels är en oberoende app. Den är inte knuten till någon transportör och stöds inte av någon av dem. Företagsnamnen tillhör sina ägare och nämns bara för att visa vems paket du kan spåra. Appen ansluter till transportörerna på samma sätt som deras egna appar, så om en transportör ändrar något kan vissa funktioner tillfälligt sluta fungera.

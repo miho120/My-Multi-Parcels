@@ -44,13 +44,13 @@ public struct Compartment: Sendable, Equatable {
     public var positionText: String? {
         var parts: [String] = []
         if let side {
-            parts.append("strona \(side)")
+            parts.append(L("strona \(side)"))
         }
         if let column {
-            parts.append("kolumna \(column)")
+            parts.append(L("kolumna \(column)"))
         }
         if let row {
-            parts.append(rowCountsFromTop ? "\(row). skrytka od góry" : "rząd \(row)")
+            parts.append(rowCountsFromTop ? L("\(row). skrytka od góry") : L("rząd \(row)"))
         }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
@@ -136,19 +136,19 @@ public enum RemoteOpenError: Error, Sendable, Equatable, CustomStringConvertible
     public var description: String {
         switch self {
         case .tooFar:
-            return "Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i spróbuj ponownie."
+            return L("Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i spróbuj ponownie.")
         case .notAvailable(let message):
-            return message.nilIfBlank ?? "Tej paczki nie da się teraz otworzyć zdalnie."
+            return message.nilIfBlank ?? L("Tej paczki nie da się teraz otworzyć zdalnie.")
         case .lockerOffline:
-            return "Automat nie ma teraz łączności. Użyj kodu odbioru albo kodu QR na ekranie automatu."
+            return L("Automat nie ma teraz łączności. Użyj kodu odbioru albo kodu QR na ekranie automatu.")
         case .limitReached:
-            return "Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu."
+            return L("Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.")
         case .paymentRequired:
-            return "Ta paczka wymaga opłaty. Opłać ją u przewoźnika, a potem otwórz skrytkę."
+            return L("Ta paczka wymaga opłaty. Opłać ją u przewoźnika, a potem otwórz skrytkę.")
         case .sessionExpired:
-            return "Sesja odbioru wygasła. Spróbuj ponownie."
+            return L("Sesja odbioru wygasła. Spróbuj ponownie.")
         case .failed(let message):
-            return message.nilIfBlank ?? "Nie udało się otworzyć skrytki."
+            return message.nilIfBlank ?? L("Nie udało się otworzyć skrytki.")
         }
     }
 }

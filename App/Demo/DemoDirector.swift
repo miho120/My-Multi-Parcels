@@ -14,6 +14,8 @@ final class DemoDirector {
 
     private let store: AppStore
     private let router: AppRouter
+    /// Blokada, samouczek i paczki z udostępnienia; ustawiane tuż po utworzeniu sesji.
+    var session: AppSession?
     private var generation: Int = 0
     private var isListening: Bool = false
 
@@ -61,6 +63,12 @@ final class DemoDirector {
         router.showsAddParcel = false
         router.parcelPath = []
         router.tab = .parcels
+        session?.showsOnboarding = false
+        session?.incomingShare = nil
+        session?.showDemoLock(false)
+        if store.manualParcel(sharedSample.id) != nil {
+            store.removeManualParcel(sharedSample.id)
+        }
         store.setSearchText("")
         store.updateListPrefs { prefs in
             prefs = ListPreferences()
@@ -134,12 +142,28 @@ final class DemoDirector {
             await present(screen)
         case "settings":
             router.tab = .settings
-        case "settings-refresh", "settings-data":
-            router.tab = .settings
-            router.demoAnchor = screen
         case "api-keys", "diagnostics", "widgets":
             router.tab = .settings
             await present(screen)
+        case _ where SettingsPage.demo(screen) != nil:
+            router.tab = .settings
+            await present(screen)
+        case _ where screen.hasPrefix("onboarding"):
+            router.demoPresentation = screen
+            session?.replayOnboarding()
+        case "lock":
+            session?.showDemoLock(true)
+        case "share", "share-qr":
+            open(readyParcel)
+            await present(screen)
+        case "share-incoming":
+            session?.incomingShare = IncomingShare(id: sharedSample.id, parcel: sharedSample)
+        case "list-shared":
+            // Paczka od innej osoby: na liście ma etykietę z numerem nadawcy, a w zakładce „Numery” jej nie ma.
+            store.importShared(sharedSample)
+            store.updateListPrefs { prefs in
+                prefs.grouping = .profile
+            }
         case "add":
             router.showsAddParcel = true
         case "add-filled", "add-sent":
@@ -170,6 +194,19 @@ final class DemoDirector {
         incoming.first { $0.parcel.status == .readyForPickup } ?? incoming.first ?? store.parcels.first
     }
 
+    /// Przykładowa paczka przysłana przez inną osobę.
+    private var sharedSample: SharedParcel {
+        let now = Date()
+        let deadline: Date? = Calendar.current.date(bySettingHour: 18, minute: 0, second: 0,
+                                                    of: now.addingTimeInterval(24 * 3600))
+        return SharedParcel(
+            carrier: .inpost, number: "620000000000000000482913", name: L("Prezent dla Oli"), status: .readyForPickup,
+            statusText: LS("Gotowa do odbioru"), sender: nil, pickupCode: "482913", qrCode: nil, pickupDeadline: deadline,
+            pickupPoint: PickupPoint(name: "WAW123M", street: "Polna 5", postalCode: "00-001", city: "Warszawa",
+                                     hint: nil, location: GeoPoint(latitude: 52.2180, longitude: 21.0150)),
+            phone: "500600700", sharedAt: now)
+    }
+
     private var routeParcel: TrackedParcel? {
         let withRoute: TrackedParcel? = incoming.first { tracked in
             (RouteBuilder.route(for: tracked.parcel)?.stops.count ?? 0) >= 3
@@ -195,8 +232,13 @@ enum DemoScreens {
         "list", "list-sent", "list-hidden", "list-grouped", "list-numbers", "list-finished", "list-allegro",
         "detail", "detail-sent", "detail-order", "detail-timeline", "detail-transit", "detail-map", "detail-actions", "code",
         "numbers", "number-edit", "login-sms",
-        "settings", "settings-refresh", "settings-data", "widgets", "api-keys", "diagnostics",
+        "settings", "settings-notifications", "settings-places", "settings-list", "settings-refresh",
+        "settings-appearance", "settings-language", "settings-security", "settings-numbers", "settings-carplay",
+        "settings-data", "settings-about", "widgets", "api-keys", "diagnostics",
         "add", "add-filled", "add-sent",
+        "share", "share-qr", "share-incoming", "list-shared", "lock",
+        "onboarding", "onboarding-try", "onboarding-number", "onboarding-carriers", "onboarding-notifications",
+        "onboarding-security", "onboarding-done",
         "empty", "empty-numbers",
     ]
 

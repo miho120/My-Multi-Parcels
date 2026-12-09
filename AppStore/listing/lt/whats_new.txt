@@ -1,0 +1,5 @@
+- Siuntos bendrinimas su kitu žmogumi - failu, žinute arba QR kodu
+- Programos užraktas su „Face ID“
+- 23 sąsajos kalbos
+- Nustatymai suskirstyti į kategorijas
+- Įvadas pirmą kartą atidarius programą

@@ -1,0 +1,1 @@
+Prijunkite vežėjų paskyras vieną kartą, ir siuntos atsiras pačios - iš kelių numerių, viename sąraše. Programa primins atsiimti, kai eisite pro paštomatą ar grįšite namo.

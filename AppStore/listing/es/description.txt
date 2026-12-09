@@ -1,0 +1,28 @@
+Multi Parcels sigue tus paquetes automáticamente - de muchos transportistas y de varios números de teléfono, en una sola lista. Y te recuerda que los recojas cuando te pilla de camino: junto a la taquilla donde te espera un paquete o justo antes de llegar a casa.
+
+Conectas tus cuentas de transportistas una vez y los paquetes se añaden solos. Sin copiar números de seguimiento ni ir saltando de una app a otra. Añade también el número de un familiar, con su permiso - verás sus paquetes en tu teléfono y podrás recogerlos de camino, antes de entrar en casa.
+
+QUÉ HACE
+- Seguimiento automático de paquetes desde tus cuentas de transportistas - los nuevos aparecen solos
+- Varios números de teléfono a la vez: personal, trabajo, familia - cada uno con su nombre y su color
+- Un recordatorio cuando pasas junto a la taquilla o el punto de recogida donde te espera un paquete
+- Un recordatorio al volver a casa, si aún queda algo por recoger
+- Un recordatorio antes de que venza el plazo de recogida
+- Código de recogida y código QR siempre a mano
+- Una notificación por cada cambio de estado de un paquete
+- Paquetes enviados y devoluciones junto a los que recibes
+- ¿Sin cuenta con el transportista? Basta con el número de seguimiento
+- Compartir un paquete con otra persona - con o sin código de recogida
+- Widgets para la pantalla de inicio y la pantalla de bloqueo, bloqueo con Face ID
+- 23 idiomas
+
+TRANSPORTISTAS
+La app está pensada para paquetes en Polonia.
+Automáticamente, al conectar la cuenta: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Con el número de seguimiento: también UPS y FedEx.
+
+PRIVACIDAD
+La app no tiene servidor propio. Tus datos de acceso se quedan en el llavero de tu teléfono y los paquetes, en el dispositivo. Tus números y ajustes pueden pasar de un dispositivo a otro a través de tu propio iCloud. Sin anuncios y sin rastreo.
+
+IMPORTANTE
+Multi Parcels es una app independiente. No está vinculada a ningún transportista ni cuenta con el respaldo de ninguno. Los nombres de las empresas pertenecen a sus propietarios y aparecen solo para indicar de quién son los paquetes que puedes seguir. La app se conecta con los transportistas igual que sus propias apps, así que, si un transportista cambia algo, algunas funciones pueden dejar de funcionar durante un tiempo.

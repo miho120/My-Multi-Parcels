@@ -1,0 +1,28 @@
+Multi Parcels jälgib pakke automaatselt - paljudelt vedajatelt ja mitmelt telefoninumbrilt, ühes loendis. Ja tuletab pakki meelde just siis, kui see sulle tee peale jääb: pakiautomaadi juures, kus pakk ootab, või vahetult enne koju jõudmist.
+
+Ühendad vedajate kontod üks kord ja pakid lisanduvad ise. Jälgimisnumbreid pole vaja sisestada ega mitme rakenduse vahet joosta. Lisa ka lähedase number, tema nõusolekul - näed tema pakke oma telefonis ja võtad need tee pealt ära, enne kui uksest sisse astud.
+
+MIDA RAKENDUS OSKAB
+- Automaatne pakkide jälgimine vedajate kontodelt - uued saadetised ilmuvad ise
+- Mitu telefoninumbrit korraga: isiklik, töö, pere - igaühel oma nimi ja värv
+- Meeldetuletus, kui möödud pakiautomaadist või väljastuspunktist, kus pakk ootab
+- Meeldetuletus koju jõudes, kui midagi on veel välja võtmata
+- Meeldetuletus enne hoiuaja lõppu
+- Uksekood ja QR-kood alati käepärast
+- Märguanne iga olekumuutuse kohta
+- Saadetud pakid ja tagastused saabuvate kõrval
+- Jälgimine jälgimisnumbri järgi, kui sul vedaja juures kontot pole
+- Paki jagamine kellegi teisega - uksekoodiga või ilma
+- Vidinad avakuval ja lukustuskuval, Face ID lukk
+- 23 keelt
+
+VEDAJAD
+Rakendus on tehtud Poolas liikuvate pakkide jaoks.
+Automaatselt, kui konto on ühendatud: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Jälgimisnumbri järgi: ka UPS ja FedEx.
+
+PRIVAATSUS
+Rakendusel ei ole oma serverit. Sisselogimisandmed jäävad sinu telefoni võtmehoidjasse ja pakid seadmesse. Numbrid ja seaded võivad seadmete vahel liikuda sinu enda iCloudi kaudu. Reklaame ei ole ja sind ei jälgita.
+
+HEA TEADA
+Multi Parcels on sõltumatu rakendus. See ei ole seotud ühegi vedajaga ja ükski vedaja seda ei toeta. Ettevõtete nimed kuuluvad nende omanikele ja on siin ainult selleks, et oleks näha, kelle pakke saab jälgida. Rakendus suhtleb vedajatega samamoodi nagu nende enda rakendused, nii et kui vedaja midagi muudab, võib osa funktsioone ajutiselt mitte töötada.

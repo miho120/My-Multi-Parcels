@@ -1,0 +1,121 @@
+{
+  "seo": {
+    "title": "Multi Parcels - automatic parcel tracking for iPhone",
+    "description": "An iPhone app that tracks parcels by itself - from your carrier accounts and several numbers. Pickup reminders at the locker and on your way home. No ads.",
+    "heading": "Automatic parcel tracking across many carriers"
+  },
+  "tagline": "Connect your carrier accounts once and parcels add themselves - from several phone numbers, in one list. The app reminds you to collect them when you pass the locker or head home.",
+  "labels": {
+    "features": "What it does",
+    "privacy": "Privacy policy",
+    "support": "Support",
+    "contact": "Contact",
+    "store": "Download on the App Store",
+    "soon": "Coming soon to the App Store",
+    "languages": "Languages",
+    "home": "Home",
+    "independent": "An independent app. Not affiliated with any carrier. Company names belong to their owners.",
+    "requires": "Requires iOS 26. iPhone only.",
+    "updated": "Last updated"
+  },
+  "privacy": [
+    {
+      "h": "In short",
+      "p": [
+        "Multi Parcels has no server of its own. The developer does not collect your data, cannot see it and does not pass it to anyone. There are no ads and no tracking tools in the app."
+      ]
+    },
+    {
+      "h": "What stays on your phone",
+      "p": [
+        "Phone numbers and their names, the parcel list with its history, settings and the place marked as home are stored on your device.",
+        "Logins to carrier accounts are kept in the iOS keychain and never leave this device."
+      ]
+    },
+    {
+      "h": "iCloud",
+      "p": [
+        "If you leave sync on, your numbers, their names, settings, the list of accounts and manually added parcels go to your private iCloud. It is your Apple account - the developer has no access to it. You can turn sync off in the app settings."
+      ]
+    },
+    {
+      "h": "Connections to carriers",
+      "p": [
+        "To show your parcels, the app connects directly to the services of the carriers you sign in to or whose tracking number you enter. They receive the same things you give their own apps: phone number or email, the SMS code, tracking numbers.",
+        "Each carrier handles this data under its own privacy policy."
+      ]
+    },
+    {
+      "h": "Location",
+      "p": [
+        "The app asks for your location only if you turn on location reminders (near a pickup point or when you get home) or remote locker opening. Your position is checked on the phone.",
+        "One exception: when you open a locker remotely, your position is sent to the carrier, because its service requires it."
+      ]
+    },
+    {
+      "h": "Notifications and Face ID",
+      "p": [
+        "Notifications are created on your phone - the app has no notification server.",
+        "Face ID and Touch ID are checked by iOS. The app only gets the answer: yes or no."
+      ]
+    },
+    {
+      "h": "Sharing a parcel",
+      "p": [
+        "When you share a parcel, you choose who gets it and how. The message contains the data of that one parcel. The pickup code and your phone number are included only if you tick them."
+      ]
+    },
+    {
+      "h": "Diagnostics",
+      "p": [
+        "The diagnostic report is created on your phone and leaves it only if you send it to someone yourself. Phone numbers and codes are hidden in it."
+      ]
+    },
+    {
+      "h": "Deleting your data",
+      "p": [
+        "Delete the app and the data is gone from your phone. The iCloud copy can be removed in iCloud settings. Carrier accounts are separate - you delete them with the carrier."
+      ]
+    },
+    {
+      "h": "Changes",
+      "p": [
+        "When something changes, a new version with a new date will appear on this page."
+      ]
+    }
+  ],
+  "support": {
+    "intro": "The most common questions. If the answer is not here, write to us.",
+    "faq": [
+      {
+        "q": "How do I add parcels?",
+        "a": "Add a phone number, then sign in to a carrier. Parcels show up by themselves. You can also add a single shipment by its tracking number."
+      },
+      {
+        "q": "How do pickup reminders work?",
+        "a": "The app reminds you about a parcel in three situations: when you are near the locker or pickup point where it is waiting, when you get home, and when the pickup deadline is close. Turn them on in Settings: Notifications and Location reminders. The phone's system watches the areas - the app does not track your position and does not need to be open."
+      },
+      {
+        "q": "Can I collect parcels for a family member?",
+        "a": "Yes, with their consent. Add their phone number as a separate number and sign in to their carrier account, for example with the SMS code they receive. Their parcels show up on your phone with their own name and colour, and reminders help you collect them on the way."
+      },
+      {
+        "q": "A carrier asks me to sign in again",
+        "a": "Carrier sessions expire. Open the Numbers tab and sign in once more."
+      },
+      {
+        "q": "I cannot see my parcel",
+        "a": "Check that the number and the carrier account are switched on, then pull the list down to refresh it. Some carriers show a parcel only after it has been posted."
+      },
+      {
+        "q": "How do I share a parcel?",
+        "a": "Open the parcel and choose Share parcel. The other person opens the file in Multi Parcels or scans the QR code."
+      },
+      {
+        "q": "Is this an official carrier app?",
+        "a": "No. Multi Parcels is an independent app, not affiliated with any carrier."
+      }
+    ],
+    "write": "Write to"
+  }
+}

@@ -1,0 +1,154 @@
+# Publikacja w App Store
+
+Wszystko, czego potrzeba do strony aplikacji w sklepie: teksty w 23 językach, grafiki, strona WWW z polityką
+prywatności i lista kroków do wykonania w App Store Connect.
+
+## Co tu jest
+
+| Katalog | Zawartość |
+| --- | --- |
+| `listing/<język>/` | Teksty: `name`, `subtitle`, `promo`, `keywords`, `description`, `whats_new`, hasła plansz (`captions.json`) i teksty strony WWW (`site.json`). Wzorcem jest `pl`. |
+| `screenshots/` | Generator grafik: 7 plansz 1320 x 2868 (iPhone 6,9 cala) w każdym języku. Wynik w `screenshots/out/` (poza repozytorium). |
+| `site/` | Gotowa strona WWW (opis, polityka prywatności, pomoc) we wszystkich językach. Wystarczy wgrać na dowolny hosting plików statycznych. |
+| `site-src/` | Arkusz stylów strony. |
+| `config.json` | Adres kontaktowy, adres strony, link i numer aplikacji w App Store, data polityki prywatności, informacja, czy aplikacja jest darmowa. |
+| `fastlane/` | Układ katalogów dla `fastlane deliver` (generowany, poza repozytorium). |
+
+## Polecenia
+
+```sh
+python3 tools/store.py check                 # limity App Store, myślniki, komplet plików (działa też w CI)
+node AppStore/screenshots/compose.js         # grafiki we wszystkich językach -> AppStore/screenshots/out
+node AppStore/screenshots/compose.js --lang pl,en --slides 1,2
+python3 tools/store.py site                  # buduje AppStore/site
+python3 tools/store.py export                # AppStore/fastlane/metadata i screenshots
+```
+
+Generator grafik potrzebuje Node z Playwright (Chromium), Pythona z Pillow oraz krojów Inter i JetBrains Mono
+(oba na licencji OFL). To samo robi ręcznie uruchamiany workflow **App Store (grafiki i teksty)** - wynik
+jest artefaktem `app-store-listing`.
+
+## Zasady tekstów
+
+- Krótko, zwyczajnie, bez haseł reklamowych. Jedyny myślnik to łącznik `-`.
+- Nazwy przewoźników tylko w opisie (wskazanie, czyje paczki można śledzić). Nigdy w nazwie, podtytule,
+  słowach kluczowych ani tekście promocyjnym - tego pilnuje `store.py check`.
+- Limity: nazwa 30, podtytuł 30, tekst promocyjny 170, słowa kluczowe 100, opis 4000 znaków.
+
+## Wyszukiwanie w App Store (ASO)
+
+Sklep szuka po trzech polach tekstowych - nazwie, podtytule i ukrytych słowach kluczowych - oraz po kategorii.
+Tekst promocyjny się nie liczy, a opisu sklep nie przeszukuje (czyta go za to Google).
+
+- **Nazwa** to marka i krótka fraza po dwukropku: `Multi Parcels: paczki i kurier`. Razem najwyżej 30 znaków.
+- **Podtytuł** mówi, co aplikacja robi, najczęściej szukaną frazą: `Automatyczne śledzenie paczek`.
+- **Słowa kluczowe** - 100 znaków, przecinki bez spacji, bez słów z nazwy i podtytułu (sklep i tak je zna),
+  bez nazw firm. W języku polskim różne formy tego samego słowa są osobnymi słowami (`przesyłka`,
+  `przesyłki`, `przesyłek`).
+- **Sklep w Polsce przeszukuje dwie wersje językowe naraz: polską i angielską (U.K.).** Dlatego polskie
+  i angielskie pola mają różne słowa - razem dają dwa razy więcej miejsca. Angielska (U.K.) wersja liczy się
+  też w prawie wszystkich innych krajach.
+- **Hasła na planszach** powtarzają frazy z nazwy i podtytułu. Nie jest pewne, czy Apple czyta tekst z grafik,
+  ale nic to nie kosztuje, a plansze i tak są pierwszą rzeczą, którą widać w wynikach.
+- Pierwsze trzy plansze widać w wynikach wyszukiwania bez wchodzenia na stronę aplikacji, więc są to: lista
+  paczek, „paczki dodają się same” i przypomnienia o odbiorze (ekran blokady z powiadomieniami: w pobliżu
+  automatu, przed terminem, po powrocie do domu). Dalej: kod odbioru, widżety, udostępnianie, prywatność.
+- O pozycji decydują też pobrania i oceny. Tego nie da się przygotować z góry - po starcie warto poprosić
+  pierwszych użytkowników o ocenę. Aplikacja sama o ocenę nie prosi; można to dodać później.
+
+`store.py check` pilnuje limitów, powtórzeń, nazw firm i tego, żeby słowa kluczowe wykorzystywały miejsce.
+
+## Wyszukiwanie w Google (SEO strony WWW)
+
+Każda wersja językowa strony ma własny tytuł, opis i nagłówek (`site.json` -> `seo`), napisane frazami,
+które ludzie wpisują w wyszukiwarkę. Generator dodaje resztę sam:
+
+- adres kanoniczny i powiązanie wersji językowych (`hreflang`, z angielską jako domyślną),
+- dane strukturalne schema.org: aplikacja (`SoftwareApplication`) i pytania z pomocy (`FAQPage`),
+- podgląd linku w komunikatorach i mediach społecznościowych (obraz 1200 x 630 z trzech pierwszych plansz),
+- `sitemap.xml` i `robots.txt`,
+- baner „Otwórz w App Store” w Safari na iPhonie (gdy w `config.json` jest `app_store_id`),
+- stronę główną z pełną treścią zamiast samego przekierowania.
+
+Adres kanoniczny, `hreflang`, podgląd linku i mapa witryny wymagają pełnych adresów, więc pojawiają się
+dopiero po wpisaniu `site_url` w `config.json`. Strona nie ma zewnętrznych skryptów, czcionek ani narzędzi
+śledzących - ładuje się szybko, co też liczy się w wynikach.
+
+Po wgraniu strony warto dodać ją w Google Search Console i wskazać tam `sitemap.xml`.
+
+## Języki
+
+Aplikacja i strona WWW: 23 języki. App Store Connect nie ma strony produktu po bułgarsku, litewsku, łotewsku
+ani estońsku - w tych krajach sklep pokaże wersję angielską, a sama aplikacja i tak działa w tych językach.
+Angielski jest eksportowany jako `en-GB` i `en-US`, portugalski jako `pt-PT`.
+
+## Grafiki
+
+Plansze to własne rysunki: ramka telefonu, ikony, mapa i tło są narysowane od zera, a przewoźników oznaczają
+kafelki z literami zamiast logo. Ekrany odwzorowują prawdziwy wygląd aplikacji, a teksty interfejsu pochodzą
+z jej tłumaczeń.
+
+Apple wymaga, żeby grafiki pokazywały aplikację w działaniu. Przed wysłaniem do recenzji warto podmienić
+makiety na prawdziwe zrzuty z symulatora:
+
+```sh
+APP_LANG=de BRAND_LOGOS=0 FULL_SIZE=1 APPEARANCES=light DEVICE_NAME="iPhone 17 Pro Max" \
+  SCREENS="list detail numbers share" ci/screenshots.sh <App.app> <bundle id> raw/de
+node AppStore/screenshots/compose.js --lang de --raw raw
+```
+
+`compose.js --raw` wstawia w ramkę plik `raw/<język>/<ekran>-light.png`, a gdy go nie ma, zostawia makietę.
+
+## Lista kroków
+
+1. **Dane kontaktowe.** Wpisz w `config.json` adres e-mail do kontaktu (`contact_email`) i uruchom
+   `python3 tools/store.py site`. Bez tego na stronie jest adres zastępczy `support@example.com`.
+2. **Strona WWW.** Wybierz adres (np. GitHub Pages z publicznego repozytorium, Cloudflare Pages, Netlify),
+   wpisz go jako `site_url` w `config.json`, uruchom `python3 tools/store.py site` i dopiero wtedy wgraj
+   katalog `site/` - adres jest potrzebny w samych plikach strony. Polityka prywatności:
+   `<site_url>/<język>/privacy.html`, pomoc: `<site_url>/<język>/support.html`.
+3. **Teksty i grafiki.** `python3 tools/store.py export`, a potem `fastlane deliver --metadata_path
+   AppStore/fastlane/metadata --screenshots_path AppStore/fastlane/screenshots --skip_binary_upload
+   --force` z kluczem API App Store Connect. Można też wkleić teksty ręcznie - są w `listing/<język>/`.
+4. **Informacje o aplikacji.** Kategoria: Narzędzia, dodatkowa: Zakupy. Wiek: 4+.
+5. **Prywatność aplikacji.** Aplikacja nie ma serwera i niczego nie wysyła twórcy, więc deklaracja to
+   „Dane nie są zbierane”. Dane logowania trafiają wyłącznie do przewoźnika, którego użytkownik sam wybiera.
+6. **Szyfrowanie.** Aplikacja używa tylko szyfrowania systemowego (HTTPS) - w projekcie jest już
+   `ITSAppUsesNonExemptEncryption = NO`.
+7. **Status przedsiębiorcy (DSA).** Żeby aplikacja była dostępna w Unii Europejskiej, w App Store Connect
+   trzeba zadeklarować, czy jesteś przedsiębiorcą.
+8. **Informacje dla recenzenta.** Logowanie do przewoźników wymaga polskiego numeru telefonu i kodu SMS,
+   więc recenzent nie zaloguje się sam. Wpisz w uwagach:
+   - Ustawienia -> O aplikacji -> „Tryb demonstracyjny”, potem ponowne uruchomienie aplikacji: przykładowe
+     paczki, wszystkie ekrany, bez sieci.
+   - Bez konta działa też dodawanie paczki po numerze przesyłki (Paczki -> +).
+9. **CarPlay.** Patrz `docs/CARPLAY.md` - widżety działają od razu, pełny ekran CarPlay wymaga zgody Apple.
+10. **Po publikacji.** Wpisz link do sklepu jako `app_store_url` i numer aplikacji jako `app_store_id`
+    w `config.json` i zbuduj stronę ponownie - przycisk „Wkrótce w App Store” zamieni się w link, a Safari
+    na iPhonie pokaże baner aplikacji. Jeśli aplikacja będzie płatna, zmień `free` na `false`.
+
+## Ryzyka, o których trzeba wiedzieć
+
+- **Nieoficjalne API przewoźników.** Aplikacja łączy się z przewoźnikami tak jak ich własne aplikacje, bez
+  umowy z nimi. Wytyczne Apple (5.2.2) pozwalają pokazywać treści z cudzych usług tylko zgodnie z ich
+  regulaminami i Apple może poprosić o potwierdzenie zgody. To najpoważniejsze ryzyko odrzucenia.
+- **Znaki towarowe.** W samej aplikacji są logo przewoźników (da się je wyłączyć w Ustawieniach -> Wygląd).
+  Grafiki sklepowe ich nie zawierają. Nazwy firm występują tylko opisowo, z wyraźną informacją, że aplikacja
+  jest niezależna. Przewoźnik może mimo to zażądać usunięcia swojego znaku.
+- **Nazwa.** Na Litwie działa firma z produktem „MultiParcels” (oprogramowanie do etykiet i wysyłek dla
+  sklepów internetowych). To inny odbiorca, ale ta sama branża i prawie ta sama nazwa. Przed publikacją
+  sprawdź w bazie TMview (EUIPO), czy nazwa jest zastrzeżona. Gdyby miała być zmieniona: nazwa w sklepie jest
+  w `listing/<język>/name.txt`, a nazwa pod ikoną w ustawieniach projektu (`CFBundleDisplayName`).
+- **Tłumaczenia.** Powstały maszynowo i nie były czytane przez osoby, dla których to język ojczysty. Przed
+  publikacją warto dać do przejrzenia przynajmniej języki głównych rynków.
+- **Makiety zamiast zrzutów.** Opisane wyżej w części „Grafiki”.
+- **Przypomnienia a tryb skupienia.** Opis i trzecia plansza obiecują przypomnienia o odbiorze. Aplikacja
+  oznacza je jako pilne, ale identyfikator aplikacji nie ma jeszcze uprawnienia „Time Sensitive
+  Notifications” (`com.apple.developer.usernotifications.time-sensitive`), więc iOS pokazuje je jak zwykłe
+  powiadomienia i tryb skupienia może je wyciszyć. Do włączenia w App ID i w `Config/*.entitlements` przy
+  najbliższej kompilacji na macOS.
+- **Słowa na automat paczkowy.** W kilku językach słowo kluczowe albo opis używa potocznej nazwy automatu
+  (np. hr i sl „paketomat”, uk „поштомат”, lt „paštomatas”, lv „pakomāts”, da „pakkeboks”). Uznane za słowa
+  ogólne, ale bez sprawdzenia w rejestrach znaków - przed publikacją na danym rynku warto to potwierdzić.
+- **Przypomnienie w pobliżu punktu** działa tylko u przewoźników, którzy podają położenie punktu (InPost,
+  DHL, DPD, Allegro). Opis mówi ogólnie „automat albo punkt, w którym czeka paczka”.

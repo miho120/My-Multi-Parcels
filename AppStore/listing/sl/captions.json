@@ -1,0 +1,41 @@
+{
+  "slides": [
+    {
+      "title": "Vsi paketi. En seznam.",
+      "text": "Samodejno sledenje pošiljk različnih prevoznikov in z več številk."
+    },
+    {
+      "title": "Paketi se dodajajo sami",
+      "text": "Prevoznike povežete enkrat - za svojo, službeno in številke bližnjih."
+    },
+    {
+      "title": "Prevzemite spotoma",
+      "text": "Opomnik na prevzem, ko greste mimo paketomata, kjer čaka paket, ali domov."
+    },
+    {
+      "title": "Koda za prevzem pri roki",
+      "text": "Koda, QR, rok in pot do paketomata na enem zaslonu."
+    },
+    {
+      "title": "Paketi na domačem zaslonu",
+      "text": "Pripomočki pokažejo, kaj čaka in kaj je na poti."
+    },
+    {
+      "title": "Predajte paket naprej",
+      "text": "Delite ga z bližnjimi - s kodo za prevzem ali brez nje."
+    },
+    {
+      "title": "Podatki ostanejo pri vas",
+      "text": "Brez lastnega strežnika in brez oglasov. Z zaklepom Face ID."
+    }
+  ],
+  "demo": {
+    "shoes": "Tekaški copati",
+    "books": "Knjige",
+    "catfood": "Hrana za mačke",
+    "bike": "Deli za kolo",
+    "headphones": "Slušalke",
+    "lamp": "Namizna svetilka",
+    "gift": "Darilo za Majo"
+  }
+}

@@ -67,7 +67,7 @@ public struct AllegroProvider: CookieLoginProvider {
 
     static func request(_ path: String, version: Int, query: [(String, String)] = [], cookie: String) throws -> HTTPRequest {
         guard let url = FormEncoding.url(apiBase + path, query: query) else {
-            throw CarrierError.unexpectedResponse("niepoprawny adres Allegro")
+            throw CarrierError.unexpectedResponse(L("niepoprawny adres Allegro"))
         }
         var headers = HTTPHeaders()
         headers.add("Cookie", "\(cookieName)=\(cookie)")
@@ -99,7 +99,7 @@ public struct AllegroProvider: CookieLoginProvider {
             throw CarrierError.rateLimited
         }
         if response.status == 401 || response.status == 403 {
-            throw CarrierError.needsLogin("Sesja Allegro wygasła — zaloguj się ponownie")
+            throw CarrierError.needsLogin(L("Sesja Allegro wygasła — zaloguj się ponownie"))
         }
         return response
     }
@@ -108,7 +108,7 @@ public struct AllegroProvider: CookieLoginProvider {
 
     public func fetchParcels(_ context: ProviderContext) async throws -> [Parcel] {
         guard let cookie = await context.secrets.value.cookies[Self.cookieName]?.nilIfBlank else {
-            throw CarrierError.needsLogin("Zaloguj się do Allegro ponownie")
+            throw CarrierError.needsLogin(L("Zaloguj się do Allegro ponownie"))
         }
         let response = try await get("/myorder-api/myorders", version: 3, query: [
             ("filter", "all"), ("limit", String(Self.ordersLimit)), ("offset", "0"), ("sort", "orderdate"), ("order", "DESC"),
@@ -116,7 +116,7 @@ public struct AllegroProvider: CookieLoginProvider {
         try Self.requireSuccess(response)
         let json = try response.json()
         guard json.object != nil else {
-            throw CarrierError.unexpectedResponse("lista zamówień Allegro ma nieznany kształt")
+            throw CarrierError.unexpectedResponse(L("lista zamówień Allegro ma nieznany kształt"))
         }
         let now = context.now()
         let orders = Self.orders(from: json).filter { !Self.isStale($0, now: now) }
@@ -333,7 +333,7 @@ public struct AllegroProvider: CookieLoginProvider {
             var parcel = Parcel(carrier: carrier, trackingNumber: waybill.number, status: normalize(raw))
             fill(&parcel, order: order, waybill: waybill)
             if !single, let title = parcel.carrierTitle {
-                parcel.carrierTitle = "\(title) (paczka \(index + 1) z \(order.waybills.count))"
+                parcel.carrierTitle = L("\(title) (paczka \(index + 1) z \(order.waybills.count))")
             }
             return parcel
         }
@@ -343,7 +343,7 @@ public struct AllegroProvider: CookieLoginProvider {
         let raw = order.isCancelled ? order.status : (waybill?.status ?? order.status)
         parcel.rawStatus = raw
         let label = order.isCancelled ? order.statusLabel : (waybill?.label ?? order.statusLabel)
-        parcel.statusText = label?.nilIfBlank ?? StatusNormalizer.label(for: parcel.status)
+        parcel.statusText = label?.nilIfBlank ?? StatusNormalizer.sourceLabel(for: parcel.status)
         parcel.sender = order.seller
         parcel.carrierTitle = title(order.titles)
         parcel.recipientPhone = order.recipientPhone
@@ -369,7 +369,7 @@ public struct AllegroProvider: CookieLoginProvider {
         }
         if let ordered = order.orderDate {
             let detail = parcel.status == .created ? (waybill?.estimate ?? order.estimate ?? label?.nilIfBlank) : nil
-            events.append(TrackingEvent(date: ordered, code: "ORDERED", title: "Zamówienie złożone", detail: detail,
+            events.append(TrackingEvent(date: ordered, code: "ORDERED", title: LS("Zamówienie złożone"), detail: detail,
                                         place: order.seller.map { "Sprzedawca: \($0)" }, status: .created))
         }
         parcel.events = events

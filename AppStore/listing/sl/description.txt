@@ -1,0 +1,28 @@
+Multi Parcels samodejno sledi paketom različnih prevoznikov in z več telefonskih številk - na enem seznamu. Na prevzem vas opomni takrat, ko vam je ravno na poti: pri paketomatu, v katerem čaka paket, ali tik pred domom.
+
+Račune pri prevoznikih povežete enkrat, nato se paketi dodajajo sami. Brez prepisovanja sledilnih številk in brez preklapljanja med aplikacijami. Dodajte tudi številko bližnje osebe, z njenim soglasjem - njene pakete vidite na svojem telefonu in jih prevzamete spotoma, še preden stopite skozi vrata.
+
+KAJ ZMORE
+- Samodejno sledenje pošiljk iz računov pri prevoznikih - novi paketi se prikažejo sami
+- Več telefonskih številk hkrati: zasebna, službena, družinska - vsaka s svojim imenom in barvo
+- Opomnik, ko greste mimo paketomata ali prevzemne točke, kjer čaka paket
+- Opomnik ob vrnitvi domov, če kaj še čaka na prevzem
+- Opomnik pred iztekom roka za prevzem
+- Koda za prevzem in koda QR vedno pri roki
+- Obvestilo ob vsaki spremembi statusa pošiljke
+- Poslani paketi in vračila poleg tistih, ki jih prejemate
+- Sledenje po sledilni številki, kadar pri prevozniku nimate računa
+- Deljenje paketa z drugo osebo - s kodo za prevzem ali brez nje
+- Pripomočki na domačem in zaklenjenem zaslonu, zaklep s Face ID
+- 23 jezikov
+
+PREVOZNIKI
+Aplikacija je narejena za pakete na Poljskem.
+Samodejno, po povezavi računa: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Po sledilni številki: tudi UPS in FedEx.
+
+ZASEBNOST
+Aplikacija nima lastnega strežnika. Prijavni podatki ostanejo v verigi ključev vašega telefona, paketi pa v napravi. Številke in nastavitve lahko med napravami prenaša vaš iCloud. Brez oglasov in brez sledenja uporabnikom.
+
+POMEMBNO
+Multi Parcels je neodvisna aplikacija. Ni povezana z nobenim prevoznikom in nobeden je ne podpira. Imena podjetij pripadajo njihovim lastnikom in so navedena samo zato, da je jasno, čigave pakete lahko spremljate. Aplikacija se s prevozniki povezuje enako kot njihove lastne aplikacije, zato lahko del funkcij začasno ne deluje, kadar prevoznik kaj spremeni.

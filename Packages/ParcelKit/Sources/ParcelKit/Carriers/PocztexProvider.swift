@@ -56,7 +56,7 @@ public struct PocztexProvider: WebLoginProvider {
         case 429:
             throw CarrierError.rateLimited
         case 400, 401, 403:
-            throw CarrierError.loginRejected("Pocztex odrzucił logowanie (\(Self.errorCode(response))) — spróbuj ponownie")
+            throw CarrierError.loginRejected(L("Pocztex odrzucił logowanie (\(Self.errorCode(response))) — spróbuj ponownie"))
         default:
             try response.requireSuccess()
         }
@@ -71,7 +71,7 @@ public struct PocztexProvider: WebLoginProvider {
 
     private static func tokenRequest(_ fields: [(String, String)]) throws -> HTTPRequest {
         guard let url = URL(string: tokenURL) else {
-            throw CarrierError.unexpectedResponse("nieprawidłowy adres logowania Pocztex")
+            throw CarrierError.unexpectedResponse(L("nieprawidłowy adres logowania Pocztex"))
         }
         return .form("POST", url, fields: fields, headers: ["Accept": "application/json"])
     }
@@ -112,10 +112,10 @@ public struct PocztexProvider: WebLoginProvider {
     private func refreshTokens(_ context: ProviderContext) async throws {
         let secrets = await context.secrets.value
         guard let refreshToken = secrets.refreshToken?.nilIfBlank else {
-            throw CarrierError.needsLogin("Zaloguj się do Pocztex ponownie")
+            throw CarrierError.needsLogin(L("Zaloguj się do Pocztex ponownie"))
         }
         if let deadline = secrets.refreshExpiresAt, context.now() >= deadline {
-            throw CarrierError.needsLogin("Sesja Pocztex wygasła — zaloguj się ponownie")
+            throw CarrierError.needsLogin(L("Sesja Pocztex wygasła — zaloguj się ponownie"))
         }
         let response = try await context.http.send(try Self.tokenRequest([
             ("grant_type", "refresh_token"),
@@ -126,7 +126,7 @@ public struct PocztexProvider: WebLoginProvider {
         case 429:
             throw CarrierError.rateLimited
         case 400, 401, 403:
-            throw CarrierError.needsLogin("Sesja Pocztex wygasła — zaloguj się ponownie")
+            throw CarrierError.needsLogin(L("Sesja Pocztex wygasła — zaloguj się ponownie"))
         default:
             try response.requireSuccess()
         }
@@ -137,7 +137,7 @@ public struct PocztexProvider: WebLoginProvider {
 
     private static func apiRequest(_ path: String, token: String) throws -> HTTPRequest {
         guard let url = FormEncoding.url("\(apiBaseURL)\(path)", query: [("language", language)]) else {
-            throw CarrierError.unexpectedResponse("nieprawidłowy adres Pocztex")
+            throw CarrierError.unexpectedResponse(L("nieprawidłowy adres Pocztex"))
         }
         let headers: HTTPHeaders = [
             "Accept": "application/json",
@@ -152,18 +152,18 @@ public struct PocztexProvider: WebLoginProvider {
     private func get(_ path: String, _ context: ProviderContext) async throws -> HTTPResponse {
         try await refreshIfNeeded(context)
         guard let token = await context.secrets.value.accessToken?.nilIfBlank else {
-            throw CarrierError.needsLogin("Zaloguj się do Pocztex ponownie")
+            throw CarrierError.needsLogin(L("Zaloguj się do Pocztex ponownie"))
         }
         let response = try await context.http.send(try Self.apiRequest(path, token: token))
         guard response.status == 401 else { return response }
 
         try await forceRefresh(context, staleToken: token)
         guard let fresh = await context.secrets.value.accessToken?.nilIfBlank else {
-            throw CarrierError.needsLogin("Sesja Pocztex wygasła — zaloguj się ponownie")
+            throw CarrierError.needsLogin(L("Sesja Pocztex wygasła — zaloguj się ponownie"))
         }
         let retried = try await context.http.send(try Self.apiRequest(path, token: fresh))
         if retried.status == 401 {
-            throw CarrierError.needsLogin("Sesja Pocztex wygasła — zaloguj się ponownie")
+            throw CarrierError.needsLogin(L("Sesja Pocztex wygasła — zaloguj się ponownie"))
         }
         return retried
     }
@@ -311,7 +311,7 @@ public struct PocztexProvider: WebLoginProvider {
         guard let value = amount.double, value.isFinite, abs(value) < 1e12 else { return raw }
         guard value > 0 else { return nil }
         let cents = Int((value * 100).rounded())
-        let unit = currency.flatMap(\.nilIfBlank).map { $0.uppercased() == "PLN" ? "zł" : $0 } ?? "zł"
+        let unit = currency.flatMap(\.nilIfBlank).map { $0.uppercased() == "PLN" ? L("zł") : $0 } ?? L("zł")
         let fraction = cents % 100
         return "\(cents / 100),\(fraction < 10 ? "0" : "")\(fraction) \(unit)"
     }

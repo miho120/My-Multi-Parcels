@@ -136,6 +136,13 @@ public final class MemoryKeyValueSync: KeyValueSync, @unchecked Sendable {
     }
 
     public func synchronize() {}
+
+    /// Wszystko, co trafiło do „chmury” — testy sprawdzają, czego tam nie ma.
+    public var allValues: [Data] {
+        lock.lock()
+        defer { lock.unlock() }
+        return Array(values.values)
+    }
 }
 
 public final class RecordingNotificationPoster: NotificationPoster, @unchecked Sendable {

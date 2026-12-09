@@ -1,0 +1,28 @@
+Multi Parcels automaticky sleduje zásilky od mnoha dopravců a z několika telefonních čísel - v jednom seznamu. A vyzvednutí připomene ve chvíli, kdy to máte po cestě: u boxu, kde zásilka čeká, nebo těsně před domem.
+
+Účty u dopravců připojíte jednou a zásilky se pak přidávají samy. Bez opisování čísel zásilek a bez přepínání mezi aplikacemi. Připojte i číslo někoho blízkého, s jeho souhlasem - jeho zásilky uvidíte u sebe a vyzvednete je po cestě, ještě než přijdete domů.
+
+CO UMÍ
+- Automatické sledování zásilek z účtů u dopravců - nové zásilky se objeví samy
+- Více telefonních čísel najednou: soukromé, pracovní, rodinné - každé s vlastním názvem a barvou
+- Připomenutí, když míjíte box nebo výdejní místo, kde čeká zásilka
+- Připomenutí při návratu domů, pokud něco ještě čeká na vyzvednutí
+- Připomenutí před koncem termínu vyzvednutí
+- Výdejní kód a QR kód vždy po ruce
+- Oznámení o každé změně stavu zásilky
+- Odeslané zásilky a vratky vedle příchozích
+- Sledování podle čísla zásilky, když u dopravce nemáte účet
+- Sdílení zásilky s někým dalším - s výdejním kódem i bez něj
+- Widgety na ploše a zamčené obrazovce, zámek pomocí Face ID
+- 23 jazyků
+
+DOPRAVCI
+Aplikace je určená pro zásilky v Polsku.
+Automaticky, po připojení účtu: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Podle čísla zásilky: také UPS a FedEx.
+
+SOUKROMÍ
+Aplikace nemá vlastní server. Přihlašovací údaje zůstávají v klíčence vašeho telefonu a zásilky v zařízení. Čísla a nastavení může mezi zařízeními přenášet váš iCloud. Bez reklam a bez sledování.
+
+DŮLEŽITÉ
+Multi Parcels je nezávislá aplikace. Není spojena s žádným dopravcem a žádný z nich ji nepodporuje. Názvy firem patří jejich vlastníkům a jsou tu uvedeny jen proto, aby bylo jasné, čí zásilky lze sledovat. Aplikace se k dopravcům připojuje stejně jako jejich vlastní aplikace, takže když dopravce něco změní, mohou některé funkce dočasně přestat fungovat.
