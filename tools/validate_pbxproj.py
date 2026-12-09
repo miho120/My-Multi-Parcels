@@ -292,6 +292,9 @@ def main():
             check("com.apple.security.application-groups" in entitlements, f"{name}: brak grupy aplikacji w uprawnieniach")
             # Dzięki temu automatyczne podpisywanie samo rejestruje grupę aplikacji na koncie dewelopera.
             check(settings.get("REGISTER_APP_GROUPS") == "YES", f"{name}: brak REGISTER_APP_GROUPS = YES")
+            # Ustawienie w celu wygrałoby z plikiem xcconfig i CI nie mogłoby przełączyć podpisu na ręczny.
+            for key in ("CODE_SIGN_STYLE", "CODE_SIGN_IDENTITY", "PROVISIONING_PROFILE_SPECIFIER", "DEVELOPMENT_TEAM"):
+                check(key not in settings, f"{name}: {key} ma pochodzić z Signing.xcconfig, nie z ustawień celu")
             for forbidden in ("SWIFT_DEFAULT_ACTOR_ISOLATION", "SWIFT_APPROACHABLE_CONCURRENCY"):
                 check(forbidden not in settings, f"{name}: {forbidden} nie powinno być ustawione")
 
@@ -304,8 +307,12 @@ def main():
     check(blueprints == set(apps.keys()), f"BlueprintIdentifier w schemacie ({blueprints}) != identyfikator celu aplikacji")
 
     signing = open(os.path.join(ROOT, "Config", "Signing.xcconfig"), encoding="utf-8").read()
-    for key in ("PRODUCT_BUNDLE_IDENTIFIER", "APP_GROUP_IDENTIFIER", "DEVELOPMENT_TEAM"):
+    for key in ("PRODUCT_BUNDLE_IDENTIFIER", "APP_GROUP_IDENTIFIER", "DEVELOPMENT_TEAM", "CODE_SIGN_STYLE"):
         check(re.search(rf"^{key}\s*=", signing, re.M) is not None, f"Signing.xcconfig: brak {key}")
+    check(re.search(r"^CODE_SIGN_STYLE\s*=\s*Automatic\s*$", signing, re.M) is not None,
+          "Signing.xcconfig: domyślny styl podpisu ma być Automatic")
+    check(signing.index("CODE_SIGN_STYLE") < signing.index('#include? "Local.xcconfig"'),
+          "Signing.xcconfig: CODE_SIGN_STYLE musi stać przed #include? Local.xcconfig (inaczej go nadpisze)")
 
     # Pliki, których nie wolno trzymać w folderach synchronizowanych (zdublowałyby produkty budowania),
     # i punkty wejścia: `@main` wolno mieć tylko w folderze należącym do jednego celu.

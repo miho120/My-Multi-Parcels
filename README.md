@@ -134,9 +134,9 @@ token aplikacji ORLEN i śledzenie po numerze. Test niczego nie loguje i nie wys
 ## TestFlight z CI
 
 Workflow **TestFlight** (`.github/workflows/testflight.yml`) archiwizuje aplikację, podpisuje ją i wysyła do
-TestFlight — bez Maca i bez Xcode po Twojej stronie. Loguje się do Apple **kluczem API App Store Connect**;
-certyfikaty i profile tworzy sam Xcode na runnerze (podpisywanie automatyczne), więc w sekretach nie ma żadnych
-plików `.p12` ani `.mobileprovision`.
+TestFlight — bez Maca i bez Xcode po Twojej stronie. Z Apple rozmawia **kluczem API App Store Connect**:
+certyfikat dystrybucyjny i profile tworzy na czas przebiegu przez API i potem je usuwa, więc w sekretach nie ma
+żadnych plików `.p12` ani `.mobileprovision`.
 
 ### Konfiguracja (jednorazowo, ok. 15 minut)
 
@@ -145,15 +145,18 @@ Wymagane płatne konto Apple Developer.
 1. **Identyfikator aplikacji** — pomiń, jeśli choć raz uruchomiłeś aplikację z Xcode na swoim iPhonie.
    [developer.apple.com](https://developer.apple.com/account) → *Certificates, IDs & Profiles → Identifiers → +*
    → *App IDs → App* → Bundle ID (Explicit): `com.miho120.MyMultiParcels`.
-   Identyfikator widżetu, grupę aplikacji i uprawnienia dopisze samo CI.
-2. **Urządzenie** — pomiń przy tym samym warunku. *Devices → +* → nazwa i UDID iPhone'a (Finder: kliknij tekst
-   pod nazwą podłączonego telefonu; albo Xcode → *Window → Devices and Simulators → Identifier*).
-   Podpis deweloperski, od którego Xcode zaczyna archiwum, wymaga choć jednego zarejestrowanego urządzenia.
+   Identyfikator widżetu (`….Widget`) i uprawnienia (App Groups, iCloud) dopisze samo CI.
+2. **Grupa aplikacji** — pomiń przy tym samym warunku (Xcode zrobił to sam). API Apple nie pozwala przypisać
+   grupy do identyfikatora, więc to jedyna rzecz do wyklikania; test wstępny powie, jeśli jej brakuje:
+   - *Identifiers* → filtr *App Groups* → **+** → identyfikator `group.com.miho120.MyMultiParcels`;
+   - *Identifiers* → `com.miho120.MyMultiParcels` → *App Groups → Configure* → zaznacz grupę → *Save*;
+   - to samo dla `com.miho120.MyMultiParcels.Widget` (pojawi się po pierwszym uruchomieniu workflow,
+     choćby w trybie `check`).
 3. **Aplikacja w App Store Connect**: [appstoreconnect.apple.com](https://appstoreconnect.apple.com) →
    *Apps → + → New App* → platforma iOS, nazwa (musi być unikalna w całym App Store, np. „Multi Parcels miho”),
    język polski, Bundle ID z kroku 1, SKU dowolne.
 4. **Klucz API**: App Store Connect → *Users and Access → Integrations → App Store Connect API → Team Keys → +*
-   → nazwa „GitHub CI”, dostęp **Admin** (tylko ta rola może podpisywać w chmurze) → pobierz
+   → nazwa „GitHub CI”, dostęp **Admin** (tworzenie certyfikatów dystrybucyjnych) → pobierz
    `AuthKey_XXXXXXXXXX.p8` — da się to zrobić tylko raz. Zanotuj **Key ID** (kolumna na liście kluczy)
    i **Issuer ID** (nad listą).
 5. **Team ID**: developer.apple.com → *Membership details* → 10 znaków.
@@ -169,7 +172,8 @@ Wymagane płatne konto Apple Developer.
    Wartości wpisuj tylko tam — nie wklejaj ich do czatu, zgłoszeń ani commitów.
 7. **Wysyłka**: *Actions → TestFlight → Run workflow* (gałąź `main`) — działa też z aplikacji GitHub w telefonie.
    Druga droga: commit na `main` z `[testflight]` w komunikacie. Po ok. 10 minutach build jest w App Store
-   Connect, po kolejnych 5–15 minutach przetwarzania — w TestFlight.
+   Connect, po kolejnych 5–15 minutach przetwarzania — w TestFlight. Tryb `check` w *Run workflow* wykonuje
+   sam test wstępny: sprawdza konfigurację konta bez zużywania minut macOS.
 8. **Testerzy**: App Store Connect → aplikacja → *TestFlight → Internal Testing → +* → utwórz grupę, dodaj siebie
    i włącz automatyczną dystrybucję. Na iPhonie zainstaluj TestFlight i przyjmij zaproszenie; kolejne buildy
    pojawią się same.
@@ -180,27 +184,33 @@ i `group.pl.twojanazwa.MyMultiParcels`) — zawsze obie razem.
 
 ### Jak to działa
 
-- Zadanie **Test wstępny** (Linux, kilka sekund) sprawdza komplet sekretów, poprawność klucza, to, czy aplikacja
-  istnieje w App Store Connect i czy na koncie jest urządzenie. Dopiero potem rusza runner macOS — literówka
-  w sekrecie nie kosztuje więc minut macOS.
-- Zadanie **Archiwum i wysyłka** (`ci/testflight.sh`): `xcodebuild archive` w konfiguracji `Release`, kontrola
-  uprawnień w archiwum (grupa aplikacji w aplikacji i widżecie, iCloud w aplikacji — bez nich build nie
-  wychodzi), `xcodebuild -exportArchive` z wysyłką do App Store Connect.
+- Zadanie **Test wstępny** (Linux, kilkanaście sekund) sprawdza komplet sekretów, poprawność klucza i to, czy
+  aplikacja istnieje w App Store Connect, a potem robi **próbę generalną podpisu**: rejestruje brakujące
+  identyfikatory i uprawnienia, tworzy certyfikat dystrybucyjny i profile App Store, sprawdza, czy profile
+  zawierają grupę aplikacji i iCloud — i wszystko usuwa. Dopiero potem rusza runner macOS, więc błąd konfiguracji
+  nie kosztuje minut macOS.
+- Zadanie **Archiwum i wysyłka** (`ci/testflight.sh`): certyfikat i profile jeszcze raz, tym razem do użycia
+  (tymczasowy pęk kluczy), `xcodebuild archive` w konfiguracji `Release` z podpisem ręcznym, kontrola uprawnień
+  w archiwum (bez grupy aplikacji i iCloud build nie wychodzi), eksport pliku `.ipa` i wysyłka (`altool`,
+  w razie błędu `xcodebuild`).
+- Xcode nie loguje się do Apple i niczym nie zarządza — podpisuje lokalnie tym, co przygotował `ci/asc.py`.
+  Styl podpisu jest w `Config/Signing.xcconfig` (`Automatic` dla pracy w Xcode); CI nadpisuje go na `Manual`
+  w generowanym `Local.xcconfig`.
 - Numer builda to znacznik czasu UTC (`yymmddHHMM`), więc każda wysyłka ma numer wyższy od poprzedniej.
   Wersję (`MARKETING_VERSION`) zmienia się w projekcie.
 - Build trafia tylko do testów wewnętrznych (`testFlightInternalTestingOnly`) — nie da się go przez pomyłkę
   wysłać do recenzji App Store.
-- Na czystym runnerze Xcode tworzy nowy certyfikat deweloperski. Ostatni krok unieważnia wyłącznie certyfikat,
-  którego klucz prywatny powstał w tym przebiegu — Twoich certyfikatów nie dotyka.
+- Każdy przebieg tworzy własny certyfikat „Apple Distribution” i na koniec go unieważnia (razem z profilami
+  `MMP CI …`) — także gdy zadanie zostanie przerwane. Nie wpływa to na buildy już wysłane, a Twoich certyfikatów
+  i profili workflow nie dotyka. Konto mieści 3 takie certyfikaty: jeśli masz już komplet, test wstępny to zgłosi.
 - Błędy wracają jako adnotacje przebiegu, po polsku i z numerem kroku powyżej. Najczęstsze przy pierwszej
-  wysyłce: brak zarejestrowanego urządzenia (krok 2), brak aplikacji w App Store Connect (krok 3), klucz bez roli
-  Admin (krok 4), grupa aplikacji nieprzypisana do identyfikatora (jak w [Budowanie](#budowanie): cel →
-  *Signing & Capabilities → App Groups* albo developer.apple.com → *Identifiers*).
+  wysyłce: grupa aplikacji nieprzypisana do identyfikatora (krok 2), brak aplikacji w App Store Connect (krok 3),
+  klucz bez roli Admin (krok 4).
 
 ### Koszt
 
-Repozytorium jest prywatne, więc minuty runnera macOS liczą się ×10: jedna wysyłka to ok. 8–12 minut, czyli
-80–120 z 2000 darmowych minut miesięcznie. Dlatego workflow nie startuje przy każdym commicie. Commit
+Repozytorium jest prywatne, więc minuty runnera macOS liczą się ×10: jedna wysyłka to ok. 5–8 minut, czyli
+50–80 z 2000 darmowych minut miesięcznie. Dlatego workflow nie startuje przy każdym commicie. Commit
 z `[ios-device]` uruchamia sam build `Release` na urządzenie, bez podpisu i bez konta Apple — sprawdza
 kompilację wydania.
 

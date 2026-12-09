@@ -1,12 +1,18 @@
 name: TestFlight
 
 # Archiwum, podpis i wysyłka do TestFlight. Runner macOS w prywatnym repozytorium zużywa minuty ×10
-# (jeden przebieg to ok. 8–12 minut), dlatego wysyłka startuje tylko:
-#  - ręcznie (Actions → TestFlight → Run workflow),
+# (jeden przebieg to ok. 5–8 minut), dlatego wysyłka startuje tylko:
+#  - ręcznie (Actions → TestFlight → Run workflow); tryb „check” kończy się na teście wstępnym (sam Linux),
 #  - po pushu do main, gdy komunikat commita zawiera [testflight].
 # Konfiguracja (klucz API App Store Connect, sekrety): README → „TestFlight z CI”.
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'upload — wysyłka do TestFlight; check — sam test wstępny (Linux, bez minut macOS)'
+        type: choice
+        options: [upload, check]
+        default: upload
   push:
     branches: [main]
 
@@ -15,8 +21,8 @@ permissions:
 
 jobs:
   preflight:
-    # Tani test na Linuksie, zanim ruszy drogi runner macOS: komplet sekretów, poprawny klucz,
-    # aplikacja w App Store Connect, zarejestrowane urządzenie.
+    # Tani test przed runnerem macOS: sekrety, klucz, rekord aplikacji i próba generalna podpisu
+    # (certyfikat + profile przez API Apple → kontrola uprawnień → sprzątanie).
     name: Test wstępny
     if: >-
       github.event_name == 'workflow_dispatch' ||
@@ -25,7 +31,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
-      - name: Sekrety, klucz i konto Apple
+      - name: Sekrety, klucz, konto Apple i próba generalna podpisu
         run: python3 ci/asc.py preflight
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
@@ -33,19 +39,21 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
+          APP_GROUP_ID: ${{ vars.APP_GROUP_ID }}
 
   upload:
     name: Archiwum i wysyłka (Xcode 27)
     needs: preflight
+    if: github.event_name != 'workflow_dispatch' || inputs.mode != 'check'
     runs-on: xcode-27
     timeout-minutes: 30
-    # Jedna wysyłka naraz; kolejna czeka, zamiast przerywać trwającą.
+    # Na poziomie zadania: zwykłe commity (pominięte przebiegi) nie wchodzą w kolejkę i niczego nie anulują.
     concurrency:
       group: testflight-upload
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v5
-      - name: Archiwum, podpis i wysyłka
+      - name: Podpis, archiwum i wysyłka
         run: ci/testflight.sh
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
@@ -54,11 +62,11 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
           APP_GROUP_ID: ${{ vars.APP_GROUP_ID }}
-      - name: Sprzątanie certyfikatu utworzonego na runnerze
-        # Xcode tworzy na czystej maszynie nowy certyfikat deweloperski przy każdym przebiegu.
-        # Unieważniamy tylko ten, którego klucz prywatny powstał tutaj — innych certyfikatów nie dotykamy.
+      # Skrypt sprząta sam; ten krok jest po to, żeby certyfikat i profile z przebiegu zniknęły z konta Apple
+      # także wtedy, gdy zadanie zostało przerwane albo przekroczyło limit czasu.
+      - name: Sprzątanie certyfikatu i profili z tego przebiegu
         if: always()
-        run: python3 ci/asc.py revoke-runner-certs || true
+        run: python3 ci/asc.py cleanup "$RUNNER_TEMP/testflight-work/signing" || true
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}

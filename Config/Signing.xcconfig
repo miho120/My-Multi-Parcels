@@ -15,4 +15,9 @@ PRODUCT_BUNDLE_IDENTIFIER = com.miho120.MyMultiParcels
 APP_GROUP_IDENTIFIER = group.com.miho120.MyMultiParcels
 DEVELOPMENT_TEAM =
 
+// Styl podpisywania jest tutaj, a nie w ustawieniach celów, żeby Local.xcconfig mógł go nadpisać:
+// w Xcode zostaje podpisywanie automatyczne, a wysyłka z CI (ci/testflight.sh) przełącza oba cele na ręczne,
+// z certyfikatem i profilami utworzonymi przez API App Store Connect.
+CODE_SIGN_STYLE = Automatic
+
 #include? "Local.xcconfig"
