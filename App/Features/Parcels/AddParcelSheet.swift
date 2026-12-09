@@ -199,14 +199,21 @@ struct AddParcelSheet: View {
         }
         let manual = ManualParcel(carrier: carrier, number: cleanedNumber.isEmpty ? "0" : cleanedNumber, profileID: nil, addedAt: Date(),
                                   direction: direction)
-        if store.canAutoTrack(manual) {
+        guard store.canAutoTrack(manual) else {
+            return "\(carrier.displayName): brak publicznego śledzenia po numerze — paczka będzie na liście z linkiem do strony przewoźnika."
+        }
+        guard store.usesCarrierSite(manual) else {
             return "\(carrier.displayName): status będzie sprawdzany automatycznie."
         }
+        // UPS, DHL i FedEx: status czytany ze strony przewoźnika, a w tle tylko przez własny klucz API.
+        let keys: APIKeys = store.apiKeys
         switch carrier {
-        case .dhl, .ups:
-            return "\(carrier.displayName): automatyczne śledzenie po numerze wymaga własnego klucza API (Ustawienia → Śledzenie po numerze). Bez niego dostaniesz link do strony przewoźnika."
+        case .dhl where keys.hasDHL, .ups where keys.hasUPS, .fedex where keys.hasFedEx:
+            return "\(carrier.displayName): status będzie sprawdzany automatycznie — na stronie przewoźnika, a w tle Twoim kluczem API."
+        case .fedex:
+            return "FedEx: przesyłki krajowe są sprawdzane automatycznie, międzynarodowe na stronie przewoźnika — gdy aplikacja jest otwarta."
         default:
-            return "\(carrier.displayName): brak publicznego śledzenia po numerze — paczka będzie na liście z linkiem do strony przewoźnika."
+            return "\(carrier.displayName): status będzie sprawdzany na stronie przewoźnika — gdy aplikacja jest otwarta. Sprawdzanie w tle wymaga własnego klucza API (Ustawienia → Śledzenie po numerze)."
         }
     }
 

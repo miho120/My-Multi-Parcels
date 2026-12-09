@@ -2,24 +2,38 @@ import Foundation
 
 /// Rejestr klientów śledzenia po numerze — dla paczek dodanych ręcznie.
 ///
-/// Klienci bez klucza (`NumberTrackersKeyless.swift`) działają od razu; klienci z kluczem
-/// (`NumberTrackersKeyed.swift`) wymagają własnych, darmowych danych API użytkownika z `APIKeys`.
+/// Klienci bez klucza (`NumberTrackersKeyless.swift`) działają od razu. UPS, DHL i FedEx są śledzone przez
+/// publiczne strony przewoźników (`NumberTrackersWeb.swift`), a klienci oficjalnych API (`NumberTrackersKeyed.swift`)
+/// z własnymi, darmowymi danymi użytkownika z `APIKeys` są dla nich zapasem.
 public enum NumberTrackers {
     /// Wybiera klienta dla przewoźnika. `nil` oznacza brak drogi śledzenia po numerze (GLS, Allegro, „Inny”) —
     /// aplikacja pokazuje wtedy tylko link do strony przewoźnika.
     ///
-    /// Dla DHL i UPS klient jest zwracany także bez klucza: `isAvailable(keys:)` mówi, czy da się go użyć,
-    /// a `track` rzuca wtedy `CarrierError.unsupported` z wyjaśnieniem dla użytkownika.
-    public static func tracker(for carrier: Carrier, number: String, keys: APIKeys) -> (any NumberTracker)? {
+    /// `browser` to przeglądarka aplikacji. Z nią UPS, DHL i FedEx dostają łańcuch źródeł: najpierw drogi bez klucza
+    /// (strona przewoźnika), na końcu oficjalne API z kluczem użytkownika. Bez niej zostają same drogi HTTP:
+    /// dla DHL i UPS klient z kluczem jest zwracany także wtedy, gdy klucza nie ma — `isAvailable(keys:)` mówi,
+    /// czy da się go użyć, a `track` rzuca `CarrierError.unsupported` z wyjaśnieniem dla użytkownika.
+    public static func tracker(for carrier: Carrier, number: String, keys: APIKeys,
+                               browser: (any WebPageCapture)? = nil) -> (any NumberTracker)? {
         switch carrier {
         case .inpost: return InPostNumberTracker()
         case .dpd: return DPDNumberTracker()
         case .pocztex: return PocztaPolskaNumberTracker()
         case .orlen: return OrlenNumberTracker()
-        case .dhl: return DHLUnifiedNumberTracker()
-        case .ups: return UPSNumberTracker()
-        // Z własnymi danymi dewelopera — oficjalne API (także przesyłki międzynarodowe); bez nich — krajowy endpoint bez klucza.
-        case .fedex: return keys.hasFedEx ? FedExNumberTracker() : FedExPolandNumberTracker()
+        case .dhl:
+            guard let browser else { return DHLUnifiedNumberTracker() }
+            return FallbackNumberTracker(carrier: .dhl, trackers: [DHLWebNumberTracker(browser: browser), DHLUnifiedNumberTracker()])
+        case .ups:
+            guard let browser else { return UPSNumberTracker() }
+            return FallbackNumberTracker(carrier: .ups, trackers: [UPSWebNumberTracker(browser: browser), UPSNumberTracker()])
+        case .fedex:
+            // Bez przeglądarki: z własnymi danymi dewelopera oficjalne API (także przesyłki międzynarodowe),
+            // bez nich krajowy endpoint bez klucza.
+            guard let browser else { return keys.hasFedEx ? FedExNumberTracker() : FedExPolandNumberTracker() }
+            // Krajowy endpoint jest zwykłym zapytaniem HTTP, więc działa także w tle — dlatego idzie pierwszy.
+            return FallbackNumberTracker(carrier: .fedex, trackers: [
+                FedExPolandNumberTracker(), FedExWebNumberTracker(browser: browser), FedExNumberTracker(),
+            ])
         case .gls, .allegro, .other: return nil
         }
     }

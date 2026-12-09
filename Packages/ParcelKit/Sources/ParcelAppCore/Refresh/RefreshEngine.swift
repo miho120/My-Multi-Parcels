@@ -25,6 +25,9 @@ public struct ManualOutcome: Sendable {
     public var errorMessage: String?
     /// Zapytanie się udało (także gdy przewoźnik nie zna jeszcze numeru).
     public var completed: Bool
+    /// Paczki nie dało się teraz sprawdzić, choć nic się nie zepsuło: jej jedyne źródło to strona przewoźnika,
+    /// a ta jest otwierana tylko przy aplikacji na ekranie. Bez wpisu o błędzie; następna okazja ponawia próbę.
+    public var deferred: Bool = false
 }
 
 public struct RefreshReport: Sendable {
@@ -65,13 +68,18 @@ public struct RefreshEngine: Sendable {
     }
 
     /// Silnik z prawdziwymi dostawcami i klientami śledzenia po numerze.
+    ///
+    /// `browser` to przeglądarka aplikacji: z nią UPS, DHL i FedEx są śledzone przez publiczne strony przewoźników,
+    /// a klucze API użytkownika zostają zapasem. Bez niej (testy, rozszerzenia) działają tylko drogi HTTP.
     public static func live(transport: HTTPTransport, secretStore: SecretStore, recorder: HTTPRecorder? = nil,
-                            accountTimeout: TimeInterval = 45) -> RefreshEngine {
+                            accountTimeout: TimeInterval = 45, browser: (any WebPageCapture)? = nil) -> RefreshEngine {
         RefreshEngine(
             transport: transport,
             secretStore: secretStore,
             providerFor: { carrier in CarrierProviders.provider(for: carrier) },
-            trackerFor: { carrier, number, keys in NumberTrackers.tracker(for: carrier, number: number, keys: keys) },
+            trackerFor: { carrier, number, keys in
+                NumberTrackers.tracker(for: carrier, number: number, keys: keys, browser: browser)
+            },
             recorder: recorder,
             accountTimeout: accountTimeout
         )
@@ -209,6 +217,13 @@ public struct RefreshEngine: Sendable {
                 normalized = found
             }
             return ManualOutcome(manual: manual, parcel: normalized, errorMessage: nil, completed: true)
+        } catch is TrackingDeferred {
+            return ManualOutcome(manual: manual, parcel: nil, errorMessage: nil, completed: false, deferred: true)
+        } catch WebCaptureError.unavailable {
+            return ManualOutcome(manual: manual, parcel: nil, errorMessage: nil, completed: false, deferred: true)
+        } catch is TimeoutError {
+            return ManualOutcome(manual: manual, parcel: nil, errorMessage: "Przekroczono czas oczekiwania na odpowiedź przewoźnika",
+                                 completed: false)
         } catch {
             return ManualOutcome(manual: manual, parcel: nil, errorMessage: error.userMessage, completed: false)
         }
@@ -218,6 +233,13 @@ public struct RefreshEngine: Sendable {
     public func canTrack(_ manual: ManualParcel, keys: APIKeys) -> Bool {
         guard let tracker = trackerFor(manual.carrier, manual.number, keys) else { return false }
         return tracker.isAvailable(keys: keys)
+    }
+
+    /// Czy śledzenie tej paczki otwiera stronę przewoźnika w przeglądarce aplikacji — trwa wtedy dłużej
+    /// i działa tylko przy aplikacji na ekranie.
+    public func usesBrowser(_ manual: ManualParcel, keys: APIKeys) -> Bool {
+        guard let tracker = trackerFor(manual.carrier, manual.number, keys), tracker.isAvailable(keys: keys) else { return false }
+        return tracker.usesBrowser
     }
 
     // MARK: Limit czasu

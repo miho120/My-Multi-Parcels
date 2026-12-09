@@ -42,7 +42,9 @@ final class AppEnvironment {
             self.demoDirector = nil
             let secrets = KeychainSecretStore(service: Bundle.main.bundleIdentifier ?? "MyMultiParcels")
             let httpLog = HTTPLogBuffer()
-            let engine = RefreshEngine.live(transport: URLSessionTransport(), secretStore: secrets, recorder: httpLog)
+            // UPS, DHL i FedEx są śledzone przez strony przewoźników otwierane w przeglądarce aplikacji.
+            let engine = RefreshEngine.live(transport: URLSessionTransport(), secretStore: secrets, recorder: httpLog,
+                                            browser: CarrierPageBrowser(recorder: httpLog))
             let deps = AppDependencies(files: JSONFileStore(), secrets: secrets, cloud: UbiquitousKVS(),
                                        notifications: poster, engine: engine, httpLog: httpLog,
                                        widget: AppGroupWidgetPublisher())

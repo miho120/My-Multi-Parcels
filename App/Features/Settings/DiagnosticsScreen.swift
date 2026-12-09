@@ -52,6 +52,8 @@ struct DiagnosticsScreen: View {
         }
         .refreshable {
             _ = await store.refresh(reason: .manual)
+            // Strony przewoźników (UPS, DHL, FedEx) są sprawdzane po zwykłym odświeżeniu — tu czekamy na komplet wpisów.
+            await store.waitForCarrierSites()
             httpEntries = store.deps.httpLog?.entries ?? []
         }
         .successHaptics(trigger: copied)
@@ -213,13 +215,14 @@ struct DiagnosticsScreen: View {
                     .font(DSFont.body)
                     .foregroundStyle(DS.text3)
             }
-            ForEach(Array(httpEntries.suffix(80).reversed().enumerated()), id: \.offset) { _, entry in
+            // Wpisy przychodzą od najnowszego.
+            ForEach(Array(httpEntries.prefix(80).enumerated()), id: \.offset) { _, entry in
                 httpRow(entry)
             }
         } header: {
             DSSectionLabel(title: "Ostatnie żądania HTTP")
         } footer: {
-            Text("Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów.")
+            Text("Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów. „WWW” to strona przewoźnika otwarta do śledzenia po numerze.")
         }
     }
 
@@ -242,9 +245,12 @@ struct DiagnosticsScreen: View {
                 .foregroundStyle(DS.text3)
                 .lineLimit(2)
             if let note = entry.note {
+                // Przy udanym żądaniu notatka to opis danych (strony przewoźników), a nie błąd.
+                let isSuccess: Bool = entry.status.map { (200..<300).contains($0) } ?? false
                 Text(note)
                     .font(.caption2)
-                    .foregroundStyle(DS.red)
+                    .foregroundStyle(isSuccess ? DS.text3 : DS.red)
+                    .lineLimit(isSuccess ? 4 : nil)
             }
         }
     }
@@ -282,8 +288,9 @@ struct DiagnosticsScreen: View {
             }
         }
         lines.append("")
-        for entry in httpEntries.suffix(60) {
-            lines.append("\(entry.method) \(entry.status.map { String($0) } ?? "-") \(entry.durationMs)ms \(entry.url)")
+        for entry in httpEntries.prefix(60) {
+            let note: String = entry.note.map { " — \($0)" } ?? ""
+            lines.append("\(entry.method) \(entry.status.map { String($0) } ?? "-") \(entry.durationMs)ms \(entry.url)\(note)")
         }
         return lines.joined(separator: "\n")
     }

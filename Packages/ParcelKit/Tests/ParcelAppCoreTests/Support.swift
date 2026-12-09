@@ -118,12 +118,19 @@ final class FakeSentProvider: FakeProvider, SentParcelsProvider, @unchecked Send
 
 final class FakeTracker: NumberTracker, @unchecked Sendable {
     let carrier: Carrier
+    /// Udaje klienta, który otwiera stronę przewoźnika w przeglądarce aplikacji.
+    let usesBrowser: Bool
+    private let gate: Gate?
     private let lock = NSLock()
     private var parcel: Parcel?
+    private var error: (any Error)?
+    private var count = 0
 
-    init(_ carrier: Carrier, parcel: Parcel? = nil) {
+    init(_ carrier: Carrier, parcel: Parcel? = nil, usesBrowser: Bool = false, gate: Gate? = nil) {
         self.carrier = carrier
         self.parcel = parcel
+        self.usesBrowser = usesBrowser
+        self.gate = gate
     }
 
     func set(_ parcel: Parcel?) {
@@ -132,14 +139,49 @@ final class FakeTracker: NumberTracker, @unchecked Sendable {
         lock.unlock()
     }
 
-    func track(number: String, keys: APIKeys, http: HTTPSession) async throws -> Parcel? {
-        current()
+    /// Następne zapytania kończą się tym błędem (`nil` przywraca zwykłe odpowiedzi).
+    func fail(_ error: (any Error)?) {
+        lock.lock()
+        self.error = error
+        lock.unlock()
     }
 
-    private func current() -> Parcel? {
+    var calls: Int {
         lock.lock()
         defer { lock.unlock() }
-        return parcel
+        return count
+    }
+
+    func track(number: String, keys: APIKeys, http: HTTPSession) async throws -> Parcel? {
+        await gate?.wait()
+        return try current().get()
+    }
+
+    private func current() -> Result<Parcel?, any Error> {
+        lock.lock()
+        defer { lock.unlock() }
+        count += 1
+        if let error { return .failure(error) }
+        return .success(parcel)
+    }
+}
+
+/// Zatrzymuje atrapę do chwili zwolnienia — do sprawdzania, co dzieje się w trakcie długiego zapytania.
+actor Gate {
+    private var isOpen = false
+    private var waiters: [CheckedContinuation<Void, Never>] = []
+
+    func wait() async {
+        if isOpen { return }
+        await withCheckedContinuation { waiters.append($0) }
+    }
+
+    func open() {
+        isOpen = true
+        for waiter in waiters {
+            waiter.resume()
+        }
+        waiters = []
     }
 }
 

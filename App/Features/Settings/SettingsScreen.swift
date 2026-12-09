@@ -445,7 +445,7 @@ enum BuildInfo {
     }
 }
 
-/// Własne klucze API do śledzenia paczek dodanych ręcznie (DHL, UPS, FedEx).
+/// Własne klucze API do śledzenia paczek dodanych ręcznie (DHL, UPS, FedEx) — zapas dla stron przewoźników.
 struct APIKeysScreen: View {
     @Environment(AppStore.self) private var store
 
@@ -456,11 +456,17 @@ struct APIKeysScreen: View {
     var body: some View {
         Form {
             Section {
+                Text("Paczki DHL, UPS i FedEx dodane po numerze są sprawdzane bez kluczy: aplikacja czyta status z publicznej strony przewoźnika, gdy jest otwarta. Klucze to zapas — z nimi paczki są sprawdzane także w tle i wtedy, gdy strona przewoźnika nie odpowie.")
+                    .font(DSFont.body)
+                    .foregroundStyle(DS.text2)
+            }
+            .dsFormRow()
+            Section {
                 SecureField("DHL-API-Key", text: $keys.dhlAPIKey)
             } header: {
                 DSSectionLabel(title: "DHL")
             } footer: {
-                Text("Darmowy klucz „Shipment Tracking – Unified” z developer.dhl.com (250 zapytań dziennie). Paczki z konta DHL (logowanie numerem) działają bez klucza.")
+                Text("Opcjonalnie. Darmowy klucz „Shipment Tracking – Unified” z developer.dhl.com (250 zapytań dziennie). Paczki z konta DHL (logowanie numerem) działają bez klucza.")
             }
             .dsFormRow()
             Section {
@@ -469,7 +475,7 @@ struct APIKeysScreen: View {
             } header: {
                 DSSectionLabel(title: "UPS")
             } footer: {
-                Text("Dane aplikacji z developer.ups.com (produkt Tracking).")
+                Text("Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.")
             }
             .dsFormRow()
             Section {
@@ -478,7 +484,7 @@ struct APIKeysScreen: View {
             } header: {
                 DSSectionLabel(title: "FedEx")
             } footer: {
-                Text("Dane projektu z developer.fedex.com (Track API). Bez nich aplikacja śledzi tylko krajowe przesyłki FedEx Polska.")
+                Text("Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.")
             }
             .dsFormRow()
             Section {

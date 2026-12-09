@@ -185,6 +185,9 @@ public protocol CookieLoginProvider: CarrierProvider {
 /// Śledzenie pojedynczej przesyłki po numerze — dla paczek dodanych ręcznie.
 public protocol NumberTracker: Sendable {
     var carrier: Carrier { get }
+    /// Czy klient otwiera stronę przewoźnika w przeglądarce aplikacji (`WebPageCapture`). Takie śledzenie działa
+    /// tylko przy otwartej aplikacji i trwa dłużej, więc aplikacja prowadzi je poza zwykłym odświeżaniem.
+    var usesBrowser: Bool { get }
     /// Czy przy tych kluczach API śledzenie jest w ogóle możliwe.
     func isAvailable(keys: APIKeys) -> Bool
     /// Zwraca `nil`, gdy przewoźnik nie zna (jeszcze) tego numeru.
@@ -192,6 +195,7 @@ public protocol NumberTracker: Sendable {
 }
 
 extension NumberTracker {
+    public var usesBrowser: Bool { false }
     public func isAvailable(keys: APIKeys) -> Bool { true }
 }
 
