@@ -169,6 +169,9 @@ public struct Parcel: Codable, Hashable, Sendable, Identifiable {
     public var pickupPoint: PickupPoint?
     public var pickupCode: String?
     public var qrCode: String?
+    /// Przewoźnik pozwala otworzyć skrytkę z tą paczką poleceniem z konta (bez kodu na ekranie automatu).
+    /// Brak pola oznacza „nie wiadomo”, więc zapisy sprzed tej wersji czytają się bez zmian.
+    public var canOpenRemotely: Bool?
     public var courierName: String?
     public var courierPhone: String?
     public var sizeLabel: String?

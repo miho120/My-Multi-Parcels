@@ -403,6 +403,10 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
             parcel.pickupCode = json["pin"].text
             parcel.qrCode = json["qrCode"].text
         }
+        // `permissions.canOpenLocker` — tym samym polem strona mojdhl.pl włącza przycisk „Otwórz skrytkę zdalnie”.
+        if !outgoing, status == .readyForPickup, parcel.deliveryMethod == .locker {
+            parcel.canOpenRemotely = json.at("permissions.canOpenLocker").bool
+        }
         parcel.pickupDeadline = json["parcelExpirationDate"].date
 
         let delivery = utcDate(json["deliveryDateUtc"])
@@ -585,5 +589,101 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
             }
         }
         return nil
+    }
+}
+
+// MARK: - Zdalne otwieranie skrytki
+
+/// Zdalne otwieranie skrytki DHL BOX — te same wywołania, których używa strona mojdhl.pl (wg jej publicznego kodu).
+///
+/// `user/shipment/open-locker` przyjmuje numer przesyłki i pozycję telefonu; serwer DHL sam sprawdza odległość
+/// od automatu i odpowiada dopiero wynikiem (`Success`, `ToFarAwayError`…). Sesji odbioru nie ma: o drzwiczki
+/// pyta się numerem przesyłki przez `user/shipment/door-status`.
+extension DHLProvider: RemoteOpenProvider {
+    static let openLockerPath = "user/shipment/open-locker"
+    static let doorStatusPath = "user/shipment/door-status"
+    /// Strona pozwala ponowić otwarcie, dopóki skrytka była otwierana mniej niż trzy razy.
+    static let maxOpenings = 3
+    /// Strona pyta o drzwiczki 30 s po otwarciu; tyle samo czekamy między kolejnymi pytaniami.
+    static let doorPollInterval: TimeInterval = 30
+    static let closeWindow: TimeInterval = 300
+
+    public func openCompartment(number: String, fix: DeviceFix, _ context: ProviderContext) async throws -> RemoteOpening {
+        await restoreCookies(context)
+        await renewEarlyIfDue(context)
+        let body: JSONValue = [
+            "accuracy": .double(fix.accuracy),
+            "latitude": .double(fix.location.latitude),
+            "longitude": .double(fix.location.longitude),
+            "shipmentNumber": .string(number),
+        ]
+        let response = try await authorized(context) { token in
+            try Self.request("POST", Self.openLockerPath, body: body, token: token)
+        }
+        await persistCookies(context)
+        try Self.requireSuccess(response)
+        return try Self.opening(from: response.jsonOrNull, number: number, now: context.now())
+    }
+
+    public func doorState(of opening: RemoteOpening, awaiting wanted: DoorState,
+                          _ context: ProviderContext) async throws -> DoorReading {
+        await restoreCookies(context)
+        let body: JSONValue = ["shipmentNumber": .string(opening.shipmentNumber)]
+        let response = try await authorized(context) { token in
+            try Self.request("POST", Self.doorStatusPath, body: body, token: token)
+        }
+        await persistCookies(context)
+        try Self.requireSuccess(response)
+        return DoorReading(state: Self.doorState(response.jsonOrNull["result"].text))
+    }
+
+    /// DHL nie ma osobnego potwierdzenia odbioru — wystarcza, że automat widzi zamknięte drzwiczki.
+    public func confirmClosed(_ opening: RemoteOpening, _ context: ProviderContext) async throws -> Bool {
+        try await doorState(of: opening, awaiting: .closed, context).state == .closed
+    }
+
+    public func reopenCompartment(_ opening: RemoteOpening, fix: DeviceFix,
+                                  _ context: ProviderContext) async throws -> RemoteOpening {
+        try await openCompartment(number: opening.shipmentNumber, fix: fix, context)
+    }
+
+    public func abandon(_ opening: RemoteOpening, _ context: ProviderContext) async {}
+
+    /// Wynik `open-locker`: otwarta skrytka albo powód odmowy.
+    static func opening(from json: JSONValue, number: String, now: Date) throws -> RemoteOpening {
+        let result = json["result"].text
+        switch result?.lowercased() {
+        case "success":
+            let compartment = Compartment(column: json["column"].text, row: json["row"].text, rowCountsFromTop: true)
+            let openings = json["openings"].int ?? 0
+            return RemoteOpening(
+                carrier: .dhl,
+                shipmentNumber: number,
+                compartment: compartment.isEmpty ? nil : compartment,
+                door: .open,
+                closeDeadline: now.addingTimeInterval(closeWindow),
+                canReopen: openings < maxOpenings,
+                pollInterval: doorPollInterval
+            )
+        case "tofarawayerror":
+            throw RemoteOpenError.tooFar
+        case "openlimiterror":
+            throw RemoteOpenError.limitReached
+        case "paymentrequirederror":
+            throw RemoteOpenError.paymentRequired
+        case "lockerconnectionerror":
+            throw RemoteOpenError.lockerOffline
+        default:
+            let detail = result.map { " (\(Redactor.text($0)))" } ?? ""
+            throw RemoteOpenError.failed("DHL nie otworzył skrytki\(detail). Użyj kodu odbioru na ekranie automatu.")
+        }
+    }
+
+    static func doorState(_ result: String?) -> DoorState {
+        switch result?.lowercased() {
+        case "open": return .open
+        case "closed": return .closed
+        default: return .unknown
+        }
     }
 }

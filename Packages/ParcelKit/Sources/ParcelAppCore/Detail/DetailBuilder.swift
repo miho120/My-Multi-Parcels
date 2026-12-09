@@ -174,6 +174,8 @@ public struct ParcelDetailModel: Sendable, Equatable {
     public var needsCarrierSite: Bool
     public var notifications: NotificationMode
     public var notificationsEffective: Bool
+    /// Skrytkę z tą paczką da się otworzyć poleceniem z aplikacji (InPost, DHL BOX) — ekran pokazuje wtedy przycisk.
+    public var canOpenRemotely: Bool = false
 }
 
 public enum DetailBuilder {
@@ -313,7 +315,10 @@ extension AppStore {
     public func detail(for id: String) -> ParcelDetailModel? {
         guard let record = tracked(id) else { return nil }
         let manual = manualParcel(id)
-        return DetailBuilder.make(tracked: record, override: overrides[id], profiles: profiles(for: record), settings: settings,
-                                  canAutoTrack: manual.map(canAutoTrack) ?? true, now: deps.now(), calendar: deps.calendar)
+        var model = DetailBuilder.make(tracked: record, override: overrides[id], profiles: profiles(for: record),
+                                       settings: settings, canAutoTrack: manual.map(canAutoTrack) ?? true, now: deps.now(),
+                                       calendar: deps.calendar)
+        model.canOpenRemotely = canOpenRemotely(id)
+        return model
     }
 }

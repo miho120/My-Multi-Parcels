@@ -259,6 +259,10 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
         parcel.recipientPhone = json.at("receiver.phoneNumber.value").text.map(PhoneNumber.normalize)?.nilIfBlank
         parcel.pickupCode = json["openCode"].text
         parcel.qrCode = json["qrCode"].text
+        // `operations.collect` — InPost pozwala odebrać tę paczkę zdalnie (ma sens tylko razem z kodem odbioru).
+        if parcel.pickupCode?.nilIfBlank != nil {
+            parcel.canOpenRemotely = json.at("operations.collect").bool
+        }
         parcel.storedAt = json["storedDate"].date
         parcel.pickupDeadline = json["expiryDate"].date
         parcel.sizeLabel = sizeLabel(json["parcelSize"].text)
@@ -290,6 +294,7 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
         parcel.recipientPhone = phone.map(PhoneNumber.normalize)?.nilIfBlank
         // Kod odbioru należy do odbiorcy. Nadawca ma kod nadania — do skrytki, zanim paczka ruszy w drogę.
         parcel.pickupCode = json["quickSendCode"].text
+        parcel.canOpenRemotely = nil
         // `expiryDate` paczki nadanej to ważność etykiety, a nie termin odbioru.
         parcel.pickupDeadline = nil
         if parcel.pickupPoint == nil, let point = pickupPoint(from: json["deliveryPoint"]) {
@@ -375,6 +380,273 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
         case "B", "F", "I": return "M"
         case "C", "G", "J": return "L"
         default: return nil
+        }
+    }
+}
+
+// MARK: - Zdalne otwieranie skrytki
+
+/// Odbiór zdalny: te same wywołania, którymi skrytkę otwiera aplikacja InPost Mobile (wg publicznych opisów jej API).
+///
+/// Przebieg: `collect/validate` (paczka + pozycja telefonu) daje sesję, `compartment/open` wysyła polecenie do automatu,
+/// `compartment/status` mówi, czy drzwiczki są już otwarte albo zamknięte, a `compartment/closed` i `compartment/claim`
+/// kończą odbiór. Telefon nie rozmawia z automatem — wszystko idzie przez serwer InPost.
+extension InPostProvider: RemoteOpenProvider {
+    /// Sprawdzenie paczki ma dwie wersje; gdy nowsza zniknie (404 bez kodu błędu), próbujemy starszej.
+    static let collectValidatePaths = ["/v2/collect/validate", "/v1/collect/validate"]
+    static let collectOpenPath = "/v1/collect/compartment/open"
+    static let collectReopenPath = "/v1/collect/compartment/reopen"
+    static let collectStatusPath = "/v1/collect/compartment/status"
+    static let collectClosedPath = "/v1/collect/compartment/closed"
+    static let collectClaimPath = "/v1/collect/compartment/claim"
+    static let collectTerminatePath = "/v1/collect/terminate"
+    /// Zapytanie o drzwiczki potrafi czekać po stronie serwera, aż stan się zmieni.
+    static let doorStatusTimeout: TimeInterval = 40
+    /// Okna czasowe na wypadek, gdyby odpowiedź ich nie podała.
+    static let defaultOpenWait: TimeInterval = 30
+    static let defaultActionWindow: TimeInterval = 120
+    static let doorPollInterval: TimeInterval = 1.5
+
+    public func openCompartment(number: String, fix: DeviceFix, _ context: ProviderContext) async throws -> RemoteOpening {
+        try await refreshIfNeeded(context)
+        // Kod odbioru i zgoda na odbiór zdalny są czytane tuż przed poleceniem — zapis w aplikacji mógł się zestarzeć.
+        let item = try await collectableItem(number, context)
+        guard let shipment = item["shipmentNumber"].text, let code = item["openCode"].text else {
+            throw RemoteOpenError.notAvailable("InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.")
+        }
+        guard item.at("operations.collect").bool != false else {
+            throw RemoteOpenError.notAvailable(
+                "InPost nie pozwala teraz otworzyć tej skrytki zdalnie. Użyj kodu odbioru na ekranie automatu.")
+        }
+        var parcel: [String: JSONValue] = ["shipmentNumber": .string(shipment), "openCode": .string(code)]
+        // Numer odbiorcy wraca do InPost w takim kształcie, w jakim przyszedł (`{prefix, value}`).
+        let phone = item.at("receiver.phoneNumber")
+        if !phone.isNull {
+            parcel["receiverPhoneNumber"] = phone
+        }
+        let body: JSONValue = [
+            "parcel": .object(parcel),
+            "geoPoint": [
+                "latitude": .double(fix.location.latitude),
+                "longitude": .double(fix.location.longitude),
+                "accuracy": .double(fix.accuracy),
+            ],
+        ]
+        let validated = try await validateCollect(body, context)
+        guard let session = validated["sessionUuid"].text else {
+            throw CarrierError.unexpectedResponse("brak sesji odbioru InPost")
+        }
+        var opening = RemoteOpening(
+            carrier: .inpost,
+            shipmentNumber: shipment,
+            sessionID: session,
+            shipmentNumbers: item.at("multiCompartment.shipmentNumbers").array.compactMap(\.text),
+            canReopen: true,
+            pollInterval: Self.doorPollInterval
+        )
+        do {
+            let opened = try await collect(Self.collectOpenPath, ["sessionUuid": .string(session)], context)
+            Self.apply(opened, to: &opening, now: context.now(), sessionExpiry: validated["sessionExpirationTime"].date)
+            return opening
+        } catch {
+            // Sesja bez otwartej skrytki tylko blokowałaby następną próbę.
+            await abandon(opening, context)
+            throw error
+        }
+    }
+
+    public func doorState(of opening: RemoteOpening, awaiting wanted: DoorState,
+                          _ context: ProviderContext) async throws -> DoorReading {
+        let session = try Self.session(of: opening)
+        let body: JSONValue = [
+            "sessionUuid": .string(session),
+            "expectedStatus": .string(wanted == .closed ? "CLOSED" : "OPENED"),
+        ]
+        let json = try await collect(Self.collectStatusPath, body, timeout: Self.doorStatusTimeout, context)
+        return DoorReading(state: Self.doorState(json["status"].text), compartment: Self.compartment(json["compartment"]))
+    }
+
+    public func confirmClosed(_ opening: RemoteOpening, _ context: ProviderContext) async throws -> Bool {
+        let session = try Self.session(of: opening)
+        let closed = try await collect(Self.collectClosedPath, ["sessionUuid": .string(session)], context)
+        guard closed["closed"].bool == true else { return false }
+        // Skrytka jest zamknięta, paczka wyjęta. `claim` tylko mówi InPost, które paczki z niej zabrano —
+        // jego niepowodzenie nie zmienia tego, co stało się przy automacie.
+        let claim: JSONValue = [
+            "sessionUuid": .string(session),
+            "shipmentNumbers": .array(opening.shipmentNumbers.map { .string($0) }),
+        ]
+        _ = try? await collect(Self.collectClaimPath, claim, context)
+        return true
+    }
+
+    public func reopenCompartment(_ opening: RemoteOpening, fix: DeviceFix,
+                                  _ context: ProviderContext) async throws -> RemoteOpening {
+        let session = try Self.session(of: opening)
+        let reopened = try await collect(Self.collectReopenPath, ["sessionUuid": .string(session)], context)
+        var result = opening
+        result.door = .pending
+        Self.apply(reopened, to: &result, now: context.now(), sessionExpiry: nil)
+        return result
+    }
+
+    public func abandon(_ opening: RemoteOpening, _ context: ProviderContext) async {
+        guard let session = opening.sessionID?.nilIfBlank else { return }
+        _ = try? await collect(Self.collectTerminatePath, ["sessionUuid": .string(session)], context)
+    }
+
+    // MARK: Wywołania
+
+    /// Świeży zapis paczki: najpierw pojedyncza paczka, a gdy tego adresu nie ma — cała lista.
+    private func collectableItem(_ number: String, _ context: ProviderContext) async throws -> JSONValue {
+        let wanted = Parcel.normalizeNumber(number)
+        do {
+            let single = try await authorizedGET(Self.parcelsURL + "/" + FormEncoding.escape(number), context).json()
+            let candidate = single["parcel"].object != nil ? single["parcel"] : single
+            if candidate["shipmentNumber"].text.map(Parcel.normalizeNumber) == wanted {
+                return candidate
+            }
+        } catch let error as HTTPError where error.statusCode == 404 || error.statusCode == 405 {
+            // Starsze wydania API nie mają adresu pojedynczej paczki.
+        }
+        let items = try await fetchPages(Self.parcelsURL, context)
+        guard let item = items.first(where: { $0["shipmentNumber"].text.map(Parcel.normalizeNumber) == wanted }) else {
+            throw RemoteOpenError.notAvailable("InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek.")
+        }
+        return item
+    }
+
+    private func validateCollect(_ body: JSONValue, _ context: ProviderContext) async throws -> JSONValue {
+        var missing: Error = CarrierError.unexpectedResponse("brak adresu odbioru zdalnego InPost")
+        for path in Self.collectValidatePaths {
+            let response = try await authorizedPOST(path, body: body, timeout: 30, context)
+            // 404 bez kodu błędu InPost to brak adresu w tej wersji API, a nie odpowiedź w sprawie paczki.
+            if response.status == 404, response.jsonOrNull["error"].text == nil {
+                missing = HTTPError.status(404, prefix: Redactor.text(String(response.text.prefix(200))))
+                continue
+            }
+            return try Self.collectResult(response)
+        }
+        throw missing
+    }
+
+    private func collect(_ path: String, _ body: JSONValue, timeout: TimeInterval = 30,
+                         _ context: ProviderContext) async throws -> JSONValue {
+        try Self.collectResult(try await authorizedPOST(path, body: body, timeout: timeout, context))
+    }
+
+    /// POST z tokenem konta; po 401 jedno odświeżenie tokenu i jedna ponowna próba. Odpowiedź wraca niesprawdzona.
+    private func authorizedPOST(_ path: String, body: JSONValue, timeout: TimeInterval,
+                                _ context: ProviderContext) async throws -> HTTPResponse {
+        let url = try Self.endpoint(Self.apiBase + path)
+        let token = try await accessToken(context)
+        var response = try await post(url, body: body, token: token, timeout: timeout, context)
+        if response.status == 401 {
+            try await refreshTokens(context, rejectedToken: token)
+            response = try await post(url, body: body, token: try await accessToken(context), timeout: timeout, context)
+            if response.status == 401 {
+                throw CarrierError.needsLogin(Self.sessionExpired)
+            }
+        }
+        return response
+    }
+
+    private func post(_ url: URL, body: JSONValue, token: String, timeout: TimeInterval,
+                      _ context: ProviderContext) async throws -> HTTPResponse {
+        var headers = Self.baseHeaders(deviceID: await deviceID(context))
+        headers["Authorization"] = "Bearer \(token)"
+        return try await context.http.send(.json("POST", url, body: body, headers: headers, timeout: timeout))
+    }
+
+    // MARK: Odpowiedzi
+
+    /// Treść udanej odpowiedzi albo błąd odbioru zdalnego z kodu `error` w odpowiedzi InPost.
+    static func collectResult(_ response: HTTPResponse) throws -> JSONValue {
+        if response.isSuccess {
+            return response.jsonOrNull
+        }
+        if response.status == 429 {
+            throw CarrierError.rateLimited
+        }
+        let json = response.jsonOrNull
+        guard let code = json["error"].text else {
+            throw HTTPError.status(response.status, prefix: Redactor.text(String(response.text.prefix(200))))
+        }
+        throw collectError(code: code, description: json["description"].text ?? json["message"].text)
+    }
+
+    static func collectError(code: String, description: String?) -> RemoteOpenError {
+        let key = code.lowercased()
+        switch key {
+        case "sessionexpired", "invalidsession", "invalidsessionstate":
+            return .sessionExpired
+        case "sessionalreadyexists":
+            return .failed("InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.")
+        case "invalidparcelstate":
+            return .notAvailable("InPost nie pozwala teraz odebrać tej paczki zdalnie. Użyj kodu odbioru na ekranie automatu.")
+        case "boxmachinenotfound", "invalidboxmachineconfiguration":
+            return .notAvailable("Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu.")
+        case "cannotfindcompartment", "invalidcompartmentstate":
+            return .failed("Automat nie znalazł skrytki z tą paczką. Użyj kodu odbioru na ekranie automatu.")
+        case "servicecutoff", "internalcommunicationerror":
+            return .lockerOffline
+        default:
+            break
+        }
+        // Odmowa z powodu odległości nie ma jednego ustalonego kodu.
+        if ["location", "distance", "geo", "toofar"].contains(where: { key.contains($0) }) {
+            return .tooFar
+        }
+        let detail = description.map { Redactor.text($0) } ?? code
+        return .failed("InPost odmówił otwarcia skrytki: \(detail)")
+    }
+
+    private static func session(of opening: RemoteOpening) throws -> String {
+        guard let session = opening.sessionID?.nilIfBlank else {
+            throw RemoteOpenError.sessionExpired
+        }
+        return session
+    }
+
+    /// Nakłada odpowiedź `open` / `reopen` na trwające otwarcie: skrytka i okna czasowe (milisekundy od teraz).
+    static func apply(_ json: JSONValue, to opening: inout RemoteOpening, now: Date, sessionExpiry: Date?) {
+        if let compartment = compartment(json["compartment"]) {
+            opening.compartment = compartment
+        }
+        let openWait = window(json["openCompartmentWaitingTime"]) ?? defaultOpenWait
+        let action = window(json["actionTime"]) ?? defaultActionWindow
+        let confirm = window(json["confirmActionTime"]) ?? 0
+        opening.openDeadline = now.addingTimeInterval(openWait)
+        var closeDeadline = now.addingTimeInterval(openWait + action + confirm)
+        // Sesja kończy się u InPost niezależnie od okien — po jej końcu pytanie o drzwiczki nie ma sensu.
+        if let sessionExpiry, sessionExpiry > now.addingTimeInterval(openWait), sessionExpiry < closeDeadline {
+            closeDeadline = sessionExpiry
+        }
+        opening.closeDeadline = closeDeadline
+    }
+
+    /// Okno czasowe z odpowiedzi (milisekundy) w sekundach; wartości zerowe i absurdalne są pomijane.
+    private static func window(_ value: JSONValue) -> TimeInterval? {
+        guard let milliseconds = value.double, milliseconds > 0, milliseconds <= 3_600_000 else { return nil }
+        return milliseconds / 1000
+    }
+
+    static func compartment(_ json: JSONValue) -> Compartment? {
+        guard json.object != nil else { return nil }
+        let location = json["location"]
+        let compartment = Compartment(name: json["name"].text, side: location["side"].text,
+                                      column: location["column"].text, row: location["row"].text)
+        return compartment.isEmpty ? nil : compartment
+    }
+
+    static func doorState(_ status: String?) -> DoorState {
+        switch status?.uppercased() {
+        case "SCHEDULED": return .pending
+        case "OPENED": return .open
+        case "CLOSED": return .closed
+        case "FAILED": return .failed
+        case "TIMEOUT": return .timedOut
+        default: return .unknown
         }
     }
 }

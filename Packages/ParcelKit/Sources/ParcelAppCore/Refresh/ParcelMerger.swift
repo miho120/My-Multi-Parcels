@@ -289,6 +289,10 @@ public enum ParcelMerger {
         result.direction = a.isOutgoing && b.isOutgoing ? .outgoing : .incoming
         result.pickupCode = primary.pickupCode?.nilIfBlank ?? secondary.pickupCode
         result.qrCode = primary.qrCode?.nilIfBlank ?? secondary.qrCode
+        // Wystarczy, że jedno z kont może otworzyć skrytkę — przy otwieraniu aplikacja i tak pyta konta po kolei.
+        if primary.canOpenRemotely == true || secondary.canOpenRemotely == true {
+            result.canOpenRemotely = true
+        }
         result.pickupDeadline = primary.pickupDeadline ?? secondary.pickupDeadline
         result.etaFrom = primary.etaFrom ?? secondary.etaFrom
         result.etaTo = primary.etaTo ?? secondary.etaTo
