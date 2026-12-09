@@ -393,6 +393,30 @@ private enum WebFixtures {
         let moved = #"{"statusCode":"200","data":{"result":{"packageStatus":"Delivered","packageStatusType":"D","shipmentProgressActivities":[]}}}"#
         let parcel = try #require(try UPSWebNumberTracker.parcel(from: json(moved), number: "1Z1"))
         #expect(parcel.status == .delivered)
+
+        // Wpis bez statusu, historii i kodu błędu: kształt się zmienił — komunikat pokazuje szkielet danych.
+        let renamed = #"{"statusCode":"200","trackDetails":[{"trackingNumber":"1Z1","state":{"code":"I"},"scans":[{"when":"x"}]}]}"#
+        #expect(throws: CarrierError.unexpectedResponse("strona UPS zwróciła dane w nieznanym kształcie: {scans:[{when}],state:{code},trackingNumber}")) {
+            _ = try UPSWebNumberTracker.parcel(from: json(renamed), number: "1Z1")
+        }
+    }
+
+    @Test func outlineShowsFieldNamesWithoutValues() throws {
+        let result = WebCaptureResult(status: 200, body: Data(WebFixtures.upsDelivered.utf8))
+        let outline = try #require(result.outline())
+        #expect(outline.hasPrefix("{statusCode,trackDetails:[{deliveredDate,deliveredTime,packageStatus,"))
+        #expect(outline.contains("shipToAddress:{city,country,state,zipCode}"))
+        #expect(outline.contains("shipmentProgressActivities:[{actCode,activityScan,date,gmtDate,gmtOffset,gmtTime,location,milestoneName,time}]"))
+        // Żadnych wartości: ani numeru, ani miejscowości, ani odbiorcy.
+        for value in ["1Z999AA10123456784", "LOUISVILLE", "DRIVER RELEASE", "Delivered"] {
+            #expect(!outline.contains(value))
+        }
+        #expect(result.outline(limit: 20) == "{statusCode,trackDet…")
+        #expect(WebCaptureResult(status: 200, body: Data(#"{"a":null,"b":[],"c":[1,2],"d":[[{"e":1}]]}"#.utf8)).outline() == "{a?,b:[],c:[…],d:[[{e}]]}")
+        #expect(WebCaptureResult(status: 200, body: Data("<html>".utf8)).outline() == nil)
+        #expect(WebCaptureResult(status: 200, body: Data("12".utf8)).outline() == nil)
+        // Głębokie zagnieżdżenie jest ucinane.
+        #expect(WebTracking.outline(try json(#"{"a":{"b":{"c":{"d":1}}}}"#), depth: 2) == "{a:{b:{…}}}")
     }
 
     @Test func dateHelpers() {
@@ -496,6 +520,9 @@ private enum WebFixtures {
         #expect(throws: CarrierError.unexpectedResponse("strona DHL nie zwróciła danych paczki (pola: message, ok)")) {
             _ = try DHLWebNumberTracker.parcel(from: json(#"{"ok":false,"message":"busy"}"#), number: "123")
         }
+        #expect(throws: CarrierError.unexpectedResponse("strona DHL zwróciła dane w nieznanym kształcie: {id,state:{code},steps:[{a}]}")) {
+            _ = try DHLWebNumberTracker.parcel(from: json(#"{"shipments":[{"id":"1","state":{"code":"transit"},"steps":[{"a":1}]}]}"#), number: "123")
+        }
         let blocked = FakeBrowser(status: 403, body: "Forbidden")
         await #expect(throws: HTTPError.self) {
             _ = try await DHLWebNumberTracker(browser: blocked).track(number: "123", keys: noKeys, http: session)
@@ -572,6 +599,12 @@ private enum WebFixtures {
         #expect(throws: CarrierError.unexpectedResponse("strona FedEx nie zwróciła danych paczki (pola: transactionId)")) {
             _ = try FedExWebNumberTracker.parcel(from: json(#"{"transactionId":"x"}"#), number: "0")
         }
+        // Paczka bez statusu, historii i kodu błędu: kształt się zmienił — komunikat pokazuje szkielet danych.
+        let renamed = #"{"output":{"packages":[{"trackingNbr":"1","state":{"code":"IT"},"scans":[{"when":"2026-12-08"}],"note":null}]}}"#
+        #expect(throws: CarrierError.unexpectedResponse(
+            "strona FedEx zwróciła dane w nieznanym kształcie: {note?,scans:[{when}],state:{code},trackingNbr}")) {
+            _ = try FedExWebNumberTracker.parcel(from: json(renamed), number: "1")
+        }
     }
 
     @Test func scanDates() throws {
@@ -584,6 +617,99 @@ private enum WebFixtures {
         #expect(try date(#""date":"2026-12-08T14:01:00-05:00","time":"zignorowane""#) == instant("2026-12-08T19:01:00Z"))
         #expect(try date(#""date":"2026-12-08""#) == instant("2026-12-08T00:00:00+01:00"))
         #expect(try date(#""time":"03:14:00""#) == nil)
+    }
+}
+
+// MARK: - Przebieg pobrania
+
+@Suite struct WebCaptureProgressTests {
+    private func progress(timeout: TimeInterval = 20) -> WebCaptureProgress {
+        let page = URL(string: "https://www.ups.com/track?loc=pl_PL&tracknum=1Z999AA10123456784")!
+        return WebCaptureProgress(request: WebCaptureRequest(pageURL: page, responseMarker: "/track/api/Track/GetStatus", timeout: timeout))
+    }
+
+    @Test func dataAnswerEndsTheWait() {
+        var state = progress()
+        // Inne zapytania strony nie są wynikiem.
+        #expect(state.sawResponse(url: "https://www.ups.com/track/api/WemsData/GetLookupData", status: 200, body: "{}") == nil)
+        let result = state.sawResponse(url: "https://webapis.ups.com/track/api/Track/GetStatus?loc=pl_PL", status: 200, body: #"{"statusCode":"200"}"#)
+        #expect(result == WebCaptureResult(status: 200, body: Data(#"{"statusCode":"200"}"#.utf8)))
+        #expect(result?.text == #"{"statusCode":"200"}"#)
+        #expect(state.refusal == nil)
+    }
+
+    @Test func refusalWaitsForARetry() {
+        var state = progress()
+        #expect(state.sawResponse(url: "https://webapis.ups.com/track/api/Track/GetStatus", status: 403, body: "Access Denied") == nil)
+        #expect(state.refusal?.status == 403)
+        // Ponowione zapytanie z danymi wygrywa.
+        #expect(state.sawResponse(url: "https://webapis.ups.com/track/api/Track/GetStatus", status: 200, body: "{}")?.status == 200)
+
+        // Bez ponowienia wynikiem jest odmowa: jej kod i treść trafiają do dziennika.
+        var refused = progress()
+        _ = refused.sawResponse(url: "https://webapis.ups.com/track/api/Track/GetStatus", status: 403, body: "Access Denied")
+        #expect(refused.resultAtDeadline() == .success(WebCaptureResult(status: 403, body: Data("Access Denied".utf8))))
+    }
+
+    @Test func timeoutSaysWhatThePageDid() {
+        var state = progress()
+        #expect(state.resultAtDeadline() == .failure(.noData(
+            "Strona www.ups.com nie pobrała danych śledzenia w 20 s (strona nie odpowiedziała; strona nie wysłała żadnych zapytań)")))
+
+        state.pageAnswered(status: 200)
+        state.sawRequest("https://www.ups.com/track/api/WemsData/GetLookupData?loc=pl_PL")
+        state.sawRequest("https://www.ups.com/track/api/WemsData/GetLookupData?loc=en_US")
+        state.sawRequest("https://webapis.ups.com/track/api/Track/Inna/1Z999AA10123456784")
+        state.sawRequest("blob:https://www.ups.com/1234")
+        state.sawRequest("nie adres")
+        #expect(state.requests == ["www.ups.com/track/api/WemsData/GetLookupData", "webapis.ups.com/track/api/Track/Inna/1Z999AA•••784"])
+        #expect(state.resultAtDeadline() == .failure(.noData(
+            "Strona www.ups.com nie pobrała danych śledzenia w 20 s (odpowiedź strony: HTTP 200; zapytania strony: "
+                + "www.ups.com/track/api/WemsData/GetLookupData, webapis.ups.com/track/api/Track/Inna/1Z999AA•••784)")))
+
+        // Zapytanie o dane bez odpowiedzi (błąd sieci na stronie) to też brak danych, nie „HTTP 0”.
+        _ = state.sawResponse(url: "https://webapis.ups.com/track/api/Track/GetStatus", status: 0, body: "")
+        guard case .failure(.noData(let message)) = state.resultAtDeadline() else {
+            Issue.record("oczekiwano braku danych")
+            return
+        }
+        #expect(message.contains("zapytanie o dane nie dostało odpowiedzi"))
+    }
+
+    @Test func onlyFramesOfTheCarrierSiteAreTrusted() {
+        let state = progress()
+        #expect(state.isSameSite(frameHost: "www.ups.com"))
+        #expect(state.isSameSite(frameHost: "WebAPIs.UPS.com"))
+        #expect(state.isSameSite(frameHost: "ups.com"))
+        #expect(!state.isSameSite(frameHost: "ads.example.com"))
+        #expect(!state.isSameSite(frameHost: "ups.com.example.org"))
+        #expect(!state.isSameSite(frameHost: "notups.com"))
+        #expect(!state.isSameSite(frameHost: ""))
+    }
+
+    @Test func longRequestListsAreTrimmed() {
+        var state = progress(timeout: 12.4)
+        for index in 0..<60 {
+            state.sawRequest("https://www.ups.com/api/\(index)")
+        }
+        state.sawRequest("https://webapis.ups.com/track/api/Track/GetStatusV2")
+        #expect(state.requests.count == 40)
+        #expect(state.requests.last == "www.ups.com/api/39")
+        var busy = progress()
+        for index in 0..<20 {
+            busy.sawRequest("https://www.ups.com/api/\(index)")
+        }
+        busy.sawRequest("https://webapis.ups.com/track/api/Track/GetStatusV2")
+        // Adres wyglądający na zapytanie o przesyłkę idzie na początek, reszta w kolejności aż do limitu.
+        #expect(busy.failureMessage("nie dała się otworzyć")
+            == "Strona www.ups.com nie dała się otworzyć (strona nie odpowiedziała; zapytania strony: "
+            + "webapis.ups.com/track/api/Track/GetStatusV2, "
+            + (0..<11).map { "www.ups.com/api/\($0)" }.joined(separator: ", ") + ", …)")
+        guard case .failure(.noData(let message)) = state.resultAtDeadline() else {
+            Issue.record("oczekiwano braku danych")
+            return
+        }
+        #expect(message.contains("w 12 s"))
     }
 }
 

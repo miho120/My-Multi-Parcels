@@ -245,6 +245,12 @@ public final class AppStore {
         deps.engine.canTrack(manual, keys: apiKeys)
     }
 
+    /// Czy status tej paczki ręcznej jest czytany ze strony przewoźnika — a więc tylko przy otwartej aplikacji
+    /// (w tle sprawdza ją wyłącznie zapas: klucz API użytkownika).
+    public func usesCarrierSite(_ manual: ManualParcel) -> Bool {
+        deps.engine.usesBrowser(manual, keys: apiKeys)
+    }
+
     public func row(for id: String) -> ParcelRowModel? {
         snapshot.rows.first { $0.id == id } ?? {
             guard let record = tracked(id) else { return nil }
@@ -697,8 +703,8 @@ public final class AppStore {
         browserTask = nil
     }
 
-    /// Czeka, aż kolejka stron przewoźników się opróżni (testy).
-    func waitForBrowserTracking() async {
+    /// Czeka, aż kolejka stron przewoźników się opróżni — dla ekranów, które pokazują komplet wyników, i dla testów.
+    public func waitForCarrierSites() async {
         while let task = browserTask {
             await task.value
         }

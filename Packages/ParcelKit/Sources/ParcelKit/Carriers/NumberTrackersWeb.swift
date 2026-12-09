@@ -51,6 +51,46 @@ enum WebTracking {
         let names = fields.keys.sorted().prefix(12).joined(separator: ", ")
         return names.isEmpty ? "pusty obiekt" : "pola: \(names)"
     }
+
+    /// Szkielet danych: nazwy pól z zagnieżdżeniem, bez żadnych wartości. `klucz?` to pole puste (null),
+    /// `klucz:[…]` lista — opisana pierwszym elementem.
+    static func outline(_ json: JSONValue, depth: Int = 5) -> String {
+        switch json {
+        case .object(let fields):
+            guard depth > 0 else { return "{…}" }
+            let parts = fields.keys.sorted().map { name -> String in
+                switch fields[name] ?? .null {
+                case .null: return "\(name)?"
+                case .object(let inner): return "\(name):\(outline(.object(inner), depth: depth - 1))"
+                case .array(let items): return "\(name):\(outline(.array(items), depth: depth - 1))"
+                default: return name
+                }
+            }
+            return "{\(parts.joined(separator: ","))}"
+        case .array(let items):
+            guard let first = items.first else { return "[]" }
+            switch first {
+            case .object, .array: return depth > 0 ? "[\(outline(first, depth: depth - 1))]" : "[…]"
+            default: return "[…]"
+            }
+        default:
+            return "…"
+        }
+    }
+}
+
+extension WebCaptureResult {
+    /// Szkielet odpowiedzi JSON (nazwy pól bez wartości), przycięty do `limit` znaków — do diagnostyki, gdy strona
+    /// przewoźnika zmieni kształt danych. `nil`, gdy treść nie jest obiektem ani listą JSON.
+    public func outline(limit: Int = 700) -> String? {
+        guard let json = try? JSONValue.parse(body) else { return nil }
+        switch json {
+        case .object, .array: break
+        default: return nil
+        }
+        let text = WebTracking.outline(json)
+        return text.count > limit ? String(text.prefix(limit)) + "…" : text
+    }
 }
 
 // MARK: - UPS
@@ -121,8 +161,11 @@ public struct UPSWebNumberTracker: NumberTracker {
 
         let statusText = detail["packageStatus"].text?.nilIfBlank
         let type = detail["packageStatusType"].text?.nilIfBlank
-        // Nieznany numer: wpis z `errorCode` i bez danych.
-        guard !events.isEmpty || statusText != nil || type != nil else { return nil }
+        guard !events.isEmpty || statusText != nil || type != nil else {
+            // Nieznany numer: wpis z kodem błędu i bez danych. Wpis bez jednego i drugiego to zmieniony kształt.
+            if detail["errorCode"].text?.nilIfBlank != nil || detail["errorText"].text?.nilIfBlank != nil { return nil }
+            throw CarrierError.unexpectedResponse("strona UPS zwróciła dane w nieznanym kształcie: \(WebTracking.outline(detail, depth: 3))")
+        }
 
         var parcel = Parcel(carrier: .ups, trackingNumber: number)
         parcel.statusText = statusText
@@ -369,7 +412,11 @@ public struct DHLWebNumberTracker: NumberTracker {
             if json["status"].int == 404 || json.object?["shipments"] != nil { return nil }
             throw CarrierError.unexpectedResponse("strona DHL nie zwróciła danych paczki (\(WebTracking.shape(json)))")
         }
-        return DHLUnifiedNumberTracker.parcel(from: root, number: number)
+        guard let parcel = DHLUnifiedNumberTracker.parcel(from: root, number: number) else {
+            let shipment = root["shipments"][0]
+            throw CarrierError.unexpectedResponse("strona DHL zwróciła dane w nieznanym kształcie: \(WebTracking.outline(shipment, depth: 3))")
+        }
+        return parcel
     }
 }
 
@@ -426,9 +473,12 @@ public struct FedExWebNumberTracker: NumberTracker {
         }
         let keyCode = package["keyStatusCD"].text?.nilIfBlank
         let keyText = package.first("keyStatus", "mainStatus", "shortStatus").text?.nilIfBlank
-        // Nieznany numer: wpis bez statusu i bez historii (z `isNotFound` albo kodem błędu).
-        guard !events.isEmpty || keyCode != nil || keyText != nil else { return nil }
         if package["isNotFound"].bool == true, events.isEmpty { return nil }
+        guard !events.isEmpty || keyCode != nil || keyText != nil else {
+            // Nieznany numer: wpis bez statusu i bez historii, z kodem błędu. Bez kodu błędu to zmieniony kształt.
+            if package["errorList"].array.contains(where: { $0["code"].text?.nilIfBlank != nil }) { return nil }
+            throw CarrierError.unexpectedResponse("strona FedEx zwróciła dane w nieznanym kształcie: \(WebTracking.outline(package, depth: 3))")
+        }
 
         var parcel = Parcel(carrier: .fedex, trackingNumber: number)
         parcel.rawStatus = keyCode

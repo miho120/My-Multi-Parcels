@@ -44,20 +44,31 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
 |---|---|---|---|
 | InPost | tak | strona InPost (numer + SMS) | tak |
 | DPD | tak | numer + kod SMS | tak |
-| DHL | tak | numer + kod SMS | z własnym kluczem API |
+| DHL | tak | numer + kod SMS | tak — strona DHL; klucz API jako zapas |
 | ORLEN Paczka | tak | numer + kod SMS | tak |
 | GLS | tak | strona myGLS (numer + hasło) | tylko link do strony |
 | Pocztex / Poczta Polska | tak | strona Pocztex (e-mail + hasło) | tak |
-| FedEx | — | — | krajowe bez klucza; międzynarodowe z kluczem |
-| UPS | — | — | z własnym kluczem API |
+| FedEx | — | — | tak — krajowe wprost, międzynarodowe przez stronę FedEx; klucz API jako zapas |
+| UPS | — | — | tak — strona UPS; klucz API jako zapas |
 | Allegro *(eksperymentalnie)* | zamówienia i ich przesyłki | strona Allegro (login + hasło) | — |
 
 Sesje kont odnawiają się same. DHL wydaje krótko żyjący token, więc aplikacja odświeża go tak jak strona
 mojdhl.pl: z wyprzedzeniem (po 80 % czasu życia), a po wygaśnięciu przez `auth/refresh` i awaryjnie `auth/recover`.
 Ponowne logowanie kodem SMS jest potrzebne dopiero wtedy, gdy serwer odmówi obu.
 
-Klucze API (darmowe konta deweloperskie DHL / UPS / FedEx) wpisuje się w *Ustawienia → Śledzenie po numerze*.
-Bez klucza paczka jest na liście z przyciskiem otwierającym stronę przewoźnika.
+**UPS, DHL i FedEx po numerze działają bez kluczy API.** Aplikacja otwiera publiczną stronę śledzenia przewoźnika
+w zwykłym `WKWebView` (niewidocznym, z jego własnym przedstawieniem się) i czyta odpowiedź, którą strona sama
+pobiera, żeby pokazać status. Nie podszywa się pod inną przeglądarkę i nie obchodzi zabezpieczeń: jeśli strona
+odmówi, ta droga po prostu się nie udaje. Dwie konsekwencje:
+
+- strona jest sprawdzana **tylko przy otwartej aplikacji** (w tle system wstrzymuje przeglądarkę) — paczka
+  odłożona w tle jest sprawdzana od razu po otwarciu;
+- kształt tych odpowiedzi nie jest udokumentowany, więc po zmianie strony śledzenie może przestać działać —
+  przyczynę widać w *Ustawienia → Dziennik synchronizacji* (wpisy „WWW” z listą zapytań strony).
+
+**Klucze API są zapasem** (darmowe konta deweloperskie DHL / UPS / FedEx, *Ustawienia → Śledzenie po numerze*):
+z kluczem paczka jest sprawdzana także w tle i wtedy, gdy strona przewoźnika nie odpowie. Kolejność źródeł to
+strona przewoźnika → oficjalne API; dla FedEx najpierw krajowy endpoint bez klucza (działa też w tle).
 
 Aplikacja korzysta z **nieoficjalnych API** — tych samych, których używają aplikacje przewoźników
 (na podstawie integracji Home Assistant [Inpost-Paczkomaty](https://github.com/Home-Labs-PL/Inpost-Paczkomaty)
@@ -138,7 +149,9 @@ Integracje korzystają z nieoficjalnych API, więc warto umieć szybko sprawdzi�
 
 Sprawdzane są wyłącznie publiczne kroki — strony logowania, serwery API bez tokenu, wyzwanie proof-of-work DHL,
 token aplikacji ORLEN i śledzenie po numerze. Test niczego nie loguje i nie wysyła SMS-ów.
-`parcelctl track <przewoźnik> <numer>` śledzi przesyłkę tym samym kodem co aplikacja.
+`parcelctl track <przewoźnik> <numer>` śledzi przesyłkę tym samym kodem co aplikacja — z wyjątkiem stron
+UPS / DHL / FedEx, które wymagają przeglądarki aplikacji (w terminalu te numery działają tylko z kluczem API).
+Skrypt, którym aplikacja podgląda odpowiedzi tych stron, ma własny test w Chromium: `node tools/test_page_hook.js`.
 
 ## TestFlight z CI
 
@@ -310,6 +323,8 @@ workflow — [TestFlight z CI](#testflight-z-ci).
 - Tokeny, ciasteczka sesji i klucze API są w pęku kluczy urządzenia (bez synchronizacji iCloud) i nie trafiają
   do eksportu konfiguracji ani do dziennika.
 - Dziennik synchronizacji zapisuje tylko metodę, adres, kod odpowiedzi i czas żądań; numery telefonów są maskowane.
+- Strony śledzenia UPS / DHL / FedEx są otwierane we wbudowanej przeglądarce z osobnym magazynem danych. Strona
+  dostaje tylko numer przesyłki i zachowuje się jak w Safari — łącznie z własnymi skryptami i ciasteczkami przewoźnika.
 - Widżet dostaje tylko aktywne paczki — bez kodów odbioru, kodów QR, telefonów kurierów i danych logowania.
   Nazwy paczek są oznaczone jako wrażliwe: przy zablokowanym telefonie system może je zasłonić
   (*Ustawienia iOS → Face ID i kod → Dostęp przy zablokowanym ekranie*).

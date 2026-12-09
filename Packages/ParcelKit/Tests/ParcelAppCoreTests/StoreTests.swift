@@ -212,7 +212,7 @@ import ParcelKit
         #expect(dpd.calls == 2)
 
         await gate.open()
-        await store.waitForBrowserTracking()
+        await store.waitForCarrierSites()
         #expect(store.tracked(upsID)?.parcel.status == .inTransit)
         #expect(ups.calls == 1)
         #expect(store.log.filter(\.isError).isEmpty)
@@ -222,12 +222,12 @@ import ParcelKit
         harness.clock.advance(30)
         ups.set(makeParcel(.ups, "1Z999AA10123456784", .outForDelivery))
         #expect(!(await store.refresh(reason: .manual)).skipped)
-        await store.waitForBrowserTracking()
+        await store.waitForCarrierSites()
         #expect(store.tracked(upsID)?.parcel.status == .outForDelivery)
         #expect(ups.calls == 2)
         // Za wcześnie na kolejną próbę.
         #expect(await store.refresh(reason: .manual).skipped)
-        await store.waitForBrowserTracking()
+        await store.waitForCarrierSites()
         #expect(ups.calls == 2)
     }
 
@@ -248,7 +248,7 @@ import ParcelKit
         // Otwarcie aplikacji sprawdza paczkę od razu, bez czekania na zwykły odstęp.
         ups.fail(nil)
         await store.refresh(reason: .appOpened)
-        await store.waitForBrowserTracking()
+        await store.waitForCarrierSites()
         #expect(store.tracked(id)?.parcel.status == .inTransit)
         #expect(ups.calls == 2)
     }
@@ -261,7 +261,7 @@ import ParcelKit
         _ = try store.addManualParcel(carrier: .ups, number: "1Z999AA10123456784")
 
         await store.refresh(reason: .manual)
-        await store.waitForBrowserTracking()
+        await store.waitForCarrierSites()
         let entry = try #require(store.log.first)
         #expect(entry.isError)
         #expect(entry.carrier == .ups)
