@@ -47,7 +47,7 @@ enum TrackerSupport {
 
     static func url(_ string: String) throws -> URL {
         guard let url = URL(string: string) else {
-            throw CarrierError.unexpectedResponse("nie udało się zbudować adresu zapytania")
+            throw CarrierError.unexpectedResponse(L("nie udało się zbudować adresu zapytania"))
         }
         return url
     }

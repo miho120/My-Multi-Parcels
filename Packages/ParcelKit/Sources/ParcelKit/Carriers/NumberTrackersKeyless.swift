@@ -29,7 +29,7 @@ public struct InPostNumberTracker: NumberTracker {
 
     static func parcel(from json: JSONValue, number: String) throws -> Parcel? {
         guard json.object != nil else {
-            throw CarrierError.unexpectedResponse("odpowiedź InPost nie jest obiektem JSON")
+            throw CarrierError.unexpectedResponse(L("odpowiedź InPost nie jest obiektem JSON"))
         }
         let rawStatus = json["status"].text
         let events = json["tracking_details"].array.compactMap { item -> TrackingEvent? in
@@ -203,9 +203,9 @@ public struct PocztaPolskaNumberTracker: NumberTracker {
         let root = MarkupNode.parse(xml)
         guard let result = root.descendant("return") else {
             if let fault = root.descendant("faultstring")?.value {
-                throw CarrierError.unexpectedResponse("Poczta Polska: \(fault)")
+                throw CarrierError.unexpectedResponse(L("Poczta Polska: \(fault)"))
             }
-            throw CarrierError.unexpectedResponse("brak wyniku w odpowiedzi Poczty Polskiej")
+            throw CarrierError.unexpectedResponse(L("brak wyniku w odpowiedzi Poczty Polskiej"))
         }
         if let status = result.value(at: "status").flatMap({ Int($0) }), status < 0 {
             return nil
@@ -269,7 +269,7 @@ public struct OrlenNumberTracker: NumberTracker {
         // Parametr `_` to znacznik czasu przeciw pamięci podręcznej — tak jak robi to jQuery na stronie.
         let query = [("id", cleaned), ("jsonp", "callback"), ("_", String(Int(now().timeIntervalSince1970)))]
         guard let url = FormEncoding.url("https://nadaj.orlenpaczka.pl/parcel/api-status", query: query) else {
-            throw CarrierError.unexpectedResponse("nie udało się zbudować adresu zapytania")
+            throw CarrierError.unexpectedResponse(L("nie udało się zbudować adresu zapytania"))
         }
         let response = try await http.send(.get(url, headers: [
             "Accept": "*/*",
@@ -296,7 +296,7 @@ public struct OrlenNumberTracker: NumberTracker {
     /// Nieznany numer to `callback({"err":1003});`; poprawna odpowiedź ma `status: "OK"` i `history[]`.
     static func parcel(fromJSONP text: String, number: String) throws -> Parcel? {
         guard let json = try? JSONValue.parse(unwrapJSONP(text)), json.object != nil else {
-            throw CarrierError.unexpectedResponse("odpowiedź ORLEN Paczki nie jest poprawnym JSONP")
+            throw CarrierError.unexpectedResponse(L("odpowiedź ORLEN Paczki nie jest poprawnym JSONP"))
         }
         guard json["err"].isNull else { return nil }
         if let status = json["status"].text, status.uppercased() != "OK" { return nil }
@@ -344,7 +344,7 @@ public struct FedExPolandNumberTracker: NumberTracker {
         let cleaned = CarrierDetector.clean(number)
         guard !cleaned.isEmpty else { return nil }
         guard let url = FormEncoding.url("https://api1.emea.fedex.com/fds2-tracking/trck-v1/info", query: [("trackingKey", cleaned)]) else {
-            throw CarrierError.unexpectedResponse("nie udało się zbudować adresu zapytania")
+            throw CarrierError.unexpectedResponse(L("nie udało się zbudować adresu zapytania"))
         }
         let response = try await http.send(.get(url, headers: [
             "Accept": "application/json",
@@ -360,7 +360,7 @@ public struct FedExPolandNumberTracker: NumberTracker {
 
     static func parcel(from json: JSONValue, number: String) throws -> Parcel? {
         guard json.object != nil else {
-            throw CarrierError.unexpectedResponse("odpowiedź FedEx nie jest obiektem JSON")
+            throw CarrierError.unexpectedResponse(L("odpowiedź FedEx nie jest obiektem JSON"))
         }
         // Pola przychodzą w camelCase (`events`, `eventDate`); wariant z wielkiej litery tolerujemy na zapas.
         let events = json.first("events", "Events").array.compactMap { item -> TrackingEvent? in

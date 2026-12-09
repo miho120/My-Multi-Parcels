@@ -232,13 +232,13 @@ public enum ListOrganizer {
         let customName = override?.customName?.nilIfBlank
         let outgoing = parcel.isOutgoing
         let title = customName ?? parcel.carrierTitle?.nilIfBlank ?? parcel.counterparty
-            ?? "\(outgoing ? "Przesyłka" : "Paczka") \(parcel.carrier.displayName)"
+            ?? (outgoing ? L("Przesyłka \(parcel.carrier.displayName)") : L("Paczka \(parcel.carrier.displayName)"))
         var subtitleParts: [String] = []
         if let counterparty = parcel.counterparty, counterparty != title {
-            subtitleParts.append("\(outgoing ? "do" : "od") \(counterparty)")
+            subtitleParts.append(outgoing ? L("do \(counterparty)") : L("od \(counterparty)"))
         }
         // Identyfikator zamówienia nic użytkownikowi nie mówi — numer pojawi się po nadaniu.
-        subtitleParts.append(parcel.isOrderPlaceholder ? "zamówienie" : shortNumber(parcel.trackingNumber))
+        subtitleParts.append(parcel.isOrderPlaceholder ? L("zamówienie") : shortNumber(parcel.trackingNumber))
         let finished = tracked.isFinished
 
         var eta: ETAEstimate?
@@ -253,51 +253,51 @@ public enum ListOrganizer {
         var timeKind = RowTimeKind.info
         var urgent = parcel.status == .exception
         if tracked.goneAt != nil, !parcel.status.isTerminal {
-            timeText = "Usunięta u przewoźnika"
+            timeText = L("Usunięta u przewoźnika")
             timeKind = .finished
         } else {
             switch parcel.status {
             case .readyForPickup where outgoing:
                 // Paczka czeka na odbiorcę — użytkownik nie ma tu nic do zrobienia.
                 if let stored = parcel.storedAt ?? parcel.statusChangedAt {
-                    timeText = "Czeka na odbiorcę od \(formatter.relativeDay(stored, now: now))"
+                    timeText = L("Czeka na odbiorcę od \(formatter.relativeDay(stored, now: now))")
                 } else {
-                    timeText = "Czeka na odbiorcę"
+                    timeText = L("Czeka na odbiorcę")
                 }
             case .readyForPickup:
                 if let deadline = parcel.pickupDeadline {
                     let hoursLeft = deadline.timeIntervalSince(now) / 3600
                     urgent = hoursLeft <= 24
                     if hoursLeft <= 0 {
-                        timeText = "Termin odbioru minął"
+                        timeText = L("Termin odbioru minął")
                     } else {
                         timeText = formatter.pickupDeadline(deadline, now: now)
                     }
                     timeKind = .deadline
                 } else if let stored = parcel.storedAt ?? parcel.statusChangedAt {
-                    timeText = "Czeka od \(formatter.relativeDay(stored, now: now))"
+                    timeText = L("Czeka od \(formatter.relativeDay(stored, now: now))")
                 } else {
-                    timeText = "Czeka na odbiór"
+                    timeText = L("Czeka na odbiór")
                 }
             case .delivered:
                 if let date = parcel.deliveredAt ?? parcel.statusChangedAt {
-                    timeText = "Doręczona \(formatter.relativeDay(date, now: now))"
+                    timeText = L("Doręczona \(formatter.relativeDay(date, now: now))")
                 }
                 timeKind = .finished
             case .returned:
-                timeText = parcel.statusChangedAt.map { "Zwrócona \(formatter.relativeDay($0, now: now))" }
+                timeText = parcel.statusChangedAt.map { L("Zwrócona \(formatter.relativeDay($0, now: now))") }
                 timeKind = .finished
             case .cancelled:
-                timeText = parcel.statusChangedAt.map { "Anulowana \(formatter.relativeDay($0, now: now))" }
+                timeText = parcel.statusChangedAt.map { L("Anulowana \(formatter.relativeDay($0, now: now))") }
                 timeKind = .finished
             case .created:
-                timeText = outgoing ? "Do nadania" : "Czeka na nadanie"
+                timeText = outgoing ? L("Do nadania") : L("Czeka na nadanie")
             case .inTransit, .outForDelivery, .exception, .unknown:
                 if let eta {
-                    timeText = PolishText.capitalized(formatter.etaText(eta, now: now))
+                    timeText = Phrases.capitalized(formatter.etaText(eta, now: now))
                     timeKind = eta.isEstimated ? .estimated : .eta
                 } else if let changed = parcel.statusChangedAt {
-                    timeText = "Zmiana \(formatter.ago(changed, now: now))"
+                    timeText = L("Zmiana \(formatter.ago(changed, now: now))")
                 }
             }
         }
@@ -305,7 +305,8 @@ public enum ListOrganizer {
         let tags = profiles.map { ProfileTag(id: $0.id, name: $0.displayName, colorHex: $0.colorHex) }
         // Opis od przewoźnika bywa długi („Umieszczona w automacie Paczkomat…”) — na etykiecie statusu zostaje wtedy
         // krótka nazwa znormalizowanego statusu, a pełny opis jest na osi czasu.
-        var statusText = parcel.statusText?.nilIfBlank ?? StatusNormalizer.displayText(raw: parcel.rawStatus, carrier: parcel.carrier, status: parcel.status)
+        var statusText = LT(parcel.statusText?.nilIfBlank
+            ?? StatusNormalizer.displayText(raw: parcel.rawStatus, carrier: parcel.carrier, status: parcel.status))
         if statusText.count > ListOrganizer.statusTextLimit {
             statusText = parcel.status.label
         }
@@ -316,7 +317,7 @@ public enum ListOrganizer {
         // korzystają z niego widżet i szczegóły paczki, a wiersz listy sam pomija termin powtórzony w etykiecie.
         var etaLabel: String?
         if input.settings.showETALabel, code == nil, let eta {
-            etaLabel = PolishText.capitalized(formatter.etaText(eta, now: now))
+            etaLabel = Phrases.capitalized(formatter.etaText(eta, now: now))
         }
         let row = ParcelRowModel(
             id: tracked.id,
@@ -479,13 +480,13 @@ public enum ListOrganizer {
 
         func title(for direction: ParcelDirection) -> String {
             switch self {
-            case .pickup: return direction == .outgoing ? "Do nadania" : "Do odbioru"
-            case .today: return "Dziś"
-            case .tomorrow: return "Jutro"
-            case .soon: return "Najbliższe dni"
-            case .later: return "Później"
-            case .noDate: return "Bez terminu"
-            case .finished: return "Zakończone"
+            case .pickup: return direction == .outgoing ? L("Do nadania") : L("Do odbioru")
+            case .today: return L("Dziś")
+            case .tomorrow: return L("Jutro")
+            case .soon: return L("Najbliższe dni")
+            case .later: return L("Później")
+            case .noDate: return L("Bez terminu")
+            case .finished: return L("Zakończone")
             }
         }
 
@@ -516,15 +517,15 @@ public enum ListOrganizer {
     static func statusSectionTitle(rank: Int, direction: ParcelDirection = .incoming) -> (title: String, symbol: String) {
         let outgoing = direction == .outgoing
         switch rank {
-        case 0: return outgoing ? ("Do nadania", ParcelStatus.created.symbol) : ("Do odbioru", ParcelStatus.readyForPickup.symbol)
-        case 1: return ("Wymaga uwagi", ParcelStatus.exception.symbol)
-        case 2: return ("W doręczeniu", ParcelStatus.outForDelivery.symbol)
-        case 3: return ("W drodze", ParcelStatus.inTransit.symbol)
-        case 4: return outgoing ? ("Czeka na odbiorcę", ParcelStatus.readyForPickup.symbol)
-                                : ("Czeka na nadanie", ParcelStatus.created.symbol)
-        case 5: return ("Status nieznany", ParcelStatus.unknown.symbol)
-        case 6: return ("Doręczone", ParcelStatus.delivered.symbol)
-        default: return ("Zwroty i anulowane", ParcelStatus.returned.symbol)
+        case 0: return outgoing ? (L("Do nadania"), ParcelStatus.created.symbol) : (L("Do odbioru"), ParcelStatus.readyForPickup.symbol)
+        case 1: return (L("Wymaga uwagi"), ParcelStatus.exception.symbol)
+        case 2: return (L("W doręczeniu"), ParcelStatus.outForDelivery.symbol)
+        case 3: return (L("W drodze"), ParcelStatus.inTransit.symbol)
+        case 4: return outgoing ? (L("Czeka na odbiorcę"), ParcelStatus.readyForPickup.symbol)
+                                : (L("Czeka na nadanie"), ParcelStatus.created.symbol)
+        case 5: return (L("Status nieznany"), ParcelStatus.unknown.symbol)
+        case 6: return (L("Doręczone"), ParcelStatus.delivered.symbol)
+        default: return (L("Zwroty i anulowane"), ParcelStatus.returned.symbol)
         }
     }
 
@@ -552,7 +553,7 @@ public enum ListOrganizer {
                                         symbol: "phone.fill", members))
             }
             if !remaining.isEmpty {
-                sections.append(section(id: "profile:none", title: "Bez numeru", symbol: "number", remaining))
+                sections.append(section(id: "profile:none", title: L("Bez numeru"), symbol: "number", remaining))
             }
             return sections
         case .carrier:

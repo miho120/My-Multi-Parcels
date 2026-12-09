@@ -25,7 +25,7 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
     static let refreshMargin: TimeInterval = 60
     static let detailConcurrency = 5
 
-    private static let sessionExpired = "Sesja DPD wygasła — zaloguj się ponownie"
+    private static var sessionExpired: String { L("Sesja DPD wygasła — zaloguj się ponownie") }
 
     // MARK: Logowanie
 
@@ -33,19 +33,19 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
         let phone = try Self.accountPhone(context)
         let url = try Self.endpoint("\(Self.ssoBase)/api/phone-verifications/\(FormEncoding.escape(phone))")
         let response = try await context.http.send(HTTPRequest(method: "PUT", url: url, headers: Self.baseHeaders))
-        try Self.checkLoginStep(response, rejection: "DPD nie przyjął prośby o kod SMS — sprawdź numer telefonu")
+        try Self.checkLoginStep(response, rejection: L("DPD nie przyjął prośby o kod SMS — sprawdź numer telefonu"))
     }
 
     public func confirmCode(_ code: String, _ context: ProviderContext) async throws {
         let phone = try Self.accountPhone(context)
         guard let smsCode = code.nilIfBlank else {
-            throw CarrierError.loginRejected("Wpisz kod z SMS-a")
+            throw CarrierError.loginRejected(L("Wpisz kod z SMS-a"))
         }
         guard let url = FormEncoding.url("\(Self.ssoBase)/api/users", query: [
             ("redirect_uri", Self.registrationRedirectURI),
             ("client_id", Self.clientID),
         ]) else {
-            throw CarrierError.unexpectedResponse("niepoprawny adres żądania DPD")
+            throw CarrierError.unexpectedResponse(L("niepoprawny adres żądania DPD"))
         }
         let body: JSONValue = [
             "emailRegistration": .null,
@@ -53,9 +53,9 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
             "type": "PhoneBasedUserRegistrationModel",
         ]
         let registration = try await context.http.send(.json("POST", url, body: body, headers: Self.baseHeaders))
-        try Self.checkLoginStep(registration, rejection: "Niepoprawny kod SMS")
+        try Self.checkLoginStep(registration, rejection: L("Niepoprawny kod SMS"))
         guard let authorizationCode = registration.jsonOrNull["code"].text else {
-            throw CarrierError.unexpectedResponse("brak kodu autoryzacji DPD")
+            throw CarrierError.unexpectedResponse(L("brak kodu autoryzacji DPD"))
         }
 
         let exchange = try await context.http.send(.form("POST", try Self.endpoint(Self.tokenURL), fields: [
@@ -63,7 +63,7 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
             ("grant_type", "authorization_code"),
             ("client_id", Self.clientID),
         ], headers: Self.baseHeaders))
-        try Self.checkLoginStep(exchange, rejection: "DPD odrzucił logowanie — poproś o nowy kod SMS")
+        try Self.checkLoginStep(exchange, rejection: L("DPD odrzucił logowanie — poproś o nowy kod SMS"))
         try await OAuthSupport.storeTokens(try exchange.json(), in: context, defaultLifetime: Self.tokenLifetime)
     }
 
@@ -71,7 +71,7 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
     private static func accountPhone(_ context: ProviderContext) throws -> String {
         let phone = PhoneNumber.normalize(context.login)
         guard PhoneNumber.isValid(phone) else {
-            throw CarrierError.loginRejected("Niepoprawny numer telefonu")
+            throw CarrierError.loginRejected(L("Niepoprawny numer telefonu"))
         }
         return phone
     }
@@ -229,7 +229,7 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
 
     private static func endpoint(_ address: String) throws -> URL {
         guard let url = URL(string: address) else {
-            throw CarrierError.unexpectedResponse("niepoprawny adres żądania DPD")
+            throw CarrierError.unexpectedResponse(L("niepoprawny adres żądania DPD"))
         }
         return url
     }

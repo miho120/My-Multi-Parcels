@@ -45,7 +45,7 @@ public enum WebCaptureError: Error, Sendable, Equatable, CustomStringConvertible
 
     public var description: String {
         switch self {
-        case .unavailable: return "Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji"
+        case .unavailable: return L("Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji")
         case .noData(let message): return message
         }
     }
@@ -106,32 +106,32 @@ public struct WebCaptureProgress: Sendable {
             return .success(refusal)
         }
         let seconds = Int(request.timeout.rounded())
-        return .failure(.noData(failureMessage("nie pobrała danych śledzenia w \(seconds) s")))
+        return .failure(.noData(failureMessage(L("nie pobrała danych śledzenia w \(seconds) s"))))
     }
 
     /// Komunikat o nieudanym pobraniu, z tym, co o stronie wiadomo — trafia do dziennika w aplikacji.
     public func failureMessage(_ reason: String) -> String {
         var details: [String] = []
         if let pageStatus {
-            details.append("odpowiedź strony: HTTP \(pageStatus)")
+            details.append(L("odpowiedź strony: HTTP \(pageStatus)"))
         } else {
-            details.append("strona nie odpowiedziała")
+            details.append(L("strona nie odpowiedziała"))
         }
         if refusal != nil {
-            details.append("zapytanie o dane nie dostało odpowiedzi")
+            details.append(L("zapytanie o dane nie dostało odpowiedzi"))
         }
         if requests.isEmpty {
-            details.append("strona nie wysłała żadnych zapytań")
+            details.append(L("strona nie wysłała żadnych zapytań"))
         } else {
             // Najpierw adresy wyglądające na zapytanie o przesyłkę — po nich widać, czego szukać po zmianie strony.
             let likely = requests.filter(Self.looksLikeTracking)
             let ordered = likely + requests.filter { !Self.looksLikeTracking($0) }
             let shown = ordered.prefix(Self.requestsInMessage).joined(separator: ", ")
             let more = ordered.count > Self.requestsInMessage ? ", …" : ""
-            details.append("zapytania strony: \(shown)\(more)")
+            details.append(L("zapytania strony: \(shown)\(more)"))
         }
         let host = request.pageURL.host ?? request.pageURL.absoluteString
-        return "Strona \(host) \(reason) (\(details.joined(separator: "; ")))"
+        return L("Strona \(host) \(reason) (\(details.joined(separator: "; ")))")
     }
 
     /// Czy ramka o tym hoście należy do serwisu otwartej strony (`webapis.ups.com` i `www.ups.com` — tak).
@@ -213,7 +213,7 @@ public struct FallbackNumberTracker: NumberTracker {
         if failures.count == 1, let only = failures.first { throw only }
         if !failures.isEmpty { throw TrackingSourcesFailed(messages: failures.map(\.userMessage)) }
         if answered { return nil }
-        throw CarrierError.unsupported("Brak dostępnej drogi śledzenia \(carrier.displayName) po numerze")
+        throw CarrierError.unsupported(L("Brak dostępnej drogi śledzenia \(carrier.displayName) po numerze"))
     }
 }
 

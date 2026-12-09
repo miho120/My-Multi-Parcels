@@ -175,14 +175,14 @@ private struct FlowHarness {
     }
 
     @Test func distancesAreShortAndReadable() {
-        #expect(PolishText.distance(0) == "0 m")
-        #expect(PolishText.distance(34.6) == "35 m")
-        #expect(PolishText.distance(254) == "250 m")
-        #expect(PolishText.distance(949) == "950 m")
-        #expect(PolishText.distance(1000) == "1 km")
-        #expect(PolishText.distance(1249) == "1,2 km")
-        #expect(PolishText.distance(12_960) == "13 km")
-        #expect(PolishText.distance(-.infinity) == "—")
+        #expect(Phrases.distance(0) == "0 m")
+        #expect(Phrases.distance(34.6) == "35 m")
+        #expect(Phrases.distance(254) == "250 m")
+        #expect(Phrases.distance(949) == "950 m")
+        #expect(Phrases.distance(1000) == "1 km")
+        #expect(Phrases.distance(1249) == "1,2 km")
+        #expect(Phrases.distance(12_960) == "13 km")
+        #expect(Phrases.distance(-.infinity) == "—")
     }
 
     @Test func onlyOwnWaitingLockerParcelsWithConsentAreEligible() {

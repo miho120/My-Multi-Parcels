@@ -25,7 +25,7 @@ public enum Carrier: String, Codable, CaseIterable, Sendable, Hashable {
         case .ups: return "UPS"
         case .fedex: return "FedEx"
         case .allegro: return "Allegro"
-        case .other: return "Inny"
+        case .other: return L("Inny")
         }
     }
 
@@ -62,12 +62,12 @@ public enum Carrier: String, Codable, CaseIterable, Sendable, Hashable {
     /// Czym użytkownik loguje się u tego przewoźnika (do podpowiedzi w formularzu).
     public var loginHint: String {
         switch self {
-        case .inpost: return "Numer telefonu i kod SMS na stronie InPost"
-        case .dpd, .dhl, .orlen: return "Numer telefonu i kod SMS"
-        case .gls: return "Numer telefonu i hasło konta myGLS"
-        case .pocztex: return "E-mail i hasło konta z aplikacji Pocztex"
-        case .allegro: return "Login i hasło konta Allegro"
-        case .ups, .fedex, .other: return "Tylko ręczne dodawanie po numerze"
+        case .inpost: return L("Numer telefonu i kod SMS na stronie InPost")
+        case .dpd, .dhl, .orlen: return L("Numer telefonu i kod SMS")
+        case .gls: return L("Numer telefonu i hasło konta myGLS")
+        case .pocztex: return L("E-mail i hasło konta z aplikacji Pocztex")
+        case .allegro: return L("Login i hasło konta Allegro")
+        case .ups, .fedex, .other: return L("Tylko ręczne dodawanie po numerze")
         }
     }
 

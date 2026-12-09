@@ -169,7 +169,7 @@ struct HomePlaceScreen: View {
             let hint: String = location.isPrecise
                 ? "Spróbuj ponownie bliżej okna albo wpisz adres."
                 : "Aplikacja ma dostęp tylko do przybliżonej lokalizacji — włącz „Dokładna lokalizacja” w ustawieniach systemu albo wpisz adres."
-            message = "Odczyt pozycji jest zbyt niedokładny (±\(PolishText.distance(fix.accuracy))). \(hint)"
+            message = "Odczyt pozycji jest zbyt niedokładny (±\(Phrases.distance(fix.accuracy))). \(hint)"
             return
         }
         let label: String? = await Self.addressLabel(for: fix.location)

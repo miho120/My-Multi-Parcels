@@ -63,11 +63,11 @@ public enum StoreError: Error, Equatable, CustomStringConvertible {
 
     public var description: String {
         switch self {
-        case .invalidPhone: return "Numer telefonu powinien mieć 9 cyfr"
-        case .duplicatePhone: return "Ten numer jest już dodany"
-        case .invalidNumber: return "Wpisz numer przesyłki"
-        case .duplicateParcel: return "Ta paczka jest już na liście"
-        case .importFailed: return "Nie udało się odczytać pliku konfiguracji"
+        case .invalidPhone: return L("Numer telefonu powinien mieć 9 cyfr")
+        case .duplicatePhone: return L("Ten numer jest już dodany")
+        case .invalidNumber: return L("Wpisz numer przesyłki")
+        case .duplicateParcel: return L("Ta paczka jest już na liście")
+        case .importFailed: return L("Nie udało się odczytać pliku konfiguracji")
         }
     }
 }
@@ -376,7 +376,7 @@ public final class AppStore {
         syncStates[account.id] = state
         let saved = account
         mutate { config, now in config.accounts.upsert(saved, at: now) }
-        appendLog(SyncLogEntry(date: deps.now(), carrier: saved.carrier, title: accountTitle(saved), message: "Zalogowano"))
+        appendLog(SyncLogEntry(date: deps.now(), carrier: saved.carrier, title: accountTitle(saved), message: L("Zalogowano")))
         return saved
     }
 
@@ -759,15 +759,15 @@ public final class AppStore {
                 }
                 state.parcelCount = parcels.count
                 let sentCount = parcels.reduce(0) { $0 + ($1.isOutgoing ? 1 : 0) }
-                var message = PolishText.parcels(parcels.count - sentCount)
+                var message = Phrases.parcels(parcels.count - sentCount)
                 if sentCount > 0 {
-                    message += " · wysłane: \(sentCount)"
+                    message += " · " + L("wysłane: \(sentCount)")
                 }
                 entries.append(SyncLogEntry(date: now, carrier: outcome.carrier, title: title, message: message,
                                             durationMs: outcome.durationMs))
                 if let sentError = outcome.sentErrorMessage {
                     entries.append(SyncLogEntry(date: now, carrier: outcome.carrier, title: title,
-                                                message: "Paczki wysłane: \(sentError)", isError: true))
+                                                message: L("Paczki wysłane: \(sentError)"), isError: true))
                 }
             } else {
                 summary.failures += 1
@@ -780,7 +780,7 @@ public final class AppStore {
                     relogin.append(account)
                 }
                 entries.append(SyncLogEntry(date: now, carrier: outcome.carrier, title: title,
-                                            message: outcome.errorMessage ?? "Nieznany błąd", isError: true,
+                                            message: outcome.errorMessage ?? L("Nieznany błąd"), isError: true,
                                             durationMs: outcome.durationMs))
             }
             syncStates[outcome.accountID] = state
@@ -837,8 +837,8 @@ public final class AppStore {
             notifications.append(LocalNotification(
                 id: NotificationPlanner.stableID(prefix: "relogin", account.id, String(Int(now.timeIntervalSince1970 / 86_400))),
                 kind: .info,
-                title: "\(account.carrier.displayName) · Zaloguj się ponownie",
-                body: "Sesja konta \(accountTitle(account)) wygasła. Otwórz aplikację i zaloguj się, żeby dalej śledzić paczki."))
+                title: "\(account.carrier.displayName) · \(L("Zaloguj się ponownie"))",
+                body: L("Sesja konta \(accountTitle(account)) wygasła. Otwórz aplikację i zaloguj się, żeby dalej śledzić paczki.")))
         }
         summary.notifications = notifications.count
         if !notifications.isEmpty {

@@ -207,17 +207,17 @@ public struct WidgetContent: Hashable, Sendable {
 
     /// Przykładowa treść: podgląd w galerii widżetów, zanim aplikacja zapisze własne dane.
     public static func sample(now: Date) -> WidgetContent {
-        let home = ProfileTag(id: "sample-home", name: "Prywatny", colorHex: "#0A84FF")
-        let work = ProfileTag(id: "sample-work", name: "Firma", colorHex: "#FF9F0A")
+        let home = ProfileTag(id: "sample-home", name: L("Prywatny"), colorHex: "#0A84FF")
+        let work = ProfileTag(id: "sample-work", name: L("Firma"), colorHex: "#FF9F0A")
         let rows = [
-            WidgetRow(id: "sample:1", carrier: .inpost, title: "Buty zimowe", status: .readyForPickup,
-                      statusText: "Gotowa do odbioru", stage: 2, timeText: "Odbierz do jutra, 18:00", tag: home),
-            WidgetRow(id: "sample:2", carrier: .dpd, title: "Książki", status: .outForDelivery,
-                      statusText: "W doręczeniu", stage: 2, timeText: "Dziś 12:00–15:00", tag: work),
-            WidgetRow(id: "sample:3", carrier: .dhl, title: "Monitor", status: .inTransit,
-                      statusText: "W drodze", stage: 1, timeText: "Jutro", tag: work),
-            WidgetRow(id: "sample:4", carrier: .orlen, title: "Kawa", status: .inTransit,
-                      statusText: "W drodze", stage: 1, timeText: "Szac. pojutrze", tag: home),
+            WidgetRow(id: "sample:1", carrier: .inpost, title: L("Buty zimowe"), status: .readyForPickup,
+                      statusText: L("Gotowa do odbioru"), stage: 2, timeText: L("Odbierz do jutra, 18:00"), tag: home),
+            WidgetRow(id: "sample:2", carrier: .dpd, title: L("Książki"), status: .outForDelivery,
+                      statusText: L("W doręczeniu"), stage: 2, timeText: L("Dziś 12:00–15:00"), tag: work),
+            WidgetRow(id: "sample:3", carrier: .dhl, title: L("Monitor"), status: .inTransit,
+                      statusText: L("W drodze"), stage: 1, timeText: L("Jutro"), tag: work),
+            WidgetRow(id: "sample:4", carrier: .orlen, title: L("Kawa"), status: .inTransit,
+                      statusText: L("W drodze"), stage: 1, timeText: L("Szac. pojutrze"), tag: home),
         ]
         return WidgetContent(date: now, state: .parcels, rows: rows, toPickupCount: 1, onTheWayCount: 3)
     }
@@ -246,16 +246,16 @@ public struct WidgetContent: Hashable, Sendable {
     /// Jednozdaniowe podsumowanie, np. „2 do odbioru · 3 w drodze”.
     public var summary: String {
         switch state {
-        case .noData: return "Otwórz aplikację"
-        case .setUp: return "Dodaj numer telefonu"
-        case .empty: return "Brak paczek w drodze"
+        case .noData: return L("Otwórz aplikację")
+        case .setUp: return L("Dodaj numer telefonu")
+        case .empty: return L("Brak paczek w drodze")
         case .parcels:
             var parts: [String] = []
-            if toPickupCount > 0 { parts.append("\(toPickupCount) do odbioru") }
-            if onTheWayCount > 0 { parts.append("\(onTheWayCount) w drodze") }
+            if toPickupCount > 0 { parts.append(L("\(toPickupCount) do odbioru")) }
+            if onTheWayCount > 0 { parts.append(L("\(onTheWayCount) w drodze")) }
             if parts.isEmpty {
                 // Zostały tylko niedawno doręczone.
-                parts.append(PolishText.parcels(rows.count))
+                parts.append(Phrases.parcels(rows.count))
             }
             return parts.joined(separator: " · ")
         }
@@ -264,9 +264,9 @@ public struct WidgetContent: Hashable, Sendable {
     /// Podpowiedź pod komunikatem pustego widżetu.
     public var emptyHint: String {
         switch state {
-        case .noData: return "Paczki pojawią się po pierwszym odświeżeniu."
-        case .setUp: return "Dodaj numer i zaloguj się do przewoźnika."
-        case .empty: return "Nowe przesyłki pojawią się tu same."
+        case .noData: return L("Paczki pojawią się po pierwszym odświeżeniu.")
+        case .setUp: return L("Dodaj numer i zaloguj się do przewoźnika.")
+        case .empty: return L("Nowe przesyłki pojawią się tu same.")
         case .parcels: return ""
         }
     }

@@ -40,20 +40,20 @@ public struct OrlenProvider: SMSLoginProvider {
             "sms": 2,
         ]
         let response = try await send("POST", "customers", body: body, context)
-        try Self.checkLoginStep(response, rejection: "ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu")
+        try Self.checkLoginStep(response, rejection: L("ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu"))
     }
 
     public func confirmCode(_ code: String, _ context: ProviderContext) async throws {
         let phone = try Self.accountPhone(context)
         guard let smsCode = code.nilIfBlank else {
-            throw CarrierError.loginRejected("Wpisz kod z SMS-a")
+            throw CarrierError.loginRejected(L("Wpisz kod z SMS-a"))
         }
         guard let deviceID = await context.secrets.value.deviceID?.nilIfBlank else {
-            throw CarrierError.loginRejected("Najpierw poproś o kod SMS")
+            throw CarrierError.loginRejected(L("Najpierw poproś o kod SMS"))
         }
         let body: JSONValue = ["validationtoken": .string(smsCode), "versionapp": .string(Self.appVersion)]
         let response = try await send("PATCH", Self.customerPath(phone: phone, deviceID: deviceID), body: body, context)
-        try Self.checkLoginStep(response, rejection: "Niepoprawny kod SMS")
+        try Self.checkLoginStep(response, rejection: L("Niepoprawny kod SMS"))
         await context.secrets.update { secrets in
             secrets.extra[Self.activatedKey] = "1"
         }
@@ -63,7 +63,7 @@ public struct OrlenProvider: SMSLoginProvider {
     private static func accountPhone(_ context: ProviderContext) throws -> String {
         let phone = PhoneNumber.normalize(context.login)
         guard PhoneNumber.isValid(phone) else {
-            throw CarrierError.loginRejected("Niepoprawny numer telefonu")
+            throw CarrierError.loginRejected(L("Niepoprawny numer telefonu"))
         }
         return phone
     }
@@ -97,13 +97,13 @@ public struct OrlenProvider: SMSLoginProvider {
 
     public func fetchParcels(_ context: ProviderContext) async throws -> [Parcel] {
         guard let deviceID = await context.secrets.value.deviceID?.nilIfBlank else {
-            throw CarrierError.needsLogin("Zaloguj się do ORLEN Paczka kodem SMS")
+            throw CarrierError.needsLogin(L("Zaloguj się do ORLEN Paczka kodem SMS"))
         }
         let phone = PhoneNumber.normalize(context.login)
         let shipmentsPath = Self.customerPath(phone: phone, deviceID: deviceID) + "/shipments"
         let response = try await send("GET", shipmentsPath, context)
         if response.status == 401 || response.status == 403 {
-            throw CarrierError.needsLogin("Sesja ORLEN Paczka wygasła — zaloguj się ponownie")
+            throw CarrierError.needsLogin(L("Sesja ORLEN Paczka wygasła — zaloguj się ponownie"))
         }
         if response.status == 429 {
             throw CarrierError.rateLimited
@@ -177,7 +177,7 @@ public struct OrlenProvider: SMSLoginProvider {
             }
         }
         guard let token = await context.secrets.value.extra[Self.appTokenKey]?.nilIfBlank else {
-            throw CarrierError.unexpectedResponse("brak tokenu aplikacji ORLEN Paczka")
+            throw CarrierError.unexpectedResponse(L("brak tokenu aplikacji ORLEN Paczka"))
         }
         return token
     }
@@ -186,7 +186,7 @@ public struct OrlenProvider: SMSLoginProvider {
     /// także sonda diagnostyczna (`LiveProbe`).
     static func requestAppToken(http: HTTPSession) async throws -> (token: String, expiresIn: TimeInterval) {
         guard let secretData = Data(base64Encoded: encodedClientSecret) else {
-            throw CarrierError.unexpectedResponse("niepoprawny sekret aplikacji ORLEN Paczka")
+            throw CarrierError.unexpectedResponse(L("niepoprawny sekret aplikacji ORLEN Paczka"))
         }
         let response = try await http.send(.form("POST", try endpoint(tokenURL), fields: [
             ("grant_type", "client_credentials"),
@@ -196,7 +196,7 @@ public struct OrlenProvider: SMSLoginProvider {
         ]))
         let json = try response.requireSuccess().json()
         guard let token = json["access_token"].text else {
-            throw CarrierError.unexpectedResponse("brak tokenu aplikacji ORLEN Paczka")
+            throw CarrierError.unexpectedResponse(L("brak tokenu aplikacji ORLEN Paczka"))
         }
         return (token, json["expires_in"].double ?? 0)
     }
@@ -237,7 +237,7 @@ public struct OrlenProvider: SMSLoginProvider {
 
     private static func endpoint(_ address: String) throws -> URL {
         guard let url = URL(string: address) else {
-            throw CarrierError.unexpectedResponse("niepoprawny adres żądania ORLEN Paczka")
+            throw CarrierError.unexpectedResponse(L("niepoprawny adres żądania ORLEN Paczka"))
         }
         return url
     }

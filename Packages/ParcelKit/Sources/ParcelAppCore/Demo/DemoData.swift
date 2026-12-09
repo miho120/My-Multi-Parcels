@@ -22,8 +22,8 @@ public enum DemoData {
 
         var config = SyncedConfig()
         let profiles = [
-            PhoneProfile(id: privateProfileID, phone: "600100200", alias: "Prywatny", colorHex: "#0A84FF", sortIndex: 0),
-            PhoneProfile(id: businessProfileID, phone: "512345678", alias: "Firma", colorHex: "#FF9F0A", sortIndex: 1),
+            PhoneProfile(id: privateProfileID, phone: "600100200", alias: L("Prywatny"), colorHex: "#0A84FF", sortIndex: 0),
+            PhoneProfile(id: businessProfileID, phone: "512345678", alias: L("Firma"), colorHex: "#FF9F0A", sortIndex: 1),
         ]
         for profile in profiles {
             config.profiles.upsert(profile, at: ago(30 * day))
@@ -53,7 +53,7 @@ public enum DemoData {
             if item.state == .active {
                 state.lastSuccessAt = ago(140)
             } else {
-                state.lastError = "Sesja wygasła — zaloguj się ponownie"
+                state.lastError = L("Sesja wygasła — zaloguj się ponownie")
                 state.failureCount = 1
             }
             syncStates[item.id] = state
@@ -84,20 +84,20 @@ public enum DemoData {
         p1.recipientPhone = "600100200"
         p1.deliveryMethod = .locker
         p1.pickupPoint = PickupPoint(name: "WAW123M", street: "Marszałkowska 100", postalCode: "00-026", city: "Warszawa",
-                                     hint: "Przy wejściu do pasażu", location: GeoPoint(latitude: 52.2306, longitude: 21.0118))
+                                     hint: L("Przy wejściu do pasażu"), location: GeoPoint(latitude: 52.2306, longitude: 21.0118))
         p1.pickupCode = "482913"
         p1.qrCode = "P|600100200|482913"
         p1.sizeLabel = "M"
         p1.storedAt = ago(5 * hour)
         p1.pickupDeadline = ahead(43 * hour)
         p1.events = [
-            event(.inpost, "READY_TO_PICKUP", "Gotowa do odbioru", at: ago(5 * hour)),
-            event(.inpost, "OUT_FOR_DELIVERY", "Przekazano do doręczenia", at: ago(9 * hour)),
-            event(.inpost, "ADOPTED_AT_TARGET_BRANCH", "Przyjęta w Oddziale Docelowym", at: ago(13 * hour)),
-            event(.inpost, "SENT_FROM_SORTING_CENTER", "Wysłana z Sortowni", at: ago(20 * hour)),
-            event(.inpost, "ADOPTED_AT_SORTING_CENTER", "Przyjęta w Sortowni", at: ago(26 * hour)),
-            event(.inpost, "TAKEN_BY_COURIER", "Odebrana od Nadawcy", at: ago(33 * hour)),
-            event(.inpost, "CONFIRMED", "Przygotowana przez Nadawcę", at: ago(40 * hour)),
+            event(.inpost, "READY_TO_PICKUP", LS("Gotowa do odbioru"), at: ago(5 * hour)),
+            event(.inpost, "OUT_FOR_DELIVERY", LS("Przekazano do doręczenia"), at: ago(9 * hour)),
+            event(.inpost, "ADOPTED_AT_TARGET_BRANCH", LS("Przyjęta w Oddziale Docelowym"), at: ago(13 * hour)),
+            event(.inpost, "SENT_FROM_SORTING_CENTER", LS("Wysłana z Sortowni"), at: ago(20 * hour)),
+            event(.inpost, "ADOPTED_AT_SORTING_CENTER", LS("Przyjęta w Sortowni"), at: ago(26 * hour)),
+            event(.inpost, "TAKEN_BY_COURIER", LS("Odebrana od Nadawcy"), at: ago(33 * hour)),
+            event(.inpost, "CONFIRMED", LS("Przygotowana przez Nadawcę"), at: ago(40 * hour)),
         ]
         add(p1, accounts: [inpostPrivate], seen: false, changed: ago(5 * hour))
 
@@ -112,10 +112,10 @@ public enum DemoData {
         p2.storedAt = ago(40 * hour)
         p2.pickupDeadline = ahead(7 * hour)
         p2.events = [
-            event(.orlen, "DEPOSITED", "Paczka czeka na odbiór", at: ago(40 * hour), place: "Warszawa"),
-            event(.orlen, "DELIVERYBRANCH", "W oddziale doręczającym", at: ago(48 * hour), place: "Warszawa"),
-            event(.orlen, "SORTINGCENTER", "W sortowni", at: ago(62 * hour), place: "Stryków"),
-            event(.orlen, "SENT", "Nadana", at: ago(76 * hour), place: "Poznań"),
+            event(.orlen, "DEPOSITED", LS("Paczka czeka na odbiór"), at: ago(40 * hour), place: "Warszawa"),
+            event(.orlen, "DELIVERYBRANCH", LS("W oddziale doręczającym"), at: ago(48 * hour), place: "Warszawa"),
+            event(.orlen, "SORTINGCENTER", LS("W sortowni"), at: ago(62 * hour), place: "Stryków"),
+            event(.orlen, "SENT", LS("Nadana"), at: ago(76 * hour), place: "Poznań"),
         ]
         add(p2, accounts: [orlenPrivate])
 
@@ -131,10 +131,10 @@ public enum DemoData {
         p3.originPlace = "Gliwice"
         p3.destinationPlace = "Warszawa"
         p3.events = [
-            event(.dpd, "HANDED_OVER_FOR_DELIVERY", "Wydana kurierowi do doręczenia", at: ago(2 * hour), place: "Warszawa"),
-            event(.dpd, "RECEIVED_IN_DEPOT", "Przyjęta w oddziale DPD", at: ago(7 * hour), place: "Warszawa"),
-            event(.dpd, "IN_TRANSPORT", "W transporcie", at: ago(15 * hour), place: "Stryków"),
-            event(.dpd, "RECEIVED_FROM_SENDER", "Odebrana od nadawcy", at: ago(24 * hour), place: "Gliwice"),
+            event(.dpd, "HANDED_OVER_FOR_DELIVERY", LS("Wydana kurierowi do doręczenia"), at: ago(2 * hour), place: "Warszawa"),
+            event(.dpd, "RECEIVED_IN_DEPOT", LS("Przyjęta w oddziale DPD"), at: ago(7 * hour), place: "Warszawa"),
+            event(.dpd, "IN_TRANSPORT", LS("W transporcie"), at: ago(15 * hour), place: "Stryków"),
+            event(.dpd, "RECEIVED_FROM_SENDER", LS("Odebrana od nadawcy"), at: ago(24 * hour), place: "Gliwice"),
         ]
         add(p3, accounts: [dpdPrivate], seen: false, changed: ago(2 * hour))
 
@@ -150,8 +150,8 @@ public enum DemoData {
         p4.destinationPlace = "Kraków"
         p4.codAmount = "1 299,00 zł"
         p4.events = [
-            event(.dhl, nil, "W drodze", at: ago(11 * hour), place: "Katowice", status: .inTransit),
-            event(.dhl, nil, "Nadana", at: ago(20 * hour), place: "Częstochowa", status: .inTransit),
+            event(.dhl, nil, LS("W drodze"), at: ago(11 * hour), place: "Katowice", status: .inTransit),
+            event(.dhl, nil, LS("Nadana"), at: ago(20 * hour), place: "Częstochowa", status: .inTransit),
         ]
         add(p4, accounts: [dhlBusiness])
 
@@ -164,9 +164,9 @@ public enum DemoData {
                                      location: GeoPoint(latitude: 50.0597, longitude: 19.9521))
         p5.shippedAt = ago(18 * hour)
         p5.events = [
-            event(.gls, nil, "Paczka w sortowni", at: ago(6 * hour), place: "Stryków", status: .inTransit),
-            event(.gls, nil, "Paczka opuściła filię", at: ago(14 * hour), place: "Wrocław", status: .inTransit),
-            event(.gls, nil, "Paczka nadana", at: ago(18 * hour), place: "Wrocław", status: .inTransit),
+            event(.gls, nil, LS("Paczka w sortowni"), at: ago(6 * hour), place: "Stryków", status: .inTransit),
+            event(.gls, nil, LS("Paczka opuściła filię"), at: ago(14 * hour), place: "Wrocław", status: .inTransit),
+            event(.gls, nil, LS("Paczka nadana"), at: ago(18 * hour), place: "Wrocław", status: .inTransit),
         ]
         add(p5, accounts: [glsBusiness])
 
@@ -180,42 +180,42 @@ public enum DemoData {
                                      location: GeoPoint(latitude: 50.0519, longitude: 19.9442))
         p6.sizeLabel = "L"
         p6.events = [
-            event(.inpost, "ADOPTED_AT_SOURCE_BRANCH", "Przyjęta w oddziale InPost", at: ago(3 * hour)),
-            event(.inpost, "DISPATCHED_BY_SENDER", "Nadana", at: ago(8 * hour)),
-            event(.inpost, "CONFIRMED", "Przygotowana przez Nadawcę", at: ago(22 * hour)),
+            event(.inpost, "ADOPTED_AT_SOURCE_BRANCH", LS("Przyjęta w oddziale InPost"), at: ago(3 * hour)),
+            event(.inpost, "DISPATCHED_BY_SENDER", LS("Nadana"), at: ago(8 * hour)),
+            event(.inpost, "CONFIRMED", LS("Przygotowana przez Nadawcę"), at: ago(22 * hour)),
         ]
         add(p6, accounts: [inpostBusiness])
 
         // 7. Pocztex — nieudana próba doręczenia.
         var p7 = Parcel(carrier: .pocztex, trackingNumber: "PX1234567890", status: .exception)
         p7.rawStatus = "P_NDOR"
-        p7.statusText = "Nieudana próba doręczenia"
+        p7.statusText = LS("Nieudana próba doręczenia")
         p7.sender = "Empik"
         p7.deliveryMethod = .door
         p7.originPlace = "Warszawa"
         p7.destinationPlace = "Gdańsk"
         p7.events = [
-            event(.pocztex, "P_NDOR", "Nieudana próba doręczenia", at: ago(4 * hour), place: "Gdańsk",
-                  detail: "Adresat nieobecny — kolejna próba następnego dnia roboczego", status: .exception),
-            event(.pocztex, "P_WDML", "Wydana do doręczenia", at: ago(9 * hour), place: "Gdańsk", status: .outForDelivery),
-            event(.pocztex, "P_PWER", "Przyjęta w węźle", at: ago(22 * hour), place: "Pruszcz Gdański", status: .inTransit),
-            event(.pocztex, "P_NAD", "Nadana", at: ago(44 * hour), place: "Warszawa", status: .inTransit),
+            event(.pocztex, "P_NDOR", LS("Nieudana próba doręczenia"), at: ago(4 * hour), place: "Gdańsk",
+                  detail: LS("Adresat nieobecny — kolejna próba następnego dnia roboczego"), status: .exception),
+            event(.pocztex, "P_WDML", LS("Wydana do doręczenia"), at: ago(9 * hour), place: "Gdańsk", status: .outForDelivery),
+            event(.pocztex, "P_PWER", LS("Przyjęta w węźle"), at: ago(22 * hour), place: "Pruszcz Gdański", status: .inTransit),
+            event(.pocztex, "P_NAD", LS("Nadana"), at: ago(44 * hour), place: "Warszawa", status: .inTransit),
         ]
         add(p7, accounts: [pocztexPrivate], seen: false, changed: ago(4 * hour))
 
         // 8. UPS — dodana ręcznie, z zagranicy.
         var p8 = Parcel(carrier: .ups, trackingNumber: "1Z999AA10123456784", status: .inTransit)
         p8.rawStatus = "I"
-        p8.statusText = "W drodze — odprawa celna zakończona"
+        p8.statusText = LS("W drodze — odprawa celna zakończona")
         p8.sender = "B&H Photo"
         p8.shippedAt = ago(3 * day)
         p8.etaFrom = startOfDay(ahead(2 * day), now: now)
         p8.originPlace = "Nowy Jork"
         p8.destinationPlace = "Warszawa"
         p8.events = [
-            event(.ups, "I", "Odprawa celna zakończona", at: ago(8 * hour), place: "Warszawa", status: .inTransit),
-            event(.ups, "I", "Przesyłka dotarła do sortowni", at: ago(20 * hour), place: "Kolonia", status: .inTransit),
-            event(.ups, "I", "Przesyłka nadana", at: ago(3 * day), place: "Nowy Jork", status: .inTransit),
+            event(.ups, "I", LS("Odprawa celna zakończona"), at: ago(8 * hour), place: "Warszawa", status: .inTransit),
+            event(.ups, "I", LS("Przesyłka dotarła do sortowni"), at: ago(20 * hour), place: "Kolonia", status: .inTransit),
+            event(.ups, "I", LS("Przesyłka nadana"), at: ago(3 * day), place: "Nowy Jork", status: .inTransit),
         ]
         add(p8, manual: true)
 
@@ -225,7 +225,7 @@ public enum DemoData {
         p9.sender = "OLX — Karolina"
         p9.recipientPhone = "600100200"
         p9.deliveryMethod = .locker
-        p9.events = [event(.inpost, "CONFIRMED", "Przygotowana przez Nadawcę", at: ago(26 * hour))]
+        p9.events = [event(.inpost, "CONFIRMED", LS("Przygotowana przez Nadawcę"), at: ago(26 * hour))]
         add(p9, accounts: [inpostPrivate])
 
         // 10. FedEx — dodana ręcznie, bez automatycznego śledzenia.
@@ -242,9 +242,9 @@ public enum DemoData {
                                       location: GeoPoint(latitude: 52.2306, longitude: 21.0118))
         p11.deliveredAt = ago(22 * hour)
         p11.events = [
-            event(.inpost, "DELIVERED", "Dostarczona", at: ago(22 * hour)),
-            event(.inpost, "READY_TO_PICKUP", "Gotowa do odbioru", at: ago(30 * hour)),
-            event(.inpost, "SENT_FROM_SOURCE_BRANCH", "W trasie", at: ago(50 * hour)),
+            event(.inpost, "DELIVERED", LS("Dostarczona"), at: ago(22 * hour)),
+            event(.inpost, "READY_TO_PICKUP", LS("Gotowa do odbioru"), at: ago(30 * hour)),
+            event(.inpost, "SENT_FROM_SOURCE_BRANCH", LS("W trasie"), at: ago(50 * hour)),
         ]
         add(p11, accounts: [inpostPrivate])
 
@@ -254,15 +254,15 @@ public enum DemoData {
         p12.sender = "IKEA"
         p12.deliveredAt = ago(5 * day)
         p12.events = [
-            event(.dpd, "DELIVERED", "Doręczona", at: ago(5 * day), place: "Warszawa"),
-            event(.dpd, "HANDED_OVER_FOR_DELIVERY", "Wydana kurierowi do doręczenia", at: ago(5 * day + 5 * hour), place: "Warszawa"),
+            event(.dpd, "DELIVERED", LS("Doręczona"), at: ago(5 * day), place: "Warszawa"),
+            event(.dpd, "HANDED_OVER_FOR_DELIVERY", LS("Wydana kurierowi do doręczenia"), at: ago(5 * day + 5 * hour), place: "Warszawa"),
         ]
         add(p12, accounts: [dpdPrivate])
 
         // 13. DHL — zwrot do nadawcy (historia).
         var p13 = Parcel(carrier: .dhl, trackingNumber: "98765432109", status: .returned)
         p13.rawStatus = "TT_ZWN"
-        p13.sender = "Sklep fotograficzny"
+        p13.sender = L("Sklep fotograficzny")
         p13.statusChangedAt = ago(9 * day)
         add(p13, accounts: [dhlBusiness])
 
@@ -271,19 +271,19 @@ public enum DemoData {
         p14.rawStatus = "SENT_FROM_SOURCE_BRANCH"
         p14.sender = "AliExpress"
         p14.recipientPhone = "512345678"
-        p14.events = [event(.inpost, "SENT_FROM_SOURCE_BRANCH", "W trasie", at: ago(4 * day))]
+        p14.events = [event(.inpost, "SENT_FROM_SOURCE_BRANCH", LS("W trasie"), at: ago(4 * day))]
         add(p14, accounts: [inpostBusiness])
 
         // 15. Allegro — zamówienie, którego sprzedawca jeszcze nie nadał.
         var p15 = Parcel(carrier: .allegro, trackingNumber: "5f3a9c1e-7b2d-4e8a-9c41-2d6f8b0a7e35", status: .created)
         p15.id = Parcel.orderPrefix + Parcel.normalizeNumber(p15.trackingNumber)
         p15.rawStatus = "IN_PREPARATION"
-        p15.statusText = "Sprzedawca pakuje zamówienie"
+        p15.statusText = LS("Sprzedawca pakuje zamówienie")
         p15.sender = "audio_strefa"
-        p15.carrierTitle = "Słuchawki bezprzewodowe z redukcją szumów"
+        p15.carrierTitle = L("Słuchawki bezprzewodowe z redukcją szumów")
         p15.deliveryMethod = .locker
-        p15.events = [TrackingEvent(date: ago(7 * hour), code: "ORDERED", title: "Zamówienie złożone",
-                                    detail: "Przewidywana dostawa: pojutrze", place: "Sprzedawca: audio_strefa", status: .created)]
+        p15.events = [TrackingEvent(date: ago(7 * hour), code: "ORDERED", title: LS("Zamówienie złożone"),
+                                    detail: LS("Przewidywana dostawa: pojutrze"), place: L("Sprzedawca: \("audio_strefa")"), status: .created)]
         add(p15, accounts: [allegroPrivate], seen: false, changed: ago(7 * hour))
 
         // --- Paczki nadane przez użytkownika (lista „Wysłane”) ---
@@ -301,7 +301,7 @@ public enum DemoData {
         s1.pickupCode = "731905"
         s1.sizeLabel = "S"
         s1.statusChangedAt = ago(3 * hour)
-        s1.events = [event(.inpost, "CONFIRMED", "Przygotowana przez Nadawcę", at: ago(3 * hour))]
+        s1.events = [event(.inpost, "CONFIRMED", LS("Przygotowana przez Nadawcę"), at: ago(3 * hour))]
         add(s1, accounts: [inpostPrivate], seen: false, changed: ago(3 * hour))
 
         // W2. DPD — w drodze do odbiorcy.
@@ -315,8 +315,8 @@ public enum DemoData {
         s2.shippedAt = ago(22 * hour)
         s2.etaFrom = startOfDay(ahead(day), now: now)
         s2.events = [
-            event(.dpd, "IN_TRANSPORT", "W transporcie", at: ago(6 * hour), place: "Stryków"),
-            event(.dpd, "RECEIVED_FROM_SENDER", "Odebrana od nadawcy", at: ago(22 * hour), place: "Warszawa"),
+            event(.dpd, "IN_TRANSPORT", LS("W transporcie"), at: ago(6 * hour), place: "Stryków"),
+            event(.dpd, "RECEIVED_FROM_SENDER", LS("Odebrana od nadawcy"), at: ago(22 * hour), place: "Warszawa"),
         ]
         add(s2, accounts: [dpdPrivate], changed: ago(6 * hour))
 
@@ -331,9 +331,9 @@ public enum DemoData {
         s3.destinationPlace = "Poznań"
         s3.storedAt = ago(19 * hour)
         s3.events = [
-            event(.inpost, "READY_TO_PICKUP", "Gotowa do odbioru", at: ago(19 * hour)),
-            event(.inpost, "SENT_FROM_SORTING_CENTER", "Wysłana z Sortowni", at: ago(34 * hour)),
-            event(.inpost, "DISPATCHED_BY_SENDER", "Nadana", at: ago(50 * hour)),
+            event(.inpost, "READY_TO_PICKUP", LS("Gotowa do odbioru"), at: ago(19 * hour)),
+            event(.inpost, "SENT_FROM_SORTING_CENTER", LS("Wysłana z Sortowni"), at: ago(34 * hour)),
+            event(.inpost, "DISPATCHED_BY_SENDER", LS("Nadana"), at: ago(50 * hour)),
         ]
         add(s3, accounts: [inpostBusiness], changed: ago(19 * hour))
 
@@ -343,8 +343,8 @@ public enum DemoData {
         s4.rawStatus = "HANDED_OVER_FOR_DELIVERY"
         s4.destinationPlace = "Łódź"
         s4.events = [
-            event(.dpd, "HANDED_OVER_FOR_DELIVERY", "Wydana do doręczenia", at: ago(2 * hour), place: "Łódź"),
-            event(.dpd, "RECEIVED_FROM_SENDER", "Odebrana od nadawcy", at: ago(30 * hour), place: "Warszawa"),
+            event(.dpd, "HANDED_OVER_FOR_DELIVERY", LS("Wydana do doręczenia"), at: ago(2 * hour), place: "Łódź"),
+            event(.dpd, "RECEIVED_FROM_SENDER", LS("Odebrana od nadawcy"), at: ago(30 * hour), place: "Warszawa"),
         ]
         add(s4, manual: true, seen: false, changed: ago(2 * hour))
 
@@ -357,14 +357,14 @@ public enum DemoData {
         s5.destinationPlace = "Wrocław"
         s5.deliveredAt = ago(26 * hour)
         s5.events = [
-            event(.dhl, "TT_DOR", "Doręczona", at: ago(26 * hour), place: "Wrocław"),
-            event(.dhl, "TT_MAG", "W magazynie DHL", at: ago(48 * hour), place: "Warszawa"),
+            event(.dhl, "TT_DOR", LS("Doręczona"), at: ago(26 * hour), place: "Wrocław"),
+            event(.dhl, "TT_MAG", LS("W magazynie DHL"), at: ago(48 * hour), place: "Warszawa"),
         ]
         add(s5, accounts: [dhlBusiness])
 
         config.manual.upsert(ManualParcel(carrier: .dpd, number: s4.trackingNumber, profileID: privateProfileID, addedAt: ago(30 * hour),
                                           direction: .outgoing), at: ago(30 * hour))
-        config.overrides.upsert(ParcelOverride(id: s4.id, customName: "Zwrot butów"), at: ago(30 * hour))
+        config.overrides.upsert(ParcelOverride(id: s4.id, customName: L("Zwrot butów")), at: ago(30 * hour))
 
         for manual in [
             ManualParcel(carrier: .ups, number: p8.trackingNumber, profileID: businessProfileID, addedAt: ago(3 * day)),
@@ -372,9 +372,9 @@ public enum DemoData {
         ] {
             config.manual.upsert(manual, at: manual.addedAt)
         }
-        config.overrides.upsert(ParcelOverride(id: p4.id, customName: "Monitor do biura"), at: ago(10 * hour))
-        config.overrides.upsert(ParcelOverride(id: p8.id, customName: "Obiektyw z USA"), at: ago(3 * day))
-        config.overrides.upsert(ParcelOverride(id: p10.id, customName: "Dokumenty od księgowej"), at: ago(2 * hour))
+        config.overrides.upsert(ParcelOverride(id: p4.id, customName: L("Monitor do biura")), at: ago(10 * hour))
+        config.overrides.upsert(ParcelOverride(id: p8.id, customName: L("Obiektyw z USA")), at: ago(3 * day))
+        config.overrides.upsert(ParcelOverride(id: p10.id, customName: L("Dokumenty od księgowej")), at: ago(2 * hour))
         config.overrides.upsert(ParcelOverride(id: p14.id, isHidden: true), at: ago(2 * day))
 
         for item in accounts where item.state == .active {
@@ -382,12 +382,12 @@ public enum DemoData {
         }
 
         let log = [
-            SyncLogEntry(id: "demo-log-1", date: ago(140), carrier: .inpost, title: "InPost · Prywatny", message: "3 paczki · wysłane: 1", durationMs: 412),
-            SyncLogEntry(id: "demo-log-2", date: ago(140), carrier: .inpost, title: "InPost · Firma", message: "2 paczki", durationMs: 388),
-            SyncLogEntry(id: "demo-log-3", date: ago(140), carrier: .dpd, title: "DPD · Prywatny", message: "2 paczki · wysłane: 1", durationMs: 954),
-            SyncLogEntry(id: "demo-log-4", date: ago(140), carrier: .dhl, title: "DHL · Firma", message: "2 paczki", durationMs: 1203),
-            SyncLogEntry(id: "demo-log-5", date: ago(140), carrier: .pocztex, title: "Pocztex · Prywatny",
-                         message: "Sesja wygasła — zaloguj się ponownie", isError: true, durationMs: 230),
+            SyncLogEntry(id: "demo-log-1", date: ago(140), carrier: .inpost, title: "InPost · \(L("Prywatny"))", message: Phrases.parcels(3) + " · " + L("wysłane: \(1)"), durationMs: 412),
+            SyncLogEntry(id: "demo-log-2", date: ago(140), carrier: .inpost, title: "InPost · \(L("Firma"))", message: Phrases.parcels(2), durationMs: 388),
+            SyncLogEntry(id: "demo-log-3", date: ago(140), carrier: .dpd, title: "DPD · \(L("Prywatny"))", message: Phrases.parcels(2) + " · " + L("wysłane: \(1)"), durationMs: 954),
+            SyncLogEntry(id: "demo-log-4", date: ago(140), carrier: .dhl, title: "DHL · \(L("Firma"))", message: Phrases.parcels(2), durationMs: 1203),
+            SyncLogEntry(id: "demo-log-5", date: ago(140), carrier: .pocztex, title: "Pocztex · \(L("Prywatny"))",
+                         message: L("Sesja wygasła — zaloguj się ponownie"), isError: true, durationMs: 230),
         ]
         return Bundle(config: config, parcels: parcels, syncStates: syncStates, log: log)
     }
@@ -415,6 +415,6 @@ extension AppStore {
 /// Transport, który nigdy nie wychodzi do sieci (tryb demo).
 struct OfflineTransport: HTTPTransport {
     func send(_ request: HTTPRequest) async throws -> HTTPResponse {
-        throw HTTPError.transport("Tryb demonstracyjny — brak połączeń sieciowych")
+        throw HTTPError.transport(L("Tryb demonstracyjny — brak połączeń sieciowych"))
     }
 }

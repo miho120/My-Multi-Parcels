@@ -5,17 +5,17 @@ import ParcelKit
 
 @Suite struct PolishTextTests {
     @Test func plurals() {
-        #expect(PolishText.parcels(1) == "1 paczka")
-        #expect(PolishText.parcels(2) == "2 paczki")
-        #expect(PolishText.parcels(5) == "5 paczek")
-        #expect(PolishText.parcels(12) == "12 paczek")
-        #expect(PolishText.parcels(22) == "22 paczki")
-        #expect(PolishText.parcels(0) == "0 paczek")
-        #expect(PolishText.accounts(3) == "3 konta")
-        #expect(PolishText.interval(minutes: 5) == "co 5 min")
-        #expect(PolishText.interval(minutes: 60) == "co godzinę")
-        #expect(PolishText.interval(minutes: 120) == "co 2 godz.")
-        #expect(PolishText.interval(minutes: 0) == "Wyłączone")
+        #expect(Phrases.parcels(1) == "1 paczka")
+        #expect(Phrases.parcels(2) == "2 paczki")
+        #expect(Phrases.parcels(5) == "5 paczek")
+        #expect(Phrases.parcels(12) == "12 paczek")
+        #expect(Phrases.parcels(22) == "22 paczki")
+        #expect(Phrases.parcels(0) == "0 paczek")
+        #expect(Phrases.accounts(3) == "3 konta")
+        #expect(Phrases.interval(minutes: 5) == "co 5 min")
+        #expect(Phrases.interval(minutes: 60) == "co godzinę")
+        #expect(Phrases.interval(minutes: 120) == "co 2 godz.")
+        #expect(Phrases.interval(minutes: 0) == "Wyłączone")
     }
 
     @Test func relativeDays() {

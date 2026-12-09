@@ -129,7 +129,7 @@ struct RemoteOpenSheet: View {
             }
             .buttonStyle(DSButtonStyle(kind: .primary, height: 50))
             .disabled(location.access != .allowed || !verdict.allowsOpening)
-            Text("Przycisk działa do \(PolishText.distance(RemoteOpenPolicy.maxDistance)) od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.")
+            Text("Przycisk działa do \(Phrases.distance(RemoteOpenPolicy.maxDistance)) od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.")
                 .font(DSFont.secondary)
                 .foregroundStyle(DS.text3)
         }

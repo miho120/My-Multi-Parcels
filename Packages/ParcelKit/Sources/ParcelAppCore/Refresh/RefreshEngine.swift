@@ -129,10 +129,10 @@ public struct RefreshEngine: Sendable {
                            durationMs: Int(now().timeIntervalSince(started) * 1000))
         }
         guard let provider = providerFor(account.carrier) else {
-            return outcome(error: "Przewoźnik nie jest obsługiwany")
+            return outcome(error: L("Przewoźnik nie jest obsługiwany"))
         }
         guard let stored = secretStore.secrets(for: account.id), !stored.isEmpty else {
-            return outcome(error: "Brak zapisanej sesji — zaloguj się ponownie", needsLogin: true)
+            return outcome(error: L("Brak zapisanej sesji — zaloguj się ponownie"), needsLogin: true)
         }
         let context = makeContext(accountID: account.id, carrier: account.carrier, login: account.login)
         do {
@@ -156,7 +156,7 @@ public struct RefreshEngine: Sendable {
             } catch {
                 var result = outcome(parcels: parcels)
                 result.includesSent = false
-                result.sentErrorMessage = error is TimeoutError ? "Przekroczono czas oczekiwania" : error.userMessage
+                result.sentErrorMessage = error is TimeoutError ? L("Przekroczono czas oczekiwania") : error.userMessage
                 return result
             }
         } catch let error as CarrierError {
@@ -169,7 +169,7 @@ public struct RefreshEngine: Sendable {
             let limited = error.statusCode == 429 || error.statusCode == 403
             return outcome(error: error.userMessage, rateLimited: limited)
         } catch is TimeoutError {
-            return outcome(error: "Przekroczono czas oczekiwania na odpowiedź przewoźnika")
+            return outcome(error: L("Przekroczono czas oczekiwania na odpowiedź przewoźnika"))
         } catch {
             return outcome(error: error.userMessage)
         }
@@ -222,7 +222,7 @@ public struct RefreshEngine: Sendable {
         } catch WebCaptureError.unavailable {
             return ManualOutcome(manual: manual, parcel: nil, errorMessage: nil, completed: false, deferred: true)
         } catch is TimeoutError {
-            return ManualOutcome(manual: manual, parcel: nil, errorMessage: "Przekroczono czas oczekiwania na odpowiedź przewoźnika",
+            return ManualOutcome(manual: manual, parcel: nil, errorMessage: L("Przekroczono czas oczekiwania na odpowiedź przewoźnika"),
                                  completed: false)
         } catch {
             return ManualOutcome(manual: manual, parcel: nil, errorMessage: error.userMessage, completed: false)
@@ -290,7 +290,7 @@ extension RefreshEngine {
     /// Rozpoczyna logowanie. Dla istniejącego konta zachowuje identyfikator urządzenia z poprzedniej sesji.
     public func beginLogin(carrier: Carrier, profileID: String, login: String, existingAccountID: String? = nil) throws -> PendingLogin {
         guard let provider = providerFor(carrier) else {
-            throw CarrierError.unsupported("Logowanie do \(carrier.displayName) nie jest obsługiwane")
+            throw CarrierError.unsupported(L("Logowanie do \(carrier.displayName) nie jest obsługiwane"))
         }
         let accountID = existingAccountID ?? UUID().uuidString
         // Sekrety trafiają do magazynu dopiero po udanym logowaniu.
@@ -304,7 +304,7 @@ extension RefreshEngine {
     /// Prosi przewoźnika o wysłanie kodu SMS.
     public func requestCode(_ pending: PendingLogin) async throws {
         guard let provider = providerFor(pending.carrier) as? SMSLoginProvider else {
-            throw CarrierError.unsupported("Ten przewoźnik nie loguje kodem SMS")
+            throw CarrierError.unsupported(L("Ten przewoźnik nie loguje kodem SMS"))
         }
         try await provider.requestCode(pending.context)
     }
@@ -312,11 +312,11 @@ extension RefreshEngine {
     /// Potwierdza kod SMS i zapisuje sesję.
     public func confirmCode(_ code: String, _ pending: PendingLogin) async throws {
         guard let provider = providerFor(pending.carrier) as? SMSLoginProvider else {
-            throw CarrierError.unsupported("Ten przewoźnik nie loguje kodem SMS")
+            throw CarrierError.unsupported(L("Ten przewoźnik nie loguje kodem SMS"))
         }
         let digits = code.filter(\.isNumber)
         guard !digits.isEmpty else {
-            throw CarrierError.loginRejected("Wpisz kod z SMS-a")
+            throw CarrierError.loginRejected(L("Wpisz kod z SMS-a"))
         }
         try await provider.confirmCode(digits, pending.context)
         await persist(pending)
@@ -326,7 +326,7 @@ extension RefreshEngine {
     @discardableResult
     public func completeWebLogin(_ pending: PendingLogin, callbackURL: URL) async throws -> String? {
         guard let provider = providerFor(pending.carrier) as? WebLoginProvider, let request = pending.webRequest else {
-            throw CarrierError.unsupported("Ten przewoźnik nie loguje się przez stronę")
+            throw CarrierError.unsupported(L("Ten przewoźnik nie loguje się przez stronę"))
         }
         let identity = try await provider.completeWebLogin(request, callbackURL: callbackURL, pending.context)
         await persist(pending)
@@ -337,7 +337,7 @@ extension RefreshEngine {
     /// (sesja jest wtedy zapisana), albo `nil`, gdy logowanie jeszcze trwa.
     public func completeCookieLogin(_ pending: PendingLogin, cookie: String) async throws -> String? {
         guard let provider = providerFor(pending.carrier) as? CookieLoginProvider else {
-            throw CarrierError.unsupported("Ten serwis nie loguje się sesją strony")
+            throw CarrierError.unsupported(L("Ten serwis nie loguje się sesją strony"))
         }
         guard let identity = try await provider.completeCookieLogin(cookie: cookie, pending.context) else { return nil }
         await persist(pending)

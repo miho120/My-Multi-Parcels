@@ -28,7 +28,7 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
     static let refreshMargin: TimeInterval = 600
     static let maxPages = 20
 
-    private static let sessionExpired = "Sesja InPost wygasła — zaloguj się ponownie"
+    private static var sessionExpired: String { L("Sesja InPost wygasła — zaloguj się ponownie") }
 
     // MARK: Logowanie
 
@@ -68,7 +68,7 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
             ("code", code),
         ], context)
         if Self.isTokenRejection(response) {
-            throw CarrierError.loginRejected("InPost odrzucił logowanie — spróbuj zalogować się ponownie")
+            throw CarrierError.loginRejected(L("InPost odrzucił logowanie — spróbuj zalogować się ponownie"))
         }
         let tokens = try Self.checked(response).json()
         try await OAuthSupport.storeTokens(tokens, in: context, defaultLifetime: Self.tokenLifetime)
@@ -91,7 +91,7 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
 
     public func fetchSentParcels(_ context: ProviderContext) async throws -> [Parcel] {
         try await refreshIfNeeded(context)
-        var failure: Error = CarrierError.unexpectedResponse("brak listy paczek nadanych")
+        var failure: Error = CarrierError.unexpectedResponse(L("brak listy paczek nadanych"))
         for address in Self.sentURLs {
             do {
                 return try await fetchPages(address, context).compactMap(Self.sentParcel(from:))
@@ -229,7 +229,7 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
 
     private static func endpoint(_ address: String) throws -> URL {
         guard let url = URL(string: address) else {
-            throw CarrierError.unexpectedResponse("niepoprawny adres żądania InPost")
+            throw CarrierError.unexpectedResponse(L("niepoprawny adres żądania InPost"))
         }
         return url
     }
@@ -412,11 +412,11 @@ extension InPostProvider: RemoteOpenProvider {
         // Kod odbioru i zgoda na odbiór zdalny są czytane tuż przed poleceniem — zapis w aplikacji mógł się zestarzeć.
         let item = try await collectableItem(number, context)
         guard let shipment = item["shipmentNumber"].text, let code = item["openCode"].text else {
-            throw RemoteOpenError.notAvailable("InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.")
+            throw RemoteOpenError.notAvailable(L("InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie."))
         }
         guard item.at("operations.collect").bool != false else {
             throw RemoteOpenError.notAvailable(
-                "InPost nie pozwala teraz otworzyć tej skrytki zdalnie. Użyj kodu odbioru na ekranie automatu.")
+                L("InPost nie pozwala teraz otworzyć tej skrytki zdalnie. Użyj kodu odbioru na ekranie automatu."))
         }
         var parcel: [String: JSONValue] = ["shipmentNumber": .string(shipment), "openCode": .string(code)]
         // Numer odbiorcy wraca do InPost w takim kształcie, w jakim przyszedł (`{prefix, value}`).
@@ -434,7 +434,7 @@ extension InPostProvider: RemoteOpenProvider {
         ]
         let validated = try await validateCollect(body, context)
         guard let session = validated["sessionUuid"].text else {
-            throw CarrierError.unexpectedResponse("brak sesji odbioru InPost")
+            throw CarrierError.unexpectedResponse(L("brak sesji odbioru InPost"))
         }
         var opening = RemoteOpening(
             carrier: .inpost,
@@ -511,13 +511,13 @@ extension InPostProvider: RemoteOpenProvider {
         }
         let items = try await fetchPages(Self.parcelsURL, context)
         guard let item = items.first(where: { $0["shipmentNumber"].text.map(Parcel.normalizeNumber) == wanted }) else {
-            throw RemoteOpenError.notAvailable("InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek.")
+            throw RemoteOpenError.notAvailable(L("InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek."))
         }
         return item
     }
 
     private func validateCollect(_ body: JSONValue, _ context: ProviderContext) async throws -> JSONValue {
-        var missing: Error = CarrierError.unexpectedResponse("brak adresu odbioru zdalnego InPost")
+        var missing: Error = CarrierError.unexpectedResponse(L("brak adresu odbioru zdalnego InPost"))
         for path in Self.collectValidatePaths {
             let response = try await authorizedPOST(path, body: body, timeout: 30, context)
             // 404 bez kodu błędu InPost to brak adresu w tej wersji API, a nie odpowiedź w sprawie paczki.
@@ -581,13 +581,13 @@ extension InPostProvider: RemoteOpenProvider {
         case "sessionexpired", "invalidsession", "invalidsessionstate":
             return .sessionExpired
         case "sessionalreadyexists":
-            return .failed("InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.")
+            return .failed(L("InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie."))
         case "invalidparcelstate":
-            return .notAvailable("InPost nie pozwala teraz odebrać tej paczki zdalnie. Użyj kodu odbioru na ekranie automatu.")
+            return .notAvailable(L("InPost nie pozwala teraz odebrać tej paczki zdalnie. Użyj kodu odbioru na ekranie automatu."))
         case "boxmachinenotfound", "invalidboxmachineconfiguration":
-            return .notAvailable("Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu.")
+            return .notAvailable(L("Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu."))
         case "cannotfindcompartment", "invalidcompartmentstate":
-            return .failed("Automat nie znalazł skrytki z tą paczką. Użyj kodu odbioru na ekranie automatu.")
+            return .failed(L("Automat nie znalazł skrytki z tą paczką. Użyj kodu odbioru na ekranie automatu."))
         case "servicecutoff", "internalcommunicationerror":
             return .lockerOffline
         default:
@@ -598,7 +598,7 @@ extension InPostProvider: RemoteOpenProvider {
             return .tooFar
         }
         let detail = description.map { Redactor.text($0) } ?? code
-        return .failed("InPost odmówił otwarcia skrytki: \(detail)")
+        return .failed(L("InPost odmówił otwarcia skrytki: \(detail)"))
     }
 
     private static func session(of opening: RemoteOpening) throws -> String {

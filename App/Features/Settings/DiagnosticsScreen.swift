@@ -92,7 +92,7 @@ struct DiagnosticsScreen: View {
                     .foregroundStyle(account.state == .needsLogin ? DS.amberText : DS.text3)
             }
             if let date = state.lastSuccessAt {
-                Text("Ostatnie udane sprawdzenie: \(DayFormatter().relativeDayAndTime(date, now: Date())) · \(PolishText.parcels(state.parcelCount))")
+                Text("Ostatnie udane sprawdzenie: \(DayFormatter().relativeDayAndTime(date, now: Date())) · \(Phrases.parcels(state.parcelCount))")
                     .font(DSFont.secondary)
                     .foregroundStyle(DS.text3)
             }

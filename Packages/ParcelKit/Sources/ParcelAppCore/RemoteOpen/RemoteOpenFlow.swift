@@ -23,16 +23,16 @@ public enum ProximityVerdict: Sendable, Equatable {
     public var message: String {
         switch self {
         case .near(let distance):
-            return "Jesteś przy automacie (\(PolishText.distance(distance)))."
+            return L("Jesteś przy automacie (\(Phrases.distance(distance))).")
         case .noFix:
-            return "Ustalam Twoją pozycję…"
+            return L("Ustalam Twoją pozycję…")
         case .stale:
-            return "Czekam na świeży odczyt pozycji…"
+            return L("Czekam na świeży odczyt pozycji…")
         case .inaccurate(let accuracy):
-            return "Pozycja jest zbyt niedokładna (±\(PolishText.distance(accuracy))). Wyjdź spod dachu albo odczekaj chwilę."
+            return L("Pozycja jest zbyt niedokładna (±\(Phrases.distance(accuracy))). Wyjdź spod dachu albo odczekaj chwilę.")
         case .tooFar(let distance):
-            let limit = PolishText.distance(RemoteOpenPolicy.maxDistance)
-            return "Jesteś \(PolishText.distance(distance)) od automatu. Zdalne otwieranie działa do \(limit)."
+            let limit = Phrases.distance(RemoteOpenPolicy.maxDistance)
+            return L("Jesteś \(Phrases.distance(distance)) od automatu. Zdalne otwieranie działa do \(limit).")
         }
     }
 }
@@ -74,16 +74,16 @@ public enum RemoteOpenPolicy {
     }
 }
 
-extension PolishText {
+extension Phrases {
     /// Odległość: „35 m”, „1,2 km”.
     public static func distance(_ meters: Double) -> String {
         guard meters.isFinite, meters >= 0 else { return "—" }
         if meters < 950 {
             let rounded = meters < 100 ? meters.rounded() : (meters / 10).rounded() * 10
-            return "\(Int(rounded)) m"
+            return L("\(Int(rounded)) m")
         }
         let tenths = Int((meters / 100).rounded())
-        return tenths % 10 == 0 ? "\(tenths / 10) km" : "\(tenths / 10),\(tenths % 10) km"
+        return tenths % 10 == 0 ? L("\(tenths / 10) km") : Lf("distance.km.decimal", String(tenths / 10), String(tenths % 10))
     }
 }
 
@@ -299,10 +299,10 @@ public final class RemoteOpenFlow {
                     enterOpen()
                     return
                 case .failed:
-                    await giveUp("Automat nie otworzył skrytki. Spróbuj ponownie albo użyj kodu odbioru na ekranie automatu.")
+                    await giveUp(L("Automat nie otworzył skrytki. Spróbuj ponownie albo użyj kodu odbioru na ekranie automatu."))
                     return
                 case .timedOut:
-                    await giveUp("Automat nie zareagował na polecenie. Spróbuj ponownie albo użyj kodu odbioru na ekranie automatu.")
+                    await giveUp(L("Automat nie zareagował na polecenie. Spróbuj ponownie albo użyj kodu odbioru na ekranie automatu."))
                     return
                 case .pending, .unknown:
                     break
@@ -314,8 +314,8 @@ public final class RemoteOpenFlow {
                 return
             }
             if now() >= deadline {
-                await giveUp("Automat nie potwierdził otwarcia skrytki. Jeśli drzwiczki się otworzyły, wyjmij paczkę i je zamknij; "
-                             + "jeśli nie — spróbuj ponownie albo użyj kodu odbioru.")
+                // swiftlint:disable:next line_length
+                await giveUp(L("Automat nie potwierdził otwarcia skrytki. Jeśli drzwiczki się otworzyły, wyjmij paczkę i je zamknij; jeśli nie — spróbuj ponownie albo użyj kodu odbioru."))
                 return
             }
             await sleep(opening.pollInterval)
@@ -366,11 +366,11 @@ public final class RemoteOpenFlow {
                 self.opening = nil
                 await onFinished()
             } else {
-                note = deadlinePassed ? "Minął czas na odbiór, a automat nadal widzi otwartą skrytkę." : nil
+                note = deadlinePassed ? L("Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.") : nil
                 phase = .notClosed
             }
         } catch {
-            note = "Nie udało się sprawdzić drzwiczek: \(Self.message(for: error))"
+            note = L("Nie udało się sprawdzić drzwiczek: \(Self.message(for: error))")
             phase = .notClosed
         }
     }
@@ -393,7 +393,7 @@ public final class RemoteOpenFlow {
 
     static func message(for error: Error) -> String {
         if let http = error as? HTTPError, http.statusCode == nil {
-            return "Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie."
+            return L("Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.")
         }
         return error.userMessage
     }

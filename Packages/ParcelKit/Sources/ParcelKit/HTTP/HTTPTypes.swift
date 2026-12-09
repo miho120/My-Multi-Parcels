@@ -163,11 +163,11 @@ public enum HTTPError: Error, Sendable, Equatable, CustomStringConvertible {
 
     public var description: String {
         switch self {
-        case .transport(let message): return "Błąd połączenia: \(message)"
-        case .invalidResponse: return "Nieprawidłowa odpowiedź serwera"
+        case .transport(let message): return L("Błąd połączenia: \(message)")
+        case .invalidResponse: return L("Nieprawidłowa odpowiedź serwera")
         case .status(let code, let prefix): return "HTTP \(code): \(prefix)"
-        case .invalidBody(let status, let prefix): return "Nieoczekiwana treść odpowiedzi (HTTP \(status)): \(prefix)"
-        case .tooManyRedirects: return "Zbyt wiele przekierowań"
+        case .invalidBody(let status, let prefix): return L("Nieoczekiwana treść odpowiedzi (HTTP \(status)): \(prefix)")
+        case .tooManyRedirects: return L("Zbyt wiele przekierowań")
         }
     }
 

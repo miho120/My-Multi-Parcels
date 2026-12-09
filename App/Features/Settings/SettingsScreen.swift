@@ -146,7 +146,7 @@ struct SettingsScreen: View {
                 if store.settings.pickupReminderEnabled {
                     Picker("Przypomnij przed terminem", selection: binding(\.pickupReminderHours)) {
                         ForEach(AppSettings.pickupReminderOptions, id: \.self) { hours in
-                            Text(PolishText.hours(hours)).tag(hours)
+                            Text(Phrases.hours(hours)).tag(hours)
                         }
                     }
                     .tint(DS.text2)
@@ -186,7 +186,7 @@ struct SettingsScreen: View {
             if store.settings.nearPickupReminderEnabled {
                 Picker("Odległość od punktu", selection: binding(\.nearPickupRadius)) {
                     ForEach(AppSettings.nearPickupRadiusOptions, id: \.self) { meters in
-                        Text(PolishText.distance(Double(meters))).tag(meters)
+                        Text(Phrases.distance(Double(meters))).tag(meters)
                     }
                 }
                 .tint(DS.text2)
@@ -204,7 +204,7 @@ struct SettingsScreen: View {
                 }
                 Picker("Odległość od domu", selection: binding(\.homeRadius)) {
                     ForEach(AppSettings.homeRadiusOptions, id: \.self) { meters in
-                        Text(PolishText.distance(Double(meters))).tag(meters)
+                        Text(Phrases.distance(Double(meters))).tag(meters)
                     }
                 }
                 .tint(DS.text2)
@@ -300,14 +300,14 @@ struct SettingsScreen: View {
         Section {
             Picker("Gdy aplikacja jest otwarta", selection: binding(\.foregroundRefreshMinutes)) {
                 ForEach(AppSettings.foregroundRefreshOptions, id: \.self) { minutes in
-                    Text(PolishText.interval(minutes: minutes)).tag(minutes)
+                    Text(Phrases.interval(minutes: minutes)).tag(minutes)
                 }
             }
             .tint(DS.text2)
             .id("settings-refresh")
             Picker("W tle", selection: binding(\.backgroundRefreshMinutes)) {
                 ForEach(AppSettings.backgroundRefreshOptions, id: \.self) { minutes in
-                    Text(PolishText.interval(minutes: minutes)).tag(minutes)
+                    Text(Phrases.interval(minutes: minutes)).tag(minutes)
                 }
             }
             .tint(DS.text2)
@@ -349,7 +349,7 @@ struct SettingsScreen: View {
             Toggle("Mapa trasy w szczegółach", isOn: binding(\.showMap))
             Picker("Historia paczek", selection: binding(\.historyDays)) {
                 ForEach(AppSettings.historyOptions, id: \.self) { days in
-                    Text(PolishText.days(days)).tag(days)
+                    Text(Phrases.days(days)).tag(days)
                 }
             }
             .tint(DS.text2)
@@ -376,7 +376,7 @@ struct SettingsScreen: View {
     private func keepText(_ days: Int) -> String {
         if days < 0 { return "Zawsze" }
         if days == 0 { return "Nie" }
-        return PolishText.days(days)
+        return Phrases.days(days)
     }
 
     // MARK: Więcej

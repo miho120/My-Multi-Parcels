@@ -51,7 +51,7 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
         let response = try await context.http.send(try Self.request("POST", "auth/generate-code", body: body))
         await persistCookies(context)
         guard response.isSuccess else {
-            throw Self.authFailure(response, fallback: "DHL nie wysłał kodu SMS — spróbuj ponownie")
+            throw Self.authFailure(response, fallback: L("DHL nie wysłał kodu SMS — spróbuj ponownie"))
         }
     }
 
@@ -72,10 +72,10 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
         let response = try await context.http.send(try Self.request("POST", "auth/validate-code", body: body))
         await persistCookies(context)
         guard response.isSuccess else {
-            throw Self.authFailure(response, fallback: "Nieprawidłowy kod SMS")
+            throw Self.authFailure(response, fallback: L("Nieprawidłowy kod SMS"))
         }
         guard await storeToken(from: response.jsonOrNull, context) else {
-            throw CarrierError.loginRejected(Self.serverMessage(response) ?? "DHL nie zwrócił tokenu — spróbuj ponownie")
+            throw CarrierError.loginRejected(Self.serverMessage(response) ?? L("DHL nie zwrócił tokenu — spróbuj ponownie"))
         }
     }
 
@@ -84,11 +84,11 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
         let response = try await context.http.send(try Self.request("GET", "auth/captcha/challenge"))
         try Self.requireSuccess(response)
         guard let challenge = AltchaSolver.Challenge(json: response.jsonOrNull) else {
-            throw CarrierError.unexpectedResponse("brak wyzwania Altcha w odpowiedzi DHL")
+            throw CarrierError.unexpectedResponse(L("brak wyzwania Altcha w odpowiedzi DHL"))
         }
         guard let number = AltchaSolver.solve(challenge) else {
             try Task.checkCancellation()
-            throw CarrierError.unexpectedResponse("nie udało się rozwiązać wyzwania Altcha DHL")
+            throw CarrierError.unexpectedResponse(L("nie udało się rozwiązać wyzwania Altcha DHL"))
         }
         return AltchaSolver.payload(for: challenge, number: number)
     }
@@ -181,18 +181,18 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
     private func authorized(_ context: ProviderContext,
                             _ make: @Sendable (String) throws -> HTTPRequest) async throws -> HTTPResponse {
         guard let token = await context.secrets.value.accessToken?.nilIfBlank else {
-            throw CarrierError.needsLogin("Zaloguj się do DHL ponownie")
+            throw CarrierError.needsLogin(L("Zaloguj się do DHL ponownie"))
         }
         let response = try await context.http.send(try make(token))
         guard response.status == 401 else { return response }
 
         try await renew(context, staleToken: token)
         guard let fresh = await context.secrets.value.accessToken?.nilIfBlank else {
-            throw CarrierError.needsLogin("Sesja DHL wygasła — zaloguj się ponownie")
+            throw CarrierError.needsLogin(L("Sesja DHL wygasła — zaloguj się ponownie"))
         }
         let retried = try await context.http.send(try make(fresh))
         if retried.status == 401 {
-            throw CarrierError.needsLogin("Sesja DHL wygasła — zaloguj się ponownie")
+            throw CarrierError.needsLogin(L("Sesja DHL wygasła — zaloguj się ponownie"))
         }
         return retried
     }
@@ -231,7 +231,7 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
         if response.status >= 500 {
             throw HTTPError.status(response.status, prefix: Redactor.text(String(response.text.prefix(200))))
         }
-        throw CarrierError.needsLogin("Sesja DHL wygasła — zaloguj się ponownie")
+        throw CarrierError.needsLogin(L("Sesja DHL wygasła — zaloguj się ponownie"))
     }
 
     /// `GET auth/refresh` — zwykłe odnowienie tokenu. Zwraca `true`, gdy sesja ma po nim ważny token.
@@ -482,19 +482,19 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
         var events: [TrackingEvent] = []
         var latest = shippedAt
         if let shippedAt {
-            events.append(TrackingEvent(date: shippedAt, code: "POSTED", title: "Nadana", status: .inTransit))
+            events.append(TrackingEvent(date: shippedAt, code: "POSTED", title: LS("Nadana"), status: .inTransit))
         }
         if let posted = utcDate(json["dateOfPostingUtc"]), let dispatched = utcDate(json["shipmentDateUtc"]),
            dispatched > posted, dispatched <= deliveredAt ?? dispatched {
-            events.append(TrackingEvent(date: dispatched, code: "ONTHEROAD", title: "W drodze", status: .inTransit))
+            events.append(TrackingEvent(date: dispatched, code: "ONTHEROAD", title: LS("W drodze"), status: .inTransit))
             latest = dispatched
         }
         if status.stage >= ParcelStatus.outForDelivery.stage, let planned = utcDate(json["planOfDeliveryFromUtc"]),
            planned <= now, planned >= latest ?? planned, planned <= deliveredAt ?? planned {
-            events.append(TrackingEvent(date: planned, code: "DELIVERY", title: "W doręczeniu", status: .outForDelivery))
+            events.append(TrackingEvent(date: planned, code: "DELIVERY", title: LS("W doręczeniu"), status: .outForDelivery))
         }
         if status == .delivered, let deliveredAt {
-            events.append(TrackingEvent(date: deliveredAt, code: "DELIVERED", title: "Doręczona", status: .delivered))
+            events.append(TrackingEvent(date: deliveredAt, code: "DELIVERED", title: LS("Doręczona"), status: .delivered))
         }
         return events
     }
@@ -517,7 +517,7 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
         guard let value = amount.double, value.isFinite, abs(value) < 1e12 else { return raw }
         guard value > 0 else { return nil }
         let cents = Int((value * 100).rounded())
-        let unit = currency.flatMap(\.nilIfBlank).map { $0.uppercased() == "PLN" ? "zł" : $0 } ?? "zł"
+        let unit = currency.flatMap(\.nilIfBlank).map { $0.uppercased() == "PLN" ? L("zł") : $0 } ?? L("zł")
         let fraction = cents % 100
         return "\(cents / 100),\(fraction < 10 ? "0" : "")\(fraction) \(unit)"
     }
@@ -527,7 +527,7 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
     private static func phoneNumber(_ context: ProviderContext) throws -> String {
         let phone = PhoneNumber.normalize(context.login)
         guard phone.count == 9 else {
-            throw CarrierError.loginRejected("Nieprawidłowy numer telefonu — podaj 9 cyfr")
+            throw CarrierError.loginRejected(L("Nieprawidłowy numer telefonu — podaj 9 cyfr"))
         }
         return phone
     }
@@ -547,7 +547,7 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
 
     private static func request(_ method: String, _ path: String, body: JSONValue? = nil, token: String? = nil) throws -> HTTPRequest {
         guard let url = URL(string: "\(baseURL)/\(path)") else {
-            throw CarrierError.unexpectedResponse("nieprawidłowy adres DHL")
+            throw CarrierError.unexpectedResponse(L("nieprawidłowy adres DHL"))
         }
         if let body {
             return .json(method, url, body: body, headers: headers(token: token))
@@ -675,7 +675,7 @@ extension DHLProvider: RemoteOpenProvider {
             throw RemoteOpenError.lockerOffline
         default:
             let detail = result.map { " (\(Redactor.text($0)))" } ?? ""
-            throw RemoteOpenError.failed("DHL nie otworzył skrytki\(detail). Użyj kodu odbioru na ekranie automatu.")
+            throw RemoteOpenError.failed(L("DHL nie otworzył skrytki\(detail). Użyj kodu odbioru na ekranie automatu."))
         }
     }
 

@@ -1,0 +1,57 @@
+{
+  "strings": {
+    "date.short": "%1$@, %2$@ %3$@",
+    "date.short.year": "%1$@, %2$@ %3$@ %4$@",
+    "date.full": "%1$@, %2$@ %3$@ %4$@",
+    "date.day.time": "%1$@, %2$@",
+    "distance.km.decimal": "%1$@,%2$@ km"
+  },
+  "plurals": {
+    "parcels": {
+      "one": "%@ paczka",
+      "few": "%@ paczki",
+      "many": "%@ paczek"
+    },
+    "days": {
+      "one": "%@ dzień",
+      "few": "%@ dni",
+      "many": "%@ dni"
+    },
+    "accounts": {
+      "one": "%@ konto",
+      "few": "%@ konta",
+      "many": "%@ kont"
+    },
+    "days.ago": {
+      "one": "%@ dzień temu",
+      "few": "%@ dni temu",
+      "many": "%@ dni temu"
+    },
+    "in.days": {
+      "one": "za %@ dzień",
+      "few": "za %@ dni",
+      "many": "za %@ dni"
+    },
+    "parcels.waiting.nearby": {
+      "one": "%@ paczka czeka w pobliżu",
+      "few": "%@ paczki czekają w pobliżu",
+      "many": "%@ paczek czeka w pobliżu"
+    },
+    "more.points": {
+      "one": "i jeszcze %@ punkt",
+      "few": "i jeszcze %@ punkty",
+      "many": "i jeszcze %@ punktów"
+    },
+    "parcels.to.collect": {
+      "one": "Masz %@ paczkę do odbioru",
+      "few": "Masz %@ paczki do odbioru",
+      "many": "Masz %@ paczek do odbioru"
+    },
+    "more.parcels": {
+      "one": "i jeszcze %@ paczka",
+      "few": "i jeszcze %@ paczki",
+      "many": "i jeszcze %@ paczek"
+    }
+  },
+  "system": {}
+}

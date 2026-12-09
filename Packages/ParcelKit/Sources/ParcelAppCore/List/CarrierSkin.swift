@@ -51,7 +51,7 @@ public struct CarrierSkin: Sendable, Hashable {
                                accentHex: "#FF5A00", logoAsset: "logo-allegro", symbol: "bag", monogram: "allegro")
         case .other:
             return CarrierSkin(carrier: carrier, primaryHex: "#5E6B7A", secondaryHex: "#2C3440", onPrimaryHex: "#FFFFFF",
-                               accentHex: "#5E6B7A", logoAsset: "logo-other", symbol: "shippingbox", monogram: "Paczka")
+                               accentHex: "#5E6B7A", logoAsset: "logo-other", symbol: "shippingbox", monogram: L("Paczka"))
         }
     }
 }

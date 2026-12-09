@@ -274,7 +274,7 @@ struct NumbersScreen: View {
         guard let checked = state.lastSuccessAt else { return "Czeka na pierwsze sprawdzenie" }
         let count: Int = store.activeParcelCount(forAccount: account.id)
         let sent: Int = store.activeSentCount(forAccount: account.id)
-        var parts: [String] = [count == 0 ? "Brak paczek w drodze" : PolishText.parcels(count)]
+        var parts: [String] = [count == 0 ? "Brak paczek w drodze" : Phrases.parcels(count)]
         if sent > 0 {
             parts.append("wysłane: \(sent)")
         }
