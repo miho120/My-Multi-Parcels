@@ -1,0 +1,121 @@
+{
+  "seo": {
+    "title": "Multi Parcels - automatikus csomagkövető app iPhone-ra",
+    "description": "iPhone-app, amely magától követi csomagjait a futárcégeknél lévő fiókokból és több számról. Átvételi emlékeztetők az automatánál és hazafelé. Reklámmentes.",
+    "heading": "Automatikus csomagkövetés sok futárcégtől"
+  },
+  "tagline": "Elég egyszer társítani a futárcégeknél lévő fiókokat, és a csomagok maguktól megjelennek - több telefonszámról, egyetlen listán. Az app emlékeztet az átvételre, ha az automata mellett jár vagy hazafelé tart.",
+  "labels": {
+    "features": "Mit tud",
+    "privacy": "Adatvédelmi irányelvek",
+    "support": "Támogatás",
+    "contact": "Kapcsolat",
+    "store": "Letölthető az App Store-ból",
+    "soon": "Hamarosan az App Store-ban",
+    "languages": "Nyelvek",
+    "home": "Főoldal",
+    "independent": "Független app. Egyetlen futárcéggel sem áll kapcsolatban. A cégnevek a tulajdonosaikat illetik.",
+    "requires": "iOS 26 szükséges. Csak iPhone-ra.",
+    "updated": "Utolsó módosítás"
+  },
+  "privacy": [
+    {
+      "h": "Röviden",
+      "p": [
+        "A Multi Parcelsnek nincs saját szervere. Az app készítője nem gyűjti az Ön adatait, nem fér hozzájuk, és senkinek sem adja át őket. Az appban nincsenek reklámok és nyomkövető eszközök."
+      ]
+    },
+    {
+      "h": "Mi marad a telefonon",
+      "p": [
+        "A telefonszámokat és a nevüket, a csomaglistát az előzményekkel, a beállításokat és az otthonként megjelölt helyet az eszköze tárolja.",
+        "A futárcégeknél lévő fiókok bejelentkezési adatai az iOS kulcskarikáján vannak, és nem hagyják el ezt az eszközt."
+      ]
+    },
+    {
+      "h": "iCloud",
+      "p": [
+        "Ha bekapcsolva hagyja a szinkronizálást, a számok, a nevük, a beállítások, a fiókok listája és a kézzel hozzáadott csomagok a privát iCloudjába kerülnek. Ez az Ön Apple-fiókja - az app készítője nem fér hozzá. A szinkronizálást az app beállításaiban kapcsolhatja ki."
+      ]
+    },
+    {
+      "h": "Kapcsolat a futárcégekkel",
+      "p": [
+        "A csomagok megjelenítéséhez az app közvetlenül azoknak a futárcégeknek a szolgáltatásaihoz kapcsolódik, amelyeknél bejelentkezik, vagy amelyeknek a csomagszámát megadja. Oda ugyanaz kerül, amit a saját appjaikban is megad: telefonszám vagy e-mail-cím, SMS-kód, csomagszámok.",
+        "Ezeket az adatokat minden futárcég a saját adatvédelmi irányelvei szerint kezeli."
+      ]
+    },
+    {
+      "h": "Helyadatok",
+      "p": [
+        "Az app csak akkor kér helyhozzáférést, ha bekapcsolja a helyalapú emlékeztetőket (átvételi pont közelében vagy hazaérkezéskor) vagy a rekesz távoli nyitását. A helyzet ellenőrzése a telefonon történik.",
+        "Kivétel: amikor távolról nyit ki egy rekeszt, a helyzete a futárcéghez kerül, mert annak szolgáltatása ezt megköveteli."
+      ]
+    },
+    {
+      "h": "Értesítések és Face ID",
+      "p": [
+        "Az értesítések a telefonon jönnek létre - az appnak nincs értesítési szervere.",
+        "A Face ID-t és a Touch ID-t az iOS ellenőrzi. Az app csak a választ kapja meg: igen vagy nem."
+      ]
+    },
+    {
+      "h": "Csomag megosztása",
+      "p": [
+        "Amikor megoszt egy csomagot, Ön dönti el, kinek és hogyan küldi el. Az üzenet ennek az egy csomagnak az adatait tartalmazza. Az átvételi kód és az Ön telefonszáma csak akkor kerül bele, ha bejelöli."
+      ]
+    },
+    {
+      "h": "Diagnosztika",
+      "p": [
+        "A diagnosztikai jelentés a telefonon készül, és csak akkor hagyja el, ha Ön elküldi valakinek. A telefonszámok és a kódok rejtve vannak benne."
+      ]
+    },
+    {
+      "h": "Adatok törlése",
+      "p": [
+        "Törölje az appot, és az adatok eltűnnek a telefonról. Az iCloudban lévő másolatot az iCloud beállításaiban törölheti. A futárcégeknél lévő fiókok ettől függetlenek - azokat a futárcégnél lehet törölni."
+      ]
+    },
+    {
+      "h": "Változások",
+      "p": [
+        "Ha valami változik, ezen az oldalon új változat jelenik meg új dátummal."
+      ]
+    }
+  ],
+  "support": {
+    "intro": "A leggyakoribb kérdések. Ha itt nem találja a választ, írjon nekünk.",
+    "faq": [
+      {
+        "q": "Hogyan adhatok hozzá csomagokat?",
+        "a": "Adjon hozzá egy telefonszámot, majd jelentkezzen be a futárcégnél. A csomagok maguktól megjelennek. Egy-egy küldeményt csomagszám alapján is hozzáadhat."
+      },
+      {
+        "q": "Hogyan működnek az átvételi emlékeztetők?",
+        "a": "Az app három helyzetben emlékeztet a csomagra: amikor annak az automatának vagy átvételi pontnak a közelében jár, ahol a csomag várja, amikor hazaér, és amikor közeleg az átvételi határidő. Ezeket a Beállításokban kapcsolhatja be: Értesítések és Helyalapú emlékeztetők. A területeket a telefon rendszere figyeli - az app nem követi az Ön helyzetét, és nem kell nyitva lennie."
+      },
+      {
+        "q": "Átvehetem egy családtagom csomagjait?",
+        "a": "Igen, az ő beleegyezésével. Adja hozzá a telefonszámát külön számként, és jelentkezzen be a futárcégnél lévő fiókjába, például azzal az SMS-kóddal, amelyet ő kap meg. A csomagjai saját névvel és színnel jelennek meg Önnél, az emlékeztetők pedig segítenek útközben átvenni őket."
+      },
+      {
+        "q": "A futárcég újbóli bejelentkezést kér",
+        "a": "A futárcégek munkamenetei lejárnak. Nyissa meg a Számok lapot, és jelentkezzen be újra."
+      },
+      {
+        "q": "Nem látom a csomagomat",
+        "a": "Ellenőrizze, hogy a szám és a futárcégnél lévő fiók be van-e kapcsolva, majd a frissítéshez húzza lefelé a listát. Egyes futárcégek csak a feladás után mutatják a csomagot."
+      },
+      {
+        "q": "Hogyan oszthatok meg egy csomagot?",
+        "a": "Nyissa meg a csomagot, és válassza a Csomag megosztása lehetőséget. A másik személy megnyitja a fájlt a Multi Parcels appban, vagy beolvassa a QR-kódot."
+      },
+      {
+        "q": "Ez egy futárcég hivatalos appja?",
+        "a": "Nem. A Multi Parcels független app, egyetlen futárcéggel sem áll kapcsolatban."
+      }
+    ],
+    "write": "Írjon erre a címre"
+  }
+}

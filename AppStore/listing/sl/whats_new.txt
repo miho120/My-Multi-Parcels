@@ -1,0 +1,5 @@
+- Deljenje paketa z drugo osebo - kot datoteka, sporočilo ali koda QR
+- Zaklep aplikacije s Face ID
+- 23 jezikov vmesnika
+- Nastavitve, urejene po kategorijah
+- Uvodni vodnik ob prvem zagonu

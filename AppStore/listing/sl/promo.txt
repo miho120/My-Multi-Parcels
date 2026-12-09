@@ -1,0 +1,1 @@
+Račune pri prevoznikih povežete enkrat in paketi se dodajajo sami - z več številk, na enem seznamu. Aplikacija vas opomni na prevzem, ko greste mimo paketomata ali domov.

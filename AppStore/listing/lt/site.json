@@ -1,0 +1,121 @@
+{
+  "seo": {
+    "title": "Multi Parcels - siuntų sekimo programėlė, skirta iPhone",
+    "description": "„iPhone“ programėlė, kuri pati seka siuntas iš vežėjų paskyrų ir kelių numerių. Primena atsiimti prie paštomato ir pakeliui namo. Be reklamų.",
+    "heading": "Automatinis daugelio vežėjų siuntų sekimas"
+  },
+  "tagline": "Prijunkite vežėjų paskyras vieną kartą, ir siuntos atsiras pačios - iš kelių telefono numerių, viename sąraše. Programa primins jas atsiimti, kai eisite pro paštomatą arba grįšite namo.",
+  "labels": {
+    "features": "Galimybės",
+    "privacy": "Privatumo politika",
+    "support": "Pagalba",
+    "contact": "Kontaktai",
+    "store": "Atsisiųskite iš „App Store“",
+    "soon": "Netrukus „App Store“ parduotuvėje",
+    "languages": "Kalbos",
+    "home": "Pagrindinis puslapis",
+    "independent": "Nepriklausoma programa. Nesusijusi su jokiu vežėju. Įmonių pavadinimai priklauso jų savininkams.",
+    "requires": "Reikia „iOS 26“. Tik „iPhone“.",
+    "updated": "Paskutinis pakeitimas"
+  },
+  "privacy": [
+    {
+      "h": "Trumpai",
+      "p": [
+        "„Multi Parcels“ neturi savo serverio. Programos kūrėjas jūsų duomenų nerenka, negali jų pasiekti ir niekam jų neperduoda. Programoje nėra nei reklamų, nei naudotojų sekimo įrankių."
+      ]
+    },
+    {
+      "h": "Kas lieka telefone",
+      "p": [
+        "Telefono numeriai ir jų pavadinimai, siuntų sąrašas su istorija, nustatymai ir vieta, pažymėta kaip namai, įrašyti jūsų įrenginyje.",
+        "Prisijungimo prie vežėjų paskyrų duomenys laikomi „iOS“ raktinėje ir iš šio įrenginio niekur nepatenka."
+      ]
+    },
+    {
+      "h": "„iCloud“",
+      "p": [
+        "Jei paliksite sinchronizavimą įjungtą, numeriai, jų pavadinimai, nustatymai, paskyrų sąrašas ir rankiniu būdu pridėtos siuntos pateks į jūsų privačią „iCloud“ saugyklą. Tai jūsų „Apple“ paskyra - programos kūrėjas prie jos prieigos neturi. Sinchronizavimą išjungsite programos nustatymuose."
+      ]
+    },
+    {
+      "h": "Ryšys su vežėjais",
+      "p": [
+        "Kad parodytų siuntas, programa tiesiogiai jungiasi prie tų vežėjų paslaugų, prie kurių prisijungiate arba kurių siuntos numerį įvedate. Ten patenka tas pats, ką nurodote jų pačių programose: telefono numeris arba el. pašto adresas, SMS kodas, siuntų numeriai.",
+        "Kiekvienas vežėjas šiuos duomenis tvarko pagal savo privatumo politiką."
+      ]
+    },
+    {
+      "h": "Vieta",
+      "p": [
+        "Programa prašo leidimo naudoti vietą tik tada, kai įjungiate priminimus pagal vietą (netoli atsiėmimo punkto arba grįžus namo) arba nuotolinį skyrelio atidarymą. Buvimo vieta tikrinama telefone.",
+        "Išimtis: kai skyrelį atidarote nuotoliu, jūsų buvimo vieta perduodama vežėjui, nes to reikalauja jo paslauga."
+      ]
+    },
+    {
+      "h": "Pranešimai ir „Face ID“",
+      "p": [
+        "Pranešimai sukuriami telefone - programa neturi pranešimų serverio.",
+        "„Face ID“ ir „Touch ID“ tikrina „iOS“ sistema. Programa gauna tik atsakymą: taip arba ne."
+      ]
+    },
+    {
+      "h": "Siuntos bendrinimas",
+      "p": [
+        "Bendrindami siuntą patys pasirenkate, kam ir kaip ją siunčiate. Žinutėje yra tik tos vienos siuntos duomenys. Atsiėmimo kodas ir jūsų telefono numeris pridedami tik tada, kai tai pažymite."
+      ]
+    },
+    {
+      "h": "Diagnostika",
+      "p": [
+        "Diagnostikos ataskaita sukuriama telefone ir iš jo iškeliauja tik tada, kai patys ją kam nors išsiunčiate. Telefono numeriai ir kodai joje paslėpti."
+      ]
+    },
+    {
+      "h": "Duomenų ištrynimas",
+      "p": [
+        "Ištrinkite programą, ir duomenys iš telefono dings. Kopiją „iCloud“ saugykloje ištrinsite „iCloud“ nustatymuose. Paskyros pas vežėjus yra atskiros - jos ištrinamos pas vežėją."
+      ]
+    },
+    {
+      "h": "Pakeitimai",
+      "p": [
+        "Kai kas nors pasikeis, šiame puslapyje atsiras nauja versija su nauja data."
+      ]
+    }
+  ],
+  "support": {
+    "intro": "Dažniausi klausimai. Jei atsakymo čia nėra, parašykite.",
+    "faq": [
+      {
+        "q": "Kaip pridėti siuntas?",
+        "a": "Pridėkite telefono numerį, tada prisijunkite prie vežėjo. Siuntos atsiras pačios. Pavienę siuntą galite pridėti ir pagal siuntos numerį."
+      },
+      {
+        "q": "Kaip veikia priminimai atsiimti siuntą?",
+        "a": "Programa primins apie siuntą trimis atvejais: kai esate netoli paštomato ar atsiėmimo punkto, kuriame ji laukia, kai grįžtate namo ir kai artėja atsiėmimo termino pabaiga. Tai įjungsite skirtuke „Nustatymai“: „Pranešimai“ ir „Priminimai pagal vietą“. Zonas stebi telefono sistema - programa jūsų buvimo vietos neseka ir jai nebūtina būti atidarytai."
+      },
+      {
+        "q": "Ar galiu atsiimti artimo žmogaus siuntas?",
+        "a": "Taip, jam sutikus. Pridėkite jo telefono numerį kaip atskirą numerį ir prisijunkite prie jo paskyros pas vežėją, pavyzdžiui, SMS kodu, kurį jis gaus. Jo siuntos atsiras pas jus su savo pavadinimu ir spalva, o priminimai padės jas atsiimti pakeliui."
+      },
+      {
+        "q": "Vežėjas prašo prisijungti iš naujo",
+        "a": "Vežėjų seansai baigiasi. Atidarykite skirtuką „Numeriai“ ir prisijunkite dar kartą."
+      },
+      {
+        "q": "Nematau savo siuntos",
+        "a": "Patikrinkite, ar numeris ir vežėjo paskyra įjungti, ir patraukite sąrašą žemyn, kad jis atsinaujintų. Kai kurie vežėjai siuntą parodo tik tada, kai ji išsiųsta."
+      },
+      {
+        "q": "Kaip bendrinti siuntą?",
+        "a": "Atidarykite siuntą ir pasirinkite „Bendrinti siuntą“. Kitas žmogus atidarys failą programoje „Multi Parcels“ arba nuskaitys QR kodą."
+      },
+      {
+        "q": "Ar tai oficiali vežėjo programa?",
+        "a": "Ne. „Multi Parcels“ yra nepriklausoma programa, nesusijusi su jokiu vežėju."
+      }
+    ],
+    "write": "Rašykite adresu"
+  }
+}

@@ -1,0 +1,1 @@
+Ühenda vedajate kontod üks kord ja pakid lisanduvad ise - mitmelt numbrilt ühte loendisse. Rakendus tuletab pakki meelde, kui möödud pakiautomaadist või lähed koju.

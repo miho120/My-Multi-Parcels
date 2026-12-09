@@ -1,0 +1,121 @@
+{
+  "seo": {
+    "title": "Multi Parcels - paku izsekošanas lietotne iPhone tālrunim",
+    "description": "iPhone lietotne, kas pati izseko pakas no pārvadātāju kontiem un vairākiem numuriem. Atgādina par saņemšanu pie pakomāta un ceļā uz mājām. Bez reklāmām.",
+    "heading": "Automātiska sūtījumu izsekošana no daudziem pārvadātājiem"
+  },
+  "tagline": "Pievienojiet pārvadātāju kontus vienreiz, un pakas parādās pašas - no vairākiem tālruņa numuriem, vienā sarakstā. Lietotne atgādinās tās saņemt, kad iesiet garām pakomātam vai dosieties mājup.",
+  "labels": {
+    "features": "Ko prot",
+    "privacy": "Privātuma politika",
+    "support": "Palīdzība",
+    "contact": "Kontakti",
+    "store": "Lejupielādēt no App Store",
+    "soon": "Drīzumā App Store veikalā",
+    "languages": "Valodas",
+    "home": "Sākumlapa",
+    "independent": "Neatkarīga lietotne. Nav saistīta ne ar vienu pārvadātāju. Uzņēmumu nosaukumi pieder to īpašniekiem.",
+    "requires": "Nepieciešama iOS 26. Tikai iPhone.",
+    "updated": "Pēdējās izmaiņas"
+  },
+  "privacy": [
+    {
+      "h": "Īsumā",
+      "p": [
+        "Lietotnei Multi Parcels nav sava servera. Lietotnes izstrādātājs jūsu datus neievāc, nevar tiem piekļūt un nevienam tos nenodod. Lietotnē nav ne reklāmu, ne lietotāju izsekošanas rīku."
+      ]
+    },
+    {
+      "h": "Kas paliek tālrunī",
+      "p": [
+        "Tālruņa numuri un to nosaukumi, paku saraksts ar vēsturi, iestatījumi un vieta, kas atzīmēta kā mājas, tiek glabāti jūsu ierīcē.",
+        "Pārvadātāju kontu pierakstīšanās dati atrodas iOS atslēgu ķēdē un šo ierīci nepamet."
+      ]
+    },
+    {
+      "h": "iCloud",
+      "p": [
+        "Ja atstājat sinhronizāciju ieslēgtu, numuri, to nosaukumi, iestatījumi, kontu saraksts un manuāli pievienotās pakas nonāk jūsu privātajā iCloud. Tas ir jūsu Apple konts - lietotnes izstrādātājam tam nav piekļuves. Sinhronizāciju varat izslēgt lietotnes iestatījumos."
+      ]
+    },
+    {
+      "h": "Savienojumi ar pārvadātājiem",
+      "p": [
+        "Lai parādītu pakas, lietotne tieši savienojas ar to pārvadātāju pakalpojumiem, pie kuriem pierakstāties vai kuru sūtījuma numuru ievadāt. Tur nonāk tas pats, ko norādāt pašu pārvadātāju lietotnēs: tālruņa numurs vai e-pasta adrese, SMS kods, sūtījumu numuri.",
+        "Katrs pārvadātājs šos datus apstrādā saskaņā ar savu privātuma politiku."
+      ]
+    },
+    {
+      "h": "Atrašanās vieta",
+      "p": [
+        "Lietotne lūdz piekļuvi atrašanās vietai tikai tad, ja ieslēdzat vietas atgādinājumus (saņemšanas punkta tuvumā vai atgriežoties mājās) vai nodalījuma attālināto atvēršanu. Atrašanās vieta tiek pārbaudīta tālrunī.",
+        "Izņēmums: kad nodalījumu atverat attālināti, jūsu atrašanās vieta tiek nosūtīta pārvadātājam, jo to prasa tā pakalpojums."
+      ]
+    },
+    {
+      "h": "Paziņojumi un Face ID",
+      "p": [
+        "Paziņojumi tiek izveidoti tālrunī - lietotnei nav paziņojumu servera.",
+        "Face ID un Touch ID pārbauda sistēma iOS. Lietotne saņem tikai atbildi: jā vai nē."
+      ]
+    },
+    {
+      "h": "Pakas kopīgošana",
+      "p": [
+        "Kad kopīgojat paku, tikai jūs izvēlaties, kam un kā to sūtīt. Ziņā ir tikai šīs vienas pakas dati. Saņemšanas kods un jūsu tālruņa numurs tiek pievienoti tikai tad, ja to atzīmējat."
+      ]
+    },
+    {
+      "h": "Diagnostika",
+      "p": [
+        "Diagnostikas pārskats tiek izveidots tālrunī un to pamet tikai tad, ja jūs to kādam nosūtāt. Tālruņa numuri un kodi tajā ir paslēpti."
+      ]
+    },
+    {
+      "h": "Datu dzēšana",
+      "p": [
+        "Izdzēsiet lietotni, un dati no tālruņa pazudīs. iCloud kopiju varat izdzēst iCloud iestatījumos. Konti pie pārvadātājiem ir atsevišķi - tie jādzēš pie pārvadātāja."
+      ]
+    },
+    {
+      "h": "Izmaiņas",
+      "p": [
+        "Ja kaut kas mainīsies, šajā lapā parādīsies jauna versija ar jaunu datumu."
+      ]
+    }
+  ],
+  "support": {
+    "intro": "Biežāk uzdotie jautājumi. Ja atbildes šeit nav, rakstiet.",
+    "faq": [
+      {
+        "q": "Kā pievienot pakas?",
+        "a": "Pievienojiet tālruņa numuru un pēc tam pierakstieties pie pārvadātāja. Pakas parādīsies pašas. Atsevišķu sūtījumu varat pievienot arī pēc sūtījuma numura."
+      },
+      {
+        "q": "Kā darbojas atgādinājumi par saņemšanu?",
+        "a": "Lietotne atgādinās par paku trīs gadījumos: kad esat tuvu pakomātam vai saņemšanas punktam, kurā tā gaida, kad atgriežaties mājās un kad tuvojas saņemšanas termiņa beigas. To var ieslēgt Iestatījumos: Paziņojumi un Vietas atgādinājumi. Apkaimes uzrauga tālruņa sistēma - lietotne neizseko jūsu atrašanās vietu, un tai nav jābūt atvērtai."
+      },
+      {
+        "q": "Vai varu saņemt tuvinieka pakas?",
+        "a": "Jā, ar viņa piekrišanu. Pievienojiet viņa tālruņa numuru kā atsevišķu numuru un pierakstieties viņa kontā pie pārvadātāja, piemēram, ar SMS kodu, ko viņš saņems. Viņa pakas parādīsies pie jums ar savu nosaukumu un krāsu, un atgādinājumi palīdzēs tās saņemt pa ceļam."
+      },
+      {
+        "q": "Pārvadātājs lūdz pierakstīties vēlreiz",
+        "a": "Pārvadātāju sesijas beidzas. Atveriet cilni Numuri un pierakstieties vēlreiz."
+      },
+      {
+        "q": "Neredzu savu paku",
+        "a": "Pārbaudiet, vai numurs un pārvadātāja konts ir ieslēgti, un pavelciet sarakstu uz leju, lai to atsvaidzinātu. Daži pārvadātāji paku parāda tikai pēc nosūtīšanas."
+      },
+      {
+        "q": "Kā kopīgot paku?",
+        "a": "Atveriet paku un izvēlieties Kopīgot paku. Otrs cilvēks atvērs failu lietotnē Multi Parcels vai noskenēs QR kodu."
+      },
+      {
+        "q": "Vai šī ir pārvadātāja oficiālā lietotne?",
+        "a": "Nē. Multi Parcels ir neatkarīga lietotne, kas nav saistīta ne ar vienu pārvadātāju."
+      }
+    ],
+    "write": "Rakstiet uz adresi"
+  }
+}

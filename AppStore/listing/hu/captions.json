@@ -1,0 +1,41 @@
+{
+  "slides": [
+    {
+      "title": "Minden csomag. Egy lista.",
+      "text": "Automatikus csomagkövetés sok futárcégtől és több számról."
+    },
+    {
+      "title": "A csomagok maguktól megjelennek",
+      "text": "Elég egyszer társítani a fiókokat - a saját, a céges és a családtagok számához."
+    },
+    {
+      "title": "Átvétel útközben",
+      "text": "Emlékeztető, ha a csomagját őrző automata mellett jár, vagy hazafelé tart."
+    },
+    {
+      "title": "Átvételi kód kéznél",
+      "text": "Kód, QR, határidő és útvonal az automatához egyetlen képernyőn."
+    },
+    {
+      "title": "Csomagok a Főképernyőn",
+      "text": "A widgetek megmutatják, mi vehető át és mi van úton."
+    },
+    {
+      "title": "Csomag továbbadása",
+      "text": "Megoszthatja a családjával - átvételi kóddal vagy anélkül."
+    },
+    {
+      "title": "Az adatai Önnél maradnak",
+      "text": "Saját szerver és reklámok nélkül. Face ID-s appzárral."
+    }
+  ],
+  "demo": {
+    "shoes": "Futócipő",
+    "books": "Könyvek",
+    "catfood": "Macskaeledel",
+    "bike": "Biciklialkatrész",
+    "headphones": "Fejhallgató",
+    "lamp": "Asztali lámpa",
+    "gift": "Ajándék Katának"
+  }
+}

@@ -1,0 +1,28 @@
+Multi Parcels automātiski izseko pakas no daudziem pārvadātājiem un vairākiem tālruņa numuriem - vienā sarakstā. Un atgādina tās saņemt tad, kad jums ir pa ceļam: pie pakomāta, kurā gaida paka, vai pie pašām mājām.
+
+Pārvadātāju kontus pievienojat vienreiz, un pakas parādās pašas. Nav jāpārraksta sūtījumu numuri un nav jālēkā no lietotnes uz lietotni. Pievienojiet arī tuvinieka numuru, ar viņa piekrišanu - viņa pakas redzēsiet savā tālrunī un saņemsiet pa ceļam, vēl pirms pārnākat mājās.
+
+KO PROT
+- Automātiska paku izsekošana no pārvadātāju kontiem - jauni sūtījumi parādās paši
+- Vairāki tālruņa numuri reizē: privātais, darba, ģimenes - katram savs nosaukums un krāsa
+- Atgādinājums, kad ejat garām pakomātam vai saņemšanas punktam, kurā gaida paka
+- Atgādinājums, atgriežoties mājās, ja kaut kas vēl gaida saņemšanu
+- Atgādinājums pirms saņemšanas termiņa beigām
+- Saņemšanas kods un QR kods vienmēr pa rokai
+- Paziņojums par katru sūtījuma statusa maiņu
+- Nosūtītās un atgriežamās pakas blakus ienākošajām
+- Sūtījumu izsekošana pēc numura, ja jums nav konta pie pārvadātāja
+- Pakas kopīgošana ar citu cilvēku - ar saņemšanas kodu vai bez tā
+- Logrīki sākuma ekrānā un bloķēšanas ekrānā, bloķēšana ar Face ID
+- 23 valodas
+
+PĀRVADĀTĀJI
+Lietotne ir veidota pakām Polijā.
+Automātiski, kad pievienots konts: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Pēc sūtījuma numura: arī UPS un FedEx.
+
+PRIVĀTUMS
+Lietotnei nav sava servera. Pierakstīšanās dati paliek jūsu tālruņa atslēgu ķēdē, bet pakas - ierīcē. Numurus un iestatījumus starp ierīcēm var pārnest jūsu iCloud. Bez reklāmām un bez lietotāju izsekošanas.
+
+SVARĪGI
+Multi Parcels ir neatkarīga lietotne. Tā nav saistīta ne ar vienu pārvadātāju, un neviens no tiem to neatbalsta. Uzņēmumu nosaukumi pieder to īpašniekiem un ir minēti tikai tāpēc, lai būtu skaidrs, kuru pārvadātāju pakas var izsekot. Lietotne savienojas ar pārvadātājiem tāpat kā pašu pārvadātāju lietotnes, tāpēc, ja pārvadātājs kaut ko maina, daļa funkciju kādu laiku var nedarboties.

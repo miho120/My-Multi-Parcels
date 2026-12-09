@@ -1,0 +1,5 @@
+- Csomag megosztása mással - fájlként, üzenetben vagy QR-kóddal
+- Face ID-s appzár
+- 23 nyelvű felület
+- Kategóriákba rendezett beállítások
+- Bemutató az első indításkor

@@ -1,0 +1,121 @@
+{
+  "seo": {
+    "title": "Multi Parcels - automaatne paki jälgimine iPhone’is",
+    "description": "iPhone’i rakendus, mis jälgib pakke ise - vedajate kontodelt ja mitmelt numbrilt. Tuletab pakki meelde pakiautomaadi juures ja koduteel. Reklaamideta.",
+    "heading": "Automaatne paki jälgimine paljudelt vedajatelt"
+  },
+  "tagline": "Ühenda vedajate kontod üks kord ja pakid lisanduvad ise - mitmelt telefoninumbrilt ühte loendisse. Rakendus tuletab pakki meelde, kui möödud pakiautomaadist või lähed koju.",
+  "labels": {
+    "features": "Mida rakendus oskab",
+    "privacy": "Privaatsuspoliitika",
+    "support": "Abi",
+    "contact": "Kontakt",
+    "store": "Laadi alla App Store’ist",
+    "soon": "Peagi App Store’is",
+    "languages": "Keeled",
+    "home": "Avaleht",
+    "independent": "Sõltumatu rakendus. Ei ole seotud ühegi vedajaga. Ettevõtete nimed kuuluvad nende omanikele.",
+    "requires": "Vajab iOS 26. Ainult iPhone.",
+    "updated": "Viimati muudetud"
+  },
+  "privacy": [
+    {
+      "h": "Lühidalt",
+      "p": [
+        "Multi Parcelsil ei ole oma serverit. Rakenduse autor ei kogu sinu andmeid, ei pääse neile ligi ega anna neid kellelegi edasi. Rakenduses ei ole reklaame ega jälgimisvahendeid."
+      ]
+    },
+    {
+      "h": "Mis jääb telefoni",
+      "p": [
+        "Telefoninumbrid ja nende nimed, pakkide loend koos ajalooga, seaded ja koduks märgitud koht on salvestatud sinu seadmesse.",
+        "Vedajate kontode sisselogimisandmed on iOS-i võtmehoidjas ega lahku sellest seadmest."
+      ]
+    },
+    {
+      "h": "iCloud",
+      "p": [
+        "Kui jätad sünkroonimise sisse, liiguvad numbrid, nende nimed, seaded, kontode loend ja käsitsi lisatud pakid sinu privaatsesse iCloudi. See on sinu Apple’i konto - rakenduse autoril sellele ligipääsu ei ole. Sünkroonimise saad välja lülitada rakenduse seadetes."
+      ]
+    },
+    {
+      "h": "Ühendused vedajatega",
+      "p": [
+        "Pakkide näitamiseks ühendub rakendus otse nende vedajate teenustega, kelle juures sisse logid või kelle jälgimisnumbri sisestad. Sinna jõuab sama, mida sisestad nende enda rakendustes: telefoninumber või e-posti aadress, SMS-kood, jälgimisnumbrid.",
+        "Iga vedaja töötleb neid andmeid oma privaatsuspoliitika järgi."
+      ]
+    },
+    {
+      "h": "Asukoht",
+      "p": [
+        "Rakendus küsib asukohta ainult siis, kui lülitad sisse asukoha meeldetuletused (väljastuspunkti lähedal või koju jõudes) või kapi kaugavamise. Asukohta kontrollitakse telefonis.",
+        "Erand: kui avad kapi eemalt, edastatakse sinu asukoht vedajale, sest tema teenus nõuab seda."
+      ]
+    },
+    {
+      "h": "Märguanded ja Face ID",
+      "p": [
+        "Märguanded tekivad telefonis - rakendusel ei ole märguannete serverit.",
+        "Face ID-d ja Touch ID-d kontrollib iOS. Rakendus saab ainult vastuse: jah või ei."
+      ]
+    },
+    {
+      "h": "Paki jagamine",
+      "p": [
+        "Pakki jagades valid ise, kellele ja kuidas selle saadad. Sõnum sisaldab selle ühe paki andmeid. Uksekood ja sinu telefoninumber lisatakse ainult siis, kui need ise märgid."
+      ]
+    },
+    {
+      "h": "Diagnostika",
+      "p": [
+        "Diagnostikaaruanne koostatakse telefonis ja lahkub sealt ainult siis, kui saadad selle ise kellelegi. Telefoninumbrid ja koodid on selles peidetud."
+      ]
+    },
+    {
+      "h": "Andmete kustutamine",
+      "p": [
+        "Kustuta rakendus ja andmed kaovad telefonist. iCloudis oleva koopia saad kustutada iCloudi seadetes. Kontod vedajate juures on eraldi - need kustutatakse vedaja juures."
+      ]
+    },
+    {
+      "h": "Muudatused",
+      "p": [
+        "Kui midagi muutub, ilmub sellele lehele uus versioon uue kuupäevaga."
+      ]
+    }
+  ],
+  "support": {
+    "intro": "Kõige sagedasemad küsimused. Kui siit vastust ei leia, kirjuta meile.",
+    "faq": [
+      {
+        "q": "Kuidas pakke lisada?",
+        "a": "Lisa telefoninumber ja logi seejärel vedaja kontole sisse. Pakid ilmuvad ise. Üksiku saadetise saad lisada ka jälgimisnumbri järgi."
+      },
+      {
+        "q": "Kuidas kättesaamise meeldetuletused töötavad?",
+        "a": "Rakendus tuletab pakki meelde kolmes olukorras: kui oled pakiautomaadi või väljastuspunkti lähedal, kus pakk ootab, kui jõuad koju ja kui hoiuaeg hakkab lõppema. Sisse lülitad need Seadetes: Märguanded ja Asukoha meeldetuletused. Alasid jälgib telefoni süsteem - rakendus ei jälgi sinu asukohta ega pea olema avatud."
+      },
+      {
+        "q": "Kas saan lähedase pakke välja võtta?",
+        "a": "Jah, tema nõusolekul. Lisa tema telefoninumber eraldi numbrina ja logi sisse tema kontole vedaja juures, näiteks SMS-koodiga, mille ta saab. Tema pakid ilmuvad sinu juurde oma nime ja värviga ning meeldetuletused aitavad need tee pealt ära võtta."
+      },
+      {
+        "q": "Vedaja palub uuesti sisse logida",
+        "a": "Vedajate seansid aeguvad. Ava vaheleht „Numbrid“ ja logi uuesti sisse."
+      },
+      {
+        "q": "Ma ei näe oma pakki",
+        "a": "Kontrolli, kas number ja vedaja konto on sisse lülitatud, ning tõmba loendit värskendamiseks alla. Mõni vedaja näitab pakki alles pärast selle teele panemist."
+      },
+      {
+        "q": "Kuidas pakki jagada?",
+        "a": "Ava pakk ja vali „Jaga pakki“. Teine inimene avab faili Multi Parcelsis või skannib QR-koodi."
+      },
+      {
+        "q": "Kas see on vedaja ametlik rakendus?",
+        "a": "Ei. Multi Parcels on sõltumatu rakendus, mis ei ole seotud ühegi vedajaga."
+      }
+    ],
+    "write": "Kirjuta aadressile"
+  }
+}

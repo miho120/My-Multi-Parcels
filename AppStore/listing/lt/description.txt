@@ -1,0 +1,28 @@
+„Multi Parcels“ automatiškai seka daugelio vežėjų ir kelių telefono numerių siuntas - viename sąraše. Ir primena jas atsiimti tada, kai jums pakeliui: prie paštomato, kuriame laukia siunta, arba prie pat namų.
+
+Vežėjų paskyras prijungiate vieną kartą, ir siuntos atsiranda pačios. Nereikia nei perrašinėti siuntų numerių, nei šokinėti iš vienos programos į kitą. Pridėkite ir artimo žmogaus numerį, jam sutikus - jo siuntas matysite savo telefone ir atsiimsite pakeliui, dar neperžengę namų slenksčio.
+
+GALIMYBĖS
+- Automatinis siuntų sekimas iš vežėjų paskyrų - naujos siuntos atsiranda pačios
+- Keli telefono numeriai vienu metu: asmeninis, darbo, šeimos - kiekvienas su savo pavadinimu ir spalva
+- Priminimas, kai einate pro paštomatą ar atsiėmimo punktą, kuriame laukia siunta
+- Priminimas grįžus namo, jei kas nors dar laukia atsiėmimo
+- Priminimas prieš baigiantis atsiėmimo terminui
+- Atsiėmimo kodas ir QR kodas visada po ranka
+- Pranešimas apie kiekvieną siuntos būsenos pokytį
+- Išsiųstos siuntos ir grąžinimai šalia gaunamų
+- Sekimas pagal siuntos numerį, kai neturite paskyros pas vežėją
+- Siuntos bendrinimas su kitu žmogumi - su atsiėmimo kodu arba be jo
+- Valdikliai pradžios ekrane ir užrakintame ekrane, „Face ID“ užraktas
+- 23 kalbos
+
+VEŽĖJAI
+Programa sukurta siuntoms Lenkijoje.
+Automatiškai, prijungus paskyrą: „InPost“, „DPD“, „DHL“, „GLS“, „ORLEN Paczka“, „Pocztex“, „Allegro“.
+Pagal siuntos numerį: taip pat „UPS“ ir „FedEx“.
+
+PRIVATUMAS
+Programa neturi savo serverio. Prisijungimo duomenys lieka jūsų telefono raktinėje, o siuntos - įrenginyje. Numerius ir nustatymus iš vieno įrenginio į kitą gali perkelti jūsų „iCloud“. Be reklamų ir be naudotojų sekimo.
+
+SVARBU
+„Multi Parcels“ yra nepriklausoma programa. Ji nesusijusi su jokiu vežėju ir nė vienas iš jų jos neremia. Įmonių pavadinimai priklauso jų savininkams ir minimi tik tam, kad būtų aišku, kurių vežėjų siuntas galima sekti. Programa jungiasi prie vežėjų taip pat, kaip jų pačių programos, todėl vežėjui ką nors pakeitus dalis funkcijų gali laikinai neveikti.

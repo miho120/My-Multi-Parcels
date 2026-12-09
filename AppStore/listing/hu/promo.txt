@@ -1,0 +1,1 @@
+Elég egyszer társítani a futárcégeket, és a csomagok maguktól megjelennek - több számról, egy listán. Az app emlékeztet az átvételre az automatánál és hazafelé menet.

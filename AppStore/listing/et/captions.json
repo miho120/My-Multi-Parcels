@@ -1,0 +1,41 @@
+{
+  "slides": [
+    {
+      "title": "Kõik pakid. Üks loend.",
+      "text": "Automaatne paki jälgimine paljudelt vedajatelt ja mitmelt numbrilt."
+    },
+    {
+      "title": "Pakid lisanduvad ise",
+      "text": "Ühenda vedajate kontod üks kord - enda, töö ja lähedaste numbril."
+    },
+    {
+      "title": "Võta pakk tee pealt ära",
+      "text": "Meeldetuletus, kui möödud pakiautomaadist, kus pakk ootab, või lähed koju."
+    },
+    {
+      "title": "Uksekood käepärast",
+      "text": "Kood, QR, hoiuaeg ja tee pakiautomaadini ühel ekraanil."
+    },
+    {
+      "title": "Pakid avakuval",
+      "text": "Vidinad näitavad, mis on ootel ja mis teel."
+    },
+    {
+      "title": "Anna pakk edasi",
+      "text": "Jaga seda lähedastega - uksekoodiga või ilma."
+    },
+    {
+      "title": "Sinu andmed jäävad sulle",
+      "text": "Oma serverita ja reklaamideta. Face ID lukuga."
+    }
+  ],
+  "demo": {
+    "shoes": "Jooksutossud",
+    "books": "Raamatud",
+    "catfood": "Kassitoit",
+    "bike": "Jalgrattaosad",
+    "headphones": "Kõrvaklapid",
+    "lamp": "Laualamp",
+    "gift": "Kingitus Marile"
+  }
+}

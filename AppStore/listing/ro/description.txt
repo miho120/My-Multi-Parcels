@@ -1,0 +1,28 @@
+Multi Parcels urmărește automat coletele de la mai mulți transportatori și de pe mai multe numere de telefon - într-o singură listă. Și vă reamintește să le ridicați când vă sunt în drum: lângă lockerul în care așteaptă un colet sau chiar înainte să ajungeți acasă.
+
+Conectați conturile de transportator o singură dată, iar coletele apar singure. Fără să copiați numere de urmărire și fără să deschideți mai multe aplicații. Adăugați și numărul unei persoane apropiate, cu acordul ei - îi vedeți coletele pe telefonul dvs. și le ridicați în drum, înainte să intrați în casă.
+
+CE ȘTIE SĂ FACĂ
+- Urmărire automată a coletelor din conturile de transportator - coletele noi apar singure
+- Mai multe numere de telefon deodată: personal, de serviciu, al familiei - fiecare cu propriul nume și propria culoare
+- Reamintire când treceți pe lângă lockerul sau punctul în care așteaptă un colet
+- Reamintire la întoarcerea acasă, dacă mai aveți ceva de ridicat
+- Reamintire înainte să expire termenul de ridicare
+- Codul de ridicare și codul QR, mereu la îndemână
+- Notificare la fiecare schimbare de status a coletului
+- Coletele trimise și retururile, alături de cele pe care le primiți
+- Urmărire după numărul coletului, când nu aveți cont la transportator
+- Partajarea unui colet cu altcineva - cu sau fără codul de ridicare
+- Widgeturi pe ecranul principal și pe ecranul de blocare, blocare cu Face ID
+- 23 de limbi
+
+TRANSPORTATORI
+Aplicația este făcută pentru coletele din Polonia.
+Automat, după conectarea contului: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+După numărul de urmărire: în plus, UPS și FedEx.
+
+CONFIDENȚIALITATE
+Aplicația nu are server propriu. Datele de autentificare rămân în portcheiul telefonului dvs., iar coletele - pe dispozitiv. Numerele și configurările pot trece de pe un dispozitiv pe altul prin iCloud-ul dvs. Fără reclame și fără urmărirea activității dvs.
+
+BINE DE ȘTIUT
+Multi Parcels este o aplicație independentă. Nu este afiliată niciunui transportator și nu este susținută de niciunul dintre ei. Numele companiilor aparțin proprietarilor lor și apar doar ca să știți ale cui colete le puteți urmări. Aplicația se conectează la transportatori la fel ca aplicațiile lor, așa că, atunci când un transportator schimbă ceva, unele funcții pot să nu meargă o vreme.

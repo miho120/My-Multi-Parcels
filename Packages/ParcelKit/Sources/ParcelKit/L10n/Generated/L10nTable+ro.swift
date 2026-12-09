@@ -943,7 +943,7 @@ Afișați în listă
 Pokaż
 Afișați
 Pokaż kod
-Afișați codul
+Cod
 Pokaż kod QR na pełnym ekranie
 Afișați codul QR pe tot ecranul
 Pokaż mniej

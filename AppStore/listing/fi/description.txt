@@ -1,0 +1,28 @@
+Multi Parcels seuraa pakettejasi automaattisesti - monelta kuljetusyhtiöltä ja useasta puhelinnumerosta, yhdellä listalla. Ja se muistuttaa noudosta juuri silloin, kun paketti on matkasi varrella: automaatilla, jossa se odottaa, tai juuri ennen kotiovea.
+
+Yhdistät kuljetusyhtiöiden tilit kerran, ja paketit ilmestyvät listalle itsestään. Seurantakoodeja ei tarvitse näppäillä, eikä sovelluksesta toiseen tarvitse hyppiä. Lisää myös läheisesi numero, hänen luvallaan - näet hänen pakettinsa omassa puhelimessasi ja noudat ne matkan varrelta, ennen kuin astut ovesta sisään.
+
+MITÄ SOVELLUS OSAA
+- Automaattinen pakettien seuranta kuljetusyhtiöiden tileiltä - uudet lähetykset ilmestyvät itsestään
+- Monta puhelinnumeroa kerralla: oma, työ, perhe - jokaisella oma nimi ja väri
+- Muistutus, kun ohitat automaatin tai noutopisteen, jossa paketti odottaa
+- Muistutus kotiin palatessa, jos jotain on vielä noutamatta
+- Muistutus ennen noutoajan päättymistä
+- Noutokoodi ja QR-koodi aina käsillä
+- Ilmoitus jokaisesta tilamuutoksesta
+- Lähetetyt paketit ja palautukset saapuvien rinnalla
+- Seuranta seurantakoodilla, kun sinulla ei ole tiliä kuljetusyhtiöllä
+- Paketin jakaminen toiselle - noutokoodin kanssa tai ilman
+- Widgetit Koti-valikossa ja lukitulla näytöllä, Face ID -lukitus
+- 23 kieltä
+
+KULJETUSYHTIÖT
+Sovellus on tehty Puolassa kulkevia paketteja varten.
+Automaattisesti, kun tili on yhdistetty: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Seurantakoodilla: myös UPS ja FedEx.
+
+TIETOSUOJA
+Sovelluksella ei ole omaa palvelinta. Kirjautumistiedot pysyvät puhelimesi avainnipussa ja paketit laitteessasi. Numerot ja asetukset voivat siirtyä laitteidesi välillä oman iCloudisi kautta. Ei mainoksia, eikä sinua seurata.
+
+HYVÄ TIETÄÄ
+Multi Parcels on riippumaton sovellus. Se ei ole sidoksissa mihinkään kuljetusyhtiöön eikä minkään kuljetusyhtiön tukema. Yritysten nimet kuuluvat omistajilleen ja näkyvät vain siksi, että olisi selvää, kenen paketteja voi seurata. Sovellus on yhteydessä kuljetusyhtiöihin samalla tavalla kuin niiden omat sovellukset, joten kun kuljetusyhtiö muuttaa jotain, osa toiminnoista voi olla hetken poissa käytöstä.

@@ -943,7 +943,7 @@ Prikaži na seznamu
 Pokaż
 Prikaži
 Pokaż kod
-Prikaži kodo
+Koda
 Pokaż kod QR na pełnym ekranie
 Prikaži kodo QR čez cel zaslon
 Pokaż mniej

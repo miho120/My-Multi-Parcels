@@ -943,7 +943,7 @@ Rodyti sąraše
 Pokaż
 Rodyti
 Pokaż kod
-Rodyti kodą
+Kodas
 Pokaż kod QR na pełnym ekranie
 Rodyti QR kodą per visą ekraną
 Pokaż mniej

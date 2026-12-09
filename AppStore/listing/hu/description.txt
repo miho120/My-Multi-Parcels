@@ -1,0 +1,28 @@
+A Multi Parcels automatikusan követi a csomagokat - sok futárcégtől és több telefonszámról, egyetlen listán. És akkor emlékeztet az átvételre, amikor épp útba esik: az automatánál, ahol a csomag várja, vagy közvetlenül hazaérkezés előtt.
+
+Elég egyszer társítani a futárcégeknél lévő fiókokat, és a csomagok maguktól megjelennek. Nem kell csomagszámokat begépelni, és nem kell több app között ugrálni. Hozzáadhatja egy családtagja számát is, az ő beleegyezésével - a csomagjait a saját telefonján látja, és útközben átveheti őket, még mielőtt belépne az ajtón.
+
+MIT TUD
+- Automatikus csomagkövetés a futárcégeknél lévő fiókokból - az új küldemények maguktól megjelennek
+- Több telefonszám egyszerre: magán, céges, családi - mindegyik saját névvel és színnel
+- Emlékeztető, amikor elhalad az automata vagy átvételi pont mellett, ahol csomag várja
+- Emlékeztető hazaérkezéskor, ha még vár valami átvételre
+- Emlékeztető az átvételi határidő lejárta előtt
+- Átvételi kód és QR-kód mindig kéznél
+- Értesítés minden állapotváltozásról
+- Kimenő csomagok és visszaküldések a bejövők mellett
+- Követés csomagszám alapján, ha nincs fiókja a futárcégnél
+- Csomag megosztása mással - átvételi kóddal vagy anélkül
+- Widgetek a Főképernyőn és a zárolási képernyőn, Face ID-s appzár
+- 23 nyelv
+
+FUTÁRCÉGEK
+Az app a lengyelországi csomagokhoz készült.
+Automatikusan, a fiók társítása után: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Csomagszám alapján: UPS és FedEx is.
+
+ADATVÉDELEM
+Az appnak nincs saját szervere. A bejelentkezési adatok a telefonja kulcskarikáján maradnak, a csomagok pedig az eszközén. A számokat és a beállításokat a saját iCloudja viheti át az eszközei között. Reklámok és nyomkövetés nélkül.
+
+JÓ TUDNI
+A Multi Parcels független app. Egyetlen futárcéggel sem áll kapcsolatban, és egyik sem támogatja. A cégnevek a tulajdonosaikat illetik, és csak azért szerepelnek, hogy látható legyen, kinek a csomagjai követhetők. Az app ugyanúgy kapcsolódik a futárcégekhez, mint azok saját appjai, ezért ha egy futárcég változtat valamin, egyes funkciók átmenetileg nem működhetnek.
