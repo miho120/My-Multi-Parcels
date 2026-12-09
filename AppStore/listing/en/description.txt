@@ -1,0 +1,26 @@
+Multi Parcels brings parcels from several phone numbers and many carriers into one list.
+
+Got a personal number and a work one? Collecting parcels for your family? No more jumping between apps. Everything is in one place - with the pickup code, the deadline and a map.
+
+WHAT IT DOES
+- Several phone numbers at once, each with its own name and colour
+- Parcels from your carrier accounts show up by themselves, no tracking numbers to type
+- Pickup code and QR code always at hand
+- A notification for every status change
+- A reminder when you are near the pickup point or on your way home
+- Sent parcels and returns next to the ones you receive
+- Share a parcel with someone else - with or without the pickup code
+- Face ID lock
+- Widgets for the Home Screen and Lock Screen
+- 23 languages
+
+CARRIERS
+The app is made for parcels in Poland.
+With an account login: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+By tracking number: UPS and FedEx as well.
+
+PRIVACY
+The app has no server of its own. Logins stay in the keychain of your phone and parcels stay on your device. Your numbers and settings can travel between devices through your own iCloud. No ads, no tracking.
+
+GOOD TO KNOW
+Multi Parcels is an independent app. It is not affiliated with or endorsed by any carrier. Company names belong to their owners and appear only to show whose parcels you can track. The app talks to carriers the same way their own apps do, so when a carrier changes something, some features may stop working for a while.

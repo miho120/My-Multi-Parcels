@@ -1,0 +1,5 @@
+- Udostępnianie paczki innej osobie - plikiem, wiadomością albo kodem QR
+- Blokada aplikacji Face ID
+- 23 języki interfejsu
+- Ustawienia uporządkowane w kategorie
+- Samouczek przy pierwszym uruchomieniu

@@ -570,6 +570,8 @@ struct DataSettingsPage: View {
 struct AboutSettingsPage: View {
     @Environment(AppStore.self) private var store
     @Environment(AppSession.self) private var session
+    /// Zapisany wybór trybu demonstracyjnego; działa od następnego uruchomienia aplikacji.
+    @State private var demoMode: Bool = UserDefaults.standard.bool(forKey: LaunchOptions.demoKey)
 
     var body: some View {
         Form {
@@ -603,6 +605,21 @@ struct AboutSettingsPage: View {
                     session.replayOnboarding()
                 } label: {
                     Label(L("Pokaż samouczek jeszcze raz"), systemImage: "sparkles")
+                }
+            }
+            .dsFormRow()
+
+            Section {
+                Toggle(L("Tryb demonstracyjny"), isOn: $demoMode)
+                    .onChange(of: demoMode) { _, enabled in
+                        UserDefaults.standard.set(enabled, forKey: LaunchOptions.demoKey)
+                    }
+                Text(L("Przykładowe paczki zamiast Twoich. Twoje dane zostają nietknięte, a aplikacja nie łączy się z siecią."))
+                    .font(DSFont.secondary)
+                    .foregroundStyle(DS.text2)
+                if demoMode != store.isDemo {
+                    Label(L("Zamknij aplikację i otwórz ją ponownie, żeby zmiana zadziałała."), systemImage: "arrow.clockwise")
+                        .font(DSFont.secondary)
                 }
             }
             .dsFormRow()

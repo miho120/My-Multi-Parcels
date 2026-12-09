@@ -1,0 +1,108 @@
+{
+  "tagline": "Wszystkie paczki z kilku numerów telefonu na jednej liście.",
+  "labels": {
+    "features": "Co potrafi",
+    "privacy": "Polityka prywatności",
+    "support": "Pomoc",
+    "contact": "Kontakt",
+    "store": "Pobierz z App Store",
+    "soon": "Wkrótce w App Store",
+    "languages": "Języki",
+    "home": "Strona główna",
+    "independent": "Niezależna aplikacja. Nie jest powiązana z żadnym przewoźnikiem. Nazwy firm należą do ich właścicieli.",
+    "requires": "Wymaga iOS 26. Tylko iPhone.",
+    "updated": "Ostatnia zmiana"
+  },
+  "privacy": [
+    {
+      "h": "W skrócie",
+      "p": [
+        "Multi Parcels nie ma własnego serwera. Twórca aplikacji nie zbiera Twoich danych, nie ma do nich dostępu i nikomu ich nie przekazuje. W aplikacji nie ma reklam ani narzędzi śledzących."
+      ]
+    },
+    {
+      "h": "Co zostaje na telefonie",
+      "p": [
+        "Numery telefonów i ich nazwy, lista paczek z historią, ustawienia i miejsce oznaczone jako dom są zapisane na Twoim urządzeniu.",
+        "Loginy do kont przewoźników są w pęku kluczy iOS i nie opuszczają tego urządzenia."
+      ]
+    },
+    {
+      "h": "iCloud",
+      "p": [
+        "Jeśli zostawisz synchronizację włączoną, numery, ich nazwy, ustawienia, lista kont i paczki dodane ręcznie trafiają do Twojego prywatnego iCloud. To Twoje konto Apple - twórca aplikacji nie ma do niego dostępu. Synchronizację wyłączysz w ustawieniach aplikacji."
+      ]
+    },
+    {
+      "h": "Połączenia z przewoźnikami",
+      "p": [
+        "Żeby pokazać paczki, aplikacja łączy się bezpośrednio z serwisami przewoźników, u których się zalogujesz albo których numer przesyłki podasz. Trafia tam to samo, co podajesz w ich własnych aplikacjach: numer telefonu albo e-mail, kod z SMS-a, numery przesyłek.",
+        "Każdy przewoźnik przetwarza te dane według własnej polityki prywatności."
+      ]
+    },
+    {
+      "h": "Lokalizacja",
+      "p": [
+        "Aplikacja pyta o lokalizację tylko wtedy, gdy włączysz przypomnienia w pobliżu punktu odbioru albo zdalne otwieranie skrytki. Położenie jest sprawdzane na telefonie.",
+        "Wyjątek: gdy zdalnie otwierasz skrytkę, Twoje położenie trafia do przewoźnika, bo wymaga tego jego usługa."
+      ]
+    },
+    {
+      "h": "Powiadomienia i Face ID",
+      "p": [
+        "Powiadomienia powstają na telefonie - aplikacja nie ma serwera powiadomień.",
+        "Face ID i Touch ID sprawdza system iOS. Aplikacja dostaje tylko odpowiedź: tak albo nie."
+      ]
+    },
+    {
+      "h": "Udostępnianie paczki",
+      "p": [
+        "Gdy udostępniasz paczkę, sam wybierasz, komu i jak ją wysyłasz. Wiadomość zawiera dane tej jednej paczki. Kod odbioru i Twój numer telefonu są dołączane tylko wtedy, gdy to zaznaczysz."
+      ]
+    },
+    {
+      "h": "Diagnostyka",
+      "p": [
+        "Raport diagnostyczny powstaje na telefonie i opuszcza go tylko wtedy, gdy sam go komuś wyślesz. Numery telefonów i kody są w nim ukryte."
+      ]
+    },
+    {
+      "h": "Usuwanie danych",
+      "p": [
+        "Usuń aplikację, a dane znikną z telefonu. Kopię w iCloud usuniesz w ustawieniach iCloud. Konta u przewoźników są osobne - usuwa się je u przewoźnika."
+      ]
+    },
+    {
+      "h": "Zmiany",
+      "p": [
+        "Gdy coś się zmieni, na tej stronie pojawi się nowa wersja z nową datą."
+      ]
+    }
+  ],
+  "support": {
+    "intro": "Najczęstsze pytania. Jeśli nie ma tu odpowiedzi, napisz.",
+    "faq": [
+      {
+        "q": "Jak dodać paczki?",
+        "a": "Dodaj numer telefonu, a potem zaloguj się do przewoźnika. Paczki pojawią się same. Pojedynczą przesyłkę dodasz też po numerze."
+      },
+      {
+        "q": "Przewoźnik prosi o ponowne logowanie",
+        "a": "Sesje przewoźników wygasają. Wejdź w zakładkę Numery i zaloguj się jeszcze raz."
+      },
+      {
+        "q": "Nie widzę swojej paczki",
+        "a": "Sprawdź, czy numer i konto przewoźnika są włączone, i pociągnij listę w dół, żeby ją odświeżyć. Niektórzy przewoźnicy pokazują paczkę dopiero po nadaniu."
+      },
+      {
+        "q": "Jak udostępnić paczkę?",
+        "a": "Otwórz paczkę i wybierz Udostępnij paczkę. Druga osoba otworzy plik w Multi Parcels albo zeskanuje kod QR."
+      },
+      {
+        "q": "Czy to oficjalna aplikacja przewoźnika?",
+        "a": "Nie. Multi Parcels to niezależna aplikacja, niepowiązana z żadnym przewoźnikiem."
+      }
+    ],
+    "write": "Napisz na adres"
+  }
+}

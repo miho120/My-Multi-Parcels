@@ -44,10 +44,10 @@ public struct Compartment: Sendable, Equatable {
     public var positionText: String? {
         var parts: [String] = []
         if let side {
-            parts.append("strona \(side)")
+            parts.append(L("strona \(side)"))
         }
         if let column {
-            parts.append("kolumna \(column)")
+            parts.append(L("kolumna \(column)"))
         }
         if let row {
             parts.append(rowCountsFromTop ? L("\(row). skrytka od góry") : L("rząd \(row)"))

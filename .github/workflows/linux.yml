@@ -40,6 +40,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 tools/validate_pbxproj.py
+      - name: Tłumaczenia interfejsu (komplet i wstawki we wszystkich językach)
+        run: python3 tools/l10n.py check
+      - name: Teksty strony w App Store (limity, myślniki, komplet plików)
+        run: python3 tools/store.py check
       - name: Skrypty wysyłki do TestFlight
         run: |
           python3 tools/test_asc.py

@@ -40,7 +40,27 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
 - **Widżety** na ekran początkowy (mały, średni, duży) i ekran blokady: paczki do odbioru i w drodze
   ze wszystkich numerów, z etykietą numeru i terminem; stuknięcie otwiera paczkę w aplikacji.
 - **Skróty**: akcja „Odśwież paczki” do własnych automatyzacji.
-- Eksport/import konfiguracji, dziennik synchronizacji, tryb demo.
+- **Udostępnianie paczki** innej osobie: plik `.mmparcel` (AirDrop, WhatsApp, Wiadomości, e-mail), zwykły tekst
+  albo kod QR. Odbiorca otwiera plik w swoim Multi Parcels i paczka trafia na jego listę — z kodem odbioru
+  albo bez, zależnie od wyboru nadawcy. Na liście paczek jej znacznikiem jest numer telefonu osoby, która ją
+  udostępniła; w zakładce „Numery” ten numer się nie pojawia. Wiadomość z paczką można też wkleić
+  w „Dodaj paczkę”.
+- **Blokada aplikacji**: otwarcie dopiero po Face ID / Touch ID (z kodem urządzenia w zapasie), pusty ekran
+  w przełączniku aplikacji, osobne przełączniki dla kodów odbioru w powiadomieniach i w CarPlay.
+- **CarPlay**: widżet „Paczki” działa od razu; pełny ekran aplikacji w aucie (lista, karta paczki, nawigacja
+  do punktu, otwarcie skrytki) czeka na zgodę Apple — patrz [docs/CARPLAY.md](docs/CARPLAY.md).
+- **23 języki**: polski, angielski, ukraiński, czeski, słowacki, niemiecki, francuski, hiszpański, włoski,
+  portugalski, niderlandzki, szwedzki, duński, fiński, grecki, węgierski, rumuński, bułgarski, chorwacki,
+  słoweński, litewski, łotewski i estoński. Domyślnie język systemu, wybór w *Ustawienia → Język*.
+  Jak dodawać i sprawdzać tłumaczenia: [Localization/README.md](Localization/README.md).
+- **Samouczek** przy pierwszym uruchomieniu: krok po kroku dodaje numer, loguje do przewoźnika, pyta
+  o powiadomienia i blokadę; można go pominąć i odtworzyć z *Ustawienia → O aplikacji*.
+- **Ustawienia w kategoriach**: powiadomienia, przypomnienia o miejscu, lista paczek, sprawdzanie, wygląd,
+  język, blokada, zakładka Numery, CarPlay, dane i iCloud, o aplikacji.
+- Eksport/import konfiguracji, dziennik synchronizacji, tryb demonstracyjny (*Ustawienia → O aplikacji*).
+
+Strona aplikacji w App Store (teksty w 23 językach, grafiki, polityka prywatności, lista kroków publikacji):
+[AppStore/README.md](AppStore/README.md).
 
 ## Przewoźnicy
 

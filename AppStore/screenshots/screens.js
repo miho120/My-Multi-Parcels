@@ -1,0 +1,235 @@
+// Makiety ekranów aplikacji do grafik w App Store. Teksty interfejsu pochodzą z tłumaczeń aplikacji
+// (Localization/<język>.json), przykładowe nazwy paczek z AppStore/listing/<język>/captions.json.
+// Wszystkie rysunki (ikony, mapa, ramka) są własne — bez znaków przewoźników i bez ikon systemowych.
+'use strict';
+
+const CARRIERS = {
+  inpost: { code: 'INP', bg: '#FFCB04', fg: '#1D1D1B', name: 'InPost' },
+  dpd: { code: 'DPD', bg: '#DC0032', fg: '#FFFFFF', name: 'DPD' },
+  dhl: { code: 'DHL', bg: '#FFCC00', fg: '#D40511', name: 'DHL' },
+  orlen: { code: 'ORL', bg: '#D81E04', fg: '#FFFFFF', name: 'ORLEN Paczka' },
+  gls: { code: 'GLS', bg: '#061AB1', fg: '#FFFFFF', name: 'GLS' },
+  pocztex: { code: 'PX', bg: '#D52B1E', fg: '#FFFFFF', name: 'Pocztex' },
+  allegro: { code: 'ALG', bg: '#FF5A00', fg: '#FFFFFF', name: 'Allegro' },
+};
+
+const QR_ROWS = ["1111111010101010101111111","1000001000001001001000001","1011101011001111101011101","1011101000100110001011101","1011101010111001101011101","1000001000111110001000001","1111111010101010101111111","0000000001100001100000000","0100101001110001110010101","1000000110011101000101000","1001101111001011001000110","1101010001001101011011010","0000111111100000111100001","0101100001010010010100100","1010111000111100001111000","1000100111000001101001111","1010101110101010111111011","0000000000100100100011101","1111111000101101101011010","1000001000001011100010100","1011101010100010111110110","1011101000001000011010000","1011101001111011000001111","1000001010001110100111010","1111111000011001010000111"];
+
+function esc(text) {
+  return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function qr() {
+  const n = QR_ROWS.length;
+  let cells = '';
+  QR_ROWS.forEach((row, y) => {
+    [...row].forEach((bit, x) => { if (bit === '1') cells += `<rect x="${x}" y="${y}" width="1.03" height="1.03"/>`; });
+  });
+  return `<svg viewBox="0 0 ${n} ${n}" fill="#0c0c0d" shape-rendering="crispEdges">${cells}</svg>`;
+}
+
+const stroke = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
+const ICON = {
+  search: `<svg viewBox="0 0 20 20" ${stroke} stroke-width="2.2"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>`,
+  filter: `<svg viewBox="0 0 20 20" ${stroke} stroke-width="1.8"><path d="M3 6h14M5.5 10h9M8 14h4"/></svg>`,
+  plus: `<svg viewBox="0 0 20 20" ${stroke} stroke-width="1.9"><path d="M10 3.5v13M3.5 10h13"/></svg>`,
+  back: `<svg viewBox="0 0 20 20" ${stroke} stroke-width="2.1"><path d="M12.5 4L6.5 10l6 6"/></svg>`,
+  dots: `<svg viewBox="0 0 20 20" fill="currentColor"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg>`,
+  chev: `<svg class="chev" viewBox="0 0 12 12" ${stroke} stroke-width="1.6"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>`,
+  x: `<svg viewBox="0 0 12 12" ${stroke} stroke-width="1.8"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>`,
+  box: `<svg viewBox="0 0 26 24" fill="currentColor"><path d="M13 2.2l9 4.6-9 4.6-9-4.6z"/><path d="M3.4 8.6l8.7 4.5v9L3.4 17.6z" opacity=".78"/><path d="M22.6 8.6l-8.7 4.5v9l8.7-4.5z" opacity=".56"/></svg>`,
+  people: `<svg viewBox="0 0 26 24" fill="currentColor"><circle cx="9" cy="8" r="4"/><path d="M1.5 20.5c0-4.2 3.3-6.8 7.5-6.8s7.5 2.6 7.5 6.8z"/><circle cx="18.6" cy="8.6" r="3.3" opacity=".7"/><path d="M17.6 13.8c3.8-.3 7 2.1 7 6.7h-6.3c0-2.800-.2-5-.7-6.7z" opacity=".7"/></svg>`,
+  gear: `<svg viewBox="0 0 26 24"><circle cx="13" cy="12" r="7.6" fill="none" stroke="currentColor" stroke-width="4.4" stroke-dasharray="3.6 2.37"/><circle cx="13" cy="12" r="5.8" fill="none" stroke="currentColor" stroke-width="3.6"/></svg>`,
+  pin: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.5"><path d="M9 16s5-4.6 5-8.6A5 5 0 004 7.4C4 11.400 9 16 9 16z"/><circle cx="9" cy="7.4" r="1.8"/></svg>`,
+  clock: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.5"><circle cx="9" cy="9" r="6.6"/><path d="M9 5.2V9l2.6 1.6"/></svg>`,
+  qrmini: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.6"><rect x="2.5" y="2.5" width="5" height="5" rx="1"/><rect x="10.500" y="2.5" width="5" height="5" rx="1"/><rect x="2.5" y="10.5" width="5" height="5" rx="1"/><path d="M10.500 10.500h2v2M15.5 10.500v0M10.500 15.5h0M15.5 13.5v2h-2"/></svg>`,
+  arrow: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.7"><path d="M15.5 2.5L8 16l-1.300-5.700L1 9z"/></svg>`,
+  copy: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.5"><rect x="6" y="6" width="9" height="10" rx="2"/><path d="M12 6V4a2 2 0 00-2-2H5a2 2 0 00-2 2v7a2 2 0 002 2h1"/></svg>`,
+  send: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.7"><path d="M9 11.500V2.500M5.500 5.500L9 2l3.500 3.500M3.500 9.500v4.500a1.500 1.500 0 001.500 1.500h8a1.500 1.500 0 001.500-1.500V9.500"/></svg>`,
+  text: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.6"><path d="M3 4.500h12a1 1 0 011 1v6a1 1 0 01-1 1H8l-3.500 3v-3H3a1 1 0 01-1-1v-6a1 1 0 011-1z"/></svg>`,
+  padlock: `<svg class="padlock" viewBox="0 0 20 20" ${stroke} stroke-width="1.8"><rect x="4" y="9" width="12" height="8.500" rx="2.200"/><path d="M6.800 9V6.500a3.200 3.200 0 016.400 0V9"/></svg>`,
+  status: `<svg viewBox="0 0 76 13" fill="currentColor"><rect x="0" y="8" width="3.200" height="5" rx=".8"/><rect x="5" y="5.500" width="3.200" height="7.500" rx=".8"/><rect x="10" y="3" width="3.200" height="10" rx=".8"/><rect x="15" y="0" width="3.200" height="13" rx=".8"/><path d="M33.500 2.300c2.600 0 4.900 1 6.600 2.700l-1.300 1.400a7.400 7.400 0 00-10.600 0l-1.300-1.400a9.300 9.300 0 016.600-2.700zm0 3.700c1.500 0 2.900.6 3.900 1.600l-1.300 1.400a3.700 3.700 0 00-5.200 0l-1.300-1.400c1-1 2.400-1.600 3.900-1.600zm0 3.700c.6 0 1.100.2 1.500.6l-1.500 1.700-1.500-1.700c.4-.4.900-.6 1.500-.6z"/><rect x="48.500" y=".500" width="23" height="12" rx="3.600" fill="none" stroke="currentColor" opacity=".4"/><rect x="50.300" y="2.300" width="19.400" height="8.400" rx="2.200"/><path d="M73.300 4.500v4c.9-.3 1.500-1.100 1.500-2s-.6-1.700-1.500-2z" opacity=".45"/></svg>`,
+};
+
+// Znaczki statusów (własne): do odbioru, w doręczeniu, w drodze.
+const STATUS = {
+  ready: `<svg class="dot14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="7" fill="#F0B429"/><path d="M7 3.600v6M4.500 7.300L7 9.800l2.500-2.500" fill="none" stroke="#3a2a00" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  delivery: `<svg class="dot14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="#535ED6" stroke-width="1.600"/><path d="M7 7V3.200A3.800 3.800 0 113.200 7z" fill="#535ED6"/></svg>`,
+  transit: `<svg class="dot14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="#535ED6" stroke-width="1.600"/><path d="M7 7V3.200A3.800 3.800 0 0110.800 7z" fill="#535ED6"/></svg>`,
+};
+
+function tile(carrier, size) {
+  const c = CARRIERS[carrier];
+  return `<div class="tile ${size || ''}" style="background:${c.bg};color:${c.fg}">${c.code}</div>`;
+}
+
+function statusBar() {
+  return `<div class="statusbar"><span class="time">9:41</span>${ICON.status}</div>`;
+}
+
+function tabBar(c, active) {
+  const tabs = [['parcels', ICON.box, c.t('Paczki'), 2], ['numbers', ICON.people, c.t('Numery'), 0], ['settings', ICON.gear, c.t('Ustawienia'), 0]];
+  return `<div class="tabbar">${tabs.map(([id, icon, label, badge]) =>
+    `<div class="tab ${id === active ? 'on' : ''}">${icon}${badge ? `<span class="badge">${badge}</span>` : ''}<span>${esc(label)}</span></div>`).join('')}</div>`;
+}
+
+function profiles(c) {
+  return {
+    home: { name: c.t('Prywatny'), color: '#0A84FF', phone: '600 100 200' },
+    work: { name: c.t('Firma'), color: '#FF9F0A', phone: '512 345 678' },
+    family: { name: c.t('Rodzina'), color: '#30B46C', phone: '698 765 432' },
+  };
+}
+
+function parcelRow(c, row) {
+  const p = profiles(c)[row.profile];
+  return `<div class="row">${tile(row.carrier)}<div class="main">
+    <div class="l1"><span class="title">${esc(row.title)}</span><span class="tag"><i style="background:${p.color}"></i>${esc(p.name)}</span></div>
+    <div class="l2">${STATUS[row.status]}<span class="st ${row.warn ? 'warn' : ''}">${esc(row.text)}</span>${row.code ? `<span class="code">${row.code}</span>` : ''}</div>
+  </div></div>`;
+}
+
+function section(c, status, title, count) {
+  return `<div class="section">${STATUS[status]}<span>${esc(title)}</span><span class="count">${count}</span>${ICON.chev}</div>`;
+}
+
+function listRows(c) {
+  const d = c.demo;
+  return {
+    ready: [
+      { carrier: 'inpost', title: d.shoes, profile: 'home', status: 'ready', text: c.tf('Odbierz dziś do %@', '13:16'), warn: true, code: '731 905' },
+      { carrier: 'orlen', title: d.books, profile: 'work', status: 'ready', text: c.tf('Odbierz do jutra, %@', '18:00'), code: '482 913' },
+    ],
+    delivery: [
+      { carrier: 'dpd', title: d.catfood, profile: 'family', status: 'delivery', text: c.t('Wydana do doręczenia') },
+    ],
+    transit: [
+      { carrier: 'gls', title: d.bike, profile: 'work', status: 'transit', text: c.t('W drodze') },
+      { carrier: 'dhl', title: d.headphones, profile: 'home', status: 'transit', text: c.t('W drodze') },
+      { carrier: 'pocztex', title: d.lamp, profile: 'family', status: 'transit', text: c.t('W drodze') },
+      { carrier: 'inpost', title: d.gift, profile: 'home', status: 'transit', text: c.t('W drodze') },
+    ],
+  };
+}
+
+function listScreen(c, theme) {
+  const rows = listRows(c);
+  return `<div class="screen ${theme}">${statusBar()}<div class="page">
+    <div class="navrow"><h2>${esc(c.t('Paczki'))}</h2><div class="btns"><div class="round">${ICON.filter}</div><div class="round">${ICON.plus}</div></div></div>
+    <div class="search">${ICON.search}<span>${esc(c.t('Szukaj paczki, nadawcy, numeru'))}</span></div>
+    <div class="segments"><div class="on">${esc(c.t('Odbierane'))}<span>7</span></div><div>${esc(c.t('Wysłane'))}<span>2</span></div></div>
+    <div class="chips"><div class="on">${esc(c.t('Aktywne'))}</div><div>${esc(c.t('Do odbioru'))}<span>2</span></div><div>${esc(c.t('W drodze'))}<span>5</span></div><div>${esc(c.t('Historia'))}<span>3</span></div></div>
+    ${section(c, 'ready', c.t('Do odbioru'), 2)}${rows.ready.map(r => parcelRow(c, r)).join('')}
+    ${section(c, 'delivery', c.t('W doręczeniu'), 1)}${rows.delivery.map(r => parcelRow(c, r)).join('')}
+    ${section(c, 'transit', c.t('W drodze'), 4)}${rows.transit.map(r => parcelRow(c, r)).join('')}
+  </div>${tabBar(c, 'parcels')}</div>`;
+}
+
+function mapDrawing(dark) {
+  const land = dark ? '#1d2126' : '#eef0ea', park = dark ? '#1f3328' : '#d5e8cc', water = dark ? '#1c3554' : '#bcd9f3';
+  const road = dark ? '#343840' : '#ffffff', block = dark ? '#262a30' : '#e3e5df', route = dark ? '#7C86FA' : '#535ED6';
+  return `<svg viewBox="0 0 370 190" preserveAspectRatio="xMidYMid slice">
+    <rect width="370" height="190" fill="${land}"/>
+    <path d="M250 -10C262 40 300 70 318 120s20 60 30 90h40V-10z" fill="${water}"/>
+    <path d="M-10 118c40-16 70-10 96 6s40 40 50 76H-10z" fill="${park}"/>
+    <path d="M150 -10h70l-14 52-64 8z" fill="${park}"/>
+    <g fill="${block}"><rect x="24" y="22" width="44" height="30" rx="4"/><rect x="82" y="16" width="46" height="34" rx="4"/><rect x="30" y="68" width="60" height="26" rx="4"/><rect x="118" y="82" width="52" height="34" rx="4"/><rect x="188" y="70" width="44" height="40" rx="4"/><rect x="176" y="130" width="62" height="40" rx="4"/></g>
+    <g fill="none" stroke="${road}" stroke-linecap="round"><path d="M-10 60L380 44" stroke-width="7"/><path d="M104 -10L112 200" stroke-width="6"/><path d="M-10 122L260 120" stroke-width="5"/><path d="M244 -10L246 200" stroke-width="7"/><path d="M176 -10L180 200" stroke-width="4"/></g>
+    <path d="M52 150L108 122 178 121 180 60 214 58" fill="none" stroke="${route}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="52" cy="150" r="6.500" fill="#fff" stroke="${route}" stroke-width="3.500"/>
+    <path d="M214 60s11-10.500 11-19a11 11 0 00-22 0c0 8.500 11 19 11 19z" fill="#F0B429" stroke="#fff" stroke-width="2"/><circle cx="214" cy="41" r="3.600" fill="#3a2a00"/>
+  </svg>`;
+}
+
+function detailBody(c) {
+  const p = profiles(c).home;
+  const deadline = `${c.t('jutro')}, 18:00 (${c.tf('za %@ godz.', '26')})`;
+  return `<div class="page">
+    <div class="navrow"><div class="round">${ICON.back}</div><div class="round">${ICON.dots}</div></div>
+    <div class="carrierline"><i style="background:#FFCB04"></i>InPost<span>·</span><span>6200 1234 5678 9012 3456 7890</span></div>
+    <div class="headline">${tile('inpost', 'big')}<h3>${esc(c.demo.shoes)}</h3></div>
+    <div class="props"><div>${STATUS.ready}${esc(c.t('Gotowa do odbioru'))}</div><div><i style="background:${p.color}"></i>${esc(p.name)}</div><div>${esc(c.t('Automat paczkowy'))}</div><div>${esc(c.tf('Rozmiar %@', 'M'))}</div></div>
+    <div class="card">
+      <div class="codebox"><div><div class="label">${esc(c.t('Kod odbioru'))}</div><div class="bigcode">731 905</div></div><div class="qr">${qr()}</div></div>
+      <div class="info">${ICON.pin}<div><b>WAW123M</b><span>Marszałkowska 100, 00-026 Warszawa</span><span><em>${esc(c.t('Przy wejściu do pasażu'))}</em></span></div></div>
+      <div class="info">${ICON.clock}<div><span>${esc(c.t('Odbierz do'))}</span><b>${esc(deadline)}</b></div></div>
+      <div class="buttons"><div class="btn primary">${ICON.qrmini}<span>${esc(c.t('Pokaż kod'))}</span></div><div class="btn">${ICON.arrow}<span>${esc(c.t('Nawiguj'))}</span></div><div class="btn icon">${ICON.copy}</div></div>
+    </div>
+    <div class="track"><div class="done">${esc(c.t('Nadana'))}</div><div class="done">${esc(c.t('W drodze'))}</div><div class="now">${esc(c.t('Do odbioru'))}</div><div>${esc(c.t('Odebrana'))}</div></div>
+    <div class="maphead"><span>${esc(c.t('Trasa'))}</span><span>WAW123M</span></div>
+    <div class="map">${mapDrawing(false)}</div>
+  </div>`;
+}
+
+function detailScreen(c) {
+  return `<div class="screen light">${statusBar()}${detailBody(c)}${tabBar(c, 'parcels')}</div>`;
+}
+
+function numbersScreen(c) {
+  const p = profiles(c);
+  const sub = (count, sent) => [c.plural('parcels', count), sent ? c.tf('wysłane: %@', String(sent)) : null, c.tf('%@ min temu', '2')].filter(Boolean).join(' · ');
+  const account = (carrier, count, sent) => `<div class="account">${tile(carrier, 'big')}<div><b>${CARRIERS[carrier].name}</b><span>${esc(sub(count, sent))}</span></div></div>`;
+  const head = (profile) => `<div class="profile"><i style="background:${profile.color}"></i><div><b>${esc(profile.name)}</b><span class="phone-no">${profile.phone}</span></div><div class="switch"></div></div>`;
+  const add = `<div class="addrow">${ICON.plus}<span>${esc(c.t('Dodaj przewoźnika'))}</span></div>`;
+  return `<div class="screen light">${statusBar()}<div class="page">
+    <div class="navrow"><h2>${esc(c.t('Numery'))}</h2><div class="btns"><div class="round">${ICON.plus}</div></div></div>
+    ${head(p.home)}${account('allegro', 1)}${account('dpd', 2, 1)}${account('inpost', 3, 1)}${account('orlen', 1)}${add}
+    ${head(p.work)}${account('dhl', 1)}${account('gls', 1)}${account('inpost', 2)}${add}
+    ${head(p.family)}${account('pocztex', 1)}
+  </div>${tabBar(c, 'numbers')}</div>`;
+}
+
+function widgetsScreen(c) {
+  const rows = listRows(c);
+  const wrow = (r) => `<div class="wrow">${tile(r.carrier, 'small')}<span class="t">${esc(r.title)}</span><span class="d">${esc(r.text)}</span></div>`;
+  const blank = '<div class="app"><div class="ic"></div></div>';
+  return `<div class="screen dark"><div class="home">${statusBar()}
+    <div class="widgets">
+      <div class="widget"><div class="wl">${STATUS.ready}<span>${esc(c.t('Do odbioru'))}</span></div><div class="num">2</div>
+        <div class="wt">${esc(rows.ready[0].title)}</div><div class="wd">${esc(rows.ready[0].text)}</div></div>
+      <div class="widget darkw"><div class="wl">${STATUS.transit}<span>${esc(c.t('W drodze'))}</span></div><div class="num">5</div>
+        <div class="wt">${esc(rows.delivery[0].title)}</div><div class="wd">${esc(rows.delivery[0].text)}</div></div>
+      <div class="widget wide"><div class="wbar"><b>${esc(c.t('Paczki'))}</b><span>${esc(c.plural('parcels', 7))}</span></div>
+        ${wrow(rows.ready[0])}${wrow(rows.ready[1])}${wrow(rows.delivery[0])}</div>
+    </div>
+    <div class="apps">${blank.repeat(5)}<div class="app own"><div class="ic">${c.icon}</div>Multi Parcels</div>${blank.repeat(6)}</div>
+    <div class="dock"><div class="ic"></div><div class="ic"></div><div class="ic"></div><div class="ic"></div></div>
+  </div></div>`;
+}
+
+function shareScreen(c) {
+  const row = listRows(c).ready[0];
+  return `<div class="screen light">${statusBar()}${detailBody(c)}<div class="dim"></div>
+    <div class="sheet"><div class="grab"></div>
+      <div class="head"><h3>${esc(c.t('Udostępnij paczkę'))}</h3><div class="x">${ICON.x}</div></div>
+      <div class="card">${parcelRow(c, { ...row, code: null, warn: false })}
+        <div class="kv"><span>${esc(c.t('Punkt odbioru'))}</span><b>WAW123M</b></div>
+        <div class="kv"><span>${esc(c.t('Kod odbioru'))}</span><b><span class="code">731 905</span></b></div>
+      </div>
+      <div class="toggle"><span>${esc(c.t('Dołącz kod odbioru'))}</span><div class="switch"></div></div>
+      <div class="toggle"><span>${esc(c.tf('Dołącz mój numer: %@', '600 100 200'))}</span><div class="switch"></div></div>
+      <div class="buttons"><div class="btn accent">${ICON.send}<span>${esc(c.t('Wyślij do aplikacji'))}</span></div></div>
+      <div class="buttons" style="margin-top:8px"><div class="btn">${ICON.text}<span>${esc(c.t('Jako tekst'))}</span></div><div class="btn">${ICON.qrmini}<span>${esc(c.t('Kod QR'))}</span></div></div>
+      <div class="note">${esc(c.t('Kto ma kod odbioru, może odebrać paczkę. Wysyłaj go tylko zaufanej osobie.'))}</div>
+    </div></div>`;
+}
+
+function lockScreen(c) {
+  const blurred = listScreen(c, 'dark').replace('<div class="screen dark">', '<div class="blurlist">');
+  return `<div class="screen dark">${blurred}${statusBar()}
+    <div class="lock"><div class="mark">${c.icon}</div><h3>${esc(c.t('Aplikacja jest zablokowana'))}</h3>
+      <div class="btn primary">${ICON.padlock}<span>${esc(c.tf('Odblokuj przez %@', 'Face ID'))}</span></div></div></div>`;
+}
+
+// Kolejność plansz = kolejność w App Store. `raw` to nazwa prawdziwego zrzutu z ci/screenshots.sh,
+// którym można zastąpić makietę (compose.js --raw <katalog>).
+const SLIDES = [
+  { id: 'list', raw: 'list-light', glow: ['#6D77F2', '#3DB37A'], turn: 0, screen: (c) => listScreen(c, 'light') },
+  { id: 'code', raw: 'detail-light', glow: ['#F0B429', '#6D77F2'], turn: 120, screen: detailScreen },
+  { id: 'numbers', raw: 'numbers-light', glow: ['#0A84FF', '#F0B429'], turn: 240, screen: numbersScreen },
+  { id: 'widgets', raw: null, glow: ['#3DB37A', '#6D77F2'], turn: 60, screen: widgetsScreen },
+  { id: 'share', raw: 'share-light', glow: ['#6D77F2', '#F0B429'], turn: 180, screen: shareScreen },
+  { id: 'lock', raw: 'lock-dark', glow: ['#3DB37A', '#F0B429'], turn: 300, screen: lockScreen },
+];
+
+module.exports = { SLIDES, esc };

@@ -1,0 +1,37 @@
+{
+  "slides": [
+    {
+      "title": "All your parcels. One list.",
+      "text": "Several phone numbers and many carriers in one place."
+    },
+    {
+      "title": "Pickup code at hand",
+      "text": "Code, QR, deadline and the way to the locker on one screen."
+    },
+    {
+      "title": "Every number on its own",
+      "text": "Personal, work, family - each with its name and colour."
+    },
+    {
+      "title": "Parcels on your Home Screen",
+      "text": "Widgets show what is waiting and what is on the way."
+    },
+    {
+      "title": "Pass a parcel on",
+      "text": "Share it with family - with or without the pickup code."
+    },
+    {
+      "title": "Your data stays with you",
+      "text": "No server of our own, no ads. With Face ID lock."
+    }
+  ],
+  "demo": {
+    "shoes": "Running shoes",
+    "books": "Books",
+    "catfood": "Cat food",
+    "bike": "Bike parts",
+    "headphones": "Headphones",
+    "lamp": "Desk lamp",
+    "gift": "Gift for Ola"
+  }
+}

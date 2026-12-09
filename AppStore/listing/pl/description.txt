@@ -1,0 +1,26 @@
+Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście.
+
+Masz numer prywatny i firmowy? Odbierasz paczki dla rodziny? Nie musisz już zaglądać do kilku aplikacji. Wszystko widzisz w jednym miejscu - z kodem odbioru, terminem i mapą.
+
+CO POTRAFI
+- Kilka numerów telefonu naraz, każdy z własną nazwą i kolorem
+- Paczki z kont przewoźników pojawiają się same, bez przepisywania numerów
+- Kod odbioru i kod QR zawsze pod ręką
+- Powiadomienie o każdej zmianie statusu
+- Przypomnienie, gdy jesteś blisko punktu odbioru albo wracasz do domu
+- Paczki wysłane i zwroty obok odbieranych
+- Udostępnianie paczki innej osobie - z kodem odbioru albo bez
+- Blokada Face ID
+- Widżety na ekranie początkowym i ekranie blokady
+- 23 języki
+
+PRZEWOŹNICY
+Aplikacja jest zrobiona z myślą o paczkach w Polsce.
+Po zalogowaniu na konto: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
+Po numerze przesyłki: także UPS i FedEx.
+
+PRYWATNOŚĆ
+Aplikacja nie ma własnego serwera. Loginy zostają w pęku kluczy Twojego telefonu, a paczki - na urządzeniu. Numery i ustawienia może przenosić między urządzeniami Twój iCloud. Bez reklam i bez śledzenia.
+
+WAŻNE
+Multi Parcels to niezależna aplikacja. Nie jest powiązana z żadnym przewoźnikiem ani przez żadnego z nich wspierana. Nazwy firm należą do ich właścicieli i pojawiają się tylko po to, żeby było wiadomo, czyje paczki można śledzić. Aplikacja łączy się z przewoźnikami tak jak ich własne aplikacje, więc gdy przewoźnik coś zmieni, część funkcji może chwilowo nie działać.

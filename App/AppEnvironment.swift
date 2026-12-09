@@ -3,8 +3,11 @@ import ParcelKit
 import ParcelAppCore
 
 /// Parametry uruchomienia: `-demo 1 -screen detail` włącza dane demonstracyjne i otwiera wskazany ekran
-/// (używane do zrzutów ekranu w CI).
+/// (używane do zrzutów ekranu w CI). Tryb demonstracyjny można też włączyć w Ustawieniach („O aplikacji”) —
+/// wtedy ten sam klucz jest zapisany na stałe i działa od następnego uruchomienia. Dzięki temu aplikację
+/// da się obejrzeć bez konta u przewoźnika (np. podczas weryfikacji w App Store).
 struct LaunchOptions {
+    static let demoKey: String = "demo"
     var isDemo: Bool
     var screen: String?
     /// Język trybu demo (`-lang de`) — do zrzutów ekranu w każdym języku.
@@ -12,7 +15,7 @@ struct LaunchOptions {
 
     static var current: LaunchOptions {
         let defaults = UserDefaults.standard
-        return LaunchOptions(isDemo: defaults.bool(forKey: "demo"), screen: defaults.string(forKey: "screen"),
+        return LaunchOptions(isDemo: defaults.bool(forKey: demoKey), screen: defaults.string(forKey: "screen"),
                              language: defaults.string(forKey: "lang"))
     }
 }
