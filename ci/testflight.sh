@@ -4,9 +4,12 @@
 # Wymaga sekretów w zmiennych: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (klucz API App Store Connect z rolą Admin)
 # oraz APPLE_TEAM_ID. Opcjonalnie APP_BUNDLE_ID i APP_GROUP_ID (własne identyfikatory zamiast domyślnych).
 #
-# Podpisem nie zarządza Xcode. Certyfikat dystrybucyjny i profile App Store tworzy ci/asc.py przez API
-# App Store Connect (i po przebiegu je usuwa), a Xcode tylko podpisuje nimi lokalnie — bez logowania do Apple.
+# Podpisem nie zarządza Xcode. Certyfikat dystrybucyjny i profile App Store przygotowuje ci/asc.py przez API
+# App Store Connect, a Xcode tylko podpisuje nimi lokalnie — bez logowania do Apple. Certyfikat jest trwały
+# (gałąź ci-signing, klucz zaszyfrowany; SIGNING_STORE=read), profile powstają na czas przebiegu.
 # W sekretach nie ma więc certyfikatów. Instrukcja konfiguracji: README → „TestFlight z CI”.
+#
+# Skrypt wykonuje bash 3.2 z macOS — bez nowszych konstrukcji; pilnuje tego tools/check_shell.py.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$PWD"
@@ -34,7 +37,8 @@ annotate() {
 }
 
 cleanup() {
-  # Certyfikat i profile z tego przebiegu znikają z konta Apple (to samo powtarza krok „Sprzątanie” w workflow).
+  # Profile z tego przebiegu znikają z konta Apple (to samo powtarza krok „Sprzątanie” w workflow).
+  # Trwały certyfikat zostaje; unieważniany jest tylko jednorazowy, gdyby przebieg musiał taki utworzyć.
   if [ -f "$SIGNING/state.json" ]; then
     python3 ci/asc.py cleanup "$SIGNING" || true
   fi
@@ -93,21 +97,6 @@ fail() {
   exit 1
 }
 
-# Uruchamia polecenie z limitem czasu (macOS nie ma polecenia timeout).
-with_timeout() {
-  local seconds="$1" pid watchdog status
-  shift
-  "$@" &
-  pid=$!
-  ( sleep "$seconds"; kill "$pid" 2> /dev/null ) > /dev/null 2>&1 &
-  watchdog=$!
-  wait "$pid" 2> /dev/null
-  status=$?
-  kill "$watchdog" 2> /dev/null
-  wait "$watchdog" 2> /dev/null
-  return "$status"
-}
-
 # --- Wejście ----------------------------------------------------------------------------------------------
 
 MISSING=""
@@ -137,14 +126,6 @@ for candidate in /Applications/Xcode_27.2.app /Applications/Xcode_27.1.app /Appl
   fi
 done
 xcodebuild -version
-
-# Tokeny dla Apple zależą od czasu. Zegar runnera bywa rozjechany, więc pokazujemy odchyłkę i ustawiamy go.
-if with_timeout 15 sntp time.apple.com > "$OUT/clock.txt" 2>&1; then
-  echo "Zegar runnera, odchyłka względem time.apple.com: $(tail -n 1 "$OUT/clock.txt")"
-  with_timeout 15 sudo sntp -sS time.apple.com > /dev/null 2>&1 || true
-else
-  echo "Nie udało się sprawdzić zegara runnera — pomijam"
-fi
 
 # Numer builda: znacznik czasu UTC — rośnie sam, jest unikalny i taki sam dla aplikacji i widżetu.
 BUILD_NUMBER="${BUILD_NUMBER:-$(date -u +%y%m%d%H%M)}"
@@ -226,7 +207,8 @@ for directory in "$PROFILE_DIR_NEW" "$PROFILE_DIR_OLD"; do
   cp "$APP_PROFILE_FILE" "$directory/$APP_PROFILE_UUID.mobileprovision"
   cp "$WIDGET_PROFILE_FILE" "$directory/$WIDGET_PROFILE_UUID.mobileprovision"
 done
-echo "Profile: „$APP_PROFILE_NAME”, „$WIDGET_PROFILE_NAME”"
+# Nazwa zmiennej tuż przed znakiem spoza ASCII musi być w klamrach: bash 3.2 dokleja do niej bajt znaku.
+echo "Profile: „${APP_PROFILE_NAME}”, „${WIDGET_PROFILE_NAME}”"
 echo "::endgroup::"
 
 # Team ID, identyfikatory i podpis ręczny idą przez Local.xcconfig, a nie przez linię poleceń: ustawienia
@@ -289,15 +271,21 @@ ARCHIVED_BUILD="$(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:CFBun
 
 # --- Eksport: plik .ipa podpisany do dystrybucji ---------------------------------------------------------------
 
+# Dopasowanie wzorcem, a nie „… | grep -q”: przy pipefail grep kończy po pierwszym trafieniu, zanim printf
+# wypisze resztę, i cały potok losowo uchodzi za nieudany.
 HELP="$(xcodebuild -help 2>&1)"
 METHOD="app-store"
-printf '%s' "$HELP" | grep -q "app-store-connect" && METHOD="app-store-connect"
+case "$HELP" in
+  *app-store-connect*) METHOD="app-store-connect" ;;
+esac
 INTERNAL_ONLY=""
-if printf '%s' "$HELP" | grep -q "testFlightInternalTestingOnly"; then
-  # Build tylko dla testerów wewnętrznych: nie da się go przez pomyłkę zgłosić do App Store ani do testów zewnętrznych.
-  INTERNAL_ONLY="	<key>testFlightInternalTestingOnly</key>
+case "$HELP" in
+  *testFlightInternalTestingOnly*)
+    # Build tylko dla testerów wewnętrznych: nie da się go przez pomyłkę zgłosić do App Store ani do testów zewnętrznych.
+    INTERNAL_ONLY="	<key>testFlightInternalTestingOnly</key>
 	<true/>"
-fi
+    ;;
+esac
 
 # Plik opcji eksportu; $1 = ścieżka, $2 = destination (export albo upload).
 write_export_options() {
@@ -403,6 +391,8 @@ echo "::endgroup::"
 if [ "$UPLOAD_STATUS" -ne 0 ]; then
   explain "$OUT/upload-altool.log" altool
   explain "$OUT/upload-xcodebuild.log"
+  # Podpisany plik trafia do artefaktów przebiegu (razem z logami): poprawkę wysyłki da się sprawdzić bez budowania.
+  cp "$IPA" "$OUT/" 2> /dev/null || true
   fail "Wysyłka do App Store Connect nie powiodła się (archiwum i podpis są poprawne)."
 fi
 

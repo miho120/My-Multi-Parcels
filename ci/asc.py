@@ -4,20 +4,28 @@
 Użycie:
     python3 ci/asc.py preflight            — tani test przed buildem (Linux): sekrety, klucz, rekord aplikacji
                                              i próba generalna podpisu (certyfikat + profile → kontrola → sprzątanie)
-    python3 ci/asc.py provision <katalog>  — tworzy certyfikat dystrybucyjny i profile App Store dla aplikacji
+    python3 ci/asc.py provision <katalog>  — przygotowuje certyfikat dystrybucyjny i profile App Store dla aplikacji
                                              i widżetu; zapisuje je w katalogu razem ze state.json i signing.env
-    python3 ci/asc.py cleanup <katalog>    — unieważnia certyfikat i usuwa profile zapisane w state.json
+    python3 ci/asc.py cleanup <katalog>    — usuwa profile zapisane w state.json (i certyfikat, jeśli był jednorazowy)
     python3 ci/asc.py write-key <ścieżka>  — zapisuje klucz .p8 z sekretu ASC_KEY_P8 (prawa 600)
 
 Podpisywaniem nie zarządza Xcode: certyfikat i profile powstają tutaj, przez publiczne API, a Xcode tylko
 podpisuje nimi lokalnie. Dzięki temu całą część „Apple” da się sprawdzić na Linuksie, zanim ruszy runner macOS.
 
+Certyfikat dystrybucyjny jest jeden i trwały: powstaje raz i leży w gałęzi ci-signing tego repozytorium, z kluczem
+prywatnym zaszyfrowanym hasłem wyprowadzonym z sekretu ASC_KEY_P8. Apple wysyła maila przy każdym unieważnieniu
+certyfikatu, więc nie tworzymy go i nie unieważniamy przy każdym przebiegu. Profile są jednorazowe.
+
 Zmienne środowiskowe: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8, APPLE_TEAM_ID, opcjonalnie APP_BUNDLE_ID,
-APP_GROUP_ID i BUILD_NUMBER. Skrypt nigdy nie wypisuje wartości sekretów.
+APP_GROUP_ID, BUILD_NUMBER i SIGNING_STORE (write — wolno utworzyć i zapisać certyfikat; read — tylko odczyt;
+puste — certyfikat jednorazowy, unieważniany po przebiegu). Skrypt nigdy nie wypisuje wartości sekretów.
 """
 
 import base64
 import calendar
+import email.utils
+import hashlib
+import hmac
 import json
 import os
 import plistlib
@@ -43,6 +51,15 @@ STALE_AFTER = 2 * 3600
 GROUPS_ENTITLEMENT = "com.apple.security.application-groups"
 KVS_ENTITLEMENT = "com.apple.developer.ubiquity-kvstore-identifier"
 DISTRIBUTION_TYPES = {"DISTRIBUTION", "IOS_DISTRIBUTION"}
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Trwały certyfikat dystrybucyjny: gałąź z jednym commitem i trzema plikami (plus opis).
+SIGNING_BRANCH = "ci-signing"
+STORE_META = "meta.json"
+STORE_CERT = "dist.cer"
+STORE_KEY = "dist.key.pem"
+# Certyfikat jest ważny rok; wymieniamy go, gdy zostaje mniej niż 30 dni.
+RENEW_BEFORE = 30 * 86400
+GONE = (200, 204, 404)
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -175,6 +192,7 @@ class Client:
         self.base = base
         self.timeout = timeout
         self.sleep = sleep
+        self.clock_offset = None    # zegar tej maszyny minus zegar Apple, w sekundach (z nagłówka Date)
 
     def request(self, method, path, params=None, body=None):
         url = self.base + path
@@ -200,11 +218,17 @@ class Client:
             request.add_header("Content-Type", "application/json")
         try:
             with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                self._note_clock(response.headers)
                 return response.status, parse_json(response.read())
         except urllib.error.HTTPError as error:
+            self._note_clock(error.headers)
             return error.code, parse_json(error.read())
         except Exception:  # noqa: BLE001 — sieć, DNS, TLS: wszystko traktujemy jako „nie udało się”
             return 0, None
+
+    def _note_clock(self, headers):
+        if self.clock_offset is None and headers is not None:
+            self.clock_offset = clock_offset(headers.get("Date"), time.time())
 
     def get(self, path, params=None):
         return self.request("GET", path, params)
@@ -214,6 +238,27 @@ class Client:
 
     def delete(self, path):
         return self.request("DELETE", path)
+
+
+def clock_offset(date_header, now):
+    """O ile sekund zegar tej maszyny wyprzedza zegar serwera (ujemne: spóźnia się); None, gdy nie wiadomo."""
+    try:
+        return int(round(now - email.utils.parsedate_to_datetime(date_header).timestamp()))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def report_clock(client, report):
+    """Narzędzia Apple (altool, xcodebuild) same tworzą tokeny z bieżącym czasem — rozjechany zegar runnera
+    kończy się u nich odmową logowania. Nasz klient ma zapas, więc tylko on wie, że coś jest nie tak."""
+    offset = getattr(client, "clock_offset", None)
+    if offset is None:
+        return
+    if abs(offset) > 30:
+        report.warning("Zegar runnera różni się od zegara Apple o %+d s — narzędzia Apple mogą odrzucać logowanie "
+                       "kluczem API." % offset)
+    else:
+        report.info("Zegar runnera względem serwerów Apple: %+d s." % offset)
 
 
 def parse_json(data):
@@ -331,7 +376,7 @@ def ensure_capabilities(client, resource_id, identifier, wanted, report):
 
 
 def create_certificate(client, directory):
-    """Nowy klucz RSA i certyfikat „Apple Distribution”. Klucz prywatny nie opuszcza katalogu roboczego."""
+    """Nowy klucz RSA i certyfikat „Apple Distribution” w katalogu (dist.key, dist.cer). Zwraca (id, data ważności)."""
     key_path = os.path.join(directory, "dist.key")
     csr_path = os.path.join(directory, "dist.csr")
     result = subprocess.run(["openssl", "req", "-new", "-newkey", "rsa:2048", "-nodes", "-keyout", key_path,
@@ -361,7 +406,248 @@ def create_certificate(client, directory):
         raise ProvisionError("Apple zwrócił certyfikat w nieoczekiwanej postaci.") from error
     with open(os.path.join(directory, "dist.cer"), "wb") as handle:
         handle.write(content)
-    return data.get("id")
+    return data.get("id"), (data.get("attributes") or {}).get("expirationDate")
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Trwały certyfikat: zapis w gałęzi ci-signing
+
+class StoreError(Exception):
+    """Gałęzi z zapisanym certyfikatem nie da się odczytać albo zapisać (sieć, uprawnienia)."""
+
+
+def signing_passphrase(env):
+    """Hasło do zapisanego klucza certyfikatu: skrót z sekretu ASC_KEY_P8. Nigdzie go nie zapisujemy. Kto zna ten
+    sekret, i tak może tworzyć certyfikaty na koncie — zaszyfrowany plik nie daje więc nikomu nowych możliwości.
+    Rzuca ValueError, gdy sekret nie jest kluczem."""
+    pem = normalize_key(env.get("ASC_KEY_P8", ""))
+    der = base64.b64decode(re.sub(r"-----[^-]+-----|\s+", "", pem))
+    return hmac.new(der, b"My Multi Parcels CI signing key v1", hashlib.sha256).hexdigest()
+
+
+def run_openssl(arguments, data=None, passphrase=None, tool="openssl"):
+    """Wynik polecenia openssl albo None, gdy narzędzia nie ma. Hasło idzie przez środowisko, nie przez argumenty."""
+    environment = dict(os.environ)
+    if passphrase is not None:
+        environment["MMP_SIGNING_PASS"] = passphrase
+    try:
+        return subprocess.run([tool] + arguments, input=data, capture_output=True, check=False, env=environment)
+    except OSError:
+        return None
+
+
+def encrypt_key(key_path, passphrase):
+    """Klucz prywatny jako zaszyfrowany PKCS#8 (PBKDF2 + AES-256-CBC), w postaci PEM. Hasło ma 256 bitów
+    losowości, więc domyślna liczba iteracji wystarcza — i czyta to każda wersja openssl."""
+    result = run_openssl(["pkcs8", "-topk8", "-v2", "aes-256-cbc", "-in", key_path,
+                          "-passout", "env:MMP_SIGNING_PASS"], passphrase=passphrase)
+    if result is None or result.returncode != 0 or b"BEGIN ENCRYPTED PRIVATE KEY" not in result.stdout:
+        raise StoreError("openssl nie zaszyfrował klucza certyfikatu")
+    return result.stdout
+
+
+def decrypt_key(encrypted, out_path, passphrase):
+    """Odszyfrowuje zapisany klucz do pliku (prawa 600). False = złe hasło albo uszkodzony plik.
+    Na macOS są dwa openssl (Homebrew i systemowy LibreSSL) — próbujemy obu."""
+    for tool in ("openssl", "/usr/bin/openssl"):
+        result = run_openssl(["pkey", "-passin", "env:MMP_SIGNING_PASS"], data=encrypted, passphrase=passphrase,
+                             tool=tool)
+        if result is None or result.returncode != 0:
+            continue
+        if b"PRIVATE KEY-----" not in result.stdout or b"ENCRYPTED" in result.stdout:
+            continue
+        if os.path.exists(out_path):
+            os.remove(out_path)
+        descriptor = os.open(out_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(descriptor, "wb") as handle:
+            handle.write(result.stdout)
+        return True
+    return False
+
+
+def key_matches_certificate(key_path, certificate):
+    """Czy klucz prywatny z pliku należy do certyfikatu (DER)? Porównujemy klucze publiczne."""
+    from_key = run_openssl(["pkey", "-in", key_path, "-pubout"])
+    from_certificate = run_openssl(["x509", "-inform", "DER", "-noout", "-pubkey"], data=certificate)
+    if from_key is None or from_certificate is None or from_key.returncode != 0 or from_certificate.returncode != 0:
+        return False
+    compact = [re.sub(rb"\s+", b"", result.stdout) for result in (from_key, from_certificate)]
+    return b"PUBLICKEY" in compact[0] and compact[0] == compact[1]
+
+
+class Store:
+    """Zapisany certyfikat: osobna gałąź tego repozytorium, zawsze z jednym commitem (bez historii).
+    Korzysta z poświadczeń, które w repozytorium zostawia actions/checkout."""
+
+    def __init__(self, repo, writable, remote="origin", branch=SIGNING_BRANCH):
+        self.repo = repo
+        self.writable = writable
+        self.remote = remote
+        self.branch = branch
+
+    def _git(self, arguments, data=None):
+        environment = dict(os.environ)
+        environment.update({"GIT_AUTHOR_NAME": "github-actions[bot]", "GIT_COMMITTER_NAME": "github-actions[bot]",
+                            "GIT_AUTHOR_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com",
+                            "GIT_COMMITTER_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com",
+                            "GIT_TERMINAL_PROMPT": "0"})
+        try:
+            return subprocess.run(["git", "-C", self.repo] + arguments, input=data, capture_output=True,
+                                  check=False, env=environment)
+        except OSError as error:
+            raise StoreError("brak polecenia git") from error
+
+    def _must(self, arguments, what, data=None):
+        result = self._git(arguments, data)
+        if result.returncode != 0:
+            raise StoreError("%s (git zakończył się kodem %d)" % (what, result.returncode))
+        return result.stdout
+
+    def read(self):
+        """Pliki z gałęzi jako {nazwa: bajty}; pusty słownik, gdy gałęzi jeszcze nie ma. Rzuca StoreError."""
+        reference = "refs/heads/" + self.branch
+        listed = self._git(["ls-remote", "--exit-code", self.remote, reference])
+        if listed.returncode == 2:
+            return {}
+        if listed.returncode != 0:
+            raise StoreError("nie udało się sprawdzić gałęzi %s (git zakończył się kodem %d)"
+                             % (self.branch, listed.returncode))
+        self._must(["fetch", "--quiet", "--no-tags", "--depth=1", self.remote, reference],
+                   "nie udało się pobrać gałęzi %s" % self.branch)
+        files = {}
+        for name in (STORE_META, STORE_CERT, STORE_KEY):
+            shown = self._git(["show", "FETCH_HEAD:" + name])
+            if shown.returncode == 0:
+                files[name] = shown.stdout
+        return files
+
+    def write(self, files, message):
+        """Zastępuje gałąź jednym commitem z podanymi plikami. Rzuca StoreError."""
+        entries = []
+        for name in sorted(files):
+            blob = self._must(["hash-object", "-w", "--stdin"], "nie udało się zapisać pliku %s" % name, files[name])
+            entries.append("100644 blob %s\t%s\n" % (blob.decode("ascii").strip(), name))
+        tree = self._must(["mktree"], "nie udało się złożyć zapisu", "".join(entries).encode("utf-8"))
+        commit = self._must(["commit-tree", tree.decode("ascii").strip(), "-m", message],
+                            "nie udało się utworzyć commita")
+        self._must(["push", "--quiet", "--force", self.remote,
+                    "%s:refs/heads/%s" % (commit.decode("ascii").strip(), self.branch)],
+                   "nie udało się wypchnąć gałęzi %s — zadanie potrzebuje uprawnienia contents: write" % self.branch)
+
+
+def make_store(env):
+    """Magazyn certyfikatu według zmiennej SIGNING_STORE (write / read); bez niej — brak (certyfikat jednorazowy)."""
+    mode = (env.get("SIGNING_STORE") or "").strip().lower()
+    if mode not in ("read", "write"):
+        return None
+    return Store(ROOT, writable=(mode == "write"))
+
+
+STORE_README = """# Certyfikat do podpisu builda dla TestFlight
+
+Tę gałąź zapisuje workflow „TestFlight” (ci/asc.py). Nie edytuj jej ręcznie.
+
+- `dist.cer` — certyfikat „Apple Distribution” (część publiczna),
+- `dist.key.pem` — jego klucz prywatny, zaszyfrowany (PKCS#8, AES-256). Hasło jest wyprowadzane z sekretu
+  `ASC_KEY_P8` w trakcie przebiegu i nigdzie nie jest zapisane,
+- `meta.json` — identyfikator certyfikatu w App Store Connect i data ważności.
+
+Dzięki temu CI nie tworzy i nie unieważnia certyfikatu przy każdej wysyłce (Apple wysyła maila przy każdym
+unieważnieniu). Żeby zacząć od zera: usuń tę gałąź i certyfikat w developer.apple.com → Certificates.
+"""
+
+REPLACED = {"revoked": "Apple nie zna już zapisanego certyfikatu", "expiring": "kończy się jego ważność",
+            "key": "zapisanego klucza nie da się odszyfrować tym kluczem API"}
+
+
+def stored_certificate(client, files, passphrase, directory, now=None):
+    """Sprawdza zapisany certyfikat. Zwraca (id, powód). Powód None: nadaje się, a dist.cer i dist.key leżą już
+    w katalogu. Inaczej powód to „missing”, „revoked”, „expiring” albo „key”, a id (jeśli jest) wskazuje stary
+    certyfikat do unieważnienia po wymianie. Rzuca ProvisionError, gdy Apple nie odpowiada — brak odpowiedzi to
+    nie powód, żeby wymieniać certyfikat."""
+    try:
+        certificate_id = json.loads(files[STORE_META].decode("utf-8"))["certificateId"]
+        encrypted = files[STORE_KEY]
+    except Exception:  # noqa: BLE001 — brak albo uszkodzony zapis znaczy to samo: zaczynamy od nowa
+        return None, "missing"
+    if not isinstance(certificate_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", certificate_id):
+        return None, "missing"
+    status, body = client.get("/v1/certificates/%s" % certificate_id)
+    if status == 404:
+        return None, "revoked"
+    if status != 200:
+        raise ProvisionError(failure("Nie udało się sprawdzić zapisanego certyfikatu dystrybucyjnego", status, body))
+    attributes = ((body or {}).get("data") or {}).get("attributes") or {}
+    if attributes.get("certificateType") not in DISTRIBUTION_TYPES:
+        # Zapis wskazuje coś, co nie jest certyfikatem dystrybucyjnym — nie nasz, więc go nie ruszamy.
+        return None, "missing"
+    try:
+        content = base64.b64decode(attributes["certificateContent"])
+    except Exception as error:  # noqa: BLE001
+        raise ProvisionError("Apple zwrócił zapisany certyfikat w nieoczekiwanej postaci.") from error
+    expires = parse_date(attributes.get("expirationDate"))
+    now = now if now is not None else time.time()
+    if expires is not None and expires - now < RENEW_BEFORE:
+        return certificate_id, "expiring"
+    key_path = os.path.join(directory, "dist.key")
+    if not decrypt_key(encrypted, key_path, passphrase) or not key_matches_certificate(key_path, content):
+        if os.path.exists(key_path):
+            os.remove(key_path)
+        return certificate_id, "key"
+    with open(os.path.join(directory, "dist.cer"), "wb") as handle:
+        handle.write(content)
+    return certificate_id, None
+
+
+def ensure_certificate(env, report, directory, client, store, now=None):
+    """Certyfikat do podpisu w katalogu (dist.cer + dist.key). Zwraca (id, czy jednorazowy).
+    Jednorazowy = utworzony tylko dla tego przebiegu i do unieważnienia po nim (Apple wyśle o tym maila)."""
+    if store is None:
+        return create_certificate(client, directory)[0], True
+    disposable = "Ten przebieg użyje certyfikatu jednorazowego — Apple wyśle maila o jego unieważnieniu."
+    try:
+        passphrase = signing_passphrase(env)
+        files = store.read()
+    except (StoreError, ValueError) as error:
+        if store.writable:
+            raise ProvisionError("Zapisany certyfikat dystrybucyjny (gałąź %s): %s." % (store.branch, error)) from error
+        report.warning("Zapisany certyfikat dystrybucyjny (gałąź %s): %s. %s" % (store.branch, error, disposable))
+        return create_certificate(client, directory)[0], True
+    old_id, reason = stored_certificate(client, files, passphrase, directory, now)
+    if reason is None:
+        report.info("Certyfikat dystrybucyjny: z zapisu w gałęzi %s (bez tworzenia nowego)." % store.branch)
+        return old_id, False
+    if not store.writable:
+        report.warning("Zapisany certyfikat dystrybucyjny nie nadaje się do użycia (%s). %s Następny test wstępny "
+                       "zapisze nowy." % (REPLACED.get(reason, "brak zapisu w gałęzi %s" % store.branch), disposable))
+        return create_certificate(client, directory)[0], True
+
+    new_id, expiration = create_certificate(client, directory)
+    try:
+        with open(os.path.join(directory, "dist.cer"), "rb") as handle:
+            certificate = handle.read()
+        meta = {"version": 1, "certificateId": new_id, "expirationDate": expiration,
+                "createdAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now))}
+        store.write({STORE_META: (json.dumps(meta, indent=1) + "\n").encode("utf-8"), STORE_CERT: certificate,
+                     STORE_KEY: encrypt_key(os.path.join(directory, "dist.key"), passphrase),
+                     "README.md": STORE_README.encode("utf-8")},
+                    "Certyfikat dystrybucyjny dla CI (%s)" % time.strftime("%Y-%m-%d", time.gmtime(now)))
+    except (StoreError, OSError) as error:
+        # Certyfikat, którego nie umiemy zapisać, byłby do wyrzucenia przy następnym przebiegu — cofamy go od razu.
+        status, _ = client.delete("/v1/certificates/%s" % new_id)
+        raise ProvisionError("Nowego certyfikatu dystrybucyjnego nie udało się zapisać: %s. %s"
+                             % (error, "Certyfikat został cofnięty." if status in GONE else
+                                "Usuń go ręcznie: developer.apple.com → Certificates.")) from error
+    report.info("Nowy certyfikat dystrybucyjny zapisany w gałęzi %s — kolejne przebiegi użyją go ponownie." % store.branch)
+    if old_id:
+        status, _ = client.delete("/v1/certificates/%s" % old_id)
+        if status in GONE:
+            report.info("Poprzedni certyfikat unieważniony (%s) — Apple wyśle o tym jednego maila."
+                        % REPLACED.get(reason, reason))
+        else:
+            report.warning("Poprzedniego certyfikatu nie udało się unieważnić. Usuń go ręcznie: developer.apple.com → "
+                           "Certificates.")
+    return new_id, False
 
 
 def create_profile(client, name, bundle_resource_id, certificate_id):
@@ -423,14 +709,14 @@ def load_state(directory):
         return {}
 
 
-def provision(env, report, directory, client, label=None):
-    """Tworzy komplet do podpisu i zapisuje go w katalogu. Każdy utworzony zasób trafia od razu do state.json,
-    żeby sprzątanie zadziałało także po błędzie w połowie. Rzuca ProvisionError."""
+def provision(env, report, directory, client, label=None, store=None):
+    """Przygotowuje komplet do podpisu i zapisuje go w katalogu. Każdy zasób utworzony na czas przebiegu trafia
+    od razu do state.json, żeby sprzątanie zadziałało także po błędzie w połowie. Rzuca ProvisionError."""
     bundle_id, widget_id, group_id = identifiers(env)
     team_id = (env.get("APPLE_TEAM_ID") or "").strip()
     label = label or (env.get("BUILD_NUMBER") or "").strip() or time.strftime("%y%m%d%H%M%S", time.gmtime())
     os.makedirs(directory, mode=0o700, exist_ok=True)
-    state = {"certificateId": None, "profileIds": [], "profiles": {}}
+    state = {"certificateId": None, "ownsCertificate": False, "profileIds": [], "profiles": {}}
     save_state(directory, state)
 
     app_resource = ensure_bundle_id(client, bundle_id, "My Multi Parcels", report)
@@ -439,7 +725,7 @@ def provision(env, report, directory, client, label=None):
     ensure_capabilities(client, app_resource, bundle_id, [("APP_GROUPS", []), ("ICLOUD", icloud)], report)
     ensure_capabilities(client, widget_resource, widget_id, [("APP_GROUPS", [])], report)
 
-    state["certificateId"] = create_certificate(client, directory)
+    state["certificateId"], state["ownsCertificate"] = ensure_certificate(env, report, directory, client, store)
     save_state(directory, state)
 
     plists = {}
@@ -493,8 +779,8 @@ def parse_date(text):
 
 
 def cleanup_stale(client, report, now=None):
-    """Pozostałości po przerwanych przebiegach: wyłącznie profile z naszym prefiksem starsze niż dwie godziny
-    i certyfikaty dystrybucyjne do nich przypięte (zawsze utworzone razem z profilem, przez ten skrypt)."""
+    """Pozostałości po przerwanych przebiegach: wyłącznie profile z naszym prefiksem starsze niż dwie godziny.
+    Certyfikatów to sprzątanie nie dotyka — profile są przypięte do trwałego certyfikatu."""
     status, body = client.get("/v1/profiles", {"filter[profileType]": "IOS_APP_STORE",
                                                "fields[profiles]": "name,createdDate", "limit": "200"})
     if status != 200:
@@ -508,42 +794,34 @@ def cleanup_stale(client, report, now=None):
         created = parse_date(attributes.get("createdDate"))
         if created is None or now - created < STALE_AFTER:
             continue
-        status, linked = client.get("/v1/profiles/%s/certificates" % item.get("id"))
-        if status == 200:
-            for certificate in (linked or {}).get("data", []):
-                if (certificate.get("attributes") or {}).get("certificateType") in DISTRIBUTION_TYPES:
-                    client.delete("/v1/certificates/%s" % certificate.get("id"))
-        client.delete("/v1/profiles/%s" % item.get("id"))
-        removed += 1
+        status, _ = client.delete("/v1/profiles/%s" % item.get("id"))
+        if status in GONE:
+            removed += 1
     if removed:
         report.info("Usunięte pozostałości po przerwanych przebiegach (profile „%s …”): %d" % (PROFILE_PREFIX, removed))
     return removed
 
 
 def cleanup(report, directory, client, stale=True):
-    """Unieważnia certyfikat i usuwa profile zapisane w state.json — tylko to, co utworzył ten przebieg.
-    Nigdy nie kończy się błędem: to sprzątanie, a nie warunek powodzenia."""
+    """Usuwa to, co powstało na czas przebiegu i jest zapisane w state.json: profile, a certyfikat tylko wtedy,
+    gdy był jednorazowy. Trwałego certyfikatu nie dotyka. Nigdy nie kończy się błędem: to sprzątanie, a nie
+    warunek powodzenia."""
     state = load_state(directory)
-    gone = (200, 204, 404)
     certificate_id = state.get("certificateId")
-    if certificate_id:
+    if certificate_id and state.get("ownsCertificate"):
         status, _ = client.delete("/v1/certificates/%s" % certificate_id)
-        if status in gone:
-            certificate_id = None
-            report.info("Certyfikat dystrybucyjny z tego przebiegu unieważniony.")
+        if status in GONE:
+            state["certificateId"] = None
+            report.info("Jednorazowy certyfikat dystrybucyjny z tego przebiegu unieważniony.")
+        else:
+            report.warning("Nie udało się unieważnić jednorazowego certyfikatu z tego przebiegu. Usuń go ręcznie: "
+                           "developer.apple.com → Certificates („Created via API”).")
     remaining = []
-    if certificate_id is None:
-        for profile_id in state.get("profileIds") or []:
-            status, _ = client.delete("/v1/profiles/%s" % profile_id)
-            if status not in gone:
-                remaining.append(profile_id)
-    else:
-        # Certyfikat został — profile też zostają: po nich znajdzie go sprzątanie pozostałości.
-        remaining = list(state.get("profileIds") or [])
-        report.warning("Nie udało się unieważnić certyfikatu z tego przebiegu. Zniknie przy następnym przebiegu "
-                       "albo usuń go ręcznie: developer.apple.com → Certificates („Created via API”).")
+    for profile_id in state.get("profileIds") or []:
+        status, _ = client.delete("/v1/profiles/%s" % profile_id)
+        if status not in GONE:
+            remaining.append(profile_id)
     if state:
-        state["certificateId"] = certificate_id
         state["profileIds"] = remaining
         try:
             save_state(directory, state)
@@ -562,7 +840,7 @@ def cleanup(report, directory, client, stale=True):
 # ---------------------------------------------------------------------------------------------------------
 # Test wstępny
 
-def preflight(env, report, client_factory=None):
+def preflight(env, report, client_factory=None, store=None):
     """Sprawdza wszystko, co da się sprawdzić bez runnera macOS. Zwraca kod wyjścia (0 = można budować)."""
     missing = [name for name in REQUIRED if not (env.get(name) or "").strip()]
     if missing:
@@ -615,15 +893,15 @@ def preflight(env, report, client_factory=None):
         report.warning("Nie udało się sprawdzić aplikacji w App Store Connect (odpowiedź %s) — próbuję dalej."
                        % (status or "brak"))
 
-    # Próba generalna podpisu: te same żądania, które za chwilę wykona runner macOS. Tutaj kosztują grosze,
-    # a wszystko, co powstanie, jest od razu usuwane.
+    # Próba generalna podpisu: te same żądania, które za chwilę wykona runner macOS. Tutaj kosztują grosze.
+    # Profile z próby są od razu usuwane; certyfikat (z zapisu albo nowy, zapisany właśnie teraz) zostaje.
     cleanup_stale(client, report)
     work = tempfile.mkdtemp(prefix="asc-signing-")
     code = 0
     try:
         label = "%s check" % ((env.get("BUILD_NUMBER") or "").strip() or time.strftime("%y%m%d%H%M%S", time.gmtime()))
         try:
-            provision(env, report, work, client, label=label)
+            provision(env, report, work, client, label=label, store=store)
         except ProvisionError as error:
             report.error(str(error))
             code = 1
@@ -643,7 +921,7 @@ def main(argv):
     env = dict(os.environ)
     report = Report()
     if command == "preflight":
-        return preflight(env, report)
+        return preflight(env, report, store=make_store(env))
     if command == "write-key" and len(argv) == 3:
         try:
             write_key(argv[2], env.get("ASC_KEY_P8", ""))
@@ -664,11 +942,12 @@ def main(argv):
         if command == "cleanup":
             return cleanup(report, directory, client)
         try:
-            provision(env, report, directory, client)
+            provision(env, report, directory, client, store=make_store(env))
         except ProvisionError as error:
             report.error(str(error))
             cleanup(report, directory, client, stale=False)
             return 1
+        report_clock(client, report)
         return 0
     print(__doc__)
     return 2

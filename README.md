@@ -135,8 +135,8 @@ token aplikacji ORLEN i śledzenie po numerze. Test niczego nie loguje i nie wys
 
 Workflow **TestFlight** (`.github/workflows/testflight.yml`) archiwizuje aplikację, podpisuje ją i wysyła do
 TestFlight — bez Maca i bez Xcode po Twojej stronie. Z Apple rozmawia **kluczem API App Store Connect**:
-certyfikat dystrybucyjny i profile tworzy na czas przebiegu przez API i potem je usuwa, więc w sekretach nie ma
-żadnych plików `.p12` ani `.mobileprovision`.
+certyfikat dystrybucyjny i profile tworzy sam przez API, więc w sekretach nie ma żadnych plików `.p12` ani
+`.mobileprovision`.
 
 ### Konfiguracja (jednorazowo, ok. 15 minut)
 
@@ -186,13 +186,13 @@ i `group.pl.twojanazwa.MyMultiParcels`) — zawsze obie razem.
 
 - Zadanie **Test wstępny** (Linux, kilkanaście sekund) sprawdza komplet sekretów, poprawność klucza i to, czy
   aplikacja istnieje w App Store Connect, a potem robi **próbę generalną podpisu**: rejestruje brakujące
-  identyfikatory i uprawnienia, tworzy certyfikat dystrybucyjny i profile App Store, sprawdza, czy profile
-  zawierają grupę aplikacji i iCloud — i wszystko usuwa. Dopiero potem rusza runner macOS, więc błąd konfiguracji
+  identyfikatory i uprawnienia, przygotowuje certyfikat dystrybucyjny, tworzy profile App Store, sprawdza, czy
+  zawierają grupę aplikacji i iCloud — i profile usuwa. Dopiero potem rusza runner macOS, więc błąd konfiguracji
   nie kosztuje minut macOS.
-- Zadanie **Archiwum i wysyłka** (`ci/testflight.sh`): certyfikat i profile jeszcze raz, tym razem do użycia
+- Zadanie **Archiwum i wysyłka** (`ci/testflight.sh`): certyfikat z zapisu i świeże profile, tym razem do użycia
   (tymczasowy pęk kluczy), `xcodebuild archive` w konfiguracji `Release` z podpisem ręcznym, kontrola uprawnień
   w archiwum (bez grupy aplikacji i iCloud build nie wychodzi), eksport pliku `.ipa` i wysyłka (`altool`,
-  w razie błędu `xcodebuild`).
+  w razie błędu `xcodebuild`). Po nieudanym przebiegu pełne logi są w artefakcie `testflight-logs` (3 dni).
 - Xcode nie loguje się do Apple i niczym nie zarządza — podpisuje lokalnie tym, co przygotował `ci/asc.py`.
   Styl podpisu jest w `Config/Signing.xcconfig` (`Automatic` dla pracy w Xcode); CI nadpisuje go na `Manual`
   w generowanym `Local.xcconfig`.
@@ -200,9 +200,17 @@ i `group.pl.twojanazwa.MyMultiParcels`) — zawsze obie razem.
   Wersję (`MARKETING_VERSION`) zmienia się w projekcie.
 - Build trafia tylko do testów wewnętrznych (`testFlightInternalTestingOnly`) — nie da się go przez pomyłkę
   wysłać do recenzji App Store.
-- Każdy przebieg tworzy własny certyfikat „Apple Distribution” i na koniec go unieważnia (razem z profilami
-  `MMP CI …`) — także gdy zadanie zostanie przerwane. Nie wpływa to na buildy już wysłane, a Twoich certyfikatów
-  i profili workflow nie dotyka. Konto mieści 3 takie certyfikaty: jeśli masz już komplet, test wstępny to zgłosi.
+- **Certyfikat „Apple Distribution” jest jeden i trwały.** Test wstępny tworzy go przy pierwszym przebiegu
+  i zapisuje w gałęzi `ci-signing` tego repozytorium: certyfikat, metadane i klucz prywatny **zaszyfrowany**
+  (PKCS#8, AES-256). Hasło jest wyprowadzane z sekretu `ASC_KEY_P8` w trakcie przebiegu i nigdzie nie jest
+  zapisane — plik otworzy tylko ktoś, kto ma ten sekret, a taki ktoś i tak może tworzyć certyfikaty na koncie.
+  Kolejne przebiegi biorą certyfikat z zapisu, więc Apple nie wysyła maili „has revoked your certificate”.
+  Nowy certyfikat powstaje tylko wtedy, gdy stary zniknął z konta, zostało mu mniej niż 30 dni ważności
+  (raz w roku) albo zmienił się klucz API — przy wymianie stary jest unieważniany i przychodzi jeden mail.
+- Profile (`MMP CI …`) powstają na czas przebiegu i są usuwane, także gdy zadanie zostanie przerwane. Twoich
+  certyfikatów i profili workflow nie dotyka. Konto mieści 3 certyfikaty dystrybucyjne: jeśli masz już komplet,
+  test wstępny to zgłosi. Żeby zacząć od zera, usuń gałąź `ci-signing` i certyfikat w developer.apple.com →
+  *Certificates*.
 - Błędy wracają jako adnotacje przebiegu, po polsku i z numerem kroku powyżej. Najczęstsze przy pierwszej
   wysyłce: grupa aplikacji nieprzypisana do identyfikatora (krok 2), brak aplikacji w App Store Connect (krok 3),
   klucz bez roli Admin (krok 4).

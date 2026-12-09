@@ -43,5 +43,6 @@ jobs:
       - name: Skrypty wysyłki do TestFlight
         run: |
           python3 tools/test_asc.py
+          python3 tools/check_shell.py
           bash -n ci/testflight.sh
           bash -n ci/ios.sh
