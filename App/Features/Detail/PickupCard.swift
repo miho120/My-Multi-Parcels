@@ -70,7 +70,7 @@ struct PickupCard: View {
             if let deadline = detail.deadlineText {
                 deadlineRow(deadline)
             }
-            if detail.pickupCode != nil || mapsURL != nil {
+            if detail.pickupCode != nil || navigationURL != nil {
                 buttons
             }
         }
@@ -126,6 +126,12 @@ struct PickupCard: View {
                 .foregroundStyle(DS.text3)
                 .frame(width: 20)
             VStack(alignment: .leading, spacing: 2) {
+                if isOutgoing {
+                    // Nadawca nadaje gdziekolwiek — ten punkt to miejsce, w którym paczkę odbierze adresat.
+                    Text("Odbiorca odbierze w")
+                        .font(DSFont.secondary)
+                        .foregroundStyle(DS.text3)
+                }
                 if let name = point.name {
                     Text(name)
                         .font(DSFont.bodyStrong)
@@ -183,7 +189,7 @@ struct PickupCard: View {
                 }
                 .buttonStyle(DSButtonStyle(kind: .primary))
             }
-            if let url = mapsURL {
+            if let url = navigationURL {
                 Link(destination: url) {
                     Label("Nawiguj", systemImage: "location")
                 }
@@ -211,6 +217,11 @@ struct PickupCard: View {
             try? await Task.sleep(for: .seconds(1.5))
             showsCopied = false
         }
+    }
+
+    /// Nawigacja ma sens tylko dla odbiorcy — nadawca nie jedzie do punktu, w którym paczkę odbierze ktoś inny.
+    private var navigationURL: URL? {
+        isOutgoing ? nil : mapsURL
     }
 
     /// Adres do Map Apple: współrzędne punktu albo — gdy ich brak — wyszukiwanie po adresie.

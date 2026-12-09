@@ -362,6 +362,29 @@ import ParcelKit
         #expect(store.tracked("inpost:202")?.misses.isEmpty == true)
     }
 
+    @Test func pickupCountIgnoresCurrentListAndSentParcels() async throws {
+        let provider = FakeSentProvider(.inpost, parcels: [makeParcel(.inpost, "111", .readyForPickup, sender: "Allegro")])
+        provider.setSent([makeSent(.inpost, "201", .readyForPickup), makeSent(.inpost, "202", .created)])
+        let harness = Harness(providers: [provider])
+        let store = harness.makeStore()
+        let account = try harness.addAccount(store, carrier: .inpost)
+        await store.refresh(reason: .manual)
+
+        // Do odebrania jest jedna paczka; nadane — także te czekające na odbiorcę — nie są „do odbioru”.
+        #expect(store.toPickupCount == 1)
+        #expect(store.activeParcelCount(forAccount: account.id) == 3)
+        #expect(store.activeSentCount(forAccount: account.id) == 2)
+
+        // Plakietka zakładki nie zależy od tego, co akurat pokazuje lista.
+        store.updateListPrefs { prefs in
+            prefs.direction = .outgoing
+            prefs.scope = .finished
+        }
+        store.setSearchText("nic takiego")
+        #expect(store.snapshot.rows.isEmpty)
+        #expect(store.toPickupCount == 1)
+    }
+
     @Test func manualSentParcelLandsOnSentList() async throws {
         let tracker = FakeTracker(.dpd)
         let harness = Harness(trackers: [tracker])
