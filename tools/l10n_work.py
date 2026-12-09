@@ -6,6 +6,7 @@
     python3 tools/l10n_work.py check <język>   — sprawdza gotowy plik jednego języka
     python3 tools/l10n_work.py missing         — spisuje teksty dodane w kodzie po tłumaczeniu (_work/missing.json)
     python3 tools/l10n_work.py patch <język>   — dopisuje teksty z _work/<język>/patch.json (polski tekst → tłumaczenie)
+                                                 (merge dołącza ten plik sam, więc ponowne scalenie niczego nie gubi)
 
 Porcja źródłowa (`source/NN.json`) to słownik `identyfikator → {"pl": tekst, "where": plik}`.
 Tłumacz zapisuje `<język>/NN.json` jako słownik `identyfikator → tłumaczenie`, a w `<język>/extra.json`
@@ -151,10 +152,17 @@ def command_merge(language: str) -> int:
         with open(extra_path, encoding="utf-8") as handle:
             extra.update(json.load(handle))
     table.update(extra.get("patterns", {}))
+    # Teksty dopisane po eksporcie (patch.json) wracają przy każdym scaleniu — inaczej ponowne scalenie by je zgubiło.
+    patch_path = os.path.join(folder, "patch.json")
+    patched = {}
+    if os.path.exists(patch_path):
+        with open(patch_path, encoding="utf-8") as handle:
+            patched = json.load(handle)
+        table.update(patched)
     data = {"strings": dict(sorted(table.items())), "plurals": extra.get("plurals", {}), "system": extra.get("system", {})}
     for item in unknown[:20]:
         print("nieznany identyfikator:", item)
-    result = report(language, data, only=set(keys.values()))
+    result = report(language, data, only=set(keys.values()) | set(patched))
     if result == 0 and not unknown:
         with open(os.path.join(l10n.LOCALIZATION, f"{language}.json"), "w", encoding="utf-8") as handle:
             json.dump(data, handle, ensure_ascii=False, indent=2)
