@@ -234,7 +234,10 @@ struct SettingsScreen: View {
     private func applyDemo(_ name: String?) {
         guard store.isDemo else { return }
         if let page = SettingsPage.demo(name) {
-            path = [page]
+            // Ta sama strona zostaje nietknięta — inaczej zniknęłaby podstrona, którą właśnie otwiera tryb demo.
+            if path != [page] {
+                path = [page]
+            }
         } else {
             path = []
         }

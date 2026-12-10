@@ -174,7 +174,11 @@ final class DemoDirector {
             store.setHomePlace(SavedPlace(location: GeoPoint(latitude: 52.2180, longitude: 21.0150),
                                           label: "Polna 5, Warszawa", savedAt: Date()))
             router.tab = .settings
+            // Najpierw strona przypomnień, a ekran domu dopiero gdy ona już stoi — dwa wsunięcia naraz gubią stos.
+            await present("settings-places")
             await present(screen)
+            // Chwila na wczytanie kafelków mapy przed zrzutem.
+            try? await Task.sleep(for: .milliseconds(1500))
         case _ where SettingsPage.demo(screen) != nil:
             router.tab = .settings
             await present(screen)
