@@ -53,6 +53,13 @@
       ]
     },
     {
+      "h": "Hărți",
+      "p": [
+        "Hărțile și căutarea locurilor provin din Hărți Apple. Pentru a arăta traseul unui colet, aplicația trimite acolo numele localităților din istoricul coletului, iar când vă stabiliți locuința - adresa pe care o introduceți. Nu atașează numărul de urmărire și nici datele dvs.",
+        "Când porniți navigarea către un punct de ridicare, adresa acestuia ajunge la aplicația de hărți pe care o alegeți."
+      ]
+    },
+    {
       "h": "Notificări și Face ID",
       "p": [
         "Notificările sunt create pe telefon - aplicația nu are un server de notificări.",

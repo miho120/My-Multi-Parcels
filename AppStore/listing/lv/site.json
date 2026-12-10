@@ -53,6 +53,13 @@
       ]
     },
     {
+      "h": "Kartes",
+      "p": [
+        "Kartes un vietu meklēšana nāk no Apple Maps. Lai parādītu pakas maršrutu, lietotne turp nosūta vietu nosaukumus no pakas vēstures, bet, kad iestatāt mājas, - jūsu ievadīto adresi. Pakas numurs un jūsu dati netiek pievienoti.",
+        "Kad sākat navigāciju uz saņemšanas punktu, tā adrese tiek nodota jūsu izvēlētajai karšu lietotnei."
+      ]
+    },
+    {
       "h": "Paziņojumi un Face ID",
       "p": [
         "Paziņojumi tiek izveidoti tālrunī - lietotnei nav paziņojumu servera.",

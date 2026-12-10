@@ -76,6 +76,8 @@ Aplikacja
 Aplicação
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
 No ecrã do CarPlay, a aplicação Multi Parcels mostra a lista de encomendas e os detalhes de cada uma, dá indicações até ao ponto de recolha e abre o compartimento.
+Aplikacja do nawigacji
+Aplicação de navegação
 Aplikacja jest zablokowana
 A aplicação está bloqueada
 Aplikacja ma dostęp tylko do przybliżonej lokalizacji — włącz „Dokładna lokalizacja” w ustawieniach systemu albo wpisz adres.
@@ -532,6 +534,8 @@ Mapa trasy w szczegółach
 Mapa do percurso nos detalhes
 Mapa zapisanego miejsca
 Mapa do local guardado
+Mapy Apple
+Mapas da Apple
 Mały
 Pequeno
 Miejsce nadania
@@ -576,6 +580,8 @@ Najważniejsza paczka
 Encomenda mais importante
 Nawiguj
 Navegar
+Nawiguj w aplikacji
+Navegar com
 Nazwa
 Nome
 Nazwa paczki
@@ -1098,6 +1104,8 @@ Punkt odbioru
 Ponto de recolha
 Punkt odbioru: %@
 Ponto de recolha: %@
+Pytaj za każdym razem
+Perguntar sempre
 Później
 Mais tarde
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
@@ -1278,6 +1286,8 @@ To urządzenie nie ma ustawionego kodu ani Face ID / Touch ID. Ustaw je w ustawi
 Este dispositivo não tem código nem Face ID / Touch ID configurados. Configure-os nas definições do sistema para ativar o bloqueio.
 Trasa
 Percurso
+Trasa na mapie powstaje z miejscowości w historii przesyłki. Miejscowości spoza Polski aplikacja wyszukuje w Mapach Apple. Przycisk „Nawiguj” otwiera trasę do punktu odbioru w wybranej aplikacji. Do wyboru są te, które masz na tym urządzeniu.
+O percurso no mapa é traçado a partir das localidades do histórico da encomenda. As localidades fora da Polónia são procuradas nos Mapas da Apple. O botão “Navegar” abre o percurso até ao ponto de recolha na aplicação escolhida. Pode escolher entre as que tem neste dispositivo.
 Tryb demo — przykładowe dane
 Modo demo - dados de exemplo
 Tryb demo — przykładowe dane, bez sieci

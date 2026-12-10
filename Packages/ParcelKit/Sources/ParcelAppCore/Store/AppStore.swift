@@ -103,6 +103,8 @@ public final class AppStore {
     public private(set) var apiKeys: APIKeys
     /// Dom użytkownika — dla przypomnienia po powrocie. Zapisany tylko na tym urządzeniu.
     public private(set) var homePlace: SavedPlace?
+    /// Miejsca z tras paczek rozpoznane przez geokoder (zagraniczne miejscowości). Tylko na tym urządzeniu.
+    public private(set) var placeBook: PlaceBook
     /// Ustawienia tego urządzenia (blokada, język, samouczek) — poza synchronizacją iCloud.
     public private(set) var device: DeviceSettings
     public let isDemo: Bool
@@ -124,6 +126,7 @@ public final class AppStore {
     static let parcelsFile = "parcels.json"
     static let logFile = "log.json"
     static let placesFile = "places.json"
+    static let placeBookFile = "placebook.json"
     static let logLimit = 200
 
     /// Miejsca użytkownika. Osobny plik, bo nie należą do konfiguracji synchronizowanej przez iCloud.
@@ -166,6 +169,11 @@ public final class AppStore {
             homePlace = decoded.home
         } else {
             homePlace = nil
+        }
+        if let data = deps.files.read(Self.placeBookFile), let decoded = try? AppJSON.decode(PlaceBook.self, from: data) {
+            placeBook = decoded
+        } else {
+            placeBook = PlaceBook()
         }
         device = DeviceSettings.load(from: deps.files)
         reconcileAccountStates()
@@ -676,6 +684,32 @@ public final class AppStore {
         Task { await self.updateRemindersAndBadge() }
     }
 
+    /// Wynik sprawdzenia miejsca w geokoderze; `location == nil` — nie znaleziono.
+    public struct LocatedPlace: Sendable {
+        public var place: PlaceResolver.QualifiedPlace
+        public var name: String?
+        public var location: GeoPoint?
+
+        public init(place: PlaceResolver.QualifiedPlace, name: String?, location: GeoPoint?) {
+            self.place = place
+            self.name = name
+            self.location = location
+        }
+    }
+
+    /// Zapamiętuje sprawdzone miejsca; szczegóły paczki od razu dostają pełniejszą trasę.
+    public func recordLocatedPlaces(_ results: [LocatedPlace]) {
+        guard !results.isEmpty else { return }
+        var updated = placeBook
+        let now = deps.now()
+        for result in results {
+            updated.record(result.place, name: result.name, location: result.location, at: now)
+        }
+        guard updated != placeBook else { return }
+        placeBook = updated
+        savePlaceBook()
+    }
+
     public func setAPIKeys(_ keys: APIKeys) {
         guard keys != apiKeys else { return }
         apiKeys = keys
@@ -1091,6 +1125,8 @@ public final class AppStore {
         lastRefreshAt = nil
         homePlace = nil
         savePlaces()
+        placeBook = PlaceBook()
+        savePlaceBook()
         // Język zostaje — to preferencja telefonu, nie dane. Blokada i samouczek wracają do stanu początkowego.
         var freshDevice = DeviceSettings()
         freshDevice.languageCode = device.languageCode
@@ -1221,6 +1257,17 @@ public final class AppStore {
         }
         if let data = try? AppJSON.encode(LocalPlaces(home: homePlace)) {
             try? deps.files.write(Self.placesFile, data)
+        }
+    }
+
+    private func savePlaceBook() {
+        guard !isDemo else { return }
+        guard !placeBook.isEmpty else {
+            deps.files.remove(Self.placeBookFile)
+            return
+        }
+        if let data = try? AppJSON.encode(placeBook) {
+            try? deps.files.write(Self.placeBookFile, data)
         }
     }
 

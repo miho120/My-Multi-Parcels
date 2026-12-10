@@ -76,6 +76,8 @@ Aplikacja
 Aplicație
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
 Pe ecranul CarPlay, aplicația Multi Parcels afișează lista de colete și detaliile coletului, vă ghidează până la punctul de ridicare și deschide compartimentul.
+Aplikacja do nawigacji
+Aplicație de navigare
 Aplikacja jest zablokowana
 Aplicația este blocată
 Aplikacja ma dostęp tylko do przybliżonej lokalizacji — włącz „Dokładna lokalizacja” w ustawieniach systemu albo wpisz adres.
@@ -532,6 +534,8 @@ Mapa trasy w szczegółach
 Harta traseului în detalii
 Mapa zapisanego miejsca
 Harta locului salvat
+Mapy Apple
+Hărți Apple
 Mały
 Mic
 Miejsce nadania
@@ -576,6 +580,8 @@ Najważniejsza paczka
 Cel mai important colet
 Nawiguj
 Navigați
+Nawiguj w aplikacji
+Navigați cu
 Nazwa
 Nume
 Nazwa paczki
@@ -1098,6 +1104,8 @@ Punkt odbioru
 Punct de ridicare
 Punkt odbioru: %@
 Punct de ridicare: %@
+Pytaj za każdym razem
+Întreabă de fiecare dată
 Później
 Mai târziu
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
@@ -1278,6 +1286,8 @@ To urządzenie nie ma ustawionego kodu ani Face ID / Touch ID. Ustaw je w ustawi
 Acest dispozitiv nu are cod de acces și nici Face ID / Touch ID. Setați-le în configurările sistemului pentru a activa blocarea.
 Trasa
 Traseu
+Trasa na mapie powstaje z miejscowości w historii przesyłki. Miejscowości spoza Polski aplikacja wyszukuje w Mapach Apple. Przycisk „Nawiguj” otwiera trasę do punktu odbioru w wybranej aplikacji. Do wyboru są te, które masz na tym urządzeniu.
+Traseul de pe hartă se formează din localitățile din istoricul coletului. Localitățile din afara Poloniei sunt căutate de aplicație în Hărți Apple. Butonul „Navigați” deschide traseul către punctul de ridicare în aplicația aleasă. Puteți alege dintre cele pe care le aveți pe acest dispozitiv.
 Tryb demo — przykładowe dane
 Mod demo - date de exemplu
 Tryb demo — przykładowe dane, bez sieci

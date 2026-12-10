@@ -171,6 +171,8 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var homeReminderEnabled: Bool = false
     /// Promień „jestem w domu”, w metrach.
     public var homeRadius: Int = 200
+    /// Aplikacja otwierana przyciskiem „Nawiguj” (`NavigationApp.rawValue`); pusty tekst — pytaj za każdym razem.
+    public var navigationApp: String = NavigationChoice.askEveryTime
 
     public init() {}
 
@@ -212,6 +214,7 @@ public struct AppSettings: Codable, Equatable, Sendable {
         nearPickupRadius = c.value(.nearPickupRadius, default: d.nearPickupRadius)
         homeReminderEnabled = c.value(.homeReminderEnabled, default: d.homeReminderEnabled)
         homeRadius = c.value(.homeRadius, default: d.homeRadius)
+        navigationApp = c.value(.navigationApp, default: d.navigationApp)
     }
 
     /// Pola z wcześniejszych wersji, czytane przy wczytywaniu starszych zapisów (plik, iCloud, eksport konfiguracji).

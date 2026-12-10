@@ -33,24 +33,26 @@ public struct ParcelRoute: Hashable, Sendable {
 }
 
 public enum RouteBuilder {
-    public static func route(for parcel: Parcel) -> ParcelRoute? {
+    /// - Parameter places: miejsca spoza wbudowanej tabeli, rozpoznane wcześniej przez geokoder.
+    public static func route(for parcel: Parcel, places: PlaceBook = PlaceBook()) -> ParcelRoute? {
         // Miejsca z historii, od najstarszego; kolejne powtórzenia tej samej miejscowości scalamy.
         var visited: [PlaceResolver.Match] = []
         func visit(_ match: PlaceResolver.Match?) {
             guard let match, visited.last?.name != match.name else { return }
+            if let last = visited.last, PlaceResolver.distanceKm(last.location, match.location) < 1 { return }
             visited.append(match)
         }
-        visit(PlaceResolver.resolve(parcel.originPlace))
+        visit(locate(parcel.originPlace, places: places))
         for event in parcel.events.reversed() {
-            visit(PlaceResolver.resolve(event.place))
+            visit(locate(event.place, places: places))
         }
 
         var destination: PlaceResolver.Match?
         if let point = parcel.pickupPoint, let location = point.location, location.isValid {
             destination = PlaceResolver.Match(name: point.name?.nilIfBlank ?? point.city?.nilIfBlank ?? L("Punkt odbioru"), location: location)
-        } else if let match = PlaceResolver.resolve(parcel.pickupPoint?.city) {
+        } else if let match = locate(parcel.pickupPoint?.city, places: places) {
             destination = match
-        } else if let match = PlaceResolver.resolve(parcel.destinationPlace) {
+        } else if let match = locate(parcel.destinationPlace, places: places) {
             destination = match
         }
 
@@ -100,6 +102,38 @@ public enum RouteBuilder {
             progress = 0
         }
         return ParcelRoute(stops: stops, travelled: travelled.count > 1 ? travelled : [], remaining: remaining, progress: progress)
+    }
+
+    /// Położenie miejsca z historii: polskie miejscowości z wbudowanej tabeli, miejsca zapisane z krajem
+    /// („Koeln, Germany”) — z pamięci geokodera. Zagranicznej nazwy nie szukamy w polskiej tabeli,
+    /// bo trafiłaby na imienniczkę.
+    static func locate(_ text: String?, places: PlaceBook) -> PlaceResolver.Match? {
+        guard let place = PlaceResolver.qualified(text) else { return PlaceResolver.resolve(text) }
+        if place.isInPoland, let match = PlaceResolver.resolve(place.city) {
+            return match
+        }
+        return places.match(place)
+    }
+
+    /// Miejsca z historii paczki, które warto sprawdzić w geokoderze: zapisane z krajem, nieznane tabeli
+    /// i jeszcze niesprawdzone (albo sprawdzone bez skutku dawno temu).
+    public static func placesToLocate(for parcel: Parcel, places: PlaceBook, now: Date, limit: Int = 12) -> [PlaceResolver.QualifiedPlace] {
+        var texts: [String?] = [parcel.originPlace]
+        texts += parcel.events.reversed().map(\.place)
+        let hasPoint = parcel.pickupPoint?.location?.isValid ?? false
+        if !hasPoint {
+            texts += [parcel.pickupPoint?.city, parcel.destinationPlace]
+        }
+        var seen: Set<String> = []
+        var pending: [PlaceResolver.QualifiedPlace] = []
+        for text in texts {
+            guard let place = PlaceResolver.qualified(text), seen.insert(place.key).inserted else { continue }
+            if place.isInPoland, PlaceResolver.resolve(place.city) != nil { continue }
+            if places.needsLookup(place, now: now) {
+                pending.append(place)
+            }
+        }
+        return Array(pending.prefix(limit))
     }
 
     private static func single(_ match: PlaceResolver.Match, role: RouteStop.Role) -> ParcelRoute {
@@ -181,7 +215,7 @@ public struct ParcelDetailModel: Sendable, Equatable {
 public enum DetailBuilder {
     public static func make(tracked: TrackedParcel, override: ParcelOverride?, profiles: [PhoneProfile], settings: AppSettings,
                             canAutoTrack: Bool, now: Date, calendar: Calendar = .current,
-                            sharedOrigin: SharedOrigin? = nil) -> ParcelDetailModel {
+                            sharedOrigin: SharedOrigin? = nil, places: PlaceBook = PlaceBook()) -> ParcelDetailModel {
         let parcel = tracked.parcel
         let formatter = DayFormatter(calendar: calendar)
         let input = ListInput(parcels: [], settings: settings, now: now, calendar: calendar)
@@ -296,7 +330,7 @@ public enum DetailBuilder {
             deadlineText: deadlineText,
             facts: facts,
             timeline: timeline,
-            route: settings.showMap ? RouteBuilder.route(for: parcel) : nil,
+            route: settings.showMap ? RouteBuilder.route(for: parcel, places: places) : nil,
             trackingURL: parcel.manageURL ?? parcel.carrier.trackingPageURL(for: parcel.trackingNumber),
             isHidden: hidden,
             isManual: tracked.isManual && tracked.accountIDs.isEmpty,
@@ -322,8 +356,16 @@ extension AppStore {
         let manual = manualParcel(id)
         var model = DetailBuilder.make(tracked: record, override: overrides[id], profiles: profiles(for: record),
                                        settings: settings, canAutoTrack: manual.map(canAutoTrack) ?? true, now: deps.now(),
-                                       calendar: deps.calendar, sharedOrigin: resolver.sharedOrigin(for: record))
+                                       calendar: deps.calendar, sharedOrigin: resolver.sharedOrigin(for: record),
+                                       places: placeBook)
         model.canOpenRemotely = canOpenRemotely(id)
         return model
+    }
+
+    /// Miejsca z historii tej paczki, których położenia aplikacja jeszcze nie zna — do sprawdzenia w geokoderze,
+    /// żeby mapa pokazała także zagraniczną część trasy. Puste, gdy mapa jest wyłączona.
+    public func placesToLocate(for id: String) -> [PlaceResolver.QualifiedPlace] {
+        guard settings.showMap, !isDemo, let record = tracked(id) else { return [] }
+        return RouteBuilder.placesToLocate(for: record.parcel, places: placeBook, now: deps.now())
     }
 }

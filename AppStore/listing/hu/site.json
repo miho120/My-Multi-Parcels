@@ -53,6 +53,13 @@
       ]
     },
     {
+      "h": "Térképek",
+      "p": [
+        "A térképek és a helykeresés az Apple Térképekből származnak. A csomag útvonalának megjelenítéséhez az app oda küldi a csomag előzményeiben szereplő helységek nevét, az otthon beállításakor pedig a beírt címet. A csomagszámot és az Ön adatait nem csatolja.",
+        "Amikor navigációt indít egy átvételi ponthoz, annak címe az Ön által választott térképalkalmazáshoz kerül."
+      ]
+    },
+    {
       "h": "Értesítések és Face ID",
       "p": [
         "Az értesítések a telefonon jönnek létre - az appnak nincs értesítési szervere.",

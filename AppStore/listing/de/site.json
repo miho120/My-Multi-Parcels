@@ -53,6 +53,13 @@
       ]
     },
     {
+      "h": "Karten",
+      "p": [
+        "Karten und Ortssuche stammen von Apple Karten. Um die Route eines Pakets zu zeigen, sendet die App die Ortsnamen aus dem Sendungsverlauf dorthin, und wenn du dein Zuhause festlegst - die Adresse, die du eingibst. Sendungsnummer und deine Daten werden nicht mitgeschickt.",
+        "Wenn du die Navigation zu einem Abholpunkt startest, geht dessen Adresse an die Karten-App, die du auswählst."
+      ]
+    },
+    {
       "h": "Mitteilungen und Face ID",
       "p": [
         "Mitteilungen entstehen auf dem iPhone - die App hat keinen Server für Mitteilungen.",

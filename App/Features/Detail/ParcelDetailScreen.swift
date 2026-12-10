@@ -61,6 +61,10 @@ struct ParcelDetailScreen: View {
                 await scrollToDemoAnchor(proxy)
             }
         }
+        // Mapa: miejscowości spoza Polski sprawdzamy w tle; po każdym nowym zdarzeniu w historii jeszcze raz.
+        .task(id: "\(detail.id)#\(detail.timeline.count)") {
+            await locateRoutePlaces(detail.id)
+        }
         .refreshable {
             await refresh(detail)
         }
@@ -92,6 +96,15 @@ struct ParcelDetailScreen: View {
             Button(L("Anuluj"), role: .cancel) {}
         }
         .successHaptics(trigger: celebration)
+    }
+
+    /// Uzupełnia trasę o miejsca, których nie zna wbudowana tabela. Wynik trafia do pamięci na urządzeniu,
+    /// a ekran odświeża się sam.
+    private func locateRoutePlaces(_ id: String) async {
+        let pending: [PlaceResolver.QualifiedPlace] = store.placesToLocate(for: id)
+        guard !pending.isEmpty else { return }
+        let found: [AppStore.LocatedPlace] = await PlaceLocator.locate(pending)
+        store.recordLocatedPlaces(found)
     }
 
     // MARK: Układ kart

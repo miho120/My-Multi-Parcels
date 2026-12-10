@@ -53,6 +53,13 @@
       ]
     },
     {
+      "h": "Kartat",
+      "p": [
+        "Kartat ja paikkahaku tulevat Applen Kartoista. Paketin reitin näyttämiseksi sovellus lähettää sinne lähetyksen historian paikkakuntien nimet ja kotia asettaessasi kirjoittamasi osoitteen. Mukana ei lähetetä seurantatunnusta eikä tietojasi.",
+        "Kun aloitat navigoinnin noutopisteelle, sen osoite välittyy valitsemaasi karttasovellukseen."
+      ]
+    },
+    {
       "h": "Ilmoitukset ja Face ID",
       "p": [
         "Ilmoitukset syntyvät puhelimessa - sovelluksella ei ole ilmoituspalvelinta.",

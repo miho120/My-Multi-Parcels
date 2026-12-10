@@ -53,6 +53,13 @@
       ]
     },
     {
+      "h": "Karte",
+      "p": [
+        "Karte i pretraživanje mjesta dolaze iz Apple Karata. Da bi prikazala rutu paketa, aplikacija onamo šalje nazive mjesta iz povijesti pošiljke, a kad postavljate dom - adresu koju upišete. Ne prilaže broj pošiljke ni vaše podatke.",
+        "Kad pokrenete navigaciju do mjesta preuzimanja, njegova se adresa prosljeđuje aplikaciji s kartama koju odaberete."
+      ]
+    },
+    {
       "h": "Obavijesti i Face ID",
       "p": [
         "Obavijesti nastaju na telefonu - aplikacija nema poslužitelj za obavijesti.",

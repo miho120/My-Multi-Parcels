@@ -51,8 +51,12 @@ struct QRCodeView: View {
 struct PickupCard: View {
     @Environment(AppStore.self) private var store
     @Environment(AppRouter.self) private var router
+    @Environment(\.openURL) private var openURL
     let detail: ParcelDetailModel
     @State private var showsFullCode: Bool = false
+    /// Aplikacje do wyboru po naciśnięciu „Nawiguj” (gdy jest ich kilka i żadna nie jest ustawiona jako domyślna).
+    @State private var navigationApps: [NavigationApp] = []
+    @State private var showsNavigationChoice: Bool = false
     @State private var openFlow: RemoteOpenFlow?
     @State private var showsOpenUnavailable: Bool = false
     @State private var copyCount: Int = 0
@@ -73,8 +77,16 @@ struct PickupCard: View {
             if let deadline = detail.deadlineText {
                 deadlineRow(deadline)
             }
-            if detail.pickupCode != nil || navigationURL != nil {
+            if detail.pickupCode != nil || pickupDestination != nil {
                 buttons
+                    .confirmationDialog(L("Nawiguj w aplikacji"), isPresented: $showsNavigationChoice, titleVisibility: .visible) {
+                        ForEach(navigationApps) { app in
+                            Button(app.title) {
+                                open(app)
+                            }
+                        }
+                        Button(L("Anuluj"), role: .cancel) {}
+                    }
             }
             if detail.canOpenRemotely {
                 remoteOpenButton
@@ -212,8 +224,10 @@ struct PickupCard: View {
                 }
                 .buttonStyle(DSButtonStyle(kind: .primary))
             }
-            if let url = navigationURL {
-                Link(destination: url) {
+            if let destination = pickupDestination {
+                Button {
+                    navigate(to: destination)
+                } label: {
                     buttonLabel(L("Nawiguj"), systemImage: "location", showsIcon: showsIcons)
                 }
                 .buttonStyle(DSButtonStyle(kind: .secondary))
@@ -268,25 +282,41 @@ struct PickupCard: View {
     }
 
     /// Nawigacja ma sens tylko dla odbiorcy — nadawca nie jedzie do punktu, w którym paczkę odbierze ktoś inny.
-    private var navigationURL: URL? {
-        isOutgoing ? nil : mapsURL
+    private var pickupDestination: PickupDestination? {
+        isOutgoing ? nil : PickupDestination(point: detail.pickupPoint)
     }
 
-    /// Adres do Map Apple: współrzędne punktu albo — gdy ich brak — wyszukiwanie po adresie.
-    private var mapsURL: URL? {
-        guard let point = detail.pickupPoint else { return nil }
-        var components = URLComponents(string: "https://maps.apple.com/")
-        if let location = point.location {
-            components?.queryItems = [
-                URLQueryItem(name: "daddr", value: "\(location.latitude),\(location.longitude)"),
-                URLQueryItem(name: "dirflg", value: "d"),
-            ]
-        } else {
-            let query: String = [point.name, point.street, point.city].compactMap { $0 }.joined(separator: " ")
-            guard !query.isEmpty else { return nil }
-            components?.queryItems = [URLQueryItem(name: "q", value: query)]
+    /// Otwiera trasę w aplikacji z ustawień; gdy żadna nie jest wybrana, a jest ich kilka — pyta.
+    private func navigate(to destination: PickupDestination) {
+        let installed: [NavigationApp] = InstalledNavigationApps.current()
+        let choice = NavigationChoice.resolve(preferred: store.settings.navigationApp, installed: installed,
+                                              destination: destination)
+        switch choice {
+        case .open(_, let url):
+            openURL(url)
+        case .ask(let apps):
+            navigationApps = apps
+            showsNavigationChoice = true
+        case .unavailable:
+            break
         }
-        return components?.url
+    }
+
+    private func open(_ app: NavigationApp) {
+        guard let destination = pickupDestination, let url = app.url(to: destination) else { return }
+        openURL(url)
+    }
+}
+
+/// Aplikacje do nawigacji obecne na tym urządzeniu. System odpowiada tylko na schematy wymienione
+/// w `LSApplicationQueriesSchemes` (Info.plist).
+@MainActor
+enum InstalledNavigationApps {
+    static func current() -> [NavigationApp] {
+        NavigationApp.allCases.filter { app in
+            guard let url = URL(string: "\(app.scheme)://") else { return false }
+            return UIApplication.shared.canOpenURL(url)
+        }
     }
 }
 

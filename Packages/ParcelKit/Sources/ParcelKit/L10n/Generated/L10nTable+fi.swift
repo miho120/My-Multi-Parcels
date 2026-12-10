@@ -76,6 +76,8 @@ Aplikacja
 Sovellus
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
 CarPlay-näytöllä Multi Parcels näyttää pakettilistan ja paketin tiedot, opastaa noutopisteelle ja avaa lokeron.
+Aplikacja do nawigacji
+Navigointisovellus
 Aplikacja jest zablokowana
 Sovellus on lukittu
 Aplikacja ma dostęp tylko do przybliżonej lokalizacji — włącz „Dokładna lokalizacja” w ustawieniach systemu albo wpisz adres.
@@ -532,6 +534,8 @@ Mapa trasy w szczegółach
 Reittikartta paketin tiedoissa
 Mapa zapisanego miejsca
 Tallennetun paikan kartta
+Mapy Apple
+Applen Kartat
 Mały
 Pieni
 Miejsce nadania
@@ -576,6 +580,8 @@ Najważniejsza paczka
 Tärkein paketti
 Nawiguj
 Reittiohjeet
+Nawiguj w aplikacji
+Navigoi sovelluksella
 Nazwa
 Nimi
 Nazwa paczki
@@ -1098,6 +1104,8 @@ Punkt odbioru
 Noutopiste
 Punkt odbioru: %@
 Noutopiste: %@
+Pytaj za każdym razem
+Kysy joka kerta
 Później
 Myöhemmin
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
@@ -1278,6 +1286,8 @@ To urządzenie nie ma ustawionego kodu ani Face ID / Touch ID. Ustaw je w ustawi
 Tähän laitteeseen ei ole määritetty pääsykoodia eikä Face ID:tä tai Touch ID:tä. Määritä ne järjestelmän asetuksissa, niin voit ottaa lukituksen käyttöön.
 Trasa
 Reitti
+Trasa na mapie powstaje z miejscowości w historii przesyłki. Miejscowości spoza Polski aplikacja wyszukuje w Mapach Apple. Przycisk „Nawiguj” otwiera trasę do punktu odbioru w wybranej aplikacji. Do wyboru są te, które masz na tym urządzeniu.
+Kartan reitti muodostetaan lähetyksen historian paikkakunnista. Puolan ulkopuoliset paikkakunnat sovellus hakee Applen Kartoista. ”Reittiohjeet”-painike avaa reitin noutopisteelle valitsemassasi sovelluksessa. Valittavana ovat ne sovellukset, jotka sinulla on tässä laitteessa.
 Tryb demo — przykładowe dane
 Demotila: esimerkkitiedot
 Tryb demo — przykładowe dane, bez sieci

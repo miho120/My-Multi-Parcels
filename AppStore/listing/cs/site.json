@@ -53,6 +53,13 @@
       ]
     },
     {
+      "h": "Mapy",
+      "p": [
+        "Mapy a vyhledávání míst pocházejí z Map Apple. Aby aplikace ukázala trasu zásilky, posílá tam názvy míst z historie zásilky, a když nastavujete domov - adresu, kterou zadáte. Číslo zásilky ani vaše údaje nepřikládá.",
+        "Když spustíte navigaci k výdejnímu místu, jeho adresa se předá mapové aplikaci, kterou vyberete."
+      ]
+    },
+    {
       "h": "Oznámení a Face ID",
       "p": [
         "Oznámení vznikají v telefonu - aplikace nemá server pro oznámení.",

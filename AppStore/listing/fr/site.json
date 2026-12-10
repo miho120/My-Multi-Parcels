@@ -53,6 +53,13 @@
       ]
     },
     {
+      "h": "Cartes",
+      "p": [
+        "Les cartes et la recherche de lieux proviennent de Plans d’Apple. Pour afficher le trajet d’un colis, l’app y envoie les noms des localités de l’historique du colis et, quand vous définissez votre domicile, l’adresse que vous saisissez. Elle n’y joint ni le numéro de suivi ni vos données.",
+        "Quand vous lancez la navigation vers un point de retrait, son adresse est transmise à l’app de cartes que vous choisissez."
+      ]
+    },
+    {
       "h": "Notifications et Face ID",
       "p": [
         "Les notifications sont créées sur votre téléphone - l’app n’a pas de serveur de notifications.",

@@ -76,6 +76,8 @@ Aplikacja
 Застосунок
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
 Застосунок Multi Parcels на екрані CarPlay показує список посилок і картку посилки, веде до пункту видачі та відкриває комірку.
+Aplikacja do nawigacji
+Застосунок для навігації
 Aplikacja jest zablokowana
 Застосунок заблоковано
 Aplikacja ma dostęp tylko do przybliżonej lokalizacji — włącz „Dokładna lokalizacja” w ustawieniach systemu albo wpisz adres.
@@ -532,6 +534,8 @@ Mapa trasy w szczegółach
 Карта маршруту в деталях
 Mapa zapisanego miejsca
 Карта збереженого місця
+Mapy Apple
+Карти Apple
 Mały
 Малий
 Miejsce nadania
@@ -576,6 +580,8 @@ Najważniejsza paczka
 Найважливіша посилка
 Nawiguj
 Маршрут
+Nawiguj w aplikacji
+Навігація в застосунку
 Nazwa
 Назва
 Nazwa paczki
@@ -1098,6 +1104,8 @@ Punkt odbioru
 Пункт видачі
 Punkt odbioru: %@
 Пункт видачі: %@
+Pytaj za każdym razem
+Запитувати щоразу
 Później
 Пізніше
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
@@ -1278,6 +1286,8 @@ To urządzenie nie ma ustawionego kodu ani Face ID / Touch ID. Ustaw je w ustawi
 На цьому пристрої не налаштовано код допуску чи Face ID / Touch ID. Налаштуйте їх у Параметрах системи, щоб увімкнути блокування.
 Trasa
 Маршрут
+Trasa na mapie powstaje z miejscowości w historii przesyłki. Miejscowości spoza Polski aplikacja wyszukuje w Mapach Apple. Przycisk „Nawiguj” otwiera trasę do punktu odbioru w wybranej aplikacji. Do wyboru są te, które masz na tym urządzeniu.
+Маршрут на карті складається з населених пунктів в історії посилки. Населені пункти за межами Польщі застосунок шукає в Картах Apple. Кнопка «Маршрут» відкриває маршрут до пункту видачі у вибраному застосунку. Вибирати можна з тих, що є на цьому пристрої.
 Tryb demo — przykładowe dane
 Деморежим: зразкові дані
 Tryb demo — przykładowe dane, bez sieci

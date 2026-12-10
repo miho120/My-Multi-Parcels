@@ -53,6 +53,13 @@
       ]
     },
     {
+      "h": "Mapas",
+      "p": [
+        "Los mapas y la búsqueda de lugares proceden de Mapas de Apple. Para mostrar la ruta de un paquete, la app envía allí los nombres de las localidades del historial del envío y, cuando indicas tu casa, la dirección que escribes. No añade el número de seguimiento ni tus datos.",
+        "Cuando inicias la navegación a un punto de recogida, su dirección pasa a la app de mapas que elijas."
+      ]
+    },
+    {
       "h": "Notificaciones y Face ID",
       "p": [
         "Las notificaciones se crean en tu teléfono - la app no tiene servidor de notificaciones.",
