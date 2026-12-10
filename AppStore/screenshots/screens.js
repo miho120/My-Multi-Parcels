@@ -121,10 +121,12 @@ function listRows(c) {
 }
 
 // Treść listy paczek: na telefonie cały ekran, na szerokim ekranie panel boczny (z zaznaczoną paczką).
-function listColumn(c, selected) {
+// `wide` = kolumna boczna widoku dzielonego: system dokłada do jej paska przycisk chowania listy.
+function listColumn(c, selected, wide) {
   const rows = listRows(c);
   const row = (r, index) => parcelRow(c, r, selected === index);
-  return `<div class="navrow"><h2>${esc(c.t('Paczki'))}</h2><div class="btns"><div class="round">${ICON.filter}</div><div class="round">${ICON.plus}</div></div></div>
+  const toggle = wide ? `<div class="round">${ICON.sidebar}</div>` : '';
+  return `<div class="navrow"><h2>${esc(c.t('Paczki'))}</h2><div class="btns"><div class="round">${ICON.filter}</div><div class="round">${ICON.plus}</div>${toggle}</div></div>
     <div class="search">${ICON.search}<span>${esc(c.t('Szukaj paczki, nadawcy, numeru'))}</span></div>
     <div class="segments"><div class="on">${esc(c.t('Odbierane'))}<span>7</span></div><div>${esc(c.t('Wysłane'))}<span>2</span></div></div>
     <div class="chips"><div class="on">${esc(c.t('Aktywne'))}</div><div>${esc(c.t('Do odbioru'))}<span>2</span></div><div>${esc(c.t('W drodze'))}<span>5</span></div><div>${esc(c.t('Historia'))}<span>3</span></div></div>
@@ -336,7 +338,7 @@ function splitBody(c, dark, kind) {
   // Na Duo przycisk „więcej” stoi w pionowym pasku, więc szczegóły zaczynają się od razu od treści.
   const nav = kind === 'fold' ? '' : `<div class="navrow"><span></span><div class="round">${ICON.dots}</div></div>`;
   return `<div class="split">
-    <div class="sidebar">${listColumn(c, 0)}</div>
+    <div class="sidebar">${listColumn(c, 0, true)}</div>
     <div class="detail">${nav}
       ${d.header}${d.card}${d.track}${d.map}${d.history}</div>
   </div>`;

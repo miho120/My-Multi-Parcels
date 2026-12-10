@@ -302,9 +302,11 @@ body {
 
 /* Lista i szczegóły obok siebie. */
 .split { position: absolute; inset: 0; display: flex; }
-.sidebar { flex: none; width: 404px; margin: 8px 0 8px 8px; padding: 84px 16px 0; border-radius: 28px; overflow: hidden; position: relative;
-  background: var(--bg); border: 1px solid var(--line); box-shadow: 0 8px 40px rgba(0,0,0,.1); }
-.fold .sidebar { padding-top: 14px; }
+/* Kolumna boczna jak w systemowym widoku dzielonym: zwykła kolumna na tle ekranu, bez karty i bez linii. */
+.sidebar { flex: none; width: 412px; padding: 84px 16px 0 24px; overflow: hidden; position: relative; }
+.fold .sidebar { padding-top: 16px; }
+.sidebar .navrow h2 { font-size: 30px; }
+.sidebar .navrow .btns { gap: 8px; }
 .row.sel { margin: 0 -8px; padding: 0 8px; border-radius: 13px; background: var(--chip); }
 .detail { flex: 1; min-width: 0; padding: 84px 28px 0; position: relative; }
 .fold .detail { padding: 20px 14px 0 24px; }
