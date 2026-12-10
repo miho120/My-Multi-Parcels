@@ -2,7 +2,7 @@ import Foundation
 import ParcelKit
 
 /// Skąd pochodzi paczka dodana z udostępnienia. Numer nadawcy widać na liście paczek,
-/// ale nie trafia on do zakładki „Numery” — to nie jest numer użytkownika.
+/// ale nie trafia on do zakładki „Konta” — to nie jest numer użytkownika.
 public struct SharedOrigin: Codable, Hashable, Sendable {
     /// 9-cyfrowy numer osoby, która udostępniła paczkę (o ile go dołączyła).
     public var phone: String?

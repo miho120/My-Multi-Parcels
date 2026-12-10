@@ -190,10 +190,39 @@ import ParcelKit
 
     @Test func keepDeliveredSetting() {
         var base = input()
-        base.settings.keepDeliveredDays = 0
-        #expect(!ListOrganizer.organize(base).rows.contains { $0.trackingNumber == "444" })
-        base.settings.keepDeliveredDays = -1
-        #expect(ListOrganizer.organize(base).rows.contains { $0.trackingNumber == "555" })
+        func shows(_ number: String) -> Bool {
+            ListOrganizer.organize(base).rows.contains { $0.trackingNumber == number }
+        }
+        base.settings.keepDeliveredMinutes = 0
+        #expect(!shows("444"))
+        base.settings.keepDeliveredMinutes = -1
+        #expect(shows("555"))
+        // „444” doręczono 20 godzin temu: 12 godzin już minęło, doba jeszcze nie.
+        base.settings.keepDeliveredMinutes = 720
+        #expect(!shows("444"))
+        base.settings.keepDeliveredMinutes = 1440
+        #expect(shows("444"))
+        #expect(!shows("555"))
+    }
+
+    @Test func keepDeliveredForMinutes() {
+        var fresh = makeParcel(.gls, "777", .delivered, sender: "Świeża")
+        fresh.deliveredAt = testNow.addingTimeInterval(-20 * 60)
+        var base = ListInput(parcels: [track(fresh)], now: testNow, calendar: testCalendar)
+        base.settings.keepDeliveredMinutes = 10
+        #expect(ListOrganizer.organize(base).rows.isEmpty)
+        base.settings.keepDeliveredMinutes = 30
+        #expect(ListOrganizer.organize(base).rows.map(\.trackingNumber) == ["777"])
+        // Dokładnie po upływie czasu paczka schodzi z listy aktywnych.
+        base.now = testNow.addingTimeInterval(10 * 60)
+        #expect(ListOrganizer.organize(base).rows.isEmpty)
+    }
+
+    @Test func keepDeliveredOptionsAndLabels() {
+        #expect(AppSettings.keepDeliveredOptions.contains(AppSettings().keepDeliveredMinutes))
+        #expect(AppSettings.keepDeliveredOptions.filter { $0 > 0 }.map { Phrases.duration(minutes: $0) }
+            == ["10 min", "30 min", "1 godz.", "3 godz.", "6 godz.", "12 godz.", "1 dzień", "2 dni", "3 dni", "7 dni", "14 dni"])
+        #expect(Phrases.duration(minutes: 90) == "90 min")
     }
 
     @Test func hiddenParcels() {

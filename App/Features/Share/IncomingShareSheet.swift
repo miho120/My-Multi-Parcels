@@ -61,7 +61,7 @@ struct IncomingShareSheet: View {
             return L("Tę paczkę masz już na liście ze swojego konta przewoźnika.")
         }
         if share.parcel.phone != nil {
-            return L("Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Numery. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.")
+            return L("Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.")
         }
         return L("Paczka trafi na Twoją listę jako udostępniona. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.")
     }

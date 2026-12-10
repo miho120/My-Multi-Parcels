@@ -227,12 +227,12 @@ public final class AppStore {
         syncStates[accountID] ?? AccountSyncState()
     }
 
-    /// Ile niezakończonych paczek pochodzi z danego konta przewoźnika (licznik w zakładce „Numery”).
+    /// Ile niezakończonych paczek pochodzi z danego konta przewoźnika (licznik w zakładce „Konta”).
     public func activeParcelCount(forAccount accountID: String) -> Int {
         countedParcels(forAccount: accountID).count
     }
 
-    /// Niezakończone paczki konta liczone w zakładce „Numery”. Paczki ukryte — ręcznie albo jako martwe
+    /// Niezakończone paczki konta liczone w zakładce „Konta”. Paczki ukryte — ręcznie albo jako martwe
     /// etykiety — wchodzą do licznika tylko wtedy, gdy użytkownik włączył ich liczenie.
     private func countedParcels(forAccount accountID: String) -> [TrackedParcel] {
         let settings = self.settings
@@ -261,7 +261,7 @@ public final class AppStore {
         config.accounts.items.filter { $0.state == .needsLogin }
     }
 
-    /// Liczba na plakietce zakładki „Numery”: konta wymagające ponownego logowania; zero, gdy plakietka jest wyłączona.
+    /// Liczba na plakietce zakładki „Konta”: konta wymagające ponownego logowania; zero, gdy plakietka jest wyłączona.
     public var numbersBadgeCount: Int {
         settings.numbersTabBadge ? accountsNeedingLogin.count : 0
     }
@@ -550,7 +550,7 @@ public final class AppStore {
     }
 
     /// Dodaje paczkę udostępnioną przez inną osobę. Numer tej osoby jest etykietą na liście paczek,
-    /// ale nie staje się numerem w zakładce „Numery”.
+    /// ale nie staje się numerem w zakładce „Konta”.
     @discardableResult
     public func importShared(_ shared: SharedParcel) -> SharedImportResult {
         let id = shared.id

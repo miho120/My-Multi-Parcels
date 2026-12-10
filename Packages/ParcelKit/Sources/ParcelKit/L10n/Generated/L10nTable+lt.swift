@@ -616,8 +616,8 @@ Nie udało się otworzyć skrytki.
 Nepavyko atidaryti skyrelio.
 Nie udało się potwierdzić tożsamości.
 Nepavyko patvirtinti tapatybės.
-Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery.
-Nepavyko paruošti skyrelio atidarymo. Atnaujinkite siuntas arba skirtuke „Numeriai“ iš naujo prisijunkite prie vežėjo.
+Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
+Nepavyko paruošti skyrelio atidarymo. Atnaujinkite siuntas arba skirtuke „Paskyros“ iš naujo prisijunkite prie vežėjo.
 Nie udało się przygotować pliku.
 Nepavyko paruošti failo.
 Nie udało się sprawdzić drzwiczek: %@
@@ -674,10 +674,10 @@ Nowy numer
 Naujas numeris
 Numer
 Numeris
-Numer dodasz w zakładce Numery
-Numerį pridėsite skirtuke „Numeriai“
-Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Numery. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
-Siuntėjo numeris bus šios siuntos žyma jūsų sąraše. Į skirtuką „Numeriai“ jis nepateks. Būsena bus atnaujinama, jei vežėjas leidžia sekti pagal siuntos numerį.
+Numer dodasz w zakładce Konta
+Numerį pridėsite skirtuke „Paskyros“
+Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
+Siuntėjo numeris bus šios siuntos žyma jūsų sąraše. Į skirtuką „Paskyros“ jis nepateks. Būsena bus atnaujinama, jei vežėjas leidžia sekti pagal siuntos numerį.
 Numer przesyłki
 Siuntos numeris
 Numer przesyłki: %@
@@ -696,8 +696,6 @@ Numer zamówienia
 Užsakymo numeris
 Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie wysyłamy.
 Numeris lieka programoje ir, jei norite, jūsų „iCloud“ paskyroje. Niekam jo nesiunčiame.
-Numery
-Numeriai
 O aplikacji
 Apie programą
 O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
@@ -900,8 +898,8 @@ Plakietka i liczniki paczek
 Ženklelis ir siuntų skaitikliai
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
 Ženklelis apatinėje juostoje rodo, prie kiek paskyrų reikia prisijungti iš naujo. Siuntų skaitikliai prie paskyrų neįtraukia paslėptų siuntų (jūsų paslėptų ir neaktyvių etikečių), kol neįjungiate jų skaičiavimo.
-Plakietka na zakładce Numery
-Ženklelis skirtuke „Numeriai“
+Plakietka na zakładce Konta
+Ženklelis skirtuke „Paskyros“
 Plakietka z liczbą paczek do odbioru
 Ženklelis su laukiančių siuntų skaičiumi
 Planowana dostawa
@@ -1052,8 +1050,8 @@ Przewoźnik nie jest obsługiwany
 Vežėjas nepalaikomas
 Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i spróbuj ponownie.
 Vežėjas nustatė, kad esate per toli nuo paštomato. Prieikite arčiau ir bandykite dar kartą.
-Przewoźników połączysz w zakładce Numery
-Vežėjus prijungsite skirtuke „Numeriai“
+Przewoźników połączysz w zakładce Konta
+Vežėjus prijungsite skirtuke „Paskyros“
 Przy wejściu do pasażu
 Prie įėjimo į pasažą
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1346,8 +1344,8 @@ Ustalam Twoją pozycję…
 Nustatoma jūsų buvimo vieta…
 Ustawienia
 Nustatymai
-Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
-Bendrieji nustatymai. Kiekvieną numerį (skirtukas „Numeriai“) ir kiekvieną siuntą (siuntos informacija) galite nustatyti atskirai. „Išsiųstos siuntos“ yra jūsų siunčiamų siuntų būsenos pokyčiai.
+Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
+Bendrieji nustatymai. Kiekvieną numerį (skirtukas „Paskyros“) ir kiekvieną siuntą (siuntos informacija) galite nustatyti atskirai. „Išsiųstos siuntos“ yra jūsų siunčiamų siuntų būsenos pokyčiai.
 Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach.
 Nustatymas taikomas visoms šio numerio siuntoms. Atskirai siuntai jį galite pakeisti jos informacijoje.
 Usunięta u przewoźnika
@@ -1516,12 +1514,12 @@ Zacznij od numeru telefonu
 Pradėkite nuo telefono numerio
 Zaczynamy
 Pradėti
-Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Numery.
-Konfigūracija importuota. Skirtuke „Numeriai“ iš naujo prisijunkite prie vežėjų.
+Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
+Konfigūracija importuota. Skirtuke „Paskyros“ iš naujo prisijunkite prie vežėjų.
 Zakończone
 Užbaigtos
-Zakładka Numery
-Skirtukas „Numeriai“
+Zakładka Konta
+Skirtukas „Paskyros“
 Zalogowano
 Prisijungta
 Zaloguj

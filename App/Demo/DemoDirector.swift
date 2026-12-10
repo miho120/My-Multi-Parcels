@@ -179,7 +179,7 @@ final class DemoDirector {
         case "share-incoming":
             session?.incomingShare = IncomingShare(id: sharedSample.id, parcel: sharedSample)
         case "list-shared":
-            // Paczka od innej osoby: na liście ma etykietę z numerem nadawcy, a w zakładce „Numery” jej nie ma.
+            // Paczka od innej osoby: na liście ma etykietę z numerem nadawcy, a w zakładce „Konta” jej nie ma.
             store.importShared(sharedSample)
             store.updateListPrefs { prefs in
                 prefs.grouping = .profile

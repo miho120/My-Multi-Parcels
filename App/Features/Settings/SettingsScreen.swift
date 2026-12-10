@@ -28,7 +28,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
         case .appearance: return L("Wygląd")
         case .language: return L("Język")
         case .security: return L("Blokada aplikacji")
-        case .numbers: return L("Zakładka Numery")
+        case .numbers: return L("Zakładka Konta")
         case .widgets: return L("Widżety")
         case .carPlay: return "CarPlay"
         case .data: return L("Dane i iCloud")
@@ -47,7 +47,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
         case .appearance: return "circle.lefthalf.filled"
         case .language: return "globe"
         case .security: return "lock"
-        case .numbers: return "person.2"
+        case .numbers: return "person.crop.circle"
         case .widgets: return "square.grid.2x2"
         case .carPlay: return "car"
         case .data: return "icloud"

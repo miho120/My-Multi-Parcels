@@ -616,8 +616,8 @@ Nie udało się otworzyć skrytki.
 Det gick inte att öppna luckan.
 Nie udało się potwierdzić tożsamości.
 Det gick inte att bekräfta din identitet.
-Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery.
-Det gick inte att förbereda öppningen av luckan. Uppdatera paketen eller logga in hos transportören igen under fliken Nummer.
+Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
+Det gick inte att förbereda öppningen av luckan. Uppdatera paketen eller logga in hos transportören igen under fliken Konton.
 Nie udało się przygotować pliku.
 Det gick inte att förbereda filen.
 Nie udało się sprawdzić drzwiczek: %@
@@ -674,10 +674,10 @@ Nowy numer
 Nytt nummer
 Numer
 Nummer
-Numer dodasz w zakładce Numery
-Nummer lägger du till under fliken Nummer
-Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Numery. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
-Avsändarens nummer blir paketets tagg i din lista. Det läggs inte till under fliken Nummer. Statusen uppdateras om transportören tillåter spårning via spårningsnummer.
+Numer dodasz w zakładce Konta
+Nummer lägger du till under fliken Konton
+Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
+Avsändarens nummer blir paketets tagg i din lista. Det läggs inte till under fliken Konton. Statusen uppdateras om transportören tillåter spårning via spårningsnummer.
 Numer przesyłki
 Spårningsnummer
 Numer przesyłki: %@
@@ -696,8 +696,6 @@ Numer zamówienia
 Ordernummer
 Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie wysyłamy.
 Numret stannar i appen och, om du vill, i iCloud. Vi skickar det inte till någon.
-Numery
-Nummer
 O aplikacji
 Om appen
 O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
@@ -900,8 +898,8 @@ Plakietka i liczniki paczek
 Bricka och paketräknare
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
 Brickan i flikfältet visar hur många konton som kräver ny inloggning. Paketräknarna vid kontona hoppar över dolda paket (sådana du själv har dolt och inaktiva etiketter) tills du slår på att de ska räknas.
-Plakietka na zakładce Numery
-Bricka på fliken Nummer
+Plakietka na zakładce Konta
+Bricka på fliken Konton
 Plakietka z liczbą paczek do odbioru
 Bricka med antal paket att hämta
 Planowana dostawa
@@ -1052,8 +1050,8 @@ Przewoźnik nie jest obsługiwany
 Transportören stöds inte
 Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i spróbuj ponownie.
 Transportören anser att du är för långt från paketautomaten. Gå närmare och försök igen.
-Przewoźników połączysz w zakładce Numery
-Transportörer ansluter du under fliken Nummer
+Przewoźników połączysz w zakładce Konta
+Transportörer ansluter du under fliken Konton
 Przy wejściu do pasażu
 Vid ingången till gallerian
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1346,8 +1344,8 @@ Ustalam Twoją pozycję…
 Fastställer din position…
 Ustawienia
 Inställningar
-Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
-Allmänna inställningar. Varje nummer (fliken Nummer) och varje paket (paketets detaljer) kan ställas in separat. ”Skickade paket” gäller statusändringar för paket som du själv skickar.
+Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
+Allmänna inställningar. Varje nummer (fliken Konton) och varje paket (paketets detaljer) kan ställas in separat. ”Skickade paket” gäller statusändringar för paket som du själv skickar.
 Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach.
 Gäller alla paket för det här numret. Ett enskilt paket kan du ställa in separat i paketets detaljer.
 Usunięta u przewoźnika
@@ -1516,12 +1514,12 @@ Zacznij od numeru telefonu
 Börja med ett telefonnummer
 Zaczynamy
 Kom igång
-Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Numery.
-Konfigurationen har importerats. Logga in hos transportörerna igen under fliken Nummer.
+Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
+Konfigurationen har importerats. Logga in hos transportörerna igen under fliken Konton.
 Zakończone
 Avslutade
-Zakładka Numery
-Fliken Nummer
+Zakładka Konta
+Fliken Konton
 Zalogowano
 Inloggad
 Zaloguj

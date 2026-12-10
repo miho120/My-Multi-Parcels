@@ -616,8 +616,8 @@ Nie udało się otworzyć skrytki.
 Compartimentul nu a putut fi deschis.
 Nie udało się potwierdzić tożsamości.
 Identitatea nu a putut fi confirmată.
-Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery.
-Deschiderea compartimentului nu a putut fi pregătită. Reîmprospătați coletele sau autentificați-vă din nou la transportator în fila Numere.
+Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
+Deschiderea compartimentului nu a putut fi pregătită. Reîmprospătați coletele sau autentificați-vă din nou la transportator în fila Conturi.
 Nie udało się przygotować pliku.
 Fișierul nu a putut fi pregătit.
 Nie udało się sprawdzić drzwiczek: %@
@@ -674,10 +674,10 @@ Nowy numer
 Număr nou
 Numer
 Număr
-Numer dodasz w zakładce Numery
-Numărul îl adăugați în fila Numere
-Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Numery. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
-Numărul persoanei care a partajat coletul va fi eticheta acestuia în lista dvs. Nu va fi adăugat în fila Numere. Statusul va fi reîmprospătat dacă transportatorul permite urmărirea după numărul coletului.
+Numer dodasz w zakładce Konta
+Numărul îl adăugați în fila Conturi
+Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
+Numărul persoanei care a partajat coletul va fi eticheta acestuia în lista dvs. Nu va fi adăugat în fila Conturi. Statusul va fi reîmprospătat dacă transportatorul permite urmărirea după numărul coletului.
 Numer przesyłki
 Număr de urmărire
 Numer przesyłki: %@
@@ -696,8 +696,6 @@ Numer zamówienia
 Numărul comenzii
 Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie wysyłamy.
 Numărul rămâne în aplicație și, dacă doriți, în iCloud-ul dvs. Nu îl trimitem nimănui.
-Numery
-Numere
 O aplikacji
 Despre aplicație
 O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
@@ -900,8 +898,8 @@ Plakietka i liczniki paczek
 Insignă și contoare de colete
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
 Insigna de pe bara de jos arată câte conturi necesită reautentificare. Contoarele de colete de lângă conturi omit coletele ascunse (cele ascunse de dvs. și etichetele inactive) până când activați numărarea lor.
-Plakietka na zakładce Numery
-Insignă pe fila Numere
+Plakietka na zakładce Konta
+Insignă pe fila Conturi
 Plakietka z liczbą paczek do odbioru
 Insignă cu numărul de colete de ridicat
 Planowana dostawa
@@ -1052,8 +1050,8 @@ Przewoźnik nie jest obsługiwany
 Transportatorul nu este acceptat
 Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i spróbuj ponownie.
 Transportatorul consideră că sunteți prea departe de locker. Apropiați-vă și încercați din nou.
-Przewoźników połączysz w zakładce Numery
-Transportatorii îi conectați în fila Numere
+Przewoźników połączysz w zakładce Konta
+Transportatorii îi conectați în fila Conturi
 Przy wejściu do pasażu
 La intrarea în pasajul comercial
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1346,8 +1344,8 @@ Ustalam Twoją pozycję…
 Se determină poziția…
 Ustawienia
 Configurări
-Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
-Configurări generale. Fiecare număr (fila Numere) și fiecare colet (detaliile coletului) pot fi configurate separat. „Colete trimise” înseamnă schimbările de status ale coletelor pe care le expediați dvs.
+Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
+Configurări generale. Fiecare număr (fila Conturi) și fiecare colet (detaliile coletului) pot fi configurate separat. „Colete trimise” înseamnă schimbările de status ale coletelor pe care le expediați dvs.
 Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach.
 Configurare pentru toate coletele acestui număr. Un colet anume îl puteți configura separat, în detaliile lui.
 Usunięta u przewoźnika
@@ -1516,12 +1514,12 @@ Zacznij od numeru telefonu
 Începeți cu numărul de telefon
 Zaczynamy
 Să începem
-Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Numery.
-Configurația a fost importată. Autentificați-vă din nou la transportatori în fila Numere.
+Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
+Configurația a fost importată. Autentificați-vă din nou la transportatori în fila Conturi.
 Zakończone
 Finalizate
-Zakładka Numery
-Fila Numere
+Zakładka Konta
+Fila Conturi
 Zalogowano
 Autentificat
 Zaloguj

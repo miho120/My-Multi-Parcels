@@ -616,8 +616,8 @@ Nie udało się otworzyć skrytki.
 Lokeron avaaminen epäonnistui.
 Nie udało się potwierdzić tożsamości.
 Tunnistautuminen epäonnistui.
-Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery.
-Lokeron avaamisen valmistelu epäonnistui. Päivitä paketit tai kirjaudu kuljetusyhtiön tilille uudelleen Numerot-välilehdellä.
+Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
+Lokeron avaamisen valmistelu epäonnistui. Päivitä paketit tai kirjaudu kuljetusyhtiön tilille uudelleen Tilit-välilehdellä.
 Nie udało się przygotować pliku.
 Tiedoston valmistelu epäonnistui.
 Nie udało się sprawdzić drzwiczek: %@
@@ -674,10 +674,10 @@ Nowy numer
 Uusi numero
 Numer
 Numero
-Numer dodasz w zakładce Numery
-Numeron voit lisätä Numerot-välilehdellä
-Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Numery. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
-Jakajan numero näkyy listallasi tämän paketin tunnisteena. Sitä ei lisätä Numerot-välilehdelle. Tila päivittyy, jos kuljetusyhtiö sallii seurannan koodilla.
+Numer dodasz w zakładce Konta
+Numeron voit lisätä Tilit-välilehdellä
+Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
+Jakajan numero näkyy listallasi tämän paketin tunnisteena. Sitä ei lisätä Tilit-välilehdelle. Tila päivittyy, jos kuljetusyhtiö sallii seurannan koodilla.
 Numer przesyłki
 Seurantakoodi
 Numer przesyłki: %@
@@ -696,8 +696,6 @@ Numer zamówienia
 Tilausnumero
 Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie wysyłamy.
 Numero pysyy sovelluksessa ja halutessasi iCloudissasi. Emme lähetä sitä kenellekään.
-Numery
-Numerot
 O aplikacji
 Tietoja sovelluksesta
 O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
@@ -900,8 +898,8 @@ Plakietka i liczniki paczek
 Merkki ja pakettimäärät
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
 Alapalkin merkki näyttää, kuinka moni tili vaatii uuden kirjautumisen. Tilien pakettimäärissä ei ole mukana kätkettyjä paketteja (itse kätkemiäsi ja haamulähetyksiä), ellet ota niiden laskemista käyttöön.
-Plakietka na zakładce Numery
-Merkki Numerot-välilehdessä
+Plakietka na zakładce Konta
+Merkki Tilit-välilehdessä
 Plakietka z liczbą paczek do odbioru
 Noudettavien määrä kuvakkeen merkissä
 Planowana dostawa
@@ -1052,8 +1050,8 @@ Przewoźnik nie jest obsługiwany
 Kuljetusyhtiötä ei tueta
 Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i spróbuj ponownie.
 Kuljetusyhtiön mukaan olet liian kaukana automaatista. Mene lähemmäs ja yritä uudelleen.
-Przewoźników połączysz w zakładce Numery
-Kuljetusyhtiöt voit yhdistää Numerot-välilehdellä
+Przewoźników połączysz w zakładce Konta
+Kuljetusyhtiöt voit yhdistää Tilit-välilehdellä
 Przy wejściu do pasażu
 Kauppakeskuksen sisäänkäynnillä
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1346,8 +1344,8 @@ Ustalam Twoją pozycję…
 Määritetään sijaintiasi…
 Ustawienia
 Asetukset
-Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
-Yleiset asetukset. Voit määrittää ilmoitukset erikseen jokaiselle numerolle (Numerot-välilehti) ja jokaiselle paketille (paketin tiedot). ”Lähetetyt paketit” tarkoittaa itse lähettämiesi pakettien tilamuutoksia.
+Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
+Yleiset asetukset. Voit määrittää ilmoitukset erikseen jokaiselle numerolle (Tilit-välilehti) ja jokaiselle paketille (paketin tiedot). ”Lähetetyt paketit” tarkoittaa itse lähettämiesi pakettien tilamuutoksia.
 Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach.
 Asetus koskee kaikkia tämän numeron paketteja. Yksittäiselle paketille voit valita oman asetuksen sen tiedoissa.
 Usunięta u przewoźnika
@@ -1516,12 +1514,12 @@ Zacznij od numeru telefonu
 Aloita puhelinnumerosta
 Zaczynamy
 Aloitetaan
-Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Numery.
-Määritykset tuotu. Kirjaudu kuljetusyhtiöiden tileille uudelleen Numerot-välilehdellä.
+Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
+Määritykset tuotu. Kirjaudu kuljetusyhtiöiden tileille uudelleen Tilit-välilehdellä.
 Zakończone
 Päättyneet
-Zakładka Numery
-Numerot-välilehti
+Zakładka Konta
+Tilit-välilehti
 Zalogowano
 Kirjauduttu sisään
 Zaloguj

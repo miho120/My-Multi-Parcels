@@ -71,8 +71,8 @@ Technicznie:
 | paczka, przesyłka | paczka śledzona w aplikacji | parcel (nie „package”) |
 | przewoźnik | firma kurierska | carrier |
 | numer przesyłki | numer do śledzenia | tracking number |
-| numer, numer telefonu; zakładka „Numery” | numery telefonu użytkownika, pod które przychodzą paczki | number, phone number; “Numbers” |
-| konto (przewoźnika) | zalogowane konto u przewoźnika | account |
+| numer, numer telefonu | numery telefonu użytkownika, pod które przychodzą paczki | number, phone number |
+| konto (przewoźnika); zakładka „Konta” | zalogowane konto u przewoźnika; zakładka z numerami i ich kontami | account; “Accounts” |
 | automat (paczkowy) | maszyna ze skrytkami | parcel locker |
 | skrytka | pojedyncza komora automatu | compartment |
 | punkt odbioru | automat albo sklep, gdzie czeka paczka | pickup point |

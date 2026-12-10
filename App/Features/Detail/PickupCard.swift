@@ -92,7 +92,7 @@ struct PickupCard: View {
         .alert(L("Zdalne otwieranie"), isPresented: $showsOpenUnavailable) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text(L("Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery."))
+            Text(L("Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta."))
         }
         .selectionHaptics(trigger: copyCount)
         .onChange(of: router.demoPresentation, initial: true) { _, name in

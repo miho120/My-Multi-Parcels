@@ -346,7 +346,7 @@ body {
 .fold .cols .map { height: 168px; }
 .cols .events { margin-top: 14px; }
 
-/* Numery: wąska kolumna na środku. */
+/* Konta: wąska kolumna na środku. */
 .widepage { position: absolute; inset: 0; padding: 84px 28px 0; }
 .fold .widepage { padding: 16px 14px 0 28px; }
 .widepage .column { max-width: 680px; margin: 0 auto; }

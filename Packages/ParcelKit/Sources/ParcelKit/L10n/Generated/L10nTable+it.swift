@@ -616,8 +616,8 @@ Nie udało się otworzyć skrytki.
 Impossibile aprire lo scomparto.
 Nie udało się potwierdzić tożsamości.
 Impossibile verificare la tua identità.
-Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery.
-Impossibile preparare l’apertura dello scomparto. Aggiorna i pacchi o accedi di nuovo al corriere nella scheda Numeri.
+Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
+Impossibile preparare l’apertura dello scomparto. Aggiorna i pacchi o accedi di nuovo al corriere nella scheda Account.
 Nie udało się przygotować pliku.
 Impossibile preparare il file.
 Nie udało się sprawdzić drzwiczek: %@
@@ -674,10 +674,10 @@ Nowy numer
 Nuovo numero
 Numer
 Numero
-Numer dodasz w zakładce Numery
-Puoi aggiungere un numero nella scheda Numeri
-Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Numery. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
-Il numero del mittente sarà il tag di questo pacco nel tuo elenco. Non finirà nella scheda Numeri. Lo stato verrà aggiornato se il corriere consente il tracciamento per numero.
+Numer dodasz w zakładce Konta
+Puoi aggiungere un numero nella scheda Account
+Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
+Il numero del mittente sarà il tag di questo pacco nel tuo elenco. Non finirà nella scheda Account. Lo stato verrà aggiornato se il corriere consente il tracciamento per numero.
 Numer przesyłki
 Numero di tracciamento
 Numer przesyłki: %@
@@ -696,8 +696,6 @@ Numer zamówienia
 Numero d’ordine
 Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie wysyłamy.
 Il numero resta nell’app e, se vuoi, nel tuo iCloud. Non lo inviamo a nessuno.
-Numery
-Numeri
 O aplikacji
 Info sull’app
 O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
@@ -900,8 +898,8 @@ Plakietka i liczniki paczek
 Badge e contatori dei pacchi
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
 Il badge sulla barra in basso mostra quanti account richiedono un nuovo accesso. I contatori dei pacchi accanto agli account escludono i pacchi nascosti (quelli che hai nascosto tu e le etichette ferme) finché non ne attivi il conteggio.
-Plakietka na zakładce Numery
-Badge sulla scheda Numeri
+Plakietka na zakładce Konta
+Badge sulla scheda Account
 Plakietka z liczbą paczek do odbioru
 Badge con il numero di pacchi da ritirare
 Planowana dostawa
@@ -1052,8 +1050,8 @@ Przewoźnik nie jest obsługiwany
 Corriere non supportato
 Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i spróbuj ponownie.
 Secondo il corriere sei troppo distante dal locker. Avvicinati e riprova.
-Przewoźników połączysz w zakładce Numery
-Puoi collegare i corrieri nella scheda Numeri
+Przewoźników połączysz w zakładce Konta
+Puoi collegare i corrieri nella scheda Account
 Przy wejściu do pasażu
 All’ingresso della galleria
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1346,8 +1344,8 @@ Ustalam Twoją pozycję…
 Rilevo la tua posizione…
 Ustawienia
 Impostazioni
-Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
-Impostazioni generali. Ogni numero (scheda Numeri) e ogni pacco (dettagli del pacco) puoi impostarlo a parte. “Pacchi spediti” sono i cambi di stato delle spedizioni che invii tu.
+Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
+Impostazioni generali. Ogni numero (scheda Account) e ogni pacco (dettagli del pacco) puoi impostarlo a parte. “Pacchi spediti” sono i cambi di stato delle spedizioni che invii tu.
 Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach.
 Vale per tutti i pacchi di questo numero. Un singolo pacco puoi impostarlo a parte nei suoi dettagli.
 Usunięta u przewoźnika
@@ -1516,12 +1514,12 @@ Zacznij od numeru telefonu
 Inizia dal numero di telefono
 Zaczynamy
 Iniziamo
-Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Numery.
-Configurazione importata. Accedi di nuovo ai corrieri nella scheda Numeri.
+Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
+Configurazione importata. Accedi di nuovo ai corrieri nella scheda Account.
 Zakończone
 Conclusi
-Zakładka Numery
-Scheda Numeri
+Zakładka Konta
+Scheda Account
 Zalogowano
 Accesso effettuato
 Zaloguj

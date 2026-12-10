@@ -1,4 +1,4 @@
-"""Składa kwadratowe znaki przewoźników (ikony wierszy w zakładce „Numery”).
+"""Składa kwadratowe znaki przewoźników (ikony wierszy w zakładce „Konta”).
 
 Użycie: make_carrier_icons.py <katalog png> <katalog xcassets> [arkusz podglądu .png]
 

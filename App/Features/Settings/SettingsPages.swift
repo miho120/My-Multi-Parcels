@@ -51,7 +51,7 @@ struct NotificationSettingsPage: View {
             } header: {
                 DSSectionLabel(title: L("Zmiany statusu"))
             } footer: {
-                Text(L("Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty."))
+                Text(L("Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty."))
             }
             .dsFormRow()
 
@@ -279,9 +279,9 @@ struct ListSettingsPage: View {
     var body: some View {
         Form {
             Section {
-                Picker(L("Doręczone wśród aktywnych"), selection: store.binding(\.keepDeliveredDays)) {
-                    ForEach(AppSettings.keepDeliveredOptions, id: \.self) { days in
-                        Text(keepText(days)).tag(days)
+                Picker(L("Doręczone wśród aktywnych"), selection: store.binding(\.keepDeliveredMinutes)) {
+                    ForEach(AppSettings.keepDeliveredOptions, id: \.self) { minutes in
+                        Text(keepText(minutes)).tag(minutes)
                     }
                 }
                 .tint(DS.text2)
@@ -321,10 +321,10 @@ struct ListSettingsPage: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func keepText(_ days: Int) -> String {
-        if days < 0 { return L("Zawsze") }
-        if days == 0 { return L("Nie") }
-        return Phrases.days(days)
+    private func keepText(_ minutes: Int) -> String {
+        if minutes < 0 { return L("Zawsze") }
+        if minutes == 0 { return L("Nie") }
+        return Phrases.duration(minutes: minutes)
     }
 }
 
@@ -431,7 +431,7 @@ struct AppearanceSettingsPage: View {
     }
 }
 
-// MARK: - Zakładka Numery
+// MARK: - Zakładka Konta
 
 struct NumbersSettingsPage: View {
     @Environment(AppStore.self) private var store
@@ -439,7 +439,7 @@ struct NumbersSettingsPage: View {
     var body: some View {
         Form {
             Section {
-                Toggle(L("Plakietka na zakładce Numery"), isOn: store.binding(\.numbersTabBadge))
+                Toggle(L("Plakietka na zakładce Konta"), isOn: store.binding(\.numbersTabBadge))
                 Toggle(L("Licz ukryte paczki"), isOn: store.binding(\.countHiddenInNumbers))
             } footer: {
                 Text(L("Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia."))
@@ -555,7 +555,7 @@ struct DataSettingsPage: View {
             do {
                 let data: Data = try Data(contentsOf: url)
                 try store.importConfig(data)
-                message = L("Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Numery.")
+                message = L("Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.")
             } catch {
                 message = L("Ten plik nie zawiera konfiguracji Multi Parcels.")
             }

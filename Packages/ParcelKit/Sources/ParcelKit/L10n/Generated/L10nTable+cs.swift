@@ -616,8 +616,8 @@ Nie udało się otworzyć skrytki.
 Schránku se nepodařilo otevřít.
 Nie udało się potwierdzić tożsamości.
 Totožnost se nepodařilo ověřit.
-Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery.
-Otevření schránky se nepodařilo připravit. Aktualizujte zásilky nebo se znovu přihlaste k dopravci na panelu Čísla.
+Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
+Otevření schránky se nepodařilo připravit. Aktualizujte zásilky nebo se znovu přihlaste k dopravci na panelu Účty.
 Nie udało się przygotować pliku.
 Soubor se nepodařilo připravit.
 Nie udało się sprawdzić drzwiczek: %@
@@ -674,10 +674,10 @@ Nowy numer
 Nové číslo
 Numer
 Číslo
-Numer dodasz w zakładce Numery
-Číslo přidáte na panelu Čísla
-Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Numery. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
-Číslo odesílatele bude štítkem této zásilky ve vašem seznamu. Na panel Čísla se nepřidá. Stav se bude aktualizovat, pokud dopravce umožňuje sledování podle čísla zásilky.
+Numer dodasz w zakładce Konta
+Číslo přidáte na panelu Účty
+Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
+Číslo odesílatele bude štítkem této zásilky ve vašem seznamu. Na panel Účty se nepřidá. Stav se bude aktualizovat, pokud dopravce umožňuje sledování podle čísla zásilky.
 Numer przesyłki
 Číslo zásilky
 Numer przesyłki: %@
@@ -696,8 +696,6 @@ Numer zamówienia
 Číslo objednávky
 Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie wysyłamy.
 Číslo zůstává v aplikaci, a pokud chcete, i na vašem iCloudu. Nikomu ho neposíláme.
-Numery
-Čísla
 O aplikacji
 O aplikaci
 O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
@@ -900,8 +898,8 @@ Plakietka i liczniki paczek
 Odznak a počitadla zásilek
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
 Odznak na dolní liště ukazuje, kolik účtů vyžaduje nové přihlášení. Počitadla zásilek u účtů vynechávají skryté zásilky (ty, které jste skryli vy, i mrtvé štítky), dokud jejich počítání nezapnete.
-Plakietka na zakładce Numery
-Odznak na panelu Čísla
+Plakietka na zakładce Konta
+Odznak na panelu Účty
 Plakietka z liczbą paczek do odbioru
 Odznak s počtem zásilek k vyzvednutí
 Planowana dostawa
@@ -1052,8 +1050,8 @@ Przewoźnik nie jest obsługiwany
 Dopravce není podporován
 Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i spróbuj ponownie.
 Dopravce vyhodnotil, že jste od boxu příliš daleko. Přistupte blíž a zkuste to znovu.
-Przewoźników połączysz w zakładce Numery
-Dopravce připojíte na panelu Čísla
+Przewoźników połączysz w zakładce Konta
+Dopravce připojíte na panelu Účty
 Przy wejściu do pasażu
 U vchodu do pasáže
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1346,8 +1344,8 @@ Ustalam Twoją pozycję…
 Zjišťuji vaši polohu…
 Ustawienia
 Nastavení
-Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
-Obecné nastavení. Každé číslo (panel Čísla) a každou zásilku (podrobnosti zásilky) můžete nastavit zvlášť. „Odeslané zásilky“ jsou změny stavu zásilek, které posíláte vy.
+Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
+Obecné nastavení. Každé číslo (panel Účty) a každou zásilku (podrobnosti zásilky) můžete nastavit zvlášť. „Odeslané zásilky“ jsou změny stavu zásilek, které posíláte vy.
 Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach.
 Nastavení pro všechny zásilky tohoto čísla. Jednotlivou zásilku můžete nastavit zvlášť v jejích podrobnostech.
 Usunięta u przewoźnika
@@ -1516,12 +1514,12 @@ Zacznij od numeru telefonu
 Začněte telefonním číslem
 Zaczynamy
 Začínáme
-Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Numery.
-Konfigurace byla importována. Přihlaste se znovu k dopravcům na panelu Čísla.
+Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
+Konfigurace byla importována. Přihlaste se znovu k dopravcům na panelu Účty.
 Zakończone
 Dokončené
-Zakładka Numery
-Panel Čísla
+Zakładka Konta
+Panel Účty
 Zalogowano
 Přihlášeno
 Zaloguj
