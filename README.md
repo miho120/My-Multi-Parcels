@@ -15,7 +15,7 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
 - **Numery telefonów** z aliasem i kolorem (np. „Prywatny”, „Firma”) — znacznik z kolorową kropką przy każdej paczce;
   numer można jednym dotknięciem wyłączyć z listy. Przy każdym koncie przewoźnika licznik paczek w drodze
   (bez ukrytych, chyba że włączysz ich liczenie); plakietkę zakładki — liczbę kont wymagających ponownego
-  logowania — da się wyłączyć w *Ustawienia → Zakładka Numery*.
+  logowania — da się wyłączyć w *Ustawienia → Zakładka Konta*.
 - **Filtry, sortowanie, grupowanie**: zakres (aktywne / do odbioru / w drodze / historia), przewoźnik, numer;
   sortowanie po oczekiwanej dostawie (domyślnie), dacie nadania, ostatniej zmianie, przewoźniku, nazwie;
   grupowanie po numerze, przewoźniku, terminie albo statusie. Wszystko zapamiętywane między uruchomieniami.
@@ -46,7 +46,7 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
 - **Udostępnianie paczki** innej osobie: plik `.mmparcel` (AirDrop, WhatsApp, Wiadomości, e-mail), zwykły tekst
   albo kod QR. Odbiorca otwiera plik w swoim Multi Parcels i paczka trafia na jego listę — z kodem odbioru
   albo bez, zależnie od wyboru nadawcy. Na liście paczek jej znacznikiem jest numer telefonu osoby, która ją
-  udostępniła; w zakładce „Numery” ten numer się nie pojawia. Wiadomość z paczką można też wkleić
+  udostępniła; w zakładce „Konta” ten numer się nie pojawia. Wiadomość z paczką można też wkleić
   w „Dodaj paczkę”.
 - **Blokada aplikacji**: otwarcie dopiero po Face ID / Touch ID (z kodem urządzenia w zapasie), pusty ekran
   w przełączniku aplikacji, osobne przełączniki dla kodów odbioru w powiadomieniach i w CarPlay.
@@ -59,7 +59,7 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
 - **Samouczek** przy pierwszym uruchomieniu: krok po kroku dodaje numer, loguje do przewoźnika, pyta
   o powiadomienia i blokadę; można go pominąć i odtworzyć z *Ustawienia → O aplikacji*.
 - **Ustawienia w kategoriach**: powiadomienia, przypomnienia o miejscu, lista paczek, sprawdzanie, wygląd,
-  język, blokada, zakładka Numery, CarPlay, dane i iCloud, o aplikacji.
+  język, blokada, zakładka Konta, CarPlay, dane i iCloud, o aplikacji.
 - Eksport/import konfiguracji, dziennik synchronizacji, tryb demonstracyjny (*Ustawienia → O aplikacji*).
 
 Strona aplikacji w App Store (teksty w 23 językach, grafiki, polityka prywatności, lista kroków publikacji):
@@ -126,7 +126,7 @@ Zakładka *Paczki* ma dwie listy: **Odbierane** i **Wysłane**. Na drugą trafia
 
 Allegro nie ma API dla kupujących, więc aplikacja — tak jak integracja Home Assistant — korzysta z sesji strony:
 logujesz się na stronie Allegro we wbudowanej przeglądarce, a ciasteczko sesji trafia do pęku kluczy.
-Konto dodajesz jak przewoźnika: *Numery → Dodaj przewoźnika → Allegro*.
+Konto dodajesz jak przewoźnika: *Konta → Dodaj przewoźnika → Allegro*.
 
 - Każda przesyłka zamówienia pojawia się jako paczka właściwego przewoźnika (InPost, DPD, UPS…) z nazwą kupionego
   przedmiotu i sprzedawcą — także u przewoźników, do których nie da się zalogować, i jeszcze przed nadaniem
@@ -333,7 +333,7 @@ Jak to działa i czego się spodziewać:
 
 ## Pierwsze uruchomienie — lista kontrolna
 
-1. Zakładka **Numery** → dodaj numer, nadaj nazwę i kolor.
+1. Zakładka **Konta** → dodaj numer, nadaj nazwę i kolor.
 2. **Zaloguj do przewoźnika** dla każdego numeru (InPost, DPD, DHL, ORLEN, GLS, Pocztex; opcjonalnie Allegro).
 3. Zezwól na powiadomienia; w *Ustawienia → Powiadomienia* wyślij powiadomienie testowe.
 4. Wróć do zakładki **Paczki** i pociągnij listę w dół, żeby odświeżyć.

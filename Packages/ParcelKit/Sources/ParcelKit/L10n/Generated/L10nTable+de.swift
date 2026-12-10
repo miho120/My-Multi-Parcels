@@ -616,8 +616,8 @@ Nie udało się otworzyć skrytki.
 Das Fach konnte nicht geöffnet werden.
 Nie udało się potwierdzić tożsamości.
 Die Identität konnte nicht bestätigt werden.
-Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery.
-Das Öffnen des Fachs konnte nicht vorbereitet werden. Aktualisiere die Pakete oder melde dich im Tab „Nummern“ erneut beim Paketdienst an.
+Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
+Das Öffnen des Fachs konnte nicht vorbereitet werden. Aktualisiere die Pakete oder melde dich im Tab „Konten“ erneut beim Paketdienst an.
 Nie udało się przygotować pliku.
 Die Datei konnte nicht erstellt werden.
 Nie udało się sprawdzić drzwiczek: %@
@@ -674,10 +674,10 @@ Nowy numer
 Neue Nummer
 Numer
 Nummer
-Numer dodasz w zakładce Numery
-Eine Nummer fügst du im Tab „Nummern“ hinzu
-Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Numery. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
-Die Nummer des Absenders dient in deiner Liste als Markierung dieses Pakets. Sie erscheint nicht im Tab „Nummern“. Der Status wird aktualisiert, wenn der Paketdienst das Tracking per Sendungsnummer erlaubt.
+Numer dodasz w zakładce Konta
+Eine Nummer fügst du im Tab „Konten“ hinzu
+Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
+Die Nummer des Absenders dient in deiner Liste als Markierung dieses Pakets. Sie erscheint nicht im Tab „Konten“. Der Status wird aktualisiert, wenn der Paketdienst das Tracking per Sendungsnummer erlaubt.
 Numer przesyłki
 Sendungsnummer
 Numer przesyłki: %@
@@ -696,8 +696,6 @@ Numer zamówienia
 Bestellnummer
 Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie wysyłamy.
 Die Nummer bleibt in der App und, wenn du möchtest, in deiner iCloud. Wir senden sie an niemanden.
-Numery
-Nummern
 O aplikacji
 Über die App
 O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
@@ -900,8 +898,8 @@ Plakietka i liczniki paczek
 Kennzeichen und Paketzähler
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
 Das Kennzeichen in der Tableiste zeigt, wie viele Konten eine erneute Anmeldung brauchen. Die Paketzähler bei den Konten lassen ausgeblendete Pakete aus (von dir ausgeblendete und verwaiste Labels), bis du das Mitzählen aktivierst.
-Plakietka na zakładce Numery
-Kennzeichen am Tab „Nummern“
+Plakietka na zakładce Konta
+Kennzeichen am Tab „Konten“
 Plakietka z liczbą paczek do odbioru
 Kennzeichen für abholbereite Pakete
 Planowana dostawa
@@ -1052,8 +1050,8 @@ Przewoźnik nie jest obsługiwany
 Paketdienst wird nicht unterstützt
 Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i spróbuj ponownie.
 Laut Paketdienst bist du zu weit vom Automaten entfernt. Geh näher heran und versuche es erneut.
-Przewoźników połączysz w zakładce Numery
-Paketdienste verbindest du im Tab „Nummern“
+Przewoźników połączysz w zakładce Konta
+Paketdienste verbindest du im Tab „Konten“
 Przy wejściu do pasażu
 Am Eingang der Passage
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1346,8 +1344,8 @@ Ustalam Twoją pozycję…
 Dein Standort wird bestimmt …
 Ustawienia
 Einstellungen
-Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
-Allgemeine Einstellungen. Jede Nummer (Tab „Nummern“) und jedes Paket (Paketdetails) kannst du separat einstellen. „Ausgehende Pakete“ sind Statusänderungen von Sendungen, die du selbst verschickst.
+Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
+Allgemeine Einstellungen. Jede Nummer (Tab „Konten“) und jedes Paket (Paketdetails) kannst du separat einstellen. „Ausgehende Pakete“ sind Statusänderungen von Sendungen, die du selbst verschickst.
 Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach.
 Gilt für alle Pakete dieser Nummer. Ein einzelnes Paket kannst du in seinen Details separat einstellen.
 Usunięta u przewoźnika
@@ -1516,12 +1514,12 @@ Zacznij od numeru telefonu
 Beginne mit deiner Telefonnummer
 Zaczynamy
 Los geht’s
-Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Numery.
-Konfiguration importiert. Melde dich im Tab „Nummern“ erneut bei den Paketdiensten an.
+Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
+Konfiguration importiert. Melde dich im Tab „Konten“ erneut bei den Paketdiensten an.
 Zakończone
 Abgeschlossen
-Zakładka Numery
-Tab „Nummern“
+Zakładka Konta
+Tab „Konten“
 Zalogowano
 Angemeldet
 Zaloguj

@@ -32,6 +32,13 @@ public struct WidgetData: Codable, Equatable, Sendable {
         self.language = language
     }
 
+    /// Chwile, w których zakończone paczki przestają być pokazywane wśród aktywnych (wg ustawienia czasu).
+    func deliveredExpiryDates() -> [Date] {
+        let keep = settings.keepDeliveredMinutes
+        guard keep > 0 else { return [] }
+        return parcels.compactMap { $0.finishedAt?.addingTimeInterval(Double(keep) * 60) }
+    }
+
     /// Język dla widżetu: ten z aplikacji, a bez niego najlepiej pasujący do języków systemu.
     public static func language(of data: WidgetData?, preferred: [String]) -> AppLanguage {
         LanguageChoice.resolve(stored: data?.language, preferred: preferred)
@@ -68,7 +75,7 @@ public struct WidgetData: Codable, Equatable, Sendable {
         }
         // Tylko ustawienia, od których zależy lista — zmiana motywu nie powinna przeładowywać widżetu.
         var settings = AppSettings()
-        settings.keepDeliveredDays = input.settings.keepDeliveredDays
+        settings.keepDeliveredMinutes = input.settings.keepDeliveredMinutes
         settings.hideDeadLabels = input.settings.hideDeadLabels
         settings.showEstimates = input.settings.showEstimates
         return WidgetData(parcels: parcels, overrides: overrides, profiles: profiles, accounts: accounts,
@@ -194,13 +201,17 @@ public struct WidgetContent: Hashable, Sendable {
                              onTheWayCount: snapshot.scopeCounts[.onTheWay] ?? 0)
     }
 
-    /// Oś czasu: treść teraz i o każdej pełnej godzinie, bez wpisów, które niczego nie zmieniają.
+    /// Oś czasu: treść teraz, o każdej pełnej godzinie i w chwili, gdy doręczona paczka ma zejść z listy aktywnych
+    /// (ustawienie może być krótsze niż godzina) — bez wpisów, które niczego nie zmieniają.
     public static func timeline(data: WidgetData?, from now: Date, hours: Int = 24, calendar: Calendar = .current) -> [WidgetContent] {
         var entries = [make(data: data, now: now, calendar: calendar)]
-        guard data != nil, hours > 0 else { return entries }
+        guard let data, hours > 0 else { return entries }
         let startOfHour = calendar.dateInterval(of: .hour, for: now)?.start ?? now
-        for offset in 1...hours {
-            guard let date = calendar.date(byAdding: .hour, value: offset, to: startOfHour) else { continue }
+        var dates = (1...hours).compactMap { calendar.date(byAdding: .hour, value: $0, to: startOfHour) }
+        if let end = dates.last {
+            dates += data.deliveredExpiryDates().filter { $0 > now && $0 < end }
+        }
+        for date in Set(dates).sorted() {
             let entry = make(data: data, now: date, calendar: calendar)
             if let last = entries.last, entry.isSameContent(as: last) { continue }
             entries.append(entry)

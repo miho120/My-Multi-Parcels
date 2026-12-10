@@ -40,7 +40,7 @@ const ICON = {
   chev: `<svg class="chev" viewBox="0 0 12 12" ${stroke} stroke-width="1.6"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>`,
   x: `<svg viewBox="0 0 12 12" ${stroke} stroke-width="1.8"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>`,
   box: `<svg viewBox="0 0 26 24" fill="currentColor"><path d="M13 2.2l9 4.6-9 4.6-9-4.6z"/><path d="M3.4 8.6l8.7 4.5v9L3.4 17.6z" opacity=".78"/><path d="M22.6 8.6l-8.7 4.5v9l8.7-4.5z" opacity=".56"/></svg>`,
-  people: `<svg viewBox="0 0 26 24" fill="currentColor"><circle cx="9" cy="8" r="4"/><path d="M1.5 20.5c0-4.2 3.3-6.8 7.5-6.8s7.5 2.6 7.5 6.8z"/><circle cx="18.6" cy="8.6" r="3.3" opacity=".7"/><path d="M17.6 13.8c3.8-.3 7 2.1 7 6.7h-6.3c0-2.800-.2-5-.7-6.7z" opacity=".7"/></svg>`,
+  account: `<svg viewBox="0 0 26 24"><circle cx="13" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="13" cy="9.3" r="3.6" fill="currentColor"/><path d="M6.6 18.7c1.3-2.5 3.6-3.9 6.4-3.9s5.1 1.4 6.4 3.9a9.3 9.3 0 0 1-12.8 0z" fill="currentColor"/></svg>`,
   gear: `<svg viewBox="0 0 26 24"><circle cx="13" cy="12" r="7.6" fill="none" stroke="currentColor" stroke-width="4.4" stroke-dasharray="3.6 2.37"/><circle cx="13" cy="12" r="5.8" fill="none" stroke="currentColor" stroke-width="3.6"/></svg>`,
   pin: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.5"><path d="M9 16s5-4.6 5-8.6A5 5 0 004 7.4C4 11.400 9 16 9 16z"/><circle cx="9" cy="7.4" r="1.8"/></svg>`,
   clock: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.5"><circle cx="9" cy="9" r="6.6"/><path d="M9 5.2V9l2.6 1.6"/></svg>`,
@@ -76,7 +76,7 @@ function statusBar() {
 }
 
 function tabBar(c, active) {
-  const tabs = [['parcels', ICON.box, c.t('Paczki'), 2], ['numbers', ICON.people, c.t('Numery'), 0], ['settings', ICON.gear, c.t('Ustawienia'), 0]];
+  const tabs = [['parcels', ICON.box, c.t('Paczki'), 2], ['numbers', ICON.account, c.t('Konta'), 0], ['settings', ICON.gear, c.t('Ustawienia'), 0]];
   return `<div class="tabbar">${tabs.map(([id, icon, label, badge]) =>
     `<div class="tab ${id === active ? 'on' : ''}">${icon}${badge ? `<span class="badge">${badge}</span>` : ''}<span>${esc(label)}</span></div>`).join('')}</div>`;
 }
@@ -212,7 +212,7 @@ function numbersParts(c, wide) {
   const head = (profile) => `<div class="profile"><i style="background:${profile.color}"></i><div><b>${esc(profile.name)}</b><span class="phone-no">${profile.phone}</span></div><div class="switch"></div></div>`;
   const add = `<div class="addrow">${ICON.plus}<span>${esc(c.t('Dodaj przewoźnika'))}</span></div>`;
   return {
-    title: `<div class="navrow"><h2>${esc(c.t('Numery'))}</h2><div class="btns"><div class="round">${ICON.plus}</div></div></div>`,
+    title: `<div class="navrow"><h2>${esc(c.t('Konta'))}</h2><div class="btns"><div class="round">${ICON.plus}</div></div></div>`,
     // Szeroki ekran mieści więcej wierszy, więc każdy numer ma o jedno konto więcej.
     list: wide
       ? `${head(p.home)}${account('allegro', 1)}${account('dpd', 1)}${account('gls', 2, 1)}${account('inpost', 3, 1)}${add}
@@ -318,7 +318,7 @@ function remindersScreen(c) {
 // szczegółów i pasek kart (same ikony) — tak samo jak na zewnętrznym ekranie, co widać na zrzutach z symulatora.
 
 function rail(active, buttons) {
-  const tabs = [['parcels', ICON.box, 2], ['numbers', ICON.people, 0], ['settings', ICON.gear, 0]];
+  const tabs = [['parcels', ICON.box, 2], ['numbers', ICON.account, 0], ['settings', ICON.gear, 0]];
   const tabsHtml = active ? `<div class="rtabs">${tabs.map(([id, icon, badge]) =>
     `<div class="tab ${id === active ? 'on' : ''}">${icon}${badge ? `<span class="badge">${badge}</span>` : ''}</div>`).join('')}</div>` : '';
   const buttonsHtml = (buttons || []).map((icon) => `<div class="round">${icon}</div>`).join('');
@@ -329,7 +329,7 @@ function rail(active, buttons) {
 function wideChrome(c, kind, active, buttons) {
   if (kind === 'fold') return rail(active, buttons);
   if (!active) return statusBar();
-  const tabs = [['parcels', c.t('Paczki')], ['numbers', c.t('Numery')], ['settings', c.t('Ustawienia')]];
+  const tabs = [['parcels', c.t('Paczki')], ['numbers', c.t('Konta')], ['settings', c.t('Ustawienia')]];
   return `${statusBar()}<div class="toptabs">${tabs.map(([id, label]) => `<span class="${id === active ? 'on' : ''}">${esc(label)}</span>`).join('')}</div>`;
 }
 
@@ -350,7 +350,7 @@ function splitScreen(c, kind, theme) {
 
 function wideNumbersScreen(c, kind) {
   const n = numbersParts(c, true);
-  const title = kind === 'fold' ? `<div class="navrow"><h2>${esc(c.t('Numery'))}</h2></div>` : n.title;
+  const title = kind === 'fold' ? `<div class="navrow"><h2>${esc(c.t('Konta'))}</h2></div>` : n.title;
   return `<div class="screen light ${kind}"><div class="widepage">${title}<div class="column">${n.list}</div></div>${wideChrome(c, kind, 'numbers', [ICON.plus])}</div>`;
 }
 

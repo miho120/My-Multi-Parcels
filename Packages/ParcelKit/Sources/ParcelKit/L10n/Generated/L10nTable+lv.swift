@@ -616,8 +616,8 @@ Nie udało się otworzyć skrytki.
 Neizdevās atvērt nodalījumu.
 Nie udało się potwierdzić tożsamości.
 Neizdevās apstiprināt identitāti.
-Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery.
-Neizdevās sagatavot nodalījuma atvēršanu. Atsvaidziniet pakas vai vēlreiz pierakstieties pie pārvadātāja cilnē Numuri.
+Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
+Neizdevās sagatavot nodalījuma atvēršanu. Atsvaidziniet pakas vai vēlreiz pierakstieties pie pārvadātāja cilnē Konti.
 Nie udało się przygotować pliku.
 Neizdevās sagatavot failu.
 Nie udało się sprawdzić drzwiczek: %@
@@ -674,10 +674,10 @@ Nowy numer
 Jauns numurs
 Numer
 Numurs
-Numer dodasz w zakładce Numery
-Numuru var pievienot cilnē Numuri
-Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Numery. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
-Sūtītāja numurs būs šīs pakas atzīme jūsu sarakstā. Tas netiks pievienots cilnei Numuri. Statuss tiks atsvaidzināts, ja pārvadātājs ļauj izsekot pēc sūtījuma numura.
+Numer dodasz w zakładce Konta
+Numuru var pievienot cilnē Konti
+Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
+Sūtītāja numurs būs šīs pakas atzīme jūsu sarakstā. Tas netiks pievienots cilnei Konti. Statuss tiks atsvaidzināts, ja pārvadātājs ļauj izsekot pēc sūtījuma numura.
 Numer przesyłki
 Sūtījuma numurs
 Numer przesyłki: %@
@@ -696,8 +696,6 @@ Numer zamówienia
 Pasūtījuma numurs
 Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie wysyłamy.
 Numurs paliek lietotnē un, ja vēlaties, jūsu iCloud. Mēs to nevienam nesūtām.
-Numery
-Numuri
 O aplikacji
 Par lietotni
 O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
@@ -900,8 +898,8 @@ Plakietka i liczniki paczek
 Emblēma un paku skaitītāji
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
 Emblēma apakšējā joslā rāda, cik kontos jāpierakstās vēlreiz. Paku skaitītāji pie kontiem neietver paslēptās pakas (jūsu paslēptās un nedzīvās etiķetes), kamēr neieslēdzat to skaitīšanu.
-Plakietka na zakładce Numery
-Emblēma cilnē Numuri
+Plakietka na zakładce Konta
+Emblēma cilnē Konti
 Plakietka z liczbą paczek do odbioru
 Emblēma ar saņemamo paku skaitu
 Planowana dostawa
@@ -1052,8 +1050,8 @@ Przewoźnik nie jest obsługiwany
 Pārvadātājs netiek atbalstīts
 Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i spróbuj ponownie.
 Pārvadātājs uzskata, ka esat pārāk tālu no pakomāta. Pieejiet tuvāk un mēģiniet vēlreiz.
-Przewoźników połączysz w zakładce Numery
-Pārvadātājus var pieslēgt cilnē Numuri
+Przewoźników połączysz w zakładce Konta
+Pārvadātājus var pieslēgt cilnē Konti
 Przy wejściu do pasażu
 Pie ieejas pasāžā
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1346,8 +1344,8 @@ Ustalam Twoją pozycję…
 Nosaka jūsu atrašanās vietu…
 Ustawienia
 Iestatījumi
-Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
-Vispārīgie iestatījumi. Katru numuru (cilne Numuri) un katru paku (pakas detaļas) varat iestatīt atsevišķi. „Nosūtītās pakas” ir statusa izmaiņas sūtījumiem, kurus sūtāt jūs.
+Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
+Vispārīgie iestatījumi. Katru numuru (cilne Konti) un katru paku (pakas detaļas) varat iestatīt atsevišķi. „Nosūtītās pakas” ir statusa izmaiņas sūtījumiem, kurus sūtāt jūs.
 Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach.
 Iestatījums visām šī numura pakām. Atsevišķu paku varat iestatīt citādi tās detaļās.
 Usunięta u przewoźnika
@@ -1516,12 +1514,12 @@ Zacznij od numeru telefonu
 Sāciet ar tālruņa numuru
 Zaczynamy
 Sākam
-Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Numery.
-Konfigurācija importēta. Vēlreiz pierakstieties pie pārvadātājiem cilnē Numuri.
+Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
+Konfigurācija importēta. Vēlreiz pierakstieties pie pārvadātājiem cilnē Konti.
 Zakończone
 Pabeigtās
-Zakładka Numery
-Cilne Numuri
+Zakładka Konta
+Cilne Konti
 Zalogowano
 Pierakstīšanās veikta
 Zaloguj

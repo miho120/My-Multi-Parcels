@@ -616,8 +616,8 @@ Nie udało się otworzyć skrytki.
 Nem sikerült kinyitni a rekeszt.
 Nie udało się potwierdzić tożsamości.
 Nem sikerült ellenőrizni a személyazonosságot.
-Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery.
-Nem sikerült előkészíteni a rekesz nyitását. Frissítse a csomagokat, vagy jelentkezzen be újra a futárcégnél a Számok lapon.
+Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
+Nem sikerült előkészíteni a rekesz nyitását. Frissítse a csomagokat, vagy jelentkezzen be újra a futárcégnél a Fiókok lapon.
 Nie udało się przygotować pliku.
 Nem sikerült előkészíteni a fájlt.
 Nie udało się sprawdzić drzwiczek: %@
@@ -674,10 +674,10 @@ Nowy numer
 Új szám
 Numer
 Szám
-Numer dodasz w zakładce Numery
-Számot a Számok lapon adhat hozzá
-Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Numery. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
-A megosztó száma lesz a csomag címkéje az Ön listáján. A Számok lapra nem kerül be. Az állapot akkor frissül, ha a futárcég engedi a csomagszám alapján történő követést.
+Numer dodasz w zakładce Konta
+Számot a Fiókok lapon adhat hozzá
+Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
+A megosztó száma lesz a csomag címkéje az Ön listáján. A Fiókok lapra nem kerül be. Az állapot akkor frissül, ha a futárcég engedi a csomagszám alapján történő követést.
 Numer przesyłki
 Csomagszám
 Numer przesyłki: %@
@@ -696,8 +696,6 @@ Numer zamówienia
 Rendelésszám
 Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie wysyłamy.
 A szám az appban marad, és ha szeretné, a saját iCloudjában is. Senkinek sem küldjük el.
-Numery
-Számok
 O aplikacji
 Névjegy
 O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
@@ -900,8 +898,8 @@ Plakietka i liczniki paczek
 Jelvény és csomagszámlálók
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
 Az alsó sávon lévő jelvény azt mutatja, hány fiókba kell újra bejelentkezni. A fiókok melletti csomagszámlálók kihagyják a rejtett csomagokat (az Ön által elrejtetteket és a halott címkéket), amíg be nem kapcsolja a számolásukat.
-Plakietka na zakładce Numery
-Jelvény a Számok lapon
+Plakietka na zakładce Konta
+Jelvény a Fiókok lapon
 Plakietka z liczbą paczek do odbioru
 Jelvény az átvehető csomagok számával
 Planowana dostawa
@@ -1052,8 +1050,8 @@ Przewoźnik nie jest obsługiwany
 A futárcég nem támogatott
 Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i spróbuj ponownie.
 A futárcég szerint túl messze van az automatától. Menjen közelebb, és próbálja újra.
-Przewoźników połączysz w zakładce Numery
-Futárcéget a Számok lapon társíthat
+Przewoźników połączysz w zakładce Konta
+Futárcéget a Fiókok lapon társíthat
 Przy wejściu do pasażu
 Az üzletsor bejáratánál
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1346,8 +1344,8 @@ Ustalam Twoją pozycję…
 Helyzet meghatározása…
 Ustawienia
 Beállítások
-Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
-Általános beállítások. Minden számot (Számok lap) és minden csomagot (a csomag részletei) külön is beállíthat. A „Kimenő csomagok” az Ön által feladott csomagok állapotváltozásait jelenti.
+Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
+Általános beállítások. Minden számot (Fiókok lap) és minden csomagot (a csomag részletei) külön is beállíthat. A „Kimenő csomagok” az Ön által feladott csomagok állapotváltozásait jelenti.
 Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach.
 A szám összes csomagjára vonatkozó beállítás. Az egyes csomagokat külön is beállíthatja a részleteiknél.
 Usunięta u przewoźnika
@@ -1516,12 +1514,12 @@ Zacznij od numeru telefonu
 Kezdje a telefonszámmal
 Zaczynamy
 Kezdjük
-Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Numery.
-A konfiguráció importálva. Jelentkezzen be újra a futárcégeknél a Számok lapon.
+Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
+A konfiguráció importálva. Jelentkezzen be újra a futárcégeknél a Fiókok lapon.
 Zakończone
 Lezárt
-Zakładka Numery
-Számok lap
+Zakładka Konta
+Fiókok lap
 Zalogowano
 Bejelentkezve
 Zaloguj

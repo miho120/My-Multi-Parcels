@@ -142,8 +142,8 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var foregroundRefreshMinutes: Int = 5
     /// Prośba o odświeżanie w tle, w minutach (0 = wyłączone). O faktycznej częstotliwości decyduje iOS.
     public var backgroundRefreshMinutes: Int = 30
-    /// Ile dni doręczone paczki zostają na liście aktywnych (-1 = zawsze, 0 = znikają od razu).
-    public var keepDeliveredDays: Int = 2
+    /// Ile minut doręczone paczki zostają na liście aktywnych (-1 = zawsze, 0 = znikają od razu).
+    public var keepDeliveredMinutes: Int = 2880
     /// Ukrywaj etykiety bez ruchu od ponad 7 dni.
     public var hideDeadLabels: Bool = true
     /// Po ilu dniach zakończone paczki są usuwane z historii.
@@ -159,9 +159,9 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var notifySentParcels: Bool = true
     public var iCloudSyncEnabled: Bool = true
     public var testFlightReminder: Bool = true
-    /// Plakietka na zakładce „Numery” w dolnym pasku: liczba kont wymagających ponownego logowania.
+    /// Plakietka na zakładce „Konta” w dolnym pasku: liczba kont wymagających ponownego logowania.
     public var numbersTabBadge: Bool = true
-    /// Czy liczniki paczek przy kontach w zakładce „Numery” obejmują paczki ukryte.
+    /// Czy liczniki paczek przy kontach w zakładce „Konta” obejmują paczki ukryte.
     public var countHiddenInNumbers: Bool = false
     /// Przypomnienie, gdy telefon znajdzie się w pobliżu punktu, w którym czeka paczka. Wymaga zgody na lokalizację.
     public var nearPickupReminderEnabled: Bool = false
@@ -187,7 +187,15 @@ public struct AppSettings: Codable, Equatable, Sendable {
         badgeEnabled = c.value(.badgeEnabled, default: d.badgeEnabled)
         foregroundRefreshMinutes = c.value(.foregroundRefreshMinutes, default: d.foregroundRefreshMinutes)
         backgroundRefreshMinutes = c.value(.backgroundRefreshMinutes, default: d.backgroundRefreshMinutes)
-        keepDeliveredDays = c.value(.keepDeliveredDays, default: d.keepDeliveredDays)
+        if let minutes = try? c.decodeIfPresent(Int.self, forKey: .keepDeliveredMinutes) {
+            keepDeliveredMinutes = minutes
+        } else if let legacy = try? decoder.container(keyedBy: LegacyKeys.self),
+                  let days = try? legacy.decodeIfPresent(Int.self, forKey: .keepDeliveredDays) {
+            // Starszy zapis: czas w dniach.
+            keepDeliveredMinutes = days < 0 ? -1 : min(days, 365) * 1440
+        } else {
+            keepDeliveredMinutes = d.keepDeliveredMinutes
+        }
         hideDeadLabels = c.value(.hideDeadLabels, default: d.hideDeadLabels)
         historyDays = c.value(.historyDays, default: d.historyDays)
         reduceMotion = c.value(.reduceMotion, default: d.reduceMotion)
@@ -206,9 +214,16 @@ public struct AppSettings: Codable, Equatable, Sendable {
         homeRadius = c.value(.homeRadius, default: d.homeRadius)
     }
 
+    /// Pola z wcześniejszych wersji, czytane przy wczytywaniu starszych zapisów (plik, iCloud, eksport konfiguracji).
+    private enum LegacyKeys: String, CodingKey {
+        /// Czas trzymania doręczonych paczek liczony w dniach — dziś `keepDeliveredMinutes`.
+        case keepDeliveredDays
+    }
+
     public static let foregroundRefreshOptions: [Int] = [1, 2, 5, 10, 15, 30]
     public static let backgroundRefreshOptions: [Int] = [0, 15, 30, 60, 120, 240]
-    public static let keepDeliveredOptions: [Int] = [0, 1, 2, 3, 7, 14, -1]
+    /// W minutach: od razu, 10 i 30 minut, 1, 3, 6 i 12 godzin, 1, 2, 3, 7 i 14 dni, zawsze.
+    public static let keepDeliveredOptions: [Int] = [0, 10, 30, 60, 180, 360, 720, 1440, 2880, 4320, 10_080, 20_160, -1]
     public static let pickupReminderOptions: [Int] = [2, 6, 12, 24]
     public static let historyOptions: [Int] = [30, 90, 180, 365]
     /// Im większy promień, tym wcześniej system zdąży zauważyć przejazd obok punktu.

@@ -432,10 +432,10 @@ public enum ListOrganizer {
             }
         case .active:
             guard tracked.isFinished else { return true }
-            let keep = input.settings.keepDeliveredDays
+            let keep = input.settings.keepDeliveredMinutes
             if keep < 0 { return true }
             guard keep > 0, let finishedAt = tracked.finishedAt else { return false }
-            return input.now.timeIntervalSince(finishedAt) < Double(keep) * 86_400
+            return input.now.timeIntervalSince(finishedAt) < Double(keep) * 60
         }
     }
 

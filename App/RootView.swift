@@ -79,7 +79,7 @@ struct RootView: View {
                 ParcelListScreen()
             }
             .badge(store.toPickupCount)
-            Tab(L("Numery"), systemImage: "person.2", value: AppTab.numbers) {
+            Tab(L("Konta"), systemImage: "person.crop.circle", value: AppTab.numbers) {
                 NumbersScreen()
             }
             .badge(store.numbersBadgeCount)

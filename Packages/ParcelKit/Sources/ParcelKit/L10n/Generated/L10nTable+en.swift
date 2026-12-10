@@ -616,8 +616,8 @@ Nie udało się otworzyć skrytki.
 Couldn’t open the compartment.
 Nie udało się potwierdzić tożsamości.
 Couldn’t verify your identity.
-Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery.
-Couldn’t prepare to open the compartment. Refresh your parcels or log in to the carrier again in the Numbers tab.
+Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
+Couldn’t prepare to open the compartment. Refresh your parcels or log in to the carrier again in the Accounts tab.
 Nie udało się przygotować pliku.
 Couldn’t prepare the file.
 Nie udało się sprawdzić drzwiczek: %@
@@ -674,10 +674,10 @@ Nowy numer
 New number
 Numer
 Number
-Numer dodasz w zakładce Numery
-Add a number later in the Numbers tab
-Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Numery. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
-The sender’s number will be this parcel’s tag in your list. It won’t be added to the Numbers tab. The status will be refreshed if the carrier allows tracking by number.
+Numer dodasz w zakładce Konta
+Add a number later in the Accounts tab
+Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
+The sender’s number will be this parcel’s tag in your list. It won’t be added to the Accounts tab. The status will be refreshed if the carrier allows tracking by number.
 Numer przesyłki
 Tracking number
 Numer przesyłki: %@
@@ -696,8 +696,6 @@ Numer zamówienia
 Order number
 Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie wysyłamy.
 The number stays in the app and, if you like, in your iCloud. We don’t send it to anyone.
-Numery
-Numbers
 O aplikacji
 About
 O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
@@ -900,8 +898,8 @@ Plakietka i liczniki paczek
 Badge and parcel counts
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
 The badge on the tab bar shows how many accounts need you to log in again. Parcel counts next to accounts leave out hidden parcels (ones you’ve hidden and dead labels) until you turn on counting them.
-Plakietka na zakładce Numery
-Badge on the Numbers tab
+Plakietka na zakładce Konta
+Badge on the Accounts tab
 Plakietka z liczbą paczek do odbioru
 Badge showing parcels to collect
 Planowana dostawa
@@ -1052,8 +1050,8 @@ Przewoźnik nie jest obsługiwany
 Carrier not supported
 Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i spróbuj ponownie.
 The carrier thinks you’re too far from the parcel locker. Move closer and try again.
-Przewoźników połączysz w zakładce Numery
-Connect carriers later in the Numbers tab
+Przewoźników połączysz w zakładce Konta
+Connect carriers later in the Accounts tab
 Przy wejściu do pasażu
 By the shopping arcade entrance
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1346,8 +1344,8 @@ Ustalam Twoją pozycję…
 Finding your position…
 Ustawienia
 Settings
-Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
-General settings. You can set each number (Numbers tab) and each parcel (parcel details) separately. “Sent parcels” means status changes for parcels that you send.
+Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
+General settings. You can set each number (Accounts tab) and each parcel (parcel details) separately. “Sent parcels” means status changes for parcels that you send.
 Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach.
 Applies to all parcels for this number. You can set an individual parcel separately in its details.
 Usunięta u przewoźnika
@@ -1516,12 +1514,12 @@ Zacznij od numeru telefonu
 Start with a phone number
 Zaczynamy
 Get started
-Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Numery.
-Configuration imported. Log in to your carriers again in the Numbers tab.
+Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
+Configuration imported. Log in to your carriers again in the Accounts tab.
 Zakończone
 Completed
-Zakładka Numery
-Numbers tab
+Zakładka Konta
+Accounts tab
 Zalogowano
 Logged in
 Zaloguj

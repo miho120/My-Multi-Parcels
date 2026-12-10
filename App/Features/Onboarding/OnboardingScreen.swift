@@ -545,9 +545,9 @@ struct OnboardingScreen: View {
             heading(L("Gotowe"), L("Resztę ustawisz, kiedy zechcesz. Oto, co już masz:"))
             VStack(alignment: .leading, spacing: 14) {
                 summary(isOn: !store.profiles.isEmpty,
-                        on: Phrases.numbers(store.profiles.count), off: L("Numer dodasz w zakładce Numery"))
+                        on: Phrases.numbers(store.profiles.count), off: L("Numer dodasz w zakładce Konta"))
                 summary(isOn: accounts > 0,
-                        on: Phrases.accounts(accounts), off: L("Przewoźników połączysz w zakładce Numery"))
+                        on: Phrases.accounts(accounts), off: L("Przewoźników połączysz w zakładce Konta"))
                 summary(isOn: notifications == .authorized || notifications == .provisional,
                         on: L("Powiadomienia są włączone"), off: L("Powiadomienia włączysz w Ustawieniach"))
                 if session.biometry.isAvailable {

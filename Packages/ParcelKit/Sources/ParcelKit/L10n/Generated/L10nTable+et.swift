@@ -616,8 +616,8 @@ Nie udało się otworzyć skrytki.
 Kappi ei õnnestunud avada.
 Nie udało się potwierdzić tożsamości.
 Isikut ei õnnestunud tuvastada.
-Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery.
-Kapi avamist ei õnnestunud ette valmistada. Värskenda pakke või logi vahelehel „Numbrid“ uuesti vedaja kontole sisse.
+Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
+Kapi avamist ei õnnestunud ette valmistada. Värskenda pakke või logi vahelehel „Kontod“ uuesti vedaja kontole sisse.
 Nie udało się przygotować pliku.
 Faili ei õnnestunud ette valmistada.
 Nie udało się sprawdzić drzwiczek: %@
@@ -674,10 +674,10 @@ Nowy numer
 Uus number
 Numer
 Number
-Numer dodasz w zakładce Numery
-Numbri saad lisada vahelehel „Numbrid“
-Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Numery. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
-Saatja number on selle paki silt sinu loendis. Vahelehele „Numbrid“ seda ei lisata. Olekut värskendatakse, kui vedaja lubab jälgimisnumbri järgi jälgida.
+Numer dodasz w zakładce Konta
+Numbri saad lisada vahelehel „Kontod“
+Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
+Saatja number on selle paki silt sinu loendis. Vahelehele „Kontod“ seda ei lisata. Olekut värskendatakse, kui vedaja lubab jälgimisnumbri järgi jälgida.
 Numer przesyłki
 Jälgimisnumber
 Numer przesyłki: %@
@@ -696,8 +696,6 @@ Numer zamówienia
 Tellimuse number
 Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie wysyłamy.
 Number jääb rakendusse ja soovi korral sinu iCloudi. Me ei saada seda kellelegi.
-Numery
-Numbrid
 O aplikacji
 Rakenduse teave
 O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
@@ -900,8 +898,8 @@ Plakietka i liczniki paczek
 Märk ja pakiloendurid
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
 Märk alumisel ribal näitab, mitu kontot nõuab uuesti sisselogimist. Kontode juures olevad pakiloendurid jätavad peidetud pakid - sinu peidetud pakid ja seisvad pakisildid - välja, kuni lülitad nende loendamise sisse.
-Plakietka na zakładce Numery
-Märk vahelehel „Numbrid“
+Plakietka na zakładce Konta
+Märk vahelehel „Kontod“
 Plakietka z liczbą paczek do odbioru
 Ikoonimärk ootel pakkide arvuga
 Planowana dostawa
@@ -1052,8 +1050,8 @@ Przewoźnik nie jest obsługiwany
 Seda vedajat ei toetata
 Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i spróbuj ponownie.
 Vedaja hinnangul oled pakiautomaadist liiga kaugel. Mine lähemale ja proovi uuesti.
-Przewoźników połączysz w zakładce Numery
-Vedajad saad ühendada vahelehel „Numbrid“
+Przewoźników połączysz w zakładce Konta
+Vedajad saad ühendada vahelehel „Kontod“
 Przy wejściu do pasażu
 Kaubakeskuse sissepääsu juures
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1346,8 +1344,8 @@ Ustalam Twoją pozycję…
 Tuvastan sinu asukohta…
 Ustawienia
 Seaded
-Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
-Üldseaded. Iga numbrit (vaheleht „Numbrid“) ja iga pakki (paki üksikasjad) saad seadistada eraldi. „Saadetud pakid“ tähendab nende pakkide olekumuutusi, mille saadad sina.
+Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
+Üldseaded. Iga numbrit (vaheleht „Kontod“) ja iga pakki (paki üksikasjad) saad seadistada eraldi. „Saadetud pakid“ tähendab nende pakkide olekumuutusi, mille saadad sina.
 Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach.
 Seade kehtib kõigile selle numbri pakkidele. Üksiku paki saad seadistada eraldi selle üksikasjades.
 Usunięta u przewoźnika
@@ -1516,12 +1514,12 @@ Zacznij od numeru telefonu
 Alusta telefoninumbrist
 Zaczynamy
 Alustame
-Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Numery.
-Seadistus on imporditud. Logi vahelehel „Numbrid“ uuesti vedajate kontodele sisse.
+Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
+Seadistus on imporditud. Logi vahelehel „Kontod“ uuesti vedajate kontodele sisse.
 Zakończone
 Lõpetatud
-Zakładka Numery
-Vaheleht „Numbrid“
+Zakładka Konta
+Vaheleht „Kontod“
 Zalogowano
 Sisse logitud
 Zaloguj

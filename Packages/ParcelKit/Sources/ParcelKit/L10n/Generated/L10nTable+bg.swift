@@ -616,8 +616,8 @@ Nie udało się otworzyć skrytki.
 Клетката не можа да се отвори.
 Nie udało się potwierdzić tożsamości.
 Самоличността не можа да бъде потвърдена.
-Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery.
-Отварянето на клетката не можа да се подготви. Обновете пратките или влезте отново в акаунта при превозвача в раздела „Номера“.
+Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
+Отварянето на клетката не можа да се подготви. Обновете пратките или влезте отново в акаунта при превозвача в раздела „Акаунти“.
 Nie udało się przygotować pliku.
 Файлът не можа да бъде подготвен.
 Nie udało się sprawdzić drzwiczek: %@
@@ -674,10 +674,10 @@ Nowy numer
 Нов номер
 Numer
 Номер
-Numer dodasz w zakładce Numery
-Номер се добавя в раздела „Номера“
-Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Numery. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
-Номерът на изпращача ще бъде етикет на тази пратка във вашия списък. Той няма да се добави в раздела „Номера“. Статусът ще се обновява, ако превозвачът позволява проследяване по номер на пратка.
+Numer dodasz w zakładce Konta
+Номер се добавя в раздела „Акаунти“
+Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
+Номерът на изпращача ще бъде етикет на тази пратка във вашия списък. Той няма да се добави в раздела „Акаунти“. Статусът ще се обновява, ако превозвачът позволява проследяване по номер на пратка.
 Numer przesyłki
 Номер на пратка
 Numer przesyłki: %@
@@ -696,8 +696,6 @@ Numer zamówienia
 Номер на поръчка
 Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie wysyłamy.
 Номерът остава в приложението и, ако желаете, във вашия iCloud. Не го изпращаме на никого.
-Numery
-Номера
 O aplikacji
 За приложението
 O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
@@ -900,8 +898,8 @@ Plakietka i liczniki paczek
 Значка и броячи на пратки
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
 Значката в долната лента показва колко акаунта изискват повторен вход. Броячите на пратки до акаунтите пропускат скритите пратки (скритите от вас и мъртвите товарителници), докато не включите отчитането им.
-Plakietka na zakładce Numery
-Значка на раздела „Номера“
+Plakietka na zakładce Konta
+Значка на раздела „Акаунти“
 Plakietka z liczbą paczek do odbioru
 Значка с броя пратки за получаване
 Planowana dostawa
@@ -1052,8 +1050,8 @@ Przewoźnik nie jest obsługiwany
 Превозвачът не се поддържа
 Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i spróbuj ponownie.
 Превозвачът прецени, че сте твърде далеч от автомата. Приближете се и опитайте отново.
-Przewoźników połączysz w zakładce Numery
-Превозвачи се свързват в раздела „Номера“
+Przewoźników połączysz w zakładce Konta
+Превозвачи се свързват в раздела „Акаунти“
 Przy wejściu do pasażu
 До входа на пасажа
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1346,8 +1344,8 @@ Ustalam Twoją pozycję…
 Определяне на местоположението ви…
 Ustawienia
 Настройки
-Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
-Общи настройки. Всеки номер (раздел „Номера“) и всяка пратка (подробности за пратката) можете да настроите отделно. „Изпратени пратки“ са промените в статуса на пратките, които изпращате вие.
+Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
+Общи настройки. Всеки номер (раздел „Акаунти“) и всяка пратка (подробности за пратката) можете да настроите отделно. „Изпратени пратки“ са промените в статуса на пратките, които изпращате вие.
 Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach.
 Настройка за всички пратки на този номер. Отделна пратка може да се настрои самостоятелно в подробностите ѝ.
 Usunięta u przewoźnika
@@ -1516,12 +1514,12 @@ Zacznij od numeru telefonu
 Започнете с телефонен номер
 Zaczynamy
 Да започваме
-Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Numery.
-Конфигурацията е импортирана. Влезте отново в акаунтите при превозвачите в раздела „Номера“.
+Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
+Конфигурацията е импортирана. Влезте отново в акаунтите при превозвачите в раздела „Акаунти“.
 Zakończone
 Приключени
-Zakładka Numery
-Раздел „Номера“
+Zakładka Konta
+Раздел „Акаунти“
 Zalogowano
 Успешен вход
 Zaloguj

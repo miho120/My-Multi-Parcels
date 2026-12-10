@@ -616,8 +616,8 @@ Nie udało się otworzyć skrytki.
 Δεν ήταν δυνατό το άνοιγμα της θυρίδας.
 Nie udało się potwierdzić tożsamości.
 Δεν ήταν δυνατή η επαλήθευση της ταυτότητας.
-Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery.
-Δεν ήταν δυνατή η προετοιμασία για το άνοιγμα της θυρίδας. Ανανεώστε τα δέματα ή συνδεθείτε ξανά στον μεταφορέα από την καρτέλα Αριθμοί.
+Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
+Δεν ήταν δυνατή η προετοιμασία για το άνοιγμα της θυρίδας. Ανανεώστε τα δέματα ή συνδεθείτε ξανά στον μεταφορέα από την καρτέλα Λογαριασμοί.
 Nie udało się przygotować pliku.
 Δεν ήταν δυνατή η προετοιμασία του αρχείου.
 Nie udało się sprawdzić drzwiczek: %@
@@ -674,10 +674,10 @@ Nowy numer
 Νέος αριθμός
 Numer
 Αριθμός
-Numer dodasz w zakładce Numery
-Προσθέστε αριθμό από την καρτέλα Αριθμοί
-Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Numery. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
-Ο αριθμός του αποστολέα θα είναι η ετικέτα αυτού του δέματος στη λίστα σας. Δεν θα προστεθεί στην καρτέλα Αριθμοί. Η κατάσταση θα ανανεώνεται αν ο μεταφορέας επιτρέπει παρακολούθηση με αριθμό αποστολής.
+Numer dodasz w zakładce Konta
+Προσθέστε αριθμό από την καρτέλα Λογαριασμοί
+Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
+Ο αριθμός του αποστολέα θα είναι η ετικέτα αυτού του δέματος στη λίστα σας. Δεν θα προστεθεί στην καρτέλα Λογαριασμοί. Η κατάσταση θα ανανεώνεται αν ο μεταφορέας επιτρέπει παρακολούθηση με αριθμό αποστολής.
 Numer przesyłki
 Αριθμός αποστολής
 Numer przesyłki: %@
@@ -696,8 +696,6 @@ Numer zamówienia
 Αριθμός παραγγελίας
 Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie wysyłamy.
 Ο αριθμός μένει στην εφαρμογή και, αν θέλετε, στο iCloud σας. Δεν τον στέλνουμε σε κανέναν.
-Numery
-Αριθμοί
 O aplikacji
 Σχετικά με την εφαρμογή
 O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
@@ -900,8 +898,8 @@ Plakietka i liczniki paczek
 Ταμπέλα και μετρητές δεμάτων
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
 Η ταμπέλα στην κάτω γραμμή δείχνει πόσοι λογαριασμοί χρειάζονται νέα σύνδεση. Οι μετρητές δεμάτων δίπλα στους λογαριασμούς δεν υπολογίζουν τα κρυφά δέματα (όσα κρύψατε εσείς και τις ανενεργές ετικέτες), μέχρι να ενεργοποιήσετε την καταμέτρησή τους.
-Plakietka na zakładce Numery
-Ταμπέλα στην καρτέλα Αριθμοί
+Plakietka na zakładce Konta
+Ταμπέλα στην καρτέλα Λογαριασμοί
 Plakietka z liczbą paczek do odbioru
 Ταμπέλα με αριθμό δεμάτων προς παραλαβή
 Planowana dostawa
@@ -1052,8 +1050,8 @@ Przewoźnik nie jest obsługiwany
 Ο μεταφορέας δεν υποστηρίζεται
 Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i spróbuj ponownie.
 Ο μεταφορέας θεωρεί ότι είστε πολύ μακριά από το locker. Πλησιάστε και δοκιμάστε ξανά.
-Przewoźników połączysz w zakładce Numery
-Συνδέστε μεταφορείς από την καρτέλα Αριθμοί
+Przewoźników połączysz w zakładce Konta
+Συνδέστε μεταφορείς από την καρτέλα Λογαριασμοί
 Przy wejściu do pasażu
 Στην είσοδο της στοάς
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1346,8 +1344,8 @@ Ustalam Twoją pozycję…
 Εντοπισμός της θέσης σας…
 Ustawienia
 Ρυθμίσεις
-Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
-Γενικές ρυθμίσεις. Κάθε αριθμός (καρτέλα Αριθμοί) και κάθε δέμα (λεπτομέρειες δέματος) ρυθμίζεται και ξεχωριστά. Τα «Απεσταλμένα δέματα» είναι οι αλλαγές κατάστασης των δεμάτων που στέλνετε εσείς.
+Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
+Γενικές ρυθμίσεις. Κάθε αριθμός (καρτέλα Λογαριασμοί) και κάθε δέμα (λεπτομέρειες δέματος) ρυθμίζεται και ξεχωριστά. Τα «Απεσταλμένα δέματα» είναι οι αλλαγές κατάστασης των δεμάτων που στέλνετε εσείς.
 Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach.
 Ρύθμιση για όλα τα δέματα αυτού του αριθμού. Κάθε δέμα μπορεί να ρυθμιστεί ξεχωριστά στις λεπτομέρειές του.
 Usunięta u przewoźnika
@@ -1516,12 +1514,12 @@ Zacznij od numeru telefonu
 Ξεκινήστε με έναν αριθμό τηλεφώνου
 Zaczynamy
 Ας ξεκινήσουμε
-Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Numery.
-Η διαμόρφωση εισήχθη. Συνδεθείτε ξανά στους μεταφορείς από την καρτέλα Αριθμοί.
+Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
+Η διαμόρφωση εισήχθη. Συνδεθείτε ξανά στους μεταφορείς από την καρτέλα Λογαριασμοί.
 Zakończone
 Ολοκληρωμένα
-Zakładka Numery
-Καρτέλα Αριθμοί
+Zakładka Konta
+Καρτέλα Λογαριασμοί
 Zalogowano
 Επιτυχής σύνδεση
 Zaloguj

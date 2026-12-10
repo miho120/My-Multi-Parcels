@@ -43,7 +43,7 @@ struct CarrierTile: View {
     }
 }
 
-/// Znak przewoźnika: prawdziwe logo marki w kwadracie — wiersze paczek, szczegóły, widżet, zakładka „Numery”.
+/// Znak przewoźnika: prawdziwe logo marki w kwadracie — wiersze paczek, szczegóły, widżet, zakładka „Konta”.
 /// Jedyny mocny akcent kolorystyczny w wierszu paczki.
 /// Zasoby `icon-<przewoźnik>` składa `tools/make_carrier_icons.py`; bez zasobu zostaje kafelek z kodem.
 struct CarrierIcon: View {

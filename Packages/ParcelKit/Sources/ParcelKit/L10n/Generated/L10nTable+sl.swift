@@ -616,8 +616,8 @@ Nie udało się otworzyć skrytki.
 Predala ni bilo mogoče odpreti.
 Nie udało się potwierdzić tożsamości.
 Identitete ni bilo mogoče potrditi.
-Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery.
-Odpiranja predala ni bilo mogoče pripraviti. Osvežite pakete ali se znova prijavite pri prevozniku v zavihku Številke.
+Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
+Odpiranja predala ni bilo mogoče pripraviti. Osvežite pakete ali se znova prijavite pri prevozniku v zavihku Računi.
 Nie udało się przygotować pliku.
 Datoteke ni bilo mogoče pripraviti.
 Nie udało się sprawdzić drzwiczek: %@
@@ -674,10 +674,10 @@ Nowy numer
 Nova številka
 Numer
 Številka
-Numer dodasz w zakładce Numery
-Številko dodate v zavihku Številke
-Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Numery. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
-Številka pošiljatelja bo oznaka tega paketa na vašem seznamu. V zavihek Številke se ne doda. Status se bo osveževal, če prevoznik omogoča sledenje po sledilni številki.
+Numer dodasz w zakładce Konta
+Številko dodate v zavihku Računi
+Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
+Številka pošiljatelja bo oznaka tega paketa na vašem seznamu. V zavihek Računi se ne doda. Status se bo osveževal, če prevoznik omogoča sledenje po sledilni številki.
 Numer przesyłki
 Sledilna številka
 Numer przesyłki: %@
@@ -696,8 +696,6 @@ Numer zamówienia
 Številka naročila
 Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie wysyłamy.
 Številka ostane v aplikaciji in, če želite, v vašem iCloudu. Nikomur je ne pošiljamo.
-Numery
-Številke
 O aplikacji
 O aplikaciji
 O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
@@ -900,8 +898,8 @@ Plakietka i liczniki paczek
 Značka in števci paketov
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
 Značka v spodnji vrstici pokaže, koliko računov zahteva vnovično prijavo. Števci paketov pri računih ne štejejo skritih paketov (tistih, ki ste jih skrili sami, in mrtvih nalepk), dokler ne vklopite njihovega štetja.
-Plakietka na zakładce Numery
-Značka na zavihku Številke
+Plakietka na zakładce Konta
+Značka na zavihku Računi
 Plakietka z liczbą paczek do odbioru
 Značka s številom paketov za prevzem
 Planowana dostawa
@@ -1052,8 +1050,8 @@ Przewoźnik nie jest obsługiwany
 Prevoznik ni podprt
 Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i spróbuj ponownie.
 Prevoznik je presodil, da ste predaleč od paketomata. Stopite bližje in poskusite znova.
-Przewoźników połączysz w zakładce Numery
-Prevoznike povežete v zavihku Številke
+Przewoźników połączysz w zakładce Konta
+Prevoznike povežete v zavihku Računi
 Przy wejściu do pasażu
 Pri vhodu v pasažo
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1346,8 +1344,8 @@ Ustalam Twoją pozycję…
 Določanje vašega položaja …
 Ustawienia
 Nastavitve
-Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
-Splošne nastavitve. Vsako številko (zavihek Številke) in vsak paket (podrobnosti paketa) lahko nastavite posebej. »Poslani paketi« so spremembe statusa pošiljk, ki jih pošiljate vi.
+Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
+Splošne nastavitve. Vsako številko (zavihek Računi) in vsak paket (podrobnosti paketa) lahko nastavite posebej. »Poslani paketi« so spremembe statusa pošiljk, ki jih pošiljate vi.
 Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach.
 Nastavitev za vse pakete te številke. Posamezen paket lahko nastavite posebej v njegovih podrobnostih.
 Usunięta u przewoźnika
@@ -1516,12 +1514,12 @@ Zacznij od numeru telefonu
 Začnite s telefonsko številko
 Zaczynamy
 Začnimo
-Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Numery.
-Konfiguracija je uvožena. Znova se prijavite pri prevoznikih v zavihku Številke.
+Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
+Konfiguracija je uvožena. Znova se prijavite pri prevoznikih v zavihku Računi.
 Zakończone
 Zaključeni
-Zakładka Numery
-Zavihek Številke
+Zakładka Konta
+Zavihek Računi
 Zalogowano
 Prijava uspešna
 Zaloguj

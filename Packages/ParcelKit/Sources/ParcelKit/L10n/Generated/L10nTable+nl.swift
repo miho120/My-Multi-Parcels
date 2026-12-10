@@ -616,8 +616,8 @@ Nie udało się otworzyć skrytki.
 Kan het kluisje niet openen.
 Nie udało się potwierdzić tożsamości.
 Kan je identiteit niet bevestigen.
-Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery.
-Kan het openen van het kluisje niet voorbereiden. Ververs je pakketten of log opnieuw in bij de vervoerder op het tabblad Nummers.
+Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
+Kan het openen van het kluisje niet voorbereiden. Ververs je pakketten of log opnieuw in bij de vervoerder op het tabblad Accounts.
 Nie udało się przygotować pliku.
 Kan het bestand niet voorbereiden.
 Nie udało się sprawdzić drzwiczek: %@
@@ -674,10 +674,10 @@ Nowy numer
 Nieuw nummer
 Numer
 Nummer
-Numer dodasz w zakładce Numery
-Een nummer voeg je toe op het tabblad Nummers
-Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Numery. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
-Het nummer van de afzender wordt de tag van dit pakket in je lijst. Het komt niet op het tabblad Nummers. De status wordt ververst als de vervoerder volgen op trackingnummer toestaat.
+Numer dodasz w zakładce Konta
+Een nummer voeg je toe op het tabblad Accounts
+Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
+Het nummer van de afzender wordt de tag van dit pakket in je lijst. Het komt niet op het tabblad Accounts. De status wordt ververst als de vervoerder volgen op trackingnummer toestaat.
 Numer przesyłki
 Trackingnummer
 Numer przesyłki: %@
@@ -696,8 +696,6 @@ Numer zamówienia
 Bestelnummer
 Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie wysyłamy.
 Het nummer blijft in de app en, als je dat wilt, in je iCloud. We sturen het naar niemand.
-Numery
-Nummers
 O aplikacji
 Over de app
 O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
@@ -900,8 +898,8 @@ Plakietka i liczniki paczek
 Badge en pakkettellers
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
 De badge in de tabbladbalk toont bij hoeveel accounts je opnieuw moet inloggen. De pakkettellers bij accounts slaan verborgen pakketten over (door jou verborgen pakketten en dode labels), totdat je het meetellen inschakelt.
-Plakietka na zakładce Numery
-Badge op tabblad Nummers
+Plakietka na zakładce Konta
+Badge op tabblad Accounts
 Plakietka z liczbą paczek do odbioru
 Badge met aantal af te halen pakketten
 Planowana dostawa
@@ -1052,8 +1050,8 @@ Przewoźnik nie jest obsługiwany
 Vervoerder wordt niet ondersteund
 Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i spróbuj ponownie.
 Volgens de vervoerder ben je te ver van de automaat. Ga dichterbij staan en probeer het opnieuw.
-Przewoźników połączysz w zakładce Numery
-Vervoerders koppel je op het tabblad Nummers
+Przewoźników połączysz w zakładce Konta
+Vervoerders koppel je op het tabblad Accounts
 Przy wejściu do pasażu
 Bij de ingang van de passage
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1346,8 +1344,8 @@ Ustalam Twoją pozycję…
 Je positie bepalen…
 Ustawienia
 Instellingen
-Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
-Algemene instellingen. Elk nummer (tabblad Nummers) en elk pakket (pakketdetails) kun je apart instellen. ‘Verzonden pakketten’ zijn statuswijzigingen van pakketten die jij verzendt.
+Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
+Algemene instellingen. Elk nummer (tabblad Accounts) en elk pakket (pakketdetails) kun je apart instellen. ‘Verzonden pakketten’ zijn statuswijzigingen van pakketten die jij verzendt.
 Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach.
 Geldt voor alle pakketten van dit nummer. Een afzonderlijk pakket stel je apart in bij de details ervan.
 Usunięta u przewoźnika
@@ -1516,12 +1514,12 @@ Zacznij od numeru telefonu
 Begin met een telefoonnummer
 Zaczynamy
 Aan de slag
-Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Numery.
-Configuratie geïmporteerd. Log opnieuw in bij de vervoerders op het tabblad Nummers.
+Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
+Configuratie geïmporteerd. Log opnieuw in bij de vervoerders op het tabblad Accounts.
 Zakończone
 Afgerond
-Zakładka Numery
-Tabblad Nummers
+Zakładka Konta
+Tabblad Accounts
 Zalogowano
 Ingelogd
 Zaloguj

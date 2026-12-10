@@ -19,6 +19,13 @@ public enum Phrases {
         L("\(count) min")
     }
 
+    /// Czas podany w minutach w największej pasującej jednostce: „30 min”, „6 godz.”, „2 dni”.
+    public static func duration(minutes: Int) -> String {
+        if minutes >= 1440, minutes % 1440 == 0 { return days(minutes / 1440) }
+        if minutes >= 60, minutes % 60 == 0 { return hours(minutes / 60) }
+        return Phrases.minutes(minutes)
+    }
+
     public static func accounts(_ count: Int) -> String {
         LN("accounts", count)
     }

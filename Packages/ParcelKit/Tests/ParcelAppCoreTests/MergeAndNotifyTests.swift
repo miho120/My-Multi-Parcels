@@ -313,14 +313,32 @@ import ParcelKit
         #expect(SyncedConfig.read(from: cloud) == config)
     }
 
+    /// Starsze zapisy trzymały czas w dniach; nowe pole w minutach ma pierwszeństwo.
+    @Test func keepDeliveredIsReadFromOlderSettings() throws {
+        func minutes(_ json: String) throws -> Int {
+            try AppJSON.decode(AppSettings.self, from: Data(json.utf8)).keepDeliveredMinutes
+        }
+        #expect(try minutes(#"{"keepDeliveredDays":7}"#) == 10_080)
+        #expect(try minutes(#"{"keepDeliveredDays":0}"#) == 0)
+        #expect(try minutes(#"{"keepDeliveredDays":-1}"#) == -1)
+        #expect(try minutes(#"{"keepDeliveredDays":3,"keepDeliveredMinutes":30}"#) == 30)
+        #expect(try minutes(#"{"keepDeliveredDays":"dwa"}"#) == 2880)
+
+        var settings = AppSettings()
+        settings.keepDeliveredMinutes = 180
+        let saved = try AppJSON.encode(settings)
+        #expect(try AppJSON.decode(AppSettings.self, from: saved) == settings)
+        #expect(String(decoding: saved, as: UTF8.self).contains(#""keepDeliveredMinutes":180"#))
+    }
+
     @Test func settingsDecodeWithMissingAndUnknownFields() throws {
         let json = #"{"theme":"dark","foregroundRefreshMinutes":10,"nieznane":true,"notificationLevel":"kosmos"}"#
         let settings = try AppJSON.decode(AppSettings.self, from: Data(json.utf8))
         #expect(settings.theme == .dark)
         #expect(settings.foregroundRefreshMinutes == 10)
         #expect(settings.notificationLevel == .all)
-        #expect(settings.keepDeliveredDays == 2)
-        // Ustawienia zakładki „Numery” dodane później: plakietka włączona, ukryte paczki poza licznikami.
+        #expect(settings.keepDeliveredMinutes == 2880)
+        // Ustawienia zakładki „Konta” dodane później: plakietka włączona, ukryte paczki poza licznikami.
         #expect(settings.numbersTabBadge)
         #expect(!settings.countHiddenInNumbers)
         // Etykieta z terminem dostawy na liście jest domyślnie włączona.

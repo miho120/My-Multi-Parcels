@@ -616,8 +616,8 @@ Nie udało się otworzyć skrytki.
 Não foi possível abrir o compartimento.
 Nie udało się potwierdzić tożsamości.
 Não foi possível confirmar a identidade.
-Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery.
-Não foi possível preparar a abertura do compartimento. Atualize as encomendas ou inicie sessão novamente na transportadora, no separador Números.
+Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
+Não foi possível preparar a abertura do compartimento. Atualize as encomendas ou inicie sessão novamente na transportadora, no separador Contas.
 Nie udało się przygotować pliku.
 Não foi possível preparar o ficheiro.
 Nie udało się sprawdzić drzwiczek: %@
@@ -674,10 +674,10 @@ Nowy numer
 Novo número
 Numer
 Número
-Numer dodasz w zakładce Numery
-Pode adicionar um número no separador Números
-Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Numery. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
-O número de quem a partilhou será a etiqueta desta encomenda na sua lista. Não é adicionado ao separador Números. O estado será atualizado se a transportadora permitir o seguimento por número.
+Numer dodasz w zakładce Konta
+Pode adicionar um número no separador Contas
+Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
+O número de quem a partilhou será a etiqueta desta encomenda na sua lista. Não é adicionado ao separador Contas. O estado será atualizado se a transportadora permitir o seguimento por número.
 Numer przesyłki
 Número de seguimento
 Numer przesyłki: %@
@@ -696,8 +696,6 @@ Numer zamówienia
 Número do pedido
 Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie wysyłamy.
 O número fica na aplicação e, se quiser, no seu iCloud. Não o enviamos a ninguém.
-Numery
-Números
 O aplikacji
 Acerca da aplicação
 O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
@@ -900,8 +898,8 @@ Plakietka i liczniki paczek
 Emblema e contadores de encomendas
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
 O emblema na barra inferior mostra quantas contas requerem novo início de sessão. Os contadores de encomendas junto das contas não incluem as encomendas ocultas (as que ocultou e as etiquetas inativas) enquanto não ativar a respetiva contagem.
-Plakietka na zakładce Numery
-Emblema no separador Números
+Plakietka na zakładce Konta
+Emblema no separador Contas
 Plakietka z liczbą paczek do odbioru
 Emblema com encomendas para recolher
 Planowana dostawa
@@ -1052,8 +1050,8 @@ Przewoźnik nie jest obsługiwany
 Transportadora não suportada
 Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i spróbuj ponownie.
 A transportadora considera que está demasiado longe do cacifo. Aproxime-se e tente novamente.
-Przewoźników połączysz w zakładce Numery
-Pode ligar transportadoras no separador Números
+Przewoźników połączysz w zakładce Konta
+Pode ligar transportadoras no separador Contas
 Przy wejściu do pasażu
 À entrada da galeria comercial
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1346,8 +1344,8 @@ Ustalam Twoją pozycję…
 A determinar a sua posição…
 Ustawienia
 Definições
-Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
-Definições gerais. Pode configurar em separado cada número (separador Números) e cada encomenda (detalhes da encomenda). “Encomendas enviadas” são as alterações de estado das encomendas que envia.
+Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
+Definições gerais. Pode configurar em separado cada número (separador Contas) e cada encomenda (detalhes da encomenda). “Encomendas enviadas” são as alterações de estado das encomendas que envia.
 Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach.
 Definição para todas as encomendas deste número. Pode configurar uma encomenda em separado nos respetivos detalhes.
 Usunięta u przewoźnika
@@ -1516,12 +1514,12 @@ Zacznij od numeru telefonu
 Comece pelo número de telefone
 Zaczynamy
 Começar
-Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Numery.
-Configuração importada. Inicie sessão novamente nas transportadoras, no separador Números.
+Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
+Configuração importada. Inicie sessão novamente nas transportadoras, no separador Contas.
 Zakończone
 Concluídas
-Zakładka Numery
-Separador Números
+Zakładka Konta
+Separador Contas
 Zalogowano
 Sessão iniciada
 Zaloguj

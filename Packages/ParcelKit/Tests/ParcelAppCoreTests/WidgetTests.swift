@@ -185,6 +185,21 @@ final class RecordingWidgetPublisher: WidgetPublisher, @unchecked Sendable {
         #expect(reload == warsaw(2026, 12, 9, 22))
     }
 
+    @Test func timelineHidesDeliveredParcelBetweenFullHours() {
+        let ready = readyParcel()
+        // Doręczona dziś o 9:30; przy ustawieniu „1 godz.” schodzi z listy o 10:30, nie dopiero o 11:00.
+        let delivered = track(makeParcel(.dpd, "1234567890126A", .delivered, changed: warsaw(2026, 12, 8, 9, 30)), accounts: ["a2"])
+        var settings = AppSettings()
+        settings.keepDeliveredMinutes = 60
+        let data = WidgetData.make(from: input([ready, delivered], settings: settings))
+        let timeline = WidgetContent.timeline(data: data, from: testNow, hours: 2, calendar: testCalendar)
+
+        #expect(timeline.first?.rows.count == 2)
+        let next = timeline.dropFirst().first
+        #expect(next?.date == warsaw(2026, 12, 8, 10, 30))
+        #expect(next?.rows.map(\.id) == [ready.id])
+    }
+
     @Test func timelineWithoutDataHasOneEntry() {
         let timeline = WidgetContent.timeline(data: nil, from: testNow, calendar: testCalendar)
         #expect(timeline.count == 1)

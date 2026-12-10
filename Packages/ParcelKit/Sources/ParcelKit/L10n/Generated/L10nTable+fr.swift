@@ -616,8 +616,8 @@ Nie udało się otworzyć skrytki.
 Impossible d’ouvrir le casier.
 Nie udało się potwierdzić tożsamości.
 Impossible de confirmer votre identité.
-Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Numery.
-Impossible de préparer l’ouverture du casier. Actualisez les colis ou reconnectez-vous au transporteur dans l’onglet Numéros.
+Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
+Impossible de préparer l’ouverture du casier. Actualisez les colis ou reconnectez-vous au transporteur dans l’onglet Comptes.
 Nie udało się przygotować pliku.
 Impossible de préparer le fichier.
 Nie udało się sprawdzić drzwiczek: %@
@@ -674,10 +674,10 @@ Nowy numer
 Nouveau numéro
 Numer
 Numéro
-Numer dodasz w zakładce Numery
-Ajoutez un numéro dans l’onglet Numéros
-Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Numery. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
-Le numéro de la personne qui partage ce colis lui servira d’étiquette dans votre liste. Il ne sera pas ajouté à l’onglet Numéros. Le statut sera actualisé si le transporteur permet le suivi par numéro.
+Numer dodasz w zakładce Konta
+Ajoutez un numéro dans l’onglet Comptes
+Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
+Le numéro de la personne qui partage ce colis lui servira d’étiquette dans votre liste. Il ne sera pas ajouté à l’onglet Comptes. Le statut sera actualisé si le transporteur permet le suivi par numéro.
 Numer przesyłki
 Numéro de suivi
 Numer przesyłki: %@
@@ -696,8 +696,6 @@ Numer zamówienia
 Numéro de commande
 Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie wysyłamy.
 Le numéro reste dans l’app et, si vous le souhaitez, dans votre iCloud. Nous ne l’envoyons à personne.
-Numery
-Numéros
 O aplikacji
 À propos
 O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
@@ -900,8 +898,8 @@ Plakietka i liczniki paczek
 Pastille et compteurs de colis
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
 La pastille de la barre inférieure indique combien de comptes nécessitent une reconnexion. Les compteurs de colis des comptes ignorent les colis masqués (ceux que vous avez masqués et les étiquettes inactives) tant que vous n’activez pas leur comptage.
-Plakietka na zakładce Numery
-Pastille sur l’onglet Numéros
+Plakietka na zakładce Konta
+Pastille sur l’onglet Comptes
 Plakietka z liczbą paczek do odbioru
 Pastille des colis à retirer
 Planowana dostawa
@@ -1052,8 +1050,8 @@ Przewoźnik nie jest obsługiwany
 Transporteur non pris en charge
 Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i spróbuj ponownie.
 Le transporteur estime que vous êtes trop loin de la consigne. Rapprochez-vous et réessayez.
-Przewoźników połączysz w zakładce Numery
-Connectez les transporteurs dans l’onglet Numéros
+Przewoźników połączysz w zakładce Konta
+Connectez les transporteurs dans l’onglet Comptes
 Przy wejściu do pasażu
 À l’entrée de la galerie
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1346,8 +1344,8 @@ Ustalam Twoją pozycję…
 Localisation en cours…
 Ustawienia
 Réglages
-Ustawienia ogólne. Każdy numer (zakładka Numery) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
-Réglages généraux. Vous pouvez régler séparément chaque numéro (onglet Numéros) et chaque colis (détails du colis). « Colis envoyés » concerne les changements de statut des colis que vous expédiez.
+Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
+Réglages généraux. Vous pouvez régler séparément chaque numéro (onglet Comptes) et chaque colis (détails du colis). « Colis envoyés » concerne les changements de statut des colis que vous expédiez.
 Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach.
 Réglage pour tous les colis de ce numéro. Vous pouvez régler un colis séparément dans ses détails.
 Usunięta u przewoźnika
@@ -1516,12 +1514,12 @@ Zacznij od numeru telefonu
 Commencez par votre numéro de téléphone
 Zaczynamy
 C’est parti
-Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Numery.
-Configuration importée. Reconnectez-vous aux transporteurs dans l’onglet Numéros.
+Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
+Configuration importée. Reconnectez-vous aux transporteurs dans l’onglet Comptes.
 Zakończone
 Terminés
-Zakładka Numery
-Onglet Numéros
+Zakładka Konta
+Onglet Comptes
 Zalogowano
 Connecté
 Zaloguj

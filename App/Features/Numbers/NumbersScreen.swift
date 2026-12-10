@@ -31,7 +31,7 @@ struct LoginTarget: Identifiable {
     }
 }
 
-/// Zakładka „Numery”: numery telefonów z aliasami i kolorami oraz konta przewoźników każdego numeru.
+/// Zakładka „Konta”: numery telefonów z aliasami i kolorami oraz konta przewoźników każdego numeru.
 struct NumbersScreen: View {
     @Environment(AppStore.self) private var store
     @Environment(AppRouter.self) private var router
@@ -61,7 +61,7 @@ struct NumbersScreen: View {
             // iPad i otwarty iPhone Duo: numery zostają w czytelnej kolumnie pośrodku.
             .dsReadableWidth()
             .dsScreenBackground()
-            .navigationTitle(L("Numery"))
+            .navigationTitle(L("Konta"))
             .toolbarTitleDisplayMode(.inlineLarge)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {

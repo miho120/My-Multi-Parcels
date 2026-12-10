@@ -55,7 +55,7 @@ i zaokrągleniu (`CarrierIcon`, zasoby `icon-<przewoźnik>` z `tools/make_carrie
 tam, gdzie marka go ma (InPost, DPD, UPS, Poczta, ORLEN), w pozostałych logotyp na jej tle (DHL, FedEx, GLS,
 Allegro). Kwadrat jest równy dla wszystkich marek i czytelny w rozmiarze 18–46 pt, więc lista zostaje równa mimo
 logotypów o różnych proporcjach. Ten sam znak jest na liście paczek, w szczegółach, w widżecie i w zakładce
-„Numery”. Na ekranie szczegółów barwa marki wraca jeszcze w cienkiej kresce przy linii identyfikatora, a pełny,
+„Konta”. Na ekranie szczegółów barwa marki wraca jeszcze w cienkiej kresce przy linii identyfikatora, a pełny,
 szeroki logotyp zostaje tam, gdzie potwierdza tożsamość (pełnoekranowy kod odbioru).
 
 Gdy zasobu brak („inny przewoźnik”), jego miejsce zajmuje kafelek w barwie marki z krótkim kodem albo symbolem
