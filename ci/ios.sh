@@ -50,6 +50,27 @@ else
   ARCH_SETTINGS="ARCHS=arm64 ONLY_ACTIVE_ARCH=NO"
 fi
 
+# Fragment nazwy symulatora dla celu zrzutów (pusty = zwykły iPhone); "?" dla nieznanego celu i końca listy.
+shot_device() {
+  case "$1" in
+    iphone*) echo "" ;;
+    ipad*) echo "iPad Pro 13" ;;
+    duo*) echo "Duo" ;;
+    *) echo "?" ;;
+  esac
+}
+
+if [ "$MODE" = "shots" ]; then
+  # Rozruch symulatora trwa na runnerze kilka minut, więc zaczyna się już teraz, równolegle z buildem.
+  for target in ${SHOT_TARGETS:-iphone}; do
+    case "$target" in
+      *-landscape) continue ;;
+    esac
+    [ "$(shot_device "$target")" = "?" ] && continue
+    DEVICE_MATCH="$(shot_device "$target")" PREPARE=1 bash ci/screenshots.sh > /dev/null 2>&1 &
+  done
+fi
+
 echo "::group::Build ($CONFIGURATION, $DESTINATION)"
 # shellcheck disable=SC2086 — ARCH_SETTINGS to celowo kilka osobnych argumentów albo nic
 xcodebuild build \
@@ -99,14 +120,18 @@ if [ "$MODE" = "device" ]; then
   exit 0
 fi
 
-echo "::group::Testy pakietu na macOS"
-if swift test --package-path Packages/ParcelKit > "$OUT/package-tests.log" 2>&1; then
-  tail -n 3 "$OUT/package-tests.log"
-else
-  tail -n 60 "$OUT/package-tests.log"
-  echo "::warning::Testy pakietu na macOS nie przeszły (szczegóły w package-tests.log)"
+# Testy pakietu przechodzą na Linuksie przy każdym pushu; na macOS powtarza je tryb build. Tryb shots je pomija,
+# bo każda minuta runnera macOS liczy się dziesięciokrotnie, a zrzuty z kilku symulatorów trwają długo.
+if [ "$MODE" != "shots" ]; then
+  echo "::group::Testy pakietu na macOS"
+  if swift test --package-path Packages/ParcelKit > "$OUT/package-tests.log" 2>&1; then
+    tail -n 3 "$OUT/package-tests.log"
+  else
+    tail -n 60 "$OUT/package-tests.log"
+    echo "::warning::Testy pakietu na macOS nie przeszły (szczegóły w package-tests.log)"
+  fi
+  echo "::endgroup::"
 fi
-echo "::endgroup::"
 
 if [ "$MODE" = "shots" ]; then
   # Spis symulatorów i poleceń — przy nowych urządzeniach (składany iPhone) nazwy trzeba po prostu zobaczyć.
@@ -121,22 +146,28 @@ if [ "$MODE" = "shots" ]; then
     echo "--- simctl ui"
     xcrun simctl ui 2>&1
   } > "$OUT/simulators.txt" 2>&1 || true
-  # Cele zrzutów: iphone (domyślnie), ipad, duo oraz te same z dopiskiem -landscape.
-  for target in ${SHOT_TARGETS:-iphone}; do
-    case "$target" in
-      iphone*) match="" ;;
-      ipad*) match="iPad Pro 13" ;;
-      duo*) match="Duo" ;;
-      *) echo "::warning::Nieznany cel zrzutów: $target"; continue ;;
-    esac
+  # Cele zrzutów: iphone (domyślnie), ipad, duo oraz te same z dopiskiem -landscape. Cele tego samego urządzenia
+  # warto podawać obok siebie — symulator startuje wtedy raz. Po SHOTS_BUDGET sekundach od początku skryptu
+  # kolejne cele są pomijane, żeby wyniki zdążyły się opublikować przed limitem czasu zadania.
+  TARGETS="${SHOT_TARGETS:-iphone}"
+  set -- $TARGETS
+  while [ "$#" -gt 0 ]; do
+    target="$1"
+    shift
+    if [ "$SECONDS" -gt "${SHOTS_BUDGET:-1380}" ]; then
+      echo "::warning::Brak czasu na zrzuty ekranu ($target)"
+      continue
+    fi
     case "$target" in
       *-landscape) orientation="landscape" ;;
       *) orientation="" ;;
     esac
     directory="$OUT/shots"
     [ "$target" = "iphone" ] || directory="$OUT/shots-$target"
+    keep=0
+    [ "$(shot_device "${1:-}")" = "$(shot_device "$target")" ] && keep=1
     echo "::group::Zrzuty ekranu ($target)"
-    DEVICE_MATCH="$match" ORIENTATION="$orientation" \
+    DEVICE_MATCH="$(shot_device "$target")" ORIENTATION="$orientation" KEEP_BOOTED="$keep" \
       bash ci/screenshots.sh "$PRODUCTS/MyMultiParcels.app" "$BUNDLE_ID" "$directory" || \
       echo "::warning::Nie udało się zrobić zrzutów ekranu ($target)"
     echo "::endgroup::"

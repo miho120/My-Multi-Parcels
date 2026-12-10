@@ -14,13 +14,26 @@
 #   DEVICE_NAME  nazwa symulatora, np. "iPhone 17 Pro Max" (zrzuty 6,9 cala do App Store),
 #   DEVICE_MATCH fragment nazwy symulatora, np. "iPad Pro 13" albo "Duo" (wybiera najnowszy pasujący;
 #                gdy żadnego nie ma, tworzy go z pasującego typu urządzenia),
-#   ORIENTATION  landscape = aplikacja sama obraca się do poziomu (`-orientation landscape`); zrzut jest
-#                wtedy obrazem ekranu w jego naturalnym ułożeniu, czyli z treścią obróconą o 90 stopni.
+#   ORIENTATION  landscape = aplikacja sama obraca się do poziomu (`-orientation landscape`),
+#   KEEP_BOOTED  1 = nie wyłączaj symulatora po zrzutach (następne wywołanie użyje go bez ponownego rozruchu),
+#   PREPARE      1 = tylko wybierz symulator i zacznij go uruchamiać (rozruch trwa kilka minut — można go
+#                zlecić przed buildem); pozostałe argumenty są wtedy pomijane,
+#   BOOT_TIMEOUT limit czasu rozruchu symulatora w sekundach (domyślnie 480).
 set -uo pipefail
-APP="$1"
-BUNDLE_ID="$2"
-SHOTS="$3"
-mkdir -p "$SHOTS"
+APP="${1:-}"
+BUNDLE_ID="${2:-}"
+SHOTS="${3:-}"
+
+step() {
+  echo "[$(date +%H:%M:%S)] $*"
+}
+
+# Polecenie z limitem czasu (macOS nie ma `timeout`); po przekroczeniu kończy się błędem.
+limited() {
+  local seconds="$1"
+  shift
+  perl -e 'alarm shift; exec @ARGV' "$seconds" "$@"
+}
 
 pick_device() {
   xcrun simctl list devices available -j | python3 -c '
@@ -84,18 +97,48 @@ if [ -z "$DEVICE" ]; then
   echo "Brak dostępnego symulatora (${DEVICE_MATCH:-iPhone})"
   exit 1
 fi
+if [ "${PREPARE:-0}" = 1 ]; then
+  xcrun simctl boot "$DEVICE" 2>/dev/null || true
+  exit 0
+fi
+mkdir -p "$SHOTS"
+step "rozruch symulatora"
 xcrun simctl boot "$DEVICE" 2>/dev/null || true
-xcrun simctl bootstatus "$DEVICE" -b >/dev/null
+if ! limited "${BOOT_TIMEOUT:-480}" xcrun simctl bootstatus "$DEVICE" -b > "$SHOTS/boot.txt" 2>&1; then
+  tail -n 5 "$SHOTS/boot.txt"
+  echo "Symulator nie wystartował w ${BOOT_TIMEOUT:-480} s"
+  xcrun simctl shutdown "$DEVICE" 2>/dev/null || true
+  exit 1
+fi
+step "symulator gotowy"
 xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
-xcrun simctl install "$DEVICE" "$APP" > "$SHOTS/../install.txt" 2>&1
-echo "simctl install: $?" >> "$SHOTS/../install.txt"
+limited 300 xcrun simctl install "$DEVICE" "$APP" > "$SHOTS/../install.txt" 2>&1
+INSTALL_STATUS=$?
+echo "simctl install: $INSTALL_STATUS" >> "$SHOTS/../install.txt"
 cat "$SHOTS/../install.txt"
+if [ "$INSTALL_STATUS" -ne 0 ]; then
+  echo "Nie udało się zainstalować aplikacji w symulatorze"
+  exit 1
+fi
+step "aplikacja zainstalowana"
 # Informacyjnie: czy system zarejestrował rozszerzenie z widżetem (build CI nie jest podpisany, więc może go pominąć).
 xcrun simctl spawn "$DEVICE" pluginkit -m -p com.apple.widgetkit-extension 2>&1 | grep -i "$BUNDLE_ID" \
   > "$SHOTS/../widget-registered.txt" || echo "nie zarejestrowano" > "$SHOTS/../widget-registered.txt"
 
-# Informacyjnie: wyjścia obrazu symulatora — składany telefon ma dwa ekrany i zrzut domyślny pokazuje jeden z nich.
+# Wyjścia obrazu symulatora. Składany telefon ma dwa wbudowane ekrany (zewnętrzny i wewnętrzny): zrzut domyślny
+# pokazuje jeden z nich, dlatego przy kilku ekranach wbudowanych zapisujemy każdy osobno (plik z dopiskiem -dN).
 xcrun simctl io "$DEVICE" enumerate > "$SHOTS/io.txt" 2>&1 || true
+DISPLAYS=$(python3 -c '
+import re, sys
+text = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+found = []
+for block in re.split(r"\n\s*\(\d+\) ", text):
+    number = re.search(r"Screen ID: (\d+)", block)
+    if number and "Screen Type: Integrated" in block:
+        found.append(number.group(1))
+print(" ".join(found) if len(found) > 1 else "")
+' "$SHOTS/io.txt" 2>/dev/null || true)
+[ -n "$DISPLAYS" ] && echo "Ekrany wbudowane: $DISPLAYS"
 
 DATA=$(xcrun simctl get_app_container "$DEVICE" "$BUNDLE_ID" data 2>/dev/null || true)
 MARKER=""
@@ -120,7 +163,23 @@ fi
 launch_app() {
   xcrun simctl terminate "$DEVICE" "$BUNDLE_ID" 2>/dev/null || true
   [ -n "$MARKER" ] && rm -f "$MARKER"
-  xcrun simctl launch "$DEVICE" "$BUNDLE_ID" -demo 1 -screen "$1" ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"} >/dev/null
+  limited 90 xcrun simctl launch "$DEVICE" "$BUNDLE_ID" -demo 1 -screen "$1" ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"} >/dev/null
+}
+
+# Zapisuje zrzut ekranu $1 (nazwa pliku bez rozszerzenia); przy kilku ekranach wbudowanych każdy osobno.
+capture() {
+  local file
+  xcrun simctl io "$DEVICE" screenshot "$SHOTS/$1.png" >/dev/null 2>&1
+  for display in $DISPLAYS; do
+    xcrun simctl io "$DEVICE" screenshot --display="$display" "$SHOTS/$1-d$display.png" >/dev/null 2>&1
+  done
+  # Mniejsze pliki wystarczają do oceny układu; do App Store potrzebna jest pełna rozdzielczość.
+  if [ "${FULL_SIZE:-0}" != 1 ]; then
+    for file in "$SHOTS/$1.png" "$SHOTS/$1"-d*.png; do
+      [ -f "$file" ] && sips -Z 1300 "$file" >/dev/null 2>&1
+    done
+  fi
+  return 0
 }
 
 # Czeka, aż aplikacja potwierdzi ekran $1; $2 = liczba prób co pół sekundy.
@@ -156,13 +215,12 @@ for appearance in $APPEARANCES; do
       fi
     fi
     sleep "$SETTLE"
-    xcrun simctl io "$DEVICE" screenshot "$SHOTS/$screen-$appearance.png" >/dev/null 2>&1
-    # Mniejsze pliki wystarczają do oceny układu; do App Store potrzebna jest pełna rozdzielczość.
-    if [ "${FULL_SIZE:-0}" != 1 ]; then
-      sips -Z 1300 "$SHOTS/$screen-$appearance.png" >/dev/null 2>&1 || true
-    fi
+    capture "$screen-$appearance"
   done
 done
+step "zrzuty gotowe"
 xcrun simctl terminate "$DEVICE" "$BUNDLE_ID" 2>/dev/null || true
-xcrun simctl shutdown "$DEVICE" 2>/dev/null || true
+if [ "${KEEP_BOOTED:-0}" != 1 ]; then
+  xcrun simctl shutdown "$DEVICE" 2>/dev/null || true
+fi
 ls -la "$SHOTS"

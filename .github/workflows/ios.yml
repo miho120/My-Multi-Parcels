@@ -29,7 +29,7 @@ jobs:
       contains(github.event.head_commit.message, '[ios-device]') ||
       contains(github.event.head_commit.message, '[ios-shots')
     runs-on: xcode-27
-    timeout-minutes: 20
+    timeout-minutes: 28
     # Na poziomie zadania: pominięte przebiegi (zwykłe commity) nie anulują trwającego builda.
     concurrency:
       group: ios-${{ github.ref }}
