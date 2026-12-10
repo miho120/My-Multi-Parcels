@@ -52,14 +52,10 @@ API zamówień bez sesji
 order API without a session
 Adres
 Address
-Adres zamieniają na współrzędne Mapy Apple. Sprawdź na mapie powyżej, czy znaleziony punkt to Twój dom.
-Apple Maps turns the address into coordinates. Check on the map above that the point found is your home.
 Adresat nieobecny — kolejna próba następnego dnia roboczego
 Recipient not in - next attempt on the next working day
 Aktywne
 Active
-Albo wpisz adres
-Or enter an address
 Allegro — %@
 Allegro - %@
 Anulowana
@@ -530,8 +526,6 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odb
 Location is blocked by this device’s restrictions. Use the pickup code on the parcel locker screen.
 Mapa trasy w szczegółach
 Route map in details
-Mapa zapisanego miejsca
-Map of saved place
 Mapy Apple
 Apple Maps
 Mały
@@ -612,8 +606,6 @@ Nie teraz
 Not now
 Nie udało się odczytać pliku konfiguracji
 Couldn’t read the configuration file
-Nie udało się odczytać tego adresu.
-Couldn’t read this address.
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Couldn’t read the shared parcel - ask for it to be sent again.
 Nie udało się otworzyć skrytki.
@@ -796,8 +788,6 @@ Ogranicz animacje
 Reduce motion
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 System dialogs (permissions, the share sheet) use the language set for the app in iPhone Settings.
-Okrąg na mapie to okolica, po wejściu w którą dostaniesz przypomnienie. Jej wielkość zmienisz w ustawieniach („Odległość od domu”).
-The circle on the map is the area that triggers a reminder when you enter it. You can change its size in settings (“Distance from home”).
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Optional. App credentials from developer.ups.com (Tracking product). UPS only issues them to holders of a shipper account number.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -938,6 +928,8 @@ Podgląd
 Preview
 Podgląd widżetu: %@
 Widget preview: %@
+Podpowiedzi adresów podają Mapy Apple.
+Address suggestions come from Apple Maps.
 Podsumowanie i najbliższe paczki
 Summary and upcoming parcels
 Podłącz iPhone’a do samochodu z CarPlay.
@@ -1032,6 +1024,8 @@ Przerwano
 Cancelled
 Przesuwa przykładową paczkę do następnego etapu
 Moves the sample parcel to the next stage
+Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
+Move the map or tap a spot to place the pin. The circle is the area where you will get the reminder.
 Przesyłka %@
 %@ parcel
 Przesyłka dotarła do sortowni
@@ -1062,6 +1056,8 @@ Przewoźników połączysz w zakładce Konta
 Connect carriers later in the Accounts tab
 Przy wejściu do pasażu
 By the shopping arcade entrance
+Przybliż mapę, żeby ustawić pinezkę.
+Zoom in to place the pin.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
 The button works within %@ of the parcel locker. The app sends the carrier the tracking number and your actual position over the same unofficial connection that the carrier’s own app uses. If anything goes wrong, enter the pickup code on the parcel locker screen.
 Przygotowana do nadania
@@ -1200,8 +1196,6 @@ Status nieznany
 Unknown status
 Statusy odświeżają się razem z aplikacją; terminy („dziś”, „jutro”) widżet przelicza sam.
 Statuses refresh together with the app; the widget updates dates (“today”, “tomorrow”) on its own.
-Stań w domu albo tuż przed nim i zapisz pozycję telefonu.
-Stand at home or just outside and save your phone’s position.
 Strona %@ %@ (%@)
 The %@ page %@ (%@)
 Strona przewoźnika
@@ -1458,6 +1452,10 @@ Wybierz Multi Parcels i rozmiar.
 Choose Multi Parcels and a size.
 Wybierz paczkę
 Select a parcel
+Wybrane miejsce
+Selected place
+Wyczyść
+Clear
 Wyczyść dziennik
 Clear log
 Wyczyść filtry
@@ -1526,6 +1524,8 @@ Zablokuj aplikację
 Lock the app
 Zacznij od numeru telefonu
 Start with a phone number
+Zacznij pisać adres i wybierz go z podpowiedzi.
+Start typing the address and pick it from the suggestions.
 Zaczynamy
 Get started
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
@@ -1604,8 +1604,6 @@ Zmieniono termin doręczenia
 Delivery date changed
 Zmień nazwę
 Rename
-Znajdź adres
-Find address
 Zobacz, jak to działa
 See how it works
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.

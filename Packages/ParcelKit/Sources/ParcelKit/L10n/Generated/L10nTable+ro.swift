@@ -52,14 +52,10 @@ API zamówień bez sesji
 API-ul de comenzi fără sesiune
 Adres
 Adresă
-Adres zamieniają na współrzędne Mapy Apple. Sprawdź na mapie powyżej, czy znaleziony punkt to Twój dom.
-Adresa este transformată în coordonate de Hărți Apple. Verificați pe harta de mai sus dacă punctul găsit este casa dvs.
 Adresat nieobecny — kolejna próba następnego dnia roboczego
 Destinatar absent - o nouă încercare în următoarea zi lucrătoare
 Aktywne
 Active
-Albo wpisz adres
-Sau introduceți adresa
 Allegro — %@
 Allegro - %@
 Anulowana
@@ -530,8 +526,6 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odb
 Localizarea este blocată de restricțiile acestui dispozitiv. Folosiți codul de ridicare pe ecranul lockerului.
 Mapa trasy w szczegółach
 Harta traseului în detalii
-Mapa zapisanego miejsca
-Harta locului salvat
 Mapy Apple
 Hărți Apple
 Mały
@@ -612,8 +606,6 @@ Nie teraz
 Nu acum
 Nie udało się odczytać pliku konfiguracji
 Fișierul de configurație nu a putut fi citit
-Nie udało się odczytać tego adresu.
-Această adresă nu a putut fi citită.
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Coletul partajat nu a putut fi citit - cereți să vă fie trimis din nou.
 Nie udało się otworzyć skrytki.
@@ -796,8 +788,6 @@ Ogranicz animacje
 Reduceți animațiile
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Ferestrele sistemului (permisiuni, foaia de partajare) folosesc limba aleasă pentru aplicație în Configurările iPhone-ului.
-Okrąg na mapie to okolica, po wejściu w którą dostaniesz przypomnienie. Jej wielkość zmienisz w ustawieniach („Odległość od domu”).
-Cercul de pe hartă este zona în care, odată ce intrați, primiți reamintirea. Mărimea ei o schimbați în configurări („Distanța față de casă”).
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Opțional. Datele aplicației de pe developer.ups.com (produsul Tracking). UPS le oferă doar celor care au un număr de cont de expeditor.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -938,6 +928,8 @@ Podgląd
 Previzualizare
 Podgląd widżetu: %@
 Previzualizare widget: %@
+Podpowiedzi adresów podają Mapy Apple.
+Sugestiile de adrese sunt oferite de Hărți Apple.
 Podsumowanie i najbliższe paczki
 Rezumat și următoarele colete
 Podłącz iPhone’a do samochodu z CarPlay.
@@ -1032,6 +1024,8 @@ Przerwano
 Întrerupt
 Przesuwa przykładową paczkę do następnego etapu
 Trece coletul de exemplu la etapa următoare
+Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
+Mutați harta sau atingeți un loc pentru a plasa pionul. Cercul este zona în care primiți reamintirea.
 Przesyłka %@
 Expediere %@
 Przesyłka dotarła do sortowni
@@ -1062,6 +1056,8 @@ Przewoźników połączysz w zakładce Konta
 Transportatorii îi conectați în fila Conturi
 Przy wejściu do pasażu
 La intrarea în pasajul comercial
+Przybliż mapę, żeby ustawić pinezkę.
+Apropiați harta pentru a plasa pionul.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
 Butonul funcționează la cel mult %@ de locker. Aplicația trimite transportatorului numărul coletului și poziția dvs. reală, prin aceeași conexiune neoficială pe care o folosește aplicația lui. Dacă ceva nu merge, introduceți codul de ridicare pe ecranul lockerului.
 Przygotowana do nadania
@@ -1200,8 +1196,6 @@ Status nieznany
 Status necunoscut
 Statusy odświeżają się razem z aplikacją; terminy („dziś”, „jutro”) widżet przelicza sam.
 Statusurile se reîmprospătează odată cu aplicația; termenele („azi”, „mâine”) le recalculează widgetul singur.
-Stań w domu albo tuż przed nim i zapisz pozycję telefonu.
-Stați în casă sau chiar în fața ei și salvați poziția telefonului.
 Strona %@ %@ (%@)
 Pagina %@ %@ (%@)
 Strona przewoźnika
@@ -1458,6 +1452,10 @@ Wybierz Multi Parcels i rozmiar.
 Alegeți Multi Parcels și dimensiunea.
 Wybierz paczkę
 Alegeți un colet
+Wybrane miejsce
+Loc ales
+Wyczyść
+Ștergeți
 Wyczyść dziennik
 Ștergeți jurnalul
 Wyczyść filtry
@@ -1526,6 +1524,8 @@ Zablokuj aplikację
 Blocați aplicația
 Zacznij od numeru telefonu
 Începeți cu numărul de telefon
+Zacznij pisać adres i wybierz go z podpowiedzi.
+Începeți să scrieți adresa și alegeți-o din sugestii.
 Zaczynamy
 Să începem
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
@@ -1604,8 +1604,6 @@ Zmieniono termin doręczenia
 Data livrării a fost schimbată
 Zmień nazwę
 Redenumiți
-Znajdź adres
-Găsiți adresa
 Zobacz, jak to działa
 Vedeți cum funcționează
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.

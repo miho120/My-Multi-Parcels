@@ -52,14 +52,10 @@ API zamówień bez sesji
 tellimuste API ilma seansita
 Adres
 Aadress
-Adres zamieniają na współrzędne Mapy Apple. Sprawdź na mapie powyżej, czy znaleziony punkt to Twój dom.
-Aadressi teisendab koordinaatideks Apple Maps. Kontrolli ülaloleval kaardil, kas leitud punkt on sinu kodu.
 Adresat nieobecny — kolejna próba następnego dnia roboczego
 Saajat polnud kohal - uus katse järgmisel tööpäeval
 Aktywne
 Aktiivsed
-Albo wpisz adres
-Või sisesta aadress
 Allegro — %@
 Allegro - %@
 Anulowana
@@ -530,8 +526,6 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odb
 Asukoht on selle seadme piirangutega blokeeritud. Sisesta uksekood pakiautomaadi ekraanil.
 Mapa trasy w szczegółach
 Teekonna kaart üksikasjades
-Mapa zapisanego miejsca
-Salvestatud koha kaart
 Mapy Apple
 Apple Maps
 Mały
@@ -612,8 +606,6 @@ Nie teraz
 Mitte praegu
 Nie udało się odczytać pliku konfiguracji
 Seadistusfaili ei õnnestunud lugeda
-Nie udało się odczytać tego adresu.
-Seda aadressi ei õnnestunud lugeda.
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Jagatud pakki ei õnnestunud lugeda - palu see uuesti saata.
 Nie udało się otworzyć skrytki.
@@ -796,8 +788,6 @@ Ogranicz animacje
 Vähenda animatsioone
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Süsteemiaknad (load, jagamisleht) on keeles, mis on rakendusele määratud iPhone’i seadetes.
-Okrąg na mapie to okolica, po wejściu w którą dostaniesz przypomnienie. Jej wielkość zmienisz w ustawieniach („Odległość od domu”).
-Ring kaardil on ala, kuhu sisenedes saad meeldetuletuse. Selle suurust saad muuta seadetes („Kaugus kodust“).
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Valikuline. Rakenduse andmed saidilt developer.ups.com (toode Tracking) - UPS väljastab need ainult saatja kontonumbri omanikele.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -938,6 +928,8 @@ Podgląd
 Eelvaade
 Podgląd widżetu: %@
 Vidina eelvaade: %@
+Podpowiedzi adresów podają Mapy Apple.
+Aadressisoovitused pärinevad Apple Mapsist.
 Podsumowanie i najbliższe paczki
 Kokkuvõte ja järgmised pakid
 Podłącz iPhone’a do samochodu z CarPlay.
@@ -1032,6 +1024,8 @@ Przerwano
 Katkestatud
 Przesuwa przykładową paczkę do następnego etapu
 Viib näidispaki järgmisse etappi
+Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
+Nööpnõela paigutamiseks liiguta kaarti või puuduta kohta. Ring on ala, kus saad meeldetuletuse.
 Przesyłka %@
 %@ saadetis
 Przesyłka dotarła do sortowni
@@ -1062,6 +1056,8 @@ Przewoźników połączysz w zakładce Konta
 Vedajad saad ühendada vahelehel „Kontod“
 Przy wejściu do pasażu
 Kaubakeskuse sissepääsu juures
+Przybliż mapę, żeby ustawić pinezkę.
+Nööpnõela paigutamiseks suumi kaarti lähemale.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
 Nupp töötab kuni %@ kaugusel pakiautomaadist. Rakendus saadab vedajale paki numbri ja sinu tegeliku asukoha sama mitteametliku ühenduse kaudu, mida kasutab vedaja enda rakendus. Kui midagi läheb valesti, sisesta uksekood pakiautomaadi ekraanil.
 Przygotowana do nadania
@@ -1200,8 +1196,6 @@ Status nieznany
 Olek teadmata
 Statusy odświeżają się razem z aplikacją; terminy („dziś”, „jutro”) widżet przelicza sam.
 Olekud värskenevad koos rakendusega; tähtaegu („täna“, „homme“) arvutab vidin ise.
-Stań w domu albo tuż przed nim i zapisz pozycję telefonu.
-Seisa kodus või kohe selle ees ja salvesta telefoni asukoht.
 Strona %@ %@ (%@)
 Leht %@ %@ (%@)
 Strona przewoźnika
@@ -1458,6 +1452,10 @@ Wybierz Multi Parcels i rozmiar.
 Vali Multi Parcels ja suurus.
 Wybierz paczkę
 Vali pakk
+Wybrane miejsce
+Valitud koht
+Wyczyść
+Tühjenda
 Wyczyść dziennik
 Tühjenda logi
 Wyczyść filtry
@@ -1526,6 +1524,8 @@ Zablokuj aplikację
 Lukusta rakendus
 Zacznij od numeru telefonu
 Alusta telefoninumbrist
+Zacznij pisać adres i wybierz go z podpowiedzi.
+Hakka aadressi kirjutama ja vali see soovituste seast.
 Zaczynamy
 Alustame
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
@@ -1604,8 +1604,6 @@ Zmieniono termin doręczenia
 Tarneaeg muudetud
 Zmień nazwę
 Nimeta ümber
-Znajdź adres
-Leia aadress
 Zobacz, jak to działa
 Vaata, kuidas see töötab
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.

@@ -231,7 +231,8 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public static let historyOptions: [Int] = [30, 90, 180, 365]
     /// Im większy promień, tym wcześniej system zdąży zauważyć przejazd obok punktu.
     public static let nearPickupRadiusOptions: [Int] = [200, 500, 1000, 2000]
-    public static let homeRadiusOptions: [Int] = [100, 200, 500, 1000, 2000]
+    /// Skoki suwaka na ekranie wyboru domu: gęściej przy małych okolicach, gdzie różnica jest widoczna.
+    public static let homeRadiusOptions: [Int] = [100, 150, 200, 300, 400, 500, 750, 1000, 1500, 2000]
 }
 
 /// Miejsce zapisane wyłącznie na tym urządzeniu (dom): nie trafia do iCloud ani do eksportu konfiguracji.

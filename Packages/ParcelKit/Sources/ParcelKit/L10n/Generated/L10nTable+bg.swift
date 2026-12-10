@@ -52,14 +52,10 @@ API zamówień bez sesji
 API за поръчки без сесия
 Adres
 Адрес
-Adres zamieniają na współrzędne Mapy Apple. Sprawdź na mapie powyżej, czy znaleziony punkt to Twój dom.
-Адресът се превръща в координати от Карти на Apple. Проверете на картата по-горе дали намерената точка е вашият дом.
 Adresat nieobecny — kolejna próba następnego dnia roboczego
 Получателят отсъства - нов опит на следващия работен ден
 Aktywne
 Активни
-Albo wpisz adres
-Или въведете адрес
 Allegro — %@
 Allegro - %@
 Anulowana
@@ -530,8 +526,6 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odb
 Местоположението е блокирано от ограниченията на това устройство. Използвайте кода за получаване на екрана на автомата.
 Mapa trasy w szczegółach
 Карта на маршрута в подробностите
-Mapa zapisanego miejsca
-Карта на запазеното място
 Mapy Apple
 Карти на Apple
 Mały
@@ -612,8 +606,6 @@ Nie teraz
 Не сега
 Nie udało się odczytać pliku konfiguracji
 Файлът с конфигурацията не можа да бъде прочетен
-Nie udało się odczytać tego adresu.
-Този адрес не можа да бъде разчетен.
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Споделената пратка не можа да бъде прочетена - помолете да ви я изпратят отново.
 Nie udało się otworzyć skrytki.
@@ -796,8 +788,6 @@ Ogranicz animacje
 Намали анимациите
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Системните прозорци (разрешения, меню за споделяне) са на езика, зададен за приложението в Настройки на iPhone.
-Okrąg na mapie to okolica, po wejściu w którą dostaniesz przypomnienie. Jej wielkość zmienisz w ustawieniach („Odległość od domu”).
-Кръгът на картата е зоната, при влизане в която ще получите напомняне. Размерът ѝ се променя в настройките („Разстояние от дома“).
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 По избор. Данни на приложението от developer.ups.com (продукт Tracking) - UPS ги издава само на притежатели на клиентски номер на подател.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -938,6 +928,8 @@ Podgląd
 Преглед
 Podgląd widżetu: %@
 Преглед на изпълнимия модул: %@
+Podpowiedzi adresów podają Mapy Apple.
+Предложенията за адреси са от Карти на Apple.
 Podsumowanie i najbliższe paczki
 Обобщение и следващите пратки
 Podłącz iPhone’a do samochodu z CarPlay.
@@ -1032,6 +1024,8 @@ Przerwano
 Прекъснато
 Przesuwa przykładową paczkę do następnego etapu
 Премества примерната пратка към следващия етап
+Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
+Преместете картата или докоснете място, за да поставите кабарчето. Кръгът е зоната, в която ще получите напомняне.
 Przesyłka %@
 Пратка %@
 Przesyłka dotarła do sortowni
@@ -1062,6 +1056,8 @@ Przewoźników połączysz w zakładce Konta
 Превозвачи се свързват в раздела „Акаунти“
 Przy wejściu do pasażu
 До входа на пасажа
+Przybliż mapę, żeby ustawić pinezkę.
+Приближете картата, за да поставите кабарчето.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
 Бутонът работи на разстояние до %@ от автомата. Приложението изпраща на превозвача номера на пратката и реалното ви местоположение - през същата неофициална връзка, която използва неговото приложение. Ако нещо се обърка, въведете кода за получаване на екрана на автомата.
 Przygotowana do nadania
@@ -1200,8 +1196,6 @@ Status nieznany
 Неизвестен статус
 Statusy odświeżają się razem z aplikacją; terminy („dziś”, „jutro”) widżet przelicza sam.
 Статусите се обновяват заедно с приложението; сроковете („днес“, „утре“) изпълнимият модул преизчислява сам.
-Stań w domu albo tuż przed nim i zapisz pozycję telefonu.
-Застанете у дома или точно пред него и запазете местоположението на телефона.
 Strona %@ %@ (%@)
 Страницата %@ %@ (%@)
 Strona przewoźnika
@@ -1458,6 +1452,10 @@ Wybierz Multi Parcels i rozmiar.
 Изберете Multi Parcels и размер.
 Wybierz paczkę
 Изберете пратка
+Wybrane miejsce
+Избрано място
+Wyczyść
+Изчисти
 Wyczyść dziennik
 Изчисти дневника
 Wyczyść filtry
@@ -1526,6 +1524,8 @@ Zablokuj aplikację
 Заключете приложението
 Zacznij od numeru telefonu
 Започнете с телефонен номер
+Zacznij pisać adres i wybierz go z podpowiedzi.
+Започнете да въвеждате адреса и го изберете от предложенията.
 Zaczynamy
 Да започваме
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
@@ -1604,8 +1604,6 @@ Zmieniono termin doręczenia
 Датата на доставка е променена
 Zmień nazwę
 Преименувай
-Znajdź adres
-Намери адреса
 Zobacz, jak to działa
 Вижте как работи
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.

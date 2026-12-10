@@ -52,14 +52,10 @@ API zamówień bez sesji
 API voor bestellingen zonder sessie
 Adres
 Adres
-Adres zamieniają na współrzędne Mapy Apple. Sprawdź na mapie powyżej, czy znaleziony punkt to Twój dom.
-Apple Kaarten zet het adres om in coördinaten. Controleer op de kaart hierboven of het gevonden punt je huis is.
 Adresat nieobecny — kolejna próba następnego dnia roboczego
 Ontvanger niet thuis - nieuwe poging op de volgende werkdag
 Aktywne
 Actief
-Albo wpisz adres
-Of voer een adres in
 Allegro — %@
 Allegro - %@
 Anulowana
@@ -530,8 +526,6 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odb
 Locatie is geblokkeerd door de beperkingen van dit apparaat. Gebruik de afhaalcode op het scherm van de automaat.
 Mapa trasy w szczegółach
 Routekaart in details
-Mapa zapisanego miejsca
-Kaart van bewaarde plek
 Mapy Apple
 Apple Kaarten
 Mały
@@ -612,8 +606,6 @@ Nie teraz
 Niet nu
 Nie udało się odczytać pliku konfiguracji
 Kan het configuratiebestand niet lezen
-Nie udało się odczytać tego adresu.
-Kan dit adres niet lezen.
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Kan het gedeelde pakket niet lezen - vraag om het opnieuw te sturen.
 Nie udało się otworzyć skrytki.
@@ -796,8 +788,6 @@ Ogranicz animacje
 Verminder beweging
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Systeemvensters (toestemmingen, het deelmenu) gebruiken de taal die voor de app is ingesteld in Instellingen op je iPhone.
-Okrąg na mapie to okolica, po wejściu w którą dostaniesz przypomnienie. Jej wielkość zmienisz w ustawieniach („Odległość od domu”).
-De cirkel op de kaart is het gebied waarin je een herinnering krijgt zodra je het binnenkomt. De grootte wijzig je in Instellingen (‘Afstand tot huis’).
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Optioneel. Appgegevens van developer.ups.com (product Tracking). UPS verstrekt ze alleen aan houders van een verzendaccountnummer.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -938,6 +928,8 @@ Podgląd
 Voorvertoning
 Podgląd widżetu: %@
 Voorvertoning widget: %@
+Podpowiedzi adresów podają Mapy Apple.
+De adressuggesties komen van Apple Kaarten.
 Podsumowanie i najbliższe paczki
 Overzicht en eerstvolgende pakketten
 Podłącz iPhone’a do samochodu z CarPlay.
@@ -1032,6 +1024,8 @@ Przerwano
 Afgebroken
 Przesuwa przykładową paczkę do następnego etapu
 Brengt het voorbeeldpakket naar de volgende stap
+Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
+Verschuif de kaart of tik op een plek om de speld te plaatsen. De cirkel is het gebied waarin je de herinnering krijgt.
 Przesyłka %@
 Zending %@
 Przesyłka dotarła do sortowni
@@ -1062,6 +1056,8 @@ Przewoźników połączysz w zakładce Konta
 Vervoerders koppel je op het tabblad Accounts
 Przy wejściu do pasażu
 Bij de ingang van de passage
+Przybliż mapę, żeby ustawić pinezkę.
+Zoom in om de speld te plaatsen.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
 De knop werkt binnen %@ van de automaat. De app stuurt de vervoerder het trackingnummer en je werkelijke positie, via dezelfde onofficiële verbinding die zijn eigen app gebruikt. Gaat er iets mis, voer dan de afhaalcode in op het scherm van de automaat.
 Przygotowana do nadania
@@ -1200,8 +1196,6 @@ Status nieznany
 Status onbekend
 Statusy odświeżają się razem z aplikacją; terminy („dziś”, „jutro”) widżet przelicza sam.
 Statussen worden samen met de app ververst; datums (‘vandaag’, ‘morgen’) berekent de widget zelf.
-Stań w domu albo tuż przed nim i zapisz pozycję telefonu.
-Ga thuis of vlak voor je huis staan en bewaar de positie van je telefoon.
 Strona %@ %@ (%@)
 De pagina %@ %@ (%@)
 Strona przewoźnika
@@ -1458,6 +1452,10 @@ Wybierz Multi Parcels i rozmiar.
 Kies Multi Parcels en een formaat.
 Wybierz paczkę
 Kies een pakket
+Wybrane miejsce
+Gekozen plek
+Wyczyść
+Wis
 Wyczyść dziennik
 Wis logboek
 Wyczyść filtry
@@ -1526,6 +1524,8 @@ Zablokuj aplikację
 Vergrendel de app
 Zacznij od numeru telefonu
 Begin met een telefoonnummer
+Zacznij pisać adres i wybierz go z podpowiedzi.
+Begin het adres te typen en kies het uit de suggesties.
 Zaczynamy
 Aan de slag
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
@@ -1604,8 +1604,6 @@ Zmieniono termin doręczenia
 Bezorgdatum gewijzigd
 Zmień nazwę
 Wijzig naam
-Znajdź adres
-Zoek adres
 Zobacz, jak to działa
 Bekijk hoe het werkt
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.

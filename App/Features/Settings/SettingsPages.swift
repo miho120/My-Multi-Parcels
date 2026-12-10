@@ -123,8 +123,12 @@ struct NotificationSettingsPage: View {
 
 struct PlaceSettingsPage: View {
     @Environment(AppStore.self) private var store
+    @Environment(AppRouter.self) private var router
     @Environment(LocationService.self) private var location
     @Environment(\.openURL) private var openURL
+
+    /// Otwiera ekran domu bez dotykania wiersza (tryb demo — zrzuty ekranu w CI).
+    @State private var showsHome: Bool = false
 
     private var remindersOn: Bool {
         store.settings.nearPickupReminderEnabled || store.settings.homeReminderEnabled
@@ -170,17 +174,18 @@ struct PlaceSettingsPage: View {
                         HomePlaceScreen()
                     } label: {
                         LabeledContent(L("Dom")) {
-                            Text(homeText)
-                                .foregroundStyle(store.homePlace == nil ? DS.amberText : DS.text2)
-                                .lineLimit(1)
+                            HStack(spacing: 4) {
+                                Text(homeText)
+                                    .lineLimit(1)
+                                if store.homePlace != nil {
+                                    // Promień ustawia się na mapie razem z pinezką; tu widać tylko, jaki jest.
+                                    Text("· " + Phrases.distance(Double(store.settings.homeRadius)))
+                                        .fixedSize()
+                                }
+                            }
+                            .foregroundStyle(store.homePlace == nil ? DS.amberText : DS.text2)
                         }
                     }
-                    Picker(L("Odległość od domu"), selection: store.binding(\.homeRadius)) {
-                        ForEach(AppSettings.homeRadiusOptions, id: \.self) { meters in
-                            Text(Phrases.distance(Double(meters))).tag(meters)
-                        }
-                    }
-                    .tint(DS.text2)
                 }
             } header: {
                 DSSectionLabel(title: L("Dom"))
@@ -192,6 +197,14 @@ struct PlaceSettingsPage: View {
         .dsForm()
         .navigationTitle(SettingsPage.places.title)
         .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(isPresented: $showsHome) {
+            HomePlaceScreen()
+        }
+        .onChange(of: router.demoPresentation, initial: true) { _, name in
+            if store.isDemo, name == "settings-home" || name == "settings-home-search" {
+                showsHome = true
+            }
+        }
     }
 
     @ViewBuilder

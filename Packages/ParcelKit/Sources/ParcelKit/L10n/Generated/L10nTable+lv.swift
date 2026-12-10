@@ -52,14 +52,10 @@ API zamówień bez sesji
 pasūtījumu API bez sesijas
 Adres
 Adrese
-Adres zamieniają na współrzędne Mapy Apple. Sprawdź na mapie powyżej, czy znaleziony punkt to Twój dom.
-Adresi koordinātās pārvērš Apple Maps. Pārbaudiet kartē augstāk, vai atrastais punkts ir jūsu mājas.
 Adresat nieobecny — kolejna próba następnego dnia roboczego
 Adresāts nav sastapts - nākamais mēģinājums nākamajā darba dienā
 Aktywne
 Aktīvās
-Albo wpisz adres
-Vai arī ievadiet adresi
 Allegro — %@
 Allegro - %@
 Anulowana
@@ -530,8 +526,6 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odb
 Atrašanās vietu bloķē šīs ierīces ierobežojumi. Izmantojiet saņemšanas kodu pakomāta ekrānā.
 Mapa trasy w szczegółach
 Maršruta karte detaļās
-Mapa zapisanego miejsca
-Saglabātās vietas karte
 Mapy Apple
 Apple Maps
 Mały
@@ -612,8 +606,6 @@ Nie teraz
 Ne tagad
 Nie udało się odczytać pliku konfiguracji
 Neizdevās nolasīt konfigurācijas failu
-Nie udało się odczytać tego adresu.
-Neizdevās nolasīt šo adresi.
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Neizdevās nolasīt kopīgoto paku - palūdziet to nosūtīt vēlreiz.
 Nie udało się otworzyć skrytki.
@@ -796,8 +788,6 @@ Ogranicz animacje
 Samazināt animācijas
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Sistēmas logi (atļaujas, kopīgošanas lapa) izmanto valodu, kas lietotnei iestatīta iPhone iestatījumos.
-Okrąg na mapie to okolica, po wejściu w którą dostaniesz przypomnienie. Jej wielkość zmienisz w ustawieniach („Odległość od domu”).
-Aplis kartē ir apkaime, kurā ienākot saņemsiet atgādinājumu. Tās lielumu varat mainīt iestatījumos („Attālums no mājām”).
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Neobligāti. Lietotnes dati no developer.ups.com (produkts Tracking). UPS tos izsniedz tikai tiem, kam ir sūtītāja konta numurs.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -938,6 +928,8 @@ Podgląd
 Priekšskatījums
 Podgląd widżetu: %@
 Logrīka priekšskatījums: %@
+Podpowiedzi adresów podają Mapy Apple.
+Adrešu ieteikumus nodrošina Apple Maps.
 Podsumowanie i najbliższe paczki
 Kopsavilkums un tuvākās pakas
 Podłącz iPhone’a do samochodu z CarPlay.
@@ -1032,6 +1024,8 @@ Przerwano
 Pārtraukts
 Przesuwa przykładową paczkę do następnego etapu
 Pārvieto parauga paku uz nākamo posmu
+Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
+Pārvietojiet karti vai pieskarieties vietai, lai novietotu spraudīti. Aplis ir apkaime, kurā saņemsiet atgādinājumu.
 Przesyłka %@
 Sūtījums %@
 Przesyłka dotarła do sortowni
@@ -1062,6 +1056,8 @@ Przewoźników połączysz w zakładce Konta
 Pārvadātājus var pieslēgt cilnē Konti
 Przy wejściu do pasażu
 Pie ieejas pasāžā
+Przybliż mapę, żeby ustawić pinezkę.
+Pietuviniet karti, lai novietotu spraudīti.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
 Poga darbojas līdz %@ attālumā no pakomāta. Lietotne nosūta pārvadātājam pakas numuru un jūsu faktisko atrašanās vietu, izmantojot to pašu neoficiālo savienojumu, ko lieto pārvadātāja lietotne. Ja kaut kas noiet greizi, ievadiet saņemšanas kodu pakomāta ekrānā.
 Przygotowana do nadania
@@ -1200,8 +1196,6 @@ Status nieznany
 Statuss nav zināms
 Statusy odświeżają się razem z aplikacją; terminy („dziś”, „jutro”) widżet przelicza sam.
 Statusi atsvaidzinās kopā ar lietotni; datumus („šodien”, „rīt”) logrīks pārrēķina pats.
-Stań w domu albo tuż przed nim i zapisz pozycję telefonu.
-Nostājieties mājās vai tieši pie tām un saglabājiet tālruņa pozīciju.
 Strona %@ %@ (%@)
 Vietne %@ %@ (%@)
 Strona przewoźnika
@@ -1458,6 +1452,10 @@ Wybierz Multi Parcels i rozmiar.
 Izvēlieties Multi Parcels un izmēru.
 Wybierz paczkę
 Izvēlieties paku
+Wybrane miejsce
+Izvēlētā vieta
+Wyczyść
+Notīrīt
 Wyczyść dziennik
 Notīrīt žurnālu
 Wyczyść filtry
@@ -1526,6 +1524,8 @@ Zablokuj aplikację
 Bloķējiet lietotni
 Zacznij od numeru telefonu
 Sāciet ar tālruņa numuru
+Zacznij pisać adres i wybierz go z podpowiedzi.
+Sāciet rakstīt adresi un izvēlieties to no ieteikumiem.
 Zaczynamy
 Sākam
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
@@ -1604,8 +1604,6 @@ Zmieniono termin doręczenia
 Piegādes datums mainīts
 Zmień nazwę
 Pārdēvēt
-Znajdź adres
-Atrast adresi
 Zobacz, jak to działa
 Apskatiet, kā tas darbojas
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.

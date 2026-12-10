@@ -41,12 +41,63 @@ import ParcelKit
         #expect(!settings.homeReminderEnabled)
         #expect(AppSettings.nearPickupRadiusOptions.contains(settings.nearPickupRadius))
         #expect(AppSettings.homeRadiusOptions.contains(settings.homeRadius))
-        // Dom ma te same największe odległości co punkt odbioru: 1 km i 2 km.
-        #expect(AppSettings.homeRadiusOptions.suffix(2) == [1000, 2000])
+        // Dom sięga tak daleko jak punkt odbioru (2 km), a wcześniejsze wybory nadal są wśród skoków suwaka.
+        #expect(AppSettings.homeRadiusOptions.last == AppSettings.nearPickupRadiusOptions.last)
+        #expect(Set([100, 200, 500, 1000, 2000]).isSubset(of: Set(AppSettings.homeRadiusOptions)))
         #expect(AppSettings.homeRadiusOptions == AppSettings.homeRadiusOptions.sorted())
         let parcels = [ready("1", at: lockerA)]
         #expect(NotificationPlanner.placeReminders(parcels: parcels, overrides: [:], resolver: resolver, settings: settings,
                                                    home: home, now: testNow, calendar: testCalendar).isEmpty)
+    }
+
+    @Test func radiusSliderSnapsToTheNearestStep() {
+        let options = AppSettings.homeRadiusOptions
+        for (index, meters) in options.enumerated() {
+            #expect(HomePlacePicker.radiusIndex(for: meters) == index)
+            #expect(HomePlacePicker.radius(at: index) == meters)
+        }
+        // Wartość spoza skoków (np. ze starszego zapisu) trafia na najbliższy, a pozycje spoza suwaka na skrajne.
+        #expect(HomePlacePicker.radius(at: HomePlacePicker.radiusIndex(for: 180)) == 200)
+        #expect(HomePlacePicker.radius(at: HomePlacePicker.radiusIndex(for: 5)) == 100)
+        #expect(HomePlacePicker.radius(at: HomePlacePicker.radiusIndex(for: 90_000)) == 2000)
+        #expect(HomePlacePicker.radius(at: -3) == 100)
+        #expect(HomePlacePicker.radius(at: 99) == 2000)
+    }
+
+    @Test func mapFramesTheWholeCircleAndRefusesCoarsePlacement() {
+        for meters in AppSettings.homeRadiusOptions {
+            // Okrąg (średnica) mieści się w kadrze z zapasem, a kadr nadal pozwala ustawić pinezkę.
+            #expect(HomePlacePicker.span(forRadius: meters) >= Double(meters) * 2 * 1.5)
+            #expect(HomePlacePicker.canPlace(visibleSpan: HomePlacePicker.span(forRadius: meters)))
+        }
+        // Kadr dobrany do okręgu nie wymaga poprawki; za ciasny albo za szeroki — tak.
+        for meters in AppSettings.homeRadiusOptions {
+            #expect(!HomePlacePicker.shouldReframe(visibleSpan: HomePlacePicker.span(forRadius: meters), radius: meters))
+        }
+        #expect(HomePlacePicker.shouldReframe(visibleSpan: 700, radius: 500))
+        #expect(HomePlacePicker.shouldReframe(visibleSpan: 10_000, radius: 100))
+        #expect(HomePlacePicker.canPlace(visibleSpan: HomePlacePicker.approachSpan))
+        #expect(HomePlacePicker.canPlace(visibleSpan: HomePlacePicker.maxPlacementSpan))
+        #expect(!HomePlacePicker.canPlace(visibleSpan: HomePlacePicker.maxPlacementSpan + 1))
+        #expect(!HomePlacePicker.canPlace(visibleSpan: HomePlacePicker.fallbackSpan))
+        #expect(!HomePlacePicker.canPlace(visibleSpan: 0))
+        #expect(HomePlacePicker.fallbackCenter.isValid)
+    }
+
+    @Test func onlyRealMovesAndRadiusChangesNeedSaving() {
+        let saved = SavedPlace(location: home, label: "Polna 5", savedAt: testNow)
+        let nudged = GeoPoint(latitude: home.latitude + 0.00001, longitude: home.longitude)
+        let moved = GeoPoint(latitude: home.latitude + 0.0005, longitude: home.longitude)
+        #expect(!HomePlacePicker.hasChanges(saved: saved, savedRadius: 200, center: home, radius: 200))
+        #expect(!HomePlacePicker.hasChanges(saved: saved, savedRadius: 200, center: nudged, radius: 200))
+        #expect(HomePlacePicker.hasChanges(saved: saved, savedRadius: 200, center: moved, radius: 200))
+        #expect(HomePlacePicker.hasChanges(saved: saved, savedRadius: 200, center: home, radius: 300))
+        #expect(HomePlacePicker.hasChanges(saved: nil, savedRadius: 200, center: home, radius: 200))
+
+        // Opis adresu zostaje przy pinezce po drobnym przesunięciu, a po większym trzeba go ustalić od nowa.
+        #expect(HomePlacePicker.labelStillFits(anchor: home, center: nudged))
+        #expect(!HomePlacePicker.labelStillFits(anchor: home, center: moved))
+        #expect(!HomePlacePicker.labelStillFits(anchor: nil, center: home))
     }
 
     @Test func settingsFromOlderVersionDecodeWithDefaults() throws {

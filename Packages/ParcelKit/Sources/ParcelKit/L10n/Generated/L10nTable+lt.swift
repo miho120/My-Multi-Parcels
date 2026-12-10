@@ -52,14 +52,10 @@ API zamówień bez sesji
 užsakymų API be seanso
 Adres
 Adresas
-Adres zamieniają na współrzędne Mapy Apple. Sprawdź na mapie powyżej, czy znaleziony punkt to Twój dom.
-Adresą į koordinates paverčia „Apple Maps“. Aukščiau esančiame žemėlapyje patikrinkite, ar rastas taškas yra jūsų namai.
 Adresat nieobecny — kolejna próba następnego dnia roboczego
 Gavėjo nerasta, kitas bandymas kitą darbo dieną
 Aktywne
 Aktyvios
-Albo wpisz adres
-Arba įveskite adresą
 Allegro — %@
 Allegro - %@
 Anulowana
@@ -530,8 +526,6 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odb
 Vietos nustatymą blokuoja šio įrenginio apribojimai. Įveskite atsiėmimo kodą paštomato ekrane.
 Mapa trasy w szczegółach
 Rodyti maršruto žemėlapį
-Mapa zapisanego miejsca
-Įrašytos vietos žemėlapis
 Mapy Apple
 „Apple Maps“
 Mały
@@ -612,8 +606,6 @@ Nie teraz
 Ne dabar
 Nie udało się odczytać pliku konfiguracji
 Nepavyko nuskaityti konfigūracijos failo
-Nie udało się odczytać tego adresu.
-Nepavyko atpažinti šio adreso.
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Nepavyko nuskaityti bendrinamos siuntos. Paprašykite atsiųsti dar kartą.
 Nie udało się otworzyć skrytki.
@@ -796,8 +788,6 @@ Ogranicz animacje
 Sumažinti judesį
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Sistemos langai (leidimai, bendrinimo lapas) rodomi ta kalba, kuri programai nustatyta „iPhone“ nustatymuose.
-Okrąg na mapie to okolica, po wejściu w którą dostaniesz przypomnienie. Jej wielkość zmienisz w ustawieniach („Odległość od domu”).
-Apskritimas žemėlapyje žymi zoną, į kurią įžengę gausite priminimą. Jos dydį pakeisite nustatymuose („Atstumas nuo namų“).
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Nebūtina. Programos prisijungimo duomenys iš developer.ups.com (produktas „Tracking“). „UPS“ juos išduoda tik turintiems siuntėjo paskyros numerį.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -938,6 +928,8 @@ Podgląd
 Peržiūra
 Podgląd widżetu: %@
 Valdiklio peržiūra: %@
+Podpowiedzi adresów podają Mapy Apple.
+Adresų pasiūlymus teikia „Apple Maps“.
 Podsumowanie i najbliższe paczki
 Suvestinė ir artimiausios siuntos
 Podłącz iPhone’a do samochodu z CarPlay.
@@ -1032,6 +1024,8 @@ Przerwano
 Nutraukta
 Przesuwa przykładową paczkę do następnego etapu
 Perkelia pavyzdinę siuntą į kitą etapą
+Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
+Pastumkite žemėlapį arba palieskite vietą, kad padėtumėte smeigtuką. Apskritimas žymi zoną, kurioje gausite priminimą.
 Przesyłka %@
 Siunta %@
 Przesyłka dotarła do sortowni
@@ -1062,6 +1056,8 @@ Przewoźników połączysz w zakładce Konta
 Vežėjus prijungsite skirtuke „Paskyros“
 Przy wejściu do pasażu
 Prie įėjimo į pasažą
+Przybliż mapę, żeby ustawić pinezkę.
+Priartinkite žemėlapį, kad galėtumėte padėti smeigtuką.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
 Mygtukas veikia ne toliau kaip %@ nuo paštomato. Programa siunčia vežėjui siuntos numerį ir tikrąją jūsų buvimo vietą tuo pačiu neoficialiu ryšiu, kurį naudoja ir vežėjo programa. Jei kas nors nepavyktų, įveskite atsiėmimo kodą paštomato ekrane.
 Przygotowana do nadania
@@ -1200,8 +1196,6 @@ Status nieznany
 Būsena nežinoma
 Statusy odświeżają się razem z aplikacją; terminy („dziś”, „jutro”) widżet przelicza sam.
 Būsenos atnaujinamos kartu su programa, o terminus („šiandien“, „rytoj“) valdiklis perskaičiuoja pats.
-Stań w domu albo tuż przed nim i zapisz pozycję telefonu.
-Atsistokite namuose arba prie pat jų ir įrašykite telefono buvimo vietą.
 Strona %@ %@ (%@)
 Svetainė %@ %@ (%@)
 Strona przewoźnika
@@ -1458,6 +1452,10 @@ Wybierz Multi Parcels i rozmiar.
 Pasirinkite „Multi Parcels“ ir dydį.
 Wybierz paczkę
 Pasirinkite siuntą
+Wybrane miejsce
+Pasirinkta vieta
+Wyczyść
+Išvalyti
 Wyczyść dziennik
 Valyti žurnalą
 Wyczyść filtry
@@ -1526,6 +1524,8 @@ Zablokuj aplikację
 Užrakinkite programą
 Zacznij od numeru telefonu
 Pradėkite nuo telefono numerio
+Zacznij pisać adres i wybierz go z podpowiedzi.
+Pradėkite rašyti adresą ir pasirinkite jį iš pasiūlymų.
 Zaczynamy
 Pradėti
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
@@ -1604,8 +1604,6 @@ Zmieniono termin doręczenia
 Pristatymo terminas pakeistas
 Zmień nazwę
 Pervardyti
-Znajdź adres
-Rasti adresą
 Zobacz, jak to działa
 Pažiūrėkite, kaip tai veikia
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.

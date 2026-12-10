@@ -61,7 +61,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
     static func demo(_ name: String?) -> SettingsPage? {
         switch name {
         case "settings-notifications": return .notifications
-        case "settings-places": return .places
+        case "settings-places", "settings-home", "settings-home-search": return .places
         case "settings-list": return .list
         case "settings-refresh": return .refresh
         case "settings-appearance": return .appearance
@@ -234,7 +234,10 @@ struct SettingsScreen: View {
     private func applyDemo(_ name: String?) {
         guard store.isDemo else { return }
         if let page = SettingsPage.demo(name) {
-            path = [page]
+            // Ta sama strona zostaje nietknięta — inaczej zniknęłaby podstrona, którą właśnie otwiera tryb demo.
+            if path != [page] {
+                path = [page]
+            }
         } else {
             path = []
         }

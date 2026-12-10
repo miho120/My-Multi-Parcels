@@ -52,14 +52,10 @@ API zamówień bez sesji
 API för beställningar utan session
 Adres
 Adress
-Adres zamieniają na współrzędne Mapy Apple. Sprawdź na mapie powyżej, czy znaleziony punkt to Twój dom.
-Apple Kartor omvandlar adressen till koordinater. Kontrollera på kartan ovan att den hittade punkten är ditt hem.
 Adresat nieobecny — kolejna próba następnego dnia roboczego
 Mottagaren var inte hemma - nytt försök nästa arbetsdag
 Aktywne
 Aktiva
-Albo wpisz adres
-Eller ange en adress
 Allegro — %@
 Allegro - %@
 Anulowana
@@ -530,8 +526,6 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odb
 Platstjänster är blockerade av begränsningar på den här enheten. Använd hämtkoden på paketautomatens skärm.
 Mapa trasy w szczegółach
 Ruttkarta i detaljerna
-Mapa zapisanego miejsca
-Karta över den sparade platsen
 Mapy Apple
 Apple Kartor
 Mały
@@ -612,8 +606,6 @@ Nie teraz
 Inte nu
 Nie udało się odczytać pliku konfiguracji
 Det gick inte att läsa konfigurationsfilen
-Nie udało się odczytać tego adresu.
-Det gick inte att tolka adressen.
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Det gick inte att läsa det delade paketet - be om att få det skickat igen.
 Nie udało się otworzyć skrytki.
@@ -796,8 +788,6 @@ Ogranicz animacje
 Minska rörelser
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Systemets dialogrutor (behörigheter, delningsbladet) använder det språk som är inställt för appen i Inställningar på iPhone.
-Okrąg na mapie to okolica, po wejściu w którą dostaniesz przypomnienie. Jej wielkość zmienisz w ustawieniach („Odległość od domu”).
-Cirkeln på kartan visar området som utlöser en påminnelse när du kommer in i det. Storleken ändrar du i inställningarna (”Avstånd från hemmet”).
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Valfritt. Appuppgifter från developer.ups.com (produkten Tracking). UPS ger dem bara till den som har ett avsändarkontonummer.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -938,6 +928,8 @@ Podgląd
 Förhandsvisning
 Podgląd widżetu: %@
 Förhandsvisning av widget: %@
+Podpowiedzi adresów podają Mapy Apple.
+Adressförslagen kommer från Apple Kartor.
 Podsumowanie i najbliższe paczki
 Sammanfattning och kommande paket
 Podłącz iPhone’a do samochodu z CarPlay.
@@ -1032,6 +1024,8 @@ Przerwano
 Avbrutet
 Przesuwa przykładową paczkę do następnego etapu
 Flyttar exempelpaketet till nästa steg
+Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
+Flytta kartan eller tryck på en plats för att placera nålen. Cirkeln visar området där du får påminnelsen.
 Przesyłka %@
 Försändelse med %@
 Przesyłka dotarła do sortowni
@@ -1062,6 +1056,8 @@ Przewoźników połączysz w zakładce Konta
 Transportörer ansluter du under fliken Konton
 Przy wejściu do pasażu
 Vid ingången till gallerian
+Przybliż mapę, żeby ustawić pinezkę.
+Zooma in för att placera nålen.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
 Knappen fungerar inom %@ från paketautomaten. Appen skickar spårningsnumret och din faktiska position till transportören, via samma inofficiella anslutning som transportörens egen app använder. Om något går fel anger du hämtkoden på automatens skärm.
 Przygotowana do nadania
@@ -1200,8 +1196,6 @@ Status nieznany
 Okänd status
 Statusy odświeżają się razem z aplikacją; terminy („dziś”, „jutro”) widżet przelicza sam.
 Statusar uppdateras tillsammans med appen. Datum (”i dag”, ”i morgon”) räknar widgeten om själv.
-Stań w domu albo tuż przed nim i zapisz pozycję telefonu.
-Ställ dig hemma eller precis utanför och spara telefonens position.
 Strona %@ %@ (%@)
 Sidan %@ %@ (%@)
 Strona przewoźnika
@@ -1458,6 +1452,10 @@ Wybierz Multi Parcels i rozmiar.
 Välj Multi Parcels och en storlek.
 Wybierz paczkę
 Välj ett paket
+Wybrane miejsce
+Vald plats
+Wyczyść
+Rensa
 Wyczyść dziennik
 Rensa logg
 Wyczyść filtry
@@ -1526,6 +1524,8 @@ Zablokuj aplikację
 Lås appen
 Zacznij od numeru telefonu
 Börja med ett telefonnummer
+Zacznij pisać adres i wybierz go z podpowiedzi.
+Börja skriva adressen och välj den bland förslagen.
 Zaczynamy
 Kom igång
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
@@ -1604,8 +1604,6 @@ Zmieniono termin doręczenia
 Leveransdatumet har ändrats
 Zmień nazwę
 Byt namn
-Znajdź adres
-Sök adress
 Zobacz, jak to działa
 Se hur det fungerar
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.

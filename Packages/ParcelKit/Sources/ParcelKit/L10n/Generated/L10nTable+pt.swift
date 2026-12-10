@@ -52,14 +52,10 @@ API zamówień bez sesji
 API de pedidos sem sessão
 Adres
 Morada
-Adres zamieniają na współrzędne Mapy Apple. Sprawdź na mapie powyżej, czy znaleziony punkt to Twój dom.
-A morada é convertida em coordenadas pela aplicação Mapas da Apple. Confirme no mapa acima se o ponto encontrado é a sua casa.
 Adresat nieobecny — kolejna próba następnego dnia roboczego
 Destinatário ausente - nova tentativa no dia útil seguinte
 Aktywne
 Ativas
-Albo wpisz adres
-Ou introduza a morada
 Allegro — %@
 Allegro - %@
 Anulowana
@@ -530,8 +526,6 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odb
 A localização está bloqueada pelas restrições deste dispositivo. Use o código de recolha no ecrã do cacifo.
 Mapa trasy w szczegółach
 Mapa do percurso nos detalhes
-Mapa zapisanego miejsca
-Mapa do local guardado
 Mapy Apple
 Mapas da Apple
 Mały
@@ -612,8 +606,6 @@ Nie teraz
 Agora não
 Nie udało się odczytać pliku konfiguracji
 Não foi possível ler o ficheiro de configuração
-Nie udało się odczytać tego adresu.
-Não foi possível ler esta morada.
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Não foi possível ler a encomenda partilhada - peça que a enviem novamente.
 Nie udało się otworzyć skrytki.
@@ -796,8 +788,6 @@ Ogranicz animacje
 Reduzir movimento
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 As janelas do sistema (permissões, folha de partilha) usam o idioma definido para a aplicação nas Definições do iPhone.
-Okrąg na mapie to okolica, po wejściu w którą dostaniesz przypomnienie. Jej wielkość zmienisz w ustawieniach („Odległość od domu”).
-O círculo no mapa é a zona onde, ao entrar, recebe o lembrete. Pode alterar o tamanho nas definições (“Distância de casa”).
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Opcional. Credenciais da aplicação de developer.ups.com (produto Tracking). A UPS só as atribui a quem tem um número de conta de expedidor.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -938,6 +928,8 @@ Podgląd
 Pré-visualização
 Podgląd widżetu: %@
 Pré-visualização do widget: %@
+Podpowiedzi adresów podają Mapy Apple.
+As sugestões de moradas são fornecidas pela aplicação Mapas da Apple.
 Podsumowanie i najbliższe paczki
 Resumo e próximas encomendas
 Podłącz iPhone’a do samochodu z CarPlay.
@@ -1032,6 +1024,8 @@ Przerwano
 Cancelado
 Przesuwa przykładową paczkę do następnego etapu
 Passa a encomenda de exemplo à etapa seguinte
+Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
+Mova o mapa ou toque num ponto para colocar o marcador. O círculo é a zona onde recebe o lembrete.
 Przesyłka %@
 Envio %@
 Przesyłka dotarła do sortowni
@@ -1062,6 +1056,8 @@ Przewoźników połączysz w zakładce Konta
 Pode ligar transportadoras no separador Contas
 Przy wejściu do pasażu
 À entrada da galeria comercial
+Przybliż mapę, żeby ustawić pinezkę.
+Aproxime o mapa para colocar o marcador.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
 O botão funciona até %@ do cacifo. A aplicação envia à transportadora o número da encomenda e a sua posição real, pela mesma ligação não oficial que a aplicação da transportadora usa. Se algo correr mal, introduza o código de recolha no ecrã do cacifo.
 Przygotowana do nadania
@@ -1200,8 +1196,6 @@ Status nieznany
 Estado desconhecido
 Statusy odświeżają się razem z aplikacją; terminy („dziś”, „jutro”) widżet przelicza sam.
 Os estados são atualizados em conjunto com a aplicação; as datas (“hoje”, “amanhã”) são recalculadas pelo próprio widget.
-Stań w domu albo tuż przed nim i zapisz pozycję telefonu.
-Em casa ou mesmo à porta, guarde a posição do telemóvel.
 Strona %@ %@ (%@)
 A página %@ %@ (%@)
 Strona przewoźnika
@@ -1458,6 +1452,10 @@ Wybierz Multi Parcels i rozmiar.
 Escolha o Multi Parcels e o tamanho.
 Wybierz paczkę
 Selecione uma encomenda
+Wybrane miejsce
+Local escolhido
+Wyczyść
+Limpar
 Wyczyść dziennik
 Limpar registo
 Wyczyść filtry
@@ -1526,6 +1524,8 @@ Zablokuj aplikację
 Bloquear a aplicação
 Zacznij od numeru telefonu
 Comece pelo número de telefone
+Zacznij pisać adres i wybierz go z podpowiedzi.
+Comece a escrever a morada e escolha-a nas sugestões.
 Zaczynamy
 Começar
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
@@ -1604,8 +1604,6 @@ Zmieniono termin doręczenia
 Data de entrega alterada
 Zmień nazwę
 Alterar nome
-Znajdź adres
-Procurar morada
 Zobacz, jak to działa
 Veja como funciona
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
