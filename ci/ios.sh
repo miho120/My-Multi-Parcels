@@ -147,9 +147,10 @@ if [ "$MODE" = "shots" ]; then
   # i otwarty iPhone Duo), ipad, duo oraz te same z dopiskiem -landscape. Cele tego samego urządzenia warto
   # podawać obok siebie — symulator startuje wtedy raz.
   #
-  # Runner macOS liczy minuty dziesięciokrotnie, a symulatory iPada i Duo potrafią startować bardzo długo,
-  # dlatego czas jest pilnowany dwa razy: każdy cel ma limit TARGET_LIMIT sekund, a po SHOTS_BUDGET sekundach
-  # od początku skryptu kolejne cele są pomijane. Wyniki zdążą się wtedy opublikować przed limitem zadania.
+  # Runner macOS liczy minuty dziesięciokrotnie, a symulatory iPada i Duo potrafią startować bardzo długo
+  # (Duo: ok. 2 min rozruchu i 5 min do zainstalowania aplikacji). Dlatego czas jest pilnowany dwa razy: każdy
+  # cel ma limit TARGET_LIMIT sekund, a cały skrypt kończy zrzuty przed SHOTS_DEADLINE sekund od startu —
+  # wyniki zdążą się wtedy opublikować przed limitem zadania (20 min).
   TARGETS="${SHOT_TARGETS:-iphone}"
   set -- $TARGETS
   while [ "$#" -gt 0 ]; do
@@ -159,10 +160,12 @@ if [ "$MODE" = "shots" ]; then
       echo "::warning::Nieznany cel zrzutów: $target"
       continue
     fi
-    if [ "$SECONDS" -gt "${SHOTS_BUDGET:-540}" ]; then
+    limit=$(( ${SHOTS_DEADLINE:-1020} - SECONDS ))
+    if [ "$limit" -lt 120 ]; then
       echo "::warning::Brak czasu na zrzuty ekranu ($target)"
       continue
     fi
+    [ "$limit" -gt "${TARGET_LIMIT:-600}" ] && limit="${TARGET_LIMIT:-600}"
     case "$target" in
       *-landscape) orientation="landscape" ;;
       *) orientation="" ;;
@@ -172,7 +175,7 @@ if [ "$MODE" = "shots" ]; then
     keep=0
     [ "$(shot_device "${1:-}")" = "$(shot_device "$target")" ] && keep=1
     echo "::group::Zrzuty ekranu ($target)"
-    limited "${TARGET_LIMIT:-420}" env DEVICE_MATCH="$(shot_device "$target")" ORIENTATION="$orientation" KEEP_BOOTED="$keep" \
+    limited "$limit" env DEVICE_MATCH="$(shot_device "$target")" ORIENTATION="$orientation" KEEP_BOOTED="$keep" \
       bash ci/screenshots.sh "$PRODUCTS/MyMultiParcels.app" "$BUNDLE_ID" "$directory"
     if [ "$?" -ne 0 ]; then
       echo "::warning::Nie udało się zrobić zrzutów ekranu ($target)"

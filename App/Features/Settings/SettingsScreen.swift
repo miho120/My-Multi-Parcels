@@ -160,8 +160,7 @@ struct SettingsScreen: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .listRowBackground(isSelected ? DS.fillStrong : DS.surface)
-            .listRowSeparatorTint(DS.line)
+            .dsFormRow(isSelected: isSelected)
             .accessibilityAddTraits(isSelected ? .isSelected : [])
         } else {
             NavigationLink(value: page) {

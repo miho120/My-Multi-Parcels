@@ -101,9 +101,10 @@ extension View {
     }
 
     /// Wiersz formularza na wyniesionej powierzchni (ustawienia, edytory). Działa także na całej sekcji.
-    func dsFormRow() -> some View {
+    /// Wybrany wiersz (spis ustawień na szerokim ekranie) dostaje zaokrąglone wypełnienie wewnątrz karty.
+    func dsFormRow(isSelected: Bool = false) -> some View {
         self
-            .listRowBackground(DS.surface)
+            .listRowBackground(DSFormRowBackground(isSelected: isSelected))
             .listRowSeparatorTint(DS.line)
     }
 
@@ -129,6 +130,22 @@ private struct DSListRowBackground: View {
                         .fill(DS.fill)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 1)
+                }
+            }
+    }
+}
+
+/// Tło wiersza formularza; wybrany wiersz dostaje zaokrąglone wypełnienie odsunięte od krawędzi karty.
+private struct DSFormRowBackground: View {
+    let isSelected: Bool
+
+    var body: some View {
+        DS.surface
+            .overlay {
+                if isSelected {
+                    RoundedRectangle(cornerRadius: DS.controlRadius, style: .continuous)
+                        .fill(DS.fillStrong)
+                        .padding(4)
                 }
             }
     }

@@ -105,7 +105,7 @@ if ! limited "${BOOT_TIMEOUT:-240}" xcrun simctl bootstatus "$DEVICE" -b > "$SHO
   exit 1
 fi
 step "symulator gotowy"
-xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+limited 60 xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
 limited 120 xcrun simctl install "$DEVICE" "$APP" > "$SHOTS/../install.txt" 2>&1
 INSTALL_STATUS=$?
 echo "simctl install: $INSTALL_STATUS" >> "$SHOTS/../install.txt"
