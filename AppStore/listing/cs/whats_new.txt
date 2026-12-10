@@ -1,5 +1,7 @@
+- Verze pro iPad a iPhone Duo - seznam a podrobnosti zásilky vedle sebe
+- Zobrazení na šířku na iPhonu
 - Sdílení zásilky s někým dalším - souborem, zprávou nebo QR kódem
-- Zámek aplikace pomocí Face ID
+- Zámek aplikace pomocí Face ID nebo Touch ID
 - 23 jazyků rozhraní
 - Nastavení rozdělené do kategorií
 - Průvodce při prvním spuštění

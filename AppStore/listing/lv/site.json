@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Multi Parcels - paku izsekošanas lietotne iPhone tālrunim",
-    "description": "iPhone lietotne, kas pati izseko pakas no pārvadātāju kontiem un vairākiem numuriem. Atgādina par saņemšanu pie pakomāta un ceļā uz mājām. Bez reklāmām.",
+    "title": "Multi Parcels - paku izsekošana iPhone un iPad ierīcēs",
+    "description": "iPhone un iPad lietotne, kas pati izseko pakas no pārvadātāju kontiem un vairākiem numuriem. Atgādina par saņemšanu pie pakomāta un ceļā uz mājām.",
     "heading": "Automātiska sūtījumu izsekošana no daudziem pārvadātājiem"
   },
   "tagline": "Pievienojiet pārvadātāju kontus vienreiz, un pakas parādās pašas - no vairākiem tālruņa numuriem, vienā sarakstā. Lietotne atgādinās tās saņemt, kad iesiet garām pakomātam vai dosieties mājup.",
@@ -15,7 +15,7 @@
     "languages": "Valodas",
     "home": "Sākumlapa",
     "independent": "Neatkarīga lietotne. Nav saistīta ne ar vienu pārvadātāju. Uzņēmumu nosaukumi pieder to īpašniekiem.",
-    "requires": "Nepieciešama iOS 26. Tikai iPhone.",
+    "requires": "Nepieciešama iOS 26. iPhone, iPhone Duo un iPad.",
     "updated": "Pēdējās izmaiņas"
   },
   "privacy": [

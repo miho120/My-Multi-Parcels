@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Multi Parcels - automatisch pakket volgen, app voor iPhone",
-    "description": "iPhone-app die je pakketten zelf volgt, via je accounts bij vervoerders en meerdere nummers. Herinnering bij de automaat en op weg naar huis. Geen reclame.",
+    "title": "Multi Parcels - automatisch pakket volgen op iPhone en iPad",
+    "description": "App voor iPhone en iPad die je pakketten zelf volgt, via je accounts bij vervoerders en meerdere nummers. Herinnering bij de automaat en op weg naar huis.",
     "heading": "Automatisch pakketten volgen bij veel vervoerders"
   },
   "tagline": "Koppel je accounts bij vervoerders één keer en je pakketten verschijnen vanzelf - van meerdere telefoonnummers, in één lijst. De app herinnert je aan het afhalen als je de automaat passeert of thuiskomt.",
@@ -15,7 +15,7 @@
     "languages": "Talen",
     "home": "Startpagina",
     "independent": "Onafhankelijke app. Niet gelieerd aan een vervoerder. Bedrijfsnamen zijn van hun eigenaren.",
-    "requires": "Vereist iOS 26. Alleen voor iPhone.",
+    "requires": "Vereist iOS 26. iPhone, iPhone Duo en iPad.",
     "updated": "Laatst gewijzigd"
   },
   "privacy": [

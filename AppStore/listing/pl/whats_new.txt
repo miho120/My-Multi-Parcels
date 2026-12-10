@@ -1,5 +1,7 @@
+- Wersja na iPada i iPhone'a Duo - lista i szczegóły paczki obok siebie
+- Układ poziomy na iPhonie
 - Udostępnianie paczki innej osobie - plikiem, wiadomością albo kodem QR
-- Blokada aplikacji Face ID
+- Blokada aplikacji Face ID lub Touch ID
 - 23 języki interfejsu
 - Ustawienia uporządkowane w kategorie
 - Samouczek przy pierwszym uruchomieniu

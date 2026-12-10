@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Multi Parcels - app para seguir encomendas no iPhone",
-    "description": "App para iPhone que segue encomendas sozinha, das contas das transportadoras e de vários números. Lembretes no cacifo e a caminho de casa. Sem publicidade.",
+    "title": "Multi Parcels - seguir encomendas no iPhone e no iPad",
+    "description": "App para iPhone e iPad que segue encomendas sozinha, das contas das transportadoras e de vários números. Lembretes no cacifo e a caminho de casa.",
     "heading": "Seguimento automático de encomendas de várias transportadoras"
   },
   "tagline": "Ligue as contas das transportadoras uma vez e as encomendas aparecem sozinhas - de vários números de telefone, numa só lista. A aplicação envia um lembrete de recolha quando passa pelo cacifo ou chega a casa.",
@@ -15,7 +15,7 @@
     "languages": "Idiomas",
     "home": "Página inicial",
     "independent": "Aplicação independente. Não está associada a nenhuma transportadora. Os nomes das empresas pertencem aos respetivos proprietários.",
-    "requires": "Requer iOS 26. Apenas para iPhone.",
+    "requires": "Requer iOS 26. iPhone, iPhone Duo e iPad.",
     "updated": "Última atualização"
   },
   "privacy": [

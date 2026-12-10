@@ -13,7 +13,8 @@ CO POTRAFI
 - Paczki wysłane i zwroty obok odbieranych
 - Śledzenie po numerze przesyłki, gdy nie masz konta u przewoźnika
 - Udostępnianie paczki innej osobie - z kodem odbioru albo bez
-- Widżety na ekranie początkowym i ekranie blokady, blokada Face ID
+- Widżety na ekranie początkowym i ekranie blokady, blokada Face ID lub Touch ID
+- iPhone, iPhone Duo i iPad: na dużym ekranie lista i szczegóły paczki obok siebie
 - 23 języki
 
 PRZEWOŹNICY

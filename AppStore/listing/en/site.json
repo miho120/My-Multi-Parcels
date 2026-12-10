@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Multi Parcels - automatic parcel tracking for iPhone",
-    "description": "An iPhone app that tracks parcels by itself - from your carrier accounts and several numbers. Pickup reminders at the locker and on your way home. No ads.",
+    "title": "Multi Parcels - automatic parcel tracking, iPhone and iPad",
+    "description": "iPhone and iPad app that tracks parcels by itself - from your carrier accounts and several numbers. Pickup reminders at the locker and on your way home.",
     "heading": "Automatic parcel tracking across many carriers"
   },
   "tagline": "Connect your carrier accounts once and parcels add themselves - from several phone numbers, in one list. The app reminds you to collect them when you pass the locker or head home.",
@@ -15,7 +15,7 @@
     "languages": "Languages",
     "home": "Home",
     "independent": "An independent app. Not affiliated with any carrier. Company names belong to their owners.",
-    "requires": "Requires iOS 26. iPhone only.",
+    "requires": "Requires iOS 26. iPhone, iPhone Duo and iPad.",
     "updated": "Last updated"
   },
   "privacy": [

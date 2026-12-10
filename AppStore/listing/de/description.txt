@@ -13,7 +13,8 @@ FUNKTIONEN
 - Ausgehende Pakete und Retouren neben den eingehenden
 - Tracking per Sendungsnummer, wenn du kein Konto beim Paketdienst hast
 - Paket mit jemand anderem teilen - mit oder ohne Abholcode
-- Widgets für Home- und Sperrbildschirm, App-Sperre mit Face ID
+- Widgets für Home- und Sperrbildschirm, App-Sperre mit Face ID oder Touch ID
+- iPhone, iPhone Duo und iPad: auf dem großen Bildschirm Liste und Paketdetails nebeneinander
 - 23 Sprachen
 
 PAKETDIENSTE

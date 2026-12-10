@@ -1,5 +1,7 @@
+- Verzia pre iPad a iPhone Duo - zoznam a podrobnosti zásielky vedľa seba
+- Zobrazenie na šírku na iPhone
 - Zdieľanie zásielky s niekým ďalším - súborom, správou alebo QR kódom
-- Zámok aplikácie cez Face ID
+- Zámok aplikácie cez Face ID alebo Touch ID
 - 23 jazykov rozhrania
 - Nastavenia rozdelené do kategórií
 - Sprievodca pri prvom spustení

@@ -46,6 +46,7 @@ const ICON = {
   clock: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.5"><circle cx="9" cy="9" r="6.6"/><path d="M9 5.2V9l2.6 1.6"/></svg>`,
   qrmini: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.6"><rect x="2.5" y="2.5" width="5" height="5" rx="1"/><rect x="10.500" y="2.5" width="5" height="5" rx="1"/><rect x="2.5" y="10.5" width="5" height="5" rx="1"/><path d="M10.500 10.500h2v2M15.5 10.500v0M10.500 15.5h0M15.5 13.5v2h-2"/></svg>`,
   arrow: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.7"><path d="M15.5 2.5L8 16l-1.300-5.700L1 9z"/></svg>`,
+  sidebar: `<svg viewBox="0 0 20 20" ${stroke} stroke-width="1.7"><rect x="2.500" y="4" width="15" height="12" rx="2.800"/><path d="M7.800 4v12"/></svg>`,
   copy: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.5"><rect x="6" y="6" width="9" height="10" rx="2"/><path d="M12 6V4a2 2 0 00-2-2H5a2 2 0 00-2 2v7a2 2 0 002 2h1"/></svg>`,
   send: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.7"><path d="M9 11.500V2.500M5.500 5.500L9 2l3.500 3.500M3.500 9.500v4.500a1.500 1.500 0 001.500 1.500h8a1.500 1.500 0 001.500-1.500V9.500"/></svg>`,
   text: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.6"><path d="M3 4.500h12a1 1 0 011 1v6a1 1 0 01-1 1H8l-3.500 3v-3H3a1 1 0 01-1-1v-6a1 1 0 011-1z"/></svg>`,
@@ -85,9 +86,9 @@ function profiles(c) {
   };
 }
 
-function parcelRow(c, row) {
+function parcelRow(c, row, selected) {
   const p = profiles(c)[row.profile];
-  return `<div class="row">${tile(row.carrier)}<div class="main">
+  return `<div class="row${selected ? ' sel' : ''}">${tile(row.carrier)}<div class="main">
     <div class="l1"><span class="title">${esc(row.title)}</span><span class="tag"><i style="background:${p.color}"></i>${esc(p.name)}</span></div>
     <div class="l2">${STATUS[row.status]}<span class="st ${row.warn ? 'warn' : ''}">${esc(row.text)}</span>${row.code ? `<span class="code">${row.code}</span>` : ''}</div>
   </div></div>`;
@@ -116,17 +117,21 @@ function listRows(c) {
   };
 }
 
-function listScreen(c, theme) {
+// Treść listy paczek: na telefonie cały ekran, na szerokim ekranie panel boczny (z zaznaczoną paczką).
+function listColumn(c, selected) {
   const rows = listRows(c);
-  return `<div class="screen ${theme}">${statusBar()}<div class="page">
-    <div class="navrow"><h2>${esc(c.t('Paczki'))}</h2><div class="btns"><div class="round">${ICON.filter}</div><div class="round">${ICON.plus}</div></div></div>
+  const row = (r, index) => parcelRow(c, r, selected === index);
+  return `<div class="navrow"><h2>${esc(c.t('Paczki'))}</h2><div class="btns"><div class="round">${ICON.filter}</div><div class="round">${ICON.plus}</div></div></div>
     <div class="search">${ICON.search}<span>${esc(c.t('Szukaj paczki, nadawcy, numeru'))}</span></div>
     <div class="segments"><div class="on">${esc(c.t('Odbierane'))}<span>7</span></div><div>${esc(c.t('Wysłane'))}<span>2</span></div></div>
     <div class="chips"><div class="on">${esc(c.t('Aktywne'))}</div><div>${esc(c.t('Do odbioru'))}<span>2</span></div><div>${esc(c.t('W drodze'))}<span>5</span></div><div>${esc(c.t('Historia'))}<span>3</span></div></div>
-    ${section(c, 'ready', c.t('Do odbioru'), 2)}${rows.ready.map(r => parcelRow(c, r)).join('')}
-    ${section(c, 'delivery', c.t('W doręczeniu'), 1)}${rows.delivery.map(r => parcelRow(c, r)).join('')}
-    ${section(c, 'transit', c.t('W drodze'), 4)}${rows.transit.map(r => parcelRow(c, r)).join('')}
-  </div>${tabBar(c, 'parcels')}</div>`;
+    ${section(c, 'ready', c.t('Do odbioru'), 2)}${rows.ready.map((r, i) => row(r, i)).join('')}
+    ${section(c, 'delivery', c.t('W doręczeniu'), 1)}${rows.delivery.map(r => row(r)).join('')}
+    ${section(c, 'transit', c.t('W drodze'), 4)}${rows.transit.map(r => row(r)).join('')}`;
+}
+
+function listScreen(c, theme) {
+  return `<div class="screen ${theme}">${statusBar()}<div class="page">${listColumn(c)}</div>${tabBar(c, 'parcels')}</div>`;
 }
 
 function mapDrawing(dark) {
@@ -145,23 +150,43 @@ function mapDrawing(dark) {
   </svg>`;
 }
 
-function detailBody(c) {
+// Części ekranu szczegółów. Telefon i wąska kolumna układają je jedna pod drugą, szeroka kolumna — w dwóch
+// kolumnach (jak w aplikacji: po lewej kod i postęp, po prawej mapa i historia).
+function detailParts(c, dark) {
   const p = profiles(c).home;
   const deadline = `${c.t('jutro')}, 18:00 (${c.tf('za %@ godz.', '26')})`;
-  return `<div class="page">
-    <div class="navrow"><div class="round">${ICON.back}</div><div class="round">${ICON.dots}</div></div>
-    <div class="carrierline"><i style="background:#FFCB04"></i>InPost<span>·</span><span>6200 1234 5678 9012 3456 7890</span></div>
+  const today = c.tf('date.short', c.t('śr.'), '9', c.t('gru'));
+  const yesterday = c.tf('date.short', c.t('wt.'), '8', c.t('gru'));
+  const event = (title, when, place, now) => `<div class="event${now ? ' now' : ''}"><i></i><div><b>${esc(title)}</b><span>${esc(when)}${place ? ` · ${esc(place)}` : ''}</span></div></div>`;
+  return {
+    header: `<div class="carrierline"><i style="background:#FFCB04"></i>InPost<span>·</span><span>6200 1234 5678 9012 3456 7890</span></div>
     <div class="headline">${tile('inpost', 'big')}<h3>${esc(c.demo.shoes)}</h3></div>
-    <div class="props"><div>${STATUS.ready}${esc(c.t('Gotowa do odbioru'))}</div><div><i style="background:${p.color}"></i>${esc(p.name)}</div><div>${esc(c.t('Automat paczkowy'))}</div><div>${esc(c.tf('Rozmiar %@', 'M'))}</div></div>
-    <div class="card">
+    <div class="props"><div>${STATUS.ready}${esc(c.t('Gotowa do odbioru'))}</div><div><i style="background:${p.color}"></i>${esc(p.name)}</div><div>${esc(c.t('Automat paczkowy'))}</div><div>${esc(c.tf('Rozmiar %@', 'M'))}</div></div>`,
+    card: `<div class="card">
       <div class="codebox"><div><div class="label">${esc(c.t('Kod odbioru'))}</div><div class="bigcode">731 905</div></div><div class="qr">${qr()}</div></div>
       <div class="info">${ICON.pin}<div><b>WAW123M</b><span>Marszałkowska 100, 00-026 Warszawa</span><span><em>${esc(c.t('Przy wejściu do pasażu'))}</em></span></div></div>
       <div class="info">${ICON.clock}<div><span>${esc(c.t('Odbierz do'))}</span><b>${esc(deadline)}</b></div></div>
       <div class="buttons"><div class="btn primary">${ICON.qrmini}<span>${esc(c.t('Pokaż kod'))}</span></div><div class="btn">${ICON.arrow}<span>${esc(c.t('Nawiguj'))}</span></div><div class="btn icon">${ICON.copy}</div></div>
-    </div>
-    <div class="track"><div class="done">${esc(c.t('Nadana'))}</div><div class="done">${esc(c.t('W drodze'))}</div><div class="now">${esc(c.t('Do odbioru'))}</div><div>${esc(c.t('Odebrana'))}</div></div>
-    <div class="maphead"><span>${esc(c.t('Trasa'))}</span><span>WAW123M</span></div>
-    <div class="map">${mapDrawing(false)}</div>
+    </div>`,
+    track: `<div class="track"><div class="done">${esc(c.t('Nadana'))}</div><div class="done">${esc(c.t('W drodze'))}</div><div class="now">${esc(c.t('Do odbioru'))}</div><div>${esc(c.t('Odebrana'))}</div></div>`,
+    map: `<div class="maphead"><span>${esc(c.t('Trasa'))}</span><span>WAW123M</span></div>
+    <div class="map">${mapDrawing(dark)}</div>`,
+    history: `<div class="maphead"><span>${esc(c.t('Historia'))}</span><span>4</span></div>
+    <div class="events">
+      ${event(c.t('Gotowa do odbioru'), c.tf('date.day.time', today, '07:42'), 'WAW123M', true)}
+      ${event(c.t('Wydana do doręczenia'), c.tf('date.day.time', today, '05:10'), 'Warszawa')}
+      ${event(c.t('W drodze'), c.tf('date.day.time', yesterday, '21:36'), 'Łódź')}
+      ${event(c.t('Nadana'), c.tf('date.day.time', yesterday, '14:05'), 'Poznań')}
+    </div>`,
+    actions: `<div class="actions"><div>${ICON.send}<span>${esc(c.t('Udostępnij paczkę'))}</span></div><div>${ICON.text}<span>${esc(c.t('Zmień nazwę'))}</span></div></div>`,
+  };
+}
+
+function detailBody(c) {
+  const d = detailParts(c, false);
+  return `<div class="page">
+    <div class="navrow"><div class="round">${ICON.back}</div><div class="round">${ICON.dots}</div></div>
+    ${d.header}${d.card}${d.track}${d.map}
   </div>`;
 }
 
@@ -169,18 +194,23 @@ function detailScreen(c) {
   return `<div class="screen light">${statusBar()}${detailBody(c)}${tabBar(c, 'parcels')}</div>`;
 }
 
-function numbersScreen(c) {
+function numbersParts(c, wide) {
   const p = profiles(c);
   const sub = (count, sent) => [c.plural('parcels', count), sent ? c.tf('wysłane: %@', String(sent)) : null, c.tf('%@ min temu', '2')].filter(Boolean).join(' · ');
   const account = (carrier, count, sent) => `<div class="account">${tile(carrier, 'big')}<div><b>${CARRIERS[carrier].name}</b><span>${esc(sub(count, sent))}</span></div></div>`;
   const head = (profile) => `<div class="profile"><i style="background:${profile.color}"></i><div><b>${esc(profile.name)}</b><span class="phone-no">${profile.phone}</span></div><div class="switch"></div></div>`;
   const add = `<div class="addrow">${ICON.plus}<span>${esc(c.t('Dodaj przewoźnika'))}</span></div>`;
-  return `<div class="screen light">${statusBar()}<div class="page">
-    <div class="navrow"><h2>${esc(c.t('Numery'))}</h2><div class="btns"><div class="round">${ICON.plus}</div></div></div>
-    ${head(p.home)}${account('allegro', 1)}${account('gls', 2, 1)}${account('inpost', 3, 1)}${add}
+  return {
+    title: `<div class="navrow"><h2>${esc(c.t('Numery'))}</h2><div class="btns"><div class="round">${ICON.plus}</div></div></div>`,
+    list: `${head(p.home)}${account('allegro', 1)}${account('gls', 2, 1)}${account('inpost', 3, 1)}${add}
     ${head(p.work)}${account('dhl', 1)}${account('inpost', 2)}${account('orlen', 1)}${add}
-    ${head(p.family)}${account('dpd', 1)}${account('pocztex', 1)}
-  </div>${tabBar(c, 'numbers')}</div>`;
+    ${head(p.family)}${account('dpd', 1)}${account('pocztex', 1)}${wide ? add : ''}`,
+  };
+}
+
+function numbersScreen(c) {
+  const n = numbersParts(c, false);
+  return `<div class="screen light">${statusBar()}<div class="page">${n.title}${n.list}</div>${tabBar(c, 'numbers')}</div>`;
 }
 
 function widgetsScreen(c) {
@@ -201,10 +231,9 @@ function widgetsScreen(c) {
   </div></div>`;
 }
 
-function shareScreen(c) {
+function shareSheet(c, form) {
   const row = listRows(c).ready[0];
-  return `<div class="screen light">${statusBar()}${detailBody(c)}<div class="dim"></div>
-    <div class="sheet"><div class="grab"></div>
+  return `<div class="sheet${form ? ' form' : ''}">${form ? '' : '<div class="grab"></div>'}
       <div class="head"><h3>${esc(c.t('Udostępnij paczkę'))}</h3><div class="x">${ICON.x}</div></div>
       <div class="card">${parcelRow(c, { ...row, code: null, warn: false })}
         <div class="kv"><span>${esc(c.t('Punkt odbioru'))}</span><b>WAW123M</b></div>
@@ -215,19 +244,26 @@ function shareScreen(c) {
       <div class="buttons"><div class="btn accent">${ICON.send}<span>${esc(c.t('Wyślij do aplikacji'))}</span></div></div>
       <div class="buttons" style="margin-top:8px"><div class="btn">${ICON.text}<span>${esc(c.t('Jako tekst'))}</span></div><div class="btn">${ICON.qrmini}<span>${esc(c.t('Kod QR'))}</span></div></div>
       <div class="note">${esc(c.t('Kto ma kod odbioru, może odebrać paczkę. Wysyłaj go tylko zaufanej osobie.'))}</div>
-    </div></div>`;
+    </div>`;
+}
+
+function shareScreen(c) {
+  return `<div class="screen light">${statusBar()}${detailBody(c)}<div class="dim"></div>${shareSheet(c, false)}</div>`;
+}
+
+function lockOverlay(c, method) {
+  return `<div class="lock"><div class="mark">${c.icon}</div><h3>${esc(c.t('Aplikacja jest zablokowana'))}</h3>
+      <div class="btn primary">${ICON.padlock}<span>${esc(c.tf('Odblokuj przez %@', method))}</span></div></div>`;
 }
 
 function lockScreen(c) {
   const blurred = listScreen(c, 'dark').replace('<div class="screen dark">', '<div class="blurlist">');
-  return `<div class="screen dark">${blurred}${statusBar()}
-    <div class="lock"><div class="mark">${c.icon}</div><h3>${esc(c.t('Aplikacja jest zablokowana'))}</h3>
-      <div class="btn primary">${ICON.padlock}<span>${esc(c.tf('Odblokuj przez %@', 'Face ID'))}</span></div></div></div>`;
+  return `<div class="screen dark">${blurred}${statusBar()}${lockOverlay(c, 'Face ID')}</div>`;
 }
 
 // Ekran blokady z trzema przypomnieniami aplikacji. Tytuły i treści składają się z tych samych tekstów,
 // z których buduje je aplikacja (Notifications.swift): punkt w pobliżu, powrót do domu, termin odbioru.
-function remindersScreen(c) {
+function reminderParts(c) {
   const p = profiles(c);
   const rows = listRows(c).ready;
   const point = 'WAW123M';
@@ -236,30 +272,116 @@ function remindersScreen(c) {
   const card = (when, title, subtitle, lines) => `<div class="notif"><div class="ic">${c.icon}</div><div class="tx">
     <div class="top"><b>${esc(title)}</b><span>${esc(when)}</span></div>
     ${subtitle ? `<div class="sub">${esc(subtitle)}</div>` : ''}${lines.map((line) => `<p>${esc(line)}</p>`).join('')}</div></div>`;
-  return `<div class="screen dark"><div class="lockwall"><div class="wallmap">${mapDrawing(true)}</div>${statusBar()}
-    <div class="lockhead">${ICON.padlock}<div class="date">${esc(date)}</div><div class="bigtime">9:41</div></div>
-    <div class="notifs">
+  return {
+    head: `<div class="lockhead">${ICON.padlock}<div class="date">${esc(date)}</div><div class="bigtime">9:41</div></div>`,
+    cards: `<div class="notifs">
       ${card(c.t('teraz'), c.plural('parcels.waiting.nearby', 1), null,
         [`InPost · ${point}`, rows[0].title, c.tf('Odbierz do: %@', c.tf('date.day.time', today, '13:16'))])}
       ${card(c.tf('%@ min temu', '25'), `${CARRIERS.dpd.name} · ${c.t('Odbierz paczkę')}`, p.family.name,
         [rows[1].title, `${c.tf('Termin odbioru mija %@', c.tf('date.day.time', c.t('jutro'), '18:00'))} · ${DPD_POINT}`])}
       ${card(c.t('wczoraj'), c.plural('parcels.to.collect', 2), null, [`InPost · ${point}`, `${CARRIERS.dpd.name} · ${DPD_POINT}`])}
-    </div>
-    <div class="lockfoot"><div class="lbtn">${ICON.torch}</div><div class="lbtn">${ICON.camera}</div></div>
-    <div class="homebar"></div>
+    </div>`,
+    foot: `<div class="lockfoot"><div class="lbtn">${ICON.torch}</div><div class="lbtn">${ICON.camera}</div></div>
+    <div class="homebar"></div>`,
+  };
+}
+
+function remindersScreen(c) {
+  const r = reminderParts(c);
+  return `<div class="screen dark"><div class="lockwall"><div class="wallmap">${mapDrawing(true)}</div>${statusBar()}
+    ${r.head}${r.cards}${r.foot}
   </div></div>`;
+}
+
+// ---------- szerokie ekrany: iPad (1032 x 1376 pt) i otwarty iPhone Duo (951 x 669 pt) ----------
+// `kind` to klasa ekranu: `pad` albo `fold`. Układ jak w aplikacji na szerokim ekranie: lista i szczegóły obok
+// siebie, formularze w wąskiej kolumnie na środku, arkusze jako karta na środku ekranu.
+
+function wideTabs(c, kind, active) {
+  if (kind !== 'pad') return tabBar(c, active);
+  const tabs = [['parcels', c.t('Paczki')], ['numbers', c.t('Numery')], ['settings', c.t('Ustawienia')]];
+  return `<div class="toptabs">${tabs.map(([id, label]) => `<span class="${id === active ? 'on' : ''}">${esc(label)}</span>`).join('')}</div>`;
+}
+
+function splitBody(c, dark) {
+  const d = detailParts(c, dark);
+  return `<div class="split">
+    <div class="sidebar">${listColumn(c, 0)}</div>
+    <div class="detail"><div class="navrow"><span></span><div class="round">${ICON.dots}</div></div>
+      ${d.header}${d.card}${d.track}${d.map}${d.history}</div>
+  </div>`;
+}
+
+function splitScreen(c, kind, theme) {
+  return `<div class="screen ${theme} ${kind}">${statusBar()}${splitBody(c, theme === 'dark')}${wideTabs(c, kind, 'parcels')}</div>`;
+}
+
+function wideNumbersScreen(c, kind) {
+  const n = numbersParts(c, true);
+  return `<div class="screen light ${kind}">${statusBar()}<div class="widepage">${n.title}<div class="column">${n.list}</div></div>${wideTabs(c, kind, 'numbers')}</div>`;
+}
+
+function wideRemindersScreen(c, kind) {
+  const r = reminderParts(c);
+  return `<div class="screen dark ${kind}"><div class="lockwall"><div class="wallmap">${mapDrawing(true)}</div>${statusBar()}
+    ${r.head}${r.cards}${r.foot}
+  </div></div>`;
+}
+
+// Szczegóły na całą szerokość (lista schowana): dwie kolumny — kod i postęp po lewej, mapa i historia po prawej.
+function wideDetailScreen(c, kind) {
+  const d = detailParts(c, false);
+  return `<div class="screen light ${kind}">${statusBar()}<div class="widedetail">
+    <div class="navrow"><div class="round">${ICON.sidebar}</div><div class="round">${ICON.dots}</div></div>
+    ${d.header}
+    <div class="cols"><div>${d.card}${d.track}${d.actions}</div><div>${d.map}${d.history}</div></div>
+  </div>${wideTabs(c, kind, 'parcels')}</div>`;
+}
+
+function wideWidgetsScreen(c, kind) {
+  const rows = listRows(c);
+  const wrow = (r) => `<div class="wrow">${tile(r.carrier, 'small')}<span class="t">${esc(r.title)}</span><span class="d">${esc(r.text)}</span></div>`;
+  const blank = '<div class="app"><div class="ic"></div></div>';
+  const own = `<div class="app own"><div class="ic">${c.icon}</div>Multi Parcels</div>`;
+  const count = kind === 'pad' ? [3, 20] : [2, 6];
+  return `<div class="screen dark ${kind}"><div class="home">${statusBar()}
+    <div class="widgets">
+      <div class="widget"><div class="wl">${STATUS.ready}<span>${esc(c.t('Do odbioru'))}</span></div><div class="num">2</div>
+        <div class="wt">${esc(rows.ready[0].title)}</div><div class="wd">${esc(rows.ready[0].text)}</div></div>
+      <div class="widget darkw"><div class="wl">${STATUS.transit}<span>${esc(c.t('W drodze'))}</span></div><div class="num">5</div>
+        <div class="wt">${esc(rows.delivery[0].title)}</div><div class="wd">${esc(rows.delivery[0].text)}</div></div>
+      <div class="widget wide"><div class="wbar"><b>${esc(c.t('Paczki'))}</b><span>${esc(c.plural('parcels', 7))}</span></div>
+        ${wrow(rows.ready[0])}${wrow(rows.ready[1])}${wrow(rows.delivery[0])}</div>
+    </div>
+    <div class="apps">${blank.repeat(count[0])}${own}${blank.repeat(count[1])}</div>
+    <div class="dock">${'<div class="ic"></div>'.repeat(kind === 'pad' ? 7 : 5)}</div>
+  </div></div>`;
+}
+
+function wideShareScreen(c, kind) {
+  return `<div class="screen light ${kind}">${statusBar()}${splitBody(c, false)}${wideTabs(c, kind, 'parcels')}<div class="dim"></div>${shareSheet(c, true)}</div>`;
+}
+
+function wideLockScreen(c, kind) {
+  // iPhone Duo ma Touch ID w przycisku bocznym, iPad Pro — Face ID.
+  return `<div class="screen dark ${kind}"><div class="blurlist">${splitBody(c, true)}${wideTabs(c, kind, 'parcels')}</div>${statusBar()}
+    ${lockOverlay(c, kind === 'fold' ? 'Touch ID' : 'Face ID')}</div>`;
+}
+
+function formats(phone, wide) {
+  return { iphone: phone, ipad: (c) => wide(c, 'pad'), duo: (c) => wide(c, 'fold') };
 }
 
 // Kolejność plansz = kolejność w App Store. `raw` to nazwa prawdziwego zrzutu z ci/screenshots.sh,
 // którym można zastąpić makietę (compose.js --raw <katalog>).
 const SLIDES = [
-  { id: 'list', raw: 'list-light', glow: ['#6D77F2', '#3DB37A'], turn: 0, screen: (c) => listScreen(c, 'light') },
-  { id: 'numbers', raw: 'numbers-light', glow: ['#0A84FF', '#F0B429'], turn: 240, screen: numbersScreen },
-  { id: 'reminders', raw: null, glow: ['#F0B429', '#3DB37A'], turn: 150, screen: remindersScreen },
-  { id: 'code', raw: 'detail-light', glow: ['#F0B429', '#6D77F2'], turn: 120, screen: detailScreen },
-  { id: 'widgets', raw: null, glow: ['#3DB37A', '#6D77F2'], turn: 60, screen: widgetsScreen },
-  { id: 'share', raw: 'share-light', glow: ['#6D77F2', '#F0B429'], turn: 180, screen: shareScreen },
-  { id: 'lock', raw: 'lock-dark', glow: ['#3DB37A', '#F0B429'], turn: 300, screen: lockScreen },
+  { id: 'list', raw: 'list-light', glow: ['#6D77F2', '#3DB37A'], turn: 0, screens: formats((c) => listScreen(c, 'light'), (c, kind) => splitScreen(c, kind, 'light')) },
+  { id: 'numbers', raw: 'numbers-light', glow: ['#0A84FF', '#F0B429'], turn: 240, screens: formats(numbersScreen, wideNumbersScreen) },
+  { id: 'reminders', raw: null, glow: ['#F0B429', '#3DB37A'], turn: 150, screens: formats(remindersScreen, wideRemindersScreen) },
+  { id: 'code', raw: 'detail-light', glow: ['#F0B429', '#6D77F2'], turn: 120, screens: formats(detailScreen, wideDetailScreen) },
+  { id: 'widgets', raw: null, glow: ['#3DB37A', '#6D77F2'], turn: 60, screens: formats(widgetsScreen, wideWidgetsScreen) },
+  { id: 'share', raw: 'share-light', glow: ['#6D77F2', '#F0B429'], turn: 180, screens: formats(shareScreen, wideShareScreen) },
+  { id: 'lock', raw: 'lock-dark', glow: ['#3DB37A', '#F0B429'], turn: 300, screens: formats(lockScreen, wideLockScreen) },
 ];
 
 module.exports = { SLIDES, esc };

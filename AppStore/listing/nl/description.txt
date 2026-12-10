@@ -13,7 +13,8 @@ WAT DE APP KAN
 - Verzonden pakketten en retouren naast de pakketten die je ontvangt
 - Een pakket volgen met het trackingnummer als je geen account bij de vervoerder hebt
 - Een pakket delen met iemand anders - met of zonder afhaalcode
-- Widgets voor het beginscherm en het toegangsscherm, vergrendeling met Face ID
+- Widgets voor het beginscherm en het toegangsscherm, vergrendeling met Face ID of Touch ID
+- iPhone, iPhone Duo en iPad: op een groot scherm staan de lijst en de pakketdetails naast elkaar
 - 23 talen
 
 VERVOERDERS

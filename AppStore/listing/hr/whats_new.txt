@@ -1,5 +1,7 @@
+- Verzija za iPad i iPhone Duo - popis i pojedinosti paketa jedno uz drugo
+- Vodoravni prikaz na iPhoneu
 - Dijeljenje paketa s drugom osobom - kao datoteka, poruka ili QR kôd
-- Zaključavanje aplikacije uz Face ID
+- Zaključavanje aplikacije uz Face ID ili Touch ID
 - 23 jezika sučelja
 - Postavke posložene po kategorijama
 - Uvodni vodič pri prvom pokretanju

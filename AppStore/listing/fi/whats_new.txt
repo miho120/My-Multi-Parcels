@@ -1,5 +1,7 @@
+- Nyt myös iPadille ja iPhone Duolle - lista ja paketin tiedot vierekkäin
+- Vaakanäkymä iPhonessa
 - Paketin jakaminen toiselle - tiedostona, viestinä tai QR-koodilla
-- Sovelluksen lukitus Face ID:llä
+- Sovelluksen lukitus Face ID:llä tai Touch ID:llä
 - 23 käyttöliittymäkieltä
 - Asetukset järjestetty luokkiin
 - Esittely ensimmäisellä käynnistyskerralla

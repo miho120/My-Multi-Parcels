@@ -13,7 +13,8 @@ CE ȘTIE SĂ FACĂ
 - Coletele trimise și retururile, alături de cele pe care le primiți
 - Urmărire după numărul coletului, când nu aveți cont la transportator
 - Partajarea unui colet cu altcineva - cu sau fără codul de ridicare
-- Widgeturi pe ecranul principal și pe ecranul de blocare, blocare cu Face ID
+- Widgeturi pe ecranul principal și pe ecranul de blocare, blocare cu Face ID sau Touch ID
+- iPhone, iPhone Duo și iPad: pe ecran mare, lista și detaliile coletului una lângă alta
 - 23 de limbi
 
 TRANSPORTATORI

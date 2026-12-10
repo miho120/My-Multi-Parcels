@@ -13,7 +13,8 @@ MITÄ SOVELLUS OSAA
 - Lähetetyt paketit ja palautukset saapuvien rinnalla
 - Seuranta seurantakoodilla, kun sinulla ei ole tiliä kuljetusyhtiöllä
 - Paketin jakaminen toiselle - noutokoodin kanssa tai ilman
-- Widgetit Koti-valikossa ja lukitulla näytöllä, Face ID -lukitus
+- Widgetit Koti-valikossa ja lukitulla näytöllä, Face ID- tai Touch ID -lukitus
+- iPhone, iPhone Duo ja iPad: isolla näytöllä lista ja paketin tiedot vierekkäin
 - 23 kieltä
 
 KULJETUSYHTIÖT

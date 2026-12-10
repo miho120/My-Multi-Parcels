@@ -13,7 +13,8 @@ COSA FA
 - Pacchi spediti e resi accanto a quelli in arrivo
 - Tracciamento per numero, quando non hai un account presso il corriere
 - Condivisione di un pacco con un’altra persona - con o senza codice di ritiro
-- Blocco app con Face ID, widget per la schermata Home e la schermata di blocco
+- Blocco app con Face ID o Touch ID, widget per la schermata Home e la schermata di blocco
+- iPhone, iPhone Duo e iPad: su schermo grande, elenco e dettagli del pacco affiancati
 - 23 lingue
 
 CORRIERI

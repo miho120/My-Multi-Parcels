@@ -1,5 +1,7 @@
+- Versioon iPadile ja iPhone Duole - loend ja paki üksikasjad kõrvuti
+- Rõhtpaigutus iPhone’is
 - Paki jagamine kellegi teisega - faili, sõnumi või QR-koodiga
-- Rakenduse lukk Face ID-ga
+- Rakenduse lukk Face ID või Touch ID-ga
 - Kasutajaliides 23 keeles
 - Seaded on jaotatud kategooriatesse
 - Tutvustus esimesel käivitamisel

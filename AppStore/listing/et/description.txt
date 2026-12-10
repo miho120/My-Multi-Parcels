@@ -13,7 +13,8 @@ MIDA RAKENDUS OSKAB
 - Saadetud pakid ja tagastused saabuvate kõrval
 - Jälgimine jälgimisnumbri järgi, kui sul vedaja juures kontot pole
 - Paki jagamine kellegi teisega - uksekoodiga või ilma
-- Vidinad avakuval ja lukustuskuval, Face ID lukk
+- Vidinad avakuval ja lukustuskuval, Face ID või Touch ID lukk
+- iPhone, iPhone Duo ja iPad: suurel ekraanil on loend ja paki üksikasjad kõrvuti
 - 23 keelt
 
 VEDAJAD

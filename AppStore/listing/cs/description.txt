@@ -13,7 +13,8 @@ CO UMÍ
 - Odeslané zásilky a vratky vedle příchozích
 - Sledování podle čísla zásilky, když u dopravce nemáte účet
 - Sdílení zásilky s někým dalším - s výdejním kódem i bez něj
-- Widgety na ploše a zamčené obrazovce, zámek pomocí Face ID
+- Widgety na ploše a zamčené obrazovce, zámek pomocí Face ID nebo Touch ID
+- iPhone, iPhone Duo a iPad: na velké obrazovce seznam a podrobnosti zásilky vedle sebe
 - 23 jazyků
 
 DOPRAVCI

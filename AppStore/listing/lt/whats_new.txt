@@ -1,5 +1,7 @@
+- Versija, skirta „iPad“ ir „iPhone Duo“ - sąrašas ir siuntos informacija greta
+- Gulsčias vaizdas „iPhone“
 - Siuntos bendrinimas su kitu žmogumi - failu, žinute arba QR kodu
-- Programos užraktas su „Face ID“
+- Programos užraktas su „Face ID“ arba „Touch ID“
 - 23 sąsajos kalbos
 - Nustatymai suskirstyti į kategorijas
 - Įvadas pirmą kartą atidarius programą

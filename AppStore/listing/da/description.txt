@@ -13,7 +13,8 @@ DET KAN APPEN
 - Sendte pakker og returpakker ved siden af dem, du modtager
 - Track & trace med pakkenummer, når du ikke har en konto hos transportøren
 - Del en pakke med en anden - med eller uden afhentningskode
-- Widgets til hjemmeskærmen og den låste skærm, lås med Face ID
+- Widgets til hjemmeskærmen og den låste skærm, lås med Face ID eller Touch ID
+- iPhone, iPhone Duo og iPad: på stor skærm vises listen og pakkens detaljer side om side
 - 23 sprog
 
 TRANSPORTØRER

@@ -1,9 +1,12 @@
-/* Grafiki do App Store: plansza 1320 x 2868 (iPhone 6,9 cala) z własną ramką telefonu i makietą ekranu.
-   Ekran telefonu jest zbudowany w punktach (402 x 874) i powiększony przez `zoom`. Wszystko tutaj jest
-   własne: ramka, ikony, mapa i tło. Kroje: Inter, Inter Display, JetBrains Mono (licencja OFL). */
+/* Grafiki do App Store w trzech formatach (rozmiar planszy ustawia compose.js, klasa `f-<format>` na body):
+     iphone  1320 x 2868  ekran 402 x 874 pt
+     ipad    2064 x 2752  ekran 1032 x 1376 pt (iPad 13 cali, pionowo; dół urządzenia wychodzi poza planszę)
+     duo     2853 x 2007  ekran 951 x 669 pt (iPhone Duo, otwarty ekran wewnętrzny)
+   Ekran jest zbudowany w punktach i powiększony przez `zoom`. Wszystko tutaj jest własne: ramki urządzeń,
+   ikony, mapa i tło. Kroje: Inter, Inter Display, JetBrains Mono (licencja OFL). */
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { width: 1320px; height: 2868px; overflow: hidden; }
+html, body { overflow: hidden; }
 body {
   font-family: "Inter", "DejaVu Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -15,6 +18,8 @@ body {
 /* ---------- plansza ---------- */
 .canvas { position: absolute; inset: 0; overflow: hidden; background: #101011; }
 .glow { position: absolute; border-radius: 50%; filter: blur(230px); opacity: .6; }
+.glow.g1 { left: -420px; top: -760px; width: 1900px; height: 1500px; }
+.glow.g2 { right: -520px; top: 1560px; width: 1300px; height: 1300px; opacity: .4; }
 .ring { position: absolute; left: 50%; top: 1730px; width: 1900px; height: 1900px; margin: -950px 0 0 -950px; opacity: .92; }
 .grain { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,16,17,0) 0%, rgba(16,16,17,0) 55%, rgba(16,16,17,.55) 100%); }
 
@@ -39,6 +44,41 @@ body {
 .phone .glass { width: 1005px; height: 2185px; border-radius: 146px; overflow: hidden; background: #000; position: relative; }
 .phone .island { position: absolute; left: 50%; top: 28px; width: 310px; height: 92px; margin-left: -155px; border-radius: 46px; background: #000; z-index: 50; }
 .phone img.raw { width: 1005px; height: 2185px; object-fit: cover; display: block; }
+
+/* ---------- iPad: plansza i ramka ---------- */
+.f-ipad .glow.g1 { left: -500px; top: -900px; width: 2900px; height: 1800px; }
+.f-ipad .glow.g2 { right: -700px; top: 1500px; width: 1900px; height: 1700px; }
+.f-ipad .ring { top: 2040px; width: 3060px; height: 3060px; margin: -1530px 0 0 -1530px; }
+.f-ipad .caption { left: 130px; right: 130px; top: 150px; }
+.f-ipad .caption p { margin-top: 40px; max-width: 1660px; }
+.tablet {
+  position: absolute; left: 50%; top: 700px; width: 1866px; height: 2468px; margin-left: -933px;
+  border-radius: 74px; padding: 30px;
+  background: linear-gradient(145deg, #3b3b40 0%, #17171a 30%, #0b0b0c 70%, #2a2a2e 100%);
+  box-shadow: 0 90px 160px rgba(0,0,0,.55), 0 0 0 2px rgba(255,255,255,.07);
+}
+.tablet .glass { width: 1806px; height: 2408px; border-radius: 46px; overflow: hidden; background: #000; position: relative; }
+
+/* ---------- iPhone Duo: plansza i ramka otwartego telefonu ---------- */
+.f-duo .glow.g1 { left: -300px; top: -1000px; width: 3300px; height: 1600px; }
+.f-duo .glow.g2 { right: -500px; top: 1100px; width: 1500px; height: 1300px; }
+.f-duo .ring { top: 1900px; width: 3580px; height: 3580px; margin: -1790px 0 0 -1790px; }
+.f-duo .grain { background: linear-gradient(180deg, rgba(16,16,17,0) 0%, rgba(16,16,17,0) 70%, rgba(16,16,17,.45) 100%); }
+.f-duo .caption { left: 150px; right: 150px; top: 84px; }
+.f-duo .caption p { margin-top: 22px; max-width: 2300px; }
+.foldable {
+  position: absolute; left: 50%; top: 424px; width: 2132px; height: 1512px; margin-left: -1066px;
+  border-radius: 96px; padding: 20px;
+  background: linear-gradient(145deg, #3b3b40 0%, #17171a 30%, #0b0b0c 70%, #2a2a2e 100%);
+  box-shadow: 0 70px 140px rgba(0,0,0,.55), 0 0 0 2px rgba(255,255,255,.07);
+}
+.foldable .glass { width: 2092px; height: 1472px; border-radius: 78px; overflow: hidden; background: #000; position: relative; }
+/* Zawias: przerwa w ramce u góry i u dołu oraz ledwie widoczne zgięcie ekranu. */
+.foldable::before, .foldable::after { content: ""; position: absolute; left: 50%; width: 4px; margin-left: -2px; height: 20px; background: rgba(0,0,0,.7); box-shadow: 1px 0 0 rgba(255,255,255,.08); }
+.foldable::before { top: 0; }
+.foldable::after { bottom: 0; }
+.foldable .glass::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 64px; margin-left: -32px; z-index: 60; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.02) 42%, rgba(255,255,255,.03) 58%, rgba(0,0,0,0) 100%); }
 
 /* ---------- ekran aplikacji (punkty) ---------- */
 .screen { zoom: 2.5; width: 402px; height: 874px; position: relative; overflow: hidden; font-size: 16px; }
@@ -229,3 +269,104 @@ body {
 .lbtn { width: 52px; height: 52px; border-radius: 26px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; }
 .lbtn svg { width: 22px; height: 22px; }
 .homebar { position: absolute; left: 50%; bottom: 9px; width: 140px; height: 5px; margin-left: -70px; border-radius: 3px; background: rgba(255,255,255,.85); }
+
+/* ---------- szerokie ekrany: iPad (klasa pad) i otwarty iPhone Duo (klasa fold) ---------- */
+.screen.pad { zoom: 1.75; width: 1032px; height: 1376px; }
+.screen.fold { zoom: 2.2; width: 951px; height: 669px; }
+.pad .statusbar, .fold .statusbar { height: 30px; }
+.pad .statusbar .time, .fold .statusbar .time { left: 28px; top: 8px; font-size: 14.5px; }
+.pad .statusbar svg, .fold .statusbar svg { right: 24px; top: 10px; height: 11.5px; width: 67px; }
+
+/* Pasek kart iPada: pływająca kapsuła u góry ekranu. */
+.toptabs { position: absolute; left: 50%; top: 34px; transform: translateX(-50%); height: 44px; padding: 4px; border-radius: 22px; display: flex; z-index: 30;
+  background: rgba(250,250,251,.88); border: 1px solid rgba(0,0,0,.06); box-shadow: 0 6px 24px rgba(0,0,0,.1); backdrop-filter: blur(18px); }
+.screen.dark .toptabs { background: rgba(38,38,41,.88); border-color: rgba(255,255,255,.08); }
+.toptabs span { height: 36px; line-height: 36px; padding: 0 18px; border-radius: 18px; font-size: 15px; font-weight: 600; white-space: nowrap; color: var(--ink); }
+.toptabs span.on { background: rgba(0,0,0,.07); }
+.screen.dark .toptabs span.on { background: rgba(255,255,255,.12); }
+
+/* Lista i szczegóły obok siebie. */
+.split { position: absolute; inset: 0; display: flex; }
+.sidebar { flex: none; width: 392px; margin: 8px 0 8px 8px; padding: 84px 16px 0; border-radius: 28px; overflow: hidden; position: relative;
+  background: var(--bg); border: 1px solid var(--line); box-shadow: 0 8px 40px rgba(0,0,0,.1); }
+.fold .sidebar { width: 372px; padding-top: 38px; }
+.row.sel { margin: 0 -8px; padding: 0 8px; border-radius: 13px; background: var(--chip); }
+.detail { flex: 1; min-width: 0; padding: 84px 28px 0; position: relative; }
+.fold .detail { padding: 38px 24px 0; }
+.detail .navrow { height: 44px; }
+.detail .carrierline { margin-top: 4px; }
+
+.events { margin-top: 12px; }
+.event { display: flex; gap: 12px; padding-bottom: 14px; position: relative; }
+.event i { flex: none; width: 9px; height: 9px; border-radius: 5px; margin-top: 5px; background: var(--ink3); }
+.event.now i { background: var(--ink); box-shadow: 0 0 0 3px var(--chip); }
+.event:not(:last-child)::before { content: ""; position: absolute; left: 4px; top: 18px; bottom: 0; width: 1.5px; background: var(--line); }
+.event b { display: block; font-size: 14.5px; font-weight: 500; color: var(--ink2); }
+.event.now b { font-weight: 600; color: var(--ink); }
+.event span { display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink3); white-space: nowrap; }
+.actions { margin-top: 20px; border-radius: 16px; border: 1px solid var(--line); }
+.actions div { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 14px; font-size: 15.5px; font-weight: 500; }
+.actions div + div { border-top: 1px solid var(--line); }
+.actions svg { width: 17px; height: 17px; flex: none; color: var(--ink2); }
+.actions span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Szczegóły na całą szerokość: dwie kolumny. */
+.widedetail { position: absolute; inset: 0; padding: 84px 28px 0; }
+.fold .widedetail { padding: 38px 28px 0; }
+.widedetail .navrow { height: 44px; }
+.widedetail .carrierline { margin-top: 4px; }
+.cols { display: flex; gap: 28px; margin-top: 4px; }
+.cols > div { flex: 1; min-width: 0; }
+.cols .maphead { margin-top: 18px; }
+.cols .map { height: 260px; }
+.fold .cols .map { height: 168px; }
+.cols .events { margin-top: 14px; }
+
+/* Numery: wąska kolumna na środku. */
+.widepage { position: absolute; inset: 0; padding: 84px 28px 0; }
+.fold .widepage { padding: 38px 28px 0; }
+.widepage .column { max-width: 680px; margin: 0 auto; }
+
+/* Arkusz jako karta na środku ekranu. */
+.sheet.form { left: 50%; right: auto; bottom: auto; top: 250px; width: 520px; margin-left: -260px; border-radius: 30px; padding: 18px 22px 24px; box-shadow: 0 30px 90px rgba(0,0,0,.32); }
+.fold .sheet.form { top: 50%; width: 500px; margin-left: -250px; transform: translateY(-50%); padding: 12px 20px 16px; }
+.fold .sheet.form .head { margin-top: 4px; }
+.fold .sheet.form .card { margin-top: 10px; }
+.fold .sheet.form .toggle { padding: 9px 2px; }
+.fold .sheet.form .buttons { margin-top: 12px; }
+.fold .sheet.form .note { margin-top: 8px; }
+.pad .dim, .fold .dim { z-index: 35; }
+.pad .sheet, .fold .sheet { z-index: 40; }
+
+/* Blokada na szerokim ekranie. */
+.pad .lock { padding-bottom: 220px; }
+
+/* Ekran początkowy iPada: widżety w jednym rzędzie, pod nimi siatka ikon. */
+.pad .widgets { left: 96px; right: 96px; top: 84px; grid-template-columns: 188px 188px 1fr; gap: 26px; }
+.pad .widget { height: 188px; border-radius: 28px; padding: 17px; }
+.pad .widget.wide { grid-column: auto; }
+.pad .apps { left: 96px; right: 96px; top: 330px; grid-template-columns: repeat(6, 1fr); row-gap: 44px; }
+.pad .app, .pad .app .ic, .pad .dock .ic { width: 68px; }
+.pad .app .ic, .pad .dock .ic { height: 68px; border-radius: 17px; }
+.pad .app .ic svg { width: 68px; height: 68px; }
+.pad .app.own { width: 96px; margin: 0 -14px; }
+.pad .dock { left: 50%; right: auto; width: 640px; margin-left: -320px; bottom: 22px; height: 96px; }
+
+/* Ekran początkowy otwartego iPhone'a Duo: widżety po lewej stronie zgięcia, ikony po prawej. */
+.fold .widgets { left: 52px; right: auto; width: 372px; top: 64px; gap: 16px; }
+.fold .widget { height: 178px; }
+.fold .apps { left: auto; right: 58px; width: 360px; top: 76px; grid-template-columns: repeat(3, 1fr); row-gap: 30px; }
+.fold .dock { left: 50%; right: auto; width: 430px; margin-left: -215px; bottom: 16px; height: 86px; }
+
+/* Ekran blokady: zegar u góry, powiadomienia w kolumnie (iPad) albo zegar i powiadomienia po dwóch stronach zgięcia (Duo). */
+.pad .lockhead { top: 110px; }
+.pad .lockhead .bigtime { font-size: 132px; letter-spacing: -4px; }
+.pad .lockhead .date { font-size: 24px; }
+.pad .wallmap { top: 200px; height: 760px; }
+.pad .notifs { left: 50%; right: auto; width: 480px; margin-left: -240px; bottom: auto; top: 520px; gap: 11px; }
+.pad .lockfoot { left: 70px; right: 70px; bottom: 60px; }
+.fold .wallmap { top: 60px; height: 540px; right: 46%; }
+.fold .lockhead { left: 0; right: 50%; top: 170px; }
+.fold .lockhead .bigtime { font-size: 118px; }
+.fold .notifs { left: 50%; right: 36px; margin-left: 20px; bottom: auto; top: 50%; transform: translateY(-50%); }
+.fold .lockfoot { left: 54px; right: 54px; bottom: 40px; }

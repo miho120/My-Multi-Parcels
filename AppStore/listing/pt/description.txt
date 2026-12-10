@@ -13,7 +13,8 @@ O QUE FAZ
 - Encomendas enviadas e devoluções ao lado das que recebe
 - Seguimento por número, quando não tem conta na transportadora
 - Partilha de uma encomenda com outra pessoa - com ou sem o código de recolha
-- Widgets no ecrã principal e no ecrã bloqueado, bloqueio com Face ID
+- Widgets no ecrã principal e no ecrã bloqueado, bloqueio com Face ID ou Touch ID
+- iPhone, iPhone Duo e iPad: no ecrã grande, a lista e os detalhes da encomenda lado a lado
 - 23 idiomas
 
 TRANSPORTADORAS

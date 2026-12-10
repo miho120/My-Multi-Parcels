@@ -1,5 +1,7 @@
+- Versión para iPad y iPhone Duo - lista y detalles del paquete lado a lado
+- Modo horizontal en iPhone
 - Compartir un paquete con otra persona - como archivo, por mensaje o con un código QR
-- Bloqueo de la app con Face ID
+- Bloqueo de la app con Face ID o Touch ID
 - Interfaz en 23 idiomas
 - Ajustes ordenados por categorías
 - Tutorial al abrir la app por primera vez

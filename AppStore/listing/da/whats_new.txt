@@ -1,5 +1,7 @@
+- Nu til iPad og iPhone Duo - liste og pakkedetaljer side om side
+- Liggende visning på iPhone
 - Del en pakke med en anden - som fil, som besked eller med en QR-kode
-- Applås med Face ID
+- Applås med Face ID eller Touch ID
 - Appen findes på 23 sprog
 - Indstillingerne er ordnet i kategorier
 - En kort introduktion, første gang du åbner appen

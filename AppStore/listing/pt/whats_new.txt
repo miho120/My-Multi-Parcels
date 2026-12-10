@@ -1,5 +1,7 @@
+- Versão para iPad e iPhone Duo - lista e detalhes da encomenda lado a lado
+- Modo horizontal no iPhone
 - Partilha de uma encomenda com outra pessoa - por ficheiro, mensagem ou código QR
-- Bloqueio da aplicação com Face ID
+- Bloqueio da aplicação com Face ID ou Touch ID
 - Interface em 23 idiomas
 - Definições organizadas por categorias
 - Tutorial na primeira utilização

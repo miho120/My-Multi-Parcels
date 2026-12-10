@@ -1,5 +1,7 @@
+- Nu ook voor iPad en iPhone Duo - lijst en pakketdetails naast elkaar
+- Liggende weergave op iPhone
 - Een pakket delen met iemand anders - als bestand, als bericht of met een QR-code
-- Appvergrendeling met Face ID
+- Appvergrendeling met Face ID of Touch ID
 - Interface in 23 talen
 - Instellingen ingedeeld in categorieën
 - Een korte introductie als je de app voor het eerst opent
