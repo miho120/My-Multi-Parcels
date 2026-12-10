@@ -52,14 +52,10 @@ API zamówień bez sesji
 API objednávok bez relácie
 Adres
 Adresa
-Adres zamieniają na współrzędne Mapy Apple. Sprawdź na mapie powyżej, czy znaleziony punkt to Twój dom.
-Adresu prevádzajú na súradnice Apple Mapy. Na mape vyššie skontrolujte, či je nájdený bod naozaj váš domov.
 Adresat nieobecny — kolejna próba następnego dnia roboczego
 Adresát nezastihnutý - ďalší pokus v nasledujúci pracovný deň
 Aktywne
 Aktívne
-Albo wpisz adres
-Alebo zadajte adresu
 Allegro — %@
 Allegro - %@
 Anulowana
@@ -530,8 +526,6 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odb
 Polohu blokujú obmedzenia tohto zariadenia. Použite výdajný kód na obrazovke balíkomatu.
 Mapa trasy w szczegółach
 Mapa trasy v podrobnostiach
-Mapa zapisanego miejsca
-Mapa uloženého miesta
 Mapy Apple
 Apple Mapy
 Mały
@@ -612,8 +606,6 @@ Nie teraz
 Teraz nie
 Nie udało się odczytać pliku konfiguracji
 Súbor s konfiguráciou sa nepodarilo načítať
-Nie udało się odczytać tego adresu.
-Túto adresu sa nepodarilo rozpoznať.
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Zdieľanú zásielku sa nepodarilo načítať - požiadajte o opätovné odoslanie.
 Nie udało się otworzyć skrytki.
@@ -796,8 +788,6 @@ Ogranicz animacje
 Obmedziť animácie
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Systémové okná (povolenia, hárok zdieľania) používajú jazyk nastavený pre aplikáciu v nastaveniach iPhonu.
-Okrąg na mapie to okolica, po wejściu w którą dostaniesz przypomnienie. Jej wielkość zmienisz w ustawieniach („Odległość od domu”).
-Kruh na mape je okolie, po vstupe do ktorého dostanete pripomienku. Jeho veľkosť zmeníte v nastaveniach („Vzdialenosť od domova“).
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Voliteľné. Údaje aplikácie z developer.ups.com (produkt Tracking) - UPS ich vydáva len držiteľom čísla účtu odosielateľa.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -938,6 +928,8 @@ Podgląd
 Náhľad
 Podgląd widżetu: %@
 Náhľad widgetu: %@
+Podpowiedzi adresów podają Mapy Apple.
+Návrhy adries poskytujú Apple Mapy.
 Podsumowanie i najbliższe paczki
 Súhrn a najbližšie zásielky
 Podłącz iPhone’a do samochodu z CarPlay.
@@ -1032,6 +1024,8 @@ Przerwano
 Prerušené
 Przesuwa przykładową paczkę do następnego etapu
 Posunie vzorovú zásielku do ďalšej fázy
+Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
+Posuňte mapu alebo klepnite na miesto a umiestnite špendlík. Kruh je okolie, v ktorom dostanete pripomienku.
 Przesyłka %@
 Zásielka %@
 Przesyłka dotarła do sortowni
@@ -1062,6 +1056,8 @@ Przewoźników połączysz w zakładce Konta
 Dopravcov pripojíte na karte Účty
 Przy wejściu do pasażu
 Pri vchode do pasáže
+Przybliż mapę, żeby ustawić pinezkę.
+Priblížte mapu, aby ste mohli umiestniť špendlík.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
 Tlačidlo funguje do %@ od balíkomatu. Aplikácia pošle dopravcovi číslo zásielky a vašu skutočnú polohu - tým istým neoficiálnym spojením, aké používa jeho aplikácia. Ak by sa niečo pokazilo, zadajte výdajný kód na obrazovke balíkomatu.
 Przygotowana do nadania
@@ -1200,8 +1196,6 @@ Status nieznany
 Neznámy stav
 Statusy odświeżają się razem z aplikacją; terminy („dziś”, „jutro”) widżet przelicza sam.
 Stavy sa obnovujú spolu s aplikáciou; termíny („dnes“, „zajtra“) si widget prepočítava sám.
-Stań w domu albo tuż przed nim i zapisz pozycję telefonu.
-Postavte sa doma alebo tesne pred domom a uložte polohu telefónu.
 Strona %@ %@ (%@)
 Stránka %@ %@ (%@)
 Strona przewoźnika
@@ -1458,6 +1452,10 @@ Wybierz Multi Parcels i rozmiar.
 Vyberte Multi Parcels a veľkosť.
 Wybierz paczkę
 Vyberte zásielku
+Wybrane miejsce
+Vybrané miesto
+Wyczyść
+Vymazať
 Wyczyść dziennik
 Vymazať denník
 Wyczyść filtry
@@ -1526,6 +1524,8 @@ Zablokuj aplikację
 Uzamknite aplikáciu
 Zacznij od numeru telefonu
 Začnite telefónnym číslom
+Zacznij pisać adres i wybierz go z podpowiedzi.
+Začnite písať adresu a vyberte ju z návrhov.
 Zaczynamy
 Začíname
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
@@ -1604,8 +1604,6 @@ Zmieniono termin doręczenia
 Termín doručenia zmenený
 Zmień nazwę
 Premenovať
-Znajdź adres
-Nájsť adresu
 Zobacz, jak to działa
 Pozrite sa, ako to funguje
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.

@@ -5,138 +5,410 @@ import UIKit
 import ParcelKit
 import ParcelAppCore
 
-/// Miejsce „dom” dla przypomnienia po powrocie: bieżąca pozycja albo wpisany adres.
-/// Zapisywane tylko na tym urządzeniu — nie trafia do iCloud ani do eksportu konfiguracji.
+/// Miejsce „dom” dla przypomnienia po powrocie: pinezka na mapie z okręgiem okolicy.
+///
+/// Pinezka stoi zawsze na środku mapy — ustawia się ją, przesuwając mapę, dotykając miejsca, wybierając adres
+/// z podpowiedzi albo bieżącą pozycję telefonu. Nic nie zapisuje się samo: przesuwanie mapy to tylko oglądanie,
+/// dopóki użytkownik nie dotknie „Zapisz”.
+/// Miejsce zostaje wyłącznie na tym urządzeniu — nie trafia do iCloud ani do eksportu konfiguracji.
 struct HomePlaceScreen: View {
     @Environment(AppStore.self) private var store
     @Environment(LocationService.self) private var location
     @Environment(\.openURL) private var openURL
+    @Environment(\.motionEnabled) private var motionEnabled
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
-    @State private var address: String = ""
-    @State private var isLocating: Bool = false
+    @State private var completer: AddressCompleter = AddressCompleter()
+    @State private var query: String = ""
     @State private var isSearching: Bool = false
+    @State private var isResolving: Bool = false
+    @FocusState private var searchFocused: Bool
+
+    @State private var camera: MapCameraPosition = .automatic
+    /// Miejsce pod pinezką, czyli środek mapy.
+    @State private var center: GeoPoint = HomePlacePicker.fallbackCenter
+    @State private var cameraDistance: Double = 0
+    /// Wysokość widocznego kadru w metrach.
+    @State private var visibleSpan: Double = HomePlacePicker.fallbackSpan
+    /// Pozycja suwaka promienia (indeks w `AppSettings.homeRadiusOptions`).
+    @State private var radiusStep: Double = 0
+    /// Opis adresu i punkt, dla którego został ustalony.
+    @State private var label: String?
+    @State private var labelPoint: GeoPoint?
+    @State private var labelTask: Task<Void, Never>?
+    /// Mapa pokazuje już jakieś konkretne miejsce (dom, pozycję telefonu albo wybór użytkownika), a nie cały kraj.
+    @State private var hasAnchor: Bool = false
+    @State private var didStart: Bool = false
+    @State private var isLocating: Bool = false
     @State private var message: String?
+    @State private var offersSystemSettings: Bool = false
     @State private var savedCount: Int = 0
 
-    private var trimmedAddress: String {
-        address.trimmingCharacters(in: .whitespacesAndNewlines)
+    private var radius: Int {
+        HomePlacePicker.radius(at: Int(radiusStep.rounded()))
+    }
+
+    private var canPlace: Bool {
+        HomePlacePicker.canPlace(visibleSpan: visibleSpan)
+    }
+
+    private var hasChanges: Bool {
+        HomePlacePicker.hasChanges(saved: store.homePlace, savedRadius: store.settings.homeRadius, center: center, radius: radius)
+    }
+
+    /// Opis adresu tylko wtedy, gdy nadal dotyczy miejsca pod pinezką.
+    private var shownLabel: String? {
+        HomePlacePicker.labelStillFits(anchor: labelPoint, center: center) ? label : nil
+    }
+
+    private var trimmedQuery: String {
+        query.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     var body: some View {
-        Form {
-            currentSection
-                .dsFormRow()
-            locationSection
-                .dsFormRow()
-            addressSection
-                .dsFormRow()
+        Group {
+            if verticalSizeClass == .compact {
+                // Niski ekran (telefon poziomo): mapa z lewej, ustawienia z prawej — inaczej mapa byłaby paskiem.
+                HStack(spacing: 0) {
+                    VStack(spacing: 0) {
+                        searchBar
+                        mapArea
+                    }
+                    if !isSearching {
+                        ScrollView {
+                            panel
+                        }
+                        .frame(width: 320)
+                        .frame(maxHeight: .infinity, alignment: .top)
+                        .overlay(alignment: .leading) {
+                            Rectangle()
+                                .fill(DS.line)
+                                .frame(width: DS.hairline)
+                        }
+                    }
+                }
+            } else {
+                VStack(spacing: 0) {
+                    searchBar
+                    mapArea
+                    if !isSearching {
+                        panel
+                            .frame(maxWidth: DSLayout.readableWidth)
+                            .frame(maxWidth: .infinity)
+                            .overlay(alignment: .top) {
+                                Hairline()
+                            }
+                    }
+                }
+            }
+        }
+        .dsScreenBackground()
+        .tint(DS.accentFill)
+        .navigationTitle(L("Dom"))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
             if store.homePlace != nil {
-                Section {
+                ToolbarItem(placement: .topBarTrailing) {
                     Button(role: .destructive) {
                         store.setHomePlace(nil)
                     } label: {
-                        Label(L("Usuń zapisane miejsce"), systemImage: "trash")
-                            .labelStyle(DSRowLabelStyle(tone: .destructive))
+                        Image(systemName: "trash")
                     }
+                    .accessibilityLabel(Text(L("Usuń zapisane miejsce")))
                 }
-                .dsFormRow()
             }
         }
-        .dsForm()
-        .navigationTitle(L("Dom"))
-        .navigationBarTitleDisplayMode(.inline)
         .alert(L("Dom"), isPresented: messageBinding) {
+            if offersSystemSettings {
+                Button(L("Otwórz ustawienia systemu")) {
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        openURL(url)
+                    }
+                }
+            }
             Button("OK", role: .cancel) {}
         } message: {
             Text(message ?? "")
         }
         .successHaptics(trigger: savedCount)
+        .onAppear {
+            start()
+        }
+        .onDisappear {
+            labelTask?.cancel()
+        }
+        .onChange(of: query) { _, text in
+            completer.update(text, around: hasAnchor ? region(center: center, span: max(visibleSpan, 30_000)) : nil)
+        }
+        .onChange(of: searchFocused) { _, focused in
+            if focused {
+                isSearching = true
+            }
+        }
     }
 
-    // MARK: Sekcje
+    // MARK: Wyszukiwanie adresu
 
-    private var currentSection: some View {
-        Section {
-            if let home = store.homePlace {
-                VStack(alignment: .leading, spacing: 10) {
-                    Text(home.label ?? L("Zapisana pozycja"))
+    private var searchBar: some View {
+        HStack(spacing: 12) {
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass")
+                    .foregroundStyle(DS.text3)
+                TextField(L("Ulica i numer, miasto"), text: $query)
+                    .textContentType(.fullStreetAddress)
+                    .autocorrectionDisabled()
+                    .submitLabel(.search)
+                    .focused($searchFocused)
+                    .onSubmit {
+                        Task {
+                            await submitQuery()
+                        }
+                    }
+                if isResolving {
+                    ProgressView()
+                } else if !query.isEmpty {
+                    Button {
+                        query = ""
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundStyle(DS.text4)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text(L("Wyczyść")))
+                }
+            }
+            .font(DSFont.rowTitle)
+            .padding(.horizontal, 12)
+            .frame(height: 42)
+            .background {
+                RoundedRectangle(cornerRadius: DS.controlRadius, style: .continuous)
+                    .fill(DS.fill)
+            }
+            if isSearching {
+                Button(L("Anuluj")) {
+                    endSearch()
+                }
+                .font(DSFont.rowTitle)
+                .foregroundStyle(DS.accent)
+            }
+        }
+        .padding(.horizontal, DS.margin)
+        .padding(.vertical, 8)
+    }
+
+    /// Podpowiedzi zasłaniają mapę tylko na czas pisania; mapa pod spodem zostaje, żeby nie ładowała się od nowa.
+    private var mapArea: some View {
+        ZStack {
+            if didStart {
+                map
+            } else {
+                DS.surface
+            }
+            if isSearching {
+                suggestions
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .clipped()
+    }
+
+    private var suggestions: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 0) {
+                ForEach(completer.suggestions) { suggestion in
+                    Button {
+                        Task {
+                            await choose(suggestion)
+                        }
+                    } label: {
+                        SuggestionRow(suggestion: suggestion)
+                    }
+                    .buttonStyle(RowButtonStyle())
+                    .disabled(isResolving)
+                    Hairline()
+                        .padding(.leading, DS.margin + 34)
+                }
+                Text(suggestionsNote)
+                    .font(DSFont.secondary)
+                    .foregroundStyle(DS.text3)
+                    .padding(.horizontal, DS.margin)
+                    .padding(.vertical, 14)
+            }
+            .frame(maxWidth: DSLayout.readableWidth, alignment: .leading)
+            .frame(maxWidth: .infinity)
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .background(DS.bg)
+    }
+
+    private var suggestionsNote: String {
+        switch completer.state {
+        case .idle:
+            return L("Zacznij pisać adres i wybierz go z podpowiedzi.")
+        case .empty:
+            return L("Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.")
+        case .failed:
+            return L("Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.")
+        case .searching, .results:
+            return L("Podpowiedzi adresów podają Mapy Apple.")
+        }
+    }
+
+    // MARK: Mapa
+
+    private var map: some View {
+        MapReader { proxy in
+            Map(position: $camera, interactionModes: [.pan, .zoom]) {
+                MapCircle(center: coordinate(center), radius: Double(radius))
+                    .foregroundStyle(DS.accentFill.opacity(canPlace ? 0.16 : 0))
+                    .stroke(DS.accentFill.opacity(canPlace ? 1 : 0), lineWidth: 1.5)
+                UserAnnotation()
+            }
+            .mapStyle(.standard(elevation: .flat))
+            .onMapCameraChange(frequency: .continuous) { context in
+                track(context)
+            }
+            .onTapGesture { point in
+                guard let tapped = proxy.convert(point, from: .local) else { return }
+                let target = GeoPoint(latitude: tapped.latitude, longitude: tapped.longitude)
+                guard target.isValid else { return }
+                hasAnchor = true
+                move(to: target, reframe: false)
+            }
+        }
+        .overlay {
+            HomePin(isActive: canPlace)
+        }
+        .overlay(alignment: .top) {
+            if !canPlace {
+                Text(L("Przybliż mapę, żeby ustawić pinezkę."))
+                    .font(DSFont.secondaryStrong)
+                    .foregroundStyle(DS.text)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background {
+                        Capsule()
+                            .fill(DS.bg)
+                    }
+                    .overlay {
+                        Capsule()
+                            .strokeBorder(DS.lineStrong, lineWidth: DS.hairline)
+                    }
+                    .padding(.top, 12)
+                    .allowsHitTesting(false)
+            }
+        }
+        .overlay(alignment: .bottomTrailing) {
+            locateButton
+                .padding(12)
+        }
+    }
+
+    private var locateButton: some View {
+        Button {
+            Task {
+                await useCurrentLocation()
+            }
+        } label: {
+            ZStack {
+                if isLocating {
+                    ProgressView()
+                } else {
+                    Image(systemName: "location.fill")
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(DS.accent)
+                }
+            }
+            .frame(width: 44, height: 44)
+            .background {
+                Circle()
+                    .fill(DS.bg)
+            }
+            .overlay {
+                Circle()
+                    .strokeBorder(DS.lineStrong, lineWidth: DS.hairline)
+            }
+            .shadow(color: Color.black.opacity(0.12), radius: 6, y: 2)
+        }
+        .buttonStyle(.plain)
+        .disabled(isLocating)
+        .accessibilityLabel(Text(L("Użyj bieżącej lokalizacji")))
+    }
+
+    // MARK: Panel
+
+    private var panel: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .top, spacing: 10) {
+                Image(systemName: "house.fill")
+                    .font(DSFont.body)
+                    .foregroundStyle(DS.text2)
+                    .frame(width: 30, height: 30)
+                    .background {
+                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                            .fill(DS.fill)
+                    }
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(placeTitle)
                         .font(DSFont.bodyStrong)
                         .foregroundStyle(DS.text)
-                    HomeMapPreview(center: home.location, radius: Double(store.settings.homeRadius))
-                        .frame(height: 180)
-                        .clipShape(RoundedRectangle(cornerRadius: DS.controlRadius, style: .continuous))
-                        .id("\(home.location.latitude),\(home.location.longitude),\(store.settings.homeRadius)")
+                        .lineLimit(2)
+                    Text(placeNote)
+                        .font(DSFont.secondary)
+                        .foregroundStyle(DS.text3)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-            } else {
-                Label(L("Nie ustawiono"), systemImage: "house")
             }
-        } header: {
-            DSSectionLabel(title: L("Zapisane miejsce"))
-        } footer: {
-            Text(L("Okrąg na mapie to okolica, po wejściu w którą dostaniesz przypomnienie. Jej wielkość zmienisz w ustawieniach („Odległość od domu”)."))
+            VStack(alignment: .leading, spacing: 4) {
+                HStack {
+                    Text(L("Odległość od domu"))
+                        .font(DSFont.body)
+                        .foregroundStyle(DS.text)
+                    Spacer(minLength: 8)
+                    Text(Phrases.distance(Double(radius)))
+                        .font(DSFont.bodyStrong)
+                        .monospacedDigit()
+                        .foregroundStyle(DS.text)
+                        .contentTransition(.numericText())
+                }
+                Slider(value: $radiusStep, in: 0...Double(AppSettings.homeRadiusOptions.count - 1), step: 1,
+                       onEditingChanged: { editing in
+                           if !editing {
+                               reframeForRadius()
+                           }
+                       })
+                .accessibilityLabel(Text(L("Odległość od domu")))
+                .accessibilityValue(Text(Phrases.distance(Double(radius))))
+            }
+            .selectionHaptics(trigger: radius)
+            Button {
+                save()
+            } label: {
+                Text(L("Zapisz"))
+            }
+            .buttonStyle(DSButtonStyle(kind: .primary))
+            .disabled(!hasChanges || !canPlace)
         }
+        .padding(.horizontal, DS.margin)
+        .padding(.top, 14)
+        .padding(.bottom, 12)
     }
 
-    private var locationSection: some View {
-        Section {
-            Button {
-                Task {
-                    await useCurrentLocation()
-                }
-            } label: {
-                HStack {
-                    Label(L("Użyj bieżącej lokalizacji"), systemImage: "location")
-                    Spacer()
-                    if isLocating {
-                        ProgressView()
-                    }
-                }
-            }
-            .disabled(isLocating || isSearching)
-            if location.access == .denied {
-                Button {
-                    if let url = URL(string: UIApplication.openSettingsURLString) {
-                        openURL(url)
-                    }
-                } label: {
-                    Label(L("Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia"), systemImage: "location.slash")
-                        .labelStyle(DSRowLabelStyle(tone: .warning))
-                }
-            }
-        } footer: {
-            Text(L("Stań w domu albo tuż przed nim i zapisz pozycję telefonu."))
+    private var placeTitle: String {
+        if !hasChanges, let saved = store.homePlace {
+            return saved.label ?? L("Zapisana pozycja")
         }
+        if !canPlace, !hasAnchor {
+            return L("Nie ustawiono")
+        }
+        return shownLabel ?? L("Wybrane miejsce")
     }
 
-    private var addressSection: some View {
-        Section {
-            TextField(L("Ulica i numer, miasto"), text: $address)
-                .textContentType(.fullStreetAddress)
-                .submitLabel(.search)
-                .onSubmit {
-                    Task {
-                        await searchAddress()
-                    }
-                }
-            Button {
-                Task {
-                    await searchAddress()
-                }
-            } label: {
-                HStack {
-                    Label(L("Znajdź adres"), systemImage: "magnifyingglass")
-                    Spacer()
-                    if isSearching {
-                        ProgressView()
-                    }
-                }
-            }
-            .disabled(trimmedAddress.count < 3 || isSearching || isLocating)
-        } header: {
-            DSSectionLabel(title: L("Albo wpisz adres"))
-        } footer: {
-            Text(L("Adres zamieniają na współrzędne Mapy Apple. Sprawdź na mapie powyżej, czy znaleziony punkt to Twój dom."))
+    private var placeNote: String {
+        if !hasChanges {
+            return L("Zapisane miejsce")
         }
+        return L("Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.")
     }
 
     private var messageBinding: Binding<Bool> {
@@ -145,15 +417,137 @@ struct HomePlaceScreen: View {
             set: { shown in
                 if !shown {
                     message = nil
+                    offersSystemSettings = false
                 }
             }
         )
     }
 
+    // MARK: Start i kamera
+
+    /// Kadr wyjściowy: zapisany dom, a bez niego pozycja telefonu (tylko jeśli aplikacja ma już zgodę) albo cały kraj.
+    private func start() {
+        guard !didStart else { return }
+        radiusStep = Double(HomePlacePicker.radiusIndex(for: store.settings.homeRadius))
+        if let home = store.homePlace {
+            center = home.location
+            label = home.label
+            labelPoint = home.location
+            hasAnchor = true
+            visibleSpan = HomePlacePicker.span(forRadius: radius)
+            camera = .region(region(center: home.location, span: visibleSpan))
+        } else {
+            camera = .region(region(center: HomePlacePicker.fallbackCenter, span: HomePlacePicker.fallbackSpan))
+            if location.access == .allowed {
+                Task {
+                    await showCurrentLocationQuietly()
+                }
+            }
+        }
+        didStart = true
+    }
+
+    private func showCurrentLocationQuietly() async {
+        guard let fix = await location.currentFix(accuracy: 100, timeout: 6), fix.accuracy <= 500 else { return }
+        // Użytkownik mógł w tym czasie sam wybrać miejsce — wtedy mapa zostaje tam, gdzie ją ustawił.
+        guard !hasAnchor, store.homePlace == nil else { return }
+        hasAnchor = true
+        move(to: fix.location, reframe: true)
+    }
+
+    private func track(_ context: MapCameraUpdateContext) {
+        let middle: CLLocationCoordinate2D = context.region.center
+        let point = GeoPoint(latitude: middle.latitude, longitude: middle.longitude)
+        guard point.isValid else { return }
+        center = point
+        cameraDistance = context.camera.distance
+        visibleSpan = context.region.span.latitudeDelta * 111_320
+        scheduleLabel()
+    }
+
+    /// Przenosi pinezkę (czyli środek mapy). `reframe` dobiera kadr do okręgu; bez niego zostaje bieżące zbliżenie.
+    private func move(to point: GeoPoint, label known: String? = nil, reframe: Bool) {
+        let position: MapCameraPosition
+        if reframe {
+            position = .region(region(center: point, span: HomePlacePicker.span(forRadius: radius)))
+        } else if !canPlace || cameraDistance <= 0 {
+            // Dotknięcie mapy oddalonej na cały kraj najpierw przybliża okolicę — pinezkę ustawia się potem.
+            position = .region(region(center: point, span: HomePlacePicker.approachSpan))
+        } else {
+            position = .camera(MapCamera(centerCoordinate: coordinate(point), distance: cameraDistance))
+        }
+        if let known {
+            label = known
+            labelPoint = point
+        }
+        withAnimation(motionEnabled ? .easeInOut(duration: 0.45) : nil) {
+            camera = position
+        }
+    }
+
+    /// Po zmianie promienia pokazuje cały okrąg, jeśli przestał się mieścić albo zrobił się ledwo widoczny.
+    private func reframeForRadius() {
+        guard canPlace || hasAnchor else { return }
+        guard HomePlacePicker.shouldReframe(visibleSpan: visibleSpan, radius: radius) else { return }
+        move(to: center, reframe: true)
+    }
+
+    private func region(center point: GeoPoint, span: Double) -> MKCoordinateRegion {
+        MKCoordinateRegion(center: coordinate(point), latitudinalMeters: span, longitudinalMeters: span)
+    }
+
+    private func coordinate(_ point: GeoPoint) -> CLLocationCoordinate2D {
+        CLLocationCoordinate2D(latitude: point.latitude, longitude: point.longitude)
+    }
+
+    // MARK: Opis adresu
+
+    /// Ustala adres miejsca pod pinezką, gdy mapa na chwilę stanie. Opis służy tylko do pokazania w ustawieniach.
+    private func scheduleLabel() {
+        labelTask?.cancel()
+        guard canPlace, !HomePlacePicker.labelStillFits(anchor: labelPoint, center: center) else { return }
+        let point: GeoPoint = center
+        labelTask = Task {
+            try? await Task.sleep(for: .milliseconds(700))
+            if Task.isCancelled { return }
+            let text: String? = await Self.addressLabel(for: point)
+            if Task.isCancelled { return }
+            label = text
+            labelPoint = text == nil ? nil : point
+            adoptLabel(text, for: point)
+        }
+    }
+
+    /// Miejsce zapisane, zanim adres zdążył się ustalić, dostaje go po fakcie. Opisu wybranego świadomie
+    /// (adres z podpowiedzi, wcześniejszy zapis) nic nie nadpisuje bez „Zapisz”.
+    private func adoptLabel(_ text: String?, for point: GeoPoint) {
+        guard let text, let saved = store.homePlace, saved.label == nil || saved.label == L("Zapisana pozycja") else { return }
+        guard saved.location.distance(to: point) <= HomePlacePicker.moveTolerance else { return }
+        store.setHomePlace(SavedPlace(location: saved.location, label: text, savedAt: saved.savedAt))
+    }
+
     // MARK: Akcje
+
+    private func save() {
+        guard canPlace, center.isValid else { return }
+        let text: String = shownLabel ?? L("Zapisana pozycja")
+        let meters: Int = radius
+        store.setHomePlace(SavedPlace(location: center, label: text, savedAt: Date()))
+        store.updateSettings { settings in
+            settings.homeRadius = meters
+        }
+        savedCount += 1
+    }
+
+    private func endSearch() {
+        isSearching = false
+        searchFocused = false
+        query = ""
+    }
 
     private func useCurrentLocation() async {
         if location.access == .denied || location.access == .restricted {
+            offersSystemSettings = location.access == .denied
             message = L("Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.")
             return
         }
@@ -172,18 +566,39 @@ struct HomePlaceScreen: View {
             message = L("Odczyt pozycji jest zbyt niedokładny (±\(Phrases.distance(fix.accuracy))). \(hint)")
             return
         }
-        let label: String? = await Self.addressLabel(for: fix.location)
-        store.setHomePlace(SavedPlace(location: fix.location, label: label ?? L("Zapisana pozycja"), savedAt: Date()))
-        savedCount += 1
+        hasAnchor = true
+        move(to: fix.location, reframe: true)
     }
 
-    private func searchAddress() async {
-        let query: String = trimmedAddress
-        guard query.count >= 3, !isSearching else { return }
-        isSearching = true
-        defer { isSearching = false }
-        guard let request = MKGeocodingRequest(addressString: query) else {
-            message = L("Nie udało się odczytać tego adresu.")
+    /// Wybrana podpowiedź: Mapy Apple zamieniają ją na współrzędne, a pinezka przenosi się w to miejsce.
+    private func choose(_ suggestion: AddressCompleter.Suggestion) async {
+        guard !isResolving else { return }
+        isResolving = true
+        defer { isResolving = false }
+        do {
+            let response: MKLocalSearch.Response = try await MKLocalSearch(request: MKLocalSearch.Request(completion: suggestion.completion)).start()
+            guard let item = response.mapItems.first else {
+                message = L("Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.")
+                return
+            }
+            place(item, fallbackLabel: suggestion.title)
+        } catch {
+            message = L("Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.")
+        }
+    }
+
+    /// „Szukaj” na klawiaturze: pierwsza podpowiedź, a gdy ich nie ma — wpisany tekst w całości.
+    private func submitQuery() async {
+        if let first = completer.suggestions.first {
+            await choose(first)
+            return
+        }
+        let text: String = trimmedQuery
+        guard text.count >= 3, !isResolving else { return }
+        isResolving = true
+        defer { isResolving = false }
+        guard let request = MKGeocodingRequest(addressString: text) else {
+            message = L("Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.")
             return
         }
         do {
@@ -192,18 +607,22 @@ struct HomePlaceScreen: View {
                 message = L("Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.")
                 return
             }
-            let coordinate: CLLocationCoordinate2D = item.location.coordinate
-            let point = GeoPoint(latitude: coordinate.latitude, longitude: coordinate.longitude)
-            guard point.isValid else {
-                message = L("Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.")
-                return
-            }
-            store.setHomePlace(SavedPlace(location: point, label: Self.label(for: item) ?? query, savedAt: Date()))
-            address = ""
-            savedCount += 1
+            place(item, fallbackLabel: text)
         } catch {
             message = L("Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.")
         }
+    }
+
+    private func place(_ item: MKMapItem, fallbackLabel: String) {
+        let found: CLLocationCoordinate2D = item.location.coordinate
+        let point = GeoPoint(latitude: found.latitude, longitude: found.longitude)
+        guard point.isValid else {
+            message = L("Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.")
+            return
+        }
+        hasAnchor = true
+        endSearch()
+        move(to: point, label: Self.label(for: item) ?? fallbackLabel, reframe: true)
     }
 
     /// Adres dla współrzędnych — tylko do opisu w ustawieniach; bez niego zostaje „Zapisana pozycja”.
@@ -222,26 +641,177 @@ struct HomePlaceScreen: View {
     }
 }
 
-/// Podgląd miejsca z okręgiem przypomnienia. Nieruchomy: służy tylko do sprawdzenia, czy punkt jest właściwy.
-private struct HomeMapPreview: View {
-    let center: GeoPoint
-    let radius: Double
+// MARK: - Klocki ekranu
+
+/// Pinezka domu nad środkiem mapy. Nieruchoma: to mapa przesuwa się pod nią, a grot wskazuje zapisywany punkt.
+private struct HomePin: View {
+    /// `false`, gdy mapa jest zbyt oddalona, żeby pinezka cokolwiek dokładnie wskazywała.
+    let isActive: Bool
+
+    private static let head: CGFloat = 36
+    private static let stem: CGFloat = 12
 
     var body: some View {
-        let coordinate = CLLocationCoordinate2D(latitude: center.latitude, longitude: center.longitude)
-        let span: Double = max(radius * 4, 500)
-        let region = MKCoordinateRegion(center: coordinate, latitudinalMeters: span, longitudinalMeters: span)
-        let start: MapCameraPosition = MapCameraPosition.region(region)
-        let title: String = L("Dom")
-        return Map(initialPosition: start) {
-            MapCircle(center: coordinate, radius: radius)
-                .foregroundStyle(DS.accentFill.opacity(0.18))
-                .stroke(DS.accentFill, lineWidth: 1.5)
-            Marker(title, systemImage: "house.fill", coordinate: coordinate)
-                .tint(DS.accentFill)
+        ZStack {
+            Circle()
+                .fill(Color.white)
+                .frame(width: 7, height: 7)
+                .overlay {
+                    Circle()
+                        .strokeBorder(DS.accentFill, lineWidth: 2)
+                }
+            VStack(spacing: 0) {
+                Image(systemName: "house.fill")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(Color.white)
+                    .frame(width: Self.head, height: Self.head)
+                    .background {
+                        Circle()
+                            .fill(DS.accentFill)
+                    }
+                    .overlay {
+                        Circle()
+                            .strokeBorder(Color.white, lineWidth: 2)
+                    }
+                Rectangle()
+                    .fill(DS.accentFill)
+                    .frame(width: 3, height: Self.stem)
+            }
+            .shadow(color: Color.black.opacity(0.22), radius: 4, y: 2)
+            // Dolny koniec trzonka trafia dokładnie w środek mapy.
+            .offset(y: -(Self.head + Self.stem) / 2)
         }
-        .mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll))
+        .opacity(isActive ? 1 : 0.45)
         .allowsHitTesting(false)
-        .accessibilityLabel(Text(L("Mapa zapisanego miejsca")))
+        .accessibilityHidden(true)
+    }
+}
+
+private struct SuggestionRow: View {
+    let suggestion: AddressCompleter.Suggestion
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "mappin")
+                .font(DSFont.body)
+                .foregroundStyle(DS.text3)
+                .frame(width: 22)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(suggestion.title)
+                    .font(DSFont.rowTitle)
+                    .foregroundStyle(DS.text)
+                    .lineLimit(1)
+                if !suggestion.subtitle.isEmpty {
+                    Text(suggestion.subtitle)
+                        .font(DSFont.secondary)
+                        .foregroundStyle(DS.text3)
+                        .lineLimit(1)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, DS.margin)
+        .padding(.vertical, 10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
+    }
+}
+
+// MARK: - Podpowiedzi adresów
+
+/// Odbiorca zdarzeń `MKLocalSearchCompleter`. Osobny, zwykły obiekt — tak jak przy `CLLocationManager`.
+private final class CompleterDelegate: NSObject, MKLocalSearchCompleterDelegate {
+    var onResults: (([MKLocalSearchCompletion]) -> Void)?
+    var onFailure: (() -> Void)?
+
+    func completerDidUpdateResults(_ completer: MKLocalSearchCompleter) {
+        onResults?(completer.results)
+    }
+
+    func completer(_ completer: MKLocalSearchCompleter, didFailWithError error: Error) {
+        onFailure?()
+    }
+}
+
+/// Podpowiedzi adresów z Map Apple dla wpisywanego tekstu. Do Map trafia tylko ten tekst i okolica, którą pokazuje mapa.
+@MainActor
+@Observable
+final class AddressCompleter {
+    struct Suggestion: Identifiable {
+        let id: Int
+        let title: String
+        let subtitle: String
+        let completion: MKLocalSearchCompletion
+    }
+
+    enum State: Equatable {
+        /// Za mało znaków, żeby pytać.
+        case idle
+        case searching
+        case results
+        case empty
+        case failed
+    }
+
+    /// Od tylu znaków zaczynają się podpowiedzi.
+    static let minimumLength: Int = 2
+
+    private(set) var suggestions: [Suggestion] = []
+    private(set) var state: State = .idle
+
+    @ObservationIgnored private let completer: MKLocalSearchCompleter = MKLocalSearchCompleter()
+    @ObservationIgnored private let delegate: CompleterDelegate = CompleterDelegate()
+
+    init() {
+        completer.resultTypes = .address
+        // Obiekt powstaje na głównym wątku, więc tam też system woła odbiorcę zdarzeń.
+        delegate.onResults = { [weak self] results in
+            MainActor.assumeIsolated {
+                if let model = self {
+                    model.accept(results)
+                }
+            }
+        }
+        delegate.onFailure = { [weak self] in
+            MainActor.assumeIsolated {
+                if let model = self {
+                    model.fail()
+                }
+            }
+        }
+        completer.delegate = delegate
+    }
+
+    /// Nowy tekst z pola wyszukiwania. `region` przybliża wyniki do okolicy widocznej na mapie.
+    func update(_ text: String, around region: MKCoordinateRegion?) {
+        let fragment: String = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard fragment.count >= Self.minimumLength else {
+            completer.cancel()
+            suggestions = []
+            state = .idle
+            return
+        }
+        if let region {
+            completer.region = region
+        }
+        if suggestions.isEmpty {
+            state = .searching
+        }
+        completer.queryFragment = fragment
+    }
+
+    private func accept(_ results: [MKLocalSearchCompletion]) {
+        guard state != .idle else { return }
+        var items: [Suggestion] = []
+        for (index, result) in results.prefix(12).enumerated() {
+            items.append(Suggestion(id: index, title: result.title, subtitle: result.subtitle, completion: result))
+        }
+        suggestions = items
+        state = items.isEmpty ? .empty : .results
+    }
+
+    private func fail() {
+        guard state != .idle, suggestions.isEmpty else { return }
+        state = .failed
     }
 }

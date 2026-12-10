@@ -52,14 +52,10 @@ API zamówień bez sesji
 ordre-API uden session
 Adres
 Adresse
-Adres zamieniają na współrzędne Mapy Apple. Sprawdź na mapie powyżej, czy znaleziony punkt to Twój dom.
-Apple Kort omsætter adressen til koordinater. Tjek på kortet ovenfor, at det fundne punkt er dit hjem.
 Adresat nieobecny — kolejna próba następnego dnia roboczego
 Modtager ikke hjemme - nyt forsøg næste hverdag
 Aktywne
 Aktive
-Albo wpisz adres
-Eller indtast en adresse
 Allegro — %@
 Allegro - %@
 Anulowana
@@ -530,8 +526,6 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odb
 Lokalitet er blokeret af begrænsninger på denne enhed. Brug afhentningskoden på pakkeboksens skærm.
 Mapa trasy w szczegółach
 Rutekort i detaljer
-Mapa zapisanego miejsca
-Kort over det gemte sted
 Mapy Apple
 Apple Kort
 Mały
@@ -612,8 +606,6 @@ Nie teraz
 Ikke nu
 Nie udało się odczytać pliku konfiguracji
 Konfigurationsfilen kunne ikke læses
-Nie udało się odczytać tego adresu.
-Adressen kunne ikke læses.
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Den delte pakke kunne ikke læses - bed om at få den sendt igen.
 Nie udało się otworzyć skrytki.
@@ -796,8 +788,6 @@ Ogranicz animacje
 Reducer bevægelse
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Systemdialoger (tilladelser, delingsarket) bruger det sprog, der er valgt for appen i Indstillinger på iPhone.
-Okrąg na mapie to okolica, po wejściu w którą dostaniesz przypomnienie. Jej wielkość zmienisz w ustawieniach („Odległość od domu”).
-Cirklen på kortet er det område, hvor du får en påmindelse, når du kommer ind i det. Størrelsen ændrer du i indstillingerne (”Afstand fra hjem”).
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Valgfrit. Appens adgangsoplysninger fra developer.ups.com (produktet Tracking). UPS udsteder dem kun til indehavere af et afsenderkontonummer.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -938,6 +928,8 @@ Podgląd
 Eksempel
 Podgląd widżetu: %@
 Eksempel på widget: %@
+Podpowiedzi adresów podają Mapy Apple.
+Adresseforslagene kommer fra Apple Kort.
 Podsumowanie i najbliższe paczki
 Oversigt og de næste pakker
 Podłącz iPhone’a do samochodu z CarPlay.
@@ -1032,6 +1024,8 @@ Przerwano
 Afbrudt
 Przesuwa przykładową paczkę do następnego etapu
 Flytter eksempelpakken til næste trin
+Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
+Flyt kortet, eller tryk på et sted for at placere nålen. Cirklen er det område, hvor du får påmindelsen.
 Przesyłka %@
 %@-forsendelse
 Przesyłka dotarła do sortowni
@@ -1062,6 +1056,8 @@ Przewoźników połączysz w zakładce Konta
 Transportører forbinder du under fanen Konti
 Przy wejściu do pasażu
 Ved indgangen til butikscentret
+Przybliż mapę, żeby ustawić pinezkę.
+Zoom ind for at placere nålen.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
 Knappen virker inden for %@ fra pakkeboksen. Appen sender pakkenummeret og din faktiske position til transportøren via den samme uofficielle forbindelse, som transportørens egen app bruger. Går noget galt, så indtast afhentningskoden på pakkeboksens skærm.
 Przygotowana do nadania
@@ -1200,8 +1196,6 @@ Status nieznany
 Ukendt status
 Statusy odświeżają się razem z aplikacją; terminy („dziś”, „jutro”) widżet przelicza sam.
 Statusser opdateres sammen med appen; datoer (”i dag”, ”i morgen”) beregner widgetten selv.
-Stań w domu albo tuż przed nim i zapisz pozycję telefonu.
-Stil dig derhjemme eller lige udenfor, og gem telefonens position.
 Strona %@ %@ (%@)
 Siden %@ %@ (%@)
 Strona przewoźnika
@@ -1458,6 +1452,10 @@ Wybierz Multi Parcels i rozmiar.
 Vælg Multi Parcels og en størrelse.
 Wybierz paczkę
 Vælg en pakke
+Wybrane miejsce
+Valgt sted
+Wyczyść
+Ryd
 Wyczyść dziennik
 Ryd log
 Wyczyść filtry
@@ -1526,6 +1524,8 @@ Zablokuj aplikację
 Lås appen
 Zacznij od numeru telefonu
 Start med et telefonnummer
+Zacznij pisać adres i wybierz go z podpowiedzi.
+Begynd at skrive adressen, og vælg den blandt forslagene.
 Zaczynamy
 Kom i gang
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
@@ -1604,8 +1604,6 @@ Zmieniono termin doręczenia
 Leveringsdato ændret
 Zmień nazwę
 Omdøb
-Znajdź adres
-Find adresse
 Zobacz, jak to działa
 Se, hvordan det virker
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.

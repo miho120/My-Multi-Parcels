@@ -165,6 +165,16 @@ final class DemoDirector {
         case "api-keys", "diagnostics", "widgets":
             router.tab = .settings
             await present(screen)
+        case "settings-home":
+            // Ekran wyboru domu z zapisanym miejscem: pinezka i okrąg na mapie.
+            store.updateSettings { settings in
+                settings.homeReminderEnabled = true
+                settings.homeRadius = 300
+            }
+            store.setHomePlace(SavedPlace(location: GeoPoint(latitude: 52.2180, longitude: 21.0150),
+                                          label: "Polna 5, Warszawa", savedAt: Date()))
+            router.tab = .settings
+            await present(screen)
         case _ where SettingsPage.demo(screen) != nil:
             router.tab = .settings
             await present(screen)
@@ -252,7 +262,7 @@ enum DemoScreens {
         "list", "list-sent", "list-hidden", "list-grouped", "list-numbers", "list-finished", "list-allegro",
         "detail", "detail-sent", "detail-order", "detail-timeline", "detail-transit", "detail-map", "detail-actions", "code",
         "numbers", "number-edit", "login-sms",
-        "settings", "settings-notifications", "settings-places", "settings-list", "settings-refresh",
+        "settings", "settings-notifications", "settings-places", "settings-home", "settings-list", "settings-refresh",
         "settings-appearance", "settings-language", "settings-security", "settings-numbers", "settings-carplay",
         "settings-data", "settings-about", "widgets", "api-keys", "diagnostics",
         "add", "add-filled", "add-sent",

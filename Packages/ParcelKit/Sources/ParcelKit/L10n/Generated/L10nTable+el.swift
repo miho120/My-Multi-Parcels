@@ -52,14 +52,10 @@ API zamówień bez sesji
 API παραγγελιών χωρίς συνεδρία
 Adres
 Διεύθυνση
-Adres zamieniają na współrzędne Mapy Apple. Sprawdź na mapie powyżej, czy znaleziony punkt to Twój dom.
-Οι Χάρτες Apple μετατρέπουν τη διεύθυνση σε συντεταγμένες. Ελέγξτε στον παραπάνω χάρτη ότι το σημείο που βρέθηκε είναι το σπίτι σας.
 Adresat nieobecny — kolejna próba następnego dnia roboczego
 Ο παραλήπτης απουσίαζε - νέα προσπάθεια την επόμενη εργάσιμη ημέρα
 Aktywne
 Ενεργά
-Albo wpisz adres
-Ή εισαγάγετε διεύθυνση
 Allegro — %@
 Allegro - %@
 Anulowana
@@ -530,8 +526,6 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odb
 Η τοποθεσία είναι αποκλεισμένη από τους περιορισμούς αυτής της συσκευής. Χρησιμοποιήστε τον κωδικό παραλαβής στην οθόνη του locker.
 Mapa trasy w szczegółach
 Χάρτης διαδρομής στις λεπτομέρειες
-Mapa zapisanego miejsca
-Χάρτης αποθηκευμένης τοποθεσίας
 Mapy Apple
 Χάρτες Apple
 Mały
@@ -612,8 +606,6 @@ Nie teraz
 Όχι τώρα
 Nie udało się odczytać pliku konfiguracji
 Δεν ήταν δυνατή η ανάγνωση του αρχείου διαμόρφωσης
-Nie udało się odczytać tego adresu.
-Δεν ήταν δυνατή η ανάγνωση αυτής της διεύθυνσης.
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Δεν ήταν δυνατή η ανάγνωση του κοινόχρηστου δέματος - ζητήστε να σας το στείλουν ξανά.
 Nie udało się otworzyć skrytki.
@@ -796,8 +788,6 @@ Ogranicz animacje
 Μείωση κίνησης
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Τα παράθυρα του συστήματος (άδειες, φύλλο κοινής χρήσης) εμφανίζονται στη γλώσσα που έχει οριστεί για την εφαρμογή στις Ρυθμίσεις του iPhone.
-Okrąg na mapie to okolica, po wejściu w którą dostaniesz przypomnienie. Jej wielkość zmienisz w ustawieniach („Odległość od domu”).
-Ο κύκλος στον χάρτη δείχνει την περιοχή: μόλις μπείτε σε αυτήν, θα λάβετε υπενθύμιση. Το μέγεθός της αλλάζει στις ρυθμίσεις («Απόσταση από το σπίτι»).
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Προαιρετικά. Στοιχεία εφαρμογής από το developer.ups.com (προϊόν Tracking). Η UPS τα δίνει μόνο σε όσους έχουν αριθμό λογαριασμού αποστολέα.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -938,6 +928,8 @@ Podgląd
 Προεπισκόπηση
 Podgląd widżetu: %@
 Προεπισκόπηση γουίτζετ: %@
+Podpowiedzi adresów podają Mapy Apple.
+Οι προτάσεις διευθύνσεων παρέχονται από τους Χάρτες Apple.
 Podsumowanie i najbliższe paczki
 Σύνοψη και επόμενα δέματα
 Podłącz iPhone’a do samochodu z CarPlay.
@@ -1032,6 +1024,8 @@ Przerwano
 Διακόπηκε
 Przesuwa przykładową paczkę do następnego etapu
 Μετακινεί το ενδεικτικό δέμα στο επόμενο στάδιο
+Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
+Μετακινήστε τον χάρτη ή αγγίξτε ένα σημείο για να τοποθετήσετε την πινέζα. Ο κύκλος δείχνει την περιοχή στην οποία θα λάβετε την υπενθύμιση.
 Przesyłka %@
 Αποστολή %@
 Przesyłka dotarła do sortowni
@@ -1062,6 +1056,8 @@ Przewoźników połączysz w zakładce Konta
 Συνδέστε μεταφορείς από την καρτέλα Λογαριασμοί
 Przy wejściu do pasażu
 Στην είσοδο της στοάς
+Przybliż mapę, żeby ustawić pinezkę.
+Μεγεθύνετε τον χάρτη για να τοποθετήσετε την πινέζα.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
 Το κουμπί λειτουργεί σε απόσταση έως %@ από το locker. Η εφαρμογή στέλνει στον μεταφορέα τον αριθμό του δέματος και την πραγματική σας θέση, μέσω της ίδιας ανεπίσημης σύνδεσης που χρησιμοποιεί η δική του εφαρμογή. Αν κάτι δεν πάει καλά, εισαγάγετε τον κωδικό παραλαβής στην οθόνη του locker.
 Przygotowana do nadania
@@ -1200,8 +1196,6 @@ Status nieznany
 Άγνωστη κατάσταση
 Statusy odświeżają się razem z aplikacją; terminy („dziś”, „jutro”) widżet przelicza sam.
 Οι καταστάσεις ανανεώνονται μαζί με την εφαρμογή. Τις ημερομηνίες («σήμερα», «αύριο») τις υπολογίζει το ίδιο το γουίτζετ.
-Stań w domu albo tuż przed nim i zapisz pozycję telefonu.
-Σταθείτε μέσα στο σπίτι ή ακριβώς μπροστά του και αποθηκεύστε τη θέση του τηλεφώνου.
 Strona %@ %@ (%@)
 Η σελίδα %@ %@ (%@)
 Strona przewoźnika
@@ -1458,6 +1452,10 @@ Wybierz Multi Parcels i rozmiar.
 Επιλέξτε Multi Parcels και μέγεθος.
 Wybierz paczkę
 Επιλέξτε δέμα
+Wybrane miejsce
+Επιλεγμένη τοποθεσία
+Wyczyść
+Εκκαθάριση
 Wyczyść dziennik
 Εκκαθάριση καταγραφής
 Wyczyść filtry
@@ -1526,6 +1524,8 @@ Zablokuj aplikację
 Κλειδώστε την εφαρμογή
 Zacznij od numeru telefonu
 Ξεκινήστε με έναν αριθμό τηλεφώνου
+Zacznij pisać adres i wybierz go z podpowiedzi.
+Αρχίστε να πληκτρολογείτε τη διεύθυνση και επιλέξτε την από τις προτάσεις.
 Zaczynamy
 Ας ξεκινήσουμε
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
@@ -1604,8 +1604,6 @@ Zmieniono termin doręczenia
 Άλλαξε η ημερομηνία παράδοσης
 Zmień nazwę
 Μετονομασία
-Znajdź adres
-Εύρεση διεύθυνσης
 Zobacz, jak to działa
 Δείτε πώς λειτουργεί
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.

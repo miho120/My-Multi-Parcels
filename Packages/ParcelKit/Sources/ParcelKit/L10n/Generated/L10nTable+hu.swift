@@ -52,14 +52,10 @@ API zamówień bez sesji
 rendelés-API munkamenet nélkül
 Adres
 Cím
-Adres zamieniają na współrzędne Mapy Apple. Sprawdź na mapie powyżej, czy znaleziony punkt to Twój dom.
-A címet az Apple Térképek alakítja koordinátákká. Ellenőrizze a fenti térképen, hogy a megtalált pont valóban az otthona-e.
 Adresat nieobecny — kolejna próba następnego dnia roboczego
 A címzett nem volt otthon - újabb kísérlet a következő munkanapon
 Aktywne
 Aktív
-Albo wpisz adres
-Vagy írja be a címet
 Allegro — %@
 Allegro - %@
 Anulowana
@@ -530,8 +526,6 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odb
 A helymeghatározást az eszköz korlátozásai letiltják. Használja az átvételi kódot az automata képernyőjén.
 Mapa trasy w szczegółach
 Útvonaltérkép a részletekben
-Mapa zapisanego miejsca
-A mentett hely térképe
 Mapy Apple
 Apple Térképek
 Mały
@@ -612,8 +606,6 @@ Nie teraz
 Most nem
 Nie udało się odczytać pliku konfiguracji
 Nem sikerült beolvasni a konfigurációs fájlt
-Nie udało się odczytać tego adresu.
-Ezt a címet nem sikerült értelmezni.
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Nem sikerült beolvasni a megosztott csomagot - kérje, hogy küldjék el újra.
 Nie udało się otworzyć skrytki.
@@ -796,8 +788,6 @@ Ogranicz animacje
 Mozgás csökkentése
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 A rendszerablakok (engedélykérések, megosztási lap) azon a nyelven jelennek meg, amely az iPhone beállításaiban az apphoz be van állítva.
-Okrąg na mapie to okolica, po wejściu w którą dostaniesz przypomnienie. Jej wielkość zmienisz w ustawieniach („Odległość od domu”).
-A térképen látható kör az a terület, amelybe belépve emlékeztetőt kap. A méretét a beállításokban módosíthatja („Távolság az otthontól”).
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Nem kötelező. Alkalmazásadatok a developer.ups.com oldalról (Tracking termék). A UPS csak feladói ügyfélszámmal rendelkezőknek adja ki őket.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -938,6 +928,8 @@ Podgląd
 Előnézet
 Podgląd widżetu: %@
 Widget előnézete: %@
+Podpowiedzi adresów podają Mapy Apple.
+A címjavaslatokat az Apple Térképek adja.
 Podsumowanie i najbliższe paczki
 Összegzés és a soron következő csomagok
 Podłącz iPhone’a do samochodu z CarPlay.
@@ -1032,6 +1024,8 @@ Przerwano
 Megszakítva
 Przesuwa przykładową paczkę do następnego etapu
 A mintacsomagot a következő szakaszba lépteti
+Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
+Mozgassa a térképet, vagy koppintson egy helyre a gombostű elhelyezéséhez. A kör az a terület, ahol emlékeztetőt kap.
 Przesyłka %@
 %@ küldemény
 Przesyłka dotarła do sortowni
@@ -1062,6 +1056,8 @@ Przewoźników połączysz w zakładce Konta
 Futárcéget a Fiókok lapon társíthat
 Przy wejściu do pasażu
 Az üzletsor bejáratánál
+Przybliż mapę, żeby ustawić pinezkę.
+Nagyítson a térképre a gombostű elhelyezéséhez.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
 A gomb az automatától %@ távolságon belül működik. Az app elküldi a futárcégnek a csomagszámot és az Ön tényleges helyzetét, ugyanazon a nem hivatalos kapcsolaton keresztül, amelyet a futárcég saját appja is használ. Ha valami nem sikerül, írja be az átvételi kódot az automata képernyőjén.
 Przygotowana do nadania
@@ -1200,8 +1196,6 @@ Status nieznany
 Ismeretlen állapot
 Statusy odświeżają się razem z aplikacją; terminy („dziś”, „jutro”) widżet przelicza sam.
 Az állapotok az appal együtt frissülnek; az időpontokat („ma”, „holnap”) a widget maga számolja át.
-Stań w domu albo tuż przed nim i zapisz pozycję telefonu.
-Álljon meg otthon vagy közvetlenül a ház előtt, és mentse a telefon helyzetét.
 Strona %@ %@ (%@)
 %@: az oldal %@ (%@)
 Strona przewoźnika
@@ -1458,6 +1452,10 @@ Wybierz Multi Parcels i rozmiar.
 Válassza ki a Multi Parcels appot és a méretet.
 Wybierz paczkę
 Válassz csomagot
+Wybrane miejsce
+Kiválasztott hely
+Wyczyść
+Törlés
 Wyczyść dziennik
 Napló törlése
 Wyczyść filtry
@@ -1526,6 +1524,8 @@ Zablokuj aplikację
 Az app zárolása
 Zacznij od numeru telefonu
 Kezdje a telefonszámmal
+Zacznij pisać adres i wybierz go z podpowiedzi.
+Kezdje el beírni a címet, majd válassza ki a javaslatok közül.
 Zaczynamy
 Kezdjük
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
@@ -1604,8 +1604,6 @@ Zmieniono termin doręczenia
 A kézbesítés időpontja módosult
 Zmień nazwę
 Átnevezés
-Znajdź adres
-Cím keresése
 Zobacz, jak to działa
 Nézze meg, hogyan működik
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.

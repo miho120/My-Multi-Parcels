@@ -52,14 +52,10 @@ API zamówień bez sesji
 API narudžbi bez sesije
 Adres
 Adresa
-Adres zamieniają na współrzędne Mapy Apple. Sprawdź na mapie powyżej, czy znaleziony punkt to Twój dom.
-Adresu u koordinate pretvaraju Apple Karte. Provjerite na karti iznad je li pronađena točka vaš dom.
 Adresat nieobecny — kolejna próba następnego dnia roboczego
 Primatelj odsutan - novi pokušaj sljedećeg radnog dana
 Aktywne
 Aktivni
-Albo wpisz adres
-Ili unesite adresu
 Allegro — %@
 Allegro - %@
 Anulowana
@@ -530,8 +526,6 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odb
 Lokaciju blokiraju ograničenja ovog uređaja. Upotrijebite kôd za preuzimanje na zaslonu paketomata.
 Mapa trasy w szczegółach
 Karta rute u detaljima
-Mapa zapisanego miejsca
-Karta spremljenog mjesta
 Mapy Apple
 Apple Karte
 Mały
@@ -612,8 +606,6 @@ Nie teraz
 Ne sada
 Nie udało się odczytać pliku konfiguracji
 Datoteku konfiguracije nije moguće pročitati
-Nie udało się odczytać tego adresu.
-Ovu adresu nije moguće očitati.
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Podijeljeni paket nije moguće pročitati - zamolite da vam ga ponovno pošalju.
 Nie udało się otworzyć skrytki.
@@ -796,8 +788,6 @@ Ogranicz animacje
 Smanji kretanje
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Dijalozi sustava (dopuštenja, list dijeljenja) koriste jezik postavljen za aplikaciju u postavkama iPhonea.
-Okrąg na mapie to okolica, po wejściu w którą dostaniesz przypomnienie. Jej wielkość zmienisz w ustawieniach („Odległość od domu”).
-Krug na karti označava područje: kad uđete u njega, dobit ćete podsjetnik. Njegovu veličinu možete promijeniti u postavkama („Udaljenost od doma”).
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Neobavezno. Podaci aplikacije s developer.ups.com (proizvod Tracking). UPS ih izdaje samo vlasnicima broja računa pošiljatelja.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -938,6 +928,8 @@ Podgląd
 Pregled
 Podgląd widżetu: %@
 Pregled widgeta: %@
+Podpowiedzi adresów podają Mapy Apple.
+Prijedloge adresa daju Apple Karte.
 Podsumowanie i najbliższe paczki
 Sažetak i sljedeći paketi
 Podłącz iPhone’a do samochodu z CarPlay.
@@ -1032,6 +1024,8 @@ Przerwano
 Prekinuto
 Przesuwa przykładową paczkę do następnego etapu
 Pomiče primjer paketa u sljedeću fazu
+Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
+Pomaknite kartu ili dodirnite mjesto da biste postavili pribadaču. Krug označava područje u kojem ćete dobiti podsjetnik.
 Przesyłka %@
 Paket %@
 Przesyłka dotarła do sortowni
@@ -1062,6 +1056,8 @@ Przewoźników połączysz w zakładce Konta
 Prijevoznike možete povezati na kartici Računi
 Przy wejściu do pasażu
 Kod ulaza u pasaž
+Przybliż mapę, żeby ustawić pinezkę.
+Približite kartu da biste postavili pribadaču.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
 Gumb radi do %@ od paketomata. Aplikacija prijevozniku šalje broj pošiljke i vaš stvarni položaj, istom neslužbenom vezom kojom se koristi njegova aplikacija. Ako nešto pođe po zlu, unesite kôd za preuzimanje na zaslonu paketomata.
 Przygotowana do nadania
@@ -1200,8 +1196,6 @@ Status nieznany
 Nepoznat status
 Statusy odświeżają się razem z aplikacją; terminy („dziś”, „jutro”) widżet przelicza sam.
 Statusi se osvježavaju zajedno s aplikacijom, a termine („danas”, „sutra”) widget preračunava sam.
-Stań w domu albo tuż przed nim i zapisz pozycję telefonu.
-Stanite kod kuće ili tik ispred nje i spremite položaj telefona.
 Strona %@ %@ (%@)
 Stranica %@ %@ (%@)
 Strona przewoźnika
@@ -1458,6 +1452,10 @@ Wybierz Multi Parcels i rozmiar.
 Odaberite Multi Parcels i veličinu.
 Wybierz paczkę
 Odaberite paket
+Wybrane miejsce
+Odabrano mjesto
+Wyczyść
+Očisti
 Wyczyść dziennik
 Očisti dnevnik
 Wyczyść filtry
@@ -1526,6 +1524,8 @@ Zablokuj aplikację
 Zaključajte aplikaciju
 Zacznij od numeru telefonu
 Počnite s telefonskim brojem
+Zacznij pisać adres i wybierz go z podpowiedzi.
+Počnite upisivati adresu i odaberite je među prijedlozima.
 Zaczynamy
 Krenimo
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
@@ -1604,8 +1604,6 @@ Zmieniono termin doręczenia
 Termin dostave promijenjen
 Zmień nazwę
 Preimenuj
-Znajdź adres
-Pronađi adresu
 Zobacz, jak to działa
 Pogledajte kako to radi
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.

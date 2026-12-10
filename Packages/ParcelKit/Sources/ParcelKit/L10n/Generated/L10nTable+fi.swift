@@ -52,14 +52,10 @@ API zamówień bez sesji
 tilaus-API ilman istuntoa
 Adres
 Osoite
-Adres zamieniają na współrzędne Mapy Apple. Sprawdź na mapie powyżej, czy znaleziony punkt to Twój dom.
-Applen Kartat muuntaa osoitteen koordinaateiksi. Tarkista yllä olevasta kartasta, että löytynyt piste on kotisi.
 Adresat nieobecny — kolejna próba następnego dnia roboczego
 Vastaanottaja ei paikalla - uusi yritys seuraavana arkipäivänä
 Aktywne
 Aktiiviset
-Albo wpisz adres
-Tai kirjoita osoite
 Allegro — %@
 Allegro - %@
 Anulowana
@@ -530,8 +526,6 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odb
 Tämän laitteen rajoitukset estävät sijainnin käytön. Käytä noutokoodia automaatin näytöllä.
 Mapa trasy w szczegółach
 Reittikartta paketin tiedoissa
-Mapa zapisanego miejsca
-Tallennetun paikan kartta
 Mapy Apple
 Applen Kartat
 Mały
@@ -612,8 +606,6 @@ Nie teraz
 Ei nyt
 Nie udało się odczytać pliku konfiguracji
 Määritystiedostoa ei voitu lukea
-Nie udało się odczytać tego adresu.
-Osoitetta ei voitu tulkita.
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Jaettua pakettia ei voitu lukea. Pyydä lähettämään se uudelleen.
 Nie udało się otworzyć skrytki.
@@ -796,8 +788,6 @@ Ogranicz animacje
 Vähennä liikettä
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Järjestelmän ikkunat (lupakyselyt, jakosivu) käyttävät kieltä, joka sovellukselle on valittu iPhonen asetuksissa.
-Okrąg na mapie to okolica, po wejściu w którą dostaniesz przypomnienie. Jej wielkość zmienisz w ustawieniach („Odległość od domu”).
-Kartan ympyrä on alue, jolle saapuessasi saat muistutuksen. Sen kokoa voit muuttaa asetuksissa (”Etäisyys kotoa”).
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Valinnainen. Sovelluksen tunnukset osoitteesta developer.ups.com (tuote Tracking). UPS myöntää ne vain niille, joilla on UPS:n lähettäjätilin numero.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -938,6 +928,8 @@ Podgląd
 Esikatselu
 Podgląd widżetu: %@
 Widgetin esikatselu: %@
+Podpowiedzi adresów podają Mapy Apple.
+Osoite-ehdotukset tulevat Applen Kartoista.
 Podsumowanie i najbliższe paczki
 Yhteenveto ja seuraavat paketit
 Podłącz iPhone’a do samochodu z CarPlay.
@@ -1032,6 +1024,8 @@ Przerwano
 Keskeytetty
 Przesuwa przykładową paczkę do następnego etapu
 Siirtää esimerkkipaketin seuraavaan vaiheeseen
+Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
+Siirrä karttaa tai napauta kohtaa asettaaksesi nastan. Ympyrä on alue, jolla saat muistutuksen.
 Przesyłka %@
 Lähetys %@
 Przesyłka dotarła do sortowni
@@ -1062,6 +1056,8 @@ Przewoźników połączysz w zakładce Konta
 Kuljetusyhtiöt voit yhdistää Tilit-välilehdellä
 Przy wejściu do pasażu
 Kauppakeskuksen sisäänkäynnillä
+Przybliż mapę, żeby ustawić pinezkę.
+Lähennä karttaa, jotta voit asettaa nastan.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
 Painike toimii, kun etäisyys automaattiin on enintään %@. Sovellus lähettää kuljetusyhtiölle paketin seurantakoodin ja todellisen sijaintisi samalla epävirallisella yhteydellä, jota kuljetusyhtiön oma sovellus käyttää. Jos jokin menee vikaan, syötä noutokoodi automaatin näytöllä.
 Przygotowana do nadania
@@ -1200,8 +1196,6 @@ Status nieznany
 Tila tuntematon
 Statusy odświeżają się razem z aplikacją; terminy („dziś”, „jutro”) widżet przelicza sam.
 Tilat päivittyvät sovelluksen mukana; ajankohdat (”tänään”, ”huomenna”) widgetti laskee itse.
-Stań w domu albo tuż przed nim i zapisz pozycję telefonu.
-Ole kotona tai aivan kotisi edessä ja tallenna puhelimen sijainti.
 Strona %@ %@ (%@)
 Sivu %@ %@ (%@)
 Strona przewoźnika
@@ -1458,6 +1452,10 @@ Wybierz Multi Parcels i rozmiar.
 Valitse Multi Parcels ja koko.
 Wybierz paczkę
 Valitse paketti
+Wybrane miejsce
+Valittu paikka
+Wyczyść
+Tyhjennä
 Wyczyść dziennik
 Tyhjennä loki
 Wyczyść filtry
@@ -1526,6 +1524,8 @@ Zablokuj aplikację
 Lukitse sovellus
 Zacznij od numeru telefonu
 Aloita puhelinnumerosta
+Zacznij pisać adres i wybierz go z podpowiedzi.
+Ala kirjoittaa osoitetta ja valitse se ehdotuksista.
 Zaczynamy
 Aloitetaan
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
@@ -1604,8 +1604,6 @@ Zmieniono termin doręczenia
 Toimitusaikaa muutettu
 Zmień nazwę
 Nimeä uudelleen
-Znajdź adres
-Etsi osoite
 Zobacz, jak to działa
 Katso, miten se toimii
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.

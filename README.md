@@ -325,7 +325,9 @@ zostało usunięte, a test pilnuje, żeby żaden adres spoza listy nie mógł wr
 - **W pobliżu punktu odbioru** — gdy telefon znajdzie się w wybranej odległości (200 m – 2 km) od punktu, w którym
   czeka paczka. Jedno przypomnienie na punkt, z listą paczek i terminem odbioru.
 - **Po powrocie do domu** — gdy wrócisz w okolicę domu (100 m – 2 km), mając paczki do odbioru. Dom ustawiasz
-  bieżącą pozycją albo adresem; mapa pokazuje punkt i okrąg przypomnienia.
+  na mapie: pinezka stoi na środku, a okrąg pokazuje okolicę przypomnienia. Pinezkę przenosisz, przesuwając mapę
+  albo dotykając miejsca; pole u góry podpowiada adresy w trakcie pisania, a przycisk ze strzałką skacze do
+  bieżącej pozycji. Suwak pod mapą zmienia promień okręgu. Nic nie zapisuje się samo — dopiero „Zapisz”.
 
 Jak to działa i czego się spodziewać:
 
@@ -421,7 +423,8 @@ workflow — [TestFlight z CI](#testflight-z-ci).
   dostaje tylko numer przesyłki i zachowuje się jak w Safari — łącznie z własnymi skryptami i ciasteczkami przewoźnika.
 - Lokalizacja: aplikacja odczytuje pozycję tylko na ekranie zdalnego otwierania skrytki i przy zapisywaniu
   miejsca „dom”. Pozycję dostaje wyłącznie przewoźnik, w chwili otwierania skrytki. Adres domu leży w osobnym pliku
-  na urządzeniu — nie trafia do iCloud ani do eksportu. Wpisany adres zamieniają na współrzędne Mapy Apple.
+  na urządzeniu — nie trafia do iCloud ani do eksportu. Podpowiedzi adresów i opis miejsca pod pinezką podają
+  Mapy Apple: trafia tam wpisywany tekst, oglądana okolica i współrzędne wskazanego punktu.
 - Mapa trasy: miejscowości spoza Polski z historii przesyłki („miasto, kraj”) aplikacja wyszukuje w Mapach Apple —
   trafia tam sama nazwa, bez numeru przesyłki. Wynik zostaje w pliku na urządzeniu (`placebook.json`), więc o to
   samo miejsce nie pyta drugi raz; nie trafia do iCloud ani do eksportu.

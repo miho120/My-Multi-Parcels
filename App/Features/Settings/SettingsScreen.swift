@@ -61,7 +61,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
     static func demo(_ name: String?) -> SettingsPage? {
         switch name {
         case "settings-notifications": return .notifications
-        case "settings-places": return .places
+        case "settings-places", "settings-home": return .places
         case "settings-list": return .list
         case "settings-refresh": return .refresh
         case "settings-appearance": return .appearance

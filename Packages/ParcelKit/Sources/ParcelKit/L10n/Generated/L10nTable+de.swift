@@ -52,14 +52,10 @@ API zamówień bez sesji
 Bestell-API ohne Sitzung
 Adres
 Adresse
-Adres zamieniają na współrzędne Mapy Apple. Sprawdź na mapie powyżej, czy znaleziony punkt to Twój dom.
-Apple Karten wandelt die Adresse in Koordinaten um. Prüfe oben auf der Karte, ob der gefundene Punkt dein Zuhause ist.
 Adresat nieobecny — kolejna próba następnego dnia roboczego
 Empfänger nicht angetroffen, neuer Versuch am nächsten Werktag
 Aktywne
 Aktiv
-Albo wpisz adres
-Oder Adresse eingeben
 Allegro — %@
 Allegro - %@
 Anulowana
@@ -530,8 +526,6 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odb
 Der Standort ist durch Beschränkungen auf diesem Gerät gesperrt. Gib den Abholcode am Automaten ein.
 Mapa trasy w szczegółach
 Routenkarte in den Details
-Mapa zapisanego miejsca
-Karte des gespeicherten Orts
 Mapy Apple
 Apple Karten
 Mały
@@ -612,8 +606,6 @@ Nie teraz
 Jetzt nicht
 Nie udało się odczytać pliku konfiguracji
 Die Konfigurationsdatei konnte nicht gelesen werden
-Nie udało się odczytać tego adresu.
-Diese Adresse konnte nicht gelesen werden.
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Das geteilte Paket konnte nicht gelesen werden. Bitte die Person, es erneut zu senden.
 Nie udało się otworzyć skrytki.
@@ -796,8 +788,6 @@ Ogranicz animacje
 Animationen reduzieren
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Systemdialoge (Berechtigungen, Teilen-Menü) verwenden die Sprache, die in den iPhone-Einstellungen für die App festgelegt ist.
-Okrąg na mapie to okolica, po wejściu w którą dostaniesz przypomnienie. Jej wielkość zmienisz w ustawieniach („Odległość od domu”).
-Der Kreis auf der Karte zeigt den Bereich, bei dessen Betreten du eine Erinnerung bekommst. Seine Größe änderst du in den Einstellungen („Entfernung zum Zuhause“).
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Optional. App-Zugangsdaten von developer.ups.com (Produkt Tracking). UPS vergibt sie nur an Inhaber einer Versender-Kundennummer.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -938,6 +928,8 @@ Podgląd
 Vorschau
 Podgląd widżetu: %@
 Widget-Vorschau: %@
+Podpowiedzi adresów podają Mapy Apple.
+Die Adressvorschläge kommen von Apple Karten.
 Podsumowanie i najbliższe paczki
 Übersicht und nächste Pakete
 Podłącz iPhone’a do samochodu z CarPlay.
@@ -1032,6 +1024,8 @@ Przerwano
 Abgebrochen
 Przesuwa przykładową paczkę do następnego etapu
 Schickt das Beispielpaket zur nächsten Etappe
+Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
+Verschiebe die Karte oder tippe auf eine Stelle, um die Stecknadel zu setzen. Der Kreis zeigt den Bereich, in dem du die Erinnerung bekommst.
 Przesyłka %@
 Sendung %@
 Przesyłka dotarła do sortowni
@@ -1062,6 +1056,8 @@ Przewoźników połączysz w zakładce Konta
 Paketdienste verbindest du im Tab „Konten“
 Przy wejściu do pasażu
 Am Eingang der Passage
+Przybliż mapę, żeby ustawić pinezkę.
+Zoome näher heran, um die Stecknadel zu setzen.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
 Die Taste funktioniert bis %@ Entfernung vom Automaten. Die App sendet dem Paketdienst die Sendungsnummer und deinen tatsächlichen Standort, über dieselbe inoffizielle Verbindung, die auch seine App nutzt. Falls etwas schiefgeht, gib den Abholcode am Automaten ein.
 Przygotowana do nadania
@@ -1200,8 +1196,6 @@ Status nieznany
 Status unbekannt
 Statusy odświeżają się razem z aplikacją; terminy („dziś”, „jutro”) widżet przelicza sam.
 Die Status werden zusammen mit der App aktualisiert, Termine („heute“, „morgen“) berechnet das Widget selbst.
-Stań w domu albo tuż przed nim i zapisz pozycję telefonu.
-Speichere den Standort, während du zu Hause oder direkt davor bist.
 Strona %@ %@ (%@)
 Seite %@ %@ (%@)
 Strona przewoźnika
@@ -1458,6 +1452,10 @@ Wybierz Multi Parcels i rozmiar.
 Wähle Multi Parcels und eine Größe.
 Wybierz paczkę
 Paket auswählen
+Wybrane miejsce
+Gewählter Ort
+Wyczyść
+Löschen
 Wyczyść dziennik
 Protokoll leeren
 Wyczyść filtry
@@ -1526,6 +1524,8 @@ Zablokuj aplikację
 Sperre die App
 Zacznij od numeru telefonu
 Beginne mit deiner Telefonnummer
+Zacznij pisać adres i wybierz go z podpowiedzi.
+Gib die Adresse ein und wähle sie aus den Vorschlägen.
 Zaczynamy
 Los geht’s
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
@@ -1604,8 +1604,6 @@ Zmieniono termin doręczenia
 Zustelltermin geändert
 Zmień nazwę
 Umbenennen
-Znajdź adres
-Adresse suchen
 Zobacz, jak to działa
 So funktioniert’s
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
