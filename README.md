@@ -303,13 +303,20 @@ Zabezpieczenia:
 - przycisk na ekranie otwierania jest aktywny dopiero **do 100 m od automatu**, przy świeżym (do 15 s) odczycie
   pozycji o dokładności co najmniej 50 m; aplikacja wysyła przewoźnikowi rzeczywistą pozycję telefonu — nigdy zmyśloną,
 - przed wysłaniem polecenia zawsze jest **pytanie z nazwą automatu**,
-- po otwarciu aplikacja pokazuje numer i położenie skrytki, sama wykrywa zamknięcie drzwiczek i potwierdza odbiór;
-  dopóki skrytka stoi otworem, ekranu nie da się przypadkiem zamknąć,
+- po otwarciu aplikacja pokazuje numer i położenie skrytki i sama wykrywa zamknięcie drzwiczek; po zamknięciu
+  tylko kończy sesję u przewoźnika — odbiór zapisuje sam automat, aplikacja niczego więcej nie wysyła,
+- dopóki skrytka stoi otworem, ekranu nie da się przypadkiem zamknąć,
 - działa tylko dla Twoich paczek z zalogowanego konta — nie dla numerów dodanych ręcznie.
 
-Funkcja korzysta z nieoficjalnych wywołań (opisanych w otwartych projektach społeczności) i **nie została
-sprawdzona na prawdziwym automacie** — pierwszy raz wypróbuj ją, mając pod ręką kod odbioru. Gdyby przewoźnik
-odrzucił polecenie, aplikacja pokaże powód, a paczkę odbierzesz kodem.
+Funkcja korzysta z nieoficjalnych wywołań (opisanych w otwartych projektach społeczności). Otwarcie skrytki InPost
+zadziałało na prawdziwym automacie; zakończenie odbioru po poprawce z 10.12.2026 i cały przebieg DHL **nie są
+jeszcze sprawdzone na prawdziwym automacie** — pierwszy raz wypróbuj je, mając pod ręką kod odbioru. Gdyby
+przewoźnik odrzucił polecenie, aplikacja pokaże powód, a paczkę odbierzesz kodem.
+
+Aplikacja wysyła wyłącznie wywołania z publicznie opisanego przebiegu odbioru. Wcześniejsze wydania (do builda
+2612101620) po zamknięciu skrytki InPost wysyłały dodatkowo `compartment/claim`, co okazało się **zgłoszeniem
+reklamacji przy automacie** (skrytka otwierała się ponownie, paczka dostawała status „zareklamowana”). To wywołanie
+zostało usunięte, a test pilnuje, żeby żaden adres spoza listy nie mógł wrócić.
 
 ## Przypomnienia o miejscu
 
