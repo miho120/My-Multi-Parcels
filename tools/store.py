@@ -425,10 +425,11 @@ def home_body(lang, site, captions, settings, shots_from, depth, here):
 
 
 def app_data(lang, site, settings, built, shots_from):
-    """Opis aplikacji w formacie schema.org — wyszukiwarka wie, że strona dotyczy aplikacji na iOS."""
+    """Opis aplikacji w formacie schema.org — wyszukiwarka wie, że strona dotyczy aplikacji na iPhone'a i iPada."""
     base = base_url(settings)
     data = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": APP_NAME,
-            "description": site["seo"]["description"], "operatingSystem": "iOS",
+            "description": site["seo"]["description"], "operatingSystem": "iOS, iPadOS",
+            "availableOnDevice": "iPhone, iPad",
             "applicationCategory": "UtilitiesApplication", "inLanguage": lang}
     if settings.get("free", True):
         data["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": settings.get("currency", "PLN")}
