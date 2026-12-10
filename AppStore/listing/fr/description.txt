@@ -13,7 +13,8 @@ CE QUE FAIT L’APP
 - Colis envoyés et retours à côté de ceux que vous recevez
 - Pas de compte chez le transporteur ? Le numéro de suivi suffit
 - Partage d’un colis avec quelqu’un d’autre - avec ou sans code de retrait
-- Widgets pour l’écran d’accueil et l’écran verrouillé, verrouillage par Face ID
+- Widgets pour l’écran d’accueil et l’écran verrouillé, verrouillage par Face ID ou Touch ID
+- iPhone, iPhone Duo et iPad : sur grand écran, la liste et le détail du colis côte à côte
 - 23 langues
 
 TRANSPORTEURS

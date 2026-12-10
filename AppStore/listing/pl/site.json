@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Multi Parcels - automatyczne śledzenie paczek na iPhone",
-    "description": "Aplikacja na iPhone, która sama śledzi paczki z kont przewoźników i z kilku numerów. Przypomni o odbiorze przy automacie i w drodze do domu. Bez reklam.",
+    "title": "Multi Parcels - automatyczne śledzenie paczek, iPhone i iPad",
+    "description": "Aplikacja na iPhone i iPad sama śledzi paczki z kont przewoźników i z kilku numerów. Przypomni o odbiorze przy automacie i w drodze do domu. Bez reklam.",
     "heading": "Automatyczne śledzenie paczek od wielu przewoźników"
   },
   "tagline": "Połącz konta przewoźników raz, a paczki dodają się same - z kilku numerów telefonu, na jednej liście. Aplikacja przypomni o odbiorze, gdy mijasz automat albo wracasz do domu.",
@@ -15,7 +15,7 @@
     "languages": "Języki",
     "home": "Strona główna",
     "independent": "Niezależna aplikacja. Nie jest powiązana z żadnym przewoźnikiem. Nazwy firm należą do ich właścicieli.",
-    "requires": "Wymaga iOS 26. Tylko iPhone.",
+    "requires": "Wymaga iOS 26. iPhone, iPhone Duo i iPad.",
     "updated": "Ostatnia zmiana"
   },
   "privacy": [

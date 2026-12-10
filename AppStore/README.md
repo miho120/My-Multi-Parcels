@@ -8,7 +8,7 @@ prywatności i lista kroków do wykonania w App Store Connect.
 | Katalog | Zawartość |
 | --- | --- |
 | `listing/<język>/` | Teksty: `name`, `subtitle`, `promo`, `keywords`, `description`, `whats_new`, hasła plansz (`captions.json`) i teksty strony WWW (`site.json`). Wzorcem jest `pl`. |
-| `screenshots/` | Generator grafik: 7 plansz 1320 x 2868 (iPhone 6,9 cala) w każdym języku. Wynik w `screenshots/out/` (poza repozytorium). |
+| `screenshots/` | Generator grafik: 7 plansz w każdym języku i w trzech formatach - iPhone 6,9 cala (1320 x 2868), iPad 13 cali (2064 x 2752) i iPhone Duo, ekran wewnętrzny (2853 x 2007). Wynik w `screenshots/out/` (poza repozytorium). |
 | `site/` | Gotowa strona WWW (opis, polityka prywatności, pomoc) we wszystkich językach. Wystarczy wgrać na dowolny hosting plików statycznych. |
 | `site-src/` | Arkusz stylów strony. |
 | `config.json` | Adres kontaktowy, adres strony, link i numer aplikacji w App Store, data polityki prywatności, informacja, czy aplikacja jest darmowa. |
@@ -19,7 +19,7 @@ prywatności i lista kroków do wykonania w App Store Connect.
 ```sh
 python3 tools/store.py check                 # limity App Store, myślniki, komplet plików (działa też w CI)
 node AppStore/screenshots/compose.js         # grafiki we wszystkich językach -> AppStore/screenshots/out
-node AppStore/screenshots/compose.js --lang pl,en --slides 1,2
+node AppStore/screenshots/compose.js --lang pl,en --slides 1,2 --format ipad,duo
 python3 tools/store.py site                  # buduje AppStore/site
 python3 tools/store.py export                # AppStore/fastlane/metadata i screenshots
 ```
@@ -84,9 +84,22 @@ Angielski jest eksportowany jako `en-GB` i `en-US`, portugalski jako `pt-PT`.
 
 ## Grafiki
 
-Plansze to własne rysunki: ramka telefonu, ikony, mapa i tło są narysowane od zera, a przewoźników oznaczają
-kafelki z literami zamiast logo. Ekrany odwzorowują prawdziwy wygląd aplikacji, a teksty interfejsu pochodzą
-z jej tłumaczeń.
+Plansze to własne rysunki: ramki urządzeń (telefon, tablet, otwarty telefon składany), ikony, mapa i tło są
+narysowane od zera, a przewoźników oznaczają kafelki z literami zamiast logo. Ekrany odwzorowują prawdziwy
+wygląd aplikacji, a teksty interfejsu pochodzą z jej tłumaczeń.
+
+| Format | Rozmiar | Katalog | Co pokazuje |
+| --- | --- | --- | --- |
+| iPhone 6,9 cala | 1320 x 2868 | `out/<język>/` | układ telefonu |
+| iPad 13 cali | 2064 x 2752 | `out/<język>/ipad/` | lista i szczegóły obok siebie, pasek zakładek u góry |
+| iPhone Duo (ekran wewnętrzny, poziomo) | 2853 x 2007 | `out/<język>/duo/` | to samo na otwartym telefonie; paski systemowe pionowo przy prawej krawędzi, blokada przez Touch ID |
+
+Plansze iPada są obowiązkowe, odkąd aplikacja działa na iPadzie. Plansze iPhone'a Duo są na razie dobrowolne
+(Apple wymaga ich od kwietnia 2027) - z nimi strona aplikacji dostaje oznaczenie zgodności z iPhone'em Duo.
+`store.py export` kładzie plansze iPhone'a i iPada w `fastlane/screenshots/<wersja>/` (iPad z przedrostkiem
+`ipad-`), a plansze Duo osobno w `fastlane/screenshots-duo/<wersja>/`: fastlane rozpoznaje urządzenie po
+wymiarach obrazu i nieznany rozmiar zatrzymałby całą wysyłkę. Jeśli Twoja wersja fastlane nie zna jeszcze
+wymiarów Duo, wgraj te pliki ręcznie w App Store Connect.
 
 Apple wymaga, żeby grafiki pokazywały aplikację w działaniu. Przed wysłaniem do recenzji warto podmienić
 makiety na prawdziwe zrzuty z symulatora:
@@ -97,7 +110,14 @@ APP_LANG=de BRAND_LOGOS=0 FULL_SIZE=1 APPEARANCES=light DEVICE_NAME="iPhone 17 P
 node AppStore/screenshots/compose.js --lang de --raw raw
 ```
 
-`compose.js --raw` wstawia w ramkę plik `raw/<język>/<ekran>-light.png`, a gdy go nie ma, zostawia makietę.
+`compose.js --raw` wstawia w ramkę telefonu plik `raw/<język>/<ekran>-light.png`, a gdy go nie ma, zostawia
+makietę. Plansze iPada i iPhone'a Duo zawsze powstają z makiet. Zrzuty z tych urządzeń robi ten sam skrypt
+z `DEVICE_MATCH="iPad Pro 13"` albo `DEVICE_MATCH="Duo"` (i `ORIENTATION=landscape` dla poziomu).
+
+Symulator iPhone'a Duo startuje zamknięty, a `simctl` (Xcode 27.2) nie potrafi go otworzyć - robi to tylko
+Device Hub. Skrypt zapisuje więc oba ekrany (`*-d1.png` zewnętrzny, `*-d3.png` wewnętrzny), ale wewnętrzny jest
+czarny, dopóki ktoś nie otworzy symulatora ręcznie. Dlatego plansze Duo są makietami zgodnymi z wytycznymi
+Apple dla otwartego telefonu, a nie zrzutami.
 
 ## Lista kroków
 
@@ -110,6 +130,7 @@ node AppStore/screenshots/compose.js --lang de --raw raw
 3. **Teksty i grafiki.** `python3 tools/store.py export`, a potem `fastlane deliver --metadata_path
    AppStore/fastlane/metadata --screenshots_path AppStore/fastlane/screenshots --skip_binary_upload
    --force` z kluczem API App Store Connect. Można też wkleić teksty ręcznie - są w `listing/<język>/`.
+   Plansze iPhone'a Duo (`AppStore/fastlane/screenshots-duo/`) wgraj osobno - patrz „Grafiki”.
 4. **Informacje o aplikacji.** Kategoria: Narzędzia, dodatkowa: Zakupy. Wiek: 4+.
 5. **Prywatność aplikacji.** Aplikacja nie ma serwera i niczego nie wysyła twórcy, więc deklaracja to
    „Dane nie są zbierane”. Dane logowania trafiają wyłącznie do przewoźnika, którego użytkownik sam wybiera.

@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Multi Parcels - automaatne paki jälgimine iPhone’is",
-    "description": "iPhone’i rakendus, mis jälgib pakke ise - vedajate kontodelt ja mitmelt numbrilt. Tuletab pakki meelde pakiautomaadi juures ja koduteel. Reklaamideta.",
+    "title": "Multi Parcels - automaatne paki jälgimine, iPhone ja iPad",
+    "description": "iPhone’i ja iPadi rakendus, mis jälgib pakke ise - vedajate kontodelt ja mitmelt numbrilt. Tuletab pakki meelde pakiautomaadi juures ja koduteel.",
     "heading": "Automaatne paki jälgimine paljudelt vedajatelt"
   },
   "tagline": "Ühenda vedajate kontod üks kord ja pakid lisanduvad ise - mitmelt telefoninumbrilt ühte loendisse. Rakendus tuletab pakki meelde, kui möödud pakiautomaadist või lähed koju.",
@@ -15,7 +15,7 @@
     "languages": "Keeled",
     "home": "Avaleht",
     "independent": "Sõltumatu rakendus. Ei ole seotud ühegi vedajaga. Ettevõtete nimed kuuluvad nende omanikele.",
-    "requires": "Vajab iOS 26. Ainult iPhone’ile.",
+    "requires": "Vajab iOS 26. iPhone, iPhone Duo ja iPad.",
     "updated": "Viimati muudetud"
   },
   "privacy": [

@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 import ParcelKit
 import ParcelAppCore
 
@@ -25,13 +26,28 @@ final class DemoDirector {
     }
 
     /// Wywoływane raz, gdy główny widok jest już na ekranie.
-    func start(initialScreen: String?) {
+    func start(initialScreen: String?, orientation: String? = nil) {
         guard !isListening else { return }
         isListening = true
         DemoDirector.current = self
         DemoScreens.registerObservers()
+        rotate(to: orientation)
         if let initialScreen {
             show(initialScreen)
+        }
+    }
+
+    /// Zrzuty w poziomie: aplikacja sama prosi system o orientację (`-orientation landscape`).
+    private func rotate(to orientation: String?) {
+        let mask: UIInterfaceOrientationMask
+        switch orientation {
+        case "landscape": mask = .landscapeRight
+        case "portrait": mask = .portrait
+        default: return
+        }
+        for scene in UIApplication.shared.connectedScenes {
+            guard let windowScene = scene as? UIWindowScene else { continue }
+            windowScene.requestGeometryUpdate(.iOS(interfaceOrientations: mask)) { _ in }
         }
     }
 
@@ -132,6 +148,10 @@ final class DemoDirector {
         case "detail-actions":
             open(store.parcels.first { $0.isManual && $0.accountIDs.isEmpty } ?? readyParcel)
             router.demoAnchor = "actions"
+        case "detail-wide":
+            // Szeroki ekran: szczegóły na całą szerokość (lista schowana), czyli układ w dwóch kolumnach.
+            open(readyParcel)
+            router.demoPresentation = screen
         case "code":
             open(readyParcel)
             await present("code")

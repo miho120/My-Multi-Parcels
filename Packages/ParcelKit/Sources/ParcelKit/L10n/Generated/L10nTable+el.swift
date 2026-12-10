@@ -1228,6 +1228,8 @@ Szczegóły
 Λεπτομέρειες
 Szczegóły paczki
 Λεπτομέρειες δέματος
+Szczegóły wybranej paczki pojawią się tutaj.
+Εδώ θα εμφανιστούν οι λεπτομέρειες του επιλεγμένου δέματος.
 Szukaj paczki, nadawcy, numeru
 Αναζήτηση δέματος, αποστολέα, αριθμού
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1442,6 +1444,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Όλα τα δέματα από πολλούς αριθμούς σε ένα μέρος
 Wybierz Multi Parcels i rozmiar.
 Επιλέξτε Multi Parcels και μέγεθος.
+Wybierz paczkę
+Επιλέξτε δέμα
 Wyczyść dziennik
 Εκκαθάριση καταγραφής
 Wyczyść filtry

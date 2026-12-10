@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Multi Parcels - aplicație de urmărire colete pentru iPhone",
-    "description": "Aplicație de iPhone care urmărește singură coletele din conturile de transportator și de pe mai multe numere. Reamintiri la locker și în drum spre casă.",
+    "title": "Multi Parcels - urmărire colete pe iPhone și iPad",
+    "description": "Aplicație de iPhone și iPad care urmărește singură coletele din conturile de transportator și de pe mai multe numere. Reamintiri la locker și spre casă.",
     "heading": "Urmărire automată a coletelor de la mai mulți transportatori"
   },
   "tagline": "Conectați conturile de transportator o singură dată, iar coletele apar singure - de pe mai multe numere de telefon, într-o singură listă. Aplicația vă reamintește să le ridicați când treceți pe lângă locker sau mergeți spre casă.",
@@ -15,7 +15,7 @@
     "languages": "Limbi",
     "home": "Pagina principală",
     "independent": "Aplicație independentă. Nu este afiliată niciunui transportator. Numele companiilor aparțin proprietarilor lor.",
-    "requires": "Necesită iOS 26. Doar pentru iPhone.",
+    "requires": "Necesită iOS 26. iPhone, iPhone Duo și iPad.",
     "updated": "Ultima actualizare"
   },
   "privacy": [

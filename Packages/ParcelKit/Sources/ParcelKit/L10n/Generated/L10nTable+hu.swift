@@ -1228,6 +1228,8 @@ Szczegóły
 Részletek
 Szczegóły paczki
 Csomag részletei
+Szczegóły wybranej paczki pojawią się tutaj.
+Itt jelennek meg a kiválasztott csomag részletei.
 Szukaj paczki, nadawcy, numeru
 Csomag, feladó, szám keresése
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1442,6 +1444,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Több szám összes csomagja egy helyen
 Wybierz Multi Parcels i rozmiar.
 Válassza ki a Multi Parcels appot és a méretet.
+Wybierz paczkę
+Válassz csomagot
 Wyczyść dziennik
 Napló törlése
 Wyczyść filtry

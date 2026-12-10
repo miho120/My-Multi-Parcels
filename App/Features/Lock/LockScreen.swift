@@ -50,6 +50,8 @@ struct LockScreen: View {
             .buttonStyle(DSButtonStyle(kind: .primary, height: 50))
             .disabled(session.isAuthenticating)
         }
+        // Na iPadzie przycisk nie rozciąga się na cały ekran.
+        .frame(maxWidth: DSLayout.buttonWidth)
     }
 }
 

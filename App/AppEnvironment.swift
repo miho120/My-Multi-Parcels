@@ -12,11 +12,13 @@ struct LaunchOptions {
     var screen: String?
     /// Język trybu demo (`-lang de`) — do zrzutów ekranu w każdym języku.
     var language: String?
+    /// Orientacja trybu demo (`-orientation landscape`) — symulatora w CI nie da się obrócić z zewnątrz.
+    var orientation: String?
 
     static var current: LaunchOptions {
         let defaults = UserDefaults.standard
         return LaunchOptions(isDemo: defaults.bool(forKey: demoKey), screen: defaults.string(forKey: "screen"),
-                             language: defaults.string(forKey: "lang"))
+                             language: defaults.string(forKey: "lang"), orientation: defaults.string(forKey: "orientation"))
     }
 }
 

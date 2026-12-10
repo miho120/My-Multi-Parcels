@@ -12,39 +12,83 @@ struct ParcelListScreen: View {
     @State private var renameTarget: ParcelRowModel?
     @State private var shareTarget: ShareTarget?
     @State private var refresher = PullRefreshModel()
+    @State private var columns: NavigationSplitViewVisibility = .all
 
     var body: some View {
         @Bindable var router = router
-        NavigationStack(path: $router.parcelPath) {
-            listContent
-                .navigationTitle(L("Paczki"))
-                .toolbarTitleDisplayMode(.inlineLarge)
-                .navigationDestination(for: ParcelLink.self) { link in
-                    ParcelDetailScreen(parcelID: link.id)
-                        .navigationTransition(.zoom(sourceID: link.id, in: zoomNamespace))
+        // Arkusze i tekst wyszukiwania należą do całej zakładki, a nie do jednego z układów:
+        // zostają na miejscu, gdy okno zmienia szerokość (obrót, otwarcie iPhone'a Duo, okna na iPadzie).
+        AdaptiveColumns { isWide in
+            if isWide {
+                // Szeroko: lista z lewej, szczegóły wybranej paczki z prawej. Systemowy widok dzielony
+                // sam układa paski — także pionowo na iPhonie Duo — i zgadza się z paskiem zakładek iPada.
+                NavigationSplitView(columnVisibility: $columns) {
+                    listColumn(isWide: true)
+                        .navigationSplitViewColumnWidth(min: 320, ideal: 400, max: 480)
+                } detail: {
+                    NavigationStack {
+                        detailColumn
+                    }
                 }
-                .toolbar {
-                    toolbarContent
+                .navigationSplitViewStyle(.balanced)
+            } else {
+                // Wąsko: jedna kolumna, szczegóły wsuwają się na listę.
+                NavigationStack(path: $router.parcelPath) {
+                    listColumn(isWide: false)
+                        .navigationDestination(for: ParcelLink.self) { link in
+                            ParcelDetailScreen(parcelID: link.id)
+                                .navigationTransition(.zoom(sourceID: link.id, in: zoomNamespace))
+                        }
                 }
-                .searchable(text: $searchText, prompt: Text(L("Szukaj paczki, nadawcy, numeru")))
-                .onChange(of: searchText) { _, value in
-                    store.setSearchText(value)
-                }
-                .sheet(isPresented: $router.showsAddParcel) {
-                    AddParcelSheet()
-                }
-                .sheet(item: $renameTarget) { row in
-                    RenameSheet(parcelID: row.id, currentName: row.hasCustomName ? row.title : "", suggestion: row.title)
-                }
-                .sheet(item: $shareTarget) { target in
-                    ShareParcelSheet(parcelID: target.id)
-                }
+            }
+        }
+        .sheet(isPresented: $router.showsAddParcel) {
+            AddParcelSheet()
+        }
+        .sheet(item: $renameTarget) { row in
+            RenameSheet(parcelID: row.id, currentName: row.hasCustomName ? row.title : "", suggestion: row.title)
+        }
+        .sheet(item: $shareTarget) { target in
+            ShareParcelSheet(parcelID: target.id)
+        }
+        .onChange(of: router.demoPresentation, initial: true) { _, name in
+            // Tryb demo: szczegóły na całą szerokość, jak po schowaniu listy przyciskiem paska bocznego.
+            if name == "detail-wide" {
+                columns = .detailOnly
+            }
+        }
+    }
+
+    /// Kolumna z listą: ta sama w obu układach, różni się tylko zaznaczeniem wybranej paczki.
+    private func listColumn(isWide: Bool) -> some View {
+        listContent(isWide: isWide)
+            .navigationTitle(L("Paczki"))
+            .toolbarTitleDisplayMode(.inlineLarge)
+            .toolbar {
+                toolbarContent
+            }
+            .searchable(text: $searchText, prompt: Text(L("Szukaj paczki, nadawcy, numeru")))
+            .onChange(of: searchText) { _, value in
+                store.setSearchText(value)
+            }
+    }
+
+    /// Prawa kolumna układu szerokiego: szczegóły paczki wskazanej przez router albo podpowiedź.
+    /// Wybór trzyma ten sam `router.parcelPath`, którym w wąskim układzie steruje stos — dlatego
+    /// widżet, powiadomienie i zwężenie okna trafiają na tę samą paczkę.
+    @ViewBuilder
+    private var detailColumn: some View {
+        if let link = router.parcelPath.last, store.tracked(link.id) != nil {
+            ParcelDetailScreen(parcelID: link.id)
+                .id(link.id)
+        } else {
+            NoParcelSelectedView(hasParcels: !store.snapshot.isEmpty)
         }
     }
 
     // MARK: Lista
 
-    private var listContent: some View {
+    private func listContent(isWide: Bool) -> some View {
         List {
             if refresher.isRefreshing {
                 PullRefreshRow()
@@ -70,7 +114,7 @@ struct ParcelListScreen: View {
                 }
                 if !section.isCollapsed {
                     ForEach(section.rows) { row in
-                        rowView(row)
+                        rowView(row, isSelected: isWide && router.parcelPath.last?.id == row.id)
                     }
                 }
             }
@@ -102,15 +146,17 @@ struct ParcelListScreen: View {
         .selectionHaptics(trigger: store.listPrefs)
     }
 
-    private func rowView(_ row: ParcelRowModel) -> some View {
+    private func rowView(_ row: ParcelRowModel, isSelected: Bool) -> some View {
         Button {
-            router.parcelPath.append(ParcelLink(id: row.id))
+            // Jedna paczka naraz: w wąskim układzie to wsunięcie szczegółów, w szerokim — zmiana wyboru.
+            router.parcelPath = [ParcelLink(id: row.id)]
         } label: {
             ParcelRow(row: row)
         }
         .buttonStyle(RowButtonStyle())
         .matchedTransitionSource(id: row.id, in: zoomNamespace)
-        .dsListRow()
+        .dsListRow(isSelected: isSelected)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
             Button {
                 toggleHidden(row)
@@ -231,7 +277,26 @@ struct ParcelListScreen: View {
             } label: {
                 Label(L("Dodaj paczkę"), systemImage: "plus")
             }
+            .keyboardShortcut("n", modifiers: .command)
         }
+    }
+}
+
+/// Prawa kolumna, gdy żadna paczka nie jest wybrana (iPad, otwarty iPhone Duo).
+struct NoParcelSelectedView: View {
+    let hasParcels: Bool
+
+    var body: some View {
+        Group {
+            if hasParcels {
+                ContentUnavailableView(L("Wybierz paczkę"), systemImage: "shippingbox",
+                                       description: Text(L("Szczegóły wybranej paczki pojawią się tutaj.")))
+            } else {
+                Color.clear
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .dsScreenBackground()
     }
 }
 

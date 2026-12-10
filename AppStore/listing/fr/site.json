@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Multi Parcels - app de suivi de colis automatique sur iPhone",
-    "description": "Une app iPhone qui suit vos colis toute seule, via vos comptes transporteurs et plusieurs numéros. Rappels près de la consigne et en rentrant. Sans pub.",
+    "title": "Multi Parcels - suivi de colis automatique, iPhone et iPad",
+    "description": "Une app iPhone et iPad qui suit vos colis toute seule, via vos comptes transporteurs et plusieurs numéros. Rappels près de la consigne et en rentrant.",
     "heading": "Suivi de colis automatique chez de nombreux transporteurs"
   },
   "tagline": "Connectez vos comptes transporteurs une fois, et les colis s’ajoutent tout seuls - de plusieurs numéros de téléphone, dans une seule liste. L’app vous rappelle de les retirer quand vous passez devant la consigne ou que vous rentrez chez vous.",
@@ -15,7 +15,7 @@
     "languages": "Langues",
     "home": "Accueil",
     "independent": "App indépendante. Elle n’est affiliée à aucun transporteur. Les noms des sociétés appartiennent à leurs propriétaires.",
-    "requires": "Nécessite iOS 26. iPhone uniquement.",
+    "requires": "Nécessite iOS 26. iPhone, iPhone Duo et iPad.",
     "updated": "Dernière mise à jour"
   },
   "privacy": [

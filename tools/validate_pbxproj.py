@@ -275,7 +275,7 @@ def main():
                 check(os.path.isfile(os.path.join(ROOT, path)), f"{name}: {key} wskazuje nieistniejący plik {path}")
                 check(not path.startswith(tuple(f + "/" for f in SYNC_FOLDERS)), f"{name}: {key} nie może leżeć w folderze synchronizowanym")
             check(settings.get("GENERATE_INFOPLIST_FILE") == "YES", f"{name}: GENERATE_INFOPLIST_FILE != YES")
-            check(settings.get("TARGETED_DEVICE_FAMILY") == "1", f"{name}: aplikacja ma być tylko na iPhone'a")
+            check(settings.get("TARGETED_DEVICE_FAMILY") == "1,2", f"{name}: aplikacja ma być na iPhone'a i iPada (1,2)")
             check(settings.get("SWIFT_VERSION") == "5.0", f"{name}: SWIFT_VERSION != 5.0")
             if is_extension:
                 # Identyfikator rozszerzenia musi zaczynać się od identyfikatora aplikacji.
@@ -288,6 +288,18 @@ def main():
                 check("NSExtensionPointIdentifier" in plist, f"{name}: Info.plist rozszerzenia bez NSExtensionPointIdentifier")
             else:
                 check("PRODUCT_BUNDLE_IDENTIFIER" not in settings, f"{name}: identyfikator pakietu ma pochodzić z Signing.xcconfig")
+                # iPad z wielozadaniowością wymaga wszystkich czterech orientacji (inaczej App Store odrzuca build),
+                # a iPhone Duo po otwarciu ma ekran szerszy niż wyższy — bez orientacji poziomej układ by się nie obrócił.
+                ipad = settings.get("INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad", "").split()
+                iphone = settings.get("INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone", "").split()
+                all_four = {"UIInterfaceOrientationPortrait", "UIInterfaceOrientationPortraitUpsideDown",
+                            "UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"}
+                check(set(ipad) == all_four, f"{name}: iPad musi obsługiwać wszystkie cztery orientacje")
+                check({"UIInterfaceOrientationPortrait", "UIInterfaceOrientationLandscapeLeft",
+                       "UIInterfaceOrientationLandscapeRight"} <= set(iphone),
+                      f"{name}: iPhone musi obsługiwać orientację pionową i obie poziome")
+                check("INFOPLIST_KEY_UISupportedInterfaceOrientations" not in settings,
+                      f"{name}: orientacje ustawiamy osobno dla iPhone'a i iPada")
             entitlements = open(os.path.join(ROOT, settings.get("CODE_SIGN_ENTITLEMENTS", "")), encoding="utf-8").read()
             check("com.apple.security.application-groups" in entitlements, f"{name}: brak grupy aplikacji w uprawnieniach")
             # Dzięki temu automatyczne podpisywanie samo rejestruje grupę aplikacji na koncie dewelopera.

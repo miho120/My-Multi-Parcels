@@ -13,7 +13,8 @@ KAJ ZMORE
 - Poslani paketi in vračila poleg tistih, ki jih prejemate
 - Sledenje po sledilni številki, kadar pri prevozniku nimate računa
 - Deljenje paketa z drugo osebo - s kodo za prevzem ali brez nje
-- Pripomočki na domačem in zaklenjenem zaslonu, zaklep s Face ID
+- Pripomočki na domačem in zaklenjenem zaslonu, zaklep s Face ID ali Touch ID
+- iPhone, iPhone Duo in iPad: na velikem zaslonu seznam in podrobnosti paketa drug ob drugem
 - 23 jezikov
 
 PREVOZNIKI

@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Multi Parcels - aplikacija za sledenje pošiljk za iPhone",
-    "description": "Aplikacija za iPhone, ki sama sledi paketom iz računov pri prevoznikih in z več številk. Na prevzem opomni pri paketomatu in na poti domov. Brez oglasov.",
+    "title": "Multi Parcels - sledenje pošiljk za iPhone in iPad",
+    "description": "Aplikacija za iPhone in iPad, ki sama sledi paketom iz računov pri prevoznikih in z več številk. Na prevzem opomni pri paketomatu in na poti domov.",
     "heading": "Samodejno sledenje pošiljk različnih prevoznikov"
   },
   "tagline": "Račune pri prevoznikih povežete enkrat in paketi se dodajajo sami - z več telefonskih številk, na enem seznamu. Aplikacija vas opomni na prevzem, ko greste mimo paketomata ali se vračate domov.",
@@ -15,7 +15,7 @@
     "languages": "Jeziki",
     "home": "Domača stran",
     "independent": "Neodvisna aplikacija. Ni povezana z nobenim prevoznikom. Imena podjetij pripadajo njihovim lastnikom.",
-    "requires": "Zahteva iOS 26. Samo za iPhone.",
+    "requires": "Zahteva iOS 26. iPhone, iPhone Duo in iPad.",
     "updated": "Zadnja sprememba"
   },
   "privacy": [

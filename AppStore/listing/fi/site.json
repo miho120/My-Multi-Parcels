@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Multi Parcels - automaattinen paketin seuranta iPhonelle",
-    "description": "iPhone-sovellus seuraa paketteja itsestään kuljetusyhtiöiden tileiltä ja monesta numerosta. Muistuttaa noudosta automaatilla ja kotimatkalla. Ei mainoksia.",
+    "title": "Multi Parcels - pakettien seuranta iPhonelle ja iPadille",
+    "description": "Sovellus iPhonelle ja iPadille seuraa paketteja itse kuljetusyhtiöiden tileiltä ja monesta numerosta. Muistuttaa noudosta automaatilla ja kotimatkalla.",
     "heading": "Automaattinen pakettien seuranta monelta kuljetusyhtiöltä"
   },
   "tagline": "Yhdistä kuljetusyhtiöiden tilit kerran, ja paketit ilmestyvät itsestään - useasta puhelinnumerosta yhdelle listalle. Sovellus muistuttaa noudosta, kun ohitat automaatin tai palaat kotiin.",
@@ -15,7 +15,7 @@
     "languages": "Kielet",
     "home": "Etusivu",
     "independent": "Riippumaton sovellus. Ei sidoksissa mihinkään kuljetusyhtiöön. Yritysten nimet kuuluvat omistajilleen.",
-    "requires": "Vaatii iOS 26:n. Vain iPhonelle.",
+    "requires": "Vaatii iOS 26:n. iPhone, iPhone Duo ja iPad.",
     "updated": "Päivitetty viimeksi"
   },
   "privacy": [

@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Multi Parcels - automatické sledování zásilek pro iPhone",
-    "description": "Aplikace pro iPhone, která sama sleduje zásilky z účtů u dopravců a z několika čísel. Připomene vyzvednutí u boxu i cestou domů. Bez reklam.",
+    "title": "Multi Parcels - automatické sledování zásilek, iPhone a iPad",
+    "description": "Aplikace pro iPhone a iPad, která sama sleduje zásilky z účtů u dopravců a z několika čísel. Připomene vyzvednutí u boxu i cestou domů. Bez reklam.",
     "heading": "Automatické sledování zásilek od mnoha dopravců"
   },
   "tagline": "Připojte účty u dopravců jednou a zásilky se pak přidávají samy - z několika telefonních čísel, v jednom seznamu. Aplikace připomene vyzvednutí, když míjíte box nebo se vracíte domů.",
@@ -15,7 +15,7 @@
     "languages": "Jazyky",
     "home": "Úvodní stránka",
     "independent": "Nezávislá aplikace. Není spojena s žádným dopravcem. Názvy firem patří jejich vlastníkům.",
-    "requires": "Vyžaduje iOS 26. Jen pro iPhone.",
+    "requires": "Vyžaduje iOS 26. iPhone, iPhone Duo a iPad.",
     "updated": "Poslední změna"
   },
   "privacy": [

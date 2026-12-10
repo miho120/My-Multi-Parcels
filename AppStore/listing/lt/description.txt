@@ -13,7 +13,8 @@ GALIMYBĖS
 - Išsiųstos siuntos ir grąžinimai šalia gaunamų
 - Sekimas pagal siuntos numerį, kai neturite paskyros pas vežėją
 - Siuntos bendrinimas su kitu žmogumi - su atsiėmimo kodu arba be jo
-- Valdikliai pradžios ekrane ir užrakintame ekrane, „Face ID“ užraktas
+- Valdikliai pradžios ekrane ir užrakintame ekrane, „Face ID“ arba „Touch ID“ užraktas
+- „iPhone“, „iPhone Duo“ ir „iPad“: dideliame ekrane sąrašas ir siuntos informacija greta
 - 23 kalbos
 
 VEŽĖJAI

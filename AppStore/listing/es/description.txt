@@ -13,7 +13,8 @@ QUÉ HACE
 - Paquetes enviados y devoluciones junto a los que recibes
 - ¿Sin cuenta con el transportista? Basta con el número de seguimiento
 - Compartir un paquete con otra persona - con o sin código de recogida
-- Widgets para la pantalla de inicio y la pantalla de bloqueo, bloqueo con Face ID
+- Widgets para la pantalla de inicio y la pantalla de bloqueo, bloqueo con Face ID o Touch ID
+- iPhone, iPhone Duo y iPad: en pantalla grande, la lista y los detalles del paquete lado a lado
 - 23 idiomas
 
 TRANSPORTISTAS

@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Multi Parcels - automatisk pakkesporing, app til iPhone",
-    "description": "En iPhone-app, der selv sporer dine pakker - fra dine transportørkonti og flere numre. Minder dig om dem ved pakkeboksen og på vej hjem. Ingen reklamer.",
+    "title": "Multi Parcels - automatisk pakkesporing til iPhone og iPad",
+    "description": "App til iPhone og iPad, der selv sporer dine pakker - fra dine transportørkonti og flere numre. Minder dig om dem ved pakkeboksen og på vej hjem.",
     "heading": "Automatisk pakkesporing fra mange transportører"
   },
   "tagline": "Forbind dine transportørkonti én gang, så dukker pakkerne op af sig selv - fra flere telefonnumre, på én liste. Appen minder dig om at hente dem, når du passerer pakkeboksen eller kommer hjem.",
@@ -15,7 +15,7 @@
     "languages": "Sprog",
     "home": "Forside",
     "independent": "Uafhængig app. Ikke tilknyttet nogen transportør. Firmanavnene tilhører deres ejere.",
-    "requires": "Kræver iOS 26. Kun til iPhone.",
+    "requires": "Kræver iOS 26. iPhone, iPhone Duo og iPad.",
     "updated": "Senest ændret"
   },
   "privacy": [

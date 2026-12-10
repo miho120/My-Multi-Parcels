@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Multi Parcels - automatische Paketverfolgung für das iPhone",
-    "description": "iPhone-App für automatische Sendungsverfolgung über Paketdienst-Konten und mehrere Nummern. Erinnerung am Automaten und auf dem Heimweg. Keine Werbung.",
+    "title": "Multi Parcels - automatische Paketverfolgung, iPhone & iPad",
+    "description": "App für iPhone und iPad: automatische Sendungsverfolgung über Paketdienst-Konten und mehrere Nummern. Erinnerung am Automaten und auf dem Heimweg.",
     "heading": "Automatische Paketverfolgung für viele Paketdienste"
   },
   "tagline": "Verbinde deine Paketdienst-Konten einmal, und die Pakete erscheinen von selbst - von mehreren Telefonnummern, in einer Liste. Die App erinnert dich ans Abholen, wenn du am Paketautomaten vorbeikommst oder nach Hause kommst.",
@@ -15,7 +15,7 @@
     "languages": "Sprachen",
     "home": "Startseite",
     "independent": "Unabhängige App. Sie ist mit keinem Paketdienst verbunden. Die Firmennamen gehören ihren jeweiligen Inhabern.",
-    "requires": "Erfordert iOS 26. Nur für iPhone.",
+    "requires": "Erfordert iOS 26. iPhone, iPhone Duo und iPad.",
     "updated": "Zuletzt geändert"
   },
   "privacy": [

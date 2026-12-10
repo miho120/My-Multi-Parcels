@@ -1,6 +1,6 @@
 # My Multi Parcels
 
-Natywna aplikacja iOS (tylko iPhone), która zbiera paczki z **wielu numerów telefonów** i **wielu przewoźników**
+Natywna aplikacja na iPhone'a, iPhone'a Duo i iPada, która zbiera paczki z **wielu numerów telefonów** i **wielu przewoźników**
 na jednej liście — bez wpisywania numerów przesyłek i bez własnego serwera.
 
 Logujesz się do przewoźników tak jak w ich aplikacjach (numer telefonu + kod SMS albo strona logowania),
@@ -19,6 +19,9 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
 - **Filtry, sortowanie, grupowanie**: zakres (aktywne / do odbioru / w drodze / historia), przewoźnik, numer;
   sortowanie po oczekiwanej dostawie (domyślnie), dacie nadania, ostatniej zmianie, przewoźniku, nazwie;
   grupowanie po numerze, przewoźniku, terminie albo statusie. Wszystko zapamiętywane między uruchomieniami.
+- **Duże ekrany**: na iPadzie i na otwartym iPhonie Duo lista i szczegóły paczki stoją obok siebie, a ustawienia
+  mają menu po lewej i wybraną stronę po prawej. iPhone działa też poziomo. O układzie decyduje szerokość okna,
+  nie rodzaj urządzenia, więc wąskie okno iPada (Split View, Stage Manager) wygląda jak telefon.
 - **Szczegóły paczki**: historia jako oś czasu, kod odbioru i kod QR (pełny ekran z podbitą jasnością),
   punkt odbioru z nawigacją, przybliżona mapa trasy, nadawca, własna nazwa, ukrywanie.
 - **Zdalne otwieranie skrytki** (InPost Paczkomat, DHL BOX): przycisk w szczegółach paczki gotowej do odbioru.

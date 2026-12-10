@@ -1,5 +1,7 @@
+- Različica za iPad in iPhone Duo - seznam in podrobnosti paketa drug ob drugem
+- Ležeči prikaz v iPhonu
 - Deljenje paketa z drugo osebo - kot datoteka, sporočilo ali koda QR
-- Zaklep aplikacije s Face ID
+- Zaklep aplikacije s Face ID ali Touch ID
 - 23 jezikov vmesnika
 - Nastavitve, urejene po kategorijah
 - Uvodni vodnik ob prvem zagonu

@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Multi Parcels - siuntų sekimo programėlė, skirta iPhone",
-    "description": "„iPhone“ programėlė, kuri pati seka siuntas iš vežėjų paskyrų ir kelių numerių. Primena atsiimti prie paštomato ir pakeliui namo. Be reklamų.",
+    "title": "Multi Parcels - siuntų sekimas „iPhone“ ir „iPad“",
+    "description": "„iPhone“ ir „iPad“ programėlė, kuri pati seka siuntas iš vežėjų paskyrų ir kelių numerių. Primena atsiimti prie paštomato ir pakeliui namo. Be reklamų.",
     "heading": "Automatinis daugelio vežėjų siuntų sekimas"
   },
   "tagline": "Prijunkite vežėjų paskyras vieną kartą, ir siuntos atsiras pačios - iš kelių telefono numerių, viename sąraše. Programa primins jas atsiimti, kai eisite pro paštomatą arba grįšite namo.",
@@ -15,7 +15,7 @@
     "languages": "Kalbos",
     "home": "Pagrindinis puslapis",
     "independent": "Nepriklausoma programa. Nesusijusi su jokiu vežėju. Įmonių pavadinimai priklauso jų savininkams.",
-    "requires": "Reikia „iOS 26“. Tik „iPhone“.",
+    "requires": "Reikia „iOS 26“. „iPhone“, „iPhone Duo“ ir „iPad“.",
     "updated": "Paskutinis pakeitimas"
   },
   "privacy": [

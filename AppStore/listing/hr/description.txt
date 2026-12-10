@@ -13,7 +13,8 @@ Račune kod prijevoznika povežete jednom i paketi se dodaju sami. Bez upisivanj
 - Poslani paketi i povrati uz one koje primate
 - Praćenje po broju pošiljke kad nemate račun kod prijevoznika
 - Dijeljenje paketa s drugom osobom - s kodom za preuzimanje ili bez njega
-- Widgeti na početnom i zaključanom zaslonu, zaključavanje uz Face ID
+- Widgeti na početnom i zaključanom zaslonu, zaključavanje uz Face ID ili Touch ID
+- iPhone, iPhone Duo i iPad: na velikom zaslonu popis i pojedinosti paketa jedno uz drugo
 - 23 jezika
 
 PRIJEVOZNICI

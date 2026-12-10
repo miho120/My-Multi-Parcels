@@ -13,7 +13,8 @@ Multi Parcels automaticky sleduje zásielky od mnohých dopravcov a z viacerých
 - Odoslané zásielky a vratky vedľa prijímaných
 - Sledovanie podľa čísla zásielky, keď u dopravcu nemáte účet
 - Zdieľanie zásielky s niekým ďalším - s výdajným kódom alebo bez neho
-- Widgety na ploche a zamknutej ploche, zámok cez Face ID
+- Widgety na ploche a zamknutej ploche, zámok cez Face ID alebo Touch ID
+- iPhone, iPhone Duo a iPad: na veľkej obrazovke zoznam a podrobnosti zásielky vedľa seba
 - 23 jazykov
 
 DOPRAVCOVIA

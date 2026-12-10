@@ -1,5 +1,7 @@
+- Versione per iPad e iPhone Duo - elenco e dettagli del pacco affiancati
+- Orientamento orizzontale su iPhone
 - Condivisione di un pacco con un’altra persona - con un file, un messaggio o un codice QR
-- Blocco app con Face ID
+- Blocco app con Face ID o Touch ID
 - Interfaccia in 23 lingue
 - Impostazioni ordinate per categorie
 - Tutorial al primo avvio

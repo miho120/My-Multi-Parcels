@@ -1228,6 +1228,8 @@ Szczegóły
 Détails
 Szczegóły paczki
 Détails du colis
+Szczegóły wybranej paczki pojawią się tutaj.
+Les détails du colis sélectionné s’afficheront ici.
 Szukaj paczki, nadawcy, numeru
 Colis, expéditeur, numéro
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1442,6 +1444,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Tous les colis de plusieurs numéros au même endroit
 Wybierz Multi Parcels i rozmiar.
 Choisissez Multi Parcels et une taille.
+Wybierz paczkę
+Sélectionnez un colis
 Wyczyść dziennik
 Effacer le journal
 Wyczyść filtry

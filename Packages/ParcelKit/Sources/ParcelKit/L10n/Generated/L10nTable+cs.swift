@@ -1228,6 +1228,8 @@ Szczegóły
 Podrobnosti
 Szczegóły paczki
 Podrobnosti zásilky
+Szczegóły wybranej paczki pojawią się tutaj.
+Zde se zobrazí podrobnosti vybrané zásilky.
 Szukaj paczki, nadawcy, numeru
 Hledat zásilku, odesílatele, číslo
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1442,6 +1444,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Všechny zásilky z více čísel na jednom místě
 Wybierz Multi Parcels i rozmiar.
 Vyberte Multi Parcels a velikost.
+Wybierz paczkę
+Vyberte zásilku
 Wyczyść dziennik
 Vymazat protokol
 Wyczyść filtry

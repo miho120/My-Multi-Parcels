@@ -1,5 +1,7 @@
+- Versija iPad un iPhone Duo ierīcēm - saraksts un pakas informācija blakus
+- Ainavas skats iPhone tālrunī
 - Pakas kopīgošana ar citu cilvēku - kā fails, ziņa vai QR kods
-- Lietotnes bloķēšana ar Face ID
+- Lietotnes bloķēšana ar Face ID vai Touch ID
 - 23 saskarnes valodas
 - Iestatījumi sakārtoti kategorijās
 - Pamācība, pirmoreiz atverot lietotni

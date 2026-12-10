@@ -1228,6 +1228,8 @@ Szczegóły
 Details
 Szczegóły paczki
 Parcel details
+Szczegóły wybranej paczki pojawią się tutaj.
+Details of the selected parcel will appear here.
 Szukaj paczki, nadawcy, numeru
 Search parcel, sender, number
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1442,6 +1444,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 All parcels from multiple numbers in one place
 Wybierz Multi Parcels i rozmiar.
 Choose Multi Parcels and a size.
+Wybierz paczkę
+Select a parcel
 Wyczyść dziennik
 Clear log
 Wyczyść filtry

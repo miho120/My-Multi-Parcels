@@ -1,5 +1,7 @@
+- Nu för iPad och iPhone Duo - lista och paketdetaljer sida vid sida
+- Liggande läge på iPhone
 - Dela ett paket med någon annan - som fil, som meddelande eller med QR-kod
-- Applås med Face ID
+- Applås med Face ID eller Touch ID
 - Appen finns på 23 språk
 - Inställningarna är ordnade i kategorier
 - En kort introduktion första gången du öppnar appen

@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Multi Parcels - automatikus csomagkövető app iPhone-ra",
-    "description": "iPhone-app, amely magától követi csomagjait a futárcégeknél lévő fiókokból és több számról. Átvételi emlékeztetők az automatánál és hazafelé. Reklámmentes.",
+    "title": "Multi Parcels - automatikus csomagkövetés iPhone-ra, iPadre",
+    "description": "iPhone- és iPad-app, amely magától követi csomagjait a futárcégeknél lévő fiókokból és több számról. Emlékeztet az automatánál és hazafelé. Reklámmentes.",
     "heading": "Automatikus csomagkövetés sok futárcégtől"
   },
   "tagline": "Elég egyszer társítani a futárcégeknél lévő fiókokat, és a csomagok maguktól megjelennek - több telefonszámról, egyetlen listán. Az app emlékeztet az átvételre, ha az automata mellett jár vagy hazafelé tart.",
@@ -15,7 +15,7 @@
     "languages": "Nyelvek",
     "home": "Főoldal",
     "independent": "Független app. Egyetlen futárcéggel sem áll kapcsolatban. A cégnevek a tulajdonosaikat illetik.",
-    "requires": "iOS 26 szükséges. Csak iPhone-ra.",
+    "requires": "iOS 26 szükséges. iPhone, iPhone Duo és iPad.",
     "updated": "Utolsó módosítás"
   },
   "privacy": [

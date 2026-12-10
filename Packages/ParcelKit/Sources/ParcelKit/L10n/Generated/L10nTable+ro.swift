@@ -1228,6 +1228,8 @@ Szczegóły
 Detalii
 Szczegóły paczki
 Detaliile coletului
+Szczegóły wybranej paczki pojawią się tutaj.
+Aici vor apărea detaliile coletului selectat.
 Szukaj paczki, nadawcy, numeru
 Căutați colet, expeditor, număr
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1442,6 +1444,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Toate coletele de pe mai multe numere într-un singur loc
 Wybierz Multi Parcels i rozmiar.
 Alegeți Multi Parcels și dimensiunea.
+Wybierz paczkę
+Alegeți un colet
 Wyczyść dziennik
 Ștergeți jurnalul
 Wyczyść filtry

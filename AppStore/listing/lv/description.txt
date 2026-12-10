@@ -13,7 +13,8 @@ KO PROT
 - Nosūtītās un atgriežamās pakas blakus ienākošajām
 - Sūtījumu izsekošana pēc numura, ja jums nav konta pie pārvadātāja
 - Pakas kopīgošana ar citu cilvēku - ar saņemšanas kodu vai bez tā
-- Logrīki sākuma ekrānā un bloķēšanas ekrānā, bloķēšana ar Face ID
+- Logrīki sākuma ekrānā un bloķēšanas ekrānā, bloķēšana ar Face ID vai Touch ID
+- iPhone, iPhone Duo un iPad: lielā ekrānā saraksts un pakas informācija blakus
 - 23 valodas
 
 PĀRVADĀTĀJI

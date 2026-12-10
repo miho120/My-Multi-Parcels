@@ -1228,6 +1228,8 @@ Szczegóły
 Подробности
 Szczegóły paczki
 Подробности за пратката
+Szczegóły wybranej paczki pojawią się tutaj.
+Тук ще се появят подробностите за избраната пратка.
 Szukaj paczki, nadawcy, numeru
 Търсене на пратка, подател, номер
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1442,6 +1444,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Всички пратки от много номера на едно място
 Wybierz Multi Parcels i rozmiar.
 Изберете Multi Parcels и размер.
+Wybierz paczkę
+Изберете пратка
 Wyczyść dziennik
 Изчисти дневника
 Wyczyść filtry

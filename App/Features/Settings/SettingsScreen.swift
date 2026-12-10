@@ -87,40 +87,87 @@ struct SettingsScreen: View {
 
     @State private var path: [SettingsPage] = []
 
+    /// Strona pokazywana w prawej kolumnie układu szerokiego; bez wyboru — pierwsza ze spisu.
+    private var selectedPage: SettingsPage {
+        path.last ?? .notifications
+    }
+
     var body: some View {
-        NavigationStack(path: $path) {
-            Form {
-                group(L("Paczki"), [.notifications, .places, .list, .refresh])
-                group(L("Aplikacja"), [.appearance, .language, .security, .numbers])
-                group(L("Poza aplikacją"), [.widgets, .carPlay])
-                group(L("Dane"), [.data, .apiKeys, .diagnostics])
-                group(nil, [.about])
+        AdaptiveColumns { isWide in
+            if isWide {
+                // Szeroko: spis stron z lewej, wybrana strona z prawej (jak w Ustawieniach systemu).
+                NavigationSplitView {
+                    menu(isWide: true)
+                        .navigationSplitViewColumnWidth(min: 300, ideal: 360, max: 440)
+                } detail: {
+                    NavigationStack {
+                        destination(selectedPage)
+                            .dsReadableWidth()
+                    }
+                    // Zmiana strony zaczyna prawą kolumnę od nowa — także wtedy, gdy była w niej podstrona.
+                    .id(selectedPage)
+                }
+                .navigationSplitViewStyle(.balanced)
+            } else {
+                NavigationStack(path: $path) {
+                    menu(isWide: false)
+                        .navigationDestination(for: SettingsPage.self) { page in
+                            destination(page)
+                        }
+                }
             }
-            .dsForm()
-            .navigationTitle(L("Ustawienia"))
-            .toolbarTitleDisplayMode(.inlineLarge)
-            .navigationDestination(for: SettingsPage.self) { page in
-                destination(page)
-            }
-            .onChange(of: router.demoPresentation, initial: true) { _, name in
-                applyDemo(name)
-            }
+        }
+        .onChange(of: router.demoPresentation, initial: true) { _, name in
+            applyDemo(name)
         }
     }
 
-    private func group(_ title: String?, _ pages: [SettingsPage]) -> some View {
+    private func menu(isWide: Bool) -> some View {
+        Form {
+            group(L("Paczki"), [.notifications, .places, .list, .refresh], isWide: isWide)
+            group(L("Aplikacja"), [.appearance, .language, .security, .numbers], isWide: isWide)
+            group(L("Poza aplikacją"), [.widgets, .carPlay], isWide: isWide)
+            group(L("Dane"), [.data, .apiKeys, .diagnostics], isWide: isWide)
+            group(nil, [.about], isWide: isWide)
+        }
+        .dsForm()
+        .navigationTitle(L("Ustawienia"))
+        .toolbarTitleDisplayMode(.inlineLarge)
+    }
+
+    private func group(_ title: String?, _ pages: [SettingsPage], isWide: Bool) -> some View {
         Section {
             ForEach(pages, id: \.self) { page in
-                NavigationLink(value: page) {
-                    SettingsMenuRow(page: page, summary: summary(page))
-                }
+                menuRow(page, isWide: isWide)
             }
         } header: {
             if let title {
                 DSSectionLabel(title: title)
             }
         }
-        .dsFormRow()
+    }
+
+    /// Wiersz spisu: w wąskim układzie wsuwa stronę na stos, w szerokim wybiera ją do prawej kolumny.
+    @ViewBuilder
+    private func menuRow(_ page: SettingsPage, isWide: Bool) -> some View {
+        if isWide {
+            let isSelected: Bool = page == selectedPage
+            Button {
+                path = [page]
+            } label: {
+                SettingsMenuRow(page: page, summary: summary(page))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .dsFormRow(isSelected: isSelected)
+            .accessibilityAddTraits(isSelected ? .isSelected : [])
+        } else {
+            NavigationLink(value: page) {
+                SettingsMenuRow(page: page, summary: summary(page))
+            }
+            .dsFormRow()
+        }
     }
 
     @ViewBuilder

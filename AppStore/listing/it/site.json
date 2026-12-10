@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Multi Parcels - app di tracciamento pacchi per iPhone",
-    "description": "App per iPhone che traccia i pacchi da sola, dagli account dei corrieri e da più numeri. Ti ricorda il ritiro al locker e verso casa. Niente pubblicità.",
+    "title": "Multi Parcels - tracciamento pacchi per iPhone e iPad",
+    "description": "App per iPhone e iPad che traccia i pacchi da sola, dagli account dei corrieri e da più numeri. Ti ricorda il ritiro al locker e verso casa.",
     "heading": "Tracciamento automatico dei pacchi di tanti corrieri"
   },
   "tagline": "Collega una volta gli account dei corrieri e i pacchi si aggiungono da soli - da più numeri di telefono, in un unico elenco. L’app ti ricorda il ritiro quando passi dal locker o torni a casa.",
@@ -15,7 +15,7 @@
     "languages": "Lingue",
     "home": "Home",
     "independent": "App indipendente. Non è collegata a nessun corriere. I nomi delle aziende appartengono ai rispettivi proprietari.",
-    "requires": "Richiede iOS 26. Solo per iPhone.",
+    "requires": "Richiede iOS 26. iPhone, iPhone Duo e iPad.",
     "updated": "Ultimo aggiornamento"
   },
   "privacy": [

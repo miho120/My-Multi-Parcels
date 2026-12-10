@@ -13,7 +13,8 @@ WHAT IT DOES
 - Sent parcels and returns next to the ones you receive
 - Track by tracking number when you have no account with the carrier
 - Share a parcel with someone else - with or without the pickup code
-- Widgets for the Home Screen and Lock Screen, Face ID lock
+- Widgets for the Home Screen and Lock Screen, Face ID or Touch ID lock
+- iPhone, iPhone Duo and iPad: on a large screen the list and parcel details sit side by side
 - 23 languages
 
 CARRIERS

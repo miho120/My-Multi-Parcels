@@ -13,7 +13,8 @@ MIT TUD
 - Kimenő csomagok és visszaküldések a bejövők mellett
 - Követés csomagszám alapján, ha nincs fiókja a futárcégnél
 - Csomag megosztása mással - átvételi kóddal vagy anélkül
-- Widgetek a Főképernyőn és a zárolási képernyőn, Face ID-s appzár
+- Widgetek a Főképernyőn és a zárolási képernyőn, Face ID-s vagy Touch ID-s appzár
+- iPhone, iPhone Duo és iPad: nagy kijelzőn a lista és a csomag részletei egymás mellett
 - 23 nyelv
 
 FUTÁRCÉGEK

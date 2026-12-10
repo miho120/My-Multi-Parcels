@@ -13,7 +13,8 @@ DET HÄR KAN APPEN
 - Skickade paket och returer bredvid dem du tar emot
 - Spåra paket med spårningsnummer när du inte har något konto hos transportören
 - Dela ett paket med någon annan - med eller utan hämtkod
-- Widgetar för hemskärmen och låsskärmen, lås med Face ID
+- Widgetar för hemskärmen och låsskärmen, lås med Face ID eller Touch ID
+- iPhone, iPhone Duo och iPad: på stor skärm visas listan och paketets detaljer sida vid sida
 - 23 språk
 
 TRANSPORTÖRER

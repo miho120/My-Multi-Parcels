@@ -1,5 +1,7 @@
+- Version iPad et iPhone Duo - liste et détail du colis côte à côte
+- Mode paysage sur iPhone
 - Partage d’un colis avec quelqu’un d’autre - par fichier, par message ou par code QR
-- Verrouillage de l’app par Face ID
+- Verrouillage de l’app par Face ID ou Touch ID
 - Interface en 23 langues
 - Réglages classés par catégories
 - Tutoriel au premier lancement

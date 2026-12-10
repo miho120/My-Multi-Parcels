@@ -230,6 +230,13 @@ def command_check(arguments):
 
 # ---------- eksport dla fastlane ----------
 
+def slide_files(folder):
+    """Plansze jednego formatu (NN-nazwa.png) w kolejności; podkatalogi innych formatów są pomijane."""
+    if not os.path.isdir(folder):
+        return []
+    return sorted(name for name in os.listdir(folder) if re.fullmatch(r"\d\d-.+\.png", name))
+
+
 def command_export(_arguments):
     settings = config()
     if os.path.isdir(FASTLANE):
@@ -254,12 +261,18 @@ def command_export(_arguments):
                                    ("marketing_url.txt", "")):
                     with open(os.path.join(target, name), "w", encoding="utf-8") as handle:
                         handle.write(f"{site}/{lang}/{page}\n")
-            shots = os.path.join(SHOTS, lang)
-            if os.path.isdir(shots):
-                folder = os.path.join(FASTLANE, "screenshots", locale)
+            # fastlane rozpoznaje urządzenie po wymiarach obrazu: iPhone i iPad leżą w jednym katalogu.
+            # Plansze iPhone'a Duo idą osobno (screenshots-duo) — fastlane może jeszcze nie znać tych wymiarów,
+            # a nieznany rozmiar zatrzymuje całą wysyłkę; do App Store Connect wgrywa się je wtedy ręcznie.
+            for source, section, prefix in (("", "screenshots", ""), ("ipad", "screenshots", "ipad-"),
+                                            ("duo", "screenshots-duo", "")):
+                names = slide_files(os.path.join(SHOTS, lang, source))
+                if not names:
+                    continue
+                folder = os.path.join(FASTLANE, section, locale)
                 os.makedirs(folder, exist_ok=True)
-                for name in sorted(os.listdir(shots)):
-                    shutil.copy(os.path.join(shots, name), os.path.join(folder, name))
+                for name in names:
+                    shutil.copy(os.path.join(SHOTS, lang, source, name), os.path.join(folder, prefix + name))
             count += 1
     print(f"store export: {count} wersji językowych w AppStore/fastlane")
     return 0
@@ -412,10 +425,11 @@ def home_body(lang, site, captions, settings, shots_from, depth, here):
 
 
 def app_data(lang, site, settings, built, shots_from):
-    """Opis aplikacji w formacie schema.org — wyszukiwarka wie, że strona dotyczy aplikacji na iOS."""
+    """Opis aplikacji w formacie schema.org — wyszukiwarka wie, że strona dotyczy aplikacji na iPhone'a i iPada."""
     base = base_url(settings)
     data = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": APP_NAME,
-            "description": site["seo"]["description"], "operatingSystem": "iOS",
+            "description": site["seo"]["description"], "operatingSystem": "iOS, iPadOS",
+            "availableOnDevice": "iPhone, iPad",
             "applicationCategory": "UtilitiesApplication", "inLanguage": lang}
     if settings.get("free", True):
         data["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": settings.get("currency", "PLN")}
@@ -463,12 +477,13 @@ def build_language(lang, settings, shots_from, built):
 def build_shots(lang):
     """Pomniejszone grafiki dla strony WWW; zwraca False, gdy języka nie ma jeszcze w AppStore/screenshots/out."""
     source = os.path.join(SHOTS, lang)
-    if not os.path.isdir(source):
+    names = slide_files(source)
+    if not names:
         return False
     from PIL import Image
     target = os.path.join(SITE, "assets", "shots", lang)
     os.makedirs(target, exist_ok=True)
-    for index, name in enumerate(sorted(os.listdir(source))[:SLIDES]):
+    for index, name in enumerate(names[:SLIDES]):
         image = Image.open(os.path.join(source, name)).convert("RGB").resize((660, 1434), Image.LANCZOS)
         image.save(os.path.join(target, f"{index + 1}.webp"), "WEBP", quality=80, method=6)
     return True
