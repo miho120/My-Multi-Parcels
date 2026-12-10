@@ -1228,6 +1228,8 @@ Szczegóły
 Išsami informacija
 Szczegóły paczki
 Siuntos informacija
+Szczegóły wybranej paczki pojawią się tutaj.
+Čia bus rodoma pasirinktos siuntos informacija.
 Szukaj paczki, nadawcy, numeru
 Ieškoti siuntos, siuntėjo, numerio
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1442,6 +1444,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Visos kelių numerių siuntos vienoje vietoje
 Wybierz Multi Parcels i rozmiar.
 Pasirinkite „Multi Parcels“ ir dydį.
+Wybierz paczkę
+Pasirinkite siuntą
 Wyczyść dziennik
 Valyti žurnalą
 Wyczyść filtry

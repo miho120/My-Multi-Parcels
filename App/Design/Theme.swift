@@ -92,11 +92,12 @@ extension View {
     }
 
     /// Wiersz listy na tle ekranu: bez systemowych separatorów i wcięć — treść sama trzyma marginesy.
-    func dsListRow() -> some View {
+    /// `isSelected` zaznacza wiersz, którego szczegóły stoją obok w układzie dwukolumnowym.
+    func dsListRow(isSelected: Bool = false) -> some View {
         self
             .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
             .listRowSeparator(.hidden)
-            .listRowBackground(DS.bg)
+            .listRowBackground(DSListRowBackground(isSelected: isSelected))
     }
 
     /// Wiersz formularza na wyniesionej powierzchni (ustawienia, edytory). Działa także na całej sekcji.
@@ -113,6 +114,23 @@ extension View {
             .dsScreenBackground()
             .labelStyle(DSRowLabelStyle())
             .tint(DS.accentFill)
+    }
+}
+
+/// Tło wiersza listy; wybrany wiersz dostaje zaokrąglone wypełnienie, odsunięte od krawędzi kolumny.
+private struct DSListRowBackground: View {
+    let isSelected: Bool
+
+    var body: some View {
+        DS.bg
+            .overlay {
+                if isSelected {
+                    RoundedRectangle(cornerRadius: DS.controlRadius, style: .continuous)
+                        .fill(DS.fill)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 1)
+                }
+            }
     }
 }
 

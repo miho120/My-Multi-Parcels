@@ -11,36 +11,77 @@
 #   APP_LANG     język aplikacji (`-lang de`), domyślnie język symulatora,
 #   BRAND_LOGOS  0 = kafelki z literami zamiast znaków przewoźników (zrzuty do App Store),
 #   FULL_SIZE    1 = bez pomniejszania (zrzuty do App Store muszą mieć pełną rozdzielczość),
-#   DEVICE_NAME  nazwa symulatora, np. "iPhone 17 Pro Max" (zrzuty 6,9 cala do App Store).
+#   DEVICE_NAME  nazwa symulatora, np. "iPhone 17 Pro Max" (zrzuty 6,9 cala do App Store),
+#   DEVICE_MATCH fragment nazwy symulatora, np. "iPad Pro 13" albo "Duo" (wybiera najnowszy pasujący;
+#                gdy żadnego nie ma, tworzy go z pasującego typu urządzenia),
+#   ORIENTATION  landscape = aplikacja sama obraca się do poziomu (`-orientation landscape`); zrzut jest
+#                wtedy obrazem ekranu w jego naturalnym ułożeniu, czyli z treścią obróconą o 90 stopni.
 set -uo pipefail
 APP="$1"
 BUNDLE_ID="$2"
 SHOTS="$3"
 mkdir -p "$SHOTS"
 
-DEVICE=$(xcrun simctl list devices available -j | python3 -c '
+pick_device() {
+  xcrun simctl list devices available -j | python3 -c '
 import json, os, sys
 data = json.load(sys.stdin)["devices"]
+wanted = os.environ.get("DEVICE_NAME", "")
+match = os.environ.get("DEVICE_MATCH", "").lower()
 best = None
 for runtime, devices in sorted(data.items(), reverse=True):
     if "iOS" not in runtime:
         continue
     for device in devices:
         name = device["name"]
-        if not name.startswith("iPhone"):
-            continue
-        wanted = os.environ.get("DEVICE_NAME", "")
-        if wanted and name != wanted:
-            continue
-        score = (2 if "Pro" in name and "Max" not in name else 1, runtime)
+        if match:
+            if match not in name.lower():
+                continue
+            score = (1, runtime, name)
+        else:
+            # Domyślnie zwykły iPhone; składany i tablety tylko na wyraźne życzenie.
+            if not name.startswith("iPhone") or "Duo" in name:
+                continue
+            if wanted and name != wanted:
+                continue
+            score = (2 if "Pro" in name and "Max" not in name else 1, runtime, "")
         if best is None or score > best[0]:
             best = (score, device["udid"], name, runtime)
 print(best[1] if best else "")
 if best:
     sys.stderr.write("Symulator: %s (%s)\n" % (best[2], best[3]))
+'
+}
+
+# Obraz runnera nie musi mieć gotowego symulatora każdego typu — wtedy tworzymy go z typu urządzenia.
+create_device() {
+  local type runtime
+  type=$(xcrun simctl list devicetypes -j | python3 -c '
+import json, os, sys
+match = os.environ.get("DEVICE_MATCH", "").lower()
+types = [t for t in json.load(sys.stdin)["devicetypes"] if match in t["name"].lower()]
+newest = max(types, key=lambda t: t["name"]) if types else None
+print(newest["identifier"] if newest else "")
 ')
+  runtime=$(xcrun simctl list runtimes -j | python3 -c '
+import json, sys
+runtimes = [r for r in json.load(sys.stdin)["runtimes"] if r.get("isAvailable") and r.get("platform", "iOS") == "iOS"]
+newest = max(runtimes, key=lambda r: [int(x) for x in r.get("version", "0").split(".") if x.isdigit()]) if runtimes else None
+print(newest["identifier"] if newest else "")
+')
+  if [ -n "$type" ] && [ -n "$runtime" ]; then
+    echo "Tworzę symulator: $type ($runtime)" >&2
+    xcrun simctl create "CI ${DEVICE_MATCH}" "$type" "$runtime" >&2 || true
+  fi
+}
+
+DEVICE=$(pick_device)
+if [ -z "$DEVICE" ] && [ -n "${DEVICE_MATCH:-}" ]; then
+  create_device
+  DEVICE=$(pick_device)
+fi
 if [ -z "$DEVICE" ]; then
-  echo "Brak dostępnego symulatora iPhone'a"
+  echo "Brak dostępnego symulatora (${DEVICE_MATCH:-iPhone})"
   exit 1
 fi
 xcrun simctl boot "$DEVICE" 2>/dev/null || true
@@ -52,6 +93,9 @@ cat "$SHOTS/../install.txt"
 # Informacyjnie: czy system zarejestrował rozszerzenie z widżetem (build CI nie jest podpisany, więc może go pominąć).
 xcrun simctl spawn "$DEVICE" pluginkit -m -p com.apple.widgetkit-extension 2>&1 | grep -i "$BUNDLE_ID" \
   > "$SHOTS/../widget-registered.txt" || echo "nie zarejestrowano" > "$SHOTS/../widget-registered.txt"
+
+# Informacyjnie: wyjścia obrazu symulatora — składany telefon ma dwa ekrany i zrzut domyślny pokazuje jeden z nich.
+xcrun simctl io "$DEVICE" enumerate > "$SHOTS/io.txt" 2>&1 || true
 
 DATA=$(xcrun simctl get_app_container "$DEVICE" "$BUNDLE_ID" data 2>/dev/null || true)
 MARKER=""
@@ -65,6 +109,9 @@ APPEARANCES="${APPEARANCES:-light dark}"
 EXTRA_ARGS=()
 if [ -n "${APP_LANG:-}" ]; then
   EXTRA_ARGS+=(-lang "$APP_LANG")
+fi
+if [ -n "${ORIENTATION:-}" ]; then
+  EXTRA_ARGS+=(-orientation "$ORIENTATION")
 fi
 if [ -n "${BRAND_LOGOS:-}" ]; then
   EXTRA_ARGS+=(-brandLogos "$BRAND_LOGOS")

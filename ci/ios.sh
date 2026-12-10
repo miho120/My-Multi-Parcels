@@ -109,9 +109,37 @@ fi
 echo "::endgroup::"
 
 if [ "$MODE" = "shots" ]; then
-  echo "::group::Zrzuty ekranu"
-  bash ci/screenshots.sh "$PRODUCTS/MyMultiParcels.app" "$BUNDLE_ID" "$OUT/shots" || \
-    echo "::warning::Nie udało się zrobić zrzutów ekranu"
-  echo "::endgroup::"
+  # Spis symulatorów i poleceń — przy nowych urządzeniach (składany iPhone) nazwy trzeba po prostu zobaczyć.
+  {
+    xcrun simctl list devicetypes | grep -E "iPhone|iPad"
+    echo "--- urządzenia"
+    xcrun simctl list devices available
+    echo "--- simctl"
+    xcrun simctl help 2>&1
+    echo "--- simctl io"
+    xcrun simctl io 2>&1
+    echo "--- simctl ui"
+    xcrun simctl ui 2>&1
+  } > "$OUT/simulators.txt" 2>&1 || true
+  # Cele zrzutów: iphone (domyślnie), ipad, duo oraz te same z dopiskiem -landscape.
+  for target in ${SHOT_TARGETS:-iphone}; do
+    case "$target" in
+      iphone*) match="" ;;
+      ipad*) match="iPad Pro 13" ;;
+      duo*) match="Duo" ;;
+      *) echo "::warning::Nieznany cel zrzutów: $target"; continue ;;
+    esac
+    case "$target" in
+      *-landscape) orientation="landscape" ;;
+      *) orientation="" ;;
+    esac
+    directory="$OUT/shots"
+    [ "$target" = "iphone" ] || directory="$OUT/shots-$target"
+    echo "::group::Zrzuty ekranu ($target)"
+    DEVICE_MATCH="$match" ORIENTATION="$orientation" \
+      bash ci/screenshots.sh "$PRODUCTS/MyMultiParcels.app" "$BUNDLE_ID" "$directory" || \
+      echo "::warning::Nie udało się zrobić zrzutów ekranu ($target)"
+    echo "::endgroup::"
+  done
 fi
 exit 0

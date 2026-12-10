@@ -274,6 +274,7 @@ struct PickupCard: View {
 /// Zawsze na białym tle: czytniki automatów gorzej radzą sobie z odwróconym kontrastem.
 struct FullCodeScreen: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     let detail: ParcelDetailModel
     @State private var previousBrightness: CGFloat?
 
@@ -296,26 +297,20 @@ struct FullCodeScreen: View {
                 .accessibilityLabel(Text(L("Zamknij")))
             }
             Spacer(minLength: 0)
-            if let payload = detail.qrPayload {
-                QRCodeView(payload: payload)
-                    .frame(maxWidth: 300, maxHeight: 300)
-            }
-            if let code = detail.pickupCode {
-                VStack(spacing: 6) {
-                    Text(detail.codeLabel)
-                        .font(Font.subheadline.weight(.medium))
-                        .foregroundStyle(Color.black.opacity(0.55))
-                    Text(CodeFormat.spaced(code))
-                        .font(.system(size: 60, weight: .semibold, design: .monospaced))
-                        .minimumScaleFactor(0.4)
-                        .lineLimit(1)
-                        .foregroundStyle(Color.black)
+            if verticalSizeClass == .compact {
+                // Niski ekran (telefon w poziomie): kod QR i kod cyfrowy obok siebie, żeby oba były duże.
+                HStack(spacing: 32) {
+                    qrCode
+                    VStack(spacing: 14) {
+                        codeText
+                        pointName
+                    }
+                    .frame(maxWidth: .infinity)
                 }
-            }
-            if let name = detail.pickupPoint?.name {
-                Text(name)
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(Color.black.opacity(0.7))
+            } else {
+                qrCode
+                codeText
+                pointName
             }
             Spacer(minLength: 0)
         }
@@ -329,6 +324,39 @@ struct FullCodeScreen: View {
         }
         .onDisappear {
             restoreBrightness()
+        }
+    }
+
+    @ViewBuilder
+    private var qrCode: some View {
+        if let payload = detail.qrPayload {
+            QRCodeView(payload: payload)
+                .frame(maxWidth: 300, maxHeight: 300)
+        }
+    }
+
+    @ViewBuilder
+    private var codeText: some View {
+        if let code = detail.pickupCode {
+            VStack(spacing: 6) {
+                Text(detail.codeLabel)
+                    .font(Font.subheadline.weight(.medium))
+                    .foregroundStyle(Color.black.opacity(0.55))
+                Text(CodeFormat.spaced(code))
+                    .font(.system(size: 60, weight: .semibold, design: .monospaced))
+                    .minimumScaleFactor(0.4)
+                    .lineLimit(1)
+                    .foregroundStyle(Color.black)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var pointName: some View {
+        if let name = detail.pickupPoint?.name {
+            Text(name)
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(Color.black.opacity(0.7))
         }
     }
 

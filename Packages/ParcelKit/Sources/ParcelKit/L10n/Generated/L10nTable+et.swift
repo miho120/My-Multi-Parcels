@@ -1228,6 +1228,8 @@ Szczegóły
 Üksikasjad
 Szczegóły paczki
 Paki üksikasjad
+Szczegóły wybranej paczki pojawią się tutaj.
+Siin kuvatakse valitud paki üksikasjad.
 Szukaj paczki, nadawcy, numeru
 Otsi pakki, saatjat, numbrit
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1442,6 +1444,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Kõik pakid mitmelt numbrilt ühes kohas
 Wybierz Multi Parcels i rozmiar.
 Vali Multi Parcels ja suurus.
+Wybierz paczkę
+Vali pakk
 Wyczyść dziennik
 Tühjenda logi
 Wyczyść filtry

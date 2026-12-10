@@ -109,6 +109,9 @@ struct OnboardingScreen: View {
         .padding(.horizontal, 14)
         .padding(.top, 10)
         .padding(.bottom, 6)
+        // Na iPadzie i otwartym iPhonie Duo pasek postępu trzyma szerokość treści, a nie całego ekranu.
+        .frame(maxWidth: 560)
+        .frame(maxWidth: .infinity)
     }
 
     private var footer: some View {
@@ -133,6 +136,8 @@ struct OnboardingScreen: View {
         .padding(.horizontal, 24)
         .padding(.top, 10)
         .padding(.bottom, 14)
+        .frame(maxWidth: DSLayout.buttonWidth + 48)
+        .frame(maxWidth: .infinity)
     }
 
     private var primaryTitle: String {

@@ -6,7 +6,6 @@ import ParcelAppCore
 struct ParcelDetailScreen: View {
     @Environment(AppStore.self) private var store
     @Environment(AppRouter.self) private var router
-    @Environment(\.dismiss) private var dismiss
     @Environment(\.motionEnabled) private var motionEnabled
 
     let parcelID: String
@@ -15,6 +14,13 @@ struct ParcelDetailScreen: View {
     @State private var showsRemoveConfirmation: Bool = false
     @State private var shareTarget: ShareTarget?
     @State private var celebration: Int = 0
+    /// Szerokość ekranu szczegółów: od niej zależy, czy karty stoją w jednej, czy w dwóch kolumnach.
+    @State private var availableWidth: CGFloat = 0
+
+    /// Dwie kolumny kart, gdy szczegóły mają dość miejsca (iPad w poziomie, otwarty iPhone Duo bez listy).
+    private var usesTwoColumns: Bool {
+        availableWidth >= DSLayout.detailTwoColumnMinWidth
+    }
 
     var body: some View {
         content
@@ -38,40 +44,18 @@ struct ParcelDetailScreen: View {
     private func loaded(_ detail: ParcelDetailModel) -> some View {
         ScrollViewReader { proxy in
             ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
-                    DetailHeader(detail: detail)
-                        .overlay {
-                            ConfettiBurst(trigger: celebration)
-                        }
-                    if detail.needsCarrierSite {
-                        carrierSiteNote(detail)
-                    }
-                    if let caption = detail.summaryCaption, let value = detail.summaryValue {
-                        DeliverySummaryCard(caption: caption, value: value, routeText: routeText(detail))
-                    }
-                    if detail.pickupCode != nil || detail.pickupPoint != nil {
-                        PickupCard(detail: detail)
-                            .id("pickup")
-                    }
-                    StageTrack(status: detail.status, direction: detail.direction)
-                    if let route = detail.route, store.settings.showMap {
-                        ParcelMapCard(route: route)
-                            .id("map")
-                    }
-                    if !detail.timeline.isEmpty {
-                        EventTimeline(entries: detail.timeline)
-                            .id("timeline")
-                    }
-                    if !detail.facts.isEmpty {
-                        FactsList(facts: detail.facts)
-                            .id("facts")
-                    }
-                    actionsCard(detail)
-                        .id("actions")
-                }
-                .padding(.horizontal, DS.margin)
-                .padding(.top, 6)
-                .padding(.bottom, 28)
+                sections(detail)
+                    .padding(.horizontal, DS.margin)
+                    .padding(.top, 6)
+                    .padding(.bottom, 28)
+                    // Na szerokim ekranie karty nie rozciągają się od krawędzi do krawędzi.
+                    .frame(maxWidth: usesTwoColumns ? 1040 : DSLayout.readableWidth)
+                    .frame(maxWidth: .infinity)
+            }
+            .onGeometryChange(for: CGFloat.self) { geometry in
+                geometry.size.width
+            } action: { value in
+                availableWidth = value
             }
             .task(id: router.demoAnchor) {
                 await scrollToDemoAnchor(proxy)
@@ -101,11 +85,86 @@ struct ParcelDetailScreen: View {
         .confirmationDialog(L("Usunąć paczkę z listy?"), isPresented: $showsRemoveConfirmation, titleVisibility: .visible) {
             Button(L("Usuń paczkę"), role: .destructive) {
                 store.removeManualParcel(detail.id)
-                dismiss()
+                // Usunięcie z trasy zamyka szczegóły w obu układach: w wąskim stos wraca do listy,
+                // w szerokim prawa kolumna pokazuje podpowiedź.
+                router.parcelPath.removeAll { $0.id == detail.id }
             }
             Button(L("Anuluj"), role: .cancel) {}
         }
         .successHaptics(trigger: celebration)
+    }
+
+    // MARK: Układ kart
+
+    /// Jedna kolumna na telefonie; na szerokim ekranie to, co trzeba zrobić (kod, punkt, akcje), stoi z lewej,
+    /// a przebieg paczki (mapa, historia, dane) z prawej.
+    @ViewBuilder
+    private func sections(_ detail: ParcelDetailModel) -> some View {
+        if usesTwoColumns {
+            VStack(alignment: .leading, spacing: 24) {
+                header(detail)
+                HStack(alignment: .top, spacing: 24) {
+                    VStack(alignment: .leading, spacing: 24) {
+                        primarySections(detail)
+                        actionsCard(detail)
+                            .id("actions")
+                    }
+                    .frame(maxWidth: .infinity, alignment: .topLeading)
+                    VStack(alignment: .leading, spacing: 24) {
+                        secondarySections(detail)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .topLeading)
+                }
+            }
+        } else {
+            VStack(alignment: .leading, spacing: 24) {
+                header(detail)
+                primarySections(detail)
+                secondarySections(detail)
+                actionsCard(detail)
+                    .id("actions")
+            }
+        }
+    }
+
+    private func header(_ detail: ParcelDetailModel) -> some View {
+        DetailHeader(detail: detail)
+            .overlay {
+                ConfettiBurst(trigger: celebration)
+            }
+    }
+
+    /// Stan paczki i to, czego potrzeba do odbioru albo nadania.
+    @ViewBuilder
+    private func primarySections(_ detail: ParcelDetailModel) -> some View {
+        if detail.needsCarrierSite {
+            carrierSiteNote(detail)
+        }
+        if let caption = detail.summaryCaption, let value = detail.summaryValue {
+            DeliverySummaryCard(caption: caption, value: value, routeText: routeText(detail))
+        }
+        if detail.pickupCode != nil || detail.pickupPoint != nil {
+            PickupCard(detail: detail)
+                .id("pickup")
+        }
+        StageTrack(status: detail.status, direction: detail.direction)
+    }
+
+    /// Przebieg paczki: trasa, historia i dane.
+    @ViewBuilder
+    private func secondarySections(_ detail: ParcelDetailModel) -> some View {
+        if let route = detail.route, store.settings.showMap {
+            ParcelMapCard(route: route)
+                .id("map")
+        }
+        if !detail.timeline.isEmpty {
+            EventTimeline(entries: detail.timeline)
+                .id("timeline")
+        }
+        if !detail.facts.isEmpty {
+            FactsList(facts: detail.facts)
+                .id("facts")
+        }
     }
 
     /// Miejscowości na trasie paczki, od nadania do celu.

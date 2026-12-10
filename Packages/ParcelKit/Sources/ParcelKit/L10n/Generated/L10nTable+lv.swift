@@ -1228,6 +1228,8 @@ Szczegóły
 Detaļas
 Szczegóły paczki
 Pakas detaļas
+Szczegóły wybranej paczki pojawią się tutaj.
+Šeit būs redzama izvēlētās pakas informācija.
 Szukaj paczki, nadawcy, numeru
 Meklēt paku, sūtītāju, numuru
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1442,6 +1444,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Visas pakas no vairākiem numuriem vienuviet
 Wybierz Multi Parcels i rozmiar.
 Izvēlieties Multi Parcels un izmēru.
+Wybierz paczkę
+Izvēlieties paku
 Wyczyść dziennik
 Notīrīt žurnālu
 Wyczyść filtry

@@ -4,6 +4,8 @@ name: iOS
 #  - ręcznie (Actions → iOS → Run workflow),
 #  - gdy komunikat commita zawiera [ios] (sam build) albo [ios-shots] (build + zrzuty ekranu);
 #    [ios-shots:list,detail] robi zrzuty tylko wymienionych ekranów (nazwy jak w ci/screenshots.sh);
+#    [ios-on:ipad,duo,iphone-landscape] wybiera symulatory i orientację (domyślnie sam iPhone w pionie),
+#    [ios-look:light] ogranicza zrzuty do jednego motywu;
 #  - gdy komunikat commita zawiera [ios-device]: build Release na urządzenie, bez podpisu — to samo,
 #    co archiwizuje wysyłka do TestFlight (testflight.yml), ale bez konta Apple.
 on:
@@ -47,6 +49,14 @@ jobs:
           SELECTED="$(printf '%s' "$COMMIT_MESSAGE" | sed -n 's/.*\[ios-shots:\([a-z, -]*\)\].*/\1/p' | head -n 1 | tr ',' ' ')"
           if [ -n "$SELECTED" ]; then
             export SCREENS="$SELECTED"
+          fi
+          TARGETS="$(printf '%s' "$COMMIT_MESSAGE" | sed -n 's/.*\[ios-on:\([a-z, -]*\)\].*/\1/p' | head -n 1 | tr ',' ' ')"
+          if [ -n "$TARGETS" ]; then
+            export SHOT_TARGETS="$TARGETS"
+          fi
+          LOOK="$(printf '%s' "$COMMIT_MESSAGE" | sed -n 's/.*\[ios-look:\([a-z ]*\)\].*/\1/p' | head -n 1)"
+          if [ -n "$LOOK" ]; then
+            export APPEARANCES="$LOOK"
           fi
           ci/ios.sh "$MODE"
         env:

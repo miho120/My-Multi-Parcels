@@ -58,6 +58,8 @@ struct NumbersScreen: View {
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
             .environment(\.defaultMinListRowHeight, 10)
+            // iPad i otwarty iPhone Duo: numery zostają w czytelnej kolumnie pośrodku.
+            .dsReadableWidth()
             .dsScreenBackground()
             .navigationTitle(L("Numery"))
             .toolbarTitleDisplayMode(.inlineLarge)

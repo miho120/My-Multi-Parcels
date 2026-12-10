@@ -1228,6 +1228,8 @@ Szczegóły
 Lisätiedot
 Szczegóły paczki
 Paketin tiedot
+Szczegóły wybranej paczki pojawią się tutaj.
+Valitun paketin tiedot näkyvät tässä.
 Szukaj paczki, nadawcy, numeru
 Hae pakettia, lähettäjää, koodia
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1442,6 +1444,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Monen numeron paketit yhdessä paikassa
 Wybierz Multi Parcels i rozmiar.
 Valitse Multi Parcels ja koko.
+Wybierz paczkę
+Valitse paketti
 Wyczyść dziennik
 Tyhjennä loki
 Wyczyść filtry

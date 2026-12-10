@@ -38,7 +38,8 @@ struct RootView: View {
         .environment(\.motionEnabled, !(store.settings.reduceMotion || systemReduceMotion))
         .environment(\.hapticsEnabled, store.settings.hapticsEnabled)
         .task {
-            AppEnvironment.shared.demoDirector?.start(initialScreen: AppEnvironment.shared.launch.screen)
+            AppEnvironment.shared.demoDirector?.start(initialScreen: AppEnvironment.shared.launch.screen,
+                                                      orientation: AppEnvironment.shared.launch.orientation)
         }
         .task(id: scenePhase) {
             await runForegroundLoop()
