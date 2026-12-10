@@ -51,8 +51,11 @@ PROFILE_PREFIX = "MMP CI"
 STALE_AFTER = 2 * 3600
 GROUPS_ENTITLEMENT = "com.apple.security.application-groups"
 KVS_ENTITLEMENT = "com.apple.developer.ubiquity-kvstore-identifier"
+# Uprawnienia CarPlay (kategorie przyznawane przez Apple na wniosek): com.apple.developer.carplay-driving-task itd.
+CARPLAY_PREFIX = "com.apple.developer.carplay-"
 DISTRIBUTION_TYPES = {"DISTRIBUTION", "IOS_DISTRIBUTION"}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+APP_ENTITLEMENTS = os.path.join(ROOT, "Config", "MyMultiParcels.entitlements")
 # Trwały certyfikat dystrybucyjny: gałąź z jednym commitem i trzema plikami (plus opis).
 SIGNING_BRANCH = "ci-signing"
 STORE_META = "meta.json"
@@ -309,6 +312,10 @@ class Report:
     def warning(self, message):
         self.warnings.append(message)
         self._emit("warning", "UWAGA", message)
+
+    def notice(self, message):
+        """Informacja, którą warto widzieć przy przebiegu bez otwierania logu."""
+        self._emit("notice", "INFO", message)
 
     def info(self, message):
         print(message, file=self.stream)
@@ -695,6 +702,42 @@ def profile_problems(plist, group_id, needs_kvs, team_id):
     return problems
 
 
+def carplay_keys(entitlements):
+    """Uprawnienia CarPlay włączone w słowniku uprawnień (pliku aplikacji albo profilu)."""
+    return sorted(key for key, value in (entitlements or {}).items()
+                  if key.startswith(CARPLAY_PREFIX) and value is True)
+
+
+def declared_entitlements(path=None):
+    """Uprawnienia, o które prosi aplikacja (Config/MyMultiParcels.entitlements); brak pliku to brak uprawnień."""
+    try:
+        with open(path or APP_ENTITLEMENTS, "rb") as handle:
+            return plistlib.load(handle)
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def carplay_status(profile, declared):
+    """Porównuje uprawnienia CarPlay aplikacji z profilem: (wspólne, brakujące w profilu, dodatkowe w profilu)."""
+    wanted = carplay_keys(declared)
+    granted = carplay_keys((profile or {}).get("Entitlements"))
+    return ([key for key in wanted if key in granted], [key for key in wanted if key not in granted],
+            [key for key in granted if key not in wanted])
+
+
+def carplay_help(missing, extra, bundle_id):
+    """Co zrobić, gdy profil nie ma uprawnienia CarPlay, o które prosi aplikacja."""
+    text = ("Profil aplikacji nie ma uprawnienia CarPlay (%s), więc ten build powstanie bez aplikacji na ekranie "
+            "samochodu. Włącz je raz w developer.apple.com → Certificates, Identifiers & Profiles → Identifiers → %s: "
+            "zaznacz przyznane uprawnienie CarPlay (lista Capabilities albo zakładka Additional Capabilities), kliknij "
+            "Save i uruchom workflow ponownie (docs/CARPLAY.md)."
+            % (", ".join(missing), bundle_id))
+    if extra:
+        text += (" Profil ma za to: %s — jeśli Apple przyznał inną kategorię, trzeba zmienić klucz w "
+                 "Config/MyMultiParcels.entitlements." % ", ".join(extra))
+    return text
+
+
 def save_state(directory, state):
     path = os.path.join(directory, "state.json")
     with open(path, "w", encoding="utf-8") as handle:
@@ -756,6 +799,12 @@ def provision(env, report, directory, client, label=None, store=None):
         raise ProvisionError("Profil aplikacji nie ma uprawnienia iCloud (key-value storage). Włącz iCloud dla %s "
                              "w developer.apple.com → Identifiers i uruchom workflow ponownie." % bundle_id)
 
+    # CarPlay: uprawnienie przyznaje Apple, a w profilu pojawia się dopiero po zaznaczeniu go przy identyfikatorze
+    # aplikacji (API tego nie potrafi). Dopóki go nie ma, build powstaje bez niego — inaczej podpis by się nie udał.
+    carplay_ready, carplay_missing, carplay_extra = carplay_status(plists["app"], declared_entitlements())
+    state["carplay"] = {"ready": carplay_ready, "missing": carplay_missing}
+    save_state(directory, state)
+
     lines = []
     for role in ("app", "widget"):
         entry = state["profiles"][role]
@@ -766,9 +815,16 @@ def provision(env, report, directory, client, label=None, store=None):
         lines.append("%s_PROFILE_FILE=%s" % (prefix, shlex.quote(os.path.join(directory, entry["file"]))))
     lines.append("CERT_FILE=%s" % shlex.quote(os.path.join(directory, "dist.cer")))
     lines.append("CERT_KEY=%s" % shlex.quote(os.path.join(directory, "dist.key")))
+    lines.append("CARPLAY_READY=%s" % shlex.quote(" ".join(carplay_ready)))
+    lines.append("CARPLAY_MISSING=%s" % shlex.quote(" ".join(carplay_missing)))
     with open(os.path.join(directory, "signing.env"), "w", encoding="utf-8") as handle:
         handle.write("\n".join(lines) + "\n")
     report.info("Podpis: certyfikat dystrybucyjny i profile App Store gotowe (grupa aplikacji i iCloud w profilach).")
+    if carplay_ready:
+        report.notice("CarPlay: profil aplikacji ma uprawnienie %s — build będzie miał aplikację na ekranie samochodu."
+                      % ", ".join(carplay_ready))
+    if carplay_missing:
+        report.warning(carplay_help(carplay_missing, carplay_extra, bundle_id))
     return state
 
 

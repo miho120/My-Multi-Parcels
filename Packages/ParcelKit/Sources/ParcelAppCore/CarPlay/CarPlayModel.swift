@@ -40,15 +40,22 @@ public struct CarPlayDetail: Equatable, Sendable {
     public var id: String
     public var title: String
     public var facts: [CarPlayFact]
-    /// Nazwa i położenie punktu odbioru — do „Prowadź do punktu”.
+    /// Punkt odbioru — do „Prowadź do punktu”.
     public var destinationName: String?
     public var destination: GeoPoint?
     /// Skrytkę da się otworzyć poleceniem z aplikacji (te same warunki co w telefonie: 100 m od automatu).
     public var canOpenRemotely: Bool
     /// Pytanie w oknie potwierdzenia otwarcia — z nazwą automatu.
     public var openConfirmation: String
+    /// Krótsza wersja pytania: ekran samochodu sam wybiera najdłuższą, która się mieści.
+    public var openConfirmationShort: String
 
     public var canNavigate: Bool { destination != nil }
+
+    /// Cel dla aplikacji do nawigacji.
+    public var pickupDestination: PickupDestination? {
+        destination.map { PickupDestination(location: $0, name: destinationName) }
+    }
 }
 
 /// Układa dane aplikacji pod szablony CarPlay. Czysta logika — warstwa CarPlay tylko tworzy z tego szablony.
@@ -60,34 +67,20 @@ public enum CarPlayModel {
     public static var openTitle: String { L("Otwórz skrytkę") }
     public static var refreshTitle: String { L("Odśwież") }
 
-    /// Sekcje: najpierw to, po co warto podjechać, potem reszta. Paczki nadane przez użytkownika na końcu.
-    public static func content(incoming: [ParcelRowModel], outgoing: [ParcelRowModel], hasNumbers: Bool,
-                               maxSections: Int = 4, maxRows: Int = 24) -> CarPlayContent {
-        var sections: [CarPlaySection] = []
-        func add(_ id: String, _ title: String, _ rows: [ParcelRowModel]) {
-            guard !rows.isEmpty else { return }
-            sections.append(CarPlaySection(id: id, title: title, rows: rows.map(row)))
-        }
-        add("pickup", L("Do odbioru"), incoming.filter { $0.status == .readyForPickup })
-        add("delivery", L("W doręczeniu"), incoming.filter { $0.status == .outForDelivery })
-        add("transit", L("W drodze"), incoming.filter { $0.status != .readyForPickup && $0.status != .outForDelivery })
-        add("sent", L("Wysłane"), outgoing)
-
-        // Limity ekranu samochodu: najpierw liczba sekcji, potem łączna liczba wierszy (od góry).
-        sections = Array(sections.prefix(max(1, maxSections)))
-        var left = max(0, maxRows)
-        sections = sections.compactMap { section in
-            guard left > 0 else { return nil }
-            var copy = section
-            copy.rows = Array(section.rows.prefix(left))
-            left -= copy.rows.count
-            return copy
-        }
+    /// Na ekranie samochodu są tylko paczki, po które można podjechać: gotowe do odbioru, pilne na górze.
+    /// Aplikacja w CarPlay ma pomagać w jeździe (zasady Apple dla kategorii „driving task”), a nie służyć do
+    /// śledzenia — paczki w drodze pokazuje widżet.
+    public static func content(incoming: [ParcelRowModel], hasNumbers: Bool, maxRows: Int = 24) -> CarPlayContent {
+        let waiting = incoming.filter { $0.status == .readyForPickup }
+        let ordered = waiting.filter(\.isUrgent) + waiting.filter { !$0.isUrgent }
+        let rows = ordered.prefix(max(0, maxRows)).map(row)
         return CarPlayContent(
             title: L("Paczki"),
-            sections: sections,
-            emptyTitle: hasNumbers ? L("Nic nie jest w drodze") : L("Brak paczek"),
-            emptySubtitle: hasNumbers ? L("Nowe paczki pojawią się tu same.") : L("Dodaj numer i przewoźników w aplikacji na iPhonie."))
+            sections: rows.isEmpty ? [] : [CarPlaySection(id: "pickup", title: L("Do odbioru"), rows: Array(rows))],
+            // Teksty opisują stan; ekran samochodu nie może odsyłać kierowcy do telefonu.
+            emptyTitle: hasNumbers ? L("Nic nie czeka na odbiór") : L("Brak paczek"),
+            emptySubtitle: hasNumbers ? L("Paczki gotowe do odbioru pojawią się tu same.")
+                : L("Brak kont przewoźników"))
     }
 
     static func row(_ row: ParcelRowModel) -> CarPlayRow {
@@ -121,11 +114,11 @@ public enum CarPlayModel {
         fact("address", L("Adres"), model.pickupPoint?.addressLine)
         if let code = model.pickupCode?.nilIfBlank {
             if isLocked {
-                fact("code", model.codeLabel, L("Odblokuj aplikację na iPhonie"))
+                fact("code", model.codeLabel, L("Aplikacja jest zablokowana"))
             } else if showsCodes {
                 fact("code", model.codeLabel, code)
             } else {
-                fact("code", model.codeLabel, L("Ukryty — pokaż w ustawieniach aplikacji"))
+                fact("code", model.codeLabel, L("Ukryty"))
             }
         }
         fact("carrier", L("Przewoźnik"), model.carrier.displayName)
@@ -143,7 +136,8 @@ public enum CarPlayModel {
             destination: location,
             // Otwieranie wymaga odblokowanej aplikacji — tak jak w telefonie.
             canOpenRemotely: model.canOpenRemotely && !isLocked,
-            openConfirmation: L("Otworzyć skrytkę w \(name)? Zrób to dopiero, gdy stoisz przy automacie."))
+            openConfirmation: L("Otworzyć skrytkę w \(name)? Zrób to dopiero, gdy stoisz przy automacie."),
+            openConfirmationShort: L("Otworzyć skrytkę w automacie \(name)?"))
     }
 
     /// Długie numery skracamy do końcówki — na ekranie auta i tak nikt ich nie przepisuje.
@@ -153,16 +147,13 @@ public enum CarPlayModel {
 }
 
 extension AppStore {
-    /// Lista paczek dla CarPlay: wszystkie aktywne, niezależnie od filtrów ustawionych na liście w telefonie.
-    public func carPlayContent(maxSections: Int = 4, maxRows: Int = 24) -> CarPlayContent {
+    /// Lista paczek dla CarPlay: wszystkie gotowe do odbioru, niezależnie od filtrów ustawionych na liście w telefonie.
+    public func carPlayContent(maxRows: Int = 24) -> CarPlayContent {
         var input = listInput()
         input.searchText = ""
         input.prefs = ListPreferences()
         let incoming = ListOrganizer.organize(input).rows
-        input.prefs.direction = .outgoing
-        let outgoing = ListOrganizer.organize(input).rows
-        return CarPlayModel.content(incoming: incoming, outgoing: outgoing, hasNumbers: !profiles.isEmpty,
-                                    maxSections: maxSections, maxRows: maxRows)
+        return CarPlayModel.content(incoming: incoming, hasNumbers: !profiles.isEmpty, maxRows: maxRows)
     }
 
     public func carPlayDetail(for id: String, isLocked: Bool) -> CarPlayDetail? {

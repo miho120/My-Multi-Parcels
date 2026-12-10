@@ -74,8 +74,8 @@ Anuluj
 Annuler
 Aplikacja
 App
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
-Sur l’écran CarPlay, l’app Multi Parcels affiche la liste des colis et la fiche d’un colis, guide jusqu’au point de retrait et ouvre le casier.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
+Sur l’écran CarPlay, l’app Multi Parcels affiche les colis prêts à être retirés, guide jusqu’au point de retrait et ouvre le casier.
 Aplikacja do nawigacji
 App de navigation
 Aplikacja jest zablokowana
@@ -248,8 +248,6 @@ Dodaj do moich paczek
 Ajouter à mes colis
 Dodaj numer
 Ajouter un numéro
-Dodaj numer i przewoźników w aplikacji na iPhonie.
-Ajoutez un numéro et des transporteurs dans l’app sur l’iPhone.
 Dodaj numer i zaloguj się do przewoźnika.
 Ajoutez un numéro et connectez un transporteur.
 Dodaj numer telefonu
@@ -598,10 +596,10 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Nom, ex. « Retour bottes » (facultatif)
 Nic nie czeka na nadanie.
 Rien à expédier.
+Nic nie czeka na odbiór
+Rien à retirer
 Nic nie czeka na odbiór.
 Rien à retirer.
-Nic nie jest w drodze
-Rien en transit
 Nie
 Non
 Nie dodawaj
@@ -672,8 +670,6 @@ Nowa przesyłka wysłana
 Nouveau colis envoyé
 Nowa zmiana
 Nouvelle mise à jour
-Nowe paczki pojawią się tu same.
-Les nouveaux colis s’afficheront ici.
 Nowe przesyłki pojawią się tu same.
 Les nouveaux colis s’afficheront ici.
 Nowy numer
@@ -758,8 +754,6 @@ Odblokuj
 Déverrouiller
 Odblokuj Multi Parcels
 Déverrouiller Multi Parcels
-Odblokuj aplikację na iPhonie
-Déverrouillez l’app sur l’iPhone
 Odblokuj przez %@
 Déverrouiller avec %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
@@ -884,6 +878,8 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Colis à retirer et en transit sur l’écran d’accueil et l’écran verrouillé, sans ouvrir l’app.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Colis à retirer et en transit, tous numéros confondus.
+Paczki gotowe do odbioru pojawią się tu same.
+Les colis prêts à être retirés s’afficheront ici.
 Paczki na ekranie samochodu
 Colis sur l’écran de la voiture
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -1338,8 +1334,8 @@ Ukryte: %@ — pokaż
 Masqués : %@ - afficher
 Ukryte: %@ — schowaj
 Masqués : %@ - cacher
-Ukryty — pokaż w ustawieniach aplikacji
-Masqué : affichez-le dans les réglages de l’app
+Ukryty
+Masqué
 Ukrywaj martwe etykiety
 Masquer les étiquettes inactives
 Ulica i numer, miasto
@@ -1408,6 +1404,8 @@ W pobliżu punktu odbioru
 Près d’un point de retrait
 W przygotowaniu
 En préparation
+W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+En voiture, l’app n’affiche que les colis à retirer ; les autres restent visibles dans le widget et sur l’iPhone. « Itinéraire » ouvre sur l’écran de la voiture l’app de navigation choisie dans les réglages si elle fonctionne avec CarPlay, sinon Plans d’Apple.
 W sortowni
 Au centre de tri
 W tle
@@ -1422,8 +1420,6 @@ Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłąc
 Le widget affiche la même chose que la liste « Actifs » : sans les colis masqués ni ceux des numéros désactivés.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
 Le widget affiche vos colis sur l’écran d’accueil et dans CarPlay
-Widżet w CarPlay działa od razu (iOS 26). Pełna aplikacja na ekranie samochodu wymaga zgody Apple na CarPlay dla tej aplikacji — do tego czasu jej ikona nie pojawi się w aucie.
-Le widget CarPlay fonctionne tout de suite (iOS 26). L’app complète sur l’écran de la voiture nécessite l’accord d’Apple pour CarPlay : d’ici là, son icône n’apparaîtra pas dans la voiture.
 Widżety
 Widgets
 Więcej

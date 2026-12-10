@@ -74,8 +74,8 @@ Anuluj
 Annuller
 Aplikacja
 App
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
-På CarPlay-skærmen viser appen Multi Parcels pakkelisten og pakkens detaljer, viser vej til afhentningsstedet og åbner rummet.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
+På CarPlay-skærmen viser appen Multi Parcels pakker, der er klar til afhentning, viser vej til afhentningsstedet og åbner rummet.
 Aplikacja do nawigacji
 Navigationsapp
 Aplikacja jest zablokowana
@@ -248,8 +248,6 @@ Dodaj do moich paczek
 Føj til mine pakker
 Dodaj numer
 Tilføj nummer
-Dodaj numer i przewoźników w aplikacji na iPhonie.
-Tilføj et nummer og transportører i appen på din iPhone.
 Dodaj numer i zaloguj się do przewoźnika.
 Tilføj et nummer, og log ind hos en transportør.
 Dodaj numer telefonu
@@ -598,10 +596,10 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Navn, fx ”Retur af sko” (valgfrit)
 Nic nie czeka na nadanie.
 Intet venter på afsendelse.
+Nic nie czeka na odbiór
+Intet at hente
 Nic nie czeka na odbiór.
 Intet venter på afhentning.
-Nic nie jest w drodze
-Intet er på vej
 Nie
 Nej
 Nie dodawaj
@@ -672,8 +670,6 @@ Nowa przesyłka wysłana
 Ny pakke sendt
 Nowa zmiana
 Ny ændring
-Nowe paczki pojawią się tu same.
-Nye pakker dukker op her af sig selv.
 Nowe przesyłki pojawią się tu same.
 Nye pakker dukker op her af sig selv.
 Nowy numer
@@ -758,8 +754,6 @@ Odblokuj
 Lås op
 Odblokuj Multi Parcels
 Lås Multi Parcels op
-Odblokuj aplikację na iPhonie
-Lås appen op på din iPhone
 Odblokuj przez %@
 Lås op med %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
@@ -884,6 +878,8 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Pakker til afhentning og på vej på hjemmeskærmen og den låste skærm, uden at du skal åbne appen.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Pakker til afhentning og på vej, fra alle dine numre på én gang.
+Paczki gotowe do odbioru pojawią się tu same.
+Pakker, der er klar til afhentning, dukker op her af sig selv.
 Paczki na ekranie samochodu
 Pakker på bilens skærm
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -1338,8 +1334,8 @@ Ukryte: %@ — pokaż
 Skjulte: %@ - vis
 Ukryte: %@ — schowaj
 Skjulte: %@ - skjul
-Ukryty — pokaż w ustawieniach aplikacji
-Skjult - slå til i appens indstillinger
+Ukryty
+Skjult
 Ukrywaj martwe etykiety
 Skjul døde labels
 Ulica i numer, miasto
@@ -1408,6 +1404,8 @@ W pobliżu punktu odbioru
 Nær et afhentningssted
 W przygotowaniu
 Under klargøring
+W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+I bilen viser appen kun pakker til afhentning - resten kan du se i widgetten og på din iPhone. ”Vis vej til stedet” åbner på bilens skærm den navigationsapp, du har valgt i indstillingerne, hvis den fungerer med CarPlay, og ellers Apple Kort.
 W sortowni
 På sorteringscenter
 W tle
@@ -1422,8 +1420,6 @@ Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłąc
 Widgetten viser det samme som listen ”Aktive”: uden skjulte pakker og pakker fra numre, der er slået fra.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
 En widget viser dine pakker på hjemmeskærmen og i CarPlay
-Widżet w CarPlay działa od razu (iOS 26). Pełna aplikacja na ekranie samochodu wymaga zgody Apple na CarPlay dla tej aplikacji — do tego czasu jej ikona nie pojawi się w aucie.
-Widgetten i CarPlay virker med det samme (iOS 26). Den fulde app på bilens skærm kræver Apples CarPlay-godkendelse af appen. Indtil da vises dens symbol ikke i bilen.
 Widżety
 Widgets
 Więcej

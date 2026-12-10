@@ -74,8 +74,8 @@ Anuluj
 Cancelar
 Aplikacja
 Aplicação
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
-No ecrã do CarPlay, a aplicação Multi Parcels mostra a lista de encomendas e os detalhes de cada uma, dá indicações até ao ponto de recolha e abre o compartimento.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
+No ecrã do CarPlay, a aplicação Multi Parcels mostra as encomendas prontas para recolha, dá indicações até ao ponto de recolha e abre o compartimento.
 Aplikacja do nawigacji
 Aplicação de navegação
 Aplikacja jest zablokowana
@@ -248,8 +248,6 @@ Dodaj do moich paczek
 Adicionar às minhas encomendas
 Dodaj numer
 Adicionar número
-Dodaj numer i przewoźników w aplikacji na iPhonie.
-Adicione um número e transportadoras na aplicação no iPhone.
 Dodaj numer i zaloguj się do przewoźnika.
 Adicione um número e inicie sessão numa transportadora.
 Dodaj numer telefonu
@@ -598,10 +596,10 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Nome, p. ex. “Devolução de sapatos” (opcional)
 Nic nie czeka na nadanie.
 Nada para enviar.
+Nic nie czeka na odbiór
+Nada para recolher
 Nic nie czeka na odbiór.
 Nada para recolher.
-Nic nie jest w drodze
-Nada em trânsito
 Nie
 Não
 Nie dodawaj
@@ -672,8 +670,6 @@ Nowa przesyłka wysłana
 Nova encomenda enviada
 Nowa zmiana
 Nova alteração
-Nowe paczki pojawią się tu same.
-As novas encomendas aparecem aqui sozinhas.
 Nowe przesyłki pojawią się tu same.
 As novas encomendas aparecem aqui sozinhas.
 Nowy numer
@@ -758,8 +754,6 @@ Odblokuj
 Desbloquear
 Odblokuj Multi Parcels
 Desbloquear o Multi Parcels
-Odblokuj aplikację na iPhonie
-Desbloqueie a aplicação no iPhone
 Odblokuj przez %@
 Desbloquear com %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
@@ -884,6 +878,8 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Encomendas para recolher e em trânsito no ecrã principal e no ecrã bloqueado, sem abrir a aplicação.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Encomendas para recolher e em trânsito, de todos os números em simultâneo.
+Paczki gotowe do odbioru pojawią się tu same.
+As encomendas prontas para recolha aparecem aqui sozinhas.
 Paczki na ekranie samochodu
 Encomendas no ecrã do carro
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -1338,8 +1334,8 @@ Ukryte: %@ — pokaż
 Ocultas: %@ - mostrar
 Ukryte: %@ — schowaj
 Ocultas: %@ - ocultar
-Ukryty — pokaż w ustawieniach aplikacji
-Oculto - ative nas definições da aplicação
+Ukryty
+Oculto
 Ukrywaj martwe etykiety
 Ocultar etiquetas inativas
 Ulica i numer, miasto
@@ -1408,6 +1404,8 @@ W pobliżu punktu odbioru
 Perto de um ponto de recolha
 W przygotowaniu
 Em preparação
+W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+No carro, a aplicação mostra apenas as encomendas para recolher - as restantes estão no widget e no iPhone. “Navegar até ao ponto” abre no ecrã do carro a aplicação de navegação escolhida nas definições, se esta funcionar com o CarPlay, e nos restantes casos os Mapas da Apple.
 W sortowni
 No centro de triagem
 W tle
@@ -1422,8 +1420,6 @@ Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłąc
 O widget mostra o mesmo que a lista “Ativas”: sem encomendas ocultas nem de números desativados.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
 O widget mostra as encomendas no ecrã principal e no CarPlay
-Widżet w CarPlay działa od razu (iOS 26). Pełna aplikacja na ekranie samochodu wymaga zgody Apple na CarPlay dla tej aplikacji — do tego czasu jej ikona nie pojawi się w aucie.
-O widget no CarPlay funciona de imediato (iOS 26). A aplicação completa no ecrã do carro requer a aprovação da Apple para o CarPlay. Até lá, o ícone não aparece no carro.
 Widżety
 Widgets
 Więcej

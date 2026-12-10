@@ -74,8 +74,8 @@ Anuluj
 Tühista
 Aplikacja
 Rakendus
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
-Rakendus Multi Parcels näitab CarPlay ekraanil pakkide loendit ja paki kaarti, juhatab väljastuspunkti ning avab kapi.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
+Rakendus Multi Parcels näitab CarPlay ekraanil kättesaamiseks valmis pakke, juhatab väljastuspunkti ning avab kapi.
 Aplikacja do nawigacji
 Navigeerimisrakendus
 Aplikacja jest zablokowana
@@ -248,8 +248,6 @@ Dodaj do moich paczek
 Lisa minu pakkide hulka
 Dodaj numer
 Lisa number
-Dodaj numer i przewoźników w aplikacji na iPhonie.
-Lisa number ja vedajad iPhone’i rakenduses.
 Dodaj numer i zaloguj się do przewoźnika.
 Lisa number ja logi vedaja kontole sisse.
 Dodaj numer telefonu
@@ -598,10 +596,10 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Nimi, nt „Kingade tagastus“ (valikuline)
 Nic nie czeka na nadanie.
 Ükski pakk ei oota saatmist.
+Nic nie czeka na odbiór
+Ükski pakk ei oota
 Nic nie czeka na odbiór.
 Ükski pakk ei oota kättesaamist.
-Nic nie jest w drodze
-Midagi pole teel
 Nie
 Ei
 Nie dodawaj
@@ -672,8 +670,6 @@ Nowa przesyłka wysłana
 Uus saadetud pakk
 Nowa zmiana
 Uus muutus
-Nowe paczki pojawią się tu same.
-Uued pakid ilmuvad siia ise.
 Nowe przesyłki pojawią się tu same.
 Uued pakid ilmuvad siia ise.
 Nowy numer
@@ -758,8 +754,6 @@ Odblokuj
 Lukusta lahti
 Odblokuj Multi Parcels
 Lukusta Multi Parcels lahti
-Odblokuj aplikację na iPhonie
-Lukusta rakendus iPhone’is lahti
 Odblokuj przez %@
 Lukusta lahti %@ abil
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
@@ -884,6 +878,8 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Ootel ja teel olevad pakid avakuval ja lukustuskuval - rakendust avamata.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Ootel ja teel olevad pakid - kõigilt numbritelt korraga.
+Paczki gotowe do odbioru pojawią się tu same.
+Kättesaamiseks valmis pakid ilmuvad siia ise.
 Paczki na ekranie samochodu
 Pakid auto ekraanil
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -1338,8 +1334,8 @@ Ukryte: %@ — pokaż
 Peidetud: %@ - kuva
 Ukryte: %@ — schowaj
 Peidetud: %@ - peida
-Ukryty — pokaż w ustawieniach aplikacji
-Peidetud - lülita sisse rakenduse seadetes
+Ukryty
+Peidetud
 Ukrywaj martwe etykiety
 Peida seisvad pakisildid
 Ulica i numer, miasto
@@ -1408,6 +1404,8 @@ W pobliżu punktu odbioru
 Väljastuspunkti lähedal
 W przygotowaniu
 Ettevalmistamisel
+W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+Autos näitab rakendus ainult ootel pakke - ülejäänuid näed vidinas ja iPhone’is. „Juhata kohale“ avab auto ekraanil seadetes valitud navigeerimisrakenduse, kui see töötab CarPlays, muul juhul rakenduse Apple Maps.
 W sortowni
 Sorteerimiskeskuses
 W tle
@@ -1422,8 +1420,6 @@ Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłąc
 Vidin näitab sama mis loend „Aktiivsed“: ilma peidetud pakkideta ja ilma välja lülitatud numbrite pakkideta.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
 Vidin näitab pakke avakuval ja CarPlay ekraanil
-Widżet w CarPlay działa od razu (iOS 26). Pełna aplikacja na ekranie samochodu wymaga zgody Apple na CarPlay dla tej aplikacji — do tego czasu jej ikona nie pojawi się w aucie.
-CarPlay vidin töötab kohe (iOS 26). Täisrakendus auto ekraanil vajab Apple’i CarPlay luba sellele rakendusele - seni selle ikooni autos ei kuvata.
 Widżety
 Vidinad
 Więcej

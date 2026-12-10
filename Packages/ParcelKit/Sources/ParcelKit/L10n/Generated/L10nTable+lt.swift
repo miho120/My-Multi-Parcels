@@ -74,8 +74,8 @@ Anuluj
 Atšaukti
 Aplikacja
 Programa
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
-Programa „Multi Parcels“ „CarPlay“ ekrane rodo siuntų sąrašą ir siuntos kortelę, nuveda iki atsiėmimo punkto ir atidaro skyrelį.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
+Programa „Multi Parcels“ „CarPlay“ ekrane rodo atsiimti paruoštas siuntas, nuveda iki atsiėmimo punkto ir atidaro skyrelį.
 Aplikacja do nawigacji
 Navigacijos programa
 Aplikacja jest zablokowana
@@ -248,8 +248,6 @@ Dodaj do moich paczek
 Pridėti prie mano siuntų
 Dodaj numer
 Pridėti numerį
-Dodaj numer i przewoźników w aplikacji na iPhonie.
-Pridėkite numerį ir vežėjus „iPhone“ programoje.
 Dodaj numer i zaloguj się do przewoźnika.
 Pridėkite numerį ir prisijunkite prie vežėjo.
 Dodaj numer telefonu
@@ -598,10 +596,10 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Pavadinimas, pvz., „Batų grąžinimas“ (nebūtina)
 Nic nie czeka na nadanie.
 Nėra ko išsiųsti.
+Nic nie czeka na odbiór
+Nėra ko atsiimti
 Nic nie czeka na odbiór.
 Nėra ko atsiimti.
-Nic nie jest w drodze
-Pakeliui nieko nėra
 Nie
 Ne
 Nie dodawaj
@@ -672,8 +670,6 @@ Nowa przesyłka wysłana
 Nauja išsiųsta siunta
 Nowa zmiana
 Naujas pokytis
-Nowe paczki pojawią się tu same.
-Naujos siuntos čia atsiras pačios.
 Nowe przesyłki pojawią się tu same.
 Naujos siuntos čia atsiras pačios.
 Nowy numer
@@ -758,8 +754,6 @@ Odblokuj
 Atrakinti
 Odblokuj Multi Parcels
 Atrakinti „Multi Parcels“
-Odblokuj aplikację na iPhonie
-Atrakinkite programą „iPhone“ telefone
 Odblokuj przez %@
 Atrakinti su „%@“
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
@@ -884,6 +878,8 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Atsiėmimo laukiančios ir pakeliui esančios siuntos pradžios ekrane ir užrakintame ekrane, neatidarant programos.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Atsiėmimo laukiančios ir pakeliui esančios siuntos iš visų numerių vienu metu.
+Paczki gotowe do odbioru pojawią się tu same.
+Atsiimti paruoštos siuntos čia atsiras pačios.
 Paczki na ekranie samochodu
 Siuntos automobilio ekrane
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -1338,8 +1334,8 @@ Ukryte: %@ — pokaż
 Paslėptos: %@. Rodyti
 Ukryte: %@ — schowaj
 Paslėptos: %@. Slėpti
-Ukryty — pokaż w ustawieniach aplikacji
-Paslėptas: įjunkite programos nustatymuose
+Ukryty
+Paslėptas
 Ukrywaj martwe etykiety
 Slėpti neaktyvias etiketes
 Ulica i numer, miasto
@@ -1408,6 +1404,8 @@ W pobliżu punktu odbioru
 Netoli atsiėmimo punkto
 W przygotowaniu
 Ruošiama
+W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+Automobilyje programa rodo tik atsiimti paruoštas siuntas, kitas matysite valdiklyje ir „iPhone“. „Naviguoti į punktą“ automobilio ekrane atidaro nustatymuose pasirinktą navigacijos programą, jei ji veikia su „CarPlay“, o kitais atvejais - „Apple Maps“.
 W sortowni
 Skirstymo centre
 W tle
@@ -1422,8 +1420,6 @@ Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłąc
 Valdiklis rodo tą patį, ką sąrašas „Aktyvios“: be paslėptų siuntų ir be siuntų iš išjungtų numerių.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
 Valdiklis rodys siuntas pradžios ekrane ir per „CarPlay“
-Widżet w CarPlay działa od razu (iOS 26). Pełna aplikacja na ekranie samochodu wymaga zgody Apple na CarPlay dla tej aplikacji — do tego czasu jej ikona nie pojawi się w aucie.
-„CarPlay“ valdiklis veikia iškart („iOS 26“). Visai programai automobilio ekrane reikia „Apple“ leidimo naudoti „CarPlay“. Kol jo nėra, programos piktograma automobilyje nebus rodoma.
 Widżety
 Valdikliai
 Więcej

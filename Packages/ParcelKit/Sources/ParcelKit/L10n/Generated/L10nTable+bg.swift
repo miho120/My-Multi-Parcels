@@ -74,8 +74,8 @@ Anuluj
 Отказ
 Aplikacja
 Приложение
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
-На екрана на CarPlay приложението Multi Parcels показва списъка с пратки и подробности за пратката, води до пункта за получаване и отваря клетката.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
+На екрана на CarPlay приложението Multi Parcels показва пратките, готови за получаване, води до пункта за получаване и отваря клетката.
 Aplikacja do nawigacji
 Приложение за навигация
 Aplikacja jest zablokowana
@@ -248,8 +248,6 @@ Dodaj do moich paczek
 Добави към моите пратки
 Dodaj numer
 Добави номер
-Dodaj numer i przewoźników w aplikacji na iPhonie.
-Добавете номер и превозвачи в приложението на iPhone.
 Dodaj numer i zaloguj się do przewoźnika.
 Добавете номер и влезте в акаунт при превозвач.
 Dodaj numer telefonu
@@ -598,10 +596,10 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Име, напр. „Връщане на обувки“ (по избор)
 Nic nie czeka na nadanie.
 Няма пратки за изпращане.
+Nic nie czeka na odbiór
+Няма пратки за получаване
 Nic nie czeka na odbiór.
 Няма пратки за получаване.
-Nic nie jest w drodze
-Няма пратки на път
 Nie
 Не
 Nie dodawaj
@@ -672,8 +670,6 @@ Nowa przesyłka wysłana
 Нова изпратена пратка
 Nowa zmiana
 Нова промяна
-Nowe paczki pojawią się tu same.
-Новите пратки ще се появят тук сами.
 Nowe przesyłki pojawią się tu same.
 Новите пратки ще се появят тук сами.
 Nowy numer
@@ -758,8 +754,6 @@ Odblokuj
 Отключи
 Odblokuj Multi Parcels
 Отключете Multi Parcels
-Odblokuj aplikację na iPhonie
-Отключете приложението на iPhone
 Odblokuj przez %@
 Отключи с %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
@@ -884,6 +878,8 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Пратките за получаване и на път - на Начален екран и на заключения екран, без да отваряте приложението.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Пратките за получаване и на път - от всички номера наведнъж.
+Paczki gotowe do odbioru pojawią się tu same.
+Пратките, готови за получаване, ще се появят тук сами.
 Paczki na ekranie samochodu
 Пратки на екрана на автомобила
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -1338,8 +1334,8 @@ Ukryte: %@ — pokaż
 Скрити: %@ - покажи
 Ukryte: %@ — schowaj
 Скрити: %@ - скрий
-Ukryty — pokaż w ustawieniach aplikacji
-Скрит - включете го в настройките на приложението
+Ukryty
+Скрит
 Ukrywaj martwe etykiety
 Скривай мъртвите товарителници
 Ulica i numer, miasto
@@ -1408,6 +1404,8 @@ W pobliżu punktu odbioru
 Близо до пункт за получаване
 W przygotowaniu
 Подготвя се
+W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+В автомобила приложението показва само пратките за получаване - останалите се виждат в изпълнимия модул и на iPhone. „Навигирай до пункта“ отваря на екрана на автомобила приложението за навигация, избрано в настройките, ако то работи в CarPlay, а в останалите случаи Карти на Apple.
 W sortowni
 В сортировъчен център
 W tle
@@ -1422,8 +1420,6 @@ Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłąc
 Изпълнимият модул показва същото като списъка „Активни“: без скритите пратки и без тези от изключени номера.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
 Изпълнимият модул показва пратките на Начален екран и в CarPlay
-Widżet w CarPlay działa od razu (iOS 26). Pełna aplikacja na ekranie samochodu wymaga zgody Apple na CarPlay dla tej aplikacji — do tego czasu jej ikona nie pojawi się w aucie.
-Изпълнимият модул в CarPlay работи веднага (iOS 26). Пълното приложение на екрана на автомобила изисква одобрение от Apple за CarPlay - дотогава иконката му няма да се появи в колата.
 Widżety
 Изпълними модули
 Więcej

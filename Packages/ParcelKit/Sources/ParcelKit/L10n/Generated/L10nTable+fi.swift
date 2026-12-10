@@ -74,8 +74,8 @@ Anuluj
 Kumoa
 Aplikacja
 Sovellus
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
-CarPlay-näytöllä Multi Parcels näyttää pakettilistan ja paketin tiedot, opastaa noutopisteelle ja avaa lokeron.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
+CarPlay-näytöllä Multi Parcels näyttää noudettavissa olevat paketit, opastaa noutopisteelle ja avaa lokeron.
 Aplikacja do nawigacji
 Navigointisovellus
 Aplikacja jest zablokowana
@@ -248,8 +248,6 @@ Dodaj do moich paczek
 Lisää paketteihini
 Dodaj numer
 Lisää numero
-Dodaj numer i przewoźników w aplikacji na iPhonie.
-Lisää numero ja kuljetusyhtiöt iPhonen sovelluksessa.
 Dodaj numer i zaloguj się do przewoźnika.
 Lisää numero ja kirjaudu kuljetusyhtiön tilille.
 Dodaj numer telefonu
@@ -598,10 +596,10 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Nimi, esim. ”Kenkien palautus” (valinnainen)
 Nic nie czeka na nadanie.
 Mikään ei odota lähettämistä.
+Nic nie czeka na odbiór
+Ei noudettavaa
 Nic nie czeka na odbiór.
 Mikään ei odota noutoa.
-Nic nie jest w drodze
-Mitään ei ole matkalla
 Nie
 Ei
 Nie dodawaj
@@ -672,8 +670,6 @@ Nowa przesyłka wysłana
 Uusi lähetetty paketti
 Nowa zmiana
 Uusi muutos
-Nowe paczki pojawią się tu same.
-Uudet paketit ilmestyvät tänne itsestään.
 Nowe przesyłki pojawią się tu same.
 Uudet paketit ilmestyvät tänne itsestään.
 Nowy numer
@@ -758,8 +754,6 @@ Odblokuj
 Avaa lukitus
 Odblokuj Multi Parcels
 Avaa Multi Parcels -sovelluksen lukitus
-Odblokuj aplikację na iPhonie
-Avaa sovelluksen lukitus iPhonessa
 Odblokuj przez %@
 Avaa lukitus: %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
@@ -884,6 +878,8 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Noudettavissa ja matkalla olevat paketit Koti-valikossa ja lukitulla näytöllä, sovellusta avaamatta.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Noudettavissa ja matkalla olevat paketit kaikista numeroista kerralla.
+Paczki gotowe do odbioru pojawią się tu same.
+Noudettavissa olevat paketit ilmestyvät tänne itsestään.
 Paczki na ekranie samochodu
 Paketit auton näytöllä
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -1338,8 +1334,8 @@ Ukryte: %@ — pokaż
 Kätketyt: %@ - näytä
 Ukryte: %@ — schowaj
 Kätketyt: %@ - kätke
-Ukryty — pokaż w ustawieniach aplikacji
-Kätketty - salli sovelluksen asetuksissa
+Ukryty
+Kätketty
 Ukrywaj martwe etykiety
 Kätke haamulähetykset
 Ulica i numer, miasto
@@ -1408,6 +1404,8 @@ W pobliżu punktu odbioru
 Noutopisteen lähellä
 W przygotowaniu
 Valmisteilla
+W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+Autossa sovellus näyttää vain noudettavissa olevat paketit - muut näet widgetistä ja iPhonesta. ”Reittiohjeet” avaa auton näytölle asetuksissa valitun navigointisovelluksen, jos se toimii CarPlayssa, ja muuten Applen Kartat.
 W sortowni
 Lajittelukeskuksessa
 W tle
@@ -1422,8 +1420,6 @@ Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłąc
 Widgetti näyttää saman kuin lista ”Aktiiviset”: ei kätkettyjä paketteja eikä pois päältä olevien numeroiden paketteja.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
 Widgetti näyttää paketit Koti-valikossa ja CarPlayssa
-Widżet w CarPlay działa od razu (iOS 26). Pełna aplikacja na ekranie samochodu wymaga zgody Apple na CarPlay dla tej aplikacji — do tego czasu jej ikona nie pojawi się w aucie.
-CarPlay-widgetti toimii heti (iOS 26). Koko sovellus auton näytöllä edellyttää, että Apple hyväksyy sovelluksen CarPlay-käyttöön. Siihen asti sen kuvake ei näy autossa.
 Widżety
 Widgetit
 Więcej

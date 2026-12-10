@@ -17,6 +17,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import asc  # noqa: E402
 
 FAILURES = []
+# Prawdziwy plik uprawnień aplikacji; testy podmieniają asc.APP_ENTITLEMENTS na własny.
+REPO_ENTITLEMENTS = asc.APP_ENTITLEMENTS
 
 
 def check(condition, label):
@@ -39,9 +41,11 @@ def make_test_key(directory):
     return key_path, public_path
 
 
-def make_profile(group_ids, kvs=True, team="TEAM123456"):
+def make_profile(group_ids, kvs=True, team="TEAM123456", carplay=()):
     """Treść pliku .mobileprovision: plist otoczony bajtami podpisu (jak w prawdziwym profilu)."""
     entitlements = {"application-identifier": team + ".x", "beta-reports-active": True}
+    for key in carplay:
+        entitlements[key] = True
     if group_ids is not None:
         entitlements[asc.GROUPS_ENTITLEMENT] = list(group_ids)
     if kvs:
@@ -81,6 +85,7 @@ class FakeApple:
         self.groups = groups if groups is not None else {"com.miho120.MyMultiParcels": [asc.DEFAULT_GROUP_ID],
                                                          "com.miho120.MyMultiParcels.Widget": [asc.DEFAULT_GROUP_ID]}
         self.kvs = kvs
+        self.carplay = ()       # uprawnienia CarPlay zaznaczone przy identyfikatorze aplikacji w portalu Apple
         self.team = team
         self.apps_status = apps_status
         self.app_bundle = "com.miho120.MyMultiParcels"
@@ -161,7 +166,8 @@ class FakeApple:
             bundle = [name for name, value in self.bundles.items() if value == resource][0]
             self.profiles[identifier] = {"name": attributes["name"], "created": "2026-12-09T07:00:00.000+00:00",
                                          "certificate": data["relationships"]["certificates"]["data"][0]["id"]}
-            content = make_profile(self.groups.get(bundle), kvs=self.kvs, team=self.team)
+            content = make_profile(self.groups.get(bundle), kvs=self.kvs, team=self.team,
+                                   carplay=self.carplay if bundle == self.app_bundle else ())
             return 201, {"data": {"id": identifier, "attributes": {
                 "uuid": "UUID-" + identifier, "name": attributes["name"],
                 "profileContent": base64.b64encode(content).decode()}}}
@@ -756,6 +762,99 @@ def test_profile_parsing():
         pass
 
 
+DRIVING_TASK = "com.apple.developer.carplay-driving-task"
+
+
+def write_entitlements(path, carplay=()):
+    """Plik uprawnień aplikacji na potrzeby testu — testy nie zależą od tego, co akurat jest w repozytorium."""
+    content = {asc.GROUPS_ENTITLEMENT: [asc.DEFAULT_GROUP_ID], asc.KVS_ENTITLEMENT: "$(TeamIdentifierPrefix)x"}
+    for key in carplay:
+        content[key] = True
+    with open(path, "wb") as handle:
+        plistlib.dump(content, handle)
+
+
+def read_env(directory, names):
+    """Wartości z signing.env tak, jak zobaczy je bash w ci/testflight.sh."""
+    script = 'source "$1" && shift && for name in "$@"; do printf "%s=[%s]\\n" "$name" "${!name}"; done'
+    shell = subprocess.run(["bash", "-c", script, "bash", os.path.join(directory, "signing.env")] + list(names),
+                           capture_output=True, text=True, check=False)
+    return shell.stdout.splitlines()
+
+
+def test_carplay(work, key_path):
+    parking = "com.apple.developer.carplay-parking"
+    check(asc.carplay_keys({DRIVING_TASK: True, parking: False, asc.KVS_ENTITLEMENT: "x", "inne": True}) == [DRIVING_TASK]
+          and asc.carplay_keys(None) == [], "uprawnienia CarPlay: tylko włączone klucze z rodziny carplay")
+    profile = asc.profile_plist(make_profile([asc.DEFAULT_GROUP_ID], carplay=(parking,)))
+    check(asc.carplay_status(profile, {DRIVING_TASK: True}) == ([], [DRIVING_TASK], [parking])
+          and asc.carplay_status(profile, {}) == ([], [], [parking])
+          and asc.carplay_status(None, {DRIVING_TASK: True}) == ([], [DRIVING_TASK], []),
+          "porównanie uprawnień aplikacji z profilem")
+    check(asc.declared_entitlements(os.path.join(work, "nie-ma.entitlements")) == {}, "brak pliku uprawnień to brak uprawnień")
+    # Aplikacja może prosić tylko o jedną kategorię CarPlay — Apple nie pozwala ich łączyć.
+    check(asc.carplay_keys(asc.declared_entitlements(REPO_ENTITLEMENTS)) == [DRIVING_TASK],
+          "Config/MyMultiParcels.entitlements: jedna kategoria CarPlay (driving task)")
+
+    env = dict(base_env(key_path), BUILD_NUMBER="2612101900")
+    previous = asc.APP_ENTITLEMENTS
+    asc.APP_ENTITLEMENTS = os.path.join(work, "carplay.entitlements")
+    try:
+        write_entitlements(asc.APP_ENTITLEMENTS, carplay=(DRIVING_TASK,))
+
+        # Zgoda Apple jest, ale uprawnienie nie zostało jeszcze zaznaczone przy identyfikatorze: build bez CarPlay.
+        report, stream = new_report()
+        directory = os.path.join(work, "carplay-missing")
+        state = asc.provision(env, report, directory, FakeApple())
+        check(state["carplay"] == {"ready": [], "missing": [DRIVING_TASK]}, "stan: uprawnienia CarPlay brakuje w profilu")
+        check(len(report.warnings) == 1 and not report.errors and DRIVING_TASK in report.warnings[0]
+              and "developer.apple.com" in report.warnings[0] and asc.DEFAULT_BUNDLE_ID in report.warnings[0]
+              and "Save" in report.warnings[0], "brak uprawnienia w profilu: ostrzeżenie mówi, co kliknąć")
+        check(read_env(directory, ["CARPLAY_READY", "CARPLAY_MISSING"])
+              == ["CARPLAY_READY=[]", "CARPLAY_MISSING=[%s]" % DRIVING_TASK], "signing.env: uprawnienie do pominięcia")
+
+        # Uprawnienie zaznaczone w portalu: profil je ma, build idzie z aplikacją CarPlay.
+        apple = FakeApple()
+        apple.carplay = (DRIVING_TASK,)
+        report, stream = new_report()
+        directory = os.path.join(work, "carplay-ready")
+        state = asc.provision(env, report, directory, apple)
+        check(state["carplay"] == {"ready": [DRIVING_TASK], "missing": []} and not report.warnings and not report.errors,
+              "profil z uprawnieniem CarPlay: bez ostrzeżeń")
+        check("INFO: CarPlay: profil aplikacji ma uprawnienie %s" % DRIVING_TASK in stream.getvalue(),
+              "profil z uprawnieniem CarPlay: informacja przy przebiegu")
+        check(read_env(directory, ["CARPLAY_READY", "CARPLAY_MISSING"])
+              == ["CARPLAY_READY=[%s]" % DRIVING_TASK, "CARPLAY_MISSING=[]"], "signing.env: uprawnienie gotowe")
+        widget = asc.profile_plist(open(os.path.join(directory, "widget.mobileprovision"), "rb").read())
+        check(asc.carplay_keys(widget["Entitlements"]) == [], "widżet nie dostaje uprawnienia CarPlay")
+
+        # Apple przyznał inną kategorię niż ta w pliku aplikacji: ostrzeżenie ją wymienia.
+        apple = FakeApple()
+        apple.carplay = (parking,)
+        report, _ = new_report()
+        asc.provision(env, report, os.path.join(work, "carplay-other"), apple)
+        check(len(report.warnings) == 1 and parking in report.warnings[0] and DRIVING_TASK in report.warnings[0],
+              "inna kategoria w profilu: ostrzeżenie wymienia obie")
+
+        # Aplikacja bez CarPlay: nic do sprawdzania i nic do zgłaszania, cokolwiek jest w profilu.
+        write_entitlements(asc.APP_ENTITLEMENTS)
+        report, stream = new_report()
+        directory = os.path.join(work, "carplay-none")
+        state = asc.provision(env, report, directory, apple)
+        check(state["carplay"] == {"ready": [], "missing": []} and not report.warnings
+              and "CarPlay" not in stream.getvalue(), "aplikacja bez CarPlay: cisza")
+        check(read_env(directory, ["CARPLAY_READY", "CARPLAY_MISSING"]) == ["CARPLAY_READY=[]", "CARPLAY_MISSING=[]"],
+              "signing.env: puste wartości CarPlay")
+
+        # Test wstępny mówi to samo co wysyłka, więc brak uprawnienia widać bez zużywania minut macOS.
+        write_entitlements(asc.APP_ENTITLEMENTS, carplay=(DRIVING_TASK,))
+        code, report, _, _ = run_preflight(env)
+        check(code == 0 and len(report.warnings) == 1 and DRIVING_TASK in report.warnings[0],
+              "test wstępny: brak uprawnienia CarPlay to ostrzeżenie, nie błąd")
+    finally:
+        asc.APP_ENTITLEMENTS = previous
+
+
 def test_client_retries(key_path):
     client = asc.Client("token", sleep=lambda seconds: None)
     answers = []
@@ -801,10 +900,18 @@ def test_annotations():
     report = asc.Report(stream=stream, annotations=True)
     report.error("100% pewności\ndruga linia")
     check(stream.getvalue() == "::error::100%25 pewności%0Adruga linia\n", "adnotacja z poprawnym kodowaniem")
+    stream = io.StringIO()
+    report = asc.Report(stream=stream, annotations=True)
+    report.notice("CarPlay gotowy")
+    check(stream.getvalue() == "::notice::CarPlay gotowy\n" and not report.warnings and not report.errors,
+          "informacja jako adnotacja, bez wpływu na wynik")
 
 
 def main():
     with tempfile.TemporaryDirectory() as work:
+        # Pozostałe testy działają na pliku uprawnień bez CarPlay, niezależnie od zawartości repozytorium.
+        asc.APP_ENTITLEMENTS = os.path.join(work, "app.entitlements")
+        write_entitlements(asc.APP_ENTITLEMENTS)
         key_path = test_signature_roundtrip(work)
         test_der_conversion()
         test_normalize_key(key_path)
@@ -816,6 +923,7 @@ def main():
         test_stored_certificate(work, key_path, ca)
         test_git_store(work)
         test_profile_parsing()
+        test_carplay(work, key_path)
         test_client_retries(key_path)
         test_annotations()
     if FAILURES:

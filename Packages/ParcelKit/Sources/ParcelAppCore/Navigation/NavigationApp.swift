@@ -106,6 +106,14 @@ public enum NavigationApp: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// Aplikacje z własnym ekranem w CarPlay — tylko takie mają sens jako cel „Prowadź do punktu” w samochodzie.
+    public var worksInCarPlay: Bool {
+        switch self {
+        case .appleMaps, .googleMaps, .waze, .sygic, .tomTomGo: return true
+        case .citymapper, .moovit: return false
+        }
+    }
+
     private static func url(_ base: String, _ items: [(String, String)]) -> URL? {
         var components = URLComponents(string: base)
         components?.queryItems = items.map { URLQueryItem(name: $0.0, value: $0.1) }
@@ -152,5 +160,17 @@ public enum NavigationChoice: Equatable, Sendable {
 
     public static func title(forSetting value: String) -> String {
         NavigationApp(rawValue: value)?.title ?? L("Pytaj za każdym razem")
+    }
+
+    /// Trasa otwierana z ekranu samochodu: aplikacja z ustawień, jeśli jest zainstalowana i działa w CarPlay,
+    /// w pozostałych przypadkach Mapy Apple. W aucie nie pytamy kierowcy o wybór.
+    public static func carPlayURL(preferred: String, installed: [NavigationApp], destination: PickupDestination) -> URL? {
+        if let app = NavigationApp(rawValue: preferred), app != .appleMaps, app.worksInCarPlay, installed.contains(app),
+           let url = app.url(to: destination) {
+            return url
+        }
+        // Schemat `maps:` zamiast adresu https: system ma otworzyć Mapy na ekranie samochodu, nie przeglądarkę.
+        guard let location = destination.location, location.isValid else { return nil }
+        return URL(string: "maps://?daddr=\(location.latitude),\(location.longitude)&dirflg=d")
     }
 }

@@ -87,6 +87,28 @@ import ParcelKit
         #expect(NavigationChoice.title(forSetting: "google") == "Google Maps")
     }
 
+    @Test func carPlayUsesTheChosenAppOnlyWhenItRunsInTheCar() throws {
+        let locker = PickupDestination(location: GeoPoint(latitude: 52.2297, longitude: 21.0122), name: "WAW123M")
+        let maps = try #require(URL(string: "maps://?daddr=52.2297,21.0122&dirflg=d"))
+        // Bez ustawienia („pytaj”) i z Mapami Apple: Mapy Apple, schematem, który otwiera je na ekranie samochodu.
+        #expect(NavigationChoice.carPlayURL(preferred: "", installed: [.appleMaps, .googleMaps, .waze], destination: locker) == maps)
+        #expect(NavigationChoice.carPlayURL(preferred: "apple", installed: [.appleMaps], destination: locker) == maps)
+        // Wybrana aplikacja, która ma ekran w CarPlay i jest na urządzeniu.
+        #expect(NavigationChoice.carPlayURL(preferred: "waze", installed: [.appleMaps, .waze], destination: locker)
+            == NavigationApp.waze.url(to: locker))
+        #expect(NavigationChoice.carPlayURL(preferred: "google", installed: [.googleMaps], destination: locker)
+            == NavigationApp.googleMaps.url(to: locker))
+        // Wybrana, ale odinstalowana albo bez ekranu w CarPlay: Mapy Apple.
+        #expect(NavigationChoice.carPlayURL(preferred: "waze", installed: [.appleMaps], destination: locker) == maps)
+        #expect(NavigationChoice.carPlayURL(preferred: "citymapper", installed: [.citymapper], destination: locker) == maps)
+        #expect(NavigationApp.allCases.filter(\.worksInCarPlay) == [.appleMaps, .googleMaps, .waze, .sygic, .tomTomGo])
+        // Bez współrzędnych nie ma dokąd prowadzić.
+        let addressOnly = PickupDestination(location: nil, name: "Kiosk", query: "Rynek 1 Warszawa")
+        #expect(NavigationChoice.carPlayURL(preferred: "", installed: [.appleMaps], destination: addressOnly) == nil)
+        #expect(NavigationChoice.carPlayURL(preferred: "", installed: [.appleMaps],
+                                           destination: PickupDestination(location: GeoPoint(latitude: 0, longitude: 0))) == nil)
+    }
+
     @Test func settingIsStoredAndDefaultsToAsking() throws {
         #expect(AppSettings().navigationApp == NavigationChoice.askEveryTime)
         var settings = AppSettings()
