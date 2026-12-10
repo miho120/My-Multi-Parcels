@@ -36,6 +36,14 @@ struct OnboardingScreen: View {
         store.settings.nearPickupReminderEnabled || store.settings.homeReminderEnabled
     }
 
+    /// Przypomnienia są włączone i mają komplet zgód — tylko wtedy podsumowanie mówi, że działają.
+    /// W trybie demonstracyjnym nikt o zgody nie pyta, więc liczy się samo ustawienie.
+    private var placesReady: Bool {
+        guard placesOn else { return false }
+        if store.isDemo { return true }
+        return location.canMonitorPlaces && (notifications == .authorized || notifications == .provisional)
+    }
+
     private var motion: Bool {
         !(reduceMotion || store.settings.reduceMotion)
     }
@@ -730,7 +738,7 @@ struct OnboardingScreen: View {
                 summary(isOn: notifications == .authorized || notifications == .provisional,
                         on: L("Powiadomienia są włączone"), off: L("Powiadomienia włączysz w Ustawieniach"))
                 if context.placesAvailable {
-                    summary(isOn: placesOn,
+                    summary(isOn: placesReady,
                             on: L("Przypomnienia o miejscu są włączone"), off: L("Przypomnienia o miejscu włączysz w Ustawieniach"))
                 }
             }
@@ -767,7 +775,7 @@ struct OnboardingScreen: View {
         case "onboarding-number": target = .number
         case "onboarding-carriers": target = .carriers
         case "onboarding-notifications": target = .notifications
-        case "onboarding-places": target = .places
+        case "onboarding-places", "onboarding-places-off": target = .places
         case "onboarding-done": target = .done
         default: target = .welcome
         }

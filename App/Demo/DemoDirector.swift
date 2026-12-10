@@ -195,6 +195,12 @@ final class DemoDirector {
                 }
                 store.setHomePlace(SavedPlace(location: GeoPoint(latitude: 52.2180, longitude: 21.0150),
                                               label: "Polna 5, Warszawa", savedAt: Date()))
+            } else if screen == "onboarding-places-off" {
+                // Ten sam krok tak, jak widzi go nowy użytkownik: nic jeszcze nie jest włączone.
+                store.updateSettings { settings in
+                    settings.nearPickupReminderEnabled = false
+                    settings.homeReminderEnabled = false
+                }
             }
             router.demoPresentation = screen
             session?.replayOnboarding()
@@ -286,7 +292,7 @@ enum DemoScreens {
         "add", "add-filled", "add-sent",
         "share", "share-qr", "share-incoming", "list-shared", "lock",
         "onboarding", "onboarding-try", "onboarding-number", "onboarding-carriers", "onboarding-notifications",
-        "onboarding-places", "onboarding-done",
+        "onboarding-places", "onboarding-places-off", "onboarding-done",
         "empty", "empty-numbers",
     ]
 
