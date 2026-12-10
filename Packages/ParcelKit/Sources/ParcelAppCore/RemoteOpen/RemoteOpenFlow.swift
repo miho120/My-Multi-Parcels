@@ -255,7 +255,7 @@ public final class RemoteOpenFlow {
     }
 
     /// Ekran został zamknięty. Jeśli automat ostatnio widział otwarte drzwiczki, sprawdzamy to jeszcze raz w tle,
-    /// żeby odbiór został potwierdzony, gdy użytkownik domknął skrytkę już po wyjściu z ekranu.
+    /// żeby sesja u przewoźnika została zwolniona, gdy użytkownik domknął skrytkę już po wyjściu z ekranu.
     public func leave() {
         guard phase == .notClosed, let endpoint, let opening else { return }
         let finished = onFinished

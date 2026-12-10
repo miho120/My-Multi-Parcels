@@ -386,20 +386,25 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
 
 // MARK: - Zdalne otwieranie skrytki
 
-/// Odbiór zdalny: te same wywołania, którymi skrytkę otwiera aplikacja InPost Mobile (wg publicznych opisów jej API).
+/// Odbiór zdalny: wyłącznie wywołania z publicznie opisanego przebiegu odbioru w API InPost Mobile.
 ///
 /// Przebieg: `collect/validate` (paczka + pozycja telefonu) daje sesję, `compartment/open` wysyła polecenie do automatu,
-/// `compartment/status` mówi, czy drzwiczki są już otwarte albo zamknięte, a `compartment/closed` i `compartment/claim`
-/// kończą odbiór. Telefon nie rozmawia z automatem — wszystko idzie przez serwer InPost.
+/// `compartment/status` mówi, czy drzwiczki są już otwarte albo zamknięte, a `collect/terminate` zamyka sesję.
+/// Telefon nie rozmawia z automatem — wszystko idzie przez serwer InPost.
+///
+/// Lista adresów jest zamknięta celowo. Każde z tych wywołań ma skutek przy prawdziwym automacie, więc nowe wolno dodać
+/// dopiero wtedy, gdy jego działanie jest potwierdzone, a nie odgadnięte z nazwy. `compartment/claim` to reklamacja
+/// paczki przy automacie (skrytka otwiera się ponownie, paczka dostaje status „zareklamowana”), a nie potwierdzenie
+/// odbioru — aplikacja nigdy go nie wysyła.
 extension InPostProvider: RemoteOpenProvider {
     /// Sprawdzenie paczki ma dwie wersje; gdy nowsza zniknie (404 bez kodu błędu), próbujemy starszej.
     static let collectValidatePaths = ["/v2/collect/validate", "/v1/collect/validate"]
     static let collectOpenPath = "/v1/collect/compartment/open"
     static let collectReopenPath = "/v1/collect/compartment/reopen"
     static let collectStatusPath = "/v1/collect/compartment/status"
-    static let collectClosedPath = "/v1/collect/compartment/closed"
-    static let collectClaimPath = "/v1/collect/compartment/claim"
     static let collectTerminatePath = "/v1/collect/terminate"
+    /// Wszystkie adresy odbioru zdalnego, jakie aplikacja kiedykolwiek wywołuje (pilnuje tego test).
+    static let collectPaths = collectValidatePaths + [collectOpenPath, collectReopenPath, collectStatusPath, collectTerminatePath]
     /// Zapytanie o drzwiczki potrafi czekać po stronie serwera, aż stan się zmieni.
     static let doorStatusTimeout: TimeInterval = 40
     /// Okna czasowe na wypadek, gdyby odpowiedź ich nie podała.
@@ -467,16 +472,10 @@ extension InPostProvider: RemoteOpenProvider {
     }
 
     public func confirmClosed(_ opening: RemoteOpening, _ context: ProviderContext) async throws -> Bool {
-        let session = try Self.session(of: opening)
-        let closed = try await collect(Self.collectClosedPath, ["sessionUuid": .string(session)], context)
-        guard closed["closed"].bool == true else { return false }
-        // Skrytka jest zamknięta, paczka wyjęta. `claim` tylko mówi InPost, które paczki z niej zabrano —
-        // jego niepowodzenie nie zmienia tego, co stało się przy automacie.
-        let claim: JSONValue = [
-            "sessionUuid": .string(session),
-            "shipmentNumbers": .array(opening.shipmentNumbers.map { .string($0) }),
-        ]
-        _ = try? await collect(Self.collectClaimPath, claim, context)
+        // Odbiór kończy sam automat, gdy drzwiczki się zamkną — aplikacja niczego nie „potwierdza”. Tu tylko czytamy
+        // stan drzwiczek, a po zamknięciu zwalniamy sesję; żadne wywołanie nie zmienia już losu paczki.
+        guard try await doorState(of: opening, awaiting: .closed, context).state == .closed else { return false }
+        await endSession(opening, context)
         return true
     }
 
@@ -491,6 +490,11 @@ extension InPostProvider: RemoteOpenProvider {
     }
 
     public func abandon(_ opening: RemoteOpening, _ context: ProviderContext) async {
+        await endSession(opening, context)
+    }
+
+    /// Zwalnia sesję odbioru. Niepowodzenie niczego nie zmienia — sesja i tak wygasa sama.
+    private func endSession(_ opening: RemoteOpening, _ context: ProviderContext) async {
         guard let session = opening.sessionID?.nilIfBlank else { return }
         _ = try? await collect(Self.collectTerminatePath, ["sessionUuid": .string(session)], context)
     }

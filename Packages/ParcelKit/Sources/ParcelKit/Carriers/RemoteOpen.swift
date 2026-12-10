@@ -83,7 +83,7 @@ public struct RemoteOpening: Sendable, Equatable {
     public var openDeadline: Date?
     /// Do kiedy trzeba wyjąć paczkę i zamknąć skrytkę.
     public var closeDeadline: Date?
-    /// Paczki leżące w tej skrytce — przewoźnik dostaje je przy potwierdzeniu odbioru.
+    /// Paczki leżące w tej skrytce (InPost potrafi włożyć kilka do jednej). Tylko informacja — nigdzie nie są wysyłane.
     public var shipmentNumbers: [String]
     /// Czy przewoźnik pozwala otworzyć tę samą skrytkę jeszcze raz.
     public var canReopen: Bool
@@ -162,7 +162,8 @@ public protocol RemoteOpenProvider: CarrierProvider {
     func openCompartment(number: String, fix: DeviceFix, _ context: ProviderContext) async throws -> RemoteOpening
     /// Pyta o stan drzwiczek; `wanted` to stan, na który wywołujący czeka (`.open` albo `.closed`).
     func doorState(of opening: RemoteOpening, awaiting wanted: DoorState, _ context: ProviderContext) async throws -> DoorReading
-    /// Potwierdza przewoźnikowi zamknięcie skrytki i odbiór paczki. `false`, gdy automat widzi otwarte drzwiczki.
+    /// Sprawdza u przewoźnika, czy automat widzi zamknięte drzwiczki, i po zamknięciu kończy sesję odbioru.
+    /// `false`, gdy skrytka nadal jest otwarta. Nie wolno tu wysyłać niczego, co zmienia stan paczki.
     func confirmClosed(_ opening: RemoteOpening, _ context: ProviderContext) async throws -> Bool
     /// Otwiera tę samą skrytkę jeszcze raz (np. gdy drzwiczki zatrzasnęły się przed wyjęciem paczki).
     func reopenCompartment(_ opening: RemoteOpening, fix: DeviceFix, _ context: ProviderContext) async throws -> RemoteOpening
