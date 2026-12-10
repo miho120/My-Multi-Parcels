@@ -74,8 +74,8 @@ Anuluj
 Atcelt
 Aplikacja
 Lietotne
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
-Lietotne Multi Parcels CarPlay ekrānā rāda paku sarakstu un pakas kartīti, ved uz saņemšanas punktu un atver nodalījumu.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
+Lietotne Multi Parcels CarPlay ekrānā rāda saņemšanai gatavās pakas, ved uz saņemšanas punktu un atver nodalījumu.
 Aplikacja do nawigacji
 Navigācijas lietotne
 Aplikacja jest zablokowana
@@ -248,8 +248,6 @@ Dodaj do moich paczek
 Pievienot manām pakām
 Dodaj numer
 Pievienot numuru
-Dodaj numer i przewoźników w aplikacji na iPhonie.
-Pievienojiet numuru un pārvadātājus lietotnē iPhone tālrunī.
 Dodaj numer i zaloguj się do przewoźnika.
 Pievienojiet numuru un pierakstieties pie pārvadātāja.
 Dodaj numer telefonu
@@ -598,10 +596,10 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Nosaukums, piem., „Kurpju atgriešana” (neobligāti)
 Nic nie czeka na nadanie.
 Nekas negaida nosūtīšanu.
+Nic nie czeka na odbiór
+Nav saņemamu paku
 Nic nie czeka na odbiór.
 Nekas negaida saņemšanu.
-Nic nie jest w drodze
-Nekas nav ceļā
 Nie
 Nē
 Nie dodawaj
@@ -672,8 +670,6 @@ Nowa przesyłka wysłana
 Jauns nosūtīts sūtījums
 Nowa zmiana
 Jaunas izmaiņas
-Nowe paczki pojawią się tu same.
-Jaunas pakas šeit parādīsies pašas.
 Nowe przesyłki pojawią się tu same.
 Jauni sūtījumi šeit parādīsies paši.
 Nowy numer
@@ -758,8 +754,6 @@ Odblokuj
 Atbloķēt
 Odblokuj Multi Parcels
 Atbloķēt Multi Parcels
-Odblokuj aplikację na iPhonie
-Atbloķējiet lietotni iPhone tālrunī
 Odblokuj przez %@
 Atbloķēt ar %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
@@ -884,6 +878,8 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Saņemamās pakas un pakas ceļā sākuma ekrānā un bloķēšanas ekrānā, neatverot lietotni.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Saņemamās pakas un pakas ceļā no visiem numuriem reizē.
+Paczki gotowe do odbioru pojawią się tu same.
+Saņemšanai gatavās pakas šeit parādīsies pašas.
 Paczki na ekranie samochodu
 Pakas automašīnas ekrānā
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -1338,8 +1334,8 @@ Ukryte: %@ — pokaż
 Paslēptās: %@ - rādīt
 Ukryte: %@ — schowaj
 Paslēptās: %@ - slēpt
-Ukryty — pokaż w ustawieniach aplikacji
-Paslēpts - ieslēdziet lietotnes iestatījumos
+Ukryty
+Paslēpts
 Ukrywaj martwe etykiety
 Slēpt nedzīvās etiķetes
 Ulica i numer, miasto
@@ -1408,6 +1404,8 @@ W pobliżu punktu odbioru
 Saņemšanas punkta tuvumā
 W przygotowaniu
 Tiek sagatavota
+W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+Automašīnā lietotne rāda tikai saņemamās pakas - pārējās redzamas logrīkā un iPhone tālrunī. „Navigēt uz punktu” automašīnas ekrānā atver iestatījumos izvēlēto navigācijas lietotni, ja tā darbojas CarPlay, bet pārējos gadījumos Apple Maps.
 W sortowni
 Šķirošanas centrā
 W tle
@@ -1422,8 +1420,6 @@ Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłąc
 Logrīks rāda to pašu, ko saraksts „Aktīvās”: bez paslēptajām pakām un pakām no izslēgtiem numuriem.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
 Logrīks rādīs pakas sākuma ekrānā un CarPlay
-Widżet w CarPlay działa od razu (iOS 26). Pełna aplikacja na ekranie samochodu wymaga zgody Apple na CarPlay dla tej aplikacji — do tego czasu jej ikona nie pojawi się w aucie.
-CarPlay logrīks darbojas uzreiz (iOS 26). Pilnai lietotnei automašīnas ekrānā vajadzīga Apple CarPlay atļauja šai lietotnei. Līdz tam tās ikona automašīnā neparādīsies.
 Widżety
 Logrīki
 Więcej

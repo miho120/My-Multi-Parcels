@@ -281,12 +281,16 @@ import ParcelKit
         return [moving, done, courier, ready]
     }
 
-    @Test func listGroupsByWhatMattersInTheCar() async throws {
+    @Test func listShowsOnlyParcelsToPickUp() async throws {
+        var urgent = makeParcel(.dpd, "13370000000001", .readyForPickup, raw: "READY", sender: "Drogeria")
+        urgent.pickupDeadline = testNow.addingTimeInterval(3 * 3600)
+        urgent.pickupPoint = PickupPoint(name: "DPD Pickup Kiosk", street: "Rynek 1", postalCode: "00-002", city: "Warszawa")
         let provider = FakeSentProvider(.inpost, parcels: parcels())
         provider.setSent([makeSent(.inpost, "620000000000000000444444", .inTransit, raw: "SENT_FROM_SOURCE_BRANCH", recipient: "Anna")])
-        let harness = Harness(providers: [provider])
+        let harness = Harness(providers: [provider, FakeProvider(.dpd, parcels: [urgent])])
         let store = harness.makeStore()
         try harness.addAccount(store, carrier: .inpost)
+        try harness.addAccount(store, carrier: .dpd)
         _ = await store.refresh(reason: .manual)
 
         // Filtry z listy w telefonie nie zmieniają tego, co widać w aucie.
@@ -296,32 +300,50 @@ import ParcelKit
         }
         store.setSearchText("nic takiego")
 
+        // W aucie są tylko paczki, po które można podjechać: bez tych w drodze, u kuriera i wysłanych.
         let content = store.carPlayContent()
         #expect(content.title == "Paczki")
-        #expect(content.sections.map(\.id) == ["pickup", "delivery", "transit", "sent"])
-        #expect(content.sections.map(\.title) == ["Do odbioru", "W doręczeniu", "W drodze", "Wysłane"])
-        #expect(content.rowCount == 4)
-        let pickup = try #require(content.sections.first?.rows.first)
-        #expect(pickup.title == "Sklep Biegacza")
+        #expect(content.sections.map(\.id) == ["pickup"])
+        #expect(content.sections.map(\.title) == ["Do odbioru"])
+        #expect(content.rowCount == 2)
+        #expect(content.sections.flatMap(\.rows).allSatisfy { $0.status == .readyForPickup })
+        let rows = try #require(content.sections.first?.rows)
+        // Pilna (termin za kilka godzin) stoi nad tą z terminem jutro.
+        #expect(rows.first { $0.isUrgent } != nil)
+        if let firstCalm = rows.firstIndex(where: { !$0.isUrgent }) {
+            #expect(rows[firstCalm...].allSatisfy { !$0.isUrgent })
+        }
+        let pickup = try #require(rows.first { $0.title == "Sklep Biegacza" })
         #expect(pickup.detail.hasPrefix("InPost · WAW123M"))
         // Kod odbioru nigdy nie trafia na listę.
-        #expect(content.sections.flatMap(\.rows).allSatisfy { !$0.detail.contains("482913") && !$0.title.contains("482913") })
+        #expect(rows.allSatisfy { !$0.detail.contains("482913") && !$0.title.contains("482913") })
 
-        let trimmed = store.carPlayContent(maxSections: 2, maxRows: 1)
+        let trimmed = store.carPlayContent(maxRows: 1)
         #expect(trimmed.sections.map(\.id) == ["pickup"])
         #expect(trimmed.rowCount == 1)
     }
 
-    @Test func emptyStates() throws {
-        let harness = Harness()
+    @Test func emptyStates() async throws {
+        let harness = Harness(providers: [FakeProvider(.inpost, parcels: parcels().filter { $0.status != .readyForPickup })])
         let store = harness.makeStore()
         var content = store.carPlayContent()
         #expect(content.sections.isEmpty)
         #expect(content.emptyTitle == "Brak paczek")
-        #expect(content.emptySubtitle == "Dodaj numer i przewoźników w aplikacji na iPhonie.")
-        try store.addProfile(phone: "600100200", alias: "Prywatny")
+        #expect(content.emptySubtitle == "Brak kont przewoźników")
+
+        // Paczki w drodze nie trafiają na ekran samochodu — lista zostaje pusta.
+        try harness.addAccount(store, carrier: .inpost)
+        _ = await store.refresh(reason: .manual)
         content = store.carPlayContent()
-        #expect(content.emptyTitle == "Nic nie jest w drodze")
+        #expect(content.sections.isEmpty)
+        #expect(content.emptyTitle == "Nic nie czeka na odbiór")
+        #expect(content.emptySubtitle == "Paczki gotowe do odbioru pojawią się tu same.")
+
+        // Ekran samochodu nie może odsyłać kierowcy do telefonu (zasady Apple dla CarPlay).
+        for text in [content.emptyTitle, content.emptySubtitle, "Brak kont przewoźników"] {
+            #expect(!text.localizedCaseInsensitiveContains("iPhon"))
+            #expect(!text.localizedCaseInsensitiveContains("telefon"))
+        }
     }
 
     @Test func detailHidesCodeUnlessAllowedAndUnlocked() async throws {
@@ -344,6 +366,11 @@ import ParcelKit
         #expect(detail.canNavigate)
         #expect(detail.destinationName == "WAW123M")
         #expect(detail.openConfirmation.contains("WAW123M"))
+        #expect(detail.openConfirmationShort == "Otworzyć skrytkę w automacie WAW123M?")
+        #expect(detail.openConfirmationShort.count < detail.openConfirmation.count)
+        #expect(detail.pickupDestination?.location == GeoPoint(latitude: 52.2297, longitude: 21.0122))
+        #expect(detail.pickupDestination?.name == "WAW123M")
+        #expect(detail.facts.first { $0.id == "code" }?.value == "Ukryty")
 
         store.updateDevice { $0.carPlayShowsCodes = true }
         detail = try #require(store.carPlayDetail(for: id, isLocked: false))
@@ -351,11 +378,12 @@ import ParcelKit
 
         // Zablokowana aplikacja: bez kodu i bez otwierania skrytki.
         detail = try #require(store.carPlayDetail(for: id, isLocked: true))
-        #expect(detail.facts.first { $0.id == "code" }?.value == "Odblokuj aplikację na iPhonie")
+        #expect(detail.facts.first { $0.id == "code" }?.value == "Aplikacja jest zablokowana")
         #expect(!detail.canOpenRemotely)
 
         let moving = try #require(store.carPlayDetail(for: Parcel.makeID(carrier: .inpost, number: "620000000000000000222222"), isLocked: false))
         #expect(!moving.canNavigate)
+        #expect(moving.pickupDestination == nil)
         #expect(moving.facts.first { $0.id == "code" } == nil)
         #expect(store.carPlayDetail(for: "nie-ma", isLocked: false) == nil)
     }

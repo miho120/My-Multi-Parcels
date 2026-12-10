@@ -74,8 +74,8 @@ Anuluj
 Annuleer
 Aplikacja
 App
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
-De app Multi Parcels toont op het CarPlay-scherm de pakkettenlijst en pakketdetails, navigeert naar het afhaalpunt en opent het kluisje.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
+De app Multi Parcels toont op het CarPlay-scherm pakketten die klaarliggen, navigeert naar het afhaalpunt en opent het kluisje.
 Aplikacja do nawigacji
 Navigatie-app
 Aplikacja jest zablokowana
@@ -248,8 +248,6 @@ Dodaj do moich paczek
 Voeg toe aan mijn pakketten
 Dodaj numer
 Voeg nummer toe
-Dodaj numer i przewoźników w aplikacji na iPhonie.
-Voeg een nummer en vervoerders toe in de app op je iPhone.
 Dodaj numer i zaloguj się do przewoźnika.
 Voeg een nummer toe en log in bij een vervoerder.
 Dodaj numer telefonu
@@ -598,10 +596,10 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Naam, bijv. ‘Retour schoenen’ (optioneel)
 Nic nie czeka na nadanie.
 Niets te verzenden.
+Nic nie czeka na odbiór
+Niets af te halen
 Nic nie czeka na odbiór.
 Niets af te halen.
-Nic nie jest w drodze
-Niets onderweg
 Nie
 Nee
 Nie dodawaj
@@ -672,8 +670,6 @@ Nowa przesyłka wysłana
 Nieuw verzonden pakket
 Nowa zmiana
 Nieuwe wijziging
-Nowe paczki pojawią się tu same.
-Nieuwe pakketten verschijnen hier vanzelf.
 Nowe przesyłki pojawią się tu same.
 Nieuwe pakketten verschijnen hier vanzelf.
 Nowy numer
@@ -758,8 +754,6 @@ Odblokuj
 Ontgrendel
 Odblokuj Multi Parcels
 Ontgrendel Multi Parcels
-Odblokuj aplikację na iPhonie
-Ontgrendel de app op je iPhone
 Odblokuj przez %@
 Ontgrendel met %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
@@ -884,6 +878,8 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Af te halen pakketten en pakketten onderweg op je beginscherm en toegangsscherm, zonder de app te openen.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Af te halen pakketten en pakketten onderweg, van al je nummers tegelijk.
+Paczki gotowe do odbioru pojawią się tu same.
+Pakketten die klaarliggen verschijnen hier vanzelf.
 Paczki na ekranie samochodu
 Pakketten op het autoscherm
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -1338,8 +1334,8 @@ Ukryte: %@ — pokaż
 Verborgen: %@ - toon
 Ukryte: %@ — schowaj
 Verborgen: %@ - verberg
-Ukryty — pokaż w ustawieniach aplikacji
-Verborgen - toon via de instellingen van de app
+Ukryty
+Verborgen
 Ukrywaj martwe etykiety
 Verberg dode labels
 Ulica i numer, miasto
@@ -1408,6 +1404,8 @@ W pobliżu punktu odbioru
 In de buurt van een afhaalpunt
 W przygotowaniu
 In voorbereiding
+W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+In de auto toont de app alleen af te halen pakketten - de rest zie je in de widget en op je iPhone. ‘Navigeer erheen’ opent op het autoscherm de navigatie-app die je in de instellingen hebt gekozen als die met CarPlay werkt, en anders Apple Kaarten.
 W sortowni
 In sorteercentrum
 W tle
@@ -1422,8 +1420,6 @@ Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłąc
 De widget toont hetzelfde als de lijst ‘Actief’: zonder verborgen pakketten en zonder pakketten van uitgeschakelde nummers.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
 De widget toont je pakketten op het beginscherm en in CarPlay
-Widżet w CarPlay działa od razu (iOS 26). Pełna aplikacja na ekranie samochodu wymaga zgody Apple na CarPlay dla tej aplikacji — do tego czasu jej ikona nie pojawi się w aucie.
-De widget in CarPlay werkt meteen (iOS 26). Voor de volledige app op het autoscherm is goedkeuring van Apple voor CarPlay nodig. Tot die tijd verschijnt het appsymbool niet in de auto.
 Widżety
 Widgets
 Więcej

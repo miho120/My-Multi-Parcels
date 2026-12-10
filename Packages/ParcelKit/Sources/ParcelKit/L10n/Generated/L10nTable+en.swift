@@ -74,8 +74,8 @@ Anuluj
 Cancel
 Aplikacja
 App
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
-On the CarPlay screen, the Multi Parcels app shows your parcel list and parcel details, navigates to the pickup point and opens the compartment.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
+On the CarPlay screen, the Multi Parcels app shows parcels ready to collect, navigates to the pickup point and opens the compartment.
 Aplikacja do nawigacji
 Navigation app
 Aplikacja jest zablokowana
@@ -248,8 +248,6 @@ Dodaj do moich paczek
 Add to my parcels
 Dodaj numer
 Add number
-Dodaj numer i przewoźników w aplikacji na iPhonie.
-Add a number and carriers in the app on your iPhone.
 Dodaj numer i zaloguj się do przewoźnika.
 Add a number and log in to a carrier.
 Dodaj numer telefonu
@@ -598,10 +596,10 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Name, e.g. “Shoe return” (optional)
 Nic nie czeka na nadanie.
 Nothing to send.
+Nic nie czeka na odbiór
+Nothing to collect
 Nic nie czeka na odbiór.
 Nothing to collect.
-Nic nie jest w drodze
-Nothing in transit
 Nie
 No
 Nie dodawaj
@@ -672,8 +670,6 @@ Nowa przesyłka wysłana
 New parcel sent
 Nowa zmiana
 New update
-Nowe paczki pojawią się tu same.
-New parcels will appear here automatically.
 Nowe przesyłki pojawią się tu same.
 New parcels will appear here automatically.
 Nowy numer
@@ -758,8 +754,6 @@ Odblokuj
 Unlock
 Odblokuj Multi Parcels
 Unlock Multi Parcels
-Odblokuj aplikację na iPhonie
-Unlock the app on your iPhone
 Odblokuj przez %@
 Unlock with %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
@@ -884,6 +878,8 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Parcels to collect and in transit on your Home Screen and Lock Screen, without opening the app.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Parcels to collect and in transit, from all your numbers at once.
+Paczki gotowe do odbioru pojawią się tu same.
+Parcels ready to collect will appear here automatically.
 Paczki na ekranie samochodu
 Parcels on the car screen
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -1338,8 +1334,8 @@ Ukryte: %@ — pokaż
 Hidden: %@ - show
 Ukryte: %@ — schowaj
 Hidden: %@ - hide
-Ukryty — pokaż w ustawieniach aplikacji
-Hidden - turn on in the app’s settings
+Ukryty
+Hidden
 Ukrywaj martwe etykiety
 Hide dead labels
 Ulica i numer, miasto
@@ -1408,6 +1404,8 @@ W pobliżu punktu odbioru
 Near a pickup point
 W przygotowaniu
 Being prepared
+W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+In the car, the app shows only parcels to collect - the rest are in the widget and on your iPhone. “Get directions” opens the navigation app chosen in settings on the car screen if it works with CarPlay, and Apple Maps otherwise.
 W sortowni
 At sorting centre
 W tle
@@ -1422,8 +1420,6 @@ Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłąc
 The widget shows the same as the “Active” list: no hidden parcels and none from numbers that are turned off.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
 A widget shows your parcels on the Home Screen and in CarPlay
-Widżet w CarPlay działa od razu (iOS 26). Pełna aplikacja na ekranie samochodu wymaga zgody Apple na CarPlay dla tej aplikacji — do tego czasu jej ikona nie pojawi się w aucie.
-The CarPlay widget works straight away (iOS 26). The full app on the car screen needs Apple’s CarPlay approval for this app. Until then its icon won’t appear in the car.
 Widżety
 Widgets
 Więcej

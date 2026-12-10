@@ -74,8 +74,8 @@ Anuluj
 Cancelar
 Aplikacja
 App
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
-En la pantalla de CarPlay, la app Multi Parcels muestra la lista de paquetes y la ficha de cada uno, te guía hasta el punto de recogida y abre el compartimento.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
+En la pantalla de CarPlay, la app Multi Parcels muestra los paquetes listos para recoger, te guía hasta el punto de recogida y abre el compartimento.
 Aplikacja do nawigacji
 App de navegación
 Aplikacja jest zablokowana
@@ -248,8 +248,6 @@ Dodaj do moich paczek
 Añadir a mis paquetes
 Dodaj numer
 Añadir número
-Dodaj numer i przewoźników w aplikacji na iPhonie.
-Añade un número y transportistas en la app del iPhone.
 Dodaj numer i zaloguj się do przewoźnika.
 Añade un número e inicia sesión en un transportista.
 Dodaj numer telefonu
@@ -598,10 +596,10 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Nombre, p. ej., “Devolución de zapatos” (opcional)
 Nic nie czeka na nadanie.
 No hay nada por enviar.
+Nic nie czeka na odbiór
+Nada por recoger
 Nic nie czeka na odbiór.
 No hay nada por recoger.
-Nic nie jest w drodze
-Nada en camino
 Nie
 No
 Nie dodawaj
@@ -672,8 +670,6 @@ Nowa przesyłka wysłana
 Nuevo paquete enviado
 Nowa zmiana
 Novedad
-Nowe paczki pojawią się tu same.
-Los paquetes nuevos aparecerán aquí solos.
 Nowe przesyłki pojawią się tu same.
 Los paquetes nuevos aparecerán aquí solos.
 Nowy numer
@@ -758,8 +754,6 @@ Odblokuj
 Desbloquear
 Odblokuj Multi Parcels
 Desbloquear Multi Parcels
-Odblokuj aplikację na iPhonie
-Desbloquea la app en el iPhone
 Odblokuj przez %@
 Desbloquear con %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
@@ -884,6 +878,8 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Paquetes por recoger y en camino en la pantalla de inicio y en la pantalla de bloqueo, sin abrir la app.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Paquetes por recoger y en camino, de todos tus números a la vez.
+Paczki gotowe do odbioru pojawią się tu same.
+Los paquetes listos para recoger aparecerán aquí solos.
 Paczki na ekranie samochodu
 Paquetes en la pantalla del coche
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -1338,8 +1334,8 @@ Ukryte: %@ — pokaż
 Ocultos: %@ - mostrar
 Ukryte: %@ — schowaj
 Ocultos: %@ - ocultar
-Ukryty — pokaż w ustawieniach aplikacji
-Oculto: actívalo en los ajustes de la app
+Ukryty
+Oculto
 Ukrywaj martwe etykiety
 Ocultar etiquetas inactivas
 Ulica i numer, miasto
@@ -1408,6 +1404,8 @@ W pobliżu punktu odbioru
 Cerca de un punto de recogida
 W przygotowaniu
 En preparación
+W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+En el coche, la app muestra solo los paquetes por recoger; el resto se ve en el widget y en el iPhone. “Cómo llegar” abre en la pantalla del coche la app de navegación elegida en los ajustes si funciona con CarPlay y, en los demás casos, Mapas de Apple.
 W sortowni
 En clasificación
 W tle
@@ -1422,8 +1420,6 @@ Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłąc
 El widget muestra lo mismo que la lista “Activos”: sin paquetes ocultos ni de números desactivados.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
 El widget muestra tus paquetes en la pantalla de inicio y en CarPlay
-Widżet w CarPlay działa od razu (iOS 26). Pełna aplikacja na ekranie samochodu wymaga zgody Apple na CarPlay dla tej aplikacji — do tego czasu jej ikona nie pojawi się w aucie.
-El widget de CarPlay funciona desde el primer momento (iOS 26). La app completa en la pantalla del coche necesita que Apple apruebe CarPlay para esta app. Hasta entonces, su icono no aparecerá en el coche.
 Widżety
 Widgets
 Więcej

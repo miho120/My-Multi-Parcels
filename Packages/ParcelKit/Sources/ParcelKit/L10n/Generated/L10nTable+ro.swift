@@ -74,8 +74,8 @@ Anuluj
 Anulați
 Aplikacja
 Aplicație
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
-Pe ecranul CarPlay, aplicația Multi Parcels afișează lista de colete și detaliile coletului, vă ghidează până la punctul de ridicare și deschide compartimentul.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
+Pe ecranul CarPlay, aplicația Multi Parcels afișează coletele gata de ridicare, vă ghidează până la punctul de ridicare și deschide compartimentul.
 Aplikacja do nawigacji
 Aplicație de navigare
 Aplikacja jest zablokowana
@@ -248,8 +248,6 @@ Dodaj do moich paczek
 Adăugați la coletele mele
 Dodaj numer
 Adăugați număr
-Dodaj numer i przewoźników w aplikacji na iPhonie.
-Adăugați un număr și transportatori în aplicația de pe iPhone.
 Dodaj numer i zaloguj się do przewoźnika.
 Adăugați un număr și autentificați-vă la un transportator.
 Dodaj numer telefonu
@@ -598,10 +596,10 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Nume, de ex. „Retur pantofi” (opțional)
 Nic nie czeka na nadanie.
 Nimic de expediat.
+Nic nie czeka na odbiór
+Nimic de ridicat
 Nic nie czeka na odbiór.
 Nimic de ridicat.
-Nic nie jest w drodze
-Nimic în tranzit
 Nie
 Nu
 Nie dodawaj
@@ -672,8 +670,6 @@ Nowa przesyłka wysłana
 Colet nou trimis
 Nowa zmiana
 Schimbare nouă
-Nowe paczki pojawią się tu same.
-Coletele noi vor apărea aici singure.
 Nowe przesyłki pojawią się tu same.
 Coletele noi vor apărea aici singure.
 Nowy numer
@@ -758,8 +754,6 @@ Odblokuj
 Deblocați
 Odblokuj Multi Parcels
 Deblocați Multi Parcels
-Odblokuj aplikację na iPhonie
-Deblocați aplicația pe iPhone
 Odblokuj przez %@
 Deblocați cu %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
@@ -884,6 +878,8 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Coletele de ridicat și cele în tranzit, pe ecranul principal și pe ecranul de blocare, fără să deschideți aplicația.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Coletele de ridicat și cele în tranzit, de pe toate numerele deodată.
+Paczki gotowe do odbioru pojawią się tu same.
+Coletele gata de ridicare vor apărea aici singure.
 Paczki na ekranie samochodu
 Colete pe ecranul mașinii
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -1338,8 +1334,8 @@ Ukryte: %@ — pokaż
 Ascunse: %@ - afișați
 Ukryte: %@ — schowaj
 Ascunse: %@ - ascundeți
-Ukryty — pokaż w ustawieniach aplikacji
-Ascuns - activați în configurările aplicației
+Ukryty
+Ascuns
 Ukrywaj martwe etykiety
 Ascundeți etichetele inactive
 Ulica i numer, miasto
@@ -1408,6 +1404,8 @@ W pobliżu punktu odbioru
 Lângă punctul de ridicare
 W przygotowaniu
 În pregătire
+W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+În mașină, aplicația afișează doar coletele de ridicat - restul se văd în widget și pe iPhone. „Navigați la punct” deschide pe ecranul mașinii aplicația de navigare aleasă în configurări, dacă aceasta funcționează în CarPlay, iar în celelalte cazuri Hărți Apple.
 W sortowni
 În centrul de sortare
 W tle
@@ -1422,8 +1420,6 @@ Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłąc
 Widgetul afișează același lucru ca lista „Active”: fără coletele ascunse și fără cele de pe numerele dezactivate.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
 Widgetul afișează coletele pe ecranul principal și în CarPlay
-Widżet w CarPlay działa od razu (iOS 26). Pełna aplikacja na ekranie samochodu wymaga zgody Apple na CarPlay dla tej aplikacji — do tego czasu jej ikona nie pojawi się w aucie.
-Widgetul din CarPlay funcționează imediat (iOS 26). Aplicația completă pe ecranul mașinii necesită aprobarea Apple pentru CarPlay. Până atunci, pictograma ei nu apare în mașină.
 Widżety
 Widgeturi
 Więcej

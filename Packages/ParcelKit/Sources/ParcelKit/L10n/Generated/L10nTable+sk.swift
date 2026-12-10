@@ -74,8 +74,8 @@ Anuluj
 Zrušiť
 Aplikacja
 Aplikácia
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
-Aplikácia Multi Parcels na obrazovke CarPlay zobrazuje zoznam zásielok a kartu zásielky, naviguje k výdajnému miestu a otvára schránku.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
+Aplikácia Multi Parcels na obrazovke CarPlay zobrazuje zásielky pripravené na vyzdvihnutie, naviguje k výdajnému miestu a otvára schránku.
 Aplikacja do nawigacji
 Aplikácia na navigáciu
 Aplikacja jest zablokowana
@@ -248,8 +248,6 @@ Dodaj do moich paczek
 Pridať medzi moje zásielky
 Dodaj numer
 Pridať číslo
-Dodaj numer i przewoźników w aplikacji na iPhonie.
-Pridajte číslo a dopravcov v aplikácii na iPhone.
 Dodaj numer i zaloguj się do przewoźnika.
 Pridajte číslo a prihláste sa k dopravcovi.
 Dodaj numer telefonu
@@ -598,10 +596,10 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Názov, napr. „Vrátenie topánok“ (voliteľné)
 Nic nie czeka na nadanie.
 Nič nečaká na podanie.
+Nic nie czeka na odbiór
+Nič nečaká na vyzdvihnutie
 Nic nie czeka na odbiór.
 Nič nečaká na vyzdvihnutie.
-Nic nie jest w drodze
-Nič nie je na ceste
 Nie
 Nie
 Nie dodawaj
@@ -672,8 +670,6 @@ Nowa przesyłka wysłana
 Nová odoslaná zásielka
 Nowa zmiana
 Nová zmena
-Nowe paczki pojawią się tu same.
-Nové zásielky sa tu zobrazia samy.
 Nowe przesyłki pojawią się tu same.
 Nové zásielky sa tu zobrazia samy.
 Nowy numer
@@ -758,8 +754,6 @@ Odblokuj
 Odomknúť
 Odblokuj Multi Parcels
 Odomknúť Multi Parcels
-Odblokuj aplikację na iPhonie
-Odomknite aplikáciu na iPhone
 Odblokuj przez %@
 Odomknúť cez %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
@@ -884,6 +878,8 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Zásielky na vyzdvihnutie aj na ceste priamo na ploche a zamknutej ploche - bez otvárania aplikácie.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Zásielky na vyzdvihnutie a na ceste - zo všetkých čísel naraz.
+Paczki gotowe do odbioru pojawią się tu same.
+Zásielky pripravené na vyzdvihnutie sa tu zobrazia samy.
 Paczki na ekranie samochodu
 Zásielky na obrazovke auta
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -1338,8 +1334,8 @@ Ukryte: %@ — pokaż
 Skryté: %@ - zobraziť
 Ukryte: %@ — schowaj
 Skryté: %@ - skryť
-Ukryty — pokaż w ustawieniach aplikacji
-Skrytý - povoľte v nastaveniach aplikácie
+Ukryty
+Skrytý
 Ukrywaj martwe etykiety
 Skrývať mŕtve štítky
 Ulica i numer, miasto
@@ -1408,6 +1404,8 @@ W pobliżu punktu odbioru
 V blízkosti výdajného miesta
 W przygotowaniu
 Pripravuje sa
+W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+V aute aplikácia zobrazuje len zásielky na vyzdvihnutie - ostatné uvidíte vo widgete a na iPhone. „Navigovať na miesto“ otvorí na obrazovke auta navigačnú aplikáciu zvolenú v nastaveniach, ak funguje v CarPlay, a v ostatných prípadoch Apple Mapy.
 W sortowni
 V triediarni
 W tle
@@ -1422,8 +1420,6 @@ Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłąc
 Widget zobrazuje to isté čo zoznam „Aktívne“: bez skrytých zásielok a zásielok z vypnutých čísel.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
 Widget zobrazí zásielky na ploche a v CarPlay
-Widżet w CarPlay działa od razu (iOS 26). Pełna aplikacja na ekranie samochodu wymaga zgody Apple na CarPlay dla tej aplikacji — do tego czasu jej ikona nie pojawi się w aucie.
-Widget v CarPlay funguje hneď (iOS 26). Plná aplikácia na obrazovke auta vyžaduje, aby Apple schválil CarPlay pre túto aplikáciu - dovtedy sa jej ikona v aute nezobrazí.
 Widżety
 Widgety
 Więcej

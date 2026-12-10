@@ -2,23 +2,28 @@
 
 Multi Parcels pokazuje paczki w samochodzie na dwa sposoby.
 
-## 1. Widżet (działa od razu)
+## 1. Widżet
 
 iOS 26 pokazuje w CarPlay widżety ekranu początkowego. Mały widżet „Paczki” jest dostępny bez żadnych
 dodatkowych zgód: na ekranie widżetów CarPlay wystarczy go dodać. Pokazuje paczki do odbioru i w drodze,
 nigdy nie pokazuje kodów odbioru.
 
-## 2. Aplikacja na ekranie samochodu (wymaga zgody Apple)
+## 2. Aplikacja na ekranie samochodu
 
-Kod jest gotowy (`App/CarPlay/`), ale ikona aplikacji pojawi się w aucie dopiero wtedy, gdy Apple przyzna
-uprawnienie CarPlay. Do tego czasu ta część jest uśpiona i w niczym nie przeszkadza.
+Apple przyznał aplikacji uprawnienie CarPlay w kategorii **Driving Task**
+(`com.apple.developer.carplay-driving-task`). Kod jest w `App/CarPlay/`, a logika i teksty w
+`Packages/ParcelKit/Sources/ParcelAppCore/CarPlay/` (z testami).
 
 Co potrafi:
 
-- lista paczek pogrupowana według stanu (do odbioru, w doręczeniu, w drodze) z odświeżaniem,
-- karta paczki: stan, punkt odbioru, termin, opcjonalnie kod odbioru,
-- „Prowadź do punktu” - otwiera nawigację w Mapach,
+- lista paczek **gotowych do odbioru** (najpierw te, którym kończy się termin), z odświeżaniem,
+- karta paczki: stan, termin, punkt odbioru, adres, opcjonalnie kod odbioru,
+- „Prowadź do punktu” - otwiera trasę na ekranie samochodu: w aplikacji do nawigacji wybranej w ustawieniach,
+  jeśli działa ona w CarPlay i jest zainstalowana, a w pozostałych przypadkach w Mapach Apple,
 - „Otwórz skrytkę” - zdalne otwarcie skrytki tam, gdzie przewoźnik na to pozwala.
+
+Paczek w drodze na ekranie samochodu nie ma celowo: kategoria Driving Task pozwala tylko na to, co pomaga
+w samej jeździe. Zostają w widżecie i w telefonie.
 
 Zasady bezpieczeństwa są takie same jak w telefonie i nie da się ich obejść z samochodu:
 
@@ -28,28 +33,54 @@ Zasady bezpieczeństwa są takie same jak w telefonie i nie da się ich obejść
 - kody odbioru są w CarPlay domyślnie ukryte - ekran samochodu widzą pasażerowie. Włącza się je
   w Ustawieniach -> CarPlay albo Ustawieniach -> Blokada aplikacji.
 
-### Jak uzyskać uprawnienie
+### Zasady Apple, których pilnuje kod
 
-1. Wejdź na stronę Apple „CarPlay - Request Entitlement” (developer.apple.com/contact/carplay) i złóż wniosek
-   z konta, które publikuje aplikację.
-2. Kategoria: **Driving Task**. Uzasadnienie: aplikacja pomaga kierowcy w zadaniu związanym z jazdą -
-   pokazuje, które paczki czekają w punktach odbioru po drodze, prowadzi do punktu i otwiera skrytkę po
-   dojechaniu na miejsce. Interfejs to wyłącznie systemowe szablony (lista, karta informacji, potwierdzenie).
-3. Apple odpowiada e-mailem, zwykle po kilku dniach do kilku tygodni. Może odmówić albo zaproponować inną
-   kategorię.
+Źródło: „CarPlay Developer Guide” (developer.apple.com/carplay), część o aplikacjach Driving Task.
 
-### Po uzyskaniu zgody
+- Tylko systemowe szablony dozwolone w tej kategorii: lista, informacja, potwierdzenie. Inny szablon kończy się
+  wyjątkiem w czasie działania.
+- Najwyżej dwa szablony w głąb (lista -> karta paczki); od iOS 26.4 limit to trzy. Koordynator nie wypchnie
+  drugiej karty, dopóki pierwsza jest na stosie, i nie pokaże dwóch okien potwierdzenia naraz.
+- Żaden tekst nie każe sięgać po iPhone’a. Komunikaty opisują stan („Aplikacja jest zablokowana”, „Ukryty”),
+  a wszystko, co widać w samochodzie, da się tam dokończyć.
+- Dane odświeżają się na żądanie i przy powrocie do listy, nie częściej niż co 10 sekund na konto
+  (limity `AppStore.refresh`).
+- Trasa otwiera się przez `CPTemplateApplicationScene.open`, czyli na ekranie samochodu, a nie w telefonie.
+- Jedna kategoria CarPlay na aplikację - Apple nie pozwala ich łączyć (pilnuje tego `tools/test_asc.py`).
 
-1. W portalu deweloperskim włącz uprawnienie CarPlay dla identyfikatora aplikacji i odśwież profil.
-2. Dodaj do `Config/MyMultiParcels.entitlements` klucz `com.apple.developer.carplay-driving-task` o wartości
-   `true`.
-3. Zbuduj i wyślij nową wersję. Scena CarPlay jest już zarejestrowana w `AppDelegate`
-   (`application(_:configurationForConnecting:options:)`), więc nic więcej nie trzeba zmieniać.
-4. Sprawdź w symulatorze (I/O -> External Displays -> CarPlay) albo w samochodzie.
+### Jednorazowo w portalu Apple
 
-Uprawnienia nie ma w repozytorium celowo: dodane przed zgodą Apple zablokowałoby podpisywanie aplikacji.
+Sama zgoda Apple nie wystarcza: uprawnienie trzeba jeszcze zaznaczyć przy identyfikatorze aplikacji. Tego
+kroku nie da się zrobić przez API, więc CI go nie wykona.
+
+1. developer.apple.com -> Account -> Certificates, Identifiers & Profiles -> Identifiers.
+2. Wybierz identyfikator aplikacji (`com.miho120.MyMultiParcels`).
+3. Zaznacz przyznane uprawnienie CarPlay - pozycję z „CarPlay” i „Driving Task” w nazwie na liście
+   Capabilities, a jeśli jej tam nie ma, w zakładce Additional Capabilities - i kliknij Save.
+
+Profili nie trzeba odświeżać ręcznie: `ci/asc.py` tworzy nowe przy każdej wysyłce.
+
+### Jak CI sprawdza uprawnienie
+
+`ci/asc.py` porównuje uprawnienia CarPlay z `Config/MyMultiParcels.entitlements` ze świeżym profilem:
+
+- profil ma uprawnienie - build powstaje z aplikacją CarPlay, a `ci/testflight.sh` sprawdza, czy uprawnienie
+  jest w podpisanym archiwum (komunikat „…z aplikacją CarPlay”),
+- profil go nie ma - wysyłka się nie wysypuje: `ci/testflight.sh` pomija klucz w tym jednym buildzie, a przebieg
+  dostaje ostrzeżenie z instrukcją z poprzedniego punktu (komunikat „…bez aplikacji CarPlay”).
+
+Tryb `check` workflow „TestFlight” robi to samo bez budowania, więc stan uprawnienia widać w minutę i bez
+minut macOS.
+
+Przy budowaniu lokalnie z automatycznym podpisem Xcode sam pobierze profil; jeśli uprawnienie nie jest
+zaznaczone w portalu, zgłosi błąd podpisu.
 
 ### Czego nie sprawdzono
 
-Ta część nie była uruchamiana na urządzeniu ani w symulatorze - bez uprawnienia system nie tworzy sceny
-CarPlay. Po uzyskaniu zgody trzeba ją przetestować przed publikacją.
+Aplikacja na ekranie samochodu nie była jeszcze uruchamiana - ani w samochodzie, ani w symulatorze CarPlay
+(CI buduje ją i podpisuje, ale nie ma jak dotknąć ekranu samochodu). Pierwsze uruchomienie w TestFlight jest
+więc testem: lista, karta paczki, „Prowadź do punktu” i „Otwórz skrytkę” wymagają sprawdzenia w aucie albo
+w symulatorze (I/O -> External Displays -> CarPlay).
+
+Przed zgłoszeniem wersji do App Store warto dopisać w notatkach dla recenzenta, do czego służy aplikacja
+w CarPlay: pokazuje paczki czekające w punktach odbioru, prowadzi do punktu i otwiera skrytkę po dojechaniu.

@@ -74,8 +74,8 @@ Anuluj
 Скасувати
 Aplikacja
 Застосунок
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
-Застосунок Multi Parcels на екрані CarPlay показує список посилок і картку посилки, веде до пункту видачі та відкриває комірку.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
+Застосунок Multi Parcels на екрані CarPlay показує посилки, готові до отримання, веде до пункту видачі та відкриває комірку.
 Aplikacja do nawigacji
 Застосунок для навігації
 Aplikacja jest zablokowana
@@ -248,8 +248,6 @@ Dodaj do moich paczek
 Додати до моїх посилок
 Dodaj numer
 Додати номер
-Dodaj numer i przewoźników w aplikacji na iPhonie.
-Додайте номер і перевізників у застосунку на iPhone.
 Dodaj numer i zaloguj się do przewoźnika.
 Додайте номер і ввійдіть в акаунт перевізника.
 Dodaj numer telefonu
@@ -598,10 +596,10 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Назва, напр. «Повернення взуття» (необовʼязково)
 Nic nie czeka na nadanie.
 Ніщо не чекає на відправлення.
+Nic nie czeka na odbiór
+Немає посилок до отримання
 Nic nie czeka na odbiór.
 Ніщо не чекає на отримання.
-Nic nie jest w drodze
-Нічого немає в дорозі
 Nie
 Ні
 Nie dodawaj
@@ -672,8 +670,6 @@ Nowa przesyłka wysłana
 Нова надіслана посилка
 Nowa zmiana
 Нова зміна
-Nowe paczki pojawią się tu same.
-Нові посилки зʼявляться тут самі.
 Nowe przesyłki pojawią się tu same.
 Нові посилки зʼявляться тут самі.
 Nowy numer
@@ -758,8 +754,6 @@ Odblokuj
 Розблокувати
 Odblokuj Multi Parcels
 Розблокувати Multi Parcels
-Odblokuj aplikację na iPhonie
-Розблокуйте застосунок на iPhone
 Odblokuj przez %@
 Розблокувати з %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
@@ -884,6 +878,8 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Посилки до отримання та в дорозі на Початковому й Замкненому екранах, без відкривання застосунку.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Посилки до отримання та в дорозі з усіх номерів одразу.
+Paczki gotowe do odbioru pojawią się tu same.
+Посилки, готові до отримання, зʼявляться тут самі.
 Paczki na ekranie samochodu
 Посилки на екрані автомобіля
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -1338,8 +1334,8 @@ Ukryte: %@ — pokaż
 Приховані: %@ - показати
 Ukryte: %@ — schowaj
 Приховані: %@ - згорнути
-Ukryty — pokaż w ustawieniach aplikacji
-Приховано: увімкніть у налаштуваннях застосунку
+Ukryty
+Приховано
 Ukrywaj martwe etykiety
 Приховувати мертві етикетки
 Ulica i numer, miasto
@@ -1408,6 +1404,8 @@ W pobliżu punktu odbioru
 Поблизу пункту видачі
 W przygotowaniu
 Готується
+W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+В автомобілі застосунок показує лише посилки до отримання - решту видно у віджеті та на iPhone. «Маршрут до пункту» відкриває на екрані автомобіля застосунок для навігації, вибраний у налаштуваннях, якщо він працює в CarPlay, а в інших випадках Карти Apple.
 W sortowni
 На сортуванні
 W tle
@@ -1422,8 +1420,6 @@ Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłąc
 Віджет показує те саме, що й список «Активні»: без прихованих посилок і посилок із вимкнених номерів.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
 Віджет покаже посилки на Початковому екрані та в CarPlay
-Widżet w CarPlay działa od razu (iOS 26). Pełna aplikacja na ekranie samochodu wymaga zgody Apple na CarPlay dla tej aplikacji — do tego czasu jej ikona nie pojawi się w aucie.
-Віджет у CarPlay працює одразу (iOS 26). Повна версія на екрані автомобіля потребує дозволу Apple на CarPlay для цього застосунку. Доти його іконка в авто не зʼявиться.
 Widżety
 Віджети
 Więcej

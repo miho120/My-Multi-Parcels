@@ -74,8 +74,8 @@ Anuluj
 Ακύρωση
 Aplikacja
 Εφαρμογή
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
-Στην οθόνη του CarPlay, η εφαρμογή Multi Parcels δείχνει τη λίστα δεμάτων και την κάρτα του δέματος, σας οδηγεί στο σημείο παραλαβής και ανοίγει τη θυρίδα.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
+Στην οθόνη του CarPlay, η εφαρμογή Multi Parcels δείχνει τα δέματα που είναι έτοιμα για παραλαβή, σας οδηγεί στο σημείο παραλαβής και ανοίγει τη θυρίδα.
 Aplikacja do nawigacji
 Εφαρμογή πλοήγησης
 Aplikacja jest zablokowana
@@ -248,8 +248,6 @@ Dodaj do moich paczek
 Προσθήκη στα δέματά μου
 Dodaj numer
 Προσθήκη αριθμού
-Dodaj numer i przewoźników w aplikacji na iPhonie.
-Προσθέστε αριθμό και μεταφορείς στην εφαρμογή στο iPhone.
 Dodaj numer i zaloguj się do przewoźnika.
 Προσθέστε αριθμό και συνδεθείτε σε μεταφορέα.
 Dodaj numer telefonu
@@ -598,10 +596,10 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Όνομα, π.χ. «Επιστροφή παπουτσιών» (προαιρετικά)
 Nic nie czeka na nadanie.
 Τίποτα δεν περιμένει αποστολή.
+Nic nie czeka na odbiór
+Κανένα δέμα προς παραλαβή
 Nic nie czeka na odbiór.
 Τίποτα δεν περιμένει παραλαβή.
-Nic nie jest w drodze
-Τίποτα καθ’ οδόν
 Nie
 Όχι
 Nie dodawaj
@@ -672,8 +670,6 @@ Nowa przesyłka wysłana
 Νέο απεσταλμένο δέμα
 Nowa zmiana
 Νέα αλλαγή
-Nowe paczki pojawią się tu same.
-Τα νέα δέματα θα εμφανίζονται εδώ μόνα τους.
 Nowe przesyłki pojawią się tu same.
 Τα νέα δέματα θα εμφανίζονται εδώ μόνα τους.
 Nowy numer
@@ -758,8 +754,6 @@ Odblokuj
 Ξεκλείδωμα
 Odblokuj Multi Parcels
 Ξεκλείδωμα του Multi Parcels
-Odblokuj aplikację na iPhonie
-Ξεκλειδώστε την εφαρμογή στο iPhone
 Odblokuj przez %@
 Ξεκλείδωμα με %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
@@ -884,6 +878,8 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Δέματα προς παραλαβή και καθ’ οδόν στην οθόνη Αφετηρίας και στην οθόνη κλειδώματος, χωρίς να ανοίγετε την εφαρμογή.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Δέματα προς παραλαβή και καθ’ οδόν, από όλους τους αριθμούς μαζί.
+Paczki gotowe do odbioru pojawią się tu same.
+Τα δέματα που είναι έτοιμα για παραλαβή θα εμφανίζονται εδώ μόνα τους.
 Paczki na ekranie samochodu
 Δέματα στην οθόνη του αυτοκινήτου
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -1338,8 +1334,8 @@ Ukryte: %@ — pokaż
 Κρυφά: %@ - εμφάνιση
 Ukryte: %@ — schowaj
 Κρυφά: %@ - απόκρυψη
-Ukryty — pokaż w ustawieniach aplikacji
-Κρυφός - εμφάνιση στις ρυθμίσεις εφαρμογής
+Ukryty
+Κρυφός
 Ukrywaj martwe etykiety
 Απόκρυψη ανενεργών ετικετών
 Ulica i numer, miasto
@@ -1408,6 +1404,8 @@ W pobliżu punktu odbioru
 Κοντά σε σημείο παραλαβής
 W przygotowaniu
 Σε προετοιμασία
+W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+Στο αυτοκίνητο η εφαρμογή δείχνει μόνο τα δέματα προς παραλαβή - τα υπόλοιπα φαίνονται στο γουίτζετ και στο iPhone. Το «Οδηγίες προς το σημείο» ανοίγει στην οθόνη του αυτοκινήτου την εφαρμογή πλοήγησης που έχετε επιλέξει στις ρυθμίσεις, αν λειτουργεί στο CarPlay, και σε κάθε άλλη περίπτωση τους Χάρτες Apple.
 W sortowni
 Στο κέντρο διαλογής
 W tle
@@ -1422,8 +1420,6 @@ Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłąc
 Το γουίτζετ δείχνει ό,τι και η λίστα «Ενεργά»: χωρίς τα κρυφά δέματα και χωρίς όσα ανήκουν σε απενεργοποιημένους αριθμούς.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
 Το γουίτζετ δείχνει τα δέματα στην οθόνη Αφετηρίας και στο CarPlay
-Widżet w CarPlay działa od razu (iOS 26). Pełna aplikacja na ekranie samochodu wymaga zgody Apple na CarPlay dla tej aplikacji — do tego czasu jej ikona nie pojawi się w aucie.
-Το γουίτζετ στο CarPlay λειτουργεί αμέσως (iOS 26). Η πλήρης εφαρμογή στην οθόνη του αυτοκινήτου χρειάζεται έγκριση της Apple για το CarPlay. Μέχρι τότε, το εικονίδιό της δεν θα εμφανίζεται στο αυτοκίνητο.
 Widżety
 Γουίτζετ
 Więcej

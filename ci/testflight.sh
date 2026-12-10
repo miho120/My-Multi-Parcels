@@ -25,6 +25,8 @@ LOCAL_CONFIG="$ROOT/Config/Local.xcconfig"
 GROUP_ID="${APP_GROUP_ID:-group.com.miho120.MyMultiParcels}"
 PROFILE_DIR_NEW="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
 PROFILE_DIR_OLD="$HOME/Library/MobileDevice/Provisioning Profiles"
+APP_ENTITLEMENTS="$ROOT/Config/MyMultiParcels.entitlements"
+ENTITLEMENTS_BACKUP=""
 CREATED_LOCAL_CONFIG=0
 APP_PROFILE_UUID=""
 WIDGET_PROFILE_UUID=""
@@ -54,6 +56,9 @@ cleanup() {
   done
   if [ "$CREATED_LOCAL_CONFIG" = "1" ]; then
     rm -f "$LOCAL_CONFIG"
+  fi
+  if [ -n "$ENTITLEMENTS_BACKUP" ] && [ -f "$ENTITLEMENTS_BACKUP" ]; then
+    cp "$ENTITLEMENTS_BACKUP" "$APP_ENTITLEMENTS"
   fi
   return 0
 }
@@ -144,6 +149,23 @@ echo "::endgroup::"
 for name in APP_BUNDLE APP_PROFILE_NAME APP_PROFILE_UUID APP_PROFILE_FILE WIDGET_BUNDLE WIDGET_PROFILE_NAME WIDGET_PROFILE_UUID WIDGET_PROFILE_FILE CERT_FILE CERT_KEY; do
   [ -n "${!name:-}" ] || fail "ci/asc.py provision nie zwrócił wartości $name."
 done
+
+# --- CarPlay ----------------------------------------------------------------------------------------------
+# Uprawnienie CarPlay trafia do profilu dopiero po zaznaczeniu go przy identyfikatorze aplikacji w portalu Apple
+# (API tego nie potrafi). Xcode odrzuca podpis z uprawnieniem spoza profilu, więc dopóki go tam nie ma, build
+# powstaje bez niego: reszta aplikacji działa, tylko ikona nie pojawia się w samochodzie. Co kliknąć, mówi
+# ostrzeżenie z ci/asc.py; plik uprawnień wraca do pierwotnej postaci w cleanup.
+CARPLAY_READY="${CARPLAY_READY:-}"
+CARPLAY_MISSING="${CARPLAY_MISSING:-}"
+if [ -n "$CARPLAY_MISSING" ]; then
+  ENTITLEMENTS_BACKUP="$WORK/MyMultiParcels.entitlements.orig"
+  cp "$APP_ENTITLEMENTS" "$ENTITLEMENTS_BACKUP" || fail "Nie udało się odłożyć kopii Config/MyMultiParcels.entitlements."
+  for key in $CARPLAY_MISSING; do
+    /usr/libexec/PlistBuddy -c "Delete :$key" "$APP_ENTITLEMENTS" \
+      || fail "Nie udało się pominąć uprawnienia $key w Config/MyMultiParcels.entitlements."
+  done
+  echo "CarPlay: profil nie ma uprawnienia ($CARPLAY_MISSING) — build bez aplikacji na ekranie samochodu"
+fi
 
 # --- Pęk kluczy i profile na runnerze ----------------------------------------------------------------------
 
@@ -264,7 +286,20 @@ grep -q "$GROUP_ID" "$OUT/app.entitlements" || fail "Aplikacja w archiwum nie ma
 grep -q "$GROUP_ID" "$OUT/widget.entitlements" || fail "Widżet w archiwum nie ma uprawnienia do grupy ${GROUP_ID}."
 grep -q "com.apple.developer.ubiquity-kvstore-identifier" "$OUT/app.entitlements" || \
   fail "Aplikacja w archiwum nie ma uprawnienia iCloud (key-value storage)."
-echo "Uprawnienia w archiwum: grupa aplikacji (aplikacja i widżet), iCloud KVS — OK"
+CARPLAY_NOTE="bez aplikacji CarPlay (uprawnienia nie ma jeszcze w profilu)"
+for key in $CARPLAY_READY; do
+  grep -q "$key" "$OUT/app.entitlements" || fail "Aplikacja w archiwum nie ma uprawnienia CarPlay ($key), choć profil je zawiera."
+  CARPLAY_NOTE="z aplikacją CarPlay"
+done
+for key in $CARPLAY_MISSING; do
+  if grep -q "$key" "$OUT/app.entitlements"; then
+    fail "Aplikacja w archiwum ma uprawnienie CarPlay ($key), którego nie ma w profilu — Apple odrzuciłby taki build."
+  fi
+done
+if [ -z "$CARPLAY_READY$CARPLAY_MISSING" ]; then
+  CARPLAY_NOTE="bez aplikacji CarPlay (brak uprawnienia w Config/MyMultiParcels.entitlements)"
+fi
+echo "Uprawnienia w archiwum: grupa aplikacji (aplikacja i widżet), iCloud KVS — OK; build $CARPLAY_NOTE"
 
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:CFBundleShortVersionString' "$ARCHIVE/Info.plist" 2> /dev/null || echo '?')"
 ARCHIVED_BUILD="$(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:CFBundleVersion' "$ARCHIVE/Info.plist" 2> /dev/null || echo "$BUILD_NUMBER")"
@@ -412,7 +447,7 @@ if [ "$UPLOAD_STATUS" -ne 0 ]; then
   fail "Wysyłka do App Store Connect nie powiodła się (archiwum i podpis są poprawne)."
 fi
 
-SUMMARY="Wysłano do TestFlight: wersja ${VERSION}, build ${ARCHIVED_BUILD}. Przetwarzanie po stronie Apple trwa zwykle 5–15 minut."
+SUMMARY="Wysłano do TestFlight: wersja ${VERSION}, build ${ARCHIVED_BUILD}, ${CARPLAY_NOTE}. Przetwarzanie po stronie Apple trwa zwykle 5–15 minut."
 echo "$SUMMARY (wysyłka: $UPLOADED_BY)"
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
   {

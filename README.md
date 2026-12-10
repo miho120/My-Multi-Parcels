@@ -53,8 +53,9 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
   w „Dodaj paczkę”.
 - **Blokada aplikacji**: otwarcie dopiero po Face ID / Touch ID (z kodem urządzenia w zapasie), pusty ekran
   w przełączniku aplikacji, osobne przełączniki dla kodów odbioru w powiadomieniach i w CarPlay.
-- **CarPlay**: widżet „Paczki” działa od razu; pełny ekran aplikacji w aucie (lista, karta paczki, nawigacja
-  do punktu, otwarcie skrytki) czeka na zgodę Apple — patrz [docs/CARPLAY.md](docs/CARPLAY.md).
+- **CarPlay**: widżet „Paczki” oraz aplikacja na ekranie samochodu (uprawnienie Driving Task): paczki gotowe
+  do odbioru, karta paczki, trasa do punktu w wybranej aplikacji do nawigacji, otwarcie skrytki. Uprawnienie
+  trzeba raz zaznaczyć przy identyfikatorze aplikacji w portalu Apple — patrz [docs/CARPLAY.md](docs/CARPLAY.md).
 - **23 języki**: polski, angielski, ukraiński, czeski, słowacki, niemiecki, francuski, hiszpański, włoski,
   portugalski, niderlandzki, szwedzki, duński, fiński, grecki, węgierski, rumuński, bułgarski, chorwacki,
   słoweński, litewski, łotewski i estoński. Domyślnie język systemu, wybór w *Ustawienia → Język*.
@@ -241,7 +242,8 @@ i `group.pl.twojanazwa.MyMultiParcels`) — zawsze obie razem.
   aplikacja istnieje w App Store Connect, a potem robi **próbę generalną podpisu**: rejestruje brakujące
   identyfikatory i uprawnienia, przygotowuje certyfikat dystrybucyjny, tworzy profile App Store, sprawdza, czy
   zawierają grupę aplikacji i iCloud — i profile usuwa. Dopiero potem rusza runner macOS, więc błąd konfiguracji
-  nie kosztuje minut macOS.
+  nie kosztuje minut macOS. Przy okazji mówi, czy profil ma uprawnienie CarPlay: jeśli nie, build i tak wyjdzie,
+  tylko bez aplikacji na ekranie samochodu (ostrzeżenie podaje, co kliknąć — [docs/CARPLAY.md](docs/CARPLAY.md)).
 - Zadanie **Archiwum i wysyłka** (`ci/testflight.sh`): certyfikat z zapisu i świeże profile, tym razem do użycia
   (tymczasowy pęk kluczy), `xcodebuild archive` w konfiguracji `Release` z podpisem ręcznym, kontrola uprawnień
   w archiwum (bez grupy aplikacji i iCloud build nie wychodzi), eksport pliku `.ipa` i wysyłka (`altool`;

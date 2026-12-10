@@ -74,8 +74,8 @@ Anuluj
 Abbrechen
 Aplikacja
 App
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
-Die App Multi Parcels zeigt in CarPlay die Paketliste und die Paketdetails, navigiert zum Abholpunkt und öffnet das Fach.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
+Die App Multi Parcels zeigt in CarPlay abholbereite Pakete, navigiert zum Abholpunkt und öffnet das Fach.
 Aplikacja do nawigacji
 Navigations-App
 Aplikacja jest zablokowana
@@ -248,8 +248,6 @@ Dodaj do moich paczek
 Zu meinen Paketen hinzufügen
 Dodaj numer
 Nummer hinzufügen
-Dodaj numer i przewoźników w aplikacji na iPhonie.
-Nummer und Paketdienste in der iPhone-App hinzufügen.
 Dodaj numer i zaloguj się do przewoźnika.
 Nummer hinzufügen und beim Paketdienst anmelden.
 Dodaj numer telefonu
@@ -598,10 +596,10 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Name, z. B. „Schuh-Retoure“ (optional)
 Nic nie czeka na nadanie.
 Nichts zu versenden.
+Nic nie czeka na odbiór
+Nichts abzuholen
 Nic nie czeka na odbiór.
 Nichts abzuholen.
-Nic nie jest w drodze
-Nichts unterwegs
 Nie
 Nein
 Nie dodawaj
@@ -672,8 +670,6 @@ Nowa przesyłka wysłana
 Neue ausgehende Sendung
 Nowa zmiana
 Neue Änderung
-Nowe paczki pojawią się tu same.
-Neue Pakete erscheinen hier automatisch.
 Nowe przesyłki pojawią się tu same.
 Neue Sendungen erscheinen hier automatisch.
 Nowy numer
@@ -758,8 +754,6 @@ Odblokuj
 Entsperren
 Odblokuj Multi Parcels
 Multi Parcels entsperren
-Odblokuj aplikację na iPhonie
-App auf dem iPhone entsperren
 Odblokuj przez %@
 Mit %@ entsperren
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
@@ -884,6 +878,8 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Abholbereite Pakete und Pakete unterwegs auf dem Home- und Sperrbildschirm, ohne die App zu öffnen.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Abholbereite Pakete und Pakete unterwegs, von allen Nummern auf einmal.
+Paczki gotowe do odbioru pojawią się tu same.
+Abholbereite Pakete erscheinen hier automatisch.
 Paczki na ekranie samochodu
 Pakete auf dem Autodisplay
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -1338,8 +1334,8 @@ Ukryte: %@ — pokaż
 Ausgeblendet: %@ - anzeigen
 Ukryte: %@ — schowaj
 Ausgeblendet: %@ - verbergen
-Ukryty — pokaż w ustawieniach aplikacji
-Ausgeblendet - in den App-Einstellungen einblenden
+Ukryty
+Ausgeblendet
 Ukrywaj martwe etykiety
 Verwaiste Labels ausblenden
 Ulica i numer, miasto
@@ -1408,6 +1404,8 @@ W pobliżu punktu odbioru
 In der Nähe des Abholpunkts
 W przygotowaniu
 In Vorbereitung
+W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+Im Auto zeigt die App nur abholbereite Pakete - die übrigen siehst du im Widget und auf dem iPhone. „Route zum Abholpunkt“ öffnet auf dem Display des Autos die in den Einstellungen gewählte Navigations-App, sofern sie mit CarPlay funktioniert, und sonst Apple Karten.
 W sortowni
 Im Sortierzentrum
 W tle
@@ -1422,8 +1420,6 @@ Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłąc
 Das Widget zeigt dasselbe wie die Liste „Aktiv“: keine ausgeblendeten Pakete und keine Pakete deaktivierter Nummern.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
 Das Widget zeigt Pakete auf dem Home-Bildschirm und in CarPlay
-Widżet w CarPlay działa od razu (iOS 26). Pełna aplikacja na ekranie samochodu wymaga zgody Apple na CarPlay dla tej aplikacji — do tego czasu jej ikona nie pojawi się w aucie.
-Das Widget in CarPlay funktioniert sofort (iOS 26). Die vollständige App auf dem Autodisplay braucht eine CarPlay-Freigabe von Apple für diese App. Bis dahin erscheint ihr Symbol nicht im Auto.
 Widżety
 Widgets
 Więcej
