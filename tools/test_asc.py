@@ -12,6 +12,7 @@ import plistlib
 import subprocess
 import sys
 import tempfile
+import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ci"))
 import asc  # noqa: E402
@@ -856,7 +857,8 @@ def test_carplay(work, key_path):
 
 
 def test_client_retries(key_path):
-    client = asc.Client("token", sleep=lambda seconds: None)
+    notes = []
+    client = asc.Client("token", sleep=lambda seconds: None, log=notes.append)
     answers = []
     seen = []
 
@@ -874,8 +876,22 @@ def test_client_retries(key_path):
     answers[:] = [(0, None), (500, None), (200, {})]
     check(client.get("/v1/x")[0] == 200 and len(seen) == 3, "GET ponawiany po błędzie sieci i 5xx")
     seen.clear()
+    notes.clear()
     answers[:] = [(0, None), (0, None), (0, None)]
     check(client.delete("/v1/x")[0] == 0 and len(seen) == 3, "po trzech próbach wraca błąd")
+    check(len(notes) == 3 and all("brak odpowiedzi" in note and "DELETE /v1/x" in note for note in notes)
+          and "próba 3 z 3" in notes[-1], "każda nieudana próba zostawia ślad w logu")
+    notes.clear()
+    answers[:] = [(200, {})]
+    check(client.get("/v1/x", {"filter[name]": "tajne"})[0] == 200 and not notes, "udane żądanie: cisza")
+    answers[:] = [(503, None), (200, {})]
+    client.get("/v1/x", {"filter[name]": "tajne"})
+    check(len(notes) == 1 and "odpowiedź 503" in notes[0] and "tajne" not in notes[0],
+          "ślad w logu podaje ścieżkę bez parametrów")
+    answers[:] = [(0, None)]
+    notes.clear()
+    check(client.post("/v1/x", {})[0] == 0 and len(notes) == 1 and "próba 1 z 1" in notes[0],
+          "POST bez odpowiedzi: jedna próba i ślad w logu")
 
     # Zegar: różnica względem nagłówka Date z odpowiedzi Apple.
     now = asc.parse_date("2026-12-09T08:22:40.000+00:00")
@@ -907,6 +923,38 @@ def test_annotations():
           "informacja jako adnotacja, bez wpływu na wynik")
 
 
+def test_tool_limits(work):
+    """Zawieszone polecenie kończy się błędem po limicie, a nie czeka do końca zadania."""
+    started = time.time()
+    hung = asc.run_tool([sys.executable, "-c", "import time; time.sleep(30)"], timeout=1)
+    check(hung.returncode == asc.TIMED_OUT and time.time() - started < 10, "polecenie ucięte po limicie czasu")
+    asking = asc.run_tool([sys.executable, "-c", "import sys; sys.exit(7 if sys.stdin.read() == '' else 0)"],
+                          timeout=10)
+    check(asking.returncode == 7, "polecenie bez danych dostaje puste wejście zamiast czekać")
+    fed = asc.run_tool([sys.executable, "-c", "import sys; sys.stdout.write(sys.stdin.read().upper())"], data=b"abc")
+    check(fed.returncode == 0 and fed.stdout == b"ABC", "dane wejściowe nadal trafiają do polecenia")
+    try:
+        asc.run_tool([os.path.join(work, "nie-ma-takiego-polecenia")])
+        check(False, "brak narzędzia powinien dać OSError")
+    except OSError:
+        pass
+
+    store = asc.Store(work, writable=True)
+    previous = asc.run_tool
+    asc.run_tool = lambda arguments, data=None, env=None, timeout=None: subprocess.CompletedProcess(
+        arguments, asc.TIMED_OUT, b"", b"")
+    try:
+        for action in (store.read, lambda: store.write({"a": b"b"}, "x")):
+            try:
+                action()
+                check(False, "git bez odpowiedzi powinien dać StoreError")
+            except asc.StoreError as error:
+                check("nie odpowiedział" in str(error), "komunikat mówi, że git nie odpowiedział")
+        check(asc.run_openssl(["version"]).returncode == asc.TIMED_OUT, "openssl bez odpowiedzi: wynik z kodem błędu")
+    finally:
+        asc.run_tool = previous
+
+
 def main():
     with tempfile.TemporaryDirectory() as work:
         # Pozostałe testy działają na pliku uprawnień bez CarPlay, niezależnie od zawartości repozytorium.
@@ -925,6 +973,7 @@ def main():
         test_profile_parsing()
         test_carplay(work, key_path)
         test_client_retries(key_path)
+        test_tool_limits(work)
         test_annotations()
     if FAILURES:
         print("Niepowodzenia: %d" % len(FAILURES))

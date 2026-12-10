@@ -65,6 +65,12 @@ STORE_KEY = "dist.key.pem"
 RENEW_BEFORE = 30 * 86400
 GONE = (200, 204, 404)
 
+# Limity czasu. Zawieszone połączenie albo polecenie ma skończyć się czytelnym błędem, a nie limitem całego
+# zadania, po którym w logu nie zostaje nic.
+API_TIMEOUT = 30
+TOOL_TIMEOUT = 60
+TIMED_OUT = 124
+
 
 # ---------------------------------------------------------------------------------------------------------
 # Klucz i JWT
@@ -154,9 +160,19 @@ def raw_to_der(raw):
     return b"\x30" + bytes([len(body)]) + body
 
 
+def run_tool(arguments, data=None, env=None, timeout=TOOL_TIMEOUT):
+    """Uruchamia git albo openssl z limitem czasu i bez dostępu do wejścia tego procesu (polecenie, które
+    o coś pyta, dostaje koniec danych zamiast czekać). Przekroczenie limitu daje kod 124, jak polecenie timeout.
+    Rzuca OSError, gdy narzędzia nie ma."""
+    options = {"input": data} if data is not None else {"stdin": subprocess.DEVNULL}
+    try:
+        return subprocess.run(arguments, capture_output=True, check=False, env=env, timeout=timeout, **options)
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess(arguments, TIMED_OUT, b"", b"")
+
+
 def sign_es256(key_path, message):
-    result = subprocess.run(["openssl", "dgst", "-sha256", "-sign", key_path],
-                            input=message, capture_output=True, check=False)
+    result = run_tool(["openssl", "dgst", "-sha256", "-sign", key_path], data=message)
     if result.returncode != 0 or not result.stdout:
         raise ValueError("openssl nie potrafi podpisać tym kluczem")
     return der_to_raw(result.stdout)
@@ -191,11 +207,12 @@ def make_client(env, client_factory=None):
 class Client:
     """Żądania do App Store Connect API. Zwraca (status, treść JSON albo None); status 0 = błąd sieci."""
 
-    def __init__(self, token, base=API, timeout=60, sleep=time.sleep):
+    def __init__(self, token, base=API, timeout=API_TIMEOUT, sleep=time.sleep, log=None):
         self.token = token
         self.base = base
         self.timeout = timeout
         self.sleep = sleep
+        self.log = log or (lambda message: print(message, file=sys.stderr, flush=True))
         self.clock_offset = None    # zegar tej maszyny minus zegar Apple, w sekundach (z nagłówka Date)
 
     def request(self, method, path, params=None, body=None):
@@ -209,6 +226,11 @@ class Client:
             # 429/503: żądanie nie zostało przyjęte — można ponowić każde. Błąd sieci i 5xx ponawiamy tylko
             # dla żądań, których powtórzenie niczego nie zdubluje.
             again = status in (429, 503) or (method in ("GET", "DELETE") and (status == 0 or status >= 500))
+            if status == 0 or again:
+                # Sama ścieżka, bez parametrów: w logu widać, na którym żądaniu Apple nie odpowiada.
+                self.log("App Store Connect: %s na %s %s (próba %d z %d)"
+                         % ("brak odpowiedzi w %d s" % self.timeout if status == 0 else "odpowiedź %d" % status,
+                            method, path, attempt + 1, attempts if again else attempt + 1))
             if not again or attempt == attempts - 1:
                 return status, parsed
             self.sleep(2 * (attempt + 1))
@@ -301,9 +323,9 @@ class Report:
     def _emit(self, kind, label, message):
         if self.annotations:
             escaped = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-            print("::%s::%s" % (kind, escaped), file=self.stream)
+            print("::%s::%s" % (kind, escaped), file=self.stream, flush=True)
         else:
-            print("%s: %s" % (label, message), file=self.stream)
+            print("%s: %s" % (label, message), file=self.stream, flush=True)
 
     def error(self, message):
         self.errors.append(message)
@@ -318,7 +340,8 @@ class Report:
         self._emit("notice", "INFO", message)
 
     def info(self, message):
-        print(message, file=self.stream)
+        # Od razu, nie na końcu: gdy przebieg zostanie ucięty, w logu widać, dokąd doszedł.
+        print(message, file=self.stream, flush=True)
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -387,9 +410,8 @@ def create_certificate(client, directory):
     """Nowy klucz RSA i certyfikat „Apple Distribution” w katalogu (dist.key, dist.cer). Zwraca (id, data ważności)."""
     key_path = os.path.join(directory, "dist.key")
     csr_path = os.path.join(directory, "dist.csr")
-    result = subprocess.run(["openssl", "req", "-new", "-newkey", "rsa:2048", "-nodes", "-keyout", key_path,
-                             "-out", csr_path, "-subj", "/CN=My Multi Parcels CI"],
-                            capture_output=True, check=False)
+    result = run_tool(["openssl", "req", "-new", "-newkey", "rsa:2048", "-nodes", "-keyout", key_path,
+                       "-out", csr_path, "-subj", "/CN=My Multi Parcels CI"])
     if result.returncode != 0 or not os.path.exists(csr_path):
         raise ProvisionError("openssl nie utworzył żądania certyfikatu (CSR).")
     os.chmod(key_path, 0o600)
@@ -439,7 +461,7 @@ def run_openssl(arguments, data=None, passphrase=None, tool="openssl"):
     if passphrase is not None:
         environment["MMP_SIGNING_PASS"] = passphrase
     try:
-        return subprocess.run([tool] + arguments, input=data, capture_output=True, check=False, env=environment)
+        return run_tool([tool] + arguments, data=data, env=environment)
     except OSError:
         return None
 
@@ -500,10 +522,12 @@ class Store:
                             "GIT_COMMITTER_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com",
                             "GIT_TERMINAL_PROMPT": "0"})
         try:
-            return subprocess.run(["git", "-C", self.repo] + arguments, input=data, capture_output=True,
-                                  check=False, env=environment)
+            result = run_tool(["git", "-C", self.repo] + arguments, data=data, env=environment)
         except OSError as error:
             raise StoreError("brak polecenia git") from error
+        if result.returncode == TIMED_OUT:
+            raise StoreError("git %s nie odpowiedział w %d s" % (arguments[0], TOOL_TIMEOUT))
+        return result
 
     def _must(self, arguments, what, data=None):
         result = self._git(arguments, data)
@@ -949,6 +973,7 @@ def preflight(env, report, client_factory=None, store=None):
                      "razem z liniami BEGIN PRIVATE KEY i END PRIVATE KEY (kroki 4 i 6: %s)." % GUIDE)
         return 1
 
+    report.info("Sprawdzam klucz i aplikację w App Store Connect…")
     status, body = client.get("/v1/apps", {"filter[bundleId]": bundle_id, "fields[apps]": "bundleId,name",
                                            "limit": "50"})
     if status == 401:
@@ -979,6 +1004,7 @@ def preflight(env, report, client_factory=None, store=None):
 
     # Próba generalna podpisu: te same żądania, które za chwilę wykona runner macOS. Tutaj kosztują grosze.
     # Profile z próby są od razu usuwane; certyfikat (z zapisu albo nowy, zapisany właśnie teraz) zostaje.
+    report.info("Próba generalna podpisu: certyfikat i profile…")
     cleanup_stale(client, report)
     work = tempfile.mkdtemp(prefix="asc-signing-")
     code = 0
