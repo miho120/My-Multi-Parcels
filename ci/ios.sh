@@ -148,7 +148,7 @@ if [ "$MODE" = "shots" ]; then
   # podawać obok siebie — symulator startuje wtedy raz.
   #
   # Runner macOS liczy minuty dziesięciokrotnie, a symulatory iPada i Duo potrafią startować bardzo długo
-  # (Duo: ok. 2 min rozruchu i 5 min do zainstalowania aplikacji). Dlatego czas jest pilnowany dwa razy: każdy
+  # (Duo: ok. 3,5 min pierwszego rozruchu i ponad minuta instalacji). Dlatego czas jest pilnowany dwa razy: każdy
   # cel ma limit TARGET_LIMIT sekund, a cały skrypt kończy zrzuty przed SHOTS_DEADLINE sekund od startu —
   # wyniki zdążą się wtedy opublikować przed limitem zadania (20 min).
   TARGETS="${SHOT_TARGETS:-iphone}"
@@ -165,7 +165,7 @@ if [ "$MODE" = "shots" ]; then
       echo "::warning::Brak czasu na zrzuty ekranu ($target)"
       continue
     fi
-    [ "$limit" -gt "${TARGET_LIMIT:-600}" ] && limit="${TARGET_LIMIT:-600}"
+    [ "$limit" -gt "${TARGET_LIMIT:-840}" ] && limit="${TARGET_LIMIT:-840}"
     case "$target" in
       *-landscape) orientation="landscape" ;;
       *) orientation="" ;;

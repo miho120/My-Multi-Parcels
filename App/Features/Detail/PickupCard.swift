@@ -193,19 +193,28 @@ struct PickupCard: View {
         return parts.joined(separator: ", ")
     }
 
+    /// Wąska karta (zewnętrzny ekran iPhone'a Duo, długie tłumaczenia) nie mieści ikon obok napisów —
+    /// wtedy zostają same napisy zamiast uciętych „Pokaż k…”.
     private var buttons: some View {
+        ViewThatFits(in: .horizontal) {
+            buttonRow(showsIcons: true)
+            buttonRow(showsIcons: false)
+        }
+    }
+
+    private func buttonRow(showsIcons: Bool) -> some View {
         HStack(spacing: 8) {
             if detail.pickupCode != nil {
                 Button {
                     showsFullCode = true
                 } label: {
-                    Label(L("Pokaż kod"), systemImage: "qrcode")
+                    buttonLabel(L("Pokaż kod"), systemImage: "qrcode", showsIcon: showsIcons)
                 }
                 .buttonStyle(DSButtonStyle(kind: .primary))
             }
             if let url = navigationURL {
                 Link(destination: url) {
-                    Label(L("Nawiguj"), systemImage: "location")
+                    buttonLabel(L("Nawiguj"), systemImage: "location", showsIcon: showsIcons)
                 }
                 .buttonStyle(DSButtonStyle(kind: .secondary))
             }
@@ -220,6 +229,17 @@ struct PickupCard: View {
                 .buttonStyle(DSButtonStyle(kind: .secondary, expands: false))
                 .accessibilityLabel(Text(L("Kopiuj kod")))
             }
+        }
+    }
+
+    @ViewBuilder
+    private func buttonLabel(_ title: String, systemImage: String, showsIcon: Bool) -> some View {
+        if showsIcon {
+            Label(title, systemImage: systemImage)
+        } else {
+            // Ostatnia deska ratunku: napis lekko się zmniejsza, zanim zostanie ucięty.
+            Text(title)
+                .minimumScaleFactor(0.8)
         }
     }
 

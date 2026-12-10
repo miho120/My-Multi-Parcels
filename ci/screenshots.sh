@@ -16,7 +16,8 @@
 #                gdy żadnego nie ma, tworzy go z pasującego typu urządzenia),
 #   ORIENTATION  landscape = aplikacja sama obraca się do poziomu (`-orientation landscape`),
 #   KEEP_BOOTED  1 = nie wyłączaj symulatora po zrzutach (następne wywołanie użyje go bez ponownego rozruchu),
-#   BOOT_TIMEOUT limit czasu rozruchu symulatora w sekundach (domyślnie 240).
+#   BOOT_TIMEOUT limit czasu rozruchu symulatora w sekundach (domyślnie 420; pierwszy rozruch iPhone'a Duo
+#                trwa na maszynie CI około 3,5 minuty).
 set -uo pipefail
 APP="$1"
 BUNDLE_ID="$2"
@@ -98,15 +99,17 @@ fi
 mkdir -p "$SHOTS"
 step "rozruch symulatora"
 xcrun simctl boot "$DEVICE" 2>/dev/null || true
-if ! limited "${BOOT_TIMEOUT:-240}" xcrun simctl bootstatus "$DEVICE" -b > "$SHOTS/boot.txt" 2>&1; then
+if ! limited "${BOOT_TIMEOUT:-420}" xcrun simctl bootstatus "$DEVICE" -b > "$SHOTS/boot.txt" 2>&1; then
   tail -n 5 "$SHOTS/boot.txt"
-  echo "Symulator nie wystartował w ${BOOT_TIMEOUT:-240} s"
+  echo "Symulator nie wystartował w ${BOOT_TIMEOUT:-420} s"
   xcrun simctl shutdown "$DEVICE" 2>/dev/null || true
   exit 1
 fi
 step "symulator gotowy"
-limited 60 xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
-limited 120 xcrun simctl install "$DEVICE" "$APP" > "$SHOTS/../install.txt" 2>&1
+# Nadpisanie paska stanu potrafi zawisnąć na świeżo uruchomionym symulatorze (iPhone Duo) — to tylko kosmetyka
+# zrzutu (godzina 9:41), więc nie czekamy na nie długo.
+limited 25 xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+limited 240 xcrun simctl install "$DEVICE" "$APP" > "$SHOTS/../install.txt" 2>&1
 INSTALL_STATUS=$?
 echo "simctl install: $INSTALL_STATUS" >> "$SHOTS/../install.txt"
 cat "$SHOTS/../install.txt"
