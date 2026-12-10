@@ -638,6 +638,8 @@ Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Tokio adreso nerasta. Pridėkite miestą arba pašto kodą.
 Niedoręczona
 Nepristatyta
+Niedostępne
+Nepasiekiami
 Nieoczekiwana odpowiedź przewoźnika: %@
 Netikėtas vežėjo atsakymas: %@
 Nieoczekiwana treść odpowiedzi (HTTP %@): %@
@@ -828,6 +830,8 @@ Otwórz skrytkę zdalnie
 Atidaryti skyrelį nuotoliu
 Otwórz stronę przewoźnika
 Atidaryti vežėjo svetainę
+Otwórz ustawienia powiadomień
+Atidaryti pranešimų nustatymus
 Otwórz ustawienia systemu
 Atidaryti sistemos nustatymus
 Otwórz w Multi Parcels: %@
@@ -976,6 +980,8 @@ Powiadomienia są wyłączone w ustawieniach systemu.
 Pranešimai išjungti sistemos nustatymuose.
 Powiadomienia są włączone
 Pranešimai įjungti
+Powiadomienia w CarPlay
+Pranešimai per „CarPlay“
 Powiadomienia włączysz w Ustawieniach
 Pranešimus įjungsite skirtuke „Nustatymai“
 Powiadomienie o każdej zmianie statusu
@@ -1406,6 +1412,8 @@ W przygotowaniu
 Ruošiama
 W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
 Automobilyje programa rodo tik atsiimti paruoštas siuntas, kitas matysite valdiklyje ir „iPhone“. „Naviguoti į punktą“ automobilio ekrane atidaro nustatymuose pasirinktą navigacijos programą, jei ji veikia su „CarPlay“, o kitais atvejais - „Apple Maps“.
+W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
+Automobilyje rodomi tik pranešimai apie atsiėmimą: siunta laukia atsiėmimo punkte, atsiėmimo punktas yra netoliese arba baigiasi terminas. Pranešimas su atsiėmimo kodu ten rodomas tik tada, kai atsiėmimo kodai per „CarPlay“ yra įjungti. „CarPlay“ jungiklį rasite „iPhone“ nustatymuose, prie „Multi Parcels“ pranešimų.
 W sortowni
 Skirstymo centre
 W tle

@@ -638,6 +638,8 @@ Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Adresse introuvable. Ajoutez la ville ou le code postal.
 Niedoręczona
 Non livré
+Niedostępne
+Indisponibles
 Nieoczekiwana odpowiedź przewoźnika: %@
 Réponse inattendue du transporteur : %@
 Nieoczekiwana treść odpowiedzi (HTTP %@): %@
@@ -828,6 +830,8 @@ Otwórz skrytkę zdalnie
 Ouvrir le casier à distance
 Otwórz stronę przewoźnika
 Ouvrir le site du transporteur
+Otwórz ustawienia powiadomień
+Ouvrir les réglages des notifications
 Otwórz ustawienia systemu
 Ouvrir les réglages du système
 Otwórz w Multi Parcels: %@
@@ -976,6 +980,8 @@ Powiadomienia są wyłączone w ustawieniach systemu.
 Les notifications sont désactivées dans les réglages du système.
 Powiadomienia są włączone
 Notifications activées
+Powiadomienia w CarPlay
+Notifications dans CarPlay
 Powiadomienia włączysz w Ustawieniach
 Activez les notifications dans Réglages
 Powiadomienie o każdej zmianie statusu
@@ -1406,6 +1412,8 @@ W przygotowaniu
 En préparation
 W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
 En voiture, l’app n’affiche que les colis à retirer ; les autres restent visibles dans le widget et sur l’iPhone. « Itinéraire » ouvre sur l’écran de la voiture l’app de navigation choisie dans les réglages si elle fonctionne avec CarPlay, sinon Plans d’Apple.
+W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
+En voiture, seules les notifications de retrait s’affichent : un colis attend au point de retrait, un point de retrait est à proximité ou un délai arrive à son terme. Une notification contenant un code de retrait ne s’y affiche que si les codes de retrait dans CarPlay sont activés. L’option CarPlay se trouve dans les Réglages de l’iPhone, dans les notifications de Multi Parcels.
 W sortowni
 Au centre de tri
 W tle

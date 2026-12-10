@@ -638,6 +638,8 @@ Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Такої адреси не знайдено. Додайте місто або поштовий індекс.
 Niedoręczona
 Не доставлена
+Niedostępne
+Недоступні
 Nieoczekiwana odpowiedź przewoźnika: %@
 Неочікувана відповідь перевізника: %@
 Nieoczekiwana treść odpowiedzi (HTTP %@): %@
@@ -828,6 +830,8 @@ Otwórz skrytkę zdalnie
 Відкрити комірку дистанційно
 Otwórz stronę przewoźnika
 Відкрити сайт перевізника
+Otwórz ustawienia powiadomień
+Відкрити параметри сповіщень
 Otwórz ustawienia systemu
 Відкрити Параметри системи
 Otwórz w Multi Parcels: %@
@@ -976,6 +980,8 @@ Powiadomienia są wyłączone w ustawieniach systemu.
 Сповіщення вимкнено в Параметрах системи.
 Powiadomienia są włączone
 Сповіщення ввімкнено
+Powiadomienia w CarPlay
+Сповіщення в CarPlay
 Powiadomienia włączysz w Ustawieniach
 Сповіщення можна ввімкнути в Налаштуваннях
 Powiadomienie o każdej zmianie statusu
@@ -1406,6 +1412,8 @@ W przygotowaniu
 Готується
 W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
 В автомобілі застосунок показує лише посилки до отримання - решту видно у віджеті та на iPhone. «Маршрут до пункту» відкриває на екрані автомобіля застосунок для навігації, вибраний у налаштуваннях, якщо він працює в CarPlay, а в інших випадках Карти Apple.
+W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
+В автомобілі показуються лише сповіщення про отримання: посилка чекає в пункті видачі, пункт видачі поруч або спливає термін. Сповіщення з кодом отримання зʼявиться там, лише якщо коди отримання в CarPlay увімкнено. Перемикач CarPlay є в Параметрах iPhone, у сповіщеннях Multi Parcels.
 W sortowni
 На сортуванні
 W tle

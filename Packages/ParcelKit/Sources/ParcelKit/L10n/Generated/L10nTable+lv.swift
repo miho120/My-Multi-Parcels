@@ -638,6 +638,8 @@ Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Šāda adrese nav atrasta. Pievienojiet pilsētu vai pasta indeksu.
 Niedoręczona
 Nav piegādāta
+Niedostępne
+Nav pieejami
 Nieoczekiwana odpowiedź przewoźnika: %@
 Negaidīta pārvadātāja atbilde: %@
 Nieoczekiwana treść odpowiedzi (HTTP %@): %@
@@ -828,6 +830,8 @@ Otwórz skrytkę zdalnie
 Atvērt nodalījumu attālināti
 Otwórz stronę przewoźnika
 Atvērt pārvadātāja vietni
+Otwórz ustawienia powiadomień
+Atvērt paziņojumu iestatījumus
 Otwórz ustawienia systemu
 Atvērt sistēmas iestatījumus
 Otwórz w Multi Parcels: %@
@@ -976,6 +980,8 @@ Powiadomienia są wyłączone w ustawieniach systemu.
 Paziņojumi ir izslēgti sistēmas iestatījumos.
 Powiadomienia są włączone
 Paziņojumi ir ieslēgti
+Powiadomienia w CarPlay
+Paziņojumi CarPlay
 Powiadomienia włączysz w Ustawieniach
 Paziņojumus var ieslēgt Iestatījumos
 Powiadomienie o każdej zmianie statusu
@@ -1406,6 +1412,8 @@ W przygotowaniu
 Tiek sagatavota
 W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
 Automašīnā lietotne rāda tikai saņemamās pakas - pārējās redzamas logrīkā un iPhone tālrunī. „Navigēt uz punktu” automašīnas ekrānā atver iestatījumos izvēlēto navigācijas lietotni, ja tā darbojas CarPlay, bet pārējos gadījumos Apple Maps.
+W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
+Automašīnā tiek rādīti tikai paziņojumi par saņemšanu: paka gaida saņemšanas punktā, saņemšanas punkts ir tuvumā vai beidzas termiņš. Paziņojums ar saņemšanas kodu tur parādās tikai tad, ja saņemšanas kodi CarPlay ir ieslēgti. CarPlay slēdzi atradīsiet iPhone iestatījumos pie Multi Parcels paziņojumiem.
 W sortowni
 Šķirošanas centrā
 W tle

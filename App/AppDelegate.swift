@@ -7,6 +7,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         UNUserNotificationCenter.current().delegate = self
         BackgroundRefresh.register()
+        AppEnvironment.shared.poster.registerCategories()
         AppEnvironment.shared.start()
         return true
     }

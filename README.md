@@ -54,7 +54,8 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
 - **Blokada aplikacji**: otwarcie dopiero po Face ID / Touch ID (z kodem urządzenia w zapasie), pusty ekran
   w przełączniku aplikacji, osobne przełączniki dla kodów odbioru w powiadomieniach i w CarPlay.
 - **CarPlay**: widżet „Paczki” oraz aplikacja na ekranie samochodu (uprawnienie Driving Task): paczki gotowe
-  do odbioru, karta paczki, trasa do punktu w wybranej aplikacji do nawigacji, otwarcie skrytki. Uprawnienie
+  do odbioru, karta paczki, trasa do punktu w wybranej aplikacji do nawigacji, otwarcie skrytki; powiadomienia
+  o odbiorze (paczka czeka, punkt w pobliżu, kończący się termin) także na ekranie samochodu. Uprawnienie
   trzeba raz zaznaczyć przy identyfikatorze aplikacji w portalu Apple — patrz [docs/CARPLAY.md](docs/CARPLAY.md).
 - **23 języki**: polski, angielski, ukraiński, czeski, słowacki, niemiecki, francuski, hiszpański, włoski,
   portugalski, niderlandzki, szwedzki, duński, fiński, grecki, węgierski, rumuński, bułgarski, chorwacki,

@@ -638,6 +638,8 @@ Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Δεν βρέθηκε τέτοια διεύθυνση. Προσθέστε πόλη ή ταχυδρομικό κώδικα.
 Niedoręczona
 Δεν παραδόθηκε
+Niedostępne
+Μη διαθέσιμες
 Nieoczekiwana odpowiedź przewoźnika: %@
 Μη αναμενόμενη απάντηση του μεταφορέα: %@
 Nieoczekiwana treść odpowiedzi (HTTP %@): %@
@@ -828,6 +830,8 @@ Otwórz skrytkę zdalnie
 Άνοιγμα εξ αποστάσεως
 Otwórz stronę przewoźnika
 Άνοιγμα ιστότοπου μεταφορέα
+Otwórz ustawienia powiadomień
+Άνοιγμα ρυθμίσεων γνωστοποιήσεων
 Otwórz ustawienia systemu
 Άνοιγμα ρυθμίσεων συστήματος
 Otwórz w Multi Parcels: %@
@@ -976,6 +980,8 @@ Powiadomienia są wyłączone w ustawieniach systemu.
 Οι γνωστοποιήσεις είναι απενεργοποιημένες στις ρυθμίσεις συστήματος.
 Powiadomienia są włączone
 Οι γνωστοποιήσεις είναι ενεργές
+Powiadomienia w CarPlay
+Γνωστοποιήσεις στο CarPlay
 Powiadomienia włączysz w Ustawieniach
 Ενεργοποιήστε τις γνωστοποιήσεις από τις Ρυθμίσεις
 Powiadomienie o każdej zmianie statusu
@@ -1406,6 +1412,8 @@ W przygotowaniu
 Σε προετοιμασία
 W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
 Στο αυτοκίνητο η εφαρμογή δείχνει μόνο τα δέματα προς παραλαβή - τα υπόλοιπα φαίνονται στο γουίτζετ και στο iPhone. Το «Οδηγίες προς το σημείο» ανοίγει στην οθόνη του αυτοκινήτου την εφαρμογή πλοήγησης που έχετε επιλέξει στις ρυθμίσεις, αν λειτουργεί στο CarPlay, και σε κάθε άλλη περίπτωση τους Χάρτες Apple.
+W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
+Στο αυτοκίνητο εμφανίζονται μόνο οι γνωστοποιήσεις παραλαβής: ένα δέμα περιμένει στο σημείο παραλαβής, ένα σημείο παραλαβής είναι κοντά ή λήγει μια προθεσμία. Μια γνωστοποίηση με κωδικό παραλαβής εμφανίζεται εκεί μόνο αν οι κωδικοί παραλαβής στο CarPlay είναι ενεργοποιημένοι. Τον διακόπτη του CarPlay θα τον βρείτε στις Ρυθμίσεις του iPhone, στις γνωστοποιήσεις του Multi Parcels.
 W sortowni
 Στο κέντρο διαλογής
 W tle

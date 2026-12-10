@@ -638,6 +638,8 @@ Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Morada não encontrada. Acrescente a cidade ou o código postal.
 Niedoręczona
 Não entregue
+Niedostępne
+Indisponíveis
 Nieoczekiwana odpowiedź przewoźnika: %@
 Resposta inesperada da transportadora: %@
 Nieoczekiwana treść odpowiedzi (HTTP %@): %@
@@ -828,6 +830,8 @@ Otwórz skrytkę zdalnie
 Abrir compartimento remotamente
 Otwórz stronę przewoźnika
 Abrir site da transportadora
+Otwórz ustawienia powiadomień
+Abrir definições de notificações
 Otwórz ustawienia systemu
 Abrir definições do sistema
 Otwórz w Multi Parcels: %@
@@ -976,6 +980,8 @@ Powiadomienia są wyłączone w ustawieniach systemu.
 As notificações estão desativadas nas definições do sistema.
 Powiadomienia są włączone
 As notificações estão ativadas
+Powiadomienia w CarPlay
+Notificações no CarPlay
 Powiadomienia włączysz w Ustawieniach
 Pode ativar as notificações nas Definições
 Powiadomienie o każdej zmianie statusu
@@ -1406,6 +1412,8 @@ W przygotowaniu
 Em preparação
 W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
 No carro, a aplicação mostra apenas as encomendas para recolher - as restantes estão no widget e no iPhone. “Navegar até ao ponto” abre no ecrã do carro a aplicação de navegação escolhida nas definições, se esta funcionar com o CarPlay, e nos restantes casos os Mapas da Apple.
+W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
+No carro aparecem apenas as notificações de recolha: uma encomenda está à espera no ponto de recolha, há um ponto de recolha por perto ou um prazo está a terminar. Uma notificação com código de recolha só aparece aí se os códigos de recolha no CarPlay estiverem ativos. O interruptor do CarPlay está nas Definições do iPhone, nas notificações da Multi Parcels.
 W sortowni
 No centro de triagem
 W tle

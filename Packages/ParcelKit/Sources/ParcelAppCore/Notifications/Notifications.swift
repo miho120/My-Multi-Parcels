@@ -37,9 +37,13 @@ public struct LocalNotification: Sendable, Equatable, Identifiable {
     public var region: NotificationRegion?
     /// Ważne dla użytkownika teraz (do odbioru, w doręczeniu, problem).
     public var isTimeSensitive: Bool
+    /// Dotyczy odbioru paczki, więc ma sens także na ekranie samochodu (CarPlay). Pozostałe powiadomienia
+    /// zostają w telefonie: Apple pozwala pokazywać w aucie tylko to, co przydaje się w czasie jazdy.
+    public var showsInCar: Bool
 
     public init(id: String, kind: Kind, title: String, subtitle: String? = nil, body: String, parcelID: String? = nil,
-                fireDate: Date? = nil, region: NotificationRegion? = nil, isTimeSensitive: Bool = false) {
+                fireDate: Date? = nil, region: NotificationRegion? = nil, isTimeSensitive: Bool = false,
+                showsInCar: Bool = false) {
         self.id = id
         self.kind = kind
         self.title = title
@@ -49,6 +53,7 @@ public struct LocalNotification: Sendable, Equatable, Identifiable {
         self.fireDate = fireDate
         self.region = region
         self.isTimeSensitive = isTimeSensitive
+        self.showsInCar = showsInCar
     }
 }
 
@@ -93,9 +98,12 @@ public enum NotificationPolicy {
 
 /// Buduje treść powiadomień ze zmian wykrytych podczas synchronizacji.
 public enum NotificationPlanner {
+    /// - Parameter carShowsCodes: czy użytkownik pozwolił pokazywać kody odbioru na ekranie samochodu. Bez tej zgody
+    ///   powiadomienie z kodem w treści zostaje w telefonie.
     public static func notifications(for changes: [ParcelChange], overrides: [String: ParcelOverride],
                                      resolver: ProfileResolver, tracked: [String: TrackedParcel], settings: AppSettings,
-                                     now: Date, calendar: Calendar = .current) -> [LocalNotification] {
+                                     carShowsCodes: Bool = false, now: Date,
+                                     calendar: Calendar = .current) -> [LocalNotification] {
         let formatter = DayFormatter(calendar: calendar)
         var result: [LocalNotification] = []
         for change in changes {
@@ -108,14 +116,15 @@ public enum NotificationPlanner {
             let profiles = resolver.profiles(for: record)
             if !profiles.isEmpty, !profiles.contains(where: \.isEnabled) { continue }
             guard NotificationPolicy.isEnabled(override: override, profiles: profiles, settings: settings) else { continue }
-            result.append(statusNotification(change, override: override, profiles: profiles, settings: settings, now: now,
-                                             formatter: formatter))
+            result.append(statusNotification(change, override: override, profiles: profiles, settings: settings,
+                                             carShowsCodes: carShowsCodes, now: now, formatter: formatter))
         }
         return result
     }
 
     static func statusNotification(_ change: ParcelChange, override: ParcelOverride?, profiles: [PhoneProfile],
-                                   settings: AppSettings, now: Date, formatter: DayFormatter) -> LocalNotification {
+                                   settings: AppSettings, carShowsCodes: Bool = false, now: Date,
+                                   formatter: DayFormatter) -> LocalNotification {
         let parcel = change.parcel
         let name = displayName(parcel, override: override)
         let statusText = LT(parcel.statusText?.nilIfBlank
@@ -127,6 +136,7 @@ public enum NotificationPlanner {
         case .statusChanged: title = "\(parcel.carrier.displayName) · \(statusLabel(parcel))"
         }
         var lines: [String] = []
+        var showsCode = false
         switch parcel.status {
         case .readyForPickup where outgoing:
             if let point = parcel.pickupPoint?.name?.nilIfBlank {
@@ -140,6 +150,7 @@ public enum NotificationPlanner {
             }
             if settings.showPickupCodeInNotification, let code = parcel.pickupCode?.nilIfBlank {
                 lines.append(L("Kod odbioru: \(code)"))
+                showsCode = true
             }
             if let deadline = parcel.pickupDeadline {
                 lines.append(formatter.pickupDeadline(deadline, now: now))
@@ -176,7 +187,9 @@ public enum NotificationPlanner {
             subtitle: profiles.isEmpty ? nil : profiles.map(\.displayName).joined(separator: ", "),
             body: body,
             parcelID: parcel.id,
-            isTimeSensitive: urgent
+            isTimeSensitive: urgent,
+            // W samochodzie liczy się tylko to, po co można pojechać: własna paczka czekająca w punkcie.
+            showsInCar: !outgoing && parcel.status == .readyForPickup && (!showsCode || carShowsCodes)
         )
     }
 
@@ -209,7 +222,8 @@ public enum NotificationPlanner {
                 body: body,
                 parcelID: tracked.id,
                 fireDate: fireDate,
-                isTimeSensitive: true
+                isTimeSensitive: true,
+                showsInCar: true
             ))
         }
         return result
@@ -279,7 +293,8 @@ public enum NotificationPlanner {
                     body: body,
                     parcelID: group.count == 1 ? first.id : nil,
                     region: NotificationRegion(center: location, radius: radius),
-                    isTimeSensitive: true
+                    isTimeSensitive: true,
+                    showsInCar: true
                 ))
             }
         }
@@ -310,7 +325,8 @@ public enum NotificationPlanner {
                 body: body,
                 parcelID: waiting.count == 1 ? waiting[0].id : nil,
                 region: NotificationRegion(center: home, radius: Double(settings.homeRadius)),
-                isTimeSensitive: false
+                isTimeSensitive: false,
+                showsInCar: true
             ))
         }
         return result

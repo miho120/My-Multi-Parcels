@@ -638,6 +638,8 @@ Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Takega naslova ni bilo mogoče najti. Dodajte kraj ali poštno številko.
 Niedoręczona
 Ni dostavljeno
+Niedostępne
+Ni na voljo
 Nieoczekiwana odpowiedź przewoźnika: %@
 Nepričakovan odgovor prevoznika: %@
 Nieoczekiwana treść odpowiedzi (HTTP %@): %@
@@ -828,6 +830,8 @@ Otwórz skrytkę zdalnie
 Odpri predal na daljavo
 Otwórz stronę przewoźnika
 Odpri stran prevoznika
+Otwórz ustawienia powiadomień
+Odpri nastavitve obvestil
 Otwórz ustawienia systemu
 Odpri sistemske nastavitve
 Otwórz w Multi Parcels: %@
@@ -976,6 +980,8 @@ Powiadomienia są wyłączone w ustawieniach systemu.
 Obvestila so izklopljena v sistemskih nastavitvah.
 Powiadomienia są włączone
 Obvestila so vklopljena
+Powiadomienia w CarPlay
+Obvestila v CarPlayu
 Powiadomienia włączysz w Ustawieniach
 Obvestila vklopite v Nastavitvah
 Powiadomienie o każdej zmianie statusu
@@ -1406,6 +1412,8 @@ W przygotowaniu
 V pripravi
 W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
 V avtomobilu aplikacija prikazuje samo pakete za prevzem, druge vidite v pripomočku in v iPhonu. »Vodi do točke« na zaslonu avtomobila odpre aplikacijo za navigacijo, izbrano v nastavitvah, če deluje v CarPlayu, sicer pa Applove Zemljevide.
+W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
+V avtomobilu so prikazana samo obvestila o prevzemu: paket čaka na prevzemni točki, prevzemna točka je v bližini ali pa se izteka rok. Obvestilo s kodo za prevzem se tam prikaže samo, če so kode za prevzem v CarPlayu vklopljene. Stikalo za CarPlay najdete v Nastavitvah iPhona, pri obvestilih aplikacije Multi Parcels.
 W sortowni
 V sortirnem centru
 W tle

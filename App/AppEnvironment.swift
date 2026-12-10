@@ -103,6 +103,11 @@ final class AppEnvironment {
         store.syncWithCloud()
         BackgroundRefresh.schedule(minutes: store.settings.backgroundRefreshMinutes)
         scheduleTestFlightReminder()
+        let poster = self.poster
+        Task {
+            // Zgoda na powiadomienia udzielona starszej wersji nie obejmowała ekranu samochodu.
+            await poster.enableCarPlayIfAuthorized()
+        }
     }
 
     /// Build z TestFlight działa 90 dni — tydzień przed końcem przypominamy o wgraniu nowego.

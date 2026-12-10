@@ -962,7 +962,7 @@ public final class AppStore {
         var notifications = NotificationPlanner.notifications(
             for: merged.changes, overrides: overridesByID, resolver: resolver,
             tracked: Dictionary(parcels.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first }),
-            settings: settings, now: now, calendar: deps.calendar)
+            settings: settings, carShowsCodes: device.carPlayShowsCodes, now: now, calendar: deps.calendar)
         for account in relogin where settings.notificationsEnabled {
             notifications.append(LocalNotification(
                 id: NotificationPlanner.stableID(prefix: "relogin", account.id, String(Int(now.timeIntervalSince1970 / 86_400))),

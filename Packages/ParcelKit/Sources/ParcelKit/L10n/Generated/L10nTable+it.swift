@@ -638,6 +638,8 @@ Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Indirizzo non trovato. Aggiungi la città o il CAP.
 Niedoręczona
 Non consegnato
+Niedostępne
+Non disponibili
 Nieoczekiwana odpowiedź przewoźnika: %@
 Risposta inattesa dal corriere: %@
 Nieoczekiwana treść odpowiedzi (HTTP %@): %@
@@ -828,6 +830,8 @@ Otwórz skrytkę zdalnie
 Apri scomparto da remoto
 Otwórz stronę przewoźnika
 Apri il sito del corriere
+Otwórz ustawienia powiadomień
+Apri impostazioni delle notifiche
 Otwórz ustawienia systemu
 Apri impostazioni di sistema
 Otwórz w Multi Parcels: %@
@@ -976,6 +980,8 @@ Powiadomienia są wyłączone w ustawieniach systemu.
 Le notifiche sono disattivate nelle impostazioni di sistema.
 Powiadomienia są włączone
 Le notifiche sono attive
+Powiadomienia w CarPlay
+Notifiche in CarPlay
 Powiadomienia włączysz w Ustawieniach
 Puoi attivare le notifiche in Impostazioni
 Powiadomienie o każdej zmianie statusu
@@ -1406,6 +1412,8 @@ W przygotowaniu
 In preparazione
 W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
 In auto l’app mostra solo i pacchi da ritirare: gli altri li trovi nel widget e su iPhone. “Vai al punto” apre sullo schermo dell’auto l’app di navigazione scelta nelle impostazioni, se funziona con CarPlay, altrimenti Mappe di Apple.
+W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
+In auto compaiono solo le notifiche sul ritiro: un pacco ti aspetta al punto di ritiro, un punto di ritiro è nelle vicinanze oppure sta per scadere un termine. Una notifica con il codice di ritiro compare lì solo se i codici di ritiro in CarPlay sono attivi. L’interruttore CarPlay si trova nelle Impostazioni di iPhone, nelle notifiche di Multi Parcels.
 W sortowni
 Al centro di smistamento
 W tle

@@ -33,6 +33,26 @@ Zasady bezpieczeństwa są takie same jak w telefonie i nie da się ich obejść
 - kody odbioru są w CarPlay domyślnie ukryte - ekran samochodu widzą pasażerowie. Włącza się je
   w Ustawieniach -> CarPlay albo Ustawieniach -> Blokada aplikacji.
 
+## 3. Powiadomienia na ekranie samochodu
+
+Zwykłe powiadomienia aplikacji iOS pokazuje w CarPlay dopiero wtedy, gdy spełnione są trzy warunki naraz:
+
+1. aplikacja ma uprawnienie CarPlay (dla kategorii Driving Task powiadomienia działają od iOS 18.4) - czyli
+   build musi być podpisany profilem z tym uprawnieniem, patrz „Jednorazowo w portalu Apple”,
+2. prośba o zgodę na powiadomienia zawiera opcję `.carPlay` (`SystemNotificationPoster.requestAuthorization`;
+   zgoda udzielona starszej wersji jest uzupełniana przy starcie, bez ponownego pytania),
+3. powiadomienie ma kategorię z `allowInCarPlay` (`SystemNotificationPoster.carCategory`).
+
+Kategorię dostają tylko powiadomienia o odbiorze (`LocalNotification.showsInCar`): paczka czeka w punkcie,
+punkt odbioru w pobliżu, powrót do domu z czekającymi paczkami, kończący się termin odbioru - oraz powiadomienie
+próbne z ustawień. Zmiany statusu w drodze, doręczenia i paczki wysłane zostają w telefonie: Apple pozwala
+pokazywać w aucie tylko to, co przydaje się w czasie jazdy. Powiadomienie z kodem odbioru w treści trafia na
+ekran samochodu tylko przy włączonych „Kodach odbioru w CarPlay”.
+
+Użytkownik steruje tym w Ustawieniach iPhone’a -> Powiadomienia -> Multi Parcels (przełącznik CarPlay).
+Ustawienia -> CarPlay w aplikacji pokazują stan tego przełącznika: „Włączone”, „Wyłączone” albo „Niedostępne”
+(system nie oferuje aplikacji powiadomień w CarPlay - brak zgody na powiadomienia albo build bez uprawnienia).
+
 ### Zasady Apple, których pilnuje kod
 
 Źródło: „CarPlay Developer Guide” (developer.apple.com/carplay), część o aplikacjach Driving Task.
@@ -80,7 +100,8 @@ zaznaczone w portalu, zgłosi błąd podpisu.
 Aplikacja na ekranie samochodu nie była jeszcze uruchamiana - ani w samochodzie, ani w symulatorze CarPlay
 (CI buduje ją i podpisuje, ale nie ma jak dotknąć ekranu samochodu). Pierwsze uruchomienie w TestFlight jest
 więc testem: lista, karta paczki, „Prowadź do punktu” i „Otwórz skrytkę” wymagają sprawdzenia w aucie albo
-w symulatorze (I/O -> External Displays -> CarPlay).
+w symulatorze (I/O -> External Displays -> CarPlay). To samo dotyczy powiadomień: kod spełnia warunki opisane
+przez Apple, ale tego, czy pojawiają się na ekranie auta, nie dało się sprawdzić bez samochodu.
 
 Przed zgłoszeniem wersji do App Store warto dopisać w notatkach dla recenzenta, do czego służy aplikacja
 w CarPlay: pokazuje paczki czekające w punktach odbioru, prowadzi do punktu i otwiera skrytkę po dojechaniu.
