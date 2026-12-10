@@ -115,8 +115,10 @@ Dla paczek **wysłanych** znaczenie odwraca się tam, gdzie odwraca się rola: �
   wiersz → szczegóły. Formularze i listy nie rozciągają się na całą szerokość: treść trzyma kolumnę 680 pt.
   Szczegóły paczki od 760 pt dzielą się na dwie kolumny — po lewej to, po co się przychodzi (kod, termin, etapy,
   działania), po prawej kontekst (mapa, historia, dane). Pełnoekranowy kod odbioru w poziomie układa kod QR
-  i cyfry obok siebie. Paski zostają systemowe: na iPadzie pasek zakładek jest u góry, na Duo system sam
-  decyduje, czy pokazać paski z boku.
+  i cyfry obok siebie. Paski zostają systemowe: na iPadzie pasek zakładek jest u góry. Na iPhonie Duo system
+  stawia paski pionowo przy krawędzi (godzina, przyciski, pasek kart z samymi ikonami) - na ekranie zewnętrznym
+  zawsze, na wewnętrznym w poziomie - więc treść ma tam o ok. 80 pt mniej szerokości niż ekran. Dlatego
+  przyciski na karcie odbioru same rezygnują z ikon, gdy napisy by się nie zmieściły.
 
 ### Ruch
 

@@ -55,6 +55,7 @@ const ICON = {
   padlock: `<svg class="padlock" viewBox="0 0 20 20" ${stroke} stroke-width="1.8"><rect x="4" y="9" width="12" height="8.500" rx="2.200"/><path d="M6.800 9V6.500a3.200 3.200 0 016.400 0V9"/></svg>`,
   torch: `<svg viewBox="0 0 20 20" ${stroke} stroke-width="1.6"><path d="M7 2.500h6v2.800l-1.500 2.400V16a1.500 1.500 0 01-3 0V7.700L7 5.300z"/><path d="M10 9.800v1.600"/></svg>`,
   camera: `<svg viewBox="0 0 20 20" ${stroke} stroke-width="1.6"><path d="M3 7a1.500 1.500 0 011.500-1.500h2L7.700 3.800h4.600l1.200 1.700h2A1.500 1.500 0 0117 7v7.500a1.500 1.500 0 01-1.500 1.500h-11A1.500 1.500 0 013 14.500z"/><circle cx="10" cy="10.600" r="2.800"/></svg>`,
+  railStatus: `<svg viewBox="0 0 27 30" fill="currentColor"><g transform="translate(-20 -1.3)"><path d="M33.500 2.300c2.600 0 4.900 1 6.600 2.700l-1.300 1.400a7.400 7.400 0 00-10.600 0l-1.300-1.400a9.300 9.300 0 016.600-2.700zm0 3.700c1.500 0 2.900.6 3.900 1.600l-1.300 1.400a3.700 3.700 0 00-5.200 0l-1.300-1.400c1-1 2.400-1.600 3.900-1.600zm0 3.700c.6 0 1.100.2 1.500.6l-1.500 1.700-1.500-1.700c.4-.4.900-.6 1.500-.6z"/></g><g transform="translate(-48 16.500)"><rect x="48.500" y=".500" width="23" height="12" rx="3.600" fill="none" stroke="currentColor" opacity=".4"/><rect x="50.300" y="2.300" width="19.400" height="8.400" rx="2.200"/><path d="M73.300 4.500v4c.9-.3 1.500-1.100 1.500-2s-.6-1.700-1.500-2z" opacity=".45"/></g></svg>`,
   status: `<svg viewBox="0 0 76 13" fill="currentColor"><rect x="0" y="8" width="3.200" height="5" rx=".8"/><rect x="5" y="5.500" width="3.200" height="7.500" rx=".8"/><rect x="10" y="3" width="3.200" height="10" rx=".8"/><rect x="15" y="0" width="3.200" height="13" rx=".8"/><path d="M33.500 2.300c2.600 0 4.900 1 6.600 2.700l-1.300 1.400a7.400 7.400 0 00-10.600 0l-1.300-1.400a9.300 9.300 0 016.600-2.700zm0 3.700c1.500 0 2.900.6 3.900 1.600l-1.300 1.400a3.700 3.700 0 00-5.200 0l-1.300-1.400c1-1 2.400-1.600 3.900-1.600zm0 3.700c.6 0 1.100.2 1.500.6l-1.500 1.700-1.500-1.700c.4-.4.900-.6 1.500-.6z"/><rect x="48.500" y=".500" width="23" height="12" rx="3.600" fill="none" stroke="currentColor" opacity=".4"/><rect x="50.300" y="2.300" width="19.400" height="8.400" rx="2.200"/><path d="M73.300 4.500v4c.9-.3 1.500-1.100 1.500-2s-.6-1.700-1.500-2z" opacity=".45"/></svg>`,
 };
 
@@ -309,29 +310,46 @@ function remindersScreen(c) {
 // ---------- szerokie ekrany: iPad (1032 x 1376 pt) i otwarty iPhone Duo (951 x 669 pt) ----------
 // `kind` to klasa ekranu: `pad` albo `fold`. Układ jak w aplikacji na szerokim ekranie: lista i szczegóły obok
 // siebie, formularze w wąskiej kolumnie na środku, arkusze jako karta na środku ekranu.
+//
+// Paski systemowe różnią się między urządzeniami. iPad ma pasek stanu u góry i pływającą kapsułę kart.
+// Otwarty iPhone Duo w poziomie układa je pionowo przy krawędzi ekranu: godzina, przyciski widoku
+// szczegółów i pasek kart (same ikony) — tak samo jak na zewnętrznym ekranie, co widać na zrzutach z symulatora.
 
-function wideTabs(c, kind, active) {
-  if (kind !== 'pad') return tabBar(c, active);
-  const tabs = [['parcels', c.t('Paczki')], ['numbers', c.t('Numery')], ['settings', c.t('Ustawienia')]];
-  return `<div class="toptabs">${tabs.map(([id, label]) => `<span class="${id === active ? 'on' : ''}">${esc(label)}</span>`).join('')}</div>`;
+function rail(active, buttons) {
+  const tabs = [['parcels', ICON.box, 2], ['numbers', ICON.people, 0], ['settings', ICON.gear, 0]];
+  const tabsHtml = active ? `<div class="rtabs">${tabs.map(([id, icon, badge]) =>
+    `<div class="tab ${id === active ? 'on' : ''}">${icon}${badge ? `<span class="badge">${badge}</span>` : ''}</div>`).join('')}</div>` : '';
+  const buttonsHtml = (buttons || []).map((icon) => `<div class="round">${icon}</div>`).join('');
+  return `<div class="rail"><span class="time">9:41</span>${ICON.railStatus}<div class="rbtns">${buttonsHtml}</div>${tabsHtml}</div>`;
 }
 
-function splitBody(c, dark) {
+// Paski wokół treści: `active` to wybrana karta (null = bez paska kart), `buttons` to przyciski widoku szczegółów.
+function wideChrome(c, kind, active, buttons) {
+  if (kind === 'fold') return rail(active, buttons);
+  if (!active) return statusBar();
+  const tabs = [['parcels', c.t('Paczki')], ['numbers', c.t('Numery')], ['settings', c.t('Ustawienia')]];
+  return `${statusBar()}<div class="toptabs">${tabs.map(([id, label]) => `<span class="${id === active ? 'on' : ''}">${esc(label)}</span>`).join('')}</div>`;
+}
+
+function splitBody(c, dark, kind) {
   const d = detailParts(c, dark);
+  // Na Duo przycisk „więcej” stoi w pionowym pasku, więc szczegóły zaczynają się od razu od treści.
+  const nav = kind === 'fold' ? '' : `<div class="navrow"><span></span><div class="round">${ICON.dots}</div></div>`;
   return `<div class="split">
     <div class="sidebar">${listColumn(c, 0)}</div>
-    <div class="detail"><div class="navrow"><span></span><div class="round">${ICON.dots}</div></div>
+    <div class="detail">${nav}
       ${d.header}${d.card}${d.track}${d.map}${d.history}</div>
   </div>`;
 }
 
 function splitScreen(c, kind, theme) {
-  return `<div class="screen ${theme} ${kind}">${statusBar()}${splitBody(c, theme === 'dark')}${wideTabs(c, kind, 'parcels')}</div>`;
+  return `<div class="screen ${theme} ${kind}">${splitBody(c, theme === 'dark', kind)}${wideChrome(c, kind, 'parcels', [ICON.dots])}</div>`;
 }
 
 function wideNumbersScreen(c, kind) {
   const n = numbersParts(c, true);
-  return `<div class="screen light ${kind}">${statusBar()}<div class="widepage">${n.title}<div class="column">${n.list}</div></div>${wideTabs(c, kind, 'numbers')}</div>`;
+  const title = kind === 'fold' ? `<div class="navrow"><h2>${esc(c.t('Numery'))}</h2></div>` : n.title;
+  return `<div class="screen light ${kind}"><div class="widepage">${title}<div class="column">${n.list}</div></div>${wideChrome(c, kind, 'numbers', [ICON.plus])}</div>`;
 }
 
 function wideRemindersScreen(c, kind) {
@@ -344,11 +362,12 @@ function wideRemindersScreen(c, kind) {
 // Szczegóły na całą szerokość (lista schowana): dwie kolumny — kod i postęp po lewej, mapa i historia po prawej.
 function wideDetailScreen(c, kind) {
   const d = detailParts(c, false);
-  return `<div class="screen light ${kind}">${statusBar()}<div class="widedetail">
-    <div class="navrow"><div class="round">${ICON.sidebar}</div><div class="round">${ICON.dots}</div></div>
+  const nav = kind === 'fold' ? '' : `<div class="navrow"><div class="round">${ICON.sidebar}</div><div class="round">${ICON.dots}</div></div>`;
+  return `<div class="screen light ${kind}"><div class="widedetail">
+    ${nav}
     ${d.header}
     <div class="cols"><div>${d.card}${d.track}${d.actions}</div><div>${d.map}${d.history}${d.facts}</div></div>
-  </div>${wideTabs(c, kind, 'parcels')}</div>`;
+  </div>${wideChrome(c, kind, 'parcels', [ICON.sidebar, ICON.dots])}</div>`;
 }
 
 function wideWidgetsScreen(c, kind) {
@@ -372,12 +391,13 @@ function wideWidgetsScreen(c, kind) {
 }
 
 function wideShareScreen(c, kind) {
-  return `<div class="screen light ${kind}">${statusBar()}${splitBody(c, false)}${wideTabs(c, kind, 'parcels')}<div class="dim"></div>${shareSheet(c, true)}</div>`;
+  return `<div class="screen light ${kind}">${splitBody(c, false, kind)}${wideChrome(c, kind, 'parcels', [ICON.dots])}<div class="dim"></div>${shareSheet(c, true)}</div>`;
 }
 
 function wideLockScreen(c, kind) {
   // iPhone Duo ma Touch ID w przycisku bocznym, iPad Pro — Face ID.
-  return `<div class="screen dark ${kind}"><div class="blurlist">${splitBody(c, true)}${wideTabs(c, kind, 'parcels')}</div>${statusBar()}
+  // Zablokowana aplikacja zasłania swoje paski — zostaje sam pasek stanu.
+  return `<div class="screen dark ${kind}"><div class="blurlist">${splitBody(c, true, kind)}${wideChrome(c, kind, 'parcels', [ICON.dots])}</div>${wideChrome(c, kind, null)}
     ${lockOverlay(c, kind === 'fold' ? 'Touch ID' : 'Face ID')}</div>`;
 }
 

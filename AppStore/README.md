@@ -92,7 +92,7 @@ wygląd aplikacji, a teksty interfejsu pochodzą z jej tłumaczeń.
 | --- | --- | --- | --- |
 | iPhone 6,9 cala | 1320 x 2868 | `out/<język>/` | układ telefonu |
 | iPad 13 cali | 2064 x 2752 | `out/<język>/ipad/` | lista i szczegóły obok siebie, pasek zakładek u góry |
-| iPhone Duo (ekran wewnętrzny, poziomo) | 2853 x 2007 | `out/<język>/duo/` | to samo na otwartym telefonie; blokada przez Touch ID |
+| iPhone Duo (ekran wewnętrzny, poziomo) | 2853 x 2007 | `out/<język>/duo/` | to samo na otwartym telefonie; paski systemowe pionowo przy prawej krawędzi, blokada przez Touch ID |
 
 Plansze iPada są obowiązkowe, odkąd aplikacja działa na iPadzie. Plansze iPhone'a Duo są na razie dobrowolne
 (Apple wymaga ich od kwietnia 2027) - z nimi strona aplikacji dostaje oznaczenie zgodności z iPhone'em Duo.
@@ -113,6 +113,11 @@ node AppStore/screenshots/compose.js --lang de --raw raw
 `compose.js --raw` wstawia w ramkę telefonu plik `raw/<język>/<ekran>-light.png`, a gdy go nie ma, zostawia
 makietę. Plansze iPada i iPhone'a Duo zawsze powstają z makiet. Zrzuty z tych urządzeń robi ten sam skrypt
 z `DEVICE_MATCH="iPad Pro 13"` albo `DEVICE_MATCH="Duo"` (i `ORIENTATION=landscape` dla poziomu).
+
+Symulator iPhone'a Duo startuje zamknięty, a `simctl` (Xcode 27.2) nie potrafi go otworzyć - robi to tylko
+Device Hub. Skrypt zapisuje więc oba ekrany (`*-d1.png` zewnętrzny, `*-d3.png` wewnętrzny), ale wewnętrzny jest
+czarny, dopóki ktoś nie otworzy symulatora ręcznie. Dlatego plansze Duo są makietami zgodnymi z wytycznymi
+Apple dla otwartego telefonu, a nie zrzutami.
 
 ## Lista kroków
 

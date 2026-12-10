@@ -285,14 +285,29 @@ body {
 .toptabs span.on { background: rgba(0,0,0,.07); }
 .screen.dark .toptabs span.on { background: rgba(255,255,255,.12); }
 
+/* Otwarty iPhone Duo w poziomie: paski systemowe stoją pionowo przy prawej krawędzi ekranu. */
+.rail { position: absolute; top: 0; bottom: 0; right: 0; width: 72px; z-index: 30; display: flex; flex-direction: column; align-items: center; padding: 20px 0 16px; color: var(--ink); }
+.rail .time { font-weight: 600; font-size: 14.5px; letter-spacing: -.2px; }
+.rail > svg { width: 24px; height: 27px; margin-top: 8px; }
+.rail .rbtns { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+.rail .rtabs { margin-top: auto; padding: 4px; border-radius: 27px; display: flex; flex-direction: column; gap: 2px;
+  background: rgba(250,250,251,.86); border: 1px solid rgba(0,0,0,.06); box-shadow: 0 8px 30px rgba(0,0,0,.14); }
+.screen.dark .rail .rtabs { background: rgba(38,38,41,.86); border-color: rgba(255,255,255,.08); }
+.rail .tab { position: relative; width: 46px; height: 46px; border-radius: 23px; display: flex; align-items: center; justify-content: center; color: var(--ink); }
+.rail .tab.on { background: rgba(0,0,0,.07); }
+.screen.dark .rail .tab.on { background: rgba(255,255,255,.12); }
+.rail .tab svg { width: 26px; height: 24px; }
+.rail .badge { position: absolute; top: 1px; right: 0; min-width: 16px; height: 16px; border-radius: 8px; background: #f0443a; color: #fff; font-size: 10.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.fold .split, .fold .widepage, .fold .widedetail { right: 72px; }
+
 /* Lista i szczegóły obok siebie. */
 .split { position: absolute; inset: 0; display: flex; }
 .sidebar { flex: none; width: 404px; margin: 8px 0 8px 8px; padding: 84px 16px 0; border-radius: 28px; overflow: hidden; position: relative;
   background: var(--bg); border: 1px solid var(--line); box-shadow: 0 8px 40px rgba(0,0,0,.1); }
-.fold .sidebar { padding-top: 38px; }
+.fold .sidebar { padding-top: 14px; }
 .row.sel { margin: 0 -8px; padding: 0 8px; border-radius: 13px; background: var(--chip); }
 .detail { flex: 1; min-width: 0; padding: 84px 28px 0; position: relative; }
-.fold .detail { padding: 38px 24px 0; }
+.fold .detail { padding: 20px 14px 0 24px; }
 .detail .navrow { height: 44px; }
 .detail .carrierline { margin-top: 4px; }
 
@@ -319,7 +334,7 @@ body {
 
 /* Szczegóły na całą szerokość: dwie kolumny. */
 .widedetail { position: absolute; inset: 0; padding: 84px 28px 0; }
-.fold .widedetail { padding: 38px 28px 0; }
+.fold .widedetail { padding: 20px 14px 0 28px; }
 .widedetail .navrow { height: 44px; }
 .widedetail .carrierline { margin-top: 4px; }
 .cols { display: flex; gap: 28px; margin-top: 4px; }
@@ -331,7 +346,7 @@ body {
 
 /* Numery: wąska kolumna na środku. */
 .widepage { position: absolute; inset: 0; padding: 84px 28px 0; }
-.fold .widepage { padding: 38px 28px 0; }
+.fold .widepage { padding: 16px 14px 0 28px; }
 .widepage .column { max-width: 680px; margin: 0 auto; }
 
 /* Arkusz jako karta na środku ekranu. */
