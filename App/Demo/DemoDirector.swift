@@ -165,8 +165,8 @@ final class DemoDirector {
         case "api-keys", "diagnostics", "widgets":
             router.tab = .settings
             await present(screen)
-        case "settings-home":
-            // Ekran wyboru domu z zapisanym miejscem: pinezka i okrąg na mapie.
+        case "settings-home", "settings-home-search":
+            // Ekran wyboru domu z zapisanym miejscem: pinezka i okrąg na mapie; wariant „search” — z podpowiedziami.
             store.updateSettings { settings in
                 settings.homeReminderEnabled = true
                 settings.homeRadius = 300
@@ -176,8 +176,11 @@ final class DemoDirector {
             router.tab = .settings
             // Najpierw strona przypomnień, a ekran domu dopiero gdy ona już stoi — dwa wsunięcia naraz gubią stos.
             await present("settings-places")
-            await present(screen)
-            // Chwila na wczytanie kafelków mapy przed zrzutem.
+            await present("settings-home")
+            if screen != "settings-home" {
+                await present(screen)
+            }
+            // Chwila na wczytanie kafelków mapy (albo podpowiedzi adresów) przed zrzutem.
             try? await Task.sleep(for: .milliseconds(1500))
         case _ where SettingsPage.demo(screen) != nil:
             router.tab = .settings
@@ -266,7 +269,8 @@ enum DemoScreens {
         "list", "list-sent", "list-hidden", "list-grouped", "list-numbers", "list-finished", "list-allegro",
         "detail", "detail-sent", "detail-order", "detail-timeline", "detail-transit", "detail-map", "detail-actions", "code",
         "numbers", "number-edit", "login-sms",
-        "settings", "settings-notifications", "settings-places", "settings-home", "settings-list", "settings-refresh",
+        "settings", "settings-notifications", "settings-places", "settings-home", "settings-home-search",
+        "settings-list", "settings-refresh",
         "settings-appearance", "settings-language", "settings-security", "settings-numbers", "settings-carplay",
         "settings-data", "settings-about", "widgets", "api-keys", "diagnostics",
         "add", "add-filled", "add-sent",

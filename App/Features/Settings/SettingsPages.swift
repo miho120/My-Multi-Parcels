@@ -201,7 +201,7 @@ struct PlaceSettingsPage: View {
             HomePlaceScreen()
         }
         .onChange(of: router.demoPresentation, initial: true) { _, name in
-            if store.isDemo, name == "settings-home" {
+            if store.isDemo, name == "settings-home" || name == "settings-home-search" {
                 showsHome = true
             }
         }

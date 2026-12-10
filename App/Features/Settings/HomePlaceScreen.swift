@@ -13,6 +13,7 @@ import ParcelAppCore
 /// Miejsce zostaje wyłącznie na tym urządzeniu — nie trafia do iCloud ani do eksportu konfiguracji.
 struct HomePlaceScreen: View {
     @Environment(AppStore.self) private var store
+    @Environment(AppRouter.self) private var router
     @Environment(LocationService.self) private var location
     @Environment(\.openURL) private var openURL
     @Environment(\.motionEnabled) private var motionEnabled
@@ -69,21 +70,24 @@ struct HomePlaceScreen: View {
         Group {
             if verticalSizeClass == .compact {
                 // Niski ekran (telefon poziomo): mapa z lewej, ustawienia z prawej — inaczej mapa byłaby paskiem.
-                HStack(spacing: 0) {
-                    VStack(spacing: 0) {
-                        searchBar
-                        mapArea
-                    }
-                    if !isSearching {
-                        ScrollView {
-                            panel
+                GeometryReader { proxy in
+                    HStack(spacing: 0) {
+                        VStack(spacing: 0) {
+                            searchBar
+                            mapArea
                         }
-                        .frame(width: 320)
-                        .frame(maxHeight: .infinity, alignment: .top)
-                        .overlay(alignment: .leading) {
-                            Rectangle()
-                                .fill(DS.line)
-                                .frame(width: DS.hairline)
+                        if !isSearching {
+                            ScrollView {
+                                panel
+                            }
+                            // W wąskiej kolumnie (układ dwukolumnowy ustawień) panel oddaje miejsce mapie.
+                            .frame(width: min(320, proxy.size.width * 0.46))
+                            .frame(maxHeight: .infinity, alignment: .top)
+                            .overlay(alignment: .leading) {
+                                Rectangle()
+                                    .fill(DS.line)
+                                    .frame(width: DS.hairline)
+                            }
                         }
                     }
                 }
@@ -143,6 +147,13 @@ struct HomePlaceScreen: View {
         .onChange(of: searchFocused) { _, focused in
             if focused {
                 isSearching = true
+            }
+        }
+        .onChange(of: router.demoPresentation, initial: true) { _, name in
+            // Tryb demo (zrzuty ekranu w CI): wpisany adres i lista podpowiedzi bez klawiatury.
+            if store.isDemo, name == "settings-home-search" {
+                isSearching = true
+                query = "Marszałkowska 10"
             }
         }
     }
