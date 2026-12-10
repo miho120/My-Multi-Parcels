@@ -54,22 +54,19 @@ fi
 shot_device() {
   case "$1" in
     iphone*) echo "" ;;
+    max*) echo "Pro Max" ;;
     ipad*) echo "iPad Pro 13" ;;
     duo*) echo "Duo" ;;
     *) echo "?" ;;
   esac
 }
 
-if [ "$MODE" = "shots" ]; then
-  # Rozruch symulatora trwa na runnerze kilka minut, więc zaczyna się już teraz, równolegle z buildem.
-  for target in ${SHOT_TARGETS:-iphone}; do
-    case "$target" in
-      *-landscape) continue ;;
-    esac
-    [ "$(shot_device "$target")" = "?" ] && continue
-    DEVICE_MATCH="$(shot_device "$target")" PREPARE=1 bash ci/screenshots.sh > /dev/null 2>&1 &
-  done
-fi
+# Polecenie z limitem czasu (macOS nie ma `timeout`); po przekroczeniu kończy się błędem.
+limited() {
+  local seconds="$1"
+  shift
+  perl -e 'alarm shift; exec @ARGV' "$seconds" "$@"
+}
 
 echo "::group::Build ($CONFIGURATION, $DESTINATION)"
 # shellcheck disable=SC2086 — ARCH_SETTINGS to celowo kilka osobnych argumentów albo nic
@@ -146,15 +143,23 @@ if [ "$MODE" = "shots" ]; then
     echo "--- simctl ui"
     xcrun simctl ui 2>&1
   } > "$OUT/simulators.txt" 2>&1 || true
-  # Cele zrzutów: iphone (domyślnie), ipad, duo oraz te same z dopiskiem -landscape. Cele tego samego urządzenia
-  # warto podawać obok siebie — symulator startuje wtedy raz. Po SHOTS_BUDGET sekundach od początku skryptu
-  # kolejne cele są pomijane, żeby wyniki zdążyły się opublikować przed limitem czasu zadania.
+  # Cele zrzutów: iphone (domyślnie), max (iPhone Pro Max — w poziomie ma szeroki układ, ten sam co iPad
+  # i otwarty iPhone Duo), ipad, duo oraz te same z dopiskiem -landscape. Cele tego samego urządzenia warto
+  # podawać obok siebie — symulator startuje wtedy raz.
+  #
+  # Runner macOS liczy minuty dziesięciokrotnie, a symulatory iPada i Duo potrafią startować bardzo długo,
+  # dlatego czas jest pilnowany dwa razy: każdy cel ma limit TARGET_LIMIT sekund, a po SHOTS_BUDGET sekundach
+  # od początku skryptu kolejne cele są pomijane. Wyniki zdążą się wtedy opublikować przed limitem zadania.
   TARGETS="${SHOT_TARGETS:-iphone}"
   set -- $TARGETS
   while [ "$#" -gt 0 ]; do
     target="$1"
     shift
-    if [ "$SECONDS" -gt "${SHOTS_BUDGET:-1380}" ]; then
+    if [ "$(shot_device "$target")" = "?" ]; then
+      echo "::warning::Nieznany cel zrzutów: $target"
+      continue
+    fi
+    if [ "$SECONDS" -gt "${SHOTS_BUDGET:-540}" ]; then
       echo "::warning::Brak czasu na zrzuty ekranu ($target)"
       continue
     fi
@@ -167,9 +172,13 @@ if [ "$MODE" = "shots" ]; then
     keep=0
     [ "$(shot_device "${1:-}")" = "$(shot_device "$target")" ] && keep=1
     echo "::group::Zrzuty ekranu ($target)"
-    DEVICE_MATCH="$(shot_device "$target")" ORIENTATION="$orientation" KEEP_BOOTED="$keep" \
-      bash ci/screenshots.sh "$PRODUCTS/MyMultiParcels.app" "$BUNDLE_ID" "$directory" || \
+    limited "${TARGET_LIMIT:-420}" env DEVICE_MATCH="$(shot_device "$target")" ORIENTATION="$orientation" KEEP_BOOTED="$keep" \
+      bash ci/screenshots.sh "$PRODUCTS/MyMultiParcels.app" "$BUNDLE_ID" "$directory"
+    if [ "$?" -ne 0 ]; then
       echo "::warning::Nie udało się zrobić zrzutów ekranu ($target)"
+      # Przerwany skrypt mógł zostawić uruchomiony symulator, który spowalnia resztę zadania.
+      xcrun simctl shutdown all >/dev/null 2>&1 || true
+    fi
     echo "::endgroup::"
   done
 fi

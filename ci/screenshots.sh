@@ -16,13 +16,11 @@
 #                gdy żadnego nie ma, tworzy go z pasującego typu urządzenia),
 #   ORIENTATION  landscape = aplikacja sama obraca się do poziomu (`-orientation landscape`),
 #   KEEP_BOOTED  1 = nie wyłączaj symulatora po zrzutach (następne wywołanie użyje go bez ponownego rozruchu),
-#   PREPARE      1 = tylko wybierz symulator i zacznij go uruchamiać (rozruch trwa kilka minut — można go
-#                zlecić przed buildem); pozostałe argumenty są wtedy pomijane,
-#   BOOT_TIMEOUT limit czasu rozruchu symulatora w sekundach (domyślnie 480).
+#   BOOT_TIMEOUT limit czasu rozruchu symulatora w sekundach (domyślnie 240).
 set -uo pipefail
-APP="${1:-}"
-BUNDLE_ID="${2:-}"
-SHOTS="${3:-}"
+APP="$1"
+BUNDLE_ID="$2"
+SHOTS="$3"
 
 step() {
   echo "[$(date +%H:%M:%S)] $*"
@@ -97,22 +95,18 @@ if [ -z "$DEVICE" ]; then
   echo "Brak dostępnego symulatora (${DEVICE_MATCH:-iPhone})"
   exit 1
 fi
-if [ "${PREPARE:-0}" = 1 ]; then
-  xcrun simctl boot "$DEVICE" 2>/dev/null || true
-  exit 0
-fi
 mkdir -p "$SHOTS"
 step "rozruch symulatora"
 xcrun simctl boot "$DEVICE" 2>/dev/null || true
-if ! limited "${BOOT_TIMEOUT:-480}" xcrun simctl bootstatus "$DEVICE" -b > "$SHOTS/boot.txt" 2>&1; then
+if ! limited "${BOOT_TIMEOUT:-240}" xcrun simctl bootstatus "$DEVICE" -b > "$SHOTS/boot.txt" 2>&1; then
   tail -n 5 "$SHOTS/boot.txt"
-  echo "Symulator nie wystartował w ${BOOT_TIMEOUT:-480} s"
+  echo "Symulator nie wystartował w ${BOOT_TIMEOUT:-240} s"
   xcrun simctl shutdown "$DEVICE" 2>/dev/null || true
   exit 1
 fi
 step "symulator gotowy"
 xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
-limited 300 xcrun simctl install "$DEVICE" "$APP" > "$SHOTS/../install.txt" 2>&1
+limited 120 xcrun simctl install "$DEVICE" "$APP" > "$SHOTS/../install.txt" 2>&1
 INSTALL_STATUS=$?
 echo "simctl install: $INSTALL_STATUS" >> "$SHOTS/../install.txt"
 cat "$SHOTS/../install.txt"
@@ -163,7 +157,7 @@ fi
 launch_app() {
   xcrun simctl terminate "$DEVICE" "$BUNDLE_ID" 2>/dev/null || true
   [ -n "$MARKER" ] && rm -f "$MARKER"
-  limited 90 xcrun simctl launch "$DEVICE" "$BUNDLE_ID" -demo 1 -screen "$1" ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"} >/dev/null
+  limited 60 xcrun simctl launch "$DEVICE" "$BUNDLE_ID" -demo 1 -screen "$1" ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"} >/dev/null
 }
 
 # Zapisuje zrzut ekranu $1 (nazwa pliku bez rozszerzenia); przy kilku ekranach wbudowanych każdy osobno.

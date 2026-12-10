@@ -4,7 +4,8 @@ name: iOS
 #  - ręcznie (Actions → iOS → Run workflow),
 #  - gdy komunikat commita zawiera [ios] (sam build) albo [ios-shots] (build + zrzuty ekranu);
 #    [ios-shots:list,detail] robi zrzuty tylko wymienionych ekranów (nazwy jak w ci/screenshots.sh);
-#    [ios-on:ipad,duo,iphone-landscape] wybiera symulatory i orientację (domyślnie sam iPhone w pionie),
+#    [ios-on:max-landscape,duo,ipad] wybiera symulatory i orientację (domyślnie sam iPhone w pionie;
+#    max = iPhone Pro Max, który w poziomie ma szeroki układ; iPad i Duo startują na runnerze bardzo długo),
 #    [ios-look:light] ogranicza zrzuty do jednego motywu;
 #  - gdy komunikat commita zawiera [ios-device]: build Release na urządzenie, bez podpisu — to samo,
 #    co archiwizuje wysyłka do TestFlight (testflight.yml), ale bez konta Apple.
@@ -29,7 +30,7 @@ jobs:
       contains(github.event.head_commit.message, '[ios-device]') ||
       contains(github.event.head_commit.message, '[ios-shots')
     runs-on: xcode-27
-    timeout-minutes: 28
+    timeout-minutes: 20
     # Na poziomie zadania: pominięte przebiegi (zwykłe commity) nie anulują trwającego builda.
     concurrency:
       group: ios-${{ github.ref }}
