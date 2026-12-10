@@ -107,6 +107,16 @@ Dla paczek **wysłanych** znaczenie odwraca się tam, gdzie odwraca się rola: �
   Chrom jest neutralny: ikony pasków, „Anuluj”/„Zapisz” i wartości w menu mają kolor tekstu. Akcent zostaje
   dla znaczeń — „w drodze”, nieprzeczytana zmiana, włączony przełącznik.
 - **Widżet**: te same klocki (znak przewoźnika, znak statusu, znacznik numeru) na tym samym tle.
+- **Szerokie ekrany** (iPad, otwarty iPhone Duo): o układzie decyduje szerokość okna, nigdy rodzaj urządzenia
+  ani orientacja (`App/Design/Layout.swift`). Od 700 pt przy regularnej klasie szerokości lista i szczegóły
+  stoją obok siebie w systemowym `NavigationSplitView` — zaznaczona paczka ma wypełnione tło wiersza, a gdy nic
+  nie jest wybrane, po prawej jest spokojna podpowiedź. Ustawienia działają tak samo: menu po lewej, strona
+  po prawej. Poniżej 700 pt (telefon, zamknięty Duo, wąskie okno iPada) zostaje układ telefonu z przejściem
+  wiersz → szczegóły. Formularze i listy nie rozciągają się na całą szerokość: treść trzyma kolumnę 680 pt.
+  Szczegóły paczki od 760 pt dzielą się na dwie kolumny — po lewej to, po co się przychodzi (kod, termin, etapy,
+  działania), po prawej kontekst (mapa, historia, dane). Pełnoekranowy kod odbioru w poziomie układa kod QR
+  i cyfry obok siebie. Paski zostają systemowe: na iPadzie pasek zakładek jest u góry, na Duo system sam
+  decyduje, czy pokazać paski z boku.
 
 ### Ruch
 

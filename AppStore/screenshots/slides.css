@@ -287,9 +287,9 @@ body {
 
 /* Lista i szczegóły obok siebie. */
 .split { position: absolute; inset: 0; display: flex; }
-.sidebar { flex: none; width: 392px; margin: 8px 0 8px 8px; padding: 84px 16px 0; border-radius: 28px; overflow: hidden; position: relative;
+.sidebar { flex: none; width: 404px; margin: 8px 0 8px 8px; padding: 84px 16px 0; border-radius: 28px; overflow: hidden; position: relative;
   background: var(--bg); border: 1px solid var(--line); box-shadow: 0 8px 40px rgba(0,0,0,.1); }
-.fold .sidebar { width: 372px; padding-top: 38px; }
+.fold .sidebar { padding-top: 38px; }
 .row.sel { margin: 0 -8px; padding: 0 8px; border-radius: 13px; background: var(--chip); }
 .detail { flex: 1; min-width: 0; padding: 84px 28px 0; position: relative; }
 .fold .detail { padding: 38px 24px 0; }
@@ -309,6 +309,13 @@ body {
 .actions div + div { border-top: 1px solid var(--line); }
 .actions svg { width: 17px; height: 17px; flex: none; color: var(--ink2); }
 .actions span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.facts { margin-top: 6px; }
+.facts div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; height: 42px; line-height: 42px; font-size: 14.5px; white-space: nowrap; }
+.facts div + div { border-top: 1px solid var(--line); }
+.facts span { color: var(--ink3); }
+.facts b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.facts b.mono { font-family: "JetBrains Mono", monospace; font-size: 12.5px; letter-spacing: .2px; }
 
 /* Szczegóły na całą szerokość: dwie kolumny. */
 .widedetail { position: absolute; inset: 0; padding: 84px 28px 0; }

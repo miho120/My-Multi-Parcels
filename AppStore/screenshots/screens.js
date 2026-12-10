@@ -46,6 +46,8 @@ const ICON = {
   clock: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.5"><circle cx="9" cy="9" r="6.6"/><path d="M9 5.2V9l2.6 1.6"/></svg>`,
   qrmini: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.6"><rect x="2.5" y="2.5" width="5" height="5" rx="1"/><rect x="10.500" y="2.5" width="5" height="5" rx="1"/><rect x="2.5" y="10.5" width="5" height="5" rx="1"/><path d="M10.500 10.500h2v2M15.5 10.500v0M10.500 15.5h0M15.5 13.5v2h-2"/></svg>`,
   arrow: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.7"><path d="M15.5 2.5L8 16l-1.300-5.700L1 9z"/></svg>`,
+  pencil: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.5"><path d="M3 15l.700-3.200L12.200 3.300a1.400 1.400 0 012 0l.500.500a1.400 1.400 0 010 2L6.200 14.300z"/><path d="M10.800 4.700l2.500 2.500"/></svg>`,
+  eyeoff: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.5"><path d="M2 9s2.600-4.500 7-4.500S16 9 16 9s-2.600 4.500-7 4.500S2 9 2 9z"/><circle cx="9" cy="9" r="2"/><path d="M3.500 14.500l11-11"/></svg>`,
   sidebar: `<svg viewBox="0 0 20 20" ${stroke} stroke-width="1.7"><rect x="2.500" y="4" width="15" height="12" rx="2.800"/><path d="M7.800 4v12"/></svg>`,
   copy: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.5"><rect x="6" y="6" width="9" height="10" rx="2"/><path d="M12 6V4a2 2 0 00-2-2H5a2 2 0 00-2 2v7a2 2 0 002 2h1"/></svg>`,
   send: `<svg viewBox="0 0 18 18" ${stroke} stroke-width="1.7"><path d="M9 11.500V2.500M5.500 5.500L9 2l3.500 3.500M3.500 9.500v4.500a1.500 1.500 0 001.500 1.500h8a1.500 1.500 0 001.500-1.500V9.500"/></svg>`,
@@ -178,7 +180,13 @@ function detailParts(c, dark) {
       ${event(c.t('W drodze'), c.tf('date.day.time', yesterday, '21:36'), 'Łódź')}
       ${event(c.t('Nadana'), c.tf('date.day.time', yesterday, '14:05'), 'Poznań')}
     </div>`,
-    actions: `<div class="actions"><div>${ICON.send}<span>${esc(c.t('Udostępnij paczkę'))}</span></div><div>${ICON.text}<span>${esc(c.t('Zmień nazwę'))}</span></div></div>`,
+    facts: `<div class="maphead"><span>${esc(c.t('Szczegóły'))}</span></div>
+    <div class="facts">
+      <div><span>${esc(c.t('Przewoźnik'))}</span><b>InPost</b></div>
+      <div><span>${esc(c.t('Numer przesyłki'))}</span><b class="mono">6200 1234 5678 9012 3456 7890</b></div>
+      <div><span>${esc(c.t('Numer telefonu'))}</span><b class="mono">${p.phone}</b></div>
+    </div>`,
+    actions: `<div class="actions"><div>${ICON.send}<span>${esc(c.t('Udostępnij paczkę'))}</span></div><div>${ICON.pencil}<span>${esc(c.t('Zmień nazwę'))}</span></div><div>${ICON.eyeoff}<span>${esc(c.t('Ukryj paczkę'))}</span></div></div>`,
   };
 }
 
@@ -202,9 +210,14 @@ function numbersParts(c, wide) {
   const add = `<div class="addrow">${ICON.plus}<span>${esc(c.t('Dodaj przewoźnika'))}</span></div>`;
   return {
     title: `<div class="navrow"><h2>${esc(c.t('Numery'))}</h2><div class="btns"><div class="round">${ICON.plus}</div></div></div>`,
-    list: `${head(p.home)}${account('allegro', 1)}${account('gls', 2, 1)}${account('inpost', 3, 1)}${add}
+    // Szeroki ekran mieści więcej wierszy, więc każdy numer ma o jedno konto więcej.
+    list: wide
+      ? `${head(p.home)}${account('allegro', 1)}${account('dpd', 1)}${account('gls', 2, 1)}${account('inpost', 3, 1)}${add}
+    ${head(p.work)}${account('dhl', 1)}${account('gls', 1)}${account('inpost', 2)}${account('orlen', 1)}${add}
+    ${head(p.family)}${account('dpd', 1)}${account('inpost', 1)}${account('pocztex', 1)}${add}`
+      : `${head(p.home)}${account('allegro', 1)}${account('gls', 2, 1)}${account('inpost', 3, 1)}${add}
     ${head(p.work)}${account('dhl', 1)}${account('inpost', 2)}${account('orlen', 1)}${add}
-    ${head(p.family)}${account('dpd', 1)}${account('pocztex', 1)}${wide ? add : ''}`,
+    ${head(p.family)}${account('dpd', 1)}${account('pocztex', 1)}`,
   };
 }
 
@@ -334,7 +347,7 @@ function wideDetailScreen(c, kind) {
   return `<div class="screen light ${kind}">${statusBar()}<div class="widedetail">
     <div class="navrow"><div class="round">${ICON.sidebar}</div><div class="round">${ICON.dots}</div></div>
     ${d.header}
-    <div class="cols"><div>${d.card}${d.track}${d.actions}</div><div>${d.map}${d.history}</div></div>
+    <div class="cols"><div>${d.card}${d.track}${d.actions}</div><div>${d.map}${d.history}${d.facts}</div></div>
   </div>${wideTabs(c, kind, 'parcels')}</div>`;
 }
 
