@@ -86,6 +86,8 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Η εφαρμογή δεν έχει πρόσβαση στην τοποθεσία, επομένως δεν μπορεί να ελέγξει αν βρίσκεστε στο locker.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Η εφαρμογή δεν έχει πρόσβαση στην τοποθεσία. Ενεργοποιήστε την στις ρυθμίσεις συστήματος ή εισαγάγετε διεύθυνση.
+Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
+Η εφαρμογή θα σας υπενθυμίσει το δέμα που περιμένει όταν βρεθείτε κοντά στο σημείο παραλαβής ή επιστρέψετε σπίτι.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Η εφαρμογή χρησιμοποιεί τη γλώσσα του τηλεφώνου και, αν δεν την υποστηρίζει, τα Αγγλικά.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -128,14 +130,8 @@ Blokada aplikacji
 Κλείδωμα εφαρμογής
 Blokada chroni to, co widać po otwarciu aplikacji. Powiadomienia i ekran samochodu są poza nią — tu wybierasz, czy mogą pokazywać kody odbioru. Widżet nigdy ich nie pokazuje.
 Το κλείδωμα προστατεύει ό,τι φαίνεται όταν ανοίγει η εφαρμογή. Οι γνωστοποιήσεις και η οθόνη του αυτοκινήτου είναι εκτός κλειδώματος: εδώ επιλέγετε αν μπορούν να δείχνουν κωδικούς παραλαβής. Το γουίτζετ δεν τους δείχνει ποτέ.
-Blokada jest włączona
-Το κλείδωμα είναι ενεργό
 Blokada kodem urządzenia
 Κλείδωμα με κωδικό συσκευής
-Blokadę i czas, po którym wraca, zmienisz w Ustawieniach.
-Το κλείδωμα και τον χρόνο επαναφοράς του τα αλλάζετε στις Ρυθμίσεις.
-Blokadę włączysz w Ustawieniach
-Ενεργοποιήστε το κλείδωμα από τις Ρυθμίσεις
 Blokuj ponownie
 Κλείδωμα ξανά
 Brak dostępnej drogi śledzenia %@ po numerze
@@ -440,8 +436,6 @@ Kod nadania
 Κωδικός κατάθεσης
 Kod odbioru
 Κωδικός παραλαβής
-Kod odbioru działa jak klucz do paczki. Z blokadą aplikację otworzysz tylko Ty: przez %@.
-Ο κωδικός παραλαβής είναι σαν κλειδί για το δέμα. Με το κλείδωμα, την εφαρμογή την ανοίγετε μόνο εσείς: απαιτείται %@.
 Kod odbioru w treści powiadomienia
 Κωδικός παραλαβής στη γνωστοποίηση
 Kod odbioru: %@
@@ -694,8 +688,8 @@ Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie 
 Ο αριθμός μένει στην εφαρμογή και, αν θέλετε, στο iCloud σας. Δεν τον στέλνουμε σε κανέναν.
 O aplikacji
 Σχετικά με την εφαρμογή
-O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Αργότερα ορίζετε για τι και για ποιους αριθμούς θα λαμβάνετε γνωστοποιήσεις. Υπάρχουν επίσης υπενθυμίσεις όταν βρίσκεστε κοντά σε σημείο παραλαβής ή επιστρέφετε σπίτι.
+O czym i dla których numerów powiadamiać, ustawisz później.
+Αργότερα ορίζετε για τι και για ποιους αριθμούς θα λαμβάνετε γνωστοποιήσεις.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 Η ORLEN Paczka δεν δέχτηκε το αίτημα για κωδικό SMS - ελέγξτε τον αριθμό τηλεφώνου
 Obiektyw z USA
@@ -732,6 +726,8 @@ Odbierz dziś do %@
 Παραλαβή σήμερα έως %@
 Odbierz paczkę
 Παραλάβετε το δέμα
+Odbierz paczkę po drodze
+Παραλάβετε το δέμα στον δρόμο σας
 Odbiorca
 Παραλήπτης
 Odbiorca ma czas do
@@ -788,6 +784,8 @@ Ogranicz animacje
 Μείωση κίνησης
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Τα παράθυρα του συστήματος (άδειες, φύλλο κοινής χρήσης) εμφανίζονται στη γλώσσα που έχει οριστεί για την εφαρμογή στις Ρυθμίσεις του iPhone.
+Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
+Τις περιοχές τις παρακολουθεί το σύστημα: η εφαρμογή δεν παρακολουθεί τη θέση σας. Η διεύθυνση του σπιτιού μένει μόνο σε αυτήν τη συσκευή.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Προαιρετικά. Στοιχεία εφαρμογής από το developer.ups.com (προϊόν Tracking). Η UPS τα δίνει μόνο σε όσους έχουν αριθμό λογαριασμού αποστολέα.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -1084,6 +1082,10 @@ Przykładowe paczki zamiast Twoich. Twoje dane zostają nietknięte, a aplikacja
 Ενδεικτικά δέματα αντί για τα δικά σας. Τα δεδομένα σας μένουν ανέγγιχτα και η εφαρμογή δεν συνδέεται στο δίκτυο.
 Przypomnienia o miejscu
 Υπενθυμίσεις τοποθεσίας
+Przypomnienia o miejscu są włączone
+Οι υπενθυμίσεις τοποθεσίας είναι ενεργές
+Przypomnienia o miejscu włączysz w Ustawieniach
+Ενεργοποιήστε τις υπενθυμίσεις τοποθεσίας από τις Ρυθμίσεις
 Przypomnienie o czekającej paczce
 Υπενθύμιση για δέμα που περιμένει
 Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
@@ -1514,14 +1516,14 @@ Włącz blokadę Multi Parcels
 Ενεργοποίηση κλειδώματος του Multi Parcels
 Włącz powiadomienia
 Ενεργοποίηση γνωστοποιήσεων
+Włącz przypomnienia
+Ενεργοποίηση υπενθυμίσεων
 Włączona jest tylko przybliżona lokalizacja, a przypomnienia wymagają dokładnej — otwórz Ustawienia
 Είναι ενεργή μόνο η κατά προσέγγιση τοποθεσία, ενώ οι υπενθυμίσεις χρειάζονται την ακριβή - ανοίξτε τις Ρυθμίσεις
 Włączone
 Ενεργές
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Σε μία εβδομάδα αυτή η έκδοση του Multi Parcels θα σταματήσει να ανοίγει. Εγκαταστήστε νέο build από το Xcode.
-Zablokuj aplikację
-Κλειδώστε την εφαρμογή
 Zacznij od numeru telefonu
 Ξεκινήστε με έναν αριθμό τηλεφώνου
 Zacznij pisać adres i wybierz go z podpowiedzi.

@@ -1,14 +1,18 @@
 import SwiftUI
+import UIKit
 import UserNotifications
 import ParcelKit
 import ParcelAppCore
 
 /// Samouczek przy pierwszym uruchomieniu. Nie jest pokazem slajdów: na każdym ekranie coś się robi —
-/// prowadzi przykładową paczkę przez etapy, dodaje numer, loguje do przewoźnika, włącza powiadomienia i blokadę.
+/// prowadzi przykładową paczkę przez etapy, dodaje numer, loguje do przewoźnika, włącza powiadomienia
+/// i przypomnienia o miejscu. Blokady aplikacji tu nie ma — włącza się ją w ustawieniach.
 struct OnboardingScreen: View {
     @Environment(AppStore.self) private var store
     @Environment(AppRouter.self) private var router
     @Environment(AppSession.self) private var session
+    @Environment(LocationService.self) private var location
+    @Environment(\.openURL) private var openURL
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var flow: OnboardingFlow = OnboardingFlow()
@@ -20,10 +24,16 @@ struct OnboardingScreen: View {
     @State private var showsLanguages: Bool = false
     @State private var notifications: UNAuthorizationStatus = .notDetermined
     @State private var isWorking: Bool = false
+    /// Arkusz z mapą do wskazania domu (krok przypomnień o miejscu).
+    @State private var showsHome: Bool = false
     @FocusState private var phoneFocused: Bool
 
     private var context: OnboardingFlow.Context {
-        OnboardingFlow.Context(hasNumber: !store.profiles.isEmpty, lockAvailable: session.biometry.isAvailable)
+        OnboardingFlow.Context(hasNumber: !store.profiles.isEmpty, placesAvailable: location.access != .restricted)
+    }
+
+    private var placesOn: Bool {
+        store.settings.nearPickupReminderEnabled || store.settings.homeReminderEnabled
     }
 
     private var motion: Bool {
@@ -60,6 +70,30 @@ struct OnboardingScreen: View {
             OnboardingLanguageSheet()
                 .environment(session)
         }
+        .sheet(isPresented: $showsHome, onDismiss: {
+            // Bez wskazanego domu przypomnienie „po powrocie” nie miałoby gdzie zadziałać.
+            if store.homePlace == nil {
+                store.updateSettings { settings in
+                    settings.homeReminderEnabled = false
+                }
+            }
+        }, content: {
+            NavigationStack {
+                HomePlaceScreen(onSaved: {
+                    showsHome = false
+                })
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(L("Zamknij")) {
+                            showsHome = false
+                        }
+                    }
+                }
+            }
+            .environment(store)
+            .environment(router)
+            .environment(location)
+        })
         .task {
             notifications = await AppEnvironment.shared.poster.authorizationStatus()
         }
@@ -147,7 +181,7 @@ struct OnboardingScreen: View {
         case .number: return phoneDigits.isEmpty && context.hasNumber ? L("Dalej") : L("Dodaj numer")
         case .carriers: return L("Dalej")
         case .notifications: return notifications == .notDetermined ? L("Włącz powiadomienia") : L("Dalej")
-        case .security: return store.device.appLockEnabled ? L("Dalej") : session.biometry.toggleTitle
+        case .places: return placesOn ? L("Dalej") : L("Włącz przypomnienia")
         case .done: return L("Przejdź do paczek")
         }
     }
@@ -157,7 +191,7 @@ struct OnboardingScreen: View {
         switch flow.step {
         case .number: return phoneDigits.isEmpty && context.hasNumber ? nil : L("Później")
         case .notifications: return notifications == .notDetermined ? L("Nie teraz") : nil
-        case .security: return store.device.appLockEnabled ? nil : L("Nie teraz")
+        case .places: return placesOn ? nil : L("Nie teraz")
         default: return nil
         }
     }
@@ -182,18 +216,13 @@ struct OnboardingScreen: View {
                 isWorking = false
                 advance()
             }
-        case .security:
-            guard !store.device.appLockEnabled else {
+        case .places:
+            // Pierwsze dotknięcie włącza przypomnienie przy punkcie odbioru i zostawia na ekranie: tu można
+            // jeszcze dodać dom. Dopiero drugie („Dalej”) idzie dalej.
+            if placesOn {
                 advance()
-                return
-            }
-            isWorking = true
-            Task {
-                let enabled: Bool = await session.setLockEnabled(true)
-                isWorking = false
-                if enabled {
-                    advance()
-                }
+            } else {
+                enablePlaceReminder(\.nearPickupReminderEnabled, needsHome: false)
             }
         case .done:
             session.finishOnboarding()
@@ -227,7 +256,7 @@ struct OnboardingScreen: View {
         case .number: number
         case .carriers: carriers
         case .notifications: notificationStep
-        case .security: security
+        case .places: placesStep
         case .done: done
         }
     }
@@ -476,27 +505,8 @@ struct OnboardingScreen: View {
         VStack(alignment: .leading, spacing: 22) {
             heading(L("Bądź na bieżąco"),
                     L("Dostaniesz powiadomienie, gdy kurier wyjedzie, paczka trafi do automatu albo kończy się termin odbioru."))
-            VStack(alignment: .leading, spacing: 6) {
-                HStack(spacing: 8) {
-                    AppMark(size: 22)
-                    Text("Multi Parcels")
-                        .font(DSFont.secondaryStrong)
-                        .foregroundStyle(DS.text2)
-                    Spacer()
-                    Text(L("teraz"))
-                        .font(DSFont.secondary)
-                        .foregroundStyle(DS.text3)
-                }
-                Text(L("Buty zimowe: gotowa do odbioru"))
-                    .font(DSFont.rowTitleStrong)
-                    .foregroundStyle(DS.text)
-                Text(L("InPost · WAW123M · odbierz do jutra, 18:00"))
-                    .font(DSFont.body)
-                    .foregroundStyle(DS.text2)
-            }
-            .padding(14)
-            .dsCard()
-            .accessibilityElement(children: .combine)
+            notificationPreview(title: L("Buty zimowe: gotowa do odbioru"),
+                                text: L("InPost · WAW123M · odbierz do jutra, 18:00"))
             if notifications == .authorized || notifications == .provisional {
                 Label(L("Powiadomienia są włączone"), systemImage: "checkmark.circle.fill")
                     .font(DSFont.rowTitle)
@@ -506,31 +516,200 @@ struct OnboardingScreen: View {
                     .font(DSFont.rowTitle)
                     .foregroundStyle(DS.amberText)
             }
-            Text(L("O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu."))
+            Text(L("O czym i dla których numerów powiadamiać, ustawisz później."))
                 .font(DSFont.secondary)
                 .foregroundStyle(DS.text3)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
 
-    private var security: some View {
-        VStack(alignment: .leading, spacing: 22) {
-            Image(systemName: session.biometry.symbol)
-                .font(.system(size: 54, weight: .light))
-                .foregroundStyle(store.device.appLockEnabled ? DS.green : DS.accent)
-                .padding(.top, 12)
-                .accessibilityHidden(true)
-            heading(L("Zablokuj aplikację"),
-                    L("Kod odbioru działa jak klucz do paczki. Z blokadą aplikację otworzysz tylko Ty: przez \(session.biometry.name)."))
-            if store.device.appLockEnabled {
-                Label(L("Blokada jest włączona"), systemImage: "checkmark.circle.fill")
-                    .font(DSFont.rowTitle)
-                    .foregroundStyle(DS.green)
+    /// Podgląd powiadomienia: nagłówek z nazwą aplikacji, tytuł i treść.
+    private func notificationPreview(title: String, text: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
+                AppMark(size: 22)
+                Text("Multi Parcels")
+                    .font(DSFont.secondaryStrong)
+                    .foregroundStyle(DS.text2)
+                Spacer()
+                Text(L("teraz"))
+                    .font(DSFont.secondary)
+                    .foregroundStyle(DS.text3)
             }
-            Text(L("Blokadę i czas, po którym wraca, zmienisz w Ustawieniach."))
+            Text(title)
+                .font(DSFont.rowTitleStrong)
+                .foregroundStyle(DS.text)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(text)
+                .font(DSFont.body)
+                .foregroundStyle(DS.text2)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .dsCard()
+        .accessibilityElement(children: .combine)
+    }
+
+    // MARK: Przypomnienia o miejscu
+
+    private var placesStep: some View {
+        VStack(alignment: .leading, spacing: 22) {
+            heading(L("Odbierz paczkę po drodze"),
+                    L("Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu."))
+            // Podgląd składa ten sam kod, który zakłada prawdziwe przypomnienia.
+            if let reminder = OnboardingDemo.placeReminder(now: Date()) {
+                notificationPreview(title: reminder.title, text: reminder.body)
+            }
+            VStack(spacing: 0) {
+                placeToggle("mappin.and.ellipse", L("W pobliżu punktu odbioru"),
+                            isOn: placeBinding(\.nearPickupReminderEnabled, needsHome: false))
+                Hairline()
+                    .padding(.leading, 50)
+                placeToggle("house", L("Po powrocie do domu"),
+                            isOn: placeBinding(\.homeReminderEnabled, needsHome: true))
+                if store.settings.homeReminderEnabled {
+                    Hairline()
+                        .padding(.leading, 50)
+                    homeRow
+                }
+            }
+            .dsCard()
+            placeWarnings
+            Text(L("Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu."))
                 .font(DSFont.secondary)
                 .foregroundStyle(DS.text3)
                 .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func placeToggle(_ symbol: String, _ title: String, isOn: Binding<Bool>) -> some View {
+        Toggle(isOn: isOn) {
+            HStack(spacing: 12) {
+                Image(systemName: symbol)
+                    .font(DSFont.rowTitle)
+                    .foregroundStyle(DS.accent)
+                    .frame(width: 24)
+                Text(title)
+                    .font(DSFont.rowTitle)
+                    .foregroundStyle(DS.text)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .tint(DS.accentFill)
+        .disabled(isWorking)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+    }
+
+    /// Wskazany dom z promieniem; dotknięcie otwiera mapę.
+    private var homeRow: some View {
+        Button {
+            showsHome = true
+        } label: {
+            HStack(spacing: 12) {
+                Text(L("Dom"))
+                    .font(DSFont.rowTitle)
+                    .foregroundStyle(DS.text)
+                    .padding(.leading, 36)
+                Spacer(minLength: 8)
+                Text(homeText)
+                    .font(DSFont.body)
+                    .foregroundStyle(store.homePlace == nil ? DS.amberText : DS.text2)
+                    .lineLimit(1)
+                Image(systemName: "chevron.right")
+                    .font(Font.caption.weight(.semibold))
+                    .foregroundStyle(DS.text4)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var homeText: String {
+        guard let home = store.homePlace else { return L("Nie ustawiono") }
+        return (home.label ?? L("Zapisana pozycja")) + " · " + Phrases.distance(Double(store.settings.homeRadius))
+    }
+
+    /// Co stoi na przeszkodzie włączonym przypomnieniom: brak zgody na lokalizację albo na powiadomienia.
+    @ViewBuilder
+    private var placeWarnings: some View {
+        if placesOn {
+            if location.access == .denied {
+                systemSettingsWarning(L("Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia"), symbol: "location.slash")
+            } else if location.access == .allowed, !location.isPrecise {
+                systemSettingsWarning(L("Włączona jest tylko przybliżona lokalizacja, a przypomnienia wymagają dokładnej — otwórz Ustawienia"),
+                                      symbol: "scope")
+            }
+            if notifications == .denied {
+                systemSettingsWarning(L("Powiadomienia są wyłączone w ustawieniach systemu."), symbol: "bell.slash")
+            }
+        }
+    }
+
+    private func systemSettingsWarning(_ text: String, symbol: String) -> some View {
+        Button {
+            if let url = URL(string: UIApplication.openSettingsURLString) {
+                openURL(url)
+            }
+        } label: {
+            Label(text, systemImage: symbol)
+                .font(DSFont.rowTitle)
+                .foregroundStyle(DS.amberText)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func placeBinding(_ keyPath: WritableKeyPath<AppSettings, Bool>, needsHome: Bool) -> Binding<Bool> {
+        Binding(
+            get: { store.settings[keyPath: keyPath] },
+            set: { isOn in
+                if isOn {
+                    enablePlaceReminder(keyPath, needsHome: needsHome)
+                } else {
+                    store.updateSettings { settings in
+                        settings[keyPath: keyPath] = false
+                    }
+                }
+            }
+        )
+    }
+
+    /// Włącza przypomnienie i prosi o to, czego ono potrzebuje: zgodę na powiadomienia (jeśli pytanie jeszcze
+    /// nie padło) i na lokalizację. Dom trzeba jeszcze wskazać — mapa otwiera się dopiero, gdy wiadomo, co
+    /// użytkownik odpowiedział na pytanie o lokalizację, żeby mogła zacząć od pozycji telefonu.
+    private func enablePlaceReminder(_ keyPath: WritableKeyPath<AppSettings, Bool>, needsHome: Bool) {
+        store.updateSettings { settings in
+            settings[keyPath: keyPath] = true
+        }
+        // Tryb demonstracyjny niczego nie zakłada, więc o nic nie pyta.
+        guard !store.isDemo else {
+            if needsHome, store.homePlace == nil {
+                showsHome = true
+            }
+            return
+        }
+        isWorking = true
+        Task {
+            if notifications == .notDetermined {
+                _ = await AppEnvironment.shared.poster.requestAuthorization()
+                notifications = await AppEnvironment.shared.poster.authorizationStatus()
+            }
+            if location.access == .undetermined {
+                location.requestAccessIfNeeded()
+                let asked: Date = Date()
+                while location.access == .undetermined, Date().timeIntervalSince(asked) < 120 {
+                    try? await Task.sleep(for: .milliseconds(300))
+                }
+            }
+            isWorking = false
+            if needsHome, store.homePlace == nil, store.settings.homeReminderEnabled, flow.step == .places {
+                showsHome = true
+            }
         }
     }
 
@@ -550,9 +729,9 @@ struct OnboardingScreen: View {
                         on: Phrases.accounts(accounts), off: L("Przewoźników połączysz w zakładce Konta"))
                 summary(isOn: notifications == .authorized || notifications == .provisional,
                         on: L("Powiadomienia są włączone"), off: L("Powiadomienia włączysz w Ustawieniach"))
-                if session.biometry.isAvailable {
-                    summary(isOn: store.device.appLockEnabled,
-                            on: L("Blokada jest włączona"), off: L("Blokadę włączysz w Ustawieniach"))
+                if context.placesAvailable {
+                    summary(isOn: placesOn,
+                            on: L("Przypomnienia o miejscu są włączone"), off: L("Przypomnienia o miejscu włączysz w Ustawieniach"))
                 }
             }
             .padding(16)
@@ -588,7 +767,7 @@ struct OnboardingScreen: View {
         case "onboarding-number": target = .number
         case "onboarding-carriers": target = .carriers
         case "onboarding-notifications": target = .notifications
-        case "onboarding-security": target = .security
+        case "onboarding-places": target = .places
         case "onboarding-done": target = .done
         default: target = .welcome
         }

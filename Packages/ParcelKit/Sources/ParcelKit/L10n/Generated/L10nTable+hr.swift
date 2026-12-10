@@ -86,6 +86,8 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Aplikacija nema pristup lokaciji pa ne može provjeriti jeste li kod paketomata.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Aplikacija nema pristup lokaciji. Uključite ga u postavkama sustava ili unesite adresu.
+Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
+Aplikacija će vas podsjetiti na paket koji čeka kad budete blizu mjesta preuzimanja ili kad se vratite kući.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Aplikacija koristi jezik telefona, a ako ga ne podržava, engleski.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -128,14 +130,8 @@ Blokada aplikacji
 Zaključavanje aplikacije
 Blokada chroni to, co widać po otwarciu aplikacji. Powiadomienia i ekran samochodu są poza nią — tu wybierasz, czy mogą pokazywać kody odbioru. Widżet nigdy ich nie pokazuje.
 Zaključavanje štiti ono što se vidi nakon otvaranja aplikacije. Obavijesti i zaslon automobila izvan su njega: ovdje birate smiju li prikazivati kodove za preuzimanje. Widget ih nikad ne prikazuje.
-Blokada jest włączona
-Zaključavanje je uključeno
 Blokada kodem urządzenia
 Zaključavanje šifrom uređaja
-Blokadę i czas, po którym wraca, zmienisz w Ustawieniach.
-Zaključavanje i vrijeme nakon kojeg se ponovno uključuje možete promijeniti u Postavkama.
-Blokadę włączysz w Ustawieniach
-Zaključavanje možete uključiti u Postavkama
 Blokuj ponownie
 Ponovno zaključaj
 Brak dostępnej drogi śledzenia %@ po numerze
@@ -440,8 +436,6 @@ Kod nadania
 Kôd za slanje
 Kod odbioru
 Kôd za preuzimanje
-Kod odbioru działa jak klucz do paczki. Z blokadą aplikację otworzysz tylko Ty: przez %@.
-Kôd za preuzimanje je poput ključa paketa. Uz zaključavanje aplikaciju možete otvoriti samo vi: %@.
 Kod odbioru w treści powiadomienia
 Kôd za preuzimanje u tekstu obavijesti
 Kod odbioru: %@
@@ -694,8 +688,8 @@ Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie 
 Broj ostaje u aplikaciji i, ako želite, u vašem iCloudu. Nikome ga ne šaljemo.
 O aplikacji
 O aplikaciji
-O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-O čemu i za koje brojeve želite obavijesti, možete postaviti kasnije. Tu su i podsjetnici kad ste blizu mjesta preuzimanja ili kad se vratite kući.
+O czym i dla których numerów powiadamiać, ustawisz później.
+O čemu i za koje brojeve želite obavijesti, možete postaviti kasnije.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka nije prihvatio zahtjev za SMS kôd - provjerite telefonski broj
 Obiektyw z USA
@@ -732,6 +726,8 @@ Odbierz dziś do %@
 Preuzmite danas do %@
 Odbierz paczkę
 Preuzmite paket
+Odbierz paczkę po drodze
+Preuzmite paket usput
 Odbiorca
 Primatelj
 Odbiorca ma czas do
@@ -788,6 +784,8 @@ Ogranicz animacje
 Smanji kretanje
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Dijalozi sustava (dopuštenja, list dijeljenja) koriste jezik postavljen za aplikaciju u postavkama iPhonea.
+Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
+Područja nadzire sustav: aplikacija ne prati vaš položaj. Kućna adresa ostaje isključivo na ovom uređaju.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Neobavezno. Podaci aplikacije s developer.ups.com (proizvod Tracking). UPS ih izdaje samo vlasnicima broja računa pošiljatelja.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -1084,6 +1082,10 @@ Przykładowe paczki zamiast Twoich. Twoje dane zostają nietknięte, a aplikacja
 Ogledni paketi umjesto vaših. Vaši podaci ostaju netaknuti, a aplikacija se ne spaja na mrežu.
 Przypomnienia o miejscu
 Lokacijski podsjetnici
+Przypomnienia o miejscu są włączone
+Lokacijski podsjetnici su uključeni
+Przypomnienia o miejscu włączysz w Ustawieniach
+Lokacijske podsjetnike možete uključiti u Postavkama
 Przypomnienie o czekającej paczce
 Podsjetnik na paket koji čeka
 Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
@@ -1514,14 +1516,14 @@ Włącz blokadę Multi Parcels
 Uključite zaključavanje za Multi Parcels
 Włącz powiadomienia
 Uključi obavijesti
+Włącz przypomnienia
+Uključi podsjetnike
 Włączona jest tylko przybliżona lokalizacja, a przypomnienia wymagają dokładnej — otwórz Ustawienia
 Uključena je samo približna lokacija, a podsjetnici traže točnu - otvori Postavke
 Włączone
 Uključeno
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Za tjedan dana ova verzija aplikacije Multi Parcels prestat će se pokretati. Instalirajte novi build iz Xcodea.
-Zablokuj aplikację
-Zaključajte aplikaciju
 Zacznij od numeru telefonu
 Počnite s telefonskim brojem
 Zacznij pisać adres i wybierz go z podpowiedzi.

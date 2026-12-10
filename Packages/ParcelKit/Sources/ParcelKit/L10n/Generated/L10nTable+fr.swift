@@ -86,6 +86,8 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 L’app n’a pas accès à votre position et ne peut donc pas vérifier que vous êtes devant la consigne.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 L’app n’a pas accès à votre position. Activez l’accès dans les réglages du système ou saisissez l’adresse.
+Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
+L’app vous rappelle qu’un colis vous attend quand vous êtes près du point de retrait ou à votre retour au domicile.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 L’app utilise la langue du téléphone ou, si elle n’est pas disponible, l’anglais.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -128,14 +130,8 @@ Blokada aplikacji
 Verrouillage de l’app
 Blokada chroni to, co widać po otwarciu aplikacji. Powiadomienia i ekran samochodu są poza nią — tu wybierasz, czy mogą pokazywać kody odbioru. Widżet nigdy ich nie pokazuje.
 Le verrouillage protège ce qui s’affiche à l’ouverture de l’app. Les notifications et l’écran de la voiture n’en font pas partie : choisissez ici s’ils peuvent afficher les codes de retrait. Le widget ne les affiche jamais.
-Blokada jest włączona
-Verrouillage activé
 Blokada kodem urządzenia
 Verrouillage par code
-Blokadę i czas, po którym wraca, zmienisz w Ustawieniach.
-Vous pourrez modifier le verrouillage et son délai dans Réglages.
-Blokadę włączysz w Ustawieniach
-Activez le verrouillage dans Réglages
 Blokuj ponownie
 Reverrouiller
 Brak dostępnej drogi śledzenia %@ po numerze
@@ -440,8 +436,6 @@ Kod nadania
 Code de dépôt
 Kod odbioru
 Code de retrait
-Kod odbioru działa jak klucz do paczki. Z blokadą aplikację otworzysz tylko Ty: przez %@.
-Le code de retrait est la clé de votre colis. Avec le verrouillage, vous seul pouvez ouvrir l’app : par %@.
 Kod odbioru w treści powiadomienia
 Code de retrait dans les notifications
 Kod odbioru: %@
@@ -694,8 +688,8 @@ Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie 
 Le numéro reste dans l’app et, si vous le souhaitez, dans votre iCloud. Nous ne l’envoyons à personne.
 O aplikacji
 À propos
-O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Vous choisirez plus tard les événements et les numéros à notifier. Il existe aussi des rappels à l’approche d’un point de retrait ou à votre retour au domicile.
+O czym i dla których numerów powiadamiać, ustawisz później.
+Vous choisirez plus tard les événements et les numéros à notifier.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka a refusé la demande de code SMS : vérifiez le numéro de téléphone
 Obiektyw z USA
@@ -732,6 +726,8 @@ Odbierz dziś do %@
 Jusqu’à %@ aujourd’hui
 Odbierz paczkę
 Retirez votre colis
+Odbierz paczkę po drodze
+Retirez votre colis en chemin
 Odbiorca
 Destinataire
 Odbiorca ma czas do
@@ -788,6 +784,8 @@ Ogranicz animacje
 Réduire les animations
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Les fenêtres système (autorisations, feuille de partage) utilisent la langue définie pour l’app dans les réglages de l’iPhone.
+Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
+C’est le système qui surveille les zones : l’app ne suit pas votre position. L’adresse du domicile reste uniquement sur cet appareil.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Facultatif. Identifiants d’application de developer.ups.com (produit Tracking) : UPS ne les délivre qu’aux titulaires d’un numéro de compte expéditeur.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -1084,6 +1082,10 @@ Przykładowe paczki zamiast Twoich. Twoje dane zostają nietknięte, a aplikacja
 Des colis d’exemple à la place des vôtres. Vos données restent intactes et l’app ne se connecte pas au réseau.
 Przypomnienia o miejscu
 Rappels selon le lieu
+Przypomnienia o miejscu są włączone
+Rappels selon le lieu activés
+Przypomnienia o miejscu włączysz w Ustawieniach
+Activez les rappels selon le lieu dans Réglages
 Przypomnienie o czekającej paczce
 Rappel : colis en attente
 Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
@@ -1514,14 +1516,14 @@ Włącz blokadę Multi Parcels
 Activer le verrouillage de Multi Parcels
 Włącz powiadomienia
 Activer les notifications
+Włącz przypomnienia
+Activer les rappels
 Włączona jest tylko przybliżona lokalizacja, a przypomnienia wymagają dokładnej — otwórz Ustawienia
 Seule la position approximative est activée, or les rappels exigent la position exacte : ouvrir Réglages
 Włączone
 Oui
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Dans une semaine, cette version de Multi Parcels ne se lancera plus. Installez un nouveau build depuis Xcode.
-Zablokuj aplikację
-Verrouillez l’app
 Zacznij od numeru telefonu
 Commencez par votre numéro de téléphone
 Zacznij pisać adres i wybierz go z podpowiedzi.

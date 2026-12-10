@@ -86,6 +86,8 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Appen har ikke adgang til din lokalitet og kan derfor ikke tjekke, om du står ved pakkeboksen.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Appen har ikke adgang til din lokalitet. Slå adgangen til i systemindstillingerne, eller indtast en adresse.
+Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
+Appen minder dig om en ventende pakke, når du er i nærheden af afhentningsstedet eller kommer hjem.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Appen bruger telefonens sprog eller engelsk, hvis den ikke kan sproget.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -128,14 +130,8 @@ Blokada aplikacji
 Applås
 Blokada chroni to, co widać po otwarciu aplikacji. Powiadomienia i ekran samochodu są poza nią — tu wybierasz, czy mogą pokazywać kody odbioru. Widżet nigdy ich nie pokazuje.
 Låsen beskytter det, du ser, når appen er åben. Notifikationer og bilens skærm er ikke omfattet. Her vælger du, om de må vise afhentningskoder. Widgetten viser dem aldrig.
-Blokada jest włączona
-Låsen er slået til
 Blokada kodem urządzenia
 Lås med enhedens kode
-Blokadę i czas, po którym wraca, zmienisz w Ustawieniach.
-Låsen, og hvor hurtigt den slår til igen, kan du ændre i Indstillinger.
-Blokadę włączysz w Ustawieniach
-Låsen slår du til i Indstillinger
 Blokuj ponownie
 Lås igen
 Brak dostępnej drogi śledzenia %@ po numerze
@@ -440,8 +436,6 @@ Kod nadania
 Indleveringskode
 Kod odbioru
 Afhentningskode
-Kod odbioru działa jak klucz do paczki. Z blokadą aplikację otworzysz tylko Ty: przez %@.
-En afhentningskode er som en nøgle til pakken. Med låsen kan kun du åbne appen: med %@.
 Kod odbioru w treści powiadomienia
 Afhentningskode i notifikationsteksten
 Kod odbioru: %@
@@ -694,8 +688,8 @@ Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie 
 Nummeret bliver i appen og, hvis du vil, i din iCloud. Vi sender det ikke til nogen.
 O aplikacji
 Om appen
-O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Hvad du vil have besked om og for hvilke numre, vælger du senere. Du kan også få påmindelser, når du er i nærheden af et afhentningssted eller kommer hjem.
+O czym i dla których numerów powiadamiać, ustawisz później.
+Hvad du vil have besked om og for hvilke numre, vælger du senere.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka afviste anmodningen om en SMS-kode - tjek telefonnummeret
 Obiektyw z USA
@@ -732,6 +726,8 @@ Odbierz dziś do %@
 Hent senest i dag kl. %@
 Odbierz paczkę
 Hent din pakke
+Odbierz paczkę po drodze
+Hent pakken på vejen
 Odbiorca
 Modtager
 Odbiorca ma czas do
@@ -788,6 +784,8 @@ Ogranicz animacje
 Reducer bevægelse
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Systemdialoger (tilladelser, delingsarket) bruger det sprog, der er valgt for appen i Indstillinger på iPhone.
+Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
+Systemet holder øje med områderne: Appen sporer ikke din position. Din hjemmeadresse bliver kun på denne enhed.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Valgfrit. Appens adgangsoplysninger fra developer.ups.com (produktet Tracking). UPS udsteder dem kun til indehavere af et afsenderkontonummer.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -1084,6 +1082,10 @@ Przykładowe paczki zamiast Twoich. Twoje dane zostają nietknięte, a aplikacja
 Eksempelpakker i stedet for dine egne. Dine data forbliver urørte, og appen opretter ikke forbindelse til nettet.
 Przypomnienia o miejscu
 Lokalitetspåmindelser
+Przypomnienia o miejscu są włączone
+Lokalitetspåmindelser er slået til
+Przypomnienia o miejscu włączysz w Ustawieniach
+Lokalitetspåmindelser slår du til i Indstillinger
 Przypomnienie o czekającej paczce
 Påmindelse om ventende pakke
 Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
@@ -1514,14 +1516,14 @@ Włącz blokadę Multi Parcels
 Slå låsen i Multi Parcels til
 Włącz powiadomienia
 Slå notifikationer til
+Włącz przypomnienia
+Slå påmindelser til
 Włączona jest tylko przybliżona lokalizacja, a przypomnienia wymagają dokładnej — otwórz Ustawienia
 Kun omtrentlig lokalitet er slået til, og påmindelser kræver præcis lokalitet - åbn Indstillinger
 Włączone
 Til
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Om en uge kan denne version af Multi Parcels ikke længere åbnes. Installer et nyt build fra Xcode.
-Zablokuj aplikację
-Lås appen
 Zacznij od numeru telefonu
 Start med et telefonnummer
 Zacznij pisać adres i wybierz go z podpowiedzi.

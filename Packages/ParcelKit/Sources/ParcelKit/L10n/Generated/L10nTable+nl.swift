@@ -86,6 +86,8 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 De app heeft geen toegang tot je locatie en kan dus niet controleren of je bij de automaat staat.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 De app heeft geen toegang tot je locatie. Schakel die in via de systeeminstellingen of voer een adres in.
+Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
+De app herinnert je aan een pakket dat klaarligt wanneer je in de buurt van het afhaalpunt bent of thuiskomt.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 De app gebruikt de taal van je telefoon, of Engels als die taal niet beschikbaar is.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -128,14 +130,8 @@ Blokada aplikacji
 Appvergrendeling
 Blokada chroni to, co widać po otwarciu aplikacji. Powiadomienia i ekran samochodu są poza nią — tu wybierasz, czy mogą pokazywać kody odbioru. Widżet nigdy ich nie pokazuje.
 De vergrendeling beschermt wat je ziet nadat de app is geopend. Meldingen en het autoscherm vallen daarbuiten. Hier kies je of ze afhaalcodes mogen tonen. De widget toont ze nooit.
-Blokada jest włączona
-De vergrendeling staat aan
 Blokada kodem urządzenia
 Vergrendeling met toegangscode
-Blokadę i czas, po którym wraca, zmienisz w Ustawieniach.
-De vergrendeling, en na hoelang die weer ingaat, wijzig je in Instellingen.
-Blokadę włączysz w Ustawieniach
-Vergrendeling schakel je in via Instellingen
 Blokuj ponownie
 Vergrendel opnieuw
 Brak dostępnej drogi śledzenia %@ po numerze
@@ -440,8 +436,6 @@ Kod nadania
 Verzendcode
 Kod odbioru
 Afhaalcode
-Kod odbioru działa jak klucz do paczki. Z blokadą aplikację otworzysz tylko Ty: przez %@.
-Een afhaalcode is de sleutel tot je pakket. Met de vergrendeling open alleen jij de app: met %@.
 Kod odbioru w treści powiadomienia
 Afhaalcode in meldingstekst
 Kod odbioru: %@
@@ -694,8 +688,8 @@ Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie 
 Het nummer blijft in de app en, als je dat wilt, in je iCloud. We sturen het naar niemand.
 O aplikacji
 Over de app
-O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Waarover en voor welke nummers je meldingen krijgt, stel je later in. Er zijn ook herinneringen voor als je in de buurt van een afhaalpunt bent of thuiskomt.
+O czym i dla których numerów powiadamiać, ustawisz później.
+Waarover en voor welke nummers je meldingen krijgt, stel je later in.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka heeft het verzoek om een sms-code niet geaccepteerd - controleer het telefoonnummer
 Obiektyw z USA
@@ -732,6 +726,8 @@ Odbierz dziś do %@
 Vandaag afhalen tot %@
 Odbierz paczkę
 Haal je pakket af
+Odbierz paczkę po drodze
+Haal je pakket onderweg op
 Odbiorca
 Ontvanger
 Odbiorca ma czas do
@@ -788,6 +784,8 @@ Ogranicz animacje
 Verminder beweging
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Systeemvensters (toestemmingen, het deelmenu) gebruiken de taal die voor de app is ingesteld in Instellingen op je iPhone.
+Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
+Het systeem bewaakt de gebieden: de app volgt je positie niet. Je thuisadres blijft uitsluitend op dit apparaat.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Optioneel. Appgegevens van developer.ups.com (product Tracking). UPS verstrekt ze alleen aan houders van een verzendaccountnummer.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -1084,6 +1082,10 @@ Przykładowe paczki zamiast Twoich. Twoje dane zostają nietknięte, a aplikacja
 Voorbeeldpakketten in plaats van die van jou. Je gegevens blijven onaangetast en de app maakt geen verbinding met het netwerk.
 Przypomnienia o miejscu
 Locatieherinneringen
+Przypomnienia o miejscu są włączone
+Locatieherinneringen staan aan
+Przypomnienia o miejscu włączysz w Ustawieniach
+Locatieherinneringen schakel je in via Instellingen
 Przypomnienie o czekającej paczce
 Herinnering aan pakket dat klaarligt
 Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
@@ -1514,14 +1516,14 @@ Włącz blokadę Multi Parcels
 Schakel vergrendeling van Multi Parcels in
 Włącz powiadomienia
 Schakel meldingen in
+Włącz przypomnienia
+Schakel herinneringen in
 Włączona jest tylko przybliżona lokalizacja, a przypomnienia wymagają dokładnej — otwórz Ustawienia
 Alleen locatie bij benadering staat aan, maar herinneringen hebben de exacte locatie nodig - open Instellingen
 Włączone
 Aan
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Over een week start deze versie van Multi Parcels niet meer. Installeer een nieuwe build vanuit Xcode.
-Zablokuj aplikację
-Vergrendel de app
 Zacznij od numeru telefonu
 Begin met een telefoonnummer
 Zacznij pisać adres i wybierz go z podpowiedzi.

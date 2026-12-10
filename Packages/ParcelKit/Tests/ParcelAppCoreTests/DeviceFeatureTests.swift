@@ -194,12 +194,14 @@ import ParcelKit
 
 @Suite struct OnboardingTests {
     typealias Step = OnboardingFlow.Step
-    let full = OnboardingFlow.Context(hasNumber: true, lockAvailable: true)
-    let bare = OnboardingFlow.Context(hasNumber: false, lockAvailable: false)
+    let full = OnboardingFlow.Context(hasNumber: true, placesAvailable: true)
+    let bare = OnboardingFlow.Context(hasNumber: false, placesAvailable: false)
 
     @Test func stepsDependOnContext() {
-        #expect(OnboardingFlow.steps(full) == [.welcome, .tryIt, .number, .carriers, .notifications, .security, .done])
+        #expect(OnboardingFlow.steps(full) == [.welcome, .tryIt, .number, .carriers, .notifications, .places, .done])
         #expect(OnboardingFlow.steps(bare) == [.welcome, .tryIt, .number, .notifications, .done])
+        // Blokada aplikacji nie jest krokiem samouczka — włącza się ją w ustawieniach.
+        #expect(!Step.allCases.contains { $0.rawValue == "security" })
     }
 
     @Test func walksForwardAndBack() {
@@ -237,7 +239,29 @@ import ParcelKit
         #expect(flow.index(full) == 3 && flow.count(full) == 7)
         flow.advance(full)
         flow.advance(full)
-        #expect(flow.step == .security)
+        #expect(flow.step == .places)
+        // Lokalizacja zablokowana na urządzeniu: ekran przypomnień o miejscu jest pomijany.
+        var restricted = OnboardingFlow()
+        let noPlaces = OnboardingFlow.Context(hasNumber: true, placesAvailable: false)
+        while restricted.step != .notifications {
+            restricted.advance(noPlaces)
+        }
+        restricted.advance(noPlaces)
+        #expect(restricted.step == .done)
+    }
+
+    @Test func placeReminderPreviewIsTheRealReminder() throws {
+        let reminder = try #require(OnboardingDemo.placeReminder(now: testNow, calendar: testCalendar))
+        #expect(reminder.kind == .placeReminder)
+        #expect(reminder.title == LN("parcels.waiting.nearby", 1))
+        let lines = reminder.body.split(separator: "\n").map(String.init)
+        #expect(lines.count == 3 && lines[0] == "InPost · WAW123M" && lines[1] == L("Buty zimowe"))
+        #expect(lines[2].contains("18:00"))
+        #expect(reminder.region?.radius == Double(AppSettings().nearPickupRadius))
+        let english = try #require(L10n.$override.withValue(.en) {
+            OnboardingDemo.placeReminder(now: testNow, calendar: testCalendar)
+        })
+        #expect(english.title != reminder.title && english.body.contains("Winter"))
     }
 
     @Test func shownOnlyOnFirstLaunch() {

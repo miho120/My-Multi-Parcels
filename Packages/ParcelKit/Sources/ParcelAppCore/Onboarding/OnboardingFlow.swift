@@ -13,8 +13,8 @@ public struct OnboardingFlow: Equatable, Sendable {
         /// Logowanie do przewoźników dla dodanego numeru.
         case carriers
         case notifications
-        /// Blokada Face ID / Touch ID.
-        case security
+        /// Przypomnienia w pobliżu punktu odbioru i po powrocie do domu.
+        case places
         case done
 
         public var id: String { rawValue }
@@ -24,12 +24,13 @@ public struct OnboardingFlow: Equatable, Sendable {
     public struct Context: Equatable, Sendable {
         /// Użytkownik ma już numer telefonu (dodał go w samouczku albo wcześniej).
         public var hasNumber: Bool
-        /// Urządzenie ma biometrię albo kod — inaczej ekran blokady nie ma sensu.
-        public var lockAvailable: Bool
+        /// Aplikacja może prosić o lokalizację — inaczej (np. przy ograniczeniach urządzenia) ekran przypomnień
+        /// o miejscu nie ma sensu.
+        public var placesAvailable: Bool
 
-        public init(hasNumber: Bool, lockAvailable: Bool) {
+        public init(hasNumber: Bool, placesAvailable: Bool) {
             self.hasNumber = hasNumber
-            self.lockAvailable = lockAvailable
+            self.placesAvailable = placesAvailable
         }
     }
 
@@ -37,12 +38,12 @@ public struct OnboardingFlow: Equatable, Sendable {
 
     public init() {}
 
-    /// Ekrany do przejścia: logowanie do przewoźników wymaga numeru, blokada — zabezpieczonego urządzenia.
+    /// Ekrany do przejścia: logowanie do przewoźników wymaga numeru, przypomnienia o miejscu — dostępu do lokalizacji.
     public static func steps(_ context: Context) -> [Step] {
         Step.allCases.filter { step in
             switch step {
             case .carriers: return context.hasNumber
-            case .security: return context.lockAvailable
+            case .places: return context.placesAvailable
             default: return true
             }
         }
@@ -141,5 +142,27 @@ public enum OnboardingDemo {
                 parcel.deliveredAt = now
             }, caption: L("Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.")),
         ]
+    }
+
+    /// Przypomnienie o przykładowej paczce w pobliżu punktu odbioru — dokładnie takie, jakie założyłaby aplikacja,
+    /// bo składa je ten sam kod co prawdziwe. Samouczek pokazuje je jako podgląd.
+    public static func placeReminder(now: Date, calendar: Calendar = .current) -> LocalNotification? {
+        var parcel = Parcel(carrier: .inpost, trackingNumber: parcelNumber, status: .readyForPickup)
+        parcel.rawStatus = "READY_TO_PICKUP"
+        parcel.statusChangedAt = now
+        parcel.deliveryMethod = .locker
+        let day = calendar.date(byAdding: .day, value: 2, to: now) ?? now.addingTimeInterval(2 * 86_400)
+        parcel.pickupDeadline = calendar.date(bySettingHour: 18, minute: 0, second: 0, of: day) ?? day
+        parcel.pickupPoint = PickupPoint(name: "WAW123M", street: "Polna 5", postalCode: "00-001", city: "Warszawa",
+                                         location: GeoPoint(latitude: 52.2180, longitude: 21.0150))
+        let tracked = TrackedParcel(parcel: parcel, accountIDs: ["onboarding"], firstSeenAt: now)
+        var settings = AppSettings()
+        settings.notificationsEnabled = true
+        settings.nearPickupReminderEnabled = true
+        settings.homeReminderEnabled = false
+        let override = ParcelOverride(id: tracked.id, customName: L("Buty zimowe"))
+        return NotificationPlanner.placeReminders(parcels: [tracked], overrides: [tracked.id: override],
+                                                  resolver: ProfileResolver(profiles: [], accounts: [], manual: []),
+                                                  settings: settings, home: nil, now: now, calendar: calendar).first
     }
 }

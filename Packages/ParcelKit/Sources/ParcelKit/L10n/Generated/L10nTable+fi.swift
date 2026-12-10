@@ -86,6 +86,8 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Sovelluksella ei ole pääsyä sijaintiin, joten se ei voi tarkistaa, oletko automaatin luona.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Sovelluksella ei ole pääsyä sijaintiin. Salli se järjestelmän asetuksissa tai kirjoita osoite.
+Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
+Sovellus muistuttaa odottavasta paketista, kun olet noutopisteen lähellä tai palaat kotiin.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Sovellus käyttää puhelimen kieltä tai, jos se ei tue sitä, englantia.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -128,14 +130,8 @@ Blokada aplikacji
 Sovelluksen lukitus
 Blokada chroni to, co widać po otwarciu aplikacji. Powiadomienia i ekran samochodu są poza nią — tu wybierasz, czy mogą pokazywać kody odbioru. Widżet nigdy ich nie pokazuje.
 Lukitus suojaa sen, mikä näkyy sovelluksen avaamisen jälkeen. Ilmoitukset ja auton näyttö jäävät sen ulkopuolelle, ja tässä valitset, saavatko ne näyttää noutokoodeja. Widgetti ei näytä niitä koskaan.
-Blokada jest włączona
-Lukitus on päällä
 Blokada kodem urządzenia
 Vaadi laitteen pääsykoodi
-Blokadę i czas, po którym wraca, zmienisz w Ustawieniach.
-Lukitusta ja sen viivettä voit muuttaa Asetuksissa.
-Blokadę włączysz w Ustawieniach
-Lukituksen voit ottaa käyttöön Asetuksissa
 Blokuj ponownie
 Lukitse uudelleen
 Brak dostępnej drogi śledzenia %@ po numerze
@@ -440,8 +436,6 @@ Kod nadania
 Lähetyskoodi
 Kod odbioru
 Noutokoodi
-Kod odbioru działa jak klucz do paczki. Z blokadą aplikację otworzysz tylko Ty: przez %@.
-Noutokoodi on kuin avain pakettiin. Kun lukitus on päällä, sovelluksen voit avata vain sinä. Tunnistustapa: %@.
 Kod odbioru w treści powiadomienia
 Noutokoodi ilmoituksen tekstissä
 Kod odbioru: %@
@@ -694,8 +688,8 @@ Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie 
 Numero pysyy sovelluksessa ja halutessasi iCloudissasi. Emme lähetä sitä kenellekään.
 O aplikacji
 Tietoja sovelluksesta
-O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Voit valita myöhemmin, mistä ja minkä numeroiden osalta saat ilmoituksia. Saat halutessasi myös muistutuksen, kun olet noutopisteen lähellä tai palaat kotiin.
+O czym i dla których numerów powiadamiać, ustawisz później.
+Voit valita myöhemmin, mistä ja minkä numeroiden osalta saat ilmoituksia.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka ei hyväksynyt SMS-koodin pyyntöä - tarkista puhelinnumero
 Obiektyw z USA
@@ -732,6 +726,8 @@ Odbierz dziś do %@
 Nouda tänään %@ mennessä
 Odbierz paczkę
 Nouda paketti
+Odbierz paczkę po drodze
+Nouda paketti matkan varrelta
 Odbiorca
 Vastaanottaja
 Odbiorca ma czas do
@@ -788,6 +784,8 @@ Ogranicz animacje
 Vähennä liikettä
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Järjestelmän ikkunat (lupakyselyt, jakosivu) käyttävät kieltä, joka sovellukselle on valittu iPhonen asetuksissa.
+Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
+Alueita valvoo järjestelmä: sovellus ei seuraa sijaintiasi. Kotiosoitteesi pysyy vain tässä laitteessa.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Valinnainen. Sovelluksen tunnukset osoitteesta developer.ups.com (tuote Tracking). UPS myöntää ne vain niille, joilla on UPS:n lähettäjätilin numero.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -1084,6 +1082,10 @@ Przykładowe paczki zamiast Twoich. Twoje dane zostają nietknięte, a aplikacja
 Omien pakettiesi tilalla näkyvät esimerkkipaketit. Tietosi säilyvät koskemattomina, eikä sovellus muodosta verkkoyhteyttä.
 Przypomnienia o miejscu
 Sijaintimuistutukset
+Przypomnienia o miejscu są włączone
+Sijaintimuistutukset ovat päällä
+Przypomnienia o miejscu włączysz w Ustawieniach
+Sijaintimuistutukset voit ottaa käyttöön Asetuksissa
 Przypomnienie o czekającej paczce
 Muistutus odottavasta paketista
 Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
@@ -1514,14 +1516,14 @@ Włącz blokadę Multi Parcels
 Ota Multi Parcels -sovelluksen lukitus käyttöön
 Włącz powiadomienia
 Ota ilmoitukset käyttöön
+Włącz przypomnienia
+Ota muistutukset käyttöön
 Włączona jest tylko przybliżona lokalizacja, a przypomnienia wymagają dokładnej — otwórz Ustawienia
 Käytössä on vain likimääräinen sijainti, mutta muistutukset vaativat tarkan sijainnin - avaa Asetukset
 Włączone
 Päällä
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Viikon päästä tämä Multi Parcels -versio lakkaa käynnistymästä. Asenna uusi versio Xcodesta.
-Zablokuj aplikację
-Lukitse sovellus
 Zacznij od numeru telefonu
 Aloita puhelinnumerosta
 Zacznij pisać adres i wybierz go z podpowiedzi.

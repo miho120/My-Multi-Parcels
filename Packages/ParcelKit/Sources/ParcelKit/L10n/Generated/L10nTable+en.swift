@@ -86,6 +86,8 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 The app doesn’t have location access, so it can’t check that you’re at the parcel locker.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 The app doesn’t have location access. Turn it on in system settings or enter an address.
+Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
+The app will remind you about a waiting parcel when you’re near the pickup point or get back home.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 The app uses your phone’s language or, if it doesn’t support it, English.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -128,14 +130,8 @@ Blokada aplikacji
 App lock
 Blokada chroni to, co widać po otwarciu aplikacji. Powiadomienia i ekran samochodu są poza nią — tu wybierasz, czy mogą pokazywać kody odbioru. Widżet nigdy ich nie pokazuje.
 The lock protects what you see once the app is open. Notifications and the car screen are outside it. Here you choose whether they can show pickup codes. The widget never shows them.
-Blokada jest włączona
-The lock is on
 Blokada kodem urządzenia
 Device passcode lock
-Blokadę i czas, po którym wraca, zmienisz w Ustawieniach.
-You can change the lock, and how soon it comes back on, in Settings.
-Blokadę włączysz w Ustawieniach
-Turn on the lock later in Settings
 Blokuj ponownie
 Lock again
 Brak dostępnej drogi śledzenia %@ po numerze
@@ -440,8 +436,6 @@ Kod nadania
 Drop-off code
 Kod odbioru
 Pickup code
-Kod odbioru działa jak klucz do paczki. Z blokadą aplikację otworzysz tylko Ty: przez %@.
-A pickup code works like a key to your parcel. With the lock on, only you can open the app: %@ required.
 Kod odbioru w treści powiadomienia
 Pickup code in notification text
 Kod odbioru: %@
@@ -694,8 +688,8 @@ Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie 
 The number stays in the app and, if you like, in your iCloud. We don’t send it to anyone.
 O aplikacji
 About
-O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-You can choose later what to be notified about and for which numbers. There are also reminders for when you’re near a pickup point or get back home.
+O czym i dla których numerów powiadamiać, ustawisz później.
+You can choose later what to be notified about and for which numbers.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka didn’t accept the SMS code request - check the phone number
 Obiektyw z USA
@@ -732,6 +726,8 @@ Odbierz dziś do %@
 Collect by %@ today
 Odbierz paczkę
 Collect your parcel
+Odbierz paczkę po drodze
+Collect your parcel on the way
 Odbiorca
 Recipient
 Odbiorca ma czas do
@@ -788,6 +784,8 @@ Ogranicz animacje
 Reduce motion
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 System dialogs (permissions, the share sheet) use the language set for the app in iPhone Settings.
+Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
+The system watches the areas: the app doesn’t track your position. Your home address stays on this device only.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Optional. App credentials from developer.ups.com (Tracking product). UPS only issues them to holders of a shipper account number.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -1084,6 +1082,10 @@ Przykładowe paczki zamiast Twoich. Twoje dane zostają nietknięte, a aplikacja
 Sample parcels instead of yours. Your data stays untouched and the app doesn’t connect to the network.
 Przypomnienia o miejscu
 Location reminders
+Przypomnienia o miejscu są włączone
+Location reminders are on
+Przypomnienia o miejscu włączysz w Ustawieniach
+Turn on location reminders later in Settings
 Przypomnienie o czekającej paczce
 Reminder about a waiting parcel
 Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
@@ -1514,14 +1516,14 @@ Włącz blokadę Multi Parcels
 Turn on the Multi Parcels lock
 Włącz powiadomienia
 Turn on notifications
+Włącz przypomnienia
+Turn on reminders
 Włączona jest tylko przybliżona lokalizacja, a przypomnienia wymagają dokładnej — otwórz Ustawienia
 Only approximate location is on, and reminders need precise location - open Settings
 Włączone
 On
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 In a week this version of Multi Parcels will stop launching. Install a new build from Xcode.
-Zablokuj aplikację
-Lock the app
 Zacznij od numeru telefonu
 Start with a phone number
 Zacznij pisać adres i wybierz go z podpowiedzi.
