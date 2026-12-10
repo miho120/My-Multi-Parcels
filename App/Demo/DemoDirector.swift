@@ -186,6 +186,22 @@ final class DemoDirector {
             router.tab = .settings
             await present(screen)
         case _ where screen.hasPrefix("onboarding"):
+            if screen == "onboarding-places" || screen == "onboarding-done" {
+                // Krok przypomnień o miejscu w stanie „włączone”: oba przełączniki i wskazany dom.
+                store.updateSettings { settings in
+                    settings.nearPickupReminderEnabled = true
+                    settings.homeReminderEnabled = true
+                    settings.homeRadius = 300
+                }
+                store.setHomePlace(SavedPlace(location: GeoPoint(latitude: 52.2180, longitude: 21.0150),
+                                              label: "Polna 5, Warszawa", savedAt: Date()))
+            } else if screen == "onboarding-places-off" {
+                // Ten sam krok tak, jak widzi go nowy użytkownik: nic jeszcze nie jest włączone.
+                store.updateSettings { settings in
+                    settings.nearPickupReminderEnabled = false
+                    settings.homeReminderEnabled = false
+                }
+            }
             router.demoPresentation = screen
             session?.replayOnboarding()
         case "lock":
@@ -276,7 +292,7 @@ enum DemoScreens {
         "add", "add-filled", "add-sent",
         "share", "share-qr", "share-incoming", "list-shared", "lock",
         "onboarding", "onboarding-try", "onboarding-number", "onboarding-carriers", "onboarding-notifications",
-        "onboarding-security", "onboarding-done",
+        "onboarding-places", "onboarding-places-off", "onboarding-done",
         "empty", "empty-numbers",
     ]
 

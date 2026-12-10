@@ -86,6 +86,8 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Rakendusel pole juurdepääsu asukohale, seega ei saa see kontrollida, kas seisad pakiautomaadi juures.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Rakendusel pole juurdepääsu asukohale. Lülita see sisse süsteemi seadetes või sisesta aadress.
+Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
+Rakendus tuletab ootel pakki meelde, kui oled väljastuspunkti lähedal või jõuad koju.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Rakendus kasutab telefoni keelt, ja kui ta seda ei oska, siis inglise keelt.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -128,14 +130,8 @@ Blokada aplikacji
 Rakenduse lukk
 Blokada chroni to, co widać po otwarciu aplikacji. Powiadomienia i ekran samochodu są poza nią — tu wybierasz, czy mogą pokazywać kody odbioru. Widżet nigdy ich nie pokazuje.
 Lukk kaitseb seda, mida näeb pärast rakenduse avamist. Märguanded ja auto ekraan jäävad sellest välja - siin valid, kas need võivad uksekoode näidata. Vidin ei näita neid kunagi.
-Blokada jest włączona
-Lukk on sees
 Blokada kodem urządzenia
 Lukk seadme pääsukoodiga
-Blokadę i czas, po którym wraca, zmienisz w Ustawieniach.
-Lukku ja aega, mille järel see uuesti rakendub, saad muuta Seadetes.
-Blokadę włączysz w Ustawieniach
-Luku saad sisse lülitada Seadetes
 Blokuj ponownie
 Lukusta uuesti
 Brak dostępnej drogi śledzenia %@ po numerze
@@ -440,8 +436,6 @@ Kod nadania
 Saatmiskood
 Kod odbioru
 Uksekood
-Kod odbioru działa jak klucz do paczki. Z blokadą aplikację otworzysz tylko Ty: przez %@.
-Uksekood on nagu paki võti. Lukuga saad rakenduse avada ainult sina: seda kaitseb %@.
 Kod odbioru w treści powiadomienia
 Uksekood märguande tekstis
 Kod odbioru: %@
@@ -694,8 +688,8 @@ Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie 
 Number jääb rakendusse ja soovi korral sinu iCloudi. Me ei saada seda kellelegi.
 O aplikacji
 Rakenduse teave
-O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Mille kohta ja milliste numbrite puhul märguandeid saata, saad seadistada hiljem. Olemas on ka meeldetuletused, kui oled väljastuspunkti lähedal või jõuad koju.
+O czym i dla których numerów powiadamiać, ustawisz później.
+Mille kohta ja milliste numbrite puhul märguandeid saata, saad seadistada hiljem.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka ei võtnud SMS-koodi taotlust vastu - kontrolli telefoninumbrit
 Obiektyw z USA
@@ -732,6 +726,8 @@ Odbierz dziś do %@
 Ootab täna kuni %@
 Odbierz paczkę
 Võta pakk välja
+Odbierz paczkę po drodze
+Võta pakk möödaminnes kaasa
 Odbiorca
 Saaja
 Odbiorca ma czas do
@@ -788,6 +784,8 @@ Ogranicz animacje
 Vähenda animatsioone
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Süsteemiaknad (load, jagamisleht) on keeles, mis on rakendusele määratud iPhone’i seadetes.
+Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
+Alasid jälgib süsteem: rakendus ei jälgi sinu asukohta. Kodu aadress jääb ainult sellesse seadmesse.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Valikuline. Rakenduse andmed saidilt developer.ups.com (toode Tracking) - UPS väljastab need ainult saatja kontonumbri omanikele.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -1084,6 +1082,10 @@ Przykładowe paczki zamiast Twoich. Twoje dane zostają nietknięte, a aplikacja
 Sinu pakkide asemel näidispakid. Sinu andmed jäävad puutumata ja rakendus ei loo võrguühendust.
 Przypomnienia o miejscu
 Asukoha meeldetuletused
+Przypomnienia o miejscu są włączone
+Asukoha meeldetuletused on sees
+Przypomnienia o miejscu włączysz w Ustawieniach
+Asukoha meeldetuletused saad sisse lülitada Seadetes
 Przypomnienie o czekającej paczce
 Meeldetuletus ootava paki kohta
 Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
@@ -1514,14 +1516,14 @@ Włącz blokadę Multi Parcels
 Lülita Multi Parcelsi lukk sisse
 Włącz powiadomienia
 Lülita märguanded sisse
+Włącz przypomnienia
+Lülita meeldetuletused sisse
 Włączona jest tylko przybliżona lokalizacja, a przypomnienia wymagają dokładnej — otwórz Ustawienia
 Sees on ainult ligikaudne asukoht, aga meeldetuletused vajavad täpset - ava Seaded
 Włączone
 Sees
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Nädala pärast see Multi Parcelsi versioon enam ei käivitu. Paigalda Xcode’ist uus järk.
-Zablokuj aplikację
-Lukusta rakendus
 Zacznij od numeru telefonu
 Alusta telefoninumbrist
 Zacznij pisać adres i wybierz go z podpowiedzi.

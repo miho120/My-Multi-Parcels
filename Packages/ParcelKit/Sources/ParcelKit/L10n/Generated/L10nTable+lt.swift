@@ -86,6 +86,8 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Programai neleidžiama naudoti vietos, todėl ji negali patikrinti, ar esate prie paštomato.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Programai neleidžiama naudoti vietos. Įjunkite leidimą sistemos nustatymuose arba įveskite adresą.
+Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
+Programa primins apie laukiančią siuntą, kai būsite netoli atsiėmimo punkto arba grįšite namo.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Programa naudoja telefono kalbą, o jei jos nepalaiko, anglų.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -128,14 +130,8 @@ Blokada aplikacji
 Programos užraktas
 Blokada chroni to, co widać po otwarciu aplikacji. Powiadomienia i ekran samochodu są poza nią — tu wybierasz, czy mogą pokazywać kody odbioru. Widżet nigdy ich nie pokazuje.
 Užraktas saugo tai, kas matoma atidarius programą. Pranešimų ir automobilio ekrano jis neapima, todėl čia pasirenkate, ar juose gali būti rodomi atsiėmimo kodai. Valdiklis jų niekada nerodo.
-Blokada jest włączona
-Užraktas įjungtas
 Blokada kodem urządzenia
 Užraktas įrenginio kodu
-Blokadę i czas, po którym wraca, zmienisz w Ustawieniach.
-Užraktą ir laiką, po kurio jis vėl įsijungia, pakeisite skirtuke „Nustatymai“.
-Blokadę włączysz w Ustawieniach
-Užraktą įjungsite skirtuke „Nustatymai“
 Blokuj ponownie
 Užrakinti vėl
 Brak dostępnej drogi śledzenia %@ po numerze
@@ -440,8 +436,6 @@ Kod nadania
 Išsiuntimo kodas
 Kod odbioru
 Atsiėmimo kodas
-Kod odbioru działa jak klucz do paczki. Z blokadą aplikację otworzysz tylko Ty: przez %@.
-Atsiėmimo kodas yra tarsi siuntos raktas. Su užraktu programą atidarysite tik jūs. Atrakinimo būdas: %@.
 Kod odbioru w treści powiadomienia
 Atsiėmimo kodas pranešimo tekste
 Kod odbioru: %@
@@ -694,8 +688,8 @@ Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie 
 Numeris lieka programoje ir, jei norite, jūsų „iCloud“ paskyroje. Niekam jo nesiunčiame.
 O aplikacji
 Apie programą
-O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Apie ką ir kuriems numeriams pranešti, nustatysite vėliau. Taip pat galimi priminimai, kai būsite netoli atsiėmimo punkto arba grįšite namo.
+O czym i dla których numerów powiadamiać, ustawisz później.
+Apie ką ir kuriems numeriams pranešti, nustatysite vėliau.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 „ORLEN Paczka“ nepriėmė SMS kodo užklausos, patikrinkite telefono numerį
 Obiektyw z USA
@@ -732,6 +726,8 @@ Odbierz dziś do %@
 Atsiimkite šiandien iki %@
 Odbierz paczkę
 Atsiimkite siuntą
+Odbierz paczkę po drodze
+Atsiimkite siuntą pakeliui
 Odbiorca
 Gavėjas
 Odbiorca ma czas do
@@ -788,6 +784,8 @@ Ogranicz animacje
 Sumažinti judesį
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Sistemos langai (leidimai, bendrinimo lapas) rodomi ta kalba, kuri programai nustatyta „iPhone“ nustatymuose.
+Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
+Zonas stebi sistema: programa neseka jūsų buvimo vietos. Namų adresas lieka tik šiame įrenginyje.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Nebūtina. Programos prisijungimo duomenys iš developer.ups.com (produktas „Tracking“). „UPS“ juos išduoda tik turintiems siuntėjo paskyros numerį.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -1084,6 +1082,10 @@ Przykładowe paczki zamiast Twoich. Twoje dane zostają nietknięte, a aplikacja
 Pavyzdinės siuntos vietoj jūsų. Jūsų duomenys lieka nepaliesti, o programa nesijungia prie tinklo.
 Przypomnienia o miejscu
 Priminimai pagal vietą
+Przypomnienia o miejscu są włączone
+Priminimai pagal vietą įjungti
+Przypomnienia o miejscu włączysz w Ustawieniach
+Priminimus pagal vietą įjungsite skirtuke „Nustatymai“
 Przypomnienie o czekającej paczce
 Priminimas apie laukiančią siuntą
 Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
@@ -1514,14 +1516,14 @@ Włącz blokadę Multi Parcels
 Įjungti „Multi Parcels“ užraktą
 Włącz powiadomienia
 Įjungti pranešimus
+Włącz przypomnienia
+Įjungti priminimus
 Włączona jest tylko przybliżona lokalizacja, a przypomnienia wymagają dokładnej — otwórz Ustawienia
 Įjungta tik apytikslė vieta, o priminimams reikia tikslios: atidarykite „Nustatymus“
 Włączone
 Įjungta
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Po savaitės ši „Multi Parcels“ versija nebeatsidarys. Įdiekite naują versiją iš „Xcode“.
-Zablokuj aplikację
-Užrakinkite programą
 Zacznij od numeru telefonu
 Pradėkite nuo telefono numerio
 Zacznij pisać adres i wybierz go z podpowiedzi.

@@ -86,6 +86,8 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Aplikácia nemá prístup k polohe, takže nemôže overiť, či stojíte pri balíkomate.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Aplikácia nemá prístup k polohe. Zapnite ho v nastaveniach systému alebo zadajte adresu.
+Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
+Aplikácia vám pripomenie čakajúcu zásielku, keď budete v blízkosti výdajného miesta alebo sa vrátite domov.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Aplikácia použije jazyk telefónu, a ak ho nepodporuje, angličtinu.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -128,14 +130,8 @@ Blokada aplikacji
 Zámok aplikácie
 Blokada chroni to, co widać po otwarciu aplikacji. Powiadomienia i ekran samochodu są poza nią — tu wybierasz, czy mogą pokazywać kody odbioru. Widżet nigdy ich nie pokazuje.
 Zámok chráni to, čo vidno po otvorení aplikácie. Hlásenia a obrazovka auta sú mimo neho - tu si vyberiete, či môžu zobrazovať výdajné kódy. Widget ich nezobrazuje nikdy.
-Blokada jest włączona
-Zámok je zapnutý
 Blokada kodem urządzenia
 Zámok kódom zariadenia
-Blokadę i czas, po którym wraca, zmienisz w Ustawieniach.
-Zámok a čas, po ktorom sa znova zapne, zmeníte v Nastaveniach.
-Blokadę włączysz w Ustawieniach
-Zámok zapnete v Nastaveniach
 Blokuj ponownie
 Znova uzamknúť
 Brak dostępnej drogi śledzenia %@ po numerze
@@ -440,8 +436,6 @@ Kod nadania
 Podací kód
 Kod odbioru
 Výdajný kód
-Kod odbioru działa jak klucz do paczki. Z blokadą aplikację otworzysz tylko Ty: przez %@.
-Výdajný kód funguje ako kľúč k zásielke. So zámkom otvoríte aplikáciu len vy: cez %@.
 Kod odbioru w treści powiadomienia
 Výdajný kód v texte hlásenia
 Kod odbioru: %@
@@ -694,8 +688,8 @@ Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie 
 Číslo zostáva v aplikácii a, ak chcete, aj vo vašom iCloude. Nikomu ho neposielame.
 O aplikacji
 O aplikácii
-O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-O čom a pre ktoré čísla chcete dostávať hlásenia, nastavíte neskôr. Sú tu aj pripomienky, keď budete v blízkosti výdajného miesta alebo sa vrátite domov.
+O czym i dla których numerów powiadamiać, ustawisz później.
+O čom a pre ktoré čísla chcete dostávať hlásenia, nastavíte neskôr.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka neprijal žiadosť o SMS kód - skontrolujte telefónne číslo
 Obiektyw z USA
@@ -732,6 +726,8 @@ Odbierz dziś do %@
 Vyzdvihnite dnes do %@
 Odbierz paczkę
 Vyzdvihnite zásielku
+Odbierz paczkę po drodze
+Vyzdvihnite zásielku cestou
 Odbiorca
 Príjemca
 Odbiorca ma czas do
@@ -788,6 +784,8 @@ Ogranicz animacje
 Obmedziť animácie
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Systémové okná (povolenia, hárok zdieľania) používajú jazyk nastavený pre aplikáciu v nastaveniach iPhonu.
+Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
+Okolie stráži systém - aplikácia nesleduje vašu polohu. Adresa domova zostáva výlučne v tomto zariadení.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Voliteľné. Údaje aplikácie z developer.ups.com (produkt Tracking) - UPS ich vydáva len držiteľom čísla účtu odosielateľa.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -1084,6 +1082,10 @@ Przykładowe paczki zamiast Twoich. Twoje dane zostają nietknięte, a aplikacja
 Vzorové zásielky namiesto vašich. Vaše údaje zostanú nedotknuté a aplikácia sa nepripája k sieti.
 Przypomnienia o miejscu
 Pripomienky podľa polohy
+Przypomnienia o miejscu są włączone
+Pripomienky podľa polohy sú zapnuté
+Przypomnienia o miejscu włączysz w Ustawieniach
+Pripomienky podľa polohy zapnete v Nastaveniach
 Przypomnienie o czekającej paczce
 Pripomienka čakajúcej zásielky
 Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
@@ -1514,14 +1516,14 @@ Włącz blokadę Multi Parcels
 Zapnúť zámok Multi Parcels
 Włącz powiadomienia
 Zapnúť hlásenia
+Włącz przypomnienia
+Zapnúť pripomienky
 Włączona jest tylko przybliżona lokalizacja, a przypomnienia wymagają dokładnej — otwórz Ustawienia
 Zapnutá je len približná poloha, no pripomienky vyžadujú presnú - otvorte Nastavenia
 Włączone
 Zapnuté
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 O týždeň sa táto verzia Multi Parcels prestane spúšťať. Nahrajte nový build z Xcode.
-Zablokuj aplikację
-Uzamknite aplikáciu
 Zacznij od numeru telefonu
 Začnite telefónnym číslom
 Zacznij pisać adres i wybierz go z podpowiedzi.

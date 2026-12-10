@@ -86,6 +86,8 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Aplicația nu are acces la localizare, așa că nu poate verifica dacă sunteți lângă locker.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Aplicația nu are acces la localizare. Activați-l în configurările sistemului sau introduceți adresa.
+Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
+Aplicația vă reamintește de coletul care așteaptă când sunteți în apropierea punctului de ridicare sau când ajungeți acasă.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Aplicația folosește limba telefonului, iar dacă nu o cunoaște, engleza.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -128,14 +130,8 @@ Blokada aplikacji
 Blocarea aplicației
 Blokada chroni to, co widać po otwarciu aplikacji. Powiadomienia i ekran samochodu są poza nią — tu wybierasz, czy mogą pokazywać kody odbioru. Widżet nigdy ich nie pokazuje.
 Blocarea protejează ce se vede după deschiderea aplicației. Notificările și ecranul mașinii sunt în afara ei. Aici alegeți dacă pot afișa codurile de ridicare. Widgetul nu le afișează niciodată.
-Blokada jest włączona
-Blocarea este activată
 Blokada kodem urządzenia
 Blocare cu codul dispozitivului
-Blokadę i czas, po którym wraca, zmienisz w Ustawieniach.
-Blocarea și timpul după care se reactivează le schimbați în Configurări.
-Blokadę włączysz w Ustawieniach
-Blocarea o activați în Configurări
 Blokuj ponownie
 Blocați din nou
 Brak dostępnej drogi śledzenia %@ po numerze
@@ -440,8 +436,6 @@ Kod nadania
 Cod de expediere
 Kod odbioru
 Cod de ridicare
-Kod odbioru działa jak klucz do paczki. Z blokadą aplikację otworzysz tylko Ty: przez %@.
-Codul de ridicare este ca o cheie pentru colet. Cu blocarea activată, doar dvs. puteți deschide aplicația: cu %@.
 Kod odbioru w treści powiadomienia
 Codul de ridicare în textul notificării
 Kod odbioru: %@
@@ -694,8 +688,8 @@ Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie 
 Numărul rămâne în aplicație și, dacă doriți, în iCloud-ul dvs. Nu îl trimitem nimănui.
 O aplikacji
 Despre aplicație
-O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Mai târziu alegeți despre ce și pentru care numere primiți notificări. Există și reamintiri pentru când sunteți în apropierea unui punct de ridicare sau când ajungeți acasă.
+O czym i dla których numerów powiadamiać, ustawisz później.
+Mai târziu alegeți despre ce și pentru care numere primiți notificări.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka nu a acceptat cererea de cod SMS - verificați numărul de telefon
 Obiektyw z USA
@@ -732,6 +726,8 @@ Odbierz dziś do %@
 Ridicați azi până la %@
 Odbierz paczkę
 Ridicați coletul
+Odbierz paczkę po drodze
+Ridicați coletul din drum
 Odbiorca
 Destinatar
 Odbiorca ma czas do
@@ -788,6 +784,8 @@ Ogranicz animacje
 Reduceți animațiile
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Ferestrele sistemului (permisiuni, foaia de partajare) folosesc limba aleasă pentru aplicație în Configurările iPhone-ului.
+Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
+Zonele sunt urmărite de sistem: aplicația nu vă urmărește poziția. Adresa de acasă rămâne doar pe acest dispozitiv.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Opțional. Datele aplicației de pe developer.ups.com (produsul Tracking). UPS le oferă doar celor care au un număr de cont de expeditor.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -1084,6 +1082,10 @@ Przykładowe paczki zamiast Twoich. Twoje dane zostają nietknięte, a aplikacja
 Colete de exemplu în locul celor reale. Datele dvs. rămân neatinse, iar aplicația nu se conectează la rețea.
 Przypomnienia o miejscu
 Reamintiri după loc
+Przypomnienia o miejscu są włączone
+Reamintirile după loc sunt activate
+Przypomnienia o miejscu włączysz w Ustawieniach
+Reamintirile după loc le activați în Configurări
 Przypomnienie o czekającej paczce
 Reamintire despre coletul care așteaptă
 Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
@@ -1514,14 +1516,14 @@ Włącz blokadę Multi Parcels
 Activați blocarea Multi Parcels
 Włącz powiadomienia
 Activați notificările
+Włącz przypomnienia
+Activați reamintirile
 Włączona jest tylko przybliżona lokalizacja, a przypomnienia wymagają dokładnej — otwórz Ustawienia
 Este activată doar localizarea aproximativă, iar reamintirile au nevoie de cea exactă - deschideți Configurări
 Włączone
 Activat
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Peste o săptămână, această versiune Multi Parcels nu va mai porni. Instalați un build nou din Xcode.
-Zablokuj aplikację
-Blocați aplicația
 Zacznij od numeru telefonu
 Începeți cu numărul de telefon
 Zacznij pisać adres i wybierz go z podpowiedzi.

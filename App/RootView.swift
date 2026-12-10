@@ -55,6 +55,7 @@ struct RootView: View {
                 .environment(store)
                 .environment(router)
                 .environment(session)
+                .environment(AppEnvironment.shared.location)
                 .preferredColorScheme(colorScheme)
                 .tint(DS.text)
         }

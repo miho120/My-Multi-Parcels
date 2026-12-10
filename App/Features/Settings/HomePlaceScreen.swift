@@ -45,6 +45,13 @@ struct HomePlaceScreen: View {
     @State private var offersSystemSettings: Bool = false
     @State private var savedCount: Int = 0
 
+    /// Wywoływane po zapisaniu miejsca — samouczek zamyka wtedy arkusz z mapą.
+    private let onSaved: (() -> Void)?
+
+    init(onSaved: (() -> Void)? = nil) {
+        self.onSaved = onSaved
+    }
+
     private var radius: Int {
         HomePlacePicker.radius(at: Int(radiusStep.rounded()))
     }
@@ -548,6 +555,7 @@ struct HomePlaceScreen: View {
             settings.homeRadius = meters
         }
         savedCount += 1
+        onSaved?()
     }
 
     private func endSearch() {

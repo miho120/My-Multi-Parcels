@@ -62,7 +62,9 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
   słoweński, litewski, łotewski i estoński. Domyślnie język systemu, wybór w *Ustawienia → Język*.
   Jak dodawać i sprawdzać tłumaczenia: [Localization/README.md](Localization/README.md).
 - **Samouczek** przy pierwszym uruchomieniu: krok po kroku dodaje numer, loguje do przewoźnika, pyta
-  o powiadomienia i blokadę; można go pominąć i odtworzyć z *Ustawienia → O aplikacji*.
+  o powiadomienia i proponuje przypomnienia o miejscu (w pobliżu punktu odbioru i po powrocie do domu —
+  dom wskazuje się od razu na mapie); można go pominąć i odtworzyć z *Ustawienia → O aplikacji*.
+  Blokady aplikacji w samouczku nie ma — włącza się ją w *Ustawienia → Blokada aplikacji*.
 - **Ustawienia w kategoriach**: powiadomienia, przypomnienia o miejscu, lista paczek, sprawdzanie, wygląd,
   język, blokada, zakładka Konta, CarPlay, dane i iCloud, o aplikacji.
 - Eksport/import konfiguracji, dziennik synchronizacji, tryb demonstracyjny (*Ustawienia → O aplikacji*).

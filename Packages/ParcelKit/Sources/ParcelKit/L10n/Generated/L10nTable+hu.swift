@@ -86,6 +86,8 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Az appnak nincs helyhozzáférése, ezért nem tudja ellenőrizni, hogy az automatánál áll-e.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Az appnak nincs helyhozzáférése. Kapcsolja be a rendszerbeállításokban, vagy írja be a címet.
+Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
+Az app emlékezteti a várakozó csomagra, amikor az átvételi pont közelében jár, vagy hazaér.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Az app a telefon nyelvét használja, ha pedig azt nem ismeri, az angolt.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -128,14 +130,8 @@ Blokada aplikacji
 Appzár
 Blokada chroni to, co widać po otwarciu aplikacji. Powiadomienia i ekran samochodu są poza nią — tu wybierasz, czy mogą pokazywać kody odbioru. Widżet nigdy ich nie pokazuje.
 Az appzár azt védi, ami az app megnyitása után látható. Az értesítésekre és az autó kijelzőjére nem vonatkozik: itt választhatja ki, hogy megjeleníthetik-e az átvételi kódokat. A widget soha nem mutatja őket.
-Blokada jest włączona
-Az appzár be van kapcsolva
 Blokada kodem urządzenia
 Appzár jelkóddal
-Blokadę i czas, po którym wraca, zmienisz w Ustawieniach.
-Az appzárat és az újrazárolás idejét a Beállításokban módosíthatja.
-Blokadę włączysz w Ustawieniach
-Az appzárat a Beállításokban kapcsolhatja be
 Blokuj ponownie
 Újrazárolás
 Brak dostępnej drogi śledzenia %@ po numerze
@@ -440,8 +436,6 @@ Kod nadania
 Feladási kód
 Kod odbioru
 Átvételi kód
-Kod odbioru działa jak klucz do paczki. Z blokadą aplikację otworzysz tylko Ty: przez %@.
-Az átvételi kód olyan, mint a csomag kulcsa. Appzárral az appot csak Ön nyithatja meg. Feloldás: %@.
 Kod odbioru w treści powiadomienia
 Átvételi kód az értesítés szövegében
 Kod odbioru: %@
@@ -694,8 +688,8 @@ Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie 
 A szám az appban marad, és ha szeretné, a saját iCloudjában is. Senkinek sem küldjük el.
 O aplikacji
 Névjegy
-O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Később beállíthatja, miről és mely számoknál kér értesítést. Emlékeztetőt is kaphat, amikor átvételi pont közelében jár, vagy hazaér.
+O czym i dla których numerów powiadamiać, ustawisz później.
+Később beállíthatja, miről és mely számoknál kér értesítést.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 Az ORLEN Paczka nem fogadta el az SMS-kód kérését - ellenőrizze a telefonszámot
 Obiektyw z USA
@@ -732,6 +726,8 @@ Odbierz dziś do %@
 Határidő: ma %@
 Odbierz paczkę
 Vegye át a csomagot
+Odbierz paczkę po drodze
+Vegye át a csomagot útközben
 Odbiorca
 Címzett
 Odbiorca ma czas do
@@ -788,6 +784,8 @@ Ogranicz animacje
 Mozgás csökkentése
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 A rendszerablakok (engedélykérések, megosztási lap) azon a nyelven jelennek meg, amely az iPhone beállításaiban az apphoz be van állítva.
+Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
+A területeket a rendszer figyeli: az app nem követi az Ön helyzetét. Az otthona címe kizárólag ezen az eszközön marad.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Nem kötelező. Alkalmazásadatok a developer.ups.com oldalról (Tracking termék). A UPS csak feladói ügyfélszámmal rendelkezőknek adja ki őket.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -1084,6 +1082,10 @@ Przykładowe paczki zamiast Twoich. Twoje dane zostają nietknięte, a aplikacja
 Mintacsomagok a sajátjai helyett. Az adatai érintetlenek maradnak, és az app nem csatlakozik a hálózathoz.
 Przypomnienia o miejscu
 Helyalapú emlékeztetők
+Przypomnienia o miejscu są włączone
+A helyalapú emlékeztetők be vannak kapcsolva
+Przypomnienia o miejscu włączysz w Ustawieniach
+A helyalapú emlékeztetőket a Beállításokban kapcsolhatja be
 Przypomnienie o czekającej paczce
 Emlékeztető a várakozó csomagról
 Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
@@ -1514,14 +1516,14 @@ Włącz blokadę Multi Parcels
 A Multi Parcels appzárának bekapcsolása
 Włącz powiadomienia
 Értesítések bekapcsolása
+Włącz przypomnienia
+Emlékeztetők bekapcsolása
 Włączona jest tylko przybliżona lokalizacja, a przypomnienia wymagają dokładnej — otwórz Ustawienia
 Csak a hozzávetőleges helyzet van bekapcsolva, az emlékeztetőkhöz viszont pontos kell - Beállítások megnyitása
 Włączone
 Bekapcsolva
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Egy hét múlva a Multi Parcels ezen verziója már nem indul el. Telepítsen új buildet az Xcode-ból.
-Zablokuj aplikację
-Az app zárolása
 Zacznij od numeru telefonu
 Kezdje a telefonszámmal
 Zacznij pisać adres i wybierz go z podpowiedzi.

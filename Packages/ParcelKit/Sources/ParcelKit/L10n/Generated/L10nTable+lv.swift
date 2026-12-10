@@ -86,6 +86,8 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Lietotnei nav piekļuves atrašanās vietai, tāpēc tā nevar pārbaudīt, vai stāvat pie pakomāta.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Lietotnei nav piekļuves atrašanās vietai. Ieslēdziet to sistēmas iestatījumos vai ievadiet adresi.
+Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
+Lietotne atgādinās par gaidošu paku, kad būsiet saņemšanas punkta tuvumā vai atgriezīsieties mājās.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Lietotne izmanto tālruņa valodu, bet, ja tā netiek atbalstīta, angļu valodu.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -128,14 +130,8 @@ Blokada aplikacji
 Lietotnes bloķēšana
 Blokada chroni to, co widać po otwarciu aplikacji. Powiadomienia i ekran samochodu są poza nią — tu wybierasz, czy mogą pokazywać kody odbioru. Widżet nigdy ich nie pokazuje.
 Bloķēšana aizsargā to, kas redzams pēc lietotnes atvēršanas. Paziņojumi un automašīnas ekrāns ir ārpus tās. Šeit izvēlaties, vai tie drīkst rādīt saņemšanas kodus. Logrīks tos nerāda nekad.
-Blokada jest włączona
-Bloķēšana ir ieslēgta
 Blokada kodem urządzenia
 Bloķēšana ar ierīces kodu
-Blokadę i czas, po którym wraca, zmienisz w Ustawieniach.
-Bloķēšanu un laiku, pēc kura tā atkal ieslēdzas, varat mainīt Iestatījumos.
-Blokadę włączysz w Ustawieniach
-Bloķēšanu var ieslēgt Iestatījumos
 Blokuj ponownie
 Bloķēt atkal
 Brak dostępnej drogi śledzenia %@ po numerze
@@ -440,8 +436,6 @@ Kod nadania
 Nosūtīšanas kods
 Kod odbioru
 Saņemšanas kods
-Kod odbioru działa jak klucz do paczki. Z blokadą aplikację otworzysz tylko Ty: przez %@.
-Saņemšanas kods ir kā pakas atslēga. Ar bloķēšanu lietotni varēsiet atvērt tikai jūs (%@).
 Kod odbioru w treści powiadomienia
 Saņemšanas kods paziņojuma tekstā
 Kod odbioru: %@
@@ -694,8 +688,8 @@ Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie 
 Numurs paliek lietotnē un, ja vēlaties, jūsu iCloud. Mēs to nevienam nesūtām.
 O aplikacji
 Par lietotni
-O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Par ko un kuriem numuriem paziņot, varēsiet iestatīt vēlāk. Ir arī atgādinājumi, kad esat saņemšanas punkta tuvumā vai atgriežaties mājās.
+O czym i dla których numerów powiadamiać, ustawisz później.
+Par ko un kuriem numuriem paziņot, varēsiet iestatīt vēlāk.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka nepieņēma SMS koda pieprasījumu - pārbaudiet tālruņa numuru
 Obiektyw z USA
@@ -732,6 +726,8 @@ Odbierz dziś do %@
 Jāsaņem šodien līdz %@
 Odbierz paczkę
 Saņemiet paku
+Odbierz paczkę po drodze
+Saņemiet paku pa ceļam
 Odbiorca
 Saņēmējs
 Odbiorca ma czas do
@@ -788,6 +784,8 @@ Ogranicz animacje
 Samazināt animācijas
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Sistēmas logi (atļaujas, kopīgošanas lapa) izmanto valodu, kas lietotnei iestatīta iPhone iestatījumos.
+Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
+Apkaimes uzrauga sistēma: lietotne neizseko jūsu atrašanās vietu. Māju adrese paliek tikai šajā ierīcē.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Neobligāti. Lietotnes dati no developer.ups.com (produkts Tracking). UPS tos izsniedz tikai tiem, kam ir sūtītāja konta numurs.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -1084,6 +1082,10 @@ Przykładowe paczki zamiast Twoich. Twoje dane zostają nietknięte, a aplikacja
 Parauga pakas jūsu paku vietā. Jūsu dati paliek neskarti, un lietotne nepieslēdzas tīklam.
 Przypomnienia o miejscu
 Vietas atgādinājumi
+Przypomnienia o miejscu są włączone
+Vietas atgādinājumi ir ieslēgti
+Przypomnienia o miejscu włączysz w Ustawieniach
+Vietas atgādinājumus var ieslēgt Iestatījumos
 Przypomnienie o czekającej paczce
 Atgādinājums par gaidošu paku
 Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
@@ -1514,14 +1516,14 @@ Włącz blokadę Multi Parcels
 Ieslēgt Multi Parcels bloķēšanu
 Włącz powiadomienia
 Ieslēgt paziņojumus
+Włącz przypomnienia
+Ieslēgt atgādinājumus
 Włączona jest tylko przybliżona lokalizacja, a przypomnienia wymagają dokładnej — otwórz Ustawienia
 Ieslēgta tikai aptuvena atrašanās vieta, bet atgādinājumiem vajadzīga precīza - atvērt Iestatījumus
 Włączone
 Ieslēgts
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Pēc nedēļas šo Multi Parcels versiju vairs nevarēs palaist. Instalējiet jaunu būvējumu no Xcode.
-Zablokuj aplikację
-Bloķējiet lietotni
 Zacznij od numeru telefonu
 Sāciet ar tālruņa numuru
 Zacznij pisać adres i wybierz go z podpowiedzi.

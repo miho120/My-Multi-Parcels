@@ -86,6 +86,8 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 A aplicação não tem acesso à localização, por isso não consegue verificar se está junto ao cacifo.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 A aplicação não tem acesso à localização. Ative-o nas definições do sistema ou introduza a morada.
+Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
+A aplicação lembra que há uma encomenda à espera quando estiver perto do ponto de recolha ou chegar a casa.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 A aplicação usa o idioma do telemóvel ou, se não o suportar, o inglês.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -128,14 +130,8 @@ Blokada aplikacji
 Bloqueio da aplicação
 Blokada chroni to, co widać po otwarciu aplikacji. Powiadomienia i ekran samochodu są poza nią — tu wybierasz, czy mogą pokazywać kody odbioru. Widżet nigdy ich nie pokazuje.
 O bloqueio protege o que se vê depois de abrir a aplicação. As notificações e o ecrã do carro ficam de fora: aqui escolhe se podem mostrar códigos de recolha. O widget nunca os mostra.
-Blokada jest włączona
-O bloqueio está ativado
 Blokada kodem urządzenia
 Bloqueio com código
-Blokadę i czas, po którym wraca, zmienisz w Ustawieniach.
-Nas Definições pode alterar o bloqueio e o tempo ao fim do qual volta a ser ativado.
-Blokadę włączysz w Ustawieniach
-Pode ativar o bloqueio nas Definições
 Blokuj ponownie
 Voltar a bloquear
 Brak dostępnej drogi śledzenia %@ po numerze
@@ -440,8 +436,6 @@ Kod nadania
 Código de envio
 Kod odbioru
 Código de recolha
-Kod odbioru działa jak klucz do paczki. Z blokadą aplikację otworzysz tylko Ty: przez %@.
-O código de recolha funciona como a chave da encomenda. Com o bloqueio, mais ninguém consegue abrir a aplicação: só com %@.
 Kod odbioru w treści powiadomienia
 Código de recolha no texto da notificação
 Kod odbioru: %@
@@ -694,8 +688,8 @@ Numer zostaje w aplikacji i — jeśli chcesz — w Twoim iCloud. Nikomu go nie 
 O número fica na aplicação e, se quiser, no seu iCloud. Não o enviamos a ninguém.
 O aplikacji
 Acerca da aplicação
-O czym i dla których numerów powiadamiać, ustawisz później. Są też przypomnienia, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Mais tarde pode escolher sobre o que quer ser notificado e para que números. Também há lembretes para quando estiver perto de um ponto de recolha ou chegar a casa.
+O czym i dla których numerów powiadamiać, ustawisz później.
+Mais tarde pode escolher sobre o que quer ser notificado e para que números.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 A ORLEN Paczka não aceitou o pedido de código SMS - verifique o número de telefone
 Obiektyw z USA
@@ -732,6 +726,8 @@ Odbierz dziś do %@
 Recolher hoje até às %@
 Odbierz paczkę
 Recolha a encomenda
+Odbierz paczkę po drodze
+Recolha a encomenda pelo caminho
 Odbiorca
 Destinatário
 Odbiorca ma czas do
@@ -788,6 +784,8 @@ Ogranicz animacje
 Reduzir movimento
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 As janelas do sistema (permissões, folha de partilha) usam o idioma definido para a aplicação nas Definições do iPhone.
+Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
+As zonas são vigiadas pelo sistema: a aplicação não segue a sua posição. A morada de casa fica apenas neste dispositivo.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Opcional. Credenciais da aplicação de developer.ups.com (produto Tracking). A UPS só as atribui a quem tem um número de conta de expedidor.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -1084,6 +1082,10 @@ Przykładowe paczki zamiast Twoich. Twoje dane zostają nietknięte, a aplikacja
 Encomendas de exemplo em vez das suas. Os seus dados ficam intactos e a aplicação não se liga à rede.
 Przypomnienia o miejscu
 Lembretes por localização
+Przypomnienia o miejscu są włączone
+Os lembretes por localização estão ativados
+Przypomnienia o miejscu włączysz w Ustawieniach
+Pode ativar os lembretes por localização nas Definições
 Przypomnienie o czekającej paczce
 Lembrete de encomenda à espera
 Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
@@ -1514,14 +1516,14 @@ Włącz blokadę Multi Parcels
 Ativar o bloqueio do Multi Parcels
 Włącz powiadomienia
 Ativar notificações
+Włącz przypomnienia
+Ativar lembretes
 Włączona jest tylko przybliżona lokalizacja, a przypomnienia wymagają dokładnej — otwórz Ustawienia
 Só a localização aproximada está ativada e os lembretes requerem a exata - abra as Definições
 Włączone
 Ativado
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Dentro de uma semana, esta versão do Multi Parcels deixa de abrir. Instale uma nova build a partir do Xcode.
-Zablokuj aplikację
-Bloquear a aplicação
 Zacznij od numeru telefonu
 Comece pelo número de telefone
 Zacznij pisać adres i wybierz go z podpowiedzi.
