@@ -638,6 +638,8 @@ Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Sellist aadressi ei leitud. Lisa linn või sihtnumber.
 Niedoręczona
 Kohale toimetamata
+Niedostępne
+Pole saadaval
 Nieoczekiwana odpowiedź przewoźnika: %@
 Ootamatu vastus vedajalt: %@
 Nieoczekiwana treść odpowiedzi (HTTP %@): %@
@@ -828,6 +830,8 @@ Otwórz skrytkę zdalnie
 Ava kapp eemalt
 Otwórz stronę przewoźnika
 Ava vedaja veebileht
+Otwórz ustawienia powiadomień
+Ava märguannete seaded
 Otwórz ustawienia systemu
 Ava süsteemi seaded
 Otwórz w Multi Parcels: %@
@@ -976,6 +980,8 @@ Powiadomienia są wyłączone w ustawieniach systemu.
 Märguanded on süsteemi seadetes välja lülitatud.
 Powiadomienia są włączone
 Märguanded on sees
+Powiadomienia w CarPlay
+Märguanded CarPlays
 Powiadomienia włączysz w Ustawieniach
 Märguanded saad sisse lülitada Seadetes
 Powiadomienie o każdej zmianie statusu
@@ -1406,6 +1412,8 @@ W przygotowaniu
 Ettevalmistamisel
 W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
 Autos näitab rakendus ainult ootel pakke - ülejäänuid näed vidinas ja iPhone’is. „Juhata kohale“ avab auto ekraanil seadetes valitud navigeerimisrakenduse, kui see töötab CarPlays, muul juhul rakenduse Apple Maps.
+W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
+Autos kuvatakse ainult paki kättesaamisega seotud märguandeid: pakk ootab väljastuspunktis, väljastuspunkt on läheduses või hoiuaeg hakkab lõppema. Uksekoodiga märguanne ilmub sinna ainult siis, kui uksekoodid CarPlay ekraanil on sisse lülitatud. CarPlay lüliti leiad iPhone’i seadetest, Multi Parcelsi märguannete alt.
 W sortowni
 Sorteerimiskeskuses
 W tle

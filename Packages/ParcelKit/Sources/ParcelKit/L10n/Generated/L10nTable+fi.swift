@@ -638,6 +638,8 @@ Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Osoitetta ei löytynyt. Lisää kaupunki tai postinumero.
 Niedoręczona
 Ei toimitettu
+Niedostępne
+Ei käytettävissä
 Nieoczekiwana odpowiedź przewoźnika: %@
 Odottamaton vastaus kuljetusyhtiöltä: %@
 Nieoczekiwana treść odpowiedzi (HTTP %@): %@
@@ -828,6 +830,8 @@ Otwórz skrytkę zdalnie
 Avaa lokero etänä
 Otwórz stronę przewoźnika
 Avaa kuljetusyhtiön sivusto
+Otwórz ustawienia powiadomień
+Avaa ilmoitusasetukset
 Otwórz ustawienia systemu
 Avaa järjestelmän asetukset
 Otwórz w Multi Parcels: %@
@@ -976,6 +980,8 @@ Powiadomienia są wyłączone w ustawieniach systemu.
 Ilmoitukset ovat pois päältä järjestelmän asetuksissa.
 Powiadomienia są włączone
 Ilmoitukset ovat päällä
+Powiadomienia w CarPlay
+Ilmoitukset CarPlayssa
 Powiadomienia włączysz w Ustawieniach
 Ilmoitukset voit ottaa käyttöön Asetuksissa
 Powiadomienie o każdej zmianie statusu
@@ -1406,6 +1412,8 @@ W przygotowaniu
 Valmisteilla
 W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
 Autossa sovellus näyttää vain noudettavissa olevat paketit - muut näet widgetistä ja iPhonesta. ”Reittiohjeet” avaa auton näytölle asetuksissa valitun navigointisovelluksen, jos se toimii CarPlayssa, ja muuten Applen Kartat.
+W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
+Autossa näytetään vain noutoon liittyvät ilmoitukset: paketti odottaa noutopisteessä, noutopiste on lähellä tai noutoaika on päättymässä. Noutokoodin sisältävä ilmoitus näkyy siellä vain, jos noutokoodit CarPlayssa ovat päällä. CarPlay-kytkin löytyy iPhonen Asetuksista, Multi Parcelsin ilmoituksista.
 W sortowni
 Lajittelukeskuksessa
 W tle

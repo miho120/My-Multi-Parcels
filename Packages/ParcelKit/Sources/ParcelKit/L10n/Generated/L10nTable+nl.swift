@@ -638,6 +638,8 @@ Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Adres niet gevonden. Voeg de plaats of postcode toe.
 Niedoręczona
 Niet bezorgd
+Niedostępne
+Niet beschikbaar
 Nieoczekiwana odpowiedź przewoźnika: %@
 Onverwacht antwoord van de vervoerder: %@
 Nieoczekiwana treść odpowiedzi (HTTP %@): %@
@@ -828,6 +830,8 @@ Otwórz skrytkę zdalnie
 Open kluisje op afstand
 Otwórz stronę przewoźnika
 Open website van vervoerder
+Otwórz ustawienia powiadomień
+Open meldingsinstellingen
 Otwórz ustawienia systemu
 Open systeeminstellingen
 Otwórz w Multi Parcels: %@
@@ -976,6 +980,8 @@ Powiadomienia są wyłączone w ustawieniach systemu.
 Meldingen staan uit in de systeeminstellingen.
 Powiadomienia są włączone
 Meldingen staan aan
+Powiadomienia w CarPlay
+Meldingen in CarPlay
 Powiadomienia włączysz w Ustawieniach
 Meldingen schakel je in via Instellingen
 Powiadomienie o każdej zmianie statusu
@@ -1406,6 +1412,8 @@ W przygotowaniu
 In voorbereiding
 W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
 In de auto toont de app alleen af te halen pakketten - de rest zie je in de widget en op je iPhone. ‘Navigeer erheen’ opent op het autoscherm de navigatie-app die je in de instellingen hebt gekozen als die met CarPlay werkt, en anders Apple Kaarten.
+W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
+In de auto verschijnen alleen meldingen over afhalen: er ligt een pakket klaar bij een afhaalpunt, er is een afhaalpunt in de buurt of een termijn loopt af. Een melding met een afhaalcode verschijnt daar alleen als afhaalcodes in CarPlay aanstaan. De CarPlay-schakelaar vind je in de Instellingen van je iPhone, bij de meldingen van Multi Parcels.
 W sortowni
 In sorteercentrum
 W tle

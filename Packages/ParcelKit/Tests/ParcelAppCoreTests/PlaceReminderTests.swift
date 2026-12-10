@@ -72,6 +72,8 @@ import ParcelKit
         #expect(notes.count == 2)
         #expect(notes.allSatisfy { $0.kind == LocalNotification.Kind.placeReminder && $0.id.hasPrefix(NotificationPlanner.placePrefix) })
         #expect(notes.allSatisfy { $0.fireDate == nil })
+        // Punkt odbioru w pobliżu to powiadomienie dla kierowcy — pokazuje się także w CarPlay.
+        #expect(notes.allSatisfy { $0.showsInCar })
         #expect(notes[0].title == "2 paczki czekają w pobliżu")
         #expect(notes[0].body == "InPost · WAW123M\nPaczka od Allegro\nPaczka od Zalando\nOdbierz do: czw., 10 gru, 09:30")
         #expect(notes[0].region == NotificationRegion(center: lockerA, radius: 500))
@@ -154,6 +156,7 @@ import ParcelKit
         #expect(notes[0].region == NotificationRegion(center: home, radius: 100))
         #expect(notes[0].parcelID == nil)
         #expect(!notes[0].isTimeSensitive)
+        #expect(notes[0].showsInCar)
 
         let single = plan([parcels[0]], near: false, home: true, place: home)
         #expect(single[0].title == "Masz 1 paczkę do odbioru")

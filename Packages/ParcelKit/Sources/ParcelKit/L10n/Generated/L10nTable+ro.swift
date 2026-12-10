@@ -638,6 +638,8 @@ Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Adresa nu a fost găsită. Adăugați orașul sau codul poștal.
 Niedoręczona
 Nelivrat
+Niedostępne
+Indisponibile
 Nieoczekiwana odpowiedź przewoźnika: %@
 Răspuns neașteptat de la transportator: %@
 Nieoczekiwana treść odpowiedzi (HTTP %@): %@
@@ -828,6 +830,8 @@ Otwórz skrytkę zdalnie
 Deschideți de la distanță
 Otwórz stronę przewoźnika
 Deschideți site-ul transportatorului
+Otwórz ustawienia powiadomień
+Deschideți configurările notificărilor
 Otwórz ustawienia systemu
 Deschideți configurările sistemului
 Otwórz w Multi Parcels: %@
@@ -976,6 +980,8 @@ Powiadomienia są wyłączone w ustawieniach systemu.
 Notificările sunt dezactivate în configurările sistemului.
 Powiadomienia są włączone
 Notificările sunt activate
+Powiadomienia w CarPlay
+Notificări în CarPlay
 Powiadomienia włączysz w Ustawieniach
 Notificările le activați în Configurări
 Powiadomienie o każdej zmianie statusu
@@ -1406,6 +1412,8 @@ W przygotowaniu
 În pregătire
 W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
 În mașină, aplicația afișează doar coletele de ridicat - restul se văd în widget și pe iPhone. „Navigați la punct” deschide pe ecranul mașinii aplicația de navigare aleasă în configurări, dacă aceasta funcționează în CarPlay, iar în celelalte cazuri Hărți Apple.
+W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
+În mașină apar doar notificările despre ridicare: un colet așteaptă la punctul de ridicare, un punct de ridicare este în apropiere sau un termen este pe cale să expire. O notificare cu cod de ridicare apare acolo doar dacă sunt activate codurile de ridicare în CarPlay. Comutatorul CarPlay se află în Configurări pe iPhone, la notificările Multi Parcels.
 W sortowni
 În centrul de sortare
 W tle

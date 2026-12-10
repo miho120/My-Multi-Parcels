@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 import ParcelKit
 import ParcelAppCore
 
@@ -146,6 +147,11 @@ struct SecuritySettingsPage: View {
 
 struct CarPlaySettingsPage: View {
     @Environment(AppStore.self) private var store
+    @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
+
+    /// Przełącznik CarPlay w systemowych ustawieniach powiadomień aplikacji.
+    @State private var carNotifications: UNNotificationSetting = .notSupported
 
     var body: some View {
         Form {
@@ -161,6 +167,22 @@ struct CarPlaySettingsPage: View {
             .dsFormRow()
 
             Section {
+                LabeledContent(L("Powiadomienia w CarPlay"), value: carNotificationsText)
+                Button {
+                    if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
+                        openURL(url)
+                    }
+                } label: {
+                    Label(L("Otwórz ustawienia powiadomień"), systemImage: "bell.badge")
+                }
+            } header: {
+                DSSectionLabel(title: L("Powiadomienia"))
+            } footer: {
+                Text(L("W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels."))
+            }
+            .dsFormRow()
+
+            Section {
                 Toggle(L("Kody odbioru w CarPlay"), isOn: store.deviceBinding(\.carPlayShowsCodes))
             } footer: {
                 Text(L("Domyślnie wyłączone: ekran samochodu widzą pasażerowie. Zdalne otwarcie skrytki działa tak jak w telefonie — tylko przy automacie (do \(Phrases.distance(RemoteOpenPolicy.maxDistance))), po potwierdzeniu i przy odblokowanej aplikacji."))
@@ -170,6 +192,18 @@ struct CarPlaySettingsPage: View {
         .dsForm()
         .navigationTitle(SettingsPage.carPlay.title)
         .navigationBarTitleDisplayMode(.inline)
+        // Po powrocie z Ustawień systemu stan przełącznika mógł się zmienić.
+        .task(id: scenePhase) {
+            carNotifications = await AppEnvironment.shared.poster.carPlaySetting()
+        }
+    }
+
+    private var carNotificationsText: String {
+        switch carNotifications {
+        case .enabled: return L("Włączone")
+        case .disabled: return L("Wyłączone")
+        default: return L("Niedostępne")
+        }
     }
 
     private func step(_ number: String, _ text: String) -> some View {

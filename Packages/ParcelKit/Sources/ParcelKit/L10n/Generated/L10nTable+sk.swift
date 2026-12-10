@@ -638,6 +638,8 @@ Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Takáto adresa sa nenašla. Doplňte mesto alebo PSČ.
 Niedoręczona
 Nedoručená
+Niedostępne
+Nedostupné
 Nieoczekiwana odpowiedź przewoźnika: %@
 Neočakávaná odpoveď dopravcu: %@
 Nieoczekiwana treść odpowiedzi (HTTP %@): %@
@@ -828,6 +830,8 @@ Otwórz skrytkę zdalnie
 Otvoriť schránku na diaľku
 Otwórz stronę przewoźnika
 Otvoriť stránku dopravcu
+Otwórz ustawienia powiadomień
+Otvoriť nastavenia hlásení
 Otwórz ustawienia systemu
 Otvoriť nastavenia systému
 Otwórz w Multi Parcels: %@
@@ -976,6 +980,8 @@ Powiadomienia są wyłączone w ustawieniach systemu.
 Hlásenia sú vypnuté v nastaveniach systému.
 Powiadomienia są włączone
 Hlásenia sú zapnuté
+Powiadomienia w CarPlay
+Hlásenia v CarPlay
 Powiadomienia włączysz w Ustawieniach
 Hlásenia zapnete v Nastaveniach
 Powiadomienie o każdej zmianie statusu
@@ -1406,6 +1412,8 @@ W przygotowaniu
 Pripravuje sa
 W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
 V aute aplikácia zobrazuje len zásielky na vyzdvihnutie - ostatné uvidíte vo widgete a na iPhone. „Navigovať na miesto“ otvorí na obrazovke auta navigačnú aplikáciu zvolenú v nastaveniach, ak funguje v CarPlay, a v ostatných prípadoch Apple Mapy.
+W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
+V aute sa zobrazujú len hlásenia o vyzdvihnutí: zásielka čaká na výdajnom mieste, výdajné miesto je nablízku alebo sa končí termín. Hlásenie s výdajným kódom sa tam zobrazí len pri zapnutých výdajných kódoch v CarPlay. Prepínač CarPlay nájdete v Nastaveniach iPhonu, v hláseniach aplikácie Multi Parcels.
 W sortowni
 V triediarni
 W tle

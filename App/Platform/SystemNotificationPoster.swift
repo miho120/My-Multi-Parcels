@@ -5,7 +5,15 @@ import ParcelKit
 import ParcelAppCore
 
 /// Lokalne powiadomienia przez `UNUserNotificationCenter`.
+///
+/// Żeby powiadomienie pokazało się także na ekranie samochodu, iOS wymaga trzech rzeczy naraz: uprawnienia CarPlay
+/// w aplikacji, opcji `.carPlay` przy prośbie o zgodę i kategorii z `allowInCarPlay` na samym powiadomieniu.
+/// Kategorię dostają tylko powiadomienia o odbiorze (`LocalNotification.showsInCar`).
 final class SystemNotificationPoster: NotificationPoster, @unchecked Sendable {
+    /// Kategoria powiadomień dopuszczonych na ekran samochodu.
+    static let carCategory = "pickup.car"
+    private static let authorizationOptions: UNAuthorizationOptions = [.alert, .sound, .badge, .carPlay]
+
     private let lock = NSLock()
     private let usedKey = "notifications.usedIDs"
     private let usedLimit = 600
@@ -31,8 +39,28 @@ final class SystemNotificationPoster: NotificationPoster, @unchecked Sendable {
     }
 
     func requestAuthorization() async -> Bool {
-        let granted = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])
+        let granted = try? await UNUserNotificationCenter.current().requestAuthorization(options: Self.authorizationOptions)
         return granted ?? false
+    }
+
+    /// Rejestruje kategorie powiadomień. Wywoływane raz, przy starcie aplikacji.
+    func registerCategories() {
+        let car = UNNotificationCategory(identifier: Self.carCategory, actions: [], intentIdentifiers: [],
+                                         options: [.allowInCarPlay])
+        UNUserNotificationCenter.current().setNotificationCategories([car])
+    }
+
+    /// Stan przełącznika CarPlay w ustawieniach powiadomień aplikacji (`.notSupported`, gdy system go nie oferuje).
+    func carPlaySetting() async -> UNNotificationSetting {
+        await UNUserNotificationCenter.current().notificationSettings().carPlaySetting
+    }
+
+    /// Zgoda udzielona starszej wersji nie obejmowała CarPlay. Ponowna prośba niczego nie wyświetla (system pyta
+    /// tylko za pierwszym razem), a dopisuje brakującą opcję. Kto jeszcze nie decydował, nie jest tu pytany.
+    func enableCarPlayIfAuthorized() async {
+        let settings = await UNUserNotificationCenter.current().notificationSettings()
+        guard settings.authorizationStatus == .authorized, settings.carPlaySetting == .notSupported else { return }
+        _ = await requestAuthorization()
     }
 
     /// Pyta o zgodę tylko wtedy, gdy użytkownik jeszcze nie decydował.
@@ -55,6 +83,10 @@ final class SystemNotificationPoster: NotificationPoster, @unchecked Sendable {
         let center = UNUserNotificationCenter.current()
         let pending = await center.pendingNotificationRequests()
         let existing: Set<String> = Set(pending.map { $0.identifier }.filter { $0.hasPrefix(prefix) })
+        var categories: [String: String] = [:]
+        for request in pending {
+            categories[request.identifier] = request.content.categoryIdentifier
+        }
         let now = Date()
         let allowsRegions: Bool = regionsAllowed
         let wanted: [LocalNotification] = notifications.filter { notification in
@@ -65,8 +97,12 @@ final class SystemNotificationPoster: NotificationPoster, @unchecked Sendable {
             return fireDate > now
         }
         // Przypomnienie o miejscu ma identyfikator zależny od treści. Niezmienione zostaje w systemie nietknięte:
-        // założone od nowa mogłoby zadzwonić drugi raz, gdy telefon stoi już w tej okolicy.
-        let kept: Set<String> = Set(wanted.filter { $0.region != nil && existing.contains($0.id) }.map { $0.id })
+        // założone od nowa mogłoby zadzwonić drugi raz, gdy telefon stoi już w tej okolicy. Wyjątek: przypomnienie
+        // założone przez starszą wersję nie ma kategorii CarPlay, więc trzeba je założyć jeszcze raz.
+        let kept: Set<String> = Set(wanted.filter { notification in
+            notification.region != nil && existing.contains(notification.id)
+                && categories[notification.id] == Self.category(for: notification)
+        }.map { $0.id })
         let stale: [String] = existing.subtracting(kept).sorted()
         if !stale.isEmpty {
             center.removePendingNotificationRequests(withIdentifiers: stale)
@@ -102,6 +138,8 @@ final class SystemNotificationPoster: NotificationPoster, @unchecked Sendable {
         content.title = "Multi Parcels"
         content.body = L("Tak będą wyglądały powiadomienia o zmianie statusu paczki.")
         content.sound = .default
+        // Próbne powiadomienie pokazuje się też w samochodzie — tak najłatwiej sprawdzić, czy CarPlay je przepuszcza.
+        content.categoryIdentifier = Self.carCategory
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 2, repeats: false)
         let request = UNNotificationRequest(identifier: "test.\(UUID().uuidString)", content: content, trigger: trigger)
         try? await UNUserNotificationCenter.current().add(request)
@@ -120,7 +158,13 @@ final class SystemNotificationPoster: NotificationPoster, @unchecked Sendable {
             content.userInfo = ["parcelID": parcelID]
         }
         content.interruptionLevel = notification.isTimeSensitive ? .timeSensitive : .active
+        content.categoryIdentifier = Self.category(for: notification)
         return content
+    }
+
+    /// Kategoria powiadomienia: dopuszczona w CarPlay albo żadna (pusty identyfikator, jak w systemie).
+    private static func category(for notification: LocalNotification) -> String {
+        notification.showsInCar ? carCategory : ""
     }
 
     /// `true`, jeśli identyfikator nie był jeszcze użyty (i właśnie został zapamiętany).

@@ -638,6 +638,8 @@ Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Adressen blev ikke fundet. Tilføj by eller postnummer.
 Niedoręczona
 Ikke leveret
+Niedostępne
+Ikke tilgængelige
 Nieoczekiwana odpowiedź przewoźnika: %@
 Uventet svar fra transportøren: %@
 Nieoczekiwana treść odpowiedzi (HTTP %@): %@
@@ -828,6 +830,8 @@ Otwórz skrytkę zdalnie
 Åbn rummet på afstand
 Otwórz stronę przewoźnika
 Åbn transportørens hjemmeside
+Otwórz ustawienia powiadomień
+Åbn notifikationsindstillinger
 Otwórz ustawienia systemu
 Åbn systemindstillinger
 Otwórz w Multi Parcels: %@
@@ -976,6 +980,8 @@ Powiadomienia są wyłączone w ustawieniach systemu.
 Notifikationer er slået fra i systemindstillingerne.
 Powiadomienia są włączone
 Notifikationer er slået til
+Powiadomienia w CarPlay
+Notifikationer i CarPlay
 Powiadomienia włączysz w Ustawieniach
 Notifikationer slår du til i Indstillinger
 Powiadomienie o każdej zmianie statusu
@@ -1406,6 +1412,8 @@ W przygotowaniu
 Under klargøring
 W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
 I bilen viser appen kun pakker til afhentning - resten kan du se i widgetten og på din iPhone. ”Vis vej til stedet” åbner på bilens skærm den navigationsapp, du har valgt i indstillingerne, hvis den fungerer med CarPlay, og ellers Apple Kort.
+W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
+I bilen vises kun notifikationer om afhentning: en pakke venter på afhentningsstedet, et afhentningssted er i nærheden, eller en frist er ved at udløbe. En notifikation med afhentningskode vises kun dér, hvis afhentningskoder i CarPlay er slået til. CarPlay-kontakten finder du i Indstillinger på din iPhone under notifikationer for Multi Parcels.
 W sortowni
 På sorteringscenter
 W tle

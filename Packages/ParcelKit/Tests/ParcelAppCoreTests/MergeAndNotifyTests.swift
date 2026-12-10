@@ -221,6 +221,29 @@ import ParcelKit
         #expect(plan([change(.readyForPickup)], resolver: silent).isEmpty)
     }
 
+    /// Na ekran samochodu (CarPlay) trafia tylko to, po co można pojechać: własna paczka czekająca w punkcie.
+    @Test func onlyPickupNotificationsGoToTheCar() {
+        #expect(plan([change(.readyForPickup, raw: "READY_TO_PICKUP")]).first?.showsInCar == true)
+        #expect(plan([change(.outForDelivery)]).first?.showsInCar == false)
+        #expect(plan([change(.delivered)]).first?.showsInCar == false)
+        #expect(plan([change(.exception)]).first?.showsInCar == false)
+
+        // Kod w treści powiadomienia: ekran samochodu widzą pasażerowie, więc potrzebna jest zgoda na kody w CarPlay.
+        var settings = AppSettings()
+        settings.showPickupCodeInNotification = true
+        let ready = [change(.readyForPickup, raw: "READY_TO_PICKUP")]
+        let phoneOnly = NotificationPlanner.notifications(for: ready, overrides: [:], resolver: resolver, tracked: [:],
+                                                          settings: settings, now: testNow, calendar: testCalendar)
+        #expect(phoneOnly.first?.body.contains("482913") == true)
+        #expect(phoneOnly.first?.showsInCar == false)
+        let allowed = NotificationPlanner.notifications(for: ready, overrides: [:], resolver: resolver, tracked: [:],
+                                                        settings: settings, carShowsCodes: true, now: testNow,
+                                                        calendar: testCalendar)
+        #expect(allowed.first?.showsInCar == true)
+        // Zgoda na kody w samochodzie niczego nie zmienia, gdy kodu w treści nie ma.
+        #expect(plan(ready).first?.body.contains("482913") == false)
+    }
+
     @Test func pickupReminders() {
         var parcel = makeParcel(.inpost, "1", .readyForPickup, sender: "Allegro")
         parcel.pickupDeadline = testNow.addingTimeInterval(30 * 3600)
@@ -236,6 +259,8 @@ import ParcelKit
         #expect(reminders[0].id.hasPrefix(NotificationPlanner.reminderPrefix))
         #expect(reminders[0].title == "InPost · Odbierz paczkę")
         #expect(reminders[0].body == "Paczka od Allegro\nTermin odbioru mija dziś, 16:00 · WAW123M")
+        // Kończący się termin to powód, żeby podjechać do punktu — pokazuje się także w samochodzie.
+        #expect(reminders[0].showsInCar)
         var settings = AppSettings()
         settings.pickupReminderEnabled = false
         #expect(NotificationPlanner.pickupReminders(parcels: [track(parcel)], overrides: [:], resolver: resolver, settings: settings,

@@ -256,6 +256,8 @@ import ParcelKit
         #expect(ready[0].body == "Paczka do Anna\nCzeka na odbiorcę w: WAW123M")
         // Bez kodu, bez terminu i bez pilności — to sprawy odbiorcy.
         #expect(!ready[0].isTimeSensitive)
+        // I nie na ekran samochodu: po tę paczkę jedzie odbiorca, nie nadawca.
+        #expect(!ready[0].showsInCar)
 
         #expect(plan([changed(.delivered)]).first?.title == "InPost · Doręczona odbiorcy")
         #expect(plan([changed(.returned)]).first?.title == "InPost · Wraca do Ciebie")

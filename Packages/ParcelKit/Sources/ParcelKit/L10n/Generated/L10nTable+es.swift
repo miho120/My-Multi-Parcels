@@ -638,6 +638,8 @@ Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 No se ha encontrado esa dirección. Añade la ciudad o el código postal.
 Niedoręczona
 No entregado
+Niedostępne
+No disponibles
 Nieoczekiwana odpowiedź przewoźnika: %@
 Respuesta inesperada del transportista: %@
 Nieoczekiwana treść odpowiedzi (HTTP %@): %@
@@ -828,6 +830,8 @@ Otwórz skrytkę zdalnie
 Abrir compartimento a distancia
 Otwórz stronę przewoźnika
 Abrir la web del transportista
+Otwórz ustawienia powiadomień
+Abrir los ajustes de notificaciones
 Otwórz ustawienia systemu
 Abrir los ajustes del sistema
 Otwórz w Multi Parcels: %@
@@ -976,6 +980,8 @@ Powiadomienia są wyłączone w ustawieniach systemu.
 Las notificaciones están desactivadas en los ajustes del sistema.
 Powiadomienia są włączone
 Notificaciones activadas
+Powiadomienia w CarPlay
+Notificaciones en CarPlay
 Powiadomienia włączysz w Ustawieniach
 Puedes activar las notificaciones en Ajustes
 Powiadomienie o każdej zmianie statusu
@@ -1406,6 +1412,8 @@ W przygotowaniu
 En preparación
 W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
 En el coche, la app muestra solo los paquetes por recoger; el resto se ve en el widget y en el iPhone. “Cómo llegar” abre en la pantalla del coche la app de navegación elegida en los ajustes si funciona con CarPlay y, en los demás casos, Mapas de Apple.
+W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
+En el coche solo se muestran las notificaciones de recogida: un paquete espera en el punto de recogida, hay un punto de recogida cerca o está a punto de vencer un plazo. Una notificación con código de recogida solo aparece ahí si los códigos de recogida en CarPlay están activados. El interruptor de CarPlay está en los Ajustes del iPhone, en las notificaciones de Multi Parcels.
 W sortowni
 En clasificación
 W tle

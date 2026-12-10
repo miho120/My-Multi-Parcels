@@ -638,6 +638,8 @@ Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Adressen hittades inte. Lägg till ort eller postnummer.
 Niedoręczona
 Ej levererat
+Niedostępne
+Inte tillgängliga
 Nieoczekiwana odpowiedź przewoźnika: %@
 Oväntat svar från transportören: %@
 Nieoczekiwana treść odpowiedzi (HTTP %@): %@
@@ -828,6 +830,8 @@ Otwórz skrytkę zdalnie
 Fjärröppna luckan
 Otwórz stronę przewoźnika
 Öppna transportörens webbplats
+Otwórz ustawienia powiadomień
+Öppna notisinställningarna
 Otwórz ustawienia systemu
 Öppna systeminställningarna
 Otwórz w Multi Parcels: %@
@@ -976,6 +980,8 @@ Powiadomienia są wyłączone w ustawieniach systemu.
 Notiser är avstängda i systeminställningarna.
 Powiadomienia są włączone
 Notiser är på
+Powiadomienia w CarPlay
+Notiser i CarPlay
 Powiadomienia włączysz w Ustawieniach
 Notiser slår du på i Inställningar
 Powiadomienie o każdej zmianie statusu
@@ -1406,6 +1412,8 @@ W przygotowaniu
 Förbereds
 W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
 I bilen visar appen bara paket att hämta - resten ser du i widgeten och på din iPhone. ”Navigera dit” öppnar på bilens skärm den navigeringsapp du har valt i inställningarna om den fungerar med CarPlay, annars Apple Kartor.
+W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
+I bilen visas bara notiser om hämtning: ett paket väntar på utlämningsstället, ett utlämningsställe finns i närheten eller en hämttid håller på att gå ut. En notis med hämtkod visas där bara om hämtkoder i CarPlay är påslagna. CarPlay-reglaget hittar du i Inställningar på din iPhone, under notiser för Multi Parcels.
 W sortowni
 På terminalen
 W tle

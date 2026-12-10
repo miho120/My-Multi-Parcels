@@ -638,6 +638,8 @@ Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Няма намерен такъв адрес. Добавете град или пощенски код.
 Niedoręczona
 Недоставена
+Niedostępne
+Не са налични
 Nieoczekiwana odpowiedź przewoźnika: %@
 Неочакван отговор от превозвача: %@
 Nieoczekiwana treść odpowiedzi (HTTP %@): %@
@@ -828,6 +830,8 @@ Otwórz skrytkę zdalnie
 Отвори клетката дистанционно
 Otwórz stronę przewoźnika
 Отвори сайта на превозвача
+Otwórz ustawienia powiadomień
+Отвори настройките за известия
 Otwórz ustawienia systemu
 Отвори системните настройки
 Otwórz w Multi Parcels: %@
@@ -976,6 +980,8 @@ Powiadomienia są wyłączone w ustawieniach systemu.
 Известията са изключени в системните настройки.
 Powiadomienia są włączone
 Известията са включени
+Powiadomienia w CarPlay
+Известия в CarPlay
 Powiadomienia włączysz w Ustawieniach
 Известията се включват в Настройки
 Powiadomienie o każdej zmianie statusu
@@ -1406,6 +1412,8 @@ W przygotowaniu
 Подготвя се
 W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
 В автомобила приложението показва само пратките за получаване - останалите се виждат в изпълнимия модул и на iPhone. „Навигирай до пункта“ отваря на екрана на автомобила приложението за навигация, избрано в настройките, ако то работи в CarPlay, а в останалите случаи Карти на Apple.
+W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
+В автомобила се показват само известия за получаване: пратка чака в пункта за получаване, наблизо има пункт за получаване или изтича срок. Известие с код за получаване се показва там само ако кодовете за получаване в CarPlay са включени. Превключвателят за CarPlay е в Настройки на iPhone, при известията на Multi Parcels.
 W sortowni
 В сортировъчен център
 W tle

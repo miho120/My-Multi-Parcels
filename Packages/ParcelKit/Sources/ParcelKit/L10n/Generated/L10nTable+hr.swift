@@ -638,6 +638,8 @@ Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Adresa nije pronađena. Dodajte grad ili poštanski broj.
 Niedoręczona
 Nije dostavljen
+Niedostępne
+Nedostupno
 Nieoczekiwana odpowiedź przewoźnika: %@
 Neočekivan odgovor prijevoznika: %@
 Nieoczekiwana treść odpowiedzi (HTTP %@): %@
@@ -828,6 +830,8 @@ Otwórz skrytkę zdalnie
 Otvori pretinac na daljinu
 Otwórz stronę przewoźnika
 Otvori stranicu prijevoznika
+Otwórz ustawienia powiadomień
+Otvori postavke obavijesti
 Otwórz ustawienia systemu
 Otvori postavke sustava
 Otwórz w Multi Parcels: %@
@@ -976,6 +980,8 @@ Powiadomienia są wyłączone w ustawieniach systemu.
 Obavijesti su isključene u postavkama sustava.
 Powiadomienia są włączone
 Obavijesti su uključene
+Powiadomienia w CarPlay
+Obavijesti u CarPlayu
 Powiadomienia włączysz w Ustawieniach
 Obavijesti možete uključiti u Postavkama
 Powiadomienie o każdej zmianie statusu
@@ -1406,6 +1412,8 @@ W przygotowaniu
 U pripremi
 W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
 U automobilu aplikacija prikazuje samo pakete za preuzimanje - ostale vidite u widgetu i na iPhoneu. „Navigiraj do mjesta” na zaslonu automobila otvara aplikaciju za navigaciju odabranu u postavkama ako radi u CarPlayu, a u ostalim slučajevima Apple Karte.
+W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
+U automobilu se prikazuju samo obavijesti o preuzimanju: paket čeka na mjestu preuzimanja, mjesto preuzimanja je u blizini ili istječe rok. Obavijest s kodom za preuzimanje ondje se prikazuje samo ako su kodovi za preuzimanje u CarPlayu uključeni. Prekidač za CarPlay nalazi se u Postavkama iPhonea, u obavijestima aplikacije Multi Parcels.
 W sortowni
 U sortirnom centru
 W tle

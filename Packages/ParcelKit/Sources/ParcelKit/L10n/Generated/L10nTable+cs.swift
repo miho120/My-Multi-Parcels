@@ -638,6 +638,8 @@ Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Taková adresa nebyla nalezena. Doplňte město nebo PSČ.
 Niedoręczona
 Nedoručena
+Niedostępne
+Nedostupná
 Nieoczekiwana odpowiedź przewoźnika: %@
 Neočekávaná odpověď dopravce: %@
 Nieoczekiwana treść odpowiedzi (HTTP %@): %@
@@ -828,6 +830,8 @@ Otwórz skrytkę zdalnie
 Otevřít schránku na dálku
 Otwórz stronę przewoźnika
 Otevřít web dopravce
+Otwórz ustawienia powiadomień
+Otevřít nastavení oznámení
 Otwórz ustawienia systemu
 Otevřít nastavení systému
 Otwórz w Multi Parcels: %@
@@ -976,6 +980,8 @@ Powiadomienia są wyłączone w ustawieniach systemu.
 Oznámení jsou vypnutá v nastavení systému.
 Powiadomienia są włączone
 Oznámení jsou zapnutá
+Powiadomienia w CarPlay
+Oznámení v CarPlay
 Powiadomienia włączysz w Ustawieniach
 Oznámení zapnete v Nastavení
 Powiadomienie o każdej zmianie statusu
@@ -1406,6 +1412,8 @@ W przygotowaniu
 Připravuje se
 W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
 V autě aplikace zobrazuje jen zásilky k vyzvednutí - ostatní uvidíte ve widgetu a na iPhonu. „Navigovat k místu“ otevře na obrazovce auta navigační aplikaci zvolenou v nastavení, pokud funguje v CarPlay, a v ostatních případech Mapy Apple.
+W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
+V autě se zobrazují jen oznámení o vyzvednutí: zásilka čeká na výdejním místě, výdejní místo je poblíž nebo končí termín. Oznámení s výdejním kódem se tam zobrazí jen při zapnutých výdejních kódech v CarPlay. Přepínač CarPlay najdete v Nastavení iPhonu, v oznámeních aplikace Multi Parcels.
 W sortowni
 V třídicím centru
 W tle
