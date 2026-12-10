@@ -76,6 +76,8 @@ Aplikacja
 App
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
 On the CarPlay screen, the Multi Parcels app shows your parcel list and parcel details, navigates to the pickup point and opens the compartment.
+Aplikacja do nawigacji
+Navigation app
 Aplikacja jest zablokowana
 The app is locked
 Aplikacja ma dostęp tylko do przybliżonej lokalizacji — włącz „Dokładna lokalizacja” w ustawieniach systemu albo wpisz adres.
@@ -532,6 +534,8 @@ Mapa trasy w szczegółach
 Route map in details
 Mapa zapisanego miejsca
 Map of saved place
+Mapy Apple
+Apple Maps
 Mały
 Small
 Miejsce nadania
@@ -576,6 +580,8 @@ Najważniejsza paczka
 Most important parcel
 Nawiguj
 Directions
+Nawiguj w aplikacji
+Navigate with
 Nazwa
 Name
 Nazwa paczki
@@ -1098,6 +1104,8 @@ Punkt odbioru
 Pickup point
 Punkt odbioru: %@
 Pickup point: %@
+Pytaj za każdym razem
+Ask every time
 Później
 Later
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
@@ -1278,6 +1286,8 @@ To urządzenie nie ma ustawionego kodu ani Face ID / Touch ID. Ustaw je w ustawi
 This device has no passcode or Face ID / Touch ID set up. Set one up in system settings to turn on the lock.
 Trasa
 Route
+Trasa na mapie powstaje z miejscowości w historii przesyłki. Miejscowości spoza Polski aplikacja wyszukuje w Mapach Apple. Przycisk „Nawiguj” otwiera trasę do punktu odbioru w wybranej aplikacji. Do wyboru są te, które masz na tym urządzeniu.
+The route on the map is built from the places in the tracking history. Places outside Poland are looked up in Apple Maps. The “Directions” button opens the route to the pickup point in the app you choose. You can pick from the apps installed on this device.
 Tryb demo — przykładowe dane
 Demo mode - sample data
 Tryb demo — przykładowe dane, bez sieci

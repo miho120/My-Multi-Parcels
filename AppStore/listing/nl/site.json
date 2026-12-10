@@ -53,6 +53,13 @@
       ]
     },
     {
+      "h": "Kaarten",
+      "p": [
+        "De kaarten en het zoeken naar plaatsen komen van Apple Kaarten. Om de route van een pakket te tonen, stuurt de app de plaatsnamen uit de geschiedenis van de zending daarheen, en als je je thuisadres instelt - het adres dat je typt. Het zendingnummer en je gegevens gaan niet mee.",
+        "Als je de navigatie naar een afhaalpunt start, gaat het adres daarvan naar de kaartenapp die je kiest."
+      ]
+    },
+    {
       "h": "Meldingen en Face ID",
       "p": [
         "Meldingen worden op je telefoon gemaakt - de app heeft geen meldingsserver.",

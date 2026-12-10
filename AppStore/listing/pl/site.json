@@ -53,6 +53,13 @@
       ]
     },
     {
+      "h": "Mapy",
+      "p": [
+        "Mapy i wyszukiwanie miejsc pochodzą z Map Apple. Żeby pokazać trasę paczki, aplikacja wysyła tam nazwy miejscowości z historii przesyłki, a gdy ustawiasz dom - adres, który wpiszesz. Nie dołącza numeru przesyłki ani Twoich danych.",
+        "Gdy uruchamiasz nawigację do punktu odbioru, jego adres trafia do aplikacji z mapami, którą wybierzesz."
+      ]
+    },
+    {
       "h": "Powiadomienia i Face ID",
       "p": [
         "Powiadomienia powstają na telefonie - aplikacja nie ma serwera powiadomień.",

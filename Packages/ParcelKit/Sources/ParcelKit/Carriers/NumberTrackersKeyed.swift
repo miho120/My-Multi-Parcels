@@ -78,7 +78,8 @@ public struct DHLUnifiedNumberTracker: NumberTracker {
             date: item["timestamp"].date,
             code: code,
             title: title,
-            place: item.at("location.address.addressLocality").text,
+            place: TrackerSupport.place(city: item.at("location.address.addressLocality").text,
+                                        countryCode: item.at("location.address.countryCode").text),
             status: TrackerSupport.known(status(code: code, description: title))
         )
     }
@@ -174,7 +175,8 @@ public struct UPSNumberTracker: NumberTracker {
                 date: item["date"].string.flatMap { TolerantDate.parseCompact($0, time: item["time"].string) },
                 code: item.at("status.code").text ?? type,
                 title: title,
-                place: item.at("location.address.city").text,
+                place: TrackerSupport.place(city: item.at("location.address.city").text,
+                                            countryCode: item.at("location.address.countryCode").text),
                 status: TrackerSupport.tableStatus(type, carrier: .ups) ?? TrackerSupport.describedStatus(description)
             )
             if let type { typeByEvent[event] = type }
@@ -291,7 +293,8 @@ public struct FedExNumberTracker: NumberTracker {
                 code: code,
                 title: title,
                 detail: item["exceptionDescription"].text,
-                place: item.at("scanLocation.city").text,
+                place: TrackerSupport.place(city: item.at("scanLocation.city").text,
+                                            countryCode: item.at("scanLocation.countryCode").text),
                 status: TrackerSupport.tableStatus(item["derivedStatusCode"].text, carrier: .fedex)
                     ?? TrackerSupport.tableStatus(item["eventType"].text, carrier: .fedex)
                     ?? TrackerSupport.describedStatus(description)

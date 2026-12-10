@@ -45,6 +45,14 @@ enum TrackerSupport {
     static let browserUserAgent =
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 
+    /// Miejsce zdarzenia z osobnych pól API: sama miejscowość w Polsce, z kodem kraju za granicą („Koeln, DE”).
+    /// Po kodzie kraju mapa trasy rozpoznaje miejsca, których nie ma we wbudowanej tabeli polskich miejscowości.
+    static func place(city: String?, countryCode: String?) -> String? {
+        guard let city = city?.nilIfBlank else { return nil }
+        guard let code = countryCode?.nilIfBlank?.uppercased(), code.count == 2, code != "PL" else { return city }
+        return "\(city), \(code)"
+    }
+
     static func url(_ string: String) throws -> URL {
         guard let url = URL(string: string) else {
             throw CarrierError.unexpectedResponse(L("nie udało się zbudować adresu zapytania"))

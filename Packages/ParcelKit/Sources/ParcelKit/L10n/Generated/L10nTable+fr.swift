@@ -76,6 +76,8 @@ Aplikacja
 App
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
 Sur l’écran CarPlay, l’app Multi Parcels affiche la liste des colis et la fiche d’un colis, guide jusqu’au point de retrait et ouvre le casier.
+Aplikacja do nawigacji
+App de navigation
 Aplikacja jest zablokowana
 L’app est verrouillée
 Aplikacja ma dostęp tylko do przybliżonej lokalizacji — włącz „Dokładna lokalizacja” w ustawieniach systemu albo wpisz adres.
@@ -532,6 +534,8 @@ Mapa trasy w szczegółach
 Carte du trajet dans les détails
 Mapa zapisanego miejsca
 Carte du lieu enregistré
+Mapy Apple
+Plans d’Apple
 Mały
 Petit
 Miejsce nadania
@@ -576,6 +580,8 @@ Najważniejsza paczka
 Colis le plus important
 Nawiguj
 Itinéraire
+Nawiguj w aplikacji
+Ouvrir l’itinéraire dans
 Nazwa
 Nom
 Nazwa paczki
@@ -1098,6 +1104,8 @@ Punkt odbioru
 Point de retrait
 Punkt odbioru: %@
 Point de retrait : %@
+Pytaj za każdym razem
+Toujours demander
 Później
 Plus tard
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
@@ -1278,6 +1286,8 @@ To urządzenie nie ma ustawionego kodu ani Face ID / Touch ID. Ustaw je w ustawi
 Cet appareil n’a ni code ni Face ID / Touch ID. Configurez-les dans les réglages du système pour activer le verrouillage.
 Trasa
 Trajet
+Trasa na mapie powstaje z miejscowości w historii przesyłki. Miejscowości spoza Polski aplikacja wyszukuje w Mapach Apple. Przycisk „Nawiguj” otwiera trasę do punktu odbioru w wybranej aplikacji. Do wyboru są te, które masz na tym urządzeniu.
+Le trajet sur la carte est établi à partir des localités de l’historique du colis. Les localités hors de Pologne sont recherchées dans Plans d’Apple. Le bouton « Itinéraire » ouvre le trajet vers le point de retrait dans l’app choisie. Vous avez le choix parmi celles installées sur cet appareil.
 Tryb demo — przykładowe dane
 Mode démo : données d’exemple
 Tryb demo — przykładowe dane, bez sieci

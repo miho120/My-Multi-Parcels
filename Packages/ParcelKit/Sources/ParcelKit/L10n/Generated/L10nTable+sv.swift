@@ -76,6 +76,8 @@ Aplikacja
 Appen
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
 På CarPlay-skärmen visar appen Multi Parcels paketlistan och paketets detaljer, navigerar till utlämningsstället och öppnar luckan.
+Aplikacja do nawigacji
+Navigeringsapp
 Aplikacja jest zablokowana
 Appen är låst
 Aplikacja ma dostęp tylko do przybliżonej lokalizacji — włącz „Dokładna lokalizacja” w ustawieniach systemu albo wpisz adres.
@@ -532,6 +534,8 @@ Mapa trasy w szczegółach
 Ruttkarta i detaljerna
 Mapa zapisanego miejsca
 Karta över den sparade platsen
+Mapy Apple
+Apple Kartor
 Mały
 Liten
 Miejsce nadania
@@ -576,6 +580,8 @@ Najważniejsza paczka
 Viktigaste paketet
 Nawiguj
 Navigera
+Nawiguj w aplikacji
+Navigera med
 Nazwa
 Namn
 Nazwa paczki
@@ -1098,6 +1104,8 @@ Punkt odbioru
 Utlämningsställe
 Punkt odbioru: %@
 Utlämningsställe: %@
+Pytaj za każdym razem
+Fråga varje gång
 Później
 Senare
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
@@ -1278,6 +1286,8 @@ To urządzenie nie ma ustawionego kodu ani Face ID / Touch ID. Ustaw je w ustawi
 Den här enheten har varken lösenkod eller Face ID / Touch ID. Ställ in det i systeminställningarna för att slå på låset.
 Trasa
 Rutt
+Trasa na mapie powstaje z miejscowości w historii przesyłki. Miejscowości spoza Polski aplikacja wyszukuje w Mapach Apple. Przycisk „Nawiguj” otwiera trasę do punktu odbioru w wybranej aplikacji. Do wyboru są te, które masz na tym urządzeniu.
+Rutten på kartan byggs av orterna i försändelsens historik. Orter utanför Polen söker appen upp i Apple Kartor. Knappen ”Navigera” öppnar rutten till utlämningsstället i den valda appen. Du kan välja bland apparna som finns på den här enheten.
 Tryb demo — przykładowe dane
 Demoläge - exempeldata
 Tryb demo — przykładowe dane, bez sieci

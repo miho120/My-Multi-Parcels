@@ -24,6 +24,9 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
   nie rodzaj urządzenia, więc wąskie okno iPada (Split View, Stage Manager) wygląda jak telefon.
 - **Szczegóły paczki**: historia jako oś czasu, kod odbioru i kod QR (pełny ekran z podbitą jasnością),
   punkt odbioru z nawigacją, przybliżona mapa trasy, nadawca, własna nazwa, ukrywanie.
+  „Nawiguj” otwiera trasę w wybranej aplikacji z zainstalowanych (Mapy Apple, Google Maps, Waze, Sygic,
+  TomTom GO, Citymapper, Moovit) — domyślną ustawia się w ustawieniach albo aplikacja pyta za każdym razem.
+  Mapa trasy obejmuje też miejscowości spoza Polski zapisane w historii przesyłki („Koeln, Germany”).
 - **Zdalne otwieranie skrytki** (InPost Paczkomat, DHL BOX): przycisk w szczegółach paczki gotowej do odbioru.
   Działa dopiero wtedy, gdy stoisz przy automacie, i zawsze po potwierdzeniu. Szczegóły niżej.
 - **Powiadomienia** o każdej zmianie statusu, z ustawieniami na trzech poziomach: ogólne → numer → paczka.
@@ -409,6 +412,9 @@ workflow — [TestFlight z CI](#testflight-z-ci).
 - Lokalizacja: aplikacja odczytuje pozycję tylko na ekranie zdalnego otwierania skrytki i przy zapisywaniu
   miejsca „dom”. Pozycję dostaje wyłącznie przewoźnik, w chwili otwierania skrytki. Adres domu leży w osobnym pliku
   na urządzeniu — nie trafia do iCloud ani do eksportu. Wpisany adres zamieniają na współrzędne Mapy Apple.
+- Mapa trasy: miejscowości spoza Polski z historii przesyłki („miasto, kraj”) aplikacja wyszukuje w Mapach Apple —
+  trafia tam sama nazwa, bez numeru przesyłki. Wynik zostaje w pliku na urządzeniu (`placebook.json`), więc o to
+  samo miejsce nie pyta drugi raz; nie trafia do iCloud ani do eksportu.
   Przypomnień o miejscu pilnuje system; aplikacja nie dowiaduje się, gdzie jesteś.
 - Widżet dostaje tylko aktywne paczki — bez kodów odbioru, kodów QR, telefonów kurierów i danych logowania.
   Nazwy paczek są oznaczone jako wrażliwe: przy zablokowanym telefonie system może je zasłonić

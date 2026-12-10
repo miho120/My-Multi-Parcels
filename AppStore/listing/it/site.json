@@ -53,6 +53,13 @@
       ]
     },
     {
+      "h": "Mappe",
+      "p": [
+        "Le mappe e la ricerca dei luoghi provengono da Mappe di Apple. Per mostrare il percorso di un pacco, l’app vi invia i nomi delle località presenti nella cronologia della spedizione e, quando imposti la tua casa, l’indirizzo che scrivi. Non allega il numero di spedizione né i tuoi dati.",
+        "Quando avvii la navigazione verso un punto di ritiro, il suo indirizzo passa all’app di mappe che scegli."
+      ]
+    },
+    {
       "h": "Notifiche e Face ID",
       "p": [
         "Le notifiche vengono create sul telefono - l’app non ha un server per le notifiche.",

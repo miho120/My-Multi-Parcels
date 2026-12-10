@@ -76,6 +76,8 @@ Aplikacja
 Programa
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
 Programa „Multi Parcels“ „CarPlay“ ekrane rodo siuntų sąrašą ir siuntos kortelę, nuveda iki atsiėmimo punkto ir atidaro skyrelį.
+Aplikacja do nawigacji
+Navigacijos programa
 Aplikacja jest zablokowana
 Programa užrakinta
 Aplikacja ma dostęp tylko do przybliżonej lokalizacji — włącz „Dokładna lokalizacja” w ustawieniach systemu albo wpisz adres.
@@ -532,6 +534,8 @@ Mapa trasy w szczegółach
 Rodyti maršruto žemėlapį
 Mapa zapisanego miejsca
 Įrašytos vietos žemėlapis
+Mapy Apple
+„Apple Maps“
 Mały
 Mažas
 Miejsce nadania
@@ -576,6 +580,8 @@ Najważniejsza paczka
 Svarbiausia siunta
 Nawiguj
 Naviguoti
+Nawiguj w aplikacji
+Naviguoti naudojant
 Nazwa
 Pavadinimas
 Nazwa paczki
@@ -1098,6 +1104,8 @@ Punkt odbioru
 Atsiėmimo punktas
 Punkt odbioru: %@
 Atsiėmimo punktas: %@
+Pytaj za każdym razem
+Klausti kiekvieną kartą
 Później
 Vėliau
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
@@ -1278,6 +1286,8 @@ To urządzenie nie ma ustawionego kodu ani Face ID / Touch ID. Ustaw je w ustawi
 Šiame įrenginyje nenustatytas nei kodas, nei „Face ID“ / „Touch ID“. Norėdami įjungti užraktą, nustatykite juos sistemos nustatymuose.
 Trasa
 Maršrutas
+Trasa na mapie powstaje z miejscowości w historii przesyłki. Miejscowości spoza Polski aplikacja wyszukuje w Mapach Apple. Przycisk „Nawiguj” otwiera trasę do punktu odbioru w wybranej aplikacji. Do wyboru są te, które masz na tym urządzeniu.
+Maršrutas žemėlapyje sudaromas iš vietovių, esančių siuntos istorijoje. Vietovių už Lenkijos ribų programa ieško „Apple Maps“. Mygtukas „Naviguoti“ atidaro maršrutą iki atsiėmimo punkto pasirinktoje programoje. Rinktis galite iš tų, kurias turite šiame įrenginyje.
 Tryb demo — przykładowe dane
 Demo režimas: pavyzdiniai duomenys
 Tryb demo — przykładowe dane, bez sieci

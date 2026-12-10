@@ -76,6 +76,8 @@ Aplikacja
 App
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
 A Multi Parcels app a CarPlay képernyőjén megjeleníti a csomaglistát és a csomag adatlapját, elvezet az átvételi ponthoz, és kinyitja a rekeszt.
+Aplikacja do nawigacji
+Navigációs app
 Aplikacja jest zablokowana
 Az app zárolva van
 Aplikacja ma dostęp tylko do przybliżonej lokalizacji — włącz „Dokładna lokalizacja” w ustawieniach systemu albo wpisz adres.
@@ -532,6 +534,8 @@ Mapa trasy w szczegółach
 Útvonaltérkép a részletekben
 Mapa zapisanego miejsca
 A mentett hely térképe
+Mapy Apple
+Apple Térképek
 Mały
 Kicsi
 Miejsce nadania
@@ -576,6 +580,8 @@ Najważniejsza paczka
 A legfontosabb csomag
 Nawiguj
 Útvonal
+Nawiguj w aplikacji
+Navigálás ezzel
 Nazwa
 Név
 Nazwa paczki
@@ -1098,6 +1104,8 @@ Punkt odbioru
 Átvételi pont
 Punkt odbioru: %@
 Átvételi pont: %@
+Pytaj za każdym razem
+Mindig kérdezzen rá
 Później
 Később
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
@@ -1278,6 +1286,8 @@ To urządzenie nie ma ustawionego kodu ani Face ID / Touch ID. Ustaw je w ustawi
 Ezen az eszközön nincs beállítva sem jelkód, sem Face ID / Touch ID. Az appzár bekapcsolásához állítsa be őket a rendszerbeállításokban.
 Trasa
 Útvonal
+Trasa na mapie powstaje z miejscowości w historii przesyłki. Miejscowości spoza Polski aplikacja wyszukuje w Mapach Apple. Przycisk „Nawiguj” otwiera trasę do punktu odbioru w wybranej aplikacji. Do wyboru są te, które masz na tym urządzeniu.
+A térképen látható útvonal a csomag előzményeiben szereplő helységekből áll össze. A Lengyelországon kívüli helységeket az app az Apple Térképekben keresi meg. Az „Útvonal” gomb a kiválasztott appban nyitja meg az átvételi ponthoz vezető útvonalat. Azok közül választhat, amelyek megvannak ezen az eszközön.
 Tryb demo — przykładowe dane
 Demó mód - mintaadatok
 Tryb demo — przykładowe dane, bez sieci

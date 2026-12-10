@@ -76,6 +76,8 @@ Aplikacja
 Lietotne
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
 Lietotne Multi Parcels CarPlay ekrānā rāda paku sarakstu un pakas kartīti, ved uz saņemšanas punktu un atver nodalījumu.
+Aplikacja do nawigacji
+Navigācijas lietotne
 Aplikacja jest zablokowana
 Lietotne ir bloķēta
 Aplikacja ma dostęp tylko do przybliżonej lokalizacji — włącz „Dokładna lokalizacja” w ustawieniach systemu albo wpisz adres.
@@ -532,6 +534,8 @@ Mapa trasy w szczegółach
 Maršruta karte detaļās
 Mapa zapisanego miejsca
 Saglabātās vietas karte
+Mapy Apple
+Apple Maps
 Mały
 Mazs
 Miejsce nadania
@@ -576,6 +580,8 @@ Najważniejsza paczka
 Svarīgākā paka
 Nawiguj
 Navigēt
+Nawiguj w aplikacji
+Navigēt ar
 Nazwa
 Nosaukums
 Nazwa paczki
@@ -1098,6 +1104,8 @@ Punkt odbioru
 Saņemšanas punkts
 Punkt odbioru: %@
 Saņemšanas punkts: %@
+Pytaj za każdym razem
+Jautāt katru reizi
 Później
 Vēlāk
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
@@ -1278,6 +1286,8 @@ To urządzenie nie ma ustawionego kodu ani Face ID / Touch ID. Ustaw je w ustawi
 Šai ierīcei nav iestatīts ne piekļuves kods, ne Face ID / Touch ID. Iestatiet tos sistēmas iestatījumos, lai ieslēgtu bloķēšanu.
 Trasa
 Maršruts
+Trasa na mapie powstaje z miejscowości w historii przesyłki. Miejscowości spoza Polski aplikacja wyszukuje w Mapach Apple. Przycisk „Nawiguj” otwiera trasę do punktu odbioru w wybranej aplikacji. Do wyboru są te, które masz na tym urządzeniu.
+Maršruts kartē tiek veidots no vietām pakas vēsturē. Vietas ārpus Polijas lietotne meklē Apple Maps. Poga „Navigēt” atver maršrutu līdz saņemšanas punktam izvēlētajā lietotnē. Varat izvēlēties no tām, kas ir šajā ierīcē.
 Tryb demo — przykładowe dane
 Demo režīms - parauga dati
 Tryb demo — przykładowe dane, bez sieci

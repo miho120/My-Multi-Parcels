@@ -53,6 +53,13 @@
       ]
     },
     {
+      "h": "Maps",
+      "p": [
+        "Maps and place search come from Apple Maps. To show the route of a parcel, the app sends the place names from the tracking history there, and when you set your home - the address you type. It does not attach the tracking number or any of your details.",
+        "When you start navigation to a pickup point, its address goes to the maps app you choose."
+      ]
+    },
+    {
       "h": "Notifications and Face ID",
       "p": [
         "Notifications are created on your phone - the app has no notification server.",

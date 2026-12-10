@@ -76,6 +76,8 @@ Aplikacja
 Rakendus
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
 Rakendus Multi Parcels näitab CarPlay ekraanil pakkide loendit ja paki kaarti, juhatab väljastuspunkti ning avab kapi.
+Aplikacja do nawigacji
+Navigeerimisrakendus
 Aplikacja jest zablokowana
 Rakendus on lukus
 Aplikacja ma dostęp tylko do przybliżonej lokalizacji — włącz „Dokładna lokalizacja” w ustawieniach systemu albo wpisz adres.
@@ -532,6 +534,8 @@ Mapa trasy w szczegółach
 Teekonna kaart üksikasjades
 Mapa zapisanego miejsca
 Salvestatud koha kaart
+Mapy Apple
+Apple Maps
 Mały
 Väike
 Miejsce nadania
@@ -576,6 +580,8 @@ Najważniejsza paczka
 Kõige olulisem pakk
 Nawiguj
 Juhised
+Nawiguj w aplikacji
+Navigeeri rakendusega
 Nazwa
 Nimi
 Nazwa paczki
@@ -1098,6 +1104,8 @@ Punkt odbioru
 Väljastuspunkt
 Punkt odbioru: %@
 Väljastuspunkt: %@
+Pytaj za każdym razem
+Küsi iga kord
 Później
 Hiljem
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
@@ -1278,6 +1286,8 @@ To urządzenie nie ma ustawionego kodu ani Face ID / Touch ID. Ustaw je w ustawi
 Selles seadmes pole pääsukoodi ega Face ID-d / Touch ID-d seadistatud. Luku sisselülitamiseks seadista need süsteemi seadetes.
 Trasa
 Teekond
+Trasa na mapie powstaje z miejscowości w historii przesyłki. Miejscowości spoza Polski aplikacja wyszukuje w Mapach Apple. Przycisk „Nawiguj” otwiera trasę do punktu odbioru w wybranej aplikacji. Do wyboru są te, które masz na tym urządzeniu.
+Kaardi teekond koostatakse saadetise ajaloos olevatest kohtadest. Väljaspool Poolat asuvad kohad otsib rakendus üles Apple Mapsist. Nupp „Juhised“ avab teekonna väljastuspunkti valitud rakenduses. Valida saad nende seast, mis sul selles seadmes on.
 Tryb demo — przykładowe dane
 Demorežiim - näidisandmed
 Tryb demo — przykładowe dane, bez sieci

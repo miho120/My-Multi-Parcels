@@ -788,7 +788,8 @@ private let noKeys = APIKeys()
         #expect(parcel.events.count == 5)
         #expect(parcel.events.map(\.code) == ["OT", "AR", "DP", "OR", "MP"])
         #expect(parcel.events.map(\.status) == [.outForDelivery, .inTransit, .inTransit, .inTransit, .created])
-        #expect(parcel.events.map(\.place) == ["Kraków", "Kraków", "Koeln", "Koeln", nil])
+        // Za granicą miejscowość dostaje kod kraju — po nim mapa trasy rozpoznaje miejsca spoza Polski.
+        #expect(parcel.events.map(\.place) == ["Kraków", "Kraków", "Koeln, DE", "Koeln, DE", nil])
         #expect(parcel.events[0].title == "Wydano do doręczenia")
         // yyyyMMdd + HHmmss jako czas polski.
         #expect(parcel.events[0].date == instant("2026-11-21T05:15:00Z"))
@@ -955,7 +956,7 @@ private let noKeys = APIKeys()
         #expect(parcel.events.map(\.title) == [
             "Dotarła do placówki FedEx", "Opuściła placówkę FedEx", "Odebrano", "Informacje o przesyłce wysłane do FedEx",
         ])
-        #expect(parcel.events.map(\.place) == ["ROISSY CHARLES DE GAULLE CEDEX", "MEMPHIS", "MEMPHIS", nil])
+        #expect(parcel.events.map(\.place) == ["ROISSY CHARLES DE GAULLE CEDEX, FR", "MEMPHIS, US", "MEMPHIS, US", nil])
         #expect(parcel.events.map(\.detail) == [nil, nil, nil, nil])
         #expect(parcel.events[0].date == instant("2026-11-19T06:35:00Z"))
         #expect(parcel.events[1].date == instant("2026-11-18T09:12:00Z"))

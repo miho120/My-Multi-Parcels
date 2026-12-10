@@ -105,3 +105,68 @@ public enum PlaceResolver {
         return words
     }
 }
+
+// MARK: Miejsca z krajem
+
+extension PlaceResolver {
+    /// Miejsce zapisane razem z krajem albo regionem: „Koeln, Germany”, „Louisville, KY, United States”, „MEMPHIS, TN”.
+    ///
+    /// Taki zapis jednoznacznie oznacza miejscowość, więc można go bezpiecznie oddać geokoderowi — w odróżnieniu od
+    /// skrótów oddziałów czy opisów w rodzaju „Sortownia”, z których geokoder zrobiłby przypadkowy punkt na mapie.
+    public struct QualifiedPlace: Hashable, Sendable {
+        /// Klucz pamięci: słowa bez znaków diakrytycznych, małymi literami.
+        public var key: String
+        /// Tekst do geokodowania — w brzmieniu od przewoźnika.
+        public var query: String
+        /// Część przed krajem („Koeln”, „Louisville, KY”).
+        public var city: String
+        /// Kraj to Polska — miejscowość może znać wbudowana tabela.
+        public var isInPoland: Bool
+    }
+
+    public static func qualified(_ text: String?) -> QualifiedPlace? {
+        guard let text = text?.nilIfBlank, text.count <= 80 else { return nil }
+        let parts = text.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        guard parts.count >= 2, let tail = parts.last else { return nil }
+        let tailKey = tokens(of: tail).joined(separator: " ")
+        let isCode = tail.count == 2 && tail.allSatisfy { $0.isASCII && $0.isUppercase }
+        guard isCode || countryKeys.contains(tailKey) else { return nil }
+        let city = parts.dropLast().joined(separator: ", ")
+        let key = tokens(of: text).joined(separator: " ")
+        guard city.contains(where: \.isLetter), !key.isEmpty else { return nil }
+        return QualifiedPlace(key: key, query: parts.joined(separator: ", "), city: city, isInPoland: polandKeys.contains(tailKey))
+    }
+
+    /// Języki, w których przewoźnicy podają nazwy krajów (strony i API zwykle po angielsku albo w języku kraju).
+    private static let countryLanguages = ["en", "pl", "de", "fr", "es", "it", "nl", "cs"]
+
+    static let polandKeys: Set<String> = {
+        var keys: Set<String> = ["pl"]
+        for language in countryLanguages {
+            if let name = Locale(identifier: language).localizedString(forRegionCode: "PL") {
+                keys.insert(tokens(of: name).joined(separator: " "))
+            }
+        }
+        return keys
+    }()
+
+    /// Nazwy krajów w kilku językach oraz potoczne skróty, których nie ma w nazwach urzędowych.
+    static let countryKeys: Set<String> = {
+        var keys: Set<String> = [
+            "usa", "united states of america", "uk", "great britain", "england", "scotland", "wales", "czech republic",
+            "holland", "the netherlands", "turkey", "south korea", "korea", "russia", "uae", "hong kong", "macau",
+            "china mainland", "mainland china", "slovak republic", "republic of ireland", "bosnia", "macedonia",
+        ]
+        for language in countryLanguages {
+            let locale = Locale(identifier: language)
+            for region in Locale.Region.isoRegions where region.identifier.count == 2 {
+                guard let name = locale.localizedString(forRegionCode: region.identifier) else { continue }
+                let key = tokens(of: name).joined(separator: " ")
+                if !key.isEmpty {
+                    keys.insert(key)
+                }
+            }
+        }
+        return keys
+    }()
+}

@@ -53,6 +53,13 @@
       ]
     },
     {
+      "h": "Kartor",
+      "p": [
+        "Kartor och platssökning kommer från Apple Kartor. För att visa ett pakets rutt skickar appen dit ortsnamnen från försändelsens historik, och när du anger ditt hem - adressen du skriver in. Varken kollinummer eller dina uppgifter skickas med.",
+        "När du startar navigering till ett utlämningsställe går dess adress till den kartapp du väljer."
+      ]
+    },
+    {
       "h": "Notiser och Face ID",
       "p": [
         "Notiserna skapas på telefonen - appen har ingen notisserver.",

@@ -53,6 +53,13 @@
       ]
     },
     {
+      "h": "Kaardid",
+      "p": [
+        "Kaardid ja kohaotsing pärinevad Apple Mapsist. Paki teekonna näitamiseks saadab rakendus sinna saadetise ajaloos olevate kohtade nimed ja kodu määramisel sinu sisestatud aadressi. Saadetise numbrit ega sinu andmeid kaasa ei panda.",
+        "Kui alustad navigeerimist väljastuspunkti, edastatakse selle aadress sinu valitud kaardirakendusele."
+      ]
+    },
+    {
       "h": "Märguanded ja Face ID",
       "p": [
         "Märguanded tekivad telefonis - rakendusel ei ole märguannete serverit.",

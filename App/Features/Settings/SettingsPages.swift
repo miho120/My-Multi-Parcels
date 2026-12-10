@@ -311,14 +311,26 @@ struct ListSettingsPage: View {
 
             Section {
                 Toggle(L("Mapa trasy w szczegółach"), isOn: store.binding(\.showMap))
+                Picker(L("Aplikacja do nawigacji"), selection: store.binding(\.navigationApp)) {
+                    ForEach(navigationOptions, id: \.self) { value in
+                        Text(NavigationChoice.title(forSetting: value)).tag(value)
+                    }
+                }
             } header: {
                 DSSectionLabel(title: L("Szczegóły paczki"))
+            } footer: {
+                Text(L("Trasa na mapie powstaje z miejscowości w historii przesyłki. Miejscowości spoza Polski aplikacja wyszukuje w Mapach Apple. Przycisk „Nawiguj” otwiera trasę do punktu odbioru w wybranej aplikacji. Do wyboru są te, które masz na tym urządzeniu."))
             }
             .dsFormRow()
         }
         .dsForm()
         .navigationTitle(SettingsPage.list.title)
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    /// „Pytaj za każdym razem” i aplikacje do nawigacji zainstalowane na tym urządzeniu.
+    private var navigationOptions: [String] {
+        NavigationChoice.settingOptions(preferred: store.settings.navigationApp, installed: InstalledNavigationApps.current())
     }
 
     private func keepText(_ minutes: Int) -> String {

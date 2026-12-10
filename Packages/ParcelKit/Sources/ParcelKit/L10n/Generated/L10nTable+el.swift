@@ -76,6 +76,8 @@ Aplikacja
 Εφαρμογή
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
 Στην οθόνη του CarPlay, η εφαρμογή Multi Parcels δείχνει τη λίστα δεμάτων και την κάρτα του δέματος, σας οδηγεί στο σημείο παραλαβής και ανοίγει τη θυρίδα.
+Aplikacja do nawigacji
+Εφαρμογή πλοήγησης
 Aplikacja jest zablokowana
 Η εφαρμογή είναι κλειδωμένη
 Aplikacja ma dostęp tylko do przybliżonej lokalizacji — włącz „Dokładna lokalizacja” w ustawieniach systemu albo wpisz adres.
@@ -532,6 +534,8 @@ Mapa trasy w szczegółach
 Χάρτης διαδρομής στις λεπτομέρειες
 Mapa zapisanego miejsca
 Χάρτης αποθηκευμένης τοποθεσίας
+Mapy Apple
+Χάρτες Apple
 Mały
 Μικρό
 Miejsce nadania
@@ -576,6 +580,8 @@ Najważniejsza paczka
 Το σημαντικότερο δέμα
 Nawiguj
 Οδηγίες
+Nawiguj w aplikacji
+Πλοήγηση με
 Nazwa
 Όνομα
 Nazwa paczki
@@ -1098,6 +1104,8 @@ Punkt odbioru
 Σημείο παραλαβής
 Punkt odbioru: %@
 Σημείο παραλαβής: %@
+Pytaj za każdym razem
+Ερώτηση κάθε φορά
 Później
 Αργότερα
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
@@ -1278,6 +1286,8 @@ To urządzenie nie ma ustawionego kodu ani Face ID / Touch ID. Ustaw je w ustawi
 Σε αυτήν τη συσκευή δεν έχει οριστεί κωδικός ούτε Face ID / Touch ID. Ορίστε τα στις ρυθμίσεις συστήματος για να ενεργοποιήσετε το κλείδωμα.
 Trasa
 Διαδρομή
+Trasa na mapie powstaje z miejscowości w historii przesyłki. Miejscowości spoza Polski aplikacja wyszukuje w Mapach Apple. Przycisk „Nawiguj” otwiera trasę do punktu odbioru w wybranej aplikacji. Do wyboru są te, które masz na tym urządzeniu.
+Η διαδρομή στον χάρτη σχηματίζεται από τις τοποθεσίες στο ιστορικό της αποστολής. Τις τοποθεσίες εκτός Πολωνίας η εφαρμογή τις αναζητά στους Χάρτες Apple. Το κουμπί «Οδηγίες» ανοίγει τη διαδρομή προς το σημείο παραλαβής στην εφαρμογή που επιλέξατε. Μπορείτε να επιλέξετε ανάμεσα σε όσες έχετε σε αυτή τη συσκευή.
 Tryb demo — przykładowe dane
 Λειτουργία επίδειξης - ενδεικτικά δεδομένα
 Tryb demo — przykładowe dane, bez sieci

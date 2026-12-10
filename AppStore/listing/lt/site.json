@@ -53,6 +53,13 @@
       ]
     },
     {
+      "h": "Žemėlapiai",
+      "p": [
+        "Žemėlapiai ir vietų paieška teikiami iš „Apple Maps“. Kad parodytų siuntos maršrutą, programa ten siunčia vietovių pavadinimus iš siuntos istorijos, o kai nustatote namus - jūsų įvestą adresą. Siuntos numerio ir jūsų duomenų neprideda.",
+        "Kai pradedate navigaciją iki atsiėmimo punkto, jo adresas perduodamas jūsų pasirinktai žemėlapių programai."
+      ]
+    },
+    {
       "h": "Pranešimai ir „Face ID“",
       "p": [
         "Pranešimai sukuriami telefone - programa neturi pranešimų serverio.",

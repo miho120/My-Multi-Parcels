@@ -76,6 +76,8 @@ Aplikacja
 Aplikacija
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
 Aplikacija Multi Parcels na zaslonu CarPlay prikaže seznam paketov in kartico paketa, vodi do prevzemne točke in odpre predal.
+Aplikacja do nawigacji
+Aplikacija za navigacijo
 Aplikacja jest zablokowana
 Aplikacija je zaklenjena
 Aplikacja ma dostęp tylko do przybliżonej lokalizacji — włącz „Dokładna lokalizacja” w ustawieniach systemu albo wpisz adres.
@@ -532,6 +534,8 @@ Mapa trasy w szczegółach
 Zemljevid poti v podrobnostih
 Mapa zapisanego miejsca
 Zemljevid shranjene lokacije
+Mapy Apple
+Applovi Zemljevidi
 Mały
 Majhen
 Miejsce nadania
@@ -576,6 +580,8 @@ Najważniejsza paczka
 Najpomembnejši paket
 Nawiguj
 Navigacija
+Nawiguj w aplikacji
+Navigacija z aplikacijo
 Nazwa
 Ime
 Nazwa paczki
@@ -1098,6 +1104,8 @@ Punkt odbioru
 Prevzemna točka
 Punkt odbioru: %@
 Prevzemna točka: %@
+Pytaj za każdym razem
+Vprašaj vsakič
 Później
 Pozneje
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
@@ -1278,6 +1286,8 @@ To urządzenie nie ma ustawionego kodu ani Face ID / Touch ID. Ustaw je w ustawi
 Ta naprava nima nastavljene kode ali Face ID / Touch ID. Za vklop zaklepa to uredite v sistemskih nastavitvah.
 Trasa
 Pot
+Trasa na mapie powstaje z miejscowości w historii przesyłki. Miejscowości spoza Polski aplikacja wyszukuje w Mapach Apple. Przycisk „Nawiguj” otwiera trasę do punktu odbioru w wybranej aplikacji. Do wyboru są te, które masz na tym urządzeniu.
+Pot na zemljevidu nastane iz krajev v zgodovini pošiljke. Kraje zunaj Poljske aplikacija poišče v Applovih Zemljevidih. Gumb »Navigacija« odpre pot do prevzemne točke v izbrani aplikaciji. Izbirate lahko med tistimi, ki jih imate v tej napravi.
 Tryb demo — przykładowe dane
 Demo način: vzorčni podatki
 Tryb demo — przykładowe dane, bez sieci

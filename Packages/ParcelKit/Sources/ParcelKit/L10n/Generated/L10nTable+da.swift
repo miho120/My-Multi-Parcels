@@ -76,6 +76,8 @@ Aplikacja
 App
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
 På CarPlay-skærmen viser appen Multi Parcels pakkelisten og pakkens detaljer, viser vej til afhentningsstedet og åbner rummet.
+Aplikacja do nawigacji
+Navigationsapp
 Aplikacja jest zablokowana
 Appen er låst
 Aplikacja ma dostęp tylko do przybliżonej lokalizacji — włącz „Dokładna lokalizacja” w ustawieniach systemu albo wpisz adres.
@@ -532,6 +534,8 @@ Mapa trasy w szczegółach
 Rutekort i detaljer
 Mapa zapisanego miejsca
 Kort over det gemte sted
+Mapy Apple
+Apple Kort
 Mały
 Lille
 Miejsce nadania
@@ -576,6 +580,8 @@ Najważniejsza paczka
 Den vigtigste pakke
 Nawiguj
 Vis vej
+Nawiguj w aplikacji
+Naviger med
 Nazwa
 Navn
 Nazwa paczki
@@ -1098,6 +1104,8 @@ Punkt odbioru
 Afhentningssted
 Punkt odbioru: %@
 Afhentningssted: %@
+Pytaj za każdym razem
+Spørg hver gang
 Później
 Senere
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
@@ -1278,6 +1286,8 @@ To urządzenie nie ma ustawionego kodu ani Face ID / Touch ID. Ustaw je w ustawi
 Denne enhed har hverken kode eller Face ID / Touch ID. Indstil det i systemindstillingerne for at slå låsen til.
 Trasa
 Rute
+Trasa na mapie powstaje z miejscowości w historii przesyłki. Miejscowości spoza Polski aplikacja wyszukuje w Mapach Apple. Przycisk „Nawiguj” otwiera trasę do punktu odbioru w wybranej aplikacji. Do wyboru są te, które masz na tym urządzeniu.
+Ruten på kortet dannes ud fra stederne i forsendelsens historik. Steder uden for Polen slår appen op i Apple Kort. Knappen ”Vis vej” åbner ruten til afhentningsstedet i den valgte app. Du kan vælge mellem de apps, du har på denne enhed.
 Tryb demo — przykładowe dane
 Demotilstand - eksempeldata
 Tryb demo — przykładowe dane, bez sieci

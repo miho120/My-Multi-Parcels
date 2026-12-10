@@ -53,6 +53,13 @@
       ]
     },
     {
+      "h": "Kort",
+      "p": [
+        "Kort og stedsøgning kommer fra Apple Kort. For at vise en pakkes rute sender appen stednavnene fra forsendelsens historik dertil, og når du angiver dit hjem - den adresse, du skriver. Hverken pakkenummer eller dine oplysninger sendes med.",
+        "Når du starter navigation til et afhentningssted, går stedets adresse til den kortapp, du vælger."
+      ]
+    },
+    {
       "h": "Notifikationer og Face ID",
       "p": [
         "Notifikationer bliver lavet på telefonen - appen har ingen notifikationsserver.",

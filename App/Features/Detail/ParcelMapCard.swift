@@ -35,6 +35,13 @@ struct ParcelMapCard: View {
         .onAppear {
             flyIn()
         }
+        .onChange(of: route) { _, _ in
+            // Trasa bywa uzupełniana po chwili (miejscowości spoza Polski) — kadr ma objąć nowe punkty.
+            guard didAnimate else { return }
+            withAnimation(motionEnabled ? .easeInOut(duration: 0.8) : nil) {
+                camera = .region(region(scale: 1))
+            }
+        }
     }
 
     private var map: some View {
@@ -78,8 +85,9 @@ struct ParcelMapCard: View {
         let minLon: Double = longitudes.min() ?? 19.0
         let maxLon: Double = longitudes.max() ?? 19.0
         let center = CLLocationCoordinate2D(latitude: (minLat + maxLat) / 2, longitude: (minLon + maxLon) / 2)
-        let span = MKCoordinateSpan(latitudeDelta: max(0.04, (maxLat - minLat) * 1.6) * scale,
-                                    longitudeDelta: max(0.04, (maxLon - minLon) * 1.6) * scale)
+        // Trasa przez ocean nie może wyjść poza zakres, który mapa potrafi pokazać.
+        let span = MKCoordinateSpan(latitudeDelta: min(140, max(0.04, (maxLat - minLat) * 1.6) * scale),
+                                    longitudeDelta: min(340, max(0.04, (maxLon - minLon) * 1.6) * scale))
         return MKCoordinateRegion(center: center, span: span)
     }
 

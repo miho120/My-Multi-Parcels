@@ -76,6 +76,8 @@ Aplikacja
 App
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje listę paczek, kartę paczki, prowadzi do punktu odbioru i otwiera skrytkę.
 Sullo schermo di CarPlay l’app Multi Parcels mostra l’elenco dei pacchi e i dettagli del pacco, ti guida al punto di ritiro e apre lo scomparto.
+Aplikacja do nawigacji
+App di navigazione
 Aplikacja jest zablokowana
 L’app è bloccata
 Aplikacja ma dostęp tylko do przybliżonej lokalizacji — włącz „Dokładna lokalizacja” w ustawieniach systemu albo wpisz adres.
@@ -532,6 +534,8 @@ Mapa trasy w szczegółach
 Mappa del percorso nei dettagli
 Mapa zapisanego miejsca
 Mappa del luogo salvato
+Mapy Apple
+Mappe di Apple
 Mały
 Piccolo
 Miejsce nadania
@@ -576,6 +580,8 @@ Najważniejsza paczka
 Il pacco più importante
 Nawiguj
 Indicazioni
+Nawiguj w aplikacji
+Naviga con
 Nazwa
 Nome
 Nazwa paczki
@@ -1098,6 +1104,8 @@ Punkt odbioru
 Punto di ritiro
 Punkt odbioru: %@
 Punto di ritiro: %@
+Pytaj za każdym razem
+Chiedi ogni volta
 Później
 Più avanti
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
@@ -1278,6 +1286,8 @@ To urządzenie nie ma ustawionego kodu ani Face ID / Touch ID. Ustaw je w ustawi
 Su questo dispositivo non sono impostati né un codice né Face ID / Touch ID. Configurali nelle impostazioni di sistema per attivare il blocco.
 Trasa
 Percorso
+Trasa na mapie powstaje z miejscowości w historii przesyłki. Miejscowości spoza Polski aplikacja wyszukuje w Mapach Apple. Przycisk „Nawiguj” otwiera trasę do punktu odbioru w wybranej aplikacji. Do wyboru są te, które masz na tym urządzeniu.
+Il percorso sulla mappa nasce dalle località nella cronologia della spedizione. Le località fuori dalla Polonia vengono cercate in Mappe di Apple. Il pulsante “Indicazioni” apre il percorso verso il punto di ritiro nell’app scelta. Puoi scegliere tra quelle presenti su questo dispositivo.
 Tryb demo — przykładowe dane
 Modalità demo - dati di esempio
 Tryb demo — przykładowe dane, bez sieci

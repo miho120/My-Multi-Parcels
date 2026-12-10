@@ -53,6 +53,13 @@
       ]
     },
     {
+      "h": "Mapas",
+      "p": [
+        "Os mapas e a pesquisa de locais vêm dos Mapas da Apple. Para mostrar o percurso de uma encomenda, a aplicação envia para lá os nomes das localidades do histórico da encomenda e, quando define a sua casa, a morada que escreve. Não junta o número de seguimento nem os seus dados.",
+        "Quando inicia a navegação até um ponto de recolha, a morada desse ponto passa para a aplicação de mapas que escolher."
+      ]
+    },
+    {
       "h": "Notificações e Face ID",
       "p": [
         "As notificações são criadas no telemóvel - a aplicação não tem servidor de notificações.",
