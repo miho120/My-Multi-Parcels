@@ -148,6 +148,10 @@ final class DemoDirector {
         case "detail-actions":
             open(store.parcels.first { $0.isManual && $0.accountIDs.isEmpty } ?? readyParcel)
             router.demoAnchor = "actions"
+        case "detail-wide":
+            // Szeroki ekran: szczegóły na całą szerokość (lista schowana), czyli układ w dwóch kolumnach.
+            open(readyParcel)
+            router.demoPresentation = screen
         case "code":
             open(readyParcel)
             await present("code")

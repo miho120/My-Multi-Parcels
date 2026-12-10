@@ -51,6 +51,12 @@ struct ParcelListScreen: View {
         .sheet(item: $shareTarget) { target in
             ShareParcelSheet(parcelID: target.id)
         }
+        .onChange(of: router.demoPresentation, initial: true) { _, name in
+            // Tryb demo: szczegóły na całą szerokość, jak po schowaniu listy przyciskiem paska bocznego.
+            if name == "detail-wide" {
+                columns = .detailOnly
+            }
+        }
     }
 
     /// Kolumna z listą: ta sama w obu układach, różni się tylko zaznaczeniem wybranej paczki.
