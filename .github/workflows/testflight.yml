@@ -3,15 +3,16 @@ name: TestFlight
 # Archiwum, podpis i wysyłka do TestFlight. Runner macOS w prywatnym repozytorium zużywa minuty ×10
 # (jeden przebieg to ok. 5–8 minut), dlatego wysyłka startuje tylko:
 #  - ręcznie (Actions → TestFlight → Run workflow); tryb „check” kończy się na teście wstępnym (sam Linux),
+#    tryb „crashes” tylko czyta zapisy awarii przesłane z TestFlight (też sam Linux),
 #  - po pushu do main, gdy komunikat commita zawiera [testflight].
 # Konfiguracja (klucz API App Store Connect, sekrety): README → „TestFlight z CI”.
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'upload — wysyłka do TestFlight; check — sam test wstępny (Linux, bez minut macOS)'
+        description: 'upload — wysyłka do TestFlight; check — sam test wstępny; crashes — zapisy awarii z TestFlight (oba: Linux, bez minut macOS)'
         type: choice
-        options: [upload, check]
+        options: [upload, check, crashes]
         default: upload
   push:
     branches: [main]
@@ -27,7 +28,7 @@ jobs:
     # (klucz prywatny zaszyfrowany hasłem z sekretu ASC_KEY_P8). Stąd prawo zapisu — tylko tutaj.
     name: Test wstępny
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode != 'crashes') ||
       contains(github.event.head_commit.message, '[testflight]')
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -53,7 +54,7 @@ jobs:
   upload:
     name: Archiwum i wysyłka (Xcode 27)
     needs: preflight
-    if: github.event_name != 'workflow_dispatch' || inputs.mode != 'check'
+    if: github.event_name != 'workflow_dispatch' || (inputs.mode != 'check' && inputs.mode != 'crashes')
     runs-on: xcode-27
     timeout-minutes: 30
     # Na poziomie zadania: zwykłe commity (pominięte przebiegi) nie wchodzą w kolejkę i niczego nie anulują.
@@ -90,3 +91,20 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+
+  crashes:
+    # Zapisy awarii, które tester przesłał z TestFlight („Udostępnij” po awarii): rodzaj wyjątku i ślad stosu
+    # w adnotacjach przebiegu. Bez adresu e-mail i identyfikatorów urządzenia; niczego nie zmienia na koncie Apple.
+    name: Zapisy awarii z TestFlight
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'crashes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Ostatnie zgłoszenia awarii
+        run: python3 ci/asc.py crashes
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}

@@ -93,6 +93,7 @@ class FakeApple:
         self.certificates = {}
         self.profiles = {}
         self.builds = []        # atrybuty buildów, od najnowszego
+        self.crashes = {}       # identyfikator zgłoszenia awarii → {"attributes": …, "log": tekst albo None}
         self.fail = {}          # (metoda, początek ścieżki) → (status, treść)
         self.counter = 100      # nowe zasoby dostają identyfikatory inne niż te wpisane w testach
 
@@ -118,6 +119,16 @@ class FakeApple:
         if path == "/v1/builds":
             return 200, {"data": [{"id": "BUILD%d" % index, "attributes": attributes}
                                   for index, attributes in enumerate(self.builds[:int(params["limit"])])]}
+        if path.endswith("/betaFeedbackCrashSubmissions"):
+            return 200, {"data": [{"id": identifier, "attributes": dict(entry["attributes"]),
+                                   "relationships": {"build": {"data": {"type": "builds", "id": "BUILD0"}}}}
+                                  for identifier, entry in self.crashes.items()],
+                         "included": [{"type": "builds", "id": "BUILD0", "attributes": {"version": "2612110721"}}]}
+        if path.startswith("/v1/betaFeedbackCrashSubmissions/") and path.endswith("/crashLog"):
+            entry = self.crashes.get(path.split("/")[3])
+            if entry is None or entry.get("log") is None:
+                return 404, {"errors": [{"title": "Not found"}]}
+            return 200, {"data": {"id": "LOG", "attributes": {"logText": entry["log"]}}}
         if path == "/v1/bundleIds":
             wanted = params["filter[identifier]"]
             return 200, {"data": [{"id": resource, "attributes": {"identifier": identifier}}
@@ -955,6 +966,140 @@ def test_tool_limits(work):
         asc.run_tool = previous
 
 
+IPS_LOG = "\n".join([
+    json.dumps({"app_name": "MyMultiParcels", "app_version": "1.0", "build_version": "2612110721",
+                "os_version": "iPhone OS 26.2 (23C55)", "incident_id": "AAAA-BBBB", "bug_type": "309"}),
+    json.dumps({
+        "crashReporterKey": "0123456789abcdef",
+        "exception": {"codes": "0x0000000000000000, 0x0000000000000000", "type": "EXC_CRASH", "signal": "SIGABRT"},
+        "termination": {"namespace": "SIGNAL", "code": 6, "indicator": "Abort trap: 6"},
+        "asi": {"libsystem_c.dylib": ["abort() called"]},
+        "usedImages": [{"name": "CoreFoundation"}, {"name": "CarPlay"}, {"name": "MyMultiParcels"},
+                       {"name": "libdispatch.dylib"}],
+        "lastExceptionBacktrace": [
+            {"imageIndex": 0, "imageOffset": 100, "symbol": "__exceptionPreprocess", "symbolLocation": 164},
+            {"imageIndex": 1, "imageOffset": 200, "symbol": "-[CPInterfaceController setRootTemplate:]",
+             "symbolLocation": 12},
+            {"imageIndex": 2, "imageOffset": 4242},
+            {"imageIndex": 3, "imageOffset": 300, "symbol": "_dispatch_lane_serial_drain", "symbolLocation": 8}],
+        "faultingThread": 0,
+        "threads": [{"triggered": True, "queue": "com.apple.main-thread",
+                     "frames": [{"imageIndex": 0, "imageOffset": 1, "symbol": "__pthread_kill",
+                                 "symbolLocation": 8}] * 30},
+                    {"frames": [{"imageIndex": 3, "imageOffset": 9, "symbol": "inny_watek", "symbolLocation": 0}]}],
+    })])
+
+TEXT_LOG = """Incident Identifier: 11111111-2222
+CrashReporter Key:   abcdef0123
+Hardware Model:      iPhone17,1
+Version:             1.0 (2612110721)
+OS Version:          iPhone OS 26.2 (23C55)
+
+Exception Type:  EXC_CRASH (SIGABRT)
+Exception Codes: 0x0000000000000000, 0x0000000000000000
+Termination Reason: SIGNAL 6 Abort trap: 6
+Triggered by Thread:  0
+
+Last Exception Backtrace:
+0   CoreFoundation                0x18c0 __exceptionPreprocess + 164
+1   CarPlay                       0x1f00 -[CPTemplateApplicationScene _deliverInterfaceControllerToDelegate] + 300
+
+Thread 0 name:   Dispatch queue: com.apple.main-thread
+Thread 0 Crashed:
+0   libsystem_kernel.dylib        0x1d00 __pthread_kill + 8
+1   libsystem_c.dylib             0x1e00 abort + 180
+
+Thread 1:
+0   libsystem_kernel.dylib        0x1d10 inny_watek + 8
+"""
+
+
+def test_crash_summary():
+    lines = asc.crash_summary(IPS_LOG)
+    text = "\n".join(lines)
+    check(lines[0] == "Aplikacja 1.0 (2612110721), system iPhone OS 26.2 (23C55)", "ips: wersja aplikacji i systemu")
+    check("Exception Type: EXC_CRASH (SIGABRT)" in lines, "ips: rodzaj wyjątku")
+    check("Termination: SIGNAL 6 Abort trap: 6" in lines, "ips: powód zakończenia")
+    check("libsystem_c.dylib: abort() called" in lines, "ips: informacja systemu")
+    check(" 1 CarPlay -[CPInterfaceController setRootTemplate:] + 12" in lines, "ips: ramka z symbolem")
+    check(" 2 MyMultiParcels +4242" in lines, "ips: ramka aplikacji bez symbolu ma przesunięcie")
+    check(" 3 libdispatch.dylib _dispatch_lane_serial_drain + 8" in lines, "ips: zwykła ramka nie jest wycinana")
+    check(text.count("__pthread_kill") == 10, "ips: przy śladzie wyjątku wątek pokazuje tylko początek")
+    check("inny_watek" not in text, "ips: tylko wątek, który padł")
+    check("0123456789abcdef" not in text and "AAAA-BBBB" not in text, "ips: bez identyfikatorów urządzenia")
+
+    lines = asc.crash_summary(TEXT_LOG)
+    text = "\n".join(lines)
+    check("Exception Type:  EXC_CRASH (SIGABRT)" in lines, "tekst: rodzaj wyjątku")
+    check("Termination Reason: SIGNAL 6 Abort trap: 6" in lines, "tekst: powód zakończenia")
+    check("_deliverInterfaceControllerToDelegate" in text, "tekst: ślad wyjątku")
+    check("__pthread_kill" in text and "abort + 180" in text, "tekst: wątek, który padł")
+    check("inny_watek" not in text, "tekst: tylko wątek, który padł")
+    check("abcdef0123" not in text and "11111111-2222" not in text, "tekst: bez identyfikatorów urządzenia")
+    check("Version:             1.0 (2612110721)" in lines, "tekst: wersja aplikacji")
+
+    lines = asc.crash_summary("coś zupełnie innego\nCrashReporter Key: tajne\ndruga linia")
+    check(lines == ["coś zupełnie innego", "druga linia"], "nieznany format: początek bez linii z identyfikatorem")
+    check(asc.crash_summary("") == [], "pusty zapis: brak linii")
+
+    parts = asc.notice_parts("Tytuł", ["x" * 50] * 10, limit=200)
+    check(len(parts) == 4 and parts[0].startswith("Tytuł (część 1 z 4)\n"), "adnotacja: podział na części")
+    check(all(len(part) < 260 for part in parts), "adnotacja: części mieszczą się w limicie")
+    check(asc.notice_parts("Tytuł", ["a", "b"]) == ["Tytuł\na\nb"], "adnotacja: krótki opis w jednej części")
+    check(asc.notice_parts("Tytuł", []) == [], "adnotacja: nic do pokazania")
+
+
+def run_crashes(env, apple):
+    report, stream = new_report()
+    code = asc.crashes(env, report, client_factory=lambda token: apple)
+    return code, report, stream.getvalue()
+
+
+def test_crashes(key_path):
+    env = base_env(key_path)
+    apple = FakeApple()
+    code, report, output = run_crashes(env, apple)
+    check(code == 0 and "brak przesłanych zapisów awarii" in output, "awarie: brak zgłoszeń to informacja, nie błąd")
+
+    apple = FakeApple()
+    apple.crashes = {
+        "S1": {"attributes": {"createdDate": "2026-12-11T07:40:00Z", "deviceModel": "iPhone17,1",
+                              "osVersion": "26.2", "appUptimeInMilliseconds": 1234,
+                              "comment": "pada  w\naucie", "email": "ktos@example.com"}, "log": IPS_LOG},
+        "S2": {"attributes": {"createdDate": "2026-12-10T10:00:00Z", "deviceModel": "iPhone17,1",
+                              "osVersion": "26.2"}, "log": None},
+    }
+    code, report, output = run_crashes(env, apple)
+    check(code == 0, "awarie: kod 0")
+    check("zgłoszenia awarii (2, od najnowszego)" in output, "awarie: przegląd zgłoszeń")
+    check("2026-12-11T07:40:00Z — build 2612110721, iPhone17,1, iOS 26.2, działała 1.2 s, z komentarzem testera"
+          in output, "awarie: wiersz przeglądu")
+    check("Awaria z 2026-12-11T07:40:00Z" in output and "Exception Type: EXC_CRASH (SIGABRT)" in output,
+          "awarie: opis zapisu")
+    check("Komentarz testera: pada w aucie" in output, "awarie: komentarz w jednej linii")
+    check("Awaria z 2026-12-10T10:00:00Z: nie udało się pobrać zapisu" in output and len(report.warnings) == 1,
+          "awarie: brak zapisu to ostrzeżenie")
+    check("ktos@example.com" not in output, "awarie: adres e-mail nie trafia do logu")
+    listing = apple.made("GET", "/v1/apps/1/betaFeedbackCrashSubmissions")[0][2]
+    check("email" not in listing["fields[betaFeedbackCrashSubmissions]"]
+          and "tester" not in listing["fields[betaFeedbackCrashSubmissions]"]
+          and listing["include"] == "build", "awarie: nie prosimy o adres e-mail ani dane testera")
+
+    apple = FakeApple()
+    apple.fail[("GET", "/v1/apps/1/betaFeedbackCrashSubmissions")] = (403, {"errors": [{"title": "Forbidden"}]})
+    code, report, output = run_crashes(env, apple)
+    check(code == 1 and "Nie udało się pobrać zgłoszeń awarii" in output and "Forbidden" in output,
+          "awarie: odmowa API to błąd z opisem")
+
+    apple = FakeApple()
+    apple.app_bundle = "com.example.inna"
+    code, report, output = run_crashes(env, apple)
+    check(code == 1 and "Nie udało się znaleźć aplikacji" in output, "awarie: brak aplikacji to błąd")
+
+    code, report, output = run_crashes({}, FakeApple())
+    check(code == 1 and "Brakuje sekretów" in output, "awarie: brak sekretów to błąd")
+
+
 def main():
     with tempfile.TemporaryDirectory() as work:
         # Pozostałe testy działają na pliku uprawnień bez CarPlay, niezależnie od zawartości repozytorium.
@@ -975,6 +1120,8 @@ def main():
         test_client_retries(key_path)
         test_tool_limits(work)
         test_annotations()
+        test_crash_summary()
+        test_crashes(key_path)
     if FAILURES:
         print("Niepowodzenia: %d" % len(FAILURES))
         return 1

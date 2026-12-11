@@ -8,6 +8,7 @@ Użycie:
                                              i widżetu; zapisuje je w katalogu razem ze state.json i signing.env
     python3 ci/asc.py cleanup <katalog>    — usuwa profile zapisane w state.json (i certyfikat, jeśli był jednorazowy)
     python3 ci/asc.py write-key <ścieżka>  — zapisuje klucz .p8 z sekretu ASC_KEY_P8 (prawa 600)
+    python3 ci/asc.py crashes              — zapisy awarii przesłane z TestFlight (Linux): rodzaj wyjątku i ślad stosu
 
 Podpisywaniem nie zarządza Xcode: certyfikat i profile powstają tutaj, przez publiczne API, a Xcode tylko
 podpisuje nimi lokalnie. Dzięki temu całą część „Apple” da się sprawdzić na Linuksie, zanim ruszy runner macOS.
@@ -1025,6 +1026,181 @@ def preflight(env, report, client_factory=None, store=None):
 
 
 # ---------------------------------------------------------------------------------------------------------
+# Zapisy awarii z TestFlight
+
+# Tylko pola potrzebne do diagnozy. Adresu e-mail, danych testera i reszty opisu urządzenia nie pobieramy wcale.
+CRASH_FIELDS = "createdDate,deviceModel,osVersion,appUptimeInMilliseconds,comment,build"
+# Linie zapisu, które identyfikują urządzenie albo osobę — nie trafiają do logu.
+CRASH_PRIVATE = re.compile(r"(?i)crashreporter key|incident identifier|beta identifier|device ?identifier|"
+                           r"\budid\b|serial ?number|e-?mail|apple ?id\b|/Users/")
+CRASH_FRAMES = 28
+# Adnotacja przy przebiegu ma ograniczoną długość — dłuższy opis idzie w kilku częściach.
+NOTICE_LIMIT = 3000
+
+
+def crash_frame(index, frame, images):
+    image = "?"
+    position = frame.get("imageIndex")
+    if isinstance(position, int) and 0 <= position < len(images):
+        image = (images[position] or {}).get("name") or "?"
+    symbol = frame.get("symbol")
+    if symbol:
+        return "%2d %s %s + %s" % (index, image, symbol, frame.get("symbolLocation", 0))
+    return "%2d %s +%s" % (index, image, frame.get("imageOffset", "?"))
+
+
+def ips_summary(text, frames=CRASH_FRAMES):
+    """Zapis w formacie .ips (linia nagłówka JSON i treść JSON) albo None, gdy to inny format."""
+    head, _, rest = (text or "").partition("\n")
+    try:
+        header, body = json.loads(head), json.loads(rest)
+    except ValueError:
+        return None
+    if not isinstance(header, dict) or not isinstance(body, dict):
+        return None
+    lines = ["Aplikacja %s (%s), system %s" % (header.get("app_version", "?"), header.get("build_version", "?"),
+                                                 header.get("os_version", "?"))]
+    exception = body.get("exception") or {}
+    lines.append("Exception Type: %s (%s)" % (exception.get("type", "?"), exception.get("signal", "?")))
+    for key in ("subtype", "codes", "message"):
+        if exception.get(key):
+            lines.append("Exception %s: %s" % (key, exception[key]))
+    termination = body.get("termination") or {}
+    if termination:
+        lines.append("Termination: %s %s %s" % (termination.get("namespace", ""), termination.get("code", ""),
+                                                termination.get("indicator", "")))
+        for reason in termination.get("reasons") or []:
+            lines.append("  " + str(reason))
+        for detail in termination.get("details") or []:
+            lines.append("  " + str(detail))
+    for owner, notes in (body.get("asi") or {}).items():
+        for note in notes if isinstance(notes, list) else [notes]:
+            lines.append("%s: %s" % (owner, note))
+    images = body.get("usedImages") or []
+    last = body.get("lastExceptionBacktrace") or []
+    if last:
+        lines.append("Last Exception Backtrace:")
+        lines += [crash_frame(index, frame, images) for index, frame in enumerate(last[:frames])]
+    for thread in [thread for thread in body.get("threads") or [] if thread.get("triggered")][:1]:
+        lines.append("Wątek, który padł (kolejka: %s):" % (thread.get("queue") or "?"))
+        # Gdy jest ślad wyjątku, wątek pokazuje już tylko drogę do abort() — wystarczy jego początek.
+        shown = 10 if last else frames
+        lines += [crash_frame(index, frame, images) for index, frame in enumerate((thread.get("frames") or [])[:shown])]
+    return lines
+
+
+def text_crash_summary(text, frames=CRASH_FRAMES):
+    """Zapis w starszym formacie tekstowym: linie nagłówka wyjątku i bloki ze śladem stosu."""
+    lines = []
+    block = None        # ile linii bieżącego bloku wolno jeszcze dopisać
+    for line in (text or "").splitlines():
+        stripped = line.strip()
+        if block is not None:
+            if not stripped:
+                block = None
+            elif block > 0:
+                lines.append(line.rstrip())
+                block -= 1
+            continue
+        if re.match(r"(Exception (Type|Subtype|Codes|Note|Reason)|Termination (Reason|Description)|"
+                    r"Triggered by Thread|Version|OS Version|Crashed Thread):", stripped):
+            lines.append(stripped)
+        elif re.match(r"(Application Specific Information|Last Exception Backtrace|Thread \d+.*Crashed):?",
+                      stripped):
+            lines.append(stripped)
+            block = frames
+    return lines
+
+
+def crash_summary(text, frames=CRASH_FRAMES):
+    """Najważniejsze linie zapisu awarii: rodzaj wyjątku, komunikat systemu i ślad stosu. Bez identyfikatorów
+    urządzenia i testera."""
+    lines = ips_summary(text, frames)
+    if lines is None:
+        lines = text_crash_summary(text, frames)
+    if not lines:
+        # Nieznany format: sam początek, żeby było widać, z czym mamy do czynienia.
+        lines = [line.rstrip()[:200] for line in (text or "").splitlines()[:25]]
+    return [line for line in lines if not CRASH_PRIVATE.search(line)]
+
+
+def notice_parts(title, lines, limit=NOTICE_LIMIT):
+    """Dzieli opis na części mieszczące się w adnotacji; każda zaczyna się tytułem i numerem części."""
+    chunks, current, size = [], [], 0
+    for line in lines:
+        line = line[:400]
+        if current and size + len(line) + 1 > limit:
+            chunks.append(current)
+            current, size = [], 0
+        current.append(line)
+        size += len(line) + 1
+    if current:
+        chunks.append(current)
+    return ["%s%s\n%s" % (title, " (część %d z %d)" % (index + 1, len(chunks)) if len(chunks) > 1 else "",
+                          "\n".join(chunk)) for index, chunk in enumerate(chunks)]
+
+
+def crashes(env, report, client_factory=None, count=3):
+    """Wypisuje ostatnie zapisy awarii przesłane przez testera z TestFlight. Zwraca kod wyjścia."""
+    missing = [name for name in REQUIRED[:3] if not (env.get(name) or "").strip()]
+    if missing:
+        report.error("Brakuje sekretów repozytorium: %s (%s)." % (", ".join(missing), GUIDE))
+        return 1
+    try:
+        client = make_client(env, client_factory)
+    except ValueError:
+        report.error("Sekret ASC_KEY_P8 nie jest poprawnym kluczem .p8 (kroki 4 i 6: %s)." % GUIDE)
+        return 1
+    bundle_id = identifiers(env)[0]
+    status, body = client.get("/v1/apps", {"filter[bundleId]": bundle_id, "fields[apps]": "bundleId", "limit": "50"})
+    apps = [item for item in (body or {}).get("data", [])
+            if (item.get("attributes") or {}).get("bundleId") == bundle_id] if status == 200 else []
+    if not apps:
+        report.error(failure("Nie udało się znaleźć aplikacji %s w App Store Connect" % bundle_id, status, body))
+        return 1
+    status, body = client.get("/v1/apps/%s/betaFeedbackCrashSubmissions" % apps[0].get("id"), {
+        "sort": "-createdDate", "limit": str(max(count, 10)), "include": "build", "fields[builds]": "version",
+        "fields[betaFeedbackCrashSubmissions]": CRASH_FIELDS})
+    if status != 200:
+        report.error(failure("Nie udało się pobrać zgłoszeń awarii z TestFlight", status, body))
+        return 1
+    submissions = (body or {}).get("data") or []
+    builds = {item.get("id"): (item.get("attributes") or {}).get("version")
+              for item in (body or {}).get("included") or [] if item.get("type") == "builds"}
+    if not submissions:
+        report.notice("TestFlight: brak przesłanych zapisów awarii. Zapis trafia tu dopiero, gdy tester po awarii "
+                      "otworzy aplikację na telefonie i wybierze „Udostępnij” w oknie TestFlight.")
+        return 0
+    overview = []
+    for item in submissions:
+        attributes = item.get("attributes") or {}
+        build = ((item.get("relationships") or {}).get("build") or {}).get("data") or {}
+        overview.append("%s — build %s, %s, iOS %s, działała %s s%s" % (
+            attributes.get("createdDate") or "?", builds.get(build.get("id")) or "?",
+            attributes.get("deviceModel") or "?", attributes.get("osVersion") or "?",
+            "%.1f" % (attributes["appUptimeInMilliseconds"] / 1000.0)
+            if isinstance(attributes.get("appUptimeInMilliseconds"), (int, float)) else "?",
+            ", z komentarzem testera" if attributes.get("comment") else ""))
+    for part in notice_parts("TestFlight: zgłoszenia awarii (%d, od najnowszego)" % len(submissions), overview):
+        report.notice(part)
+    for item in submissions[:count]:
+        attributes = item.get("attributes") or {}
+        title = "Awaria z %s" % (attributes.get("createdDate") or "?")
+        status, body = client.get("/v1/betaFeedbackCrashSubmissions/%s/crashLog" % item.get("id"),
+                                  {"fields[betaCrashLogs]": "logText"})
+        text = (((body or {}).get("data") or {}).get("attributes") or {}).get("logText") if status == 200 else None
+        if not text:
+            report.warning(failure("%s: nie udało się pobrać zapisu" % title, status, body))
+            continue
+        lines = crash_summary(text)
+        if attributes.get("comment"):
+            lines.insert(0, "Komentarz testera: %s" % " ".join(str(attributes["comment"]).split())[:300])
+        for part in notice_parts(title, lines):
+            report.notice(part)
+    return 0
+
+
+# ---------------------------------------------------------------------------------------------------------
 
 def main(argv):
     command = argv[1] if len(argv) > 1 else ""
@@ -1032,6 +1208,8 @@ def main(argv):
     report = Report()
     if command == "preflight":
         return preflight(env, report, store=make_store(env))
+    if command == "crashes":
+        return crashes(env, report)
     if command == "write-key" and len(argv) == 3:
         try:
             write_key(argv[2], env.get("ASC_KEY_P8", ""))
