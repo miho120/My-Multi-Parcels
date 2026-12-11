@@ -6,10 +6,13 @@ public struct CarPlayRow: Hashable, Sendable, Identifiable {
     public var id: String
     public var carrier: Carrier
     public var title: String
-    /// „InPost · WAW123M · do jutra 18:00”.
+    /// „Prywatny · InPost · WAW123M · do jutra 18:00”.
     public var detail: String
     public var status: ParcelStatus
     public var isUrgent: Bool
+    /// Czyja to paczka: nazwa numeru (albo numerów), do którego należy, lub osoba, która ją udostępniła.
+    /// Puste, gdy użytkownik ma jeden numer — wtedy nie ma czego rozróżniać.
+    public var owner: String?
 }
 
 public struct CarPlaySection: Hashable, Sendable, Identifiable {
@@ -71,13 +74,14 @@ public enum CarPlayModel {
     /// paczki, po które można podjechać (pilne na górze), potem wymagające uwagi, w doręczeniu, w drodze i reszta.
     /// Ekran auta mieści mało wierszy i sekcji (limity podaje system): nadmiarowe wiersze odpadają od końca, czyli
     /// od najmniej pilnych, a nadmiarowe sekcje łączą się w jedną — nic, co się mieści, nie znika bez śladu.
-    public static func content(sections: [ParcelSection], hasNumbers: Bool, maxRows: Int = 24,
-                               maxSections: Int = 8) -> CarPlayContent {
+    /// `showsNumbers` dopisuje do wiersza nazwę numeru, do którego należy paczka (przy więcej niż jednym numerze).
+    public static func content(sections: [ParcelSection], hasNumbers: Bool, showsNumbers: Bool = false,
+                               maxRows: Int = 24, maxSections: Int = 8) -> CarPlayContent {
         var remaining = max(0, maxRows)
         var result: [CarPlaySection] = []
         for section in sections where remaining > 0 {
             let ordered = section.rows.filter(\.isUrgent) + section.rows.filter { !$0.isUrgent }
-            let rows = ordered.prefix(remaining).map(row)
+            let rows = ordered.prefix(remaining).map { row($0, showsNumbers: showsNumbers) }
             guard !rows.isEmpty else { continue }
             remaining -= rows.count
             result.append(CarPlaySection(id: section.id, title: section.title, rows: rows))
@@ -100,8 +104,10 @@ public enum CarPlayModel {
     /// Sekcja zbiorcza, gdy ekran samochodu mieści mniej sekcji, niż jest grup paczek.
     public static let restSectionID = "rest"
 
-    static func row(_ row: ParcelRowModel) -> CarPlayRow {
-        var parts = [row.carrier.displayName]
+    static func row(_ row: ParcelRowModel, showsNumbers: Bool = false) -> CarPlayRow {
+        let ownerName = owner(row.tags, showsNumbers: showsNumbers)
+        // Nazwa numeru stoi na początku: koniec linii ekran samochodu ucina, a to po niej widać, czyja to paczka.
+        var parts = [ownerName, row.carrier.displayName].compactMap { $0 }
         if row.status == .readyForPickup, let point = row.pickupPointName?.nilIfBlank {
             parts.append(point)
         } else {
@@ -111,11 +117,19 @@ public enum CarPlayModel {
             parts.append(time)
         }
         return CarPlayRow(id: row.id, carrier: row.carrier, title: row.title, detail: parts.joined(separator: " · "),
-                          status: row.status, isUrgent: row.isUrgent)
+                          status: row.status, isUrgent: row.isUrgent, owner: ownerName)
+    }
+
+    /// Nazwy numerów, do których należy paczka. Paczkę udostępnioną przez kogoś opisujemy zawsze — to nie jest
+    /// żaden z numerów użytkownika.
+    static func owner(_ tags: [ProfileTag], showsNumbers: Bool) -> String? {
+        guard showsNumbers || tags.contains(where: \.isShared) else { return nil }
+        return tags.compactMap { $0.name.nilIfBlank }.joined(separator: ", ").nilIfBlank
     }
 
     /// Karta paczki. Kod odbioru pojawia się tylko, gdy użytkownik na to pozwolił i aplikacja nie jest zablokowana.
-    public static func detail(_ model: ParcelDetailModel, showsCodes: Bool, isLocked: Bool) -> CarPlayDetail {
+    public static func detail(_ model: ParcelDetailModel, showsCodes: Bool, isLocked: Bool,
+                              showsNumbers: Bool = false) -> CarPlayDetail {
         var facts: [CarPlayFact] = []
         func fact(_ id: String, _ label: String, _ value: String?) {
             guard let value = value?.nilIfBlank, facts.count < maxFacts else { return }
@@ -138,6 +152,9 @@ public enum CarPlayModel {
                 fact("code", model.codeLabel, L("Ukryty"))
             }
         }
+        // Przed przewoźnikiem i nadawcą: gdy wierszy jest za dużo, odpada koniec listy, a nie to, czyja to paczka.
+        fact("owner", model.tags.contains(where: \.isShared) ? L("Udostępniona przez") : L("Numer telefonu"),
+             owner(model.tags, showsNumbers: showsNumbers))
         fact("carrier", L("Przewoźnik"), model.carrier.displayName)
         fact("sender", model.direction == .outgoing ? L("Odbiorca") : L("Nadawca"),
              model.facts.first { $0.id == (model.direction == .outgoing ? "recipient" : "sender") }?.value)
@@ -175,11 +192,17 @@ extension AppStore {
         prefs.direction = .incoming
         input.prefs = prefs
         return CarPlayModel.content(sections: ListOrganizer.organize(input).sections, hasNumbers: !profiles.isEmpty,
-                                    maxRows: maxRows, maxSections: maxSections)
+                                    showsNumbers: carPlayShowsNumbers, maxRows: maxRows, maxSections: maxSections)
+    }
+
+    /// Przy jednym numerze jego nazwa na każdym wierszu tylko zabierałaby miejsce.
+    var carPlayShowsNumbers: Bool {
+        profiles.count > 1
     }
 
     public func carPlayDetail(for id: String, isLocked: Bool) -> CarPlayDetail? {
         guard let model = detail(for: id) else { return nil }
-        return CarPlayModel.detail(model, showsCodes: device.carPlayShowsCodes, isLocked: isLocked)
+        return CarPlayModel.detail(model, showsCodes: device.carPlayShowsCodes, isLocked: isLocked,
+                                   showsNumbers: carPlayShowsNumbers)
     }
 }

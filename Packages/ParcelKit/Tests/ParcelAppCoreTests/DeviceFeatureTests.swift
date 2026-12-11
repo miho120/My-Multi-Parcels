@@ -419,6 +419,81 @@ import ParcelKit
         }
     }
 
+    @Test func rowsAndCardSayWhichNumberOwnsTheParcel() async throws {
+        var business = makeParcel(.dpd, "13370000000001", .readyForPickup, raw: "READY", sender: "Drogeria")
+        business.pickupPoint = PickupPoint(name: "DPD Pickup Kiosk", street: "Rynek 1", postalCode: "00-002", city: "Warszawa")
+        let harness = Harness(providers: [FakeProvider(.inpost, parcels: parcels()), FakeProvider(.dpd, parcels: [business])])
+        let store = harness.makeStore()
+        try harness.addAccount(store, carrier: .inpost)
+
+        // Jeden numer: nie ma czego rozróżniać, więc jego nazwa nie zabiera miejsca.
+        _ = await store.refresh(reason: .manual)
+        var rows = store.carPlayContent().sections.flatMap(\.rows)
+        #expect(rows.allSatisfy { $0.owner == nil })
+        #expect(rows.first { $0.title == "Sklep Biegacza" }?.detail.hasPrefix("InPost · WAW123M") == true)
+        let privateID = Parcel.makeID(carrier: .inpost, number: "620000000000000000482913")
+        #expect(store.carPlayDetail(for: privateID, isLocked: false)?.facts.contains { $0.id == "owner" } == false)
+
+        // Drugi numer (bez nazwy — widać sam numer): każdy wiersz zaczyna się od tego, czyja to paczka.
+        try harness.addAccount(store, carrier: .dpd, phone: "600300400", alias: "")
+        harness.clock.advance(300)
+        _ = await store.refresh(reason: .manual)
+        rows = store.carPlayContent().sections.flatMap(\.rows)
+        let mine = try #require(rows.first { $0.title == "Sklep Biegacza" })
+        #expect(mine.owner == "Prywatny")
+        #expect(mine.detail.hasPrefix("Prywatny · InPost · WAW123M"))
+        let work = try #require(rows.first { $0.title == "Drogeria" })
+        #expect(work.owner == "600 300 400")
+        #expect(work.detail.hasPrefix("600 300 400 · DPD · DPD Pickup Kiosk"))
+        let moving = try #require(rows.first { $0.title == "Apteka" })
+        #expect(moving.detail.hasPrefix("Prywatny · InPost · "))
+        #expect(rows.allSatisfy { $0.owner != nil })
+        // Kod odbioru nadal nie trafia na listę.
+        #expect(rows.allSatisfy { !$0.detail.contains("482913") })
+
+        // Karta paczki: numer stoi przed przewoźnikiem i nadawcą; przy komplecie wierszy odpada numer przesyłki.
+        let card = try #require(store.carPlayDetail(for: privateID, isLocked: false))
+        #expect(card.facts.first { $0.id == "owner" }?.label == "Numer telefonu")
+        #expect(card.facts.first { $0.id == "owner" }?.value == "Prywatny")
+        #expect(card.facts.count == CarPlayModel.maxFacts)
+        let order = card.facts.map(\.id)
+        #expect(order == ["status", "deadline", "point", "address", "code", "owner", "carrier", "sender"])
+        let workCard = try #require(store.carPlayDetail(for: Parcel.makeID(carrier: .dpd, number: "13370000000001"), isLocked: false))
+        #expect(workCard.facts.first { $0.id == "owner" }?.value == "600 300 400")
+        #expect(workCard.facts.contains { $0.id == "number" })
+    }
+
+    @Test func sharedParcelAlwaysSaysWhoSharedIt() throws {
+        // Jeden własny numer, ale paczka od kogoś innego: to nie jest żaden z numerów użytkownika.
+        let harness = Harness()
+        let store = harness.makeStore()
+        try store.addProfile(phone: "512345678", alias: "Mój")
+        let shared = SharedParcel(carrier: .dpd, number: "0000123456789A", name: "Lampa", status: .inTransit,
+                                  phone: "600100200", sharedAt: testNow)
+        #expect(store.importShared(shared) == .added(shared.id))
+        let label = try #require(store.row(for: shared.id)?.tags.first?.name)
+        let row = try #require(store.carPlayContent().sections.flatMap(\.rows).first)
+        #expect(row.title == "Lampa")
+        #expect(row.owner == label)
+        #expect(row.detail.hasPrefix("\(label) · DPD · "))
+        let card = try #require(store.carPlayDetail(for: shared.id, isLocked: false))
+        #expect(card.facts.first { $0.id == "owner" }?.label == "Udostępniona przez")
+        #expect(card.facts.first { $0.id == "owner" }?.value == label)
+    }
+
+    @Test func parcelSeenByTwoNumbersNamesBoth() async throws {
+        let harness = Harness(providers: [FakeProvider(.inpost, parcels: parcels())])
+        let store = harness.makeStore()
+        try harness.addAccount(store, carrier: .inpost)
+        try harness.addAccount(store, carrier: .inpost, phone: "600300400", alias: "Firma")
+        _ = await store.refresh(reason: .manual)
+        let row = try #require(store.carPlayContent().sections.flatMap(\.rows).first { $0.title == "Sklep Biegacza" })
+        #expect(row.owner == "Prywatny, Firma")
+        #expect(row.detail.hasPrefix("Prywatny, Firma · InPost · WAW123M"))
+        #expect(CarPlayModel.owner([], showsNumbers: true) == nil)
+        #expect(CarPlayModel.owner([ProfileTag(id: "a", name: "  ", colorHex: "#000000")], showsNumbers: true) == nil)
+    }
+
     @Test func detailHidesCodeUnlessAllowedAndUnlocked() async throws {
         let provider = FakeProvider(.inpost, parcels: parcels())
         let harness = Harness(providers: [provider])

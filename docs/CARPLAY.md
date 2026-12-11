@@ -18,7 +18,10 @@ Co potrafi:
 
 - lista **aktywnych paczek** - ta sama co „Aktywne” w telefonie, w sekcjach według statusu: „Do odbioru”
   (najpierw te, którym kończy się termin), „Wymaga uwagi”, „W doręczeniu”, „W drodze” i dalsze - z odświeżaniem,
-- karta paczki: stan, termin, punkt odbioru, adres, opcjonalnie kod odbioru,
+- przy więcej niż jednym numerze każdy wiersz zaczyna się od nazwy numeru, do którego należy paczka
+  („Prywatny · InPost · WAW123M · do jutra 18:00”); paczka udostępniona przez kogoś zawsze pokazuje, od kogo jest.
+  Nazwa stoi na początku, bo koniec linii ekran samochodu ucina,
+- karta paczki: stan, termin, punkt odbioru, adres, opcjonalnie kod odbioru, numer telefonu (przy kilku numerach),
 - „Prowadź do punktu” - otwiera trasę na ekranie samochodu: w aplikacji do nawigacji wybranej w ustawieniach,
   jeśli działa ona w CarPlay i jest zainstalowana, a w pozostałych przypadkach w Mapach Apple,
 - „Otwórz skrytkę” - zdalne otwarcie skrytki tam, gdzie przewoźnik na to pozwala.
