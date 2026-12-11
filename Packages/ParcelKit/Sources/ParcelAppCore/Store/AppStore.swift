@@ -74,6 +74,8 @@ public enum StoreError: Error, Equatable, CustomStringConvertible {
     case invalidNumber
     case duplicateParcel(String)
     case importFailed
+    /// Kolejny numer wymaga subskrypcji Pro.
+    case proRequired
 
     public var description: String {
         switch self {
@@ -82,6 +84,7 @@ public enum StoreError: Error, Equatable, CustomStringConvertible {
         case .invalidNumber: return L("Wpisz numer przesyłki")
         case .duplicateParcel: return L("Ta paczka jest już na liście")
         case .importFailed: return L("Nie udało się odczytać pliku konfiguracji")
+        case .proRequired: return ProFeature.extraNumbers.lockedTitle
         }
     }
 }
@@ -224,7 +227,45 @@ public final class AppStore {
     }
 
     public var resolver: ProfileResolver {
-        ProfileResolver(profiles: config.profiles.items, accounts: config.accounts.items, manual: config.manual.items)
+        ProfileResolver(profiles: effectiveProfiles, accounts: config.accounts.items, manual: config.manual.items)
+    }
+
+    // MARK: Pro
+
+    /// Co wolno przy obecnym stanie subskrypcji.
+    public var pro: ProGate {
+        ProGate(snapshot: device.pro, now: deps.now(), isDemo: isDemo)
+    }
+
+    /// Numery wstrzymane bez subskrypcji (wszystkie poza pierwszym na liście).
+    public var pausedProfileIDs: Set<String> {
+        pro.pausedProfileIDs(sorted: profiles)
+    }
+
+    /// Numery tak, jak widzi je lista, powiadomienia i widżet: wstrzymany zachowuje się jak wyłączony.
+    /// Zapisana konfiguracja się nie zmienia — po powrocie do Pro wszystko działa jak przedtem.
+    var effectiveProfiles: [PhoneProfile] {
+        let paused = pausedProfileIDs
+        guard !paused.isEmpty else { return config.profiles.items }
+        return config.profiles.items.map { profile in
+            var copy = profile
+            if paused.contains(profile.id) {
+                copy.isEnabled = false
+            }
+            return copy
+        }
+    }
+
+    /// Zapisuje stan subskrypcji odczytany ze sklepu i od razu stosuje go do listy, widżetu i przypomnień.
+    public func setProSnapshot(_ snapshot: ProSnapshot) {
+        guard snapshot != device.pro else { return }
+        let before = pro
+        updateDevice { device in
+            device.pro = snapshot
+        }
+        guard pro != before else { return }
+        rebuild()
+        Task { await self.updateRemindersAndBadge() }
     }
 
     public func profiles(for tracked: TrackedParcel) -> [PhoneProfile] {
@@ -308,6 +349,7 @@ public final class AppStore {
         let normalized = PhoneNumber.normalize(phone)
         guard normalized.count == 9 else { throw StoreError.invalidPhone }
         guard !config.profiles.items.contains(where: { $0.phone == normalized }) else { throw StoreError.duplicatePhone }
+        guard pro.canAddProfile(existing: config.profiles.items.count) else { throw StoreError.proRequired }
         let used = Set(config.profiles.items.map(\.colorHex))
         let color = colorHex ?? PhoneProfile.palette.first { !used.contains($0) } ?? PhoneProfile.palette[config.profiles.items.count % PhoneProfile.palette.count]
         let nextIndex = (config.profiles.items.map(\.sortIndex).max() ?? -1) + 1
@@ -720,6 +762,8 @@ public final class AppStore {
 
     func isDue(_ account: CarrierAccount, reason: RefreshReason, now: Date) -> Bool {
         guard account.isEnabled, account.state == .active else { return false }
+        // Konta numeru wstrzymanego bez Pro nie są odpytywane.
+        guard !pausedProfileIDs.contains(account.profileID) else { return false }
         let state = syncStates[account.id] ?? AccountSyncState()
         if let next = state.nextAllowedAt, next > now, reason != .manual { return false }
         guard let last = state.lastAttemptAt else { return true }
@@ -998,9 +1042,10 @@ public final class AppStore {
         let reminders = NotificationPlanner.pickupReminders(parcels: parcels, overrides: overridesByID, resolver: resolver,
                                                             settings: settings, now: now, calendar: deps.calendar)
         await deps.notifications.replacePending(withPrefix: NotificationPlanner.reminderPrefix, by: reminders)
-        let places = NotificationPlanner.placeReminders(parcels: parcels, overrides: overridesByID, resolver: resolver,
-                                                        settings: settings, home: homePlace?.location, now: now,
-                                                        calendar: deps.calendar)
+        // Przypomnienia o miejscu są częścią Pro: bez subskrypcji ustawienia zostają, ale nic nie jest planowane.
+        let places = !pro.allows(.placeReminders) ? [] : NotificationPlanner.placeReminders(
+            parcels: parcels, overrides: overridesByID, resolver: resolver, settings: settings,
+            home: homePlace?.location, now: now, calendar: deps.calendar)
         await deps.notifications.replacePending(withPrefix: NotificationPlanner.placePrefix, by: places)
         let badge = settings.badgeEnabled ? ListOrganizer.badgeCount(listInput()) : 0
         await deps.notifications.setBadge(badge)
@@ -1130,6 +1175,8 @@ public final class AppStore {
         // Język zostaje — to preferencja telefonu, nie dane. Blokada i samouczek wracają do stanu początkowego.
         var freshDevice = DeviceSettings()
         freshDevice.languageCode = device.languageCode
+        // Subskrypcja należy do konta App Store, nie do danych aplikacji — wymazanie danych jej nie zmienia.
+        freshDevice.pro = device.pro
         device = freshDevice
         saveDevice()
         reindex()
@@ -1187,7 +1234,7 @@ public final class AppStore {
     }
 
     func listInput() -> ListInput {
-        ListInput(parcels: parcels, overrides: overridesByID, profiles: config.profiles.items, accounts: config.accounts.items,
+        ListInput(parcels: parcels, overrides: overridesByID, profiles: effectiveProfiles, accounts: config.accounts.items,
                   manual: config.manual.items, prefs: config.listPrefs.value, settings: config.settings.value,
                   searchText: searchText, now: deps.now(), calendar: deps.calendar)
     }

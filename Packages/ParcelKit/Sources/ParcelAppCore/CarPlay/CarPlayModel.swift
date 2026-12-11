@@ -100,6 +100,12 @@ public enum CarPlayModel {
     /// Sekcja zbiorcza, gdy ekran samochodu mieści mniej sekcji, niż jest grup paczek.
     public static let restSectionID = "rest"
 
+    /// Ekran samochodu bez subskrypcji: sama informacja, bez paczek i bez odsyłania kierowcy do telefonu.
+    public static var locked: CarPlayContent {
+        CarPlayContent(title: L("Paczki"), sections: [], emptyTitle: ProPaywall.name,
+                       emptySubtitle: L("Aplikacja na ekranie samochodu jest częścią subskrypcji Pro."))
+    }
+
     static func row(_ row: ParcelRowModel) -> CarPlayRow {
         var parts = [row.carrier.displayName]
         if row.status == .readyForPickup, let point = row.pickupPointName?.nilIfBlank {
@@ -167,6 +173,7 @@ extension AppStore {
     /// Lista paczek dla CarPlay: wszystkie aktywne paczki odbierane, w sekcjach według statusu — niezależnie od
     /// filtrów, sortowania i grupowania ustawionych na liście w telefonie.
     public func carPlayContent(maxRows: Int = 24, maxSections: Int = 8) -> CarPlayContent {
+        guard pro.allows(.carPlay) else { return CarPlayModel.locked }
         var input = listInput()
         input.searchText = ""
         var prefs = ListPreferences()
@@ -179,7 +186,7 @@ extension AppStore {
     }
 
     public func carPlayDetail(for id: String, isLocked: Bool) -> CarPlayDetail? {
-        guard let model = detail(for: id) else { return nil }
+        guard pro.allows(.carPlay), let model = detail(for: id) else { return nil }
         return CarPlayModel.detail(model, showsCodes: device.carPlayShowsCodes, isLocked: isLocked)
     }
 }
