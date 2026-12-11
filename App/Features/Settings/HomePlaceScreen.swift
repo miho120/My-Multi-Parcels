@@ -10,6 +10,9 @@ import ParcelAppCore
 /// Pinezka stoi zawsze na środku mapy — ustawia się ją, przesuwając mapę, dotykając miejsca, wybierając adres
 /// z podpowiedzi albo bieżącą pozycję telefonu. Nic nie zapisuje się samo: przesuwanie mapy to tylko oglądanie,
 /// dopóki użytkownik nie dotknie „Zapisz”.
+/// Okrąg rysuje się w wybranym miejscu, a pinezka na środku ekranu mapy — `HomePinSync` pilnuje, żeby to było
+/// to samo miejsce: mapa nie zmienia rozmiaru przy klawiaturze ani liście podpowiedzi, a po każdym zatrzymaniu
+/// ekran mierzy, co jest pod pinezką, i w razie potrzeby dosuwa mapę.
 /// Miejsce zostaje wyłącznie na tym urządzeniu — nie trafia do iCloud ani do eksportu konfiguracji.
 struct HomePlaceScreen: View {
     @Environment(AppStore.self) private var store
@@ -26,9 +29,16 @@ struct HomePlaceScreen: View {
     @FocusState private var searchFocused: Bool
 
     @State private var camera: MapCameraPosition = .automatic
-    /// Miejsce pod pinezką, czyli środek mapy.
-    @State private var center: GeoPoint = HomePlacePicker.fallbackCenter
+    /// Wybrane miejsce i to, czy mapa ma je trzymać pod pinezką.
+    @State private var pin: HomePinSync = HomePinSync(center: HomePlacePicker.fallbackCenter)
+    /// Środek kamery mapy — nie musi być środkiem ekranu mapy, dlatego miejsce pod pinezką jest mierzone osobno.
+    @State private var cameraCenter: GeoPoint = HomePlacePicker.fallbackCenter
     @State private var cameraDistance: Double = 0
+    @State private var mapSize: CGSize = .zero
+    /// Każda zmiana kadru albo otoczenia mapy; chwilę po ostatniej ekran sprawdza, co jest pod pinezką.
+    @State private var settleRequest: Int = 0
+    /// Ile razy trzeba było dosunąć mapę pod pinezkę (podgląd w trybie demo).
+    @State private var correctionsMade: Int = 0
     /// Wysokość widocznego kadru w metrach.
     @State private var visibleSpan: Double = HomePlacePicker.fallbackSpan
     /// Pozycja suwaka promienia (indeks w `AppSettings.homeRadiusOptions`).
@@ -50,6 +60,15 @@ struct HomePlaceScreen: View {
 
     init(onSaved: (() -> Void)? = nil) {
         self.onSaved = onSaved
+    }
+
+    private static let searchFieldHeight: CGFloat = 42
+    /// Wysokość paska wyszukiwania: pole z odstępem nad nim i pod nim.
+    private static let searchBarHeight: CGFloat = searchFieldHeight + 16
+
+    /// Wybrane miejsce: środek okręgu i to, co trafia do zapisu.
+    private var center: GeoPoint {
+        pin.center
     }
 
     private var radius: Int {
@@ -74,43 +93,28 @@ struct HomePlaceScreen: View {
     }
 
     var body: some View {
-        Group {
-            if verticalSizeClass == .compact {
-                // Niski ekran (telefon poziomo): mapa z lewej, ustawienia z prawej — inaczej mapa byłaby paskiem.
-                GeometryReader { proxy in
-                    HStack(spacing: 0) {
-                        VStack(spacing: 0) {
-                            searchBar
-                            mapArea
-                        }
-                        if !isSearching {
-                            ScrollView {
-                                panel
-                            }
-                            // W wąskiej kolumnie (układ dwukolumnowy ustawień) panel oddaje miejsce mapie.
-                            .frame(width: min(320, proxy.size.width * 0.46))
-                            .frame(maxHeight: .infinity, alignment: .top)
-                            .overlay(alignment: .leading) {
-                                Rectangle()
-                                    .fill(DS.line)
-                                    .frame(width: DS.hairline)
-                            }
-                        }
-                    }
-                }
-            } else {
+        // Niski ekran (telefon poziomo): mapa z lewej, ustawienia z prawej — inaczej mapa byłaby paskiem.
+        let wide: Bool = verticalSizeClass == .compact
+        let layout: AnyLayout = wide ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
+        GeometryReader { proxy in
+            layout {
                 VStack(spacing: 0) {
                     searchBar
                     mapArea
-                    if !isSearching {
-                        panel
-                            .frame(maxWidth: DSLayout.readableWidth)
-                            .frame(maxWidth: .infinity)
-                            .overlay(alignment: .top) {
-                                Hairline()
-                            }
-                    }
+                        .accessibilityHidden(isSearching)
                 }
+                panelArea(wide: wide, width: proxy.size.width)
+            }
+        }
+        // Mapa i panel mają stały rozmiar: klawiatura wysuwa się nad nie, a nie je ściska. Inaczej mapa ustawia
+        // wybrany adres w części niezasłoniętej przez klawiaturę i po jej schowaniu adres nie trafia pod pinezkę.
+        .ignoresSafeArea(.keyboard, edges: .bottom)
+        // Podpowiedzi leżą nad mapą i panelem tylko na czas pisania — niczego pod spodem nie przesuwają.
+        .overlay(alignment: .topLeading) {
+            if isSearching {
+                suggestions
+                    .padding(.top, Self.searchBarHeight)
+                    .frame(width: wide && mapSize.width > 0 ? mapSize.width : nil)
             }
         }
         .dsScreenBackground()
@@ -155,6 +159,8 @@ struct HomePlaceScreen: View {
             if focused {
                 isSearching = true
             }
+            // Klawiatura wysuwa się albo chowa: cokolwiek mapa zrobi z kadrem, wybrane miejsce zostaje.
+            surroundingsChanged()
         }
         .onChange(of: router.demoPresentation, initial: true) { _, name in
             // Tryb demo (zrzuty ekranu w CI): wpisany adres i lista podpowiedzi bez klawiatury („search”),
@@ -226,7 +232,7 @@ struct HomePlaceScreen: View {
             }
             .font(DSFont.rowTitle)
             .padding(.horizontal, 12)
-            .frame(height: 42)
+            .frame(height: Self.searchFieldHeight)
             .background {
                 RoundedRectangle(cornerRadius: DS.controlRadius, style: .continuous)
                     .fill(DS.fill)
@@ -243,7 +249,6 @@ struct HomePlaceScreen: View {
         .padding(.vertical, 8)
     }
 
-    /// Podpowiedzi zasłaniają mapę tylko na czas pisania; mapa pod spodem zostaje, żeby nie ładowała się od nowa.
     private var mapArea: some View {
         ZStack {
             if didStart {
@@ -251,12 +256,35 @@ struct HomePlaceScreen: View {
             } else {
                 DS.surface
             }
-            if isSearching {
-                suggestions
-            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .clipped()
+    }
+
+    /// Ustawienia pod mapą, a na niskim ekranie — w kolumnie obok niej.
+    @ViewBuilder
+    private func panelArea(wide: Bool, width: CGFloat) -> some View {
+        if wide {
+            ScrollView {
+                panel
+            }
+            // W wąskiej kolumnie (układ dwukolumnowy ustawień) panel oddaje miejsce mapie.
+            .frame(width: min(320, width * 0.46))
+            .frame(maxHeight: .infinity, alignment: .top)
+            .overlay(alignment: .leading) {
+                Rectangle()
+                    .fill(DS.line)
+                    .frame(width: DS.hairline)
+            }
+        } else {
+            panel
+                .frame(maxWidth: DSLayout.readableWidth)
+                .frame(maxWidth: .infinity)
+                .overlay(alignment: .top) {
+                    Hairline()
+                }
+                .accessibilityHidden(isSearching)
+        }
     }
 
     private var suggestions: some View {
@@ -313,7 +341,18 @@ struct HomePlaceScreen: View {
             }
             .mapStyle(.standard(elevation: .flat))
             .onMapCameraChange(frequency: .continuous) { context in
-                track(context)
+                track(context, proxy)
+            }
+            .onGeometryChange(for: CGSize.self) { geometry in
+                geometry.size
+            } action: { size in
+                resized(to: size)
+            }
+            .task(id: settleRequest) {
+                // Mapa stoi, kiedy przez chwilę nie przyszła żadna zmiana kadru.
+                try? await Task.sleep(for: .milliseconds(350))
+                if Task.isCancelled { return }
+                settle(proxy)
             }
             .onTapGesture { point in
                 guard let tapped = proxy.convert(point, from: .local) else { return }
@@ -349,6 +388,23 @@ struct HomePlaceScreen: View {
             locateButton
                 .padding(12)
         }
+        .overlay(alignment: .topLeading) {
+            // Tryb demo (zrzuty z CI): po wybraniu adresu mapa powinna trafić pod pinezkę od razu, bez dosuwania.
+            if store.isDemo, router.demoPresentation?.hasPrefix("settings-home-picked") == true {
+                Text(verbatim: pinDiagnostics)
+                    .font(.system(size: 10, design: .monospaced))
+                    .foregroundStyle(DS.text2)
+                    .padding(4)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+        }
+    }
+
+    /// Stan pinezki dla zrzutów z CI: czy mapa stoi na wybranym miejscu i ile razy trzeba ją było dosuwać.
+    private var pinDiagnostics: String {
+        let state: String = pin.arrived ? "ok" : "--"
+        return "pin \(state) / \(correctionsMade)"
     }
 
     private var locateButton: some View {
@@ -477,7 +533,7 @@ struct HomePlaceScreen: View {
         guard !didStart else { return }
         radiusStep = Double(HomePlacePicker.radiusIndex(for: store.settings.homeRadius))
         if let home = store.homePlace {
-            center = home.location
+            pin.place(at: home.location)
             label = home.label
             labelPoint = home.location
             hasAnchor = true
@@ -502,14 +558,67 @@ struct HomePlaceScreen: View {
         move(to: fix.location, reframe: true)
     }
 
-    private func track(_ context: MapCameraUpdateContext) {
-        let middle: CLLocationCoordinate2D = context.region.center
-        let point = GeoPoint(latitude: middle.latitude, longitude: middle.longitude)
-        guard point.isValid else { return }
-        center = point
+    private func track(_ context: MapCameraUpdateContext, _ proxy: MapProxy) {
+        let middle: CLLocationCoordinate2D = context.camera.centerCoordinate
+        let framed: CLLocationCoordinate2D = context.region.center
+        let cameraPoint = GeoPoint(latitude: middle.latitude, longitude: middle.longitude)
+        let framedPoint = GeoPoint(latitude: framed.latitude, longitude: framed.longitude)
+        guard cameraPoint.isValid, framedPoint.isValid else { return }
+        cameraCenter = cameraPoint
         cameraDistance = context.camera.distance
         visibleSpan = context.region.span.latitudeDelta * 111_320
+        pin.cameraMoved(underPin: coordinateUnderPin(proxy) ?? framedPoint,
+                        byUser: camera.positionedByUser,
+                        tolerance: HomePinSync.tolerance(visibleSpan: visibleSpan),
+                        now: Date())
         scheduleLabel()
+        settleRequest &+= 1
+    }
+
+    /// Miejsce na mapie dokładnie pod grotem pinezki, czyli pod środkiem ekranu mapy.
+    private func coordinateUnderPin(_ proxy: MapProxy) -> GeoPoint? {
+        guard mapSize.width > 0, mapSize.height > 0 else { return nil }
+        let middle = CGPoint(x: mapSize.width / 2, y: mapSize.height / 2)
+        guard let found = proxy.convert(middle, from: .local) else { return nil }
+        let point = GeoPoint(latitude: found.latitude, longitude: found.longitude)
+        return point.isValid ? point : nil
+    }
+
+    private func resized(to size: CGSize) {
+        let wasMeasured: Bool = mapSize.width > 0 && mapSize.height > 0
+        mapSize = size
+        if wasMeasured {
+            // Obrót albo podział ekranu: mapa sama przestawia kadr, a wybrane miejsce ma zostać pod pinezką.
+            surroundingsChanged()
+        } else {
+            settleRequest &+= 1
+        }
+    }
+
+    private func surroundingsChanged() {
+        pin.layoutChanged(now: Date())
+        settleRequest &+= 1
+    }
+
+    /// Mapa stanęła: jeśli pod pinezką jest inne miejsce niż wybrane przez aplikację, mapa dosuwa się do niego.
+    private func settle(_ proxy: MapProxy) {
+        // Bez pomiaru (mapa jeszcze bez rozmiaru) zostaje środek kamery — tak jak mapa sama go podaje.
+        let underPin: GeoPoint = coordinateUnderPin(proxy) ?? cameraCenter
+        let tolerance: Double = HomePinSync.tolerance(visibleSpan: visibleSpan)
+        let before: GeoPoint = center
+        guard let target = pin.cameraSettled(underPin: underPin, tolerance: tolerance) else {
+            if center != before {
+                scheduleLabel()
+            }
+            return
+        }
+        let corrected: GeoPoint = HomePinSync.correctedCameraCenter(camera: cameraCenter, underPin: underPin, target: target)
+        guard corrected.isValid, cameraDistance > 0 else { return }
+        correctionsMade += 1
+        withAnimation(motionEnabled ? .easeInOut(duration: 0.25) : nil) {
+            camera = .camera(MapCamera(centerCoordinate: coordinate(corrected), distance: cameraDistance))
+        }
+        settleRequest &+= 1
     }
 
     /// Przenosi pinezkę (czyli środek mapy). `reframe` dobiera kadr do okręgu; bez niego zostaje bieżące zbliżenie.
@@ -527,9 +636,13 @@ struct HomePlaceScreen: View {
             label = known
             labelPoint = point
         }
+        // Wybór obowiązuje od razu; mapa dopiero do niego jedzie, a po zatrzymaniu ekran sprawdzi, czy trafiła.
+        pin.place(at: point)
         withAnimation(motionEnabled ? .easeInOut(duration: 0.45) : nil) {
             camera = position
         }
+        scheduleLabel()
+        settleRequest &+= 1
     }
 
     /// Po zmianie promienia pokazuje cały okrąg, jeśli przestał się mieścić albo zrobił się ledwo widoczny.
