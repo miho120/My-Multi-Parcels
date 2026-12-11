@@ -162,7 +162,7 @@ struct CarPlaySettingsPage: View {
             } header: {
                 DSSectionLabel(title: L("Jak to działa"))
             } footer: {
-                Text(L("W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple."))
+                Text(L("W samochodzie aplikacja pokazuje aktywne paczki: najpierw gotowe do odbioru, potem w doręczeniu i w drodze. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple."))
             }
             .dsFormRow()
 

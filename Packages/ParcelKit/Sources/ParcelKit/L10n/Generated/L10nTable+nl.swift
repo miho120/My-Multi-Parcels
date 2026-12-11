@@ -590,8 +590,6 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Naam, bijv. ‘Retour schoenen’ (optioneel)
 Nic nie czeka na nadanie.
 Niets te verzenden.
-Nic nie czeka na odbiór
-Niets af te halen
 Nic nie czeka na odbiór.
 Niets af te halen.
 Nie
@@ -878,8 +876,6 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Af te halen pakketten en pakketten onderweg op je beginscherm en toegangsscherm, zonder de app te openen.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Af te halen pakketten en pakketten onderweg, van al je nummers tegelijk.
-Paczki gotowe do odbioru pojawią się tu same.
-Pakketten die klaarliggen verschijnen hier vanzelf.
 Paczki na ekranie samochodu
 Pakketten op het autoscherm
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -988,6 +984,8 @@ Powrót do oddziału
 Terug naar depot
 Poza aplikacją
 Buiten de app
+Pozostałe
+Overige
 Pozycja jest zbyt niedokładna (±%@). Wyjdź spod dachu albo odczekaj chwilę.
 Je positie is te onnauwkeurig (±%@). Ga in de open lucht staan of wacht even.
 Położenie
@@ -1414,8 +1412,8 @@ W pobliżu punktu odbioru
 In de buurt van een afhaalpunt
 W przygotowaniu
 In voorbereiding
-W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
-In de auto toont de app alleen af te halen pakketten - de rest zie je in de widget en op je iPhone. ‘Navigeer erheen’ opent op het autoscherm de navigatie-app die je in de instellingen hebt gekozen als die met CarPlay werkt, en anders Apple Kaarten.
+W samochodzie aplikacja pokazuje aktywne paczki: najpierw gotowe do odbioru, potem w doręczeniu i w drodze. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+In de auto toont de app je actieve pakketten: eerst de af te halen pakketten, daarna de pakketten die worden bezorgd en onderweg zijn. ‘Navigeer erheen’ opent op het autoscherm de navigatie-app die je in de instellingen hebt gekozen als die met CarPlay werkt, en anders Apple Kaarten.
 W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
 In de auto verschijnen alleen meldingen over afhalen: er ligt een pakket klaar bij een afhaalpunt, er is een afhaalpunt in de buurt of een termijn loopt af. Een melding met een afhaalcode verschijnt daar alleen als afhaalcodes in CarPlay aanstaan. De CarPlay-schakelaar vind je in de Instellingen van je iPhone, bij de meldingen van Multi Parcels.
 W sortowni

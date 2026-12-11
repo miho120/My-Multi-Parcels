@@ -590,8 +590,6 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Nombre, p. ej., “Devolución de zapatos” (opcional)
 Nic nie czeka na nadanie.
 No hay nada por enviar.
-Nic nie czeka na odbiór
-Nada por recoger
 Nic nie czeka na odbiór.
 No hay nada por recoger.
 Nie
@@ -878,8 +876,6 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Paquetes por recoger y en camino en la pantalla de inicio y en la pantalla de bloqueo, sin abrir la app.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Paquetes por recoger y en camino, de todos tus números a la vez.
-Paczki gotowe do odbioru pojawią się tu same.
-Los paquetes listos para recoger aparecerán aquí solos.
 Paczki na ekranie samochodu
 Paquetes en la pantalla del coche
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -988,6 +984,8 @@ Powrót do oddziału
 De vuelta a la delegación
 Poza aplikacją
 Fuera de la app
+Pozostałe
+Otros
 Pozycja jest zbyt niedokładna (±%@). Wyjdź spod dachu albo odczekaj chwilę.
 La posición es demasiado imprecisa (±%@). Sal a cielo abierto o espera un momento.
 Położenie
@@ -1414,8 +1412,8 @@ W pobliżu punktu odbioru
 Cerca de un punto de recogida
 W przygotowaniu
 En preparación
-W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
-En el coche, la app muestra solo los paquetes por recoger; el resto se ve en el widget y en el iPhone. “Cómo llegar” abre en la pantalla del coche la app de navegación elegida en los ajustes si funciona con CarPlay y, en los demás casos, Mapas de Apple.
+W samochodzie aplikacja pokazuje aktywne paczki: najpierw gotowe do odbioru, potem w doręczeniu i w drodze. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+En el coche, la app muestra los paquetes activos: primero los que están por recoger, después los que están en reparto y en camino. “Cómo llegar” abre en la pantalla del coche la app de navegación elegida en los ajustes si funciona con CarPlay y, en los demás casos, Mapas de Apple.
 W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
 En el coche solo se muestran las notificaciones de recogida: un paquete espera en el punto de recogida, hay un punto de recogida cerca o está a punto de vencer un plazo. Una notificación con código de recogida solo aparece ahí si los códigos de recogida en CarPlay están activados. El interruptor de CarPlay está en los Ajustes del iPhone, en las notificaciones de Multi Parcels.
 W sortowni

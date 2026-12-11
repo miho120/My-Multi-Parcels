@@ -157,6 +157,13 @@ enum CarPlaySelfCheck {
             section.items.compactMap { $0 as? CPListItem }
         }
         note(!items.isEmpty, "lista: sekcje \(list.sections.count), wiersze \(items.count)")
+        let headers: [String] = list.sections.map { $0.header ?? "(bez nagłówka)" }
+        note(true, "sekcje: \(headers.joined(separator: ", ")); limity systemu: sekcje "
+            + "\(CPListTemplate.maximumSectionCount), wiersze \(CPListTemplate.maximumItemCount)")
+        // Lista w aucie ma pokazywać także paczki w drodze i w doręczeniu, nie tylko te do odbioru.
+        let expected: Int = min(environment.store.carPlayContent(maxRows: .max, maxSections: .max).rowCount,
+                                max(1, CPListTemplate.maximumItemCount))
+        note(items.count == expected, "na liście są wszystkie aktywne paczki, które się mieszczą: \(items.count) z \(expected)")
         var cards: Int = 0
         var confirmations: Int = 0
         for item in items {

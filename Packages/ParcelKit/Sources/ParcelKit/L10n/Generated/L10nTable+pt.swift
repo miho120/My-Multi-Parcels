@@ -590,8 +590,6 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Nome, p. ex. “Devolução de sapatos” (opcional)
 Nic nie czeka na nadanie.
 Nada para enviar.
-Nic nie czeka na odbiór
-Nada para recolher
 Nic nie czeka na odbiór.
 Nada para recolher.
 Nie
@@ -878,8 +876,6 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Encomendas para recolher e em trânsito no ecrã principal e no ecrã bloqueado, sem abrir a aplicação.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Encomendas para recolher e em trânsito, de todos os números em simultâneo.
-Paczki gotowe do odbioru pojawią się tu same.
-As encomendas prontas para recolha aparecem aqui sozinhas.
 Paczki na ekranie samochodu
 Encomendas no ecrã do carro
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -988,6 +984,8 @@ Powrót do oddziału
 Regresso à delegação
 Poza aplikacją
 Fora da aplicação
+Pozostałe
+Restantes
 Pozycja jest zbyt niedokładna (±%@). Wyjdź spod dachu albo odczekaj chwilę.
 A posição é demasiado imprecisa (±%@). Vá para um local a céu aberto ou aguarde um momento.
 Położenie
@@ -1414,8 +1412,8 @@ W pobliżu punktu odbioru
 Perto de um ponto de recolha
 W przygotowaniu
 Em preparação
-W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
-No carro, a aplicação mostra apenas as encomendas para recolher - as restantes estão no widget e no iPhone. “Navegar até ao ponto” abre no ecrã do carro a aplicação de navegação escolhida nas definições, se esta funcionar com o CarPlay, e nos restantes casos os Mapas da Apple.
+W samochodzie aplikacja pokazuje aktywne paczki: najpierw gotowe do odbioru, potem w doręczeniu i w drodze. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+No carro, a aplicação mostra as encomendas ativas: primeiro as que estão para recolher, depois as que estão em entrega e em trânsito. “Navegar até ao ponto” abre no ecrã do carro a aplicação de navegação escolhida nas definições, se esta funcionar com o CarPlay, e nos restantes casos os Mapas da Apple.
 W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
 No carro aparecem apenas as notificações de recolha: uma encomenda está à espera no ponto de recolha, há um ponto de recolha por perto ou um prazo está a terminar. Uma notificação com código de recolha só aparece aí se os códigos de recolha no CarPlay estiverem ativos. O interruptor do CarPlay está nas Definições do iPhone, nas notificações da Multi Parcels.
 W sortowni

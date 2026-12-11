@@ -590,8 +590,6 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Pavadinimas, pvz., „Batų grąžinimas“ (nebūtina)
 Nic nie czeka na nadanie.
 Nėra ko išsiųsti.
-Nic nie czeka na odbiór
-Nėra ko atsiimti
 Nic nie czeka na odbiór.
 Nėra ko atsiimti.
 Nie
@@ -878,8 +876,6 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Atsiėmimo laukiančios ir pakeliui esančios siuntos pradžios ekrane ir užrakintame ekrane, neatidarant programos.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Atsiėmimo laukiančios ir pakeliui esančios siuntos iš visų numerių vienu metu.
-Paczki gotowe do odbioru pojawią się tu same.
-Atsiimti paruoštos siuntos čia atsiras pačios.
 Paczki na ekranie samochodu
 Siuntos automobilio ekrane
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -988,6 +984,8 @@ Powrót do oddziału
 Grįžta į terminalą
 Poza aplikacją
 Už programos ribų
+Pozostałe
+Kitos
 Pozycja jest zbyt niedokładna (±%@). Wyjdź spod dachu albo odczekaj chwilę.
 Buvimo vieta nustatyta per netiksliai (±%@). Išeikite iš po stogo arba šiek tiek palaukite.
 Położenie
@@ -1414,8 +1412,8 @@ W pobliżu punktu odbioru
 Netoli atsiėmimo punkto
 W przygotowaniu
 Ruošiama
-W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
-Automobilyje programa rodo tik atsiimti paruoštas siuntas, kitas matysite valdiklyje ir „iPhone“. „Naviguoti į punktą“ automobilio ekrane atidaro nustatymuose pasirinktą navigacijos programą, jei ji veikia su „CarPlay“, o kitais atvejais - „Apple Maps“.
+W samochodzie aplikacja pokazuje aktywne paczki: najpierw gotowe do odbioru, potem w doręczeniu i w drodze. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+Automobilyje programa rodo aktyvias siuntas: pirmiausia paruoštas atsiimti, tada pristatomas ir esančias pakeliui. „Naviguoti į punktą“ automobilio ekrane atidaro nustatymuose pasirinktą navigacijos programą, jei ji veikia su „CarPlay“, o kitais atvejais - „Apple Maps“.
 W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
 Automobilyje rodomi tik pranešimai apie atsiėmimą: siunta laukia atsiėmimo punkte, atsiėmimo punktas yra netoliese arba baigiasi terminas. Pranešimas su atsiėmimo kodu ten rodomas tik tada, kai atsiėmimo kodai per „CarPlay“ yra įjungti. „CarPlay“ jungiklį rasite „iPhone“ nustatymuose, prie „Multi Parcels“ pranešimų.
 W sortowni

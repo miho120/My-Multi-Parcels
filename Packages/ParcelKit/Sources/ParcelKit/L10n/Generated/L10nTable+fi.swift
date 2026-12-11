@@ -590,8 +590,6 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Nimi, esim. ”Kenkien palautus” (valinnainen)
 Nic nie czeka na nadanie.
 Mikään ei odota lähettämistä.
-Nic nie czeka na odbiór
-Ei noudettavaa
 Nic nie czeka na odbiór.
 Mikään ei odota noutoa.
 Nie
@@ -878,8 +876,6 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Noudettavissa ja matkalla olevat paketit Koti-valikossa ja lukitulla näytöllä, sovellusta avaamatta.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Noudettavissa ja matkalla olevat paketit kaikista numeroista kerralla.
-Paczki gotowe do odbioru pojawią się tu same.
-Noudettavissa olevat paketit ilmestyvät tänne itsestään.
 Paczki na ekranie samochodu
 Paketit auton näytöllä
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -988,6 +984,8 @@ Powrót do oddziału
 Palaa terminaaliin
 Poza aplikacją
 Sovelluksen ulkopuolella
+Pozostałe
+Muut
 Pozycja jest zbyt niedokładna (±%@). Wyjdź spod dachu albo odczekaj chwilę.
 Sijainti on liian epätarkka (±%@). Siirry avoimen taivaan alle tai odota hetki.
 Położenie
@@ -1414,8 +1412,8 @@ W pobliżu punktu odbioru
 Noutopisteen lähellä
 W przygotowaniu
 Valmisteilla
-W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
-Autossa sovellus näyttää vain noudettavissa olevat paketit - muut näet widgetistä ja iPhonesta. ”Reittiohjeet” avaa auton näytölle asetuksissa valitun navigointisovelluksen, jos se toimii CarPlayssa, ja muuten Applen Kartat.
+W samochodzie aplikacja pokazuje aktywne paczki: najpierw gotowe do odbioru, potem w doręczeniu i w drodze. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+Autossa sovellus näyttää aktiiviset paketit: ensin noudettavissa olevat, sitten jakelussa ja matkalla olevat. ”Reittiohjeet” avaa auton näytölle asetuksissa valitun navigointisovelluksen, jos se toimii CarPlayssa, ja muuten Applen Kartat.
 W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
 Autossa näytetään vain noutoon liittyvät ilmoitukset: paketti odottaa noutopisteessä, noutopiste on lähellä tai noutoaika on päättymässä. Noutokoodin sisältävä ilmoitus näkyy siellä vain, jos noutokoodit CarPlayssa ovat päällä. CarPlay-kytkin löytyy iPhonen Asetuksista, Multi Parcelsin ilmoituksista.
 W sortowni

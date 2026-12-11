@@ -590,8 +590,6 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Név, pl. „Cipő visszaküldése” (nem kötelező)
 Nic nie czeka na nadanie.
 Semmi sem vár feladásra.
-Nic nie czeka na odbiór
-Nincs átvehető csomag
 Nic nie czeka na odbiór.
 Semmi sem vár átvételre.
 Nie
@@ -878,8 +876,6 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Átvehető és úton lévő csomagok a Főképernyőn és a zárolási képernyőn, az app megnyitása nélkül.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Átvehető és úton lévő csomagok, az összes számról egyszerre.
-Paczki gotowe do odbioru pojawią się tu same.
-Az átvehető csomagok maguktól megjelennek itt.
 Paczki na ekranie samochodu
 Csomagok az autó kijelzőjén
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -988,6 +984,8 @@ Powrót do oddziału
 Visszaút a depóba
 Poza aplikacją
 Az appon kívül
+Pozostałe
+Egyéb
 Pozycja jest zbyt niedokładna (±%@). Wyjdź spod dachu albo odczekaj chwilę.
 A helyzet túl pontatlan (±%@). Menjen szabad ég alá, vagy várjon egy kicsit.
 Położenie
@@ -1414,8 +1412,8 @@ W pobliżu punktu odbioru
 Átvételi pont közelében
 W przygotowaniu
 Előkészítés alatt
-W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
-Az autóban az app csak az átvehető csomagokat mutatja - a többit a widgetben és az iPhone-on láthatja. Az „Útvonal a ponthoz” az autó képernyőjén a beállításokban kiválasztott navigációs appot nyitja meg, ha az működik a CarPlayben, egyébként pedig az Apple Térképeket.
+W samochodzie aplikacja pokazuje aktywne paczki: najpierw gotowe do odbioru, potem w doręczeniu i w drodze. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+Az autóban az app az aktív csomagokat mutatja: először az átvehetőket, utána a kiszállítás alatt és az úton lévőket. Az „Útvonal a ponthoz” az autó képernyőjén a beállításokban kiválasztott navigációs appot nyitja meg, ha az működik a CarPlayben, egyébként pedig az Apple Térképeket.
 W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
 Az autóban csak az átvétellel kapcsolatos értesítések jelennek meg: csomag vár az átvételi ponton, átvételi pont van a közelben, vagy lejár egy határidő. Az átvételi kódot tartalmazó értesítés csak akkor jelenik meg ott, ha az átvételi kódok a CarPlayben be vannak kapcsolva. A CarPlay kapcsolóját az iPhone Beállítások appjában, a Multi Parcels értesítéseinél találja.
 W sortowni

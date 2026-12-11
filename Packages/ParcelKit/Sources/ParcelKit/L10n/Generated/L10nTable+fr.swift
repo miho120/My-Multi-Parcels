@@ -590,8 +590,6 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Nom, ex. « Retour bottes » (facultatif)
 Nic nie czeka na nadanie.
 Rien à expédier.
-Nic nie czeka na odbiór
-Rien à retirer
 Nic nie czeka na odbiór.
 Rien à retirer.
 Nie
@@ -878,8 +876,6 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Colis à retirer et en transit sur l’écran d’accueil et l’écran verrouillé, sans ouvrir l’app.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Colis à retirer et en transit, tous numéros confondus.
-Paczki gotowe do odbioru pojawią się tu same.
-Les colis prêts à être retirés s’afficheront ici.
 Paczki na ekranie samochodu
 Colis sur l’écran de la voiture
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -988,6 +984,8 @@ Powrót do oddziału
 Retour à l’agence
 Poza aplikacją
 Hors de l’app
+Pozostałe
+Autres
 Pozycja jest zbyt niedokładna (±%@). Wyjdź spod dachu albo odczekaj chwilę.
 La position est trop imprécise (±%@). Sortez à découvert ou patientez un instant.
 Położenie
@@ -1414,8 +1412,8 @@ W pobliżu punktu odbioru
 Près d’un point de retrait
 W przygotowaniu
 En préparation
-W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
-En voiture, l’app n’affiche que les colis à retirer ; les autres restent visibles dans le widget et sur l’iPhone. « Itinéraire » ouvre sur l’écran de la voiture l’app de navigation choisie dans les réglages si elle fonctionne avec CarPlay, sinon Plans d’Apple.
+W samochodzie aplikacja pokazuje aktywne paczki: najpierw gotowe do odbioru, potem w doręczeniu i w drodze. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+En voiture, l’app affiche les colis actifs : d’abord ceux à retirer, puis ceux en livraison et en transit. « Itinéraire » ouvre sur l’écran de la voiture l’app de navigation choisie dans les réglages si elle fonctionne avec CarPlay, sinon Plans d’Apple.
 W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
 En voiture, seules les notifications de retrait s’affichent : un colis attend au point de retrait, un point de retrait est à proximité ou un délai arrive à son terme. Une notification contenant un code de retrait ne s’y affiche que si les codes de retrait dans CarPlay sont activés. L’option CarPlay se trouve dans les Réglages de l’iPhone, dans les notifications de Multi Parcels.
 W sortowni

@@ -590,8 +590,6 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Nosaukums, piem., „Kurpju atgriešana” (neobligāti)
 Nic nie czeka na nadanie.
 Nekas negaida nosūtīšanu.
-Nic nie czeka na odbiór
-Nav saņemamu paku
 Nic nie czeka na odbiór.
 Nekas negaida saņemšanu.
 Nie
@@ -878,8 +876,6 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Saņemamās pakas un pakas ceļā sākuma ekrānā un bloķēšanas ekrānā, neatverot lietotni.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Saņemamās pakas un pakas ceļā no visiem numuriem reizē.
-Paczki gotowe do odbioru pojawią się tu same.
-Saņemšanai gatavās pakas šeit parādīsies pašas.
 Paczki na ekranie samochodu
 Pakas automašīnas ekrānā
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -988,6 +984,8 @@ Powrót do oddziału
 Atgriežas terminālī
 Poza aplikacją
 Ārpus lietotnes
+Pozostałe
+Pārējās
 Pozycja jest zbyt niedokładna (±%@). Wyjdź spod dachu albo odczekaj chwilę.
 Pozīcija ir pārāk neprecīza (±%@). Izejiet zem klajas debess vai brīdi pagaidiet.
 Położenie
@@ -1414,8 +1412,8 @@ W pobliżu punktu odbioru
 Saņemšanas punkta tuvumā
 W przygotowaniu
 Tiek sagatavota
-W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
-Automašīnā lietotne rāda tikai saņemamās pakas - pārējās redzamas logrīkā un iPhone tālrunī. „Navigēt uz punktu” automašīnas ekrānā atver iestatījumos izvēlēto navigācijas lietotni, ja tā darbojas CarPlay, bet pārējos gadījumos Apple Maps.
+W samochodzie aplikacja pokazuje aktywne paczki: najpierw gotowe do odbioru, potem w doręczeniu i w drodze. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+Automašīnā lietotne rāda aktīvās pakas: vispirms saņemamās, pēc tam piegādē un ceļā esošās. „Navigēt uz punktu” automašīnas ekrānā atver iestatījumos izvēlēto navigācijas lietotni, ja tā darbojas CarPlay, bet pārējos gadījumos Apple Maps.
 W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
 Automašīnā tiek rādīti tikai paziņojumi par saņemšanu: paka gaida saņemšanas punktā, saņemšanas punkts ir tuvumā vai beidzas termiņš. Paziņojums ar saņemšanas kodu tur parādās tikai tad, ja saņemšanas kodi CarPlay ir ieslēgti. CarPlay slēdzi atradīsiet iPhone iestatījumos pie Multi Parcels paziņojumiem.
 W sortowni

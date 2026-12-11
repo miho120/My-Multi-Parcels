@@ -590,8 +590,6 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Nome, ad es. “Reso scarpe” (facoltativo)
 Nic nie czeka na nadanie.
 Niente da spedire.
-Nic nie czeka na odbiór
-Niente da ritirare
 Nic nie czeka na odbiór.
 Niente da ritirare.
 Nie
@@ -878,8 +876,6 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 I pacchi da ritirare e in transito sulla schermata Home e sulla schermata di blocco, senza aprire l’app.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 I pacchi da ritirare e in transito, di tutti i numeri insieme.
-Paczki gotowe do odbioru pojawią się tu same.
-I pacchi pronti per il ritiro compariranno qui da soli.
 Paczki na ekranie samochodu
 Pacchi sullo schermo dell’auto
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -988,6 +984,8 @@ Powrót do oddziału
 Rientro in filiale
 Poza aplikacją
 Fuori dall’app
+Pozostałe
+Altri
 Pozycja jest zbyt niedokładna (±%@). Wyjdź spod dachu albo odczekaj chwilę.
 La posizione è troppo imprecisa (±%@). Spostati all’aperto o aspetta un momento.
 Położenie
@@ -1414,8 +1412,8 @@ W pobliżu punktu odbioru
 Vicino a un punto di ritiro
 W przygotowaniu
 In preparazione
-W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
-In auto l’app mostra solo i pacchi da ritirare: gli altri li trovi nel widget e su iPhone. “Vai al punto” apre sullo schermo dell’auto l’app di navigazione scelta nelle impostazioni, se funziona con CarPlay, altrimenti Mappe di Apple.
+W samochodzie aplikacja pokazuje aktywne paczki: najpierw gotowe do odbioru, potem w doręczeniu i w drodze. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+In auto l’app mostra i pacchi attivi: prima quelli da ritirare, poi quelli in consegna e in transito. “Vai al punto” apre sullo schermo dell’auto l’app di navigazione scelta nelle impostazioni, se funziona con CarPlay, altrimenti Mappe di Apple.
 W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
 In auto compaiono solo le notifiche sul ritiro: un pacco ti aspetta al punto di ritiro, un punto di ritiro è nelle vicinanze oppure sta per scadere un termine. Una notifica con il codice di ritiro compare lì solo se i codici di ritiro in CarPlay sono attivi. L’interruttore CarPlay si trova nelle Impostazioni di iPhone, nelle notifiche di Multi Parcels.
 W sortowni

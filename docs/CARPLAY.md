@@ -16,14 +16,22 @@ Apple przyznał aplikacji uprawnienie CarPlay w kategorii **Driving Task**
 
 Co potrafi:
 
-- lista paczek **gotowych do odbioru** (najpierw te, którym kończy się termin), z odświeżaniem,
+- lista **aktywnych paczek** - ta sama co „Aktywne” w telefonie, w sekcjach według statusu: „Do odbioru”
+  (najpierw te, którym kończy się termin), „Wymaga uwagi”, „W doręczeniu”, „W drodze” i dalsze - z odświeżaniem,
 - karta paczki: stan, termin, punkt odbioru, adres, opcjonalnie kod odbioru,
 - „Prowadź do punktu” - otwiera trasę na ekranie samochodu: w aplikacji do nawigacji wybranej w ustawieniach,
   jeśli działa ona w CarPlay i jest zainstalowana, a w pozostałych przypadkach w Mapach Apple,
 - „Otwórz skrytkę” - zdalne otwarcie skrytki tam, gdzie przewoźnik na to pozwala.
 
-Paczek w drodze na ekranie samochodu nie ma celowo: kategoria Driving Task pozwala tylko na to, co pomaga
-w samej jeździe. Zostają w widżecie i w telefonie.
+Filtry, szukanie i grupowanie ustawione na liście w telefonie nie zmieniają listy w aucie; paczek wysłanych,
+ukrytych i zakończonych na niej nie ma. Ekran samochodu mieści tyle wierszy i sekcji, ile pozwala system
+(`CPListTemplate.maximumItemCount` i `maximumSectionCount`). Gdy paczek jest więcej, odpadają te z końca, czyli
+najmniej pilne; gdy sekcji jest więcej, końcowe łączą się w „Pozostałe” (`CarPlayModel.content`). Paczki do
+odbioru są zawsze na górze.
+
+Uwaga do recenzji Apple: kategoria Driving Task jest pomyślana dla zadań związanych z jazdą. Odbiór paczki
+i dojazd do punktu mieszczą się w niej wprost; sama lista paczek w drodze jest na granicy. Jeśli recenzja to
+zakwestionuje, wystarczy w `AppStore.carPlayContent` zawęzić listę do sekcji „Do odbioru”.
 
 Zasady bezpieczeństwa są takie same jak w telefonie i nie da się ich obejść z samochodu:
 

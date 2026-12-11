@@ -590,8 +590,6 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Име, напр. „Връщане на обувки“ (по избор)
 Nic nie czeka na nadanie.
 Няма пратки за изпращане.
-Nic nie czeka na odbiór
-Няма пратки за получаване
 Nic nie czeka na odbiór.
 Няма пратки за получаване.
 Nie
@@ -878,8 +876,6 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Пратките за получаване и на път - на Начален екран и на заключения екран, без да отваряте приложението.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Пратките за получаване и на път - от всички номера наведнъж.
-Paczki gotowe do odbioru pojawią się tu same.
-Пратките, готови за получаване, ще се появят тук сами.
 Paczki na ekranie samochodu
 Пратки на екрана на автомобила
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -988,6 +984,8 @@ Powrót do oddziału
 Връщане в офиса
 Poza aplikacją
 Извън приложението
+Pozostałe
+Останали
 Pozycja jest zbyt niedokładna (±%@). Wyjdź spod dachu albo odczekaj chwilę.
 Местоположението е твърде неточно (±%@). Излезте на открито или изчакайте малко.
 Położenie
@@ -1414,8 +1412,8 @@ W pobliżu punktu odbioru
 Близо до пункт за получаване
 W przygotowaniu
 Подготвя се
-W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
-В автомобила приложението показва само пратките за получаване - останалите се виждат в изпълнимия модул и на iPhone. „Навигирай до пункта“ отваря на екрана на автомобила приложението за навигация, избрано в настройките, ако то работи в CarPlay, а в останалите случаи Карти на Apple.
+W samochodzie aplikacja pokazuje aktywne paczki: najpierw gotowe do odbioru, potem w doręczeniu i w drodze. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+В автомобила приложението показва активните пратки: първо тези за получаване, после доставяните и тези на път. „Навигирай до пункта“ отваря на екрана на автомобила приложението за навигация, избрано в настройките, ако то работи в CarPlay, а в останалите случаи Карти на Apple.
 W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
 В автомобила се показват само известия за получаване: пратка чака в пункта за получаване, наблизо има пункт за получаване или изтича срок. Известие с код за получаване се показва там само ако кодовете за получаване в CarPlay са включени. Превключвателят за CarPlay е в Настройки на iPhone, при известията на Multi Parcels.
 W sortowni
