@@ -157,12 +157,41 @@ struct HomePlaceScreen: View {
             }
         }
         .onChange(of: router.demoPresentation, initial: true) { _, name in
-            // Tryb demo (zrzuty ekranu w CI): wpisany adres i lista podpowiedzi bez klawiatury.
-            if store.isDemo, name == "settings-home-search" {
+            // Tryb demo (zrzuty ekranu w CI): wpisany adres i lista podpowiedzi bez klawiatury („search”),
+            // z klawiaturą („typing”) albo cały wybór adresu z listy („picked”, a bez klawiatury „picked-quiet”).
+            guard store.isDemo, let name else { return }
+            switch name {
+            case "settings-home-search":
                 isSearching = true
                 query = "Marszałkowska 10"
+            case "settings-home-typing":
+                searchFocused = true
+                query = "Marszałkowska 10"
+            case "settings-home-picked", "settings-home-picked-quiet":
+                Task {
+                    await demoPick(withKeyboard: name == "settings-home-picked")
+                }
+            default:
+                break
             }
         }
+    }
+
+    /// Tryb demo: przechodzi drogę użytkownika — wpisuje adres, czeka na podpowiedzi i wybiera pierwszą.
+    private func demoPick(withKeyboard: Bool) async {
+        if withKeyboard {
+            searchFocused = true
+        } else {
+            isSearching = true
+        }
+        query = "Marszałkowska 10"
+        for _ in 0..<40 where completer.suggestions.isEmpty {
+            try? await Task.sleep(for: .milliseconds(200))
+        }
+        guard let first = completer.suggestions.first else { return }
+        // Klawiatura ma zdążyć się wysunąć — tak jak wtedy, gdy adres wybiera człowiek.
+        try? await Task.sleep(for: .milliseconds(900))
+        await choose(first)
     }
 
     // MARK: Wyszukiwanie adresu
