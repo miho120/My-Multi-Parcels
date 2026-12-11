@@ -40,6 +40,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 tools/validate_pbxproj.py
+      - name: Scena CarPlay w manifeście scen (Info.plist)
+        run: python3 tools/check_scene_manifest.py
       - name: Tłumaczenia interfejsu (komplet i wstawki we wszystkich językach)
         run: python3 tools/l10n.py check
       - name: Teksty strony w App Store (limity, myślniki, komplet plików)

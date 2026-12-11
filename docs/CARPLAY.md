@@ -68,6 +68,25 @@ Ustawienia -> CarPlay w aplikacji pokazują stan tego przełącznika: „Włącz
 - Trasa otwiera się przez `CPTemplateApplicationScene.open`, czyli na ekranie samochodu, a nie w telefonie.
 - Jedna kategoria CarPlay na aplikację - Apple nie pozwala ich łączyć (pilnuje tego `tools/test_asc.py`).
 
+### Scena CarPlay i jej kontrole
+
+CarPlay bierze klasę sceny i delegata z manifestu scen aplikacji, dlatego scena jest zadeklarowana
+w `Config/Info.plist` (`UIApplicationSceneManifest`, rola `CPTemplateApplicationSceneSessionRoleApplication`:
+klasa `CPTemplateApplicationScene`, delegat `CarPlaySceneDelegate`). Bez tego wpisu system nie ma komu przekazać
+ekranu samochodu i zamyka aplikację zaraz po otwarciu. `AppDelegate` zwraca tę samą konfigurację z klasami
+ustawionymi wprost.
+
+- `tools/check_scene_manifest.py` sprawdza wpis w źródłach (Linux, każdy push), w zbudowanej aplikacji
+  (`ci/ios.sh`) i w archiwum przed wysyłką do TestFlight (`ci/testflight.sh`).
+- Próba ekranu w symulatorze (`CarPlaySelfCheck`, przy zrzucie `settings-carplay`): czy system znajduje scenę
+  i delegata po nazwach z manifestu oraz czy lista, karta każdej paczki demo i okno potwierdzenia składają się
+  z prawdziwych szablonów CarPlay bez wyjątku i bez złamania zasad kategorii. Stos szablonów udaje atrapa
+  (`CarPlayRehearsal`) - prawdziwego ekranu CarPlay symulator z Xcode 27 nie ma, potrzebny jest iPhone.
+- Ustawienia -> Dziennik -> „Ostatnia awaria” pokazuje komunikat wyjątku, który zamknął aplikację (zapis awarii
+  Apple go nie zawiera), i kroki ostatniego uruchomienia w CarPlay: pytanie o konfigurację sceny, połączenie
+  sceny, ekran startowy, narysowana lista. Zostają na telefonie; trafiają do raportu kopiowanego z Dziennika.
+- Zapisy awarii przesłane z TestFlight czyta tryb `crashes` workflow TestFlight (sam Linux).
+
 ### Jednorazowo w portalu Apple
 
 Sama zgoda Apple nie wystarcza: uprawnienie trzeba jeszcze zaznaczyć przy identyfikatorze aplikacji. Tego

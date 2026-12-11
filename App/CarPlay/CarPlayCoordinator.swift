@@ -17,7 +17,7 @@ import ParcelAppCore
 /// - dane odświeżają się na żądanie albo przy powrocie do listy, nigdy częściej niż co 10 s (pilnuje tego magazyn).
 @MainActor
 final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
-    private let interface: CPInterfaceController
+    private let interface: any CarPlayInterface
     private weak var scene: CPTemplateApplicationScene?
     private let store: AppStore
     private let session: AppSession
@@ -40,8 +40,10 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
     private var detachedFlow: RemoteOpenFlow?
     /// Komunikat zamiast karty paczki (np. „nie da się teraz otworzyć”).
     private var message: String?
+    /// Pierwsze narysowanie listy trafia do kroków ekranu samochodu w „Dzienniku”.
+    private var didNoteList: Bool = false
 
-    init(interface: CPInterfaceController, scene: CPTemplateApplicationScene, store: AppStore, session: AppSession,
+    init(interface: any CarPlayInterface, scene: CPTemplateApplicationScene?, store: AppStore, session: AppSession,
          location: LocationService) {
         self.interface = interface
         self.scene = scene
@@ -55,7 +57,7 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
 
     func start() {
         isActive = true
-        interface.delegate = self
+        interface.eventDelegate = self
         let template = CPListTemplate(title: L("Paczki"), sections: [])
         let button: CPBarButton
         if let image = UIImage(systemName: "arrow.clockwise") {
@@ -70,7 +72,10 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
         template.trailingNavigationBarButtons = [button]
         refreshButton = button
         listTemplate = template
-        interface.setRootTemplate(template, animated: false, completion: { _, _ in })
+        interface.showRoot(template) { success, problem in
+            CrashRecorder.markCarPlay(success ? "system przyjął ekran startowy"
+                                              : "system odrzucił ekran startowy: \(problem ?? "bez opisu")")
+        }
         observe()
         refresh(reason: .appOpened)
     }
@@ -131,6 +136,11 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
             return CPListSection(items: items, header: section.title, sectionIndexTitle: nil)
         }
         template.updateSections(sections)
+        if !didNoteList {
+            didNoteList = true
+            let rows: Int = content.sections.reduce(0) { $0 + $1.rows.count }
+            CrashRecorder.markCarPlay("lista narysowana: sekcje \(sections.count), wiersze \(rows)")
+        }
     }
 
     private func listItem(_ row: CarPlayRow) -> CPListItem {
@@ -162,7 +172,7 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
     private func showDetail(_ id: String) {
         // Na stosie mieszczą się dwa poziomy: lista i jedna karta. Drugi wybór, zanim pierwsza karta się wsunie
         // (pokrętło, szybkie podwójne dotknięcie), nie może dołożyć trzeciego.
-        guard !isPushing, interface.templates.count <= 1 else { return }
+        guard !isPushing, interface.stack.count <= 1 else { return }
         guard let detail = store.carPlayDetail(for: id, isLocked: session.lock.isLocked) else { return }
         leaveDetail()
         let template = CPInformationTemplate(title: detail.title, layout: .leading, items: items(for: detail),
@@ -170,10 +180,8 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
         detailTemplate = template
         detailID = id
         isPushing = true
-        interface.pushTemplate(template, animated: true) { [weak self] success, _ in
-            Task { @MainActor in
-                self?.pushFinished(id: id, success: success)
-            }
+        interface.push(template) { [weak self] success in
+            self?.pushFinished(id: id, success: success)
         }
         // Karta czyta dane dopiero teraz — trzeba zapisać się także na ich zmiany.
         observe()
@@ -252,7 +260,7 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
         }
         guard let template = detailTemplate, aTemplate === template else { return }
         // Okno potwierdzenia też zasłania kartę — wtedy karta nadal jest na stosie.
-        let stillShown: Bool = interface.templates.contains { $0 === template }
+        let stillShown: Bool = interface.stack.contains { $0 === template }
         if !stillShown {
             isPushing = false
             leaveDetail()
@@ -283,7 +291,7 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
 
     private func confirmOpening(_ detail: CarPlayDetail) {
         // Naraz może być pokazane jedno okno; drugie (szybkie podwójne naciśnięcie) skończyłoby się wyjątkiem.
-        guard !isPresenting, interface.presentedTemplate == nil else { return }
+        guard !isPresenting, interface.modal == nil else { return }
         let id: String = detail.id
         let open = CPAlertAction(title: CarPlayModel.openTitle, style: .default) { [weak self] _ in
             self?.closeConfirmation(thenOpen: id)
@@ -294,15 +302,23 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
         let alert = CPAlertTemplate(titleVariants: [detail.openConfirmation, detail.openConfirmationShort],
                                     actions: [open, cancel])
         isPresenting = true
-        interface.presentTemplate(alert, animated: true) { [weak self] _, _ in
-            Task { @MainActor in
-                self?.isPresenting = false
-            }
+        interface.present(alert) { [weak self] in
+            self?.isPresenting = false
         }
     }
 
+    /// Próba ekranu w symulatorze: okno potwierdzenia dla paczki z otwartej karty. Niczego nie otwiera —
+    /// polecenie do automatu wysyła dopiero przycisk w tym oknie.
+    func rehearseConfirmation() -> Bool {
+        guard let id = detailID,
+              let detail = store.carPlayDetail(for: id, isLocked: session.lock.isLocked),
+              detail.canOpenRemotely else { return false }
+        confirmOpening(detail)
+        return true
+    }
+
     private func closeConfirmation(thenOpen id: String?) {
-        interface.dismissTemplate(animated: true, completion: { _, _ in })
+        interface.dismissModal()
         if let id {
             startOpening(id)
         }
@@ -379,7 +395,7 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
             return buttons
         case .finished:
             return [CPTextButton(title: L("Wróć do listy"), textStyle: .confirm) { [weak self] _ in
-                self?.interface.popToRootTemplate(animated: true, completion: { _, _ in })
+                self?.interface.popToRoot()
             }]
         case .failed:
             return [backButton(L("Wróć"))]

@@ -156,6 +156,10 @@ Brak wysłanych
 Nessun pacco spedito
 Brak zapisanej sesji — zaloguj się ponownie
 Nessuna sessione salvata - accedi di nuovo
+Brak zapisanych awarii
+Nessun arresto anomalo salvato
+Brak zapisanych uruchomień
+Nessun avvio salvato
 Brak zapisanych żądań
 Nessuna richiesta salvata
 Build TestFlight ważny do
@@ -452,6 +456,8 @@ Kody odbioru w CarPlay
 Codici di ritiro in CarPlay
 Kolor znacznika
 Colore del tag
+Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia na ekranie samochodu. Zostają na tym telefonie; do raportu trafiają dopiero, gdy go skopiujesz.
+Il messaggio di errore che ha chiuso l’app e i passaggi dell’ultimo avvio sullo schermo dell’auto. Restano su questo telefono; entrano nel report solo quando lo copi.
 Konta
 Account
 Konta, połączenia, ostatnie żądania
@@ -796,6 +802,8 @@ Opóźnienie doręczenia
 Consegna in ritardo
 Opóźnienie w magazynie
 Ritardo in magazzino
+Ostatnia awaria
+Ultimo arresto anomalo
 Ostatnia zmiana
 Ultimo aggiornamento
 Ostatnie sprawdzenie

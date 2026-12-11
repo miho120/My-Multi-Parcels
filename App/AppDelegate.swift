@@ -5,6 +5,7 @@ import UserNotifications
 final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        CrashRecorder.install()
         UNUserNotificationCenter.current().delegate = self
         BackgroundRefresh.register()
         AppEnvironment.shared.poster.registerCategories()
@@ -13,14 +14,14 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     }
 
     /// Scena CarPlay dostaje własnego delegata; okno telefonu zostaje przy konfiguracji SwiftUI.
-    /// Konfiguracja jest tworzona tutaj, a nie w Info.plist, żeby aplikacja bez uprawnienia CarPlay
-    /// niczego o CarPlay nie deklarowała.
+    /// Scena samochodu jest zadeklarowana w manifeście scen (Info.plist), a tutaj dostaje jeszcze klasę sceny
+    /// i delegata wprost — żeby jedno i drugie nie zależało od tego, kto pyta o konfigurację.
     func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession,
                      options: UIScene.ConnectionOptions) -> UISceneConfiguration {
         if connectingSceneSession.role == .carTemplateApplication {
-            let configuration = UISceneConfiguration(name: "CarPlay", sessionRole: connectingSceneSession.role)
-            configuration.delegateClass = CarPlaySceneDelegate.self
-            return configuration
+            CrashRecorder.beginCarPlayTrail()
+            CrashRecorder.markCarPlay("system pyta o konfigurację sceny")
+            return CarPlaySceneDelegate.sceneConfiguration(role: connectingSceneSession.role)
         }
         return UISceneConfiguration(name: nil, sessionRole: connectingSceneSession.role)
     }

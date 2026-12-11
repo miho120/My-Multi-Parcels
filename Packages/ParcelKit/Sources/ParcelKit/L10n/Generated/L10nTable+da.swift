@@ -156,6 +156,10 @@ Brak wysłanych
 Ingen sendte pakker
 Brak zapisanej sesji — zaloguj się ponownie
 Ingen gemt session - log ind igen
+Brak zapisanych awarii
+Ingen gemte nedbrud
+Brak zapisanych uruchomień
+Ingen gemte opstarter
 Brak zapisanych żądań
 Ingen gemte forespørgsler
 Build TestFlight ważny do
@@ -452,6 +456,8 @@ Kody odbioru w CarPlay
 Afhentningskoder i CarPlay
 Kolor znacznika
 Etiketfarve
+Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia na ekranie samochodu. Zostają na tym telefonie; do raportu trafiają dopiero, gdy go skopiujesz.
+Fejlmeddelelsen, der lukkede appen, og trinene fra den seneste opstart på bilens skærm. De bliver på denne telefon og kommer først med i rapporten, når du kopierer den.
 Konta
 Konti
 Konta, połączenia, ostatnie żądania
@@ -796,6 +802,8 @@ Opóźnienie doręczenia
 Levering forsinket
 Opóźnienie w magazynie
 Forsinket på lager
+Ostatnia awaria
+Seneste nedbrud
 Ostatnia zmiana
 Seneste ændring
 Ostatnie sprawdzenie

@@ -188,6 +188,10 @@ final class DemoDirector {
             let wait: Int = isLong ? 10_500 : (screen == "settings-home-typing" ? 3500 : 1500)
             try? await Task.sleep(for: .milliseconds(wait))
         case _ where SettingsPage.demo(screen) != nil:
+            if screen == "settings-carplay" {
+                // Przy okazji zrzutu ustawień CarPlay: próba ekranu samochodu na atrapie (wynik czyta skrypt CI).
+                CarPlaySelfCheck.run(environment: AppEnvironment.shared)
+            }
             router.tab = .settings
             await present(screen)
         case _ where screen.hasPrefix("onboarding"):

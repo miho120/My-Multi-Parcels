@@ -156,6 +156,10 @@ Brak wysłanych
 Κανένα απεσταλμένο
 Brak zapisanej sesji — zaloguj się ponownie
 Δεν υπάρχει αποθηκευμένη συνεδρία - συνδεθείτε ξανά
+Brak zapisanych awarii
+Δεν υπάρχουν αποθηκευμένες καταρρεύσεις
+Brak zapisanych uruchomień
+Δεν υπάρχουν αποθηκευμένες εκκινήσεις
 Brak zapisanych żądań
 Δεν υπάρχουν αποθηκευμένα αιτήματα
 Build TestFlight ważny do
@@ -452,6 +456,8 @@ Kody odbioru w CarPlay
 Κωδικοί παραλαβής στο CarPlay
 Kolor znacznika
 Χρώμα ετικέτας
+Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia na ekranie samochodu. Zostają na tym telefonie; do raportu trafiają dopiero, gdy go skopiujesz.
+Το μήνυμα σφάλματος που έκλεισε την εφαρμογή και τα βήματα της τελευταίας εκκίνησης στην οθόνη του αυτοκινήτου. Μένουν σε αυτό το τηλέφωνο· μπαίνουν στην αναφορά μόνο όταν την αντιγράψεις.
 Konta
 Λογαριασμοί
 Konta, połączenia, ostatnie żądania
@@ -796,6 +802,8 @@ Opóźnienie doręczenia
 Καθυστέρηση παράδοσης
 Opóźnienie w magazynie
 Καθυστέρηση στην αποθήκη
+Ostatnia awaria
+Τελευταία κατάρρευση
 Ostatnia zmiana
 Τελευταία αλλαγή
 Ostatnie sprawdzenie

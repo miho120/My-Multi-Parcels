@@ -156,6 +156,10 @@ Brak wysłanych
 Ei lähetettyjä
 Brak zapisanej sesji — zaloguj się ponownie
 Ei tallennettua istuntoa - kirjaudu uudelleen
+Brak zapisanych awarii
+Ei tallennettuja kaatumisia
+Brak zapisanych uruchomień
+Ei tallennettuja käynnistyksiä
 Brak zapisanych żądań
 Ei tallennettuja pyyntöjä
 Build TestFlight ważny do
@@ -452,6 +456,8 @@ Kody odbioru w CarPlay
 Noutokoodit CarPlayssa
 Kolor znacznika
 Tunnisteen väri
+Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia na ekranie samochodu. Zostają na tym telefonie; do raportu trafiają dopiero, gdy go skopiujesz.
+Virheilmoitus, joka sulki sovelluksen, ja viimeisimmän käynnistyksen vaiheet auton näytöllä. Ne pysyvät tässä puhelimessa; raporttiin ne päätyvät vasta, kun kopioit sen.
 Konta
 Tilit
 Konta, połączenia, ostatnie żądania
@@ -796,6 +802,8 @@ Opóźnienie doręczenia
 Toimitus viivästyy
 Opóźnienie w magazynie
 Viivästys varastossa
+Ostatnia awaria
+Viimeisin kaatuminen
 Ostatnia zmiana
 Viimeisin muutos
 Ostatnie sprawdzenie

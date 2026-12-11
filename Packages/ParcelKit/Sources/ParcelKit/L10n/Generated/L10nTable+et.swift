@@ -156,6 +156,10 @@ Brak wysłanych
 Saadetud pakke pole
 Brak zapisanej sesji — zaloguj się ponownie
 Salvestatud seanssi pole - logi uuesti sisse
+Brak zapisanych awarii
+Salvestatud krahhe pole
+Brak zapisanych uruchomień
+Salvestatud käivitusi pole
 Brak zapisanych żądań
 Salvestatud päringuid pole
 Build TestFlight ważny do
@@ -452,6 +456,8 @@ Kody odbioru w CarPlay
 Uksekoodid CarPlay ekraanil
 Kolor znacznika
 Sildi värv
+Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia na ekranie samochodu. Zostają na tym telefonie; do raportu trafiają dopiero, gdy go skopiujesz.
+Veateade, mis rakenduse sulges, ja viimase käivituse sammud auto ekraanil. Need jäävad sellesse telefoni; aruandesse jõuavad alles siis, kui selle kopeerid.
 Konta
 Kontod
 Konta, połączenia, ostatnie żądania
@@ -796,6 +802,8 @@ Opóźnienie doręczenia
 Tarne hilineb
 Opóźnienie w magazynie
 Viivitus laos
+Ostatnia awaria
+Viimane krahh
 Ostatnia zmiana
 Viimane muutus
 Ostatnie sprawdzenie

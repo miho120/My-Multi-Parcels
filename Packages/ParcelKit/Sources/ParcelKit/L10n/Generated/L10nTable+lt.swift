@@ -156,6 +156,10 @@ Brak wysłanych
 Išsiųstų nėra
 Brak zapisanej sesji — zaloguj się ponownie
 Nėra įrašyto seanso, prisijunkite iš naujo
+Brak zapisanych awarii
+Įrašytų strigčių nėra
+Brak zapisanych uruchomień
+Įrašytų paleidimų nėra
 Brak zapisanych żądań
 Įrašytų užklausų nėra
 Build TestFlight ważny do
@@ -452,6 +456,8 @@ Kody odbioru w CarPlay
 Atsiėmimo kodai per „CarPlay“
 Kolor znacznika
 Žymos spalva
+Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia na ekranie samochodu. Zostają na tym telefonie; do raportu trafiają dopiero, gdy go skopiujesz.
+Klaidos pranešimas, dėl kurio programa užsidarė, ir paskutinio paleidimo automobilio ekrane žingsniai. Jie lieka šiame telefone; į ataskaitą patenka tik tada, kai ją nukopijuojate.
 Konta
 Paskyros
 Konta, połączenia, ostatnie żądania
@@ -796,6 +802,8 @@ Opóźnienie doręczenia
 Pristatymas vėluoja
 Opóźnienie w magazynie
 Vėlavimas sandėlyje
+Ostatnia awaria
+Paskutinė strigtis
 Ostatnia zmiana
 Paskutinis pokytis
 Ostatnie sprawdzenie
