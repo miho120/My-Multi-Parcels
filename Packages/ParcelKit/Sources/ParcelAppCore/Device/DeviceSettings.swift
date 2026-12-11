@@ -12,8 +12,6 @@ public struct DeviceSettings: Codable, Equatable, Sendable {
     public var onboardingCompleted: Bool = false
     /// Kody odbioru na ekranie samochodu (CarPlay). Domyślnie ukryte — ekran auta widzą pasażerowie.
     public var carPlayShowsCodes: Bool = false
-    /// Ostatni znany stan subskrypcji Pro. Sklep jest pytany przy każdym uruchomieniu; zapis służy pracy w tle.
-    public var pro: ProSnapshot = ProSnapshot()
 
     /// Plik w katalogu danych aplikacji.
     public static let fileName = "device.json"
@@ -28,7 +26,6 @@ public struct DeviceSettings: Codable, Equatable, Sendable {
         appLockDelay = c.value(.appLockDelay, default: d.appLockDelay)
         onboardingCompleted = c.value(.onboardingCompleted, default: d.onboardingCompleted)
         carPlayShowsCodes = c.value(.carPlayShowsCodes, default: d.carPlayShowsCodes)
-        pro = c.value(.pro, default: d.pro)
         if AppLockDelay(rawValue: appLockDelay) == nil {
             appLockDelay = d.appLockDelay
         }
