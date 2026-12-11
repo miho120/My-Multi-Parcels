@@ -156,6 +156,10 @@ Brak wysłanych
 No sent parcels
 Brak zapisanej sesji — zaloguj się ponownie
 No saved session - log in again
+Brak zapisanych awarii
+No saved crashes
+Brak zapisanych uruchomień
+No saved launches
 Brak zapisanych żądań
 No saved requests
 Build TestFlight ważny do
@@ -452,6 +456,8 @@ Kody odbioru w CarPlay
 Pickup codes in CarPlay
 Kolor znacznika
 Tag colour
+Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia na ekranie samochodu. Zostają na tym telefonie; do raportu trafiają dopiero, gdy go skopiujesz.
+The error message that closed the app and the steps of the last launch on the car screen. They stay on this phone; they go into the report only when you copy it.
 Konta
 Accounts
 Konta, połączenia, ostatnie żądania
@@ -796,6 +802,8 @@ Opóźnienie doręczenia
 Delivery delayed
 Opóźnienie w magazynie
 Delayed at warehouse
+Ostatnia awaria
+Last crash
 Ostatnia zmiana
 Last update
 Ostatnie sprawdzenie

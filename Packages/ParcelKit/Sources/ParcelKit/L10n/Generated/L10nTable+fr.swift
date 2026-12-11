@@ -156,6 +156,10 @@ Brak wysłanych
 Aucun colis envoyé
 Brak zapisanej sesji — zaloguj się ponownie
 Aucune session enregistrée : reconnectez-vous
+Brak zapisanych awarii
+Aucun plantage enregistré
+Brak zapisanych uruchomień
+Aucun lancement enregistré
 Brak zapisanych żądań
 Aucune requête enregistrée
 Build TestFlight ważny do
@@ -452,6 +456,8 @@ Kody odbioru w CarPlay
 Codes de retrait dans CarPlay
 Kolor znacznika
 Couleur de l’étiquette
+Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia na ekranie samochodu. Zostają na tym telefonie; do raportu trafiają dopiero, gdy go skopiujesz.
+Le message d’erreur qui a fermé l’app et les étapes du dernier lancement sur l’écran de la voiture. Ils restent sur ce téléphone ; ils n’entrent dans le rapport que lorsque vous le copiez.
 Konta
 Comptes
 Konta, połączenia, ostatnie żądania
@@ -796,6 +802,8 @@ Opóźnienie doręczenia
 Livraison retardée
 Opóźnienie w magazynie
 Retard à l’entrepôt
+Ostatnia awaria
+Dernier plantage
 Ostatnia zmiana
 Dernière mise à jour
 Ostatnie sprawdzenie

@@ -156,6 +156,10 @@ Brak wysłanych
 Nema poslanih
 Brak zapisanej sesji — zaloguj się ponownie
 Nema spremljene sesije - prijavite se ponovno
+Brak zapisanych awarii
+Nema spremljenih rušenja
+Brak zapisanych uruchomień
+Nema spremljenih pokretanja
 Brak zapisanych żądań
 Nema spremljenih zahtjeva
 Build TestFlight ważny do
@@ -452,6 +456,8 @@ Kody odbioru w CarPlay
 Kodovi za preuzimanje u CarPlayu
 Kolor znacznika
 Boja oznake
+Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia na ekranie samochodu. Zostają na tym telefonie; do raportu trafiają dopiero, gdy go skopiujesz.
+Poruka o pogrešci koja je zatvorila aplikaciju i koraci zadnjeg pokretanja na zaslonu automobila. Ostaju na ovom telefonu; u izvješće ulaze tek kad ga kopirate.
 Konta
 Računi
 Konta, połączenia, ostatnie żądania
@@ -796,6 +802,8 @@ Opóźnienie doręczenia
 Kašnjenje dostave
 Opóźnienie w magazynie
 Kašnjenje u skladištu
+Ostatnia awaria
+Zadnje rušenje
 Ostatnia zmiana
 Zadnja promjena
 Ostatnie sprawdzenie

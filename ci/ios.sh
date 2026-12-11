@@ -112,6 +112,19 @@ if [ ! -d "$APPEX" ]; then
   exit 1
 fi
 
+# Scena CarPlay musi być w manifeście scen zbudowanej aplikacji: stamtąd system bierze klasę sceny i delegata,
+# a bez wpisu zamyka aplikację przy otwarciu na ekranie samochodu.
+python3 tools/check_scene_manifest.py "$PRODUCTS/MyMultiParcels.app/Info.plist" > "$OUT/scene-manifest.txt" 2>&1
+MANIFEST_STATUS=$?
+plutil -extract UIApplicationSceneManifest xml1 -o - "$PRODUCTS/MyMultiParcels.app/Info.plist" \
+  >> "$OUT/scene-manifest.txt" 2>&1 || true
+cat "$OUT/scene-manifest.txt"
+if [ "$MANIFEST_STATUS" -ne 0 ]; then
+  echo "::error::Zbudowana aplikacja nie deklaruje sceny CarPlay w manifeście scen (scene-manifest.txt)"
+  echo "Manifest scen bez sceny CarPlay — szczegóły w scene-manifest.txt" >> "$OUT/errors.txt"
+  exit 1
+fi
+
 if [ "$MODE" = "device" ]; then
   # Build na urządzenie sprawdza tylko kompilację wydania; testy i zrzuty robią pozostałe tryby.
   exit 0
@@ -184,5 +197,19 @@ if [ "$MODE" = "shots" ]; then
     fi
     echo "::endgroup::"
   done
+  # Próba ekranu samochodu na atrapie (CarPlaySelfCheck) biegnie w aplikacji przy zrzucie „settings-carplay”.
+  # Plik bez końcowej linii KONIEC oznacza, że próba wywróciła aplikację na ostatnim zapisanym kroku.
+  if [ -f "$OUT/carplay-check.txt" ]; then
+    echo "::group::Próba ekranu CarPlay"
+    cat "$OUT/carplay-check.txt"
+    echo
+    echo "::endgroup::"
+    if grep -q "^FAIL" "$OUT/carplay-check.txt" || [ "$(tail -n 1 "$OUT/carplay-check.txt")" != "KONIEC" ]; then
+      echo "::error::Próba ekranu CarPlay w symulatorze nie przeszła — szczegóły w carplay-check.txt"
+      echo "Próba ekranu CarPlay nie przeszła — szczegóły w carplay-check.txt" >> "$OUT/errors.txt"
+      exit 1
+    fi
+    echo "::notice::Próba ekranu CarPlay w symulatorze: $(grep -c '^OK' "$OUT/carplay-check.txt") kroków bez błędu"
+  fi
 fi
 exit 0

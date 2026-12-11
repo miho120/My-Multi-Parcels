@@ -156,6 +156,10 @@ Brak wysłanych
 Немає надісланих
 Brak zapisanej sesji — zaloguj się ponownie
 Немає збереженого сеансу, увійдіть знову
+Brak zapisanych awarii
+Немає збережених збоїв
+Brak zapisanych uruchomień
+Немає збережених запусків
 Brak zapisanych żądań
 Немає збережених запитів
 Build TestFlight ważny do
@@ -452,6 +456,8 @@ Kody odbioru w CarPlay
 Коди отримання в CarPlay
 Kolor znacznika
 Колір мітки
+Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia na ekranie samochodu. Zostają na tym telefonie; do raportu trafiają dopiero, gdy go skopiujesz.
+Повідомлення про помилку, яка закрила застосунок, і кроки останнього запуску на екрані автомобіля. Вони залишаються на цьому телефоні; до звіту потрапляють лише тоді, коли ви його скопіюєте.
 Konta
 Акаунти
 Konta, połączenia, ostatnie żądania
@@ -796,6 +802,8 @@ Opóźnienie doręczenia
 Затримка доставки
 Opóźnienie w magazynie
 Затримка на складі
+Ostatnia awaria
+Останній збій
 Ostatnia zmiana
 Остання зміна
 Ostatnie sprawdzenie

@@ -156,6 +156,10 @@ Brak wysłanych
 Geen verzonden pakketten
 Brak zapisanej sesji — zaloguj się ponownie
 Geen bewaarde sessie - log opnieuw in
+Brak zapisanych awarii
+Geen bewaarde crashes
+Brak zapisanych uruchomień
+Geen bewaarde starts
 Brak zapisanych żądań
 Geen bewaarde verzoeken
 Build TestFlight ważny do
@@ -452,6 +456,8 @@ Kody odbioru w CarPlay
 Afhaalcodes in CarPlay
 Kolor znacznika
 Kleur van tag
+Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia na ekranie samochodu. Zostają na tym telefonie; do raportu trafiają dopiero, gdy go skopiujesz.
+De foutmelding waardoor de app werd afgesloten en de stappen van de laatste start op het autoscherm. Ze blijven op deze telefoon; ze komen pas in het rapport als je het kopieert.
 Konta
 Accounts
 Konta, połączenia, ostatnie żądania
@@ -796,6 +802,8 @@ Opóźnienie doręczenia
 Bezorging vertraagd
 Opóźnienie w magazynie
 Vertraging in magazijn
+Ostatnia awaria
+Laatste crash
 Ostatnia zmiana
 Laatste wijziging
 Ostatnie sprawdzenie

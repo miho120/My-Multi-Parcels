@@ -252,6 +252,9 @@ i `group.pl.twojanazwa.MyMultiParcels`) — zawsze obie razem.
   w archiwum (bez grupy aplikacji i iCloud build nie wychodzi), eksport pliku `.ipa` i wysyłka (`altool`;
   gdy nie potwierdzi wysyłki — `xcodebuild`). Po nieudanym przebiegu pełne logi są w artefakcie
   `testflight-logs` (3 dni).
+- Tryb **crashes** (Actions → TestFlight → Run workflow → `crashes`; sam Linux) wypisuje w adnotacjach przebiegu
+  ostatnie zapisy awarii przesłane z TestFlight: rodzaj wyjątku i ślad stosu, bez adresu e-mail i identyfikatorów
+  urządzenia. Zapis trafia do Apple dopiero, gdy tester po awarii wybierze „Udostępnij” w oknie TestFlight.
 - Xcode nie loguje się do Apple i niczym nie zarządza — podpisuje lokalnie tym, co przygotował `ci/asc.py`.
   Styl podpisu jest w `Config/Signing.xcconfig` (`Automatic` dla pracy w Xcode); CI nadpisuje go na `Manual`
   w generowanym `Local.xcconfig`.

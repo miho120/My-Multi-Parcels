@@ -156,6 +156,10 @@ Brak wysłanych
 Keine ausgehenden Pakete
 Brak zapisanej sesji — zaloguj się ponownie
 Keine gespeicherte Sitzung - melde dich erneut an
+Brak zapisanych awarii
+Keine gespeicherten Abstürze
+Brak zapisanych uruchomień
+Keine gespeicherten Starts
 Brak zapisanych żądań
 Keine gespeicherten Anfragen
 Build TestFlight ważny do
@@ -452,6 +456,8 @@ Kody odbioru w CarPlay
 Abholcodes in CarPlay
 Kolor znacznika
 Farbe der Markierung
+Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia na ekranie samochodu. Zostają na tym telefonie; do raportu trafiają dopiero, gdy go skopiujesz.
+Die Fehlermeldung, die die App beendet hat, und die Schritte des letzten Starts auf dem Autodisplay. Sie bleiben auf diesem iPhone; in den Bericht gelangen sie erst, wenn du ihn kopierst.
 Konta
 Konten
 Konta, połączenia, ostatnie żądania
@@ -796,6 +802,8 @@ Opóźnienie doręczenia
 Zustellung verzögert
 Opóźnienie w magazynie
 Verzögerung im Lager
+Ostatnia awaria
+Letzter Absturz
 Ostatnia zmiana
 Letzte Änderung
 Ostatnie sprawdzenie

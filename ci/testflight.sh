@@ -276,6 +276,9 @@ APP="$ARCHIVE/Products/Applications/MyMultiParcels.app"
 APPEX="$APP/PlugIns/MyMultiParcelsWidget.appex"
 [ -d "$APP" ] || fail "W archiwum nie ma aplikacji (Products/Applications/MyMultiParcels.app)."
 [ -d "$APPEX" ] || fail "W archiwum nie ma rozszerzenia z widżetem (PlugIns/MyMultiParcelsWidget.appex)."
+# Bez sceny CarPlay w manifeście scen system zamyka aplikację przy otwarciu na ekranie samochodu.
+python3 "$ROOT/tools/check_scene_manifest.py" "$APP/Info.plist" \
+  || fail "Aplikacja w archiwum nie deklaruje sceny CarPlay w manifeście scen (Info.plist)."
 
 entitlements() {
   codesign -d --xml --entitlements - "$1" 2> /dev/null || codesign -d --entitlements :- "$1" 2> /dev/null

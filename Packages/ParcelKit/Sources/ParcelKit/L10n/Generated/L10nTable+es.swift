@@ -156,6 +156,10 @@ Brak wysłanych
 Sin paquetes enviados
 Brak zapisanej sesji — zaloguj się ponownie
 No hay sesión guardada: vuelve a iniciar sesión
+Brak zapisanych awarii
+No hay fallos guardados
+Brak zapisanych uruchomień
+No hay inicios guardados
 Brak zapisanych żądań
 No hay solicitudes guardadas
 Build TestFlight ważny do
@@ -452,6 +456,8 @@ Kody odbioru w CarPlay
 Códigos de recogida en CarPlay
 Kolor znacznika
 Color de la etiqueta
+Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia na ekranie samochodu. Zostają na tym telefonie; do raportu trafiają dopiero, gdy go skopiujesz.
+El mensaje de error que cerró la app y los pasos del último inicio en la pantalla del coche. Se quedan en este teléfono; solo pasan al informe cuando lo copias.
 Konta
 Cuentas
 Konta, połączenia, ostatnie żądania
@@ -796,6 +802,8 @@ Opóźnienie doręczenia
 Entrega con retraso
 Opóźnienie w magazynie
 Retraso en el almacén
+Ostatnia awaria
+Último fallo
 Ostatnia zmiana
 Último cambio
 Ostatnie sprawdzenie

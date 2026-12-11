@@ -156,6 +156,10 @@ Brak wysłanych
 Niciun colet trimis
 Brak zapisanej sesji — zaloguj się ponownie
 Nicio sesiune salvată - autentificați-vă din nou
+Brak zapisanych awarii
+Nicio blocare salvată
+Brak zapisanych uruchomień
+Nicio pornire salvată
 Brak zapisanych żądań
 Nicio solicitare salvată
 Build TestFlight ważny do
@@ -452,6 +456,8 @@ Kody odbioru w CarPlay
 Coduri de ridicare în CarPlay
 Kolor znacznika
 Culoarea etichetei
+Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia na ekranie samochodu. Zostają na tym telefonie; do raportu trafiają dopiero, gdy go skopiujesz.
+Mesajul de eroare care a închis aplicația și pașii ultimei porniri pe ecranul mașinii. Rămân pe acest telefon; ajung în raport abia când îl copiați.
 Konta
 Conturi
 Konta, połączenia, ostatnie żądania
@@ -796,6 +802,8 @@ Opóźnienie doręczenia
 Livrare întârziată
 Opóźnienie w magazynie
 Întârziere în depozit
+Ostatnia awaria
+Ultima blocare
 Ostatnia zmiana
 Ultima actualizare
 Ostatnie sprawdzenie

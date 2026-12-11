@@ -11,12 +11,16 @@ struct DiagnosticsScreen: View {
     @State private var copied: Bool = false
     @State private var probeResults: [LiveProbe.Result] = []
     @State private var isProbing: Bool = false
+    @State private var lastCrash: String?
+    @State private var carPlayTrail: [String] = []
 
     var body: some View {
         List {
             accountsSection
                 .dsFormRow()
             probeSection
+                .dsFormRow()
+            crashSection
                 .dsFormRow()
             logSection
                 .dsFormRow()
@@ -39,6 +43,9 @@ struct DiagnosticsScreen: View {
                         store.clearLog()
                         store.deps.httpLog?.clear()
                         httpEntries = []
+                        CrashRecorder.clear()
+                        lastCrash = nil
+                        carPlayTrail = []
                     } label: {
                         Label(L("Wyczyść dziennik"), systemImage: "trash")
                     }
@@ -49,6 +56,8 @@ struct DiagnosticsScreen: View {
         }
         .onAppear {
             httpEntries = store.deps.httpLog?.entries ?? []
+            lastCrash = CrashRecorder.lastCrash
+            carPlayTrail = CrashRecorder.carPlayTrail
         }
         .refreshable {
             _ = await store.refresh(reason: .manual)
@@ -168,6 +177,45 @@ struct DiagnosticsScreen: View {
         isProbing = false
     }
 
+    // MARK: Awarie i ekran samochodu
+
+    /// Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia w CarPlay.
+    private var crashSection: some View {
+        Section {
+            if let lastCrash {
+                diagnosticText(lastCrash)
+            } else {
+                Text(L("Brak zapisanych awarii"))
+                    .font(DSFont.body)
+                    .foregroundStyle(DS.text3)
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                Text("CarPlay")
+                    .font(DSFont.bodyStrong)
+                    .foregroundStyle(DS.text)
+                if carPlayTrail.isEmpty {
+                    Text(L("Brak zapisanych uruchomień"))
+                        .font(DSFont.secondary)
+                        .foregroundStyle(DS.text3)
+                } else {
+                    diagnosticText(carPlayTrail.joined(separator: "\n"))
+                }
+            }
+            .padding(.vertical, 2)
+        } header: {
+            DSSectionLabel(title: L("Ostatnia awaria"))
+        } footer: {
+            Text(L("Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia na ekranie samochodu. Zostają na tym telefonie; do raportu trafiają dopiero, gdy go skopiujesz."))
+        }
+    }
+
+    private func diagnosticText(_ text: String) -> some View {
+        Text(text)
+            .font(.caption2.monospaced())
+            .foregroundStyle(DS.text3)
+            .textSelection(.enabled)
+    }
+
     private var logSection: some View {
         Section {
             if store.log.isEmpty {
@@ -276,6 +324,15 @@ struct DiagnosticsScreen: View {
             let state: AccountSyncState = store.syncState(account.id)
             let error: String = state.lastError ?? "ok"
             lines.append("\(account.carrier.displayName) \(PhoneNumber.masked(account.login)): \(account.state.rawValue), \(error)")
+        }
+        if let lastCrash {
+            lines.append("")
+            lines.append(lastCrash)
+        }
+        if !carPlayTrail.isEmpty {
+            lines.append("")
+            lines.append("CarPlay:")
+            lines.append(contentsOf: carPlayTrail)
         }
         lines.append("")
         for entry in store.log.prefix(60) {

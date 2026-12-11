@@ -213,6 +213,11 @@ for appearance in $APPEARANCES; do
     fi
     sleep "$SETTLE"
     capture "$screen-$appearance"
+    # Przy tym ekranie aplikacja robi próbę ekranu samochodu; wynik ocenia ci/ios.sh.
+    if [ "$screen" = "settings-carplay" ] && [ -n "$DATA" ] && [ ! -f "$SHOTS/../carplay-check.txt" ]; then
+      cp "$DATA/Library/Caches/carplay-check.txt" "$SHOTS/../carplay-check.txt" 2>/dev/null \
+        || echo "BRAK WYNIKU" > "$SHOTS/../carplay-check.txt"
+    fi
   done
 done
 step "zrzuty gotowe"

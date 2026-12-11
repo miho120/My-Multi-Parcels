@@ -156,6 +156,10 @@ Brak wysłanych
 Žádné odeslané
 Brak zapisanej sesji — zaloguj się ponownie
 Chybí uložená relace, přihlaste se znovu
+Brak zapisanych awarii
+Žádné uložené pády
+Brak zapisanych uruchomień
+Žádná uložená spuštění
 Brak zapisanych żądań
 Žádné uložené požadavky
 Build TestFlight ważny do
@@ -452,6 +456,8 @@ Kody odbioru w CarPlay
 Výdejní kódy v CarPlay
 Kolor znacznika
 Barva značky
+Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia na ekranie samochodu. Zostają na tym telefonie; do raportu trafiają dopiero, gdy go skopiujesz.
+Chybová zpráva, která aplikaci ukončila, a kroky posledního spuštění na displeji auta. Zůstávají v tomto telefonu; do hlášení se dostanou, až když ho zkopírujete.
 Konta
 Účty
 Konta, połączenia, ostatnie żądania
@@ -796,6 +802,8 @@ Opóźnienie doręczenia
 Zpoždění doručení
 Opóźnienie w magazynie
 Zdržení ve skladu
+Ostatnia awaria
+Poslední pád
 Ostatnia zmiana
 Poslední změna
 Ostatnie sprawdzenie

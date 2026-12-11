@@ -156,6 +156,10 @@ Brak wysłanych
 Nav nosūtīto paku
 Brak zapisanej sesji — zaloguj się ponownie
 Nav saglabātas sesijas - pierakstieties vēlreiz
+Brak zapisanych awarii
+Nav saglabātu avāriju
+Brak zapisanych uruchomień
+Nav saglabātu palaišanas reižu
 Brak zapisanych żądań
 Nav saglabātu pieprasījumu
 Build TestFlight ważny do
@@ -452,6 +456,8 @@ Kody odbioru w CarPlay
 Saņemšanas kodi CarPlay
 Kolor znacznika
 Atzīmes krāsa
+Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia na ekranie samochodu. Zostają na tym telefonie; do raportu trafiają dopiero, gdy go skopiujesz.
+Kļūdas ziņojums, kas aizvēra lietotni, un pēdējās palaišanas soļi automašīnas ekrānā. Tie paliek šajā tālrunī; pārskatā nonāk tikai tad, kad to nokopējat.
 Konta
 Konti
 Konta, połączenia, ostatnie żądania
@@ -796,6 +802,8 @@ Opóźnienie doręczenia
 Piegāde kavējas
 Opóźnienie w magazynie
 Kavēšanās noliktavā
+Ostatnia awaria
+Pēdējā avārija
 Ostatnia zmiana
 Pēdējās izmaiņas
 Ostatnie sprawdzenie

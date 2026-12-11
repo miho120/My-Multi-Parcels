@@ -53,6 +53,25 @@
 	<string>Ze zgodą „Zawsze” Multi Parcels może przypominać o czekających paczkach w pobliżu punktu odbioru albo po powrocie do domu także wtedy, gdy aplikacja nie jest otwarta. Pozycję odczytuje tylko przy zdalnym otwieraniu skrytki i przy zapisywaniu miejsca „dom”.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Multi Parcels używa lokalizacji, żeby zdalnie otworzyć skrytkę dopiero wtedy, gdy stoisz przy automacie, oraz żeby przypomnieć o czekających paczkach w pobliżu punktu odbioru albo po powrocie do domu.</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<true/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>CPTemplateApplicationSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>CPTemplateApplicationScene</string>
+					<key>UISceneConfigurationName</key>
+					<string>CarPlay</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).CarPlaySceneDelegate</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>

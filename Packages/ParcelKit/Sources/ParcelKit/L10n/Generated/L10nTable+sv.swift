@@ -156,6 +156,10 @@ Brak wysłanych
 Inga skickade paket
 Brak zapisanej sesji — zaloguj się ponownie
 Ingen sparad session - logga in igen
+Brak zapisanych awarii
+Inga sparade krascher
+Brak zapisanych uruchomień
+Inga sparade starter
 Brak zapisanych żądań
 Inga sparade anrop
 Build TestFlight ważny do
@@ -452,6 +456,8 @@ Kody odbioru w CarPlay
 Hämtkoder i CarPlay
 Kolor znacznika
 Taggfärg
+Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia na ekranie samochodu. Zostają na tym telefonie; do raportu trafiają dopiero, gdy go skopiujesz.
+Felmeddelandet som stängde appen och stegen från den senaste starten på bilens skärm. De stannar på den här telefonen; de kommer med i rapporten först när du kopierar den.
 Konta
 Konton
 Konta, połączenia, ostatnie żądania
@@ -796,6 +802,8 @@ Opóźnienie doręczenia
 Leveransen är försenad
 Opóźnienie w magazynie
 Försening på lagret
+Ostatnia awaria
+Senaste kraschen
 Ostatnia zmiana
 Senaste ändring
 Ostatnie sprawdzenie

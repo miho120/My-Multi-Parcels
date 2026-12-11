@@ -156,6 +156,10 @@ Brak wysłanych
 Nincs kimenő csomag
 Brak zapisanej sesji — zaloguj się ponownie
 Nincs mentett munkamenet - jelentkezzen be újra
+Brak zapisanych awarii
+Nincsenek mentett összeomlások
+Brak zapisanych uruchomień
+Nincsenek mentett indítások
 Brak zapisanych żądań
 Nincsenek mentett kérések
 Build TestFlight ważny do
@@ -452,6 +456,8 @@ Kody odbioru w CarPlay
 Átvételi kódok a CarPlayben
 Kolor znacznika
 Címke színe
+Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia na ekranie samochodu. Zostają na tym telefonie; do raportu trafiają dopiero, gdy go skopiujesz.
+A hibaüzenet, amely bezárta az alkalmazást, és az autó kijelzőjén történt legutóbbi indítás lépései. Ezen a telefonon maradnak; a jelentésbe csak akkor kerülnek, amikor kimásolod.
 Konta
 Fiókok
 Konta, połączenia, ostatnie żądania
@@ -796,6 +802,8 @@ Opóźnienie doręczenia
 A kézbesítés késik
 Opóźnienie w magazynie
 Késés a raktárban
+Ostatnia awaria
+Legutóbbi összeomlás
 Ostatnia zmiana
 Utolsó változás
 Ostatnie sprawdzenie
