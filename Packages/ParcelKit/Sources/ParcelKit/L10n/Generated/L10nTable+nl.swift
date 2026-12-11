@@ -70,8 +70,8 @@ Anuluj
 Annuleer
 Aplikacja
 App
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
-De app Multi Parcels toont op het CarPlay-scherm pakketten die klaarliggen, navigeert naar het afhaalpunt en opent het kluisje.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
+De app Multi Parcels toont op het CarPlay-scherm je pakketten, navigeert naar het afhaalpunt en opent het kluisje.
 Aplikacja do nawigacji
 Navigatie-app
 Aplikacja jest zablokowana

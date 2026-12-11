@@ -158,7 +158,7 @@ struct CarPlaySettingsPage: View {
             Section {
                 step("1", L("Podłącz iPhone’a do samochodu z CarPlay."))
                 step("2", L("Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze."))
-                step("3", L("Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę."))
+                step("3", L("Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę."))
             } header: {
                 DSSectionLabel(title: L("Jak to działa"))
             } footer: {

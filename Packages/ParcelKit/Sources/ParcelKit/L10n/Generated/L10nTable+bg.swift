@@ -70,8 +70,8 @@ Anuluj
 Отказ
 Aplikacja
 Приложение
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
-На екрана на CarPlay приложението Multi Parcels показва пратките, готови за получаване, води до пункта за получаване и отваря клетката.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
+На екрана на CarPlay приложението Multi Parcels показва твоите пратки, води до пункта за получаване и отваря клетката.
 Aplikacja do nawigacji
 Приложение за навигация
 Aplikacja jest zablokowana

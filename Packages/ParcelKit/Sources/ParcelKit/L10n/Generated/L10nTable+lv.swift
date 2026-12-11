@@ -70,8 +70,8 @@ Anuluj
 Atcelt
 Aplikacja
 Lietotne
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
-Lietotne Multi Parcels CarPlay ekrānā rāda saņemšanai gatavās pakas, ved uz saņemšanas punktu un atver nodalījumu.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
+Lietotne Multi Parcels CarPlay ekrānā rāda jūsu pakas, ved uz saņemšanas punktu un atver nodalījumu.
 Aplikacja do nawigacji
 Navigācijas lietotne
 Aplikacja jest zablokowana

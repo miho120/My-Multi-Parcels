@@ -70,8 +70,8 @@ Anuluj
 Tühista
 Aplikacja
 Rakendus
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
-Rakendus Multi Parcels näitab CarPlay ekraanil kättesaamiseks valmis pakke, juhatab väljastuspunkti ning avab kapi.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
+Rakendus Multi Parcels näitab CarPlay ekraanil sinu pakke, juhatab väljastuspunkti ning avab kapi.
 Aplikacja do nawigacji
 Navigeerimisrakendus
 Aplikacja jest zablokowana

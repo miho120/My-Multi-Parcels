@@ -70,8 +70,8 @@ Anuluj
 Kumoa
 Aplikacja
 Sovellus
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
-CarPlay-näytöllä Multi Parcels näyttää noudettavissa olevat paketit, opastaa noutopisteelle ja avaa lokeron.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
+CarPlay-näytöllä Multi Parcels näyttää pakettisi, opastaa noutopisteelle ja avaa lokeron.
 Aplikacja do nawigacji
 Navigointisovellus
 Aplikacja jest zablokowana

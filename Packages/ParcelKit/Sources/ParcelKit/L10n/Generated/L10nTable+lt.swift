@@ -70,8 +70,8 @@ Anuluj
 Atšaukti
 Aplikacja
 Programa
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
-Programa „Multi Parcels“ „CarPlay“ ekrane rodo atsiimti paruoštas siuntas, nuveda iki atsiėmimo punkto ir atidaro skyrelį.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
+Programa „Multi Parcels“ „CarPlay“ ekrane rodo jūsų siuntas, nuveda iki atsiėmimo punkto ir atidaro skyrelį.
 Aplikacja do nawigacji
 Navigacijos programa
 Aplikacja jest zablokowana
