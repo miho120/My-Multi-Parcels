@@ -70,8 +70,8 @@ Anuluj
 Poništi
 Aplikacja
 Aplikacija
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
-Aplikacija Multi Parcels na zaslonu CarPlaya prikazuje pakete spremne za preuzimanje, vodi do mjesta preuzimanja i otvara pretinac.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
+Aplikacija Multi Parcels na zaslonu CarPlaya prikazuje vaše pakete, vodi do mjesta preuzimanja i otvara pretinac.
 Aplikacja do nawigacji
 Aplikacija za navigaciju
 Aplikacja jest zablokowana
@@ -590,8 +590,6 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Naziv, npr. „Povrat cipela” (neobavezno)
 Nic nie czeka na nadanie.
 Ništa ne čeka slanje.
-Nic nie czeka na odbiór
-Ništa ne čeka na preuzimanje
 Nic nie czeka na odbiór.
 Ništa ne čeka preuzimanje.
 Nie
@@ -878,8 +876,6 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Paketi za preuzimanje i paketi na putu na početnom i zaključanom zaslonu, bez otvaranja aplikacije.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Paketi za preuzimanje i na putu, sa svih brojeva odjednom.
-Paczki gotowe do odbioru pojawią się tu same.
-Paketi spremni za preuzimanje ovdje će se pojaviti sami.
 Paczki na ekranie samochodu
 Paketi na zaslonu automobila
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -988,6 +984,8 @@ Powrót do oddziału
 Povratak u depo
 Poza aplikacją
 Izvan aplikacije
+Pozostałe
+Ostalo
 Pozycja jest zbyt niedokładna (±%@). Wyjdź spod dachu albo odczekaj chwilę.
 Položaj je previše neprecizan (±%@). Izađite na otvoreno ili pričekajte trenutak.
 Położenie
@@ -1414,8 +1412,8 @@ W pobliżu punktu odbioru
 U blizini mjesta preuzimanja
 W przygotowaniu
 U pripremi
-W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
-U automobilu aplikacija prikazuje samo pakete za preuzimanje - ostale vidite u widgetu i na iPhoneu. „Navigiraj do mjesta” na zaslonu automobila otvara aplikaciju za navigaciju odabranu u postavkama ako radi u CarPlayu, a u ostalim slučajevima Apple Karte.
+W samochodzie aplikacja pokazuje aktywne paczki: najpierw gotowe do odbioru, potem w doręczeniu i w drodze. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+U automobilu aplikacija prikazuje aktivne pakete: najprije one za preuzimanje, zatim one na dostavi i na putu. „Navigiraj do mjesta” na zaslonu automobila otvara aplikaciju za navigaciju odabranu u postavkama ako radi u CarPlayu, a u ostalim slučajevima Apple Karte.
 W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
 U automobilu se prikazuju samo obavijesti o preuzimanju: paket čeka na mjestu preuzimanja, mjesto preuzimanja je u blizini ili istječe rok. Obavijest s kodom za preuzimanje ondje se prikazuje samo ako su kodovi za preuzimanje u CarPlayu uključeni. Prekidač za CarPlay nalazi se u Postavkama iPhonea, u obavijestima aplikacije Multi Parcels.
 W sortowni

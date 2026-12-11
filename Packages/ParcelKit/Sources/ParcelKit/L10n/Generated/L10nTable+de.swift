@@ -70,8 +70,8 @@ Anuluj
 Abbrechen
 Aplikacja
 App
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
-Die App Multi Parcels zeigt in CarPlay abholbereite Pakete, navigiert zum Abholpunkt und öffnet das Fach.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
+Die App Multi Parcels zeigt in CarPlay deine Pakete, navigiert zum Abholpunkt und öffnet das Fach.
 Aplikacja do nawigacji
 Navigations-App
 Aplikacja jest zablokowana
@@ -590,8 +590,6 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Name, z. B. „Schuh-Retoure“ (optional)
 Nic nie czeka na nadanie.
 Nichts zu versenden.
-Nic nie czeka na odbiór
-Nichts abzuholen
 Nic nie czeka na odbiór.
 Nichts abzuholen.
 Nie
@@ -878,8 +876,6 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Abholbereite Pakete und Pakete unterwegs auf dem Home- und Sperrbildschirm, ohne die App zu öffnen.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Abholbereite Pakete und Pakete unterwegs, von allen Nummern auf einmal.
-Paczki gotowe do odbioru pojawią się tu same.
-Abholbereite Pakete erscheinen hier automatisch.
 Paczki na ekranie samochodu
 Pakete auf dem Autodisplay
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -988,6 +984,8 @@ Powrót do oddziału
 Zurück ins Depot
 Poza aplikacją
 Außerhalb der App
+Pozostałe
+Weitere
 Pozycja jest zbyt niedokładna (±%@). Wyjdź spod dachu albo odczekaj chwilę.
 Der Standort ist zu ungenau (±%@). Geh ins Freie oder warte einen Moment.
 Położenie
@@ -1414,8 +1412,8 @@ W pobliżu punktu odbioru
 In der Nähe des Abholpunkts
 W przygotowaniu
 In Vorbereitung
-W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
-Im Auto zeigt die App nur abholbereite Pakete - die übrigen siehst du im Widget und auf dem iPhone. „Route zum Abholpunkt“ öffnet auf dem Display des Autos die in den Einstellungen gewählte Navigations-App, sofern sie mit CarPlay funktioniert, und sonst Apple Karten.
+W samochodzie aplikacja pokazuje aktywne paczki: najpierw gotowe do odbioru, potem w doręczeniu i w drodze. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+Im Auto zeigt die App deine aktiven Pakete: zuerst abholbereite, dann Pakete in Zustellung und unterwegs. „Route zum Abholpunkt“ öffnet auf dem Display des Autos die in den Einstellungen gewählte Navigations-App, sofern sie mit CarPlay funktioniert, und sonst Apple Karten.
 W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
 Im Auto erscheinen nur Mitteilungen zur Abholung: Ein Paket wartet am Abholpunkt, ein Abholpunkt ist in der Nähe oder eine Frist läuft ab. Eine Mitteilung mit Abholcode erscheint dort nur, wenn Abholcodes in CarPlay aktiviert sind. Den CarPlay-Schalter findest du in den iPhone-Einstellungen bei den Mitteilungen von Multi Parcels.
 W sortowni

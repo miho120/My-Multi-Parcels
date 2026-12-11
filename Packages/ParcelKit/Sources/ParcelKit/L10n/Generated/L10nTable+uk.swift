@@ -70,8 +70,8 @@ Anuluj
 Скасувати
 Aplikacja
 Застосунок
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
-Застосунок Multi Parcels на екрані CarPlay показує посилки, готові до отримання, веде до пункту видачі та відкриває комірку.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
+Застосунок Multi Parcels на екрані CarPlay показує ваші посилки, веде до пункту видачі та відкриває комірку.
 Aplikacja do nawigacji
 Застосунок для навігації
 Aplikacja jest zablokowana
@@ -590,8 +590,6 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Назва, напр. «Повернення взуття» (необовʼязково)
 Nic nie czeka na nadanie.
 Ніщо не чекає на відправлення.
-Nic nie czeka na odbiór
-Немає посилок до отримання
 Nic nie czeka na odbiór.
 Ніщо не чекає на отримання.
 Nie
@@ -878,8 +876,6 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Посилки до отримання та в дорозі на Початковому й Замкненому екранах, без відкривання застосунку.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Посилки до отримання та в дорозі з усіх номерів одразу.
-Paczki gotowe do odbioru pojawią się tu same.
-Посилки, готові до отримання, зʼявляться тут самі.
 Paczki na ekranie samochodu
 Посилки на екрані автомобіля
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -988,6 +984,8 @@ Powrót do oddziału
 Повернення до відділення
 Poza aplikacją
 Поза застосунком
+Pozostałe
+Інші
 Pozycja jest zbyt niedokładna (±%@). Wyjdź spod dachu albo odczekaj chwilę.
 Геолокація надто неточна (±%@). Вийдіть з-під даху або трохи зачекайте.
 Położenie
@@ -1414,8 +1412,8 @@ W pobliżu punktu odbioru
 Поблизу пункту видачі
 W przygotowaniu
 Готується
-W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
-В автомобілі застосунок показує лише посилки до отримання - решту видно у віджеті та на iPhone. «Маршрут до пункту» відкриває на екрані автомобіля застосунок для навігації, вибраний у налаштуваннях, якщо він працює в CarPlay, а в інших випадках Карти Apple.
+W samochodzie aplikacja pokazuje aktywne paczki: najpierw gotowe do odbioru, potem w doręczeniu i w drodze. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+В автомобілі застосунок показує активні посилки: спочатку ті, що до отримання, потім ті, що доставляються й у дорозі. «Маршрут до пункту» відкриває на екрані автомобіля застосунок для навігації, вибраний у налаштуваннях, якщо він працює в CarPlay, а в інших випадках Карти Apple.
 W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
 В автомобілі показуються лише сповіщення про отримання: посилка чекає в пункті видачі, пункт видачі поруч або спливає термін. Сповіщення з кодом отримання зʼявиться там, лише якщо коди отримання в CarPlay увімкнено. Перемикач CarPlay є в Параметрах iPhone, у сповіщеннях Multi Parcels.
 W sortowni

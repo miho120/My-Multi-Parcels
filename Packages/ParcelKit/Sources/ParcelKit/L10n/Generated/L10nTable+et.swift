@@ -70,8 +70,8 @@ Anuluj
 Tühista
 Aplikacja
 Rakendus
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
-Rakendus Multi Parcels näitab CarPlay ekraanil kättesaamiseks valmis pakke, juhatab väljastuspunkti ning avab kapi.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
+Rakendus Multi Parcels näitab CarPlay ekraanil sinu pakke, juhatab väljastuspunkti ning avab kapi.
 Aplikacja do nawigacji
 Navigeerimisrakendus
 Aplikacja jest zablokowana
@@ -590,8 +590,6 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Nimi, nt „Kingade tagastus“ (valikuline)
 Nic nie czeka na nadanie.
 Ükski pakk ei oota saatmist.
-Nic nie czeka na odbiór
-Ükski pakk ei oota
 Nic nie czeka na odbiór.
 Ükski pakk ei oota kättesaamist.
 Nie
@@ -878,8 +876,6 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Ootel ja teel olevad pakid avakuval ja lukustuskuval - rakendust avamata.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Ootel ja teel olevad pakid - kõigilt numbritelt korraga.
-Paczki gotowe do odbioru pojawią się tu same.
-Kättesaamiseks valmis pakid ilmuvad siia ise.
 Paczki na ekranie samochodu
 Pakid auto ekraanil
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -988,6 +984,8 @@ Powrót do oddziału
 Naaseb terminali
 Poza aplikacją
 Väljaspool rakendust
+Pozostałe
+Ülejäänud
 Pozycja jest zbyt niedokładna (±%@). Wyjdź spod dachu albo odczekaj chwilę.
 Asukoht on liiga ebatäpne (±%@). Mine katuse alt välja või oota hetk.
 Położenie
@@ -1414,8 +1412,8 @@ W pobliżu punktu odbioru
 Väljastuspunkti lähedal
 W przygotowaniu
 Ettevalmistamisel
-W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
-Autos näitab rakendus ainult ootel pakke - ülejäänuid näed vidinas ja iPhone’is. „Juhata kohale“ avab auto ekraanil seadetes valitud navigeerimisrakenduse, kui see töötab CarPlays, muul juhul rakenduse Apple Maps.
+W samochodzie aplikacja pokazuje aktywne paczki: najpierw gotowe do odbioru, potem w doręczeniu i w drodze. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+Autos näitab rakendus aktiivseid pakke: kõigepealt ootel pakke, seejärel kulleriga teel ja teel olevaid pakke. „Juhata kohale“ avab auto ekraanil seadetes valitud navigeerimisrakenduse, kui see töötab CarPlays, muul juhul rakenduse Apple Maps.
 W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
 Autos kuvatakse ainult paki kättesaamisega seotud märguandeid: pakk ootab väljastuspunktis, väljastuspunkt on läheduses või hoiuaeg hakkab lõppema. Uksekoodiga märguanne ilmub sinna ainult siis, kui uksekoodid CarPlay ekraanil on sisse lülitatud. CarPlay lüliti leiad iPhone’i seadetest, Multi Parcelsi märguannete alt.
 W sortowni

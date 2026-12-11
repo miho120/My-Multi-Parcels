@@ -70,8 +70,8 @@ Anuluj
 Ακύρωση
 Aplikacja
 Εφαρμογή
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
-Στην οθόνη του CarPlay, η εφαρμογή Multi Parcels δείχνει τα δέματα που είναι έτοιμα για παραλαβή, σας οδηγεί στο σημείο παραλαβής και ανοίγει τη θυρίδα.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
+Στην οθόνη του CarPlay, η εφαρμογή Multi Parcels δείχνει τα δέματά σας, σας οδηγεί στο σημείο παραλαβής και ανοίγει τη θυρίδα.
 Aplikacja do nawigacji
 Εφαρμογή πλοήγησης
 Aplikacja jest zablokowana
@@ -590,8 +590,6 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Όνομα, π.χ. «Επιστροφή παπουτσιών» (προαιρετικά)
 Nic nie czeka na nadanie.
 Τίποτα δεν περιμένει αποστολή.
-Nic nie czeka na odbiór
-Κανένα δέμα προς παραλαβή
 Nic nie czeka na odbiór.
 Τίποτα δεν περιμένει παραλαβή.
 Nie
@@ -878,8 +876,6 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Δέματα προς παραλαβή και καθ’ οδόν στην οθόνη Αφετηρίας και στην οθόνη κλειδώματος, χωρίς να ανοίγετε την εφαρμογή.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Δέματα προς παραλαβή και καθ’ οδόν, από όλους τους αριθμούς μαζί.
-Paczki gotowe do odbioru pojawią się tu same.
-Τα δέματα που είναι έτοιμα για παραλαβή θα εμφανίζονται εδώ μόνα τους.
 Paczki na ekranie samochodu
 Δέματα στην οθόνη του αυτοκινήτου
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -988,6 +984,8 @@ Powrót do oddziału
 Επιστροφή στο κατάστημα
 Poza aplikacją
 Εκτός εφαρμογής
+Pozostałe
+Υπόλοιπα
 Pozycja jest zbyt niedokładna (±%@). Wyjdź spod dachu albo odczekaj chwilę.
 Η θέση δεν είναι αρκετά ακριβής (±%@). Βγείτε σε ανοιχτό χώρο ή περιμένετε λίγο.
 Położenie
@@ -1414,8 +1412,8 @@ W pobliżu punktu odbioru
 Κοντά σε σημείο παραλαβής
 W przygotowaniu
 Σε προετοιμασία
-W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
-Στο αυτοκίνητο η εφαρμογή δείχνει μόνο τα δέματα προς παραλαβή - τα υπόλοιπα φαίνονται στο γουίτζετ και στο iPhone. Το «Οδηγίες προς το σημείο» ανοίγει στην οθόνη του αυτοκινήτου την εφαρμογή πλοήγησης που έχετε επιλέξει στις ρυθμίσεις, αν λειτουργεί στο CarPlay, και σε κάθε άλλη περίπτωση τους Χάρτες Apple.
+W samochodzie aplikacja pokazuje aktywne paczki: najpierw gotowe do odbioru, potem w doręczeniu i w drodze. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+Στο αυτοκίνητο η εφαρμογή δείχνει τα ενεργά δέματα: πρώτα όσα είναι προς παραλαβή, μετά όσα είναι σε διανομή και καθ’ οδόν. Το «Οδηγίες προς το σημείο» ανοίγει στην οθόνη του αυτοκινήτου την εφαρμογή πλοήγησης που έχετε επιλέξει στις ρυθμίσεις, αν λειτουργεί στο CarPlay, και σε κάθε άλλη περίπτωση τους Χάρτες Apple.
 W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
 Στο αυτοκίνητο εμφανίζονται μόνο οι γνωστοποιήσεις παραλαβής: ένα δέμα περιμένει στο σημείο παραλαβής, ένα σημείο παραλαβής είναι κοντά ή λήγει μια προθεσμία. Μια γνωστοποίηση με κωδικό παραλαβής εμφανίζεται εκεί μόνο αν οι κωδικοί παραλαβής στο CarPlay είναι ενεργοποιημένοι. Τον διακόπτη του CarPlay θα τον βρείτε στις Ρυθμίσεις του iPhone, στις γνωστοποιήσεις του Multi Parcels.
 W sortowni

@@ -125,21 +125,24 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
     private func renderList() {
         guard let template = listTemplate else { return }
         refreshButton?.isEnabled = !isRefreshing
-        let content: CarPlayContent = store.carPlayContent(maxRows: max(1, CPListTemplate.maximumItemCount))
+        // Ile wierszy i sekcji mieści ekran samochodu, mówi system; model sam układa pod to listę.
+        let rowLimit: Int = max(1, CPListTemplate.maximumItemCount)
+        let sectionLimit: Int = max(1, CPListTemplate.maximumSectionCount)
+        let content: CarPlayContent = store.carPlayContent(maxRows: rowLimit, maxSections: sectionLimit)
         template.emptyViewTitleVariants = [content.emptyTitle]
         template.emptyViewSubtitleVariants = [isRefreshing ? L("Sprawdzam paczki…") : content.emptySubtitle]
-        let limit: Int = max(1, CPListTemplate.maximumSectionCount)
-        let sections: [CPListSection] = content.sections.prefix(limit).map { section in
+        let sections: [CPListSection] = content.sections.map { section in
             let items: [any CPListTemplateItem] = section.rows.map { row in
                 listItem(row)
             }
-            return CPListSection(items: items, header: section.title, sectionIndexTitle: nil)
+            let header: String? = section.title.isEmpty ? nil : section.title
+            return CPListSection(items: items, header: header, sectionIndexTitle: nil)
         }
         template.updateSections(sections)
         if !didNoteList {
             didNoteList = true
-            let rows: Int = content.sections.reduce(0) { $0 + $1.rows.count }
-            CrashRecorder.markCarPlay("lista narysowana: sekcje \(sections.count), wiersze \(rows)")
+            CrashRecorder.markCarPlay("lista narysowana: sekcje \(sections.count), wiersze \(content.rowCount), "
+                + "limity systemu: \(sectionLimit) i \(rowLimit)")
         }
     }
 
@@ -163,6 +166,7 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
         case .readyForPickup: return UIImage(systemName: "shippingbox.fill")
         case .outForDelivery: return UIImage(systemName: "box.truck.fill")
         case .delivered: return UIImage(systemName: "checkmark.circle.fill")
+        case .exception: return UIImage(systemName: "exclamationmark.triangle.fill")
         default: return UIImage(systemName: "shippingbox")
         }
     }

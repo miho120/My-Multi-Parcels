@@ -70,8 +70,8 @@ Anuluj
 Cancel
 Aplikacja
 App
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
-On the CarPlay screen, the Multi Parcels app shows parcels ready to collect, navigates to the pickup point and opens the compartment.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
+On the CarPlay screen, the Multi Parcels app shows your parcels, navigates to the pickup point and opens the compartment.
 Aplikacja do nawigacji
 Navigation app
 Aplikacja jest zablokowana
@@ -590,8 +590,6 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Name, e.g. “Shoe return” (optional)
 Nic nie czeka na nadanie.
 Nothing to send.
-Nic nie czeka na odbiór
-Nothing to collect
 Nic nie czeka na odbiór.
 Nothing to collect.
 Nie
@@ -878,8 +876,6 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Parcels to collect and in transit on your Home Screen and Lock Screen, without opening the app.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Parcels to collect and in transit, from all your numbers at once.
-Paczki gotowe do odbioru pojawią się tu same.
-Parcels ready to collect will appear here automatically.
 Paczki na ekranie samochodu
 Parcels on the car screen
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -988,6 +984,8 @@ Powrót do oddziału
 Returning to depot
 Poza aplikacją
 Outside the app
+Pozostałe
+Other
 Pozycja jest zbyt niedokładna (±%@). Wyjdź spod dachu albo odczekaj chwilę.
 Your position is too inaccurate (±%@). Move into the open or wait a moment.
 Położenie
@@ -1414,8 +1412,8 @@ W pobliżu punktu odbioru
 Near a pickup point
 W przygotowaniu
 Being prepared
-W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
-In the car, the app shows only parcels to collect - the rest are in the widget and on your iPhone. “Get directions” opens the navigation app chosen in settings on the car screen if it works with CarPlay, and Apple Maps otherwise.
+W samochodzie aplikacja pokazuje aktywne paczki: najpierw gotowe do odbioru, potem w doręczeniu i w drodze. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+In the car, the app shows your active parcels: those to collect first, then those out for delivery and in transit. “Get directions” opens the navigation app chosen in settings on the car screen if it works with CarPlay, and Apple Maps otherwise.
 W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
 In the car, only pickup notifications are shown: a parcel is waiting at a pickup point, a pickup point is nearby, or a deadline is about to pass. A notification containing a pickup code appears there only when pickup codes in CarPlay are turned on. You’ll find the CarPlay switch in iPhone Settings, under notifications for Multi Parcels.
 W sortowni

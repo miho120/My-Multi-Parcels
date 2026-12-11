@@ -67,21 +67,38 @@ public enum CarPlayModel {
     public static var openTitle: String { L("Otwórz skrytkę") }
     public static var refreshTitle: String { L("Odśwież") }
 
-    /// Na ekranie samochodu są tylko paczki, po które można podjechać: gotowe do odbioru, pilne na górze.
-    /// Aplikacja w CarPlay ma pomagać w jeździe (zasady Apple dla kategorii „driving task”), a nie służyć do
-    /// śledzenia — paczki w drodze pokazuje widżet.
-    public static func content(incoming: [ParcelRowModel], hasNumbers: Bool, maxRows: Int = 24) -> CarPlayContent {
-        let waiting = incoming.filter { $0.status == .readyForPickup }
-        let ordered = waiting.filter(\.isUrgent) + waiting.filter { !$0.isUrgent }
-        let rows = ordered.prefix(max(0, maxRows)).map(row)
+    /// Na ekranie samochodu jest to samo co na liście „Aktywne” w telefonie i w tych samych sekcjach: najpierw
+    /// paczki, po które można podjechać (pilne na górze), potem wymagające uwagi, w doręczeniu, w drodze i reszta.
+    /// Ekran auta mieści mało wierszy i sekcji (limity podaje system): nadmiarowe wiersze odpadają od końca, czyli
+    /// od najmniej pilnych, a nadmiarowe sekcje łączą się w jedną — nic, co się mieści, nie znika bez śladu.
+    public static func content(sections: [ParcelSection], hasNumbers: Bool, maxRows: Int = 24,
+                               maxSections: Int = 8) -> CarPlayContent {
+        var remaining = max(0, maxRows)
+        var result: [CarPlaySection] = []
+        for section in sections where remaining > 0 {
+            let ordered = section.rows.filter(\.isUrgent) + section.rows.filter { !$0.isUrgent }
+            let rows = ordered.prefix(remaining).map(row)
+            guard !rows.isEmpty else { continue }
+            remaining -= rows.count
+            result.append(CarPlaySection(id: section.id, title: section.title, rows: rows))
+        }
+        let limit = max(1, maxSections)
+        if result.count > limit {
+            let rest = result[(limit - 1)...].flatMap(\.rows)
+            // Jedyna sekcja nie potrzebuje nagłówka: status każdej paczki jest w jej wierszu.
+            result = Array(result.prefix(limit - 1))
+                + [CarPlaySection(id: restSectionID, title: limit == 1 ? "" : L("Pozostałe"), rows: rest)]
+        }
         return CarPlayContent(
             title: L("Paczki"),
-            sections: rows.isEmpty ? [] : [CarPlaySection(id: "pickup", title: L("Do odbioru"), rows: Array(rows))],
+            sections: result,
             // Teksty opisują stan; ekran samochodu nie może odsyłać kierowcy do telefonu.
-            emptyTitle: hasNumbers ? L("Nic nie czeka na odbiór") : L("Brak paczek"),
-            emptySubtitle: hasNumbers ? L("Paczki gotowe do odbioru pojawią się tu same.")
-                : L("Brak kont przewoźników"))
+            emptyTitle: hasNumbers ? L("Brak paczek w drodze") : L("Brak paczek"),
+            emptySubtitle: hasNumbers ? L("Nowe przesyłki pojawią się tu same.") : L("Brak kont przewoźników"))
     }
+
+    /// Sekcja zbiorcza, gdy ekran samochodu mieści mniej sekcji, niż jest grup paczek.
+    public static let restSectionID = "rest"
 
     static func row(_ row: ParcelRowModel) -> CarPlayRow {
         var parts = [row.carrier.displayName]
@@ -147,13 +164,18 @@ public enum CarPlayModel {
 }
 
 extension AppStore {
-    /// Lista paczek dla CarPlay: wszystkie gotowe do odbioru, niezależnie od filtrów ustawionych na liście w telefonie.
-    public func carPlayContent(maxRows: Int = 24) -> CarPlayContent {
+    /// Lista paczek dla CarPlay: wszystkie aktywne paczki odbierane, w sekcjach według statusu — niezależnie od
+    /// filtrów, sortowania i grupowania ustawionych na liście w telefonie.
+    public func carPlayContent(maxRows: Int = 24, maxSections: Int = 8) -> CarPlayContent {
         var input = listInput()
         input.searchText = ""
-        input.prefs = ListPreferences()
-        let incoming = ListOrganizer.organize(input).rows
-        return CarPlayModel.content(incoming: incoming, hasNumbers: !profiles.isEmpty, maxRows: maxRows)
+        var prefs = ListPreferences()
+        prefs.grouping = .status
+        prefs.scope = .active
+        prefs.direction = .incoming
+        input.prefs = prefs
+        return CarPlayModel.content(sections: ListOrganizer.organize(input).sections, hasNumbers: !profiles.isEmpty,
+                                    maxRows: maxRows, maxSections: maxSections)
     }
 
     public func carPlayDetail(for id: String, isLocked: Bool) -> CarPlayDetail? {

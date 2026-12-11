@@ -70,8 +70,8 @@ Anuluj
 Zrušit
 Aplikacja
 Aplikace
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
-Aplikace Multi Parcels na obrazovce CarPlay zobrazuje zásilky připravené k vyzvednutí, naviguje k výdejnímu místu a otevírá schránku.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
+Aplikace Multi Parcels na obrazovce CarPlay zobrazuje vaše zásilky, naviguje k výdejnímu místu a otevírá schránku.
 Aplikacja do nawigacji
 Aplikace pro navigaci
 Aplikacja jest zablokowana
@@ -590,8 +590,6 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Název, např. „Vrácení bot“ (volitelné)
 Nic nie czeka na nadanie.
 Nic nečeká na podání.
-Nic nie czeka na odbiór
-Nic nečeká na vyzvednutí
 Nic nie czeka na odbiór.
 Nic nečeká na vyzvednutí.
 Nie
@@ -878,8 +876,6 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Zásilky k vyzvednutí a na cestě na ploše a zamčené obrazovce, bez otevírání aplikace.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Zásilky k vyzvednutí a na cestě ze všech čísel najednou.
-Paczki gotowe do odbioru pojawią się tu same.
-Zásilky připravené k vyzvednutí se tu objeví samy.
 Paczki na ekranie samochodu
 Zásilky na displeji auta
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -988,6 +984,8 @@ Powrót do oddziału
 Návrat na depo
 Poza aplikacją
 Mimo aplikaci
+Pozostałe
+Ostatní
 Pozycja jest zbyt niedokładna (±%@). Wyjdź spod dachu albo odczekaj chwilę.
 Poloha je příliš nepřesná (±%@). Vyjděte zpod střechy nebo chvíli počkejte.
 Położenie
@@ -1414,8 +1412,8 @@ W pobliżu punktu odbioru
 Poblíž výdejního místa
 W przygotowaniu
 Připravuje se
-W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
-V autě aplikace zobrazuje jen zásilky k vyzvednutí - ostatní uvidíte ve widgetu a na iPhonu. „Navigovat k místu“ otevře na obrazovce auta navigační aplikaci zvolenou v nastavení, pokud funguje v CarPlay, a v ostatních případech Mapy Apple.
+W samochodzie aplikacja pokazuje aktywne paczki: najpierw gotowe do odbioru, potem w doręczeniu i w drodze. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+V autě aplikace zobrazuje aktivní zásilky: nejdřív ty k vyzvednutí, potom doručované a ty na cestě. „Navigovat k místu“ otevře na obrazovce auta navigační aplikaci zvolenou v nastavení, pokud funguje v CarPlay, a v ostatních případech Mapy Apple.
 W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
 V autě se zobrazují jen oznámení o vyzvednutí: zásilka čeká na výdejním místě, výdejní místo je poblíž nebo končí termín. Oznámení s výdejním kódem se tam zobrazí jen při zapnutých výdejních kódech v CarPlay. Přepínač CarPlay najdete v Nastavení iPhonu, v oznámeních aplikace Multi Parcels.
 W sortowni

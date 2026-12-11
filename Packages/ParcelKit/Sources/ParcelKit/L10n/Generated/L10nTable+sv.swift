@@ -70,8 +70,8 @@ Anuluj
 Avbryt
 Aplikacja
 Appen
-Aplikacja Multi Parcels na ekranie CarPlay pokazuje paczki gotowe do odbioru, prowadzi do punktu odbioru i otwiera skrytkę.
-På CarPlay-skärmen visar appen Multi Parcels paket som är klara att hämta, navigerar till utlämningsstället och öppnar luckan.
+Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
+På CarPlay-skärmen visar appen Multi Parcels dina paket, navigerar till utlämningsstället och öppnar luckan.
 Aplikacja do nawigacji
 Navigeringsapp
 Aplikacja jest zablokowana
@@ -590,8 +590,6 @@ Nazwa, np. „Zwrot butów” (opcjonalnie)
 Namn, t.ex. ”Retur av skor” (valfritt)
 Nic nie czeka na nadanie.
 Inget väntar på att lämnas in.
-Nic nie czeka na odbiór
-Inget att hämta
 Nic nie czeka na odbiór.
 Inget väntar på att hämtas.
 Nie
@@ -878,8 +876,6 @@ Paczki do odbioru i w drodze na ekranie początkowym i ekranie blokady — bez o
 Paket att hämta och paket på väg på hemskärmen och låsskärmen, utan att du öppnar appen.
 Paczki do odbioru i w drodze — ze wszystkich numerów naraz.
 Paket att hämta och på väg, från alla nummer på en gång.
-Paczki gotowe do odbioru pojawią się tu same.
-Paket som är klara att hämta dyker upp här av sig själva.
 Paczki na ekranie samochodu
 Paket på bilens skärm
 Paczki nadane z kont InPost, DHL, DPD, ORLEN i Pocztex pojawiają się same. Tu dodasz przesyłkę nadaną inaczej, np. zwrot do sklepu.
@@ -988,6 +984,8 @@ Powrót do oddziału
 Åter till depån
 Poza aplikacją
 Utanför appen
+Pozostałe
+Övriga
 Pozycja jest zbyt niedokładna (±%@). Wyjdź spod dachu albo odczekaj chwilę.
 Positionen är för inexakt (±%@). Gå ut i det fria eller vänta en stund.
 Położenie
@@ -1414,8 +1412,8 @@ W pobliżu punktu odbioru
 Nära ett utlämningsställe
 W przygotowaniu
 Förbereds
-W samochodzie aplikacja pokazuje tylko paczki do odbioru — pozostałe widać w widżecie i na iPhonie. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
-I bilen visar appen bara paket att hämta - resten ser du i widgeten och på din iPhone. ”Navigera dit” öppnar på bilens skärm den navigeringsapp du har valt i inställningarna om den fungerar med CarPlay, annars Apple Kartor.
+W samochodzie aplikacja pokazuje aktywne paczki: najpierw gotowe do odbioru, potem w doręczeniu i w drodze. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple.
+I bilen visar appen dina aktiva paket: först de som ska hämtas, sedan de som är ute för leverans och på väg. ”Navigera dit” öppnar på bilens skärm den navigeringsapp du har valt i inställningarna om den fungerar med CarPlay, annars Apple Kartor.
 W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels.
 I bilen visas bara notiser om hämtning: ett paket väntar på utlämningsstället, ett utlämningsställe finns i närheten eller en hämttid håller på att gå ut. En notis med hämtkod visas där bara om hämtkoder i CarPlay är påslagna. CarPlay-reglaget hittar du i Inställningar på din iPhone, under notiser för Multi Parcels.
 W sortowni

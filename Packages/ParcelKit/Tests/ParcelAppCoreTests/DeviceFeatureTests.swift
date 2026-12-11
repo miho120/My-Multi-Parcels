@@ -305,7 +305,7 @@ import ParcelKit
         return [moving, done, courier, ready]
     }
 
-    @Test func listShowsOnlyParcelsToPickUp() async throws {
+    private func loadedStore() async throws -> AppStore {
         var urgent = makeParcel(.dpd, "13370000000001", .readyForPickup, raw: "READY", sender: "Drogeria")
         urgent.pickupDeadline = testNow.addingTimeInterval(3 * 3600)
         urgent.pickupPoint = PickupPoint(name: "DPD Pickup Kiosk", street: "Rynek 1", postalCode: "00-002", city: "Warszawa")
@@ -316,55 +316,104 @@ import ParcelKit
         try harness.addAccount(store, carrier: .inpost)
         try harness.addAccount(store, carrier: .dpd)
         _ = await store.refresh(reason: .manual)
+        return store
+    }
 
-        // Filtry z listy w telefonie nie zmieniają tego, co widać w aucie.
+    @Test func listShowsActiveParcelsPickupFirst() async throws {
+        let store = try await loadedStore()
+
+        // Filtry, grupowanie i szukanie z listy w telefonie nie zmieniają tego, co widać w aucie.
         store.updateListPrefs { prefs in
             prefs.scope = .finished
             prefs.direction = .outgoing
+            prefs.grouping = .carrier
+            prefs.collapsedSections = ["status:0", "status:3"]
         }
         store.setSearchText("nic takiego")
 
-        // W aucie są tylko paczki, po które można podjechać: bez tych w drodze, u kuriera i wysłanych.
+        // W aucie jest to samo co na liście „Aktywne”: do odbioru, w doręczeniu i w drodze — bez doręczonych
+        // dawno temu i bez paczek wysłanych.
         let content = store.carPlayContent()
         #expect(content.title == "Paczki")
-        #expect(content.sections.map(\.id) == ["pickup"])
-        #expect(content.sections.map(\.title) == ["Do odbioru"])
-        #expect(content.rowCount == 2)
-        #expect(content.sections.flatMap(\.rows).allSatisfy { $0.status == .readyForPickup })
+        #expect(content.sections.map(\.id) == ["status:0", "status:2", "status:3"])
+        #expect(content.sections.map(\.title) == ["Do odbioru", "W doręczeniu", "W drodze"])
+        #expect(content.rowCount == 4)
+        let all = content.sections.flatMap(\.rows)
+        #expect(all.map(\.status) == [.readyForPickup, .readyForPickup, .outForDelivery, .inTransit])
+        #expect(!all.contains { $0.title == "Anna" })
+        #expect(Set(all.map(\.id)).count == all.count)
+
         let rows = try #require(content.sections.first?.rows)
         // Pilna (termin za kilka godzin) stoi nad tą z terminem jutro.
-        #expect(rows.first { $0.isUrgent } != nil)
+        #expect(rows.first?.isUrgent == true)
         if let firstCalm = rows.firstIndex(where: { !$0.isUrgent }) {
             #expect(rows[firstCalm...].allSatisfy { !$0.isUrgent })
         }
         let pickup = try #require(rows.first { $0.title == "Sklep Biegacza" })
         #expect(pickup.detail.hasPrefix("InPost · WAW123M"))
+        // Paczka w drodze ma w drugiej linii swój status, a nie punkt odbioru.
+        let courier = try #require(all.first { $0.title == "Księgarnia" })
+        #expect(courier.status == .outForDelivery)
+        #expect(courier.detail.hasPrefix("InPost · "))
+        #expect(courier.detail.count > "InPost · ".count)
         // Kod odbioru nigdy nie trafia na listę.
-        #expect(rows.allSatisfy { !$0.detail.contains("482913") && !$0.title.contains("482913") })
+        #expect(all.allSatisfy { !$0.detail.contains("482913") && !$0.title.contains("482913") })
+    }
 
-        let trimmed = store.carPlayContent(maxRows: 1)
-        #expect(trimmed.sections.map(\.id) == ["pickup"])
+    @Test func listFitsTheLimitsOfTheCarScreen() async throws {
+        let store = try await loadedStore()
+
+        // Za mało wierszy: odpadają paczki od końca, czyli najmniej pilne.
+        var trimmed = store.carPlayContent(maxRows: 3)
+        #expect(trimmed.sections.map(\.id) == ["status:0", "status:2"])
+        #expect(trimmed.sections.map(\.rows.count) == [2, 1])
+        trimmed = store.carPlayContent(maxRows: 1)
+        #expect(trimmed.sections.map(\.id) == ["status:0"])
         #expect(trimmed.rowCount == 1)
+        #expect(trimmed.sections.first?.rows.first?.isUrgent == true)
+        #expect(store.carPlayContent(maxRows: 0).sections.isEmpty)
+        #expect(store.carPlayContent(maxRows: -3).sections.isEmpty)
+
+        // Za mało sekcji: końcowe łączą się w jedną, żadna paczka nie znika.
+        let full = store.carPlayContent().sections.flatMap(\.rows).map(\.id)
+        var merged = store.carPlayContent(maxSections: 2)
+        #expect(merged.sections.map(\.id) == ["status:0", CarPlayModel.restSectionID])
+        #expect(merged.sections.map(\.title) == ["Do odbioru", "Pozostałe"])
+        #expect(merged.sections.last?.rows.map(\.status) == [.outForDelivery, .inTransit])
+        #expect(merged.sections.flatMap(\.rows).map(\.id) == full)
+        merged = store.carPlayContent(maxSections: 1)
+        #expect(merged.sections.map(\.id) == [CarPlayModel.restSectionID])
+        #expect(merged.sections.first?.title == "")
+        #expect(merged.sections.flatMap(\.rows).map(\.id) == full)
+        merged = store.carPlayContent(maxSections: 0)
+        #expect(merged.sections.count == 1)
+        #expect(merged.rowCount == 4)
+        // Limit równy liczbie sekcji niczego nie łączy.
+        #expect(store.carPlayContent(maxSections: 3).sections.map(\.id) == ["status:0", "status:2", "status:3"])
+        // Oba limity naraz.
+        merged = store.carPlayContent(maxRows: 3, maxSections: 1)
+        #expect(merged.sections.count == 1)
+        #expect(merged.sections.first?.rows.map(\.status) == [.readyForPickup, .readyForPickup, .outForDelivery])
     }
 
     @Test func emptyStates() async throws {
-        let harness = Harness(providers: [FakeProvider(.inpost, parcels: parcels().filter { $0.status != .readyForPickup })])
+        let harness = Harness(providers: [FakeProvider(.inpost, parcels: parcels().filter { $0.status == .delivered })])
         let store = harness.makeStore()
         var content = store.carPlayContent()
         #expect(content.sections.isEmpty)
         #expect(content.emptyTitle == "Brak paczek")
         #expect(content.emptySubtitle == "Brak kont przewoźników")
 
-        // Paczki w drodze nie trafiają na ekran samochodu — lista zostaje pusta.
+        // Jest konto, ale jedyna paczka została doręczona dawno temu — lista aktywnych jest pusta.
         try harness.addAccount(store, carrier: .inpost)
         _ = await store.refresh(reason: .manual)
         content = store.carPlayContent()
         #expect(content.sections.isEmpty)
-        #expect(content.emptyTitle == "Nic nie czeka na odbiór")
-        #expect(content.emptySubtitle == "Paczki gotowe do odbioru pojawią się tu same.")
+        #expect(content.emptyTitle == "Brak paczek w drodze")
+        #expect(content.emptySubtitle == "Nowe przesyłki pojawią się tu same.")
 
         // Ekran samochodu nie może odsyłać kierowcy do telefonu (zasady Apple dla CarPlay).
-        for text in [content.emptyTitle, content.emptySubtitle, "Brak kont przewoźników"] {
+        for text in [content.emptyTitle, content.emptySubtitle, "Brak kont przewoźników", "Brak paczek"] {
             #expect(!text.localizedCaseInsensitiveContains("iPhon"))
             #expect(!text.localizedCaseInsensitiveContains("telefon"))
         }
