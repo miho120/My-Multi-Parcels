@@ -37,8 +37,17 @@ struct HomePlaceScreen: View {
     @State private var mapSize: CGSize = .zero
     /// Każda zmiana kadru albo otoczenia mapy; chwilę po ostatniej ekran sprawdza, co jest pod pinezką.
     @State private var settleRequest: Int = 0
-    /// Ile razy trzeba było dosunąć mapę pod pinezkę (podgląd w trybie demo).
+    /// Środek kadru, tak jak mapa go zgłasza przy dobieraniu kadru do obszaru.
+    @State private var framedCenter: GeoPoint = HomePlacePicker.fallbackCenter
+    /// Wysokość kadru w metrach, o którą aplikacja poprosiła ostatnio; `nil`, gdy zbliżenie ma zostać, jakie jest.
+    @State private var requestedSpan: Double?
+    @State private var placedAt: Date = .distantPast
+    @State private var keyboardShown: Bool = false
+    /// Ile razy trzeba było dosunąć mapę pod pinezkę i co się po kolei działo (podgląd w trybie demo).
     @State private var correctionsMade: Int = 0
+    @State private var pinLog: [String] = []
+    @State private var eventsSinceNote: Int = 0
+    @State private var startedAt: Date = Date()
     /// Wysokość widocznego kadru w metrach.
     @State private var visibleSpan: Double = HomePlacePicker.fallbackSpan
     /// Pozycja suwaka promienia (indeks w `AppSettings.homeRadiusOptions`).
@@ -62,6 +71,8 @@ struct HomePlaceScreen: View {
         self.onSaved = onSaved
     }
 
+    /// Tyle sekund mapa może jechać do ustawionego miejsca (animacja z zapasem).
+    private static let travelTime: TimeInterval = 0.8
     private static let searchFieldHeight: CGFloat = 42
     /// Wysokość paska wyszukiwania: pole z odstępem nad nim i pod nim.
     private static let searchBarHeight: CGFloat = searchFieldHeight + 16
@@ -115,7 +126,16 @@ struct HomePlaceScreen: View {
                 suggestions
                     .padding(.top, Self.searchBarHeight)
                     .frame(width: wide && mapSize.width > 0 ? mapSize.width : nil)
+                    .transition(.opacity)
             }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
+            keyboardShown = true
+            note("kb+")
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidHideNotification)) { _ in
+            keyboardShown = false
+            note("kb-")
         }
         .dsScreenBackground()
         .tint(DS.accentFill)
@@ -171,8 +191,9 @@ struct HomePlaceScreen: View {
                 isSearching = true
                 query = "Marszałkowska 10"
             case "settings-home-typing":
-                searchFocused = true
-                query = "Marszałkowska 10"
+                Task {
+                    await demoType(withKeyboard: true)
+                }
             case "settings-home-picked", "settings-home-picked-quiet":
                 Task {
                     await demoPick(withKeyboard: name == "settings-home-picked")
@@ -185,12 +206,7 @@ struct HomePlaceScreen: View {
 
     /// Tryb demo: przechodzi drogę użytkownika — wpisuje adres, czeka na podpowiedzi i wybiera pierwszą.
     private func demoPick(withKeyboard: Bool) async {
-        if withKeyboard {
-            searchFocused = true
-        } else {
-            isSearching = true
-        }
-        query = "Marszałkowska 10"
+        await demoType(withKeyboard: withKeyboard)
         for _ in 0..<40 where completer.suggestions.isEmpty {
             try? await Task.sleep(for: .milliseconds(200))
         }
@@ -198,6 +214,18 @@ struct HomePlaceScreen: View {
         // Klawiatura ma zdążyć się wysunąć — tak jak wtedy, gdy adres wybiera człowiek.
         try? await Task.sleep(for: .milliseconds(900))
         await choose(first)
+    }
+
+    /// Tryb demo: wpisuje adres. Pole dostaje kursor dopiero, gdy ekran już stoi — klawiatura wysuwana w trakcie
+    /// wsuwania ekranu (i obrotu do poziomu) potrafi zgubić stos nawigacji.
+    private func demoType(withKeyboard: Bool) async {
+        try? await Task.sleep(for: .milliseconds(1200))
+        if withKeyboard {
+            searchFocused = true
+        } else {
+            isSearching = true
+        }
+        query = "Marszałkowska 10"
     }
 
     // MARK: Wyszukiwanie adresu
@@ -349,8 +377,13 @@ struct HomePlaceScreen: View {
                 resized(to: size)
             }
             .task(id: settleRequest) {
-                // Mapa stoi, kiedy przez chwilę nie przyszła żadna zmiana kadru.
+                // Mapa stoi, kiedy przez chwilę nie przyszła żadna zmiana kadru — ale nie wcześniej, niż mogła
+                // skończyć dojazd do miejsca, które właśnie ustawiła aplikacja.
                 try? await Task.sleep(for: .milliseconds(350))
+                let sincePlaced: TimeInterval = Date().timeIntervalSince(placedAt)
+                if sincePlaced >= 0, sincePlaced < Self.travelTime {
+                    try? await Task.sleep(for: .milliseconds(Int((Self.travelTime - sincePlaced) * 1000)))
+                }
                 if Task.isCancelled { return }
                 settle(proxy)
             }
@@ -390,21 +423,46 @@ struct HomePlaceScreen: View {
         }
         .overlay(alignment: .topLeading) {
             // Tryb demo (zrzuty z CI): po wybraniu adresu mapa powinna trafić pod pinezkę od razu, bez dosuwania.
-            if store.isDemo, router.demoPresentation?.hasPrefix("settings-home-picked") == true {
+            if isPinDemo {
                 Text(verbatim: pinDiagnostics)
-                    .font(.system(size: 10, design: .monospaced))
-                    .foregroundStyle(DS.text2)
+                    .font(.system(size: 8, design: .monospaced))
+                    .foregroundStyle(DS.text)
                     .padding(4)
+                    .background(DS.bg.opacity(0.8))
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)
             }
         }
     }
 
-    /// Stan pinezki dla zrzutów z CI: czy mapa stoi na wybranym miejscu i ile razy trzeba ją było dosuwać.
+    /// Zrzuty z CI po wybraniu adresu pokazują, czy mapa trafiła pod pinezkę od razu, czy trzeba ją było dosuwać.
+    private var isPinDemo: Bool {
+        store.isDemo && router.demoPresentation?.hasPrefix("settings-home-picked") == true
+    }
+
+    /// Stan pinezki dla zrzutów z CI: czy mapa stoi na wybranym miejscu, ile razy trzeba ją było dosuwać
+    /// i co się po kolei działo.
     private var pinDiagnostics: String {
         let state: String = pin.arrived ? "ok" : "--"
-        return "pin \(state) / \(correctionsMade)"
+        return (["pin \(state) / \(correctionsMade)"] + pinLog).joined(separator: "\n")
+    }
+
+    /// Dopisuje zdarzenie do przebiegu pokazywanego na zrzutach z CI. Poza trybem demo nic nie robi.
+    private func note(_ text: String) {
+        guard store.isDemo else { return }
+        let elapsed: TimeInterval = Date().timeIntervalSince(startedAt)
+        pinLog.append(String(format: "%5.2f ", elapsed) + text)
+        if pinLog.count > 26 {
+            pinLog.removeFirst(pinLog.count - 26)
+        }
+        eventsSinceNote = 0
+    }
+
+    /// Stan kadru do przebiegu: odległość miejsca pod pinezką od wybranego, od środka kamery i wysokość kamery.
+    private func frameNote(_ underPin: GeoPoint) -> String {
+        let off: Int = Int(underPin.distance(to: center).rounded())
+        let inset: Int = Int(underPin.distance(to: cameraCenter).rounded())
+        return "off\(off) in\(inset) d\(Int(cameraDistance)) s\(Int(visibleSpan))"
     }
 
     private var locateButton: some View {
@@ -531,6 +589,7 @@ struct HomePlaceScreen: View {
     /// Kadr wyjściowy: zapisany dom, a bez niego pozycja telefonu (tylko jeśli aplikacja ma już zgodę) albo cały kraj.
     private func start() {
         guard !didStart else { return }
+        startedAt = Date()
         radiusStep = Double(HomePlacePicker.radiusIndex(for: store.settings.homeRadius))
         if let home = store.homePlace {
             pin.place(at: home.location)
@@ -565,12 +624,24 @@ struct HomePlaceScreen: View {
         let framedPoint = GeoPoint(latitude: framed.latitude, longitude: framed.longitude)
         guard cameraPoint.isValid, framedPoint.isValid else { return }
         cameraCenter = cameraPoint
+        framedCenter = framedPoint
         cameraDistance = context.camera.distance
         visibleSpan = context.region.span.latitudeDelta * 111_320
-        pin.cameraMoved(underPin: coordinateUnderPin(proxy) ?? framedPoint,
+        let underPin: GeoPoint = coordinateUnderPin(proxy) ?? framedPoint
+        pin.cameraMoved(underPin: underPin,
                         byUser: camera.positionedByUser,
                         tolerance: HomePinSync.tolerance(visibleSpan: visibleSpan),
                         now: Date())
+        if pin.held == nil {
+            // Mapę ustawia teraz użytkownik, więc jej zbliżenie też jest jego.
+            requestedSpan = nil
+        }
+        if store.isDemo {
+            if eventsSinceNote == 0 {
+                note("c1 " + frameNote(underPin) + (camera.positionedByUser ? " u" : ""))
+            }
+            eventsSinceNote += 1
+        }
         scheduleLabel()
         settleRequest &+= 1
     }
@@ -587,6 +658,7 @@ struct HomePlaceScreen: View {
     private func resized(to size: CGSize) {
         let wasMeasured: Bool = mapSize.width > 0 && mapSize.height > 0
         mapSize = size
+        note("size \(Int(size.width))x\(Int(size.height))")
         if wasMeasured {
             // Obrót albo podział ekranu: mapa sama przestawia kadr, a wybrane miejsce ma zostać pod pinezką.
             surroundingsChanged()
@@ -597,6 +669,7 @@ struct HomePlaceScreen: View {
 
     private func surroundingsChanged() {
         pin.layoutChanged(now: Date())
+        note("env")
         settleRequest &+= 1
     }
 
@@ -606,29 +679,49 @@ struct HomePlaceScreen: View {
         let underPin: GeoPoint = coordinateUnderPin(proxy) ?? cameraCenter
         let tolerance: Double = HomePinSync.tolerance(visibleSpan: visibleSpan)
         let before: GeoPoint = center
+        let events: Int = eventsSinceNote
         guard let target = pin.cameraSettled(underPin: underPin, tolerance: tolerance) else {
+            note("s\(events) " + frameNote(underPin) + (pin.arrived ? " ok" : " free"))
             if center != before {
                 scheduleLabel()
             }
             return
         }
-        let corrected: GeoPoint = HomePinSync.correctedCameraCenter(camera: cameraCenter, underPin: underPin, target: target)
-        guard corrected.isValid, cameraDistance > 0 else { return }
+        // Mapa przesuwa się o tyle, o ile miejsce pod pinezką odbiega od wybranego. Zbliżenie zostaje takie,
+        // o jakie prosiła aplikacja — wysokość kamery odczytana w trakcie dojazdu bywa przypadkowa.
+        let position: MapCameraPosition
+        if let span = requestedSpan {
+            let middle: GeoPoint = HomePinSync.correctedCameraCenter(camera: framedCenter, underPin: underPin, target: target)
+            guard middle.isValid else { return }
+            position = .region(region(center: middle, span: span))
+        } else {
+            let middle: GeoPoint = HomePinSync.correctedCameraCenter(camera: cameraCenter, underPin: underPin, target: target)
+            guard middle.isValid, cameraDistance > 0 else { return }
+            position = .camera(MapCamera(centerCoordinate: coordinate(middle), distance: cameraDistance))
+        }
+        note("s\(events) " + frameNote(underPin) + " FIX")
         correctionsMade += 1
+        placedAt = Date()
         withAnimation(motionEnabled ? .easeInOut(duration: 0.25) : nil) {
-            camera = .camera(MapCamera(centerCoordinate: coordinate(corrected), distance: cameraDistance))
+            camera = position
         }
         settleRequest &+= 1
     }
 
     /// Przenosi pinezkę (czyli środek mapy). `reframe` dobiera kadr do okręgu; bez niego zostaje bieżące zbliżenie.
-    private func move(to point: GeoPoint, label known: String? = nil, reframe: Bool) {
-        let position: MapCameraPosition
+    private func move(to point: GeoPoint, label known: String? = nil, reframe: Bool, animated: Bool = true) {
+        let span: Double?
         if reframe {
-            position = .region(region(center: point, span: HomePlacePicker.span(forRadius: radius)))
+            span = HomePlacePicker.span(forRadius: radius)
         } else if !canPlace || cameraDistance <= 0 {
             // Dotknięcie mapy oddalonej na cały kraj najpierw przybliża okolicę — pinezkę ustawia się potem.
-            position = .region(region(center: point, span: HomePlacePicker.approachSpan))
+            span = HomePlacePicker.approachSpan
+        } else {
+            span = nil
+        }
+        let position: MapCameraPosition
+        if let span {
+            position = .region(region(center: point, span: span))
         } else {
             position = .camera(MapCamera(centerCoordinate: coordinate(point), distance: cameraDistance))
         }
@@ -638,7 +731,10 @@ struct HomePlaceScreen: View {
         }
         // Wybór obowiązuje od razu; mapa dopiero do niego jedzie, a po zatrzymaniu ekran sprawdzi, czy trafiła.
         pin.place(at: point)
-        withAnimation(motionEnabled ? .easeInOut(duration: 0.45) : nil) {
+        requestedSpan = span
+        placedAt = Date()
+        note("place" + (span == nil ? "" : " span\(Int(span ?? 0))") + (animated ? "" : " now"))
+        withAnimation(animated && motionEnabled ? .easeInOut(duration: 0.45) : nil) {
             camera = position
         }
         scheduleLabel()
@@ -701,9 +797,21 @@ struct HomePlaceScreen: View {
     }
 
     private func endSearch() {
-        isSearching = false
         searchFocused = false
         query = ""
+        withAnimation(motionEnabled ? .easeOut(duration: 0.2) : nil) {
+            isSearching = false
+        }
+    }
+
+    /// Czeka, aż klawiatura zjedzie z ekranu (najwyżej sekundę). Dopóki jest wysunięta, mapa ustawia miejsca
+    /// w części, której klawiatura nie zasłania — po jej schowaniu byłyby obok pinezki.
+    private func keyboardGone() async {
+        guard keyboardShown else { return }
+        for _ in 0..<20 where keyboardShown {
+            try? await Task.sleep(for: .milliseconds(50))
+        }
+        try? await Task.sleep(for: .milliseconds(100))
     }
 
     private func useCurrentLocation() async {
@@ -742,7 +850,7 @@ struct HomePlaceScreen: View {
                 message = L("Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.")
                 return
             }
-            place(item, fallbackLabel: suggestion.title)
+            await place(item, fallbackLabel: suggestion.title)
         } catch {
             message = L("Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.")
         }
@@ -768,13 +876,15 @@ struct HomePlaceScreen: View {
                 message = L("Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.")
                 return
             }
-            place(item, fallbackLabel: text)
+            await place(item, fallbackLabel: text)
         } catch {
             message = L("Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.")
         }
     }
 
-    private func place(_ item: MKMapItem, fallbackLabel: String) {
+    /// Znaleziony adres: najpierw chowa się klawiatura, potem mapa — jeszcze pod listą podpowiedzi — staje
+    /// na adresie, i dopiero wtedy lista znika. Ustawiona w trakcie chowania klawiatury mapa trafiałaby obok.
+    private func place(_ item: MKMapItem, fallbackLabel: String) async {
         let found: CLLocationCoordinate2D = item.location.coordinate
         let point = GeoPoint(latitude: found.latitude, longitude: found.longitude)
         guard point.isValid else {
@@ -782,8 +892,12 @@ struct HomePlaceScreen: View {
             return
         }
         hasAnchor = true
+        searchFocused = false
+        await keyboardGone()
+        move(to: point, label: Self.label(for: item) ?? fallbackLabel, reframe: true, animated: false)
+        // Chwila dla mapy na narysowanie nowego miejsca, zanim odsłoni je lista.
+        try? await Task.sleep(for: .milliseconds(150))
         endSearch()
-        move(to: point, label: Self.label(for: item) ?? fallbackLabel, reframe: true)
     }
 
     /// Adres dla współrzędnych — tylko do opisu w ustawieniach; bez niego zostaje „Zapisana pozycja”.

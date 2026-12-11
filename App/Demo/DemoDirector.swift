@@ -183,7 +183,8 @@ final class DemoDirector {
             }
             // Chwila na wczytanie kafelków mapy (albo podpowiedzi adresów) przed zrzutem; wybór adresu trwa dłużej:
             // podpowiedzi, zamiana adresu na współrzędne i przesunięcie mapy.
-            try? await Task.sleep(for: .milliseconds(screen.hasPrefix("settings-home-picked") ? 9000 : 1500))
+            let wait: Int = screen.hasPrefix("settings-home-picked") ? 10_500 : (screen == "settings-home-typing" ? 3500 : 1500)
+            try? await Task.sleep(for: .milliseconds(wait))
         case _ where SettingsPage.demo(screen) != nil:
             router.tab = .settings
             await present(screen)
