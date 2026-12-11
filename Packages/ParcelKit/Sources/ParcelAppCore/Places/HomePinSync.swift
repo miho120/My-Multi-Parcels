@@ -6,7 +6,8 @@ import ParcelKit
 /// Pinezka stoi na środku ekranu mapy, a okrąg rysuje się w wybranym miejscu (`center`). Te dwa punkty
 /// rozjeżdżają się, gdy kadr mapy przesunie się bez udziału użytkownika — tak było po wybraniu adresu
 /// z podpowiedzi: mapa ustawiała adres w części niezasłoniętej przez klawiaturę, a kiedy klawiatura się
-/// schowała, nic nie dosuwało go pod pinezkę. Dlatego miejsce, które ustawiła sama aplikacja (adres
+/// schowała, nic nie dosuwało go pod pinezkę (ekran ustawia teraz kadr dopiero po schowaniu klawiatury;
+/// tutaj jest zabezpieczenie na każdy inny taki przypadek). Dlatego miejsce, które ustawiła sama aplikacja (adres
 /// z podpowiedzi, dotknięcie mapy, pozycja telefonu, zapisany dom), jest „trzymane”: ruch kamery go nie zmienia,
 /// a ekran po każdym uspokojeniu mapy mierzy, co faktycznie jest pod pinezką, i w razie potrzeby dosuwa mapę.
 /// Trzymanie kończy się, gdy mapę przesunie użytkownik — wtedy wybranym miejscem jest to spod pinezki.

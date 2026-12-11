@@ -11,8 +11,10 @@ import ParcelAppCore
 /// z podpowiedzi albo bieżącą pozycję telefonu. Nic nie zapisuje się samo: przesuwanie mapy to tylko oglądanie,
 /// dopóki użytkownik nie dotknie „Zapisz”.
 /// Okrąg rysuje się w wybranym miejscu, a pinezka na środku ekranu mapy — `HomePinSync` pilnuje, żeby to było
-/// to samo miejsce: mapa nie zmienia rozmiaru przy klawiaturze ani liście podpowiedzi, a po każdym zatrzymaniu
-/// ekran mierzy, co jest pod pinezką, i w razie potrzeby dosuwa mapę.
+/// to samo miejsce: po każdym zatrzymaniu mapy ekran mierzy, co jest pod pinezką, i w razie potrzeby ją dosuwa.
+/// Wyszukiwanie adresu ma własną regułę: pod wysuniętą klawiaturą mapa sama oddala i przesuwa kadr (bez
+/// zgłaszania zmiany), więc dopóki zasłania ją lista podpowiedzi, ekran nic z niej nie bierze, a po wyborze
+/// adresu albo „Anuluj” czeka, aż klawiatura zjedzie, i ustawia kadr od nowa.
 /// Miejsce zostaje wyłącznie na tym urządzeniu — nie trafia do iCloud ani do eksportu konfiguracji.
 struct HomePlaceScreen: View {
     @Environment(AppStore.self) private var store
@@ -123,8 +125,7 @@ struct HomePlaceScreen: View {
                 panelArea(wide: wide, width: proxy.size.width)
             }
         }
-        // Mapa i panel mają stały rozmiar: klawiatura wysuwa się nad nie, a nie je ściska. Inaczej mapa ustawia
-        // wybrany adres w części niezasłoniętej przez klawiaturę i po jej schowaniu adres nie trafia pod pinezkę.
+        // Mapa i panel mają stały rozmiar: klawiatura wysuwa się nad nie, a nie je ściska.
         .ignoresSafeArea(.keyboard, edges: .bottom)
         // Podpowiedzi leżą nad mapą i panelem tylko na czas pisania — niczego pod spodem nie przesuwają.
         .overlay(alignment: .topLeading) {
