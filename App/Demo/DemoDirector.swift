@@ -165,8 +165,10 @@ final class DemoDirector {
         case "api-keys", "diagnostics", "widgets":
             router.tab = .settings
             await present(screen)
-        case "settings-home", "settings-home-search":
-            // Ekran wyboru domu z zapisanym miejscem: pinezka i okrąg na mapie; wariant „search” — z podpowiedziami.
+        case _ where screen.hasPrefix("settings-home"):
+            // Ekran wyboru domu z zapisanym miejscem: pinezka i okrąg na mapie; wariant „search” — z podpowiedziami,
+            // „typing” — z klawiaturą, „picked” — po wybraniu adresu z listy (z klawiaturą albo bez: „quiet”),
+            // „cancelled” — po rezygnacji z wyszukiwania.
             store.updateSettings { settings in
                 settings.homeReminderEnabled = true
                 settings.homeRadius = 300
@@ -180,8 +182,11 @@ final class DemoDirector {
             if screen != "settings-home" {
                 await present(screen)
             }
-            // Chwila na wczytanie kafelków mapy (albo podpowiedzi adresów) przed zrzutem.
-            try? await Task.sleep(for: .milliseconds(1500))
+            // Chwila na wczytanie kafelków mapy (albo podpowiedzi adresów) przed zrzutem; wybór adresu trwa dłużej:
+            // podpowiedzi, zamiana adresu na współrzędne i przesunięcie mapy.
+            let isLong: Bool = screen.hasPrefix("settings-home-picked") || screen == "settings-home-cancelled"
+            let wait: Int = isLong ? 10_500 : (screen == "settings-home-typing" ? 3500 : 1500)
+            try? await Task.sleep(for: .milliseconds(wait))
         case _ where SettingsPage.demo(screen) != nil:
             router.tab = .settings
             await present(screen)
@@ -286,6 +291,7 @@ enum DemoScreens {
         "detail", "detail-sent", "detail-order", "detail-timeline", "detail-transit", "detail-map", "detail-actions", "code",
         "numbers", "number-edit", "login-sms",
         "settings", "settings-notifications", "settings-places", "settings-home", "settings-home-search",
+        "settings-home-typing", "settings-home-picked", "settings-home-picked-quiet", "settings-home-cancelled",
         "settings-list", "settings-refresh",
         "settings-appearance", "settings-language", "settings-security", "settings-numbers", "settings-carplay",
         "settings-data", "settings-about", "widgets", "api-keys", "diagnostics",
