@@ -135,7 +135,7 @@ import ParcelKit
         // Ponowne logowanie przywraca odpytywanie.
         let pending = try store.deps.engine.beginLogin(carrier: .inpost, profileID: account.profileID, login: account.login,
                                                       existingAccountID: account.id)
-        store.completeLogin(pending)
+        try store.completeLogin(pending)
         provider.set([])
         #expect(store.account(account.id)?.state == .active)
         #expect(store.accounts.count == 1)

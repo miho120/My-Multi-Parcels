@@ -1,0 +1,44 @@
+import Testing
+@testable import ParcelAppCore
+import ParcelKit
+
+@MainActor
+@Suite struct ProAccessTests {
+    @Test func limitsAndDowngrade() async throws {
+        let providers = [Carrier.inpost, .dpd, .dhl, .gls].map { FakeProvider($0) }
+        let harness = Harness(providers: providers)
+        let store = AppStore(deps: harness.deps)
+        let first = try harness.addAccount(store, carrier: .inpost)
+        #expect(!store.canAddProfile)
+        #expect(throws: StoreError.proRequired) {
+            try store.addProfile(phone: "512345678", alias: "B")
+        }
+        try harness.addAccount(store, carrier: .dpd)
+        try harness.addAccount(store, carrier: .dhl)
+        #expect(!store.canAddIntegration(to: first.profileID))
+        #expect(throws: StoreError.proRequired) {
+            try harness.addAccount(store, carrier: .gls)
+        }
+        let login = try store.deps.engine.beginLogin(carrier: .inpost, profileID: first.profileID,
+                                                     login: first.login, existingAccountID: first.id)
+        try store.completeLogin(login)
+        #expect(store.accounts.count == 3)
+        store.setProAccess(true)
+        harness.clock.advance(60)
+        let fourth = try harness.addAccount(store, carrier: .gls)
+        let extra = try harness.addAccount(store, carrier: .inpost, phone: "512345678")
+        store.setProAccess(false)
+        #expect(store.accounts.count == 5)
+        #expect(!store.canUseAccount(fourth))
+        #expect(!store.canUseAccount(extra))
+        await store.refresh(reason: .background)
+        await store.refreshAccount(fourth.id)
+        #expect(providers[0].calls == 1)
+        #expect(providers[3].calls == 0)
+        store.removeAccount(first.id)
+        #expect(store.canUseAccount(fourth))
+        store.setProAccess(true)
+        #expect(store.canUseAccount(extra))
+        #expect(store.canAddProfile)
+    }
+}

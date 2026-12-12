@@ -438,7 +438,7 @@ extension AppStore {
     /// Zalogowane konta przewoźnika paczki, które ją zwracają.
     private func remoteOpenAccounts(for record: TrackedParcel) -> [CarrierAccount] {
         record.accountIDs.compactMap { account($0) }.filter { account in
-            account.carrier == record.parcel.carrier && account.isEnabled && account.state == .active
+            canUseAccount(account) && account.carrier == record.parcel.carrier && account.isEnabled && account.state == .active
         }
     }
 }
