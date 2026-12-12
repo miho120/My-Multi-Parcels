@@ -120,6 +120,7 @@ struct ProPaywall: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.motionEnabled) private var motionEnabled
     @Environment(\.purchase) private var purchaseAction
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     @State private var selected: ProPlan = .yearly
     @State private var loading = true
@@ -162,7 +163,7 @@ struct ProPaywall: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 22) {
+                VStack(spacing: 18) {
                     heading
                     VStack(spacing: 15) {
                         ForEach(benefits) { item in
@@ -209,7 +210,6 @@ struct ProPaywall: View {
                 route
                 endpoint("house.fill")
             }
-            .frame(width: 232)
             .accessibilityHidden(true)
             Text(verbatim: "Multi Parcels Pro")
                 .font(.title.weight(.bold))
@@ -237,12 +237,14 @@ struct ProPaywall: View {
 
     private func benefit(_ item: ProFeature) -> some View {
         HStack(alignment: .top, spacing: 13) {
-            Image(systemName: item.symbol)
-                .font(.title3)
-                .foregroundStyle(DS.accent)
-                .frame(width: 40, height: 40)
-                .background(DS.surface, in: RoundedRectangle(cornerRadius: DS.controlRadius))
-                .accessibilityHidden(true)
+            if !typeSize.isAccessibilitySize {
+                Image(systemName: item.symbol)
+                    .font(.title3)
+                    .foregroundStyle(DS.accent)
+                    .frame(width: 40, height: 40)
+                    .background(DS.surface, in: RoundedRectangle(cornerRadius: DS.controlRadius))
+                    .accessibilityHidden(true)
+            }
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.title).font(DSFont.rowTitleStrong)
                 Text(item.detail).font(DSFont.secondary).foregroundStyle(DS.text2)
@@ -272,7 +274,6 @@ struct ProPaywall: View {
                 ForEach(plans) { plan in
                     planButton(plan, selected: plan.id == choice.id, saving: plan.saving(comparedTo: monthly))
                 }
-                .selectionHaptics(trigger: selected)
                 VStack(spacing: 4) {
                     Text(choice.hasTrial ? L("14 dni bezpłatnie, potem \(choice.rate).") : choice.rate)
                         .font(DSFont.bodyStrong)
@@ -305,25 +306,29 @@ struct ProPaywall: View {
                     .font(DSFont.bodyStrong)
                     .foregroundStyle(DS.text)
             }
-            Button(L("Przywróć zakupy")) {
-                guard !isScreenshot else { return }
-                status = nil
-                Task {
-                    let result = await pro.restore()
-                    handle(result)
+            footerLayout {
+                Button {
+                    guard !isScreenshot else { return }
+                    status = nil
+                    Task {
+                        let result = await pro.restore()
+                        handle(result)
+                    }
+                } label: {
+                    footerTitle(L("Przywróć zakupy"))
+                }
+                .disabled(pro.isBusy)
+                Button { dismiss() } label: {
+                    footerTitle(L("Zostań przy wersji bezpłatnej"))
                 }
             }
-            .font(DSFont.bodyStrong)
-            .frame(minHeight: 44)
-            .disabled(pro.isBusy)
-            Button(L("Zostań przy wersji bezpłatnej")) { dismiss() }
-                .font(DSFont.body)
-                .frame(minHeight: 44)
+            .font(DSFont.secondaryStrong)
             Text(L("Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje."))
                 .font(DSFont.secondary)
                 .foregroundStyle(DS.text2)
         }
         .multilineTextAlignment(.center)
+        .selectionHaptics(trigger: selected)
     }
 
     private func planButton(_ plan: PlanOffer, selected: Bool, saving: String?) -> some View {
@@ -360,14 +365,22 @@ struct ProPaywall: View {
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
+    private var footerLayout: AnyLayout {
+        typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 4)) : AnyLayout(HStackLayout(spacing: 20))
+    }
+
+    private func footerTitle(_ title: String) -> some View {
+        Text(title).frame(minHeight: 44).contentShape(Rectangle())
+    }
+
     private var policies: some View {
-        HStack(spacing: 20) {
-            Link(L("Polityka prywatności"), destination: ProLinks.privacy)
-            Link(L("Warunki użytkowania"), destination: ProLinks.terms)
+        footerLayout {
+            Link(destination: ProLinks.privacy) { footerTitle(L("Polityka prywatności")) }
+            Link(destination: ProLinks.terms) { footerTitle(L("Warunki użytkowania")) }
         }
         .multilineTextAlignment(.center)
         .font(DSFont.secondary)
-        .frame(minHeight: 44)
+        .tint(DS.accent)
     }
 
     private func load() async {

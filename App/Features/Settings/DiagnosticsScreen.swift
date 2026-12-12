@@ -107,9 +107,15 @@ struct DiagnosticsScreen: View {
                     .font(DSFont.meta)
                     .foregroundStyle(DS.text3)
                 Spacer()
-                Text(account.state == .needsLogin ? L("wymaga logowania") : L("aktywne"))
-                    .font(DSFont.meta)
-                    .foregroundStyle(account.state == .needsLogin ? DS.amberText : DS.text3)
+                if store.canUseAccount(account) {
+                    Text(account.state == .needsLogin ? L("wymaga logowania") : L("aktywne"))
+                        .font(DSFont.meta)
+                        .foregroundStyle(account.state == .needsLogin ? DS.amberText : DS.text3)
+                } else {
+                    Text(L("Sprawdzanie wstrzymane"))
+                        .font(DSFont.meta)
+                        .foregroundStyle(DS.text3)
+                }
             }
             if let date = state.lastSuccessAt {
                 Text(L("Ostatnie udane sprawdzenie: \(DayFormatter().relativeDayAndTime(date, now: Date())) · \(Phrases.parcels(state.parcelCount))"))

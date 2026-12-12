@@ -133,7 +133,7 @@ Bez přístupu k poloze zadejte adresu ručně.
 Bez zmian. Do odbioru: %@.
 Beze změn. K vyzvednutí: %@.
 Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Zdarma můžeš přidat 1 telefonní číslo a 3 integrace.
+Zdarma můžete přidat 1 telefonní číslo a 3 integrace.
 Blokada %@
 Zámek pomocí %@
 Blokada aplikacji
@@ -645,7 +645,7 @@ Tarify se z App Storu nepodařilo načíst.
 Nie udało się potwierdzić tożsamości.
 Totožnost se nepodařilo ověřit.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
-Nákup se nepodařilo potvrdit. Zkus to znovu.
+Nákup se nepodařilo potvrdit. Zkuste to znovu.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Otevření schránky se nepodařilo připravit. Aktualizujte zásilky nebo se znovu přihlaste k dopravci na panelu Účty.
 Nie udało się przygotować pliku.
@@ -771,7 +771,7 @@ Vyzvedněte zásilku
 Odbierz paczkę po drodze
 Vyzvedněte zásilku cestou
 Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Nech si připomenout balík u výdejního místa nebo po návratu domů.
+Nechte si připomenout balík u výdejního místa nebo po návratu domů.
 Odbiorca
 Příjemce
 Odbiorca ma czas do
@@ -853,7 +853,7 @@ Poslední úspěšná kontrola: %@ · %@
 Ostatnie żądania HTTP
 Poslední požadavky HTTP
 Oszczędzasz %@% w porównaniu z planem miesięcznym
-Ušetříš %@% oproti měsíčnímu tarifu
+Ušetříte %@ % oproti měsíčnímu tarifu
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Otevřít schránku v %@? Udělejte to, až budete stát u boxu.
 Otworzyć skrytkę w automacie %@?
@@ -1045,7 +1045,7 @@ Připojit
 Połącz przewoźników
 Připojte dopravce
 Połącz wszystkie swoje konta u przewoźników.
-Propoj všechny své účty u dopravců.
+Propojte všechny své účty u dopravců.
 Połączono
 Připojeno
 Prezent dla Oli
@@ -1273,7 +1273,7 @@ Předplatit Pro
 Subskrypcja jest aktywna
 Předplatné je aktivní
 Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
-Předplatné se automaticky obnovuje. Můžeš ho zrušit v App Storu alespoň 24 hodin před obnovením.
+Předplatné se automaticky obnovuje. Můžete ho zrušit v App Storu alespoň 24 hodin před obnovením.
 Synchronizacja
 Synchronizace
 Synchronizacja wyłączona
@@ -1503,7 +1503,7 @@ Více
 Więcej niż 3 integracje
 Více než 3 integrace
 Więcej numerów, integracji i przypomnienia o miejscu
-Více čísel, integrací a připomínky podle polohy
+Více čísel, integrací a připomenutí podle místa
 Wpisz kod z SMS-a
 Zadejte kód z SMS
 Wpisz numer przesyłki
@@ -1989,7 +1989,7 @@ Sledování na webu dopravce
 Śledzenie po numerze
 Sledování podle čísla
 Śledź razem paczki prywatne i służbowe.
-Sleduj soukromé i pracovní balíky společně.
+Sledujte soukromé i pracovní balíky společně.
 Średni
 Střední
 śledzenie po numerze

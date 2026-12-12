@@ -133,7 +133,7 @@ Be leidimo naudoti vietą adresą įveskite rankiniu būdu.
 Bez zmian. Do odbioru: %@.
 Pokyčių nėra. Atsiimti: %@.
 Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Nemokamai gali pridėti 1 telefono numerį ir 3 integracijas.
+Nemokamai galite pridėti 1 telefono numerį ir 3 integracijas.
 Blokada %@
 „%@“ užraktas
 Blokada aplikacji
@@ -645,7 +645,7 @@ Nepavyko įkelti planų iš „App Store“.
 Nie udało się potwierdzić tożsamości.
 Nepavyko patvirtinti tapatybės.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
-Nepavyko patvirtinti pirkimo. Bandyk dar kartą.
+Nepavyko patvirtinti pirkimo. Bandykite dar kartą.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Nepavyko paruošti skyrelio atidarymo. Atnaujinkite siuntas arba skirtuke „Paskyros“ iš naujo prisijunkite prie vežėjo.
 Nie udało się przygotować pliku.
@@ -771,7 +771,7 @@ Atsiimkite siuntą
 Odbierz paczkę po drodze
 Atsiimkite siuntą pakeliui
 Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Gauk priminimą šalia atsiėmimo punkto arba grįžus namo.
+Gaukite priminimą šalia atsiėmimo punkto arba grįžus namo.
 Odbiorca
 Gavėjas
 Odbiorca ma czas do
@@ -853,7 +853,7 @@ Paskutinis sėkmingas patikrinimas: %@ · %@
 Ostatnie żądania HTTP
 Paskutinės HTTP užklausos
 Oszczędzasz %@% w porównaniu z planem miesięcznym
-Sutaupyk %@ %, palyginti su mėnesio planu
+Sutaupykite %@ %, palyginti su mėnesio planu
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Atidaryti skyrelį paštomate %@? Darykite tai tik stovėdami prie paštomato.
 Otworzyć skrytkę w automacie %@?
@@ -1045,7 +1045,7 @@ Prijungti
 Połącz przewoźników
 Prijunkite vežėjus
 Połącz wszystkie swoje konta u przewoźników.
-Prijunk visas savo vežėjų paskyras.
+Prijunkite visas savo vežėjų paskyras.
 Połączono
 Prijungta
 Prezent dla Oli
@@ -1273,7 +1273,7 @@ Prenumeruoti „Pro“
 Subskrypcja jest aktywna
 Prenumerata aktyvi
 Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
-Prenumerata pratęsiama automatiškai. Ją gali atšaukti „App Store“ likus bent 24 valandoms iki pratęsimo.
+Prenumerata pratęsiama automatiškai. Ją galite atšaukti „App Store“ likus bent 24 valandoms iki pratęsimo.
 Synchronizacja
 Sinchronizavimas
 Synchronizacja wyłączona
@@ -1989,7 +1989,7 @@ Sekimas vežėjo svetainėje
 Śledzenie po numerze
 Sekimas pagal numerį
 Śledź razem paczki prywatne i służbowe.
-Stebėk asmenines ir darbo siuntas vienoje vietoje.
+Stebėkite asmenines ir darbo siuntas vienoje vietoje.
 Średni
 Vidutinis
 śledzenie po numerze

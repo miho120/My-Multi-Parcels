@@ -133,7 +133,7 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Bez zmian. Do odbioru: %@.
 Καμία αλλαγή. Προς παραλαβή: %@.
 Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Μπορείς να προσθέσεις δωρεάν 1 αριθμό τηλεφώνου και 3 διασυνδέσεις.
+Μπορείτε να προσθέσετε δωρεάν 1 αριθμό τηλεφώνου και 3 διασυνδέσεις.
 Blokada %@
 Κλείδωμα με %@
 Blokada aplikacji
@@ -645,7 +645,7 @@ Nie udało się pobrać planów z App Store.
 Nie udało się potwierdzić tożsamości.
 Δεν ήταν δυνατή η επαλήθευση της ταυτότητας.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
-Δεν ήταν δυνατή η επιβεβαίωση της αγοράς. Δοκίμασε ξανά.
+Δεν ήταν δυνατή η επιβεβαίωση της αγοράς. Δοκιμάστε ξανά.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Δεν ήταν δυνατή η προετοιμασία για το άνοιγμα της θυρίδας. Ανανεώστε τα δέματα ή συνδεθείτε ξανά στον μεταφορέα από την καρτέλα Λογαριασμοί.
 Nie udało się przygotować pliku.
@@ -771,7 +771,7 @@ Odbierz paczkę
 Odbierz paczkę po drodze
 Παραλάβετε το δέμα στον δρόμο σας
 Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Λάβε υπενθύμιση κοντά στο σημείο παραλαβής ή όταν επιστρέφεις σπίτι.
+Λάβετε υπενθύμιση κοντά στο σημείο παραλαβής ή όταν επιστρέφετε σπίτι.
 Odbiorca
 Παραλήπτης
 Odbiorca ma czas do
@@ -853,7 +853,7 @@ Ostatnie udane sprawdzenie: %@ · %@
 Ostatnie żądania HTTP
 Πρόσφατα αιτήματα HTTP
 Oszczędzasz %@% w porównaniu z planem miesięcznym
-Εξοικονομείς %@% σε σχέση με τη μηνιαία συνδρομή
+Εξοικονομήστε %@% σε σχέση με τη μηνιαία συνδρομή
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Άνοιγμα θυρίδας στο %@; Κάντε το μόνο όταν βρίσκεστε μπροστά στο locker.
 Otworzyć skrytkę w automacie %@?
@@ -1045,7 +1045,7 @@ Połącz
 Połącz przewoźników
 Συνδέστε τους μεταφορείς
 Połącz wszystkie swoje konta u przewoźników.
-Σύνδεσε όλους τους λογαριασμούς σου στις μεταφορικές.
+Συνδέστε όλους τους λογαριασμούς σας στις μεταφορικές.
 Połączono
 Συνδέθηκε
 Prezent dla Oli
@@ -1271,9 +1271,9 @@ Stuknij „Edytuj”, potem „Dodaj widżet”.
 Subskrybuj Pro
 Συνδρομή στο Pro
 Subskrypcja jest aktywna
-Η συνδρομή σου είναι ενεργή
+Η συνδρομή σας είναι ενεργή
 Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
-Η συνδρομή ανανεώνεται αυτόματα. Μπορείς να την ακυρώσεις στο App Store τουλάχιστον 24 ώρες πριν από την ανανέωση.
+Η συνδρομή ανανεώνεται αυτόματα. Μπορείτε να την ακυρώσετε στο App Store τουλάχιστον 24 ώρες πριν από την ανανέωση.
 Synchronizacja
 Συγχρονισμός
 Synchronizacja wyłączona
@@ -1615,7 +1615,7 @@ Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce
 Zakończone
 Ολοκληρωμένα
 Zakup czeka na zatwierdzenie.
-Η αγορά σου περιμένει έγκριση.
+Η αγορά σας περιμένει έγκριση.
 Zakładka Konta
 Καρτέλα Λογαριασμοί
 Zalogowano
@@ -1989,7 +1989,7 @@ zł
 Śledzenie po numerze
 Παρακολούθηση με αριθμό
 Śledź razem paczki prywatne i służbowe.
-Παρακολούθησε μαζί τα προσωπικά και τα επαγγελματικά σου δέματα.
+Παρακολουθήστε μαζί τα προσωπικά και τα επαγγελματικά σας δέματα.
 Średni
 Μεσαίο
 śledzenie po numerze

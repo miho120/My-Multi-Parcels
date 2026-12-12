@@ -133,7 +133,7 @@ Sem acesso à localização, introduza a morada manualmente.
 Bez zmian. Do odbioru: %@.
 Sem alterações. Para recolher: %@.
 Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Podes adicionar 1 número de telefone e 3 integrações gratuitamente.
+Pode adicionar 1 número de telefone e 3 integrações gratuitamente.
 Blokada %@
 Bloqueio com %@
 Blokada aplikacji
@@ -645,7 +645,7 @@ Não foi possível carregar os planos da App Store.
 Nie udało się potwierdzić tożsamości.
 Não foi possível confirmar a identidade.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
-Não foi possível confirmar a compra. Tenta novamente.
+Não foi possível confirmar a compra. Tente novamente.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Não foi possível preparar a abertura do compartimento. Atualize as encomendas ou inicie sessão novamente na transportadora, no separador Contas.
 Nie udało się przygotować pliku.
@@ -771,7 +771,7 @@ Recolha a encomenda
 Odbierz paczkę po drodze
 Recolha a encomenda pelo caminho
 Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Recebe um lembrete perto do ponto de recolha ou ao chegar a casa.
+Receba um lembrete perto do ponto de recolha ou ao chegar a casa.
 Odbiorca
 Destinatário
 Odbiorca ma czas do
@@ -853,7 +853,7 @@ Ostatnie udane sprawdzenie: %@ · %@
 Ostatnie żądania HTTP
 Últimos pedidos HTTP
 Oszczędzasz %@% w porównaniu z planem miesięcznym
-Poupa %@% em relação ao plano mensal
+Poupe %@% em relação ao plano mensal
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Abrir o compartimento em %@? Faça-o apenas quando estiver junto ao cacifo.
 Otworzyć skrytkę w automacie %@?
@@ -1045,7 +1045,7 @@ Ligar
 Połącz przewoźników
 Ligar transportadoras
 Połącz wszystkie swoje konta u przewoźników.
-Liga todas as tuas contas de transportadoras.
+Ligue todas as suas contas de transportadoras.
 Połączono
 Ligada
 Prezent dla Oli
@@ -1271,9 +1271,9 @@ Toque em “Editar” e, depois, em “Adicionar widget”.
 Subskrybuj Pro
 Assinar o Pro
 Subskrypcja jest aktywna
-A tua assinatura está ativa
+A sua assinatura está ativa
 Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
-A assinatura é renovada automaticamente. Podes cancelá-la na App Store pelo menos 24 horas antes da renovação.
+A assinatura é renovada automaticamente. Pode cancelá-la na App Store pelo menos 24 horas antes da renovação.
 Synchronizacja
 Sincronização
 Synchronizacja wyłączona
@@ -1989,7 +1989,7 @@ Seguimento no site da transportadora
 Śledzenie po numerze
 Seguimento por número
 Śledź razem paczki prywatne i służbowe.
-Acompanha as tuas encomendas pessoais e de trabalho num só lugar.
+Acompanhe as suas encomendas pessoais e de trabalho num só lugar.
 Średni
 Médio
 śledzenie po numerze

@@ -17,13 +17,13 @@ extension L10nTables {
 %@ m
 %@ m
 %@ miesięcznie
-Havonta %@
+%@ havonta
 %@ min
 %@ perc
 %@ min temu
 %@ perce
 %@ rocznie
-Évente %@
+%@ évente
 %@ w drodze
 %@ úton
 %@ wymaga ponownego logowania
@@ -133,7 +133,7 @@ Helyhozzáférés nélkül írja be kézzel a címet.
 Bez zmian. Do odbioru: %@.
 Nincs változás. Átvehető: %@.
 Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Ingyenesen 1 telefonszámot és 3 integrációt adhatsz hozzá.
+Ingyenesen 1 telefonszámot és 3 integrációt adhat hozzá.
 Blokada %@
 Appzár: %@
 Blokada aplikacji
@@ -645,7 +645,7 @@ Nem sikerült betölteni a csomagokat az App Store-ból.
 Nie udało się potwierdzić tożsamości.
 Nem sikerült ellenőrizni a személyazonosságot.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
-Nem sikerült megerősíteni a vásárlást. Próbáld újra.
+Nem sikerült megerősíteni a vásárlást. Próbálja újra.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Nem sikerült előkészíteni a rekesz nyitását. Frissítse a csomagokat, vagy jelentkezzen be újra a futárcégnél a Fiókok lapon.
 Nie udało się przygotować pliku.
@@ -771,7 +771,7 @@ Vegye át a csomagot
 Odbierz paczkę po drodze
 Vegye át a csomagot útközben
 Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Kapj emlékeztetőt az átvételi pont közelében vagy amikor hazaérsz.
+Kapjon emlékeztetőt az átvételi pont közelében vagy amikor hazaér.
 Odbiorca
 Címzett
 Odbiorca ma czas do
@@ -853,7 +853,7 @@ Utolsó sikeres ellenőrzés: %@ · %@
 Ostatnie żądania HTTP
 Legutóbbi HTTP-kérések
 Oszczędzasz %@% w porównaniu z planem miesięcznym
-A havi csomaghoz képest %@%-ot takarítasz meg
+A havi csomaghoz képest %@%-ot takaríthat meg
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Kinyitja a rekeszt itt: %@? Csak akkor tegye, ha már az automatánál áll.
 Otworzyć skrytkę w automacie %@?
@@ -1045,7 +1045,7 @@ Társítás
 Połącz przewoźników
 Futárcégek társítása
 Połącz wszystkie swoje konta u przewoźników.
-Kapcsold össze az összes futárszolgálati fiókodat.
+Kapcsolja össze az összes futárszolgálati fiókját.
 Połączono
 Társítva
 Prezent dla Oli
@@ -1271,9 +1271,9 @@ Koppintson a „Szerkesztés”, majd a „Widget hozzáadása” elemre.
 Subskrybuj Pro
 Előfizetés a Pro verzióra
 Subskrypcja jest aktywna
-Az előfizetésed aktív
+Az előfizetése aktív
 Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
-Az előfizetés automatikusan megújul. Az App Store-ban legalább 24 órával a megújulás előtt lemondhatod.
+Az előfizetés automatikusan megújul. Az App Store-ban legalább 24 órával a megújulás előtt lemondhatja.
 Synchronizacja
 Szinkronizálás
 Synchronizacja wyłączona
@@ -1559,7 +1559,7 @@ Figyelmet igényel
 Wymagane ponowne logowanie
 Újbóli bejelentkezés szükséges
 Wypróbuj za darmo przez 14 dni
-Próbáld ki ingyen 14 napig
+Próbálja ki ingyen 14 napig
 Wysyłam
 Kimenő
 Wysyłam polecenie do %@…
@@ -1989,7 +1989,7 @@ Követés a futárcég webhelyén
 Śledzenie po numerze
 Követés csomagszám alapján
 Śledź razem paczki prywatne i służbowe.
-Kövesd egy helyen a magán- és munkahelyi csomagjaidat.
+Kövesse egy helyen a magán- és munkahelyi csomagjait.
 Średni
 Közepes
 śledzenie po numerze

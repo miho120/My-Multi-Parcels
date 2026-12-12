@@ -133,7 +133,7 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Bez zmian. Do odbioru: %@.
 Без промени. За получаване: %@.
 Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Можеш да добавиш безплатно 1 телефонен номер и 3 интеграции.
+Можете да добавите безплатно 1 телефонен номер и 3 интеграции.
 Blokada %@
 Заключване с %@
 Blokada aplikacji
@@ -645,7 +645,7 @@ Nie udało się pobrać planów z App Store.
 Nie udało się potwierdzić tożsamości.
 Самоличността не можа да бъде потвърдена.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
-Покупката не можа да се потвърди. Опитай отново.
+Покупката не можа да се потвърди. Опитайте отново.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Отварянето на клетката не можа да се подготви. Обновете пратките или влезте отново в акаунта при превозвача в раздела „Акаунти“.
 Nie udało się przygotować pliku.
@@ -771,7 +771,7 @@ Odbierz paczkę
 Odbierz paczkę po drodze
 Вземете пратката по пътя
 Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Получавай напомняне близо до пункта за получаване или при прибиране у дома.
+Получавайте напомняне близо до пункта за получаване или при прибиране у дома.
 Odbiorca
 Получател
 Odbiorca ma czas do
@@ -853,7 +853,7 @@ Ostatnie udane sprawdzenie: %@ · %@
 Ostatnie żądania HTTP
 Последни HTTP заявки
 Oszczędzasz %@% w porównaniu z planem miesięcznym
-Спестяваш %@% спрямо месечния план
+Спестявате %@% спрямо месечния план
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Да се отвори ли клетката в %@? Направете го едва когато сте до автомата.
 Otworzyć skrytkę w automacie %@?
@@ -1045,7 +1045,7 @@ Połącz
 Połącz przewoźników
 Свържете превозвачи
 Połącz wszystkie swoje konta u przewoźników.
-Свържи всичките си профили при куриери.
+Свържете всичките си профили при куриери.
 Połączono
 Свързано
 Prezent dla Oli
@@ -1269,11 +1269,11 @@ Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Докоснете „Редактирай“, след това „Добави изпълним модул“.
 Subskrybuj Pro
-Абонирай се за Pro
+Абонирайте се за Pro
 Subskrypcja jest aktywna
-Абонаментът ти е активен
+Абонаментът е активен
 Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
-Абонаментът се подновява автоматично. Можеш да го отмениш в App Store поне 24 часа преди подновяването.
+Абонаментът се подновява автоматично. Можете да го отмените в App Store поне 24 часа преди подновяването.
 Synchronizacja
 Синхронизация
 Synchronizacja wyłączona
@@ -1559,7 +1559,7 @@ Wymaga uwagi
 Wymagane ponowne logowanie
 Нужен е повторен вход
 Wypróbuj za darmo przez 14 dni
-Изпробвай безплатно за 14 дни
+Изпробвайте безплатно за 14 дни
 Wysyłam
 Изпращам
 Wysyłam polecenie do %@…
@@ -1989,7 +1989,7 @@ zł
 Śledzenie po numerze
 Проследяване по номер
 Śledź razem paczki prywatne i służbowe.
-Следи личните и служебните си пратки на едно място.
+Следете личните и служебните си пратки на едно място.
 Średni
 Среден
 śledzenie po numerze

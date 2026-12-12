@@ -300,7 +300,18 @@ struct OnboardingScreen: View {
             heading(L("Wszystkie paczki w jednym miejscu"),
                     L("Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami."))
             VStack(alignment: .leading, spacing: 16) {
-                point("person.2", L("Kilka numerów naraz: prywatny, firmowy, rodziny"))
+                if store.hasPro {
+                    point("person.2", L("Kilka numerów naraz: prywatny, firmowy, rodziny"))
+                } else {
+                    Button { paywall = .numbers } label: {
+                        HStack(spacing: 8) {
+                            point("person.2", L("Kilka numerów naraz: prywatny, firmowy, rodziny"))
+                            ProBadge()
+                        }
+                        .multilineTextAlignment(.leading)
+                    }
+                    .buttonStyle(.plain)
+                }
                 point("bell", L("Powiadomienie o każdej zmianie statusu"))
                 point("key", L("Loginy i kody zostają tylko na Twoim telefonie"))
             }

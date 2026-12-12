@@ -147,6 +147,10 @@ SCREENS="${SCREENS:-list list-sent list-hidden list-grouped list-numbers list-fi
 SETTLE="${SETTLE:-2.5}"
 APPEARANCES="${APPEARANCES:-light dark}"
 EXTRA_ARGS=()
+# Ekran do oceny polskiej oferty powinien otworzyć się jako pierwszy (argument -screen).
+if [ "${SCREENS%% *}" = paywall ]; then
+  APP_LANG="${APP_LANG:-pl}"
+fi
 if [ -n "${APP_LANG:-}" ]; then
   EXTRA_ARGS+=(-lang "$APP_LANG")
 fi

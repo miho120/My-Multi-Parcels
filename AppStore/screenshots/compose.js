@@ -178,11 +178,13 @@ async function main() {
         if (!fit.fits || fit.lines > 2) problems.push(`${where}, hasło nie mieści się (${c.slides[index].title})`);
         // Dłuższe tłumaczenia mają się mieścić również przy zastępczym kroju pisma.
         await pageHandle.evaluate(() => {
-          for (const label of document.querySelectorAll('.btn span')) {
+          for (const label of document.querySelectorAll('.btn span, .widget .wt, .wrow .t, .row .st')) {
             if (label.scrollWidth <= label.clientWidth + 1) continue;
-            label.parentElement.style.paddingInline = '6px';
+            const button = label.closest('.btn');
+            if (button) button.style.paddingInline = '6px';
             const size = parseFloat(getComputedStyle(label).fontSize);
-            for (let next = size - 0.5; next >= 12 && label.scrollWidth > label.clientWidth + 1; next -= 0.5) {
+            const minimum = button ? 12 : 10.5;
+            for (let next = size - 0.5; next >= minimum && label.scrollWidth > label.clientWidth + 1; next -= 0.5) {
               label.style.fontSize = next + 'px';
             }
           }

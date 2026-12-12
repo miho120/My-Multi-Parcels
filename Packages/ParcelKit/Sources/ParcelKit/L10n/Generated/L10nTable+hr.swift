@@ -133,7 +133,7 @@ Bez pristupa lokaciji adresu unesite ručno.
 Bez zmian. Do odbioru: %@.
 Bez promjena. Za preuzimanje: %@.
 Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Možeš besplatno dodati 1 telefonski broj i 3 integracije.
+Možete besplatno dodati 1 telefonski broj i 3 integracije.
 Blokada %@
 Zaključavanje uz %@
 Blokada aplikacji
@@ -645,7 +645,7 @@ Nije moguće učitati planove iz App Storea.
 Nie udało się potwierdzić tożsamości.
 Identitet nije moguće potvrditi.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
-Nije moguće potvrditi kupnju. Pokušaj ponovno.
+Nije moguće potvrditi kupnju. Pokušajte ponovno.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Otvaranje pretinca nije bilo moguće pripremiti. Osvježite pakete ili se ponovno prijavite kod prijevoznika na kartici Računi.
 Nie udało się przygotować pliku.
@@ -771,7 +771,7 @@ Preuzmite paket
 Odbierz paczkę po drodze
 Preuzmite paket usput
 Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Primi podsjetnik blizu mjesta preuzimanja ili po povratku kući.
+Primite podsjetnik blizu mjesta preuzimanja ili po povratku kući.
 Odbiorca
 Primatelj
 Odbiorca ma czas do
@@ -853,7 +853,7 @@ Zadnja uspješna provjera: %@ · %@
 Ostatnie żądania HTTP
 Zadnji HTTP zahtjevi
 Oszczędzasz %@% w porównaniu z planem miesięcznym
-Uštedi %@ % u odnosu na mjesečni plan
+Uštedite %@ % u odnosu na mjesečni plan
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Otvoriti pretinac u %@? Učinite to tek kad ste kod paketomata.
 Otworzyć skrytkę w automacie %@?
@@ -1045,7 +1045,7 @@ Poveži
 Połącz przewoźników
 Povežite prijevoznike
 Połącz wszystkie swoje konta u przewoźników.
-Poveži sve svoje račune kod dostavnih službi.
+Povežite sve svoje račune kod dostavnih službi.
 Połączono
 Povezano
 Prezent dla Oli
@@ -1273,7 +1273,7 @@ Pretplati se na Pro
 Subskrypcja jest aktywna
 Pretplata je aktivna
 Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
-Pretplata se automatski obnavlja. Možeš je otkazati u App Storeu najmanje 24 sata prije obnove.
+Pretplata se automatski obnavlja. Možete je otkazati u App Storeu najmanje 24 sata prije obnove.
 Synchronizacja
 Sinkronizacija
 Synchronizacja wyłączona
@@ -1503,7 +1503,7 @@ Više
 Więcej niż 3 integracje
 Više od 3 integracije
 Więcej numerów, integracji i przypomnienia o miejscu
-Više brojeva, integracija i podsjetnici prema lokaciji
+Više brojeva, integracija i lokacijski podsjetnici
 Wpisz kod z SMS-a
 Unesite kôd iz SMS-a
 Wpisz numer przesyłki
@@ -1989,7 +1989,7 @@ Praćenje na stranici prijevoznika
 Śledzenie po numerze
 Praćenje po broju
 Śledź razem paczki prywatne i służbowe.
-Prati privatne i poslovne pakete na jednom mjestu.
+Pratite privatne i poslovne pakete na jednom mjestu.
 Średni
 Srednji
 śledzenie po numerze

@@ -133,7 +133,7 @@ Fără acces la localizare, introduceți adresa manual.
 Bez zmian. Do odbioru: %@.
 Nicio schimbare. De ridicat: %@.
 Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Poți adăuga gratuit 1 număr de telefon și 3 integrări.
+Puteți adăuga gratuit 1 număr de telefon și 3 integrări.
 Blokada %@
 Blocare cu %@
 Blokada aplikacji
@@ -645,7 +645,7 @@ Nu s-au putut încărca planurile din App Store.
 Nie udało się potwierdzić tożsamości.
 Identitatea nu a putut fi confirmată.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
-Nu s-a putut confirma achiziția. Încearcă din nou.
+Nu s-a putut confirma achiziția. Încercați din nou.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Deschiderea compartimentului nu a putut fi pregătită. Reîmprospătați coletele sau autentificați-vă din nou la transportator în fila Conturi.
 Nie udało się przygotować pliku.
@@ -771,7 +771,7 @@ Ridicați coletul
 Odbierz paczkę po drodze
 Ridicați coletul din drum
 Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Primești un memento aproape de punctul de ridicare sau când ajungi acasă.
+Primiți o reamintire aproape de punctul de ridicare sau când ajungeți acasă.
 Odbiorca
 Destinatar
 Odbiorca ma czas do
@@ -853,7 +853,7 @@ Ultima verificare reușită: %@ · %@
 Ostatnie żądania HTTP
 Solicitări HTTP recente
 Oszczędzasz %@% w porównaniu z planem miesięcznym
-Economisești %@% față de planul lunar
+Economisiți %@% față de planul lunar
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Deschideți compartimentul din %@? Faceți asta doar când sunteți lângă locker.
 Otworzyć skrytkę w automacie %@?
@@ -1045,7 +1045,7 @@ Conectați
 Połącz przewoźników
 Conectați transportatorii
 Połącz wszystkie swoje konta u przewoźników.
-Conectează toate conturile tale de la firmele de curierat.
+Conectați toate conturile de la firmele de curierat.
 Połączono
 Conectat
 Prezent dla Oli
@@ -1159,7 +1159,7 @@ Reamintiți-mi înainte de expirarea buildului
 Przytrzymaj puste miejsce na ekranie początkowym.
 Țineți apăsat pe o zonă goală de pe ecranul principal.
 Przywróć zakupy
-Restaurează achizițiile
+Restaurați achizițiile
 Punkt odbioru
 Punct de ridicare
 Punkt odbioru: %@
@@ -1269,11 +1269,11 @@ Site-ul transportatorului este verificat doar cu aplicația deschisă
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Apăsați „Editați”, apoi „Adăugați widget”.
 Subskrybuj Pro
-Abonează-te la Pro
+Abonați-vă la Pro
 Subskrypcja jest aktywna
-Abonamentul tău este activ
+Abonamentul este activ
 Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
-Abonamentul se reînnoiește automat. Îl poți anula în App Store cu cel puțin 24 de ore înainte de reînnoire.
+Abonamentul se reînnoiește automat. Îl puteți anula în App Store cu cel puțin 24 de ore înainte de reînnoire.
 Synchronizacja
 Sincronizare
 Synchronizacja wyłączona
@@ -1503,7 +1503,7 @@ Mai multe
 Więcej niż 3 integracje
 Peste 3 integrări
 Więcej numerów, integracji i przypomnienia o miejscu
-Mai multe numere, integrări și mementouri în funcție de locație
+Mai multe numere, integrări și reamintiri după loc
 Wpisz kod z SMS-a
 Introduceți codul din SMS
 Wpisz numer przesyłki
@@ -1559,7 +1559,7 @@ Necesită atenție
 Wymagane ponowne logowanie
 Reautentificare necesară
 Wypróbuj za darmo przez 14 dni
-Încearcă gratuit timp de 14 zile
+Încercați gratuit timp de 14 zile
 Wysyłam
 Trimit
 Wysyłam polecenie do %@…
@@ -1659,7 +1659,7 @@ Salvați cheile
 Zareklamowana w automacie Paczkomat
 Reclamație depusă la lockerul Paczkomat
 Zarządzaj subskrypcją
-Gestionează abonamentul
+Gestionați abonamentul
 Zawsze
 Întotdeauna
 Zawsze włączone
@@ -1695,7 +1695,7 @@ Vedeți cum funcționează
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Vă veți deconecta de la toți transportatorii. Această acțiune nu poate fi anulată.
 Zostań przy wersji bezpłatnej
-Continuă cu versiunea gratuită
+Continuați cu versiunea gratuită
 Zsynchronizowano z iCloud.
 Sincronizat cu iCloud.
 Zwrot butów
@@ -1989,7 +1989,7 @@ Urmărire pe site-ul transportatorului
 Śledzenie po numerze
 Urmărire după număr
 Śledź razem paczki prywatne i służbowe.
-Urmărește la un loc coletele personale și pe cele de serviciu.
+Urmăriți la un loc coletele personale și pe cele de serviciu.
 Średni
 Mediu
 śledzenie po numerze

@@ -133,7 +133,7 @@ Bez atrašanās vietas atļaujas ievadiet adresi manuāli.
 Bez zmian. Do odbioru: %@.
 Bez izmaiņām. Jāsaņem: %@.
 Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Bez maksas vari pievienot 1 tālruņa numuru un 3 integrācijas.
+Bez maksas varat pievienot 1 tālruņa numuru un 3 integrācijas.
 Blokada %@
 Bloķēšana ar %@
 Blokada aplikacji
@@ -645,7 +645,7 @@ Neizdevās ielādēt plānus no App Store.
 Nie udało się potwierdzić tożsamości.
 Neizdevās apstiprināt identitāti.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
-Neizdevās apstiprināt pirkumu. Mēģini vēlreiz.
+Neizdevās apstiprināt pirkumu. Mēģiniet vēlreiz.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Neizdevās sagatavot nodalījuma atvēršanu. Atsvaidziniet pakas vai vēlreiz pierakstieties pie pārvadātāja cilnē Konti.
 Nie udało się przygotować pliku.
@@ -771,7 +771,7 @@ Saņemiet paku
 Odbierz paczkę po drodze
 Saņemiet paku pa ceļam
 Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Saņem atgādinājumu saņemšanas punkta tuvumā vai atgriežoties mājās.
+Saņemiet atgādinājumu saņemšanas punkta tuvumā vai atgriežoties mājās.
 Odbiorca
 Saņēmējs
 Odbiorca ma czas do
@@ -853,7 +853,7 @@ Pēdējā sekmīgā pārbaude: %@ · %@
 Ostatnie żądania HTTP
 Pēdējie HTTP pieprasījumi
 Oszczędzasz %@% w porównaniu z planem miesięcznym
-Ietaupi %@ % salīdzinājumā ar mēneša plānu
+Ietaupiet %@ % salīdzinājumā ar mēneša plānu
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Vai atvērt nodalījumu pakomātā %@? Dariet to tikai tad, kad stāvat pie pakomāta.
 Otworzyć skrytkę w automacie %@?
@@ -1045,7 +1045,7 @@ Pieslēgt
 Połącz przewoźników
 Pieslēdziet pārvadātājus
 Połącz wszystkie swoje konta u przewoźników.
-Pievieno visus savus pārvadātāju kontus.
+Pievienojiet visus savus pārvadātāju kontus.
 Połączono
 Pieslēgts
 Prezent dla Oli
@@ -1273,7 +1273,7 @@ Abonēt Pro
 Subskrypcja jest aktywna
 Abonements ir aktīvs
 Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
-Abonements tiek atjaunots automātiski. Vari to atcelt veikalā App Store vismaz 24 stundas pirms atjaunošanas.
+Abonements tiek atjaunots automātiski. Varat to atcelt veikalā App Store vismaz 24 stundas pirms atjaunošanas.
 Synchronizacja
 Sinhronizācija
 Synchronizacja wyłączona
@@ -1559,7 +1559,7 @@ Prasa uzmanību
 Wymagane ponowne logowanie
 Jāpierakstās vēlreiz
 Wypróbuj za darmo przez 14 dni
-Izmēģini 14 dienas bez maksas
+Izmēģiniet 14 dienas bez maksas
 Wysyłam
 Sūtu
 Wysyłam polecenie do %@…
@@ -1989,7 +1989,7 @@ Izsekošana pārvadātāja vietnē
 Śledzenie po numerze
 Izsekošana pēc numura
 Śledź razem paczki prywatne i służbowe.
-Seko privātajiem un darba sūtījumiem vienuviet.
+Sekojiet privātajiem un darba sūtījumiem vienuviet.
 Średni
 Vidējs
 śledzenie po numerze
