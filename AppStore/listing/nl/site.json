@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - automatisch pakket volgen op iPhone en iPad",
-    "description": "Volg pakketten van verschillende vervoerders in één lijst. Krijg een herinnering bij de pakketautomaat en vind je afhaalcode in de app.",
+    "description": "Volg pakketten van verschillende vervoerders in één lijst. Bekijk afhaalcodes en krijg meldingen bij de pakketautomaat of op een gekozen plek.",
     "heading": "Automatisch pakketten volgen bij veel vervoerders"
   },
-  "tagline": "Volg pakketten van verschillende vervoerders in één lijst. Krijg een herinnering bij de pakketautomaat en vind je afhaalcode in de app.",
+  "tagline": "Volg pakketten van verschillende vervoerders in één lijst. Bekijk afhaalcodes en krijg meldingen bij de pakketautomaat of op een gekozen plek.",
   "labels": {
     "features": "Wat de app kan",
     "privacy": "Privacybeleid",
@@ -28,7 +28,7 @@
     {
       "h": "Wat op je telefoon blijft",
       "p": [
-        "Telefoonnummers en hun namen, de lijst met pakketten en hun geschiedenis, instellingen en de plek die je als thuis hebt gemarkeerd, staan op je apparaat.",
+        "Je apparaat bewaart telefoonnummers, pakketgeschiedenis, instellingen en de namen en coördinaten van opgeslagen plekken.",
         "Inloggegevens voor accounts bij vervoerders staan in de iOS-sleutelhanger en verlaten dit apparaat niet."
       ]
     },
@@ -48,14 +48,14 @@
     {
       "h": "Locatie",
       "p": [
-        "De app vraagt alleen om je locatie als je locatieherinneringen (in de buurt van een afhaalpunt of bij thuiskomst) of het op afstand openen van een kluisje aanzet. Je positie wordt op je telefoon gecontroleerd.",
+        "Sta meldingen en exacte locatie toe voor herinneringen bij afhaalpunten en opgeslagen plekken. De optie ‘Altijd’ is vrijwillig. Het systeem herkent aankomst op je apparaat. Ook voor het op afstand openen van een kluisje is je locatie nodig.",
         "Uitzondering: als je een kluisje op afstand opent, gaat je positie naar de vervoerder, omdat zijn dienst dat vereist."
       ]
     },
     {
       "h": "Kaarten",
       "p": [
-        "De kaarten en het zoeken naar plaatsen komen van Apple Kaarten. Om de route van een pakket te tonen, stuurt de app de plaatsnamen uit de geschiedenis van de zending daarheen, en als je je thuisadres instelt - het adres dat je typt. Het zendingnummer en je gegevens gaan niet mee.",
+        "Apple Kaarten ontvangt het gezochte adres of de locatie van de speld en plaatsnamen langs de route van het pakket. De app stuurt je trackingnummer of de zelfgekozen naam van de plek niet mee.",
         "Als je de navigatie naar een afhaalpunt start, gaat het adres daarvan naar de kaartenapp die je kiest."
       ]
     },
@@ -101,7 +101,7 @@
       },
       {
         "q": "Hoe werken de herinneringen om af te halen?",
-        "a": "De app herinnert je in drie situaties aan een pakket: als je in de buurt bent van de automaat of het afhaalpunt waar het klaarligt, als je thuiskomt en als de afhaaltermijn bijna verloopt. Je zet dit aan in Instellingen: Meldingen en Locatieherinneringen. Het systeem van je telefoon bewaakt de gebieden - de app volgt je positie niet en hoeft niet geopend te zijn."
+        "a": "Markeer in Instellingen een plek op de kaart, zoals thuis of werk, en geef die een naam. Bij aankomst krijg je een herinnering als er pakketten klaarliggen. Sta meldingen en exacte locatie toe voor herinneringen bij afhaalpunten en opgeslagen plekken. De optie ‘Altijd’ is vrijwillig."
       },
       {
         "q": "Kan ik pakketten van een gezinslid afhalen? (Pro)",
@@ -109,7 +109,7 @@
       },
       {
         "q": "Wat biedt Multi Parcels Pro?",
-        "a": "Pro biedt extra nummers en koppelingen. Volg pakketten gratis met 1 telefoonnummer, tot 3 vervoerderskoppelingen en locatieherinneringen. Het Pro-abonnement is optioneel. Als je in aanmerking komt, zijn de eerste 14 dagen gratis. Daarna brengt Apple het bedrag per maand of per jaar in rekening. Zeg minstens 24 uur voor afloop op via je Apple Account om verlenging te voorkomen."
+        "a": "Gratis krijg je één telefoonnummer, tot drie vervoerderskoppelingen, herinneringen bij afhaalpunten en één opgeslagen plek. Pro biedt extra nummers, koppelingen en plekken met een eigen naam. Het Pro-abonnement is optioneel. Als je in aanmerking komt, zijn de eerste 14 dagen gratis. Daarna brengt Apple het bedrag per maand of per jaar in rekening. Zeg minstens 24 uur voor afloop op via je Apple Account om verlenging te voorkomen."
       },
       {
         "q": "Een vervoerder vraagt me opnieuw in te loggen",

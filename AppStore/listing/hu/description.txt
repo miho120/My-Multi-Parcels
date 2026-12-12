@@ -1,10 +1,10 @@
-Kövesse több futárszolgálat csomagjait egy listán. Az automata közelében emlékeztetőt kap, az átvételi kódot pedig megtalálja az appban.
+Kövesse több futárszolgálat csomagjait egy listán. Nézze meg az átvételi kódokat, és kapjon emlékeztetőt az automatánál vagy a választott helyen.
 
 MIT TUD
 - Automatikus csomagkövetés a futárcégeknél lévő fiókokból - az új küldemények maguktól megjelennek
 - Több telefonszám egyszerre: magán, céges, családi - mindegyik saját névvel és színnel (Pro)
 - Emlékeztető, amikor olyan automata vagy átvételi pont mellett halad el, ahol csomag várja
-- Emlékeztető hazaérkezéskor, ha még vár valami átvételre
+- Átvételi emlékeztető mentett helyre, például otthonába vagy munkahelyére érkezéskor
 - Emlékeztető az átvételi határidő lejárta előtt
 - Átvételi kód és QR-kód mindig kéznél
 - Értesítés minden állapotváltozásról
@@ -20,7 +20,7 @@ Az app a lengyelországi csomagokhoz készült.
 Automatikusan, a fiók társítása után: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Csomagszám alapján: UPS és FedEx is.
 
-A Pro több számot és fiókot kínál. Kövessen csomagokat ingyen 1 telefonszámmal, legfeljebb 3 futárfiókkal és helyalapú emlékeztetőkkel.
+Ingyenesen egy telefonszám, legfeljebb három futárfiók, átvételi pontokhoz kötött emlékeztetők és egy mentett hely érhető el. A Pro további számokat, fiókokat és saját névvel ellátott helyeket kínál.
 
 A Pro-előfizetés választható. A jogosultaknak az első 14 nap ingyenes. Ezután az Apple a csomagtól függően havonta vagy évente számláz. A megújulás elkerüléséhez legalább 24 órával az időszak vége előtt mondja le Apple-fiókjában.
 

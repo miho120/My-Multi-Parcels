@@ -8,7 +8,7 @@ Adicione um número de telefone e depois inicie sessão numa transportadora. As 
 
 ## Como funcionam os lembretes de recolha?
 
-A aplicação envia um lembrete sobre a encomenda em três situações: quando está perto do cacifo ou do ponto de recolha onde ela está à espera, quando chega a casa e quando o prazo de recolha está a terminar. Ative os lembretes nas Definições: Notificações e Lembretes por localização. Quem vigia as zonas é o sistema do telemóvel - a aplicação não segue a sua posição e não precisa de estar aberta.
+Nas definições, marque um local no mapa, como a sua casa ou o trabalho, e dê-lhe um nome. À chegada, recebe um lembrete se houver encomendas para recolher. Permita notificações e localização exata para receber lembretes nos pontos de recolha e locais guardados. O acesso «Sempre» é opcional.
 
 ## Posso recolher as encomendas de um familiar? (Pro)
 
@@ -16,7 +16,7 @@ Sim, com o consentimento dessa pessoa. Adicione o número de telefone dela como 
 
 ## O que inclui o Multi Parcels Pro?
 
-O Pro permite mais números e contas. Siga encomendas grátis com 1 número, até 3 contas de transportadoras e lembretes por localização. A assinatura Pro é opcional. Se for elegível, os primeiros 14 dias são gratuitos. Depois a Apple cobra mensal ou anualmente conforme o plano. Para evitar a renovação, cancele na sua conta Apple pelo menos 24 horas antes do fim do período.
+A versão gratuita inclui um número de telefone, até três contas de transportadoras, lembretes nos pontos de recolha e um local guardado. O Pro permite mais números, contas e locais com nomes próprios. A assinatura Pro é opcional. Se for elegível, os primeiros 14 dias são gratuitos. Depois a Apple cobra mensal ou anualmente conforme o plano. Para evitar a renovação, cancele na sua conta Apple pelo menos 24 horas antes do fim do período.
 
 ## A transportadora pede para iniciar sessão novamente
 

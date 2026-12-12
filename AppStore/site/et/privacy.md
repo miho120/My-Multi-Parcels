@@ -8,7 +8,7 @@ Rakendusel pole oma serverit ega reklaame. Arendajal pole juurdepääsu sinu pak
 
 ## Mis jääb telefoni
 
-Telefoninumbrid ja nende nimed, pakkide loend koos ajalooga, seaded ja koduks märgitud koht on salvestatud sinu seadmesse.
+Seadmes hoitakse telefoninumbreid, pakkide ajalugu, seadeid ning salvestatud kohtade nimesid ja koordinaate.
 
 Vedajate kontode sisselogimisandmed on iOS-i võtmehoidjas ega lahku sellest seadmest.
 
@@ -24,13 +24,13 @@ Iga vedaja töötleb neid andmeid oma privaatsuspoliitika järgi.
 
 ## Asukoht
 
-Rakendus küsib asukohta ainult siis, kui lülitad sisse asukoha meeldetuletused (väljastuspunkti lähedal või koju jõudes) või kapi kaugavamise. Asukohta kontrollitakse telefonis.
+Väljastuskohtade ja salvestatud kohtade läheduses meeldetuletuste saamiseks luba märguanded ja täpne asukoht. Valik „Alati“ pole kohustuslik. Süsteem tuvastab saabumise seadmes. Ka kapi kaugavamine vajab asukohta.
 
 Erand: kui avad kapi eemalt, edastatakse sinu asukoht vedajale, sest tema teenus nõuab seda.
 
 ## Kaardid
 
-Kaardid ja kohaotsing pärinevad Apple Mapsist. Paki teekonna näitamiseks saadab rakendus sinna saadetise ajaloos olevate kohtade nimed ja kodu määramisel sinu sisestatud aadressi. Saadetise numbrit ega sinu andmeid kaasa ei panda.
+Apple Maps saab otsitava aadressi või kaardinõela asukoha ja pakiteele jäävate asulate nimed. Rakendus ei lisa jälgimisnumbrit ega kohale antud nime.
 
 Kui alustad navigeerimist väljastuspunkti, edastatakse selle aadress sinu valitud kaardirakendusele.
 

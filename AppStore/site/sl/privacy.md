@@ -8,7 +8,7 @@ Aplikacija nima lastnega strežnika ali oglasov. Razvijalec nima dostopa do vaš
 
 ## Kaj ostane v telefonu
 
-Telefonske številke in njihova imena, seznam paketov z zgodovino, nastavitve in lokacija, označena kot dom, so shranjeni v vaši napravi.
+Naprava hrani telefonske številke, zgodovino paketov, nastavitve ter imena in koordinate shranjenih krajev.
 
 Prijavni podatki za račune pri prevoznikih so v verigi ključev sistema iOS in te naprave ne zapustijo.
 
@@ -24,13 +24,13 @@ Vsak prevoznik te podatke obdeluje po svojem pravilniku o zasebnosti.
 
 ## Lokacija
 
-Aplikacija zaprosi za dostop do lokacije samo, če vklopite lokacijske opomnike (v bližini prevzemne točke ali ob vrnitvi domov) ali odpiranje predala na daljavo. Položaj se preverja v telefonu.
+Za opomnike pri prevzemnih točkah in shranjenih krajih dovolite obvestila in natančno lokacijo. Dostop »Vedno« je izbiren. Sistem zazna prihod v napravi. Tudi za odpiranje na daljavo je potrebna lokacija.
 
 Izjema: ko predal odpirate na daljavo, se vaš položaj pošlje prevozniku, ker to zahteva njegova storitev.
 
 ## Zemljevidi
 
-Zemljevidi in iskanje krajev prihajajo iz Applovih Zemljevidov. Da prikaže pot paketa, aplikacija tja pošlje imena krajev iz zgodovine pošiljke, ko nastavljate dom, pa naslov, ki ga vnesete. Številke pošiljke in vaših podatkov ne priloži.
+Zemljevidi Apple prejmejo iskani naslov ali položaj oznake in imena krajev na poti paketa. Aplikacija ne pošlje številke za sledenje ali imena, ki ste ga dali kraju.
 
 Ko zaženete navigacijo do prevzemne točke, se njen naslov posreduje aplikaciji z zemljevidi, ki jo izberete.
 

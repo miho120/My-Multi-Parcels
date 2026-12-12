@@ -23,7 +23,11 @@ Użytkownik może skorzystać z oferty wstępnej raz w całej grupie. O dostępn
 | --- | --- |
 | Dodaj pierwszy numer i trzy integracje. | Bez ekranu zakupu. |
 | Spróbuj dodać drugi numer lub czwartą integrację. | Pojawia się Pro. Zamknięcie arkusza pozostawia dotychczasowe dane. |
-| Włącz przypomnienia o miejscu w samouczku i ustawieniach bez subskrypcji. | Nie pojawia się Pro. Oba przypomnienia działają także po wygaśnięciu planu. |
+| W samouczku włącz powiadomienia i dokładną lokalizację podczas używania aplikacji. Pomiń zgodę „Zawsze”. | Możesz ukończyć samouczek. Zgoda „Zawsze” jest opcjonalna. |
+| Bez subskrypcji włącz przypomnienia przy punkcie odbioru. | Funkcja pozostaje bezpłatna niezależnie od liczby zapisanych miejsc. |
+| W ustawieniach przypomnień zapisz miejsce, nadaj mu nazwę i ustaw promień. Spróbuj dodać drugie. | Pierwsze miejsce można dodawać i edytować za darmo. Przy próbie dodania drugiego otwiera się Pro. |
+| Z Pro dodaj kolejne miejsca z różnymi nazwami i promieniami. | Po zapisaniu ósmego miejsca przycisk dodawania znika. Po usunięciu jednego z miejsc pojawia się ponownie. |
+| Doprowadź do wygaśnięcia Pro z kilkoma miejscami. Przywróć aktywną subskrypcję. | Bez Pro działa pierwsze miejsce i nadal działają przypomnienia przy punktach odbioru. Pozostałe miejsca zostają na urządzeniu i znów działają po przywróceniu Pro. |
 | Otwórz Pro w ustawieniach i przełącz okres rozliczeniowy. | Zmieniają się cena całego okresu oraz kwota po 14 dniach. |
 | Anuluj zakup w oknie Apple. | Dostęp pozostaje bezpłatny. Ponowienie zakupu jest możliwe. |
 | Przetestuj „Poproś o zakup” (*Ask to Buy*). | Do akceptacji brak dostępu. Zatwierdzenie w menedżerze transakcji odblokowuje Pro. |

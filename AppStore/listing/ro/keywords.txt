@@ -1,1 +1,1 @@
-curier,awb,livrare,comanda,comenzi,pachet,pachete,retur,cod,ridicare,verificare,urmarire,polonia
+curier,livrare,comandă,pachet,retur,cod,ridicare,verificare,polonia,locker,transport,notificare

@@ -127,11 +127,12 @@ struct PlaceSettingsPage: View {
     @Environment(LocationService.self) private var location
     @Environment(\.openURL) private var openURL
 
-    /// Otwiera ekran domu bez dotykania wiersza (tryb demo — zrzuty ekranu w CI).
-    @State private var showsHome: Bool = false
+    @State private var editor: HomePlaceScreen.Target?
+    @State private var showsPro = false
+    @State private var pendingRemoval: SavedPlace?
 
     private var remindersOn: Bool {
-        store.settings.nearPickupReminderEnabled || store.settings.homeReminderEnabled
+        store.settings.nearPickupReminderEnabled || (store.settings.homeReminderEnabled && !store.savedPlaces.isEmpty)
     }
 
     var body: some View {
@@ -146,6 +147,10 @@ struct PlaceSettingsPage: View {
                     locationLevelRows
                 } header: {
                     DSSectionLabel(title: L("Dostęp do lokalizacji"))
+                } footer: {
+                    if location.access == .allowed, !location.isAlways {
+                        Text(L("Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny."))
+                    }
                 }
                 .dsFormRow()
             }
@@ -167,42 +172,129 @@ struct PlaceSettingsPage: View {
             }
             .dsFormRow()
 
-            Section {
-                Toggle(L("Po powrocie do domu"), isOn: placeBinding(\.homeReminderEnabled))
-                if store.settings.homeReminderEnabled {
-                    NavigationLink {
-                        HomePlaceScreen()
-                    } label: {
-                        LabeledContent(L("Dom")) {
-                            HStack(spacing: 4) {
-                                Text(homeText)
-                                    .lineLimit(1)
-                                if store.homePlace != nil {
-                                    // Promień ustawia się na mapie razem z pinezką; tu widać tylko, jaki jest.
-                                    Text("· " + Phrases.distance(Double(store.settings.homeRadius)))
-                                        .fixedSize()
-                                }
-                            }
-                            .foregroundStyle(store.homePlace == nil ? DS.amberText : DS.text2)
-                        }
-                    }
-                }
-            } header: {
-                DSSectionLabel(title: L("Dom"))
-            } footer: {
-                Text(L("Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu."))
-            }
-            .dsFormRow()
+            savedPlacesSection
         }
         .dsForm()
         .navigationTitle(SettingsPage.places.title)
         .navigationBarTitleDisplayMode(.inline)
-        .navigationDestination(isPresented: $showsHome) {
-            HomePlaceScreen()
+        .navigationDestination(item: $editor) { target in
+            HomePlaceScreen(target: target) {
+                if target == .add, store.savedPlaces.count == 1 {
+                    placeBinding(\.homeReminderEnabled).wrappedValue = true
+                }
+                editor = nil
+            }
+        }
+        .sheet(isPresented: $showsPro) {
+            ProPaywall(feature: .places)
+        }
+        .confirmationDialog(pendingRemoval?.displayName ?? "", isPresented: Binding(
+            get: { pendingRemoval != nil },
+            set: { if !$0 { pendingRemoval = nil } }
+        ), titleVisibility: .visible, presenting: pendingRemoval) { place in
+            Button(L("Usuń zapisane miejsce"), role: .destructive) {
+                store.removePlace(place.id)
+            }
+            Button(L("Anuluj"), role: .cancel) {}
         }
         .onChange(of: router.demoPresentation, initial: true) { _, name in
             if store.isDemo, let name, name.hasPrefix("settings-home") {
-                showsHome = true
+                editor = .first
+            }
+        }
+    }
+
+    private var savedPlacesSection: some View {
+        Section {
+            if !store.savedPlaces.isEmpty {
+                Toggle(L("Gdy dotrę na miejsce"), isOn: placeBinding(\.homeReminderEnabled))
+                ForEach(store.savedPlaces) { place in
+                    savedPlaceRow(place)
+                }
+            }
+            if store.savedPlaces.count < NotificationPlanner.maxSavedPlaces {
+                Button {
+                    if store.canAddPlace {
+                        editor = .add
+                    } else {
+                        showsPro = true
+                    }
+                } label: {
+                    HStack {
+                        Label(L("Dodaj miejsce"), systemImage: "plus.circle")
+                        Spacer()
+                        if !store.canAddPlace { ProBadge() }
+                    }
+                    .contentShape(Rectangle())
+                    .accessibilityElement(children: .combine)
+                }
+            }
+        } header: {
+            HStack {
+                DSSectionLabel(title: L("Zapisane miejsca"))
+                Spacer()
+                if store.hasPro {
+                    Text("\(store.savedPlaces.count) / \(NotificationPlanner.maxSavedPlaces)")
+                        .monospacedDigit()
+                }
+            }
+        } footer: {
+            VStack(alignment: .leading, spacing: 6) {
+                if !store.hasPro, store.savedPlaces.count > 1 {
+                    Text(L("W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane."))
+                }
+                Text(L("Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych miejsc. Adresy zostają tylko na tym urządzeniu."))
+            }
+        }
+        .dsFormRow()
+    }
+
+    /// Po wygaśnięciu Pro można nadal usunąć każde z miejsc, także nieaktywne.
+    private func savedPlaceRow(_ place: SavedPlace) -> some View {
+        let unlocked = store.canUsePlace(place.id)
+        return HStack(spacing: 10) {
+            Button {
+                if unlocked {
+                    editor = .edit(place.id)
+                } else {
+                    showsPro = true
+                }
+            } label: {
+                HStack(spacing: 10) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(place.displayName)
+                            .font(DSFont.rowTitle)
+                            .foregroundStyle(DS.text)
+                            .lineLimit(2)
+                        Text((place.label ?? L("Zapisana pozycja")) + " · " + Phrases.distance(Double(place.radius)))
+                            .font(DSFont.secondary)
+                            .foregroundStyle(DS.text2)
+                            .lineLimit(2)
+                    }
+                    Spacer(minLength: 0)
+                    if unlocked {
+                        Image(systemName: "chevron.right")
+                            .font(Font.caption.weight(.semibold))
+                            .foregroundStyle(DS.text3)
+                            .accessibilityHidden(true)
+                    } else {
+                        ProBadge()
+                    }
+                }
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+                .accessibilityElement(children: .combine)
+            }
+            .buttonStyle(.plain)
+            if !unlocked {
+                Button(role: .destructive) {
+                    pendingRemoval = place
+                } label: {
+                    Image(systemName: "trash")
+                        .frame(width: 44, height: 44)
+                }
+                .buttonStyle(.borderless)
+                .accessibilityLabel(Text(L("Usuń zapisane miejsce") + " · " + place.displayName))
             }
         }
     }
@@ -250,22 +342,17 @@ struct PlaceSettingsPage: View {
                 Text(location.isAlways ? L("Zawsze") : L("Podczas używania aplikacji"))
                     .foregroundStyle(DS.text2)
             }
-            if !location.isAlways {
+            if !location.isAlways, location.isPrecise {
                 Button {
                     // System pyta o „Zawsze” tylko raz — potem zostaje zmiana w Ustawieniach.
                     if !location.requestAlwaysAccess(), let url = URL(string: UIApplication.openSettingsURLString) {
                         openURL(url)
                     }
                 } label: {
-                    Label(L("Zezwalaj zawsze"), systemImage: "location.fill")
+                    Label(location.canRequestAlways ? L("Zezwalaj zawsze") : L("Otwórz ustawienia systemu"), systemImage: "location.fill")
                 }
             }
         }
-    }
-
-    private var homeText: String {
-        guard let home = store.homePlace else { return L("Nie ustawiono") }
-        return home.label ?? L("Zapisana pozycja")
     }
 
     /// Przełącznik przypomnienia o miejscu: przy włączeniu od razu prosi o zgodę na lokalizację.

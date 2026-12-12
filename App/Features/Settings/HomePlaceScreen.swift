@@ -5,7 +5,7 @@ import UIKit
 import ParcelKit
 import ParcelAppCore
 
-/// Miejsce „dom” dla przypomnienia po powrocie: pinezka na mapie z okręgiem okolicy.
+/// Nazwane miejsce przypomnienia: pinezka na mapie z okręgiem okolicy.
 ///
 /// Pinezka stoi zawsze na środku mapy — ustawia się ją, przesuwając mapę, dotykając miejsca, wybierając adres
 /// z podpowiedzi albo bieżącą pozycję telefonu. Nic nie zapisuje się samo: przesuwanie mapy to tylko oglądanie,
@@ -17,10 +17,17 @@ import ParcelAppCore
 /// adresu albo „Anuluj” czeka, aż klawiatura zjedzie, i ustawia kadr od nowa.
 /// Miejsce zostaje wyłącznie na tym urządzeniu — nie trafia do iCloud ani do eksportu konfiguracji.
 struct HomePlaceScreen: View {
+    enum Target: Hashable {
+        case first
+        case add
+        case edit(String)
+    }
+
     @Environment(AppStore.self) private var store
     @Environment(AppRouter.self) private var router
     @Environment(LocationService.self) private var location
     @Environment(\.openURL) private var openURL
+    @Environment(\.dismiss) private var dismiss
     @Environment(\.motionEnabled) private var motionEnabled
     @Environment(\.verticalSizeClass) private var verticalSizeClass
 
@@ -71,12 +78,29 @@ struct HomePlaceScreen: View {
     @State private var message: String?
     @State private var offersSystemSettings: Bool = false
     @State private var savedCount: Int = 0
+    @State private var placeName = ""
+    @State private var showsDeleteConfirmation = false
+    @State private var showsPro = false
+    private let target: Target
 
     /// Wywoływane po zapisaniu miejsca — samouczek zamyka wtedy arkusz z mapą.
     private let onSaved: (() -> Void)?
 
-    init(onSaved: (() -> Void)? = nil) {
+    init(target: Target = .first, onSaved: (() -> Void)? = nil) {
+        self.target = target
         self.onSaved = onSaved
+    }
+
+    private var saved: SavedPlace? {
+        switch target {
+        case .first: return store.homePlace
+        case .add: return nil
+        case .edit(let id): return store.savedPlaces.first { $0.id == id }
+        }
+    }
+
+    private var trimmedName: String {
+        placeName.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     /// Tyle sekund mapa może jechać do ustawionego miejsca (animacja z zapasem).
@@ -99,7 +123,8 @@ struct HomePlaceScreen: View {
     }
 
     private var hasChanges: Bool {
-        HomePlacePicker.hasChanges(saved: store.homePlace, savedRadius: store.settings.homeRadius, center: center, radius: radius)
+        trimmedName != saved?.displayName ||
+            HomePlacePicker.hasChanges(saved: saved, savedRadius: saved?.radius ?? radius, center: center, radius: radius)
     }
 
     /// Opis adresu tylko wtedy, gdy nadal dotyczy miejsca pod pinezką.
@@ -118,6 +143,7 @@ struct HomePlaceScreen: View {
         GeometryReader { proxy in
             layout {
                 VStack(spacing: 0) {
+                    nameBar
                     searchBar
                     mapArea
                         .accessibilityHidden(isSearching)
@@ -131,7 +157,7 @@ struct HomePlaceScreen: View {
         .overlay(alignment: .topLeading) {
             if isSearching {
                 suggestions
-                    .padding(.top, Self.searchBarHeight)
+                    .padding(.top, Self.searchBarHeight * 2)
                     .frame(width: wide && mapSize.width > 0 ? mapSize.width : nil)
                     .transition(.opacity)
             }
@@ -146,21 +172,31 @@ struct HomePlaceScreen: View {
         }
         .dsScreenBackground()
         .tint(DS.accentFill)
-        .navigationTitle(L("Dom"))
+        .navigationTitle(saved?.displayName ?? L("Dodaj miejsce"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if store.homePlace != nil {
+            if let saved {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(role: .destructive) {
-                        store.setHomePlace(nil)
+                        showsDeleteConfirmation = true
                     } label: {
                         Image(systemName: "trash")
                     }
                     .accessibilityLabel(Text(L("Usuń zapisane miejsce")))
+                    .confirmationDialog(saved.displayName, isPresented: $showsDeleteConfirmation, titleVisibility: .visible) {
+                        Button(L("Usuń zapisane miejsce"), role: .destructive) {
+                            store.removePlace(saved.id)
+                            dismiss()
+                        }
+                        Button(L("Anuluj"), role: .cancel) {}
+                    }
                 }
             }
         }
-        .alert(L("Dom"), isPresented: messageBinding) {
+        .sheet(isPresented: $showsPro) {
+            ProPaywall(feature: .places)
+        }
+        .alert(saved?.displayName ?? L("Dodaj miejsce"), isPresented: messageBinding) {
             if offersSystemSettings {
                 Button(L("Otwórz ustawienia systemu")) {
                     if let url = URL(string: UIApplication.openSettingsURLString) {
@@ -251,6 +287,24 @@ struct HomePlaceScreen: View {
     }
 
     // MARK: Wyszukiwanie adresu
+
+    private var nameBar: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "pencil")
+                .foregroundStyle(DS.text3)
+                .accessibilityHidden(true)
+            TextField(L("Nazwa miejsca"), text: $placeName)
+                .submitLabel(.done)
+                .accessibilityLabel(Text(L("Nazwa miejsca")))
+        }
+        .font(DSFont.rowTitle)
+        .padding(.horizontal, 12)
+        .frame(height: Self.searchFieldHeight)
+        .background(DS.fill, in: RoundedRectangle(cornerRadius: DS.controlRadius, style: .continuous))
+        .padding(.horizontal, DS.margin)
+        .padding(.vertical, 8)
+        .disabled(isSearching)
+    }
 
     private var searchBar: some View {
         HStack(spacing: 12) {
@@ -528,7 +582,7 @@ struct HomePlaceScreen: View {
     private var panel: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .top, spacing: 10) {
-                Image(systemName: "house.fill")
+                Image(systemName: "mappin")
                     .font(DSFont.body)
                     .foregroundStyle(DS.text2)
                     .frame(width: 30, height: 30)
@@ -549,7 +603,7 @@ struct HomePlaceScreen: View {
             }
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    Text(L("Odległość od domu"))
+                    Text(L("Odległość od miejsca"))
                         .font(DSFont.body)
                         .foregroundStyle(DS.text)
                     Spacer(minLength: 8)
@@ -565,7 +619,7 @@ struct HomePlaceScreen: View {
                                reframeForRadius()
                            }
                        })
-                .accessibilityLabel(Text(L("Odległość od domu")))
+                .accessibilityLabel(Text(L("Odległość od miejsca")))
                 .accessibilityValue(Text(Phrases.distance(Double(radius))))
             }
             .selectionHaptics(trigger: radius)
@@ -575,7 +629,7 @@ struct HomePlaceScreen: View {
                 Text(L("Zapisz"))
             }
             .buttonStyle(DSButtonStyle(kind: .primary))
-            .disabled(!hasChanges || !canPlace)
+            .disabled(!hasChanges || !canPlace || trimmedName.isEmpty)
         }
         .padding(.horizontal, DS.margin)
         .padding(.top, 14)
@@ -583,7 +637,7 @@ struct HomePlaceScreen: View {
     }
 
     private var placeTitle: String {
-        if !hasChanges, let saved = store.homePlace {
+        if !hasChanges, let saved {
             return saved.label ?? L("Zapisana pozycja")
         }
         if !canPlace, !hasAnchor {
@@ -617,8 +671,9 @@ struct HomePlaceScreen: View {
     private func start() {
         guard !didStart else { return }
         startedAt = Date()
-        radiusStep = Double(HomePlacePicker.radiusIndex(for: store.settings.homeRadius))
-        if let home = store.homePlace {
+        placeName = saved?.displayName ?? (store.savedPlaces.isEmpty ? L("Dom") : "")
+        radiusStep = Double(HomePlacePicker.radiusIndex(for: saved?.radius ?? store.settings.homeRadius))
+        if let home = saved {
             pin.place(at: home.location)
             label = home.label
             labelPoint = home.location
@@ -640,7 +695,7 @@ struct HomePlaceScreen: View {
     private func showCurrentLocationQuietly() async {
         guard let fix = await location.currentFix(accuracy: 100, timeout: 6), fix.accuracy <= 500 else { return }
         // Użytkownik mógł w tym czasie sam wybrać miejsce — wtedy mapa zostaje tam, gdzie ją ustawił.
-        guard !hasAnchor, store.homePlace == nil else { return }
+        guard !hasAnchor, saved == nil else { return }
         hasAnchor = true
         move(to: fix.location, reframe: true)
     }
@@ -816,23 +871,30 @@ struct HomePlaceScreen: View {
     /// Miejsce zapisane, zanim adres zdążył się ustalić, dostaje go po fakcie. Opisu wybranego świadomie
     /// (adres z podpowiedzi, wcześniejszy zapis) nic nie nadpisuje bez „Zapisz”.
     private func adoptLabel(_ text: String?, for point: GeoPoint) {
-        guard let text, let saved = store.homePlace, saved.label == nil || saved.label == L("Zapisana pozycja") else { return }
+        guard let text, var saved, saved.label == nil || saved.label == L("Zapisana pozycja") else { return }
         guard saved.location.distance(to: point) <= HomePlacePicker.moveTolerance else { return }
-        store.setHomePlace(SavedPlace(location: saved.location, label: text, savedAt: saved.savedAt))
+        saved.label = text
+        store.savePlace(saved)
     }
 
     // MARK: Akcje
 
     private func save() {
-        guard canPlace, center.isValid else { return }
-        let text: String = shownLabel ?? L("Zapisana pozycja")
-        let meters: Int = radius
-        store.setHomePlace(SavedPlace(location: center, label: text, savedAt: Date()))
-        store.updateSettings { settings in
-            settings.homeRadius = meters
+        guard canPlace, center.isValid, !trimmedName.isEmpty else { return }
+        // Subskrypcja mogła wygasnąć już po otwarciu mapy.
+        guard saved.map({ store.canUsePlace($0.id) }) ?? store.canAddPlace else {
+            showsPro = true
+            return
+        }
+        let name = trimmedName == L("Dom") ? "" : trimmedName
+        let place = SavedPlace(location: center, label: shownLabel, savedAt: Date(),
+                               id: saved?.id ?? UUID().uuidString, name: name, radius: radius)
+        guard store.savePlace(place) else {
+            message = L("To miejsce jest już na liście.")
+            return
         }
         savedCount += 1
-        onSaved?()
+        if let onSaved { onSaved() } else { dismiss() }
     }
 
     /// Lista podpowiedzi zasłania mapę; od tej chwili mapa jest poza grą aż do końca wyszukiwania.

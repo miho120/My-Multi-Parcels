@@ -1,2 +1,2 @@
-- Suivez les colis de plusieurs transporteurs sur une seule liste. Recevez un rappel près de la consigne et retrouvez le code de retrait dans l’app.
-- Le choix du pays et le contact sont dans les réglages.
+- Dans les réglages, indiquez un lieu sur la carte, par exemple votre domicile ou votre bureau, et nommez-le. À votre arrivée, un rappel vous signale les colis à retirer.
+- La version gratuite inclut un numéro de téléphone, jusqu’à trois comptes transporteur, les rappels aux points de retrait et un lieu enregistré. Pro ajoute des numéros, des comptes et des lieux personnalisés.

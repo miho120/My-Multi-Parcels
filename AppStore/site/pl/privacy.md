@@ -8,7 +8,7 @@ Aplikacja nie ma własnego serwera ani reklam. Twórca nie ma dostępu do Twoich
 
 ## Co zostaje na telefonie
 
-Numery telefonów i ich nazwy, lista paczek z historią, ustawienia i miejsce oznaczone jako dom są zapisane na Twoim urządzeniu.
+Numery telefonów, historia paczek, ustawienia oraz nazwy i współrzędne zapisanych miejsc pozostają na urządzeniu.
 
 Loginy do kont przewoźników są w pęku kluczy iOS i nie opuszczają tego urządzenia.
 
@@ -24,13 +24,13 @@ Każdy przewoźnik przetwarza te dane według własnej polityki prywatności.
 
 ## Lokalizacja
 
-Aplikacja pyta o lokalizację tylko wtedy, gdy włączysz przypomnienia o miejscu (w pobliżu punktu odbioru albo po powrocie do domu) albo zdalne otwieranie skrytki. Położenie jest sprawdzane na telefonie.
+Zezwól na powiadomienia i dokładną lokalizację, aby korzystać z przypomnień przy punktach odbioru i zapisanych miejscach. Dostęp „Zawsze” jest opcjonalny. System rozpoznaje wejście w obszar na urządzeniu. Zdalne otwieranie skrytki także wymaga lokalizacji.
 
 Wyjątek: gdy zdalnie otwierasz skrytkę, Twoje położenie trafia do przewoźnika, bo wymaga tego jego usługa.
 
 ## Mapy
 
-Mapy i wyszukiwanie miejsc pochodzą z Map Apple. Żeby pokazać trasę paczki, aplikacja wysyła tam nazwy miejscowości z historii przesyłki, a gdy ustawiasz dom - adres, który wpiszesz. Nie dołącza numeru przesyłki ani Twoich danych.
+Mapy Apple otrzymują wyszukiwany adres lub położenie pinezki oraz nazwy miejscowości z trasy paczki. Aplikacja nie dołącza numeru przesyłki ani własnej nazwy miejsca.
 
 Gdy uruchamiasz nawigację do punktu odbioru, jego adres trafia do aplikacji z mapami, którą wybierzesz.
 

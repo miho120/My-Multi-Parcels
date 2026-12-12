@@ -92,8 +92,6 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 The app doesn’t have location access, so it can’t check that you’re at the parcel locker.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 The app doesn’t have location access. Turn it on in system settings or enter an address.
-Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-The app will remind you about a waiting parcel when you’re near the pickup point or get back home.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 The app uses your phone’s language or, if it doesn’t support it, English.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -250,6 +248,8 @@ Data nadania
 Date sent
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 No status source is available for this parcel. You can check it on the carrier’s website.
+Do %@ zapisanych miejsc
+Up to %@ saved places
 Do nadania
 To send
 Do odbioru
@@ -258,6 +258,8 @@ Dodaj
 Add
 Dodaj do moich paczek
 Add to my parcels
+Dodaj miejsce
+Add place
 Dodaj numer
 Add number
 Dodaj numer i zaloguj się do przewoźnika.
@@ -302,6 +304,8 @@ Doręczono
 Delivered
 Dostaniesz powiadomienie, gdy kurier wyjedzie, paczka trafi do automatu albo kończy się termin odbioru.
 You’ll get a notification when the courier sets off, a parcel reaches a parcel locker or a pickup deadline is running out.
+Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.
+Get a reminder near a pickup point or a place you choose. Saved addresses stay on this device.
 Dostarczona
 Delivered
 Dostawa: %@
@@ -348,6 +352,8 @@ GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS rejected the login (%@) - try again
 Gdy aplikacja jest otwarta
 While the app is open
+Gdy dotrę na miejsce
+When I arrive
 Gotowa do odbioru
 Ready for pickup
 Gotowa do odbioru w automacie
@@ -604,6 +610,8 @@ Nawiguj w aplikacji
 Navigate with
 Nazwa
 Name
+Nazwa miejsca
+Place name
 Nazwa paczki
 Parcel name
 Nazwa pojawia się przy paczkach jako znacznik z kolorową kropką.
@@ -806,8 +814,8 @@ Odebrana w punkcie
 Collected at pickup point
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Collected. The parcel moves to History and doesn’t clutter your list.
-Odległość od domu
-Distance from home
+Odległość od miejsca
+Distance from place
 Odległość od punktu
 Distance from pickup point
 Odmowa przyjęcia
@@ -826,8 +834,6 @@ Ogranicz animacje
 Reduce motion
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 System dialogs (permissions, the share sheet) use the language set for the app in iPhone Settings.
-Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
-The system watches the areas: the app doesn’t track your position. Your home address stays on this device only.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Optional. App credentials from developer.ups.com (Tracking product). UPS only issues them to holders of a shipper account number.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -950,8 +956,6 @@ Po 5 minutach
 After 5 minutes
 Po minucie
 After 1 minute
-Po powrocie do domu
-When you get home
 Po wyłączeniu zamiast logo przewoźnika zobaczysz kafelek z jego skrótem. Zmiana jest widoczna po ponownym otwarciu ekranu.
 When this is off, you’ll see a tile with the carrier’s abbreviation instead of its logo. The change shows after you reopen the screen.
 Pobranie
@@ -1144,8 +1148,6 @@ Przypomnienia o miejscu włączysz w Ustawieniach
 Turn on location reminders later in Settings
 Przypomnienie o czekającej paczce
 Reminder about a waiting parcel
-Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
-A reminder about waiting parcels when you get back home. The system watches the areas: the app doesn’t track your position and doesn’t need to be open. Precise location access “While Using the App” is enough, and you can grant “Always” if you prefer. Once a parcel is collected, the reminder disappears at the next parcel check. Your home address stays on this device only.
 Przypomnienie o terminie odbioru
 Pickup deadline reminder
 Przypomnienie, gdy znajdziesz się w pobliżu punktu, w którym czeka paczka. Położenie punktu podają InPost, DHL, DPD i Allegro. Przy jeździe samochodem wybierz większą odległość, bo system zauważa wjazd w okolicę z opóźnieniem.
@@ -1154,6 +1156,8 @@ Przypomnij przed terminem
 Remind before deadline
 Przypomnij przed wygaśnięciem buildu
 Remind before build expires
+Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych miejsc. Adresy zostają tylko na tym urządzeniu.
+We’ll remind you about waiting parcels when you reach one of your saved places. Addresses stay on this device only.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Touch and hold an empty area on the Home Screen.
 Przywróć zakupy
@@ -1344,6 +1348,8 @@ Termin odbioru minął
 Pickup deadline has passed
 Test połączeń
 Connection test
+To miejsce jest już na liście.
+This place is already on the list.
 To nie jest paczka udostępniona z Multi Parcels.
 This isn’t a parcel shared from Multi Parcels.
 To przykładowa paczka. Dotknij jej, żeby przesunąć ją do następnego etapu.
@@ -1418,6 +1424,8 @@ Upłynął termin odbioru paczki magazynowanej
 Pickup deadline for stored parcel passed
 Ustalam Twoją pozycję…
 Finding your position…
+Ustaw przypomnienia w domu i w pracy.
+Set reminders for both home and work.
 Ustawienia
 Settings
 Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
@@ -1486,12 +1494,14 @@ W transporcie
 In transit
 W trasie
 In transit
-W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
-The free plan includes 1 phone number, 3 integrations and location reminders.
+W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
+The free plan uses the first place. Your other places stay saved.
 Warunki użytkowania
 Terms of use
 Wersja
 Version
+Wersja bezpłatna obejmuje 1 numer telefonu, 3 integracje, 1 zapisane miejsce i przypomnienia przy punktach odbioru.
+The free plan includes 1 phone number, 3 integrations, 1 saved place and reminders near pickup points.
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
 The widget shows the same as the “Active” list: no hidden parcels and none from numbers that are turned off.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
@@ -1502,8 +1512,8 @@ Więcej
 More
 Więcej niż 3 integracje
 More than 3 integrations
-Więcej numerów telefonu i integracji
-More phone numbers and integrations
+Więcej numerów, integracji i zapisanych miejsc
+More phone numbers, integrations and saved places
 Wpisz kod z SMS-a
 Enter the SMS code
 Wpisz numer przesyłki
@@ -1560,6 +1570,8 @@ Wymagane ponowne logowanie
 You need to log in again
 Wypróbuj za darmo przez 14 dni
 Try free for 14 days
+Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.
+Precise location while using the app is enough. “Always” access is optional.
 Wysyłam
 Sending
 Wysyłam polecenie do %@…
@@ -1648,6 +1660,8 @@ Zamówienie złożone
 Order placed
 Zapisana pozycja
 Saved position
+Zapisane miejsca
+Saved places
 Zapisane miejsce
 Saved place
 Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów. „WWW” to strona przewoźnika otwarta do śledzenia po numerze.
@@ -1782,6 +1796,8 @@ grudnia
 December
 iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
 iCloud stores your numbers, aliases, settings, account list and manually added parcels. Login tokens never leave this device’s keychain, so on a new phone you’ll need to log in to your carriers again.
+iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
+iOS monitors the area even when the app is closed. Precise location while using the app is enough. You can also choose “Always”.
 inny adres tokenów: %@
 different token address: %@
 jutro

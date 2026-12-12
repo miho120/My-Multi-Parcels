@@ -1,1 +1,1 @@
-Paziņojumi un saņemšanas kodi
+Sūtījumi un saņemšanas kodi

@@ -1,2 +1,2 @@
-- Track parcels from different carriers in one list. Get a reminder when you pass the locker and find your pickup code in the app.
-- Find the country selector and contact option in Settings.
+- In Settings, mark a place on the map, such as home or work, and give it a name. When you arrive, you’ll get a reminder if a parcel is waiting for pickup.
+- The free plan includes one phone number, up to three carrier connections, pickup point reminders and one saved place. Pro adds more numbers, connections and named places.

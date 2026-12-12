@@ -1,10 +1,10 @@
-Sledujte zásielky rôznych dopravcov v jednom zozname. Pri balíkomate dostanete pripomienku a v aplikácii nájdete kód na vyzdvihnutie.
+Sledujte zásielky rôznych dopravcov v jednom zozname. Nájdite kódy na vyzdvihnutie a dostávajte pripomienky pri balíkomate alebo na zvolenom mieste.
 
 ČO DOKÁŽE
 - Automatické sledovanie zásielok z účtov u dopravcov - nové zásielky sa zobrazia samy
 - Viac telefónnych čísel naraz: súkromné, firemné, rodinné - každé s vlastným názvom a farbou (Pro)
 - Pripomienka, keď idete okolo balíkomatu alebo výdajného miesta, kde čaká zásielka
-- Pripomienka pri návrate domov, ak niečo ešte čaká na vyzdvihnutie
+- Pripomienky vyzdvihnutia pri príchode na uložené miesto, napríklad domov alebo do práce
 - Pripomienka pred koncom termínu vyzdvihnutia
 - Výdajný kód a QR kód vždy poruke
 - Hlásenie o každej zmene stavu zásielky
@@ -20,7 +20,7 @@ Aplikácia je zameraná na zásielky v Poľsku.
 Automaticky, po pripojení účtu: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Podľa čísla zásielky: aj UPS a FedEx.
 
-Pro pridáva ďalšie čísla a účty. Sledujte zásielky zadarmo s 1 číslom, až 3 účtami u dopravcov a pripomienkami podľa polohy.
+Zadarmo získate jedno telefónne číslo, až tri účty u dopravcov, pripomienky pri výdajných miestach a jedno uložené miesto. Pro pridáva ďalšie čísla, účty a pomenované miesta.
 
 Predplatné Pro je voliteľné. Ak máte na ponuku nárok, získate 14 dní zadarmo. Potom Apple účtuje poplatok mesačne alebo ročne podľa programu. Obnoveniu zabránite zrušením predplatného v účte Apple aspoň 24 hodín pred koncom obdobia.
 

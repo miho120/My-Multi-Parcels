@@ -103,8 +103,18 @@ public final class AppStore {
     public private(set) var lastRefreshAt: Date?
     public private(set) var searchText = ""
     public private(set) var apiKeys: APIKeys
-    /// Dom użytkownika — dla przypomnienia po powrocie. Zapisany tylko na tym urządzeniu.
-    public private(set) var homePlace: SavedPlace?
+    /// Kolejność zapisu określa, które miejsce pozostaje aktywne po wygaśnięciu Pro.
+    public private(set) var savedPlaces: [SavedPlace]
+    public var homePlace: SavedPlace? { savedPlaces.first }
+    public var canAddPlace: Bool {
+        savedPlaces.isEmpty || (hasPro && savedPlaces.count < NotificationPlanner.maxSavedPlaces)
+    }
+
+    public func canUsePlace(_ id: String) -> Bool {
+        guard let index = savedPlaces.firstIndex(where: { $0.id == id }) else { return false }
+        return index == 0 || hasPro
+    }
+
     /// Miejsca z tras paczek rozpoznane przez geokoder (zagraniczne miejscowości). Tylko na tym urządzeniu.
     public private(set) var placeBook: PlaceBook
     /// Ustawienia tego urządzenia (blokada, język, samouczek) — poza synchronizacją iCloud.
@@ -162,7 +172,21 @@ public final class AppStore {
 
     /// Miejsca użytkownika. Osobny plik, bo nie należą do konfiguracji synchronizowanej przez iCloud.
     struct LocalPlaces: Codable {
-        var home: SavedPlace?
+        // Format sprzed wprowadzenia listy. Promień był wówczas w ustawieniach.
+        struct LegacyHome: Codable {
+            var location: GeoPoint
+            var label: String?
+            var savedAt: Date
+        }
+        var home: LegacyHome?
+        var places: [SavedPlace]?
+
+        func decoded(legacyRadius: Int) -> [SavedPlace] {
+            if let places { return places }
+            guard let home else { return [] }
+            return [SavedPlace(location: home.location, label: home.label, savedAt: home.savedAt,
+                               id: "home", radius: legacyRadius)]
+        }
     }
 
     struct LocalState: Codable {
@@ -197,10 +221,12 @@ public final class AppStore {
             log = []
         }
         apiKeys = deps.secrets.apiKeys()
+        var migratedHome = false
         if let data = deps.files.read(Self.placesFile), let decoded = try? AppJSON.decode(LocalPlaces.self, from: data) {
-            homePlace = decoded.home
+            savedPlaces = decoded.decoded(legacyRadius: state.config.settings.value.homeRadius)
+            migratedHome = decoded.home != nil && decoded.places == nil
         } else {
-            homePlace = nil
+            savedPlaces = []
         }
         if let data = deps.files.read(Self.placeBookFile), let decoded = try? AppJSON.decode(PlaceBook.self, from: data) {
             placeBook = decoded
@@ -208,6 +234,8 @@ public final class AppStore {
             placeBook = PlaceBook()
         }
         device = DeviceSettings.load(from: deps.files)
+        // Późniejsze scalenie ustawień iCloud nie może zmienić promienia po ponownym uruchomieniu.
+        if migratedHome { savePlaces() }
         reconcileAccountStates()
         reindex()
         rebuild()
@@ -223,7 +251,11 @@ public final class AppStore {
 
     public var accounts: [CarrierAccount] { config.accounts.items }
     public var manualParcels: [ManualParcel] { config.manual.items }
-    public var settings: AppSettings { config.settings.value }
+    public var settings: AppSettings {
+        var settings = config.settings.value
+        if let homePlace { settings.homeRadius = homePlace.radius }
+        return settings
+    }
     public var listPrefs: ListPreferences { config.listPrefs.value }
     public var overrides: [String: ParcelOverride] { overridesByID }
 
@@ -691,13 +723,23 @@ public final class AppStore {
     }
 
     public func updateSettings(_ change: (inout AppSettings) -> Void) {
-        var settings = config.settings.value
+        var settings = self.settings
         change(&settings)
-        guard settings != config.settings.value else { return }
-        let cloudWasEnabled = config.settings.value.iCloudSyncEnabled
-        mutate { config, now in config.settings = Stamped(settings, modifiedAt: now) }
-        if settings.iCloudSyncEnabled, !cloudWasEnabled {
-            syncWithCloud()
+        guard settings != self.settings else { return }
+        // Starsze ekrany wciąż zmieniają promień przez ustawienia. Po migracji jest lokalny.
+        if let homePlace {
+            if settings.homeRadius != homePlace.radius {
+                savedPlaces[0].radius = settings.homeRadius
+                savePlaces()
+            }
+            settings.homeRadius = config.settings.value.homeRadius
+        }
+        if settings != config.settings.value {
+            let cloudWasEnabled = config.settings.value.iCloudSyncEnabled
+            mutate { config, now in config.settings = Stamped(settings, modifiedAt: now) }
+            if settings.iCloudSyncEnabled, !cloudWasEnabled {
+                syncWithCloud()
+            }
         }
         Task { await self.updateRemindersAndBadge() }
     }
@@ -717,12 +759,46 @@ public final class AppStore {
         Task { await self.updateRemindersAndBadge() }
     }
 
-    /// Zapisuje (albo usuwa, dla `nil`) miejsce „dom” i od razu przeplanowuje przypomnienia.
-    public func setHomePlace(_ place: SavedPlace?) {
-        guard place != homePlace else { return }
-        homePlace = place
+    /// Pierwsze miejsce jest dostępne bez subskrypcji. Zmiana nazwy lub pinezki zachowuje jego kolejność.
+    @discardableResult
+    public func savePlace(_ place: SavedPlace) -> Bool {
+        guard place.isValid else { return false }
+        let key = NotificationPlanner.placeKey(place.location)
+        guard !savedPlaces.contains(where: { $0.id != place.id && NotificationPlanner.placeKey($0.location) == key })
+        else { return false }
+        if let index = savedPlaces.firstIndex(where: { $0.id == place.id }) {
+            guard canUsePlace(place.id) else { return false }
+            if savedPlaces[index] == place { return true }
+            savedPlaces[index] = place
+        } else {
+            guard canAddPlace else { return false }
+            savedPlaces.append(place)
+        }
         savePlaces()
         Task { await self.updateRemindersAndBadge() }
+        return true
+    }
+
+    /// Usunąć można także nieaktywne miejsce. Po usunięciu pierwszego jego rolę przejmuje kolejne.
+    public func removePlace(_ id: String) {
+        guard let index = savedPlaces.firstIndex(where: { $0.id == id }) else { return }
+        savedPlaces.remove(at: index)
+        savePlaces()
+        if savedPlaces.isEmpty && settings.homeReminderEnabled {
+            updateSettings { $0.homeReminderEnabled = false }
+        } else {
+            Task { await self.updateRemindersAndBadge() }
+        }
+    }
+
+    /// Zgodność z samouczkiem i trybem demo, które operują na pierwszym miejscu.
+    public func setHomePlace(_ place: SavedPlace?) {
+        if let place {
+            savePlace(SavedPlace(location: place.location, label: place.label, savedAt: place.savedAt,
+                                 id: homePlace?.id ?? place.id, name: place.name, radius: settings.homeRadius))
+        } else if let homePlace {
+            removePlace(homePlace.id)
+        }
     }
 
     /// Wynik sprawdzenia miejsca w geokoderze; `location == nil` — nie znaleziono.
@@ -1039,8 +1115,9 @@ public final class AppStore {
         let reminders = NotificationPlanner.pickupReminders(parcels: parcels, overrides: overridesByID, resolver: resolver,
                                                             settings: settings, now: now, calendar: deps.calendar)
         await deps.notifications.replacePending(withPrefix: NotificationPlanner.reminderPrefix, by: reminders)
+        let active = hasPro ? savedPlaces : Array(savedPlaces.prefix(1))
         let places = NotificationPlanner.placeReminders(parcels: parcels, overrides: overridesByID, resolver: resolver,
-                                                        settings: settings, home: homePlace?.location, now: now,
+                                                        settings: settings, savedPlaces: active, now: now,
                                                         calendar: deps.calendar)
         await deps.notifications.replacePending(withPrefix: NotificationPlanner.placePrefix, by: places)
         let badge = settings.badgeEnabled ? ListOrganizer.badgeCount(listInput()) : 0
@@ -1164,7 +1241,7 @@ public final class AppStore {
         manualBaselines = []
         log = []
         lastRefreshAt = nil
-        homePlace = nil
+        savedPlaces = []
         savePlaces()
         placeBook = PlaceBook()
         savePlaceBook()
@@ -1292,11 +1369,11 @@ public final class AppStore {
 
     private func savePlaces() {
         guard !isDemo else { return }
-        guard homePlace != nil else {
+        guard !savedPlaces.isEmpty else {
             deps.files.remove(Self.placesFile)
             return
         }
-        if let data = try? AppJSON.encode(LocalPlaces(home: homePlace)) {
+        if let data = try? AppJSON.encode(LocalPlaces(home: nil, places: savedPlaces)) {
             try? deps.files.write(Self.placesFile, data)
         }
     }

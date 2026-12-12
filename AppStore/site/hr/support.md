@@ -8,7 +8,7 @@ Dodajte telefonski broj, a zatim se prijavite kod prijevoznika. Paketi će se po
 
 ## Kako rade podsjetnici na preuzimanje?
 
-Aplikacija vas podsjeća na paket u tri situacije: kad ste blizu paketomata ili mjesta preuzimanja na kojem čeka, kad se vraćate kući i kad se bliži istek roka za preuzimanje. To možete uključiti u Postavkama: Obavijesti i Lokacijski podsjetnici. Područja nadzire sustav telefona - aplikacija ne prati vaš položaj i ne mora biti otvorena.
+U postavkama označite mjesto na karti, poput doma ili posla, i dajte mu ime. Kad stignete, dobit ćete podsjetnik ako vas čekaju paketi za preuzimanje. Za podsjetnike kod mjesta preuzimanja i spremljenih mjesta dopustite obavijesti i preciznu lokaciju. Pristup „Uvijek” nije obavezan.
 
 ## Mogu li preuzimati pakete bliske osobe? (Pro)
 
@@ -16,7 +16,7 @@ Možete, uz njezin pristanak. Dodajte njezin telefonski broj kao zaseban broj i 
 
 ## Što uključuje Multi Parcels Pro?
 
-Pro dodaje više brojeva i računa. Pratite pakete besplatno s 1 brojem, do 3 računa dostavnih službi i podsjetnicima prema lokaciji. Pretplata Pro nije obavezna. Ako ispunjavate uvjete, prvih 14 dana je besplatno. Zatim Apple naplaćuje mjesečno ili godišnje, ovisno o planu. Kako biste izbjegli obnovu, otkažite u Apple računu najmanje 24 sata prije kraja razdoblja.
+Besplatno dobivate jedan broj telefona, do tri računa dostavnih službi, podsjetnike kod mjesta preuzimanja i jedno spremljeno mjesto. Pro dodaje još brojeva, računa i mjesta s vlastitim imenima. Pretplata Pro nije obavezna. Ako ispunjavate uvjete, prvih 14 dana je besplatno. Zatim Apple naplaćuje mjesečno ili godišnje, ovisno o planu. Kako biste izbjegli obnovu, otkažite u Apple računu najmanje 24 sata prije kraja razdoblja.
 
 ## Prijevoznik traži ponovnu prijavu
 

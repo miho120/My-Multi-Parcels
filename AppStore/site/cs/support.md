@@ -8,7 +8,7 @@ Přidejte telefonní číslo a pak se přihlaste k dopravci. Zásilky se objeví
 
 ## Jak fungují připomenutí vyzvednutí?
 
-Aplikace připomene zásilku ve třech situacích: když jste poblíž boxu nebo výdejního místa, kde čeká, když se vracíte domů a když se blíží konec termínu vyzvednutí. Zapnete je v Nastavení: „Oznámení“ a „Připomenutí podle místa“. Oblasti hlídá systém telefonu - aplikace vaši polohu nesleduje a nemusí být otevřená.
+V nastavení označte na mapě místo, třeba domov nebo práci, a pojmenujte ho. Při příchodu vám aplikace připomene zásilky připravené k vyzvednutí. Pro připomínky u výdejních a uložených míst povolte oznámení a přesnou polohu. Přístup „Vždy“ je volitelný.
 
 ## Můžu vyzvedávat zásilky někoho blízkého? (Pro)
 
@@ -16,7 +16,7 @@ Ano, s jeho souhlasem. Přidejte jeho telefonní číslo jako samostatné čísl
 
 ## Co obsahuje Multi Parcels Pro?
 
-Pro přidává další čísla a účty. Sledujte zásilky zdarma s 1 číslem, až 3 účty u dopravců a připomínkami podle polohy. Předplatné Pro je volitelné. Pokud máte na nabídku nárok, získáte 14 dní zdarma. Poté Apple účtuje poplatek měsíčně nebo ročně podle tarifu. Obnovení zabráníte zrušením předplatného v účtu Apple nejméně 24 hodin před koncem období.
+Zdarma získáte jedno telefonní číslo, až tři účty u dopravců, připomínky u výdejních míst a jedno uložené místo. Pro přidává další čísla, účty a pojmenovaná místa. Předplatné Pro je volitelné. Pokud máte na nabídku nárok, získáte 14 dní zdarma. Poté Apple účtuje poplatek měsíčně nebo ročně podle tarifu. Obnovení zabráníte zrušením předplatného v účtu Apple nejméně 24 hodin před koncem období.
 
 ## Dopravce žádá nové přihlášení
 

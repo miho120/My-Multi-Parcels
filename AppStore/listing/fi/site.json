@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - pakettien seuranta iPhonelle ja iPadille",
-    "description": "Seuraa eri kuljetusyhtiöiden paketteja yhdellä listalla. Saat muistutuksen pakettiautomaatin lähellä ja löydät noutokoodin sovelluksesta.",
+    "description": "Seuraa eri kuljetusyhtiöiden paketteja yhdellä listalla. Katso noutokoodit ja saa muistutus pakettiautomaatilla tai valitsemassasi paikassa.",
     "heading": "Automaattinen pakettien seuranta monelta kuljetusyhtiöltä"
   },
-  "tagline": "Seuraa eri kuljetusyhtiöiden paketteja yhdellä listalla. Saat muistutuksen pakettiautomaatin lähellä ja löydät noutokoodin sovelluksesta.",
+  "tagline": "Seuraa eri kuljetusyhtiöiden paketteja yhdellä listalla. Katso noutokoodit ja saa muistutus pakettiautomaatilla tai valitsemassasi paikassa.",
   "labels": {
     "features": "Mitä sovellus osaa",
     "privacy": "Tietosuojakäytäntö",
@@ -28,7 +28,7 @@
     {
       "h": "Mikä pysyy puhelimessa",
       "p": [
-        "Puhelinnumerot ja niiden nimet, pakettilista historioineen, asetukset ja kodiksi merkitty paikka on tallennettu laitteeseesi.",
+        "Laite tallentaa puhelinnumerot, pakettihistorian, asetukset sekä tallennettujen paikkojen nimet ja koordinaatit.",
         "Kuljetusyhtiöiden tilien kirjautumistiedot ovat iOS:n avainnipussa eivätkä poistu tästä laitteesta."
       ]
     },
@@ -48,14 +48,14 @@
     {
       "h": "Sijainti",
       "p": [
-        "Sovellus pyytää sijaintia vain, jos otat käyttöön sijaintimuistutukset (noutopisteen lähellä tai kotiin palatessa) tai lokeron etäavauksen. Sijainti tarkistetaan puhelimessa.",
+        "Salli ilmoitukset ja tarkka sijainti noutopisteillä ja tallennetuissa paikoissa saatavia muistutuksia varten. Käyttöoikeus ”Aina” on valinnainen. Järjestelmä tunnistaa saapumisen laitteellasi. Myös lokeron etäavaus vaatii sijainnin.",
         "Poikkeus: kun avaat lokeron etänä, sijaintisi välittyy kuljetusyhtiölle, koska sen palvelu vaatii sitä."
       ]
     },
     {
       "h": "Kartat",
       "p": [
-        "Kartat ja paikkahaku tulevat Applen Kartoista. Paketin reitin näyttämiseksi sovellus lähettää sinne lähetyksen historian paikkakuntien nimet ja kotia asettaessasi kirjoittamasi osoitteen. Mukana ei lähetetä seurantatunnusta eikä tietojasi.",
+        "Applen Kartat saa hakemasi osoitteen tai karttamerkin sijainnin sekä paketin reitin paikkakunnat. Sovellus ei lähetä seurantanumeroa tai paikalle antamaasi nimeä.",
         "Kun aloitat navigoinnin noutopisteelle, sen osoite välittyy valitsemaasi karttasovellukseen."
       ]
     },
@@ -101,7 +101,7 @@
       },
       {
         "q": "Miten noutomuistutukset toimivat?",
-        "a": "Sovellus muistuttaa paketista kolmessa tilanteessa: kun olet lähellä automaattia tai noutopistettä, jossa paketti odottaa, kun palaat kotiin ja kun noutoaika on päättymässä. Muistutukset otat käyttöön Asetuksissa: Ilmoitukset ja Sijaintimuistutukset. Alueita valvoo puhelimen järjestelmä - sovellus ei seuraa sijaintiasi, eikä sen tarvitse olla auki."
+        "a": "Merkitse asetuksissa kartalle paikka, kuten koti tai työpaikka, ja nimeä se. Saat saapuessasi muistutuksen noutoa odottavista paketeista. Salli ilmoitukset ja tarkka sijainti noutopisteillä ja tallennetuissa paikoissa saatavia muistutuksia varten. Käyttöoikeus ”Aina” on valinnainen."
       },
       {
         "q": "Voinko noutaa läheiseni paketteja? (Pro)",
@@ -109,7 +109,7 @@
       },
       {
         "q": "Mitä Multi Parcels Pro sisältää?",
-        "a": "Pro tarjoaa lisää numeroita ja tilejä. Seuraa paketteja maksutta 1 numerolla ja enintään 3 kuljetustilillä. Myös sijaintimuistutukset ovat ilmaisia. Pro-tilaus on valinnainen. Jos olet oikeutettu tarjoukseen, ensimmäiset 14 päivää ovat maksuttomia. Sen jälkeen Apple laskuttaa kuukausittain tai vuosittain. Voit estää uusimisen peruuttamalla tilauksen Apple-tililläsi vähintään 24 tuntia ennen kauden loppua."
+        "a": "Maksutta saat yhden puhelinnumeron, enintään kolme kuljetustiliä, noutopistemuistutukset ja yhden tallennetun paikan. Pro tarjoaa lisää numeroita, tilejä ja nimettyjä paikkoja. Pro-tilaus on valinnainen. Jos olet oikeutettu tarjoukseen, ensimmäiset 14 päivää ovat maksuttomia. Sen jälkeen Apple laskuttaa kuukausittain tai vuosittain. Voit estää uusimisen peruuttamalla tilauksen Apple-tililläsi vähintään 24 tuntia ennen kauden loppua."
       },
       {
         "q": "Kuljetusyhtiö pyytää kirjautumaan uudelleen",

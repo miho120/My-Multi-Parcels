@@ -1,10 +1,10 @@
-Segui i pacchi di più corrieri in un’unica lista. Ricevi un promemoria vicino al locker e trova il codice di ritiro nell’app.
+Segui i pacchi di più corrieri in un’unica lista. Trova i codici di ritiro e ricevi promemoria vicino al locker o al luogo scelto.
 
 COSA FA
 - Tracciamento automatico dei pacchi dagli account dei corrieri - le nuove spedizioni compaiono da sole
 - Più numeri di telefono insieme: personale, di lavoro, di famiglia - ognuno con il suo nome e il suo colore (Pro)
 - Un promemoria quando passi dal locker o dal punto di ritiro dove ti aspetta un pacco
-- Un promemoria al rientro a casa, se c’è ancora qualcosa da ritirare
+- Promemoria di ritiro all’arrivo in un luogo salvato, come casa o lavoro
 - Un promemoria prima che scada il termine di ritiro
 - Codice di ritiro e codice QR sempre a portata di mano
 - Una notifica a ogni cambio di stato della spedizione
@@ -20,7 +20,7 @@ L’app è pensata per i pacchi in Polonia.
 In automatico, dopo aver collegato l’account: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Con il numero di tracciamento: anche UPS e FedEx.
 
-Pro aggiunge numeri e account. Traccia i pacchi gratis con 1 numero, fino a 3 account dei corrieri e promemoria in base alla posizione.
+Gratis hai un numero di telefono, fino a tre account dei corrieri, promemoria ai punti di ritiro e un luogo salvato. Pro aggiunge numeri, account e luoghi con nomi personalizzati.
 
 L’abbonamento Pro è facoltativo. Se hai diritto all’offerta, i primi 14 giorni sono gratis. Poi Apple addebita il costo ogni mese o anno in base al piano. Per evitare il rinnovo, annulla nel tuo Apple Account almeno 24 ore prima della scadenza.
 

@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - seguir encomendas no iPhone e no iPad",
-    "description": "Siga encomendas de várias transportadoras numa só lista. Receba um lembrete perto do cacifo e consulte o código de recolha na aplicação.",
+    "description": "Siga encomendas de várias transportadoras numa lista. Consulte os códigos de recolha e receba lembretes perto do cacifo ou do local escolhido.",
     "heading": "Seguimento automático de encomendas de várias transportadoras"
   },
-  "tagline": "Siga encomendas de várias transportadoras numa só lista. Receba um lembrete perto do cacifo e consulte o código de recolha na aplicação.",
+  "tagline": "Siga encomendas de várias transportadoras numa lista. Consulte os códigos de recolha e receba lembretes perto do cacifo ou do local escolhido.",
   "labels": {
     "features": "O que faz",
     "privacy": "Política de privacidade",
@@ -28,7 +28,7 @@
     {
       "h": "O que fica no telemóvel",
       "p": [
-        "Os números de telefone e os respetivos nomes, a lista de encomendas com o histórico, as definições e o local marcado como casa ficam guardados no seu dispositivo.",
+        "O dispositivo guarda números de telefone, histórico das encomendas, definições e os nomes e coordenadas dos locais guardados.",
         "Os dados de início de sessão nas contas das transportadoras ficam no porta-chaves do iOS e não saem deste dispositivo."
       ]
     },
@@ -48,14 +48,14 @@
     {
       "h": "Localização",
       "p": [
-        "A aplicação só pede a localização se ativar os lembretes por localização (perto de um ponto de recolha ou ao chegar a casa) ou a abertura remota do compartimento. A posição é verificada no telemóvel.",
+        "Permita notificações e localização exata para receber lembretes nos pontos de recolha e locais guardados. O acesso «Sempre» é opcional. O sistema deteta a chegada no dispositivo. A abertura remota também requer a localização.",
         "Uma exceção: quando abre um compartimento remotamente, a sua posição é enviada à transportadora, porque o serviço dela assim o exige."
       ]
     },
     {
       "h": "Mapas",
       "p": [
-        "Os mapas e a pesquisa de locais vêm dos Mapas da Apple. Para mostrar o percurso de uma encomenda, a aplicação envia para lá os nomes das localidades do histórico da encomenda e, quando define a sua casa, a morada que escreve. Não junta o número de seguimento nem os seus dados.",
+        "Os Mapas da Apple recebem o endereço pesquisado ou a posição do marcador e os nomes das localidades do trajeto da encomenda. A aplicação não envia o número de seguimento nem o nome personalizado do local.",
         "Quando inicia a navegação até um ponto de recolha, a morada desse ponto passa para a aplicação de mapas que escolher."
       ]
     },
@@ -101,7 +101,7 @@
       },
       {
         "q": "Como funcionam os lembretes de recolha?",
-        "a": "A aplicação envia um lembrete sobre a encomenda em três situações: quando está perto do cacifo ou do ponto de recolha onde ela está à espera, quando chega a casa e quando o prazo de recolha está a terminar. Ative os lembretes nas Definições: Notificações e Lembretes por localização. Quem vigia as zonas é o sistema do telemóvel - a aplicação não segue a sua posição e não precisa de estar aberta."
+        "a": "Nas definições, marque um local no mapa, como a sua casa ou o trabalho, e dê-lhe um nome. À chegada, recebe um lembrete se houver encomendas para recolher. Permita notificações e localização exata para receber lembretes nos pontos de recolha e locais guardados. O acesso «Sempre» é opcional."
       },
       {
         "q": "Posso recolher as encomendas de um familiar? (Pro)",
@@ -109,7 +109,7 @@
       },
       {
         "q": "O que inclui o Multi Parcels Pro?",
-        "a": "O Pro permite mais números e contas. Siga encomendas grátis com 1 número, até 3 contas de transportadoras e lembretes por localização. A assinatura Pro é opcional. Se for elegível, os primeiros 14 dias são gratuitos. Depois a Apple cobra mensal ou anualmente conforme o plano. Para evitar a renovação, cancele na sua conta Apple pelo menos 24 horas antes do fim do período."
+        "a": "A versão gratuita inclui um número de telefone, até três contas de transportadoras, lembretes nos pontos de recolha e um local guardado. O Pro permite mais números, contas e locais com nomes próprios. A assinatura Pro é opcional. Se for elegível, os primeiros 14 dias são gratuitos. Depois a Apple cobra mensal ou anualmente conforme o plano. Para evitar a renovação, cancele na sua conta Apple pelo menos 24 horas antes do fim do período."
       },
       {
         "q": "A transportadora pede para iniciar sessão novamente",

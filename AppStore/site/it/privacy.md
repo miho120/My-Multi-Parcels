@@ -8,7 +8,7 @@ L’app non ha server propri né pubblicità. Lo sviluppatore non ha accesso ai 
 
 ## Cosa resta sul telefono
 
-I numeri di telefono e i loro nomi, l’elenco dei pacchi con la cronologia, le impostazioni e il luogo indicato come casa sono salvati sul tuo dispositivo.
+Il dispositivo conserva numeri di telefono, cronologia dei pacchi, impostazioni, nomi e coordinate dei luoghi salvati.
 
 I dati di accesso agli account dei corrieri sono nel portachiavi di iOS e non lasciano questo dispositivo.
 
@@ -24,13 +24,13 @@ Ogni corriere tratta questi dati secondo la propria informativa sulla privacy.
 
 ## Posizione
 
-L’app chiede la posizione solo se attivi i promemoria per luogo (vicino a un punto di ritiro o al rientro a casa) oppure l’apertura da remoto dello scomparto. La posizione viene controllata sul telefono.
+Consenti le notifiche e la posizione esatta per i promemoria ai punti di ritiro e nei luoghi salvati. L’accesso «Sempre» è facoltativo. Il sistema rileva l’arrivo sul dispositivo. Anche l’apertura da remoto richiede la posizione.
 
 Un’eccezione: quando apri uno scomparto da remoto, la tua posizione viene inviata al corriere, perché il suo servizio lo richiede.
 
 ## Mappe
 
-Le mappe e la ricerca dei luoghi provengono da Mappe di Apple. Per mostrare il percorso di un pacco, l’app vi invia i nomi delle località presenti nella cronologia della spedizione e, quando imposti la tua casa, l’indirizzo che scrivi. Non allega il numero di spedizione né i tuoi dati.
+Mappe di Apple riceve l’indirizzo cercato o la posizione del segnaposto e i nomi delle località del percorso del pacco. L’app non include il numero di tracciamento né il nome personalizzato del luogo.
 
 Quando avvii la navigazione verso un punto di ritiro, il suo indirizzo passa all’app di mappe che scegli.
 

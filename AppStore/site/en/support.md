@@ -8,7 +8,7 @@ Add a phone number, then sign in to a carrier. Parcels show up by themselves. Yo
 
 ## How do pickup reminders work?
 
-The app reminds you about a parcel in three situations: when you are near the locker or pickup point where it is waiting, when you get home, and when the pickup deadline is close. Turn them on in Settings: Notifications and Location reminders. The phone's system watches the areas - the app does not track your position and does not need to be open.
+In Settings, mark a place on the map, such as home or work, and give it a name. When you arrive, you’ll get a reminder if a parcel is waiting for pickup. Allow notifications and precise location for reminders near pickup points and saved places. Always access is optional.
 
 ## Can I collect parcels for a family member? (Pro)
 
@@ -16,7 +16,7 @@ Yes, with their consent. Add their phone number as a separate number and sign in
 
 ## What does Multi Parcels Pro include?
 
-Pro lets you add more phone numbers and connect more carrier accounts. The free plan includes one phone number, up to three carrier connections and all location reminders. Pro is optional. Eligible subscribers get 14 days free. Apple then charges monthly or yearly, depending on the plan. To avoid renewal, cancel in your Apple Account at least 24 hours before the current period ends.
+The free plan includes one phone number, up to three carrier connections, pickup point reminders and one saved place. Pro adds more numbers, connections and named places. Pro is optional. Eligible subscribers get 14 days free. Apple then charges monthly or yearly, depending on the plan. To avoid renewal, cancel in your Apple Account at least 24 hours before the current period ends.
 
 ## A carrier asks me to sign in again
 

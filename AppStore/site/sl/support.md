@@ -8,7 +8,7 @@ Dodajte telefonsko številko in se nato prijavite pri prevozniku. Paketi se prik
 
 ## Kako delujejo opomniki na prevzem?
 
-Aplikacija vas na paket opomni v treh primerih: ko ste blizu paketomata ali prevzemne točke, kjer čaka, ko se vrnete domov in ko se izteka rok za prevzem. To vklopite v Nastavitvah: Obvestila in Lokacijski opomniki. Območja spremlja sistem telefona - aplikacija ne sledi vašemu položaju in ni treba, da je odprta.
+V nastavitvah na zemljevidu označite kraj, denimo dom ali službo, in ga poimenujte. Ob prihodu dobite opomnik, če vas čakajo paketi za prevzem. Za opomnike pri prevzemnih točkah in shranjenih krajih dovolite obvestila in natančno lokacijo. Dostop »Vedno« je izbiren.
 
 ## Ali lahko prevzemam pakete bližnje osebe? (Pro)
 
@@ -16,7 +16,7 @@ Da, z njenim soglasjem. Njeno telefonsko številko dodajte kot ločeno številko
 
 ## Kaj vključuje Multi Parcels Pro?
 
-Pro doda več številk in povezav. Brezplačno sledite paketom z 1 številko, do 3 povezavami z dostavnimi službami in opomniki glede na lokacijo. Naročnina Pro je izbirna. Če ste upravičeni do ponudbe, je prvih 14 dni brezplačnih. Nato Apple zaračuna mesečno ali letno glede na paket. Za preprečitev podaljšanja prekličite naročnino v računu Apple vsaj 24 ur pred koncem obdobja.
+Brezplačna različica vključuje eno telefonsko številko, do tri povezave z dostavnimi službami, opomnike pri prevzemnih točkah in en shranjen kraj. Pro doda več številk, povezav in krajev z lastnimi imeni. Naročnina Pro je izbirna. Če ste upravičeni do ponudbe, je prvih 14 dni brezplačnih. Nato Apple zaračuna mesečno ali letno glede na paket. Za preprečitev podaljšanja prekličite naročnino v računu Apple vsaj 24 ur pred koncem obdobja.
 
 ## Prevoznik zahteva vnovično prijavo
 

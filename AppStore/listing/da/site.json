@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - automatisk pakkesporing til iPhone og iPad",
-    "description": "Spor pakker fra flere transportører på én liste. Få en påmindelse ved pakkeboksen og find din afhentningskode i appen.",
+    "description": "Spor pakker fra flere transportører på én liste. Se dine hentekoder, og få påmindelser ved pakkeboksen eller et sted, du vælger.",
     "heading": "Automatisk pakkesporing fra mange transportører"
   },
-  "tagline": "Spor pakker fra flere transportører på én liste. Få en påmindelse ved pakkeboksen og find din afhentningskode i appen.",
+  "tagline": "Spor pakker fra flere transportører på én liste. Se dine hentekoder, og få påmindelser ved pakkeboksen eller et sted, du vælger.",
   "labels": {
     "features": "Det kan appen",
     "privacy": "Privatlivspolitik",
@@ -28,7 +28,7 @@
     {
       "h": "Det bliver på telefonen",
       "p": [
-        "Telefonnumre og deres navne, pakkelisten med historik, indstillinger og det sted, du har markeret som hjem, er gemt på din enhed.",
+        "Enheden gemmer telefonnumre, pakkehistorik, indstillinger samt navne og koordinater på gemte steder.",
         "Logins til transportørkonti ligger i nøgleringen i iOS og forlader ikke denne enhed."
       ]
     },
@@ -48,14 +48,14 @@
     {
       "h": "Lokalitet",
       "p": [
-        "Appen beder kun om din lokalitet, hvis du slår lokalitetspåmindelser (nær et afhentningssted, eller når du kommer hjem) eller fjernåbning af rummet i en pakkeboks til. Din position bliver tjekket på telefonen.",
+        "Tillad notifikationer og præcis lokalitet for påmindelser ved afhentningssteder og gemte steder. Adgangen ”Altid” er valgfri. Systemet registrerer ankomst på enheden. Fjernåbning af en låge kræver også din lokalitet.",
         "Undtagelse: Når du åbner et rum på afstand, bliver din position sendt til transportøren, fordi transportørens tjeneste kræver det."
       ]
     },
     {
       "h": "Kort",
       "p": [
-        "Kort og stedsøgning kommer fra Apple Kort. For at vise en pakkes rute sender appen stednavnene fra forsendelsens historik dertil, og når du angiver dit hjem - den adresse, du skriver. Hverken pakkenummer eller dine oplysninger sendes med.",
+        "Apple Kort modtager den søgte adresse eller nålens placering og bynavne langs pakkens rute. Appen sender ikke sporingsnummeret eller dit eget navn på stedet.",
         "Når du starter navigation til et afhentningssted, går stedets adresse til den kortapp, du vælger."
       ]
     },
@@ -101,7 +101,7 @@
       },
       {
         "q": "Hvordan virker påmindelserne om afhentning?",
-        "a": "Appen minder dig om en pakke i tre situationer: når du er i nærheden af den pakkeboks eller det afhentningssted, hvor den venter, når du kommer hjem, og når afhentningsfristen er ved at udløbe. Du slår det til i Indstillinger: Notifikationer og Lokalitetspåmindelser. Telefonens system holder øje med områderne - appen sporer ikke din position og behøver ikke være åben."
+        "a": "Markér et sted på kortet i Indstillinger, f.eks. hjem eller arbejde, og giv det et navn. Når du ankommer, får du en påmindelse om pakker, der venter. Tillad notifikationer og præcis lokalitet for påmindelser ved afhentningssteder og gemte steder. Adgangen ”Altid” er valgfri."
       },
       {
         "q": "Kan jeg hente pakker for et familiemedlem? (Pro)",
@@ -109,7 +109,7 @@
       },
       {
         "q": "Hvad indeholder Multi Parcels Pro?",
-        "a": "Pro giver flere numre og konti. Spor pakker gratis med 1 telefonnummer, op til 3 transportørkonti og stedbaserede påmindelser. Pro er et valgfrit abonnement. Hvis du er berettiget, er de første 14 dage gratis. Derefter opkræver Apple betaling hver måned eller hvert år afhængigt af dit valg. Opsig på din Apple-konto mindst 24 timer inden periodens udløb for at undgå fornyelse."
+        "a": "Gratis får du ét telefonnummer, op til tre transportørkonti, påmindelser ved afhentningssteder og ét gemt sted. Pro giver flere numre, konti og steder med egne navne. Pro er et valgfrit abonnement. Hvis du er berettiget, er de første 14 dage gratis. Derefter opkræver Apple betaling hver måned eller hvert år afhængigt af dit valg. Opsig på din Apple-konto mindst 24 timer inden periodens udløb for at undgå fornyelse."
       },
       {
         "q": "En transportør beder mig logge ind igen",

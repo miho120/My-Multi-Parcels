@@ -92,8 +92,6 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Aplikacija nema pristup lokaciji pa ne može provjeriti jeste li kod paketomata.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Aplikacija nema pristup lokaciji. Uključite ga u postavkama sustava ili unesite adresu.
-Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Aplikacija će vas podsjetiti na paket koji čeka kad budete blizu mjesta preuzimanja ili kad se vratite kući.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Aplikacija koristi jezik telefona, a ako ga ne podržava, engleski.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -250,6 +248,8 @@ Data nadania
 Datum slanja
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Za ovaj paket nema dostupnog izvora statusa. Možete ga provjeriti na stranici prijevoznika.
+Do %@ zapisanych miejsc
+Do %@ spremljenih mjesta
 Do nadania
 Za slanje
 Do odbioru
@@ -258,6 +258,8 @@ Dodaj
 Dodaj
 Dodaj do moich paczek
 Dodaj u moje pakete
+Dodaj miejsce
+Dodaj mjesto
 Dodaj numer
 Dodaj broj
 Dodaj numer i zaloguj się do przewoźnika.
@@ -302,6 +304,8 @@ Doręczono
 Dostavljeno
 Dostaniesz powiadomienie, gdy kurier wyjedzie, paczka trafi do automatu albo kończy się termin odbioru.
 Dobit ćete obavijest kad kurir krene, kad paket stigne u paketomat ili kad istječe rok za preuzimanje.
+Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.
+Dobit ćeš podsjetnik u blizini mjesta preuzimanja ili mjesta koje odabereš. Spremljene adrese ostaju na ovom uređaju.
 Dostarczona
 Isporučen
 Dostawa: %@
@@ -348,6 +352,8 @@ GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS je odbio prijavu (%@) - pokušajte ponovno
 Gdy aplikacja jest otwarta
 Dok je aplikacija otvorena
+Gdy dotrę na miejsce
+Kad stignem
 Gotowa do odbioru
 Spreman za preuzimanje
 Gotowa do odbioru w automacie
@@ -604,6 +610,8 @@ Nawiguj w aplikacji
 Navigiraj u aplikaciji
 Nazwa
 Naziv
+Nazwa miejsca
+Naziv mjesta
 Nazwa paczki
 Naziv paketa
 Nazwa pojawia się przy paczkach jako znacznik z kolorową kropką.
@@ -806,8 +814,8 @@ Odebrana w punkcie
 Preuzet na mjestu preuzimanja
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Preuzet. Paket prelazi u povijest i ne zatrpava popis.
-Odległość od domu
-Udaljenost od doma
+Odległość od miejsca
+Udaljenost od mjesta
 Odległość od punktu
 Udaljenost od mjesta
 Odmowa przyjęcia
@@ -826,8 +834,6 @@ Ogranicz animacje
 Smanji kretanje
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Dijalozi sustava (dopuštenja, list dijeljenja) koriste jezik postavljen za aplikaciju u postavkama iPhonea.
-Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
-Područja nadzire sustav: aplikacija ne prati vaš položaj. Kućna adresa ostaje isključivo na ovom uređaju.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Neobavezno. Podaci aplikacije s developer.ups.com (proizvod Tracking). UPS ih izdaje samo vlasnicima broja računa pošiljatelja.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -950,8 +956,6 @@ Po 5 minutach
 Nakon 5 minuta
 Po minucie
 Nakon 1 minute
-Po powrocie do domu
-Po povratku kući
 Po wyłączeniu zamiast logo przewoźnika zobaczysz kafelek z jego skrótem. Zmiana jest widoczna po ponownym otwarciu ekranu.
 Kad je isključeno, umjesto logotipa prijevoznika vidjet ćete pločicu s njegovom kraticom. Promjena je vidljiva nakon ponovnog otvaranja zaslona.
 Pobranie
@@ -1144,8 +1148,6 @@ Przypomnienia o miejscu włączysz w Ustawieniach
 Lokacijske podsjetnike možete uključiti u Postavkama
 Przypomnienie o czekającej paczce
 Podsjetnik na paket koji čeka
-Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
-Podsjetnik na pakete koji čekaju kad se vratite kući. Područja nadzire sustav: aplikacija ne prati vaš položaj i ne mora biti otvorena. Dovoljno je dopuštenje za točnu lokaciju „Dok koristite aplikaciju”, a „Uvijek” možete dati ako želite. Nakon preuzimanja paketa podsjetnik nestaje pri sljedećoj provjeri paketa. Kućna adresa ostaje isključivo na ovom uređaju.
 Przypomnienie o terminie odbioru
 Podsjetnik na rok za preuzimanje
 Przypomnienie, gdy znajdziesz się w pobliżu punktu, w którym czeka paczka. Położenie punktu podają InPost, DHL, DPD i Allegro. Przy jeździe samochodem wybierz większą odległość, bo system zauważa wjazd w okolicę z opóźnieniem.
@@ -1154,6 +1156,8 @@ Przypomnij przed terminem
 Podsjeti prije roka
 Przypomnij przed wygaśnięciem buildu
 Podsjeti prije isteka builda
+Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych miejsc. Adresy zostają tylko na tym urządzeniu.
+Podsjetit ćemo vas na pakete koji čekaju kad stignete na jedno od spremljenih mjesta. Adrese ostaju samo na ovom uređaju.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Dodirnite i zadržite prazno mjesto na početnom zaslonu.
 Przywróć zakupy
@@ -1344,6 +1348,8 @@ Termin odbioru minął
 Rok za preuzimanje je istekao
 Test połączeń
 Test veza
+To miejsce jest już na liście.
+Ovo je mjesto već na popisu.
 To nie jest paczka udostępniona z Multi Parcels.
 Ovo nije paket podijeljen iz aplikacije Multi Parcels.
 To przykładowa paczka. Dotknij jej, żeby przesunąć ją do następnego etapu.
@@ -1418,6 +1424,8 @@ Upłynął termin odbioru paczki magazynowanej
 Istekao rok za preuzimanje pohranjenog paketa
 Ustalam Twoją pozycję…
 Određivanje vašeg položaja…
+Ustaw przypomnienia w domu i w pracy.
+Postavite podsjetnike kod kuće i na poslu.
 Ustawienia
 Postavke
 Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
@@ -1486,12 +1494,14 @@ W transporcie
 U prijevozu
 W trasie
 U prijevozu
-W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
-Besplatna verzija uključuje 1 telefonski broj, 3 integracije i lokacijske podsjetnike.
+W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
+U besplatnoj verziji aktivno je prvo mjesto. Ostala mjesta ostaju spremljena.
 Warunki użytkowania
 Uvjeti korištenja
 Wersja
 Verzija
+Wersja bezpłatna obejmuje 1 numer telefonu, 3 integracje, 1 zapisane miejsce i przypomnienia przy punktach odbioru.
+Besplatna verzija uključuje 1 telefonski broj, 3 integracije, 1 spremljeno mjesto i podsjetnike u blizini mjesta preuzimanja.
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
 Widget prikazuje isto što i popis „Aktivni”: bez skrivenih paketa i paketa s isključenih brojeva.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
@@ -1502,8 +1512,8 @@ Więcej
 Više
 Więcej niż 3 integracje
 Više od 3 integracije
-Więcej numerów telefonu i integracji
-Više telefonskih brojeva i integracija
+Więcej numerów, integracji i zapisanych miejsc
+Više brojeva, integracija i spremljenih mjesta
 Wpisz kod z SMS-a
 Unesite kôd iz SMS-a
 Wpisz numer przesyłki
@@ -1560,6 +1570,8 @@ Wymagane ponowne logowanie
 Potrebna je ponovna prijava
 Wypróbuj za darmo przez 14 dni
 Isprobaj besplatno 14 dana
+Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.
+Dovoljna je precizna lokacija tijekom upotrebe aplikacije. Dopuštenje „Uvijek” nije obavezno.
 Wysyłam
 Šaljem
 Wysyłam polecenie do %@…
@@ -1648,6 +1660,8 @@ Zamówienie złożone
 Narudžba zaprimljena
 Zapisana pozycja
 Spremljeni položaj
+Zapisane miejsca
+Spremljena mjesta
 Zapisane miejsce
 Spremljeno mjesto
 Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów. „WWW” to strona przewoźnika otwarta do śledzenia po numerze.
@@ -1782,6 +1796,8 @@ grudnia
 prosinca
 iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
 iCloud čuva brojeve, nazive, postavke, popis računa i ručno dodane pakete. Tokeni za prijavu nikad ne napuštaju privjesak ključeva ovog uređaja, pa ćete se na novom telefonu morati ponovno prijaviti kod prijevoznika.
+iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
+iOS nadzire područje i kad je aplikacija zatvorena. Dovoljan je pristup preciznoj lokaciji tijekom upotrebe aplikacije. Ako želiš, možeš odabrati i „Uvijek”.
 inny adres tokenów: %@
 druga adresa tokena: %@
 jutro

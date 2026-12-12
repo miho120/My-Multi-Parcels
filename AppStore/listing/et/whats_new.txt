@@ -1,2 +1,2 @@
-- Jälgi eri vedajate pakke ühes nimekirjas. Saad pakiautomaadi juures meeldetuletuse ja leiad rakendusest paki kättesaamise koodi.
-- Riigi valiku ja kontaktid leiad seadetest.
+- Märgi seadetes kaardile koht, näiteks kodu või töökoht, ja anna sellele nimi. Kohale jõudes saad meeldetuletuse, kui mõni pakk ootab väljavõtmist.
+- Tasuta saad ühe telefoninumbri, kuni kolm vedajakontot, meeldetuletused väljastuskohtade juures ja ühe salvestatud koha. Pro lisab numbreid, kontosid ja sinu valitud nimedega kohti.

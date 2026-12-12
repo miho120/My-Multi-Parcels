@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - spåra paket automatiskt på iPhone och iPad",
-    "description": "Spåra paket från flera transportörer i en lista. Få en påminnelse vid paketautomaten och hitta din hämtkod i appen.",
+    "description": "Spåra paket från flera transportörer i en lista. Se dina hämtkoder och få påminnelser vid paketautomaten eller en plats du väljer.",
     "heading": "Automatisk paketspårning från många transportörer"
   },
-  "tagline": "Spåra paket från flera transportörer i en lista. Få en påminnelse vid paketautomaten och hitta din hämtkod i appen.",
+  "tagline": "Spåra paket från flera transportörer i en lista. Se dina hämtkoder och få påminnelser vid paketautomaten eller en plats du väljer.",
   "labels": {
     "features": "Det här kan appen",
     "privacy": "Integritetspolicy",
@@ -28,7 +28,7 @@
     {
       "h": "Det här stannar på telefonen",
       "p": [
-        "Telefonnummer och deras namn, paketlistan med historik, inställningar och platsen du har markerat som hem sparas på din enhet.",
+        "Enheten sparar telefonnummer, pakethistorik, inställningar samt namn och koordinater för sparade platser.",
         "Inloggningar till transportörskonton ligger i nyckelringen i iOS och lämnar inte den här enheten."
       ]
     },
@@ -48,14 +48,14 @@
     {
       "h": "Plats",
       "p": [
-        "Appen frågar efter din plats bara om du slår på platspåminnelser (nära ett utlämningsställe eller när du kommer hem) eller fjärröppning av luckan i en paketautomat. Din position kontrolleras på telefonen.",
+        "Tillåt notiser och exakt plats för påminnelser vid ombud och sparade platser. Åtkomsten ”Alltid” är valfri. Systemet upptäcker ankomsten på enheten. Fjärröppning av ett fack kräver också platsåtkomst.",
         "Undantag: när du fjärröppnar en lucka skickas din position till transportören, eftersom transportörens tjänst kräver det."
       ]
     },
     {
       "h": "Kartor",
       "p": [
-        "Kartor och platssökning kommer från Apple Kartor. För att visa ett pakets rutt skickar appen dit ortsnamnen från försändelsens historik, och när du anger ditt hem - adressen du skriver in. Varken kollinummer eller dina uppgifter skickas med.",
+        "Apple Kartor får den sökta adressen eller nålens position och ortsnamn längs paketets rutt. Appen skickar inte med spårningsnumret eller ditt namn på platsen.",
         "När du startar navigering till ett utlämningsställe går dess adress till den kartapp du väljer."
       ]
     },
@@ -101,7 +101,7 @@
       },
       {
         "q": "Hur fungerar påminnelserna om att hämta paket?",
-        "a": "Appen påminner dig om ett paket i tre lägen: när du är nära paketautomaten eller utlämningsstället där det väntar, när du kommer hem och när hämttiden snart går ut. Du slår på det i Inställningar: Notiser och Platspåminnelser. Telefonens system bevakar områdena - appen spårar inte din position och behöver inte vara öppen."
+        "a": "Markera en plats på kartan i Inställningar, till exempel hemmet eller jobbet, och ge den ett namn. När du kommer fram får du en påminnelse om paket som väntar. Tillåt notiser och exakt plats för påminnelser vid ombud och sparade platser. Åtkomsten ”Alltid” är valfri."
       },
       {
         "q": "Kan jag hämta paket åt en familjemedlem? (Pro)",
@@ -109,7 +109,7 @@
       },
       {
         "q": "Vad ingår i Multi Parcels Pro?",
-        "a": "Pro ger fler nummer och konton. Spåra paket gratis med 1 telefonnummer, upp till 3 transportörskonton och platsbaserade påminnelser. Pro är ett valfritt abonnemang. Om du är berättigad är de första 14 dagarna gratis. Därefter tar Apple betalt månadsvis eller årsvis beroende på val. Avsluta via ditt Apple-konto minst 24 timmar före periodens slut för att undvika förnyelse."
+        "a": "Gratisversionen omfattar ett telefonnummer, upp till tre transportörskonton, påminnelser vid ombud och en sparad plats. Pro ger fler nummer, konton och platser med egna namn. Pro är ett valfritt abonnemang. Om du är berättigad är de första 14 dagarna gratis. Därefter tar Apple betalt månadsvis eller årsvis beroende på val. Avsluta via ditt Apple-konto minst 24 timmar före periodens slut för att undvika förnyelse."
       },
       {
         "q": "En transportör ber mig logga in igen",

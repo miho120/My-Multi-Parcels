@@ -8,7 +8,7 @@ L’app n’a ni serveur propre ni publicité. Le développeur n’a pas accès 
 
 ## Ce qui reste sur votre téléphone
 
-Les numéros de téléphone et leurs noms, la liste des colis avec son historique, les réglages et le lieu enregistré comme domicile sont stockés sur votre appareil.
+Les numéros de téléphone, l’historique des colis, les réglages ainsi que les noms et coordonnées des lieux enregistrés sont stockés sur votre appareil.
 
 Les identifiants de vos comptes transporteurs sont conservés dans le trousseau iOS et ne quittent pas cet appareil.
 
@@ -24,13 +24,13 @@ Chaque transporteur traite ces données selon sa propre politique de confidentia
 
 ## Localisation
 
-L’app ne demande votre position que si vous activez les rappels selon le lieu (près d’un point de retrait ou de retour au domicile) ou l’ouverture à distance d’un casier. La position est vérifiée sur le téléphone.
+Autorisez les notifications et la position exacte pour les rappels aux points de retrait et aux lieux enregistrés. L’accès « Toujours » est facultatif. Le système détecte votre arrivée sur l’appareil. L’ouverture à distance nécessite aussi la localisation.
 
 Une exception : quand vous ouvrez un casier à distance, votre position est envoyée au transporteur, car son service l’exige.
 
 ## Cartes
 
-Les cartes et la recherche de lieux proviennent de Plans d’Apple. Pour afficher le trajet d’un colis, l’app y envoie les noms des localités de l’historique du colis et, quand vous définissez votre domicile, l’adresse que vous saisissez. Elle n’y joint ni le numéro de suivi ni vos données.
+Plans d’Apple reçoit l’adresse cherchée ou la position du repère et les noms des villes du trajet du colis. L’app ne transmet ni le numéro de suivi ni le nom personnalisé du lieu.
 
 Quand vous lancez la navigation vers un point de retrait, son adresse est transmise à l’app de cartes que vous choisissez.
 

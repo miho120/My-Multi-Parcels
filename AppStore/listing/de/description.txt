@@ -1,10 +1,10 @@
-Verfolge Pakete verschiedener Paketdienste in einer Liste. Erhalte eine Erinnerung am Paketautomaten und finde den Abholcode in der App.
+Verfolge Pakete verschiedener Paketdienste in einer Liste. Finde Abholcodes und erhalte Erinnerungen am Automaten oder an einem Ort deiner Wahl.
 
 FUNKTIONEN
 - Automatische Sendungsverfolgung über deine Paketdienst-Konten - neue Pakete erscheinen von selbst
 - Mehrere Telefonnummern zugleich: privat, beruflich, Familie - jede mit eigenem Namen und eigener Farbe (Pro)
 - Erinnerung, wenn du am Paketautomaten oder Abholpunkt vorbeikommst, an dem ein Paket wartet
-- Erinnerung, wenn du nach Hause kommst und noch etwas abzuholen ist
+- Abholerinnerungen bei Ankunft an einem gespeicherten Ort, etwa zu Hause oder im Büro
 - Erinnerung, bevor die Abholfrist abläuft
 - Abholcode und QR-Code immer griffbereit
 - Mitteilung bei jeder Änderung des Sendungsstatus
@@ -20,7 +20,7 @@ Die App ist für Pakete in Polen gemacht.
 Automatisch, sobald du ein Konto verbindest: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Per Sendungsnummer: auch UPS und FedEx.
 
-Pro bietet mehr Nummern und Konten. Verfolge Pakete gratis mit 1 Nummer, bis zu 3 Paketdienstkonten und ortsabhängigen Erinnerungen.
+Kostenlos sind eine Telefonnummer, bis zu drei Paketdienstkonten, Erinnerungen an Abholstellen und ein gespeicherter Ort. Pro bietet weitere Nummern, Konten und benannte Orte.
 
 Das Pro-Abo ist optional. Bei Berechtigung sind die ersten 14 Tage gratis. Danach rechnet Apple je nach Tarif monatlich oder jährlich ab. Kündige in deinem Apple Account mindestens 24 Stunden vor Ablauf, um die Verlängerung zu vermeiden.
 

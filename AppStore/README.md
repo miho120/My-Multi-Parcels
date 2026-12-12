@@ -41,7 +41,7 @@ Sklep szuka po trzech polach tekstowych - nazwie, podtytule i ukrytych słowach 
 Tekst promocyjny się nie liczy, a opisu sklep nie przeszukuje (czyta go za to Google).
 
 - **Nazwa** to marka i krótka fraza po dwukropku: `Multi Parcels: śledź paczki`. Razem najwyżej 30 znaków.
-- **Podtytuł** uzupełnia nazwę o dwie funkcje. W Polsce to `Kody odbioru i przypomnienia`.
+- **Podtytuł** uzupełnia nazwę o dwie funkcje. W Polsce to `Śledzenie przesyłek i kody QR`.
 - **Słowa kluczowe** - 100 znaków, przecinki bez spacji, bez słów z nazwy i podtytułu (sklep i tak je zna),
   bez nazw firm. W języku polskim różne formy tego samego słowa są osobnymi słowami (`przesyłka`,
   `przesyłki`, `przesyłek`).
@@ -101,6 +101,16 @@ wymaga zrzutów iPhone'a Duo od kwietnia 2027 dla aplikacji używających SDK iO
 `ipad-`), a plansze Duo osobno w `fastlane/screenshots-duo/<wersja>/`. Skrypt wysyła trzy zestawy przez
 App Store Connect API. Dla Duo używa typu [`APP_IPHONE_DUO`](https://github.com/fastlane/fastlane/blob/master/spaceship/lib/spaceship/connect_api/models/app_screenshot_set.rb).
 
+### Nagłówek i wyniki wyszukiwania
+
+Nagłówek `product/header.png` ma 3840 × 1646 px. Kadr wyszukiwania w `product/search/` ma
+1920 × 1280 px i pokazuje lokalne powiadomienie w języku strony. Obie wersje angielskie korzystają z jednego pliku.
+Generator wymaga Open Sans i Playwright z Chromium. Uruchom `node AppStore/screenshots/search.js`.
+Po sprawdzeniu grafik zapisz pliki PNG RGB w repozytorium. Zakres `assets` sprawdza istniejące przypisania,
+uzupełnia wolne miejsca i potwierdza wynik w Apple. Aktualizacja poprzedniego wzoru wymaga zgodności sumy kontrolnej. Ręcznie dodane grafiki pozostają bez zmian.
+
+### Galerie urządzeń
+
 Aby dodać wyłącznie galerie iPhone'a Duo, wybierz zakres `duo` w **App Store Connect (szkic)**.
 Wersja musi mieć już wszystkie 20 lokalizacji. Skrypt sprawdza po siedem plansz na lokalizację
 i przesyła brakujące pliki. Zachowuje metadane, wcześniejsze galerie iPhone'a i iPada oraz powiązanie
@@ -148,7 +158,9 @@ wersję i numer dokładnie tego archiwum do workflow **App Store Connect (szkic)
 wciąż służy wyłącznie testerom. Przy ponowieniu dla istniejącego builda wybierz w Actions workflow
 szkicu, wersję, numer builda i zakres. `review` przypisuje build po uzyskaniu stanu VALID,
 `subscriptions` ustawia polskie plany, `listing` wysyła materiały, `draft` dodaje gotowe pozycje
-do szkicu, a `all` wykonuje całość. Żaden z tych kroków nie wysyła aplikacji do recenzji.
+do szkicu, a `all` wykonuje całość. Dodatkowy znacznik `[refresh]` uruchamia zakres `refresh`,
+który aktualizuje teksty, grafiki strony produktu, subskrypcje, build i szkic z zachowaniem galerii.
+Zakres `texts` zmienia tylko teksty istniejących stron. Żaden z tych kroków nie wysyła aplikacji do recenzji.
 
 - Zrzut z symulatora do recenzji planów zapisujemy w `AppStore/review/paywall.png`. Po zmianie ekranu
   wygeneruj go przez `[ios-shots:paywall] [ios-look:light] [ios-on:max]` i sprawdź przed podmianą.
@@ -175,8 +187,8 @@ do szkicu, a `all` wykonuje całość. Żaden z tych kroków nie wysyła aplikac
    pliku i kolejności w galerii przez Apple.
    Pole „Co nowego” trafia tylko do aktualizacji. Zakresy `listing` i `all` obejmują wszystkie trzy formaty.
 4. **Multi Parcels Pro** to opcjonalna subskrypcja miesięczna lub roczna na dodatkowe numery
-   i integracje. Bez subskrypcji można korzystać z jednego numeru, trzech integracji oraz
-   wszystkich przypomnień, w tym przypomnień o miejscu. Pobranie aplikacji
+   i integracje oraz maksymalnie osiem zapisanych miejsc. Bez subskrypcji można korzystać z jednego
+   numeru, trzech integracji, przypomnień przy punktach odbioru i jednego zapisanego miejsca. Pobranie aplikacji
    pozostaje bezpłatne (`free: true`). Warunki i link do standardowej umowy Apple są w opisach.
    Ceny i okres próbny dla uprawnionych osób określa konfiguracja subskrypcji.
 5. **Prywatność aplikacji.** MetricKit działa na urządzeniu. Udostępnianiem analiz i raportów

@@ -8,7 +8,7 @@ Die App hat keinen eigenen Server und keine Werbung. Der Entwickler hat keinen Z
 
 ## Was auf deinem iPhone bleibt
 
-Telefonnummern und ihre Namen, die Paketliste mit Verlauf, die Einstellungen und der als Zuhause markierte Ort sind auf deinem Gerät gespeichert.
+Dein Gerät speichert Telefonnummern, Paketverlauf, Einstellungen sowie Namen und Koordinaten gespeicherter Orte.
 
 Die Zugangsdaten für deine Paketdienst-Konten liegen im iOS-Schlüsselbund und verlassen dieses Gerät nicht.
 
@@ -24,13 +24,13 @@ Jeder Paketdienst verarbeitet diese Daten nach seiner eigenen Datenschutzerklär
 
 ## Standort
 
-Die App fragt nur dann nach deinem Standort, wenn du ortsabhängige Erinnerungen (in der Nähe eines Abholpunkts oder bei Ankunft zu Hause) oder das Öffnen von Fächern aus der Ferne einschaltest. Dein Standort wird auf dem iPhone geprüft.
+Erlaube Mitteilungen und den genauen Standort für Erinnerungen an Abholstellen und gespeicherten Orten. Der Zugriff „Immer“ ist optional. Das System erkennt die Ankunft auf deinem Gerät. Auch das Fernöffnen eines Fachs erfordert Standortzugriff.
 
 Eine Ausnahme: Wenn du ein Fach aus der Ferne öffnest, wird dein Standort an den Paketdienst gesendet, weil dessen Service das verlangt.
 
 ## Karten
 
-Karten und Ortssuche stammen von Apple Karten. Um die Route eines Pakets zu zeigen, sendet die App die Ortsnamen aus dem Sendungsverlauf dorthin, und wenn du dein Zuhause festlegst - die Adresse, die du eingibst. Sendungsnummer und deine Daten werden nicht mitgeschickt.
+Apple Karten erhält die gesuchte Adresse oder die Position der Markierung sowie die Ortsnamen auf der Paketroute. Die App übermittelt dabei weder Sendungsnummer noch selbst gewählten Ortsnamen.
 
 Wenn du die Navigation zu einem Abholpunkt startest, geht dessen Adresse an die Karten-App, die du auswählst.
 

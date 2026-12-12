@@ -92,8 +92,6 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Rakendusel pole juurdepääsu asukohale, seega ei saa see kontrollida, kas seisad pakiautomaadi juures.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Rakendusel pole juurdepääsu asukohale. Lülita see sisse süsteemi seadetes või sisesta aadress.
-Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Rakendus tuletab ootel pakki meelde, kui oled väljastuspunkti lähedal või jõuad koju.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Rakendus kasutab telefoni keelt, ja kui ta seda ei oska, siis inglise keelt.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -250,6 +248,8 @@ Data nadania
 Saatmise kuupäev
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Selle paki oleku jaoks pole ühtegi allikat saadaval. Saad seda kontrollida vedaja veebilehel.
+Do %@ zapisanych miejsc
+Kuni %@ salvestatud kohta
 Do nadania
 Saatmata
 Do odbioru
@@ -258,6 +258,8 @@ Dodaj
 Lisa
 Dodaj do moich paczek
 Lisa minu pakkide hulka
+Dodaj miejsce
+Lisa koht
 Dodaj numer
 Lisa number
 Dodaj numer i zaloguj się do przewoźnika.
@@ -302,6 +304,8 @@ Doręczono
 Kohale toimetatud
 Dostaniesz powiadomienie, gdy kurier wyjedzie, paczka trafi do automatu albo kończy się termin odbioru.
 Saad märguande, kui kuller asub teele, pakk jõuab pakiautomaati või hoiuaeg hakkab lõppema.
+Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.
+Saad meeldetuletuse väljastuspunkti või enda valitud koha lähedal. Salvestatud aadressid jäävad sellesse seadmesse.
 Dostarczona
 Kohale toimetatud
 Dostawa: %@
@@ -348,6 +352,8 @@ GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS lükkas sisselogimise tagasi (%@) - proovi uuesti
 Gdy aplikacja jest otwarta
 Kui rakendus on avatud
+Gdy dotrę na miejsce
+Kui kohale jõuan
 Gotowa do odbioru
 Kättesaamiseks valmis
 Gotowa do odbioru w automacie
@@ -604,6 +610,8 @@ Nawiguj w aplikacji
 Navigeeri rakendusega
 Nazwa
 Nimi
+Nazwa miejsca
+Koha nimi
 Nazwa paczki
 Paki nimi
 Nazwa pojawia się przy paczkach jako znacznik z kolorową kropką.
@@ -806,8 +814,8 @@ Odebrana w punkcie
 Kätte saadud väljastuspunktist
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Kätte saadud. Pakk liigub ajalukku ega risusta loendit.
-Odległość od domu
-Kaugus kodust
+Odległość od miejsca
+Kaugus kohast
 Odległość od punktu
 Kaugus väljastuspunktist
 Odmowa przyjęcia
@@ -826,8 +834,6 @@ Ogranicz animacje
 Vähenda animatsioone
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Süsteemiaknad (load, jagamisleht) on keeles, mis on rakendusele määratud iPhone’i seadetes.
-Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
-Alasid jälgib süsteem: rakendus ei jälgi sinu asukohta. Kodu aadress jääb ainult sellesse seadmesse.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Valikuline. Rakenduse andmed saidilt developer.ups.com (toode Tracking) - UPS väljastab need ainult saatja kontonumbri omanikele.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -950,8 +956,6 @@ Po 5 minutach
 5 minuti pärast
 Po minucie
 1 minuti pärast
-Po powrocie do domu
-Koju jõudes
 Po wyłączeniu zamiast logo przewoźnika zobaczysz kafelek z jego skrótem. Zmiana jest widoczna po ponownym otwarciu ekranu.
 Kui see on väljas, näed vedaja logo asemel paani tema lühendiga. Muudatus on näha pärast kuva uuesti avamist.
 Pobranie
@@ -1144,8 +1148,6 @@ Przypomnienia o miejscu włączysz w Ustawieniach
 Asukoha meeldetuletused saad sisse lülitada Seadetes
 Przypomnienie o czekającej paczce
 Meeldetuletus ootava paki kohta
-Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
-Meeldetuletus ootel pakkide kohta, kui jõuad koju. Alasid jälgib süsteem: rakendus ei jälgi sinu asukohta ega pea olema avatud. Piisab täpse asukoha loast „Rakenduse kasutamise ajal“, soovi korral võid anda ka loa „Alati“. Kui pakk on käes, kaob meeldetuletus järgmisel pakkide kontrollimisel. Kodu aadress jääb ainult sellesse seadmesse.
 Przypomnienie o terminie odbioru
 Hoiuaja lõpu meeldetuletus
 Przypomnienie, gdy znajdziesz się w pobliżu punktu, w którym czeka paczka. Położenie punktu podają InPost, DHL, DPD i Allegro. Przy jeździe samochodem wybierz większą odległość, bo system zauważa wjazd w okolicę z opóźnieniem.
@@ -1154,6 +1156,8 @@ Przypomnij przed terminem
 Tuleta meelde enne tähtaega
 Przypomnij przed wygaśnięciem buildu
 Tuleta meelde enne järgu aegumist
+Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych miejsc. Adresy zostają tylko na tym urządzeniu.
+Kui jõuad mõnda salvestatud kohta, tuletame sulle meelde ootel pakke. Aadressid jäävad ainult sellesse seadmesse.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Puuduta ja hoia avakuval tühja kohta.
 Przywróć zakupy
@@ -1344,6 +1348,8 @@ Termin odbioru minął
 Hoiuaeg on läbi
 Test połączeń
 Ühenduste test
+To miejsce jest już na liście.
+See koht on juba loendis.
 To nie jest paczka udostępniona z Multi Parcels.
 See pole rakendusest Multi Parcels jagatud pakk.
 To przykładowa paczka. Dotknij jej, żeby przesunąć ją do następnego etapu.
@@ -1418,6 +1424,8 @@ Upłynął termin odbioru paczki magazynowanej
 Hoiul oleva paki tähtaeg on läbi
 Ustalam Twoją pozycję…
 Tuvastan sinu asukohta…
+Ustaw przypomnienia w domu i w pracy.
+Määra meeldetuletused koju ja tööle.
 Ustawienia
 Seaded
 Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
@@ -1486,12 +1494,14 @@ W transporcie
 Transpordis
 W trasie
 Teel
-W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
-Tasuta versioon sisaldab 1 telefoninumbrit, 3 integratsiooni ja asukoha meeldetuletusi.
+W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
+Tasuta versioonis on aktiivne esimene koht. Teised kohad jäävad alles.
 Warunki użytkowania
 Kasutustingimused
 Wersja
 Versioon
+Wersja bezpłatna obejmuje 1 numer telefonu, 3 integracje, 1 zapisane miejsce i przypomnienia przy punktach odbioru.
+Tasuta versioon sisaldab 1 telefoninumbrit, 3 integratsiooni, 1 salvestatud kohta ja meeldetuletusi väljastuspunktide lähedal.
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
 Vidin näitab sama mis loend „Aktiivsed“: ilma peidetud pakkideta ja ilma välja lülitatud numbrite pakkideta.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
@@ -1502,8 +1512,8 @@ Więcej
 Veel
 Więcej niż 3 integracje
 Rohkem kui 3 integratsiooni
-Więcej numerów telefonu i integracji
-Rohkem telefoninumbreid ja integratsioone
+Więcej numerów, integracji i zapisanych miejsc
+Rohkem numbreid, integratsioone ja salvestatud kohti
 Wpisz kod z SMS-a
 Sisesta SMS-iga saadud kood
 Wpisz numer przesyłki
@@ -1560,6 +1570,8 @@ Wymagane ponowne logowanie
 Vaja on uuesti sisse logida
 Wypróbuj za darmo przez 14 dni
 Proovi 14 päeva tasuta
+Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.
+Piisab täpsest asukohast rakenduse kasutamise ajal. Luba „Alati“ pole kohustuslik.
 Wysyłam
 Saadan
 Wysyłam polecenie do %@…
@@ -1648,6 +1660,8 @@ Zamówienie złożone
 Tellimus esitatud
 Zapisana pozycja
 Salvestatud asukoht
+Zapisane miejsca
+Salvestatud kohad
 Zapisane miejsce
 Salvestatud koht
 Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów. „WWW” to strona przewoźnika otwarta do śledzenia po numerze.
@@ -1782,6 +1796,8 @@ grudnia
 detsember
 iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
 iCloud hoiab numbreid, nende nimesid, seadeid, kontode loendit ja käsitsi lisatud pakke. Sisselogimistokenid ei lahku kunagi selle seadme võtmehoidjast - uues telefonis tuleb vedajate kontodele uuesti sisse logida.
+iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
+iOS jälgib piirkonda ka siis, kui rakendus on suletud. Piisab täpse asukoha lubamisest rakenduse kasutamise ajal. Soovi korral võid valida ka „Alati“.
 inny adres tokenów: %@
 muu tokenite aadress: %@
 jutro

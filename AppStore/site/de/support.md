@@ -8,7 +8,7 @@ Füge eine Telefonnummer hinzu und melde dich dann bei einem Paketdienst an. Die
 
 ## Wie funktionieren die Erinnerungen ans Abholen?
 
-Die App erinnert dich in drei Situationen an ein Paket: wenn du in der Nähe des Paketautomaten oder Abholpunkts bist, an dem es wartet, wenn du nach Hause kommst und wenn die Abholfrist bald abläuft. Das schaltest du in den Einstellungen ein: „Mitteilungen“ und „Ortsabhängige Erinnerungen“. Die Bereiche überwacht das System auf deinem iPhone - die App verfolgt deinen Standort nicht und muss nicht geöffnet sein.
+Markiere in den Einstellungen einen Ort wie dein Zuhause oder Büro auf der Karte und gib ihm einen Namen. Bei deiner Ankunft erinnert dich die App an Pakete, die zur Abholung bereitliegen. Erlaube Mitteilungen und den genauen Standort für Erinnerungen an Abholstellen und gespeicherten Orten. Der Zugriff „Immer“ ist optional.
 
 ## Kann ich Pakete für jemanden abholen, der mir nahesteht? (Pro)
 
@@ -16,7 +16,7 @@ Ja, wenn die Person einverstanden ist. Füge ihre Telefonnummer als eigene Numme
 
 ## Was enthält Multi Parcels Pro?
 
-Pro bietet mehr Nummern und Konten. Verfolge Pakete gratis mit 1 Nummer, bis zu 3 Paketdienstkonten und ortsabhängigen Erinnerungen. Das Pro-Abo ist optional. Bei Berechtigung sind die ersten 14 Tage gratis. Danach rechnet Apple je nach Tarif monatlich oder jährlich ab. Kündige in deinem Apple Account mindestens 24 Stunden vor Ablauf, um die Verlängerung zu vermeiden.
+Kostenlos sind eine Telefonnummer, bis zu drei Paketdienstkonten, Erinnerungen an Abholstellen und ein gespeicherter Ort. Pro bietet weitere Nummern, Konten und benannte Orte. Das Pro-Abo ist optional. Bei Berechtigung sind die ersten 14 Tage gratis. Danach rechnet Apple je nach Tarif monatlich oder jährlich ab. Kündige in deinem Apple Account mindestens 24 Stunden vor Ablauf, um die Verlängerung zu vermeiden.
 
 ## Ein Paketdienst verlangt eine erneute Anmeldung
 

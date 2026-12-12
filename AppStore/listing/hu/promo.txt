@@ -1,1 +1,1 @@
-Kövesse több futárszolgálat csomagjait egy listán. Az automata közelében emlékeztetőt kap, az átvételi kódot pedig megtalálja az appban.
+Hazaér vagy épp munkába megy? Mentsen el egy helyet a térképen, és nevezze el. Érkezéskor emlékeztetőt kap az átvételre váró csomagokról.

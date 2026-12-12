@@ -92,8 +92,6 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Aplikácia nemá prístup k polohe, takže nemôže overiť, či stojíte pri balíkomate.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Aplikácia nemá prístup k polohe. Zapnite ho v nastaveniach systému alebo zadajte adresu.
-Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Aplikácia vám pripomenie čakajúcu zásielku, keď budete v blízkosti výdajného miesta alebo sa vrátite domov.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Aplikácia použije jazyk telefónu, a ak ho nepodporuje, angličtinu.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -250,6 +248,8 @@ Data nadania
 Dátum podania
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Pre túto zásielku nie je dostupný zdroj stavu. Skontrolujete ju na stránke dopravcu.
+Do %@ zapisanych miejsc
+Až %@ uložených miest
 Do nadania
 Na podanie
 Do odbioru
@@ -258,6 +258,8 @@ Dodaj
 Pridať
 Dodaj do moich paczek
 Pridať medzi moje zásielky
+Dodaj miejsce
+Pridať miesto
 Dodaj numer
 Pridať číslo
 Dodaj numer i zaloguj się do przewoźnika.
@@ -302,6 +304,8 @@ Doręczono
 Doručené
 Dostaniesz powiadomienie, gdy kurier wyjedzie, paczka trafi do automatu albo kończy się termin odbioru.
 Dostanete hlásenie, keď kuriér vyrazí, zásielka dorazí do balíkomatu alebo sa končí termín vyzdvihnutia.
+Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.
+Pripomienku dostaneš v blízkosti výdajného miesta alebo miesta podľa vlastného výberu. Uložené adresy zostanú v tomto zariadení.
 Dostarczona
 Doručená
 Dostawa: %@
@@ -348,6 +352,8 @@ GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS zamietol prihlásenie (%@) - skúste to znova
 Gdy aplikacja jest otwarta
 Keď je aplikácia otvorená
+Gdy dotrę na miejsce
+Pri príchode na miesto
 Gotowa do odbioru
 Pripravená na vyzdvihnutie
 Gotowa do odbioru w automacie
@@ -604,6 +610,8 @@ Nawiguj w aplikacji
 Navigovať v aplikácii
 Nazwa
 Názov
+Nazwa miejsca
+Názov miesta
 Nazwa paczki
 Názov zásielky
 Nazwa pojawia się przy paczkach jako znacznik z kolorową kropką.
@@ -806,8 +814,8 @@ Odebrana w punkcie
 Vyzdvihnutá na výdajnom mieste
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Vyzdvihnutá. Zásielka sa presunie do histórie a nezahlcuje zoznam.
-Odległość od domu
-Vzdialenosť od domova
+Odległość od miejsca
+Vzdialenosť od miesta
 Odległość od punktu
 Vzdialenosť od miesta
 Odmowa przyjęcia
@@ -826,8 +834,6 @@ Ogranicz animacje
 Obmedziť animácie
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Systémové okná (povolenia, hárok zdieľania) používajú jazyk nastavený pre aplikáciu v nastaveniach iPhonu.
-Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
-Okolie stráži systém - aplikácia nesleduje vašu polohu. Adresa domova zostáva výlučne v tomto zariadení.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Voliteľné. Údaje aplikácie z developer.ups.com (produkt Tracking) - UPS ich vydáva len držiteľom čísla účtu odosielateľa.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -950,8 +956,6 @@ Po 5 minutach
 Po 5 minútach
 Po minucie
 Po minúte
-Po powrocie do domu
-Po návrate domov
 Po wyłączeniu zamiast logo przewoźnika zobaczysz kafelek z jego skrótem. Zmiana jest widoczna po ponownym otwarciu ekranu.
 Po vypnutí uvidíte namiesto loga dopravcu dlaždicu s jeho skratkou. Zmena sa prejaví po opätovnom otvorení obrazovky.
 Pobranie
@@ -1144,8 +1148,6 @@ Przypomnienia o miejscu włączysz w Ustawieniach
 Pripomienky podľa polohy zapnete v Nastaveniach
 Przypomnienie o czekającej paczce
 Pripomienka čakajúcej zásielky
-Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
-Pripomienka čakajúcich zásielok, keď sa vrátite domov. Okolie stráži systém - aplikácia nesleduje vašu polohu a nemusí byť otvorená. Stačí povolenie presnej polohy „Počas používania aplikácie“, a ak chcete, môžete udeliť aj „Vždy“. Po vyzdvihnutí zásielky pripomienka zmizne pri najbližšej kontrole zásielok. Adresa domova zostáva výlučne v tomto zariadení.
 Przypomnienie o terminie odbioru
 Pripomienka termínu vyzdvihnutia
 Przypomnienie, gdy znajdziesz się w pobliżu punktu, w którym czeka paczka. Położenie punktu podają InPost, DHL, DPD i Allegro. Przy jeździe samochodem wybierz większą odległość, bo system zauważa wjazd w okolicę z opóźnieniem.
@@ -1154,6 +1156,8 @@ Przypomnij przed terminem
 Pripomenúť pred termínom
 Przypomnij przed wygaśnięciem buildu
 Pripomenúť pred vypršaním buildu
+Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych miejsc. Adresy zostają tylko na tym urządzeniu.
+Keď prídete na niektoré z uložených miest, pripomenieme vám čakajúce zásielky. Adresy zostanú len v tomto zariadení.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Podržte prst na prázdnom mieste na ploche.
 Przywróć zakupy
@@ -1344,6 +1348,8 @@ Termin odbioru minął
 Termín vyzdvihnutia uplynul
 Test połączeń
 Test pripojení
+To miejsce jest już na liście.
+Toto miesto už je v zozname.
 To nie jest paczka udostępniona z Multi Parcels.
 Toto nie je zásielka zdieľaná z Multi Parcels.
 To przykładowa paczka. Dotknij jej, żeby przesunąć ją do następnego etapu.
@@ -1418,6 +1424,8 @@ Upłynął termin odbioru paczki magazynowanej
 Termín vyzdvihnutia uskladnenej zásielky uplynul
 Ustalam Twoją pozycję…
 Zisťujem vašu polohu…
+Ustaw przypomnienia w domu i w pracy.
+Nastavte si pripomienky doma aj v práci.
 Ustawienia
 Nastavenia
 Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
@@ -1486,12 +1494,14 @@ W transporcie
 V preprave
 W trasie
 Na trase
-W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
-Bezplatná verzia zahŕňa 1 telefónne číslo, 3 integrácie a pripomienky podľa polohy.
+W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
+V bezplatnej verzii funguje prvé miesto. Ostatné miesta zostanú uložené.
 Warunki użytkowania
 Podmienky používania
 Wersja
 Verzia
+Wersja bezpłatna obejmuje 1 numer telefonu, 3 integracje, 1 zapisane miejsce i przypomnienia przy punktach odbioru.
+Bezplatná verzia zahŕňa 1 telefónne číslo, 3 integrácie, 1 uložené miesto a pripomienky pri výdajných miestach.
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
 Widget zobrazuje to isté čo zoznam „Aktívne“: bez skrytých zásielok a zásielok z vypnutých čísel.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
@@ -1502,8 +1512,8 @@ Więcej
 Viac
 Więcej niż 3 integracje
 Viac ako 3 integrácie
-Więcej numerów telefonu i integracji
-Viac telefónnych čísel a integrácií
+Więcej numerów, integracji i zapisanych miejsc
+Viac čísel, integrácií a uložených miest
 Wpisz kod z SMS-a
 Zadajte kód z SMS
 Wpisz numer przesyłki
@@ -1560,6 +1570,8 @@ Wymagane ponowne logowanie
 Vyžaduje sa opätovné prihlásenie
 Wypróbuj za darmo przez 14 dni
 Vyskúšať na 14 dní zadarmo
+Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.
+Stačí presná poloha pri používaní aplikácie. Povolenie „Vždy“ je voliteľné.
 Wysyłam
 Posielam
 Wysyłam polecenie do %@…
@@ -1648,6 +1660,8 @@ Zamówienie złożone
 Objednávka vytvorená
 Zapisana pozycja
 Uložená poloha
+Zapisane miejsca
+Uložené miesta
 Zapisane miejsce
 Uložené miesto
 Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów. „WWW” to strona przewoźnika otwarta do śledzenia po numerze.
@@ -1782,6 +1796,8 @@ grudnia
 decembra
 iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
 iCloud uchováva čísla, aliasy, nastavenia, zoznam účtov a ručne pridané zásielky. Prihlasovacie tokeny nikdy neopustia kľúčenku tohto zariadenia - na novom telefóne sa k dopravcom prihlásite znova.
+iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
+iOS sleduje okolie aj po zatvorení aplikácie. Stačí prístup k presnej polohe pri používaní aplikácie. Ak chceš, môžeš vybrať „Vždy“.
 inny adres tokenów: %@
 iná adresa tokenov: %@
 jutro

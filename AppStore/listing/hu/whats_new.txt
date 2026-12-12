@@ -1,2 +1,2 @@
-- Kövesse több futárszolgálat csomagjait egy listán. Az automata közelében emlékeztetőt kap, az átvételi kódot pedig megtalálja az appban.
-- Az országválasztás és a kapcsolatfelvétel a beállításokban érhető el.
+- A beállításokban jelöljön meg egy helyet a térképen, például otthonát vagy munkahelyét, és nevezze el. Érkezéskor emlékeztetőt kap, ha csomag vár átvételre.
+- Ingyenesen egy telefonszám, legfeljebb három futárfiók, átvételi pontokhoz kötött emlékeztetők és egy mentett hely érhető el. A Pro további számokat, fiókokat és saját névvel ellátott helyeket kínál.

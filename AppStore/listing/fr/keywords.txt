@@ -1,1 +1,1 @@
-suivre,mon,ma,commande,paquet,tracking,courrier,envoi,livreur,livraison,consigne,code,retour,pologne
+suivre,commande,paquet,tracking,courrier,envoi,livreur,livraison,consigne,retour,pologne,expédition

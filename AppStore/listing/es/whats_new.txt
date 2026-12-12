@@ -1,2 +1,2 @@
-- Sigue los paquetes de varios transportistas en una sola lista. Recibe un aviso cerca de la taquilla y consulta el código de recogida en la app.
-- Elige tu país y contacta con el desarrollador en Ajustes.
+- En Ajustes, marca un lugar en el mapa, como tu casa o trabajo, y ponle nombre. Cuando llegues, recibirás un aviso si hay paquetes por recoger.
+- Gratis tienes un número de teléfono, hasta tres cuentas de transportistas, avisos en puntos de recogida y un lugar guardado. Pro añade números, cuentas y lugares con nombre propio.

@@ -8,7 +8,7 @@ Lägg till ett telefonnummer och logga sedan in hos en transportör. Paketen dyk
 
 ## Hur fungerar påminnelserna om att hämta paket?
 
-Appen påminner dig om ett paket i tre lägen: när du är nära paketautomaten eller utlämningsstället där det väntar, när du kommer hem och när hämttiden snart går ut. Du slår på det i Inställningar: Notiser och Platspåminnelser. Telefonens system bevakar områdena - appen spårar inte din position och behöver inte vara öppen.
+Markera en plats på kartan i Inställningar, till exempel hemmet eller jobbet, och ge den ett namn. När du kommer fram får du en påminnelse om paket som väntar. Tillåt notiser och exakt plats för påminnelser vid ombud och sparade platser. Åtkomsten ”Alltid” är valfri.
 
 ## Kan jag hämta paket åt en familjemedlem? (Pro)
 
@@ -16,7 +16,7 @@ Ja, om personen samtycker. Lägg till telefonnumret som ett eget nummer och logg
 
 ## Vad ingår i Multi Parcels Pro?
 
-Pro ger fler nummer och konton. Spåra paket gratis med 1 telefonnummer, upp till 3 transportörskonton och platsbaserade påminnelser. Pro är ett valfritt abonnemang. Om du är berättigad är de första 14 dagarna gratis. Därefter tar Apple betalt månadsvis eller årsvis beroende på val. Avsluta via ditt Apple-konto minst 24 timmar före periodens slut för att undvika förnyelse.
+Gratisversionen omfattar ett telefonnummer, upp till tre transportörskonton, påminnelser vid ombud och en sparad plats. Pro ger fler nummer, konton och platser med egna namn. Pro är ett valfritt abonnemang. Om du är berättigad är de första 14 dagarna gratis. Därefter tar Apple betalt månadsvis eller årsvis beroende på val. Avsluta via ditt Apple-konto minst 24 timmar före periodens slut för att undvika förnyelse.
 
 ## En transportör ber mig logga in igen
 

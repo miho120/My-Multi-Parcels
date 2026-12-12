@@ -8,7 +8,7 @@ Dodaj numer telefonu, a potem zaloguj się do przewoźnika. Paczki pojawią się
 
 ## Jak działają przypomnienia o odbiorze?
 
-Aplikacja przypomni o paczce w trzech sytuacjach: gdy jesteś blisko automatu albo punktu, w którym czeka, gdy wracasz do domu i gdy zbliża się koniec terminu odbioru. Włączysz to w Ustawieniach: Powiadomienia i Przypomnienia o miejscu. Okolic pilnuje system telefonu - aplikacja nie śledzi Twojej pozycji i nie musi być otwarta.
+W ustawieniach zaznacz na mapie miejsce, na przykład dom lub pracę, i nadaj mu nazwę. Gdy znajdziesz się w pobliżu, dostaniesz przypomnienie o paczkach czekających na odbiór. Zezwól na powiadomienia i dokładną lokalizację, aby korzystać z przypomnień przy punktach odbioru i zapisanych miejscach. Dostęp „Zawsze” jest opcjonalny.
 
 ## Czy mogę odbierać paczki bliskiej osoby? (Pro)
 
@@ -16,7 +16,7 @@ Tak, za jej zgodą. Dodaj jej numer telefonu jako osobny numer i zaloguj się na
 
 ## Co obejmuje Multi Parcels Pro?
 
-Z Pro dodasz kolejne numery telefonu i połączysz więcej kont przewoźników. Bezpłatnie możesz korzystać z jednego numeru, maksymalnie trzech integracji i wszystkich przypomnień o miejscu. Subskrypcja Pro jest opcjonalna. Jeśli kwalifikujesz się do oferty, pierwsze 14 dni masz za darmo. Potem Apple pobiera opłatę co miesiąc lub co rok, zależnie od planu. Aby uniknąć odnowienia, anuluj subskrypcję na koncie Apple co najmniej 24 godziny przed końcem bieżącego okresu.
+W bezpłatnej wersji możesz dodać jeden numer telefonu, połączyć do trzech kont przewoźników i włączyć przypomnienia przy punktach odbioru oraz w jednym zapisanym miejscu. Z Pro dodasz kolejne numery, integracje i miejsca z własnymi nazwami. Subskrypcja Pro jest opcjonalna. Jeśli kwalifikujesz się do oferty, pierwsze 14 dni masz za darmo. Potem Apple pobiera opłatę co miesiąc lub co rok, zależnie od planu. Aby uniknąć odnowienia, anuluj subskrypcję na koncie Apple co najmniej 24 godziny przed końcem bieżącego okresu.
 
 ## Przewoźnik prosi o ponowne logowanie
 

@@ -8,7 +8,7 @@ Aplikácia nemá vlastný server ani reklamy. Vývojár nemá prístup k vašim 
 
 ## Čo zostáva v telefóne
 
-Telefónne čísla a ich názvy, zoznam zásielok s históriou, nastavenia a miesto označené ako domov sú uložené vo vašom zariadení.
+Telefónne čísla, história zásielok, nastavenia aj názvy a súradnice uložených miest sa ukladajú v zariadení.
 
 Prihlasovacie údaje k účtom u dopravcov sú v kľúčenke iOS a toto zariadenie neopúšťajú.
 
@@ -24,13 +24,13 @@ Každý dopravca spracúva tieto údaje podľa vlastných zásad ochrany súkrom
 
 ## Poloha
 
-Aplikácia žiada o polohu len vtedy, keď zapnete pripomienky podľa polohy (v blízkosti výdajného miesta alebo po návrate domov) alebo otváranie schránky na diaľku. Poloha sa overuje v telefóne.
+Pre pripomienky pri výdajných alebo uložených miestach povoľte hlásenia a presnú polohu. Prístup „Vždy“ je voliteľný. Systém rozpozná príchod v zariadení. Polohu vyžaduje aj diaľkové otvorenie schránky.
 
 Výnimka: keď otvárate schránku na diaľku, vaša poloha sa odošle dopravcovi, pretože to jeho služba vyžaduje.
 
 ## Mapy
 
-Mapy a vyhľadávanie miest pochádzajú z Apple Máp. Aby aplikácia ukázala trasu zásielky, posiela tam názvy miest z histórie zásielky, a keď nastavujete domov - adresu, ktorú zadáte. Číslo zásielky ani vaše údaje neprikladá.
+Mapy Apple dostanú hľadanú adresu alebo polohu špendlíka a názvy obcí na trase zásielky. Aplikácia neprikladá číslo zásielky ani vlastný názov miesta.
 
 Keď spustíte navigáciu k výdajnému miestu, jeho adresa sa odovzdá mapovej aplikácii, ktorú vyberiete.
 

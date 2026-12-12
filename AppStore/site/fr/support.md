@@ -8,7 +8,7 @@ Ajoutez un numéro de téléphone, puis connectez-vous à un transporteur. Les c
 
 ## Comment fonctionnent les rappels de retrait ?
 
-L’app vous rappelle un colis dans trois cas : quand vous êtes près de la consigne ou du point de retrait où il vous attend, quand vous rentrez chez vous et quand la fin du délai de retrait approche. Tout s’active dans Réglages : Notifications et Rappels selon le lieu. C’est le système du téléphone qui surveille ces zones - l’app ne suit pas votre position et n’a pas besoin d’être ouverte.
+Dans les réglages, indiquez un lieu sur la carte, par exemple votre domicile ou votre bureau, et nommez-le. À votre arrivée, un rappel vous signale les colis à retirer. Autorisez les notifications et la position exacte pour les rappels aux points de retrait et aux lieux enregistrés. L’accès « Toujours » est facultatif.
 
 ## Puis-je retirer les colis d’un proche ? (Pro)
 
@@ -16,7 +16,7 @@ Oui, avec son accord. Ajoutez son numéro de téléphone comme un numéro à par
 
 ## Que comprend Multi Parcels Pro ?
 
-Pro ajoute des numéros et des comptes. Suivez vos colis gratuitement avec 1 numéro, jusqu’à 3 comptes transporteur et des rappels selon le lieu. L’abonnement Pro est facultatif. Si vous êtes éligible, les 14 premiers jours sont gratuits. Apple facture ensuite le mois ou l’année selon le forfait. Pour éviter le renouvellement, résiliez depuis votre compte Apple au moins 24 heures avant la fin de la période.
+La version gratuite inclut un numéro de téléphone, jusqu’à trois comptes transporteur, les rappels aux points de retrait et un lieu enregistré. Pro ajoute des numéros, des comptes et des lieux personnalisés. L’abonnement Pro est facultatif. Si vous êtes éligible, les 14 premiers jours sont gratuits. Apple facture ensuite le mois ou l’année selon le forfait. Pour éviter le renouvellement, résiliez depuis votre compte Apple au moins 24 heures avant la fin de la période.
 
 ## Un transporteur me demande de me reconnecter
 

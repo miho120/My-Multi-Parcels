@@ -1,2 +1,2 @@
-- Pratite pakete raznih dostavnih službi na jednom popisu. Primite podsjetnik blizu paketomata i pronađite kod za preuzimanje u aplikaciji.
-- Odabir zemlje i kontakt nalaze se u postavkama.
+- U postavkama označite mjesto na karti, poput doma ili posla, i dajte mu ime. Kad stignete, dobit ćete podsjetnik ako vas čekaju paketi za preuzimanje.
+- Besplatno dobivate jedan broj telefona, do tri računa dostavnih službi, podsjetnike kod mjesta preuzimanja i jedno spremljeno mjesto. Pro dodaje još brojeva, računa i mjesta s vlastitim imenima.

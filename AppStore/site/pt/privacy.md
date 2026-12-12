@@ -8,7 +8,7 @@ A aplicação não tem servidor próprio nem publicidade. O programador não tem
 
 ## O que fica no telemóvel
 
-Os números de telefone e os respetivos nomes, a lista de encomendas com o histórico, as definições e o local marcado como casa ficam guardados no seu dispositivo.
+O dispositivo guarda números de telefone, histórico das encomendas, definições e os nomes e coordenadas dos locais guardados.
 
 Os dados de início de sessão nas contas das transportadoras ficam no porta-chaves do iOS e não saem deste dispositivo.
 
@@ -24,13 +24,13 @@ Cada transportadora trata estes dados de acordo com a sua própria política de 
 
 ## Localização
 
-A aplicação só pede a localização se ativar os lembretes por localização (perto de um ponto de recolha ou ao chegar a casa) ou a abertura remota do compartimento. A posição é verificada no telemóvel.
+Permita notificações e localização exata para receber lembretes nos pontos de recolha e locais guardados. O acesso «Sempre» é opcional. O sistema deteta a chegada no dispositivo. A abertura remota também requer a localização.
 
 Uma exceção: quando abre um compartimento remotamente, a sua posição é enviada à transportadora, porque o serviço dela assim o exige.
 
 ## Mapas
 
-Os mapas e a pesquisa de locais vêm dos Mapas da Apple. Para mostrar o percurso de uma encomenda, a aplicação envia para lá os nomes das localidades do histórico da encomenda e, quando define a sua casa, a morada que escreve. Não junta o número de seguimento nem os seus dados.
+Os Mapas da Apple recebem o endereço pesquisado ou a posição do marcador e os nomes das localidades do trajeto da encomenda. A aplicação não envia o número de seguimento nem o nome personalizado do local.
 
 Quando inicia a navegação até um ponto de recolha, a morada desse ponto passa para a aplicação de mapas que escolher.
 

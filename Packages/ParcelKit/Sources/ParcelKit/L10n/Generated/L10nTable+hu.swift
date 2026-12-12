@@ -92,8 +92,6 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Az appnak nincs helyhozzáférése, ezért nem tudja ellenőrizni, hogy az automatánál áll-e.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Az appnak nincs helyhozzáférése. Kapcsolja be a rendszerbeállításokban, vagy írja be a címet.
-Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Az app emlékezteti a várakozó csomagra, amikor az átvételi pont közelében jár, vagy hazaér.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Az app a telefon nyelvét használja, ha pedig azt nem ismeri, az angolt.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -250,6 +248,8 @@ Data nadania
 Feladás dátuma
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Ehhez a csomaghoz nincs elérhető állapotforrás. A futárcég webhelyén ellenőrizheti.
+Do %@ zapisanych miejsc
+Akár %@ mentett hely
 Do nadania
 Feladandó
 Do odbioru
@@ -258,6 +258,8 @@ Dodaj
 Hozzáadás
 Dodaj do moich paczek
 Hozzáadás a csomagjaimhoz
+Dodaj miejsce
+Hely hozzáadása
 Dodaj numer
 Szám hozzáadása
 Dodaj numer i zaloguj się do przewoźnika.
@@ -302,6 +304,8 @@ Doręczono
 Kézbesítve
 Dostaniesz powiadomienie, gdy kurier wyjedzie, paczka trafi do automatu albo kończy się termin odbioru.
 Értesítést kap, amikor a futár elindul, a csomag az automatába kerül, vagy közeleg az átvételi határidő.
+Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.
+Emlékeztetőt kapsz az átvételi pont vagy az általad választott hely közelében. A mentett címek ezen az eszközön maradnak.
 Dostarczona
 Kézbesítve
 Dostawa: %@
@@ -348,6 +352,8 @@ GLS odrzucił logowanie (%@) — spróbuj ponownie
 A GLS elutasította a bejelentkezést (%@) - próbálja újra
 Gdy aplikacja jest otwarta
 Nyitott app mellett
+Gdy dotrę na miejsce
+Amikor megérkezem
 Gotowa do odbioru
 Átvehető
 Gotowa do odbioru w automacie
@@ -604,6 +610,8 @@ Nawiguj w aplikacji
 Navigálás ezzel
 Nazwa
 Név
+Nazwa miejsca
+Hely neve
 Nazwa paczki
 Csomag neve
 Nazwa pojawia się przy paczkach jako znacznik z kolorową kropką.
@@ -806,8 +814,8 @@ Odebrana w punkcie
 Átvéve az átvételi ponton
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Átvéve. A csomag az előzményekbe kerül, és nem foglalja a helyet a listán.
-Odległość od domu
-Távolság az otthontól
+Odległość od miejsca
+Távolság a helytől
 Odległość od punktu
 Távolság a ponttól
 Odmowa przyjęcia
@@ -826,8 +834,6 @@ Ogranicz animacje
 Mozgás csökkentése
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 A rendszerablakok (engedélykérések, megosztási lap) azon a nyelven jelennek meg, amely az iPhone beállításaiban az apphoz be van állítva.
-Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
-A területeket a rendszer figyeli: az app nem követi az Ön helyzetét. Az otthona címe kizárólag ezen az eszközön marad.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Nem kötelező. Alkalmazásadatok a developer.ups.com oldalról (Tracking termék). A UPS csak feladói ügyfélszámmal rendelkezőknek adja ki őket.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -950,8 +956,6 @@ Po 5 minutach
 5 perc után
 Po minucie
 1 perc után
-Po powrocie do domu
-Hazaérkezéskor
 Po wyłączeniu zamiast logo przewoźnika zobaczysz kafelek z jego skrótem. Zmiana jest widoczna po ponownym otwarciu ekranu.
 Kikapcsolva a futárcég logója helyett egy csempe látható a rövidítésével. A változás a képernyő újbóli megnyitása után látszik.
 Pobranie
@@ -1144,8 +1148,6 @@ Przypomnienia o miejscu włączysz w Ustawieniach
 A helyalapú emlékeztetőket a Beállításokban kapcsolhatja be
 Przypomnienie o czekającej paczce
 Emlékeztető a várakozó csomagról
-Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
-Emlékeztető a várakozó csomagokról, amikor hazaér. A területeket a rendszer figyeli: az app nem követi az Ön helyzetét, és nem kell nyitva lennie. Elegendő a pontos helyzethez való hozzáférés „Az app használata közben” beállítással, de ha szeretné, a „Mindig” beállítást is megadhatja. A csomag átvétele után az emlékeztető a következő csomagellenőrzéskor eltűnik. Az otthona címe kizárólag ezen az eszközön marad.
 Przypomnienie o terminie odbioru
 Emlékeztető az átvételi határidőről
 Przypomnienie, gdy znajdziesz się w pobliżu punktu, w którym czeka paczka. Położenie punktu podają InPost, DHL, DPD i Allegro. Przy jeździe samochodem wybierz większą odległość, bo system zauważa wjazd w okolicę z opóźnieniem.
@@ -1154,6 +1156,8 @@ Przypomnij przed terminem
 Emlékeztetés határidő előtt
 Przypomnij przed wygaśnięciem buildu
 Emlékeztető a build lejárta előtt
+Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych miejsc. Adresy zostają tylko na tym urządzeniu.
+Amikor megérkezik egy mentett helyre, emlékeztetjük a várakozó csomagokra. A címek csak ezen az eszközön maradnak.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Tartsa megérintve a Főképernyő egy üres részét.
 Przywróć zakupy
@@ -1344,6 +1348,8 @@ Termin odbioru minął
 Az átvételi határidő lejárt
 Test połączeń
 Kapcsolatteszt
+To miejsce jest już na liście.
+Ez a hely már szerepel a listán.
 To nie jest paczka udostępniona z Multi Parcels.
 Ez nem a Multi Parcels appból megosztott csomag.
 To przykładowa paczka. Dotknij jej, żeby przesunąć ją do następnego etapu.
@@ -1418,6 +1424,8 @@ Upłynął termin odbioru paczki magazynowanej
 Lejárt a tárolt csomag átvételi határideje
 Ustalam Twoją pozycję…
 Helyzet meghatározása…
+Ustaw przypomnienia w domu i w pracy.
+Állítson be emlékeztetőket otthonra és a munkahelyére.
 Ustawienia
 Beállítások
 Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
@@ -1486,12 +1494,14 @@ W transporcie
 Szállítás alatt
 W trasie
 Úton
-W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
-Az ingyenes verzió 1 telefonszámot, 3 integrációt és helyalapú emlékeztetőket tartalmaz.
+W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
+Az ingyenes verzióban az első hely aktív. A többi hely mentve marad.
 Warunki użytkowania
 Használati feltételek
 Wersja
 Verzió
+Wersja bezpłatna obejmuje 1 numer telefonu, 3 integracje, 1 zapisane miejsce i przypomnienia przy punktach odbioru.
+Az ingyenes verzió 1 telefonszámot, 3 integrációt, 1 mentett helyet és az átvételi pontok közelében megjelenő emlékeztetőket tartalmaz.
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
 A widget ugyanazt mutatja, mint az „Aktív” lista: a rejtett és a kikapcsolt számokhoz tartozó csomagok nélkül.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
@@ -1502,8 +1512,8 @@ Więcej
 Továbbiak
 Więcej niż 3 integracje
 Több mint 3 integráció
-Więcej numerów telefonu i integracji
-Több telefonszám és integráció
+Więcej numerów, integracji i zapisanych miejsc
+Több telefonszám, integráció és mentett hely
 Wpisz kod z SMS-a
 Írja be az SMS-kódot
 Wpisz numer przesyłki
@@ -1560,6 +1570,8 @@ Wymagane ponowne logowanie
 Újbóli bejelentkezés szükséges
 Wypróbuj za darmo przez 14 dni
 Próbálja ki ingyen 14 napig
+Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.
+Elegendő a pontos helyzet az app használata közben. A „Mindig” engedély megadása nem kötelező.
 Wysyłam
 Kimenő
 Wysyłam polecenie do %@…
@@ -1648,6 +1660,8 @@ Zamówienie złożone
 Rendelés leadva
 Zapisana pozycja
 Mentett helyzet
+Zapisane miejsca
+Mentett helyek
 Zapisane miejsce
 Mentett hely
 Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów. „WWW” to strona przewoźnika otwarta do śledzenia po numerze.
@@ -1782,6 +1796,8 @@ grudnia
 december
 iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
 Az iCloud a számokat, az aliasokat, a beállításokat, a fiókok listáját és a kézzel hozzáadott csomagokat tárolja. A bejelentkezési tokenek soha nem hagyják el az eszköz kulcskarikáját, ezért új telefonon újra be kell jelentkeznie a futárcégeknél.
+iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
+Az iOS az app bezárása után is figyeli a környéket. Elég, ha az app használata közben hozzáfér a pontos helyzetedhez. Ha szeretnéd, a „Mindig” lehetőséget is választhatod.
 inny adres tokenów: %@
 eltérő tokencím: %@
 jutro

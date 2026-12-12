@@ -92,8 +92,6 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 De app heeft geen toegang tot je locatie en kan dus niet controleren of je bij de automaat staat.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 De app heeft geen toegang tot je locatie. Schakel die in via de systeeminstellingen of voer een adres in.
-Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-De app herinnert je aan een pakket dat klaarligt wanneer je in de buurt van het afhaalpunt bent of thuiskomt.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 De app gebruikt de taal van je telefoon, of Engels als die taal niet beschikbaar is.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -250,6 +248,8 @@ Data nadania
 Verzenddatum
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Voor dit pakket is geen statusbron beschikbaar. Je kunt het volgen op de website van de vervoerder.
+Do %@ zapisanych miejsc
+Tot %@ bewaarde plekken
 Do nadania
 Te verzenden
 Do odbioru
@@ -258,6 +258,8 @@ Dodaj
 Voeg toe
 Dodaj do moich paczek
 Voeg toe aan mijn pakketten
+Dodaj miejsce
+Voeg plek toe
 Dodaj numer
 Voeg nummer toe
 Dodaj numer i zaloguj się do przewoźnika.
@@ -302,6 +304,8 @@ Doręczono
 Bezorgd
 Dostaniesz powiadomienie, gdy kurier wyjedzie, paczka trafi do automatu albo kończy się termin odbioru.
 Je krijgt een melding als de bezorger vertrekt, een pakket in de automaat ligt of de afhaaltermijn bijna verloopt.
+Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.
+Je krijgt een herinnering in de buurt van een afhaalpunt of een plek die je kiest. Opgeslagen adressen blijven op dit apparaat.
 Dostarczona
 Bezorgd
 Dostawa: %@
@@ -348,6 +352,8 @@ GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS heeft het inloggen geweigerd (%@) - probeer het opnieuw
 Gdy aplikacja jest otwarta
 Als de app geopend is
+Gdy dotrę na miejsce
+Bij aankomst
 Gotowa do odbioru
 Klaar om af te halen
 Gotowa do odbioru w automacie
@@ -604,6 +610,8 @@ Nawiguj w aplikacji
 Navigeer met
 Nazwa
 Naam
+Nazwa miejsca
+Naam van de plek
 Nazwa paczki
 Naam van pakket
 Nazwa pojawia się przy paczkach jako znacznik z kolorową kropką.
@@ -806,8 +814,8 @@ Odebrana w punkcie
 Afgehaald bij afhaalpunt
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Afgehaald. Het pakket gaat naar de geschiedenis, zodat je lijst overzichtelijk blijft.
-Odległość od domu
-Afstand tot huis
+Odległość od miejsca
+Afstand tot de plek
 Odległość od punktu
 Afstand tot afhaalpunt
 Odmowa przyjęcia
@@ -826,8 +834,6 @@ Ogranicz animacje
 Verminder beweging
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Systeemvensters (toestemmingen, het deelmenu) gebruiken de taal die voor de app is ingesteld in Instellingen op je iPhone.
-Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
-Het systeem bewaakt de gebieden: de app volgt je positie niet. Je thuisadres blijft uitsluitend op dit apparaat.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Optioneel. Appgegevens van developer.ups.com (product Tracking). UPS verstrekt ze alleen aan houders van een verzendaccountnummer.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -950,8 +956,6 @@ Po 5 minutach
 Na 5 minuten
 Po minucie
 Na 1 minuut
-Po powrocie do domu
-Bij thuiskomst
 Po wyłączeniu zamiast logo przewoźnika zobaczysz kafelek z jego skrótem. Zmiana jest widoczna po ponownym otwarciu ekranu.
 Als dit uitstaat, zie je in plaats van het logo van de vervoerder een tegel met zijn afkorting. De wijziging is zichtbaar nadat je het scherm opnieuw opent.
 Pobranie
@@ -1144,8 +1148,6 @@ Przypomnienia o miejscu włączysz w Ustawieniach
 Locatieherinneringen schakel je in via Instellingen
 Przypomnienie o czekającej paczce
 Herinnering aan pakket dat klaarligt
-Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
-Een herinnering aan pakketten die klaarliggen wanneer je thuiskomt. Het systeem bewaakt de gebieden: de app volgt je positie niet en hoeft niet geopend te zijn. De toestemming ‘Bij gebruik van app’ met exacte locatie is genoeg; ‘Altijd’ kun je geven als je dat liever hebt. Nadat je een pakket hebt afgehaald, verdwijnt de herinnering bij de eerstvolgende controle van je pakketten. Je thuisadres blijft uitsluitend op dit apparaat.
 Przypomnienie o terminie odbioru
 Herinnering voor afhaaltermijn
 Przypomnienie, gdy znajdziesz się w pobliżu punktu, w którym czeka paczka. Położenie punktu podają InPost, DHL, DPD i Allegro. Przy jeździe samochodem wybierz większą odległość, bo system zauważa wjazd w okolicę z opóźnieniem.
@@ -1154,6 +1156,8 @@ Przypomnij przed terminem
 Herinner vóór termijn
 Przypomnij przed wygaśnięciem buildu
 Herinner voordat build verloopt
+Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych miejsc. Adresy zostają tylko na tym urządzeniu.
+We herinneren je aan pakketten die klaarliggen zodra je op een bewaarde plek aankomt. De adressen blijven alleen op dit apparaat staan.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Houd je vinger op een lege plek op het beginscherm.
 Przywróć zakupy
@@ -1344,6 +1348,8 @@ Termin odbioru minął
 Afhaaltermijn verlopen
 Test połączeń
 Verbindingstest
+To miejsce jest już na liście.
+Deze plek staat al in de lijst.
 To nie jest paczka udostępniona z Multi Parcels.
 Dit is geen pakket dat vanuit Multi Parcels is gedeeld.
 To przykładowa paczka. Dotknij jej, żeby przesunąć ją do następnego etapu.
@@ -1418,6 +1424,8 @@ Upłynął termin odbioru paczki magazynowanej
 Afhaaltermijn van opgeslagen pakket verlopen
 Ustalam Twoją pozycję…
 Je positie bepalen…
+Ustaw przypomnienia w domu i w pracy.
+Stel herinneringen in voor thuis en op het werk.
 Ustawienia
 Instellingen
 Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
@@ -1486,12 +1494,14 @@ W transporcie
 Onderweg
 W trasie
 Onderweg
-W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
-De gratis versie biedt 1 telefoonnummer, 3 integraties en locatieherinneringen.
+W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
+In de gratis versie is de eerste plek actief. De andere plekken blijven bewaard.
 Warunki użytkowania
 Gebruiksvoorwaarden
 Wersja
 Versie
+Wersja bezpłatna obejmuje 1 numer telefonu, 3 integracje, 1 zapisane miejsce i przypomnienia przy punktach odbioru.
+De gratis versie biedt 1 telefoonnummer, 3 integraties, 1 bewaarde plek en herinneringen in de buurt van afhaalpunten.
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
 De widget toont hetzelfde als de lijst ‘Actief’: zonder verborgen pakketten en zonder pakketten van uitgeschakelde nummers.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
@@ -1502,8 +1512,8 @@ Więcej
 Meer
 Więcej niż 3 integracje
 Meer dan 3 integraties
-Więcej numerów telefonu i integracji
-Meer telefoonnummers en integraties
+Więcej numerów, integracji i zapisanych miejsc
+Meer nummers, integraties en bewaarde plekken
 Wpisz kod z SMS-a
 Voer de sms-code in
 Wpisz numer przesyłki
@@ -1560,6 +1570,8 @@ Wymagane ponowne logowanie
 Opnieuw inloggen vereist
 Wypróbuj za darmo przez 14 dni
 14 dagen gratis proberen
+Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.
+Je exacte locatie tijdens het gebruik van de app is voldoende. De toestemming ‘Altijd’ is optioneel.
 Wysyłam
 Verzenden
 Wysyłam polecenie do %@…
@@ -1648,6 +1660,8 @@ Zamówienie złożone
 Bestelling geplaatst
 Zapisana pozycja
 Bewaarde positie
+Zapisane miejsca
+Bewaarde plekken
 Zapisane miejsce
 Bewaarde plek
 Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów. „WWW” to strona przewoźnika otwarta do śledzenia po numerze.
@@ -1782,6 +1796,8 @@ grudnia
 december
 iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
 iCloud bewaart je nummers, aliassen, instellingen, de lijst met accounts en handmatig toegevoegde pakketten. Inlogtokens verlaten nooit de sleutelhanger van dit apparaat: op een nieuwe telefoon log je opnieuw in bij de vervoerders.
+iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
+iOS bewaakt het gebied ook als de app gesloten is. Toegang tot je exacte locatie bij gebruik van de app is voldoende. Je kunt ook ‘Altijd’ kiezen.
 inny adres tokenów: %@
 ander tokenadres: %@
 jutro

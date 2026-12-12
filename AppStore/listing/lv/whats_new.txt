@@ -1,2 +1,2 @@
-- Sekojiet dažādu pārvadātāju pakām vienā sarakstā. Saņemiet atgādinājumu pie pakomāta un atrodiet saņemšanas kodu lietotnē.
-- Valsts izvēle un saziņa pieejama iestatījumos.
+- Iestatījumos atzīmējiet vietu kartē, piemēram, mājas vai darbu, un nosauciet to. Ja ir saņemamas pakas, ierodoties saņemsiet atgādinājumu.
+- Bez maksas pieejams viens tālruņa numurs, līdz trim pārvadātāju kontiem, atgādinājumi pie saņemšanas punktiem un viena saglabāta vieta. Pro piedāvā papildu numurus, kontus un vietas ar pašu izvēlētiem nosaukumiem.

@@ -1,2 +1,2 @@
-- Sledite paketom različnih dostavnih služb na enem seznamu. Prejmite opomnik pri paketomatu in poiščite kodo za prevzem v aplikaciji.
-- Izbiro države in stik najdete v nastavitvah.
+- V nastavitvah na zemljevidu označite kraj, denimo dom ali službo, in ga poimenujte. Ob prihodu dobite opomnik, če vas čakajo paketi za prevzem.
+- Brezplačna različica vključuje eno telefonsko številko, do tri povezave z dostavnimi službami, opomnike pri prevzemnih točkah in en shranjen kraj. Pro doda več številk, povezav in krajev z lastnimi imeni.

@@ -1,10 +1,10 @@
-Sigue los paquetes de varios transportistas en una sola lista. Recibe un aviso cerca de la taquilla y consulta el código de recogida en la app.
+Sigue los paquetes de varios transportistas en una lista. Consulta los códigos de recogida y recibe avisos cerca de la taquilla o del lugar elegido.
 
 QUÉ HACE
 - Seguimiento automático de paquetes desde tus cuentas de transportistas - los nuevos aparecen solos
 - Varios números de teléfono a la vez: personal, trabajo, familia - cada uno con su nombre y su color (Pro)
 - Un recordatorio cuando pasas junto a la taquilla o el punto de recogida donde te espera un paquete
-- Un recordatorio al volver a casa, si aún queda algo por recoger
+- Avisos de recogida al llegar a un lugar guardado, como tu casa o trabajo
 - Un recordatorio antes de que venza el plazo de recogida
 - Código de recogida y código QR siempre a mano
 - Una notificación por cada cambio de estado de un paquete
@@ -20,7 +20,7 @@ La app está pensada para paquetes en Polonia.
 Automáticamente, al conectar la cuenta: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Con el número de seguimiento: también UPS y FedEx.
 
-Pro añade más números y cuentas. Sigue tus paquetes gratis con 1 número, hasta 3 cuentas de transportistas y recordatorios por ubicación.
+Gratis tienes un número de teléfono, hasta tres cuentas de transportistas, avisos en puntos de recogida y un lugar guardado. Pro añade números, cuentas y lugares con nombre propio.
 
 La suscripción Pro es opcional. Si cumples los requisitos, los primeros 14 días son gratis. Después Apple cobra cada mes o año según el plan. Para evitar la renovación, cancela en tu cuenta de Apple al menos 24 horas antes de que acabe el periodo.
 

@@ -12,7 +12,7 @@ from listing import editable
 from store_api import StoreAPI, StoreError, resource
 from subscriptions import TERRITORY, path
 
-NOTES = """Multi Parcels tracks parcels in Poland. No app account is required. Skip optional onboarding
+PREVIOUS_NOTES = """Multi Parcels tracks parcels in Poland. No app account is required. Skip optional onboarding
 steps and use Parcels > + to track by number. Linking a carrier is optional and may require SMS.
 To review without a real parcel, turn on Settings > About > Demo mode and relaunch the app. Demo mode
 uses isolated sample data. Turn it off and relaunch to return to the real free account.
@@ -20,6 +20,17 @@ In normal mode, tap the Pro card at the top of Settings to purchase or restore. 
 number, three carrier connections and location reminders. Both subscriptions unlock additional phone
 numbers and carrier connections. An eligible Apple Account gets a single two-week trial across the group.
 Location is optional. The system monitors pickup points and home for reminders on the device."""
+NOTES = """Multi Parcels tracks parcels in Poland. No app account is required. Skip optional onboarding
+steps and use Parcels > + to track by number. Linking a carrier is optional and may require SMS.
+To review without a real parcel, turn on Settings > About > Demo mode and relaunch the app. Demo mode
+uses isolated sample data. Turn it off and relaunch to return to the real free account.
+In normal mode, tap the Pro card at the top of Settings to purchase or restore. Free includes one phone
+number, three carrier connections and one named place. Pickup point reminders are always free.
+Both plans unlock additional phone numbers, more carrier connections and up to eight saved places.
+An eligible Apple Account gets a single two-week trial across the group.
+Open Settings > Location reminders to add a place, set a name and choose its radius. The system monitors
+pickup points and saved places on the device. Location access is optional. During onboarding, you may
+skip the Always option and keep While Using the App for location reminders."""
 CONTACT = {"contactFirstName": "REVIEW_FIRST_NAME", "contactLastName": "REVIEW_LAST_NAME",
            "contactPhone": "REVIEW_PHONE"}
 BOOLEANS = """advertising datingAndRelationships gambling healthOrWellnessTopics lootBox messagingAndChat
@@ -41,13 +52,14 @@ def review(api, app, version, report):
     saved = detail["attributes"] if detail else {}
     beta = related(api, app, "betaAppReviewDetail", {"fields[betaAppReviewDetails]": ",".join(CONTACT)})
     fallback = beta["attributes"] if beta else {}
-    attrs = {"contactEmail": "hello@home-labs.pl", "demoAccountRequired": False}
-    previous = NOTES.replace("number, three carrier connections and location reminders. Both subscriptions unlock additional phone\n"
-                             "numbers and carrier connections.", "number and three carrier connections. Both subscriptions unlock more numbers, more connections and\n"
-                             "location reminders.")
+    attrs = {}
+    if not saved.get("contactEmail"):
+        attrs["contactEmail"] = "hello@home-labs.pl"
+    if saved.get("demoAccountRequired") is None:
+        attrs["demoAccountRequired"] = False
     notes = saved.get("notes") or ""
-    if previous in notes:
-        attrs["notes"] = notes.replace(previous, NOTES)
+    if PREVIOUS_NOTES in notes:
+        attrs["notes"] = notes.replace(PREVIOUS_NOTES, NOTES)
     elif NOTES not in notes:
         attrs["notes"] = "\n\n".join(filter(None, [notes, NOTES]))
     for key, secret in CONTACT.items():
@@ -174,6 +186,14 @@ def attach(api, app, version, number, report):
                 selected = related(api, version, "build")
                 if not selected or selected["id"] != build["id"]:
                     api.patch(version, build=build)
+                    # W szkicu mógł już być inny build. Potwierdź zmianę po stronie Apple.
+                    for _ in range(6):
+                        saved = related(api, version, "build")
+                        if saved and saved["id"] == build["id"]:
+                            break
+                        time.sleep(5)
+                    else:
+                        raise StoreError(f"Apple nie potwierdziło przypisania builda {number} do wersji iOS.")
                 report.notice(f"TestFlight VALID. Przypisano build {number} do wersji iOS.")
                 return
         if attempt % 4 == 0:

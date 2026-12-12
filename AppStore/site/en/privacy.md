@@ -8,7 +8,7 @@ The app has no server of its own or ads. The developer cannot access your parcel
 
 ## What stays on your phone
 
-Phone numbers and their names, the parcel list with its history, settings and the place marked as home are stored on your device.
+Your device stores phone numbers, parcel history, settings and the names and coordinates of saved places.
 
 Logins to carrier accounts are kept in the iOS keychain and never leave this device.
 
@@ -24,13 +24,13 @@ Each carrier handles this data under its own privacy policy.
 
 ## Location
 
-The app asks for your location only if you turn on location reminders (near a pickup point or when you get home) or remote locker opening. Your position is checked on the phone.
+Allow notifications and precise location for reminders near pickup points and saved places. Always access is optional. The system detects arrivals on your device. Remote locker opening also requires location access.
 
 One exception: when you open a locker remotely, your position is sent to the carrier, because its service requires it.
 
 ## Maps
 
-Maps and place search come from Apple Maps. To show the route of a parcel, the app sends the place names from the tracking history there, and when you set your home - the address you type. It does not attach the tracking number or any of your details.
+Apple Maps receives the address you search for or the pin location and town names along a parcel’s route. The app does not include your tracking number or custom place name.
 
 When you start navigation to a pickup point, its address goes to the maps app you choose.
 

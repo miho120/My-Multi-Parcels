@@ -18,7 +18,7 @@ public struct LocalNotification: Sendable, Equatable, Identifiable {
     public enum Kind: String, Sendable {
         case statusChange
         case pickupReminder
-        /// Przypomnienie o czekających paczkach po wejściu w okolicę punktu odbioru albo domu.
+        /// Przypomnienie o czekających paczkach po wejściu w okolicę punktu odbioru albo zapisanego miejsca.
         case placeReminder
         case info
     }
@@ -234,18 +234,24 @@ public enum NotificationPlanner {
 
     // MARK: Przypomnienia o miejscu
 
-    /// Prefiks identyfikatorów przypomnień o miejscu (punkt odbioru w pobliżu, powrót do domu).
+    /// Prefiks identyfikatorów przypomnień o miejscu (punkt odbioru w pobliżu, wejście w zapisany obszar).
     public static let placePrefix = "place-reminder."
-    /// System ogranicza liczbę okolic pilnowanych naraz, więc bierzemy tylko punkty z najbliższym terminem odbioru.
+    /// iOS monitoruje maksymalnie 20 regionów aplikacji. Rezerwujemy dotychczasowe 12 dla punktów odbioru.
     public static let maxPickupPlaces = 12
+    public static let maxSavedPlaces = 20 - maxPickupPlaces
 
-    /// Przypomnienia o czekających paczkach, które system pokaże po wejściu telefonu w okolicę:
-    /// osobno dla każdego punktu odbioru (`nearPickupReminderEnabled`) i jedno dla domu (`homeReminderEnabled`).
-    ///
-    /// Treść i identyfikator zależą tylko od paczek i ustawień, nie od bieżącej godziny — dzięki temu niezmienione
-    /// przypomnienie zostaje w systemie na swoim miejscu zamiast być przy każdym odświeżeniu zakładane od nowa.
     public static func placeReminders(parcels: [TrackedParcel], overrides: [String: ParcelOverride], resolver: ProfileResolver,
                                       settings: AppSettings, home: GeoPoint?, now: Date,
+                                      calendar: Calendar = .current) -> [LocalNotification] {
+        let saved = home.map { SavedPlace(location: $0, savedAt: now, id: "home", radius: settings.homeRadius) }
+        return placeReminders(parcels: parcels, overrides: overrides, resolver: resolver, settings: settings,
+                              savedPlaces: saved.map { [$0] } ?? [], now: now, calendar: calendar)
+    }
+
+    /// Jeden alert dla każdego punktu odbioru i zbiorcze przypomnienie w każdym aktywnym miejscu.
+    /// Nazwy i adresy prywatnych miejsc nie trafiają do treści powiadomienia, także w CarPlay.
+    public static func placeReminders(parcels: [TrackedParcel], overrides: [String: ParcelOverride], resolver: ProfileResolver,
+                                      settings: AppSettings, savedPlaces: [SavedPlace], now: Date,
                                       calendar: Calendar = .current) -> [LocalNotification] {
         guard settings.nearPickupReminderEnabled || settings.homeReminderEnabled else { return [] }
         let waiting = parcels.filter { tracked in
@@ -299,7 +305,7 @@ public enum NotificationPlanner {
             }
         }
 
-        if settings.homeReminderEnabled, let home, home.isValid {
+        if settings.homeReminderEnabled, !savedPlaces.isEmpty {
             var order: [String] = []
             var counts: [String: Int] = [:]
             for tracked in waiting {
@@ -318,16 +324,27 @@ public enum NotificationPlanner {
             }
             let title = LN("parcels.to.collect", waiting.count)
             let body = lines.joined(separator: "\n")
-            result.append(LocalNotification(
-                id: placePrefix + stableID(prefix: "home", placeKey(home), String(settings.homeRadius), title, body),
-                kind: .placeReminder,
-                title: title,
-                body: body,
-                parcelID: waiting.count == 1 ? waiting[0].id : nil,
-                region: NotificationRegion(center: home, radius: Double(settings.homeRadius)),
-                isTimeSensitive: false,
-                showsInCar: true
-            ))
+            let parcelID = waiting.count == 1 ? waiting[0].id : nil
+            // Miejsce pokrywające się z punktem odbioru nie powoduje dwóch powiadomień.
+            var occupied = Set(result.compactMap(\.region).map { placeKey($0.center) })
+            var available = maxSavedPlaces
+            for place in savedPlaces {
+                guard available > 0 else { break }
+                guard place.isValid else { continue }
+                let key = placeKey(place.location)
+                guard occupied.insert(key).inserted else { continue }
+                available -= 1
+                result.append(LocalNotification(
+                    id: placePrefix + stableID(prefix: "home", key, String(place.radius), title, body, parcelID ?? ""),
+                    kind: .placeReminder,
+                    title: title,
+                    body: body,
+                    parcelID: parcelID,
+                    region: NotificationRegion(center: place.location, radius: Double(place.radius)),
+                    isTimeSensitive: false,
+                    showsInCar: true
+                ))
+            }
         }
         return result
     }

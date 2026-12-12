@@ -1,10 +1,10 @@
-Spor pakker fra flere transportører på én liste. Få en påmindelse ved pakkeboksen og find din afhentningskode i appen.
+Spor pakker fra flere transportører på én liste. Se dine hentekoder, og få påmindelser ved pakkeboksen eller et sted, du vælger.
 
 DET KAN APPEN
 - Automatisk pakkesporing via dine transportørkonti - nye forsendelser dukker op af sig selv
 - Flere telefonnumre på én gang: privat, arbejde, familie - hvert med sit eget navn og sin egen farve (Pro)
 - Påmindelse, når du passerer pakkeboksen eller afhentningsstedet, hvor en pakke venter
-- Påmindelse, når du kommer hjem, hvis noget stadig venter på afhentning
+- Påmindelser om at hente pakker, når du ankommer til et gemt sted som hjem eller arbejde
 - Påmindelse, før afhentningsfristen udløber
 - Afhentningskode og QR-kode altid lige ved hånden
 - Notifikation ved hver statusændring
@@ -20,7 +20,7 @@ Appen er lavet til pakker i Polen.
 Automatisk, når du har forbundet en konto: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Med pakkenummer: også UPS og FedEx.
 
-Pro giver flere numre og konti. Spor pakker gratis med 1 telefonnummer, op til 3 transportørkonti og stedbaserede påmindelser.
+Gratis får du ét telefonnummer, op til tre transportørkonti, påmindelser ved afhentningssteder og ét gemt sted. Pro giver flere numre, konti og steder med egne navne.
 
 Pro er et valgfrit abonnement. Hvis du er berettiget, er de første 14 dage gratis. Derefter opkræver Apple betaling hver måned eller hvert år afhængigt af dit valg. Opsig på din Apple-konto mindst 24 timer inden periodens udløb for at undgå fornyelse.
 

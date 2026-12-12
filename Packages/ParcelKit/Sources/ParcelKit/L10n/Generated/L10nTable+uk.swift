@@ -92,8 +92,6 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Застосунок не має доступу до геолокації, тому не може перевірити, чи ви біля поштомата.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Застосунок не має доступу до геолокації. Увімкніть його в Параметрах системи або введіть адресу.
-Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Застосунок нагадає про посилку, що чекає, коли ви опинитеся поблизу пункту видачі або повернетеся додому.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Застосунок вибирає мову телефона, а якщо не знає її, то англійську.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -250,6 +248,8 @@ Data nadania
 Дата відправлення
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Для цієї посилки немає доступного джерела статусу. Перевірити її можна на сайті перевізника.
+Do %@ zapisanych miejsc
+До %@ збережених місць
 Do nadania
 До відправлення
 Do odbioru
@@ -258,6 +258,8 @@ Dodaj
 Додати
 Dodaj do moich paczek
 Додати до моїх посилок
+Dodaj miejsce
+Додати місце
 Dodaj numer
 Додати номер
 Dodaj numer i zaloguj się do przewoźnika.
@@ -302,6 +304,8 @@ Doręczono
 Доставлено
 Dostaniesz powiadomienie, gdy kurier wyjedzie, paczka trafi do automatu albo kończy się termin odbioru.
 Ви отримаєте сповіщення, коли курʼєр виїде, посилка потрапить до поштомата або спливатиме термін отримання.
+Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.
+Ви отримаєте нагадування поблизу пункту видачі або вибраного місця. Збережені адреси залишаються на цьому пристрої.
 Dostarczona
 Доставлена
 Dostawa: %@
@@ -348,6 +352,8 @@ GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS відхилив вхід (%@), спробуйте ще раз
 Gdy aplikacja jest otwarta
 Коли застосунок відкрито
+Gdy dotrę na miejsce
+Коли я прибуду
 Gotowa do odbioru
 Готова до отримання
 Gotowa do odbioru w automacie
@@ -604,6 +610,8 @@ Nawiguj w aplikacji
 Навігація в застосунку
 Nazwa
 Назва
+Nazwa miejsca
+Назва місця
 Nazwa paczki
 Назва посилки
 Nazwa pojawia się przy paczkach jako znacznik z kolorową kropką.
@@ -806,8 +814,8 @@ Odebrana w punkcie
 Отримана в пункті
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Отримана. Посилка переходить до історії й не захаращує список.
-Odległość od domu
-Відстань від дому
+Odległość od miejsca
+Відстань від місця
 Odległość od punktu
 Відстань від пункту
 Odmowa przyjęcia
@@ -826,8 +834,6 @@ Ogranicz animacje
 Менше анімацій
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Системні вікна (дозволи, меню «Поширити») показуються мовою, вибраною для застосунку в Параметрах iPhone.
-Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
-За зонами стежить система: застосунок не відстежує ваше місцеперебування. Адреса дому зберігається лише на цьому пристрої.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Необовʼязково. Дані застосунку з developer.ups.com (продукт Tracking). UPS видає їх лише власникам номера акаунта відправника.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -950,8 +956,6 @@ Po 5 minutach
 Через 5 хвилин
 Po minucie
 Через хвилину
-Po powrocie do domu
-Після повернення додому
 Po wyłączeniu zamiast logo przewoźnika zobaczysz kafelek z jego skrótem. Zmiana jest widoczna po ponownym otwarciu ekranu.
 Якщо вимкнути, замість логотипа перевізника буде плитка з його скороченням. Зміну видно після повторного відкриття екрана.
 Pobranie
@@ -1144,8 +1148,6 @@ Przypomnienia o miejscu włączysz w Ustawieniach
 Нагадування за місцем можна ввімкнути в Налаштуваннях
 Przypomnienie o czekającej paczce
 Нагадування про посилку, що чекає
-Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
-Нагадування про посилки, що чекають на вас, коли ви повернетеся додому. За зонами стежить система: застосунок не відстежує ваше місцеперебування й може бути закритий. Достатньо дозволу на точну геолокацію «Під час використання програми», а «Завжди» можна надати за бажанням. Після отримання посилки нагадування зникає під час найближчої перевірки посилок. Адреса дому зберігається лише на цьому пристрої.
 Przypomnienie o terminie odbioru
 Нагадування про термін отримання
 Przypomnienie, gdy znajdziesz się w pobliżu punktu, w którym czeka paczka. Położenie punktu podają InPost, DHL, DPD i Allegro. Przy jeździe samochodem wybierz większą odległość, bo system zauważa wjazd w okolicę z opóźnieniem.
@@ -1154,6 +1156,8 @@ Przypomnij przed terminem
 Нагадати заздалегідь
 Przypomnij przed wygaśnięciem buildu
 Нагадати про завершення дії збірки
+Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych miejsc. Adresy zostają tylko na tym urządzeniu.
+Ми нагадаємо про посилки, що чекають на вас, коли ви прибудете до одного зі збережених місць. Адреси зберігаються лише на цьому пристрої.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Торкніть і утримуйте порожнє місце на Початковому екрані.
 Przywróć zakupy
@@ -1344,6 +1348,8 @@ Termin odbioru minął
 Термін отримання минув
 Test połączeń
 Тест зʼєднань
+To miejsce jest już na liście.
+Це місце вже є в списку.
 To nie jest paczka udostępniona z Multi Parcels.
 Це не посилка, якою поділилися через Multi Parcels.
 To przykładowa paczka. Dotknij jej, żeby przesunąć ją do następnego etapu.
@@ -1418,6 +1424,8 @@ Upłynął termin odbioru paczki magazynowanej
 Минув термін отримання посилки на зберіганні
 Ustalam Twoją pozycję…
 Визначаємо ваше місцеперебування…
+Ustaw przypomnienia w domu i w pracy.
+Налаштуйте нагадування вдома й на роботі.
 Ustawienia
 Налаштування
 Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
@@ -1486,12 +1494,14 @@ W transporcie
 Транспортується
 W trasie
 На маршруті
-W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
-Безплатний план включає 1 номер телефону, 3 інтеграції та нагадування за місцем.
+W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
+У безплатній версії працює перше місце. Решта місць залишаються збереженими.
 Warunki użytkowania
 Умови використання
 Wersja
 Версія
+Wersja bezpłatna obejmuje 1 numer telefonu, 3 integracje, 1 zapisane miejsce i przypomnienia przy punktach odbioru.
+Безплатний план включає 1 номер телефону, 3 інтеграції, 1 збережене місце й нагадування поблизу пунктів видачі.
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
 Віджет показує те саме, що й список «Активні»: без прихованих посилок і посилок із вимкнених номерів.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
@@ -1502,8 +1512,8 @@ Więcej
 Ще
 Więcej niż 3 integracje
 Понад 3 інтеграції
-Więcej numerów telefonu i integracji
-Більше номерів телефону та інтеграцій
+Więcej numerów, integracji i zapisanych miejsc
+Більше номерів, інтеграцій і збережених місць
 Wpisz kod z SMS-a
 Введіть код із SMS
 Wpisz numer przesyłki
@@ -1560,6 +1570,8 @@ Wymagane ponowne logowanie
 Потрібен повторний вхід
 Wypróbuj za darmo przez 14 dni
 Спробуйте 14 днів безплатно
+Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.
+Достатньо доступу до точної геопозиції під час використання застосунку. Дозвіл «Завжди» необов’язковий.
 Wysyłam
 Надсилаю
 Wysyłam polecenie do %@…
@@ -1648,6 +1660,8 @@ Zamówienie złożone
 Замовлення оформлено
 Zapisana pozycja
 Збережена позиція
+Zapisane miejsca
+Збережені місця
 Zapisane miejsce
 Збережене місце
 Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów. „WWW” to strona przewoźnika otwarta do śledzenia po numerze.
@@ -1782,6 +1796,8 @@ grudnia
 грудня
 iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
 iCloud зберігає номери, власні назви, налаштування, список акаунтів і посилки, додані вручну. Токени входу ніколи не залишають вʼязку ключів цього пристрою, тож на новому телефоні доведеться знову ввійти в акаунти перевізників.
+iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
+iOS стежить за зоною, навіть коли програму закрито. Достатньо доступу до точної геопозиції під час використання програми. За бажанням можна вибрати «Завжди».
 inny adres tokenów: %@
 інша адреса токенів: %@
 jutro

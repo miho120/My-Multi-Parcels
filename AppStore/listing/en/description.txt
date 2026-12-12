@@ -1,10 +1,10 @@
-Track parcels from different carriers in one list. Get a reminder when you pass the locker and find your pickup code in the app.
+Track parcels from different carriers in one list. Find pickup codes and get reminders near a locker or a place you choose.
 
 WHAT IT DOES
 - Automatic parcel tracking from your carrier accounts - new deliveries show up by themselves
 - Several phone numbers at once: personal, work, family - each with its own name and colour (Pro)
 - A reminder when you pass the locker or pickup point where a parcel is waiting
-- A reminder when you get home, if something is still waiting to be collected
+- Pickup reminders when you reach a saved place, such as home or work
 - A reminder before the pickup deadline runs out
 - Pickup code and QR code always at hand
 - A notification for every delivery status change
@@ -20,7 +20,7 @@ The app is made for parcels in Poland.
 Automatically, once you connect an account: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 By tracking number: UPS and FedEx as well.
 
-Pro lets you add more phone numbers and connect more carrier accounts. The free plan includes one phone number, up to three carrier connections and all location reminders.
+The free plan includes one phone number, up to three carrier connections, pickup point reminders and one saved place. Pro adds more numbers, connections and named places.
 
 Pro is optional. Eligible subscribers get 14 days free. Apple then charges monthly or yearly, depending on the plan. To avoid renewal, cancel in your Apple Account at least 24 hours before the current period ends.
 

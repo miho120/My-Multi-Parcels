@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - automatic parcel tracking, iPhone and iPad",
-    "description": "Track parcels from different carriers in one list. Get a reminder when you pass the locker and find your pickup code in the app.",
+    "description": "Track parcels from different carriers in one list. Find pickup codes and get reminders near a locker or a place you choose.",
     "heading": "Automatic parcel tracking across many carriers"
   },
-  "tagline": "Track parcels from different carriers in one list. Get a reminder when you pass the locker and find your pickup code in the app.",
+  "tagline": "Track parcels from different carriers in one list. Find pickup codes and get reminders near a locker or a place you choose.",
   "labels": {
     "features": "What it does",
     "privacy": "Privacy policy",
@@ -28,7 +28,7 @@
     {
       "h": "What stays on your phone",
       "p": [
-        "Phone numbers and their names, the parcel list with its history, settings and the place marked as home are stored on your device.",
+        "Your device stores phone numbers, parcel history, settings and the names and coordinates of saved places.",
         "Logins to carrier accounts are kept in the iOS keychain and never leave this device."
       ]
     },
@@ -48,14 +48,14 @@
     {
       "h": "Location",
       "p": [
-        "The app asks for your location only if you turn on location reminders (near a pickup point or when you get home) or remote locker opening. Your position is checked on the phone.",
+        "Allow notifications and precise location for reminders near pickup points and saved places. Always access is optional. The system detects arrivals on your device. Remote locker opening also requires location access.",
         "One exception: when you open a locker remotely, your position is sent to the carrier, because its service requires it."
       ]
     },
     {
       "h": "Maps",
       "p": [
-        "Maps and place search come from Apple Maps. To show the route of a parcel, the app sends the place names from the tracking history there, and when you set your home - the address you type. It does not attach the tracking number or any of your details.",
+        "Apple Maps receives the address you search for or the pin location and town names along a parcel’s route. The app does not include your tracking number or custom place name.",
         "When you start navigation to a pickup point, its address goes to the maps app you choose."
       ]
     },
@@ -101,7 +101,7 @@
       },
       {
         "q": "How do pickup reminders work?",
-        "a": "The app reminds you about a parcel in three situations: when you are near the locker or pickup point where it is waiting, when you get home, and when the pickup deadline is close. Turn them on in Settings: Notifications and Location reminders. The phone's system watches the areas - the app does not track your position and does not need to be open."
+        "a": "In Settings, mark a place on the map, such as home or work, and give it a name. When you arrive, you’ll get a reminder if a parcel is waiting for pickup. Allow notifications and precise location for reminders near pickup points and saved places. Always access is optional."
       },
       {
         "q": "Can I collect parcels for a family member? (Pro)",
@@ -109,7 +109,7 @@
       },
       {
         "q": "What does Multi Parcels Pro include?",
-        "a": "Pro lets you add more phone numbers and connect more carrier accounts. The free plan includes one phone number, up to three carrier connections and all location reminders. Pro is optional. Eligible subscribers get 14 days free. Apple then charges monthly or yearly, depending on the plan. To avoid renewal, cancel in your Apple Account at least 24 hours before the current period ends."
+        "a": "The free plan includes one phone number, up to three carrier connections, pickup point reminders and one saved place. Pro adds more numbers, connections and named places. Pro is optional. Eligible subscribers get 14 days free. Apple then charges monthly or yearly, depending on the plan. To avoid renewal, cancel in your Apple Account at least 24 hours before the current period ends."
       },
       {
         "q": "A carrier asks me to sign in again",

@@ -163,26 +163,31 @@ class SubscriptionTests(unittest.TestCase):
             self.configure()
         self.assertEqual(self.created("subscriptionPrices"), [])
 
-    def test_update_previous_paid_reminder_copy_and_screenshots_once(self):
+    def test_update_saved_place_copy_and_screenshots_once(self):
         self.configure()
         for item in self.created("subscriptions"):
-            item["attributes"].update(state="READY_TO_SUBMIT", reviewNote=pro.PREVIOUS_REVIEW_NOTE)
+            item["attributes"].update(state="READY_TO_SUBMIT", reviewNote="Manual\n" + pro.PREVIOUS_REVIEW_NOTE)
         for loc in self.created("subscriptionLocalizations"):
-            lang = "pl_PL" if loc["attributes"]["locale"] == "pl" else "en_US"
-            loc["attributes"]["description"] = pro.PREVIOUS_DESCRIPTIONS[lang]
+            loc["attributes"]["description"] = ("Więcej numerów telefonu i integracji"
+                                                if loc["attributes"]["locale"] == "pl"
+                                                else "More phone numbers and integrations")
         for key, screens in self.client.items.items():
             if key.endswith("/appStoreReviewScreenshot"):
-                screens[0]["attributes"]["sourceFileChecksum"] = pro.PREVIOUS_PAYWALL_MD5
+                screens[0]["attributes"]["sourceFileChecksum"] = "dcf1244c397686101f623cb427ec8b85"
         self.assertEqual(self.configure(), [b"abc", b"123"] * 2)
         self.assertEqual(self.configure(), [])
         self.assertEqual(len(self.client.deleted), 2)
         self.assertEqual(len(self.client.matrices), 2)
         self.assertEqual(len(self.created("subscriptionIntroductoryOffers")), 2)
         for sub in self.created("subscriptions"):
-            self.assertIn("Location reminders are free", sub["attributes"]["reviewNote"])
+            self.assertEqual(sub["attributes"]["reviewNote"], "Manual\n" + pro.REVIEW_NOTE)
+        self.assertIn("one named place", pro.REVIEW_NOTE)
+        self.assertIn("up to eight saved places", pro.REVIEW_NOTE)
+        self.assertIn("Pickup point reminders are always free", pro.REVIEW_NOTE)
         for loc in self.created("subscriptionLocalizations"):
-            self.assertIn(loc["attributes"]["description"],
-                          {"Więcej numerów telefonu i integracji", "More phone numbers and integrations"})
+            expected = ("Więcej numerów, integracji i miejsc" if loc["attributes"]["locale"] == "pl"
+                        else "More numbers, connections and saved places")
+            self.assertEqual(loc["attributes"]["description"], expected)
 
     def test_preserve_manual_edits(self):
         self.configure()

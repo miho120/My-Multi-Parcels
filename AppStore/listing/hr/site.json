@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - praćenje paketa na iPhoneu i iPadu",
-    "description": "Pratite pakete raznih dostavnih službi na jednom popisu. Primite podsjetnik blizu paketomata i pronađite kod za preuzimanje u aplikaciji.",
+    "description": "Pratite pakete raznih dostavnih službi na jednom popisu. Pogledajte kodove za preuzimanje i primite podsjetnik kod paketomata ili odabranog mjesta.",
     "heading": "Automatsko praćenje paketa od mnogih prijevoznika"
   },
-  "tagline": "Pratite pakete raznih dostavnih službi na jednom popisu. Primite podsjetnik blizu paketomata i pronađite kod za preuzimanje u aplikaciji.",
+  "tagline": "Pratite pakete raznih dostavnih službi na jednom popisu. Pogledajte kodove za preuzimanje i primite podsjetnik kod paketomata ili odabranog mjesta.",
   "labels": {
     "features": "Što sve može",
     "privacy": "Pravila o privatnosti",
@@ -28,7 +28,7 @@
     {
       "h": "Što ostaje na telefonu",
       "p": [
-        "Telefonski brojevi i njihovi nazivi, popis paketa s poviješću, postavke i mjesto označeno kao dom spremljeni su na vašem uređaju.",
+        "Uređaj pohranjuje telefonske brojeve, povijest paketa, postavke te nazive i koordinate spremljenih mjesta.",
         "Podaci za prijavu na račune kod prijevoznika čuvaju se u privjesku ključeva sustava iOS i ne napuštaju ovaj uređaj."
       ]
     },
@@ -48,14 +48,14 @@
     {
       "h": "Lokacija",
       "p": [
-        "Aplikacija traži pristup lokaciji samo ako uključite lokacijske podsjetnike (u blizini mjesta preuzimanja ili po povratku kući) ili daljinsko otvaranje pretinca. Položaj se provjerava na telefonu.",
+        "Za podsjetnike kod mjesta preuzimanja i spremljenih mjesta dopustite obavijesti i preciznu lokaciju. Pristup „Uvijek” nije obavezan. Sustav otkriva dolazak na uređaju. Za daljinsko otvaranje također je potrebna lokacija.",
         "Iznimka: kad pretinac otvarate na daljinu, vaš se položaj šalje prijevozniku jer to zahtijeva njegova usluga."
       ]
     },
     {
       "h": "Karte",
       "p": [
-        "Karte i pretraživanje mjesta dolaze iz Apple Karata. Da bi prikazala rutu paketa, aplikacija onamo šalje nazive mjesta iz povijesti pošiljke, a kad postavljate dom - adresu koju upišete. Ne prilaže broj pošiljke ni vaše podatke.",
+        "Apple Karte primaju traženu adresu ili položaj oznake i imena mjesta na ruti paketa. Aplikacija ne uključuje broj za praćenje ni prilagođeno ime mjesta.",
         "Kad pokrenete navigaciju do mjesta preuzimanja, njegova se adresa prosljeđuje aplikaciji s kartama koju odaberete."
       ]
     },
@@ -101,7 +101,7 @@
       },
       {
         "q": "Kako rade podsjetnici na preuzimanje?",
-        "a": "Aplikacija vas podsjeća na paket u tri situacije: kad ste blizu paketomata ili mjesta preuzimanja na kojem čeka, kad se vraćate kući i kad se bliži istek roka za preuzimanje. To možete uključiti u Postavkama: Obavijesti i Lokacijski podsjetnici. Područja nadzire sustav telefona - aplikacija ne prati vaš položaj i ne mora biti otvorena."
+        "a": "U postavkama označite mjesto na karti, poput doma ili posla, i dajte mu ime. Kad stignete, dobit ćete podsjetnik ako vas čekaju paketi za preuzimanje. Za podsjetnike kod mjesta preuzimanja i spremljenih mjesta dopustite obavijesti i preciznu lokaciju. Pristup „Uvijek” nije obavezan."
       },
       {
         "q": "Mogu li preuzimati pakete bliske osobe? (Pro)",
@@ -109,7 +109,7 @@
       },
       {
         "q": "Što uključuje Multi Parcels Pro?",
-        "a": "Pro dodaje više brojeva i računa. Pratite pakete besplatno s 1 brojem, do 3 računa dostavnih službi i podsjetnicima prema lokaciji. Pretplata Pro nije obavezna. Ako ispunjavate uvjete, prvih 14 dana je besplatno. Zatim Apple naplaćuje mjesečno ili godišnje, ovisno o planu. Kako biste izbjegli obnovu, otkažite u Apple računu najmanje 24 sata prije kraja razdoblja."
+        "a": "Besplatno dobivate jedan broj telefona, do tri računa dostavnih službi, podsjetnike kod mjesta preuzimanja i jedno spremljeno mjesto. Pro dodaje još brojeva, računa i mjesta s vlastitim imenima. Pretplata Pro nije obavezna. Ako ispunjavate uvjete, prvih 14 dana je besplatno. Zatim Apple naplaćuje mjesečno ili godišnje, ovisno o planu. Kako biste izbjegli obnovu, otkažite u Apple računu najmanje 24 sata prije kraja razdoblja."
       },
       {
         "q": "Prijevoznik traži ponovnu prijavu",

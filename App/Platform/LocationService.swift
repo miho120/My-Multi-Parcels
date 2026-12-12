@@ -31,7 +31,7 @@ private final class LocationDelegate: NSObject, CLLocationManagerDelegate {
 }
 
 /// Pozycja telefonu — tylko na żądanie i tylko wtedy, gdy aplikacja jest na ekranie: przy zdalnym otwieraniu
-/// skrytki i przy zapisywaniu miejsca „dom”. Przypomnień o miejscu pilnuje system, nie ta klasa.
+/// skrytki i przy zapisywaniu miejsca. Przypomnień o miejscu pilnuje system, nie ta klasa.
 @MainActor
 @Observable
 final class LocationService {
@@ -50,10 +50,15 @@ final class LocationService {
     private(set) var isAlways: Bool = false
     private(set) var fix: DeviceFix?
 
-    /// Czy system może pilnować okolic dla przypomnień o miejscu. Sama zgoda nie wystarcza:
-    /// przy lokalizacji przybliżonej iOS nie obserwuje okolic w ogóle.
+    /// UNLocationNotificationTrigger działa ze zgodą „Podczas używania”, bo okolic pilnuje iOS.
+    /// Przy lokalizacji przybliżonej system nie obserwuje okolic.
     var canMonitorPlaces: Bool {
         access == .allowed && isPrecise
+    }
+
+    private(set) var askedAlways = UserDefaults.standard.bool(forKey: LocationService.askedAlwaysKey)
+    var canRequestAlways: Bool {
+        access == .allowed && !isAlways && !askedAlways
     }
 
     /// Wywoływane po każdej zmianie zgody albo dokładności — przypomnienia o miejscu trzeba wtedy zaplanować od nowa.
@@ -67,6 +72,7 @@ final class LocationService {
         access = Self.access(for: manager.authorizationStatus)
         isPrecise = manager.accuracyAuthorization == .fullAccuracy
         isAlways = manager.authorizationStatus == .authorizedAlways
+        resetTemporaryRequestIfNeeded()
         manager.desiredAccuracy = kCLLocationAccuracyBest
         manager.distanceFilter = kCLDistanceFilterNone
         // Menedżer powstaje na głównym wątku, więc tam też system woła odbiorcę zdarzeń.
@@ -114,18 +120,24 @@ final class LocationService {
         }
     }
 
-    /// Prosi o rozszerzenie zgody do „Zawsze”. System zadaje to pytanie tylko raz na instalację — potem zgodę
-    /// zmienia się już wyłącznie w Ustawieniach. Zwraca `false`, gdy pytania nie da się (już) zadać
-    /// i trzeba tam użytkownika odesłać.
+    /// Drugi, opcjonalny krok po uzyskaniu dostępu „Podczas używania”.
+    /// Na „Pozostaw tylko podczas używania” iOS nie odpowiada delegatowi.
+    /// Wynik oznacza wysłanie prośby, a nie przyznanie zgody.
     func requestAlwaysAccess() -> Bool {
-        guard access == .allowed, !isAlways else { return false }
-        let defaults = UserDefaults.standard
-        if defaults.bool(forKey: Self.askedAlwaysKey) {
-            return false
-        }
-        defaults.set(true, forKey: Self.askedAlwaysKey)
+        guard canRequestAlways, manager.authorizationStatus == .authorizedWhenInUse else { return false }
+        askedAlways = true
+        UserDefaults.standard.set(true, forKey: Self.askedAlwaysKey)
         manager.requestAlwaysAuthorization()
         return true
+    }
+
+    /// Po „Pozwól raz” iOS ignoruje rozszerzenie i później wraca do .notDetermined.
+    /// Kolejna jawna prośba ma sens dopiero po nowej zgodzie „Podczas używania”.
+    private func resetTemporaryRequestIfNeeded() {
+        if access == .undetermined && askedAlways {
+            askedAlways = false
+            UserDefaults.standard.removeObject(forKey: Self.askedAlwaysKey)
+        }
     }
 
     /// Jednorazowy odczyt pozycji: czeka najwyżej `timeout` sekund na odczyt nie gorszy niż `accuracy` metrów.
@@ -179,10 +191,11 @@ final class LocationService {
 
     private func apply(status: CLAuthorizationStatus, precise: Bool) {
         let updated: Access = Self.access(for: status)
-        let changed: Bool = updated != access || precise != isPrecise
+        let changed: Bool = updated != access || precise != isPrecise || isAlways != (status == .authorizedAlways)
         access = updated
         isPrecise = precise
         isAlways = status == .authorizedAlways
+        resetTemporaryRequestIfNeeded()
         if updated == .allowed {
             if clients > 0 {
                 manager.startUpdatingLocation()

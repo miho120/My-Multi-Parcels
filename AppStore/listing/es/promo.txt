@@ -1,1 +1,1 @@
-Sigue los paquetes de varios transportistas en una sola lista. Recibe un aviso cerca de la taquilla y consulta el código de recogida en la app.
+¿Vuelves a casa o llegas al trabajo? Guarda un lugar en el mapa y ponle nombre. Al llegar, recibirás un aviso si hay paquetes por recoger.

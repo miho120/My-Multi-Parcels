@@ -23,22 +23,24 @@ TERRITORY = {"type": "territories", "id": "POL"}
 PERIODS = {"P1M": "ONE_MONTH", "P1Y": "ONE_YEAR"}
 OFFER = {"duration": "TWO_WEEKS", "offerMode": "FREE_TRIAL", "numberOfPeriods": 1}
 PREVIOUS_DESCRIPTIONS = {
-    "pl_PL": "Więcej numerów, integracji i alerty miejsc",
-    "en_US": "More numbers, integrations and place alerts",
+    "pl_PL": "Więcej numerów telefonu i integracji",
+    "en_US": "More phone numbers and integrations",
 }
-# AppStore/review/paywall.png z wersji f7faf63. Apple przechowuje MD5 w sourceFileChecksum.
-PREVIOUS_PAYWALL_MD5 = "9fdb08301c8e53edd1423ebbe06c19af"
+# AppStore/review/paywall.png z wersji fc8253b. Apple przechowuje MD5 w sourceFileChecksum.
+PREVIOUS_PAYWALL_MD5 = "dcf1244c397686101f623cb427ec8b85"
 PREVIOUS_REVIEW_NOTE = (
-    "Complete or skip onboarding and open Settings > Pro (top card). Choose the monthly or yearly plan. "
-    "Both unlock the same features: additional phone numbers, more than three integrations and location "
-    "reminders. A 14-day free trial is available once per eligible Apple Account in this group. No carrier "
-    "credentials are required to open the paywall or restore purchases. The intended storefront is Poland."
-)
-REVIEW_NOTE = (
     "Complete or skip onboarding and open Settings > Pro (top card). Choose the monthly or yearly plan. "
     "Both unlock additional phone numbers and more than three integrations. Location reminders are free. "
     "A 14-day free trial is available once per eligible Apple Account in this group. No carrier credentials "
     "are required to open the paywall or restore purchases. The intended storefront is Poland."
+)
+REVIEW_NOTE = (
+    "Complete or skip onboarding and open Settings > Pro (top card). Choose the monthly or yearly plan. "
+    "Free includes one phone number, three carrier connections and one named place. Pickup point reminders "
+    "are always free. Both plans unlock additional phone numbers, more than three carrier connections "
+    "and up to eight saved places. A 14-day free trial is available once per eligible Apple Account in "
+    "this group. No carrier credentials or location access are required to open the paywall or restore "
+    "purchases. The intended storefront is Poland."
 )
 
 
@@ -90,8 +92,9 @@ def resolve(api, app, group, create):
             sub = api.create("subscriptions", attrs, group=owner)
         if not sub or any(sub["attributes"].get(k) != attrs[k] for k in ("subscriptionPeriod", "groupLevel")):
             raise StoreError(f"Brak produktu lub niezgodny okres bądź poziom subskrypcji {product}.")
-        if create and sub["attributes"].get("reviewNote") in (None, "", PREVIOUS_REVIEW_NOTE):
-            api.patch(sub, {"reviewNote": REVIEW_NOTE})
+        note = sub["attributes"].get("reviewNote") or ""
+        if create and (not note or PREVIOUS_REVIEW_NOTE in note):
+            api.patch(sub, {"reviewNote": note.replace(PREVIOUS_REVIEW_NOTE, REVIEW_NOTE) or REVIEW_NOTE})
         subscriptions.append(sub)
     return owner, subscriptions
 

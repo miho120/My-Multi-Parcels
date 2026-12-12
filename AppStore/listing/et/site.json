@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - automaatne paki jälgimine, iPhone ja iPad",
-    "description": "Jälgi eri vedajate pakke ühes nimekirjas. Saad pakiautomaadi juures meeldetuletuse ja leiad rakendusest paki kättesaamise koodi.",
+    "description": "Jälgi eri vedajate pakke ühes nimekirjas. Vaata kättesaamiskoode ja saa meeldetuletusi pakiautomaadi või valitud koha läheduses.",
     "heading": "Automaatne paki jälgimine paljudelt vedajatelt"
   },
-  "tagline": "Jälgi eri vedajate pakke ühes nimekirjas. Saad pakiautomaadi juures meeldetuletuse ja leiad rakendusest paki kättesaamise koodi.",
+  "tagline": "Jälgi eri vedajate pakke ühes nimekirjas. Vaata kättesaamiskoode ja saa meeldetuletusi pakiautomaadi või valitud koha läheduses.",
   "labels": {
     "features": "Mida rakendus oskab",
     "privacy": "Privaatsuspoliitika",
@@ -28,7 +28,7 @@
     {
       "h": "Mis jääb telefoni",
       "p": [
-        "Telefoninumbrid ja nende nimed, pakkide loend koos ajalooga, seaded ja koduks märgitud koht on salvestatud sinu seadmesse.",
+        "Seadmes hoitakse telefoninumbreid, pakkide ajalugu, seadeid ning salvestatud kohtade nimesid ja koordinaate.",
         "Vedajate kontode sisselogimisandmed on iOS-i võtmehoidjas ega lahku sellest seadmest."
       ]
     },
@@ -48,14 +48,14 @@
     {
       "h": "Asukoht",
       "p": [
-        "Rakendus küsib asukohta ainult siis, kui lülitad sisse asukoha meeldetuletused (väljastuspunkti lähedal või koju jõudes) või kapi kaugavamise. Asukohta kontrollitakse telefonis.",
+        "Väljastuskohtade ja salvestatud kohtade läheduses meeldetuletuste saamiseks luba märguanded ja täpne asukoht. Valik „Alati“ pole kohustuslik. Süsteem tuvastab saabumise seadmes. Ka kapi kaugavamine vajab asukohta.",
         "Erand: kui avad kapi eemalt, edastatakse sinu asukoht vedajale, sest tema teenus nõuab seda."
       ]
     },
     {
       "h": "Kaardid",
       "p": [
-        "Kaardid ja kohaotsing pärinevad Apple Mapsist. Paki teekonna näitamiseks saadab rakendus sinna saadetise ajaloos olevate kohtade nimed ja kodu määramisel sinu sisestatud aadressi. Saadetise numbrit ega sinu andmeid kaasa ei panda.",
+        "Apple Maps saab otsitava aadressi või kaardinõela asukoha ja pakiteele jäävate asulate nimed. Rakendus ei lisa jälgimisnumbrit ega kohale antud nime.",
         "Kui alustad navigeerimist väljastuspunkti, edastatakse selle aadress sinu valitud kaardirakendusele."
       ]
     },
@@ -101,7 +101,7 @@
       },
       {
         "q": "Kuidas kättesaamise meeldetuletused töötavad?",
-        "a": "Rakendus tuletab pakki meelde kolmes olukorras: kui oled pakiautomaadi või väljastuspunkti lähedal, kus pakk ootab, kui jõuad koju ja kui hoiuaeg hakkab lõppema. Sisse lülitad need Seadetes: Märguanded ja Asukoha meeldetuletused. Alasid jälgib telefoni süsteem - rakendus ei jälgi sinu asukohta ega pea olema avatud."
+        "a": "Märgi seadetes kaardile koht, näiteks kodu või töökoht, ja anna sellele nimi. Kohale jõudes saad meeldetuletuse, kui mõni pakk ootab väljavõtmist. Väljastuskohtade ja salvestatud kohtade läheduses meeldetuletuste saamiseks luba märguanded ja täpne asukoht. Valik „Alati“ pole kohustuslik."
       },
       {
         "q": "Kas saan lähedase pakke välja võtta? (Pro)",
@@ -109,7 +109,7 @@
       },
       {
         "q": "Mida sisaldab Multi Parcels Pro?",
-        "a": "Pro lisab numbreid ja kontosid. Jälgi pakke tasuta 1 telefoninumbri ja kuni 3 vedajakontoga. Asukohapõhised meeldetuletused on tasuta. Pro tellimus on valikuline. Kui vastad tingimustele, on esimesed 14 päeva tasuta. Seejärel võtab Apple vastavalt paketile kuu- või aastatasu. Uuenemise vältimiseks tühista tellimus Apple’i kontol vähemalt 24 tundi enne perioodi lõppu."
+        "a": "Tasuta saad ühe telefoninumbri, kuni kolm vedajakontot, meeldetuletused väljastuskohtade juures ja ühe salvestatud koha. Pro lisab numbreid, kontosid ja sinu valitud nimedega kohti. Pro tellimus on valikuline. Kui vastad tingimustele, on esimesed 14 päeva tasuta. Seejärel võtab Apple vastavalt paketile kuu- või aastatasu. Uuenemise vältimiseks tühista tellimus Apple’i kontol vähemalt 24 tundi enne perioodi lõppu."
       },
       {
         "q": "Vedaja palub uuesti sisse logida",

@@ -8,7 +8,7 @@ La app no tiene servidor propio ni anuncios. El desarrollador no tiene acceso a 
 
 ## Qué se queda en tu teléfono
 
-Los números de teléfono y sus nombres, la lista de paquetes con su historial, los ajustes y el lugar marcado como casa se guardan en tu dispositivo.
+El dispositivo guarda números de teléfono, historial de paquetes, ajustes y los nombres y coordenadas de los lugares guardados.
 
 Los datos de acceso a las cuentas de transportistas están en el llavero de iOS y no salen de este dispositivo.
 
@@ -24,13 +24,13 @@ Cada transportista trata estos datos según su propia política de privacidad.
 
 ## Ubicación
 
-La app solo pide tu ubicación si activas los recordatorios por ubicación (cerca de un punto de recogida o al volver a casa) o la apertura a distancia de un compartimento. La posición se comprueba en el teléfono.
+Permite las notificaciones y la ubicación exacta para recibir avisos en puntos de recogida y lugares guardados. La opción «Siempre» es opcional. El sistema detecta la llegada en el dispositivo. Abrir la taquilla a distancia también requiere la ubicación.
 
 Una excepción: cuando abres un compartimento a distancia, tu posición se envía al transportista, porque su servicio lo exige.
 
 ## Mapas
 
-Los mapas y la búsqueda de lugares proceden de Mapas de Apple. Para mostrar la ruta de un paquete, la app envía allí los nombres de las localidades del historial del envío y, cuando indicas tu casa, la dirección que escribes. No añade el número de seguimiento ni tus datos.
+Mapas de Apple recibe la dirección buscada o la posición del marcador y los nombres de las localidades de la ruta del paquete. La app no incluye el número de seguimiento ni el nombre personalizado del lugar.
 
 Cuando inicias la navegación a un punto de recogida, su dirección pasa a la app de mapas que elijas.
 

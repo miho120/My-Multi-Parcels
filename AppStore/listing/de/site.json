@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - automatische Paketverfolgung, iPhone & iPad",
-    "description": "Verfolge Pakete verschiedener Paketdienste in einer Liste. Erhalte eine Erinnerung am Paketautomaten und finde den Abholcode in der App.",
+    "description": "Verfolge Pakete verschiedener Paketdienste in einer Liste. Finde Abholcodes und erhalte Erinnerungen am Automaten oder an einem Ort deiner Wahl.",
     "heading": "Automatische Paketverfolgung für viele Paketdienste"
   },
-  "tagline": "Verfolge Pakete verschiedener Paketdienste in einer Liste. Erhalte eine Erinnerung am Paketautomaten und finde den Abholcode in der App.",
+  "tagline": "Verfolge Pakete verschiedener Paketdienste in einer Liste. Finde Abholcodes und erhalte Erinnerungen am Automaten oder an einem Ort deiner Wahl.",
   "labels": {
     "features": "Funktionen",
     "privacy": "Datenschutzerklärung",
@@ -28,7 +28,7 @@
     {
       "h": "Was auf deinem iPhone bleibt",
       "p": [
-        "Telefonnummern und ihre Namen, die Paketliste mit Verlauf, die Einstellungen und der als Zuhause markierte Ort sind auf deinem Gerät gespeichert.",
+        "Dein Gerät speichert Telefonnummern, Paketverlauf, Einstellungen sowie Namen und Koordinaten gespeicherter Orte.",
         "Die Zugangsdaten für deine Paketdienst-Konten liegen im iOS-Schlüsselbund und verlassen dieses Gerät nicht."
       ]
     },
@@ -48,14 +48,14 @@
     {
       "h": "Standort",
       "p": [
-        "Die App fragt nur dann nach deinem Standort, wenn du ortsabhängige Erinnerungen (in der Nähe eines Abholpunkts oder bei Ankunft zu Hause) oder das Öffnen von Fächern aus der Ferne einschaltest. Dein Standort wird auf dem iPhone geprüft.",
+        "Erlaube Mitteilungen und den genauen Standort für Erinnerungen an Abholstellen und gespeicherten Orten. Der Zugriff „Immer“ ist optional. Das System erkennt die Ankunft auf deinem Gerät. Auch das Fernöffnen eines Fachs erfordert Standortzugriff.",
         "Eine Ausnahme: Wenn du ein Fach aus der Ferne öffnest, wird dein Standort an den Paketdienst gesendet, weil dessen Service das verlangt."
       ]
     },
     {
       "h": "Karten",
       "p": [
-        "Karten und Ortssuche stammen von Apple Karten. Um die Route eines Pakets zu zeigen, sendet die App die Ortsnamen aus dem Sendungsverlauf dorthin, und wenn du dein Zuhause festlegst - die Adresse, die du eingibst. Sendungsnummer und deine Daten werden nicht mitgeschickt.",
+        "Apple Karten erhält die gesuchte Adresse oder die Position der Markierung sowie die Ortsnamen auf der Paketroute. Die App übermittelt dabei weder Sendungsnummer noch selbst gewählten Ortsnamen.",
         "Wenn du die Navigation zu einem Abholpunkt startest, geht dessen Adresse an die Karten-App, die du auswählst."
       ]
     },
@@ -101,7 +101,7 @@
       },
       {
         "q": "Wie funktionieren die Erinnerungen ans Abholen?",
-        "a": "Die App erinnert dich in drei Situationen an ein Paket: wenn du in der Nähe des Paketautomaten oder Abholpunkts bist, an dem es wartet, wenn du nach Hause kommst und wenn die Abholfrist bald abläuft. Das schaltest du in den Einstellungen ein: „Mitteilungen“ und „Ortsabhängige Erinnerungen“. Die Bereiche überwacht das System auf deinem iPhone - die App verfolgt deinen Standort nicht und muss nicht geöffnet sein."
+        "a": "Markiere in den Einstellungen einen Ort wie dein Zuhause oder Büro auf der Karte und gib ihm einen Namen. Bei deiner Ankunft erinnert dich die App an Pakete, die zur Abholung bereitliegen. Erlaube Mitteilungen und den genauen Standort für Erinnerungen an Abholstellen und gespeicherten Orten. Der Zugriff „Immer“ ist optional."
       },
       {
         "q": "Kann ich Pakete für jemanden abholen, der mir nahesteht? (Pro)",
@@ -109,7 +109,7 @@
       },
       {
         "q": "Was enthält Multi Parcels Pro?",
-        "a": "Pro bietet mehr Nummern und Konten. Verfolge Pakete gratis mit 1 Nummer, bis zu 3 Paketdienstkonten und ortsabhängigen Erinnerungen. Das Pro-Abo ist optional. Bei Berechtigung sind die ersten 14 Tage gratis. Danach rechnet Apple je nach Tarif monatlich oder jährlich ab. Kündige in deinem Apple Account mindestens 24 Stunden vor Ablauf, um die Verlängerung zu vermeiden."
+        "a": "Kostenlos sind eine Telefonnummer, bis zu drei Paketdienstkonten, Erinnerungen an Abholstellen und ein gespeicherter Ort. Pro bietet weitere Nummern, Konten und benannte Orte. Das Pro-Abo ist optional. Bei Berechtigung sind die ersten 14 Tage gratis. Danach rechnet Apple je nach Tarif monatlich oder jährlich ab. Kündige in deinem Apple Account mindestens 24 Stunden vor Ablauf, um die Verlängerung zu vermeiden."
       },
       {
         "q": "Ein Paketdienst verlangt eine erneute Anmeldung",

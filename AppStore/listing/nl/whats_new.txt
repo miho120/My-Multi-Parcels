@@ -1,2 +1,2 @@
-- Volg pakketten van verschillende vervoerders in één lijst. Krijg een herinnering bij de pakketautomaat en vind je afhaalcode in de app.
-- Je vindt de landkeuze en contactoptie in Instellingen.
+- Markeer in Instellingen een plek op de kaart, zoals thuis of werk, en geef die een naam. Bij aankomst krijg je een herinnering als er pakketten klaarliggen.
+- Gratis krijg je één telefoonnummer, tot drie vervoerderskoppelingen, herinneringen bij afhaalpunten en één opgeslagen plek. Pro biedt extra nummers, koppelingen en plekken met een eigen naam.

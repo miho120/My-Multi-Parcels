@@ -1,1 +1,1 @@
-pakke,pakker,spor,sporing,forsendelse,levering,pakkeboks,ordre,retur,min,mine,tracking,tracker,følg
+pakke,spor,sporing,forsendelse,levering,pakkeboks,ordre,retur,tracking,tracker,følg,post,afhentning
