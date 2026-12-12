@@ -1,12 +1,12 @@
-Sigue tus paquetes gratis con 1 número y hasta 3 conexiones con transportistas. Pro añade más números, conexiones y recordatorios por ubicación.
+Sigue tus paquetes gratis con 1 número, hasta 3 cuentas de transportistas y recordatorios por ubicación. Pro añade más números y cuentas.
 
 La suscripción Pro es opcional. Si cumples los requisitos, los primeros 14 días son gratis. Después Apple cobra cada mes o año según el plan. Para evitar la renovación, cancela en tu cuenta de Apple al menos 24 horas antes de que acabe el periodo.
 
 QUÉ HACE
 - Seguimiento automático de paquetes desde tus cuentas de transportistas - los nuevos aparecen solos
 - Varios números de teléfono a la vez: personal, trabajo, familia - cada uno con su nombre y su color (Pro)
-- Un recordatorio cuando pasas junto a la taquilla o el punto de recogida donde te espera un paquete (Pro)
-- Un recordatorio al volver a casa, si aún queda algo por recoger (Pro)
+- Un recordatorio cuando pasas junto a la taquilla o el punto de recogida donde te espera un paquete
+- Un recordatorio al volver a casa, si aún queda algo por recoger
 - Un recordatorio antes de que venza el plazo de recogida
 - Código de recogida y código QR siempre a mano
 - Una notificación por cada cambio de estado de un paquete

@@ -1,12 +1,12 @@
-Urmăriți colete gratuit cu 1 număr de telefon și până la 3 conturi de curier. Pro adaugă numere, conturi și mementouri în funcție de locație.
+Urmăriți colete gratuit cu 1 număr, până la 3 conturi de curier și mementouri în funcție de locație. Pro adaugă numere și conturi.
 
 Abonamentul Pro este opțional. Dacă sunteți eligibil, primele 14 zile sunt gratuite. Apoi Apple percepe o taxă lunară sau anuală, în funcție de plan. Pentru a evita reînnoirea, anulați din contul Apple cu cel puțin 24 de ore înainte de sfârșitul perioadei.
 
 CE ȘTIE SĂ FACĂ
 - Urmărire automată a coletelor din conturile de transportator - coletele noi apar singure
 - Mai multe numere de telefon deodată: personal, de serviciu, al familiei - fiecare cu propriul nume și propria culoare (Pro)
-- Reamintire când treceți pe lângă lockerul sau punctul în care așteaptă un colet (Pro)
-- Reamintire la întoarcerea acasă, dacă mai aveți ceva de ridicat (Pro)
+- Reamintire când treceți pe lângă lockerul sau punctul în care așteaptă un colet
+- Reamintire la întoarcerea acasă, dacă mai aveți ceva de ridicat
 - Reamintire înainte să expire termenul de ridicare
 - Codul de ridicare și codul QR, mereu la îndemână
 - Notificare la fiecare schimbare de status a coletului

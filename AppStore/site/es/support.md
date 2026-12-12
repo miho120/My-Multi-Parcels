@@ -4,7 +4,7 @@ Las preguntas más frecuentes. Si no encuentras aquí la respuesta, escríbenos.
 
 ## ¿Qué incluye Multi Parcels Pro?
 
-Sigue tus paquetes gratis con 1 número y hasta 3 conexiones con transportistas. Pro añade más números, conexiones y recordatorios por ubicación. La suscripción Pro es opcional. Si cumples los requisitos, los primeros 14 días son gratis. Después Apple cobra cada mes o año según el plan. Para evitar la renovación, cancela en tu cuenta de Apple al menos 24 horas antes de que acabe el periodo.
+Sigue tus paquetes gratis con 1 número, hasta 3 cuentas de transportistas y recordatorios por ubicación. Pro añade más números y cuentas. La suscripción Pro es opcional. Si cumples los requisitos, los primeros 14 días son gratis. Después Apple cobra cada mes o año según el plan. Para evitar la renovación, cancela en tu cuenta de Apple al menos 24 horas antes de que acabe el periodo.
 
 ## ¿Cómo añado paquetes?
 

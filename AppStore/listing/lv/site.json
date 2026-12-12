@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - paku izsekošana iPhone un iPad ierīcēs",
-    "description": "Sekojiet pakām bez maksas ar 1 tālruņa numuru un līdz 3 pārvadātāju kontiem. Pro piedāvā papildu numurus, kontus un atgādinājumus pēc atrašanās vietas.",
+    "description": "Sekojiet pakām bez maksas ar 1 numuru, līdz 3 pārvadātāju kontiem un atgādinājumiem pēc atrašanās vietas. Pro piedāvā papildu numurus un kontus.",
     "heading": "Automātiska sūtījumu izsekošana no daudziem pārvadātājiem"
   },
-  "tagline": "Sekojiet pakām bez maksas ar 1 tālruņa numuru un līdz 3 pārvadātāju kontiem. Pro piedāvā papildu numurus, kontus un atgādinājumus pēc atrašanās vietas.",
+  "tagline": "Sekojiet pakām bez maksas ar 1 numuru, līdz 3 pārvadātāju kontiem un atgādinājumiem pēc atrašanās vietas. Pro piedāvā papildu numurus un kontus.",
   "labels": {
     "features": "Ko prot",
     "privacy": "Privātuma politika",
@@ -97,7 +97,7 @@
     "faq": [
       {
         "q": "Kas iekļauts Multi Parcels Pro?",
-        "a": "Sekojiet pakām bez maksas ar 1 tālruņa numuru un līdz 3 pārvadātāju kontiem. Pro piedāvā papildu numurus, kontus un atgādinājumus pēc atrašanās vietas. Pro abonements nav obligāts. Ja atbilstat nosacījumiem, pirmās 14 dienas ir bez maksas. Pēc tam Apple iekasē mēneša vai gada maksu atbilstoši plānam. Lai novērstu atjaunošanu, atceliet abonementu Apple kontā vismaz 24 stundas pirms perioda beigām."
+        "a": "Sekojiet pakām bez maksas ar 1 numuru, līdz 3 pārvadātāju kontiem un atgādinājumiem pēc atrašanās vietas. Pro piedāvā papildu numurus un kontus. Pro abonements nav obligāts. Ja atbilstat nosacījumiem, pirmās 14 dienas ir bez maksas. Pēc tam Apple iekasē mēneša vai gada maksu atbilstoši plānam. Lai novērstu atjaunošanu, atceliet abonementu Apple kontā vismaz 24 stundas pirms perioda beigām."
       },
       {
         "q": "Kā pievienot pakas?",

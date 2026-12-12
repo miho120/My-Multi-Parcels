@@ -1,2 +1,2 @@
-- Suivez vos colis gratuitement avec 1 numéro et jusqu’à 3 comptes transporteur. Pro ajoute des numéros, des comptes et des rappels selon le lieu.
+- Suivez vos colis gratuitement avec 1 numéro, jusqu’à 3 comptes transporteur et des rappels selon le lieu. Pro ajoute des numéros et des comptes.
 - Le choix du pays et le contact sont dans les réglages.

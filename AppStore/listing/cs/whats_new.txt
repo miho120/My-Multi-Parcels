@@ -1,2 +1,2 @@
-- Sledujte zásilky zdarma s 1 telefonním číslem a až 3 připojeními k dopravcům. Pro přidává další čísla, připojení a připomínky podle polohy.
+- Sledujte zásilky zdarma s 1 číslem, až 3 účty u dopravců a připomínkami podle polohy. Pro přidává další čísla a účty.
 - Výběr země a kontakt na vývojáře najdete v nastavení.

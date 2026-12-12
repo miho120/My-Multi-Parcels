@@ -4,7 +4,7 @@ De vanligaste frågorna. Hittar du inte svaret här, så hör av dig.
 
 ## Vad ingår i Multi Parcels Pro?
 
-Spåra paket gratis med 1 telefonnummer och upp till 3 transportörskonton. Pro ger fler nummer, fler konton och platsbaserade påminnelser. Pro är ett valfritt abonnemang. Om du är berättigad är de första 14 dagarna gratis. Därefter tar Apple betalt månadsvis eller årsvis beroende på val. Avsluta via ditt Apple-konto minst 24 timmar före periodens slut för att undvika förnyelse.
+Spåra paket gratis med 1 telefonnummer, upp till 3 transportörskonton och platsbaserade påminnelser. Pro ger fler nummer och konton. Pro är ett valfritt abonnemang. Om du är berättigad är de första 14 dagarna gratis. Därefter tar Apple betalt månadsvis eller årsvis beroende på val. Avsluta via ditt Apple-konto minst 24 timmar före periodens slut för att undvika förnyelse.
 
 ## Hur lägger jag till paket?
 

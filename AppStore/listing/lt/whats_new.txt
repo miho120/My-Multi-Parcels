@@ -1,2 +1,2 @@
-- Sekite siuntas nemokamai su 1 telefono numeriu ir iki 3 vežėjų paskyrų. Pro suteikia daugiau numerių, paskyrų ir priminimus pagal vietą.
+- Sekite siuntas nemokamai su 1 numeriu, iki 3 vežėjų paskyrų ir priminimais pagal vietą. Pro suteikia daugiau numerių ir paskyrų.
 - Šalies pasirinkimą ir kontaktus rasite nustatymuose.

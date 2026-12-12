@@ -1,12 +1,12 @@
-Traccia i pacchi gratis con 1 numero e fino a 3 collegamenti ai corrieri. Pro aggiunge numeri, collegamenti e promemoria in base alla posizione.
+Traccia i pacchi gratis con 1 numero, fino a 3 account dei corrieri e promemoria in base alla posizione. Pro aggiunge numeri e account.
 
 L’abbonamento Pro è facoltativo. Se hai diritto all’offerta, i primi 14 giorni sono gratis. Poi Apple addebita il costo ogni mese o anno in base al piano. Per evitare il rinnovo, annulla nel tuo Apple Account almeno 24 ore prima della scadenza.
 
 COSA FA
 - Tracciamento automatico dei pacchi dagli account dei corrieri - le nuove spedizioni compaiono da sole
 - Più numeri di telefono insieme: personale, di lavoro, di famiglia - ognuno con il suo nome e il suo colore (Pro)
-- Un promemoria quando passi dal locker o dal punto di ritiro dove ti aspetta un pacco (Pro)
-- Un promemoria al rientro a casa, se c’è ancora qualcosa da ritirare (Pro)
+- Un promemoria quando passi dal locker o dal punto di ritiro dove ti aspetta un pacco
+- Un promemoria al rientro a casa, se c’è ancora qualcosa da ritirare
 - Un promemoria prima che scada il termine di ritiro
 - Codice di ritiro e codice QR sempre a portata di mano
 - Una notifica a ogni cambio di stato della spedizione

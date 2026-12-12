@@ -413,7 +413,7 @@ def home_body(lang, site, captions, settings, shots_from, depth, here):
               else f'<span class="store soon">{esc(labels["soon"])}</span>')
     # Pierwsza grafika jest widoczna od razu, więc ładuje się bez zwłoki; reszta dopiero przy przewijaniu.
     shots = "".join(
-        f'<figure>{"<figcaption>Pro</figcaption>" if index < 3 else ""}<img src="{depth}assets/shots/{shots_from}/{index + 1}.webp" '
+        f'<figure>{"<figcaption>Pro</figcaption>" if index < 2 else ""}<img src="{depth}assets/shots/{shots_from}/{index + 1}.webp" '
         f'alt="{esc(caption["title"] + " - " + caption["text"])}" width="330" height="717" '
         f'{"fetchpriority=high" if index == 0 else "loading=lazy"}></figure>' for index, caption in enumerate(captions))
     questions = "".join(f"<h3>{esc(item['q'])}</h3>\n<p>{esc(item['a'])}</p>\n" for item in site["support"]["faq"])

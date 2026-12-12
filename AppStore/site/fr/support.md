@@ -4,7 +4,7 @@ Les questions les plus fréquentes. Si la réponse n’y figure pas, écrivez-no
 
 ## Que comprend Multi Parcels Pro ?
 
-Suivez vos colis gratuitement avec 1 numéro et jusqu’à 3 comptes transporteur. Pro ajoute des numéros, des comptes et des rappels selon le lieu. L’abonnement Pro est facultatif. Si vous êtes éligible, les 14 premiers jours sont gratuits. Apple facture ensuite le mois ou l’année selon le forfait. Pour éviter le renouvellement, résiliez depuis votre compte Apple au moins 24 heures avant la fin de la période.
+Suivez vos colis gratuitement avec 1 numéro, jusqu’à 3 comptes transporteur et des rappels selon le lieu. Pro ajoute des numéros et des comptes. L’abonnement Pro est facultatif. Si vous êtes éligible, les 14 premiers jours sont gratuits. Apple facture ensuite le mois ou l’année selon le forfait. Pour éviter le renouvellement, résiliez depuis votre compte Apple au moins 24 heures avant la fin de la période.
 
 ## Comment ajouter des colis ?
 

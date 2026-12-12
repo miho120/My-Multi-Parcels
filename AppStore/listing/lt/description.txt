@@ -1,12 +1,12 @@
-Sekite siuntas nemokamai su 1 telefono numeriu ir iki 3 vežėjų paskyrų. Pro suteikia daugiau numerių, paskyrų ir priminimus pagal vietą.
+Sekite siuntas nemokamai su 1 numeriu, iki 3 vežėjų paskyrų ir priminimais pagal vietą. Pro suteikia daugiau numerių ir paskyrų.
 
 Pro prenumerata neprivaloma. Jei atitinkate sąlygas, pirmosios 14 dienų nemokamos. Vėliau Apple ima mėnesinį arba metinį mokestį pagal planą. Kad prenumerata nebūtų pratęsta, atšaukite ją Apple paskyroje likus bent 24 valandoms iki laikotarpio pabaigos.
 
 GALIMYBĖS
 - Automatinis siuntų sekimas iš vežėjų paskyrų - naujos siuntos atsiranda pačios
 - Keli telefono numeriai vienu metu: asmeninis, darbo, šeimos - kiekvienas su savo pavadinimu ir spalva (Pro)
-- Priminimas, kai einate pro paštomatą ar atsiėmimo punktą, kuriame laukia siunta (Pro)
-- Priminimas grįžus namo, jei kas nors dar laukia atsiėmimo (Pro)
+- Priminimas, kai einate pro paštomatą ar atsiėmimo punktą, kuriame laukia siunta
+- Priminimas grįžus namo, jei kas nors dar laukia atsiėmimo
 - Priminimas prieš baigiantis atsiėmimo terminui
 - Atsiėmimo kodas ir QR kodas visada po ranka
 - Pranešimas apie kiekvieną siuntos būsenos pokytį

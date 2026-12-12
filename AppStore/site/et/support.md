@@ -4,7 +4,7 @@ Kõige sagedasemad küsimused. Kui siit vastust ei leia, kirjuta meile.
 
 ## Mida sisaldab Multi Parcels Pro?
 
-Jälgi pakke tasuta 1 telefoninumbri ja kuni 3 vedajakontoga. Pro lisab rohkem numbreid, kontosid ja asukohapõhiseid meeldetuletusi. Pro tellimus on valikuline. Kui vastad tingimustele, on esimesed 14 päeva tasuta. Seejärel võtab Apple vastavalt paketile kuu- või aastatasu. Uuenemise vältimiseks tühista tellimus Apple’i kontol vähemalt 24 tundi enne perioodi lõppu.
+Jälgi pakke tasuta 1 telefoninumbri ja kuni 3 vedajakontoga. Asukohapõhised meeldetuletused on tasuta. Pro lisab numbreid ja kontosid. Pro tellimus on valikuline. Kui vastad tingimustele, on esimesed 14 päeva tasuta. Seejärel võtab Apple vastavalt paketile kuu- või aastatasu. Uuenemise vältimiseks tühista tellimus Apple’i kontol vähemalt 24 tundi enne perioodi lõppu.
 
 ## Kuidas pakke lisada?
 

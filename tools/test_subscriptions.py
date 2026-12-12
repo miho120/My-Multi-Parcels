@@ -16,11 +16,12 @@ PNG = b"abc123"
 
 
 class FakeApple:
-    """Przechowuje produkty, oferty i szkic. Wysłanie lub usunięcie czegokolwiek jest błędem testu."""
+    """Pozwala zastąpić wyłącznie poprzednią grafikę. Wysłanie do oceny jest błędem testu."""
 
     def __init__(self):
         self.items = {}
         self.posts = []
+        self.deleted = []
         self.prices = ["4.99", "5.99", "29.99"]
 
     def request(self, method, path, params=None, body=None):
@@ -52,11 +53,22 @@ class FakeApple:
                 item["relationships"] = {k: v for k, v in relations.items() if k != "reviewSubmission"}
             self.items.setdefault(pro.path(owner) + "/" + name, []).append(item)
             return 201, {"data": item}
-        if method == "PATCH" and path.startswith("/v1/subscriptionAppStoreReviewScreenshots/"):
-            screen = next(s[0] for k, s in self.items.items()
-                          if k.endswith("/appStoreReviewScreenshot") and pro.path(s[0]) == path)
-            screen["attributes"] = {"assetDeliveryState": {"state": "COMPLETE"}}
+        if method in ("PATCH", "DELETE") and path.startswith("/v1/subscriptionAppStoreReviewScreenshots/"):
+            screens = next(s for k, s in self.items.items()
+                           if k.endswith("/appStoreReviewScreenshot") and s and pro.path(s[0]) == path)
+            if method == "DELETE":
+                if screens[0]["attributes"]["sourceFileChecksum"] != pro.PREVIOUS_PAYWALL_MD5:
+                    raise AssertionError("Próba usunięcia innego zrzutu")
+                self.deleted.append(screens.pop())
+                return 204, None
+            screen = screens[0]
+            screen["attributes"] = {"assetDeliveryState": {"state": "COMPLETE"},
+                                    "sourceFileChecksum": body["data"]["attributes"]["sourceFileChecksum"]}
             return 200, {"data": screen}
+        if method == "PATCH" and path.startswith(("/v1/subscriptions/", "/v1/subscriptionLocalizations/")):
+            item = next(i for values in self.items.values() for i in values if pro.path(i) == path)
+            item["attributes"].update(body["data"]["attributes"])
+            return 200, {"data": item}
         if method != "GET":
             raise AssertionError((method, path))
         data = self.items.get(path, [])
@@ -115,6 +127,42 @@ class SubscriptionTests(unittest.TestCase):
         with self.assertRaisesRegex(StoreError, "5.99 PLN"):
             self.configure()
         self.assertEqual(self.created("subscriptionPrices"), [])
+
+    def test_update_previous_paid_reminder_copy_and_screenshots_once(self):
+        self.configure()
+        for item in self.created("subscriptions"):
+            item["attributes"].update(state="READY_TO_SUBMIT", reviewNote=pro.PREVIOUS_REVIEW_NOTE)
+        for loc in self.created("subscriptionLocalizations"):
+            lang = "pl_PL" if loc["attributes"]["locale"] == "pl" else "en_US"
+            loc["attributes"]["description"] = pro.PREVIOUS_DESCRIPTIONS[lang]
+        for key, screens in self.client.items.items():
+            if key.endswith("/appStoreReviewScreenshot"):
+                screens[0]["attributes"]["sourceFileChecksum"] = pro.PREVIOUS_PAYWALL_MD5
+        self.assertEqual(self.configure(), [b"abc", b"123"] * 2)
+        self.assertEqual(self.configure(), [])
+        self.assertEqual(len(self.client.deleted), 2)
+        self.assertEqual(len(self.created("subscriptionPrices")), 2)
+        self.assertEqual(len(self.created("subscriptionIntroductoryOffers")), 2)
+        for sub in self.created("subscriptions"):
+            self.assertIn("Location reminders are free", sub["attributes"]["reviewNote"])
+        for loc in self.created("subscriptionLocalizations"):
+            self.assertIn(loc["attributes"]["description"],
+                          {"Więcej numerów telefonu i integracji", "More phone numbers and integrations"})
+
+    def test_preserve_manual_edits(self):
+        self.configure()
+        sub = self.created("subscriptions")[0]
+        sub["attributes"]["reviewNote"] = "Notes"
+        loc = self.created("subscriptionLocalizations")[0]
+        loc["attributes"]["description"] = "Personalizacja"
+        for key, screens in self.client.items.items():
+            if key.endswith("/appStoreReviewScreenshot"):
+                screens[0]["attributes"]["sourceFileChecksum"] = "a" * 32
+        with self.assertRaisesRegex(StoreError, "inny zrzut"):
+            self.configure()
+        self.assertEqual(self.client.deleted, [])
+        self.assertEqual(sub["attributes"]["reviewNote"], "Notes")
+        self.assertEqual(loc["attributes"]["description"], "Personalizacja")
 
     def test_existing_product_in_review_blocks_mutation(self):
         self.configure()

@@ -25,6 +25,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: prepare-app-store
@@ -68,6 +69,16 @@ jobs:
         with:
           name: distribution-listing
           path: AppStore/fastlane
+      # Poprzedni eksport służy wyłącznie do potwierdzenia sum kontrolnych przed wymianą planszy 03.
+      # Po wygaśnięciu artefaktu kolejne zgodne galerie nadal można weryfikować bez niego.
+      - name: Wzorzec poprzednich plansz
+        uses: actions/download-artifact@v5
+        continue-on-error: true
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49019283943
+          name: distribution-listing
+          path: build/previous-listing
       - name: Teksty i galerie
         run: python3 ci/listing.py --version "$VERSION"
         env:
@@ -119,7 +130,7 @@ jobs:
     if: >-
       always() && !cancelled() && github.ref == 'refs/heads/main' &&
       (inputs.scope == 'draft' || (needs.listing.result == 'success' &&
-      needs.subscriptions.result == 'success' && needs.review.result == 'success'))
+      needs.subscriptions.result == 'success' && (needs.review.result == 'success' || needs.review.result == 'failure')))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

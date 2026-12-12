@@ -1,12 +1,12 @@
-Brezplačno sledite paketom z 1 telefonsko številko in do 3 povezavami z dostavnimi službami. Pro doda več številk, povezav in opomnike glede na lokacijo.
+Brezplačno sledite paketom z 1 številko, do 3 povezavami z dostavnimi službami in opomniki glede na lokacijo. Pro doda več številk in povezav.
 
 Naročnina Pro je izbirna. Če ste upravičeni do ponudbe, je prvih 14 dni brezplačnih. Nato Apple zaračuna mesečno ali letno glede na paket. Za preprečitev podaljšanja prekličite naročnino v računu Apple vsaj 24 ur pred koncem obdobja.
 
 KAJ ZMORE
 - Samodejno sledenje pošiljk iz računov pri prevoznikih - novi paketi se prikažejo sami
 - Več telefonskih številk hkrati: zasebna, službena, družinska - vsaka s svojim imenom in barvo (Pro)
-- Opomnik, ko greste mimo paketomata ali prevzemne točke, kjer čaka paket (Pro)
-- Opomnik ob vrnitvi domov, če kaj še čaka na prevzem (Pro)
+- Opomnik, ko greste mimo paketomata ali prevzemne točke, kjer čaka paket
+- Opomnik ob vrnitvi domov, če kaj še čaka na prevzem
 - Opomnik pred iztekom roka za prevzem
 - Koda za prevzem in koda QR vedno pri roki
 - Obvestilo ob vsaki spremembi statusa pošiljke

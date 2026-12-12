@@ -4,7 +4,7 @@ Najčastejšie otázky. Ak tu odpoveď nenájdete, napíšte nám.
 
 ## Čo obsahuje Multi Parcels Pro?
 
-Sledujte zásielky zadarmo s 1 telefónnym číslom a až 3 pripojeniami k dopravcom. Pro pridáva ďalšie čísla, pripojenia a pripomienky podľa polohy. Predplatné Pro je voliteľné. Ak máte na ponuku nárok, získate 14 dní zadarmo. Potom Apple účtuje poplatok mesačne alebo ročne podľa programu. Obnoveniu zabránite zrušením predplatného v účte Apple aspoň 24 hodín pred koncom obdobia.
+Sledujte zásielky zadarmo s 1 číslom, až 3 účtami u dopravcov a pripomienkami podľa polohy. Pro pridáva ďalšie čísla a účty. Predplatné Pro je voliteľné. Ak máte na ponuku nárok, získate 14 dní zadarmo. Potom Apple účtuje poplatok mesačne alebo ročne podľa programu. Obnoveniu zabránite zrušením predplatného v účte Apple aspoň 24 hodín pred koncom obdobia.
 
 ## Ako pridám zásielky?
 

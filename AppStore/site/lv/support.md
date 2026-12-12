@@ -4,7 +4,7 @@ Biežāk uzdotie jautājumi. Ja atbildes šeit nav, rakstiet.
 
 ## Kas iekļauts Multi Parcels Pro?
 
-Sekojiet pakām bez maksas ar 1 tālruņa numuru un līdz 3 pārvadātāju kontiem. Pro piedāvā papildu numurus, kontus un atgādinājumus pēc atrašanās vietas. Pro abonements nav obligāts. Ja atbilstat nosacījumiem, pirmās 14 dienas ir bez maksas. Pēc tam Apple iekasē mēneša vai gada maksu atbilstoši plānam. Lai novērstu atjaunošanu, atceliet abonementu Apple kontā vismaz 24 stundas pirms perioda beigām.
+Sekojiet pakām bez maksas ar 1 numuru, līdz 3 pārvadātāju kontiem un atgādinājumiem pēc atrašanās vietas. Pro piedāvā papildu numurus un kontus. Pro abonements nav obligāts. Ja atbilstat nosacījumiem, pirmās 14 dienas ir bez maksas. Pēc tam Apple iekasē mēneša vai gada maksu atbilstoši plānam. Lai novērstu atjaunošanu, atceliet abonementu Apple kontā vismaz 24 stundas pirms perioda beigām.
 
 ## Kā pievienot pakas?
 

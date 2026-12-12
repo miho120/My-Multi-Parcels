@@ -4,7 +4,7 @@ De mest almindelige spørgsmål. Finder du ikke svaret her, så skriv.
 
 ## Hvad indeholder Multi Parcels Pro?
 
-Spor pakker gratis med 1 telefonnummer og op til 3 transportørkonti. Pro giver flere numre, flere konti og stedbaserede påmindelser. Pro er et valgfrit abonnement. Hvis du er berettiget, er de første 14 dage gratis. Derefter opkræver Apple betaling hver måned eller hvert år afhængigt af dit valg. Opsig på din Apple-konto mindst 24 timer inden periodens udløb for at undgå fornyelse.
+Spor pakker gratis med 1 telefonnummer, op til 3 transportørkonti og stedbaserede påmindelser. Pro giver flere numre og konti. Pro er et valgfrit abonnement. Hvis du er berettiget, er de første 14 dage gratis. Derefter opkræver Apple betaling hver måned eller hvert år afhængigt af dit valg. Opsig på din Apple-konto mindst 24 timer inden periodens udløb for at undgå fornyelse.
 
 ## Hvordan tilføjer jeg pakker?
 

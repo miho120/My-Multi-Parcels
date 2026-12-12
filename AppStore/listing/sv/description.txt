@@ -1,12 +1,12 @@
-Spåra paket gratis med 1 telefonnummer och upp till 3 transportörskonton. Pro ger fler nummer, fler konton och platsbaserade påminnelser.
+Spåra paket gratis med 1 telefonnummer, upp till 3 transportörskonton och platsbaserade påminnelser. Pro ger fler nummer och konton.
 
 Pro är ett valfritt abonnemang. Om du är berättigad är de första 14 dagarna gratis. Därefter tar Apple betalt månadsvis eller årsvis beroende på val. Avsluta via ditt Apple-konto minst 24 timmar före periodens slut för att undvika förnyelse.
 
 DET HÄR KAN APPEN
 - Automatisk paketspårning via dina transportörskonton - nya försändelser dyker upp av sig själva
 - Flera telefonnummer samtidigt: privat, jobb, familj - vart och ett med eget namn och egen färg (Pro)
-- Påminnelse när du passerar paketautomaten eller utlämningsstället där ett paket väntar (Pro)
-- Påminnelse när du kommer hem, om något fortfarande väntar på att hämtas (Pro)
+- Påminnelse när du passerar paketautomaten eller utlämningsstället där ett paket väntar
+- Påminnelse när du kommer hem, om något fortfarande väntar på att hämtas
 - Påminnelse innan hämttiden går ut
 - Hämtkod och QR-kod alltid nära till hands
 - Notis vid varje statusändring

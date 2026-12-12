@@ -4,7 +4,7 @@ Dažniausi klausimai. Jei atsakymo čia nėra, parašykite.
 
 ## Ką apima Multi Parcels Pro?
 
-Sekite siuntas nemokamai su 1 telefono numeriu ir iki 3 vežėjų paskyrų. Pro suteikia daugiau numerių, paskyrų ir priminimus pagal vietą. Pro prenumerata neprivaloma. Jei atitinkate sąlygas, pirmosios 14 dienų nemokamos. Vėliau Apple ima mėnesinį arba metinį mokestį pagal planą. Kad prenumerata nebūtų pratęsta, atšaukite ją Apple paskyroje likus bent 24 valandoms iki laikotarpio pabaigos.
+Sekite siuntas nemokamai su 1 numeriu, iki 3 vežėjų paskyrų ir priminimais pagal vietą. Pro suteikia daugiau numerių ir paskyrų. Pro prenumerata neprivaloma. Jei atitinkate sąlygas, pirmosios 14 dienų nemokamos. Vėliau Apple ima mėnesinį arba metinį mokestį pagal planą. Kad prenumerata nebūtų pratęsta, atšaukite ją Apple paskyroje likus bent 24 valandoms iki laikotarpio pabaigos.
 
 ## Kaip pridėti siuntas?
 

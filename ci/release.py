@@ -42,8 +42,14 @@ def review(api, app, version, report):
     beta = related(api, app, "betaAppReviewDetail", {"fields[betaAppReviewDetails]": ",".join(CONTACT)})
     fallback = beta["attributes"] if beta else {}
     attrs = {"contactEmail": "hello@home-labs.pl", "demoAccountRequired": False}
-    if NOTES not in (saved.get("notes") or ""):
-        attrs["notes"] = "\n\n".join(filter(None, [saved.get("notes"), NOTES]))
+    previous = NOTES.replace("number, three carrier connections and location reminders. Both subscriptions unlock additional phone\n"
+                             "numbers and carrier connections.", "number and three carrier connections. Both subscriptions unlock more numbers, more connections and\n"
+                             "location reminders.")
+    notes = saved.get("notes") or ""
+    if previous in notes:
+        attrs["notes"] = notes.replace(previous, NOTES)
+    elif NOTES not in notes:
+        attrs["notes"] = "\n\n".join(filter(None, [notes, NOTES]))
     for key, secret in CONTACT.items():
         value = os.getenv(secret) or fallback.get(key)
         if not saved.get(key):
@@ -57,6 +63,15 @@ def review(api, app, version, report):
         else:
             api.create("appStoreReviewDetails", attrs, appStoreVersion=version)
     except StoreError as exc:
+        # Jeśli Apple odrzuca częściowy kontakt, spróbuj zachować same instrukcje dla recenzenta.
+        if exc.status == 409 and any(not (saved.get(k) or attrs.get(k)) for k in CONTACT):
+            instructions = {k: v for k, v in attrs.items() if not k.startswith("contact")}
+            if detail:
+                api.patch(detail, instructions)
+            else:
+                api.create("appStoreReviewDetails", instructions, appStoreVersion=version)
+            report.warning("Zapisano instrukcje bez niepełnych danych kontaktowych.")
+            return
         # Nie wypisuj wartości prywatnych pól, które mogły trafić do odpowiedzi Apple.
         raise StoreError(f"Apple nie przyjęło danych kontaktowych lub uwag do recenzji (HTTP {exc.status}).") from None
 

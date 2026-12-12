@@ -1,2 +1,2 @@
-- Seuraa paketteja maksutta 1 puhelinnumerolla ja enintään 3 kuljetustilillä. Pro tarjoaa lisää numeroita ja tilejä sekä sijaintimuistutukset.
+- Seuraa paketteja maksutta 1 numerolla ja enintään 3 kuljetustilillä. Myös sijaintimuistutukset ovat ilmaisia. Pro tarjoaa lisää numeroita ja tilejä.
 - Maan valinta ja yhteydenotto löytyvät asetuksista.

@@ -1,12 +1,12 @@
-Sledujte zásilky zdarma s 1 telefonním číslem a až 3 připojeními k dopravcům. Pro přidává další čísla, připojení a připomínky podle polohy.
+Sledujte zásilky zdarma s 1 číslem, až 3 účty u dopravců a připomínkami podle polohy. Pro přidává další čísla a účty.
 
 Předplatné Pro je volitelné. Pokud máte na nabídku nárok, získáte 14 dní zdarma. Poté Apple účtuje poplatek měsíčně nebo ročně podle tarifu. Obnovení zabráníte zrušením předplatného v účtu Apple nejméně 24 hodin před koncem období.
 
 CO UMÍ
 - Automatické sledování zásilek z účtů u dopravců - nové zásilky se objeví samy
 - Více telefonních čísel najednou: soukromé, pracovní, rodinné - každé s vlastním názvem a barvou (Pro)
-- Připomenutí, když míjíte box nebo výdejní místo, kde čeká zásilka (Pro)
-- Připomenutí při návratu domů, pokud něco ještě čeká na vyzvednutí (Pro)
+- Připomenutí, když míjíte box nebo výdejní místo, kde čeká zásilka
+- Připomenutí při návratu domů, pokud něco ještě čeká na vyzvednutí
 - Připomenutí před koncem termínu vyzvednutí
 - Výdejní kód a QR kód vždy po ruce
 - Oznámení o každé změně stavu zásilky

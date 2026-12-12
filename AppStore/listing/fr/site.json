@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - suivi de colis automatique, iPhone et iPad",
-    "description": "Suivez vos colis gratuitement avec 1 numéro et jusqu’à 3 comptes transporteur. Pro ajoute des numéros, des comptes et des rappels selon le lieu.",
+    "description": "Suivez vos colis gratuitement avec 1 numéro, jusqu’à 3 comptes transporteur et des rappels selon le lieu. Pro ajoute des numéros et des comptes.",
     "heading": "Suivi de colis automatique chez de nombreux transporteurs"
   },
-  "tagline": "Suivez vos colis gratuitement avec 1 numéro et jusqu’à 3 comptes transporteur. Pro ajoute des numéros, des comptes et des rappels selon le lieu.",
+  "tagline": "Suivez vos colis gratuitement avec 1 numéro, jusqu’à 3 comptes transporteur et des rappels selon le lieu. Pro ajoute des numéros et des comptes.",
   "labels": {
     "features": "Ce que fait l’app",
     "privacy": "Politique de confidentialité",
@@ -97,7 +97,7 @@
     "faq": [
       {
         "q": "Que comprend Multi Parcels Pro ?",
-        "a": "Suivez vos colis gratuitement avec 1 numéro et jusqu’à 3 comptes transporteur. Pro ajoute des numéros, des comptes et des rappels selon le lieu. L’abonnement Pro est facultatif. Si vous êtes éligible, les 14 premiers jours sont gratuits. Apple facture ensuite le mois ou l’année selon le forfait. Pour éviter le renouvellement, résiliez depuis votre compte Apple au moins 24 heures avant la fin de la période."
+        "a": "Suivez vos colis gratuitement avec 1 numéro, jusqu’à 3 comptes transporteur et des rappels selon le lieu. Pro ajoute des numéros et des comptes. L’abonnement Pro est facultatif. Si vous êtes éligible, les 14 premiers jours sont gratuits. Apple facture ensuite le mois ou l’année selon le forfait. Pour éviter le renouvellement, résiliez depuis votre compte Apple au moins 24 heures avant la fin de la période."
       },
       {
         "q": "Comment ajouter des colis ?",

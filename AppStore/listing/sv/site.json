@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - spåra paket automatiskt på iPhone och iPad",
-    "description": "Spåra paket gratis med 1 telefonnummer och upp till 3 transportörskonton. Pro ger fler nummer, fler konton och platsbaserade påminnelser.",
+    "description": "Spåra paket gratis med 1 telefonnummer, upp till 3 transportörskonton och platsbaserade påminnelser. Pro ger fler nummer och konton.",
     "heading": "Automatisk paketspårning från många transportörer"
   },
-  "tagline": "Spåra paket gratis med 1 telefonnummer och upp till 3 transportörskonton. Pro ger fler nummer, fler konton och platsbaserade påminnelser.",
+  "tagline": "Spåra paket gratis med 1 telefonnummer, upp till 3 transportörskonton och platsbaserade påminnelser. Pro ger fler nummer och konton.",
   "labels": {
     "features": "Det här kan appen",
     "privacy": "Integritetspolicy",
@@ -97,7 +97,7 @@
     "faq": [
       {
         "q": "Vad ingår i Multi Parcels Pro?",
-        "a": "Spåra paket gratis med 1 telefonnummer och upp till 3 transportörskonton. Pro ger fler nummer, fler konton och platsbaserade påminnelser. Pro är ett valfritt abonnemang. Om du är berättigad är de första 14 dagarna gratis. Därefter tar Apple betalt månadsvis eller årsvis beroende på val. Avsluta via ditt Apple-konto minst 24 timmar före periodens slut för att undvika förnyelse."
+        "a": "Spåra paket gratis med 1 telefonnummer, upp till 3 transportörskonton och platsbaserade påminnelser. Pro ger fler nummer och konton. Pro är ett valfritt abonnemang. Om du är berättigad är de första 14 dagarna gratis. Därefter tar Apple betalt månadsvis eller årsvis beroende på val. Avsluta via ditt Apple-konto minst 24 timmar före periodens slut för att undvika förnyelse."
       },
       {
         "q": "Hur lägger jag till paket?",

@@ -4,7 +4,7 @@ Die häufigsten Fragen. Wenn du hier keine Antwort findest, schreib uns.
 
 ## Was enthält Multi Parcels Pro?
 
-Verfolge Pakete gratis mit 1 Telefonnummer und bis zu 3 Paketdienstkonten. Pro bietet mehr Nummern, mehr Konten und ortsabhängige Erinnerungen. Das Pro-Abo ist optional. Bei Berechtigung sind die ersten 14 Tage gratis. Danach rechnet Apple je nach Tarif monatlich oder jährlich ab. Kündige in deinem Apple Account mindestens 24 Stunden vor Ablauf, um die Verlängerung zu vermeiden.
+Verfolge Pakete gratis mit 1 Nummer, bis zu 3 Paketdienstkonten und ortsabhängigen Erinnerungen. Pro bietet mehr Nummern und Konten. Das Pro-Abo ist optional. Bei Berechtigung sind die ersten 14 Tage gratis. Danach rechnet Apple je nach Tarif monatlich oder jährlich ab. Kündige in deinem Apple Account mindestens 24 Stunden vor Ablauf, um die Verlängerung zu vermeiden.
 
 ## Wie füge ich Pakete hinzu?
 

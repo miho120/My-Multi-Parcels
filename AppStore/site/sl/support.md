@@ -4,7 +4,7 @@ Najpogostejša vprašanja. Če odgovora ni tukaj, nam pišite.
 
 ## Kaj vključuje Multi Parcels Pro?
 
-Brezplačno sledite paketom z 1 telefonsko številko in do 3 povezavami z dostavnimi službami. Pro doda več številk, povezav in opomnike glede na lokacijo. Naročnina Pro je izbirna. Če ste upravičeni do ponudbe, je prvih 14 dni brezplačnih. Nato Apple zaračuna mesečno ali letno glede na paket. Za preprečitev podaljšanja prekličite naročnino v računu Apple vsaj 24 ur pred koncem obdobja.
+Brezplačno sledite paketom z 1 številko, do 3 povezavami z dostavnimi službami in opomniki glede na lokacijo. Pro doda več številk in povezav. Naročnina Pro je izbirna. Če ste upravičeni do ponudbe, je prvih 14 dni brezplačnih. Nato Apple zaračuna mesečno ali letno glede na paket. Za preprečitev podaljšanja prekličite naročnino v računu Apple vsaj 24 ur pred koncem obdobja.
 
 ## Kako dodam pakete?
 

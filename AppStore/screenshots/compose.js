@@ -113,7 +113,7 @@ function page(css, slide, c, index, rawFile, format) {
       <div class="glow g2" style="background:${slide.glow[1]}"></div>
       ${ring(slide.turn)}
       <div class="grain"></div>
-      <div class="caption"><h1>${glue(caption.title)}</h1><p>${index < 3 ? '<b class="pro">Pro</b>&nbsp;' : ''}${glue(caption.text)}</p></div>
+      <div class="caption"><h1>${glue(caption.title)}</h1><p>${index < 2 ? '<b class="pro">Pro</b>&nbsp;' : ''}${glue(caption.text)}</p></div>
       ${device}
     </div></body></html>`;
 }

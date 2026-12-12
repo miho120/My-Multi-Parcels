@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - siuntų sekimas „iPhone“ ir „iPad“",
-    "description": "Sekite siuntas nemokamai su 1 telefono numeriu ir iki 3 vežėjų paskyrų. Pro suteikia daugiau numerių, paskyrų ir priminimus pagal vietą.",
+    "description": "Sekite siuntas nemokamai su 1 numeriu, iki 3 vežėjų paskyrų ir priminimais pagal vietą. Pro suteikia daugiau numerių ir paskyrų.",
     "heading": "Automatinis daugelio vežėjų siuntų sekimas"
   },
-  "tagline": "Sekite siuntas nemokamai su 1 telefono numeriu ir iki 3 vežėjų paskyrų. Pro suteikia daugiau numerių, paskyrų ir priminimus pagal vietą.",
+  "tagline": "Sekite siuntas nemokamai su 1 numeriu, iki 3 vežėjų paskyrų ir priminimais pagal vietą. Pro suteikia daugiau numerių ir paskyrų.",
   "labels": {
     "features": "Galimybės",
     "privacy": "Privatumo politika",
@@ -97,7 +97,7 @@
     "faq": [
       {
         "q": "Ką apima Multi Parcels Pro?",
-        "a": "Sekite siuntas nemokamai su 1 telefono numeriu ir iki 3 vežėjų paskyrų. Pro suteikia daugiau numerių, paskyrų ir priminimus pagal vietą. Pro prenumerata neprivaloma. Jei atitinkate sąlygas, pirmosios 14 dienų nemokamos. Vėliau Apple ima mėnesinį arba metinį mokestį pagal planą. Kad prenumerata nebūtų pratęsta, atšaukite ją Apple paskyroje likus bent 24 valandoms iki laikotarpio pabaigos."
+        "a": "Sekite siuntas nemokamai su 1 numeriu, iki 3 vežėjų paskyrų ir priminimais pagal vietą. Pro suteikia daugiau numerių ir paskyrų. Pro prenumerata neprivaloma. Jei atitinkate sąlygas, pirmosios 14 dienų nemokamos. Vėliau Apple ima mėnesinį arba metinį mokestį pagal planą. Kad prenumerata nebūtų pratęsta, atšaukite ją Apple paskyroje likus bent 24 valandoms iki laikotarpio pabaigos."
       },
       {
         "q": "Kaip pridėti siuntas?",

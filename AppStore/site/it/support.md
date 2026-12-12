@@ -4,7 +4,7 @@ Le domande più frequenti. Se qui non trovi la risposta, scrivici.
 
 ## Cosa include Multi Parcels Pro?
 
-Traccia i pacchi gratis con 1 numero e fino a 3 collegamenti ai corrieri. Pro aggiunge numeri, collegamenti e promemoria in base alla posizione. L’abbonamento Pro è facoltativo. Se hai diritto all’offerta, i primi 14 giorni sono gratis. Poi Apple addebita il costo ogni mese o anno in base al piano. Per evitare il rinnovo, annulla nel tuo Apple Account almeno 24 ore prima della scadenza.
+Traccia i pacchi gratis con 1 numero, fino a 3 account dei corrieri e promemoria in base alla posizione. Pro aggiunge numeri e account. L’abbonamento Pro è facoltativo. Se hai diritto all’offerta, i primi 14 giorni sono gratis. Poi Apple addebita il costo ogni mese o anno in base al piano. Per evitare il rinnovo, annulla nel tuo Apple Account almeno 24 ore prima della scadenza.
 
 ## Come si aggiungono i pacchi?
 

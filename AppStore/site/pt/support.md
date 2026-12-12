@@ -4,7 +4,7 @@ As perguntas mais frequentes. Se não encontrar aqui a resposta, escreva-nos.
 
 ## O que inclui o Multi Parcels Pro?
 
-Siga encomendas grátis com 1 número e até 3 ligações a transportadoras. O Pro inclui mais números, ligações e lembretes por localização. A assinatura Pro é opcional. Se for elegível, os primeiros 14 dias são gratuitos. Depois a Apple cobra mensal ou anualmente conforme o plano. Para evitar a renovação, cancele na sua conta Apple pelo menos 24 horas antes do fim do período.
+Siga encomendas grátis com 1 número, até 3 contas de transportadoras e lembretes por localização. O Pro permite mais números e contas. A assinatura Pro é opcional. Se for elegível, os primeiros 14 dias são gratuitos. Depois a Apple cobra mensal ou anualmente conforme o plano. Para evitar a renovação, cancele na sua conta Apple pelo menos 24 horas antes do fim do período.
 
 ## Como adiciono encomendas?
 

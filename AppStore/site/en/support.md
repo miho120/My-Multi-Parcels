@@ -4,7 +4,7 @@ The most common questions. If the answer is not here, write to us.
 
 ## What does Multi Parcels Pro include?
 
-Track parcels for free with 1 phone number and up to 3 carrier connections. Pro adds more numbers, extra connections and location reminders. Pro is optional. Eligible subscribers get 14 days free. Apple then charges monthly or yearly, depending on the plan. To avoid renewal, cancel in your Apple Account at least 24 hours before the current period ends.
+Track parcels free with 1 phone number, up to 3 carrier connections and location reminders. Pro adds more numbers and connections. Pro is optional. Eligible subscribers get 14 days free. Apple then charges monthly or yearly, depending on the plan. To avoid renewal, cancel in your Apple Account at least 24 hours before the current period ends.
 
 ## How do I add parcels?
 

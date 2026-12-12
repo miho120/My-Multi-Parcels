@@ -1,2 +1,2 @@
-- Spåra paket gratis med 1 telefonnummer och upp till 3 transportörskonton. Pro ger fler nummer, fler konton och platsbaserade påminnelser.
+- Spåra paket gratis med 1 telefonnummer, upp till 3 transportörskonton och platsbaserade påminnelser. Pro ger fler nummer och konton.
 - Du hittar landsval och kontakt i Inställningar.
