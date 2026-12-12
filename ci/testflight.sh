@@ -319,9 +319,11 @@ esac
 INTERNAL_ONLY=""
 case "$HELP" in
   *testFlightInternalTestingOnly*)
-    # Build tylko dla testerów wewnętrznych: nie da się go przez pomyłkę zgłosić do App Store ani do testów zewnętrznych.
-    INTERNAL_ONLY="	<key>testFlightInternalTestingOnly</key>
+    # Tylko wydanie z [distribution] może zostać przypisane do wersji w App Store.
+    if [ "${STORE_BUILD:-false}" != true ]; then
+      INTERNAL_ONLY="	<key>testFlightInternalTestingOnly</key>
 	<true/>"
+    fi
     ;;
 esac
 

@@ -170,8 +170,9 @@ def apply(api, app, group, screenshot):
         print(f"Konfiguruję {plan['productID']} ({plan['displayPrice']} PLN).", flush=True)
         try:
             localize(api, sub, plan)
-            pricing(api, sub, plan["displayPrice"])
+            # Apple odrzuca cennik z HTTP 409, gdy plan nie jest jeszcze dostępny w Polsce.
             availability(api, sub)
+            pricing(api, sub, plan["displayPrice"])
             trial(api, sub)
             review_image(api, sub, screenshot)
         except StoreError as error:

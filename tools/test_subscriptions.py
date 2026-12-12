@@ -35,6 +35,8 @@ class FakeApple:
             relations = data["relationships"]
             owner = next(relations[k]["data"] for k in ("app", "group", "subscription", "subscriptionGroup",
                                                          "reviewSubmission") if k in relations)
+            if kind == "subscriptionPrices" and not self.items.get(pro.path(owner) + "/planAvailabilities"):
+                return 409, {"errors": [{"detail": "Territory not available for plan"}]}
             item = {**data, "id": str(len(self.posts))}
             if kind in {"subscriptionGroups", "subscriptions"}:
                 self.items[pro.path(item) + "/versions"] = [{"type": kind[:-1] + "Versions",

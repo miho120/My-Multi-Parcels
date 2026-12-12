@@ -264,8 +264,9 @@ i `group.pl.twojanazwa.MyMultiParcels`) — zawsze obie razem.
   w generowanym `Local.xcconfig`.
 - Numer builda to znacznik czasu UTC (`yymmddHHMM`), więc każda wysyłka ma numer wyższy od poprzedniej.
   Wersję (`MARKETING_VERSION`) zmienia się w projekcie.
-- Build trafia tylko do testów wewnętrznych (`testFlightInternalTestingOnly`) — nie da się go przez pomyłkę
-  wysłać do recenzji App Store.
+- Domyślnie build trafia tylko do testów wewnętrznych (`testFlightInternalTestingOnly`).
+  Oba znaczniki `[testflight] [distribution]` w commicie na main przygotowują archiwum także do App Store
+  oraz [szkic do recenzji](AppStore/README.md). Ostatni krok wysłania należy do wydawcy.
 - **Certyfikat „Apple Distribution” jest jeden i trwały.** Test wstępny tworzy go przy pierwszym przebiegu
   i zapisuje w gałęzi `ci-signing` tego repozytorium: certyfikat, metadane i klucz prywatny **zaszyfrowany**
   (PKCS#8, AES-256). Hasło jest wyprowadzane z sekretu `ASC_KEY_P8` w trakcie przebiegu i nigdzie nie jest
