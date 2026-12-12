@@ -1,0 +1,41 @@
+name: Cennik startowy Pro
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Sprawdź cennik lub zaplanuj regularne stawki dla nowych subskrybentów'
+        type: choice
+        options: [check, schedule]
+        default: check
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  prices:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[price-check]'))
+    runs-on: ubuntu-latest
+    concurrency:
+      group: prepare-app-store
+      cancel-in-progress: false
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 tools/test_promotion.py
+      - name: Sprawdź obie ceny i zachowanie dotychczasowych stawek
+        env:
+          MODE: ${{ inputs.action }}
+          APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          if [[ "$MODE" == schedule ]]; then
+            python3 ci/promotion.py --apply
+          else
+            python3 ci/promotion.py
+          fi

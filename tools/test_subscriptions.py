@@ -117,6 +117,13 @@ class SubscriptionTests(unittest.TestCase):
             pro.apply(self.api, APP, self.group, PNG)
             return [call.args[0].data for call in send.call_args_list]
 
+    def test_release_verifies_schedule_without_rewriting_prices(self):
+        self.configure()
+        with patch.object(pro, "verify_configured_prices") as verify, patch.object(pro, "pricing") as reset:
+            pro.apply(self.api, APP, self.group, PNG, verify_pricing=True)
+            self.assertEqual(verify.call_count, 2)
+            reset.assert_not_called()
+
     def test_configure_and_repeat(self):
         self.assertEqual(self.configure(), [b"abc", b"123"] * 2)
         products = self.created("subscriptions")
