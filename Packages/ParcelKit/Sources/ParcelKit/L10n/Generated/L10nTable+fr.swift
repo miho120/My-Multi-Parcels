@@ -248,6 +248,8 @@ Data nadania
 Date d’expédition
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Aucune source de statut n’est disponible pour ce colis. Vous pouvez le suivre sur le site du transporteur.
+Do %@ zapisanych miejsc
+Jusqu’à %@ lieux enregistrés
 Do nadania
 À expédier
 Do odbioru
@@ -446,8 +448,6 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Plusieurs numéros à la fois : perso, pro, famille
 Kilka numerów, jedna lista
 Plusieurs numéros, une seule liste
-Kilka zapisanych miejsc
-Plusieurs lieux enregistrés
 Klucz API DHL został odrzucony
 La clé API DHL a été refusée
 Klucze API

@@ -248,6 +248,8 @@ Data nadania
 Dátum podania
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Pre túto zásielku nie je dostupný zdroj stavu. Skontrolujete ju na stránke dopravcu.
+Do %@ zapisanych miejsc
+Až %@ uložených miest
 Do nadania
 Na podanie
 Do odbioru
@@ -446,8 +448,6 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Viac čísel naraz: súkromné, firemné, rodinné
 Kilka numerów, jedna lista
 Viac čísel, jeden zoznam
-Kilka zapisanych miejsc
-Viac uložených miest
 Klucz API DHL został odrzucony
 Kľúč API DHL bol zamietnutý
 Klucze API

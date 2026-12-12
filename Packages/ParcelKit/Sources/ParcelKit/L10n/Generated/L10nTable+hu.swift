@@ -248,6 +248,8 @@ Data nadania
 Feladás dátuma
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Ehhez a csomaghoz nincs elérhető állapotforrás. A futárcég webhelyén ellenőrizheti.
+Do %@ zapisanych miejsc
+Akár %@ mentett hely
 Do nadania
 Feladandó
 Do odbioru
@@ -446,8 +448,6 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Több szám egyszerre: magán, céges, családi
 Kilka numerów, jedna lista
 Több szám, egy lista
-Kilka zapisanych miejsc
-Több mentett hely
 Klucz API DHL został odrzucony
 A DHL API-kulcsot elutasították
 Klucze API

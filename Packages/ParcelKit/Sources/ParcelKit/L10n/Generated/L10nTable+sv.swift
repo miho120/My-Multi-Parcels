@@ -248,6 +248,8 @@ Data nadania
 Avsändningsdatum
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Det finns ingen statuskälla för det här paketet. Du kan följa det på transportörens webbplats.
+Do %@ zapisanych miejsc
+Upp till %@ sparade platser
 Do nadania
 Att lämna in
 Do odbioru
@@ -446,8 +448,6 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Flera nummer samtidigt: privat, jobb, familj
 Kilka numerów, jedna lista
 Flera nummer, en lista
-Kilka zapisanych miejsc
-Flera sparade platser
 Klucz API DHL został odrzucony
 API-nyckeln för DHL avvisades
 Klucze API

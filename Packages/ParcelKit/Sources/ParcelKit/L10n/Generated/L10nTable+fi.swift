@@ -248,6 +248,8 @@ Data nadania
 Lähetyspäivä
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Tämän paketin tilaa ei voi hakea automaattisesti. Voit tarkistaa sen kuljetusyhtiön sivustolta.
+Do %@ zapisanych miejsc
+Jopa %@ tallennettua paikkaa
 Do nadania
 Lähettämättä
 Do odbioru
@@ -446,8 +448,6 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Monta numeroa kerralla: oma, työ, perhe
 Kilka numerów, jedna lista
 Useita numeroita, yksi lista
-Kilka zapisanych miejsc
-Useita tallennettuja paikkoja
 Klucz API DHL został odrzucony
 DHL:n API-avain hylättiin
 Klucze API

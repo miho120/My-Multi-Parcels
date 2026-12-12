@@ -248,6 +248,8 @@ Data nadania
 Ημερομηνία αποστολής
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Για αυτό το δέμα δεν υπάρχει διαθέσιμη πηγή κατάστασης. Μπορείτε να το ελέγξετε στον ιστότοπο του μεταφορέα.
+Do %@ zapisanych miejsc
+Έως %@ αποθηκευμένες τοποθεσίες
 Do nadania
 Προς αποστολή
 Do odbioru
@@ -446,8 +448,6 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Πολλοί αριθμοί μαζί: προσωπικός, επαγγελματικός, οικογενειακός
 Kilka numerów, jedna lista
 Πολλοί αριθμοί, μία λίστα
-Kilka zapisanych miejsc
-Πολλές αποθηκευμένες τοποθεσίες
 Klucz API DHL został odrzucony
 Το κλειδί API της DHL απορρίφθηκε
 Klucze API

@@ -248,6 +248,8 @@ Data nadania
 Дата на изпращане
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 За тази пратка няма наличен източник на статус. Можете да я проверите на сайта на превозвача.
+Do %@ zapisanych miejsc
+До %@ запазени места
 Do nadania
 За изпращане
 Do odbioru
@@ -446,8 +448,6 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Няколко номера наведнъж: личен, служебен, на семейството
 Kilka numerów, jedna lista
 Няколко номера, един списък
-Kilka zapisanych miejsc
-Няколко запазени места
 Klucz API DHL został odrzucony
 API ключът за DHL беше отхвърлен
 Klucze API

@@ -248,6 +248,8 @@ Data nadania
 Nosūtīšanas datums
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Šai pakai nav pieejama statusa avota. To varat pārbaudīt pārvadātāja vietnē.
+Do %@ zapisanych miejsc
+Līdz %@ saglabātām vietām
 Do nadania
 Jānosūta
 Do odbioru
@@ -446,8 +448,6 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Vairāki numuri reizē: privātais, darba, ģimenes
 Kilka numerów, jedna lista
 Vairāki numuri, viens saraksts
-Kilka zapisanych miejsc
-Vairākas saglabātas vietas
 Klucz API DHL został odrzucony
 DHL API atslēga tika noraidīta
 Klucze API

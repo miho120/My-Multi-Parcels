@@ -248,6 +248,8 @@ Data nadania
 Saatmise kuupäev
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Selle paki oleku jaoks pole ühtegi allikat saadaval. Saad seda kontrollida vedaja veebilehel.
+Do %@ zapisanych miejsc
+Kuni %@ salvestatud kohta
 Do nadania
 Saatmata
 Do odbioru
@@ -446,8 +448,6 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Mitu numbrit korraga: isiklik, töö, pere
 Kilka numerów, jedna lista
 Mitu numbrit, üks loend
-Kilka zapisanych miejsc
-Mitu salvestatud kohta
 Klucz API DHL został odrzucony
 DHL-i API võti lükati tagasi
 Klucze API

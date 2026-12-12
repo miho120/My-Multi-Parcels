@@ -248,6 +248,8 @@ Data nadania
 Datum pošiljanja
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Za ta paket ni na voljo nobenega vira statusa. Preverite ga lahko na strani prevoznika.
+Do %@ zapisanych miejsc
+Do %@ shranjenih lokacij
 Do nadania
 Za oddajo
 Do odbioru
@@ -446,8 +448,6 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Več številk hkrati: zasebna, službena, družinska
 Kilka numerów, jedna lista
 Več številk, en seznam
-Kilka zapisanych miejsc
-Več shranjenih lokacij
 Klucz API DHL został odrzucony
 Ključ API DHL je bil zavrnjen
 Klucze API

@@ -248,6 +248,8 @@ Data nadania
 Išsiuntimo data
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Šiai siuntai nėra būsenos šaltinio. Ją galite patikrinti vežėjo svetainėje.
+Do %@ zapisanych miejsc
+Iki %@ įrašytų vietų
 Do nadania
 Išsiųsti
 Do odbioru
@@ -446,8 +448,6 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Keli numeriai vienu metu: asmeninis, darbo, šeimos
 Kilka numerów, jedna lista
 Keli numeriai, vienas sąrašas
-Kilka zapisanych miejsc
-Kelios įrašytos vietos
 Klucz API DHL został odrzucony
 „DHL“ API raktas atmestas
 Klucze API

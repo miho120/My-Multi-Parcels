@@ -28,7 +28,7 @@ enum ProFeature: String, CaseIterable, Identifiable {
         switch self {
         case .numbers: L("Kilka numerów, jedna lista")
         case .integrations: L("Więcej niż 3 integracje")
-        case .places: L("Kilka zapisanych miejsc")
+        case .places: L("Do \(NotificationPlanner.maxSavedPlaces) zapisanych miejsc")
         }
     }
 

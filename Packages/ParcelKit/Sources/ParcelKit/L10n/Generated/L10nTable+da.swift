@@ -248,6 +248,8 @@ Data nadania
 Afsendelsesdato
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Der er ingen statuskilde til denne pakke. Du kan tjekke den på transportørens hjemmeside.
+Do %@ zapisanych miejsc
+Op til %@ gemte steder
 Do nadania
 Til afsendelse
 Do odbioru
@@ -446,8 +448,6 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Flere numre på én gang: privat, arbejde, familie
 Kilka numerów, jedna lista
 Flere numre, én liste
-Kilka zapisanych miejsc
-Flere gemte steder
 Klucz API DHL został odrzucony
 API-nøglen fra DHL blev afvist
 Klucze API

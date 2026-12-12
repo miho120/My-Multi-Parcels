@@ -248,6 +248,8 @@ Data nadania
 Date sent
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 No status source is available for this parcel. You can check it on the carrier’s website.
+Do %@ zapisanych miejsc
+Up to %@ saved places
 Do nadania
 To send
 Do odbioru
@@ -446,8 +448,6 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Several numbers at once: personal, work, family
 Kilka numerów, jedna lista
 Several numbers, one list
-Kilka zapisanych miejsc
-Multiple saved places
 Klucz API DHL został odrzucony
 The DHL API key was rejected
 Klucze API

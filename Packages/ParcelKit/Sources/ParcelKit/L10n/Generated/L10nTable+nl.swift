@@ -248,6 +248,8 @@ Data nadania
 Verzenddatum
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Voor dit pakket is geen statusbron beschikbaar. Je kunt het volgen op de website van de vervoerder.
+Do %@ zapisanych miejsc
+Tot %@ bewaarde plekken
 Do nadania
 Te verzenden
 Do odbioru
@@ -446,8 +448,6 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Meerdere nummers tegelijk: privé, werk, gezin
 Kilka numerów, jedna lista
 Meerdere nummers, één lijst
-Kilka zapisanych miejsc
-Meerdere bewaarde plekken
 Klucz API DHL został odrzucony
 De API-sleutel van DHL is geweigerd
 Klucze API

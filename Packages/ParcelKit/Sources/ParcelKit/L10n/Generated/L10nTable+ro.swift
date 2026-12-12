@@ -248,6 +248,8 @@ Data nadania
 Data expedierii
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Pentru acest colet nu există o sursă de status disponibilă. Îl puteți verifica pe site-ul transportatorului.
+Do %@ zapisanych miejsc
+Până la %@ locuri salvate
 Do nadania
 De expediat
 Do odbioru
@@ -446,8 +448,6 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Mai multe numere deodată: personal, de serviciu, al familiei
 Kilka numerów, jedna lista
 Mai multe numere, o singură listă
-Kilka zapisanych miejsc
-Mai multe locuri salvate
 Klucz API DHL został odrzucony
 Cheia API DHL a fost respinsă
 Klucze API
