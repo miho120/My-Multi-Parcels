@@ -1,1 +1,1 @@
-paczek,kurier,tracking,automat,odbiór,kod,dostawa,status,numer,powiadomienia,zwrot,skrytka,termin
+śledzenie,przesyłek,paczek,kurier,tracking,automat,odbiór,dostawa,status,zwrot,powiadomienia,kod

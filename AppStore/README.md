@@ -41,7 +41,7 @@ Sklep szuka po trzech polach tekstowych - nazwie, podtytule i ukrytych słowach 
 Tekst promocyjny się nie liczy, a opisu sklep nie przeszukuje (czyta go za to Google).
 
 - **Nazwa** to marka i krótka fraza po dwukropku: `Multi Parcels: śledź paczki`. Razem najwyżej 30 znaków.
-- **Podtytuł** uzupełnia nazwę o dwie funkcje. W Polsce to `Śledzenie przesyłek i kody QR`.
+- **Podtytuł** pokazuje, co daje połączenie kont przewoźników. W Polsce to `Wielu kurierów, jedna lista`.
 - **Słowa kluczowe** - 100 znaków, przecinki bez spacji, bez słów z nazwy i podtytułu (sklep i tak je zna),
   bez nazw firm. W języku polskim różne formy tego samego słowa są osobnymi słowami (`przesyłka`,
   `przesyłki`, `przesyłek`).
