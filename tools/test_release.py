@@ -75,6 +75,15 @@ class ReleaseTests(unittest.TestCase):
         self.assertTrue(attrs["notes"].startswith("Original"))
         self.assertFalse(self.report.errors)
 
+    @patch.dict(os.environ, {}, clear=True)
+    def test_unchanged_review_notes_do_not_trigger_empty_patch(self):
+        saved = {"attributes": {"notes": r.NOTES, "demoAccountRequired": False}}
+        self.api.request.side_effect = [{"data": saved}, None]
+        r.review(self.api, APP, VERSION, self.report)
+        self.api.patch.assert_not_called()
+        self.api.create.assert_not_called()
+        self.assertEqual(len(self.report.errors), 3)
+
     def test_existing_availability_and_price_are_preserved(self):
         self.api.request.side_effect = [{"data": {"id": "1"}}, SCHEDULE]
         self.api.list.side_effect = [[LOCAL], [PRICE], [], [LOCAL]]

@@ -22,6 +22,7 @@ class FakeApple:
         self.items = {}
         self.posts = []
         self.deleted = []
+        self.matrices = []
         self.prices = ["4.99", "5.99", "29.99"]
 
     def request(self, method, path, params=None, body=None):
@@ -67,11 +68,28 @@ class FakeApple:
             return 200, {"data": screen}
         if method == "PATCH" and path.startswith(("/v1/subscriptions/", "/v1/subscriptionLocalizations/")):
             item = next(i for values in self.items.values() for i in values if pro.path(i) == path)
-            item["attributes"].update(body["data"]["attributes"])
+            if "included" in body:
+                rows = body["included"]
+                if [pro.ref(r) for r in rows] != body["data"]["relationships"]["prices"]["data"]:
+                    raise AssertionError("Niespójne identyfikatory cen")
+                if not self.items.get(path + "/planAvailabilities"):
+                    raise AssertionError("Brak dostępności")
+                self.matrices.append(rows)
+                self.items[path + "/prices"] = rows
+                item["attributes"]["state"] = "READY_TO_SUBMIT"
+            else:
+                item["attributes"].update(body["data"]["attributes"])
             return 200, {"data": item}
         if method != "GET":
             raise AssertionError((method, path))
         data = self.items.get(path, [])
+        if path.startswith("/v1/subscriptions/") and path.count("/") == 3:
+            data = next(i for values in self.items.values() for i in values if pro.path(i) == path)
+        if path == "/v1/territories":
+            data = [pro.TERRITORY, {"type": "territories", "id": "USA"}]
+        if path.endswith("/equalizations"):
+            data = [{"type": "subscriptionPricePoints", "id": "usa-" + path.split("/")[-2],
+                     "relationships": {"territory": {"data": {"type": "territories", "id": "USA"}}}}]
         if path.endswith("/pricePoints"):
             data = [{"type": "subscriptionPricePoints", "id": "tier" + price, "attributes": {"customerPrice": price}}
                     for price in self.prices]
@@ -108,8 +126,10 @@ class SubscriptionTests(unittest.TestCase):
         self.assertEqual([p["attributes"]["groupLevel"] for p in products], [1, 1])
         self.assertEqual(len(self.created("subscriptionGroups")), 1)
         self.assertEqual(len(self.created("subscriptionLocalizations")), 6)
-        self.assertEqual([p["relationships"]["subscriptionPricePoint"]["data"]["id"]
-                          for p in self.created("subscriptionPrices")], ["tier5.99", "tier29.99"])
+        self.assertEqual([[p["relationships"]["subscriptionPricePoint"]["data"]["id"] for p in rows]
+                          for rows in self.client.matrices],
+                         [["tier5.99", "usa-tier5.99"], ["tier29.99", "usa-tier29.99"]])
+        self.assertTrue(all(p["attributes"] == {"planType": "UPFRONT"} for rows in self.client.matrices for p in rows))
         self.assertEqual([p["relationships"]["availableTerritories"]["data"]
                           for p in self.created("subscriptionPlanAvailabilities")], [[pro.TERRITORY]] * 2)
         offers = self.created("subscriptionIntroductoryOffers")
@@ -121,6 +141,21 @@ class SubscriptionTests(unittest.TestCase):
         count = len(self.client.posts)
         self.assertEqual(self.configure(), [])
         self.assertEqual(len(self.client.posts), count)
+
+    def test_repair_only_base_price_and_do_not_change_availability(self):
+        self.configure()
+        sub = next(rows[0] for key, rows in self.client.items.items() if key.endswith("/subscriptions"))
+        rows = self.client.items[pro.path(sub) + "/prices"]
+        rows.pop()
+        self.configure()
+        self.assertEqual(len(self.client.matrices), 3)
+        self.assertEqual(len(self.created("subscriptionPlanAvailabilities")), 2)
+        self.assertEqual(len(self.client.items[pro.path(sub) + "/prices"]), 2)
+        rows = self.client.items[pro.path(sub) + "/prices"]
+        rows[0]["relationships"]["subscriptionPricePoint"]["data"]["id"] = "otherPrice"
+        with self.assertRaisesRegex(StoreError, "inna cena"):
+            self.configure()
+        self.assertEqual(len(self.client.matrices), 3)
 
     def test_missing_price_does_not_substitute_another(self):
         self.client.prices = ["4.99"]
@@ -141,7 +176,7 @@ class SubscriptionTests(unittest.TestCase):
         self.assertEqual(self.configure(), [b"abc", b"123"] * 2)
         self.assertEqual(self.configure(), [])
         self.assertEqual(len(self.client.deleted), 2)
-        self.assertEqual(len(self.created("subscriptionPrices")), 2)
+        self.assertEqual(len(self.client.matrices), 2)
         self.assertEqual(len(self.created("subscriptionIntroductoryOffers")), 2)
         for sub in self.created("subscriptions"):
             self.assertIn("Location reminders are free", sub["attributes"]["reviewNote"])
@@ -151,7 +186,7 @@ class SubscriptionTests(unittest.TestCase):
 
     def test_preserve_manual_edits(self):
         self.configure()
-        sub = self.created("subscriptions")[0]
+        sub = next(rows[0] for key, rows in self.client.items.items() if key.endswith("/subscriptions"))
         sub["attributes"]["reviewNote"] = "Notes"
         loc = self.created("subscriptionLocalizations")[0]
         loc["attributes"]["description"] = "Personalizacja"
