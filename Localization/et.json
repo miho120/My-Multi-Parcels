@@ -1009,7 +1009,13 @@
     "Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.": "Piisab täpsest asukohast rakenduse kasutamise ajal. Luba „Alati“ pole kohustuslik.",
     "W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.": "Tasuta versioonis on aktiivne esimene koht. Teised kohad jäävad alles.",
     "Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.": "Saad meeldetuletuse väljastuspunkti või enda valitud koha lähedal. Salvestatud aadressid jäävad sellesse seadmesse.",
-    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS jälgib piirkonda ka siis, kui rakendus on suletud. Piisab täpse asukoha lubamisest rakenduse kasutamise ajal. Soovi korral võid valida ka „Alati“."
+    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS jälgib piirkonda ka siis, kui rakendus on suletud. Piisab täpse asukoha lubamisest rakenduse kasutamise ajal. Soovi korral võid valida ka „Alati“.",
+    "%@% mniej": "%@% soodsam",
+    "Cena regularna: %@": "Tavahind: %@",
+    "Oferta na start": "Tutvumispakkumine",
+    "Do %@ dla nowych subskrybentów.": "Uutele tellijatele kuni %@.",
+    "Zachowasz tę cenę przy kolejnych odnowieniach.": "See hind jääb kehtima ka tellimuse pikenemisel.",
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Pakkumine on muutunud. Vaata tingimused üle ja vali pakett uuesti."
   },
   "plurals": {
     "accounts": {

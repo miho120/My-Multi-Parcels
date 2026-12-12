@@ -1009,7 +1009,13 @@
     "Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.": "La position exacte lorsque vous utilisez l’app suffit. L’autorisation « Toujours » est facultative.",
     "W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.": "Seul le premier lieu est actif dans la version gratuite. Les autres restent enregistrés.",
     "Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.": "Vous recevrez un rappel à proximité d’un point de retrait ou d’un lieu de votre choix. Les adresses enregistrées restent sur cet appareil.",
-    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS surveille la zone même si l’app est fermée. L’accès à la position exacte pendant l’utilisation de l’app suffit. Vous pouvez aussi choisir « Toujours »."
+    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS surveille la zone même si l’app est fermée. L’accès à la position exacte pendant l’utilisation de l’app suffit. Vous pouvez aussi choisir « Toujours ».",
+    "%@% mniej": "%@ % de réduction",
+    "Cena regularna: %@": "Tarif normal : %@",
+    "Oferta na start": "Offre de lancement",
+    "Do %@ dla nowych subskrybentów.": "Pour les nouveaux abonnés jusqu’au %@.",
+    "Zachowasz tę cenę przy kolejnych odnowieniach.": "Vous conserverez ce tarif lors des prochains renouvellements.",
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "L’offre a changé. Vérifiez les conditions et choisissez à nouveau votre formule."
   },
   "plurals": {
     "accounts": {

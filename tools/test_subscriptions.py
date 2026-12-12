@@ -170,7 +170,7 @@ class SubscriptionTests(unittest.TestCase):
             self.configure()
         self.assertEqual(self.created("subscriptionPrices"), [])
 
-    def test_update_saved_place_copy_and_screenshots_once(self):
+    def test_update_price_copy_and_screenshots_once(self):
         self.configure()
         for item in self.created("subscriptions"):
             item["attributes"].update(state="READY_TO_SUBMIT", reviewNote="Manual\n" + pro.PREVIOUS_REVIEW_NOTE)
@@ -180,7 +180,7 @@ class SubscriptionTests(unittest.TestCase):
                                                 else "More phone numbers and integrations")
         for key, screens in self.client.items.items():
             if key.endswith("/appStoreReviewScreenshot"):
-                screens[0]["attributes"]["sourceFileChecksum"] = "dcf1244c397686101f623cb427ec8b85"
+                screens[0]["attributes"]["sourceFileChecksum"] = "51f69726803538e39aa815fad90a30b1"
         self.assertEqual(self.configure(), [b"abc", b"123"] * 2)
         self.assertEqual(self.configure(), [])
         self.assertEqual(len(self.client.deleted), 2)
@@ -188,6 +188,8 @@ class SubscriptionTests(unittest.TestCase):
         self.assertEqual(len(self.created("subscriptionIntroductoryOffers")), 2)
         for sub in self.created("subscriptions"):
             self.assertEqual(sub["attributes"]["reviewNote"], "Manual\n" + pro.REVIEW_NOTE)
+        self.assertIn("January 31, 2027", pro.REVIEW_NOTE)
+        self.assertIn("PLN 9.99 and PLN 59.99", pro.REVIEW_NOTE)
         self.assertIn("one named place", pro.REVIEW_NOTE)
         self.assertIn("up to eight saved places", pro.REVIEW_NOTE)
         self.assertIn("Pickup point reminders are always free", pro.REVIEW_NOTE)
@@ -256,22 +258,27 @@ class SubscriptionTests(unittest.TestCase):
         self.assertEqual(len(self.created("reviewSubmissionItems")), 4)
         self.assertEqual(len(self.created("reviewSubmissions")), 1)
 
-    def test_apple_locks_draft_description_then_returns_it_to_the_same_submission(self):
+    def test_apple_locks_draft_metadata_then_returns_it_to_the_same_submission(self):
         target = {"type": "subscriptionVersions", "id": "sv", "attributes": {"state": "READY_FOR_REVIEW"}}
         sub = {"type": "subscriptions", "id": "sub"}
         draft = {"type": "reviewSubmissions", "id": "draft",
                  "attributes": {"state": "READY_FOR_REVIEW", "platform": "IOS"}}
         entry = {"type": "reviewSubmissionItems", "id": "entry", "attributes": {"state": "READY_FOR_REVIEW"},
                  "relationships": {"subscriptionVersion": {"data": pro.ref(target)}}}
-        api = Mock()
-        api.list.side_effect = [[target], [draft], [entry], [], [entry]]
-        api.request.return_value = {"data": {"attributes": {"state": "PREPARE_FOR_SUBMISSION"}}}
-        with patch.object(pro, "localize", side_effect=[StoreError("DESCRIPTION", 409), None]), \
-                patch.object(pro, "review_image") as image:
-            pro.plan_metadata(api, APP, sub, self.group["subscriptions"][0], PNG)
-            image.assert_called_once_with(api, sub, PNG)
-        self.assertEqual(api.request.call_args_list[0].args, ("DELETE", pro.path(entry)))
-        api.create.assert_called_once_with("reviewSubmissionItems", reviewSubmission=draft, subscriptionVersion=target)
+        for field in ("DESCRIPTION", "DELETE /v1/subscriptionAppStoreReviewScreenshots/1"):
+            with self.subTest(field=field):
+                api = Mock()
+                api.list.side_effect = [[target], [draft], [entry], [], [entry]]
+                api.request.return_value = {"data": {"attributes": {"state": "PREPARE_FOR_SUBMISSION"}}}
+                with patch.object(pro, "localize") as localize, patch.object(pro, "review_image") as image:
+                    locked = localize if field == "DESCRIPTION" else image
+                    locked.side_effect = [StoreError(field, 409), None]
+                    pro.plan_metadata(api, APP, sub, self.group["subscriptions"][0], PNG)
+                    self.assertEqual(locked.call_count, 2)
+                    image.assert_called_with(api, sub, PNG)
+                self.assertEqual(api.request.call_args_list[0].args, ("DELETE", pro.path(entry)))
+                api.create.assert_called_once_with("reviewSubmissionItems", reviewSubmission=draft,
+                                                   subscriptionVersion=target)
 
     def test_reattach_after_failure_and_never_change_a_submitted_item(self):
         target = {"type": "subscriptionVersions", "id": "sv", "attributes": {"state": "READY_FOR_REVIEW"}}

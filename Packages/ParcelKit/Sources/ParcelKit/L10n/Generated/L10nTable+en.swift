@@ -30,6 +30,8 @@ extension L10nTables {
 %@ needs you to log in again
 %@ wymagają ponownego logowania
 %@ need you to log in again
+%@% mniej
+%@% off
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Number: %@. This is the carrier’s genuine website, so your password never reaches the app.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Errors / HTTP requests
 Cała lista aktywnych
 Full list of active parcels
+Cena regularna: %@
+Regular price: %@
 Ciemny
 Dark
 Co jest na liście
@@ -248,6 +252,8 @@ Data nadania
 Date sent
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 No status source is available for this parcel. You can check it on the carrier’s website.
+Do %@ dla nowych subskrybentów.
+For new subscribers until %@.
 Do %@ zapisanych miejsc
 Up to %@ saved places
 Do nadania
@@ -828,6 +834,10 @@ Odwrócona kolejność
 Reverse order
 Odśwież
 Refresh
+Oferta na start
+Introductory offer
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+The offer has changed. Check the terms and select a plan again.
 Oferta wybrana
 Offer selected
 Ogranicz animacje
@@ -1616,6 +1626,8 @@ Włączone
 On
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 In a week this version of Multi Parcels will stop launching. Install a new build from Xcode.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+You’ll keep this price when your subscription renews.
 Zacznij od numeru telefonu
 Start with a phone number
 Zacznij pisać adres i wybierz go z podpowiedzi.

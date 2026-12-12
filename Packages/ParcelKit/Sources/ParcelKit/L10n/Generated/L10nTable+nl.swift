@@ -30,6 +30,8 @@ extension L10nTables {
 Log opnieuw in bij %@
 %@ wymagają ponownego logowania
 Log opnieuw in bij %@
+%@% mniej
+%@% korting
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Nummer: %@. Dit is de echte website van de vervoerder: je wachtwoord komt niet bij de app terecht.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Fouten / HTTP-verzoeken
 Cała lista aktywnych
 Alle actieve pakketten
+Cena regularna: %@
+Normale prijs: %@
 Ciemny
 Donker
 Co jest na liście
@@ -248,6 +252,8 @@ Data nadania
 Verzenddatum
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Voor dit pakket is geen statusbron beschikbaar. Je kunt het volgen op de website van de vervoerder.
+Do %@ dla nowych subskrybentów.
+Voor nieuwe abonnees tot %@.
 Do %@ zapisanych miejsc
 Tot %@ bewaarde plekken
 Do nadania
@@ -828,6 +834,10 @@ Odwrócona kolejność
 Omgekeerde volgorde
 Odśwież
 Ververs
+Oferta na start
+Introductieaanbieding
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+De aanbieding is gewijzigd. Controleer de voorwaarden en kies opnieuw een abonnement.
 Oferta wybrana
 Aanbieding gekozen
 Ogranicz animacje
@@ -1616,6 +1626,8 @@ Włączone
 Aan
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Over een week start deze versie van Multi Parcels niet meer. Installeer een nieuwe build vanuit Xcode.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+Je behoudt deze prijs bij elke verlenging.
 Zacznij od numeru telefonu
 Begin met een telefoonnummer
 Zacznij pisać adres i wybierz go z podpowiedzi.

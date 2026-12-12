@@ -30,6 +30,8 @@ il y a %@ min
 %@ nécessite une reconnexion
 %@ wymagają ponownego logowania
 %@ nécessitent une reconnexion
+%@% mniej
+%@ % de réduction
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Numéro : %@. C’est le site officiel du transporteur : votre mot de passe n’est pas transmis à l’app.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Erreurs / requêtes HTTP
 Cała lista aktywnych
 Tous les colis actifs
+Cena regularna: %@
+Tarif normal : %@
 Ciemny
 Sombre
 Co jest na liście
@@ -248,6 +252,8 @@ Data nadania
 Date d’expédition
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Aucune source de statut n’est disponible pour ce colis. Vous pouvez le suivre sur le site du transporteur.
+Do %@ dla nowych subskrybentów.
+Pour les nouveaux abonnés jusqu’au %@.
 Do %@ zapisanych miejsc
 Jusqu’à %@ lieux enregistrés
 Do nadania
@@ -828,6 +834,10 @@ Odwrócona kolejność
 Ordre inversé
 Odśwież
 Actualiser
+Oferta na start
+Offre de lancement
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+L’offre a changé. Vérifiez les conditions et choisissez à nouveau votre formule.
 Oferta wybrana
 Offre sélectionnée
 Ogranicz animacje
@@ -1616,6 +1626,8 @@ Włączone
 Oui
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Dans une semaine, cette version de Multi Parcels ne se lancera plus. Installez un nouveau build depuis Xcode.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+Vous conserverez ce tarif lors des prochains renouvellements.
 Zacznij od numeru telefonu
 Commencez par votre numéro de téléphone
 Zacznij pisać adres i wybierz go z podpowiedzi.

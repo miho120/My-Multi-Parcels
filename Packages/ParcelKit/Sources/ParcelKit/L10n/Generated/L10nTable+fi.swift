@@ -30,6 +30,8 @@ extension L10nTables {
 %@ vaatii uuden kirjautumisen
 %@ wymagają ponownego logowania
 %@ vaativat uuden kirjautumisen
+%@% mniej
+%@ % alennusta
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Numero: %@. Tämä on kuljetusyhtiön aito sivusto, joten salasanasi ei päädy sovellukseen.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Virheet / HTTP-pyynnöt
 Cała lista aktywnych
 Koko aktiivisten lista
+Cena regularna: %@
+Normaalihinta: %@
 Ciemny
 Tumma
 Co jest na liście
@@ -248,6 +252,8 @@ Data nadania
 Lähetyspäivä
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Tämän paketin tilaa ei voi hakea automaattisesti. Voit tarkistaa sen kuljetusyhtiön sivustolta.
+Do %@ dla nowych subskrybentów.
+Uusille tilaajille %@ asti.
 Do %@ zapisanych miejsc
 Jopa %@ tallennettua paikkaa
 Do nadania
@@ -828,6 +834,10 @@ Odwrócona kolejność
 Käänteinen järjestys
 Odśwież
 Päivitä
+Oferta na start
+Aloitustarjous
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+Tarjous on muuttunut. Tarkista ehdot ja valitse tilaus uudelleen.
 Oferta wybrana
 Tarjous valittu
 Ogranicz animacje
@@ -1616,6 +1626,8 @@ Włączone
 Päällä
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Viikon päästä tämä Multi Parcels -versio lakkaa käynnistymästä. Asenna uusi versio Xcodesta.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+Hinta pysyy samana, kun tilauksesi uusiutuu.
 Zacznij od numeru telefonu
 Aloita puhelinnumerosta
 Zacznij pisać adres i wybierz go z podpowiedzi.

@@ -1009,7 +1009,13 @@
     "Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.": "Este suficientă localizarea precisă în timpul utilizării aplicației. Permisiunea „Întotdeauna” este opțională.",
     "W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.": "În versiunea gratuită este activ primul loc. Celelalte rămân salvate.",
     "Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.": "Vei primi un memento în apropierea unui punct de ridicare sau a unui loc ales de tine. Adresele salvate rămân pe acest dispozitiv.",
-    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS monitorizează zona chiar și când aplicația este închisă. Este suficient accesul la localizarea precisă în timpul utilizării aplicației. Poți alege și „Întotdeauna”."
+    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS monitorizează zona chiar și când aplicația este închisă. Este suficient accesul la localizarea precisă în timpul utilizării aplicației. Poți alege și „Întotdeauna”.",
+    "%@% mniej": "Reducere de %@%",
+    "Cena regularna: %@": "Preț standard: %@",
+    "Oferta na start": "Ofertă introductivă",
+    "Do %@ dla nowych subskrybentów.": "Pentru abonații noi până la %@.",
+    "Zachowasz tę cenę przy kolejnych odnowieniach.": "Veți păstra acest preț la următoarele reînnoiri.",
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Oferta s-a schimbat. Verifică termenii și alege din nou un abonament."
   },
   "plurals": {
     "accounts": {

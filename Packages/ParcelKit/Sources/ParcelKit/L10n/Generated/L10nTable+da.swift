@@ -30,6 +30,8 @@ for %@ min siden
 %@ kræver nyt login
 %@ wymagają ponownego logowania
 %@ kræver nyt login
+%@% mniej
+%@ % rabat
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Nummer: %@. Dette er transportørens ægte hjemmeside, så din adgangskode kommer aldrig ind i appen.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Fejl / HTTP-anmodninger
 Cała lista aktywnych
 Hele listen over aktive
+Cena regularna: %@
+Normalpris: %@
 Ciemny
 Mørk
 Co jest na liście
@@ -248,6 +252,8 @@ Data nadania
 Afsendelsesdato
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Der er ingen statuskilde til denne pakke. Du kan tjekke den på transportørens hjemmeside.
+Do %@ dla nowych subskrybentów.
+For nye abonnenter frem til %@.
 Do %@ zapisanych miejsc
 Op til %@ gemte steder
 Do nadania
@@ -828,6 +834,10 @@ Odwrócona kolejność
 Omvendt rækkefølge
 Odśwież
 Opdater
+Oferta na start
+Introduktionstilbud
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+Tilbuddet er ændret. Tjek vilkårene, og vælg et abonnement igen.
 Oferta wybrana
 Tilbud valgt
 Ogranicz animacje
@@ -1616,6 +1626,8 @@ Włączone
 Til
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Om en uge kan denne version af Multi Parcels ikke længere åbnes. Installer et nyt build fra Xcode.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+Du beholder prisen ved hver fornyelse.
 Zacznij od numeru telefonu
 Start med et telefonnummer
 Zacznij pisać adres i wybierz go z podpowiedzi.

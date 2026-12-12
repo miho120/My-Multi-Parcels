@@ -30,6 +30,8 @@ pred %@ min
 %@ zahteva vnovično prijavo
 %@ wymagają ponownego logowania
 %@: potrebna je vnovična prijava
+%@% mniej
+%@ % popusta
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Številka: %@. To je prava stran prevoznika, zato geslo ne pride v aplikacijo.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Napake / zahteve HTTP
 Cała lista aktywnych
 Celoten seznam aktivnih
+Cena regularna: %@
+Redna cena: %@
 Ciemny
 Temni
 Co jest na liście
@@ -248,6 +252,8 @@ Data nadania
 Datum pošiljanja
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Za ta paket ni na voljo nobenega vira statusa. Preverite ga lahko na strani prevoznika.
+Do %@ dla nowych subskrybentów.
+Za nove naročnike do %@.
 Do %@ zapisanych miejsc
 Do %@ shranjenih lokacij
 Do nadania
@@ -828,6 +834,10 @@ Odwrócona kolejność
 Obratni vrstni red
 Odśwież
 Osveži
+Oferta na start
+Uvodna ponudba
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+Ponudba se je spremenila. Preverite pogoje in znova izberite naročnino.
 Oferta wybrana
 Ponudba izbrana
 Ogranicz animacje
@@ -1616,6 +1626,8 @@ Włączone
 Vklopljeno
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Čez en teden se ta različica Multi Parcels ne bo več zagnala. Namestite novo različico iz Xcoda.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+To ceno boste obdržali ob vsakem podaljšanju.
 Zacznij od numeru telefonu
 Začnite s telefonsko številko
 Zacznij pisać adres i wybierz go z podpowiedzi.

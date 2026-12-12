@@ -30,6 +30,8 @@ vor %@ Min.
 %@ erfordert eine erneute Anmeldung
 %@ wymagają ponownego logowania
 %@ erfordern eine erneute Anmeldung
+%@% mniej
+%@ % günstiger
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Nummer: %@. Das ist die Originalseite des Paketdienstes: Dein Passwort gelangt nicht in die App.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Fehler / HTTP-Anfragen
 Cała lista aktywnych
 Alle aktiven Pakete
+Cena regularna: %@
+Regulärer Preis: %@
 Ciemny
 Dunkel
 Co jest na liście
@@ -248,6 +252,8 @@ Data nadania
 Versanddatum
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Für dieses Paket gibt es keine Statusquelle. Du kannst es auf der Seite des Paketdienstes verfolgen.
+Do %@ dla nowych subskrybentów.
+Für neue Abonnenten bis %@.
 Do %@ zapisanych miejsc
 Bis zu %@ gespeicherte Orte
 Do nadania
@@ -828,6 +834,10 @@ Odwrócona kolejność
 Umgekehrte Reihenfolge
 Odśwież
 Aktualisieren
+Oferta na start
+Einführungsangebot
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+Das Angebot hat sich geändert. Prüfe die Bedingungen und wähle erneut einen Tarif.
 Oferta wybrana
 Angebot ausgewählt
 Ogranicz animacje
@@ -1616,6 +1626,8 @@ Włączone
 Ein
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 In einer Woche startet diese Version von Multi Parcels nicht mehr. Installiere einen neuen Build aus Xcode.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+Bei jeder Verlängerung behältst du diesen Preis.
 Zacznij od numeru telefonu
 Beginne mit deiner Telefonnummer
 Zacznij pisać adres i wybierz go z podpowiedzi.

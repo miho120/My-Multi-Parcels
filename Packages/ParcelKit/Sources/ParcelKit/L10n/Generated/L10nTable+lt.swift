@@ -30,6 +30,8 @@ prieš %@ min.
 %@: reikia prisijungti iš naujo
 %@ wymagają ponownego logowania
 %@: reikia prisijungti iš naujo
+%@% mniej
+%@ % nuolaida
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Numeris: %@. Tai tikroji vežėjo svetainė, todėl slaptažodis programos nepasiekia.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Klaidos / HTTP užklausos
 Cała lista aktywnych
 Visas aktyvių siuntų sąrašas
+Cena regularna: %@
+Įprasta kaina: %@
 Ciemny
 Tamsi
 Co jest na liście
@@ -248,6 +252,8 @@ Data nadania
 Išsiuntimo data
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Šiai siuntai nėra būsenos šaltinio. Ją galite patikrinti vežėjo svetainėje.
+Do %@ dla nowych subskrybentów.
+Naujiems prenumeratoriams iki %@.
 Do %@ zapisanych miejsc
 Iki %@ įrašytų vietų
 Do nadania
@@ -828,6 +834,10 @@ Odwrócona kolejność
 Atvirkštinė tvarka
 Odśwież
 Atnaujinti
+Oferta na start
+Pradinis pasiūlymas
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+Pasiūlymas pasikeitė. Peržiūrėkite sąlygas ir dar kartą pasirinkite planą.
 Oferta wybrana
 Pasiūlymas pasirinktas
 Ogranicz animacje
@@ -1616,6 +1626,8 @@ Włączone
 Įjungta
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Po savaitės ši „Multi Parcels“ versija nebeatsidarys. Įdiekite naują versiją iš „Xcode“.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+Ši kaina išliks ir vėliau pratęsiant prenumeratą.
 Zacznij od numeru telefonu
 Pradėkite nuo telefono numerio
 Zacznij pisać adres i wybierz go z podpowiedzi.

@@ -30,6 +30,8 @@ před %@ min
 %@ vyžaduje nové přihlášení
 %@ wymagają ponownego logowania
 %@ vyžadují nové přihlášení
+%@% mniej
+O %@ % méně
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Číslo: %@. Toto je originální stránka dopravce, heslo se do aplikace nedostane.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Chyby / požadavky HTTP
 Cała lista aktywnych
 Celý seznam aktivních
+Cena regularna: %@
+Běžná cena: %@
 Ciemny
 Tmavý
 Co jest na liście
@@ -248,6 +252,8 @@ Data nadania
 Datum podání
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Pro tuto zásilku není dostupný žádný zdroj stavu. Zkontrolujete ji na webu dopravce.
+Do %@ dla nowych subskrybentów.
+Pro nové předplatitele do %@.
 Do %@ zapisanych miejsc
 Až %@ uložených míst
 Do nadania
@@ -828,6 +834,10 @@ Odwrócona kolejność
 Obrácené pořadí
 Odśwież
 Aktualizovat
+Oferta na start
+Úvodní nabídka
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+Nabídka se změnila. Zkontrolujte podmínky a vyberte tarif znovu.
 Oferta wybrana
 Nabídka vybrána
 Ogranicz animacje
@@ -1616,6 +1626,8 @@ Włączone
 Zapnuto
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Za týden se tato verze Multi Parcels přestane spouštět. Nahrajte nový build z Xcode.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+Při dalších obnoveních předplatného vám tato cena zůstane.
 Zacznij od numeru telefonu
 Začněte telefonním číslem
 Zacznij pisać adres i wybierz go z podpowiedzi.

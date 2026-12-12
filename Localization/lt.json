@@ -1009,7 +1009,13 @@
     "Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.": "Pakanka tikslios vietos naudojant programą. Leidimas „Visada“ neprivalomas.",
     "W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.": "Nemokamoje versijoje veikia pirmoji vieta. Kitos lieka įrašytos.",
     "Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.": "Priminimą gausi šalia atsiėmimo punkto arba pasirinktos vietos. Įrašyti adresai lieka šiame įrenginyje.",
-    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "„iOS“ stebi vietovę net ir uždarius programėlę. Pakanka leisti pasiekti tikslią buvimo vietą naudojant programėlę. Jei nori, gali pasirinkti „Visada“."
+    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "„iOS“ stebi vietovę net ir uždarius programėlę. Pakanka leisti pasiekti tikslią buvimo vietą naudojant programėlę. Jei nori, gali pasirinkti „Visada“.",
+    "%@% mniej": "%@ % nuolaida",
+    "Cena regularna: %@": "Įprasta kaina: %@",
+    "Oferta na start": "Pradinis pasiūlymas",
+    "Do %@ dla nowych subskrybentów.": "Naujiems prenumeratoriams iki %@.",
+    "Zachowasz tę cenę przy kolejnych odnowieniach.": "Ši kaina išliks ir vėliau pratęsiant prenumeratą.",
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Pasiūlymas pasikeitė. Peržiūrėkite sąlygas ir dar kartą pasirinkite planą."
   },
   "plurals": {
     "accounts": {

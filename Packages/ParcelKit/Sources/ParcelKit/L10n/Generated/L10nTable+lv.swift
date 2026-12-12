@@ -30,6 +30,8 @@ pirms %@ min
 %@: jāpierakstās vēlreiz
 %@ wymagają ponownego logowania
 %@: jāpierakstās vēlreiz
+%@% mniej
+%@ % atlaide
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Numurs: %@. Šī ir pārvadātāja oriģinālā vietne, tāpēc parole nenonāk lietotnē.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Kļūdas / HTTP pieprasījumi
 Cała lista aktywnych
 Viss aktīvo paku saraksts
+Cena regularna: %@
+Parastā cena: %@
 Ciemny
 Tumšs
 Co jest na liście
@@ -248,6 +252,8 @@ Data nadania
 Nosūtīšanas datums
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Šai pakai nav pieejama statusa avota. To varat pārbaudīt pārvadātāja vietnē.
+Do %@ dla nowych subskrybentów.
+Jauniem abonentiem līdz %@.
 Do %@ zapisanych miejsc
 Līdz %@ saglabātām vietām
 Do nadania
@@ -828,6 +834,10 @@ Odwrócona kolejność
 Apgriezta secība
 Odśwież
 Atsvaidzināt
+Oferta na start
+Ievadpiedāvājums
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+Piedāvājums ir mainījies. Pārbaudiet nosacījumus un vēlreiz izvēlieties plānu.
 Oferta wybrana
 Piedāvājums izvēlēts
 Ogranicz animacje
@@ -1616,6 +1626,8 @@ Włączone
 Ieslēgts
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Pēc nedēļas šo Multi Parcels versiju vairs nevarēs palaist. Instalējiet jaunu būvējumu no Xcode.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+Šī cena saglabāsies arī turpmākajās abonementa atjaunošanas reizēs.
 Zacznij od numeru telefonu
 Sāciet ar tālruņa numuru
 Zacznij pisać adres i wybierz go z podpowiedzi.

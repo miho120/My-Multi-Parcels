@@ -1009,7 +1009,13 @@
     "Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.": "Pietiek ar precīzu atrašanās vietu lietotnes izmantošanas laikā. Atļauja „Vienmēr” nav obligāta.",
     "W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.": "Bezmaksas versijā ir aktīva pirmā vieta. Pārējās vietas paliek saglabātas.",
     "Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.": "Saņemsi atgādinājumu saņemšanas punkta vai izvēlētās vietas tuvumā. Saglabātās adreses paliek šajā ierīcē.",
-    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS uzrauga apkārtni arī tad, kad lietotne ir aizvērta. Pietiek ar piekļuvi precīzai atrašanās vietai lietotnes izmantošanas laikā. Ja vēlies, vari izvēlēties arī “Vienmēr”."
+    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS uzrauga apkārtni arī tad, kad lietotne ir aizvērta. Pietiek ar piekļuvi precīzai atrašanās vietai lietotnes izmantošanas laikā. Ja vēlies, vari izvēlēties arī “Vienmēr”.",
+    "%@% mniej": "%@ % atlaide",
+    "Cena regularna: %@": "Parastā cena: %@",
+    "Oferta na start": "Ievadpiedāvājums",
+    "Do %@ dla nowych subskrybentów.": "Jauniem abonentiem līdz %@.",
+    "Zachowasz tę cenę przy kolejnych odnowieniach.": "Šī cena saglabāsies arī turpmākajās abonementa atjaunošanas reizēs.",
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Piedāvājums ir mainījies. Pārbaudiet nosacījumus un vēlreiz izvēlieties plānu."
   },
   "plurals": {
     "accounts": {

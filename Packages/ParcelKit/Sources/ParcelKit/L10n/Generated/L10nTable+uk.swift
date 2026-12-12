@@ -30,6 +30,8 @@ extension L10nTables {
 %@ потребує повторного входу
 %@ wymagają ponownego logowania
 %@ потребують повторного входу
+%@% mniej
+На %@% дешевше
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Номер: %@. Це офіційний сайт перевізника: пароль не потрапляє до застосунку.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Помилки / запити HTTP
 Cała lista aktywnych
 Увесь список активних
+Cena regularna: %@
+Звичайна ціна: %@
 Ciemny
 Темна
 Co jest na liście
@@ -248,6 +252,8 @@ Data nadania
 Дата відправлення
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Для цієї посилки немає доступного джерела статусу. Перевірити її можна на сайті перевізника.
+Do %@ dla nowych subskrybentów.
+Для нових передплатників до %@.
 Do %@ zapisanych miejsc
 До %@ збережених місць
 Do nadania
@@ -828,6 +834,10 @@ Odwrócona kolejność
 Зворотний порядок
 Odśwież
 Оновити
+Oferta na start
+Вступна пропозиція
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+Умови пропозиції змінилися. Перевірте їх і знову виберіть план.
 Oferta wybrana
 Пропозицію вибрано
 Ogranicz animacje
@@ -1616,6 +1626,8 @@ Włączone
 Увімкнено
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 За тиждень ця версія Multi Parcels перестане запускатися. Встановіть нову збірку з Xcode.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+Ця ціна збережеться під час наступних поновлень підписки.
 Zacznij od numeru telefonu
 Почніть із номера телефону
 Zacznij pisać adres i wybierz go z podpowiedzi.

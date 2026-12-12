@@ -30,6 +30,8 @@ extension L10nTables {
 %@: újra be kell jelentkezni
 %@ wymagają ponownego logowania
 %@: újra be kell jelentkezni
+%@% mniej
+%@% kedvezmény
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Szám: %@. Ez a futárcég eredeti webhelye, a jelszó nem kerül az appba.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Hibák / HTTP-kérések
 Cała lista aktywnych
 Az aktív csomagok teljes listája
+Cena regularna: %@
+Normál ár: %@
 Ciemny
 Sötét
 Co jest na liście
@@ -248,6 +252,8 @@ Data nadania
 Feladás dátuma
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Ehhez a csomaghoz nincs elérhető állapotforrás. A futárcég webhelyén ellenőrizheti.
+Do %@ dla nowych subskrybentów.
+Új előfizetőknek %@ napjáig.
 Do %@ zapisanych miejsc
 Akár %@ mentett hely
 Do nadania
@@ -828,6 +834,10 @@ Odwrócona kolejność
 Fordított sorrend
 Odśwież
 Frissítés
+Oferta na start
+Bevezető ajánlat
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+Az ajánlat megváltozott. Ellenőrizd a feltételeket, és válassz újra csomagot.
 Oferta wybrana
 Ajánlat kiválasztva
 Ogranicz animacje
@@ -1616,6 +1626,8 @@ Włączone
 Bekapcsolva
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Egy hét múlva a Multi Parcels ezen verziója már nem indul el. Telepítsen új buildet az Xcode-ból.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+A későbbi megújításokkor is ez az ár marad érvényben.
 Zacznij od numeru telefonu
 Kezdje a telefonszámmal
 Zacznij pisać adres i wybierz go z podpowiedzi.

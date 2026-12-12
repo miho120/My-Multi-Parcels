@@ -1009,7 +1009,13 @@
     "Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.": "Stačí přesná poloha při používání aplikace. Oprávnění „Vždy“ je volitelné.",
     "W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.": "V bezplatné verzi funguje první místo. Ostatní místa zůstanou uložená.",
     "Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.": "Připomenutí dostaneš poblíž výdejního místa nebo místa podle svého výběru. Uložené adresy zůstanou v tomto zařízení.",
-    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS hlídá okolí i po zavření aplikace. Stačí přístup k přesné poloze při používání aplikace. Pokud chceš, můžeš vybrat „Vždy“."
+    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS hlídá okolí i po zavření aplikace. Stačí přístup k přesné poloze při používání aplikace. Pokud chceš, můžeš vybrat „Vždy“.",
+    "%@% mniej": "O %@ % méně",
+    "Cena regularna: %@": "Běžná cena: %@",
+    "Oferta na start": "Úvodní nabídka",
+    "Do %@ dla nowych subskrybentów.": "Pro nové předplatitele do %@.",
+    "Zachowasz tę cenę przy kolejnych odnowieniach.": "Při dalších obnoveních předplatného vám tato cena zůstane.",
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Nabídka se změnila. Zkontrolujte podmínky a vyberte tarif znovu."
   },
   "plurals": {
     "accounts": {

@@ -30,6 +30,8 @@ hace %@ min
 %@ requiere iniciar sesión de nuevo
 %@ wymagają ponownego logowania
 %@ requieren iniciar sesión de nuevo
+%@% mniej
+%@ % de descuento
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Número: %@. Es la web oficial del transportista: tu contraseña no llega a la app.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Errores / solicitudes HTTP
 Cała lista aktywnych
 Lista completa de activos
+Cena regularna: %@
+Precio habitual: %@
 Ciemny
 Oscuro
 Co jest na liście
@@ -248,6 +252,8 @@ Data nadania
 Fecha de envío
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 No hay ninguna fuente de estado disponible para este paquete. Puedes consultarlo en la web del transportista.
+Do %@ dla nowych subskrybentów.
+Para nuevos suscriptores hasta el %@.
 Do %@ zapisanych miejsc
 Hasta %@ lugares guardados
 Do nadania
@@ -828,6 +834,10 @@ Odwrócona kolejność
 Orden inverso
 Odśwież
 Actualizar
+Oferta na start
+Oferta de bienvenida
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+La oferta ha cambiado. Revisa las condiciones y vuelve a elegir un plan.
 Oferta wybrana
 Oferta seleccionada
 Ogranicz animacje
@@ -1616,6 +1626,8 @@ Włączone
 Activado
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Dentro de una semana esta versión de Multi Parcels dejará de abrirse. Instala una nueva compilación desde Xcode.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+Mantendrás este precio en las próximas renovaciones.
 Zacznij od numeru telefonu
 Empieza por un número de teléfono
 Zacznij pisać adres i wybierz go z podpowiedzi.

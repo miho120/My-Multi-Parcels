@@ -1009,7 +1009,13 @@
     "Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.": "Достатъчно е точното местоположение при използване на приложението. Разрешението „Винаги“ е по избор.",
     "W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.": "В безплатната версия е активно първото място. Останалите остават запазени.",
     "Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.": "Ще получиш напомняне близо до пункт за получаване или избрано от теб място. Запазените адреси остават на това устройство.",
-    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS следи района дори когато приложението е затворено. Достатъчно е да разрешиш достъп до точното местоположение при използване на приложението. Можеш да избереш и „Винаги“."
+    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS следи района дори когато приложението е затворено. Достатъчно е да разрешиш достъп до точното местоположение при използване на приложението. Можеш да избереш и „Винаги“.",
+    "%@% mniej": "%@% отстъпка",
+    "Cena regularna: %@": "Редовна цена: %@",
+    "Oferta na start": "Встъпителна оферта",
+    "Do %@ dla nowych subskrybentów.": "За нови абонати до %@.",
+    "Zachowasz tę cenę przy kolejnych odnowieniach.": "Запазвате тази цена при следващите подновявания.",
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Офертата се промени. Проверете условията и изберете план отново."
   },
   "plurals": {
     "accounts": {
