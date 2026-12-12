@@ -6,6 +6,7 @@
 """
 
 import argparse
+from contextlib import contextmanager
 import datetime
 from decimal import Decimal
 import hashlib
@@ -114,7 +115,9 @@ def localize(api, item, plan, group_name=None):
             elif not group_name:
                 current = existing[locale]
                 if current["attributes"].get("description") == PREVIOUS_DESCRIPTIONS[loc["locale"]]:
-                    api.patch(current, {"description": loc["description"]})
+                    result = api.patch(current, {"description": loc["description"]})
+                    if result["attributes"].get("description") != loc["description"]:
+                        raise StoreError("Apple nie potwierdziło zmiany opisu " + locale)
 
 
 def current_prices(api, sub):
@@ -233,6 +236,65 @@ def review_image(api, sub, content):
     raise StoreError("Apple nie potwierdziło jeszcze przetworzenia zrzutu dla recenzenta.")
 
 
+@contextmanager
+def edit_draft_item(api, app, target):
+    """Odłącz wyłącznie powiązanie ze szkicem, następnie przywróć je nawet po błędzie edycji."""
+    kind = "subscriptionVersion"
+    if target["type"] != "subscriptionVersions" or target["attributes"].get("state") != "READY_FOR_REVIEW":
+        raise StoreError("Element nie jest w szkicu.")
+    drafts = api.list(path(app) + "/reviewSubmissions",
+                      {"filter[platform]": "IOS", "filter[state]": "READY_FOR_REVIEW"})
+    if len(drafts) != 1:
+        raise StoreError("Nie znaleziono jednego szkicu iOS.")
+    submission = drafts[0]
+    attrs = submission["attributes"]
+    if attrs.get("state") != "READY_FOR_REVIEW" or attrs.get("platform") != "IOS" or attrs.get("submittedDate"):
+        raise StoreError("Edycja wymaga niewysłanego szkicu iOS.")
+
+    def attached():
+        items = api.list(path(submission) + "/items", {"include": kind})
+        return [i for i in items if i["type"] == "reviewSubmissionItems"
+                and i["attributes"]["state"] == "READY_FOR_REVIEW"
+                and i["relationships"].get(kind, {}).get("data") == ref(target)]
+
+    selected = attached()
+    if len(selected) != 1:
+        raise StoreError("Nie znaleziono elementu z tej wersji w szkicu.")
+    # DELETE usuwa wyłącznie reviewSubmissionItem. Apple blokuje tę operację po wysłaniu.
+    api.request("DELETE", path(selected[0]))
+    try:
+        for attempt in range(10):
+            if api.request("GET", path(target))["data"]["attributes"]["state"] == "PREPARE_FOR_SUBMISSION":
+                break
+            time.sleep(2)
+        else:
+            raise StoreError("Apple nie odblokowało edycji w szkicu.")
+        yield
+    finally:
+        if not attached():
+            api.create("reviewSubmissionItems", reviewSubmission=submission, **{kind: target})
+        if len(attached()) != 1:
+            raise StoreError("Apple nie potwierdziło ponownego przypisania elementu do szkicu.")
+        print(f"Potwierdzono ponowne przypisanie {kind} do niewysłanego szkicu.", flush=True)
+
+
+def plan_metadata(api, app, sub, plan, screenshot):
+    try:
+        localize(api, sub, plan)
+    except StoreError as exc:
+        # Gdy przeniesiono plan do szkicu, Apple blokuje DESCRIPTION mimo READY_TO_SUBMIT.
+        if exc.status != 409 or "description" not in str(exc).lower():
+            raise
+        version = review_version(api, sub)
+        if not version or version["attributes"]["state"] != "READY_FOR_REVIEW":
+            raise
+        with edit_draft_item(api, app, version):
+            localize(api, sub, plan)
+            review_image(api, sub, screenshot)
+        return
+    review_image(api, sub, screenshot)
+
+
 def apply(api, app, group, screenshot):
     owner, subs = resolve(api, app, group, create=True)
     localize(api, owner, group["subscriptions"][0], group_name=group["name"])
@@ -240,12 +302,11 @@ def apply(api, app, group, screenshot):
     for plan, sub in zip(group["subscriptions"], subs):
         print(f"Konfiguruję {plan['productID']} ({plan['displayPrice']} PLN).", flush=True)
         try:
-            localize(api, sub, plan)
             # Apple odrzuca cennik z HTTP 409, gdy plan nie jest jeszcze dostępny w Polsce.
             availability(api, sub)
             pricing(api, sub, plan["displayPrice"])
             trial(api, sub)
-            review_image(api, sub, screenshot)
+            plan_metadata(api, app, sub, plan, screenshot)
             availability(api, sub)
             state = api.request("GET", path(sub))["data"]["attributes"]["state"]
             print(f"{plan['productID']} - {state}. Sprzedaż tylko w Polsce.", flush=True)
