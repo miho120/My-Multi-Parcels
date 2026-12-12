@@ -15,7 +15,7 @@ from store_api import StoreAPI, StoreError, ref
 
 EXPORT = Path(asc.ROOT) / "AppStore" / "fastlane"
 PREVIOUS = Path(asc.ROOT) / "build" / "previous-listing" / "screenshots"
-EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
+EDITABLE = {"READY_FOR_REVIEW", "PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
 INFO = {"name": "name", "subtitle": "subtitle", "privacyPolicyUrl": "privacy_url"}
 LISTING = {"description": "description", "keywords": "keywords", "supportUrl": "support_url",
            "promotionalText": "promotional_text"}
@@ -200,10 +200,15 @@ def upload_locale(work):
     return errors
 
 
-def update_names(api, info, version, folders):
+def update_names(api, info, version, folders, *, texts=False, update=False):
     """Aktualizuj i zweryfikuj istniejące pola wyszukiwania bez modyfikacji galerii."""
+    version_fields = {"keywords": "keywords"}
+    if texts:
+        version_fields.update(description="description", promotionalText="promotional_text")
+        if update:
+            version_fields["whatsNew"] = "release_notes"
     fields = ((info, "appInfoLocalizations", {"name": "name", "subtitle": "subtitle"}),
-              (version, "appStoreVersionLocalizations", {"keywords": "keywords"}))
+              (version, "appStoreVersionLocalizations", version_fields))
     updates = []
     for parent, kind, keys in fields:
         path = f"/v1/{parent['type']}/{parent['id']}/{kind}"
@@ -222,7 +227,8 @@ def update_names(api, info, version, folders):
             raise StoreError(f"Apple nie potwierdziło zmian dla {item['attributes']['locale']}.")
         if "name" in changes:
             print(f"{item['attributes']['locale']} - {changes['name']}", flush=True)
-    print(f"Potwierdzono nazwy, podtytuły i słowa kluczowe w {len(folders)} lokalizacjach.")
+    content = "teksty strony" if texts else "nazwy, podtytuły i słowa kluczowe"
+    print(f"Potwierdzono {content} w {len(folders)} lokalizacjach.")
     return 0
 
 
@@ -236,7 +242,7 @@ def upload_jobs(jobs, report):
 
 def upload_duo(api, app, number):
     """Wyłącznie galerie Duo w istniejących lokalizacjach. Sprawdź całość przed pierwszym zapisem."""
-    version, _ = editable_version(api, app, number, EDITABLE | {"READY_FOR_REVIEW"})
+    version, _ = editable_version(api, app, number, EDITABLE)
     items = api.list(f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations")
     existing = {item["attributes"]["locale"]: item for item in items}
     locales = {folder.name for folder in (EXPORT / "screenshots-duo").iterdir() if folder.is_dir()}
@@ -247,7 +253,7 @@ def upload_duo(api, app, number):
     return upload_jobs(jobs, asc.Report())
 
 
-def prepare(api, number, names_only=False, duo_only=False):
+def prepare(api, number, names_only=False, duo_only=False, texts_only=False):
     app = api.app(os.environ.get("APP_BUNDLE_ID") or asc.DEFAULT_BUNDLE_ID)
     if duo_only:
         return upload_duo(api, app, number)
@@ -257,8 +263,8 @@ def prepare(api, number, names_only=False, duo_only=False):
     if not set(priority).issubset({p.name for p in folders}):
         raise StoreError("Brak głównej wersji językowej w AppStore/fastlane/metadata.")
     folders.sort(key=lambda p: priority.index(p.name) if p.name in priority else len(priority))
-    if names_only:
-        return update_names(api, info, version, folders)
+    if names_only or texts_only:
+        return update_names(api, info, version, folders, texts=texts_only, update=update)
     packages = {folder.name: read_files(folder, update) for folder in folders}
     report = asc.Report()
     jobs = []
@@ -282,10 +288,11 @@ if __name__ == "__main__":
     parser.add_argument("--version", required=True)
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--names-only", action="store_true")
+    scope.add_argument("--texts-only", action="store_true")
     scope.add_argument("--duo-only", action="store_true")
     args = parser.parse_args()
     try:
-        sys.exit(prepare(StoreAPI.from_env(), args.version, args.names_only, args.duo_only))
+        sys.exit(prepare(StoreAPI.from_env(), args.version, args.names_only, args.duo_only, args.texts_only))
     except (OSError, ValueError, StoreError) as error:
         asc.Report().error(str(error))
         sys.exit(1)
