@@ -1,12 +1,12 @@
-O Multi Parcels segue as suas encomendas automaticamente - de várias transportadoras e de vários números de telefone, numa só lista. E envia-lhe um lembrete de recolha quando vai de passagem: junto ao cacifo onde uma encomenda está à espera, ou mesmo antes de chegar a casa.
+Siga encomendas grátis com 1 número e até 3 ligações a transportadoras. O Pro inclui mais números, ligações e lembretes por localização.
 
-Ligue as contas das transportadoras uma vez e as encomendas passam a aparecer sozinhas. Sem copiar números de seguimento e sem andar a saltar de aplicação em aplicação. Ligue também o número de um familiar, com o consentimento dessa pessoa - vê as encomendas dela no seu telemóvel e recolhe-as pelo caminho, antes de entrar em casa.
+A assinatura Pro é opcional. Se for elegível, os primeiros 14 dias são gratuitos. Depois a Apple cobra mensal ou anualmente conforme o plano. Para evitar a renovação, cancele na sua conta Apple pelo menos 24 horas antes do fim do período.
 
 O QUE FAZ
 - Seguimento automático de encomendas a partir das contas das transportadoras - as novas aparecem sozinhas
-- Vários números de telefone ao mesmo tempo: pessoal, trabalho, família - cada um com o seu nome e a sua cor
-- Lembrete quando passa pelo cacifo ou pelo ponto de recolha onde uma encomenda está à espera
-- Lembrete ao chegar a casa, se ainda houver alguma coisa para recolher
+- Vários números de telefone ao mesmo tempo: pessoal, trabalho, família - cada um com o seu nome e a sua cor (Pro)
+- Lembrete quando passa pelo cacifo ou pelo ponto de recolha onde uma encomenda está à espera (Pro)
+- Lembrete ao chegar a casa, se ainda houver alguma coisa para recolher (Pro)
 - Lembrete antes de o prazo de recolha terminar
 - Código de recolha e código QR sempre à mão
 - Notificação a cada alteração de estado da encomenda
@@ -27,3 +27,6 @@ A aplicação não tem servidor próprio. Os dados de início de sessão ficam n
 
 IMPORTANTE
 O Multi Parcels é uma aplicação independente. Não está associado a nenhuma transportadora nem é apoiado por nenhuma delas. Os nomes das empresas pertencem aos respetivos proprietários e aparecem apenas para indicar de quem são as encomendas que pode seguir. A aplicação liga-se às transportadoras da mesma forma que as aplicações delas, por isso, quando uma transportadora muda alguma coisa, algumas funções podem deixar de funcionar durante algum tempo.
+
+Termos de utilização (Apple EULA)
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

@@ -1,12 +1,12 @@
-Multi Parcels verfolgt deine Pakete automatisch - von vielen Paketdiensten und mehreren Telefonnummern, in einer Liste. Und die App erinnert dich ans Abholen, wenn es gerade auf deinem Weg liegt: am Paketautomaten, in dem ein Paket wartet, oder kurz bevor du zu Hause bist.
+Verfolge Pakete gratis mit 1 Telefonnummer und bis zu 3 Paketdienstkonten. Pro bietet mehr Nummern, mehr Konten und ortsabhängige Erinnerungen.
 
-Du verbindest deine Paketdienst-Konten einmal, und die Pakete erscheinen von selbst. Kein Abtippen von Sendungsnummern, kein Wechseln zwischen mehreren Apps. Verbinde auch die Nummer von jemandem aus der Familie, wenn die Person einverstanden ist - dann siehst du ihre Pakete bei dir und holst sie auf dem Heimweg ab, noch bevor du zur Tür hereinkommst.
+Das Pro-Abo ist optional. Bei Berechtigung sind die ersten 14 Tage gratis. Danach rechnet Apple je nach Tarif monatlich oder jährlich ab. Kündige in deinem Apple Account mindestens 24 Stunden vor Ablauf, um die Verlängerung zu vermeiden.
 
 FUNKTIONEN
 - Automatische Sendungsverfolgung über deine Paketdienst-Konten - neue Pakete erscheinen von selbst
-- Mehrere Telefonnummern zugleich: privat, beruflich, Familie - jede mit eigenem Namen und eigener Farbe
-- Erinnerung, wenn du am Paketautomaten oder Abholpunkt vorbeikommst, an dem ein Paket wartet
-- Erinnerung, wenn du nach Hause kommst und noch etwas abzuholen ist
+- Mehrere Telefonnummern zugleich: privat, beruflich, Familie - jede mit eigenem Namen und eigener Farbe (Pro)
+- Erinnerung, wenn du am Paketautomaten oder Abholpunkt vorbeikommst, an dem ein Paket wartet (Pro)
+- Erinnerung, wenn du nach Hause kommst und noch etwas abzuholen ist (Pro)
 - Erinnerung, bevor die Abholfrist abläuft
 - Abholcode und QR-Code immer griffbereit
 - Mitteilung bei jeder Änderung des Sendungsstatus
@@ -27,3 +27,6 @@ Die App hat keinen eigenen Server. Deine Zugangsdaten bleiben im Schlüsselbund 
 
 GUT ZU WISSEN
 Multi Parcels ist eine unabhängige App. Sie ist mit keinem Paketdienst verbunden und wird von keinem unterstützt. Die Firmennamen gehören ihren jeweiligen Inhabern und stehen hier nur, damit klar ist, wessen Pakete du verfolgen kannst. Die App verbindet sich mit den Paketdiensten genauso wie deren eigene Apps. Wenn ein Paketdienst etwas ändert, können einzelne Funktionen deshalb vorübergehend ausfallen.
+
+Nutzungsbedingungen (Apple EULA)
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

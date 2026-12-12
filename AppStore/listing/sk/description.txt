@@ -1,12 +1,12 @@
-Multi Parcels automaticky sleduje zásielky od mnohých dopravcov a z viacerých telefónnych čísel - v jednom zozname. A vyzdvihnutie pripomenie vtedy, keď to máte po ceste: pri balíkomate, kde zásielka čaká, alebo tesne pred domom.
+Sledujte zásielky zadarmo s 1 telefónnym číslom a až 3 pripojeniami k dopravcom. Pro pridáva ďalšie čísla, pripojenia a pripomienky podľa polohy.
 
-Účty u dopravcov pripojíte raz a zásielky sa potom pridávajú samy. Bez prepisovania čísel zásielok a bez prepínania medzi aplikáciami. Pripojte aj číslo niekoho blízkeho, s jeho súhlasom - jeho zásielky uvidíte u seba a vyzdvihnete ich po ceste, skôr než prídete domov.
+Predplatné Pro je voliteľné. Ak máte na ponuku nárok, získate 14 dní zadarmo. Potom Apple účtuje poplatok mesačne alebo ročne podľa programu. Obnoveniu zabránite zrušením predplatného v účte Apple aspoň 24 hodín pred koncom obdobia.
 
 ČO DOKÁŽE
 - Automatické sledovanie zásielok z účtov u dopravcov - nové zásielky sa zobrazia samy
-- Viac telefónnych čísel naraz: súkromné, firemné, rodinné - každé s vlastným názvom a farbou
-- Pripomienka, keď idete okolo balíkomatu alebo výdajného miesta, kde čaká zásielka
-- Pripomienka pri návrate domov, ak niečo ešte čaká na vyzdvihnutie
+- Viac telefónnych čísel naraz: súkromné, firemné, rodinné - každé s vlastným názvom a farbou (Pro)
+- Pripomienka, keď idete okolo balíkomatu alebo výdajného miesta, kde čaká zásielka (Pro)
+- Pripomienka pri návrate domov, ak niečo ešte čaká na vyzdvihnutie (Pro)
 - Pripomienka pred koncom termínu vyzdvihnutia
 - Výdajný kód a QR kód vždy poruke
 - Hlásenie o každej zmene stavu zásielky
@@ -27,3 +27,6 @@ Aplikácia nemá vlastný server. Prihlasovacie údaje zostávajú v kľúčenke
 
 DÔLEŽITÉ
 Multi Parcels je nezávislá aplikácia. Nie je spojená so žiadnym dopravcom a žiadny z nich ju nepodporuje. Názvy firiem patria ich vlastníkom a sú tu uvedené len preto, aby bolo jasné, čie zásielky možno sledovať. Aplikácia sa k dopravcom pripája rovnako ako ich vlastné aplikácie, takže keď dopravca niečo zmení, niektoré funkcie môžu dočasne prestať fungovať.
+
+Podmienky používania (Apple EULA)
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

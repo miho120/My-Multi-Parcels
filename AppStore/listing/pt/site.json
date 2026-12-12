@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - seguir encomendas no iPhone e no iPad",
-    "description": "App para iPhone e iPad que segue encomendas sozinha, das contas das transportadoras e de vários números. Lembretes no cacifo e a caminho de casa.",
+    "description": "Siga encomendas grátis com 1 número e até 3 ligações a transportadoras. O Pro inclui mais números, ligações e lembretes por localização.",
     "heading": "Seguimento automático de encomendas de várias transportadoras"
   },
-  "tagline": "Ligue as contas das transportadoras uma vez e as encomendas aparecem sozinhas - de vários números de telefone, numa só lista. A aplicação envia um lembrete de recolha quando passa pelo cacifo ou chega a casa.",
+  "tagline": "Siga encomendas grátis com 1 número e até 3 ligações a transportadoras. O Pro inclui mais números, ligações e lembretes por localização.",
   "labels": {
     "features": "O que faz",
     "privacy": "Política de privacidade",
@@ -22,7 +22,7 @@
     {
       "h": "Em resumo",
       "p": [
-        "O Multi Parcels não tem servidor próprio. O programador da aplicação não recolhe os seus dados, não tem acesso a eles e não os transmite a ninguém. A aplicação não tem publicidade nem ferramentas de rastreio."
+        "A aplicação não tem servidor próprio nem publicidade. O programador não tem acesso às suas encomendas. A Apple gere os pagamentos e a aplicação verifica o acesso ao Pro no dispositivo através do StoreKit."
       ]
     },
     {
@@ -75,7 +75,8 @@
     {
       "h": "Diagnóstico",
       "p": [
-        "O relatório de diagnóstico é criado no telemóvel e só sai dele se for você a enviá-lo a alguém. Os números de telefone e os códigos aparecem ocultos no relatório."
+        "O relatório de diagnóstico é criado no telemóvel e só sai dele se for você a enviá-lo a alguém. Os números de telefone e os códigos aparecem ocultos no relatório.",
+        "O MetricKit fornece dados de desempenho no dispositivo. Se permitir a partilha de análises nas definições do sistema, a Apple pode enviar ao programador estatísticas de utilização e relatórios de falhas. Se nos escrever, recebemos o seu endereço de email e a mensagem para responder."
       ]
     },
     {
@@ -95,6 +96,10 @@
     "intro": "As perguntas mais frequentes. Se não encontrar aqui a resposta, escreva-nos.",
     "faq": [
       {
+        "q": "O que inclui o Multi Parcels Pro?",
+        "a": "Siga encomendas grátis com 1 número e até 3 ligações a transportadoras. O Pro inclui mais números, ligações e lembretes por localização. A assinatura Pro é opcional. Se for elegível, os primeiros 14 dias são gratuitos. Depois a Apple cobra mensal ou anualmente conforme o plano. Para evitar a renovação, cancele na sua conta Apple pelo menos 24 horas antes do fim do período."
+      },
+      {
         "q": "Como adiciono encomendas?",
         "a": "Adicione um número de telefone e depois inicie sessão numa transportadora. As encomendas aparecem sozinhas. Também pode adicionar uma única encomenda pelo número de seguimento."
       },
@@ -103,7 +108,7 @@
         "a": "A aplicação envia um lembrete sobre a encomenda em três situações: quando está perto do cacifo ou do ponto de recolha onde ela está à espera, quando chega a casa e quando o prazo de recolha está a terminar. Ative os lembretes nas Definições: Notificações e Lembretes por localização. Quem vigia as zonas é o sistema do telemóvel - a aplicação não segue a sua posição e não precisa de estar aberta."
       },
       {
-        "q": "Posso recolher as encomendas de um familiar?",
+        "q": "Posso recolher as encomendas de um familiar? (Pro)",
         "a": "Sim, com o consentimento dessa pessoa. Adicione o número de telefone dela como um número separado e inicie sessão na conta que ela tem na transportadora, por exemplo com o código do SMS que ela vai receber. As encomendas dela aparecem no seu telemóvel com nome e cor próprios, e os lembretes ajudam a recolhê-las pelo caminho."
       },
       {

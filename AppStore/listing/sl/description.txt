@@ -1,12 +1,12 @@
-Multi Parcels samodejno sledi paketom različnih prevoznikov in z več telefonskih številk - na enem seznamu. Na prevzem vas opomni takrat, ko vam je ravno na poti: pri paketomatu, v katerem čaka paket, ali tik pred domom.
+Brezplačno sledite paketom z 1 telefonsko številko in do 3 povezavami z dostavnimi službami. Pro doda več številk, povezav in opomnike glede na lokacijo.
 
-Račune pri prevoznikih povežete enkrat, nato se paketi dodajajo sami. Brez prepisovanja sledilnih številk in brez preklapljanja med aplikacijami. Dodajte tudi številko bližnje osebe, z njenim soglasjem - njene pakete vidite na svojem telefonu in jih prevzamete spotoma, še preden stopite skozi vrata.
+Naročnina Pro je izbirna. Če ste upravičeni do ponudbe, je prvih 14 dni brezplačnih. Nato Apple zaračuna mesečno ali letno glede na paket. Za preprečitev podaljšanja prekličite naročnino v računu Apple vsaj 24 ur pred koncem obdobja.
 
 KAJ ZMORE
 - Samodejno sledenje pošiljk iz računov pri prevoznikih - novi paketi se prikažejo sami
-- Več telefonskih številk hkrati: zasebna, službena, družinska - vsaka s svojim imenom in barvo
-- Opomnik, ko greste mimo paketomata ali prevzemne točke, kjer čaka paket
-- Opomnik ob vrnitvi domov, če kaj še čaka na prevzem
+- Več telefonskih številk hkrati: zasebna, službena, družinska - vsaka s svojim imenom in barvo (Pro)
+- Opomnik, ko greste mimo paketomata ali prevzemne točke, kjer čaka paket (Pro)
+- Opomnik ob vrnitvi domov, če kaj še čaka na prevzem (Pro)
 - Opomnik pred iztekom roka za prevzem
 - Koda za prevzem in koda QR vedno pri roki
 - Obvestilo ob vsaki spremembi statusa pošiljke
@@ -27,3 +27,6 @@ Aplikacija nima lastnega strežnika. Prijavni podatki ostanejo v verigi ključev
 
 POMEMBNO
 Multi Parcels je neodvisna aplikacija. Ni povezana z nobenim prevoznikom in nobeden je ne podpira. Imena podjetij pripadajo njihovim lastnikom in so navedena samo zato, da je jasno, čigave pakete lahko spremljate. Aplikacija se s prevozniki povezuje enako kot njihove lastne aplikacije, zato lahko del funkcij začasno ne deluje, kadar prevoznik kaj spremeni.
+
+Pogoji uporabe (Apple EULA)
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

@@ -1,7 +1,2 @@
-- Now on iPad and iPhone Duo - list and parcel details side by side
-- Landscape layout on iPhone
-- Share a parcel with someone else - as a file, a message or a QR code
-- Face ID or Touch ID app lock
-- 23 interface languages
-- Settings sorted into categories
-- A short tutorial on first launch
+- Track parcels for free with 1 phone number and up to 3 carrier connections. Pro adds more numbers, extra connections and location reminders.
+- Find the country selector and contact option in Settings.

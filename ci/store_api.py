@@ -1,0 +1,119 @@
+"""Wspólne operacje App Store Connect dla metadanych i subskrypcji (autoryzacja w asc.py)."""
+
+import hashlib
+import os
+import time
+import urllib.parse
+import urllib.request
+
+import asc
+
+
+class StoreError(Exception):
+    def __init__(self, message, status=None):
+        super().__init__(message)
+        self.status = status
+
+
+def ref(item):
+    return {"type": item["type"], "id": item["id"]} if item else None
+
+
+def resource(kind, attrs, relationships):
+    data = {"type": kind}
+    if attrs is not None:
+        data["attributes"] = attrs
+    if relationships:
+        data["relationships"] = {
+            key: {"data": [ref(v) for v in value] if isinstance(value, list) else ref(value)}
+            for key, value in relationships.items()
+        }
+    return data
+
+
+class StoreAPI:
+    def __init__(self, client, refresh=None):
+        self.client = client
+        self.refresh = refresh
+        self.created = time.monotonic()
+
+    @classmethod
+    def from_env(cls):
+        missing = [key for key in asc.REQUIRED[:3] if not os.environ.get(key, "").strip()]
+        if missing:
+            raise StoreError("Brakuje sekretów " + ", ".join(missing))
+
+        def new_client():
+            return asc.make_client(os.environ)
+
+        return cls(new_client(), refresh=new_client)
+
+    def request(self, method, path, params=None, body=None, optional=False):
+        if self.refresh and time.monotonic() - self.created > 720:
+            self.client = self.refresh()
+            self.created = time.monotonic()
+        status, response = self.client.request(method, path, params=params, body=body)
+        if optional and method == "GET" and status == 404:
+            return None
+        if status not in (200, 201, 202, 204):
+            # Apple potrafi zwrócić odrzuconą wartość pola kontaktowego w treści błędu.
+            if "reviewdetail" in path.lower():
+                response = None
+            raise StoreError(asc.failure(f"{method} {path.split('?')[0]}", status, response), status)
+        return response
+
+    def list(self, path, params=None):
+        items = []
+        while path:
+            page = self.request("GET", path, params=params)
+            items.extend(page["data"])
+            link = (page.get("links") or {}).get("next")
+            if not link:
+                break
+            url = urllib.parse.urlsplit(link)
+            if url.netloc and url.netloc != urllib.parse.urlsplit(asc.API).netloc:
+                raise StoreError("Odrzucono odsyłacz poza App Store Connect.")
+            path, params = url.path + "?" + url.query, None
+        return items
+
+    def app(self, bundle_id):
+        apps = self.list("/v1/apps", {"filter[bundleId]": bundle_id})
+        matches = [a for a in apps if a["attributes"]["bundleId"] == bundle_id]
+        if len(matches) != 1:
+            raise StoreError(f"Nie znaleziono jednej aplikacji o identyfikatorze {bundle_id}.")
+        return matches[0]
+
+    def create(self, kind, attrs=None, *, version="v1", **relationships):
+        data = resource(kind, attrs, relationships)
+        return self.request("POST", f"/{version}/{kind}", body={"data": data})["data"]
+
+    def patch(self, item, attrs=None, *, version="v1", **relationships):
+        data = resource(item["type"], attrs, relationships)
+        data["id"] = item["id"]
+        path = f"/{version}/{item['type']}/{item['id']}"
+        return self.request("PATCH", path, body={"data": data})["data"]
+
+    def upload(self, item, content):
+        """Wyślij zrzut partiami, bez tokena JWT w magazynie plików i bez URL-i z podpisem w logach."""
+        operations = item["attributes"].get("uploadOperations") or []
+        if not operations or sum(op["length"] for op in operations) != len(content):
+            raise StoreError("Rozmiar zrzutu nie odpowiada rezerwacji Apple.")
+        for op in operations:
+            if not op["url"].startswith("https://") or op["method"] != "PUT":
+                raise StoreError("Nieobsługiwana operacja przesyłania pliku.")
+            start = op["offset"]
+            chunk = content[start:start + op["length"]]
+            headers = {h["name"]: h["value"] for h in op.get("requestHeaders") or []}
+            request = urllib.request.Request(op["url"], data=chunk, headers=headers, method="PUT")
+            for attempt in range(3):
+                try:
+                    with urllib.request.urlopen(request, timeout=90) as response:
+                        if 200 <= response.status < 300:
+                            break
+                except OSError:
+                    pass
+                if attempt == 2:
+                    raise StoreError(f"Nie udało się przesłać zrzutu {item['id']}.") from None
+                time.sleep(2 ** attempt)
+        # API Apple wymaga MD5 jako sumy kontrolnej przesłanego pliku.
+        return self.patch(item, {"uploaded": True, "sourceFileChecksum": hashlib.md5(content).hexdigest()})

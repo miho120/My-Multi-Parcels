@@ -34,6 +34,7 @@ body {
   font-size: 50px; line-height: 1.28; font-weight: 500; color: rgba(255,255,255,.74);
   text-wrap: balance;
 }
+.caption .pro { display: inline-block; font-size: .86em; line-height: 1.2; border-radius: .45em; background: #d2d6ff; color: #242b68; padding: 0 .36em; }
 
 .phone {
   position: absolute; left: 50%; top: 640px; width: 1053px; height: 2233px; margin-left: -526.5px;

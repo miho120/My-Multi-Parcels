@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - automatikus csomagkövetés iPhone-ra, iPadre",
-    "description": "iPhone- és iPad-app, amely magától követi csomagjait a futárcégeknél lévő fiókokból és több számról. Emlékeztet az automatánál és hazafelé. Reklámmentes.",
+    "description": "Kövessen csomagokat ingyen 1 telefonszámmal és legfeljebb 3 futárfiókkal. A Pro több számot, fiókot és helyalapú emlékeztetőket kínál.",
     "heading": "Automatikus csomagkövetés sok futárcégtől"
   },
-  "tagline": "Elég egyszer társítani a futárcégeknél lévő fiókokat, és a csomagok maguktól megjelennek - több telefonszámról, egyetlen listán. Az app emlékeztet az átvételre, ha az automata mellett jár vagy hazafelé tart.",
+  "tagline": "Kövessen csomagokat ingyen 1 telefonszámmal és legfeljebb 3 futárfiókkal. A Pro több számot, fiókot és helyalapú emlékeztetőket kínál.",
   "labels": {
     "features": "Mit tud",
     "privacy": "Adatvédelmi irányelvek",
@@ -22,7 +22,7 @@
     {
       "h": "Röviden",
       "p": [
-        "A Multi Parcelsnek nincs saját szervere. Az app fejlesztője nem gyűjti az Ön adatait, nem fér hozzájuk, és senkinek sem adja át őket. Az appban nincsenek sem reklámok, sem nyomkövető eszközök."
+        "Az alkalmazásnak nincs saját szervere és nem tartalmaz reklámot. A fejlesztő nem fér hozzá a csomagjaihoz. A fizetést az Apple kezeli, a Pro-hozzáférést az alkalmazás az eszközön ellenőrzi a StoreKit segítségével."
       ]
     },
     {
@@ -75,7 +75,8 @@
     {
       "h": "Diagnosztika",
       "p": [
-        "A diagnosztikai jelentés a telefonon készül, és csak akkor hagyja el, ha Ön elküldi valakinek. A telefonszámok és a kódok rejtve vannak benne."
+        "A diagnosztikai jelentés a telefonon készül, és csak akkor hagyja el, ha Ön elküldi valakinek. A telefonszámok és a kódok rejtve vannak benne.",
+        "A MetricKit teljesítményadatokat nyújt az eszközön. Ha engedélyezi az elemzések megosztását a rendszerbeállításokban, az Apple használati statisztikákat és összeomlási jelentéseket adhat át a fejlesztőnek. Ha ír nekünk, a válaszhoz megkapjuk e-mail-címét és üzenetét."
       ]
     },
     {
@@ -95,6 +96,10 @@
     "intro": "A leggyakoribb kérdések. Ha itt nem találja a választ, írjon nekünk.",
     "faq": [
       {
+        "q": "Mit tartalmaz a Multi Parcels Pro?",
+        "a": "Kövessen csomagokat ingyen 1 telefonszámmal és legfeljebb 3 futárfiókkal. A Pro több számot, fiókot és helyalapú emlékeztetőket kínál. A Pro-előfizetés választható. A jogosultaknak az első 14 nap ingyenes. Ezután az Apple a csomagtól függően havonta vagy évente számláz. A megújulás elkerüléséhez legalább 24 órával az időszak vége előtt mondja le Apple-fiókjában."
+      },
+      {
         "q": "Hogyan adhatok hozzá csomagokat?",
         "a": "Adjon hozzá egy telefonszámot, majd jelentkezzen be a futárcégnél. A csomagok maguktól megjelennek. Egy-egy küldeményt csomagszám alapján is hozzáadhat."
       },
@@ -103,7 +108,7 @@
         "a": "Az app három helyzetben emlékeztet a csomagra: amikor annak az automatának vagy átvételi pontnak a közelében jár, ahol a csomag várja, amikor hazaér, és amikor közeleg az átvételi határidő. Ezeket a Beállításokban kapcsolhatja be: Értesítések és Helyalapú emlékeztetők. A területeket a telefon rendszere figyeli - az app nem követi az Ön helyzetét, és nem kell nyitva lennie."
       },
       {
-        "q": "Átvehetem egy családtagom csomagjait?",
+        "q": "Átvehetem egy családtagom csomagjait? (Pro)",
         "a": "Igen, az ő beleegyezésével. Adja hozzá a családtagja telefonszámát külön számként, és jelentkezzen be az ő fiókjába a futárcégnél, például azzal az SMS-kóddal, amelyet ő kap meg. A csomagjai saját névvel és színnel jelennek meg Önnél, az emlékeztetők pedig segítenek útközben átvenni őket."
       },
       {

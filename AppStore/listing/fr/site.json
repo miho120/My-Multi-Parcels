@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - suivi de colis automatique, iPhone et iPad",
-    "description": "Une app iPhone et iPad qui suit vos colis toute seule, via vos comptes transporteurs et plusieurs numéros. Rappels près de la consigne et en rentrant.",
+    "description": "Suivez vos colis gratuitement avec 1 numéro et jusqu’à 3 comptes transporteur. Pro ajoute des numéros, des comptes et des rappels selon le lieu.",
     "heading": "Suivi de colis automatique chez de nombreux transporteurs"
   },
-  "tagline": "Connectez vos comptes transporteurs une fois, et les colis s’ajoutent tout seuls - de plusieurs numéros de téléphone, dans une seule liste. L’app vous rappelle de les retirer quand vous passez devant la consigne ou que vous rentrez chez vous.",
+  "tagline": "Suivez vos colis gratuitement avec 1 numéro et jusqu’à 3 comptes transporteur. Pro ajoute des numéros, des comptes et des rappels selon le lieu.",
   "labels": {
     "features": "Ce que fait l’app",
     "privacy": "Politique de confidentialité",
@@ -22,7 +22,7 @@
     {
       "h": "En bref",
       "p": [
-        "Multi Parcels n’a pas son propre serveur. Le développeur de l’app ne collecte pas vos données, n’y a pas accès et ne les transmet à personne. L’app ne contient ni publicité ni outil de pistage."
+        "L’app n’a ni serveur propre ni publicité. Le développeur n’a pas accès à vos colis. Apple gère les paiements et l’app vérifie l’accès à Pro sur votre appareil avec StoreKit."
       ]
     },
     {
@@ -75,7 +75,8 @@
     {
       "h": "Diagnostic",
       "p": [
-        "Le rapport de diagnostic est créé sur votre téléphone et ne le quitte que si vous l’envoyez vous-même à quelqu’un. Les numéros de téléphone et les codes y sont masqués."
+        "Le rapport de diagnostic est créé sur votre téléphone et ne le quitte que si vous l’envoyez vous-même à quelqu’un. Les numéros de téléphone et les codes y sont masqués.",
+        "MetricKit fournit des données de performance sur l’appareil. Si vous autorisez le partage des analyses dans les réglages système, Apple peut transmettre au développeur des statistiques d’utilisation et des rapports de plantage. Si vous nous écrivez, nous recevons votre adresse e-mail et votre message pour vous répondre."
       ]
     },
     {
@@ -95,6 +96,10 @@
     "intro": "Les questions les plus fréquentes. Si la réponse n’y figure pas, écrivez-nous.",
     "faq": [
       {
+        "q": "Que comprend Multi Parcels Pro ?",
+        "a": "Suivez vos colis gratuitement avec 1 numéro et jusqu’à 3 comptes transporteur. Pro ajoute des numéros, des comptes et des rappels selon le lieu. L’abonnement Pro est facultatif. Si vous êtes éligible, les 14 premiers jours sont gratuits. Apple facture ensuite le mois ou l’année selon le forfait. Pour éviter le renouvellement, résiliez depuis votre compte Apple au moins 24 heures avant la fin de la période."
+      },
+      {
         "q": "Comment ajouter des colis ?",
         "a": "Ajoutez un numéro de téléphone, puis connectez-vous à un transporteur. Les colis apparaissent tout seuls. Vous pouvez aussi ajouter un seul colis avec son numéro de suivi."
       },
@@ -103,7 +108,7 @@
         "a": "L’app vous rappelle un colis dans trois cas : quand vous êtes près de la consigne ou du point de retrait où il vous attend, quand vous rentrez chez vous et quand la fin du délai de retrait approche. Tout s’active dans Réglages : Notifications et Rappels selon le lieu. C’est le système du téléphone qui surveille ces zones - l’app ne suit pas votre position et n’a pas besoin d’être ouverte."
       },
       {
-        "q": "Puis-je retirer les colis d’un proche ?",
+        "q": "Puis-je retirer les colis d’un proche ? (Pro)",
         "a": "Oui, avec son accord. Ajoutez son numéro de téléphone comme un numéro à part et connectez-vous à son compte chez le transporteur, par exemple avec le code que votre proche recevra par SMS. Ses colis apparaîtront sur votre téléphone avec leur propre nom et leur propre couleur, et les rappels vous aideront à les retirer en chemin."
       },
       {
