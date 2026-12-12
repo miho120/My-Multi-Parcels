@@ -1,2 +1,2 @@
-- Urmăriți coletele mai multor curieri într-o singură listă. Primiți un memento lângă locker și găsiți codul de ridicare în aplicație.
-- În configurări găsiți alegerea țării și opțiunea de contact.
+- În configurări, marcați un loc pe hartă, precum casa sau serviciul, și dați-i un nume. La sosire primiți un memento dacă aveți colete de ridicat.
+- Gratuit aveți un număr de telefon, până la trei conturi de curier, mementouri la punctele de ridicare și un loc salvat. Pro adaugă numere, conturi și locuri cu nume personalizate.

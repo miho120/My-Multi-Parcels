@@ -8,7 +8,7 @@ Lietotnei nav sava servera vai reklāmu. Izstrādātājs nevar piekļūt jūsu p
 
 ## Kas paliek tālrunī
 
-Tālruņa numuri un to nosaukumi, paku saraksts ar vēsturi, iestatījumi un vieta, kas atzīmēta kā mājas, tiek glabāti jūsu ierīcē.
+Ierīcē tiek glabāti tālruņa numuri, paku vēsture, iestatījumi, saglabāto vietu nosaukumi un koordinātas.
 
 Pārvadātāju kontu pierakstīšanās dati atrodas iOS atslēgu ķēdē un šo ierīci nepamet.
 
@@ -24,13 +24,13 @@ Katrs pārvadātājs šos datus apstrādā saskaņā ar savu privātuma politiku
 
 ## Atrašanās vieta
 
-Lietotne lūdz piekļuvi atrašanās vietai tikai tad, ja ieslēdzat vietas atgādinājumus (saņemšanas punkta tuvumā vai atgriežoties mājās) vai nodalījuma attālināto atvēršanu. Atrašanās vieta tiek pārbaudīta tālrunī.
+Atgādinājumiem pie saņemšanas punktiem vai saglabātām vietām atļaujiet paziņojumus un precīzu atrašanās vietu. Piekļuve “Vienmēr” nav obligāta. Sistēma nosaka ierašanos ierīcē. Arī attālinātai atvēršanai ir vajadzīga atrašanās vieta.
 
 Izņēmums: kad nodalījumu atverat attālināti, jūsu atrašanās vieta tiek nosūtīta pārvadātājam, jo to prasa tā pakalpojums.
 
 ## Kartes
 
-Kartes un vietu meklēšana nāk no Apple Maps. Lai parādītu pakas maršrutu, lietotne turp nosūta vietu nosaukumus no pakas vēstures, bet, kad iestatāt mājas, - jūsu ievadīto adresi. Pakas numurs un jūsu dati netiek pievienoti.
+Apple Maps saņem meklēto adresi vai atzīmes atrašanās vietu un apdzīvoto vietu nosaukumus pakas maršrutā. Lietotne nenosūta izsekošanas numuru vai jūsu piešķirto vietas nosaukumu.
 
 Kad sākat navigāciju uz saņemšanas punktu, tā adrese tiek nodota jūsu izvēlētajai karšu lietotnei.
 

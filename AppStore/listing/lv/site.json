@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - paku izsekošana iPhone un iPad ierīcēs",
-    "description": "Sekojiet dažādu pārvadātāju pakām vienā sarakstā. Saņemiet atgādinājumu pie pakomāta un atrodiet saņemšanas kodu lietotnē.",
+    "description": "Sekojiet dažādu pārvadātāju pakām vienā sarakstā. Skatiet saņemšanas kodus un saņemiet atgādinājumus pie pakomāta vai izvēlētā vietā.",
     "heading": "Automātiska sūtījumu izsekošana no daudziem pārvadātājiem"
   },
-  "tagline": "Sekojiet dažādu pārvadātāju pakām vienā sarakstā. Saņemiet atgādinājumu pie pakomāta un atrodiet saņemšanas kodu lietotnē.",
+  "tagline": "Sekojiet dažādu pārvadātāju pakām vienā sarakstā. Skatiet saņemšanas kodus un saņemiet atgādinājumus pie pakomāta vai izvēlētā vietā.",
   "labels": {
     "features": "Ko prot",
     "privacy": "Privātuma politika",
@@ -28,7 +28,7 @@
     {
       "h": "Kas paliek tālrunī",
       "p": [
-        "Tālruņa numuri un to nosaukumi, paku saraksts ar vēsturi, iestatījumi un vieta, kas atzīmēta kā mājas, tiek glabāti jūsu ierīcē.",
+        "Ierīcē tiek glabāti tālruņa numuri, paku vēsture, iestatījumi, saglabāto vietu nosaukumi un koordinātas.",
         "Pārvadātāju kontu pierakstīšanās dati atrodas iOS atslēgu ķēdē un šo ierīci nepamet."
       ]
     },
@@ -48,14 +48,14 @@
     {
       "h": "Atrašanās vieta",
       "p": [
-        "Lietotne lūdz piekļuvi atrašanās vietai tikai tad, ja ieslēdzat vietas atgādinājumus (saņemšanas punkta tuvumā vai atgriežoties mājās) vai nodalījuma attālināto atvēršanu. Atrašanās vieta tiek pārbaudīta tālrunī.",
+        "Atgādinājumiem pie saņemšanas punktiem vai saglabātām vietām atļaujiet paziņojumus un precīzu atrašanās vietu. Piekļuve “Vienmēr” nav obligāta. Sistēma nosaka ierašanos ierīcē. Arī attālinātai atvēršanai ir vajadzīga atrašanās vieta.",
         "Izņēmums: kad nodalījumu atverat attālināti, jūsu atrašanās vieta tiek nosūtīta pārvadātājam, jo to prasa tā pakalpojums."
       ]
     },
     {
       "h": "Kartes",
       "p": [
-        "Kartes un vietu meklēšana nāk no Apple Maps. Lai parādītu pakas maršrutu, lietotne turp nosūta vietu nosaukumus no pakas vēstures, bet, kad iestatāt mājas, - jūsu ievadīto adresi. Pakas numurs un jūsu dati netiek pievienoti.",
+        "Apple Maps saņem meklēto adresi vai atzīmes atrašanās vietu un apdzīvoto vietu nosaukumus pakas maršrutā. Lietotne nenosūta izsekošanas numuru vai jūsu piešķirto vietas nosaukumu.",
         "Kad sākat navigāciju uz saņemšanas punktu, tā adrese tiek nodota jūsu izvēlētajai karšu lietotnei."
       ]
     },
@@ -101,7 +101,7 @@
       },
       {
         "q": "Kā darbojas atgādinājumi par saņemšanu?",
-        "a": "Lietotne atgādinās par paku trīs gadījumos: kad esat tuvu pakomātam vai saņemšanas punktam, kurā tā gaida, kad atgriežaties mājās un kad tuvojas saņemšanas termiņa beigas. To var ieslēgt Iestatījumos: Paziņojumi un Vietas atgādinājumi. Apkaimes uzrauga tālruņa sistēma - lietotne neizseko jūsu atrašanās vietu, un tai nav jābūt atvērtai."
+        "a": "Iestatījumos atzīmējiet vietu kartē, piemēram, mājas vai darbu, un nosauciet to. Ja ir saņemamas pakas, ierodoties saņemsiet atgādinājumu. Atgādinājumiem pie saņemšanas punktiem vai saglabātām vietām atļaujiet paziņojumus un precīzu atrašanās vietu. Piekļuve “Vienmēr” nav obligāta."
       },
       {
         "q": "Vai varu saņemt tuvinieka pakas? (Pro)",
@@ -109,7 +109,7 @@
       },
       {
         "q": "Kas iekļauts Multi Parcels Pro?",
-        "a": "Pro piedāvā papildu numurus un kontus. Sekojiet pakām bez maksas ar 1 numuru, līdz 3 pārvadātāju kontiem un atgādinājumiem pēc atrašanās vietas. Pro abonements nav obligāts. Ja atbilstat nosacījumiem, pirmās 14 dienas ir bez maksas. Pēc tam Apple iekasē mēneša vai gada maksu atbilstoši plānam. Lai novērstu atjaunošanu, atceliet abonementu Apple kontā vismaz 24 stundas pirms perioda beigām."
+        "a": "Bez maksas pieejams viens tālruņa numurs, līdz trim pārvadātāju kontiem, atgādinājumi pie saņemšanas punktiem un viena saglabāta vieta. Pro piedāvā papildu numurus, kontus un vietas ar pašu izvēlētiem nosaukumiem. Pro abonements nav obligāts. Ja atbilstat nosacījumiem, pirmās 14 dienas ir bez maksas. Pēc tam Apple iekasē mēneša vai gada maksu atbilstoši plānam. Lai novērstu atjaunošanu, atceliet abonementu Apple kontā vismaz 24 stundas pirms perioda beigām."
       },
       {
         "q": "Pārvadātājs lūdz pierakstīties vēlreiz",

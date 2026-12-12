@@ -1,1 +1,1 @@
-Spåra paket från flera transportörer i en lista. Få en påminnelse vid paketautomaten och hitta din hämtkod i appen.
+På väg hem eller till jobbet? Spara en plats på kartan och ge den ett namn. När du kommer fram får du en påminnelse om paket som väntar.

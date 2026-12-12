@@ -1,2 +1,2 @@
-- Verfolge Pakete verschiedener Paketdienste in einer Liste. Erhalte eine Erinnerung am Paketautomaten und finde den Abholcode in der App.
-- Länderauswahl und Kontakt findest du in den Einstellungen.
+- Markiere in den Einstellungen einen Ort wie dein Zuhause oder Büro auf der Karte und gib ihm einen Namen. Bei deiner Ankunft erinnert dich die App an Pakete, die zur Abholung bereitliegen.
+- Kostenlos sind eine Telefonnummer, bis zu drei Paketdienstkonten, Erinnerungen an Abholstellen und ein gespeicherter Ort. Pro bietet weitere Nummern, Konten und benannte Orte.

@@ -8,7 +8,7 @@ Pridajte telefónne číslo a potom sa prihláste k dopravcovi. Zásielky sa zob
 
 ## Ako fungujú pripomienky vyzdvihnutia?
 
-Aplikácia pripomenie zásielku v troch situáciách: keď ste v blízkosti balíkomatu alebo výdajného miesta, kde čaká, keď sa vraciate domov a keď sa blíži koniec termínu vyzdvihnutia. Zapnete ich v Nastaveniach: „Hlásenia“ a „Pripomienky podľa polohy“. Okolie stráži systém telefónu - aplikácia nesleduje vašu polohu a nemusí byť otvorená.
+V nastaveniach označte na mape miesto, napríklad domov alebo prácu, a pomenujte ho. Pri príchode vám aplikácia pripomenie zásielky pripravené na vyzdvihnutie. Pre pripomienky pri výdajných alebo uložených miestach povoľte hlásenia a presnú polohu. Prístup „Vždy“ je voliteľný.
 
 ## Môžem vyzdvihovať zásielky niekoho blízkeho? (Pro)
 
@@ -16,7 +16,7 @@ Aplikácia pripomenie zásielku v troch situáciách: keď ste v blízkosti bal�
 
 ## Čo obsahuje Multi Parcels Pro?
 
-Pro pridáva ďalšie čísla a účty. Sledujte zásielky zadarmo s 1 číslom, až 3 účtami u dopravcov a pripomienkami podľa polohy. Predplatné Pro je voliteľné. Ak máte na ponuku nárok, získate 14 dní zadarmo. Potom Apple účtuje poplatok mesačne alebo ročne podľa programu. Obnoveniu zabránite zrušením predplatného v účte Apple aspoň 24 hodín pred koncom obdobia.
+Zadarmo získate jedno telefónne číslo, až tri účty u dopravcov, pripomienky pri výdajných miestach a jedno uložené miesto. Pro pridáva ďalšie čísla, účty a pomenované miesta. Predplatné Pro je voliteľné. Ak máte na ponuku nárok, získate 14 dní zadarmo. Potom Apple účtuje poplatok mesačne alebo ročne podľa programu. Obnoveniu zabránite zrušením predplatného v účte Apple aspoň 24 hodín pred koncom obdobia.
 
 ## Dopravca žiada nové prihlásenie
 

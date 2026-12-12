@@ -8,7 +8,7 @@ Appen har ingen egen server eller reklam. Utvecklaren har inte tillgång till di
 
 ## Det här stannar på telefonen
 
-Telefonnummer och deras namn, paketlistan med historik, inställningar och platsen du har markerat som hem sparas på din enhet.
+Enheten sparar telefonnummer, pakethistorik, inställningar samt namn och koordinater för sparade platser.
 
 Inloggningar till transportörskonton ligger i nyckelringen i iOS och lämnar inte den här enheten.
 
@@ -24,13 +24,13 @@ Varje transportör behandlar uppgifterna enligt sin egen integritetspolicy.
 
 ## Plats
 
-Appen frågar efter din plats bara om du slår på platspåminnelser (nära ett utlämningsställe eller när du kommer hem) eller fjärröppning av luckan i en paketautomat. Din position kontrolleras på telefonen.
+Tillåt notiser och exakt plats för påminnelser vid ombud och sparade platser. Åtkomsten ”Alltid” är valfri. Systemet upptäcker ankomsten på enheten. Fjärröppning av ett fack kräver också platsåtkomst.
 
 Undantag: när du fjärröppnar en lucka skickas din position till transportören, eftersom transportörens tjänst kräver det.
 
 ## Kartor
 
-Kartor och platssökning kommer från Apple Kartor. För att visa ett pakets rutt skickar appen dit ortsnamnen från försändelsens historik, och när du anger ditt hem - adressen du skriver in. Varken kollinummer eller dina uppgifter skickas med.
+Apple Kartor får den sökta adressen eller nålens position och ortsnamn längs paketets rutt. Appen skickar inte med spårningsnumret eller ditt namn på platsen.
 
 När du startar navigering till ett utlämningsställe går dess adress till den kartapp du väljer.
 

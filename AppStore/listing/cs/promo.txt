@@ -1,1 +1,1 @@
-Sledujte zásilky různých dopravců v jednom seznamu. U boxu dostanete připomínku a v aplikaci najdete kód k vyzvednutí.
+Vracíte se domů nebo přijíždíte do práce? Uložte místo na mapě a pojmenujte ho. Při příchodu vám aplikace připomene zásilky k vyzvednutí.

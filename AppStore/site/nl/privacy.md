@@ -8,7 +8,7 @@ De app heeft geen eigen server of advertenties. De ontwikkelaar heeft geen toega
 
 ## Wat op je telefoon blijft
 
-Telefoonnummers en hun namen, de lijst met pakketten en hun geschiedenis, instellingen en de plek die je als thuis hebt gemarkeerd, staan op je apparaat.
+Je apparaat bewaart telefoonnummers, pakketgeschiedenis, instellingen en de namen en coördinaten van opgeslagen plekken.
 
 Inloggegevens voor accounts bij vervoerders staan in de iOS-sleutelhanger en verlaten dit apparaat niet.
 
@@ -24,13 +24,13 @@ Elke vervoerder verwerkt deze gegevens volgens zijn eigen privacybeleid.
 
 ## Locatie
 
-De app vraagt alleen om je locatie als je locatieherinneringen (in de buurt van een afhaalpunt of bij thuiskomst) of het op afstand openen van een kluisje aanzet. Je positie wordt op je telefoon gecontroleerd.
+Sta meldingen en exacte locatie toe voor herinneringen bij afhaalpunten en opgeslagen plekken. De optie ‘Altijd’ is vrijwillig. Het systeem herkent aankomst op je apparaat. Ook voor het op afstand openen van een kluisje is je locatie nodig.
 
 Uitzondering: als je een kluisje op afstand opent, gaat je positie naar de vervoerder, omdat zijn dienst dat vereist.
 
 ## Kaarten
 
-De kaarten en het zoeken naar plaatsen komen van Apple Kaarten. Om de route van een pakket te tonen, stuurt de app de plaatsnamen uit de geschiedenis van de zending daarheen, en als je je thuisadres instelt - het adres dat je typt. Het zendingnummer en je gegevens gaan niet mee.
+Apple Kaarten ontvangt het gezochte adres of de locatie van de speld en plaatsnamen langs de route van het pakket. De app stuurt je trackingnummer of de zelfgekozen naam van de plek niet mee.
 
 Als je de navigatie naar een afhaalpunt start, gaat het adres daarvan naar de kaartenapp die je kiest.
 

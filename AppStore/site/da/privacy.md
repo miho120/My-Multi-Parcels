@@ -8,7 +8,7 @@ Appen har ingen egen server eller reklamer. Udvikleren har ikke adgang til dine 
 
 ## Det bliver på telefonen
 
-Telefonnumre og deres navne, pakkelisten med historik, indstillinger og det sted, du har markeret som hjem, er gemt på din enhed.
+Enheden gemmer telefonnumre, pakkehistorik, indstillinger samt navne og koordinater på gemte steder.
 
 Logins til transportørkonti ligger i nøgleringen i iOS og forlader ikke denne enhed.
 
@@ -24,13 +24,13 @@ Hver transportør behandler disse data efter sin egen privatlivspolitik.
 
 ## Lokalitet
 
-Appen beder kun om din lokalitet, hvis du slår lokalitetspåmindelser (nær et afhentningssted, eller når du kommer hjem) eller fjernåbning af rummet i en pakkeboks til. Din position bliver tjekket på telefonen.
+Tillad notifikationer og præcis lokalitet for påmindelser ved afhentningssteder og gemte steder. Adgangen ”Altid” er valgfri. Systemet registrerer ankomst på enheden. Fjernåbning af en låge kræver også din lokalitet.
 
 Undtagelse: Når du åbner et rum på afstand, bliver din position sendt til transportøren, fordi transportørens tjeneste kræver det.
 
 ## Kort
 
-Kort og stedsøgning kommer fra Apple Kort. For at vise en pakkes rute sender appen stednavnene fra forsendelsens historik dertil, og når du angiver dit hjem - den adresse, du skriver. Hverken pakkenummer eller dine oplysninger sendes med.
+Apple Kort modtager den søgte adresse eller nålens placering og bynavne langs pakkens rute. Appen sender ikke sporingsnummeret eller dit eget navn på stedet.
 
 Når du starter navigation til et afhentningssted, går stedets adresse til den kortapp, du vælger.
 

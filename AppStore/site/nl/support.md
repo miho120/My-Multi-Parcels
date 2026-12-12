@@ -8,7 +8,7 @@ Voeg een telefoonnummer toe en log daarna in bij een vervoerder. Je pakketten ve
 
 ## Hoe werken de herinneringen om af te halen?
 
-De app herinnert je in drie situaties aan een pakket: als je in de buurt bent van de automaat of het afhaalpunt waar het klaarligt, als je thuiskomt en als de afhaaltermijn bijna verloopt. Je zet dit aan in Instellingen: Meldingen en Locatieherinneringen. Het systeem van je telefoon bewaakt de gebieden - de app volgt je positie niet en hoeft niet geopend te zijn.
+Markeer in Instellingen een plek op de kaart, zoals thuis of werk, en geef die een naam. Bij aankomst krijg je een herinnering als er pakketten klaarliggen. Sta meldingen en exacte locatie toe voor herinneringen bij afhaalpunten en opgeslagen plekken. De optie ‘Altijd’ is vrijwillig.
 
 ## Kan ik pakketten van een gezinslid afhalen? (Pro)
 
@@ -16,7 +16,7 @@ Ja, met toestemming van je gezinslid. Voeg het telefoonnummer toe als apart numm
 
 ## Wat biedt Multi Parcels Pro?
 
-Pro biedt extra nummers en koppelingen. Volg pakketten gratis met 1 telefoonnummer, tot 3 vervoerderskoppelingen en locatieherinneringen. Het Pro-abonnement is optioneel. Als je in aanmerking komt, zijn de eerste 14 dagen gratis. Daarna brengt Apple het bedrag per maand of per jaar in rekening. Zeg minstens 24 uur voor afloop op via je Apple Account om verlenging te voorkomen.
+Gratis krijg je één telefoonnummer, tot drie vervoerderskoppelingen, herinneringen bij afhaalpunten en één opgeslagen plek. Pro biedt extra nummers, koppelingen en plekken met een eigen naam. Het Pro-abonnement is optioneel. Als je in aanmerking komt, zijn de eerste 14 dagen gratis. Daarna brengt Apple het bedrag per maand of per jaar in rekening. Zeg minstens 24 uur voor afloop op via je Apple Account om verlenging te voorkomen.
 
 ## Een vervoerder vraagt me opnieuw in te loggen
 

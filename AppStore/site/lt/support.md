@@ -8,7 +8,7 @@ Pridėkite telefono numerį, tada prisijunkite prie vežėjo. Siuntos atsiras pa
 
 ## Kaip veikia priminimai atsiimti siuntą?
 
-Programa primins apie siuntą trimis atvejais: kai esate netoli paštomato ar atsiėmimo punkto, kuriame ji laukia, kai grįžtate namo ir kai artėja atsiėmimo termino pabaiga. Tai įjungsite skirtuke „Nustatymai“: „Pranešimai“ ir „Priminimai pagal vietą“. Zonas stebi telefono sistema - programa jūsų buvimo vietos neseka ir jai nebūtina būti atidarytai.
+Nustatymuose pažymėkite vietą žemėlapyje, pavyzdžiui, namus ar darbą, ir ją pavadinkite. Jei jūsų laukia siunta, atvykę gausite priminimą. Kad gautumėte priminimus prie atsiėmimo punktų ir išsaugotų vietų, leiskite pranešimus ir tikslią vietą. Prieiga „Visada“ neprivaloma.
 
 ## Ar galiu atsiimti artimo žmogaus siuntas? (Pro)
 
@@ -16,7 +16,7 @@ Taip, jam sutikus. Pridėkite jo telefono numerį kaip atskirą numerį ir prisi
 
 ## Ką apima Multi Parcels Pro?
 
-Pro suteikia daugiau numerių ir paskyrų. Sekite siuntas nemokamai su 1 numeriu, iki 3 vežėjų paskyrų ir priminimais pagal vietą. Pro prenumerata neprivaloma. Jei atitinkate sąlygas, pirmosios 14 dienų nemokamos. Vėliau Apple ima mėnesinį arba metinį mokestį pagal planą. Kad prenumerata nebūtų pratęsta, atšaukite ją Apple paskyroje likus bent 24 valandoms iki laikotarpio pabaigos.
+Nemokamai galite naudoti vieną telefono numerį, iki trijų vežėjų paskyrų, priminimus prie atsiėmimo punktų ir vieną išsaugotą vietą. Pro suteikia daugiau numerių, paskyrų ir vietų su jūsų pasirinktais pavadinimais. Pro prenumerata neprivaloma. Jei atitinkate sąlygas, pirmosios 14 dienų nemokamos. Vėliau Apple ima mėnesinį arba metinį mokestį pagal planą. Kad prenumerata nebūtų pratęsta, atšaukite ją Apple paskyroje likus bent 24 valandoms iki laikotarpio pabaigos.
 
 ## Vežėjas prašo prisijungti iš naujo
 

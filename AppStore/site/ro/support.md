@@ -8,7 +8,7 @@ Adăugați un număr de telefon, apoi autentificați-vă la transportator. Colet
 
 ## Cum funcționează reamintirile de ridicare?
 
-Aplicația vă reamintește de colet în trei situații: când sunteți aproape de lockerul sau de punctul în care așteaptă, când vă întoarceți acasă și când se apropie sfârșitul termenului de ridicare. Le activați în Configurări: Notificări și Reamintiri după loc. Zonele sunt supravegheate de sistemul telefonului - aplicația nu vă urmărește poziția și nu trebuie să fie deschisă.
+În configurări, marcați un loc pe hartă, precum casa sau serviciul, și dați-i un nume. La sosire primiți un memento dacă aveți colete de ridicat. Pentru mementouri la punctele de ridicare și locurile salvate permiteți notificările și localizarea precisă. Accesul „Întotdeauna” este opțional.
 
 ## Pot ridica coletele unei persoane apropiate? (Pro)
 
@@ -16,7 +16,7 @@ Da, cu acordul ei. Adăugați numărul ei de telefon ca număr separat și auten
 
 ## Ce include Multi Parcels Pro?
 
-Pro adaugă numere și conturi. Urmăriți colete gratuit cu 1 număr, până la 3 conturi de curier și mementouri în funcție de locație. Abonamentul Pro este opțional. Dacă sunteți eligibil, primele 14 zile sunt gratuite. Apoi Apple percepe o taxă lunară sau anuală, în funcție de plan. Pentru a evita reînnoirea, anulați din contul Apple cu cel puțin 24 de ore înainte de sfârșitul perioadei.
+Gratuit aveți un număr de telefon, până la trei conturi de curier, mementouri la punctele de ridicare și un loc salvat. Pro adaugă numere, conturi și locuri cu nume personalizate. Abonamentul Pro este opțional. Dacă sunteți eligibil, primele 14 zile sunt gratuite. Apoi Apple percepe o taxă lunară sau anuală, în funcție de plan. Pentru a evita reînnoirea, anulați din contul Apple cu cel puțin 24 de ore înainte de sfârșitul perioadei.
 
 ## Transportatorul cere o nouă autentificare
 

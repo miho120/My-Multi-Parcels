@@ -8,7 +8,7 @@ Aggiungi un numero di telefono, poi accedi a un corriere. I pacchi compaiono da 
 
 ## Come funzionano i promemoria di ritiro?
 
-L’app ti ricorda un pacco in tre situazioni: quando sei vicino al locker o al punto di ritiro dove ti aspetta, quando torni a casa e quando sta per scadere il termine di ritiro. Puoi attivare i promemoria in Impostazioni: Notifiche e Promemoria per luogo. A tenere d’occhio le zone è il sistema del telefono - l’app non traccia la tua posizione e non deve restare aperta.
+Nelle impostazioni, segna un luogo sulla mappa, come casa o lavoro, e dagli un nome. All’arrivo ricevi un promemoria se ci sono pacchi da ritirare. Consenti le notifiche e la posizione esatta per i promemoria ai punti di ritiro e nei luoghi salvati. L’accesso «Sempre» è facoltativo.
 
 ## Posso ritirare i pacchi di un familiare? (Pro)
 
@@ -16,7 +16,7 @@ Sì, con il suo consenso. Aggiungi il suo numero di telefono come numero a parte
 
 ## Cosa include Multi Parcels Pro?
 
-Pro aggiunge numeri e account. Traccia i pacchi gratis con 1 numero, fino a 3 account dei corrieri e promemoria in base alla posizione. L’abbonamento Pro è facoltativo. Se hai diritto all’offerta, i primi 14 giorni sono gratis. Poi Apple addebita il costo ogni mese o anno in base al piano. Per evitare il rinnovo, annulla nel tuo Apple Account almeno 24 ore prima della scadenza.
+Gratis hai un numero di telefono, fino a tre account dei corrieri, promemoria ai punti di ritiro e un luogo salvato. Pro aggiunge numeri, account e luoghi con nomi personalizzati. L’abbonamento Pro è facoltativo. Se hai diritto all’offerta, i primi 14 giorni sono gratis. Poi Apple addebita il costo ogni mese o anno in base al piano. Per evitare il rinnovo, annulla nel tuo Apple Account almeno 24 ore prima della scadenza.
 
 ## Un corriere chiede di accedere di nuovo
 

@@ -8,7 +8,7 @@ Pievienojiet tālruņa numuru un pēc tam pierakstieties pie pārvadātāja. Pak
 
 ## Kā darbojas atgādinājumi par saņemšanu?
 
-Lietotne atgādinās par paku trīs gadījumos: kad esat tuvu pakomātam vai saņemšanas punktam, kurā tā gaida, kad atgriežaties mājās un kad tuvojas saņemšanas termiņa beigas. To var ieslēgt Iestatījumos: Paziņojumi un Vietas atgādinājumi. Apkaimes uzrauga tālruņa sistēma - lietotne neizseko jūsu atrašanās vietu, un tai nav jābūt atvērtai.
+Iestatījumos atzīmējiet vietu kartē, piemēram, mājas vai darbu, un nosauciet to. Ja ir saņemamas pakas, ierodoties saņemsiet atgādinājumu. Atgādinājumiem pie saņemšanas punktiem vai saglabātām vietām atļaujiet paziņojumus un precīzu atrašanās vietu. Piekļuve “Vienmēr” nav obligāta.
 
 ## Vai varu saņemt tuvinieka pakas? (Pro)
 
@@ -16,7 +16,7 @@ Jā, ar viņa piekrišanu. Pievienojiet viņa tālruņa numuru kā atsevišķu n
 
 ## Kas iekļauts Multi Parcels Pro?
 
-Pro piedāvā papildu numurus un kontus. Sekojiet pakām bez maksas ar 1 numuru, līdz 3 pārvadātāju kontiem un atgādinājumiem pēc atrašanās vietas. Pro abonements nav obligāts. Ja atbilstat nosacījumiem, pirmās 14 dienas ir bez maksas. Pēc tam Apple iekasē mēneša vai gada maksu atbilstoši plānam. Lai novērstu atjaunošanu, atceliet abonementu Apple kontā vismaz 24 stundas pirms perioda beigām.
+Bez maksas pieejams viens tālruņa numurs, līdz trim pārvadātāju kontiem, atgādinājumi pie saņemšanas punktiem un viena saglabāta vieta. Pro piedāvā papildu numurus, kontus un vietas ar pašu izvēlētiem nosaukumiem. Pro abonements nav obligāts. Ja atbilstat nosacījumiem, pirmās 14 dienas ir bez maksas. Pēc tam Apple iekasē mēneša vai gada maksu atbilstoši plānam. Lai novērstu atjaunošanu, atceliet abonementu Apple kontā vismaz 24 stundas pirms perioda beigām.
 
 ## Pārvadātājs lūdz pierakstīties vēlreiz
 

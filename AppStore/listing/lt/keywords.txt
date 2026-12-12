@@ -1,1 +1,1 @@
-siunta,siuntą,sekti,siuntinys,siuntinių,paštomatas,kurjeris,paštas,pristatymas,paieška,tracking,mano
+siunta,sekti,siuntinys,paštomatas,kurjeris,paštas,pristatymas,paieška,tracking,užsakymas

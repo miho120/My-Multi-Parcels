@@ -1,2 +1,2 @@
-- Sledujte zásielky rôznych dopravcov v jednom zozname. Pri balíkomate dostanete pripomienku a v aplikácii nájdete kód na vyzdvihnutie.
-- Výber krajiny a kontakt na vývojára nájdete v nastaveniach.
+- V nastaveniach označte na mape miesto, napríklad domov alebo prácu, a pomenujte ho. Pri príchode vám aplikácia pripomenie zásielky pripravené na vyzdvihnutie.
+- Zadarmo získate jedno telefónne číslo, až tri účty u dopravcov, pripomienky pri výdajných miestach a jedno uložené miesto. Pro pridáva ďalšie čísla, účty a pomenované miesta.

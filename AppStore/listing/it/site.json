@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - tracciamento pacchi per iPhone e iPad",
-    "description": "Segui i pacchi di più corrieri in un’unica lista. Ricevi un promemoria vicino al locker e trova il codice di ritiro nell’app.",
+    "description": "Segui i pacchi di più corrieri in un’unica lista. Trova i codici di ritiro e ricevi promemoria vicino al locker o al luogo scelto.",
     "heading": "Tracciamento automatico dei pacchi di tanti corrieri"
   },
-  "tagline": "Segui i pacchi di più corrieri in un’unica lista. Ricevi un promemoria vicino al locker e trova il codice di ritiro nell’app.",
+  "tagline": "Segui i pacchi di più corrieri in un’unica lista. Trova i codici di ritiro e ricevi promemoria vicino al locker o al luogo scelto.",
   "labels": {
     "features": "Cosa fa",
     "privacy": "Informativa sulla privacy",
@@ -28,7 +28,7 @@
     {
       "h": "Cosa resta sul telefono",
       "p": [
-        "I numeri di telefono e i loro nomi, l’elenco dei pacchi con la cronologia, le impostazioni e il luogo indicato come casa sono salvati sul tuo dispositivo.",
+        "Il dispositivo conserva numeri di telefono, cronologia dei pacchi, impostazioni, nomi e coordinate dei luoghi salvati.",
         "I dati di accesso agli account dei corrieri sono nel portachiavi di iOS e non lasciano questo dispositivo."
       ]
     },
@@ -48,14 +48,14 @@
     {
       "h": "Posizione",
       "p": [
-        "L’app chiede la posizione solo se attivi i promemoria per luogo (vicino a un punto di ritiro o al rientro a casa) oppure l’apertura da remoto dello scomparto. La posizione viene controllata sul telefono.",
+        "Consenti le notifiche e la posizione esatta per i promemoria ai punti di ritiro e nei luoghi salvati. L’accesso «Sempre» è facoltativo. Il sistema rileva l’arrivo sul dispositivo. Anche l’apertura da remoto richiede la posizione.",
         "Un’eccezione: quando apri uno scomparto da remoto, la tua posizione viene inviata al corriere, perché il suo servizio lo richiede."
       ]
     },
     {
       "h": "Mappe",
       "p": [
-        "Le mappe e la ricerca dei luoghi provengono da Mappe di Apple. Per mostrare il percorso di un pacco, l’app vi invia i nomi delle località presenti nella cronologia della spedizione e, quando imposti la tua casa, l’indirizzo che scrivi. Non allega il numero di spedizione né i tuoi dati.",
+        "Mappe di Apple riceve l’indirizzo cercato o la posizione del segnaposto e i nomi delle località del percorso del pacco. L’app non include il numero di tracciamento né il nome personalizzato del luogo.",
         "Quando avvii la navigazione verso un punto di ritiro, il suo indirizzo passa all’app di mappe che scegli."
       ]
     },
@@ -101,7 +101,7 @@
       },
       {
         "q": "Come funzionano i promemoria di ritiro?",
-        "a": "L’app ti ricorda un pacco in tre situazioni: quando sei vicino al locker o al punto di ritiro dove ti aspetta, quando torni a casa e quando sta per scadere il termine di ritiro. Puoi attivare i promemoria in Impostazioni: Notifiche e Promemoria per luogo. A tenere d’occhio le zone è il sistema del telefono - l’app non traccia la tua posizione e non deve restare aperta."
+        "a": "Nelle impostazioni, segna un luogo sulla mappa, come casa o lavoro, e dagli un nome. All’arrivo ricevi un promemoria se ci sono pacchi da ritirare. Consenti le notifiche e la posizione esatta per i promemoria ai punti di ritiro e nei luoghi salvati. L’accesso «Sempre» è facoltativo."
       },
       {
         "q": "Posso ritirare i pacchi di un familiare? (Pro)",
@@ -109,7 +109,7 @@
       },
       {
         "q": "Cosa include Multi Parcels Pro?",
-        "a": "Pro aggiunge numeri e account. Traccia i pacchi gratis con 1 numero, fino a 3 account dei corrieri e promemoria in base alla posizione. L’abbonamento Pro è facoltativo. Se hai diritto all’offerta, i primi 14 giorni sono gratis. Poi Apple addebita il costo ogni mese o anno in base al piano. Per evitare il rinnovo, annulla nel tuo Apple Account almeno 24 ore prima della scadenza."
+        "a": "Gratis hai un numero di telefono, fino a tre account dei corrieri, promemoria ai punti di ritiro e un luogo salvato. Pro aggiunge numeri, account e luoghi con nomi personalizzati. L’abbonamento Pro è facoltativo. Se hai diritto all’offerta, i primi 14 giorni sono gratis. Poi Apple addebita il costo ogni mese o anno in base al piano. Per evitare il rinnovo, annulla nel tuo Apple Account almeno 24 ore prima della scadenza."
       },
       {
         "q": "Un corriere chiede di accedere di nuovo",

@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - automatikus csomagkövetés iPhone-ra, iPadre",
-    "description": "Kövesse több futárszolgálat csomagjait egy listán. Az automata közelében emlékeztetőt kap, az átvételi kódot pedig megtalálja az appban.",
+    "description": "Kövesse több futárszolgálat csomagjait egy listán. Nézze meg az átvételi kódokat, és kapjon emlékeztetőt az automatánál vagy a választott helyen.",
     "heading": "Automatikus csomagkövetés sok futárcégtől"
   },
-  "tagline": "Kövesse több futárszolgálat csomagjait egy listán. Az automata közelében emlékeztetőt kap, az átvételi kódot pedig megtalálja az appban.",
+  "tagline": "Kövesse több futárszolgálat csomagjait egy listán. Nézze meg az átvételi kódokat, és kapjon emlékeztetőt az automatánál vagy a választott helyen.",
   "labels": {
     "features": "Mit tud",
     "privacy": "Adatvédelmi irányelvek",
@@ -28,7 +28,7 @@
     {
       "h": "Mi marad a telefonon",
       "p": [
-        "A telefonszámokat és a nevüket, a csomaglistát az előzményekkel, a beállításokat és az otthonként megjelölt helyet az eszköze tárolja.",
+        "A készülék tárolja a telefonszámokat, a csomagelőzményeket, a beállításokat, valamint a mentett helyek nevét és koordinátáit.",
         "A futárcégeknél lévő fiókok bejelentkezési adatai az iOS kulcskarikáján vannak, és nem hagyják el ezt az eszközt."
       ]
     },
@@ -48,14 +48,14 @@
     {
       "h": "Helymeghatározás",
       "p": [
-        "Az app csak akkor kér helyhozzáférést, ha bekapcsolja a helyalapú emlékeztetőket (átvételi pont közelében vagy hazaérkezéskor) vagy a rekesz távoli nyitását. A helyzet ellenőrzése a telefonon történik.",
+        "Az átvételi pontokhoz és mentett helyekhez kötött emlékeztetőkhöz engedélyezze az értesítéseket és a pontos helyzetet. A „Mindig” beállítás választható. A rendszer a készüléken érzékeli az érkezést. A távoli nyitáshoz is szükséges a helyadat.",
         "Kivétel: amikor távolról nyit ki egy rekeszt, a helyzete a futárcéghez kerül, mert annak szolgáltatása ezt megköveteli."
       ]
     },
     {
       "h": "Térképek",
       "p": [
-        "A térképek és a helykeresés az Apple Térképekből származnak. A csomag útvonalának megjelenítéséhez az app oda küldi a csomag előzményeiben szereplő helységek nevét, az otthon beállításakor pedig a beírt címet. A csomagszámot és az Ön adatait nem csatolja.",
+        "Az Apple Térképek megkapja a keresett címet vagy a jelölő helyzetét és a csomag útvonalán szereplő települések nevét. Az alkalmazás nem küldi el a nyomkövetési számot vagy a hely egyéni nevét.",
         "Amikor navigációt indít egy átvételi ponthoz, annak címe az Ön által választott térképalkalmazáshoz kerül."
       ]
     },
@@ -101,7 +101,7 @@
       },
       {
         "q": "Hogyan működnek az átvételi emlékeztetők?",
-        "a": "Az app három helyzetben emlékeztet a csomagra: amikor annak az automatának vagy átvételi pontnak a közelében jár, ahol a csomag várja, amikor hazaér, és amikor közeleg az átvételi határidő. Ezeket a Beállításokban kapcsolhatja be: Értesítések és Helyalapú emlékeztetők. A területeket a telefon rendszere figyeli - az app nem követi az Ön helyzetét, és nem kell nyitva lennie."
+        "a": "A beállításokban jelöljön meg egy helyet a térképen, például otthonát vagy munkahelyét, és nevezze el. Érkezéskor emlékeztetőt kap, ha csomag vár átvételre. Az átvételi pontokhoz és mentett helyekhez kötött emlékeztetőkhöz engedélyezze az értesítéseket és a pontos helyzetet. A „Mindig” beállítás választható."
       },
       {
         "q": "Átvehetem egy családtagom csomagjait? (Pro)",
@@ -109,7 +109,7 @@
       },
       {
         "q": "Mit tartalmaz a Multi Parcels Pro?",
-        "a": "A Pro több számot és fiókot kínál. Kövessen csomagokat ingyen 1 telefonszámmal, legfeljebb 3 futárfiókkal és helyalapú emlékeztetőkkel. A Pro-előfizetés választható. A jogosultaknak az első 14 nap ingyenes. Ezután az Apple a csomagtól függően havonta vagy évente számláz. A megújulás elkerüléséhez legalább 24 órával az időszak vége előtt mondja le Apple-fiókjában."
+        "a": "Ingyenesen egy telefonszám, legfeljebb három futárfiók, átvételi pontokhoz kötött emlékeztetők és egy mentett hely érhető el. A Pro további számokat, fiókokat és saját névvel ellátott helyeket kínál. A Pro-előfizetés választható. A jogosultaknak az első 14 nap ingyenes. Ezután az Apple a csomagtól függően havonta vagy évente számláz. A megújulás elkerüléséhez legalább 24 órával az időszak vége előtt mondja le Apple-fiókjában."
       },
       {
         "q": "A futárcég újbóli bejelentkezést kér",

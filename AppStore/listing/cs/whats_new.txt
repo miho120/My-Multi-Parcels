@@ -1,2 +1,2 @@
-- Sledujte zásilky různých dopravců v jednom seznamu. U boxu dostanete připomínku a v aplikaci najdete kód k vyzvednutí.
-- Výběr země a kontakt na vývojáře najdete v nastavení.
+- V nastavení označte na mapě místo, třeba domov nebo práci, a pojmenujte ho. Při příchodu vám aplikace připomene zásilky připravené k vyzvednutí.
+- Zdarma získáte jedno telefonní číslo, až tři účty u dopravců, připomínky u výdejních míst a jedno uložené místo. Pro přidává další čísla, účty a pojmenovaná místa.

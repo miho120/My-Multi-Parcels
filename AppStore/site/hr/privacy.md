@@ -8,7 +8,7 @@ Aplikacija nema vlastiti poslužitelj ni oglase. Razvojni programer nema pristup
 
 ## Što ostaje na telefonu
 
-Telefonski brojevi i njihovi nazivi, popis paketa s poviješću, postavke i mjesto označeno kao dom spremljeni su na vašem uređaju.
+Uređaj pohranjuje telefonske brojeve, povijest paketa, postavke te nazive i koordinate spremljenih mjesta.
 
 Podaci za prijavu na račune kod prijevoznika čuvaju se u privjesku ključeva sustava iOS i ne napuštaju ovaj uređaj.
 
@@ -24,13 +24,13 @@ Svaki prijevoznik te podatke obrađuje prema vlastitim pravilima o privatnosti.
 
 ## Lokacija
 
-Aplikacija traži pristup lokaciji samo ako uključite lokacijske podsjetnike (u blizini mjesta preuzimanja ili po povratku kući) ili daljinsko otvaranje pretinca. Položaj se provjerava na telefonu.
+Za podsjetnike kod mjesta preuzimanja i spremljenih mjesta dopustite obavijesti i preciznu lokaciju. Pristup „Uvijek” nije obavezan. Sustav otkriva dolazak na uređaju. Za daljinsko otvaranje također je potrebna lokacija.
 
 Iznimka: kad pretinac otvarate na daljinu, vaš se položaj šalje prijevozniku jer to zahtijeva njegova usluga.
 
 ## Karte
 
-Karte i pretraživanje mjesta dolaze iz Apple Karata. Da bi prikazala rutu paketa, aplikacija onamo šalje nazive mjesta iz povijesti pošiljke, a kad postavljate dom - adresu koju upišete. Ne prilaže broj pošiljke ni vaše podatke.
+Apple Karte primaju traženu adresu ili položaj oznake i imena mjesta na ruti paketa. Aplikacija ne uključuje broj za praćenje ni prilagođeno ime mjesta.
 
 Kad pokrenete navigaciju do mjesta preuzimanja, njegova se adresa prosljeđuje aplikaciji s kartama koju odaberete.
 

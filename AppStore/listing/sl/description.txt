@@ -1,10 +1,10 @@
-Sledite paketom različnih dostavnih služb na enem seznamu. Prejmite opomnik pri paketomatu in poiščite kodo za prevzem v aplikaciji.
+Sledite paketom različnih dostavnih služb na enem seznamu. Oglejte si kode za prevzem in prejmite opomnik pri paketomatu ali na izbranem kraju.
 
 KAJ ZMORE
 - Samodejno sledenje pošiljk iz računov pri prevoznikih - novi paketi se prikažejo sami
 - Več telefonskih številk hkrati: zasebna, službena, družinska - vsaka s svojim imenom in barvo (Pro)
 - Opomnik, ko greste mimo paketomata ali prevzemne točke, kjer čaka paket
-- Opomnik ob vrnitvi domov, če kaj še čaka na prevzem
+- Opomniki za prevzem ob prihodu na shranjeni kraj, na primer domov ali v službo
 - Opomnik pred iztekom roka za prevzem
 - Koda za prevzem in koda QR vedno pri roki
 - Obvestilo ob vsaki spremembi statusa pošiljke
@@ -20,7 +20,7 @@ Aplikacija je narejena za pakete na Poljskem.
 Samodejno, po povezavi računa: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Po sledilni številki: tudi UPS in FedEx.
 
-Pro doda več številk in povezav. Brezplačno sledite paketom z 1 številko, do 3 povezavami z dostavnimi službami in opomniki glede na lokacijo.
+Brezplačna različica vključuje eno telefonsko številko, do tri povezave z dostavnimi službami, opomnike pri prevzemnih točkah in en shranjen kraj. Pro doda več številk, povezav in krajev z lastnimi imeni.
 
 Naročnina Pro je izbirna. Če ste upravičeni do ponudbe, je prvih 14 dni brezplačnih. Nato Apple zaračuna mesečno ali letno glede na paket. Za preprečitev podaljšanja prekličite naročnino v računu Apple vsaj 24 ur pred koncem obdobja.
 

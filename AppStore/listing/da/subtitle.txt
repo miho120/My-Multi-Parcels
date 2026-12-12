@@ -1,1 +1,1 @@
-Automatisk pakkesporing
+Pakkesporing og hentekoder

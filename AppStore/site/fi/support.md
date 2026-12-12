@@ -8,7 +8,7 @@ Lisää puhelinnumero ja kirjaudu sitten kuljetusyhtiön tilille. Paketit ilmest
 
 ## Miten noutomuistutukset toimivat?
 
-Sovellus muistuttaa paketista kolmessa tilanteessa: kun olet lähellä automaattia tai noutopistettä, jossa paketti odottaa, kun palaat kotiin ja kun noutoaika on päättymässä. Muistutukset otat käyttöön Asetuksissa: Ilmoitukset ja Sijaintimuistutukset. Alueita valvoo puhelimen järjestelmä - sovellus ei seuraa sijaintiasi, eikä sen tarvitse olla auki.
+Merkitse asetuksissa kartalle paikka, kuten koti tai työpaikka, ja nimeä se. Saat saapuessasi muistutuksen noutoa odottavista paketeista. Salli ilmoitukset ja tarkka sijainti noutopisteillä ja tallennetuissa paikoissa saatavia muistutuksia varten. Käyttöoikeus ”Aina” on valinnainen.
 
 ## Voinko noutaa läheiseni paketteja? (Pro)
 
@@ -16,7 +16,7 @@ Kyllä, hänen luvallaan. Lisää hänen puhelinnumeronsa erillisenä numerona j
 
 ## Mitä Multi Parcels Pro sisältää?
 
-Pro tarjoaa lisää numeroita ja tilejä. Seuraa paketteja maksutta 1 numerolla ja enintään 3 kuljetustilillä. Myös sijaintimuistutukset ovat ilmaisia. Pro-tilaus on valinnainen. Jos olet oikeutettu tarjoukseen, ensimmäiset 14 päivää ovat maksuttomia. Sen jälkeen Apple laskuttaa kuukausittain tai vuosittain. Voit estää uusimisen peruuttamalla tilauksen Apple-tililläsi vähintään 24 tuntia ennen kauden loppua.
+Maksutta saat yhden puhelinnumeron, enintään kolme kuljetustiliä, noutopistemuistutukset ja yhden tallennetun paikan. Pro tarjoaa lisää numeroita, tilejä ja nimettyjä paikkoja. Pro-tilaus on valinnainen. Jos olet oikeutettu tarjoukseen, ensimmäiset 14 päivää ovat maksuttomia. Sen jälkeen Apple laskuttaa kuukausittain tai vuosittain. Voit estää uusimisen peruuttamalla tilauksen Apple-tililläsi vähintään 24 tuntia ennen kauden loppua.
 
 ## Kuljetusyhtiö pyytää kirjautumaan uudelleen
 

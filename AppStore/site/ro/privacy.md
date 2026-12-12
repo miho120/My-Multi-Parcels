@@ -8,7 +8,7 @@ Aplicația nu are server propriu sau reclame. Dezvoltatorul nu are acces la cole
 
 ## Ce rămâne pe telefon
 
-Numerele de telefon și numele lor, lista de colete cu istoricul ei, configurările și locul marcat ca „acasă” sunt salvate pe dispozitivul dvs.
+Dispozitivul păstrează numerele de telefon, istoricul coletelor, configurările și numele și coordonatele locurilor salvate.
 
 Datele de autentificare pentru conturile de transportator sunt păstrate în portcheiul iOS și nu părăsesc acest dispozitiv.
 
@@ -24,13 +24,13 @@ Fiecare transportator prelucrează aceste date conform propriei politici de conf
 
 ## Localizare
 
-Aplicația cere acces la localizare doar dacă activați reamintirile după loc (lângă un punct de ridicare sau la întoarcerea acasă) ori deschiderea de la distanță a compartimentului. Poziția este verificată pe telefon.
+Pentru mementouri la punctele de ridicare și locurile salvate permiteți notificările și localizarea precisă. Accesul „Întotdeauna” este opțional. Sistemul detectează sosirea pe dispozitiv. Deschiderea de la distanță necesită și ea localizarea.
 
 Excepție: când deschideți un compartiment de la distanță, poziția dvs. ajunge la transportator, pentru că serviciul lui o cere.
 
 ## Hărți
 
-Hărțile și căutarea locurilor provin din Hărți Apple. Pentru a arăta traseul unui colet, aplicația trimite acolo numele localităților din istoricul coletului, iar când vă stabiliți locuința - adresa pe care o introduceți. Nu atașează numărul de urmărire și nici datele dvs.
+Hărți Apple primește adresa căutată sau poziția marcajului și numele localităților de pe traseul coletului. Aplicația nu include numărul de urmărire sau numele personalizat al locului.
 
 Când porniți navigarea către un punct de ridicare, adresa acestuia ajunge la aplicația de hărți pe care o alegeți.
 

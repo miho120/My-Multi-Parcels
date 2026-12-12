@@ -1,10 +1,10 @@
-Siga encomendas de várias transportadoras numa só lista. Receba um lembrete perto do cacifo e consulte o código de recolha na aplicação.
+Siga encomendas de várias transportadoras numa lista. Consulte os códigos de recolha e receba lembretes perto do cacifo ou do local escolhido.
 
 O QUE FAZ
 - Seguimento automático de encomendas a partir das contas das transportadoras - as novas aparecem sozinhas
 - Vários números de telefone ao mesmo tempo: pessoal, trabalho, família - cada um com o seu nome e a sua cor (Pro)
 - Lembrete quando passa pelo cacifo ou pelo ponto de recolha onde uma encomenda está à espera
-- Lembrete ao chegar a casa, se ainda houver alguma coisa para recolher
+- Lembretes de recolha ao chegar a um local guardado, como a sua casa ou o trabalho
 - Lembrete antes de o prazo de recolha terminar
 - Código de recolha e código QR sempre à mão
 - Notificação a cada alteração de estado da encomenda
@@ -20,7 +20,7 @@ A aplicação foi feita a pensar nas encomendas na Polónia.
 Automaticamente, depois de ligar a conta: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Pelo número de seguimento: também UPS e FedEx.
 
-O Pro permite mais números e contas. Siga encomendas grátis com 1 número, até 3 contas de transportadoras e lembretes por localização.
+A versão gratuita inclui um número de telefone, até três contas de transportadoras, lembretes nos pontos de recolha e um local guardado. O Pro permite mais números, contas e locais com nomes próprios.
 
 A assinatura Pro é opcional. Se for elegível, os primeiros 14 dias são gratuitos. Depois a Apple cobra mensal ou anualmente conforme o plano. Para evitar a renovação, cancele na sua conta Apple pelo menos 24 horas antes do fim do período.
 

@@ -8,7 +8,7 @@ Adjon hozzá egy telefonszámot, majd jelentkezzen be a futárcégnél. A csomag
 
 ## Hogyan működnek az átvételi emlékeztetők?
 
-Az app három helyzetben emlékeztet a csomagra: amikor annak az automatának vagy átvételi pontnak a közelében jár, ahol a csomag várja, amikor hazaér, és amikor közeleg az átvételi határidő. Ezeket a Beállításokban kapcsolhatja be: Értesítések és Helyalapú emlékeztetők. A területeket a telefon rendszere figyeli - az app nem követi az Ön helyzetét, és nem kell nyitva lennie.
+A beállításokban jelöljön meg egy helyet a térképen, például otthonát vagy munkahelyét, és nevezze el. Érkezéskor emlékeztetőt kap, ha csomag vár átvételre. Az átvételi pontokhoz és mentett helyekhez kötött emlékeztetőkhöz engedélyezze az értesítéseket és a pontos helyzetet. A „Mindig” beállítás választható.
 
 ## Átvehetem egy családtagom csomagjait? (Pro)
 
@@ -16,7 +16,7 @@ Igen, az ő beleegyezésével. Adja hozzá a családtagja telefonszámát külö
 
 ## Mit tartalmaz a Multi Parcels Pro?
 
-A Pro több számot és fiókot kínál. Kövessen csomagokat ingyen 1 telefonszámmal, legfeljebb 3 futárfiókkal és helyalapú emlékeztetőkkel. A Pro-előfizetés választható. A jogosultaknak az első 14 nap ingyenes. Ezután az Apple a csomagtól függően havonta vagy évente számláz. A megújulás elkerüléséhez legalább 24 órával az időszak vége előtt mondja le Apple-fiókjában.
+Ingyenesen egy telefonszám, legfeljebb három futárfiók, átvételi pontokhoz kötött emlékeztetők és egy mentett hely érhető el. A Pro további számokat, fiókokat és saját névvel ellátott helyeket kínál. A Pro-előfizetés választható. A jogosultaknak az első 14 nap ingyenes. Ezután az Apple a csomagtól függően havonta vagy évente számláz. A megújulás elkerüléséhez legalább 24 órával az időszak vége előtt mondja le Apple-fiókjában.
 
 ## A futárcég újbóli bejelentkezést kér
 

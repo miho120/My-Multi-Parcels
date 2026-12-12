@@ -8,7 +8,7 @@ Añade un número de teléfono y luego inicia sesión en un transportista. Los p
 
 ## ¿Cómo funcionan los recordatorios de recogida?
 
-La app te recuerda un paquete en tres situaciones: cuando estás cerca de la taquilla o del punto de recogida donde te espera, cuando vuelves a casa y cuando se acerca el final del plazo de recogida. Se activan en Ajustes: Notificaciones y Recordatorios por ubicación. De vigilar esas zonas se encarga el sistema del teléfono - la app no rastrea tu posición ni necesita estar abierta.
+En Ajustes, marca un lugar en el mapa, como tu casa o trabajo, y ponle nombre. Cuando llegues, recibirás un aviso si hay paquetes por recoger. Permite las notificaciones y la ubicación exacta para recibir avisos en puntos de recogida y lugares guardados. La opción «Siempre» es opcional.
 
 ## ¿Puedo recoger los paquetes de un familiar? (Pro)
 
@@ -16,7 +16,7 @@ Sí, con su permiso. Añade su número de teléfono como un número aparte e ini
 
 ## ¿Qué incluye Multi Parcels Pro?
 
-Pro añade más números y cuentas. Sigue tus paquetes gratis con 1 número, hasta 3 cuentas de transportistas y recordatorios por ubicación. La suscripción Pro es opcional. Si cumples los requisitos, los primeros 14 días son gratis. Después Apple cobra cada mes o año según el plan. Para evitar la renovación, cancela en tu cuenta de Apple al menos 24 horas antes de que acabe el periodo.
+Gratis tienes un número de teléfono, hasta tres cuentas de transportistas, avisos en puntos de recogida y un lugar guardado. Pro añade números, cuentas y lugares con nombre propio. La suscripción Pro es opcional. Si cumples los requisitos, los primeros 14 días son gratis. Después Apple cobra cada mes o año según el plan. Para evitar la renovación, cancela en tu cuenta de Apple al menos 24 horas antes de que acabe el periodo.
 
 ## Un transportista me pide que vuelva a iniciar sesión
 

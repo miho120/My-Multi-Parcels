@@ -8,7 +8,7 @@ Programėlė neturi savo serverio ar reklamų. Kūrėjas neturi prieigos prie j�
 
 ## Kas lieka telefone
 
-Telefono numeriai ir jų pavadinimai, siuntų sąrašas su istorija, nustatymai ir vieta, pažymėta kaip namai, įrašyti jūsų įrenginyje.
+Įrenginyje saugomi telefono numeriai, siuntų istorija, nustatymai, išsaugotų vietų pavadinimai ir koordinatės.
 
 Prisijungimo prie vežėjų paskyrų duomenys laikomi „iOS“ raktinėje ir iš šio įrenginio niekur nepatenka.
 
@@ -24,13 +24,13 @@ Kiekvienas vežėjas šiuos duomenis tvarko pagal savo privatumo politiką.
 
 ## Vieta
 
-Programa prašo leidimo naudoti vietą tik tada, kai įjungiate priminimus pagal vietą (netoli atsiėmimo punkto arba grįžus namo) arba nuotolinį skyrelio atidarymą. Buvimo vieta tikrinama telefone.
+Kad gautumėte priminimus prie atsiėmimo punktų ir išsaugotų vietų, leiskite pranešimus ir tikslią vietą. Prieiga „Visada“ neprivaloma. Sistema aptinka atvykimą įrenginyje. Nuotoliniam atidarymui irgi reikia vietos prieigos.
 
 Išimtis: kai skyrelį atidarote nuotoliu, jūsų buvimo vieta perduodama vežėjui, nes to reikalauja jo paslauga.
 
 ## Žemėlapiai
 
-Žemėlapiai ir vietų paieška teikiami iš „Apple Maps“. Kad parodytų siuntos maršrutą, programa ten siunčia vietovių pavadinimus iš siuntos istorijos, o kai nustatote namus - jūsų įvestą adresą. Siuntos numerio ir jūsų duomenų neprideda.
+„Apple“ žemėlapiai gauna ieškomą adresą arba žymeklio vietą ir vietovių pavadinimus siuntos maršrute. Programėlė nesiunčia sekimo numerio ar vietai suteikto pavadinimo.
 
 Kai pradedate navigaciją iki atsiėmimo punkto, jo adresas perduodamas jūsų pasirinktai žemėlapių programai.
 

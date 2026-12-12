@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - seguimiento de paquetes en iPhone y iPad",
-    "description": "Sigue los paquetes de varios transportistas en una sola lista. Recibe un aviso cerca de la taquilla y consulta el código de recogida en la app.",
+    "description": "Sigue los paquetes de varios transportistas en una lista. Consulta los códigos de recogida y recibe avisos cerca de la taquilla o del lugar elegido.",
     "heading": "Seguimiento automático de paquetes de muchos transportistas"
   },
-  "tagline": "Sigue los paquetes de varios transportistas en una sola lista. Recibe un aviso cerca de la taquilla y consulta el código de recogida en la app.",
+  "tagline": "Sigue los paquetes de varios transportistas en una lista. Consulta los códigos de recogida y recibe avisos cerca de la taquilla o del lugar elegido.",
   "labels": {
     "features": "Qué hace",
     "privacy": "Política de privacidad",
@@ -28,7 +28,7 @@
     {
       "h": "Qué se queda en tu teléfono",
       "p": [
-        "Los números de teléfono y sus nombres, la lista de paquetes con su historial, los ajustes y el lugar marcado como casa se guardan en tu dispositivo.",
+        "El dispositivo guarda números de teléfono, historial de paquetes, ajustes y los nombres y coordenadas de los lugares guardados.",
         "Los datos de acceso a las cuentas de transportistas están en el llavero de iOS y no salen de este dispositivo."
       ]
     },
@@ -48,14 +48,14 @@
     {
       "h": "Ubicación",
       "p": [
-        "La app solo pide tu ubicación si activas los recordatorios por ubicación (cerca de un punto de recogida o al volver a casa) o la apertura a distancia de un compartimento. La posición se comprueba en el teléfono.",
+        "Permite las notificaciones y la ubicación exacta para recibir avisos en puntos de recogida y lugares guardados. La opción «Siempre» es opcional. El sistema detecta la llegada en el dispositivo. Abrir la taquilla a distancia también requiere la ubicación.",
         "Una excepción: cuando abres un compartimento a distancia, tu posición se envía al transportista, porque su servicio lo exige."
       ]
     },
     {
       "h": "Mapas",
       "p": [
-        "Los mapas y la búsqueda de lugares proceden de Mapas de Apple. Para mostrar la ruta de un paquete, la app envía allí los nombres de las localidades del historial del envío y, cuando indicas tu casa, la dirección que escribes. No añade el número de seguimiento ni tus datos.",
+        "Mapas de Apple recibe la dirección buscada o la posición del marcador y los nombres de las localidades de la ruta del paquete. La app no incluye el número de seguimiento ni el nombre personalizado del lugar.",
         "Cuando inicias la navegación a un punto de recogida, su dirección pasa a la app de mapas que elijas."
       ]
     },
@@ -101,7 +101,7 @@
       },
       {
         "q": "¿Cómo funcionan los recordatorios de recogida?",
-        "a": "La app te recuerda un paquete en tres situaciones: cuando estás cerca de la taquilla o del punto de recogida donde te espera, cuando vuelves a casa y cuando se acerca el final del plazo de recogida. Se activan en Ajustes: Notificaciones y Recordatorios por ubicación. De vigilar esas zonas se encarga el sistema del teléfono - la app no rastrea tu posición ni necesita estar abierta."
+        "a": "En Ajustes, marca un lugar en el mapa, como tu casa o trabajo, y ponle nombre. Cuando llegues, recibirás un aviso si hay paquetes por recoger. Permite las notificaciones y la ubicación exacta para recibir avisos en puntos de recogida y lugares guardados. La opción «Siempre» es opcional."
       },
       {
         "q": "¿Puedo recoger los paquetes de un familiar? (Pro)",
@@ -109,7 +109,7 @@
       },
       {
         "q": "¿Qué incluye Multi Parcels Pro?",
-        "a": "Pro añade más números y cuentas. Sigue tus paquetes gratis con 1 número, hasta 3 cuentas de transportistas y recordatorios por ubicación. La suscripción Pro es opcional. Si cumples los requisitos, los primeros 14 días son gratis. Después Apple cobra cada mes o año según el plan. Para evitar la renovación, cancela en tu cuenta de Apple al menos 24 horas antes de que acabe el periodo."
+        "a": "Gratis tienes un número de teléfono, hasta tres cuentas de transportistas, avisos en puntos de recogida y un lugar guardado. Pro añade números, cuentas y lugares con nombre propio. La suscripción Pro es opcional. Si cumples los requisitos, los primeros 14 días son gratis. Después Apple cobra cada mes o año según el plan. Para evitar la renovación, cancela en tu cuenta de Apple al menos 24 horas antes de que acabe el periodo."
       },
       {
         "q": "Un transportista me pide que vuelva a iniciar sesión",

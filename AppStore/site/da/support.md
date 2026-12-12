@@ -8,7 +8,7 @@ Tilføj et telefonnummer, og log derefter ind hos en transportør. Pakkerne dukk
 
 ## Hvordan virker påmindelserne om afhentning?
 
-Appen minder dig om en pakke i tre situationer: når du er i nærheden af den pakkeboks eller det afhentningssted, hvor den venter, når du kommer hjem, og når afhentningsfristen er ved at udløbe. Du slår det til i Indstillinger: Notifikationer og Lokalitetspåmindelser. Telefonens system holder øje med områderne - appen sporer ikke din position og behøver ikke være åben.
+Markér et sted på kortet i Indstillinger, f.eks. hjem eller arbejde, og giv det et navn. Når du ankommer, får du en påmindelse om pakker, der venter. Tillad notifikationer og præcis lokalitet for påmindelser ved afhentningssteder og gemte steder. Adgangen ”Altid” er valgfri.
 
 ## Kan jeg hente pakker for et familiemedlem? (Pro)
 
@@ -16,7 +16,7 @@ Ja, med vedkommendes samtykke. Tilføj personens telefonnummer som et separat nu
 
 ## Hvad indeholder Multi Parcels Pro?
 
-Pro giver flere numre og konti. Spor pakker gratis med 1 telefonnummer, op til 3 transportørkonti og stedbaserede påmindelser. Pro er et valgfrit abonnement. Hvis du er berettiget, er de første 14 dage gratis. Derefter opkræver Apple betaling hver måned eller hvert år afhængigt af dit valg. Opsig på din Apple-konto mindst 24 timer inden periodens udløb for at undgå fornyelse.
+Gratis får du ét telefonnummer, op til tre transportørkonti, påmindelser ved afhentningssteder og ét gemt sted. Pro giver flere numre, konti og steder med egne navne. Pro er et valgfrit abonnement. Hvis du er berettiget, er de første 14 dage gratis. Derefter opkræver Apple betaling hver måned eller hvert år afhængigt af dit valg. Opsig på din Apple-konto mindst 24 timer inden periodens udløb for at undgå fornyelse.
 
 ## En transportør beder mig logge ind igen
 

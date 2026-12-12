@@ -8,7 +8,7 @@ Lisa telefoninumber ja logi seejärel vedaja kontole sisse. Pakid ilmuvad ise. �
 
 ## Kuidas kättesaamise meeldetuletused töötavad?
 
-Rakendus tuletab pakki meelde kolmes olukorras: kui oled pakiautomaadi või väljastuspunkti lähedal, kus pakk ootab, kui jõuad koju ja kui hoiuaeg hakkab lõppema. Sisse lülitad need Seadetes: Märguanded ja Asukoha meeldetuletused. Alasid jälgib telefoni süsteem - rakendus ei jälgi sinu asukohta ega pea olema avatud.
+Märgi seadetes kaardile koht, näiteks kodu või töökoht, ja anna sellele nimi. Kohale jõudes saad meeldetuletuse, kui mõni pakk ootab väljavõtmist. Väljastuskohtade ja salvestatud kohtade läheduses meeldetuletuste saamiseks luba märguanded ja täpne asukoht. Valik „Alati“ pole kohustuslik.
 
 ## Kas saan lähedase pakke välja võtta? (Pro)
 
@@ -16,7 +16,7 @@ Jah, tema nõusolekul. Lisa tema telefoninumber eraldi numbrina ja logi sisse te
 
 ## Mida sisaldab Multi Parcels Pro?
 
-Pro lisab numbreid ja kontosid. Jälgi pakke tasuta 1 telefoninumbri ja kuni 3 vedajakontoga. Asukohapõhised meeldetuletused on tasuta. Pro tellimus on valikuline. Kui vastad tingimustele, on esimesed 14 päeva tasuta. Seejärel võtab Apple vastavalt paketile kuu- või aastatasu. Uuenemise vältimiseks tühista tellimus Apple’i kontol vähemalt 24 tundi enne perioodi lõppu.
+Tasuta saad ühe telefoninumbri, kuni kolm vedajakontot, meeldetuletused väljastuskohtade juures ja ühe salvestatud koha. Pro lisab numbreid, kontosid ja sinu valitud nimedega kohti. Pro tellimus on valikuline. Kui vastad tingimustele, on esimesed 14 päeva tasuta. Seejärel võtab Apple vastavalt paketile kuu- või aastatasu. Uuenemise vältimiseks tühista tellimus Apple’i kontol vähemalt 24 tundi enne perioodi lõppu.
 
 ## Vedaja palub uuesti sisse logida
 

@@ -8,7 +8,7 @@ Sovelluksella ei ole omaa palvelinta eikä mainoksia. Kehittäjä ei näe pakett
 
 ## Mikä pysyy puhelimessa
 
-Puhelinnumerot ja niiden nimet, pakettilista historioineen, asetukset ja kodiksi merkitty paikka on tallennettu laitteeseesi.
+Laite tallentaa puhelinnumerot, pakettihistorian, asetukset sekä tallennettujen paikkojen nimet ja koordinaatit.
 
 Kuljetusyhtiöiden tilien kirjautumistiedot ovat iOS:n avainnipussa eivätkä poistu tästä laitteesta.
 
@@ -24,13 +24,13 @@ Jokainen kuljetusyhtiö käsittelee näitä tietoja oman tietosuojakäytäntöns
 
 ## Sijainti
 
-Sovellus pyytää sijaintia vain, jos otat käyttöön sijaintimuistutukset (noutopisteen lähellä tai kotiin palatessa) tai lokeron etäavauksen. Sijainti tarkistetaan puhelimessa.
+Salli ilmoitukset ja tarkka sijainti noutopisteillä ja tallennetuissa paikoissa saatavia muistutuksia varten. Käyttöoikeus ”Aina” on valinnainen. Järjestelmä tunnistaa saapumisen laitteellasi. Myös lokeron etäavaus vaatii sijainnin.
 
 Poikkeus: kun avaat lokeron etänä, sijaintisi välittyy kuljetusyhtiölle, koska sen palvelu vaatii sitä.
 
 ## Kartat
 
-Kartat ja paikkahaku tulevat Applen Kartoista. Paketin reitin näyttämiseksi sovellus lähettää sinne lähetyksen historian paikkakuntien nimet ja kotia asettaessasi kirjoittamasi osoitteen. Mukana ei lähetetä seurantatunnusta eikä tietojasi.
+Applen Kartat saa hakemasi osoitteen tai karttamerkin sijainnin sekä paketin reitin paikkakunnat. Sovellus ei lähetä seurantanumeroa tai paikalle antamaasi nimeä.
 
 Kun aloitat navigoinnin noutopisteelle, sen osoite välittyy valitsemaasi karttasovellukseen.
 

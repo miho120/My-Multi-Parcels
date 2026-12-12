@@ -8,7 +8,7 @@ Az alkalmazásnak nincs saját szervere és nem tartalmaz reklámot. A fejleszt�
 
 ## Mi marad a telefonon
 
-A telefonszámokat és a nevüket, a csomaglistát az előzményekkel, a beállításokat és az otthonként megjelölt helyet az eszköze tárolja.
+A készülék tárolja a telefonszámokat, a csomagelőzményeket, a beállításokat, valamint a mentett helyek nevét és koordinátáit.
 
 A futárcégeknél lévő fiókok bejelentkezési adatai az iOS kulcskarikáján vannak, és nem hagyják el ezt az eszközt.
 
@@ -24,13 +24,13 @@ Ezeket az adatokat minden futárcég a saját adatvédelmi irányelvei szerint k
 
 ## Helymeghatározás
 
-Az app csak akkor kér helyhozzáférést, ha bekapcsolja a helyalapú emlékeztetőket (átvételi pont közelében vagy hazaérkezéskor) vagy a rekesz távoli nyitását. A helyzet ellenőrzése a telefonon történik.
+Az átvételi pontokhoz és mentett helyekhez kötött emlékeztetőkhöz engedélyezze az értesítéseket és a pontos helyzetet. A „Mindig” beállítás választható. A rendszer a készüléken érzékeli az érkezést. A távoli nyitáshoz is szükséges a helyadat.
 
 Kivétel: amikor távolról nyit ki egy rekeszt, a helyzete a futárcéghez kerül, mert annak szolgáltatása ezt megköveteli.
 
 ## Térképek
 
-A térképek és a helykeresés az Apple Térképekből származnak. A csomag útvonalának megjelenítéséhez az app oda küldi a csomag előzményeiben szereplő helységek nevét, az otthon beállításakor pedig a beírt címet. A csomagszámot és az Ön adatait nem csatolja.
+Az Apple Térképek megkapja a keresett címet vagy a jelölő helyzetét és a csomag útvonalán szereplő települések nevét. Az alkalmazás nem küldi el a nyomkövetési számot vagy a hely egyéni nevét.
 
 Amikor navigációt indít egy átvételi ponthoz, annak címe az Ön által választott térképalkalmazáshoz kerül.
 

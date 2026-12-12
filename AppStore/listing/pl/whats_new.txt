@@ -1,2 +1,2 @@
-- Śledź paczki od różnych przewoźników na jednej liście. Gdy mijasz automat, dostaniesz przypomnienie. Kod odbioru znajdziesz w aplikacji.
-- Kraj i kontakt z twórcą znajdziesz w ustawieniach.
+- W ustawieniach zaznacz na mapie miejsce, na przykład dom lub pracę, i nadaj mu nazwę. Gdy znajdziesz się w pobliżu, dostaniesz przypomnienie o paczkach czekających na odbiór.
+- W bezpłatnej wersji możesz dodać jeden numer telefonu, połączyć do trzech kont przewoźników i włączyć przypomnienia przy punktach odbioru oraz w jednym zapisanym miejscu. Z Pro dodasz kolejne numery, integracje i miejsca z własnymi nazwami.

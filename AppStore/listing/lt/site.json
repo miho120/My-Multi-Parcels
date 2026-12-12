@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - siuntų sekimas „iPhone“ ir „iPad“",
-    "description": "Sekite skirtingų vežėjų siuntas viename sąraše. Gaukite priminimą šalia paštomato ir raskite atsiėmimo kodą programėlėje.",
+    "description": "Sekite skirtingų vežėjų siuntas viename sąraše. Peržiūrėkite atsiėmimo kodus ir gaukite priminimus prie paštomato arba pasirinktoje vietoje.",
     "heading": "Automatinis daugelio vežėjų siuntų sekimas"
   },
-  "tagline": "Sekite skirtingų vežėjų siuntas viename sąraše. Gaukite priminimą šalia paštomato ir raskite atsiėmimo kodą programėlėje.",
+  "tagline": "Sekite skirtingų vežėjų siuntas viename sąraše. Peržiūrėkite atsiėmimo kodus ir gaukite priminimus prie paštomato arba pasirinktoje vietoje.",
   "labels": {
     "features": "Galimybės",
     "privacy": "Privatumo politika",
@@ -28,7 +28,7 @@
     {
       "h": "Kas lieka telefone",
       "p": [
-        "Telefono numeriai ir jų pavadinimai, siuntų sąrašas su istorija, nustatymai ir vieta, pažymėta kaip namai, įrašyti jūsų įrenginyje.",
+        "Įrenginyje saugomi telefono numeriai, siuntų istorija, nustatymai, išsaugotų vietų pavadinimai ir koordinatės.",
         "Prisijungimo prie vežėjų paskyrų duomenys laikomi „iOS“ raktinėje ir iš šio įrenginio niekur nepatenka."
       ]
     },
@@ -48,14 +48,14 @@
     {
       "h": "Vieta",
       "p": [
-        "Programa prašo leidimo naudoti vietą tik tada, kai įjungiate priminimus pagal vietą (netoli atsiėmimo punkto arba grįžus namo) arba nuotolinį skyrelio atidarymą. Buvimo vieta tikrinama telefone.",
+        "Kad gautumėte priminimus prie atsiėmimo punktų ir išsaugotų vietų, leiskite pranešimus ir tikslią vietą. Prieiga „Visada“ neprivaloma. Sistema aptinka atvykimą įrenginyje. Nuotoliniam atidarymui irgi reikia vietos prieigos.",
         "Išimtis: kai skyrelį atidarote nuotoliu, jūsų buvimo vieta perduodama vežėjui, nes to reikalauja jo paslauga."
       ]
     },
     {
       "h": "Žemėlapiai",
       "p": [
-        "Žemėlapiai ir vietų paieška teikiami iš „Apple Maps“. Kad parodytų siuntos maršrutą, programa ten siunčia vietovių pavadinimus iš siuntos istorijos, o kai nustatote namus - jūsų įvestą adresą. Siuntos numerio ir jūsų duomenų neprideda.",
+        "„Apple“ žemėlapiai gauna ieškomą adresą arba žymeklio vietą ir vietovių pavadinimus siuntos maršrute. Programėlė nesiunčia sekimo numerio ar vietai suteikto pavadinimo.",
         "Kai pradedate navigaciją iki atsiėmimo punkto, jo adresas perduodamas jūsų pasirinktai žemėlapių programai."
       ]
     },
@@ -101,7 +101,7 @@
       },
       {
         "q": "Kaip veikia priminimai atsiimti siuntą?",
-        "a": "Programa primins apie siuntą trimis atvejais: kai esate netoli paštomato ar atsiėmimo punkto, kuriame ji laukia, kai grįžtate namo ir kai artėja atsiėmimo termino pabaiga. Tai įjungsite skirtuke „Nustatymai“: „Pranešimai“ ir „Priminimai pagal vietą“. Zonas stebi telefono sistema - programa jūsų buvimo vietos neseka ir jai nebūtina būti atidarytai."
+        "a": "Nustatymuose pažymėkite vietą žemėlapyje, pavyzdžiui, namus ar darbą, ir ją pavadinkite. Jei jūsų laukia siunta, atvykę gausite priminimą. Kad gautumėte priminimus prie atsiėmimo punktų ir išsaugotų vietų, leiskite pranešimus ir tikslią vietą. Prieiga „Visada“ neprivaloma."
       },
       {
         "q": "Ar galiu atsiimti artimo žmogaus siuntas? (Pro)",
@@ -109,7 +109,7 @@
       },
       {
         "q": "Ką apima Multi Parcels Pro?",
-        "a": "Pro suteikia daugiau numerių ir paskyrų. Sekite siuntas nemokamai su 1 numeriu, iki 3 vežėjų paskyrų ir priminimais pagal vietą. Pro prenumerata neprivaloma. Jei atitinkate sąlygas, pirmosios 14 dienų nemokamos. Vėliau Apple ima mėnesinį arba metinį mokestį pagal planą. Kad prenumerata nebūtų pratęsta, atšaukite ją Apple paskyroje likus bent 24 valandoms iki laikotarpio pabaigos."
+        "a": "Nemokamai galite naudoti vieną telefono numerį, iki trijų vežėjų paskyrų, priminimus prie atsiėmimo punktų ir vieną išsaugotą vietą. Pro suteikia daugiau numerių, paskyrų ir vietų su jūsų pasirinktais pavadinimais. Pro prenumerata neprivaloma. Jei atitinkate sąlygas, pirmosios 14 dienų nemokamos. Vėliau Apple ima mėnesinį arba metinį mokestį pagal planą. Kad prenumerata nebūtų pratęsta, atšaukite ją Apple paskyroje likus bent 24 valandoms iki laikotarpio pabaigos."
       },
       {
         "q": "Vežėjas prašo prisijungti iš naujo",

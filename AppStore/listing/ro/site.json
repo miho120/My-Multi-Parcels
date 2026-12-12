@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - urmărire colete pe iPhone și iPad",
-    "description": "Urmăriți coletele mai multor curieri într-o singură listă. Primiți un memento lângă locker și găsiți codul de ridicare în aplicație.",
+    "description": "Urmăriți coletele mai multor curieri într-o listă. Vedeți codurile de ridicare și primiți mementouri lângă locker sau într-un loc ales.",
     "heading": "Urmărire automată a coletelor de la mai mulți transportatori"
   },
-  "tagline": "Urmăriți coletele mai multor curieri într-o singură listă. Primiți un memento lângă locker și găsiți codul de ridicare în aplicație.",
+  "tagline": "Urmăriți coletele mai multor curieri într-o listă. Vedeți codurile de ridicare și primiți mementouri lângă locker sau într-un loc ales.",
   "labels": {
     "features": "Ce știe să facă",
     "privacy": "Politica de confidențialitate",
@@ -28,7 +28,7 @@
     {
       "h": "Ce rămâne pe telefon",
       "p": [
-        "Numerele de telefon și numele lor, lista de colete cu istoricul ei, configurările și locul marcat ca „acasă” sunt salvate pe dispozitivul dvs.",
+        "Dispozitivul păstrează numerele de telefon, istoricul coletelor, configurările și numele și coordonatele locurilor salvate.",
         "Datele de autentificare pentru conturile de transportator sunt păstrate în portcheiul iOS și nu părăsesc acest dispozitiv."
       ]
     },
@@ -48,14 +48,14 @@
     {
       "h": "Localizare",
       "p": [
-        "Aplicația cere acces la localizare doar dacă activați reamintirile după loc (lângă un punct de ridicare sau la întoarcerea acasă) ori deschiderea de la distanță a compartimentului. Poziția este verificată pe telefon.",
+        "Pentru mementouri la punctele de ridicare și locurile salvate permiteți notificările și localizarea precisă. Accesul „Întotdeauna” este opțional. Sistemul detectează sosirea pe dispozitiv. Deschiderea de la distanță necesită și ea localizarea.",
         "Excepție: când deschideți un compartiment de la distanță, poziția dvs. ajunge la transportator, pentru că serviciul lui o cere."
       ]
     },
     {
       "h": "Hărți",
       "p": [
-        "Hărțile și căutarea locurilor provin din Hărți Apple. Pentru a arăta traseul unui colet, aplicația trimite acolo numele localităților din istoricul coletului, iar când vă stabiliți locuința - adresa pe care o introduceți. Nu atașează numărul de urmărire și nici datele dvs.",
+        "Hărți Apple primește adresa căutată sau poziția marcajului și numele localităților de pe traseul coletului. Aplicația nu include numărul de urmărire sau numele personalizat al locului.",
         "Când porniți navigarea către un punct de ridicare, adresa acestuia ajunge la aplicația de hărți pe care o alegeți."
       ]
     },
@@ -101,7 +101,7 @@
       },
       {
         "q": "Cum funcționează reamintirile de ridicare?",
-        "a": "Aplicația vă reamintește de colet în trei situații: când sunteți aproape de lockerul sau de punctul în care așteaptă, când vă întoarceți acasă și când se apropie sfârșitul termenului de ridicare. Le activați în Configurări: Notificări și Reamintiri după loc. Zonele sunt supravegheate de sistemul telefonului - aplicația nu vă urmărește poziția și nu trebuie să fie deschisă."
+        "a": "În configurări, marcați un loc pe hartă, precum casa sau serviciul, și dați-i un nume. La sosire primiți un memento dacă aveți colete de ridicat. Pentru mementouri la punctele de ridicare și locurile salvate permiteți notificările și localizarea precisă. Accesul „Întotdeauna” este opțional."
       },
       {
         "q": "Pot ridica coletele unei persoane apropiate? (Pro)",
@@ -109,7 +109,7 @@
       },
       {
         "q": "Ce include Multi Parcels Pro?",
-        "a": "Pro adaugă numere și conturi. Urmăriți colete gratuit cu 1 număr, până la 3 conturi de curier și mementouri în funcție de locație. Abonamentul Pro este opțional. Dacă sunteți eligibil, primele 14 zile sunt gratuite. Apoi Apple percepe o taxă lunară sau anuală, în funcție de plan. Pentru a evita reînnoirea, anulați din contul Apple cu cel puțin 24 de ore înainte de sfârșitul perioadei."
+        "a": "Gratuit aveți un număr de telefon, până la trei conturi de curier, mementouri la punctele de ridicare și un loc salvat. Pro adaugă numere, conturi și locuri cu nume personalizate. Abonamentul Pro este opțional. Dacă sunteți eligibil, primele 14 zile sunt gratuite. Apoi Apple percepe o taxă lunară sau anuală, în funcție de plan. Pentru a evita reînnoirea, anulați din contul Apple cu cel puțin 24 de ore înainte de sfârșitul perioadei."
       },
       {
         "q": "Transportatorul cere o nouă autentificare",

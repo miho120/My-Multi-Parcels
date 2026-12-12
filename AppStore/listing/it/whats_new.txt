@@ -1,2 +1,2 @@
-- Segui i pacchi di più corrieri in un’unica lista. Ricevi un promemoria vicino al locker e trova il codice di ritiro nell’app.
-- Nelle impostazioni puoi scegliere il Paese e contattare lo sviluppatore.
+- Nelle impostazioni, segna un luogo sulla mappa, come casa o lavoro, e dagli un nome. All’arrivo ricevi un promemoria se ci sono pacchi da ritirare.
+- Gratis hai un numero di telefono, fino a tre account dei corrieri, promemoria ai punti di ritiro e un luogo salvato. Pro aggiunge numeri, account e luoghi con nomi personalizzati.

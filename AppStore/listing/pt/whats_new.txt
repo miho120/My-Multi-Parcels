@@ -1,2 +1,2 @@
-- Siga encomendas de várias transportadoras numa só lista. Receba um lembrete perto do cacifo e consulte o código de recolha na aplicação.
-- Encontra a escolha do país e o contacto nas definições.
+- Nas definições, marque um local no mapa, como a sua casa ou o trabalho, e dê-lhe um nome. À chegada, recebe um lembrete se houver encomendas para recolher.
+- A versão gratuita inclui um número de telefone, até três contas de transportadoras, lembretes nos pontos de recolha e um local guardado. O Pro permite mais números, contas e locais com nomes próprios.

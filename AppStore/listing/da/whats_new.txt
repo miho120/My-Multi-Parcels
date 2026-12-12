@@ -1,2 +1,2 @@
-- Spor pakker fra flere transportører på én liste. Få en påmindelse ved pakkeboksen og find din afhentningskode i appen.
-- Du finder landevalg og kontakt i Indstillinger.
+- Markér et sted på kortet i Indstillinger, f.eks. hjem eller arbejde, og giv det et navn. Når du ankommer, får du en påmindelse om pakker, der venter.
+- Gratis får du ét telefonnummer, op til tre transportørkonti, påmindelser ved afhentningssteder og ét gemt sted. Pro giver flere numre, konti og steder med egne navne.

@@ -1,10 +1,10 @@
-Seuraa eri kuljetusyhtiöiden paketteja yhdellä listalla. Saat muistutuksen pakettiautomaatin lähellä ja löydät noutokoodin sovelluksesta.
+Seuraa eri kuljetusyhtiöiden paketteja yhdellä listalla. Katso noutokoodit ja saa muistutus pakettiautomaatilla tai valitsemassasi paikassa.
 
 MITÄ SOVELLUS OSAA
 - Automaattinen pakettien seuranta kuljetusyhtiöiden tileiltä - uudet lähetykset ilmestyvät itsestään
 - Monta puhelinnumeroa kerralla: oma, työ, perhe - jokaisella oma nimi ja väri (Pro)
 - Muistutus, kun ohitat automaatin tai noutopisteen, jossa paketti odottaa
-- Muistutus kotiin palatessa, jos jotain on vielä noutamatta
+- Noutomuistutukset saapuessasi tallennettuun paikkaan, kuten kotiin tai töihin
 - Muistutus ennen noutoajan päättymistä
 - Noutokoodi ja QR-koodi aina käsillä
 - Ilmoitus jokaisesta tilamuutoksesta
@@ -20,7 +20,7 @@ Sovellus on tehty Puolassa kulkevia paketteja varten.
 Automaattisesti, kun tili on yhdistetty: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Seurantakoodilla: myös UPS ja FedEx.
 
-Pro tarjoaa lisää numeroita ja tilejä. Seuraa paketteja maksutta 1 numerolla ja enintään 3 kuljetustilillä. Myös sijaintimuistutukset ovat ilmaisia.
+Maksutta saat yhden puhelinnumeron, enintään kolme kuljetustiliä, noutopistemuistutukset ja yhden tallennetun paikan. Pro tarjoaa lisää numeroita, tilejä ja nimettyjä paikkoja.
 
 Pro-tilaus on valinnainen. Jos olet oikeutettu tarjoukseen, ensimmäiset 14 päivää ovat maksuttomia. Sen jälkeen Apple laskuttaa kuukausittain tai vuosittain. Voit estää uusimisen peruuttamalla tilauksen Apple-tililläsi vähintään 24 tuntia ennen kauden loppua.
 

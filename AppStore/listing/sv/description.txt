@@ -1,10 +1,10 @@
-Spåra paket från flera transportörer i en lista. Få en påminnelse vid paketautomaten och hitta din hämtkod i appen.
+Spåra paket från flera transportörer i en lista. Se dina hämtkoder och få påminnelser vid paketautomaten eller en plats du väljer.
 
 DET HÄR KAN APPEN
 - Automatisk paketspårning via dina transportörskonton - nya försändelser dyker upp av sig själva
 - Flera telefonnummer samtidigt: privat, jobb, familj - vart och ett med eget namn och egen färg (Pro)
 - Påminnelse när du passerar paketautomaten eller utlämningsstället där ett paket väntar
-- Påminnelse när du kommer hem, om något fortfarande väntar på att hämtas
+- Påminnelser om att hämta paket när du kommer till en sparad plats, som hemmet eller jobbet
 - Påminnelse innan hämttiden går ut
 - Hämtkod och QR-kod alltid nära till hands
 - Notis vid varje statusändring
@@ -20,7 +20,7 @@ Appen är gjord för paket i Polen.
 Automatiskt, när du har anslutit ett konto: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Med spårningsnummer: även UPS och FedEx.
 
-Pro ger fler nummer och konton. Spåra paket gratis med 1 telefonnummer, upp till 3 transportörskonton och platsbaserade påminnelser.
+Gratisversionen omfattar ett telefonnummer, upp till tre transportörskonton, påminnelser vid ombud och en sparad plats. Pro ger fler nummer, konton och platser med egna namn.
 
 Pro är ett valfritt abonnemang. Om du är berättigad är de första 14 dagarna gratis. Därefter tar Apple betalt månadsvis eller årsvis beroende på val. Avsluta via ditt Apple-konto minst 24 timmar före periodens slut för att undvika förnyelse.
 

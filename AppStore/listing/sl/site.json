@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - sledenje pošiljk za iPhone in iPad",
-    "description": "Sledite paketom različnih dostavnih služb na enem seznamu. Prejmite opomnik pri paketomatu in poiščite kodo za prevzem v aplikaciji.",
+    "description": "Sledite paketom različnih dostavnih služb na enem seznamu. Oglejte si kode za prevzem in prejmite opomnik pri paketomatu ali na izbranem kraju.",
     "heading": "Samodejno sledenje pošiljk različnih prevoznikov"
   },
-  "tagline": "Sledite paketom različnih dostavnih služb na enem seznamu. Prejmite opomnik pri paketomatu in poiščite kodo za prevzem v aplikaciji.",
+  "tagline": "Sledite paketom različnih dostavnih služb na enem seznamu. Oglejte si kode za prevzem in prejmite opomnik pri paketomatu ali na izbranem kraju.",
   "labels": {
     "features": "Kaj zmore",
     "privacy": "Pravilnik o zasebnosti",
@@ -28,7 +28,7 @@
     {
       "h": "Kaj ostane v telefonu",
       "p": [
-        "Telefonske številke in njihova imena, seznam paketov z zgodovino, nastavitve in lokacija, označena kot dom, so shranjeni v vaši napravi.",
+        "Naprava hrani telefonske številke, zgodovino paketov, nastavitve ter imena in koordinate shranjenih krajev.",
         "Prijavni podatki za račune pri prevoznikih so v verigi ključev sistema iOS in te naprave ne zapustijo."
       ]
     },
@@ -48,14 +48,14 @@
     {
       "h": "Lokacija",
       "p": [
-        "Aplikacija zaprosi za dostop do lokacije samo, če vklopite lokacijske opomnike (v bližini prevzemne točke ali ob vrnitvi domov) ali odpiranje predala na daljavo. Položaj se preverja v telefonu.",
+        "Za opomnike pri prevzemnih točkah in shranjenih krajih dovolite obvestila in natančno lokacijo. Dostop »Vedno« je izbiren. Sistem zazna prihod v napravi. Tudi za odpiranje na daljavo je potrebna lokacija.",
         "Izjema: ko predal odpirate na daljavo, se vaš položaj pošlje prevozniku, ker to zahteva njegova storitev."
       ]
     },
     {
       "h": "Zemljevidi",
       "p": [
-        "Zemljevidi in iskanje krajev prihajajo iz Applovih Zemljevidov. Da prikaže pot paketa, aplikacija tja pošlje imena krajev iz zgodovine pošiljke, ko nastavljate dom, pa naslov, ki ga vnesete. Številke pošiljke in vaših podatkov ne priloži.",
+        "Zemljevidi Apple prejmejo iskani naslov ali položaj oznake in imena krajev na poti paketa. Aplikacija ne pošlje številke za sledenje ali imena, ki ste ga dali kraju.",
         "Ko zaženete navigacijo do prevzemne točke, se njen naslov posreduje aplikaciji z zemljevidi, ki jo izberete."
       ]
     },
@@ -101,7 +101,7 @@
       },
       {
         "q": "Kako delujejo opomniki na prevzem?",
-        "a": "Aplikacija vas na paket opomni v treh primerih: ko ste blizu paketomata ali prevzemne točke, kjer čaka, ko se vrnete domov in ko se izteka rok za prevzem. To vklopite v Nastavitvah: Obvestila in Lokacijski opomniki. Območja spremlja sistem telefona - aplikacija ne sledi vašemu položaju in ni treba, da je odprta."
+        "a": "V nastavitvah na zemljevidu označite kraj, denimo dom ali službo, in ga poimenujte. Ob prihodu dobite opomnik, če vas čakajo paketi za prevzem. Za opomnike pri prevzemnih točkah in shranjenih krajih dovolite obvestila in natančno lokacijo. Dostop »Vedno« je izbiren."
       },
       {
         "q": "Ali lahko prevzemam pakete bližnje osebe? (Pro)",
@@ -109,7 +109,7 @@
       },
       {
         "q": "Kaj vključuje Multi Parcels Pro?",
-        "a": "Pro doda več številk in povezav. Brezplačno sledite paketom z 1 številko, do 3 povezavami z dostavnimi službami in opomniki glede na lokacijo. Naročnina Pro je izbirna. Če ste upravičeni do ponudbe, je prvih 14 dni brezplačnih. Nato Apple zaračuna mesečno ali letno glede na paket. Za preprečitev podaljšanja prekličite naročnino v računu Apple vsaj 24 ur pred koncem obdobja."
+        "a": "Brezplačna različica vključuje eno telefonsko številko, do tri povezave z dostavnimi službami, opomnike pri prevzemnih točkah in en shranjen kraj. Pro doda več številk, povezav in krajev z lastnimi imeni. Naročnina Pro je izbirna. Če ste upravičeni do ponudbe, je prvih 14 dni brezplačnih. Nato Apple zaračuna mesečno ali letno glede na paket. Za preprečitev podaljšanja prekličite naročnino v računu Apple vsaj 24 ur pred koncem obdobja."
       },
       {
         "q": "Prevoznik zahteva vnovično prijavo",
