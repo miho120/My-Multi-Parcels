@@ -151,5 +151,7 @@ class StoreAPI:
                 if attempt == 2:
                     raise StoreError(f"Nie udało się przesłać zrzutu {item['id']}.") from None
                 time.sleep(2 ** attempt)
-        # API Apple wymaga MD5 jako sumy kontrolnej przesłanego pliku.
+        if item["type"] == "appAssetLibraryImages":
+            return self.patch(item, {"uploaded": True})
+        # W starszym API zrzutów Apple wymaga MD5 jako sumy kontrolnej przesłanego pliku.
         return self.patch(item, {"uploaded": True, "sourceFileChecksum": hashlib.md5(content).hexdigest()})
