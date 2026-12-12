@@ -1,1 +1,1 @@
-seguir,tracking,rastrear,rastreio,localizar,envio,entrega,correio,estafeta,cacifo,recolha,polónia
+encomendas,tracking,rastrear,rastreio,localizar,envio,entrega,correio,estafeta,cacifo,polónia

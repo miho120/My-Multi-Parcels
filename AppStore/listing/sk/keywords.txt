@@ -1,1 +1,1 @@
-zásielok,zásielka,zásielku,balík,balíky,balíka,balíček,kuriér,doručenie,pošta,tracking,box,kód,stav
+zásielok,zásielka,zásielky,balík,sledovanie,balíka,balíček,kuriér,doručenie,pošta,tracking,box,kód

@@ -1,1 +1,1 @@
-pakettiseuranta,paketti,pakettien,lähetysseuranta,lähetysten,pakettiautomaatti,toimitus,tilaus,nouto
+pakettiseuranta,paketti,paketit,seuranta,lähetysseuranta,pakettiautomaatti,toimitus,tilaus,nouto
