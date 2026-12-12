@@ -66,6 +66,8 @@ public struct ParcelRowModel: Identifiable, Hashable, Sendable {
     public var isUnread: Bool
     public var hasCustomName: Bool
     public var eta: ETAEstimate?
+    /// Czas na odbiór paczki czekającej w punkcie — wiersz rysuje z niego pasek. Puste dla pozostałych paczek.
+    public var countdown: PickupCountdown? = nil
 
     /// Paczka udostępniona przez inną osobę (etykieta pokazuje jej numer).
     public var isShared: Bool { tags.contains(where: \.isShared) }
@@ -263,6 +265,7 @@ public enum ListOrganizer {
         var timeText: String?
         var timeKind = RowTimeKind.info
         var urgent = parcel.status == .exception
+        var countdown: PickupCountdown?
         if tracked.goneAt != nil, !parcel.status.isTerminal {
             timeText = L("Usunięta u przewoźnika")
             timeKind = .finished
@@ -277,14 +280,15 @@ public enum ListOrganizer {
                 }
             case .readyForPickup:
                 if let deadline = parcel.pickupDeadline {
-                    let hoursLeft = deadline.timeIntervalSince(now) / 3600
-                    urgent = hoursLeft <= 24
-                    if hoursLeft <= 0 {
+                    let left = deadline.timeIntervalSince(now)
+                    urgent = left <= PickupCountdown.endingWindow
+                    if left <= 0 {
                         timeText = L("Termin odbioru minął")
                     } else {
                         timeText = formatter.pickupDeadline(deadline, now: now)
                     }
                     timeKind = .deadline
+                    countdown = PickupCountdown(parcel: parcel)
                 } else if let stored = parcel.storedAt ?? parcel.statusChangedAt {
                     timeText = L("Czeka od \(formatter.relativeDay(stored, now: now))")
                 } else {
@@ -357,7 +361,8 @@ public enum ListOrganizer {
             isManual: tracked.isManual && tracked.accountIDs.isEmpty,
             isUnread: tracked.isUnread,
             hasCustomName: customName != nil,
-            eta: eta
+            eta: eta,
+            countdown: countdown
         )
 
         let searchParts: [String?] = [title, parcel.sender, parcel.recipient, parcel.trackingNumber, parcel.carrier.displayName,

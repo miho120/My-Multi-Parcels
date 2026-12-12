@@ -9,7 +9,9 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
 ## Co potrafi
 
 - **Lista paczek**: gęste, płaskie wiersze pogrupowane według statusu — znak przewoźnika,
-  nazwa, znak statusu, termin i kod odbioru widoczny od razu.
+  nazwa, znak statusu, termin i kod odbioru widoczny od razu. Paczka czekająca w punkcie ma pod spodem cienki
+  pasek czasu na odbiór (także w szczegółach, pod terminem): skraca się wraz z upływem czasu, a w ostatniej
+  dobie zmienia kolor z bursztynowego na czerwony.
 - **Paczki wysłane**: osobna lista „Wysłane” obok „Odbierane” — przesyłki nadane z Twoich kont u przewoźników
   oraz numery dodane ręcznie (zwroty, sprzedaż). Szczegóły niżej.
 - **Numery telefonów** z aliasem i kolorem (np. „Prywatny”, „Firma”) — znacznik z kolorową kropką przy każdej paczce;

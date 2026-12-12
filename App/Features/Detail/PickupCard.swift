@@ -189,6 +189,10 @@ struct PickupCard: View {
                     .font(DSFont.bodyStrong)
                     .foregroundStyle(detail.isUrgent ? DS.red : DS.text)
                     .contentTransition(.numericText())
+                if let countdown = detail.countdown {
+                    PickupCountdownBar(countdown: countdown, height: 4)
+                        .padding(.top, 7)
+                }
             }
         }
     }
