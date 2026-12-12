@@ -1,1 +1,1 @@
-tracking,rastrear,localizar,envio,entrega,correio,estafeta,cacifo,polónia,recolha,código,estado
+rastreio,tracking,rastrear,localizar,envio,entrega,correio,estafeta,cacifo,polónia,recolha,estado

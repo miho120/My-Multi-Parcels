@@ -1,1 +1,1 @@
-pedidos,rastrear,rastreo,localizar,tracking,entrega,taquilla,recoger,polonia,código,mensajería
+seguimiento,pedidos,rastrear,rastreo,localizar,tracking,entrega,taquilla,recoger,polonia,mensajería
