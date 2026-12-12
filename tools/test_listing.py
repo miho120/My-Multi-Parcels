@@ -114,6 +114,27 @@ class ListingTests(unittest.TestCase):
             api.patch.assert_called_once_with(item, {"name": "Multi Parcels: śledź paczki"})
             api.create.assert_not_called()
 
+    def test_texts_only_verifies_draft_without_touching_screens_and_links(self):
+        api = Mock()
+        api.app.return_value = {"id": "app", "attributes": {"primaryLocale": "pl"}}
+        version = {"id": "v", "type": "appStoreVersions",
+                   "attributes": {"versionString": "1.0", "appVersionState": "READY_FOR_REVIEW"}}
+        info = {"id": "info", "type": "appInfos", "attributes": {"state": "READY_FOR_REVIEW"}}
+        with tempfile.TemporaryDirectory() as work, patch.object(store, "FASTLANE", work + "/fastlane"), \
+                patch.object(store, "SHOTS", work + "/empty"), patch.object(listing, "EXPORT", Path(store.FASTLANE)):
+            store.command_export([])
+            locales = [name for group in store.STORE_LOCALES.values() for name in group]
+            current = [{"id": name, "attributes": {"locale": name}} for name in locales]
+            api.list.side_effect = [[version], [info], current, current]
+            api.patch.side_effect = lambda item, changes: {"attributes": changes}
+            self.assertEqual(listing.prepare(api, "1.0", texts_only=True), 0)
+            fields = [set(call.args[1]) for call in api.patch.call_args_list]
+            self.assertEqual(fields.count({"name", "subtitle"}), len(locales))
+            self.assertEqual(fields.count({"keywords", "description", "promotionalText"}), len(locales))
+            self.assertEqual(len(fields), 2 * len(locales))
+            api.create.assert_not_called()
+            api.upload.assert_not_called()
+
     def test_refuse_noneditable_versions(self):
         api = Mock()
         api.list.side_effect = [[{"attributes": {"versionString": "1.0", "appVersionState": "WAITING_FOR_REVIEW"}}],

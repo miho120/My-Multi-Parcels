@@ -227,4 +227,5 @@ for name in sys.argv[1:]:
   process.exit(problems.length && opts.check ? 1 : 0);
 }
 
-main().catch((error) => { console.error(error); process.exit(1); });
+module.exports = { context };
+if (require.main === module) main().catch((error) => { console.error(error); process.exit(1); });
