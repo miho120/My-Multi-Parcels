@@ -12,6 +12,20 @@ import ParcelKit
         #expect(ProPricing.savingsPercent(yearly: 60, monthly: 0) == nil)
     }
 
+    @Test func promotionComparedWithRegularPriceForTheSamePeriod() {
+        let year = ProPricing.LaunchPrice.yearly
+        let month = ProPricing.LaunchPrice.monthly
+        #expect(year.regular == 59.99 && year.promotional == 29.99)
+        #expect(month.regular == 9.99 && month.promotional == 5.99)
+        #expect(year.percent == 50)
+        #expect(month.percent == 40)
+        #expect(ProPricing.discountPercent(regular: 59.99, promotional: 30) == 49)
+        #expect(ProPricing.discountPercent(regular: 59.99, promotional: 59.99) == nil)
+        #expect(ProPricing.discountPercent(regular: 5.99, promotional: 9.99) == nil)
+        #expect(ProPricing.discountPercent(regular: 9.99, promotional: 0) == nil)
+        #expect(ProPricing.discountPercent(regular: .nan, promotional: 5.99) == nil)
+    }
+
     @Test func limitsAndDowngrade() async throws {
         let providers = [Carrier.inpost, .dpd, .dhl, .gls].map { FakeProvider($0) }
         let harness = Harness(providers: providers)
