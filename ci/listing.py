@@ -19,8 +19,10 @@ EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADAT
 INFO = {"name": "name", "subtitle": "subtitle", "privacyPolicyUrl": "privacy_url"}
 LISTING = {"description": "description", "keywords": "keywords", "supportUrl": "support_url",
            "promotionalText": "promotional_text"}
-# Apple przyjmuje aktualne wymiary iPhone'a 6,9" i iPada 13" w tych zestawach.
-SCREENS = {"APP_IPHONE_67": ("", 1320, 2868), "APP_IPAD_PRO_3GEN_129": ("ipad-", 2064, 2752)}
+DUO = "APP_IPHONE_DUO"
+SCREENS = {"APP_IPHONE_67": ("screenshots", "", 1320, 2868),
+           "APP_IPAD_PRO_3GEN_129": ("screenshots", "ipad-", 2064, 2752),
+           DUO: ("screenshots-duo", "", 2853, 2007)}
 
 
 def metadata(folder, fields):
@@ -31,17 +33,13 @@ def metadata(folder, fields):
     return attrs
 
 
-def read_files(folder, update):
-    fields = LISTING.copy()
-    if update:
-        fields["whatsNew"] = "release_notes"
-    if (folder / "marketing_url.txt").exists():
-        fields["marketingUrl"] = "marketing_url"
+def read_screens(locale, displays):
     screens = {}
-    for display, (prefix, width, height) in SCREENS.items():
-        files = sorted((EXPORT / "screenshots" / folder.name).glob(f"{prefix}[0-9][0-9]-*.png"))
-        if len(files) != 7:
-            raise StoreError(f"{folder.name}/{display} - wymagane 7 plansz, znaleziono {len(files)}")
+    for display in displays:
+        section, prefix, width, height = SCREENS[display]
+        files = sorted((EXPORT / section / locale).glob(f"{prefix}[0-9][0-9]-*.png"))
+        if [file.name[len(prefix):len(prefix)+2] for file in files] != [f"{i:02}" for i in range(1, 8)]:
+            raise StoreError(f"{locale}/{display} - wymagane plansze od 01 do 07, znaleziono {len(files)}")
         for path in files:
             with path.open("rb") as stream:
                 header = stream.read(26)
@@ -49,20 +47,36 @@ def read_files(folder, update):
                     or len(header) < 26 or header[25] != 2):
                 raise StoreError(f"{path.name} - oczekiwano PNG RGB {width} x {height}")
         screens[display] = files
-    return metadata(folder, INFO), metadata(folder, fields), screens
+    return screens
 
 
-def editable(api, app, number):
+def read_files(folder, update):
+    fields = LISTING.copy()
+    if update:
+        fields["whatsNew"] = "release_notes"
+    if (folder / "marketing_url.txt").exists():
+        fields["marketingUrl"] = "marketing_url"
+    return metadata(folder, INFO), metadata(folder, fields), read_screens(folder.name, SCREENS)
+
+
+def editable_version(api, app, number, states):
     root = f"/v1/apps/{app['id']}"
     versions = api.list(root + "/appStoreVersions", {"filter[platform]": "IOS"})
     editable_versions = [item for item in versions if item["attributes"]["versionString"] == number
-                         and item["attributes"]["appVersionState"] in EDITABLE]
-    infos = [item for item in api.list(root + "/appInfos") if item["attributes"]["state"] in EDITABLE]
-    if len(editable_versions) != 1 or len(infos) != 1:
-        raise StoreError(f"Brak jednoznacznej edytowalnej wersji iOS {number} lub informacji o aplikacji.")
+                         and item["attributes"]["appVersionState"] in states]
+    if len(editable_versions) != 1:
+        raise StoreError(f"Brak jednoznacznej edytowalnej wersji iOS {number}.")
     update = any(item["attributes"]["appVersionState"] in {"READY_FOR_DISTRIBUTION", "REPLACED_WITH_NEW_VERSION"}
                  for item in versions)
-    return infos[0], editable_versions[0], update
+    return editable_versions[0], update
+
+
+def editable(api, app, number):
+    version, update = editable_version(api, app, number, EDITABLE)
+    infos = [item for item in api.list(f"/v1/apps/{app['id']}/appInfos") if item["attributes"]["state"] in EDITABLE]
+    if len(infos) != 1:
+        raise StoreError("Brak jednoznacznej edytowalnej informacji o aplikacji.")
+    return infos[0], version, update
 
 
 def localize(api, parent, locale, fields):
@@ -133,9 +147,11 @@ def replace_reminders(api, group, path, files, existing):
     return desired
 
 
-def upload_set(api, group, files):
+def upload_set(api, group, files, *, migrate_reminders=True):
     path = f"/v1/appScreenshotSets/{group['id']}/appScreenshots"
-    existing = replace_reminders(api, group, path, files, api.list(path))
+    existing = api.list(path)
+    if migrate_reminders:
+        existing = replace_reminders(api, group, path, files, existing)
     # Nie nadpisuj ręcznie dobranych zdjęć. Wznów urwany eksport tylko po sprawdzeniu kolejności i treści.
     if len(existing) > len(files):
         raise StoreError("Istnieje dłuższa galeria, pozostawiono ją bez zmian.")
@@ -177,7 +193,7 @@ def upload_locale(work):
         try:
             group = by_display.get(display) or api.create("appScreenshotSets", {"screenshotDisplayType": display},
                                                          appStoreVersionLocalization=localized)
-            upload_set(api, group, files)
+            upload_set(api, group, files, migrate_reminders=display != DUO)
             print(f"{locale} {display} - potwierdzono {len(files)} plansz", flush=True)
         except (OSError, StoreError) as exc:
             errors.append(f"{locale} {display}: {exc}")
@@ -210,8 +226,31 @@ def update_names(api, info, version, folders):
     return 0
 
 
-def prepare(api, number, names_only=False):
+def upload_jobs(jobs, report):
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for errors in pool.map(upload_locale, jobs):
+            for message in errors:
+                report.error(message)
+    return int(bool(report.errors))
+
+
+def upload_duo(api, app, number):
+    """Wyłącznie galerie Duo w istniejących lokalizacjach. Sprawdź całość przed pierwszym zapisem."""
+    version, _ = editable_version(api, app, number, EDITABLE | {"READY_FOR_REVIEW"})
+    items = api.list(f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations")
+    existing = {item["attributes"]["locale"]: item for item in items}
+    locales = {folder.name for folder in (EXPORT / "screenshots-duo").iterdir() if folder.is_dir()}
+    if len(locales) != 20 or not locales.issubset(existing):
+        raise StoreError("Wymagany komplet galerii Duo dla 20 istniejących lokalizacji. "
+                         f"Brak w Apple: {sorted(locales - existing.keys())}. W eksporcie: {len(locales)}.")
+    jobs = [(locale, existing[locale], read_screens(locale, [DUO])) for locale in sorted(locales)]
+    return upload_jobs(jobs, asc.Report())
+
+
+def prepare(api, number, names_only=False, duo_only=False):
     app = api.app(os.environ.get("APP_BUNDLE_ID") or asc.DEFAULT_BUNDLE_ID)
+    if duo_only:
+        return upload_duo(api, app, number)
     info, version, update = editable(api, app, number)
     folders = [p for p in (EXPORT / "metadata").iterdir() if p.is_dir()]
     priority = [app["attributes"]["primaryLocale"], "pl", "en-GB", "en-US"]
@@ -235,20 +274,18 @@ def prepare(api, number, names_only=False):
                 report.warning(f"Apple nie przyjmuje {locale}. {exc}")
             else:
                 report.error(f"{locale}: {exc}")
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        for errors in pool.map(upload_locale, jobs):
-            for message in errors:
-                report.error(message)
-    return int(bool(report.errors))
+    return upload_jobs(jobs, report)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", required=True)
-    parser.add_argument("--names-only", action="store_true")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--names-only", action="store_true")
+    scope.add_argument("--duo-only", action="store_true")
     args = parser.parse_args()
     try:
-        sys.exit(prepare(StoreAPI.from_env(), args.version, args.names_only))
+        sys.exit(prepare(StoreAPI.from_env(), args.version, args.names_only, args.duo_only))
     except (OSError, ValueError, StoreError) as error:
         asc.Report().error(str(error))
         sys.exit(1)
