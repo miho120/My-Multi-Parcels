@@ -1012,7 +1012,10 @@
     "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS monitorizează zona chiar și când aplicația este închisă. Este suficient accesul la localizarea precisă în timpul utilizării aplicației. Poți alege și „Întotdeauna”.",
     "%@% mniej": "Reducere de %@%",
     "Cena regularna: %@": "Preț standard: %@",
-    "Oferta na start": "Ofertă introductivă"
+    "Oferta na start": "Ofertă introductivă",
+    "Do %@ dla nowych subskrybentów.": "Pentru abonații noi până la %@.",
+    "Zachowasz tę cenę przy kolejnych odnowieniach.": "Veți păstra acest preț la următoarele reînnoiri.",
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Oferta s-a schimbat. Verifică termenii și alege din nou un abonament."
   },
   "plurals": {
     "accounts": {

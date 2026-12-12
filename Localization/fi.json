@@ -1012,7 +1012,10 @@
     "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS seuraa aluetta myös sovelluksen ollessa suljettuna. Tarkan sijainnin käyttö sovellusta käytettäessä riittää. Voit halutessasi valita myös ”Aina”.",
     "%@% mniej": "%@ % alennusta",
     "Cena regularna: %@": "Normaalihinta: %@",
-    "Oferta na start": "Aloitustarjous"
+    "Oferta na start": "Aloitustarjous",
+    "Do %@ dla nowych subskrybentów.": "Uusille tilaajille %@ asti.",
+    "Zachowasz tę cenę przy kolejnych odnowieniach.": "Hinta pysyy samana, kun tilauksesi uusiutuu.",
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Tarjous on muuttunut. Tarkista ehdot ja valitse tilaus uudelleen."
   },
   "plurals": {
     "accounts": {

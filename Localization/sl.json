@@ -1012,7 +1012,10 @@
     "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS spremlja območje tudi po zaprtju aplikacije. Dovolj je dostop do natančne lokacije med uporabo aplikacije. Po želji lahko izbereš tudi »Vedno«.",
     "%@% mniej": "%@ % popusta",
     "Cena regularna: %@": "Redna cena: %@",
-    "Oferta na start": "Uvodna ponudba"
+    "Oferta na start": "Uvodna ponudba",
+    "Do %@ dla nowych subskrybentów.": "Za nove naročnike do %@.",
+    "Zachowasz tę cenę przy kolejnych odnowieniach.": "To ceno boste obdržali ob vsakem podaljšanju.",
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Ponudba se je spremenila. Preverite pogoje in znova izberite naročnino."
   },
   "plurals": {
     "accounts": {

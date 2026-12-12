@@ -252,6 +252,8 @@ Data nadania
 Verzenddatum
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Voor dit pakket is geen statusbron beschikbaar. Je kunt het volgen op de website van de vervoerder.
+Do %@ dla nowych subskrybentów.
+Voor nieuwe abonnees tot %@.
 Do %@ zapisanych miejsc
 Tot %@ bewaarde plekken
 Do nadania
@@ -834,6 +836,8 @@ Odśwież
 Ververs
 Oferta na start
 Introductieaanbieding
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+De aanbieding is gewijzigd. Controleer de voorwaarden en kies opnieuw een abonnement.
 Oferta wybrana
 Aanbieding gekozen
 Ogranicz animacje
@@ -1622,6 +1626,8 @@ Włączone
 Aan
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Over een week start deze versie van Multi Parcels niet meer. Installeer een nieuwe build vanuit Xcode.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+Je behoudt deze prijs bij elke verlenging.
 Zacznij od numeru telefonu
 Begin met een telefoonnummer
 Zacznij pisać adres i wybierz go z podpowiedzi.

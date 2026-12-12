@@ -252,6 +252,8 @@ Data nadania
 Ημερομηνία αποστολής
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Για αυτό το δέμα δεν υπάρχει διαθέσιμη πηγή κατάστασης. Μπορείτε να το ελέγξετε στον ιστότοπο του μεταφορέα.
+Do %@ dla nowych subskrybentów.
+Για νέους συνδρομητές έως %@.
 Do %@ zapisanych miejsc
 Έως %@ αποθηκευμένες τοποθεσίες
 Do nadania
@@ -834,6 +836,8 @@ Odśwież
 Ανανέωση
 Oferta na start
 Εισαγωγική προσφορά
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+Η προσφορά άλλαξε. Ελέγξτε τους όρους και επιλέξτε ξανά πρόγραμμα.
 Oferta wybrana
 Επιλέχθηκε προσφορά
 Ogranicz animacje
@@ -1622,6 +1626,8 @@ Włączone
 Ενεργές
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Σε μία εβδομάδα αυτή η έκδοση του Multi Parcels θα σταματήσει να ανοίγει. Εγκαταστήστε νέο build από το Xcode.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+Θα διατηρήσετε αυτή την τιμή σε κάθε ανανέωση.
 Zacznij od numeru telefonu
 Ξεκινήστε με έναν αριθμό τηλεφώνου
 Zacznij pisać adres i wybierz go z podpowiedzi.

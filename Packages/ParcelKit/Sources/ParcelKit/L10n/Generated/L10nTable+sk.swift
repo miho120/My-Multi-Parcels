@@ -252,6 +252,8 @@ Data nadania
 Dátum podania
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Pre túto zásielku nie je dostupný zdroj stavu. Skontrolujete ju na stránke dopravcu.
+Do %@ dla nowych subskrybentów.
+Pre nových predplatiteľov do %@.
 Do %@ zapisanych miejsc
 Až %@ uložených miest
 Do nadania
@@ -834,6 +836,8 @@ Odśwież
 Obnoviť
 Oferta na start
 Úvodná ponuka
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+Ponuka sa zmenila. Skontrolujte podmienky a vyberte si plán znova.
 Oferta wybrana
 Ponuka vybraná
 Ogranicz animacje
@@ -1622,6 +1626,8 @@ Włączone
 Zapnuté
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 O týždeň sa táto verzia Multi Parcels prestane spúšťať. Nahrajte nový build z Xcode.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+Pri ďalších obnoveniach predplatného vám táto cena zostane.
 Zacznij od numeru telefonu
 Začnite telefónnym číslom
 Zacznij pisać adres i wybierz go z podpowiedzi.

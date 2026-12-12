@@ -1012,7 +1012,10 @@
     "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "Az iOS az app bezárása után is figyeli a környéket. Elég, ha az app használata közben hozzáfér a pontos helyzetedhez. Ha szeretnéd, a „Mindig” lehetőséget is választhatod.",
     "%@% mniej": "%@% kedvezmény",
     "Cena regularna: %@": "Normál ár: %@",
-    "Oferta na start": "Bevezető ajánlat"
+    "Oferta na start": "Bevezető ajánlat",
+    "Do %@ dla nowych subskrybentów.": "Új előfizetőknek %@ napjáig.",
+    "Zachowasz tę cenę przy kolejnych odnowieniach.": "A későbbi megújításokkor is ez az ár marad érvényben.",
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Az ajánlat megváltozott. Ellenőrizd a feltételeket, és válassz újra csomagot."
   },
   "plurals": {
     "accounts": {

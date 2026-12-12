@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import ParcelAppCore
 import StoreKit
 import SwiftUI
 
@@ -8,6 +9,10 @@ import SwiftUI
 enum ProPlan: String, CaseIterable, Identifiable {
     case monthly
     case yearly
+
+    var launchPrice: ProPricing.LaunchPrice {
+        self == .yearly ? .yearly : .monthly
+    }
 
     var id: String { "com.miho120.MyMultiParcels.pro.\(rawValue)" }
 
@@ -20,7 +25,7 @@ enum ProPlan: String, CaseIterable, Identifiable {
 }
 
 enum ProResult {
-    case success, cancelled, pending, unavailable, failed, nothingToRestore
+    case success, cancelled, pending, unavailable, changed, failed, nothingToRestore
 }
 
 @MainActor
@@ -30,6 +35,7 @@ final class ProStore {
     private(set) var isBusy = false
     var hasPro: Bool { activePlan != nil }
 
+    private(set) var storefront: String?
     private var products: [ProPlan: Product] = [:]
     private var trials: Set<ProPlan> = []
     @ObservationIgnored var onAccessChange: ((Bool) -> Void)?
@@ -106,6 +112,7 @@ final class ProStore {
             available[plan] = product
             if await offersTrial(product) { eligible.insert(plan) }
         }
+        storefront = await Storefront.current?.countryCode
         products = available
         trials = eligible
     }
@@ -119,15 +126,19 @@ final class ProStore {
         return await subscription.isEligibleForIntroOffer
     }
 
-    func purchase(_ plan: ProPlan, using purchase: PurchaseAction) async -> ProResult {
-        guard !isBusy, !hasPro, let product = products[plan] else { return .unavailable }
+    func purchase(_ plan: ProPlan, displayedPrice: Decimal, currency: String,
+                  trial: Bool, promotion: Bool, using purchase: PurchaseAction) async -> ProResult {
+        guard !isBusy, !hasPro else { return .unavailable }
         isBusy = true
         defer { isBusy = false }
-        // Po zmianie konta Apple nie rozpoczynaj płatnego zakupu z przycisku obiecującego próbę.
-        if hasTrial(for: plan), !(await offersTrial(product)) {
-            trials.removeAll()
-            return .unavailable
-        }
+        // Stary ekran nie może rozpocząć zakupu po innej cenie, np. po północy lub zmianie konta Apple.
+        guard let fresh = try? await Product.products(for: [plan.id]),
+              let product = fresh.first(where: plan.matches) else { return .unavailable }
+        guard product.price == displayedPrice, product.priceFormatStyle.currencyCode == currency,
+              await Storefront.current?.countryCode == storefront else { return .changed }
+        if trial, !(await offersTrial(product)) { return .changed }
+        if promotion, !plan.launchPrice.applies(price: product.price, currency: currency,
+                                                storefront: storefront, at: Date()) { return .changed }
         guard !hasPro else { return .success }
         do {
             switch try await purchase(product) {

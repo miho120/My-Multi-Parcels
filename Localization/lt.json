@@ -1012,7 +1012,10 @@
     "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "„iOS“ stebi vietovę net ir uždarius programėlę. Pakanka leisti pasiekti tikslią buvimo vietą naudojant programėlę. Jei nori, gali pasirinkti „Visada“.",
     "%@% mniej": "%@ % nuolaida",
     "Cena regularna: %@": "Įprasta kaina: %@",
-    "Oferta na start": "Pradinis pasiūlymas"
+    "Oferta na start": "Pradinis pasiūlymas",
+    "Do %@ dla nowych subskrybentów.": "Naujiems prenumeratoriams iki %@.",
+    "Zachowasz tę cenę przy kolejnych odnowieniach.": "Ši kaina išliks ir vėliau pratęsiant prenumeratą.",
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Pasiūlymas pasikeitė. Peržiūrėkite sąlygas ir dar kartą pasirinkite planą."
   },
   "plurals": {
     "accounts": {

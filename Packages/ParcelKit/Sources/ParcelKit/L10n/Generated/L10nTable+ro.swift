@@ -252,6 +252,8 @@ Data nadania
 Data expedierii
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Pentru acest colet nu există o sursă de status disponibilă. Îl puteți verifica pe site-ul transportatorului.
+Do %@ dla nowych subskrybentów.
+Pentru abonații noi până la %@.
 Do %@ zapisanych miejsc
 Până la %@ locuri salvate
 Do nadania
@@ -834,6 +836,8 @@ Odśwież
 Reîmprospătați
 Oferta na start
 Ofertă introductivă
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+Oferta s-a schimbat. Verifică termenii și alege din nou un abonament.
 Oferta wybrana
 Ofertă aleasă
 Ogranicz animacje
@@ -1622,6 +1626,8 @@ Włączone
 Activat
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Peste o săptămână, această versiune Multi Parcels nu va mai porni. Instalați un build nou din Xcode.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+Veți păstra acest preț la următoarele reînnoiri.
 Zacznij od numeru telefonu
 Începeți cu numărul de telefon
 Zacznij pisać adres i wybierz go z podpowiedzi.

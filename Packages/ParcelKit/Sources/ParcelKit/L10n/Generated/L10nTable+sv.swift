@@ -252,6 +252,8 @@ Data nadania
 Avsändningsdatum
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Det finns ingen statuskälla för det här paketet. Du kan följa det på transportörens webbplats.
+Do %@ dla nowych subskrybentów.
+För nya prenumeranter fram till %@.
 Do %@ zapisanych miejsc
 Upp till %@ sparade platser
 Do nadania
@@ -834,6 +836,8 @@ Odśwież
 Uppdatera
 Oferta na start
 Introduktionserbjudande
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+Erbjudandet har ändrats. Kontrollera villkoren och välj abonnemang igen.
 Oferta wybrana
 Erbjudande valt
 Ogranicz animacje
@@ -1622,6 +1626,8 @@ Włączone
 På
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Om en vecka slutar den här versionen av Multi Parcels att starta. Installera ett nytt bygge från Xcode.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+Du behåller priset när prenumerationen förnyas.
 Zacznij od numeru telefonu
 Börja med ett telefonnummer
 Zacznij pisać adres i wybierz go z podpowiedzi.

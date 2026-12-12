@@ -252,6 +252,8 @@ Data nadania
 Saatmise kuupäev
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Selle paki oleku jaoks pole ühtegi allikat saadaval. Saad seda kontrollida vedaja veebilehel.
+Do %@ dla nowych subskrybentów.
+Uutele tellijatele kuni %@.
 Do %@ zapisanych miejsc
 Kuni %@ salvestatud kohta
 Do nadania
@@ -834,6 +836,8 @@ Odśwież
 Värskenda
 Oferta na start
 Tutvumispakkumine
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+Pakkumine on muutunud. Vaata tingimused üle ja vali pakett uuesti.
 Oferta wybrana
 Pakkumine valitud
 Ogranicz animacje
@@ -1622,6 +1626,8 @@ Włączone
 Sees
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Nädala pärast see Multi Parcelsi versioon enam ei käivitu. Paigalda Xcode’ist uus järk.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+See hind jääb kehtima ka tellimuse pikenemisel.
 Zacznij od numeru telefonu
 Alusta telefoninumbrist
 Zacznij pisać adres i wybierz go z podpowiedzi.

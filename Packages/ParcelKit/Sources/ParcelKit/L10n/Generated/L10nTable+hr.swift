@@ -252,6 +252,8 @@ Data nadania
 Datum slanja
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Za ovaj paket nema dostupnog izvora statusa. Možete ga provjeriti na stranici prijevoznika.
+Do %@ dla nowych subskrybentów.
+Za nove pretplatnike do %@.
 Do %@ zapisanych miejsc
 Do %@ spremljenih mjesta
 Do nadania
@@ -834,6 +836,8 @@ Odśwież
 Osvježi
 Oferta na start
 Uvodna ponuda
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+Ponuda se promijenila. Provjerite uvjete i ponovno odaberite plan.
 Oferta wybrana
 Ponuda odabrana
 Ogranicz animacje
@@ -1622,6 +1626,8 @@ Włączone
 Uključeno
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Za tjedan dana ova verzija aplikacije Multi Parcels prestat će se pokretati. Instalirajte novi build iz Xcodea.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+Ovu ćete cijenu zadržati pri svakoj obnovi pretplate.
 Zacznij od numeru telefonu
 Počnite s telefonskim brojem
 Zacznij pisać adres i wybierz go z podpowiedzi.

@@ -1012,7 +1012,10 @@
     "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "Το iOS παρακολουθεί την περιοχή ακόμα κι όταν η εφαρμογή είναι κλειστή. Αρκεί η πρόσβαση στην ακριβή τοποθεσία κατά τη χρήση της εφαρμογής. Αν θέλεις, μπορείς να επιλέξεις «Πάντα».",
     "%@% mniej": "Έκπτωση %@%",
     "Cena regularna: %@": "Κανονική τιμή: %@",
-    "Oferta na start": "Εισαγωγική προσφορά"
+    "Oferta na start": "Εισαγωγική προσφορά",
+    "Do %@ dla nowych subskrybentów.": "Για νέους συνδρομητές έως %@.",
+    "Zachowasz tę cenę przy kolejnych odnowieniach.": "Θα διατηρήσετε αυτή την τιμή σε κάθε ανανέωση.",
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Η προσφορά άλλαξε. Ελέγξτε τους όρους και επιλέξτε ξανά πρόγραμμα."
   },
   "plurals": {
     "accounts": {

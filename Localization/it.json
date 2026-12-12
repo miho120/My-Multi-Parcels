@@ -1012,7 +1012,10 @@
     "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS controlla la zona anche quando l’app è chiusa. Basta consentire l’accesso alla posizione esatta durante l’uso dell’app. Se vuoi, puoi anche scegliere “Sempre”.",
     "%@% mniej": "Sconto del %@%",
     "Cena regularna: %@": "Prezzo standard: %@",
-    "Oferta na start": "Offerta iniziale"
+    "Oferta na start": "Offerta iniziale",
+    "Do %@ dla nowych subskrybentów.": "Per i nuovi abbonati fino al %@.",
+    "Zachowasz tę cenę przy kolejnych odnowieniach.": "Manterrai questo prezzo ai rinnovi successivi.",
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "L’offerta è cambiata. Controlla le condizioni e scegli di nuovo un piano."
   },
   "plurals": {
     "accounts": {

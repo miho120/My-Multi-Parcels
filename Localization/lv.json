@@ -1012,7 +1012,10 @@
     "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS uzrauga apkārtni arī tad, kad lietotne ir aizvērta. Pietiek ar piekļuvi precīzai atrašanās vietai lietotnes izmantošanas laikā. Ja vēlies, vari izvēlēties arī “Vienmēr”.",
     "%@% mniej": "%@ % atlaide",
     "Cena regularna: %@": "Parastā cena: %@",
-    "Oferta na start": "Ievadpiedāvājums"
+    "Oferta na start": "Ievadpiedāvājums",
+    "Do %@ dla nowych subskrybentów.": "Jauniem abonentiem līdz %@.",
+    "Zachowasz tę cenę przy kolejnych odnowieniach.": "Šī cena saglabāsies arī turpmākajās abonementa atjaunošanas reizēs.",
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Piedāvājums ir mainījies. Pārbaudiet nosacījumus un vēlreiz izvēlieties plānu."
   },
   "plurals": {
     "accounts": {

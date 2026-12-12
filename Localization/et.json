@@ -1012,7 +1012,10 @@
     "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS jälgib piirkonda ka siis, kui rakendus on suletud. Piisab täpse asukoha lubamisest rakenduse kasutamise ajal. Soovi korral võid valida ka „Alati“.",
     "%@% mniej": "%@% soodsam",
     "Cena regularna: %@": "Tavahind: %@",
-    "Oferta na start": "Tutvumispakkumine"
+    "Oferta na start": "Tutvumispakkumine",
+    "Do %@ dla nowych subskrybentów.": "Uutele tellijatele kuni %@.",
+    "Zachowasz tę cenę przy kolejnych odnowieniach.": "See hind jääb kehtima ka tellimuse pikenemisel.",
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Pakkumine on muutunud. Vaata tingimused üle ja vali pakett uuesti."
   },
   "plurals": {
     "accounts": {

@@ -252,6 +252,8 @@ Data nadania
 Versanddatum
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Für dieses Paket gibt es keine Statusquelle. Du kannst es auf der Seite des Paketdienstes verfolgen.
+Do %@ dla nowych subskrybentów.
+Für neue Abonnenten bis %@.
 Do %@ zapisanych miejsc
 Bis zu %@ gespeicherte Orte
 Do nadania
@@ -834,6 +836,8 @@ Odśwież
 Aktualisieren
 Oferta na start
 Einführungsangebot
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+Das Angebot hat sich geändert. Prüfe die Bedingungen und wähle erneut einen Tarif.
 Oferta wybrana
 Angebot ausgewählt
 Ogranicz animacje
@@ -1622,6 +1626,8 @@ Włączone
 Ein
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 In einer Woche startet diese Version von Multi Parcels nicht mehr. Installiere einen neuen Build aus Xcode.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+Bei jeder Verlängerung behältst du diesen Preis.
 Zacznij od numeru telefonu
 Beginne mit deiner Telefonnummer
 Zacznij pisać adres i wybierz go z podpowiedzi.

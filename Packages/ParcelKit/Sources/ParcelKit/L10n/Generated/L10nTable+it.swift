@@ -252,6 +252,8 @@ Data nadania
 Data di spedizione
 Dla tej paczki nie ma dostępnego źródła statusu. Sprawdzisz ją na stronie przewoźnika.
 Per questo pacco lo stato non è disponibile da nessuna fonte. Puoi controllarlo sul sito del corriere.
+Do %@ dla nowych subskrybentów.
+Per i nuovi abbonati fino al %@.
 Do %@ zapisanych miejsc
 Fino a %@ luoghi salvati
 Do nadania
@@ -834,6 +836,8 @@ Odśwież
 Aggiorna
 Oferta na start
 Offerta iniziale
+Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.
+L’offerta è cambiata. Controlla le condizioni e scegli di nuovo un piano.
 Oferta wybrana
 Offerta selezionata
 Ogranicz animacje
@@ -1622,6 +1626,8 @@ Włączone
 Sì
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Tra una settimana questa versione di Multi Parcels non si avvierà più. Installa una nuova build da Xcode.
+Zachowasz tę cenę przy kolejnych odnowieniach.
+Manterrai questo prezzo ai rinnovi successivi.
 Zacznij od numeru telefonu
 Inizia dal numero di telefono
 Zacznij pisać adres i wybierz go z podpowiedzi.

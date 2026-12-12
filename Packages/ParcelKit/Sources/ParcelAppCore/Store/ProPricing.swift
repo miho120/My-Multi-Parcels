@@ -14,6 +14,18 @@ public enum ProPricing {
         public static let yearly = Self(regular: 5999, promotional: 2999)
         public static let monthly = Self(regular: 999, promotional: 599)
 
+        /// Pierwszy dzień cen regularnych w polskim sklepie. Tak samo jak STANDARD_FROM w ci/promotion.py.
+        public static let regularFrom: Date = {
+            var calendar = Calendar(identifier: .gregorian)
+            guard let zone = TimeZone(identifier: "Europe/Warsaw") else { return .distantPast }
+            calendar.timeZone = zone
+            return calendar.date(from: DateComponents(year: 2027, month: 2, day: 1)) ?? .distantPast
+        }()
+
+        public func applies(price: Decimal, currency: String, storefront: String?, at date: Date) -> Bool {
+            storefront == "POL" && currency == "PLN" && date < Self.regularFrom && price == promotional
+        }
+
         public var percent: Int? {
             ProPricing.discountPercent(regular: regular, promotional: promotional)
         }

@@ -26,6 +26,20 @@ import ParcelKit
         #expect(ProPricing.discountPercent(regular: .nan, promotional: 5.99) == nil)
     }
 
+    @Test func launchOfferRequiresExactPolishStoreKitPriceBeforeMidnightInWarsaw() throws {
+        let start = try #require(ISO8601DateFormatter().date(from: "2027-01-31T23:00:00Z"))
+        #expect(ProPricing.LaunchPrice.regularFrom == start)
+        let before = start.addingTimeInterval(-1)
+        for plan in [ProPricing.LaunchPrice.monthly, .yearly] {
+            #expect(plan.applies(price: plan.promotional, currency: "PLN", storefront: "POL", at: before))
+            #expect(!plan.applies(price: plan.promotional, currency: "PLN", storefront: "POL", at: start))
+            #expect(!plan.applies(price: plan.regular, currency: "PLN", storefront: "POL", at: before))
+            #expect(!plan.applies(price: plan.promotional, currency: "EUR", storefront: "POL", at: before))
+            #expect(!plan.applies(price: plan.promotional, currency: "PLN", storefront: "USA", at: before))
+            #expect(!plan.applies(price: plan.promotional, currency: "PLN", storefront: nil, at: before))
+        }
+    }
+
     @Test func limitsAndDowngrade() async throws {
         let providers = [Carrier.inpost, .dpd, .dhl, .gls].map { FakeProvider($0) }
         let harness = Harness(providers: providers)
