@@ -95,6 +95,16 @@ struct ProSettingsCard: View {
     }
 }
 
+private extension ProPlan {
+    var launchPrice: ProPricing.LaunchPrice {
+        self == .yearly ? .yearly : .monthly
+    }
+
+    func rate(_ amount: String) -> String {
+        self == .yearly ? L("\(amount) rocznie") : L("\(amount) miesięcznie")
+    }
+}
+
 /// Tylko dane potrzebne do wyświetlenia planu. Cena pobrana przez StoreKit obejmuje cały okres.
 private struct PlanOffer: Identifiable {
     let id: ProPlan
@@ -102,13 +112,33 @@ private struct PlanOffer: Identifiable {
     let currency: String
     let displayPrice: String
     let hasTrial: Bool
+    var promotion: Promotion?
+
+    struct Promotion {
+        let title: String
+        let detail: String
+        let percent: Int
+    }
 
     var rate: String {
-        id == .yearly ? L("\(displayPrice) rocznie") : L("\(displayPrice) miesięcznie")
+        id.rate(displayPrice)
+    }
+
+    static func launch(plan: ProPlan, price: Decimal, currency: String,
+                       displayPrice: String, hasTrial: Bool, isAvailable: Bool,
+                       style: Decimal.FormatStyle.Currency) -> PlanOffer {
+        var row = PlanOffer(id: plan, price: price, currency: currency,
+                            displayPrice: displayPrice, hasTrial: hasTrial)
+        let terms = plan.launchPrice
+        guard isAvailable, currency == "PLN", price == terms.promotional,
+              let percent = terms.percent else { return row }
+        let regular = plan.rate(terms.regular.formatted(style))
+        row.promotion = Promotion(title: row.rate, detail: L("Cena regularna: \(regular)"), percent: percent)
+        return row
     }
 
     func saving(comparedTo monthly: PlanOffer?) -> String? {
-        guard id == .yearly, let monthly, monthly.currency == currency,
+        guard promotion == nil, id == .yearly, let monthly, monthly.promotion == nil, monthly.currency == currency,
               let percent = ProPricing.savingsPercent(yearly: price, monthly: monthly.price) else { return nil }
         return L("Oszczędzasz \(percent)% w porównaniu z planem miesięcznym")
     }
@@ -146,10 +176,13 @@ struct ProPaywall: View {
     private var offers: [PlanOffer] {
         #if DEBUG && targetEnvironment(simulator)
         if isScreenshot {
-            return [
-                PlanOffer(id: .yearly, price: 29.99, currency: "PLN", displayPrice: "29,99 zł", hasTrial: true),
-                PlanOffer(id: .monthly, price: 5.99, currency: "PLN", displayPrice: "5,99 zł", hasTrial: true)
-            ]
+            let style = Decimal.FormatStyle.Currency(code: "PLN", locale: Locale(identifier: "pl_PL"))
+            return [ProPlan.yearly, .monthly].map { plan in
+                let price = plan.launchPrice.promotional
+                return PlanOffer.launch(plan: plan, price: price, currency: "PLN",
+                                        displayPrice: price.formatted(style), hasTrial: true,
+                                        isAvailable: true, style: style)
+            }
         }
         #endif
         return [ProPlan.yearly, .monthly].compactMap { plan in
@@ -270,6 +303,12 @@ struct ProPaywall: View {
                 ProgressView()
             } else if let choice = plans.first(where: { $0.id == selected }) ?? plans.first {
                 let monthly = plans.first { $0.id == .monthly }
+                if choice.promotion != nil {
+                    Label(L("Oferta na start"), systemImage: "tag.fill")
+                        .font(DSFont.bodyStrong)
+                        .foregroundStyle(DS.accent)
+                        .accessibilityAddTraits(.isHeader)
+                }
                 ForEach(plans) { plan in
                     planButton(plan, selected: plan.id == choice.id, saving: plan.saving(comparedTo: monthly))
                 }
@@ -330,6 +369,48 @@ struct ProPaywall: View {
         .selectionHaptics(trigger: selected)
     }
 
+    // Pierwsza i kolejna płatność mają taki sam okres. Porównanie z dwunastoma
+    // miesiącami zostaje tylko dla planów bez oferty na start.
+    @ViewBuilder
+    private func planPrice(_ plan: PlanOffer, saving: String?) -> some View {
+        if let offer = plan.promotion {
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+                : AnyLayout(HStackLayout(spacing: 8))
+            layout {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(offer.title)
+                        .font(DSFont.heading)
+                        .foregroundStyle(DS.text)
+                    Text(offer.detail)
+                        .font(DSFont.bodyStrong)
+                        .foregroundStyle(DS.text2)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Text(verbatim: "−\(offer.percent)%")
+                    .font(DSFont.bodyStrong.monospacedDigit())
+                    .fixedSize()
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 5)
+                    .foregroundStyle(DS.accent)
+                    .background(DS.accent.opacity(0.1), in: Capsule())
+                    .accessibilityLabel(Text(L("\(offer.percent)% mniej")))
+            }
+        } else {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(plan.rate).font(DSFont.heading)
+                if let saving {
+                    Text(saving)
+                        .font(DSFont.secondaryStrong)
+                        .foregroundStyle(DS.accent)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
     private func planButton(_ plan: PlanOffer, selected: Bool, saving: String?) -> some View {
         let shape = RoundedRectangle(cornerRadius: DS.radius, style: .continuous)
         return Button {
@@ -343,17 +424,8 @@ struct ProPaywall: View {
                     .font(.title3)
                     .foregroundStyle(selected ? DS.accent : DS.text2)
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(plan.rate).font(DSFont.heading)
-                    if let saving {
-                        Text(saving)
-                            .font(DSFont.secondaryStrong)
-                            .foregroundStyle(DS.accent)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                .multilineTextAlignment(.leading)
-                Spacer(minLength: 0)
+                planPrice(plan, saving: saving)
+                    .multilineTextAlignment(.leading)
             }
             .padding(14)
             .background(selected ? DS.accent.opacity(0.08) : DS.surface, in: shape)
@@ -364,6 +436,7 @@ struct ProPaywall: View {
         }
         .buttonStyle(.plain)
         .disabled(pro.isBusy)
+        .accessibilityElement(children: .combine)
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 

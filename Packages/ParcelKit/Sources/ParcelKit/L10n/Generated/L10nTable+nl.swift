@@ -30,6 +30,8 @@ extension L10nTables {
 Log opnieuw in bij %@
 %@ wymagają ponownego logowania
 Log opnieuw in bij %@
+%@% mniej
+%@% korting
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Nummer: %@. Dit is de echte website van de vervoerder: je wachtwoord komt niet bij de app terecht.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Fouten / HTTP-verzoeken
 Cała lista aktywnych
 Alle actieve pakketten
+Cena regularna: %@
+Normale prijs: %@
 Ciemny
 Donker
 Co jest na liście
@@ -828,6 +832,8 @@ Odwrócona kolejność
 Omgekeerde volgorde
 Odśwież
 Ververs
+Oferta na start
+Introductieaanbieding
 Oferta wybrana
 Aanbieding gekozen
 Ogranicz animacje

@@ -30,6 +30,8 @@ extension L10nTables {
 %@: απαιτείται νέα σύνδεση
 %@ wymagają ponownego logowania
 %@: απαιτείται νέα σύνδεση
+%@% mniej
+Έκπτωση %@%
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Αριθμός: %@. Αυτή είναι η επίσημη σελίδα του μεταφορέα: το συνθηματικό δεν φτάνει στην εφαρμογή.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Σφάλματα / αιτήματα HTTP
 Cała lista aktywnych
 Όλη η λίστα ενεργών
+Cena regularna: %@
+Κανονική τιμή: %@
 Ciemny
 Σκούρο
 Co jest na liście
@@ -828,6 +832,8 @@ Odwrócona kolejność
 Αντίστροφη σειρά
 Odśwież
 Ανανέωση
+Oferta na start
+Εισαγωγική προσφορά
 Oferta wybrana
 Επιλέχθηκε προσφορά
 Ogranicz animacje

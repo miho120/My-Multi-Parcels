@@ -1009,7 +1009,10 @@
     "Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.": "Præcis lokalitet, mens du bruger appen, er nok. Tilladelsen ”Altid” er valgfri.",
     "W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.": "I gratisversionen er det første sted aktivt. De øvrige steder forbliver gemt.",
     "Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.": "Du får en påmindelse i nærheden af et afhentningssted eller et sted, du vælger. Gemte adresser bliver på denne enhed.",
-    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS holder øje med området, selv når appen er lukket. Det er nok at give adgang til præcis lokalitet, når du bruger appen. Du kan også vælge ”Altid”."
+    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS holder øje med området, selv når appen er lukket. Det er nok at give adgang til præcis lokalitet, når du bruger appen. Du kan også vælge ”Altid”.",
+    "%@% mniej": "%@ % rabat",
+    "Cena regularna: %@": "Normalpris: %@",
+    "Oferta na start": "Introduktionstilbud"
   },
   "plurals": {
     "accounts": {

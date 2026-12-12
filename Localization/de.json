@@ -1009,7 +1009,10 @@
     "Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.": "Der genaue Standort beim Verwenden der App genügt. Die Erlaubnis „Immer“ ist optional.",
     "W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.": "In der kostenlosen Version ist der erste Ort aktiv. Alle weiteren Orte bleiben gespeichert.",
     "Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.": "Du erhältst eine Erinnerung in der Nähe eines Abholorts oder eines Ortes deiner Wahl. Gespeicherte Adressen bleiben auf diesem Gerät.",
-    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS überwacht die Umgebung auch bei geschlossener App. Der Zugriff auf den genauen Standort beim Verwenden der App reicht aus. Du kannst auch „Immer“ wählen."
+    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS überwacht die Umgebung auch bei geschlossener App. Der Zugriff auf den genauen Standort beim Verwenden der App reicht aus. Du kannst auch „Immer“ wählen.",
+    "%@% mniej": "%@ % günstiger",
+    "Cena regularna: %@": "Regulärer Preis: %@",
+    "Oferta na start": "Einführungsangebot"
   },
   "plurals": {
     "accounts": {

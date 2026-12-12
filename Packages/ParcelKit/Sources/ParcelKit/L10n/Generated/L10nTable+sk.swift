@@ -30,6 +30,8 @@ pred %@ min
 %@ vyžaduje opätovné prihlásenie
 %@ wymagają ponownego logowania
 %@ vyžadujú opätovné prihlásenie
+%@% mniej
+O %@ % menej
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Číslo: %@. Toto je originálna stránka dopravcu - heslo sa do aplikácie nedostane.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Chyby / požiadavky HTTP
 Cała lista aktywnych
 Celý zoznam aktívnych
+Cena regularna: %@
+Bežná cena: %@
 Ciemny
 Tmavý
 Co jest na liście
@@ -828,6 +832,8 @@ Odwrócona kolejność
 Opačné poradie
 Odśwież
 Obnoviť
+Oferta na start
+Úvodná ponuka
 Oferta wybrana
 Ponuka vybraná
 Ogranicz animacje

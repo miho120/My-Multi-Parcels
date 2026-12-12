@@ -30,6 +30,8 @@ extension L10nTables {
 %@ потребує повторного входу
 %@ wymagają ponownego logowania
 %@ потребують повторного входу
+%@% mniej
+На %@% дешевше
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Номер: %@. Це офіційний сайт перевізника: пароль не потрапляє до застосунку.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Помилки / запити HTTP
 Cała lista aktywnych
 Увесь список активних
+Cena regularna: %@
+Звичайна ціна: %@
 Ciemny
 Темна
 Co jest na liście
@@ -828,6 +832,8 @@ Odwrócona kolejność
 Зворотний порядок
 Odśwież
 Оновити
+Oferta na start
+Вступна пропозиція
 Oferta wybrana
 Пропозицію вибрано
 Ogranicz animacje

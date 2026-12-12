@@ -30,6 +30,8 @@ il y a %@ min
 %@ nécessite une reconnexion
 %@ wymagają ponownego logowania
 %@ nécessitent une reconnexion
+%@% mniej
+%@ % de réduction
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Numéro : %@. C’est le site officiel du transporteur : votre mot de passe n’est pas transmis à l’app.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Erreurs / requêtes HTTP
 Cała lista aktywnych
 Tous les colis actifs
+Cena regularna: %@
+Tarif normal : %@
 Ciemny
 Sombre
 Co jest na liście
@@ -828,6 +832,8 @@ Odwrócona kolejność
 Ordre inversé
 Odśwież
 Actualiser
+Oferta na start
+Offre de lancement
 Oferta wybrana
 Offre sélectionnée
 Ogranicz animacje

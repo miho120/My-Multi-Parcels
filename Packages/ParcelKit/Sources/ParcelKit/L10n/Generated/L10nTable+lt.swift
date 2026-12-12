@@ -30,6 +30,8 @@ prieš %@ min.
 %@: reikia prisijungti iš naujo
 %@ wymagają ponownego logowania
 %@: reikia prisijungti iš naujo
+%@% mniej
+%@ % nuolaida
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Numeris: %@. Tai tikroji vežėjo svetainė, todėl slaptažodis programos nepasiekia.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Klaidos / HTTP užklausos
 Cała lista aktywnych
 Visas aktyvių siuntų sąrašas
+Cena regularna: %@
+Įprasta kaina: %@
 Ciemny
 Tamsi
 Co jest na liście
@@ -828,6 +832,8 @@ Odwrócona kolejność
 Atvirkštinė tvarka
 Odśwież
 Atnaujinti
+Oferta na start
+Pradinis pasiūlymas
 Oferta wybrana
 Pasiūlymas pasirinktas
 Ogranicz animacje

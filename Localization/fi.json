@@ -1009,7 +1009,10 @@
     "Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.": "Tarkka sijainti sovellusta käytettäessä riittää. Lupa ”Aina” on valinnainen.",
     "W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.": "Ilmaisversiossa ensimmäinen paikka on käytössä. Muut paikat säilyvät tallessa.",
     "Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.": "Saat muistutuksen noutopisteen tai valitsemasi paikan lähellä. Tallennetut osoitteet pysyvät tällä laitteella.",
-    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS seuraa aluetta myös sovelluksen ollessa suljettuna. Tarkan sijainnin käyttö sovellusta käytettäessä riittää. Voit halutessasi valita myös ”Aina”."
+    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS seuraa aluetta myös sovelluksen ollessa suljettuna. Tarkan sijainnin käyttö sovellusta käytettäessä riittää. Voit halutessasi valita myös ”Aina”.",
+    "%@% mniej": "%@ % alennusta",
+    "Cena regularna: %@": "Normaalihinta: %@",
+    "Oferta na start": "Aloitustarjous"
   },
   "plurals": {
     "accounts": {

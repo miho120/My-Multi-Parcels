@@ -30,6 +30,8 @@ extension L10nTables {
 %@: újra be kell jelentkezni
 %@ wymagają ponownego logowania
 %@: újra be kell jelentkezni
+%@% mniej
+%@% kedvezmény
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Szám: %@. Ez a futárcég eredeti webhelye, a jelszó nem kerül az appba.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Hibák / HTTP-kérések
 Cała lista aktywnych
 Az aktív csomagok teljes listája
+Cena regularna: %@
+Normál ár: %@
 Ciemny
 Sötét
 Co jest na liście
@@ -828,6 +832,8 @@ Odwrócona kolejność
 Fordított sorrend
 Odśwież
 Frissítés
+Oferta na start
+Bevezető ajánlat
 Oferta wybrana
 Ajánlat kiválasztva
 Ogranicz animacje

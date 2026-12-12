@@ -1009,7 +1009,10 @@
     "Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.": "Exakt plats när du använder appen räcker. Behörigheten ”Alltid” är valfri.",
     "W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.": "I gratisversionen är den första platsen aktiv. Övriga platser finns kvar.",
     "Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.": "Du får en påminnelse nära ett utlämningsställe eller en plats du väljer. Sparade adresser stannar på den här enheten.",
-    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS bevakar området även när appen är stängd. Det räcker med tillgång till exakt plats när appen används. Du kan också välja ”Alltid”."
+    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS bevakar området även när appen är stängd. Det räcker med tillgång till exakt plats när appen används. Du kan också välja ”Alltid”.",
+    "%@% mniej": "%@ % rabatt",
+    "Cena regularna: %@": "Ordinarie pris: %@",
+    "Oferta na start": "Introduktionserbjudande"
   },
   "plurals": {
     "accounts": {

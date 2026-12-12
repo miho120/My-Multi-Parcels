@@ -1009,7 +1009,10 @@
     "Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.": "Dovoljna je precizna lokacija tijekom upotrebe aplikacije. Dopuštenje „Uvijek” nije obavezno.",
     "W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.": "U besplatnoj verziji aktivno je prvo mjesto. Ostala mjesta ostaju spremljena.",
     "Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.": "Dobit ćeš podsjetnik u blizini mjesta preuzimanja ili mjesta koje odabereš. Spremljene adrese ostaju na ovom uređaju.",
-    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS nadzire područje i kad je aplikacija zatvorena. Dovoljan je pristup preciznoj lokaciji tijekom upotrebe aplikacije. Ako želiš, možeš odabrati i „Uvijek”."
+    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS nadzire područje i kad je aplikacija zatvorena. Dovoljan je pristup preciznoj lokaciji tijekom upotrebe aplikacije. Ako želiš, možeš odabrati i „Uvijek”.",
+    "%@% mniej": "%@ % popusta",
+    "Cena regularna: %@": "Redovna cijena: %@",
+    "Oferta na start": "Uvodna ponuda"
   },
   "plurals": {
     "accounts": {

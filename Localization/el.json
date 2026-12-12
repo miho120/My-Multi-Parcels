@@ -1009,7 +1009,10 @@
     "Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.": "Αρκεί η ακριβής τοποθεσία κατά τη χρήση της εφαρμογής. Η άδεια «Πάντα» είναι προαιρετική.",
     "W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.": "Στη δωρεάν έκδοση είναι ενεργή η πρώτη τοποθεσία. Οι υπόλοιπες παραμένουν αποθηκευμένες.",
     "Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.": "Θα λάβεις υπενθύμιση κοντά σε σημείο παραλαβής ή σε μέρος που επιλέγεις. Οι αποθηκευμένες διευθύνσεις μένουν σε αυτή τη συσκευή.",
-    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "Το iOS παρακολουθεί την περιοχή ακόμα κι όταν η εφαρμογή είναι κλειστή. Αρκεί η πρόσβαση στην ακριβή τοποθεσία κατά τη χρήση της εφαρμογής. Αν θέλεις, μπορείς να επιλέξεις «Πάντα»."
+    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "Το iOS παρακολουθεί την περιοχή ακόμα κι όταν η εφαρμογή είναι κλειστή. Αρκεί η πρόσβαση στην ακριβή τοποθεσία κατά τη χρήση της εφαρμογής. Αν θέλεις, μπορείς να επιλέξεις «Πάντα».",
+    "%@% mniej": "Έκπτωση %@%",
+    "Cena regularna: %@": "Κανονική τιμή: %@",
+    "Oferta na start": "Εισαγωγική προσφορά"
   },
   "plurals": {
     "accounts": {

@@ -30,6 +30,8 @@ extension L10nTables {
 %@ vaatii uuden kirjautumisen
 %@ wymagają ponownego logowania
 %@ vaativat uuden kirjautumisen
+%@% mniej
+%@ % alennusta
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Numero: %@. Tämä on kuljetusyhtiön aito sivusto, joten salasanasi ei päädy sovellukseen.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Virheet / HTTP-pyynnöt
 Cała lista aktywnych
 Koko aktiivisten lista
+Cena regularna: %@
+Normaalihinta: %@
 Ciemny
 Tumma
 Co jest na liście
@@ -828,6 +832,8 @@ Odwrócona kolejność
 Käänteinen järjestys
 Odśwież
 Päivitä
+Oferta na start
+Aloitustarjous
 Oferta wybrana
 Tarjous valittu
 Ogranicz animacje

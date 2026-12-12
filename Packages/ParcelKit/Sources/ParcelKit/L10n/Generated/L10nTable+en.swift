@@ -30,6 +30,8 @@ extension L10nTables {
 %@ needs you to log in again
 %@ wymagają ponownego logowania
 %@ need you to log in again
+%@% mniej
+%@% off
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Number: %@. This is the carrier’s genuine website, so your password never reaches the app.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Errors / HTTP requests
 Cała lista aktywnych
 Full list of active parcels
+Cena regularna: %@
+Regular price: %@
 Ciemny
 Dark
 Co jest na liście
@@ -828,6 +832,8 @@ Odwrócona kolejność
 Reverse order
 Odśwież
 Refresh
+Oferta na start
+Introductory offer
 Oferta wybrana
 Offer selected
 Ogranicz animacje

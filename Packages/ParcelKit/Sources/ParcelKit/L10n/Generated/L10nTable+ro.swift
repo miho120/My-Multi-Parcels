@@ -30,6 +30,8 @@ acum %@ min
 %@ necesită reautentificare
 %@ wymagają ponownego logowania
 %@ necesită reautentificare
+%@% mniej
+Reducere de %@%
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Număr: %@. Acesta este site-ul original al transportatorului, așa că parola nu ajunge în aplicație.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Erori / cereri HTTP
 Cała lista aktywnych
 Toată lista coletelor active
+Cena regularna: %@
+Preț standard: %@
 Ciemny
 Întunecată
 Co jest na liście
@@ -828,6 +832,8 @@ Odwrócona kolejność
 Ordine inversă
 Odśwież
 Reîmprospătați
+Oferta na start
+Ofertă introductivă
 Oferta wybrana
 Ofertă aleasă
 Ogranicz animacje

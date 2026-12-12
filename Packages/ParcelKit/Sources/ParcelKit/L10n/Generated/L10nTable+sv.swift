@@ -30,6 +30,8 @@ för %@ min sedan
 %@ kräver ny inloggning
 %@ wymagają ponownego logowania
 %@ kräver ny inloggning
+%@% mniej
+%@ % rabatt
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Nummer: %@. Det här är transportörens riktiga webbplats, så lösenordet når aldrig appen.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Fel / HTTP-förfrågningar
 Cała lista aktywnych
 Hela listan med aktiva
+Cena regularna: %@
+Ordinarie pris: %@
 Ciemny
 Mörkt
 Co jest na liście
@@ -828,6 +832,8 @@ Odwrócona kolejność
 Omvänd ordning
 Odśwież
 Uppdatera
+Oferta na start
+Introduktionserbjudande
 Oferta wybrana
 Erbjudande valt
 Ogranicz animacje

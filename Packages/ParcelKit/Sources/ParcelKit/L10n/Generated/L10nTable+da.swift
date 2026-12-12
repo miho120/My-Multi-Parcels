@@ -30,6 +30,8 @@ for %@ min siden
 %@ kræver nyt login
 %@ wymagają ponownego logowania
 %@ kræver nyt login
+%@% mniej
+%@ % rabat
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Nummer: %@. Dette er transportørens ægte hjemmeside, så din adgangskode kommer aldrig ind i appen.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Fejl / HTTP-anmodninger
 Cała lista aktywnych
 Hele listen over aktive
+Cena regularna: %@
+Normalpris: %@
 Ciemny
 Mørk
 Co jest na liście
@@ -828,6 +832,8 @@ Odwrócona kolejność
 Omvendt rækkefølge
 Odśwież
 Opdater
+Oferta na start
+Introduktionstilbud
 Oferta wybrana
 Tilbud valgt
 Ogranicz animacje

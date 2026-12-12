@@ -1009,7 +1009,10 @@
     "Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.": "Precise location while using the app is enough. “Always” access is optional.",
     "W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.": "The free plan uses the first place. Your other places stay saved.",
     "Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.": "Get a reminder near a pickup point or a place you choose. Saved addresses stay on this device.",
-    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS monitors the area even when the app is closed. Precise location while using the app is enough. You can also choose “Always”."
+    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS monitors the area even when the app is closed. Precise location while using the app is enough. You can also choose “Always”.",
+    "%@% mniej": "%@% off",
+    "Cena regularna: %@": "Regular price: %@",
+    "Oferta na start": "Introductory offer"
   },
   "plurals": {
     "accounts": {

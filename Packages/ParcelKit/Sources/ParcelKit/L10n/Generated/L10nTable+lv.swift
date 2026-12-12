@@ -30,6 +30,8 @@ pirms %@ min
 %@: jāpierakstās vēlreiz
 %@ wymagają ponownego logowania
 %@: jāpierakstās vēlreiz
+%@% mniej
+%@ % atlaide
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Numurs: %@. Šī ir pārvadātāja oriģinālā vietne, tāpēc parole nenonāk lietotnē.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Kļūdas / HTTP pieprasījumi
 Cała lista aktywnych
 Viss aktīvo paku saraksts
+Cena regularna: %@
+Parastā cena: %@
 Ciemny
 Tumšs
 Co jest na liście
@@ -828,6 +832,8 @@ Odwrócona kolejność
 Apgriezta secība
 Odśwież
 Atsvaidzināt
+Oferta na start
+Ievadpiedāvājums
 Oferta wybrana
 Piedāvājums izvēlēts
 Ogranicz animacje

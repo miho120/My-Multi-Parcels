@@ -1009,7 +1009,10 @@
     "Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.": "Je exacte locatie tijdens het gebruik van de app is voldoende. De toestemming ‘Altijd’ is optioneel.",
     "W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.": "In de gratis versie is de eerste plek actief. De andere plekken blijven bewaard.",
     "Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.": "Je krijgt een herinnering in de buurt van een afhaalpunt of een plek die je kiest. Opgeslagen adressen blijven op dit apparaat.",
-    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS bewaakt het gebied ook als de app gesloten is. Toegang tot je exacte locatie bij gebruik van de app is voldoende. Je kunt ook ‘Altijd’ kiezen."
+    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "iOS bewaakt het gebied ook als de app gesloten is. Toegang tot je exacte locatie bij gebruik van de app is voldoende. Je kunt ook ‘Altijd’ kiezen.",
+    "%@% mniej": "%@% korting",
+    "Cena regularna: %@": "Normale prijs: %@",
+    "Oferta na start": "Introductieaanbieding"
   },
   "plurals": {
     "accounts": {

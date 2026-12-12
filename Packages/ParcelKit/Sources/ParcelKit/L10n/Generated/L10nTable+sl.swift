@@ -30,6 +30,8 @@ pred %@ min
 %@ zahteva vnovično prijavo
 %@ wymagają ponownego logowania
 %@: potrebna je vnovična prijava
+%@% mniej
+%@ % popusta
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Številka: %@. To je prava stran prevoznika, zato geslo ne pride v aplikacijo.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Napake / zahteve HTTP
 Cała lista aktywnych
 Celoten seznam aktivnih
+Cena regularna: %@
+Redna cena: %@
 Ciemny
 Temni
 Co jest na liście
@@ -828,6 +832,8 @@ Odwrócona kolejność
 Obratni vrstni red
 Odśwież
 Osveži
+Oferta na start
+Uvodna ponudba
 Oferta wybrana
 Ponudba izbrana
 Ogranicz animacje

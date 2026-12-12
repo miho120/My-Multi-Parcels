@@ -30,6 +30,8 @@ há %@ min
 %@ requer novo início de sessão
 %@ wymagają ponownego logowania
 %@ requerem novo início de sessão
+%@% mniej
+%@% de desconto
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Número: %@. Este é o site oficial da transportadora: a palavra-passe não chega à aplicação.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Erros / pedidos HTTP
 Cała lista aktywnych
 Lista completa das ativas
+Cena regularna: %@
+Preço normal: %@
 Ciemny
 Escuro
 Co jest na liście
@@ -828,6 +832,8 @@ Odwrócona kolejność
 Ordem inversa
 Odśwież
 Atualizar
+Oferta na start
+Oferta inicial
 Oferta wybrana
 Oferta selecionada
 Ogranicz animacje

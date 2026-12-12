@@ -30,6 +30,8 @@ vor %@ Min.
 %@ erfordert eine erneute Anmeldung
 %@ wymagają ponownego logowania
 %@ erfordern eine erneute Anmeldung
+%@% mniej
+%@ % günstiger
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Nummer: %@. Das ist die Originalseite des Paketdienstes: Dein Passwort gelangt nicht in die App.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Fehler / HTTP-Anfragen
 Cała lista aktywnych
 Alle aktiven Pakete
+Cena regularna: %@
+Regulärer Preis: %@
 Ciemny
 Dunkel
 Co jest na liście
@@ -828,6 +832,8 @@ Odwrócona kolejność
 Umgekehrte Reihenfolge
 Odśwież
 Aktualisieren
+Oferta na start
+Einführungsangebot
 Oferta wybrana
 Angebot ausgewählt
 Ogranicz animacje

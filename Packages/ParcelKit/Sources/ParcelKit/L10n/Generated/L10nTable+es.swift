@@ -30,6 +30,8 @@ hace %@ min
 %@ requiere iniciar sesión de nuevo
 %@ wymagają ponownego logowania
 %@ requieren iniciar sesión de nuevo
+%@% mniej
+%@ % de descuento
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Número: %@. Es la web oficial del transportista: tu contraseña no llega a la app.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Errores / solicitudes HTTP
 Cała lista aktywnych
 Lista completa de activos
+Cena regularna: %@
+Precio habitual: %@
 Ciemny
 Oscuro
 Co jest na liście
@@ -828,6 +832,8 @@ Odwrócona kolejność
 Orden inverso
 Odśwież
 Actualizar
+Oferta na start
+Oferta de bienvenida
 Oferta wybrana
 Oferta seleccionada
 Ogranicz animacje

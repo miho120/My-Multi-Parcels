@@ -1009,7 +1009,10 @@
     "Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.": "Basta a localização exata ao usar a aplicação. A permissão “Sempre” é opcional.",
     "W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.": "Na versão gratuita, só o primeiro local está ativo. Os restantes continuam guardados.",
     "Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.": "Recebes um lembrete perto de um ponto de recolha ou de um local à tua escolha. As moradas guardadas ficam neste dispositivo.",
-    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "O iOS monitoriza a área mesmo com a aplicação fechada. Basta permitir o acesso à localização exata ao usar a aplicação. Se quiseres, também podes escolher «Sempre»."
+    "iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.": "O iOS monitoriza a área mesmo com a aplicação fechada. Basta permitir o acesso à localização exata ao usar a aplicação. Se quiseres, também podes escolher «Sempre».",
+    "%@% mniej": "%@% de desconto",
+    "Cena regularna: %@": "Preço normal: %@",
+    "Oferta na start": "Oferta inicial"
   },
   "plurals": {
     "accounts": {

@@ -30,6 +30,8 @@ extension L10nTables {
 %@ nõuab uuesti sisselogimist
 %@ wymagają ponownego logowania
 %@ nõuavad uuesti sisselogimist
+%@% mniej
+%@% soodsam
 %@. Numer: %@. To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.
 %@. Number: %@. See on vedaja ametlik leht - parool rakendusse ei jõua.
 %@. To oryginalna strona %@ — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.
@@ -190,6 +192,8 @@ Błędy / żądania HTTP
 Vead / HTTP-päringud
 Cała lista aktywnych
 Kõik aktiivsed pakid
+Cena regularna: %@
+Tavahind: %@
 Ciemny
 Tume
 Co jest na liście
@@ -828,6 +832,8 @@ Odwrócona kolejność
 Vastupidine järjestus
 Odśwież
 Värskenda
+Oferta na start
+Tutvumispakkumine
 Oferta wybrana
 Pakkumine valitud
 Ogranicz animacje
