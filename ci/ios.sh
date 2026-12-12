@@ -163,7 +163,7 @@ if [ "$MODE" = "shots" ]; then
   # Runner macOS liczy minuty dziesięciokrotnie, a symulatory iPada i Duo potrafią startować bardzo długo
   # (Duo: ok. 3,5 min pierwszego rozruchu i ponad minuta instalacji). Dlatego czas jest pilnowany dwa razy: każdy
   # cel ma limit TARGET_LIMIT sekund, a cały skrypt kończy zrzuty przed SHOTS_DEADLINE sekund od startu —
-  # wyniki zdążą się wtedy opublikować przed limitem zadania (20 min).
+  # wyniki zdążą się wtedy opublikować przed limitem zadania (20 min lub 38 min dla zrzutów dostępności).
   TARGETS="${SHOT_TARGETS:-iphone}"
   shots_failed=0
   set -- $TARGETS

@@ -40,9 +40,10 @@ struct OnboardingScreen: View {
 
     private var largeText: Bool { typeSize.isAccessibilitySize }
 
-    private func adaptiveRow(spacing: CGFloat) -> AnyLayout {
-        largeText ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+    private func adaptiveRow<Content: View>(spacing: CGFloat, @ViewBuilder content: () -> Content) -> some View {
+        let layout = largeText ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
             : AnyLayout(HStackLayout(spacing: spacing))
+        return layout { content() }
     }
 
     // Duże przyciski i klawiatura nie mogą zasłonić całej treści kroku.
