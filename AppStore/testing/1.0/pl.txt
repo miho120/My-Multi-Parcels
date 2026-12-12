@@ -1,0 +1,7 @@
+Sprawdź przypomnienie przy automacie lub po powrocie do domu. Obie opcje działają bez subskrypcji.
+
+Dodaj numer telefonu i połącz konta przewoźników. Spróbuj dodać drugi numer albo czwartą integrację. Otwórz ofertę Pro, porównaj oba plany i zamknij ją. Twoje paczki powinny pozostać na liście.
+
+W Ustawieniach otwórz Pro, przetestuj zakup i przywracanie subskrypcji. Zakupy w TestFlight są testowe. Okresy rozliczeniowe i próbne mogą być krótsze.
+
+Sprawdź też wybór kraju, kontakt i linki do polityki prywatności. TestFlight nie pokazuje systemowej prośby o ocenę.

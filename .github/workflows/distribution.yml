@@ -20,7 +20,7 @@ on:
         type: string
       scope:
         type: choice
-        options: [all, listing, subscriptions, review, draft]
+        options: [all, listing, subscriptions, review, draft, testing]
         default: all
 
 permissions:
@@ -139,6 +139,24 @@ jobs:
       - uses: actions/checkout@v5
       - name: Szkic do recenzji bez wysyłki
         run: python3 ci/subscriptions.py --draft "$VERSION" --build "$BUILD"
+        env:
+          VERSION: ${{ inputs.version }}
+          BUILD: ${{ inputs.build }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
+
+  testing:
+    if: github.ref == 'refs/heads/main' && inputs.scope == 'testing'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Dostępność builda i instrukcje dla testerów
+        run: python3 ci/beta.py --version "$VERSION" --build "$BUILD"
         env:
           VERSION: ${{ inputs.version }}
           BUILD: ${{ inputs.build }}

@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ci"))
+import beta
 import release as r
 from store_api import StoreError
 
@@ -21,6 +22,29 @@ class ReleaseTests(unittest.TestCase):
         self.api = Mock()
         self.output = io.StringIO()
         self.report = r.asc.Report(self.output)
+
+    def test_beta_preserves_notes_and_does_not_notify_or_invite(self):
+        self.api.app.return_value = {**APP, "attributes": {}}
+        self.api.request.return_value = {"data": {"attributes": {"internalBuildState": "IN_BETA_TESTING"}}}
+        self.api.list.side_effect = [[BUILD], [{"attributes": {"isInternalGroup": True, "hasAccessToAllBuilds": True}}],
+                                     [{"attributes": {"locale": "pl", "whatsNew": "Zachowaj tekst."}}]]
+        beta.prepare(self.api, "1.0", "123", self.report)
+        self.api.create.assert_called_once()
+        self.assertEqual(self.api.create.call_args.args[0], "betaBuildLocalizations")
+        self.assertEqual(self.api.create.call_args.args[1]["locale"], "en-US")
+        self.assertEqual(self.api.create.call_args.kwargs, {"build": BUILD})
+        self.assertIn("IN_BETA_TESTING", self.output.getvalue())
+        self.api.patch.assert_not_called()
+        self.assertEqual(self.api.request.call_args.args, ("GET", "/v1/builds/3/buildBetaDetail"))
+
+    def test_beta_refuses_other_or_expired_build(self):
+        self.api.app.return_value = {**APP, "attributes": {}}
+        self.api.list.side_effect = [[BUILD], [{**BUILD, "attributes": {**BUILD["attributes"], "expired": True}}]]
+        for number in ("124", "123"):
+            with self.assertRaises(StoreError):
+                beta.prepare(self.api, "1.0", number, self.report)
+        self.api.patch.assert_not_called()
+        self.api.create.assert_not_called()
 
     def test_exact_build_only(self):
         self.api.list.return_value = [BUILD]
