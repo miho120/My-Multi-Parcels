@@ -6,6 +6,26 @@ na jednej liście — bez wpisywania numerów przesyłek i bez własnego serwera
 Logujesz się do przewoźników tak jak w ich aplikacjach (numer telefonu + kod SMS albo strona logowania),
 osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostawy i powiadamia o zmianach statusu.
 
+## Wersja bezpłatna i Multi Parcels Pro
+
+Za darmo możesz dodać **1 numer telefonu, 3 integracje z przewoźnikami i 1 własne miejsce**.
+Przypomnienia przy punktach odbioru też są bezpłatne. **Pro** pozwala dodać kolejne numery i integracje
+oraz zapisać do **8 miejsc**. Ofertę otworzysz na górze *Ustawień* lub wybierając opcję z oznaczeniem **Pro**.
+
+| Plan w Polsce | Na start, do 31 stycznia 2027 włącznie | Dla nowych subskrybentów od 1 lutego 2027 |
+|---|---|---|
+| Miesięczny | 5,99 zł | 9,99 zł |
+| Roczny | 29,99 zł | 59,99 zł |
+
+Jeśli rozpoczniesz subskrypcję w cenie na start, zachowasz ją przy kolejnych odnowieniach tego samego planu.
+Po przerwie o możliwości powrotu do tej ceny decyduje Apple. Uprawnionym osobom przysługuje **14 dni bez opłat**.
+Oba plany mają jeden wspólny okres próbny. Po jego zakończeniu subskrypcja odnawia się automatycznie,
+chyba że ją anulujesz.
+
+Po wygaśnięciu Pro aplikacja zachowuje dane. Nadal odświeża trzy najstarsze integracje pierwszego numeru
+i przypomina o paczkach przy punktach odbioru oraz w pierwszym zapisanym miejscu.
+[Cennik i testowanie zakupów w StoreKit](docs/PRO.md).
+
 ## Co potrafi
 
 - **Lista paczek**: gęste, płaskie wiersze pogrupowane według statusu — znak przewoźnika,
@@ -33,8 +53,8 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
   Działa dopiero wtedy, gdy stoisz przy automacie, i zawsze po potwierdzeniu. Szczegóły niżej.
 - **Powiadomienia** o każdej zmianie statusu, z ustawieniami na trzech poziomach: ogólne → numer → paczka.
   Do tego przypomnienie o kończącym się terminie odbioru i plakietka z liczbą paczek do odbioru.
-- **Przypomnienia o miejscu** — dwie osobne opcje: gdy znajdziesz się w pobliżu punktu, w którym czeka paczka,
-  i gdy wrócisz do domu, mając paczki do odbioru. Każda z własną odległością. Szczegóły niżej.
+- **Przypomnienia o miejscu** — przy punkcie odbioru i we własnych miejscach, np. w domu lub w pracy.
+  Każdemu miejscu nadasz nazwę i ustawisz promień. Szczegóły niżej.
 - **Oczekiwana data dostawy**: z danych przewoźnika, a gdy ich brak — szacowana (dni robocze, polskie święta).
   Na liście stoi jako etykieta po prawej stronie wiersza („Jutro”, „Dziś 12:00–15:00”, „Szac. jutro”): wypełniona,
   gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Etykietę można wyłączyć w ustawieniach
@@ -63,14 +83,19 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
   trzeba raz zaznaczyć przy identyfikatorze aplikacji w portalu Apple — patrz [docs/CARPLAY.md](docs/CARPLAY.md).
 - **23 języki**: polski, angielski, ukraiński, czeski, słowacki, niemiecki, francuski, hiszpański, włoski,
   portugalski, niderlandzki, szwedzki, duński, fiński, grecki, węgierski, rumuński, bułgarski, chorwacki,
-  słoweński, litewski, łotewski i estoński. Domyślnie język systemu, wybór w *Ustawienia → Język*.
+  słoweński, litewski, łotewski i estoński. Domyślnie język systemu. Język i kraj wybierzesz w samouczku
+  lub w *Ustawienia → Język i kraj*. Na razie dostępna jest Polska.
   Jak dodawać i sprawdzać tłumaczenia: [Localization/README.md](Localization/README.md).
-- **Samouczek** przy pierwszym uruchomieniu: krok po kroku dodaje numer, loguje do przewoźnika, pyta
-  o powiadomienia i proponuje przypomnienia o miejscu (w pobliżu punktu odbioru i po powrocie do domu —
-  dom wskazuje się od razu na mapie); można go pominąć i odtworzyć z *Ustawienia → O aplikacji*.
+- **Samouczek** przy pierwszym uruchomieniu pomaga dodać numer, zalogować się do przewoźnika, włączyć
+  powiadomienia i wskazać pierwsze miejsce na mapie. Można go pominąć i odtworzyć z *Ustawienia → O aplikacji*.
   Blokady aplikacji w samouczku nie ma — włącza się ją w *Ustawienia → Blokada aplikacji*.
 - **Ustawienia w kategoriach**: powiadomienia, przypomnienia o miejscu, lista paczek, sprawdzanie, wygląd,
-  język, blokada, zakładka Konta, CarPlay, dane i iCloud, o aplikacji.
+  język i kraj, blokada, zakładka Konta, CarPlay, dane i iCloud, o aplikacji.
+- **Kontakt i opinie** w ustawieniach otwiera wiadomość do [hello@home-labs.pl](mailto:hello@home-labs.pl).
+  Jeśli nie masz aplikacji pocztowej, możesz skopiować adres.
+- **Oceń aplikację** w ustawieniach otwiera App Store. Aplikacja sama prosi o ocenę najwyżej raz na instalację,
+  po trzech dniach korzystania z listy paczek i powrocie ze szczegółów doręczonej przesyłki.
+  O pokazaniu okna decyduje iOS. W TestFlight i w trybie demonstracyjnym aplikacja pomija tę prośbę.
 - Eksport/import konfiguracji, dziennik synchronizacji, tryb demonstracyjny (*Ustawienia → O aplikacji*).
 
 Strona aplikacji w App Store (teksty w 23 językach, grafiki, polityka prywatności, lista kroków publikacji):
@@ -334,24 +359,23 @@ zostało usunięte, a test pilnuje, żeby żaden adres spoza listy nie mógł wr
 
 - **W pobliżu punktu odbioru** — gdy telefon znajdzie się w wybranej odległości (200 m – 2 km) od punktu, w którym
   czeka paczka. Jedno przypomnienie na punkt, z listą paczek i terminem odbioru.
-- **Po powrocie do domu** — gdy wrócisz w okolicę domu (100 m – 2 km), mając paczki do odbioru. Dom ustawiasz
-  na mapie: pinezka stoi na środku, a okrąg pokazuje okolicę przypomnienia. Pinezkę przenosisz, przesuwając mapę
-  albo dotykając miejsca; pole u góry podpowiada adresy w trakcie pisania, a przycisk ze strzałką skacze do
-  bieżącej pozycji. Suwak pod mapą zmienia promień okręgu. Nic nie zapisuje się samo — dopiero „Zapisz”.
+- **Gdy dotrę na miejsce** — gdy masz paczki do odbioru i zbliżysz się do zapisanego miejsca.
+  Wybierz *Dodaj miejsce*, nadaj mu nazwę i wskaż punkt na mapie. Możesz też wyszukać adres lub użyć bieżącej
+  pozycji. Suwakiem ustaw promień (100 m – 2 km) i wybierz *Zapisz*. Dotychczasowy „Dom” pozostaje na liście
+  z ustawionym wcześniej promieniem.
 
 Jak to działa i czego się spodziewać:
 
 - okolic pilnuje **system** — aplikacja nie śledzi pozycji i nie musi być otwarta. Wystarcza zgoda na lokalizację
   „Podczas używania aplikacji”, ale **dokładną**: przy lokalizacji przybliżonej iOS okolic nie obserwuje,
-- zgodę można rozszerzyć do **„Zawsze”** (*Ustawienia → Przypomnienia o miejscu → Zezwalaj zawsze*). System zadaje
-  to pytanie raz; później przycisk otwiera ustawienia systemu, gdzie opcja „Zawsze” jest do wyboru. Aplikacja
-  i tak odczytuje pozycję tylko na ekranie otwierania skrytki i przy zapisywaniu domu,
+- po włączeniu powiadomień i dokładnej lokalizacji w samouczku możesz wybrać **„Zezwalaj zawsze”**.
+  Ta zgoda jest opcjonalna. Później zmienisz ją w *Ustawienia → Przypomnienia o miejscu*,
 - przypomnienie pojawia się przy **wejściu** w okolicę i powtarza przy każdym kolejnym, dopóki paczka czeka;
   przy jeździe samochodem system zauważa wjazd z opóźnieniem, więc warto wybrać większą odległość,
-- system pilnuje ograniczonej liczby okolic — aplikacja zgłasza najwyżej 12 punktów, zaczynając od najbliższych
-  terminów odbioru,
+- aplikacja zgłasza do 12 punktów odbioru, zaczynając od najbliższych terminów, i do 8 własnych miejsc.
+  Gdy miejsce pokrywa się z punktem odbioru, dostaniesz jedno powiadomienie,
 - położenie punktu podają InPost, DHL, DPD i Allegro; paczki bez współrzędnych liczą się tylko do przypomnienia
-  „po powrocie do domu”,
+  w zapisanych miejscach,
 - lista czekających paczek aktualizuje się przy odświeżaniu — po odbiorze przypomnienie znika przy najbliższym
   sprawdzeniu paczek,
 - obowiązują zwykłe ustawienia powiadomień: wyciszony numer albo paczka nie przypominają o sobie.
@@ -425,15 +449,19 @@ workflow — [TestFlight z CI](#testflight-z-ci).
 
 ## Prywatność
 
-- Brak serwera, analityki i śledzenia. Aplikacja łączy się wyłącznie z serwerami przewoźników (i Allegro, jeśli dodasz konto).
+- Brak własnego serwera i śledzenia reklamowego. Zakupy i odnowienia subskrypcji obsługuje Apple przez StoreKit.
+  Zbiorcze statystyki użycia w App Store Connect zależą od zgód użytkowników i progów prywatności Apple.
 - Tokeny, ciasteczka sesji i klucze API są w pęku kluczy urządzenia (bez synchronizacji iCloud) i nie trafiają
   do eksportu konfiguracji ani do dziennika.
-- Dziennik synchronizacji zapisuje tylko metodę, adres, kod odpowiedzi i czas żądań; numery telefonów są maskowane.
+- *Ustawienia → Dziennik synchronizacji → Wydajność i błędy* pokazuje liczbę błędów HTTP, czas żądań (p95)
+  i ostatnie pomiary MetricKit, m.in. zużycie pamięci, awarie i zawieszenia. Pomiary zostają na urządzeniu.
+  *Więcej → Kopiuj same pomiary* pozwala je udostępnić bez szczegółów dziennika.
+  [Opis pomiarów i raportów Apple](docs/METRICS.md).
 - Strony śledzenia UPS / DHL / FedEx są otwierane we wbudowanej przeglądarce z osobnym magazynem danych. Strona
   dostaje tylko numer przesyłki i zachowuje się jak w Safari — łącznie z własnymi skryptami i ciasteczkami przewoźnika.
-- Lokalizacja: aplikacja odczytuje pozycję tylko na ekranie zdalnego otwierania skrytki i przy zapisywaniu
-  miejsca „dom”. Pozycję dostaje wyłącznie przewoźnik, w chwili otwierania skrytki. Adres domu leży w osobnym pliku
-  na urządzeniu — nie trafia do iCloud ani do eksportu. Podpowiedzi adresów i opis miejsca pod pinezką podają
+- Lokalizacja: aplikacja odczytuje pozycję przy zdalnym otwieraniu skrytki i wybieraniu miejsca na mapie.
+  Przewoźnik dostaje pozycję w chwili otwierania skrytki. Nazwy, adresy i promienie zapisanych miejsc pozostają
+  na urządzeniu w `places.json`, poza iCloud i eksportem konfiguracji. Podpowiedzi adresów i opis miejsca pod pinezką podają
   Mapy Apple: trafia tam wpisywany tekst, oglądana okolica i współrzędne wskazanego punktu.
 - Mapa trasy: miejscowości spoza Polski z historii przesyłki („miasto, kraj”) aplikacja wyszukuje w Mapach Apple —
   trafia tam sama nazwa, bez numeru przesyłki. Wynik zostaje w pliku na urządzeniu (`placebook.json`), więc o to
