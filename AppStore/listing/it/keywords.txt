@@ -1,1 +1,1 @@
-traccia,tracking,pacco,spedizione,corriere,corrieri,consegna,locker,ritiro,ordini,polonia,resi,posta
+tracciamento,tracking,pacco,spedizione,corriere,consegna,locker,ordini,polonia,resi,posta,spedizioni

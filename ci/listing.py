@@ -184,7 +184,33 @@ def upload_locale(work):
     return errors
 
 
-def prepare(api, number):
+def update_names(api, info, version, folders):
+    """Aktualizuj i zweryfikuj istniejące pola wyszukiwania bez modyfikacji galerii."""
+    fields = ((info, "appInfoLocalizations", {"name": "name", "subtitle": "subtitle"}),
+              (version, "appStoreVersionLocalizations", {"keywords": "keywords"}))
+    updates = []
+    for parent, kind, keys in fields:
+        path = f"/v1/{parent['type']}/{parent['id']}/{kind}"
+        by_locale = {item["attributes"]["locale"]: item for item in api.list(path)}
+        for folder in folders:
+            item = by_locale.get(folder.name)
+            if not item:
+                raise StoreError(f"Brak istniejącej lokalizacji {folder.name} w {kind}.")
+            expected = metadata(folder, keys)
+            changes = {key: value for key, value in expected.items() if item["attributes"].get(key) != value}
+            if changes:
+                updates.append((item, changes))
+    for item, changes in updates:
+        result = api.patch(item, changes)
+        if any(result["attributes"].get(k) != v for k, v in changes.items()):
+            raise StoreError(f"Apple nie potwierdziło zmian dla {item['attributes']['locale']}.")
+        if "name" in changes:
+            print(f"{item['attributes']['locale']} - {changes['name']}", flush=True)
+    print(f"Potwierdzono nazwy, podtytuły i słowa kluczowe w {len(folders)} lokalizacjach.")
+    return 0
+
+
+def prepare(api, number, names_only=False):
     app = api.app(os.environ.get("APP_BUNDLE_ID") or asc.DEFAULT_BUNDLE_ID)
     info, version, update = editable(api, app, number)
     folders = [p for p in (EXPORT / "metadata").iterdir() if p.is_dir()]
@@ -192,6 +218,8 @@ def prepare(api, number):
     if not set(priority).issubset({p.name for p in folders}):
         raise StoreError("Brak głównej wersji językowej w AppStore/fastlane/metadata.")
     folders.sort(key=lambda p: priority.index(p.name) if p.name in priority else len(priority))
+    if names_only:
+        return update_names(api, info, version, folders)
     packages = {folder.name: read_files(folder, update) for folder in folders}
     report = asc.Report()
     jobs = []
@@ -217,9 +245,10 @@ def prepare(api, number):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", required=True)
+    parser.add_argument("--names-only", action="store_true")
     args = parser.parse_args()
     try:
-        sys.exit(prepare(StoreAPI.from_env(), args.version))
+        sys.exit(prepare(StoreAPI.from_env(), args.version, args.names_only))
     except (OSError, ValueError, StoreError) as error:
         asc.Report().error(str(error))
         sys.exit(1)

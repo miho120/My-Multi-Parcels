@@ -1,1 +1,1 @@
-przesyłka,przesyłki,przesyłek,paczka,tracking,automat,paczkowy,odbiór,kod,dostawa,zwrot,status,moje
+śledzenie,paczek,przesyłka,przesyłki,przesyłek,paczka,tracking,automat,odbiór,kod,kurier,status

@@ -20,7 +20,7 @@ on:
         type: string
       scope:
         type: choice
-        options: [all, listing, subscriptions, review, draft, testing]
+        options: [all, listing, subscriptions, review, draft, testing, names]
         default: all
 
 permissions:
@@ -160,6 +160,24 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
           BUILD: ${{ inputs.build }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
+
+  names:
+    if: github.ref == 'refs/heads/main' && inputs.scope == 'names'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 tools/store.py check && python3 tools/store.py export
+      - name: Nazwy, podtytuły i słowa kluczowe
+        run: python3 ci/listing.py --version "$VERSION" --names-only
+        env:
+          VERSION: ${{ inputs.version }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}

@@ -40,8 +40,8 @@ jest artefaktem `app-store-listing`.
 Sklep szuka po trzech polach tekstowych - nazwie, podtytule i ukrytych słowach kluczowych - oraz po kategorii.
 Tekst promocyjny się nie liczy, a opisu sklep nie przeszukuje (czyta go za to Google).
 
-- **Nazwa** to marka i krótka fraza po dwukropku: `Multi Parcels: paczki i kurier`. Razem najwyżej 30 znaków.
-- **Podtytuł** mówi, co aplikacja robi, najczęściej szukaną frazą: `Automatyczne śledzenie paczek`.
+- **Nazwa** to marka i krótka fraza po dwukropku: `Multi Parcels: śledź paczki`. Razem najwyżej 30 znaków.
+- **Podtytuł** uzupełnia nazwę o dwie funkcje. W Polsce to `Kody odbioru i przypomnienia`.
 - **Słowa kluczowe** - 100 znaków, przecinki bez spacji, bez słów z nazwy i podtytułu (sklep i tak je zna),
   bez nazw firm. W języku polskim różne formy tego samego słowa są osobnymi słowami (`przesyłka`,
   `przesyłki`, `przesyłek`).
@@ -119,6 +119,10 @@ Symulator iPhone'a Duo startuje zamknięty, a `simctl` (Xcode 27.2) nie potrafi 
 Device Hub. Skrypt zapisuje więc oba ekrany (`*-d1.png` zewnętrzny, `*-d3.png` wewnętrzny), ale wewnętrzny jest
 czarny, dopóki ktoś nie otworzy symulatora ręcznie. Dlatego plansze Duo są makietami zgodnymi z wytycznymi
 Apple dla otwartego telefonu, a nie zrzutami.
+
+Aby zmienić tylko nazwy, podtytuły i słowa kluczowe w istniejących wersjach językowych,
+wybierz zakres `names` zadania **App Store Connect (szkic)**. Skrypt porówna zapisane
+pola z eksportem. Galerie, opisy, powiązanie kompilacji i subskrypcje pozostaną bez zmian.
 
 ## Instrukcje do testów
 

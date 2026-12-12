@@ -34,6 +34,25 @@ class ListingTests(unittest.TestCase):
                         self.assertIn(f'href="{url}"', file.with_suffix(".html").read_text())
                         self.assertIn(store.EULA, (metadata / "description.txt").read_text())
 
+    def test_names_only_requires_existing_locales_and_preserves_other_fields(self):
+        info = {"id": "i", "type": "appInfos"}
+        version = {"id": "v", "type": "appStoreVersions"}
+        item = {"attributes": {"locale": "pl", "subtitle": "Podtytuł", "description": "Opis"}}
+        api = Mock()
+        api.list.side_effect = [[item], [], [item], [{"attributes": {"locale": "pl", "keywords": "test"}}]]
+        api.patch.return_value = {"attributes": {"name": "Multi Parcels: śledź paczki"}}
+        with tempfile.TemporaryDirectory() as work:
+            folder = Path(work) / "pl"
+            folder.mkdir()
+            for field, value in (("name", "Multi Parcels: śledź paczki"), ("subtitle", "Podtytuł"), ("keywords", "test")):
+                (folder / f"{field}.txt").write_text(value)
+            with self.assertRaises(listing.StoreError):
+                listing.update_names(api, info, version, [folder])
+            api.patch.assert_not_called()
+            listing.update_names(api, info, version, [folder])
+            api.patch.assert_called_once_with(item, {"name": "Multi Parcels: śledź paczki"})
+            api.create.assert_not_called()
+
     def test_refuse_noneditable_versions(self):
         api = Mock()
         api.list.side_effect = [[{"attributes": {"versionString": "1.0", "appVersionState": "WAITING_FOR_REVIEW"}}],
