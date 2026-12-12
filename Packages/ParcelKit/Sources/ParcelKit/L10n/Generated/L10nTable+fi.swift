@@ -1688,8 +1688,14 @@ distance.km.decimal
 %1$@,%2$@ km
 do %@
 vastaanottaja %@
+do %@ %@
+%@ %@ mennessä
+do jutra, %@
+huomenna %@ mennessä
 dziś
 tänään
+dziś do %@
+tänään %@ mennessä
 gru
 jouluk.
 grudnia

@@ -1688,8 +1688,14 @@ distance.km.decimal
 %1$@,%2$@ km
 do %@
 saņēmējs: %@
+do %@ %@
+līdz %@ %@
+do jutra, %@
+līdz rītdienai, %@
 dziś
 šodien
+dziś do %@
+šodien līdz %@
 gru
 dec.
 grudnia

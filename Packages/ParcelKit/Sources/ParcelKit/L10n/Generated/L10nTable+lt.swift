@@ -1688,8 +1688,14 @@ distance.km.decimal
 %1$@,%2$@ km
 do %@
 gavėjas: %@
+do %@ %@
+iki %@ %@
+do jutra, %@
+iki rytojaus, %@
 dziś
 šiandien
+dziś do %@
+šiandien iki %@
 gru
 gruod.
 grudnia

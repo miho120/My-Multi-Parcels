@@ -1688,8 +1688,14 @@ distance.km.decimal
 %1$@,%2$@ km
 do %@
 saaja %@
+do %@ %@
+kuni %@ %@
+do jutra, %@
+kuni homme %@
 dziś
 täna
+dziś do %@
+täna kuni %@
 gru
 dets
 grudnia

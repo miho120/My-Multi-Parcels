@@ -1688,8 +1688,14 @@ distance.km.decimal
 %1$@,%2$@ km
 do %@
 către %@
+do %@ %@
+până %@ %@
+do jutra, %@
+până mâine, %@
 dziś
 azi
+dziś do %@
+azi până la %@
 gru
 dec.
 grudnia

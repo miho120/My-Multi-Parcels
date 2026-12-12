@@ -21,11 +21,12 @@ Co potrafi:
 - przy więcej niż jednym numerze każdy wiersz zaczyna się od nazwy numeru, do którego należy paczka
   („Prywatny · InPost · W drodze”); paczka udostępniona przez kogoś zawsze pokazuje, od kogo jest.
   Nazwa stoi na początku, bo koniec linii ekran samochodu ucina,
-- paczka czekająca w punkcie ma w drugiej linii punkt i jego adres: „Prywatny · WAW123M · Polna 5 · do jutra 18:00”.
+- paczka czekająca w punkcie ma w drugiej linii punkt i jego adres: „Prywatny · WAW123M · Polna 5 · do jutra, 18:00”.
   Linia jest krótka, więc adres zajmuje miejsce nazwy przewoźnika, którą i tak pokazuje logo przy wierszu
   (przy wyłączonych znakach marek nazwa zostaje). Adres to sama ulica z numerem; miasto dochodzi tylko wtedy,
-  gdy paczki czekają w różnych miastach, a kod pocztowy jest dopiero na karcie paczki. Termin stoi na końcu:
-  gdy się nie zmieści, pilność i tak widać po kolejności na liście,
+  gdy paczki czekają w różnych miastach, a kod pocztowy jest dopiero na karcie paczki. Termin stoi na końcu
+  i ma krótką formę bez słowa „Odbierz”, które mówi już nagłówek sekcji („dziś do 17:00”, „do jutra, 18:00”,
+  „do pt. 12:00”, `DayFormatter.pickupDeadlineShort`); gdy mimo to się nie zmieści, pilność widać po kolejności,
 - karta paczki: stan, termin, punkt odbioru, adres, opcjonalnie kod odbioru, numer telefonu (przy kilku numerach),
 - „Prowadź do punktu” - otwiera trasę na ekranie samochodu: w aplikacji do nawigacji wybranej w ustawieniach,
   jeśli działa ona w CarPlay i jest zainstalowana, a w pozostałych przypadkach w Mapach Apple,

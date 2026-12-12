@@ -71,6 +71,8 @@ public struct ParcelRowModel: Identifiable, Hashable, Sendable {
     /// Ulica i miasto punktu odbioru: ekran samochodu dopisuje je do wiersza paczki czekającej w punkcie.
     public var pickupStreet: String? = nil
     public var pickupCity: String? = nil
+    /// Krótsza wersja `timeText` na ekran samochodu („do jutra, 18:00”). Pusta, gdy krótszej nie ma.
+    public var shortTimeText: String? = nil
 
     /// Paczka udostępniona przez inną osobę (etykieta pokazuje jej numer).
     public var isShared: Bool { tags.contains(where: \.isShared) }
@@ -269,6 +271,7 @@ public enum ListOrganizer {
         var timeKind = RowTimeKind.info
         var urgent = parcel.status == .exception
         var countdown: PickupCountdown?
+        var shortTimeText: String?
         if tracked.goneAt != nil, !parcel.status.isTerminal {
             timeText = L("Usunięta u przewoźnika")
             timeKind = .finished
@@ -289,6 +292,7 @@ public enum ListOrganizer {
                         timeText = L("Termin odbioru minął")
                     } else {
                         timeText = formatter.pickupDeadline(deadline, now: now)
+                        shortTimeText = formatter.pickupDeadlineShort(deadline, now: now)
                     }
                     timeKind = .deadline
                     countdown = PickupCountdown(parcel: parcel)
@@ -367,7 +371,8 @@ public enum ListOrganizer {
             eta: eta,
             countdown: countdown,
             pickupStreet: parcel.pickupPoint?.street?.nilIfBlank,
-            pickupCity: parcel.pickupPoint?.city?.nilIfBlank
+            pickupCity: parcel.pickupPoint?.city?.nilIfBlank,
+            shortTimeText: shortTimeText
         )
 
         let searchParts: [String?] = [title, parcel.sender, parcel.recipient, parcel.trackingNumber, parcel.carrier.displayName,

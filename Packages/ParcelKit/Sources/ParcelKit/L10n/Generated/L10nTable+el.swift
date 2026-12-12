@@ -1688,8 +1688,14 @@ distance.km.decimal
 %1$@,%2$@ χλμ.
 do %@
 προς %@
+do %@ %@
+έως %@ %@
+do jutra, %@
+έως αύριο, %@
 dziś
 σήμερα
+dziś do %@
+σήμερα έως %@
 gru
 Δεκ
 grudnia

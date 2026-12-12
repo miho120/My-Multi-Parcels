@@ -365,14 +365,16 @@ import ParcelKit
         let store = try await loadedStore()
         let icons: Set<Carrier> = [.inpost, .dpd]
         let ready = Parcel.makeID(carrier: .inpost, number: "620000000000000000482913")
-        let deadline = try #require(store.row(for: ready)?.timeText)
+        // Termin w krótkiej formie: „Odbierz” mówi już nagłówek sekcji, a linia na ekranie auta jest krótka.
+        #expect(store.row(for: ready)?.timeText == "Odbierz do jutra, 18:00")
+        let deadline = "do jutra, 18:00"
 
         // Logo przy wierszu: punkt, ulica, termin. Oba punkty są w Warszawie, więc miasto nie zabiera miejsca.
         var rows = store.carPlayContent(iconCarriers: icons).sections.flatMap(\.rows)
         var pickup = try #require(rows.first { $0.id == ready })
         #expect(pickup.detail == "WAW123M · Polna 5 · \(deadline)")
         let kiosk = try #require(rows.first { $0.title == "Drogeria" })
-        #expect(kiosk.detail.hasPrefix("DPD Pickup Kiosk · Rynek 1 · "))
+        #expect(kiosk.detail == "DPD Pickup Kiosk · Rynek 1 · dziś do 13:00")
         // Paczki w drodze nie mają adresu do pokazania: nazwa przewoźnika zostaje.
         #expect(rows.first { $0.title == "Księgarnia" }?.detail.hasPrefix("InPost · ") == true)
         #expect(rows.first { $0.title == "Apteka" }?.detail.hasPrefix("InPost · ") == true)
@@ -386,6 +388,35 @@ import ParcelKit
         rows = store.carPlayContent(iconCarriers: [.dpd]).sections.flatMap(\.rows)
         #expect(rows.first { $0.id == ready }?.detail.hasPrefix("InPost · WAW123M · Polna 5") == true)
         #expect(rows.first { $0.title == "Drogeria" }?.detail.hasPrefix("DPD Pickup Kiosk · Rynek 1") == true)
+    }
+
+    @Test func deadlineOnTheCarScreenIsShort() {
+        let formatter = DayFormatter(calendar: testCalendar)
+        // testNow to wtorek 8 grudnia 2026, 10:00.
+        #expect(formatter.pickupDeadlineShort(warsaw(2026, 12, 8, 17), now: testNow) == "dziś do 17:00")
+        #expect(formatter.pickupDeadlineShort(warsaw(2026, 12, 9, 18), now: testNow) == "do jutra, 18:00")
+        #expect(formatter.pickupDeadlineShort(warsaw(2026, 12, 10, 6), now: testNow) == "do czw. 06:00")
+        #expect(formatter.pickupDeadlineShort(warsaw(2026, 12, 13, 9), now: testNow) == "do niedz. 09:00")
+        #expect(formatter.pickupDeadlineShort(warsaw(2026, 12, 14, 9), now: testNow) == "do pon. 09:00")
+        // Za tydzień i dalej sam dzień tygodnia byłby dwuznaczny: zostaje pełna forma z datą.
+        #expect(formatter.pickupDeadlineShort(warsaw(2026, 12, 15, 9), now: testNow)
+                == formatter.pickupDeadline(warsaw(2026, 12, 15, 9), now: testNow))
+
+        // Po terminie i bez terminu wiersz ma zwykły tekst z listy.
+        func row(deadline: Date?) -> ParcelRowModel {
+            var parcel = makeParcel(.inpost, "1", .readyForPickup, sender: "Sklep")
+            parcel.pickupDeadline = deadline
+            parcel.pickupPoint = PickupPoint(name: "WAW123M", street: "Polna 5", city: "Warszawa")
+            let input = ListInput(parcels: [track(parcel, accounts: ["a"])], now: testNow, calendar: testCalendar)
+            return ListOrganizer.organize(input).sections.flatMap(\.rows)[0]
+        }
+        #expect(row(deadline: warsaw(2026, 12, 9, 18)).shortTimeText == "do jutra, 18:00")
+        #expect(CarPlayModel.row(row(deadline: warsaw(2026, 12, 9, 18)), hasCarrierIcon: true).detail
+                == "WAW123M · Polna 5 · do jutra, 18:00")
+        let late = row(deadline: testNow.addingTimeInterval(-3600))
+        #expect(late.shortTimeText == nil)
+        #expect(CarPlayModel.row(late, hasCarrierIcon: true).detail == "WAW123M · Polna 5 · Termin odbioru minął")
+        #expect(row(deadline: nil).shortTimeText == nil)
     }
 
     @Test func pickupAddressAdaptsToWhatIsKnown() {

@@ -134,6 +134,19 @@ public struct DayFormatter: Sendable {
         }
     }
 
+    /// Termin odbioru w skrócie, na ekran samochodu, gdzie linia jest krótka i stoi pod nagłówkiem „Do odbioru”:
+    /// „dziś do 17:00”, „do jutra, 17:00”, „do pt. 17:00”. Dalsze terminy zostają w pełnej formie z datą.
+    public func pickupDeadlineShort(_ date: Date, now: Date) -> String {
+        switch dayOffset(of: date, from: now) {
+        case 0: return L("dziś do \(time(date))")
+        case 1: return L("do jutra, \(time(date))")
+        case 2...6:
+            let weekday = DayFormatter.weekdaysShort[(calendar.component(.weekday, from: date) + 6) % 7]
+            return L("do \(weekday) \(time(date))")
+        default: return pickupDeadline(date, now: now)
+        }
+    }
+
     /// „12:00–15:00”.
     public func timeWindow(from: Date, to: Date) -> String {
         "\(time(from))–\(time(to))"

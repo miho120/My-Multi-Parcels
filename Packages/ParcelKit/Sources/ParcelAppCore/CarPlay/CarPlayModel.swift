@@ -6,7 +6,7 @@ public struct CarPlayRow: Hashable, Sendable, Identifiable {
     public var id: String
     public var carrier: Carrier
     public var title: String
-    /// Paczka do odbioru: „Prywatny · WAW123M · Polna 5 · do jutra 18:00”; pozostałe: „Prywatny · InPost · W drodze”.
+    /// Paczka do odbioru: „Prywatny · WAW123M · Polna 5 · do jutra, 18:00”; pozostałe: „Prywatny · InPost · W drodze”.
     public var detail: String
     public var status: ParcelStatus
     public var isUrgent: Bool
@@ -134,7 +134,8 @@ public enum CarPlayModel {
         if point == nil, address == nil {
             parts.append(row.statusText)
         }
-        if let time = row.timeText?.nilIfBlank, !parts.contains(time) {
+        // Termin odbioru w krótkiej formie: „Odbierz” mówi już nagłówek sekcji.
+        if let time = (row.shortTimeText ?? row.timeText)?.nilIfBlank, !parts.contains(time) {
             parts.append(time)
         }
         return CarPlayRow(id: row.id, carrier: row.carrier, title: row.title, detail: parts.joined(separator: " · "),
