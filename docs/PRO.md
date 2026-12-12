@@ -3,10 +3,27 @@
 [Konfiguracja StoreKit](../Config/Pro.storekit) zawiera jedną grupę i dwa plany na tym samym poziomie.
 Użytkownik może skorzystać z oferty wstępnej raz w całej grupie. O dostępności oferty decyduje StoreKit.
 
-| Identyfikator | Cena dla Polski | Oferta wstępna |
-| --- | --- | --- |
-| `com.miho120.MyMultiParcels.pro.monthly` | 5,99 zł miesięcznie | 14 dni bezpłatnie |
-| `com.miho120.MyMultiParcels.pro.yearly` | 29,99 zł rocznie | 14 dni bezpłatnie |
+## Oferta na start w Polsce
+
+| Plan | Do 31 stycznia 2027 włącznie | Dla nowych klientów od 1 lutego 2027 | Różnica |
+| --- | --- | --- | --- |
+| Miesięczny | 5,99 zł | 9,99 zł | 40% |
+| Roczny | 29,99 zł | 59,99 zł | 50% |
+
+Dotychczasowi subskrybenci zachowują niższą cenę przy kolejnych odnowieniach tego samego planu.
+Apple decyduje o możliwości powrotu do tej ceny po przerwaniu subskrypcji. Osoby uprawnione do próby
+mają nadal 14 dni bez opłat. Nie trzeba wpisywać kodu. Cena odniesienia to zaplanowana stawka dla
+nowych subskrybentów. Nie traktujemy jej jako historycznej ceny sprzed premiery.
+
+- Aktywna cena pochodzi ze StoreKit. Aplikacja porównuje ją z ceną tego samego planu w polskim
+  harmonogramie. Gdy cena lub sklep są inne albo minął termin, nie pokazuje rabatu.
+- Sprawdź zmianę daty na przełomie stycznia i lutego w strefie Europe/Warsaw. Po zmianie sprawdź
+  również wariant z pełnymi cenami w lokalnej kopii konfiguracji StoreKit.
+- W App Store Connect obie zmiany cen zawierają `preserveCurrentPrice: true`. Workflow
+  **Cennik startowy Pro** domyślnie odczytuje stan. Tryb `schedule` planuje tylko brakujące wpisy
+  z `ci/promotion.py` dla niewysłanych produktów. Zwykła dystrybucja weryfikuje zapisany harmonogram.
+- Przed zmianą daty sprawdź wpisy w Apple dla obu planów. Aktualizuj razem harmonogram,
+  `ProPricing.LaunchPrice`, konfigurację testową, notatki dla recenzji, testy i zrzut Pro.
 
 ## Symulator w Xcode
 
