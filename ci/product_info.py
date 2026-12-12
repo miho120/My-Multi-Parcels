@@ -3,6 +3,7 @@
 
 import os
 from collections import Counter
+from decimal import Decimal
 import hashlib
 from pathlib import Path
 import sys
@@ -14,6 +15,29 @@ from store_api import StoreAPI, StoreError
 
 HEADER = "PRODUCT_PAGE_HEADER_ASSET"
 SEARCH = "APP_STORE_SEARCH_RESULTS_ASSET"
+
+
+def polish_prices(api, sub):
+    """Odczyt cennika bez wprowadzania zmian, także gdy jest zaplanowana nowa cena."""
+    root = subscriptions.path(sub)
+    params = {"filter[territory]": "POL", "filter[planType]": "UPFRONT"}
+    points = api.list(root + "/pricePoints", {**params, "limit": 8000})
+    amounts = {p["id"]: Decimal(p["attributes"]["customerPrice"]) for p in points}
+    # Końcówki stosowane w polskim cenniku Pro. Pomiń zagraniczne ceny i wpływy wydawcy.
+    tiers = sorted({v for v in amounts.values() if 0 < v < 120 and v % 1 == Decimal("0.99")})
+    print("Dostępne ceny PLN z końcówką 99 gr do 120 zł", ", ".join(map(str, tiers)))
+    prices = api.list(root + "/prices", {**params, "include": "subscriptionPricePoint", "limit": 200})
+    for row in prices:
+        attrs = row.get("attributes") or {}
+        price = row["relationships"]["subscriptionPricePoint"]["data"]["id"]
+        print("Cennik POL", amounts.get(price, "?"), "PLN od", attrs.get("startDate") or "początku",
+              "zachowana dla dotychczasowych klientów", bool(attrs.get("preserved")))
+    for offer in api.list(root + "/introductoryOffers", {"filter[territory]": "POL"}):
+        attrs = offer["attributes"]
+        print("Oferta wstępna POL", attrs["offerMode"], attrs["duration"], attrs["numberOfPeriods"],
+              attrs.get("startDate"), attrs.get("endDate"))
+    codes = api.list(root + "/offerCodes", {"filter[territory]": "POL"})
+    print("Liczba ofert z kodami POL", len(codes))
 
 
 def check_app(api, app):
@@ -61,6 +85,7 @@ def check_app(api, app):
                         (image.get("assetDeliveryState") or {}).get("state") == "COMPLETE")
             print("Subskrypcja", product, sub["attributes"]["state"], "aktualne opisy", sorted(matched),
                   "aktualny zrzut Pro", verified)
+            polish_prices(api, sub)
 
 
 def specifications(api):
