@@ -37,6 +37,7 @@ struct LanguageSettingsPage: View {
                 languageRow(nil)
             } footer: {
                 Text(L("Aplikacja wybiera język telefonu, a gdy go nie zna — angielski."))
+                    .dsFooterText()
             }
             .dsFormRow()
 
@@ -48,6 +49,7 @@ struct LanguageSettingsPage: View {
                 DSSectionLabel(title: L("Języki"))
             } footer: {
                 Text(L("Zmiana działa od razu — także w powiadomieniach i widżecie. Statusy opisane przez przewoźnika słowami spoza słownika aplikacji zostają w oryginale."))
+                    .dsFooterText()
             }
             .dsFormRow()
 
@@ -61,6 +63,7 @@ struct LanguageSettingsPage: View {
                 }
             } footer: {
                 Text(L("Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a."))
+                    .dsFooterText()
             }
             .dsFormRow()
         }
@@ -121,6 +124,7 @@ struct SecuritySettingsPage: View {
                 }
             } footer: {
                 Text(footer)
+                    .dsFooterText()
             }
             .dsFormRow()
 
@@ -131,6 +135,7 @@ struct SecuritySettingsPage: View {
                 DSSectionLabel(title: L("Kody odbioru poza aplikacją"))
             } footer: {
                 Text(L("Blokada chroni to, co widać po otwarciu aplikacji. Powiadomienia i ekran samochodu są poza nią — tu wybierasz, czy mogą pokazywać kody odbioru. Widżet nigdy ich nie pokazuje."))
+                    .dsFooterText()
             }
             .dsFormRow()
         }
@@ -184,6 +189,7 @@ struct CarPlaySettingsPage: View {
                 DSSectionLabel(title: L("Jak to działa"))
             } footer: {
                 Text(L("W samochodzie aplikacja pokazuje aktywne paczki: najpierw gotowe do odbioru, potem w doręczeniu i w drodze. „Prowadź do punktu” otwiera na ekranie samochodu aplikację do nawigacji wybraną w ustawieniach, jeśli działa ona w CarPlay, a w pozostałych przypadkach Mapy Apple."))
+                    .dsFooterText()
             }
             .dsFormRow()
 
@@ -200,6 +206,7 @@ struct CarPlaySettingsPage: View {
                 DSSectionLabel(title: L("Powiadomienia"))
             } footer: {
                 Text(L("W samochodzie pokazują się tylko powiadomienia o odbiorze: paczka czeka w punkcie, punkt odbioru jest w pobliżu albo kończy się termin. Powiadomienie z kodem odbioru pokaże się tam tylko przy włączonych kodach w CarPlay. Przełącznik CarPlay znajdziesz w Ustawieniach iPhone’a, w powiadomieniach Multi Parcels."))
+                    .dsFooterText()
             }
             .dsFormRow()
 
@@ -207,6 +214,7 @@ struct CarPlaySettingsPage: View {
                 Toggle(L("Kody odbioru w CarPlay"), isOn: store.deviceBinding(\.carPlayShowsCodes))
             } footer: {
                 Text(L("Domyślnie wyłączone: ekran samochodu widzą pasażerowie. Zdalne otwarcie skrytki działa tak jak w telefonie — tylko przy automacie (do \(Phrases.distance(RemoteOpenPolicy.maxDistance))), po potwierdzeniu i przy odblokowanej aplikacji."))
+                    .dsFooterText()
             }
             .dsFormRow()
         }

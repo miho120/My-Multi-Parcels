@@ -9,7 +9,7 @@ final class AccessibilityAuditTests: XCTestCase {
     @MainActor func testSettings() throws { try audit("settings", "Przypomnienia o miejscu") }
     @MainActor func testPlaces() throws { try audit("settings-places", "W pobliżu punktu odbioru") }
     @MainActor func testOnboarding() throws { try audit("onboarding-places", "Odbierz paczkę po drodze") }
-    @MainActor func testPaywall() throws { try audit("paywall", "Multi Parcels Pro") }
+    @MainActor func testPaywall() throws { try audit("paywall", "Kilka numerów, jedna lista") }
 
     @MainActor
     private func audit(_ screen: String, _ label: String) throws {
@@ -32,8 +32,37 @@ final class AccessibilityAuditTests: XCTestCase {
             return
         }
 
-        // Domyślne kontrole Apple obejmują m.in. kontrast, obszary dotyku,
-        // przycięty tekst i Dynamic Type. Każde zgłoszenie pozostaje błędem XCTest.
-        try app.performAccessibilityAudit()
+        // XCTest ma własny limit czasu na jedno wywołanie. Rozdzielamy kosztowne kontrole,
+        // zachowując także wszystkie pozostałe, w tym dodane przez przyszłe wersje Xcode.
+        let passes: [(String, XCUIAccessibilityAuditType)] = [
+            ("Dynamic Type", .dynamicType),
+            ("contrast", .contrast),
+            ("other", .all.subtracting([.dynamicType, .contrast]))
+        ]
+        for (name, types) in passes {
+            runAudit(app, types: types, context: "\(screen) · \(name)")
+        }
+    }
+
+    @MainActor
+    private func runAudit(_ app: XCUIApplication, types: XCUIAccessibilityAuditType, context: String) {
+        for attempt in 1...2 {
+            do {
+                try app.performAccessibilityAudit(for: types) { issue in
+                    let element = issue.element?.debugDescription.prefix(320) ?? "—"
+                    print("AUDIT [\(context)] \(issue.compactDescription) | \(issue.detailedDescription) | \(element)")
+                    return false // Nie ignorujemy żadnego zgłoszenia.
+                }
+                return
+            } catch {
+                let reason = error as NSError
+                if attempt == 1, reason.domain == "com.apple.xcode.xctest.accessibilityAudit", reason.code == -56 {
+                    print("AUDIT [\(context)] XCTest -56, ponawiam raz")
+                    continue
+                }
+                XCTFail("AUDIT [\(context)] \(error)")
+                return
+            }
+        }
     }
 }

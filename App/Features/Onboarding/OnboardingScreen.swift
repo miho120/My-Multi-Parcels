@@ -179,13 +179,16 @@ struct OnboardingScreen: View {
                         .frame(height: differentiate && index == flow.index(context) ? 7 : 3)
                 }
             }
+            .frame(minHeight: 44)
             .accessibilityElement(children: .ignore)
+            .accessibilityAddTraits(.isStaticText)
+            .accessibilityRespondsToUserInteraction(false)
             .accessibilityLabel(Text(L("Krok \(flow.index(context) + 1) z \(flow.count(context))")))
 
             Button {
                 session.finishOnboarding()
             } label: {
-                Text(L("Pomiń")).frame(minHeight: 44).contentShape(Rectangle())
+                Text(L("Pomiń")).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
             }
             .font(DSFont.body)
             .foregroundStyle(DS.text2)
@@ -775,6 +778,7 @@ struct OnboardingScreen: View {
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 12)
+            .frame(minHeight: 44)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

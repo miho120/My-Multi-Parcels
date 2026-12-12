@@ -217,7 +217,7 @@ struct PickupCard: View {
 
     private func deadlineRow(_ deadline: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: "clock")
+            Image(systemName: detail.isUrgent ? "exclamationmark.triangle.fill" : "clock")
                 .font(DSFont.body)
                 .foregroundStyle(detail.isUrgent ? DS.red : DS.amberText)
                 .frame(width: typeSize.isAccessibilitySize ? nil : 20)
@@ -330,8 +330,7 @@ struct PickupCard: View {
     }
 
     private func copy(_ code: String) {
-        UIPasteboard.general.string = code
-        UIAccessibility.post(notification: .announcement, argument: L("Skopiowano"))
+        AppClipboard.copy(code)
         copyCount += 1
         showsCopied = true
         Task {

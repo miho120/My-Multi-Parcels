@@ -166,7 +166,7 @@ struct AddParcelSheet: View {
             DSSectionLabel(title: L("Numer przesyłki"))
         } footer: {
             Text(numberHint)
-                .foregroundStyle(DS.text3)
+                .dsFooterText()
         }
     }
 
@@ -190,7 +190,7 @@ struct AddParcelSheet: View {
             DSSectionLabel(title: L("Przewoźnik"))
         } footer: {
             Text(carrierHint)
-                .foregroundStyle(DS.text3)
+                .dsFooterText()
         }
     }
 
@@ -372,7 +372,7 @@ struct RenameSheet: View {
                         .dsFormRow()
                 } footer: {
                     Text(L("Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw puste, żeby wrócić do domyślnej."))
-                        .foregroundStyle(DS.text3)
+                        .dsFooterText()
                 }
             }
             .scrollContentBackground(.hidden)

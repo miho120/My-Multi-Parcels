@@ -528,8 +528,7 @@ struct FactsList: View {
 
     private func copy(_ fact: DetailFact) {
         guard fact.isCopyable else { return }
-        UIPasteboard.general.string = fact.value
-        UIAccessibility.post(notification: .announcement, argument: L("Skopiowano"))
+        AppClipboard.copy(fact.value)
         copiedID = fact.id
         Task {
             try? await Task.sleep(for: .seconds(1.5))

@@ -81,6 +81,24 @@ extension View {
         }
     }
 
+    /// Nie pokazuj przewijanych opisów przez przyciski pływającego paska kart.
+    /// System wyznacza dolny odstęp, również po obrocie i przy zmianie okna iPada.
+    func dsBottomBarBackground() -> some View {
+        safeAreaInset(edge: .bottom, spacing: 0) {
+            DS.bg.frame(height: 1)
+                .background(DS.bg, ignoresSafeAreaEdges: .bottom)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+    }
+
+    /// Systemowa stopka formularza dziedziczy półprzezroczysty kolor drugoplanowy.
+    func dsFooterText() -> some View {
+        font(DSFont.secondary)
+            .foregroundStyle(DS.text2)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
     /// Wyniesiona powierzchnia z cienkim obrysem: karta kodu, grupa wierszy, podpowiedź.
     func dsCard(radius: CGFloat = DS.radius) -> some View {
         background {

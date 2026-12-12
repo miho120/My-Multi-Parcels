@@ -146,6 +146,7 @@ struct ParcelListScreen: View {
             await refreshNow()
         }
         .dsScreenBackground()
+        .dsBottomBarBackground()
         .safeAreaInset(edge: .top, spacing: 0) {
             VStack(spacing: 0) {
                 // Przy pierwszym uruchomieniu (bez paczek i numerów) filtry nie mają czego filtrować.
@@ -218,13 +219,13 @@ struct ParcelListScreen: View {
             Label(row.isHidden ? L("Pokaż na liście") : L("Ukryj paczkę"), systemImage: row.isHidden ? "eye" : "eye.slash")
         }
         Button {
-            UIPasteboard.general.string = row.trackingNumber
+            AppClipboard.copy(row.trackingNumber)
         } label: {
             Label(L("Kopiuj numer przesyłki"), systemImage: "doc.on.doc")
         }
         if let code = row.pickupCode {
             Button {
-                UIPasteboard.general.string = code
+                AppClipboard.copy(code)
             } label: {
                 Label(row.direction == .outgoing ? L("Kopiuj kod nadania") : L("Kopiuj kod odbioru"), systemImage: "key")
             }

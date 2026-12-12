@@ -71,6 +71,7 @@ struct NumbersScreen: View {
             // iPad i otwarty iPhone Duo: numery zostają w czytelnej kolumnie pośrodku.
             .dsReadableWidth()
             .dsScreenBackground()
+            .dsBottomBarBackground()
             .navigationTitle(L("Konta"))
             .toolbarTitleDisplayMode(.inlineLarge)
             .toolbar {
@@ -514,6 +515,7 @@ struct ProfileEditorSheet: View {
                 DSSectionLabel(title: L("Numer"))
             } footer: {
                 Text(L("Nazwa pojawia się przy paczkach jako znacznik z kolorową kropką."))
+                    .dsFooterText()
             }
             Section {
                 palette
@@ -531,6 +533,7 @@ struct ProfileEditorSheet: View {
                 }
             } footer: {
                 Text(L("Ustawienie dla wszystkich paczek tego numeru. Pojedynczą paczkę możesz ustawić osobno w jej szczegółach."))
+                    .dsFooterText()
             }
             if let errorText {
                 Section {

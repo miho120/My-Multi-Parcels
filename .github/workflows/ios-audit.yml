@@ -24,7 +24,7 @@ jobs:
       matrix:
         device: ${{ fromJSON(github.event_name == 'push' && '["iPhone","iPad"]' || format('["{0}"]', inputs.device)) }}
     runs-on: xcode-27
-    timeout-minutes: 20
+    timeout-minutes: 30
     concurrency:
       group: ios-audit-${{ github.ref }}-${{ matrix.device }}
       cancel-in-progress: true
@@ -33,7 +33,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Audyt ekranów demonstracyjnych
-        timeout-minutes: 18
+        timeout-minutes: 28
         env:
           DEVICE: ${{ matrix.device }}
         run: |

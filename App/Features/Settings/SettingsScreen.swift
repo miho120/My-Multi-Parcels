@@ -145,6 +145,7 @@ struct SettingsScreen: View {
             }
         }
         .dsForm()
+        .dsBottomBarBackground()
         .navigationTitle(L("Ustawienia"))
         .toolbarTitleDisplayMode(.inlineLarge)
     }
@@ -281,7 +282,7 @@ private struct ContactMenuRow: View {
         .buttonStyle(.plain)
         .alert(L("Nie udało się otworzyć poczty"), isPresented: $showsAddress) {
             Button(L("Kopiuj adres e-mail")) {
-                UIPasteboard.general.string = address
+                AppClipboard.copy(address)
             }
             Button(L("Zamknij"), role: .cancel) {}
         } message: {

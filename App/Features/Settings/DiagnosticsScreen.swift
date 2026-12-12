@@ -50,14 +50,14 @@ struct DiagnosticsScreen: View {
                     .disabled(store.isRefreshing)
                     if !measurements.isEmpty {
                         Button {
-                            UIPasteboard.general.string = metricsText
+                            AppClipboard.copy(metricsText)
                             copied.toggle()
                         } label: {
                             Label(L("Kopiuj same pomiary"), systemImage: "chart.bar")
                         }
                     }
                     Button {
-                        UIPasteboard.general.string = reportText
+                        AppClipboard.copy(reportText)
                         copied.toggle()
                     } label: {
                         Label(L("Kopiuj raport"), systemImage: "doc.on.doc")
@@ -204,6 +204,7 @@ struct DiagnosticsScreen: View {
             DSSectionLabel(title: L("Wydajność i błędy"))
         } footer: {
             Text(L("Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika."))
+                .dsFooterText()
         }
     }
 
@@ -237,6 +238,7 @@ struct DiagnosticsScreen: View {
             DSSectionLabel(title: L("Test połączeń"))
         } footer: {
             Text(L("Sprawdza publiczne adresy przewoźników: strony logowania, serwery API i śledzenie po numerze. Niczego nie loguje, nie wysyła SMS-ów i nie używa Twoich numerów telefonów."))
+                .dsFooterText()
         }
     }
 
@@ -306,6 +308,7 @@ struct DiagnosticsScreen: View {
             DSSectionLabel(title: L("Ostatnia awaria"))
         } footer: {
             Text(L("Komunikat błędu, który zamknął aplikację, i kroki ostatniego uruchomienia na ekranie samochodu. Zostają na tym telefonie; do raportu trafiają dopiero, gdy go skopiujesz."))
+                .dsFooterText()
         }
     }
 
@@ -373,6 +376,7 @@ struct DiagnosticsScreen: View {
             DSSectionLabel(title: L("Ostatnie żądania HTTP"))
         } footer: {
             Text(L("Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów. „WWW” to strona przewoźnika otwarta do śledzenia po numerze."))
+                .dsFooterText()
         }
     }
 

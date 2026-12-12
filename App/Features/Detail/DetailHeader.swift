@@ -60,10 +60,16 @@ struct DetailHeader: View {
             chips
             // Termin z karty odbioru albo z karty dostawy nie jest tu powtarzany.
             if detail.summaryCaption == nil, detail.deadlineText == nil, let value = detail.summaryValue {
-                Text(value)
-                    .font(DSFont.body)
-                    .foregroundStyle(detail.isUrgent ? DS.red : DS.text2)
-                    .contentTransition(motionEnabled ? .numericText() : .identity)
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    if detail.isUrgent {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                    }
+                    Text(value)
+                        .contentTransition(motionEnabled ? .numericText() : .identity)
+                }
+                .font(DSFont.body)
+                .foregroundStyle(detail.isUrgent ? DS.red : DS.text2)
+                .accessibilityElement(children: .combine)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -81,7 +87,10 @@ struct DetailHeader: View {
                 .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : 0.7)
                 .privacySensitive()
         }
+        .frame(minHeight: 44, alignment: .leading)
         .accessibilityElement(children: .ignore)
+        .accessibilityAddTraits(.isStaticText)
+        .accessibilityRespondsToUserInteraction(false)
         .accessibilityLabel(Text(detail.carrier.displayName))
         .accessibilityValue(Text(verbatim: redaction.contains(.privacy) ? "" : (number ?? "")).speechSpellsOutCharacters())
     }

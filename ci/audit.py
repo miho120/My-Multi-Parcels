@@ -109,9 +109,14 @@ def summary(result, device):
     (result.parent / "summary.json").write_bytes(data)
     stats = json.loads(data)
     passed, failed = stats["passedTests"], stats["failedTests"]
-    text = (f"### Audyt dostępności na {device}\n\n"
-            f"Zaliczone ekrany — {passed}/7. Nieudane — {failed}. "
-            "Raport XCTest i zrzuty ekranów znajdziesz w artefakcie przebiegu.\n")
+    if passed or failed:
+        # Załączniki do obejrzenia także poza Xcode. Pełny .xcresult pozostaje w artefakcie.
+        subprocess.run(["xcrun", "xcresulttool", "export", "attachments", "--path", result,
+                        "--output-path", result.with_suffix(".attachments")], check=True)
+    pending = max(0, 7 - passed - failed)
+    text = (f"### Audyt dostępności ({device})\n\n"
+            f"Zaliczone ekrany — {passed}/7. Nieudane — {failed}. Bez wyniku — {pending}. "
+            "Raport XCTest i log kompilacji znajdziesz w artefakcie przebiegu.\n")
     print(text)
     if "GITHUB_STEP_SUMMARY" in os.environ:
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
