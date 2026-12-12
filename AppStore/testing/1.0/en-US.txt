@@ -1,0 +1,7 @@
+Try a reminder near a pickup point or on your way home. Both are free.
+
+Add a phone number and connect carrier accounts. Try adding a second number or a fourth connection. Compare both Pro plans and close the offer. Your parcels should stay on the list.
+
+Open Pro in Settings and try purchasing and restoring a subscription. TestFlight uses simulated purchases. Trial and renewal periods may be shorter.
+
+Check the country selector, contact option and privacy links. TestFlight does not display the system rating prompt.

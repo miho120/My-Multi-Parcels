@@ -120,6 +120,13 @@ Device Hub. Skrypt zapisuje więc oba ekrany (`*-d1.png` zewnętrzny, `*-d3.png`
 czarny, dopóki ktoś nie otworzy symulatora ręcznie. Dlatego plansze Duo są makietami zgodnymi z wytycznymi
 Apple dla otwartego telefonu, a nie zrzutami.
 
+## Instrukcje do testów
+
+W zadaniu **App Store Connect (szkic)** wybierz zakres `testing`, wersję i numer builda z TestFlight.
+Skrypt sprawdza stan wewnętrznych testów, następnie wypełnia puste pola „Co testować” tekstami
+z `AppStore/testing/<wersja>/<język sklepu>.txt`. Zachowuje wpisane już instrukcje.
+Nie zmienia grup testerów, nie wysyła zaproszeń ani nie zgłasza kompilacji do zewnętrznych testów.
+
 ## Szkic do recenzji w App Store Connect
 
 Po scaleniu do `main` z oboma znacznikami `[testflight] [distribution]` workflow TestFlight przekazuje
