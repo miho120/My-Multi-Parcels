@@ -1,1 +1,1 @@
-Oletko tulossa kotiin tai töihin? Tallenna paikka kartalle ja nimeä se. Saat saapuessasi muistutuksen noutoa odottavista paketeista.
+Yhdistä kuljetusyhtiöiden tilisi, niin uudet paketit näkyvät ilman lähetystunnusten syöttämistä. Näet noutokoodit ja viimeiset noutopäivät samalla listalla.

@@ -135,6 +135,45 @@ class ListingTests(unittest.TestCase):
             api.create.assert_not_called()
             api.upload.assert_not_called()
 
+    def test_promo_only_changes_one_field_and_reads_back(self):
+        api = Mock()
+        api.app.return_value = {"id": "app", "attributes": {"primaryLocale": "pl"}}
+        version = {"id": "v", "attributes": {"versionString": "1.0", "appVersionState": "READY_FOR_REVIEW"}}
+        info = {"attributes": {"state": "READY_FOR_REVIEW"}}
+        current = [{"id": name, "attributes": {"locale": name, "description": "Ręczny opis",
+                    "keywords": "ręczne", "promotionalText": name}} for name in ("pl", "en-GB", "en-US", "fr-FR")]
+        updated = [{"id": "pl", "attributes": {**current[0]["attributes"], "promotionalText": "Nowy tekst"}}] + current[1:]
+        with tempfile.TemporaryDirectory() as work, patch.object(listing, "EXPORT", Path(work)):
+            for name in ("pl", "en-GB", "en-US"):
+                folder = Path(work, "metadata", name)
+                folder.mkdir(parents=True)
+                (folder / "promotional_text.txt").write_text("Nowy tekst" if name == "pl" else name)
+            api.list.side_effect = [[version], [info], current, updated, [version], [info], updated]
+            self.assertEqual(listing.prepare(api, "1.0", promo_only=True), 0)
+            self.assertEqual(listing.prepare(api, "1.0", promo_only=True), 0)
+            api.patch.assert_called_once_with(current[0], {"promotionalText": "Nowy tekst"})
+            self.assertEqual(api.list.call_args_list[3].args[0], "/v1/appStoreVersions/v/appStoreVersionLocalizations")
+            api.create.assert_not_called()
+            api.upload.assert_not_called()
+
+    def test_promo_only_rejects_missing_or_ambiguous_locales_and_stale_readback(self):
+        api = Mock()
+        current = [{"attributes": {"locale": name}} for name in ("pl", "en-US")]
+        with tempfile.TemporaryDirectory() as work:
+            folders = [Path(work, name) for name in ("pl", "en-US")]
+            for folder in folders:
+                folder.mkdir()
+                (folder / "promotional_text.txt").write_text("Nowy tekst")
+            for incomplete in (current[:1], current + current[:1]):
+                api.list.return_value = incomplete
+                with self.assertRaises(listing.StoreError):
+                    listing.update_promo(api, {"id": "v"}, folders)
+            api.patch.assert_not_called()
+            api.list.return_value = current
+            with self.assertRaisesRegex(listing.StoreError, "nie potwierdziło"):
+                listing.update_promo(api, {"id": "v"}, folders)
+            self.assertEqual(api.patch.call_count, 2)
+
     def test_refuse_noneditable_versions(self):
         api = Mock()
         api.list.side_effect = [[{"attributes": {"versionString": "1.0", "appVersionState": "WAITING_FOR_REVIEW"}}],

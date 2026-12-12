@@ -1,1 +1,1 @@
-Hazaér vagy épp munkába megy? Mentsen el egy helyet a térképen, és nevezze el. Érkezéskor emlékeztetőt kap az átvételre váró csomagokról.
+Kapcsolja össze futárszolgálati fiókjait, és új csomagjai maguktól megjelennek. A csomagszámokat sem kell beírnia. Az átvételi kódokat és határidőket egy listán látja.
