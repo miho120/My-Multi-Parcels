@@ -51,6 +51,20 @@ class ReleaseTests(unittest.TestCase):
         r.free_download(self.api, APP)
         self.assertEqual([c.args[0] for c in self.api.request.call_args_list], ["GET", "GET"])
 
+    def test_only_poland_available_on_first_setup(self):
+        self.api.request.return_value = None
+        self.api.list.return_value = [{"type": "territories", "id": code} for code in ("POL", "MDG", "USA")]
+        r.availability(self.api, APP)
+        body = self.api.request.call_args.kwargs["body"]
+        self.assertEqual(len(body["included"]), 3)
+        self.assertEqual([v["attributes"]["available"] for v in body["included"]], [True, False, False])
+
+    def test_internal_build_cannot_ship(self):
+        self.api.list.return_value = [{**BUILD, "attributes": {**BUILD["attributes"], "buildAudienceType": "INTERNAL_ONLY"}}]
+        with self.assertRaisesRegex(StoreError, "wewnętrznych"):
+            r.attach(self.api, APP, VERSION, "123", self.report)
+        self.api.patch.assert_not_called()
+
     def test_no_paid_default(self):
         self.api.request.return_value = None
         self.api.list.return_value = [{"attributes": {"customerPrice": "0.99"}}]

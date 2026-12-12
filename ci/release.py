@@ -99,11 +99,19 @@ def free_download(api, app):
 def availability(api, app):
     if related(api, app, "appAvailabilityV2"):
         return
-    polish = resource("territoryAvailabilities", {"available": True, "preOrderEnabled": False}, {"territory": TERRITORY})
-    polish["id"] = "${poland}"
+    # Przy pierwszym zapisie Apple wymaga jawnego stanu każdego terytorium.
+    territories = api.list("/v1/territories", {"limit": 200})
+    if not any(t["id"] == TERRITORY["id"] for t in territories):
+        raise StoreError("Brak Polski w wykazie terytoriów Apple.")
+    entries = []
+    for territory in territories:
+        attrs = {"available": territory["id"] == TERRITORY["id"], "preOrderEnabled": False}
+        entry = resource("territoryAvailabilities", attrs, {"territory": territory})
+        entry["id"] = "${" + territory["id"] + "}"
+        entries.append(entry)
     data = resource("appAvailabilities", {"availableInNewTerritories": False},
-                    {"app": app, "territoryAvailabilities": [polish]})
-    api.request("POST", "/v2/appAvailabilities", body={"data": data, "included": [polish]})
+                    {"app": app, "territoryAvailabilities": entries})
+    api.request("POST", "/v2/appAvailabilities", body={"data": data, "included": entries})
 
 
 def attach(api, app, version, number, report):
@@ -119,6 +127,8 @@ def attach(api, app, version, number, report):
             if attrs["version"] != number or attrs["processingState"] in ("FAILED", "INVALID") or attrs["expired"]:
                 raise StoreError("Nieprawidłowy build " + number)
             if attrs["processingState"] == "VALID":
+                if attrs.get("buildAudienceType") == "INTERNAL_ONLY":
+                    raise StoreError(f"Build {number} jest przeznaczony tylko dla testerów wewnętrznych.")
                 if attrs.get("usesNonExemptEncryption") is None:
                     api.patch(build, {"usesNonExemptEncryption": False})
                 selected = related(api, version, "build")
