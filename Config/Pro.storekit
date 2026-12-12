@@ -29,12 +29,12 @@
           },
           "localizations": [
             {
-              "description": "Więcej numerów telefonu i integracji",
+              "description": "Więcej numerów, integracji i miejsc",
               "displayName": "Pro na miesiąc",
               "locale": "pl_PL"
             },
             {
-              "description": "More phone numbers and integrations",
+              "description": "More numbers, connections and saved places",
               "displayName": "Pro Monthly",
               "locale": "en_US"
             }
@@ -61,12 +61,12 @@
           },
           "localizations": [
             {
-              "description": "Więcej numerów telefonu i integracji",
+              "description": "Więcej numerów, integracji i miejsc",
               "displayName": "Pro na rok",
               "locale": "pl_PL"
             },
             {
-              "description": "More phone numbers and integrations",
+              "description": "More numbers, connections and saved places",
               "displayName": "Pro Yearly",
               "locale": "en_US"
             }

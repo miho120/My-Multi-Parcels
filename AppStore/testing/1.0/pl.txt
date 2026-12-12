@@ -1,7 +1,9 @@
-Sprawdź przypomnienie przy automacie lub po powrocie do domu. Obie opcje działają bez subskrypcji.
+W samouczku włącz powiadomienia i dokładną lokalizację podczas używania aplikacji. Możesz pominąć opcjonalną zgodę „Zawsze”. Sprawdź, czy przypomnienia w pobliżu punktu odbioru działają bez subskrypcji.
 
-Dodaj numer telefonu i połącz konta przewoźników. Spróbuj dodać drugi numer albo czwartą integrację. Otwórz ofertę Pro, porównaj oba plany i zamknij ją. Twoje paczki powinny pozostać na liście.
+W Ustawieniach otwórz „Przypomnienia o miejscu”. Zapisz bezpłatnie jedno miejsce, nadaj mu nazwę i wybierz promień. Edytuj je, a potem spróbuj dodać drugie. Powinna pojawić się oferta Pro. Zamknij ją i sprawdź, czy pierwsze miejsce pozostało bez zmian.
 
-W Ustawieniach otwórz Pro, przetestuj zakup i przywracanie subskrypcji. Zakupy w TestFlight są testowe. Okresy rozliczeniowe i próbne mogą być krótsze.
+Spróbuj dodać drugi numer telefonu albo czwartą integrację. Porównaj oba plany Pro i zamknij ofertę. Twoje paczki powinny pozostać na liście.
+
+W Ustawieniach otwórz Pro, przetestuj zakup i przywracanie subskrypcji. Z Pro zapisz do ośmiu miejsc i sprawdź przypomnienia w różnych lokalizacjach. Zakupy w TestFlight są testowe. Okresy rozliczeniowe i próbne mogą być krótsze.
 
 Sprawdź też wybór kraju, kontakt i linki do polityki prywatności. TestFlight nie pokazuje systemowej prośby o ocenę.

@@ -1,7 +1,9 @@
-Try a reminder near a pickup point or on your way home. Both are free.
+In onboarding, enable notifications and precise location while using the app. You can skip the optional Always permission. Check that reminders near pickup points work without a subscription.
 
-Add a phone number and connect carrier accounts. Try adding a second number or a fourth connection. Compare both Pro plans and close the offer. Your parcels should stay on the list.
+In Settings > Location reminders, save one place for free. Give it a name and choose a radius. Edit it, then try adding a second place. The Pro offer should open. Close it and check that your first place is unchanged.
 
-Open Pro in Settings and try purchasing and restoring a subscription. TestFlight uses simulated purchases. Trial and renewal periods may be shorter.
+Try adding a second phone number or a fourth carrier connection. Compare both Pro plans, then close the offer. Your parcels should stay on the list.
+
+Open Pro in Settings and try purchasing and restoring a subscription. With Pro, save up to eight places and check reminders at different locations. TestFlight uses simulated purchases. Trial and renewal periods may be shorter.
 
 Check the country selector, contact option and privacy links. TestFlight does not display the system rating prompt.

@@ -54,13 +54,22 @@ class ReleaseTests(unittest.TestCase):
 
     def test_exact_build_only(self):
         self.api.list.return_value = [BUILD]
-        self.api.request.return_value = None
+        self.api.request.side_effect = [None, {"data": BUILD}]
         r.attach(self.api, APP, VERSION, "123", self.report)
         self.api.patch.assert_called_once_with(VERSION, build=BUILD)
         self.api.patch.reset_mock()
         with self.assertRaises(StoreError):
             r.attach(self.api, APP, VERSION, "124", self.report)
         self.api.patch.assert_not_called()
+
+    @patch("release.time.sleep")
+    def test_build_replacement_requires_readback(self, sleep):
+        self.api.list.return_value = [BUILD]
+        self.api.request.return_value = {"data": {"type": "builds", "id": "previous"}}
+        with self.assertRaisesRegex(StoreError, "nie potwierdziło przypisania"):
+            r.attach(self.api, APP, VERSION, "123", self.report)
+        self.api.patch.assert_called_once_with(VERSION, build=BUILD)
+        self.assertNotIn("Przypisano", self.output.getvalue())
 
     @patch.dict(os.environ, {}, clear=True)
     def test_contact_keeps_private_fields_and_notes(self):
@@ -73,6 +82,24 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(attrs["contactPhone"], "+1234567890")
         self.assertNotIn("+1234567890", self.output.getvalue())
         self.assertTrue(attrs["notes"].startswith("Original"))
+        self.assertFalse(self.report.errors)
+
+    @patch.dict(os.environ, {}, clear=True)
+    def test_saved_places_replace_only_previous_notes_in_existing_draft(self):
+        saved = {"attributes": {"notes": f"Start\n{r.PREVIOUS_NOTES}\nEnd", "contactFirstName": "Existing",
+                                "contactLastName": "Person", "contactPhone": "+1234567890",
+                                "contactEmail": "manual@example.invalid", "demoAccountRequired": True}}
+        self.api.request.side_effect = [{"data": saved}, None, {"data": saved}, None]
+        r.review(self.api, APP, VERSION, self.report)
+        new_notes = f"Start\n{r.NOTES}\nEnd"
+        self.api.patch.assert_called_once_with(saved, {"notes": new_notes})
+        self.assertIn("one named place", new_notes)
+        self.assertIn("up to eight saved places", new_notes)
+        self.assertIn("Pickup point reminders are always free", new_notes)
+        self.assertIn("skip the Always option", new_notes)
+        saved["attributes"]["notes"] = new_notes
+        r.review(self.api, APP, VERSION, self.report)
+        self.api.patch.assert_called_once()
         self.assertFalse(self.report.errors)
 
     @patch.dict(os.environ, {}, clear=True)
