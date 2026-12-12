@@ -23,7 +23,7 @@ on:
         type: string
       scope:
         type: choice
-        options: [all, refresh, listing, duo, subscriptions, review, draft, testing, names, texts, assets]
+        options: [all, refresh, listing, duo, subscriptions, review, draft, testing, names, texts, promo, assets]
         default: all
 
 permissions:
@@ -189,7 +189,7 @@ jobs:
           APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
 
   names:
-    if: github.ref == 'refs/heads/main' && (inputs.scope == 'names' || inputs.scope == 'texts' || inputs.scope == 'refresh')
+    if: github.ref == 'refs/heads/main' && (inputs.scope == 'names' || inputs.scope == 'texts' || inputs.scope == 'promo' || inputs.scope == 'refresh')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -198,8 +198,9 @@ jobs:
           persist-credentials: false
       - run: python3 tools/store.py check && python3 tools/store.py export
       - name: Teksty w istniejących lokalizacjach
-        run: python3 ci/listing.py --version "$VERSION" "${{ inputs.scope == 'names' && '--names-only' || '--texts-only' }}"
+        run: python3 ci/listing.py --version "$VERSION" "--${SCOPE}-only"
         env:
+          SCOPE: ${{ inputs.scope == 'refresh' && 'texts' || inputs.scope }}
           VERSION: ${{ inputs.version }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}

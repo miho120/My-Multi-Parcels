@@ -144,6 +144,10 @@ Aby zmienić tylko nazwy, podtytuły i słowa kluczowe w istniejących wersjach 
 wybierz zakres `names` zadania **App Store Connect (szkic)**. Skrypt porówna zapisane
 pola z eksportem. Galerie, opisy, powiązanie kompilacji i subskrypcje pozostaną bez zmian.
 
+Do zmiany samego tekstu promocyjnego użyj zakresu `promo`. Teksty z `listing/<język>/promo.txt`
+mogą mieć do 170 znaków. Po zapisie skrypt odczytuje pole `promotionalText` z App Store Connect
+i porównuje je z eksportem dla każdej lokalizacji szkicu.
+
 ## Instrukcje do testów
 
 W zadaniu **App Store Connect (szkic)** wybierz zakres `testing`, wersję i numer builda z TestFlight.

@@ -232,6 +232,28 @@ def update_names(api, info, version, folders, *, texts=False, update=False):
     return 0
 
 
+def update_promo(api, version, folders):
+    """Zmień tylko tekst promocyjny w istniejących lokalizacjach i odczytaj go ponownie."""
+    path = f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations"
+    expected = {folder.name: metadata(folder, {"promotionalText": "promotional_text"}) for folder in folders}
+
+    def changes():
+        items = api.list(path)
+        by_locale = {item["attributes"]["locale"]: item for item in items}
+        if len(by_locale) != len(items) or not expected.keys() <= by_locale.keys():
+            raise StoreError("Brak jednoznacznego kompletu lokalizacji tekstu promocyjnego.")
+        return [(by_locale[locale], fields) for locale, fields in expected.items()
+                if by_locale[locale]["attributes"].get("promotionalText") != fields["promotionalText"]]
+
+    updates = changes()
+    for item, fields in updates:
+        api.patch(item, fields)
+    if updates and changes():
+        raise StoreError("Apple nie potwierdziło wszystkich tekstów promocyjnych.")
+    print(f"Potwierdzono tekst promocyjny w {len(folders)} lokalizacjach. Zmieniono {len(updates)}.")
+    return 0
+
+
 def upload_jobs(jobs, report):
     with ThreadPoolExecutor(max_workers=4) as pool:
         for errors in pool.map(upload_locale, jobs):
@@ -253,7 +275,7 @@ def upload_duo(api, app, number):
     return upload_jobs(jobs, asc.Report())
 
 
-def prepare(api, number, names_only=False, duo_only=False, texts_only=False):
+def prepare(api, number, names_only=False, duo_only=False, texts_only=False, promo_only=False):
     app = api.app(os.environ.get("APP_BUNDLE_ID") or asc.DEFAULT_BUNDLE_ID)
     if duo_only:
         return upload_duo(api, app, number)
@@ -263,6 +285,8 @@ def prepare(api, number, names_only=False, duo_only=False, texts_only=False):
     if not set(priority).issubset({p.name for p in folders}):
         raise StoreError("Brak głównej wersji językowej w AppStore/fastlane/metadata.")
     folders.sort(key=lambda p: priority.index(p.name) if p.name in priority else len(priority))
+    if promo_only:
+        return update_promo(api, version, folders)
     if names_only or texts_only:
         return update_names(api, info, version, folders, texts=texts_only, update=update)
     packages = {folder.name: read_files(folder, update) for folder in folders}
@@ -289,10 +313,11 @@ if __name__ == "__main__":
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--names-only", action="store_true")
     scope.add_argument("--texts-only", action="store_true")
+    scope.add_argument("--promo-only", action="store_true")
     scope.add_argument("--duo-only", action="store_true")
     args = parser.parse_args()
     try:
-        sys.exit(prepare(StoreAPI.from_env(), args.version, args.names_only, args.duo_only, args.texts_only))
+        sys.exit(prepare(StoreAPI.from_env(), args.version, args.names_only, args.duo_only, args.texts_only, args.promo_only))
     except (OSError, ValueError, StoreError) as error:
         asc.Report().error(str(error))
         sys.exit(1)
