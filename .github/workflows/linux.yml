@@ -55,3 +55,14 @@ jobs:
           python3 tools/check_shell.py
           bash -n ci/testflight.sh
           bash -n ci/ios.sh
+
+  site:
+    name: Publiczne strony aplikacji
+    if: contains(github.event.head_commit.message, '[site-check]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 ci/check_site.py

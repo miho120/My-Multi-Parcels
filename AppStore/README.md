@@ -141,10 +141,10 @@ do szkicu, a `all` wykonuje całość. Żaden z tych kroków nie wysyła aplikac
 
 1. **Kontakt i polityka prywatności** są w `config.json` i `listing/<język>/site.json`.
    Po zmianie uruchom `python3 tools/store.py site` i zapisz wygenerowane pliki HTML oraz Markdown.
-   Aplikacja odsyła do publicznego dokumentu `site/<język>/privacy.md` w gałęzi `main`.
-2. **Adresy dla Apple** pochodzą z `github_site_url` i prowadzą do dokumentów Markdown w tym samym
-   repozytorium. Dopóki pole `site_url` pozostaje puste, adres marketingowy jest pomijany.
-   Po uruchomieniu hostingu HTML wpisanie tego pola i odtworzenie strony włączy eksport linków do niej.
+   Aplikacja otwiera politykę pod adresem `https://multiparcels.home-labs.pl/<język>/privacy.html`.
+2. **Adresy dla Apple** pochodzą z `site_url`. Linki prowadzą do strony aplikacji, polityki prywatności
+   i pomocy w języku danej wersji sklepu. Po zmianie strony zaktualizuj w GitOps rewizję repozytorium
+   z katalogiem `AppStore/site`. Dostępność opublikowanych stron sprawdzisz przez `python3 ci/check_site.py`.
 3. **Teksty i grafiki** trafiają do edytowalnej wersji w App Store Connect przez
    `python3 ci/listing.py --version 1.0` po wykonaniu `node AppStore/screenshots/compose.js --format iphone,ipad`
    i `python3 tools/store.py export`. Skrypt używa tych samych sekretów co TestFlight.

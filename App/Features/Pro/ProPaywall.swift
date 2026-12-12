@@ -5,7 +5,7 @@ import ParcelAppCore
 
 enum ProLinks {
     static var privacy: URL {
-        URL(string: "https://github.com/miho120/My-Multi-Parcels/blob/main/AppStore/site/\(L10n.language.rawValue)/privacy.md")!
+        URL(string: "https://multiparcels.home-labs.pl/\(L10n.language.rawValue)/privacy.html")!
     }
 
     static let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!

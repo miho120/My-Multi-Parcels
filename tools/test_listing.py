@@ -28,8 +28,10 @@ class ListingTests(unittest.TestCase):
                     for locale in store.STORE_LOCALES.get(lang, []):
                         metadata = Path(store.FASTLANE, "metadata", locale)
                         url = (metadata / (page + "_url.txt")).read_text().strip()
-                        self.assertTrue(url.startswith("https://"))
-                        self.assertIn("/" + lang + "/" + page + ".", url)
+                        self.assertEqual(url, f"{config['site_url']}/{lang}/{page}.html")
+                        self.assertEqual((metadata / "marketing_url.txt").read_text().strip(),
+                                         f"{config['site_url']}/{lang}/")
+                        self.assertIn(f'href="{url}"', file.with_suffix(".html").read_text())
                         self.assertIn(store.EULA, (metadata / "description.txt").read_text())
 
     def test_refuse_noneditable_versions(self):

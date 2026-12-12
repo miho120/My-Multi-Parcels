@@ -79,6 +79,8 @@ jobs:
           run-id: 49019283943
           name: distribution-listing
           path: build/previous-listing
+      - name: Sprawdź publiczne adresy przed wpisaniem ich do App Store
+        run: python3 ci/check_site.py
       - name: Teksty i galerie
         run: python3 ci/listing.py --version "$VERSION"
         env:
