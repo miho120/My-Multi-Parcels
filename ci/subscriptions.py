@@ -235,6 +235,7 @@ def draft(api, app, group, version, build):
     submission = drafts[0] if drafts else api.create("reviewSubmissions", {"platform": "IOS"}, app=app)
     links = {"appStoreVersions": "appStoreVersion", "subscriptionVersions": "subscriptionVersion",
              "subscriptionGroupVersions": "subscriptionGroupVersion"}
+    errors = []
     for target in targets:
         # Apple może powiązać zależności przy dodawaniu poprzedniego elementu.
         items = api.list(path(submission) + "/items", {"include": ",".join(links.values())})
@@ -247,7 +248,17 @@ def draft(api, app, group, version, build):
                 raise StoreError("Szkic zawiera inne pozycje. Nie zmieniono ich.")
             present += related
         if ref(target) not in present:
-            api.create("reviewSubmissionItems", reviewSubmission=submission, **{links[target["type"]]: target})
+            try:
+                api.create("reviewSubmissionItems", reviewSubmission=submission, **{links[target["type"]]: target})
+            except StoreError as exc:
+                if exc.status != 409:
+                    raise
+                # Brak deklaracji dla aplikacji nie musi blokować przygotowania grupy i planów Pro.
+                errors.append(f"{target['type']} - {exc}")
+                continue
+        print(f"W szkicu iOS - {target['type']}", flush=True)
+    if errors:
+        raise StoreError("Nie dodano do szkicu. " + " | ".join(errors))
     return submission
 
 

@@ -180,6 +180,35 @@ class SubscriptionTests(unittest.TestCase):
         self.assertNotIn("contact123", str(raised.exception))
         self.assertEqual(raised.exception.status, 409)
 
+    def test_review_issues_do_not_print_raw_fields(self):
+        client = Mock()
+        issue = {"code": "ENTITY_ERROR.REQUIRED", "source": {"pointer": "/data/attributes/contactFirstName"},
+                 "detail": "Private Example, 123456789, test@example.invalid"}
+        client.request.return_value = (409, {"errors": [{"meta": {"associatedErrors": {"detail": [issue]}}}]})
+        with self.assertRaises(StoreError) as raised:
+            StoreAPI(client).create("reviewSubmissionItems")
+        message = str(raised.exception)
+        self.assertIn("ENTITY_ERROR.REQUIRED", message)
+        self.assertIn("imię", message)
+        for private in ("Private", "123456789", "example.invalid"):
+            self.assertNotIn(private, message)
+
+    def test_unavailable_version_keeps_prepared_plans_and_retries_only_version(self):
+        self.configure()
+        create = self.api.create
+        def block_version(kind, *args, **kwargs):
+            if "appStoreVersion" in kwargs:
+                raise StoreError("prawa do treści", 409)
+            return create(kind, *args, **kwargs)
+
+        with patch.object(self.api, "create", side_effect=block_version):
+            with self.assertRaisesRegex(StoreError, "prawa do treści"):
+                pro.draft(self.api, APP, self.group, "1.0", "123")
+        self.assertEqual(len(self.created("reviewSubmissionItems")), 3)
+        pro.draft(self.api, APP, self.group, "1.0", "123")
+        self.assertEqual(len(self.created("reviewSubmissionItems")), 4)
+        self.assertEqual(len(self.created("reviewSubmissions")), 1)
+
     def test_draft_requires_exact_build_and_is_idempotent(self):
         self.configure()
         with self.assertRaises(StoreError):

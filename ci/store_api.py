@@ -2,6 +2,7 @@
 
 import hashlib
 import os
+import re
 import time
 import urllib.parse
 import urllib.request
@@ -13,6 +14,39 @@ class StoreError(Exception):
     def __init__(self, message, status=None):
         super().__init__(message)
         self.status = status
+
+
+def review_issues(response):
+    """Diagnostyka zgłoszenia bez wypisywania wartości pól i surowych odpowiedzi Apple."""
+    topics = {
+        "privacy": "prywatność aplikacji", "contentrights": "prawa do treści",
+        "copyright": "prawa autorskie", "contact": "kontakt App Review",
+        "firstname": "imię", "lastname": "nazwisko", "phone": "telefon", "email": "e-mail",
+        "agreement": "umowa", "agerating": "klasyfikacja wieku",
+        "trader": "status przedsiębiorcy", "encryption": "szyfrowanie", "exportcompliance": "eksport",
+        "screenshot": "zrzuty ekranu", "subscription": "subskrypcje", "localization": "lokalizacja",
+        "availability": "dostępność", "price": "cena", "build": "build", "demoaccount": "konto demo",
+        "routing": "nawigacja", "supporturl": "adres pomocy",
+        "category": "kategoria", "description": "opis", "tax": "podatki", "eula": "EULA",
+    }
+    found = set()
+
+    def visit(node):
+        if isinstance(node, dict):
+            code = node.get("code")
+            if isinstance(code, str) and re.fullmatch(r"[A-Z][A-Z0-9._-]{1,140}", code):
+                found.add(code)
+            for value in node.values():
+                visit(value)
+        elif isinstance(node, list):
+            for value in node:
+                visit(value)
+        elif isinstance(node, str):
+            text = re.sub("[^a-z]", "", node.lower())
+            found.update(label for phrase, label in topics.items() if phrase in text)
+
+    visit(response)
+    return ", ".join(sorted(found)) or "Apple nie podało szczegółów"
 
 
 def ref(item):
@@ -57,6 +91,8 @@ class StoreAPI:
             return None
         if status not in (200, 201, 202, 204):
             # Apple potrafi zwrócić odrzuconą wartość pola kontaktowego w treści błędu.
+            if path == "/v1/reviewSubmissionItems":
+                raise StoreError(f"Apple HTTP {status} - {review_issues(response)}", status)
             if "reviewdetail" in path.lower():
                 response = None
             raise StoreError(asc.failure(f"{method} {path.split('?')[0]}", status, response), status)
