@@ -139,6 +139,8 @@ struct SettingsScreen: View {
             Section {
                 ContactMenuRow()
                     .dsFormRow()
+                ReviewMenuRow()
+                    .dsFormRow()
                 menuRow(.about, isWide: isWide)
             }
         }
@@ -282,6 +284,26 @@ private struct ContactMenuRow: View {
         } message: {
             Text(verbatim: address)
         }
+    }
+}
+
+/// Ręczny wybór zawsze prowadzi do formularza oceny, także po automatycznej prośbie.
+private struct ReviewMenuRow: View {
+    @Environment(\.openURL) private var openURL
+    @AppStorage("appReviewRequested") private var reviewRequested = false
+
+    var body: some View {
+        Button {
+            guard let url = URL(string: "https://apps.apple.com/app/id6844902234?action=write-review") else { return }
+            openURL(url) { opened in
+                if opened { reviewRequested = true }
+            }
+        } label: {
+            SettingsMenuLabel(title: L("Oceń aplikację"), symbol: "star", summary: "App Store")
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }
 

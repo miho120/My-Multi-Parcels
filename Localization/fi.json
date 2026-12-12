@@ -1000,7 +1000,8 @@
     "Nie udało się potwierdzić zakupu. Spróbuj ponownie.": "Oston vahvistaminen epäonnistui. Yritä uudelleen.",
     "Nie znaleziono aktywnej subskrypcji.": "Voimassa olevaa tilausta ei löytynyt.",
     "Więcej numerów telefonu i integracji": "Lisää puhelinnumeroita ja integraatioita",
-    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "Ilmaisversioon sisältyy 1 puhelinnumero, 3 integraatiota ja sijaintimuistutukset."
+    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "Ilmaisversioon sisältyy 1 puhelinnumero, 3 integraatiota ja sijaintimuistutukset.",
+    "Oceń aplikację": "Arvioi sovellus"
   },
   "plurals": {
     "accounts": {

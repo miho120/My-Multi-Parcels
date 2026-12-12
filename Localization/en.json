@@ -1000,7 +1000,8 @@
     "Nie udało się potwierdzić zakupu. Spróbuj ponownie.": "Couldn’t confirm the purchase. Try again.",
     "Nie znaleziono aktywnej subskrypcji.": "No active subscription found.",
     "Więcej numerów telefonu i integracji": "More phone numbers and integrations",
-    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "The free plan includes 1 phone number, 3 integrations and location reminders."
+    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "The free plan includes 1 phone number, 3 integrations and location reminders.",
+    "Oceń aplikację": "Rate the app"
   },
   "plurals": {
     "accounts": {

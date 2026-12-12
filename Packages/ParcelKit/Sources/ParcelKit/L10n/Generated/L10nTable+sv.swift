@@ -734,6 +734,8 @@ ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka godtog inte begäran om SMS-kod - kontrollera telefonnumret
 Obiektyw z USA
 Objektiv från USA
+Oceń aplikację
+Betygsätt appen
 Oczekiwana dostawa
 Förväntad leverans
 Oczekuje na nadanie
