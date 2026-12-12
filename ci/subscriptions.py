@@ -17,7 +17,7 @@ import time
 from zoneinfo import ZoneInfo
 
 import asc
-from store_api import StoreAPI, StoreError, ref
+from store_api import StoreAPI, StoreError, ref, resource
 
 TERRITORY = {"type": "territories", "id": "POL"}
 PERIODS = {"P1M": "ONE_MONTH", "P1Y": "ONE_YEAR"}
@@ -114,19 +114,61 @@ def localize(api, item, plan, group_name=None):
                     api.patch(current, {"description": loc["description"]})
 
 
+def current_prices(api, sub):
+    rows = api.list(path(sub) + "/prices", {"filter[planType]": "UPFRONT",
+                                             "include": "territory,subscriptionPricePoint", "limit": 200})
+    result = {}
+    for row in rows:
+        rel = row["relationships"]
+        territory = rel["territory"]["data"]["id"]
+        if territory in result or (row.get("attributes") or {}).get("preserved"):
+            raise StoreError("Istnieje złożony cennik Pro. Pozostawiono go bez zmian.")
+        result[territory] = rel["subscriptionPricePoint"]["data"]["id"]
+    return result
+
+
 def pricing(api, sub, amount):
-    params = {"filter[territory]": TERRITORY["id"], "filter[planType]": "UPFRONT"}
-    points = api.list(path(sub) + "/pricePoints", {**params, "limit": 8000})
+    base = TERRITORY["id"]
+    points = api.list(path(sub) + "/pricePoints",
+                      {"filter[territory]": base, "filter[planType]": "UPFRONT", "limit": 8000})
     point = next((p for p in points if Decimal(p["attributes"]["customerPrice"]) == Decimal(amount)), None)
     if not point:
         raise StoreError(f"Apple nie oferuje dokładnie {amount} PLN. Nie wybrano innej ceny.")
-    prices = api.list(path(sub) + "/prices", {**params, "include": "subscriptionPricePoint"})
-    if prices:
-        if not all(p["relationships"]["subscriptionPricePoint"]["data"]["id"] == point["id"] for p in prices):
-            raise StoreError("Istnieje inny cennik Pro. Pozostawiono go bez zmian.")
-    else:
-        api.create("subscriptionPrices", {"planType": "UPFRONT"}, subscription=sub,
-                   territory=TERRITORY, subscriptionPricePoint=point)
+    # Apple wymaga cennika wszystkich krajów również dla subskrypcji sprzedawanej tylko w Polsce.
+    territories = {t["id"]: t for t in api.list("/v1/territories", {"limit": 200})}
+    existing = current_prices(api, sub)
+    if existing and existing.get(base) != point["id"]:
+        raise StoreError("Istnieje inna cena Pro w Polsce. Pozostawiono ją bez zmian.")
+    if existing.keys() == territories.keys() and base in existing:
+        print(f"Potwierdzono komplet cen ({len(existing)}) i {amount} PLN.", flush=True)
+        return
+    if existing and set(existing) != {base}:
+        raise StoreError("Niepełny niestandardowy cennik poza Polską. Pozostawiono go bez zmian.")
+    equivalents = api.list(path(point) + "/equalizations", {"include": "territory", "limit": 8000})
+    by_country = {base: point}
+    for item in equivalents:
+        country = item["relationships"]["territory"]["data"]["id"]
+        if country in by_country and by_country[country]["id"] != item["id"]:
+            raise StoreError("Niejednoznaczne przeliczniki cen Apple.")
+        by_country[country] = item
+    if territories.keys() != by_country.keys():
+        raise StoreError(f"Niekompletny zestaw przeliczników Apple. Brakuje {sorted(territories.keys() - by_country.keys())}, "
+                         f"nadmiarowe {sorted(by_country.keys() - territories.keys())}.")
+    rows = []
+    for code, territory in sorted(territories.items()):
+        row = resource("subscriptionPrices", {"planType": "UPFRONT"},
+                       {"subscription": sub, "territory": territory, "subscriptionPricePoint": by_country[code]})
+        row["id"] = "${price-" + str(len(rows) + 1) + "}"
+        rows.append(row)
+    data = {**ref(sub), "relationships": {"prices": {"data": [ref(row) for row in rows]}}}
+    api.request("PATCH", path(sub), body={"data": data, "included": rows})
+    expected = {code: p["id"] for code, p in by_country.items()}
+    for _ in range(6):
+        if current_prices(api, sub) == expected:
+            print(f"Zapisano i odczytano komplet cen ({len(rows)}) wraz z {amount} PLN.", flush=True)
+            return
+        time.sleep(4)
+    raise StoreError("Apple jeszcze nie potwierdziło wszystkich cen.")
 
 
 def availability(api, sub):
@@ -201,6 +243,11 @@ def apply(api, app, group, screenshot):
             pricing(api, sub, plan["displayPrice"])
             trial(api, sub)
             review_image(api, sub, screenshot)
+            availability(api, sub)
+            state = api.request("GET", path(sub))["data"]["attributes"]["state"]
+            print(f"{plan['productID']} - {state}. Sprzedaż tylko w Polsce.", flush=True)
+            if state == "MISSING_METADATA":
+                raise StoreError("Apple nadal sygnalizuje niepełne dane produktu.")
         except StoreError as error:
             errors.append(f"{plan['productID']} – {error}")
     if errors:
