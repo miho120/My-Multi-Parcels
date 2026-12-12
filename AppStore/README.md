@@ -95,12 +95,22 @@ wygląd aplikacji, a teksty interfejsu pochodzą z jej tłumaczeń.
 | iPad 13 cali | 2064 x 2752 | `out/<język>/ipad/` | lista i szczegóły obok siebie, pasek zakładek u góry |
 | iPhone Duo (ekran wewnętrzny, poziomo) | 2853 x 2007 | `out/<język>/duo/` | to samo na otwartym telefonie; paski systemowe pionowo przy prawej krawędzi, blokada przez Touch ID |
 
-Plansze iPada są obowiązkowe, odkąd aplikacja działa na iPadzie. Plansze iPhone'a Duo są na razie dobrowolne
-(Apple wymaga ich od kwietnia 2027) - z nimi strona aplikacji dostaje oznaczenie zgodności z iPhone'em Duo.
-`store.py export` kładzie plansze iPhone'a i iPada w `fastlane/screenshots/<wersja>/` (iPad z przedrostkiem
-`ipad-`), a plansze Duo osobno w `fastlane/screenshots-duo/<wersja>/`: fastlane rozpoznaje urządzenie po
-wymiarach obrazu i nieznany rozmiar zatrzymałby całą wysyłkę. Jeśli Twoja wersja fastlane nie zna jeszcze
-wymiarów Duo, wgraj te pliki ręcznie w App Store Connect.
+Plansze iPada są obowiązkowe, odkąd aplikacja działa na iPadzie. [Apple](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)
+wymaga zrzutów iPhone'a Duo od kwietnia 2027 dla aplikacji używających SDK iOS 27.1 lub nowszego.
+`store.py export` umieszcza plansze iPhone'a i iPada w `fastlane/screenshots/<wersja>/` (iPad z przedrostkiem
+`ipad-`), a plansze Duo osobno w `fastlane/screenshots-duo/<wersja>/`. Skrypt wysyła trzy zestawy przez
+App Store Connect API. Dla Duo używa typu [`APP_IPHONE_DUO`](https://github.com/fastlane/fastlane/blob/master/spaceship/lib/spaceship/connect_api/models/app_screenshot_set.rb).
+
+Aby dodać wyłącznie galerie iPhone'a Duo, wybierz zakres `duo` w **App Store Connect (szkic)**.
+Wersja musi mieć już wszystkie 20 lokalizacji. Skrypt sprawdza po siedem plansz na lokalizację
+i przesyła brakujące pliki. Zachowuje metadane, wcześniejsze galerie iPhone'a i iPada oraz powiązanie
+z buildem. Nie uruchamia wymiany planszy 03. Te same kroki można wykonać z wiersza poleceń.
+
+```sh
+node AppStore/screenshots/compose.js --format duo
+python3 tools/store.py export --duo-only
+python3 ci/listing.py --version 1.0 --duo-only
+```
 
 Apple wymaga, żeby grafiki pokazywały aplikację w działaniu. Przed wysłaniem do recenzji warto podmienić
 makiety na prawdziwe zrzuty z symulatora:
@@ -157,13 +167,13 @@ do szkicu, a `all` wykonuje całość. Żaden z tych kroków nie wysyła aplikac
    i pomocy w języku danej wersji sklepu. Po zmianie strony zaktualizuj w GitOps rewizję repozytorium
    z katalogiem `AppStore/site`. Dostępność opublikowanych stron sprawdzisz przez `python3 ci/check_site.py`.
 3. **Teksty i grafiki** trafiają do edytowalnej wersji w App Store Connect przez
-   `python3 ci/listing.py --version 1.0` po wykonaniu `node AppStore/screenshots/compose.js --format iphone,ipad`
+   `python3 ci/listing.py --version 1.0` po wykonaniu `node AppStore/screenshots/compose.js --format iphone,ipad,duo`
    i `python3 tools/store.py export`. Skrypt używa tych samych sekretów co TestFlight.
    Wymaga siedmiu plansz każdego formatu dla wszystkich języków sklepu. Wznawia przerwany zestaw,
    zgłasza konflikt z innymi plikami i nie wysyła wersji do recenzji. Poprzednią planszę 03 z oznaczeniem
    Pro zastępuje dopiero po porównaniu sumy kontrolnej z poprzednim eksportem, potwierdzeniu nowego
    pliku i kolejności w galerii przez Apple.
-   Pole „Co nowego” trafia tylko do aktualizacji. Opcjonalnych plansz Duo nie wysyłamy przez API.
+   Pole „Co nowego” trafia tylko do aktualizacji. Zakresy `listing` i `all` obejmują wszystkie trzy formaty.
 4. **Multi Parcels Pro** to opcjonalna subskrypcja miesięczna lub roczna na dodatkowe numery
    i integracje. Bez subskrypcji można korzystać z jednego numeru, trzech integracji oraz
    wszystkich przypomnień, w tym przypomnień o miejscu. Pobranie aplikacji

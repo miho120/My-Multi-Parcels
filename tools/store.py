@@ -240,7 +240,20 @@ def slide_files(folder):
     return sorted(name for name in os.listdir(folder) if re.fullmatch(r"\d\d-.+\.png", name))
 
 
-def command_export(_arguments):
+def export_gallery(lang, locale, source, section, prefix=""):
+    names = slide_files(os.path.join(SHOTS, lang, source))
+    if not names:
+        return
+    folder = os.path.join(FASTLANE, section, locale)
+    os.makedirs(folder, exist_ok=True)
+    for name in names:
+        shutil.copy(os.path.join(SHOTS, lang, source, name), os.path.join(folder, prefix + name))
+
+
+def command_export(arguments):
+    if arguments not in ([], ["--duo-only"]):
+        raise ValueError("Użycie: python3 tools/store.py export [--duo-only]")
+    duo_only = "--duo-only" in arguments
     settings = config()
     if os.path.isdir(FASTLANE):
         shutil.rmtree(FASTLANE)
@@ -249,6 +262,11 @@ def command_export(_arguments):
         if lang not in languages():
             continue
         for locale in locales:
+            # Nazwy plansz Duo i zwykłego iPhone'a są takie same, katalogi muszą być rozłączne.
+            export_gallery(lang, locale, "duo", "screenshots-duo")
+            count += 1
+            if duo_only:
+                continue
             target = os.path.join(FASTLANE, "metadata", locale)
             os.makedirs(target, exist_ok=True)
             for source, name in FASTLANE_NAMES.items():
@@ -265,19 +283,8 @@ def command_export(_arguments):
                     raise ValueError(f"Brak {lang}/{page} - uruchom python3 tools/store.py site")
                 with open(os.path.join(target, kind + "_url.txt"), "w", encoding="utf-8") as handle:
                     handle.write(f"{root}/{lang}/{page}\n")
-            # fastlane rozpoznaje urządzenie po wymiarach obrazu: iPhone i iPad leżą w jednym katalogu.
-            # Plansze iPhone'a Duo idą osobno (screenshots-duo) — fastlane może jeszcze nie znać tych wymiarów,
-            # a nieznany rozmiar zatrzymuje całą wysyłkę; do App Store Connect wgrywa się je wtedy ręcznie.
-            for source, section, prefix in (("", "screenshots", ""), ("ipad", "screenshots", "ipad-"),
-                                            ("duo", "screenshots-duo", "")):
-                names = slide_files(os.path.join(SHOTS, lang, source))
-                if not names:
-                    continue
-                folder = os.path.join(FASTLANE, section, locale)
-                os.makedirs(folder, exist_ok=True)
-                for name in names:
-                    shutil.copy(os.path.join(SHOTS, lang, source, name), os.path.join(folder, prefix + name))
-            count += 1
+            export_gallery(lang, locale, "", "screenshots")
+            export_gallery(lang, locale, "ipad", "screenshots", "ipad-")
     print(f"store export: {count} wersji językowych w AppStore/fastlane")
     return 0
 

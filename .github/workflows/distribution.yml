@@ -20,7 +20,7 @@ on:
         type: string
       scope:
         type: choice
-        options: [all, listing, subscriptions, review, draft, testing, names]
+        options: [all, listing, duo, subscriptions, review, draft, testing, names]
         default: all
 
 permissions:
@@ -33,9 +33,9 @@ concurrency:
 
 jobs:
   graphics:
-    if: github.ref == 'refs/heads/main' && (!inputs.scope || inputs.scope == 'all' || inputs.scope == 'listing')
+    if: github.ref == 'refs/heads/main' && (!inputs.scope || inputs.scope == 'all' || inputs.scope == 'listing' || inputs.scope == 'duo')
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
         with:
@@ -43,7 +43,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Przygotuj galerie iPhone i iPad
+      - name: Przygotuj galerie sklepu
+        env:
+          SCOPE: ${{ inputs.scope }}
         run: |
           sudo apt-get update
           sudo apt-get install -y fonts-inter fonts-jetbrains-mono
@@ -51,8 +53,13 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps chromium
           python3 tools/store.py check
-          node AppStore/screenshots/compose.js --format iphone,ipad
-          python3 tools/store.py export
+          if [[ "$SCOPE" == duo ]]; then
+            node AppStore/screenshots/compose.js --format duo
+            python3 tools/store.py export --duo-only
+          else
+            node AppStore/screenshots/compose.js --format iphone,ipad,duo
+            python3 tools/store.py export
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: distribution-listing
@@ -72,6 +79,7 @@ jobs:
       # Poprzedni eksport służy wyłącznie do potwierdzenia sum kontrolnych przed wymianą planszy 03.
       # Po wygaśnięciu artefaktu kolejne zgodne galerie nadal można weryfikować bez niego.
       - name: Wzorzec poprzednich plansz
+        if: inputs.scope != 'duo'
         uses: actions/download-artifact@v5
         continue-on-error: true
         with:
@@ -80,10 +88,17 @@ jobs:
           name: distribution-listing
           path: build/previous-listing
       - name: Sprawdź publiczne adresy przed wpisaniem ich do App Store
+        if: inputs.scope != 'duo'
         run: python3 ci/check_site.py
       - name: Teksty i galerie
-        run: python3 ci/listing.py --version "$VERSION"
+        run: |
+          if [[ "$SCOPE" == duo ]]; then
+            python3 ci/listing.py --version "$VERSION" --duo-only
+          else
+            python3 ci/listing.py --version "$VERSION"
+          fi
         env:
+          SCOPE: ${{ inputs.scope }}
           VERSION: ${{ inputs.version }}
           BUILD: ${{ inputs.build }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}

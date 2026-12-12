@@ -2,6 +2,7 @@
 """Kontrole treści i aktualizacji App Store Connect bez połączenia z Apple."""
 
 from pathlib import Path
+import struct
 import tempfile
 import sys
 import unittest
@@ -14,6 +15,66 @@ import listing
 
 
 class ListingTests(unittest.TestCase):
+    def test_duo_only_export_and_existing_localizations(self):
+        locales = {locale for group in store.STORE_LOCALES.values() for locale in group}
+        api = Mock()
+        api.app.return_value = {"id": "app"}
+        version = {"id": "v", "attributes": {"versionString": "1.0", "appVersionState": "READY_FOR_REVIEW"}}
+        existing = [{"id": name, "attributes": {"locale": name}} for name in sorted(locales)]
+        api.list.side_effect = [[version], existing[:-1], [version], existing, [version], existing]
+        with tempfile.TemporaryDirectory() as work, patch.object(store, "FASTLANE", work + "/fastlane"), \
+                patch.object(store, "SHOTS", work + "/shots"), patch.object(listing, "EXPORT", Path(store.FASTLANE)), \
+                patch.object(listing, "upload_jobs", return_value=0) as submit:
+            for lang in store.STORE_LOCALES:
+                for sub, width, height in [("", 1320, 2868), ("ipad", 2064, 2752), ("duo", 2853, 2007)]:
+                    folder = Path(store.SHOTS, lang, sub)
+                    folder.mkdir(parents=True)
+                    header = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR" + struct.pack(">II", width, height) + b"\x08\x02"
+                    for index in range(1, 8):
+                        (folder / f"{index:02}-slide.png").write_bytes(header)
+            store.command_export([])
+            for name in locales:
+                _, _, screens = listing.read_files(listing.EXPORT / "metadata" / name, False)
+                self.assertEqual(set(screens), {"APP_IPHONE_67", "APP_IPAD_PRO_3GEN_129", "APP_IPHONE_DUO"})
+            store.command_export(["--duo-only"])
+            self.assertEqual([p.name for p in listing.EXPORT.iterdir()], ["screenshots-duo"])
+            self.assertEqual(len(list(listing.EXPORT.rglob("*.png"))), 140)
+            with self.assertRaises(listing.StoreError):
+                listing.prepare(api, "1.0", duo_only=True)
+            submit.assert_not_called()
+            self.assertEqual(listing.prepare(api, "1.0", duo_only=True), 0)
+            jobs = submit.call_args.args[0]
+            self.assertEqual({name for name, _, _ in jobs}, locales)
+            for name, item, screens in jobs:
+                self.assertEqual(item["id"], name)
+                self.assertEqual(list(screens), ["APP_IPHONE_DUO"])
+                self.assertEqual(len(screens[listing.DUO]), 7)
+            screens[listing.DUO][0].write_bytes(b"bad")
+            with self.assertRaises(listing.StoreError):
+                listing.prepare(api, "1.0", duo_only=True)
+            submit.assert_called_once()
+            api.patch.assert_not_called()
+            api.create.assert_not_called()
+
+    def test_duo_leaves_phone_tablet_and_legacy_migration_alone(self):
+        api = Mock()
+        group = {"id": "duo", "attributes": {"screenshotDisplayType": listing.DUO}}
+        api.list.side_effect = [[{"attributes": {"screenshotDisplayType": "APP_IPHONE_67"}},
+                                 {"attributes": {"screenshotDisplayType": "APP_IPAD_PRO_3GEN_129"}}],
+                                [], [{"attributes": {"assetDeliveryState": {"state": "COMPLETE"}}}]]
+        api.create.return_value = group
+        localized = {"id": "pl"}
+        with tempfile.TemporaryDirectory() as work, patch.object(listing.StoreAPI, "from_env", return_value=api), \
+                patch.object(listing, "replace_reminders") as legacy:
+            file = Path(work) / "03-reminders.png"
+            file.write_bytes(b"duo")
+            self.assertEqual(listing.upload_locale(("pl", localized, {listing.DUO: [file]})), [])
+            legacy.assert_not_called()
+            self.assertEqual(api.create.call_args_list[0].args, ("appScreenshotSets", {"screenshotDisplayType": listing.DUO}))
+            self.assertEqual(api.create.call_args.kwargs["appScreenshotSet"], group)
+            api.upload.assert_called_once_with(group, b"duo")
+            api.request.assert_not_called()
+
     def test_links_and_localized_pages(self):
         with tempfile.TemporaryDirectory() as work, patch.object(store, "FASTLANE", work + "/fastlane"), \
                 patch.object(store, "SHOTS", work + "/empty"):
