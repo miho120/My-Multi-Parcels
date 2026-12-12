@@ -17,6 +17,12 @@ BUILD = {"type": "builds", "id": "3", "attributes": {"version": "123", "processi
                                                      "expired": False, "usesNonExemptEncryption": False}}
 
 
+PRICE = {"type": "appPricePoints", "id": "free", "attributes": {"customerPrice": "0.00"}}
+SCHEDULE = {"data": {"type": "appPriceSchedules", "id": "schedule"}}
+LOCAL = {"attributes": {"available": True},
+         "relationships": {"territory": {"data": r.TERRITORY}, "appPricePoint": {"data": PRICE}}}
+
+
 class ReleaseTests(unittest.TestCase):
     def setUp(self):
         self.api = Mock()
@@ -70,10 +76,28 @@ class ReleaseTests(unittest.TestCase):
         self.assertFalse(self.report.errors)
 
     def test_existing_availability_and_price_are_preserved(self):
-        self.api.request.return_value = {"data": {"id": "1"}}
+        self.api.request.side_effect = [{"data": {"id": "1"}}, SCHEDULE]
+        self.api.list.side_effect = [[LOCAL], [PRICE], [], [LOCAL]]
         r.availability(self.api, APP)
         r.free_download(self.api, APP)
         self.assertEqual([c.args[0] for c in self.api.request.call_args_list], ["GET", "GET"])
+
+    def test_create_free_price_for_empty_schedule_and_verify(self):
+        self.api.request.side_effect = [SCHEDULE, {}, SCHEDULE]
+        self.api.list.side_effect = [[PRICE], [], [], [LOCAL], []]
+        r.free_download(self.api, APP)
+        self.assertEqual([c.args[0] for c in self.api.request.call_args_list], ["GET", "POST", "GET"])
+        data = self.api.request.call_args_list[1].kwargs["body"]
+        self.assertEqual(data["data"]["relationships"]["baseTerritory"]["data"], r.TERRITORY)
+        self.assertEqual(data["included"][0]["relationships"]["appPricePoint"]["data"]["id"], "free")
+
+    def test_no_overwrite_of_paid_schedule(self):
+        paid = {**LOCAL, "relationships": {**LOCAL["relationships"], "appPricePoint": {"data": {"id": "paid"}}}}
+        self.api.request.return_value = SCHEDULE
+        self.api.list.side_effect = [[PRICE], [paid], []]
+        with self.assertRaisesRegex(StoreError, "inny cennik"):
+            r.free_download(self.api, APP)
+        self.api.request.assert_called_once()
 
     def test_only_poland_available_on_first_setup(self):
         self.api.request.return_value = None
@@ -94,7 +118,7 @@ class ReleaseTests(unittest.TestCase):
         self.api.list.return_value = [{"attributes": {"customerPrice": "0.99"}}]
         with self.assertRaises(StoreError):
             r.free_download(self.api, APP)
-        self.api.request.assert_called_once()
+        self.api.request.assert_not_called()
 
 
 if __name__ == "__main__":

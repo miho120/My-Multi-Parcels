@@ -97,22 +97,50 @@ def categories(api, info):
         api.patch(info, **updates)
 
 
+def has_free_price(api, app, point):
+    # Apple potrafi zwrócić appPriceSchedule jeszcze przed dodaniem pierwszej ceny.
+    schedule = related(api, app, "appPriceSchedule")
+    if not schedule:
+        return False
+    prices = []
+    for kind in ("manualPrices", "automaticPrices"):
+        prices.extend(api.list(path(schedule) + "/" + kind, {"include": "territory,appPricePoint", "limit": 200}))
+    if not prices:
+        return False
+    local = [p for p in prices if p["relationships"]["territory"]["data"]["id"] == TERRITORY["id"]]
+    if not local or any(p["relationships"]["appPricePoint"]["data"]["id"] != point["id"] for p in local):
+        raise StoreError("Istnieje inny cennik pobrania. Nie zmieniono cen.")
+    return True
+
+
 def free_download(api, app):
-    # Istniejącego cennika nie zmieniamy. Brak planu cenowego w nowej aplikacji oznacza brak dystrybucji.
-    if related(api, app, "appPriceSchedule"):
-        return
-    points = api.list(path(app) + "/appPricePoints", {"filter[territory]": "POL", "limit": 200})
+    points = api.list(path(app) + "/appPricePoints", {"filter[territory]": TERRITORY["id"], "limit": 200})
     point = next((p for p in points if Decimal(p["attributes"]["customerPrice"]) == 0), None)
     if not point:
         raise StoreError("Brak ceny 0 PLN dla aplikacji.")
-    price = resource("appPrices", {}, {"appPricePoint": point})
-    price["id"] = "${free}"
-    schedule = resource("appPriceSchedules", None, {"app": app, "manualPrices": [price], "baseTerritory": TERRITORY})
-    api.request("POST", "/v1/appPriceSchedules", body={"data": schedule, "included": [price]})
+    if not has_free_price(api, app, point):
+        price = resource("appPrices", {"startDate": None}, {"appPricePoint": point})
+        price["id"] = "${free}"
+        schedule = resource("appPriceSchedules", None, {"app": app, "manualPrices": [price], "baseTerritory": TERRITORY})
+        api.request("POST", "/v1/appPriceSchedules", body={"data": schedule, "included": [price]})
+        for _ in range(6):
+            if has_free_price(api, app, point):
+                break
+            time.sleep(5)
+        else:
+            raise StoreError("Apple jeszcze nie potwierdziło ceny 0 PLN.")
+    print("Potwierdzono cenę pobrania w Polsce 0 PLN.", flush=True)
 
 
 def availability(api, app):
-    if related(api, app, "appAvailabilityV2"):
+    record = related(api, app, "appAvailabilityV2")
+    if record:
+        markets = api.list(f"/v2/appAvailabilities/{record['id']}/territoryAvailabilities",
+                           {"include": "territory", "limit": 200})
+        active = [m for m in markets if m["attributes"]["available"]]
+        if len(active) != 1 or active[0]["relationships"]["territory"]["data"]["id"] != TERRITORY["id"]:
+            raise StoreError("Istniejąca dostępność nie odpowiada jednemu rynkowi w Polsce. Zachowano ustawienia.")
+        print("Potwierdzono dostępność aplikacji w Polsce.", flush=True)
         return
     # Przy pierwszym zapisie Apple wymaga jawnego stanu każdego terytorium.
     territories = api.list("/v1/territories", {"limit": 200})
