@@ -1,6 +1,4 @@
-Sledujte zásilky zdarma s 1 číslem, až 3 účty u dopravců a připomínkami podle polohy. Pro přidává další čísla a účty.
-
-Předplatné Pro je volitelné. Pokud máte na nabídku nárok, získáte 14 dní zdarma. Poté Apple účtuje poplatek měsíčně nebo ročně podle tarifu. Obnovení zabráníte zrušením předplatného v účtu Apple nejméně 24 hodin před koncem období.
+Sledujte zásilky různých dopravců v jednom seznamu. U boxu dostanete připomínku a v aplikaci najdete kód k vyzvednutí.
 
 CO UMÍ
 - Automatické sledování zásilek z účtů u dopravců - nové zásilky se objeví samy
@@ -21,6 +19,10 @@ DOPRAVCI
 Aplikace je určená pro zásilky v Polsku.
 Automaticky, po připojení účtu: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Podle čísla zásilky: také UPS a FedEx.
+
+Pro přidává další čísla a účty. Sledujte zásilky zdarma s 1 číslem, až 3 účty u dopravců a připomínkami podle polohy.
+
+Předplatné Pro je volitelné. Pokud máte na nabídku nárok, získáte 14 dní zdarma. Poté Apple účtuje poplatek měsíčně nebo ročně podle tarifu. Obnovení zabráníte zrušením předplatného v účtu Apple nejméně 24 hodin před koncem období.
 
 SOUKROMÍ
 Aplikace nemá vlastní server. Přihlašovací údaje zůstávají v klíčence vašeho telefonu a zásilky v zařízení. Čísla a nastavení může mezi zařízeními přenášet váš iCloud. Bez reklam a bez sledování.

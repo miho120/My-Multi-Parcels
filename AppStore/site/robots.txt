@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://multiparcels.home-labs.pl/sitemap.xml

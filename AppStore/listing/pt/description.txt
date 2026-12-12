@@ -1,6 +1,4 @@
-Siga encomendas grátis com 1 número, até 3 contas de transportadoras e lembretes por localização. O Pro permite mais números e contas.
-
-A assinatura Pro é opcional. Se for elegível, os primeiros 14 dias são gratuitos. Depois a Apple cobra mensal ou anualmente conforme o plano. Para evitar a renovação, cancele na sua conta Apple pelo menos 24 horas antes do fim do período.
+Siga encomendas de várias transportadoras numa só lista. Receba um lembrete perto do cacifo e consulte o código de recolha na aplicação.
 
 O QUE FAZ
 - Seguimento automático de encomendas a partir das contas das transportadoras - as novas aparecem sozinhas
@@ -21,6 +19,10 @@ TRANSPORTADORAS
 A aplicação foi feita a pensar nas encomendas na Polónia.
 Automaticamente, depois de ligar a conta: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Pelo número de seguimento: também UPS e FedEx.
+
+O Pro permite mais números e contas. Siga encomendas grátis com 1 número, até 3 contas de transportadoras e lembretes por localização.
+
+A assinatura Pro é opcional. Se for elegível, os primeiros 14 dias são gratuitos. Depois a Apple cobra mensal ou anualmente conforme o plano. Para evitar a renovação, cancele na sua conta Apple pelo menos 24 horas antes do fim do período.
 
 PRIVACIDADE
 A aplicação não tem servidor próprio. Os dados de início de sessão ficam no porta-chaves do seu telemóvel e as encomendas ficam no dispositivo. Os números e as definições podem passar de um dispositivo para outro através do seu iCloud. Sem publicidade e sem rastreio do que faz.

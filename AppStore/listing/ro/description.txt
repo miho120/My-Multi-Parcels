@@ -1,6 +1,4 @@
-Urmăriți colete gratuit cu 1 număr, până la 3 conturi de curier și mementouri în funcție de locație. Pro adaugă numere și conturi.
-
-Abonamentul Pro este opțional. Dacă sunteți eligibil, primele 14 zile sunt gratuite. Apoi Apple percepe o taxă lunară sau anuală, în funcție de plan. Pentru a evita reînnoirea, anulați din contul Apple cu cel puțin 24 de ore înainte de sfârșitul perioadei.
+Urmăriți coletele mai multor curieri într-o singură listă. Primiți un memento lângă locker și găsiți codul de ridicare în aplicație.
 
 CE ȘTIE SĂ FACĂ
 - Urmărire automată a coletelor din conturile de transportator - coletele noi apar singure
@@ -21,6 +19,10 @@ TRANSPORTATORI
 Aplicația este făcută pentru coletele din Polonia.
 Automat, după conectarea contului: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 După numărul de urmărire: în plus, UPS și FedEx.
+
+Pro adaugă numere și conturi. Urmăriți colete gratuit cu 1 număr, până la 3 conturi de curier și mementouri în funcție de locație.
+
+Abonamentul Pro este opțional. Dacă sunteți eligibil, primele 14 zile sunt gratuite. Apoi Apple percepe o taxă lunară sau anuală, în funcție de plan. Pentru a evita reînnoirea, anulați din contul Apple cu cel puțin 24 de ore înainte de sfârșitul perioadei.
 
 CONFIDENȚIALITATE
 Aplicația nu are server propriu. Datele de autentificare rămân în portcheiul telefonului dvs., iar coletele - pe dispozitiv. Numerele și configurările pot trece de pe un dispozitiv pe altul prin iCloud-ul dvs. Fără reclame și fără urmărirea activității dvs.

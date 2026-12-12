@@ -1,2 +1,2 @@
-- Track parcels free with 1 phone number, up to 3 carrier connections and location reminders. Pro adds more numbers and connections.
+- Track parcels from different carriers in one list. Get a reminder when you pass the locker and find your pickup code in the app.
 - Find the country selector and contact option in Settings.

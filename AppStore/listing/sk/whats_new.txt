@@ -1,2 +1,2 @@
-- Sledujte zásielky zadarmo s 1 číslom, až 3 účtami u dopravcov a pripomienkami podľa polohy. Pro pridáva ďalšie čísla a účty.
+- Sledujte zásielky rôznych dopravcov v jednom zozname. Pri balíkomate dostanete pripomienku a v aplikácii nájdete kód na vyzdvihnutie.
 - Výber krajiny a kontakt na vývojára nájdete v nastaveniach.

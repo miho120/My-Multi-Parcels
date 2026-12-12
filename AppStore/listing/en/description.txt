@@ -1,6 +1,4 @@
-Track parcels free with 1 phone number, up to 3 carrier connections and location reminders. Pro adds more numbers and connections.
-
-Pro is optional. Eligible subscribers get 14 days free. Apple then charges monthly or yearly, depending on the plan. To avoid renewal, cancel in your Apple Account at least 24 hours before the current period ends.
+Track parcels from different carriers in one list. Get a reminder when you pass the locker and find your pickup code in the app.
 
 WHAT IT DOES
 - Automatic parcel tracking from your carrier accounts - new deliveries show up by themselves
@@ -21,6 +19,10 @@ CARRIERS
 The app is made for parcels in Poland.
 Automatically, once you connect an account: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 By tracking number: UPS and FedEx as well.
+
+Pro lets you add more phone numbers and connect more carrier accounts. The free plan includes one phone number, up to three carrier connections and all location reminders.
+
+Pro is optional. Eligible subscribers get 14 days free. Apple then charges monthly or yearly, depending on the plan. To avoid renewal, cancel in your Apple Account at least 24 hours before the current period ends.
 
 PRIVACY
 The app has no server of its own. Logins stay in the keychain of your phone and parcels stay on your device. Your numbers and settings can travel between devices through your own iCloud. No ads, no tracking.

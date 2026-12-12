@@ -1,2 +1,2 @@
-- Brezplačno sledite paketom z 1 številko, do 3 povezavami z dostavnimi službami in opomniki glede na lokacijo. Pro doda več številk in povezav.
+- Sledite paketom različnih dostavnih služb na enem seznamu. Prejmite opomnik pri paketomatu in poiščite kodo za prevzem v aplikaciji.
 - Izbiro države in stik najdete v nastavitvah.

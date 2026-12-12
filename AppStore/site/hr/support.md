@@ -2,10 +2,6 @@
 
 Najčešća pitanja. Ako ovdje ne nađete odgovor, javite se.
 
-## Što uključuje Multi Parcels Pro?
-
-Pratite pakete besplatno s 1 brojem, do 3 računa dostavnih službi i podsjetnicima prema lokaciji. Pro dodaje više brojeva i računa. Pretplata Pro nije obavezna. Ako ispunjavate uvjete, prvih 14 dana je besplatno. Zatim Apple naplaćuje mjesečno ili godišnje, ovisno o planu. Kako biste izbjegli obnovu, otkažite u Apple računu najmanje 24 sata prije kraja razdoblja.
-
 ## Kako dodati pakete?
 
 Dodajte telefonski broj, a zatim se prijavite kod prijevoznika. Paketi će se pojaviti sami. Pojedini paket možete dodati i po broju pošiljke.
@@ -17,6 +13,10 @@ Aplikacija vas podsjeća na paket u tri situacije: kad ste blizu paketomata ili 
 ## Mogu li preuzimati pakete bliske osobe? (Pro)
 
 Možete, uz njezin pristanak. Dodajte njezin telefonski broj kao zaseban broj i prijavite se na njezin račun kod prijevoznika, na primjer kodom iz SMS-a koji će dobiti. Njezini paketi pojavit će se kod vas s vlastitim nazivom i bojom, a podsjetnici će vam pomoći da ih preuzmete usput.
+
+## Što uključuje Multi Parcels Pro?
+
+Pro dodaje više brojeva i računa. Pratite pakete besplatno s 1 brojem, do 3 računa dostavnih službi i podsjetnicima prema lokaciji. Pretplata Pro nije obavezna. Ako ispunjavate uvjete, prvih 14 dana je besplatno. Zatim Apple naplaćuje mjesečno ili godišnje, ovisno o planu. Kako biste izbjegli obnovu, otkažite u Apple računu najmanje 24 sata prije kraja razdoblja.
 
 ## Prijevoznik traži ponovnu prijavu
 

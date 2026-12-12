@@ -1,6 +1,4 @@
-Pratite pakete besplatno s 1 brojem, do 3 računa dostavnih službi i podsjetnicima prema lokaciji. Pro dodaje više brojeva i računa.
-
-Pretplata Pro nije obavezna. Ako ispunjavate uvjete, prvih 14 dana je besplatno. Zatim Apple naplaćuje mjesečno ili godišnje, ovisno o planu. Kako biste izbjegli obnovu, otkažite u Apple računu najmanje 24 sata prije kraja razdoblja.
+Pratite pakete raznih dostavnih službi na jednom popisu. Primite podsjetnik blizu paketomata i pronađite kod za preuzimanje u aplikaciji.
 
 ŠTO SVE MOŽE
 - Automatsko praćenje paketa s računa kod prijevoznika - nove pošiljke pojavljuju se same
@@ -21,6 +19,10 @@ PRIJEVOZNICI
 Aplikacija je napravljena za pakete u Poljskoj.
 Automatski, nakon povezivanja računa: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Po broju pošiljke: također UPS i FedEx.
+
+Pro dodaje više brojeva i računa. Pratite pakete besplatno s 1 brojem, do 3 računa dostavnih službi i podsjetnicima prema lokaciji.
+
+Pretplata Pro nije obavezna. Ako ispunjavate uvjete, prvih 14 dana je besplatno. Zatim Apple naplaćuje mjesečno ili godišnje, ovisno o planu. Kako biste izbjegli obnovu, otkažite u Apple računu najmanje 24 sata prije kraja razdoblja.
 
 PRIVATNOST
 Aplikacija nema vlastiti poslužitelj. Podaci za prijavu ostaju u privjesku ključeva vašeg telefona, a paketi na uređaju. Brojeve i postavke između uređaja može prenositi vaš iCloud. Bez oglasa i bez praćenja korisnika.

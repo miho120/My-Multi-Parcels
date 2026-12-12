@@ -1,1 +1,1 @@
-Seuraa paketteja maksutta 1 numerolla ja enintään 3 kuljetustilillä. Myös sijaintimuistutukset ovat ilmaisia. Pro tarjoaa lisää numeroita ja tilejä.
+Seuraa eri kuljetusyhtiöiden paketteja yhdellä listalla. Saat muistutuksen pakettiautomaatin lähellä ja löydät noutokoodin sovelluksesta.

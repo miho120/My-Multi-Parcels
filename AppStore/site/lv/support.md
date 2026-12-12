@@ -2,10 +2,6 @@
 
 Biežāk uzdotie jautājumi. Ja atbildes šeit nav, rakstiet.
 
-## Kas iekļauts Multi Parcels Pro?
-
-Sekojiet pakām bez maksas ar 1 numuru, līdz 3 pārvadātāju kontiem un atgādinājumiem pēc atrašanās vietas. Pro piedāvā papildu numurus un kontus. Pro abonements nav obligāts. Ja atbilstat nosacījumiem, pirmās 14 dienas ir bez maksas. Pēc tam Apple iekasē mēneša vai gada maksu atbilstoši plānam. Lai novērstu atjaunošanu, atceliet abonementu Apple kontā vismaz 24 stundas pirms perioda beigām.
-
 ## Kā pievienot pakas?
 
 Pievienojiet tālruņa numuru un pēc tam pierakstieties pie pārvadātāja. Pakas parādīsies pašas. Atsevišķu sūtījumu varat pievienot arī pēc sūtījuma numura.
@@ -17,6 +13,10 @@ Lietotne atgādinās par paku trīs gadījumos: kad esat tuvu pakomātam vai sa�
 ## Vai varu saņemt tuvinieka pakas? (Pro)
 
 Jā, ar viņa piekrišanu. Pievienojiet viņa tālruņa numuru kā atsevišķu numuru un pierakstieties viņa kontā pie pārvadātāja, piemēram, ar SMS kodu, ko viņš saņems. Viņa pakas parādīsies pie jums ar savu nosaukumu un krāsu, un atgādinājumi palīdzēs tās saņemt pa ceļam.
+
+## Kas iekļauts Multi Parcels Pro?
+
+Pro piedāvā papildu numurus un kontus. Sekojiet pakām bez maksas ar 1 numuru, līdz 3 pārvadātāju kontiem un atgādinājumiem pēc atrašanās vietas. Pro abonements nav obligāts. Ja atbilstat nosacījumiem, pirmās 14 dienas ir bez maksas. Pēc tam Apple iekasē mēneša vai gada maksu atbilstoši plānam. Lai novērstu atjaunošanu, atceliet abonementu Apple kontā vismaz 24 stundas pirms perioda beigām.
 
 ## Pārvadātājs lūdz pierakstīties vēlreiz
 

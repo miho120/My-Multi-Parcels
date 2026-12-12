@@ -1,2 +1,2 @@
-- Sigue tus paquetes gratis con 1 número, hasta 3 cuentas de transportistas y recordatorios por ubicación. Pro añade más números y cuentas.
+- Sigue los paquetes de varios transportistas en una sola lista. Recibe un aviso cerca de la taquilla y consulta el código de recogida en la app.
 - Elige tu país y contacta con el desarrollador en Ajustes.

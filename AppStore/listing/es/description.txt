@@ -1,6 +1,4 @@
-Sigue tus paquetes gratis con 1 número, hasta 3 cuentas de transportistas y recordatorios por ubicación. Pro añade más números y cuentas.
-
-La suscripción Pro es opcional. Si cumples los requisitos, los primeros 14 días son gratis. Después Apple cobra cada mes o año según el plan. Para evitar la renovación, cancela en tu cuenta de Apple al menos 24 horas antes de que acabe el periodo.
+Sigue los paquetes de varios transportistas en una sola lista. Recibe un aviso cerca de la taquilla y consulta el código de recogida en la app.
 
 QUÉ HACE
 - Seguimiento automático de paquetes desde tus cuentas de transportistas - los nuevos aparecen solos
@@ -21,6 +19,10 @@ TRANSPORTISTAS
 La app está pensada para paquetes en Polonia.
 Automáticamente, al conectar la cuenta: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Con el número de seguimiento: también UPS y FedEx.
+
+Pro añade más números y cuentas. Sigue tus paquetes gratis con 1 número, hasta 3 cuentas de transportistas y recordatorios por ubicación.
+
+La suscripción Pro es opcional. Si cumples los requisitos, los primeros 14 días son gratis. Después Apple cobra cada mes o año según el plan. Para evitar la renovación, cancela en tu cuenta de Apple al menos 24 horas antes de que acabe el periodo.
 
 PRIVACIDAD
 La app no tiene servidor propio. Tus datos de acceso se quedan en el llavero de tu teléfono y los paquetes, en el dispositivo. Tus números y ajustes pueden pasar de un dispositivo a otro a través de tu propio iCloud. Sin anuncios y sin rastreo.

@@ -2,10 +2,6 @@
 
 Dažniausi klausimai. Jei atsakymo čia nėra, parašykite.
 
-## Ką apima Multi Parcels Pro?
-
-Sekite siuntas nemokamai su 1 numeriu, iki 3 vežėjų paskyrų ir priminimais pagal vietą. Pro suteikia daugiau numerių ir paskyrų. Pro prenumerata neprivaloma. Jei atitinkate sąlygas, pirmosios 14 dienų nemokamos. Vėliau Apple ima mėnesinį arba metinį mokestį pagal planą. Kad prenumerata nebūtų pratęsta, atšaukite ją Apple paskyroje likus bent 24 valandoms iki laikotarpio pabaigos.
-
 ## Kaip pridėti siuntas?
 
 Pridėkite telefono numerį, tada prisijunkite prie vežėjo. Siuntos atsiras pačios. Pavienę siuntą galite pridėti ir pagal siuntos numerį.
@@ -17,6 +13,10 @@ Programa primins apie siuntą trimis atvejais: kai esate netoli paštomato ar at
 ## Ar galiu atsiimti artimo žmogaus siuntas? (Pro)
 
 Taip, jam sutikus. Pridėkite jo telefono numerį kaip atskirą numerį ir prisijunkite prie jo paskyros pas vežėją, pavyzdžiui, SMS kodu, kurį jis gaus. Jo siuntos atsiras pas jus su savo pavadinimu ir spalva, o priminimai padės jas atsiimti pakeliui.
+
+## Ką apima Multi Parcels Pro?
+
+Pro suteikia daugiau numerių ir paskyrų. Sekite siuntas nemokamai su 1 numeriu, iki 3 vežėjų paskyrų ir priminimais pagal vietą. Pro prenumerata neprivaloma. Jei atitinkate sąlygas, pirmosios 14 dienų nemokamos. Vėliau Apple ima mėnesinį arba metinį mokestį pagal planą. Kad prenumerata nebūtų pratęsta, atšaukite ją Apple paskyroje likus bent 24 valandoms iki laikotarpio pabaigos.
 
 ## Vežėjas prašo prisijungti iš naujo
 

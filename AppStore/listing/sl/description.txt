@@ -1,6 +1,4 @@
-Brezplačno sledite paketom z 1 številko, do 3 povezavami z dostavnimi službami in opomniki glede na lokacijo. Pro doda več številk in povezav.
-
-Naročnina Pro je izbirna. Če ste upravičeni do ponudbe, je prvih 14 dni brezplačnih. Nato Apple zaračuna mesečno ali letno glede na paket. Za preprečitev podaljšanja prekličite naročnino v računu Apple vsaj 24 ur pred koncem obdobja.
+Sledite paketom različnih dostavnih služb na enem seznamu. Prejmite opomnik pri paketomatu in poiščite kodo za prevzem v aplikaciji.
 
 KAJ ZMORE
 - Samodejno sledenje pošiljk iz računov pri prevoznikih - novi paketi se prikažejo sami
@@ -21,6 +19,10 @@ PREVOZNIKI
 Aplikacija je narejena za pakete na Poljskem.
 Samodejno, po povezavi računa: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Po sledilni številki: tudi UPS in FedEx.
+
+Pro doda več številk in povezav. Brezplačno sledite paketom z 1 številko, do 3 povezavami z dostavnimi službami in opomniki glede na lokacijo.
+
+Naročnina Pro je izbirna. Če ste upravičeni do ponudbe, je prvih 14 dni brezplačnih. Nato Apple zaračuna mesečno ali letno glede na paket. Za preprečitev podaljšanja prekličite naročnino v računu Apple vsaj 24 ur pred koncem obdobja.
 
 ZASEBNOST
 Aplikacija nima lastnega strežnika. Prijavni podatki ostanejo v verigi ključev vašega telefona, paketi pa v napravi. Številke in nastavitve lahko med napravami prenaša vaš iCloud. Brez oglasov in brez sledenja uporabnikom.

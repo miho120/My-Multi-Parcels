@@ -1,2 +1,2 @@
-- Sekite siuntas nemokamai su 1 numeriu, iki 3 vežėjų paskyrų ir priminimais pagal vietą. Pro suteikia daugiau numerių ir paskyrų.
+- Sekite skirtingų vežėjų siuntas viename sąraše. Gaukite priminimą šalia paštomato ir raskite atsiėmimo kodą programėlėje.
 - Šalies pasirinkimą ir kontaktus rasite nustatymuose.

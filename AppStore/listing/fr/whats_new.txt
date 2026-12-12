@@ -1,2 +1,2 @@
-- Suivez vos colis gratuitement avec 1 numéro, jusqu’à 3 comptes transporteur et des rappels selon le lieu. Pro ajoute des numéros et des comptes.
+- Suivez les colis de plusieurs transporteurs sur une seule liste. Recevez un rappel près de la consigne et retrouvez le code de retrait dans l’app.
 - Le choix du pays et le contact sont dans les réglages.

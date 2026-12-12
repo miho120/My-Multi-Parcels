@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - automatisk pakkesporing til iPhone og iPad",
-    "description": "Spor pakker gratis med 1 telefonnummer, op til 3 transportørkonti og stedbaserede påmindelser. Pro giver flere numre og konti.",
+    "description": "Spor pakker fra flere transportører på én liste. Få en påmindelse ved pakkeboksen og find din afhentningskode i appen.",
     "heading": "Automatisk pakkesporing fra mange transportører"
   },
-  "tagline": "Spor pakker gratis med 1 telefonnummer, op til 3 transportørkonti og stedbaserede påmindelser. Pro giver flere numre og konti.",
+  "tagline": "Spor pakker fra flere transportører på én liste. Få en påmindelse ved pakkeboksen og find din afhentningskode i appen.",
   "labels": {
     "features": "Det kan appen",
     "privacy": "Privatlivspolitik",
@@ -96,10 +96,6 @@
     "intro": "De mest almindelige spørgsmål. Finder du ikke svaret her, så skriv.",
     "faq": [
       {
-        "q": "Hvad indeholder Multi Parcels Pro?",
-        "a": "Spor pakker gratis med 1 telefonnummer, op til 3 transportørkonti og stedbaserede påmindelser. Pro giver flere numre og konti. Pro er et valgfrit abonnement. Hvis du er berettiget, er de første 14 dage gratis. Derefter opkræver Apple betaling hver måned eller hvert år afhængigt af dit valg. Opsig på din Apple-konto mindst 24 timer inden periodens udløb for at undgå fornyelse."
-      },
-      {
         "q": "Hvordan tilføjer jeg pakker?",
         "a": "Tilføj et telefonnummer, og log derefter ind hos en transportør. Pakkerne dukker op af sig selv. En enkelt forsendelse kan du også tilføje med pakkenummeret."
       },
@@ -110,6 +106,10 @@
       {
         "q": "Kan jeg hente pakker for et familiemedlem? (Pro)",
         "a": "Ja, med vedkommendes samtykke. Tilføj personens telefonnummer som et separat nummer, og log ind på personens konto hos transportøren, for eksempel med den SMS-kode, vedkommende modtager. Pakkerne dukker op hos dig med eget navn og egen farve, og påmindelserne hjælper dig med at hente dem på vejen."
+      },
+      {
+        "q": "Hvad indeholder Multi Parcels Pro?",
+        "a": "Pro giver flere numre og konti. Spor pakker gratis med 1 telefonnummer, op til 3 transportørkonti og stedbaserede påmindelser. Pro er et valgfrit abonnement. Hvis du er berettiget, er de første 14 dage gratis. Derefter opkræver Apple betaling hver måned eller hvert år afhængigt af dit valg. Opsig på din Apple-konto mindst 24 timer inden periodens udløb for at undgå fornyelse."
       },
       {
         "q": "En transportør beder mig logge ind igen",

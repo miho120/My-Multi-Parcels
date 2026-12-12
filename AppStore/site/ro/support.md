@@ -2,10 +2,6 @@
 
 Cele mai frecvente întrebări. Dacă nu găsiți răspunsul aici, scrieți-ne.
 
-## Ce include Multi Parcels Pro?
-
-Urmăriți colete gratuit cu 1 număr, până la 3 conturi de curier și mementouri în funcție de locație. Pro adaugă numere și conturi. Abonamentul Pro este opțional. Dacă sunteți eligibil, primele 14 zile sunt gratuite. Apoi Apple percepe o taxă lunară sau anuală, în funcție de plan. Pentru a evita reînnoirea, anulați din contul Apple cu cel puțin 24 de ore înainte de sfârșitul perioadei.
-
 ## Cum adaug colete?
 
 Adăugați un număr de telefon, apoi autentificați-vă la transportator. Coletele apar singure. Un singur colet îl puteți adăuga și după numărul de urmărire.
@@ -17,6 +13,10 @@ Aplicația vă reamintește de colet în trei situații: când sunteți aproape 
 ## Pot ridica coletele unei persoane apropiate? (Pro)
 
 Da, cu acordul ei. Adăugați numărul ei de telefon ca număr separat și autentificați-vă în contul ei de la transportator, de exemplu cu codul din SMS pe care îl primește. Coletele ei apar la dvs. cu propriul nume și propria culoare, iar reamintirile vă ajută să le ridicați în drum.
+
+## Ce include Multi Parcels Pro?
+
+Pro adaugă numere și conturi. Urmăriți colete gratuit cu 1 număr, până la 3 conturi de curier și mementouri în funcție de locație. Abonamentul Pro este opțional. Dacă sunteți eligibil, primele 14 zile sunt gratuite. Apoi Apple percepe o taxă lunară sau anuală, în funcție de plan. Pentru a evita reînnoirea, anulați din contul Apple cu cel puțin 24 de ore înainte de sfârșitul perioadei.
 
 ## Transportatorul cere o nouă autentificare
 

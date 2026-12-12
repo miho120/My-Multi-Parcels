@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - pakettien seuranta iPhonelle ja iPadille",
-    "description": "Seuraa paketteja maksutta 1 numerolla ja enintään 3 kuljetustilillä. Myös sijaintimuistutukset ovat ilmaisia. Pro tarjoaa lisää numeroita ja tilejä.",
+    "description": "Seuraa eri kuljetusyhtiöiden paketteja yhdellä listalla. Saat muistutuksen pakettiautomaatin lähellä ja löydät noutokoodin sovelluksesta.",
     "heading": "Automaattinen pakettien seuranta monelta kuljetusyhtiöltä"
   },
-  "tagline": "Seuraa paketteja maksutta 1 numerolla ja enintään 3 kuljetustilillä. Myös sijaintimuistutukset ovat ilmaisia. Pro tarjoaa lisää numeroita ja tilejä.",
+  "tagline": "Seuraa eri kuljetusyhtiöiden paketteja yhdellä listalla. Saat muistutuksen pakettiautomaatin lähellä ja löydät noutokoodin sovelluksesta.",
   "labels": {
     "features": "Mitä sovellus osaa",
     "privacy": "Tietosuojakäytäntö",
@@ -96,10 +96,6 @@
     "intro": "Yleisimmät kysymykset. Jos vastausta ei löydy täältä, kirjoita meille.",
     "faq": [
       {
-        "q": "Mitä Multi Parcels Pro sisältää?",
-        "a": "Seuraa paketteja maksutta 1 numerolla ja enintään 3 kuljetustilillä. Myös sijaintimuistutukset ovat ilmaisia. Pro tarjoaa lisää numeroita ja tilejä. Pro-tilaus on valinnainen. Jos olet oikeutettu tarjoukseen, ensimmäiset 14 päivää ovat maksuttomia. Sen jälkeen Apple laskuttaa kuukausittain tai vuosittain. Voit estää uusimisen peruuttamalla tilauksen Apple-tililläsi vähintään 24 tuntia ennen kauden loppua."
-      },
-      {
         "q": "Miten lisään paketteja?",
         "a": "Lisää puhelinnumero ja kirjaudu sitten kuljetusyhtiön tilille. Paketit ilmestyvät itsestään. Yksittäisen lähetyksen voit lisätä myös seurantakoodilla."
       },
@@ -110,6 +106,10 @@
       {
         "q": "Voinko noutaa läheiseni paketteja? (Pro)",
         "a": "Kyllä, hänen luvallaan. Lisää hänen puhelinnumeronsa erillisenä numerona ja kirjaudu hänen kuljetusyhtiötililleen, esimerkiksi SMS-koodilla, jonka hän saa. Hänen pakettinsa näkyvät sinulla omalla nimellään ja värillään, ja muistutukset auttavat noutamaan ne matkan varrelta."
+      },
+      {
+        "q": "Mitä Multi Parcels Pro sisältää?",
+        "a": "Pro tarjoaa lisää numeroita ja tilejä. Seuraa paketteja maksutta 1 numerolla ja enintään 3 kuljetustilillä. Myös sijaintimuistutukset ovat ilmaisia. Pro-tilaus on valinnainen. Jos olet oikeutettu tarjoukseen, ensimmäiset 14 päivää ovat maksuttomia. Sen jälkeen Apple laskuttaa kuukausittain tai vuosittain. Voit estää uusimisen peruuttamalla tilauksen Apple-tililläsi vähintään 24 tuntia ennen kauden loppua."
       },
       {
         "q": "Kuljetusyhtiö pyytää kirjautumaan uudelleen",

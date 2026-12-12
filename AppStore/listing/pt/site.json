@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - seguir encomendas no iPhone e no iPad",
-    "description": "Siga encomendas grátis com 1 número, até 3 contas de transportadoras e lembretes por localização. O Pro permite mais números e contas.",
+    "description": "Siga encomendas de várias transportadoras numa só lista. Receba um lembrete perto do cacifo e consulte o código de recolha na aplicação.",
     "heading": "Seguimento automático de encomendas de várias transportadoras"
   },
-  "tagline": "Siga encomendas grátis com 1 número, até 3 contas de transportadoras e lembretes por localização. O Pro permite mais números e contas.",
+  "tagline": "Siga encomendas de várias transportadoras numa só lista. Receba um lembrete perto do cacifo e consulte o código de recolha na aplicação.",
   "labels": {
     "features": "O que faz",
     "privacy": "Política de privacidade",
@@ -96,10 +96,6 @@
     "intro": "As perguntas mais frequentes. Se não encontrar aqui a resposta, escreva-nos.",
     "faq": [
       {
-        "q": "O que inclui o Multi Parcels Pro?",
-        "a": "Siga encomendas grátis com 1 número, até 3 contas de transportadoras e lembretes por localização. O Pro permite mais números e contas. A assinatura Pro é opcional. Se for elegível, os primeiros 14 dias são gratuitos. Depois a Apple cobra mensal ou anualmente conforme o plano. Para evitar a renovação, cancele na sua conta Apple pelo menos 24 horas antes do fim do período."
-      },
-      {
         "q": "Como adiciono encomendas?",
         "a": "Adicione um número de telefone e depois inicie sessão numa transportadora. As encomendas aparecem sozinhas. Também pode adicionar uma única encomenda pelo número de seguimento."
       },
@@ -110,6 +106,10 @@
       {
         "q": "Posso recolher as encomendas de um familiar? (Pro)",
         "a": "Sim, com o consentimento dessa pessoa. Adicione o número de telefone dela como um número separado e inicie sessão na conta que ela tem na transportadora, por exemplo com o código do SMS que ela vai receber. As encomendas dela aparecem no seu telemóvel com nome e cor próprios, e os lembretes ajudam a recolhê-las pelo caminho."
+      },
+      {
+        "q": "O que inclui o Multi Parcels Pro?",
+        "a": "O Pro permite mais números e contas. Siga encomendas grátis com 1 número, até 3 contas de transportadoras e lembretes por localização. A assinatura Pro é opcional. Se for elegível, os primeiros 14 dias são gratuitos. Depois a Apple cobra mensal ou anualmente conforme o plano. Para evitar a renovação, cancele na sua conta Apple pelo menos 24 horas antes do fim do período."
       },
       {
         "q": "A transportadora pede para iniciar sessão novamente",

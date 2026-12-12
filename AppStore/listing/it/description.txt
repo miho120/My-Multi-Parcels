@@ -1,6 +1,4 @@
-Traccia i pacchi gratis con 1 numero, fino a 3 account dei corrieri e promemoria in base alla posizione. Pro aggiunge numeri e account.
-
-L’abbonamento Pro è facoltativo. Se hai diritto all’offerta, i primi 14 giorni sono gratis. Poi Apple addebita il costo ogni mese o anno in base al piano. Per evitare il rinnovo, annulla nel tuo Apple Account almeno 24 ore prima della scadenza.
+Segui i pacchi di più corrieri in un’unica lista. Ricevi un promemoria vicino al locker e trova il codice di ritiro nell’app.
 
 COSA FA
 - Tracciamento automatico dei pacchi dagli account dei corrieri - le nuove spedizioni compaiono da sole
@@ -21,6 +19,10 @@ CORRIERI
 L’app è pensata per i pacchi in Polonia.
 In automatico, dopo aver collegato l’account: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Con il numero di tracciamento: anche UPS e FedEx.
+
+Pro aggiunge numeri e account. Traccia i pacchi gratis con 1 numero, fino a 3 account dei corrieri e promemoria in base alla posizione.
+
+L’abbonamento Pro è facoltativo. Se hai diritto all’offerta, i primi 14 giorni sono gratis. Poi Apple addebita il costo ogni mese o anno in base al piano. Per evitare il rinnovo, annulla nel tuo Apple Account almeno 24 ore prima della scadenza.
 
 PRIVACY
 L’app non ha un server proprio. I dati di accesso restano nel portachiavi del tuo telefono e i pacchi sul dispositivo. Numeri e impostazioni possono passare da un dispositivo all’altro tramite il tuo iCloud. Niente pubblicità e nessun tracciamento di quello che fai.
