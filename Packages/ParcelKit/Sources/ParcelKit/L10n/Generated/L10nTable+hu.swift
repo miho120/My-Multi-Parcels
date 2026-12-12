@@ -1688,8 +1688,14 @@ distance.km.decimal
 %1$@,%2$@ km
 do %@
 címzett: %@
+do %@ %@
+%@ %@-ig
+do jutra, %@
+holnap %@-ig
 dziś
 ma
+dziś do %@
+ma %@-ig
 gru
 dec.
 grudnia

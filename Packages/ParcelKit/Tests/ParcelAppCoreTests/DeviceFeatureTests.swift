@@ -360,6 +360,113 @@ import ParcelKit
         #expect(all.allSatisfy { !$0.detail.contains("482913") && !$0.title.contains("482913") })
     }
 
+    /// Adres punktu odbioru w wierszu listy: zajmuje miejsce nazwy przewoźnika, którą pokazuje logo.
+    @Test func pickupRowsShowTheAddressOfThePoint() async throws {
+        let store = try await loadedStore()
+        let icons: Set<Carrier> = [.inpost, .dpd]
+        let ready = Parcel.makeID(carrier: .inpost, number: "620000000000000000482913")
+        // Termin w krótkiej formie: „Odbierz” mówi już nagłówek sekcji, a linia na ekranie auta jest krótka.
+        #expect(store.row(for: ready)?.timeText == "Odbierz do jutra, 18:00")
+        let deadline = "do jutra, 18:00"
+
+        // Logo przy wierszu: punkt, ulica, termin. Oba punkty są w Warszawie, więc miasto nie zabiera miejsca.
+        var rows = store.carPlayContent(iconCarriers: icons).sections.flatMap(\.rows)
+        var pickup = try #require(rows.first { $0.id == ready })
+        #expect(pickup.detail == "WAW123M · Polna 5 · \(deadline)")
+        let kiosk = try #require(rows.first { $0.title == "Drogeria" })
+        #expect(kiosk.detail == "DPD Pickup Kiosk · Rynek 1 · dziś do 13:00")
+        // Paczki w drodze nie mają adresu do pokazania: nazwa przewoźnika zostaje.
+        #expect(rows.first { $0.title == "Księgarnia" }?.detail.hasPrefix("InPost · ") == true)
+        #expect(rows.first { $0.title == "Apteka" }?.detail.hasPrefix("InPost · ") == true)
+        // Kod odbioru i kod pocztowy nie trafiają na listę.
+        #expect(rows.allSatisfy { !$0.detail.contains("482913") && !$0.detail.contains("00-001") })
+
+        // Bez logo (wyłączone znaki marek) nazwa przewoźnika zostaje, a adres i tak jest.
+        rows = store.carPlayContent().sections.flatMap(\.rows)
+        pickup = try #require(rows.first { $0.id == ready })
+        #expect(pickup.detail == "InPost · WAW123M · Polna 5 · \(deadline)")
+        rows = store.carPlayContent(iconCarriers: [.dpd]).sections.flatMap(\.rows)
+        #expect(rows.first { $0.id == ready }?.detail.hasPrefix("InPost · WAW123M · Polna 5") == true)
+        #expect(rows.first { $0.title == "Drogeria" }?.detail.hasPrefix("DPD Pickup Kiosk · Rynek 1") == true)
+    }
+
+    @Test func deadlineOnTheCarScreenIsShort() {
+        let formatter = DayFormatter(calendar: testCalendar)
+        // testNow to wtorek 8 grudnia 2026, 10:00.
+        #expect(formatter.pickupDeadlineShort(warsaw(2026, 12, 8, 17), now: testNow) == "dziś do 17:00")
+        #expect(formatter.pickupDeadlineShort(warsaw(2026, 12, 9, 18), now: testNow) == "do jutra, 18:00")
+        #expect(formatter.pickupDeadlineShort(warsaw(2026, 12, 10, 6), now: testNow) == "do czw. 06:00")
+        #expect(formatter.pickupDeadlineShort(warsaw(2026, 12, 13, 9), now: testNow) == "do niedz. 09:00")
+        #expect(formatter.pickupDeadlineShort(warsaw(2026, 12, 14, 9), now: testNow) == "do pon. 09:00")
+        // Za tydzień i dalej sam dzień tygodnia byłby dwuznaczny: zostaje pełna forma z datą.
+        #expect(formatter.pickupDeadlineShort(warsaw(2026, 12, 15, 9), now: testNow)
+                == formatter.pickupDeadline(warsaw(2026, 12, 15, 9), now: testNow))
+
+        // Po terminie i bez terminu wiersz ma zwykły tekst z listy.
+        func row(deadline: Date?) -> ParcelRowModel {
+            var parcel = makeParcel(.inpost, "1", .readyForPickup, sender: "Sklep")
+            parcel.pickupDeadline = deadline
+            parcel.pickupPoint = PickupPoint(name: "WAW123M", street: "Polna 5", city: "Warszawa")
+            let input = ListInput(parcels: [track(parcel, accounts: ["a"])], now: testNow, calendar: testCalendar)
+            return ListOrganizer.organize(input).sections.flatMap(\.rows)[0]
+        }
+        #expect(row(deadline: warsaw(2026, 12, 9, 18)).shortTimeText == "do jutra, 18:00")
+        #expect(CarPlayModel.row(row(deadline: warsaw(2026, 12, 9, 18)), hasCarrierIcon: true).detail
+                == "WAW123M · Polna 5 · do jutra, 18:00")
+        let late = row(deadline: testNow.addingTimeInterval(-3600))
+        #expect(late.shortTimeText == nil)
+        #expect(CarPlayModel.row(late, hasCarrierIcon: true).detail == "WAW123M · Polna 5 · Termin odbioru minął")
+        #expect(row(deadline: nil).shortTimeText == nil)
+    }
+
+    @Test func pickupAddressAdaptsToWhatIsKnown() {
+        func ready(_ number: String, point: PickupPoint?, status: ParcelStatus = .readyForPickup) -> ParcelRowModel {
+            var parcel = makeParcel(.inpost, number, status, sender: "Sklep \(number)")
+            parcel.pickupPoint = point
+            let input = ListInput(parcels: [track(parcel, accounts: ["a"])], now: testNow, calendar: testCalendar)
+            return ListOrganizer.organize(input).sections.flatMap(\.rows)[0]
+        }
+        let warsaw = ready("1", point: PickupPoint(name: "WAW123M", street: "Polna 5", postalCode: "00-001", city: "Warszawa"))
+        let cracow = ready("2", point: PickupPoint(name: "KRA45A", street: "Dietla 50", postalCode: "31-039", city: "Kraków"))
+        #expect(warsaw.pickupStreet == "Polna 5")
+        #expect(warsaw.pickupCity == "Warszawa")
+
+        // Jedno miasto: sama ulica. Różne miasta: ulica z miastem.
+        #expect(CarPlayModel.pickupCities([warsaw, warsaw]).count == 1)
+        #expect(CarPlayModel.pickupCities([warsaw, cracow]).count == 2)
+        #expect(CarPlayModel.pickupAddress(warsaw, showsCity: false) == "Polna 5")
+        #expect(CarPlayModel.pickupAddress(warsaw, showsCity: true) == "Polna 5, Warszawa")
+        #expect(CarPlayModel.row(cracow, hasCarrierIcon: true, showsCity: true).detail.hasPrefix("KRA45A · Dietla 50, Kraków"))
+        // To samo miasto zapisane inaczej (wielkość liter) to nadal jedno miasto.
+        let shouting = ready("3", point: PickupPoint(name: "WAW9", street: "Prosta 1", city: "WARSZAWA"))
+        #expect(CarPlayModel.pickupCities([warsaw, shouting]).count == 1)
+        // Paczka w drodze nie liczy się do miast i nie dostaje adresu, nawet gdy punkt jest już znany.
+        let moving = ready("4", point: PickupPoint(name: "GDA08M", street: "Grunwaldzka 82", city: "Gdańsk"), status: .inTransit)
+        #expect(CarPlayModel.pickupCities([warsaw, moving]).count == 1)
+        #expect(CarPlayModel.row(moving, hasCarrierIcon: true, showsCity: true).detail.hasPrefix("InPost · "))
+        #expect(!CarPlayModel.row(moving, hasCarrierIcon: true, showsCity: true).detail.contains("Grunwaldzka"))
+
+        // Sam punkt bez adresu: wiersz jak dotąd, z nazwą przewoźnika.
+        let nameOnly = ready("5", point: PickupPoint(name: "WAW123M"))
+        #expect(CarPlayModel.pickupAddress(nameOnly, showsCity: false) == nil)
+        #expect(CarPlayModel.row(nameOnly, hasCarrierIcon: true).detail.hasPrefix("InPost · WAW123M"))
+        // Sam adres bez nazwy punktu.
+        let streetOnly = ready("6", point: PickupPoint(street: "Polna 5", city: "Warszawa"))
+        #expect(CarPlayModel.row(streetOnly, hasCarrierIcon: true).detail.hasPrefix("Polna 5"))
+        #expect(CarPlayModel.row(streetOnly).detail.hasPrefix("InPost · Polna 5"))
+        // Ulica już w nazwie punktu nie powtarza się.
+        let shop = ready("7", point: PickupPoint(name: "Kiosk, ul. Polna 5", street: "ul. Polna 5", city: "Warszawa"))
+        #expect(CarPlayModel.pickupAddress(shop, showsCity: false) == nil)
+        #expect(CarPlayModel.pickupAddress(shop, showsCity: true) == "Warszawa")
+        // Nic nie wiadomo o punkcie: status, jak dla każdej innej paczki.
+        let unknown = ready("8", point: nil)
+        #expect(CarPlayModel.row(unknown, hasCarrierIcon: true).detail.hasPrefix("InPost · \(unknown.statusText)"))
+        // Numer telefonu stoi przed punktem i adresem.
+        var tagged = warsaw
+        tagged.tags = [ProfileTag(id: "p", name: "Firma", colorHex: "#000000")]
+        #expect(CarPlayModel.row(tagged, showsNumbers: true, hasCarrierIcon: true).detail.hasPrefix("Firma · WAW123M · Polna 5"))
+    }
+
     @Test func listFitsTheLimitsOfTheCarScreen() async throws {
         let store = try await loadedStore()
 

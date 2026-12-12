@@ -1688,8 +1688,14 @@ distance.km.decimal
 %1$@,%2$@ km
 do %@
 para %@
+do %@ %@
+hasta %@ %@
+do jutra, %@
+hasta mañana, %@
 dziś
 hoy
+dziś do %@
+hoy hasta las %@
 gru
 dic
 grudnia

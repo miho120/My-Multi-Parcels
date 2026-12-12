@@ -1688,8 +1688,14 @@ distance.km.decimal
 %1$@,%2$@ km
 do %@
 naar %@
+do %@ %@
+tot %@ %@
+do jutra, %@
+tot morgen %@
 dziś
 vandaag
+dziś do %@
+vandaag tot %@
 gru
 dec
 grudnia

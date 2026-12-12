@@ -2,14 +2,16 @@ import Foundation
 import ParcelKit
 
 /// Czas na odbiór paczki czekającej w punkcie: od chwili, gdy zaczęła czekać, do terminu odbioru.
-/// Na liście i w szczegółach rysuje się z tego cienki pasek — ile czasu zostało i czy termin się kończy.
+/// Na liście i w szczegółach rysuje się z tego cienki pasek — ile czasu zostało (długość) i jak blisko
+/// jest termin (kolor od zielonego do czerwonego).
 public struct PickupCountdown: Hashable, Sendable {
     /// Od kiedy paczka czeka.
     public var start: Date
     /// Do kiedy trzeba ją odebrać.
     public var deadline: Date
 
-    /// Ostatnia doba: termin i pasek zmieniają kolor. Ta sama granica oznacza na liście pilną paczkę.
+    /// Ostatnia doba: termin robi się czerwony, a pasek jest w połowie skali, na bursztynowym.
+    /// Ta sama granica oznacza na liście pilną paczkę.
     public static let endingWindow: TimeInterval = 24 * 3600
     /// Długość okna przyjmowana, gdy nie wiadomo, od kiedy paczka czeka (typowy czas w automacie paczkowym).
     public static let defaultWindow: TimeInterval = 48 * 3600
@@ -60,6 +62,19 @@ public struct PickupCountdown: Hashable, Sendable {
         let window = deadline.timeIntervalSince(start)
         guard window > 0 else { return 0 }
         return min(1, max(0, deadline.timeIntervalSince(now) / window))
+    }
+
+    /// Miejsce na skali kolorów paska: 0 to zielony (paczka dopiero trafiła do punktu), 0,5 bursztynowy
+    /// (została doba), 1 czerwony (termin). Skala trzyma się zegara, nie samej długości paska: czerwień
+    /// oznacza „zostały godziny” tak samo przy oknie dwudniowym i tygodniowym.
+    public func heat(at now: Date) -> Double {
+        let left = deadline.timeIntervalSince(now)
+        let ending = PickupCountdown.endingWindow
+        if left <= 0 { return 1 }
+        if left <= ending { return 1 - 0.5 * left / ending }
+        let calm = deadline.timeIntervalSince(start) - ending
+        guard calm > 0 else { return 0.5 }
+        return min(0.5, max(0, 0.5 * (1 - (left - ending) / calm)))
     }
 
     public func phase(at now: Date) -> Phase {

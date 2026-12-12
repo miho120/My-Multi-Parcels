@@ -10,8 +10,8 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
 
 - **Lista paczek**: gęste, płaskie wiersze pogrupowane według statusu — znak przewoźnika,
   nazwa, znak statusu, termin i kod odbioru widoczny od razu. Paczka czekająca w punkcie ma pod spodem cienki
-  pasek czasu na odbiór (także w szczegółach, pod terminem): skraca się wraz z upływem czasu, a w ostatniej
-  dobie zmienia kolor z bursztynowego na czerwony.
+  pasek czasu na odbiór (także w szczegółach, pod terminem): skraca się wraz z upływem czasu, a jego kolor
+  przechodzi płynnie od zielonego przez bursztynowy (została doba) do czerwonego (termin).
 - **Paczki wysłane**: osobna lista „Wysłane” obok „Odbierane” — przesyłki nadane z Twoich kont u przewoźników
   oraz numery dodane ręcznie (zwroty, sprzedaż). Szczegóły niżej.
 - **Numery telefonów** z aliasem i kolorem (np. „Prywatny”, „Firma”) — znacznik z kolorową kropką przy każdej paczce;
@@ -57,7 +57,7 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
   w przełączniku aplikacji, osobne przełączniki dla kodów odbioru w powiadomieniach i w CarPlay.
 - **CarPlay**: widżet „Paczki” oraz aplikacja na ekranie samochodu (uprawnienie Driving Task): aktywne paczki
   w sekcjach jak w telefonie (najpierw do odbioru, potem w doręczeniu i w drodze), przy kilku numerach z nazwą
-  numeru, do którego należy paczka, karta paczki, trasa do punktu
+  numeru, do którego należy paczka, przy paczce do odbioru z punktem i jego adresem, karta paczki, trasa do punktu
   w wybranej aplikacji do nawigacji, otwarcie skrytki; powiadomienia
   o odbiorze (paczka czeka, punkt w pobliżu, kończący się termin) także na ekranie samochodu. Uprawnienie
   trzeba raz zaznaczyć przy identyfikatorze aplikacji w portalu Apple — patrz [docs/CARPLAY.md](docs/CARPLAY.md).

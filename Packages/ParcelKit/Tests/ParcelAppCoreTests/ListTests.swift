@@ -445,6 +445,35 @@ import ParcelKit
         #expect(countdown.phase(at: testNow.addingTimeInterval(60 * hour)) == .expired)
     }
 
+    /// Skala kolorów paska: zielony na początku, bursztynowy, gdy zostaje doba, czerwony przy terminie.
+    @Test func colourScaleRunsFromGreenToRed() {
+        let countdown = PickupCountdown(start: testNow, deadline: testNow.addingTimeInterval(72 * hour))
+        #expect(countdown.heat(at: testNow) == 0)
+        #expect(countdown.heat(at: testNow.addingTimeInterval(-5 * hour)) == 0)
+        #expect(abs(countdown.heat(at: testNow.addingTimeInterval(24 * hour)) - 0.25) < 0.0001)
+        // Doba przed terminem to środek skali, niezależnie od tego, jak długie jest całe okno.
+        #expect(abs(countdown.heat(at: testNow.addingTimeInterval(48 * hour)) - 0.5) < 0.0001)
+        #expect(abs(countdown.heat(at: testNow.addingTimeInterval(60 * hour)) - 0.75) < 0.0001)
+        #expect(abs(countdown.heat(at: testNow.addingTimeInterval(72 * hour) - 1) - 1) < 0.001)
+        #expect(countdown.heat(at: testNow.addingTimeInterval(72 * hour)) == 1)
+        #expect(countdown.heat(at: testNow.addingTimeInterval(90 * hour)) == 1)
+
+        // Kolor tylko cieplejszy z czasem, nigdy z powrotem w stronę zieleni.
+        var last = -1.0
+        for step in 0...144 {
+            let heat = countdown.heat(at: testNow.addingTimeInterval(Double(step) * hour / 2))
+            #expect(heat >= last)
+            #expect((0...1).contains(heat))
+            last = heat
+        }
+
+        // Okno krótsze niż doba (paczka trafiła do punktu tuż przed terminem): od razu cieplejsza połowa skali.
+        let short = PickupCountdown(start: testNow, deadline: testNow.addingTimeInterval(12 * hour))
+        #expect(abs(short.heat(at: testNow) - 0.75) < 0.0001)
+        let day = PickupCountdown(start: testNow, deadline: testNow.addingTimeInterval(24 * hour))
+        #expect(abs(day.heat(at: testNow) - 0.5) < 0.0001)
+    }
+
     @Test func windowStartsWhenTheParcelWasStored() {
         let stored = testNow.addingTimeInterval(-10 * hour)
         let deadline = testNow.addingTimeInterval(38 * hour)

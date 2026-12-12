@@ -128,7 +128,10 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
         // Ile wierszy i sekcji mieści ekran samochodu, mówi system; model sam układa pod to listę.
         let rowLimit: Int = max(1, CPListTemplate.maximumItemCount)
         let sectionLimit: Int = max(1, CPListTemplate.maximumSectionCount)
-        let content: CarPlayContent = store.carPlayContent(maxRows: rowLimit, maxSections: sectionLimit)
+        // Gdzie przy wierszu stoi logo przewoźnika, tam w tekście jego nazwa ustępuje adresowi punktu odbioru.
+        let iconCarriers: Set<Carrier> = Set(Carrier.allCases.filter { CarrierIcon.image(for: $0) != nil })
+        let content: CarPlayContent = store.carPlayContent(iconCarriers: iconCarriers, maxRows: rowLimit,
+                                                           maxSections: sectionLimit)
         template.emptyViewTitleVariants = [content.emptyTitle]
         template.emptyViewSubtitleVariants = [isRefreshing ? L("Sprawdzam paczki…") : content.emptySubtitle]
         let sections: [CPListSection] = content.sections.map { section in

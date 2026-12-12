@@ -6,7 +6,7 @@ public struct CarPlayRow: Hashable, Sendable, Identifiable {
     public var id: String
     public var carrier: Carrier
     public var title: String
-    /// „Prywatny · InPost · WAW123M · do jutra 18:00”.
+    /// Paczka do odbioru: „Prywatny · WAW123M · Polna 5 · do jutra, 18:00”; pozostałe: „Prywatny · InPost · W drodze”.
     public var detail: String
     public var status: ParcelStatus
     public var isUrgent: Bool
@@ -75,13 +75,17 @@ public enum CarPlayModel {
     /// Ekran auta mieści mało wierszy i sekcji (limity podaje system): nadmiarowe wiersze odpadają od końca, czyli
     /// od najmniej pilnych, a nadmiarowe sekcje łączą się w jedną — nic, co się mieści, nie znika bez śladu.
     /// `showsNumbers` dopisuje do wiersza nazwę numeru, do którego należy paczka (przy więcej niż jednym numerze).
+    /// `iconCarriers` to przewoźnicy, których logo stoi przy wierszu: ich nazwa ustępuje miejsca adresowi punktu.
     public static func content(sections: [ParcelSection], hasNumbers: Bool, showsNumbers: Bool = false,
-                               maxRows: Int = 24, maxSections: Int = 8) -> CarPlayContent {
+                               iconCarriers: Set<Carrier> = [], maxRows: Int = 24, maxSections: Int = 8) -> CarPlayContent {
+        let showsCity = pickupCities(sections.flatMap(\.rows)).count > 1
         var remaining = max(0, maxRows)
         var result: [CarPlaySection] = []
         for section in sections where remaining > 0 {
             let ordered = section.rows.filter(\.isUrgent) + section.rows.filter { !$0.isUrgent }
-            let rows = ordered.prefix(remaining).map { row($0, showsNumbers: showsNumbers) }
+            let rows = ordered.prefix(remaining).map {
+                row($0, showsNumbers: showsNumbers, hasCarrierIcon: iconCarriers.contains($0.carrier), showsCity: showsCity)
+            }
             guard !rows.isEmpty else { continue }
             remaining -= rows.count
             result.append(CarPlaySection(id: section.id, title: section.title, rows: rows))
@@ -104,20 +108,59 @@ public enum CarPlayModel {
     /// Sekcja zbiorcza, gdy ekran samochodu mieści mniej sekcji, niż jest grup paczek.
     public static let restSectionID = "rest"
 
-    static func row(_ row: ParcelRowModel, showsNumbers: Bool = false) -> CarPlayRow {
+    /// Druga linia wiersza. Ekran samochodu ucina jej koniec, więc kolejność jest od najważniejszego: czyja to
+    /// paczka, dokąd po nią jechać (punkt i adres), na końcu termin, który i tak widać po kolejności na liście.
+    static func row(_ row: ParcelRowModel, showsNumbers: Bool = false, hasCarrierIcon: Bool = false,
+                    showsCity: Bool = false) -> CarPlayRow {
         let ownerName = owner(row.tags, showsNumbers: showsNumbers)
-        // Nazwa numeru stoi na początku: koniec linii ekran samochodu ucina, a to po niej widać, czyja to paczka.
-        var parts = [ownerName, row.carrier.displayName].compactMap { $0 }
-        if row.status == .readyForPickup, let point = row.pickupPointName?.nilIfBlank {
+        let isWaiting = row.status == .readyForPickup
+        let point = isWaiting ? row.pickupPointName?.nilIfBlank : nil
+        let address = isWaiting ? pickupAddress(row, showsCity: showsCity) : nil
+        var parts: [String] = []
+        if let ownerName {
+            parts.append(ownerName)
+        }
+        // Na dwie nazwy i adres linia jest za krótka. Przewoźnika pokazuje już logo przy wierszu, więc jego nazwa
+        // oddaje miejsce adresowi; bez logo (wyłączone znaki marek) zostaje, bo inaczej nie byłoby go widać wcale.
+        if address == nil || !hasCarrierIcon {
+            parts.append(row.carrier.displayName)
+        }
+        if let point {
             parts.append(point)
-        } else {
+        }
+        if let address {
+            parts.append(address)
+        }
+        if point == nil, address == nil {
             parts.append(row.statusText)
         }
-        if let time = row.timeText?.nilIfBlank, !parts.contains(time) {
+        // Termin odbioru w krótkiej formie: „Odbierz” mówi już nagłówek sekcji.
+        if let time = (row.shortTimeText ?? row.timeText)?.nilIfBlank, !parts.contains(time) {
             parts.append(time)
         }
         return CarPlayRow(id: row.id, carrier: row.carrier, title: row.title, detail: parts.joined(separator: " · "),
                           status: row.status, isUrgent: row.isUrgent, owner: ownerName)
+    }
+
+    /// Adres punktu w wierszu listy: sama ulica z numerem, bo punkty jednej osoby są zwykle w jednym mieście.
+    /// Miasto dochodzi dopiero, gdy paczki czekają w różnych miastach (`showsCity`). Kodu pocztowego na ekranie
+    /// samochodu nie ma: pełny adres jest na karcie paczki.
+    static func pickupAddress(_ row: ParcelRowModel, showsCity: Bool) -> String? {
+        var parts: [String] = []
+        // Część punktów (sklepy, kioski) ma ulicę już w nazwie: nie powtarzamy jej.
+        if let street = row.pickupStreet?.nilIfBlank,
+           row.pickupPointName?.localizedCaseInsensitiveContains(street) != true {
+            parts.append(street)
+        }
+        if showsCity, let city = row.pickupCity?.nilIfBlank {
+            parts.append(city)
+        }
+        return parts.joined(separator: ", ").nilIfBlank
+    }
+
+    /// Miasta, w których czekają paczki do odbioru.
+    static func pickupCities(_ rows: [ParcelRowModel]) -> Set<String> {
+        Set(rows.filter { $0.status == .readyForPickup }.compactMap { $0.pickupCity?.nilIfBlank }.map(StatusNormalizer.fold))
     }
 
     /// Nazwy numerów, do których należy paczka. Paczkę udostępnioną przez kogoś opisujemy zawsze — to nie jest
@@ -183,7 +226,7 @@ public enum CarPlayModel {
 extension AppStore {
     /// Lista paczek dla CarPlay: wszystkie aktywne paczki odbierane, w sekcjach według statusu — niezależnie od
     /// filtrów, sortowania i grupowania ustawionych na liście w telefonie.
-    public func carPlayContent(maxRows: Int = 24, maxSections: Int = 8) -> CarPlayContent {
+    public func carPlayContent(iconCarriers: Set<Carrier> = [], maxRows: Int = 24, maxSections: Int = 8) -> CarPlayContent {
         var input = listInput()
         input.searchText = ""
         var prefs = ListPreferences()
@@ -192,7 +235,8 @@ extension AppStore {
         prefs.direction = .incoming
         input.prefs = prefs
         return CarPlayModel.content(sections: ListOrganizer.organize(input).sections, hasNumbers: !profiles.isEmpty,
-                                    showsNumbers: carPlayShowsNumbers, maxRows: maxRows, maxSections: maxSections)
+                                    showsNumbers: carPlayShowsNumbers, iconCarriers: iconCarriers,
+                                    maxRows: maxRows, maxSections: maxSections)
     }
 
     /// Przy jednym numerze jego nazwa na każdym wierszu tylko zabierałaby miejsce.
