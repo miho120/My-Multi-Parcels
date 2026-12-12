@@ -1,0 +1,3 @@
+Monitoring boot status for iPhone 18 Pro (E9A4AE21-D50D-471B-A586-FA9961A8E36C).
+Device already booted, nothing to do.
+

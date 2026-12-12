@@ -1,0 +1,27 @@
+project.pbxproj OK: 44 obiektów, cele: MyMultiParcels, MyMultiParcelsWidget
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild -list -project MyMultiParcels.xcodeproj
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ParcelKit: /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/Packages/ParcelKit @ local
+
+Information about project "MyMultiParcels":
+    Targets:
+        MyMultiParcels
+        MyMultiParcelsWidget
+
+    Build Configurations:
+        Debug
+        Release
+
+    If no build configuration is specified and -scheme is not passed then "Release" is used.
+
+    Schemes:
+        MyMultiParcels
+        MyMultiParcelsWidget
+        ParcelAppCore
+        ParcelKit
+

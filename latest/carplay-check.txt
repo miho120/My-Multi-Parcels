@@ -1,0 +1,18 @@
+START
+OK manifest: aplikacja obsługuje wiele scen
+OK manifest: jeden wpis sceny samochodu (jest: 1)
+OK manifest: klasa sceny „CPTemplateApplicationScene” istnieje
+OK manifest: klasa delegata „MyMultiParcels.CarPlaySceneDelegate” istnieje
+OK system czyta z manifestu klasę sceny
+OK system czyta z manifestu klasę delegata
+OK AppDelegate zwraca scenę i delegata CarPlay
+OK delegat spełnia protokół sceny samochodu
+OK delegat przyjmuje połączenie ekranu samochodu
+OK delegat przyjmuje rozłączenie ekranu samochodu
+OK lista: sekcje 7, wiersze 12
+OK sekcje: To collect, Needs attention, Out for delivery, In transit, Awaiting dispatch, Unknown status, Delivered; limity systemu: sekcje 200, wiersze 12
+OK pierwsze wiersze: Vinted | Personal · Automat ORLEN 105432 · Puławska 45 · by 18:05 today ;; Allegro | Personal · WAW123M · Marszałkowska 100 · by Mon 06:05 ;; Empik | Personal · Pocztex · Delivery attempt failed · Est. in 2 days
+OK na liście są wszystkie aktywne paczki, które się mieszczą: 12 z 12
+OK karty paczek: 12 z 12, okna potwierdzenia: 0
+OK zasady kategorii: bez naruszeń
+KONIEC

@@ -1,0 +1,42 @@
+appex: OK
+  "AppGroupIdentifier" => "group.com.miho120.MyMultiParcels"
+  "CFBundleDisplayName" => "Multi Parcels"
+  "CFBundleIdentifier" => "com.miho120.MyMultiParcels.Widget"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleVersion" => "1"
+  "MinimumOSVersion" => "26.0"
+    "NSExtensionPointIdentifier" => "com.apple.widgetkit-extension"
+app:
+  "AppGroupIdentifier" => "group.com.miho120.MyMultiParcels"
+  "CFBundleIdentifier" => "com.miho120.MyMultiParcels"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleVersion" => "1"
+__preview.dylib
+Assets.car
+bg.lproj
+cs.lproj
+da.lproj
+de.lproj
+el.lproj
+en.lproj
+es.lproj
+et.lproj
+fi.lproj
+fr.lproj
+hr.lproj
+hu.lproj
+Info.plist
+it.lproj
+lt.lproj
+lv.lproj
+MyMultiParcelsWidget
+MyMultiParcelsWidget.debug.dylib
+nl.lproj
+pl.lproj
+PrivacyInfo.xcprivacy
+pt-PT.lproj
+ro.lproj
+sk.lproj
+sl.lproj
+sv.lproj
+uk.lproj

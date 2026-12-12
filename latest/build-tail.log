@@ -1,0 +1,400 @@
+    builtin-SwiftPerFileCompile WidgetViews.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/RootView.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile RootView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile GeneratedAssetSymbols.swift
+
+SwiftCompile normal arm64 Compiling\ OnboardingScreen.swift,\ AddParcelSheet.swift,\ EmptyStates.swift,\ FilterChipsBar.swift,\ ParcelListScreen.swift,\ ParcelRow.swift,\ DeviceSettingsPages.swift,\ DiagnosticsScreen.swift,\ HomePlaceScreen.swift,\ SettingsPages.swift,\ SettingsScreen.swift,\ WidgetGalleryScreen.swift,\ IncomingShareSheet.swift,\ ShareParcelSheet.swift,\ RefreshParcelsIntent.swift,\ AppGroupWidgetPublisher.swift,\ BackgroundRefresh.swift,\ CarrierPageBrowser.swift,\ CarrierPageHook.swift,\ CrashRecorder.swift,\ DeviceAuthenticator.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Onboarding/OnboardingScreen.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Parcels/AddParcelSheet.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Parcels/EmptyStates.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Parcels/FilterChipsBar.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Parcels/ParcelListScreen.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Parcels/ParcelRow.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Settings/DeviceSettingsPages.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Settings/DiagnosticsScreen.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Settings/HomePlaceScreen.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Settings/SettingsPages.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Settings/SettingsScreen.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Settings/WidgetGalleryScreen.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Share/IncomingShareSheet.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Share/ShareParcelSheet.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Intents/RefreshParcelsIntent.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Platform/AppGroupWidgetPublisher.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Platform/BackgroundRefresh.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Platform/CarrierPageBrowser.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Platform/CarrierPageHook.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Platform/CrashRecorder.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Platform/DeviceAuthenticator.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Onboarding/OnboardingScreen.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile OnboardingScreen.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Parcels/AddParcelSheet.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile AddParcelSheet.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Parcels/EmptyStates.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile EmptyStates.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Parcels/FilterChipsBar.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile FilterChipsBar.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Parcels/ParcelListScreen.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile ParcelListScreen.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Parcels/ParcelRow.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile ParcelRow.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Settings/DeviceSettingsPages.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile DeviceSettingsPages.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Settings/DiagnosticsScreen.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile DiagnosticsScreen.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Settings/HomePlaceScreen.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile HomePlaceScreen.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Settings/SettingsPages.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile SettingsPages.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Settings/SettingsScreen.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile SettingsScreen.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Settings/WidgetGalleryScreen.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile WidgetGalleryScreen.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Share/IncomingShareSheet.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile IncomingShareSheet.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Share/ShareParcelSheet.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile ShareParcelSheet.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Intents/RefreshParcelsIntent.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile RefreshParcelsIntent.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Platform/AppGroupWidgetPublisher.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile AppGroupWidgetPublisher.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Platform/BackgroundRefresh.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile BackgroundRefresh.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Platform/CarrierPageBrowser.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile CarrierPageBrowser.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Platform/CarrierPageHook.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile CarrierPageHook.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Platform/CrashRecorder.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile CrashRecorder.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Platform/DeviceAuthenticator.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile DeviceAuthenticator.swift
+
+SwiftCompile normal arm64 Compiling\ CarPlayCoordinator.swift,\ CarPlayInterface.swift,\ CarPlaySceneDelegate.swift,\ CarPlaySelfCheck.swift,\ DemoDirector.swift,\ Layout.swift,\ PickupCountdownBar.swift,\ PullToRefresh.swift,\ StatusViews.swift,\ Theme.swift,\ DetailHeader.swift,\ EventTimeline.swift,\ ParcelDetailScreen.swift,\ ParcelMapCard.swift,\ PickupCard.swift,\ RemoteOpenSheet.swift,\ LockScreen.swift,\ LockWindow.swift,\ LoginFlow.swift,\ LoginWebView.swift,\ NumbersScreen.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/CarPlay/CarPlayCoordinator.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/CarPlay/CarPlayInterface.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/CarPlay/CarPlaySceneDelegate.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/CarPlay/CarPlaySelfCheck.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Demo/DemoDirector.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Design/Layout.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Design/PickupCountdownBar.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Design/PullToRefresh.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Design/StatusViews.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Design/Theme.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Detail/DetailHeader.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Detail/EventTimeline.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Detail/ParcelDetailScreen.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Detail/ParcelMapCard.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Detail/PickupCard.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Detail/RemoteOpenSheet.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Lock/LockScreen.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Lock/LockWindow.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Numbers/LoginFlow.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Numbers/LoginWebView.swift /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Numbers/NumbersScreen.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/CarPlay/CarPlayCoordinator.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile CarPlayCoordinator.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/CarPlay/CarPlayInterface.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile CarPlayInterface.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/CarPlay/CarPlaySceneDelegate.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile CarPlaySceneDelegate.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/CarPlay/CarPlaySelfCheck.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile CarPlaySelfCheck.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Demo/DemoDirector.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile DemoDirector.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Design/Layout.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile Layout.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Design/PickupCountdownBar.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile PickupCountdownBar.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Design/PullToRefresh.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile PullToRefresh.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Design/StatusViews.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile StatusViews.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Design/Theme.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile Theme.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Detail/DetailHeader.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile DetailHeader.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Detail/EventTimeline.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile EventTimeline.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Detail/ParcelDetailScreen.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile ParcelDetailScreen.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Detail/ParcelMapCard.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile ParcelMapCard.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Detail/PickupCard.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile PickupCard.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Detail/RemoteOpenSheet.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile RemoteOpenSheet.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Lock/LockScreen.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile LockScreen.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Lock/LockWindow.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile LockWindow.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Numbers/LoginFlow.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile LoginFlow.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Numbers/LoginWebView.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile LoginWebView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/App/Features/Numbers/NumbersScreen.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-SwiftPerFileCompile NumbersScreen.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for MyMultiParcels (in target 'MyMultiParcels' from project 'MyMultiParcels')
+
+SwiftDriver\ Compilation\ Requirements MyMultiParcels normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MyMultiParcels -Onone @/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels.SwiftFileList -DDEBUG -continue-building-after-errors -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator -F /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/MyMultiParcels-generated-files.hmap -Xcc -I/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/MyMultiParcels-own-target-headers.hmap -Xcc -I/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/MyMultiParcels-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels-77f4a01aed0743f9cdd709f1a8c6e829-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/MyMultiParcels-project-headers.hmap -Xcc -I/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels-Swift.h -working-directory /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling JSONFileStore.swift, KeychainSecretStore.swift, LocationService.swift, PlaceLocator.swift, SystemNotificationPoster.swift, UbiquitousKVS.swift, AppDelegate.swift, AppEnvironment.swift, AppRouter.swift, AppSession.swift, MyMultiParcelsApp.swift, BrandMarks.swift, CarrierBadge.swift, Colors.swift, StatusRing.swift, Tokens.swift, WidgetStorage.swift, WidgetViews.swift, RootView.swift, GeneratedAssetSymbols.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/DerivedSources/MyMultiParcels-Swift.h /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels-Swift.h (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels-Swift.h -o /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/DerivedSources/MyMultiParcels-Swift.h
+
+Copy /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels.swiftmodule (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels.swiftmodule /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels.swiftdoc (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels.swiftdoc /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels.abi.json (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels.abi.json /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels.swiftsourceinfo (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels.swiftsourceinfo /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling CarPlayCoordinator.swift, CarPlayInterface.swift, CarPlaySceneDelegate.swift, CarPlaySelfCheck.swift, DemoDirector.swift, Layout.swift, PickupCountdownBar.swift, PullToRefresh.swift, StatusViews.swift, Theme.swift, DetailHeader.swift, EventTimeline.swift, ParcelDetailScreen.swift, ParcelMapCard.swift, PickupCard.swift, RemoteOpenSheet.swift, LockScreen.swift, LockWindow.swift, LoginFlow.swift, LoginWebView.swift, NumbersScreen.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+
+SwiftDriverJobDiscovery normal arm64 Compiling OnboardingScreen.swift, AddParcelSheet.swift, EmptyStates.swift, FilterChipsBar.swift, ParcelListScreen.swift, ParcelRow.swift, DeviceSettingsPages.swift, DiagnosticsScreen.swift, HomePlaceScreen.swift, SettingsPages.swift, SettingsScreen.swift, WidgetGalleryScreen.swift, IncomingShareSheet.swift, ShareParcelSheet.swift, RefreshParcelsIntent.swift, AppGroupWidgetPublisher.swift, BackgroundRefresh.swift, CarrierPageBrowser.swift, CarrierPageHook.swift, CrashRecorder.swift, DeviceAuthenticator.swift (in target 'MyMultiParcels' from project 'MyMultiParcels')
+
+SwiftDriver\ Compilation MyMultiParcels normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-Swift-Compilation -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MyMultiParcels -Onone @/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels.SwiftFileList -DDEBUG -continue-building-after-errors -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator -F /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/MyMultiParcels-generated-files.hmap -Xcc -I/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/MyMultiParcels-own-target-headers.hmap -Xcc -I/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/MyMultiParcels-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels-77f4a01aed0743f9cdd709f1a8c6e829-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/MyMultiParcels-project-headers.hmap -Xcc -I/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels-Swift.h -working-directory /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/MyMultiParcels.debug.dylib normal (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -dynamiclib -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator -F/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels.LinkFileList -install_name @rpath/MyMultiParcels.debug.dylib -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/MyMultiParcels.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/MyMultiParcels-ExecutorLinkFileList-normal-arm64.txt (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    construct-stub-executor-link-file-list /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/MyMultiParcels.debug.dylib /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/MyMultiParcels-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'MyMultiParcels' from project 'MyMultiParcels')
+
+Ld /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/MyMultiParcels normal (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator -F/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/MyMultiParcels-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/MyMultiParcels-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/MyMultiParcels-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/MyMultiParcels.debug.dylib -o /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/MyMultiParcels
+
+Copy /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/PlugIns/MyMultiParcelsWidget.appex /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcelsWidget.appex (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcelsWidget.appex /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/PlugIns
+
+ProcessInfoPlistFile /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/Info.plist /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/Config/Info.plist (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-infoPlistUtility /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/Config/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/PlugIns/MyMultiParcelsWidget.appex -o /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/Info.plist
+
+ExtractAppIntentsMetadata (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.jdDnko/Metal.xctoolchain --module-name MyMultiParcels --sdk-root /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 26.0 --bundle-identifier com.miho120.MyMultiParcels --output /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app --target-triple arm64-apple-ios26.0-simulator --binary-file /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/MyMultiParcels --dependency-file /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels_dependency_info.dat --stringsdata-file /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels.SwiftFileList --metadata-file-list /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/MyMultiParcels.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/MyMultiParcels.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/Objects-normal/arm64/MyMultiParcels.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-12 10:57:39.801 appintentsmetadataprocessor[16994:47561] Starting App Intents metadata extraction
+2026-12-12 10:57:39.966 appintentsmetadataprocessor[16994:47561] Writing Metadata.appintents
+2026-12-12 10:57:39.966 appintentsmetadataprocessor[16994:47561] Metadata root: /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/Metadata.appintents
+
+CopySwiftLibs /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/MyMultiParcels.debug.dylib --scan-folder /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/Frameworks --scan-folder /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/PlugIns --scan-folder /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/SystemExtensions --scan-folder /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.jdDnko/Metal.xctoolchain --toolchain /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ValidateEmbeddedBinary /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/PlugIns/MyMultiParcelsWidget.appex (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/PlugIns/MyMultiParcelsWidget.appex -info-plist-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/Info.plist
+
+AppIntentsSSUTraining (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/Info.plist --temp-dir-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/ssu --bundle-id com.miho120.MyMultiParcels --product-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app --extracted-metadata-path /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/Metadata.appintents --metadata-file-list /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/MyMultiParcels.DependencyMetadataFileList --source-file /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/Info.plist --archive-ssu-assets
+2026-12-12 10:57:40.041 appintentsnltrainingprocessor[16996:47568] Parsing options for appintentsnltrainingprocessor
+2026-12-12 10:57:40.042 appintentsnltrainingprocessor[16996:47568] Starting AppIntents SSU YAML Generation
+2026-12-12 10:57:40.064 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for fi
+2026-12-12 10:57:40.064 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for it
+2026-12-12 10:57:40.064 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for sl
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for et
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for pl
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for lv
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for en
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for bg
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for sv
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for ro
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for lt
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for es
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for nl
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for sk
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for de
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for el
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for fr
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for pt-PT
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for uk
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for da
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for hu
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for cs
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training 'Odśwież paczki w ${+applicationName}|Sprawdź paczki w ${+applicationName}' for hr
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for fi
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for it
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for sl
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for et
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for pl
+2026-12-12 10:57:40.065 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for lv
+2026-12-12 10:57:40.066 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for en
+2026-12-12 10:57:40.066 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for bg
+2026-12-12 10:57:40.066 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for sv
+2026-12-12 10:57:40.066 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for ro
+2026-12-12 10:57:40.066 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for lt
+2026-12-12 10:57:40.066 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for es
+2026-12-12 10:57:40.066 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for nl
+2026-12-12 10:57:40.066 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for sk
+2026-12-12 10:57:40.066 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for de
+2026-12-12 10:57:40.066 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for el
+2026-12-12 10:57:40.066 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for fr
+2026-12-12 10:57:40.066 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for pt-PT
+2026-12-12 10:57:40.066 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for uk
+2026-12-12 10:57:40.066 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for da
+2026-12-12 10:57:40.067 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for hu
+2026-12-12 10:57:40.067 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for cs
+2026-12-12 10:57:40.067 appintentsnltrainingprocessor[16996:47568] Training Negative Phrases '' for hr
+2026-12-12 10:57:40.070 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for fi
+2026-12-12 10:57:40.070 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for it
+2026-12-12 10:57:40.071 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for sl
+2026-12-12 10:57:40.071 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for et
+2026-12-12 10:57:40.071 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for pl
+2026-12-12 10:57:40.072 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for lv
+2026-12-12 10:57:40.072 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for en
+2026-12-12 10:57:40.072 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for bg
+2026-12-12 10:57:40.072 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for sv
+2026-12-12 10:57:40.073 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for ro
+2026-12-12 10:57:40.073 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for lt
+2026-12-12 10:57:40.073 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for es
+2026-12-12 10:57:40.073 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for nl
+2026-12-12 10:57:40.074 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for sk
+2026-12-12 10:57:40.074 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for de
+2026-12-12 10:57:40.074 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for el
+2026-12-12 10:57:40.074 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for fr
+2026-12-12 10:57:40.075 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for pt-PT
+2026-12-12 10:57:40.075 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for uk
+2026-12-12 10:57:40.075 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for da
+2026-12-12 10:57:40.075 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for hu
+2026-12-12 10:57:40.076 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for cs
+2026-12-12 10:57:40.076 appintentsnltrainingprocessor[16996:47568] Application name 'Multi Parcels' for hr
+2026-12-12 10:57:40.155 appintentsnltrainingprocessor[16996:47568] Generated AppIntents SSU YAML files in file:///Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/MyMultiParcels.build/Debug-iphonesimulator/MyMultiParcels.build/ssu/
+2026-12-12 10:57:40.156 appintentsnltrainingprocessor[16996:47568] Copied AppIntents SSU YAML files to file:///Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/Metadata.appintents/
+Archiving all locales.
+[------------------------------------------------------------] 0% archiving bg[🁢🁢----------------------------------------------------------] 4% archived bg[🁢🁢----------------------------------------------------------] 4% archiving cs[🁢🁢🁢🁢🁢-------------------------------------------------------] 8% archived cs[🁢🁢🁢🁢🁢-------------------------------------------------------] 8% archiving da[🁢🁢🁢🁢🁢🁢🁢-----------------------------------------------------] 13% archived da[🁢🁢🁢🁢🁢🁢🁢-----------------------------------------------------] 13% archiving de[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢--------------------------------------------------] 17% archived de[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢--------------------------------------------------] 17% archiving el[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢-----------------------------------------------] 21% archived el[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢-----------------------------------------------] 21% archiving en[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢---------------------------------------------] 26% archived en[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢---------------------------------------------] 26% archiving es[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------------------------------------] 30% archived es[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------------------------------------] 30% archiving et[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢----------------------------------------] 34% archived et[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢----------------------------------------] 34% archiving fi[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢-------------------------------------] 39% archived fi[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢-------------------------------------] 39% archiving fr[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢----------------------------------] 43% archived fr[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢----------------------------------] 43% archiving hr[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢--------------------------------] 47% archived hr[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢--------------------------------] 47% archiving hu[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢-----------------------------] 52% archived hu[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢-----------------------------] 52% archiving it[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢---------------------------] 56% archived it[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢---------------------------] 56% archiving lt[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------------------] 60% archived lt[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------------------] 60% archiving lv[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢---------------------] 65% archived lv[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢---------------------] 65% archiving nl[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢-------------------] 69% archived nl[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢-------------------] 69% archiving pl[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢----------------] 73% archived pl[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢----------------] 73% archiving pt-PT[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢--------------] 78% archived pt-PT[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢--------------] 78% archiving ro[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢-----------] 82% archived ro[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢-----------] 82% archiving sk[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢--------] 86% archived sk[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢--------] 86% archiving sl[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------] 91% archived sl[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------] 91% archiving sv[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢---] 95% archived sv[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢---] 95% archiving uk[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢] 100% archived uk[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢] 100% archived 23 locales/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/bg.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/bg.lproj/nlu.appintents/fb1cd05c0e4d999259ae3e81929002fd.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/cs.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/cs.lproj/nlu.appintents/faef28528ac94c274dc80c018bf05194.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/da.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/da.lproj/nlu.appintents/f8be1799e35f8cb6fd1bb9eb1fe8d7d2.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/de.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/de.lproj/nlu.appintents/f6c296df067c0d58e5e19898d250dda1.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/el.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/el.lproj/nlu.appintents/6e5d7528b585229709cb083c274c8bc8.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/en.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/en.lproj/nlu.appintents/3ed1e85e1ca7ec22f79a93beb3884162.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/es.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/es.lproj/nlu.appintents/d1a74fad71f79af75bb3360a60d16a7d.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/et.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/et.lproj/nlu.appintents/8eaa27b713accf5849960670b86b651b.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/fi.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/fi.lproj/nlu.appintents/f5df86f5a095af9688301ad9268f28f2.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/fr.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/fr.lproj/nlu.appintents/fd88749040669c4cb964715cff6f4215.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/hr.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/hr.lproj/nlu.appintents/08adb9d22fc8021cae34ac48810b01fa.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/hu.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/hu.lproj/nlu.appintents/ed5e1d89e94bf539f4c602f4003d1963.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/it.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/it.lproj/nlu.appintents/d4d96589c29c95207188363bdeb32245.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/lt.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/lt.lproj/nlu.appintents/c08e37cb3366759685e679ba859ea743.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/lv.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/lv.lproj/nlu.appintents/c56a363581d4b451b2a7cb1645e2f0c3.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/nl.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/nl.lproj/nlu.appintents/9c1197b0f5a5202ea41d79cb297e5609.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/pl.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/pl.lproj/nlu.appintents/7ea676da8fd3a9f06328adab15347af0.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/pt-PT.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/pt-PT.lproj/nlu.appintents/27239e049521ad2c44934f89cdea2446.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/ro.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/ro.lproj/nlu.appintents/d14a7df36c98cb09bc930b81e591f47f.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/sk.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/sk.lproj/nlu.appintents/bd7c324e930d5c95f18f8b9835910d52.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/sl.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/sl.lproj/nlu.appintents/98ce32b06e189a0c71061c465b73b600.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/sv.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/sv.lproj/nlu.appintents/6cb9d4f85a3ed71be229b5bb5a23434f.version
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/uk.lproj/nlu.appintents
+/Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app/uk.lproj/nlu.appintents/20d90f14dc178eb556eb9d27b05b2f15.version
+
+
+RegisterExecutionPolicyException /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-RegisterExecutionPolicyException /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app
+
+Validate /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    builtin-validationUtility /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app (in target 'MyMultiParcels' from project 'MyMultiParcels')
+    cd /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels
+    /usr/bin/touch -c /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Products/Debug-iphonesimulator/MyMultiParcels.app
+
+PruneExplicitPrecompiledModules /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/build/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+** BUILD SUCCEEDED **
+
