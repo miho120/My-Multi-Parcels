@@ -104,10 +104,10 @@ App Store Connect API. Dla Duo używa typu [`APP_IPHONE_DUO`](https://github.com
 ### Nagłówek i wyniki wyszukiwania
 
 Nagłówek `product/header.png` ma 3840 × 1646 px. Kadr wyszukiwania w `product/search/` ma
-1920 × 1280 px i pokazuje lokalne powiadomienie w języku strony. Wersje angielskie dzielą jeden plik.
-Generator wymaga Open Sans, Playwright z Chromium i sharp. Uruchom `node AppStore/screenshots/search.js`.
+1920 × 1280 px i pokazuje lokalne powiadomienie w języku strony. Obie wersje angielskie korzystają z jednego pliku.
+Generator wymaga Open Sans i Playwright z Chromium. Uruchom `node AppStore/screenshots/search.js`.
 Po sprawdzeniu grafik zapisz pliki PNG RGB w repozytorium. Zakres `assets` sprawdza istniejące przypisania,
-uzupełnia wolne miejsca i potwierdza wynik w Apple. Inna grafika w danym polu wymaga decyzji wydawcy.
+uzupełnia wolne miejsca i potwierdza wynik w Apple. Aktualizacja poprzedniego wzoru wymaga zgodności sumy kontrolnej. Ręcznie dodane grafiki pozostają bez zmian.
 
 ### Galerie urządzeń
 
