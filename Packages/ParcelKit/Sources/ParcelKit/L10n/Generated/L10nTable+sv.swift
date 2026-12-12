@@ -132,8 +132,6 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Utan platsåtkomst anger du adressen manuellt.
 Bez zmian. Do odbioru: %@.
 Inga ändringar. Att hämta: %@.
-Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Du kan lägga till 1 telefonnummer och 3 integrationer gratis.
 Blokada %@
 Lås med %@
 Blokada aplikacji
@@ -770,8 +768,6 @@ Odbierz paczkę
 Hämta ditt paket
 Odbierz paczkę po drodze
 Hämta paketet på vägen
-Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Få en påminnelse nära utlämningsstället eller när du kommer hem.
 Odbiorca
 Mottagare
 Odbiorca ma czas do
@@ -1488,6 +1484,8 @@ W transporcie
 Under transport
 W trasie
 På väg
+W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
+I gratisversionen ingår 1 telefonnummer, 3 integrationer och platspåminnelser.
 Warunki użytkowania
 Användarvillkor
 Wersja
@@ -1502,8 +1500,8 @@ Więcej
 Mer
 Więcej niż 3 integracje
 Fler än 3 integrationer
-Więcej numerów, integracji i przypomnienia o miejscu
-Fler nummer, fler integrationer och platsbaserade påminnelser
+Więcej numerów telefonu i integracji
+Fler telefonnummer och integrationer
 Wpisz kod z SMS-a
 Ange koden från SMS:et
 Wpisz numer przesyłki

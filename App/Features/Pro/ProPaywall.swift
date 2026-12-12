@@ -12,13 +12,12 @@ enum ProLinks {
 }
 
 enum ProFeature: String, CaseIterable, Identifiable {
-    case places, numbers, integrations
+    case numbers, integrations
 
     var id: String { rawValue }
 
     fileprivate var symbol: String {
         switch self {
-        case .places: "bell.badge"
         case .numbers: "phone.badge.plus"
         case .integrations: "shippingbox"
         }
@@ -26,7 +25,6 @@ enum ProFeature: String, CaseIterable, Identifiable {
 
     fileprivate var title: String {
         switch self {
-        case .places: L("Przypomnienia o miejscu")
         case .numbers: L("Kilka numerów, jedna lista")
         case .integrations: L("Więcej niż 3 integracje")
         }
@@ -34,7 +32,6 @@ enum ProFeature: String, CaseIterable, Identifiable {
 
     fileprivate var detail: String {
         switch self {
-        case .places: L("Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.")
         case .numbers: L("Śledź razem paczki prywatne i służbowe.")
         case .integrations: L("Połącz wszystkie swoje konta u przewoźników.")
         }
@@ -74,7 +71,7 @@ struct ProSettingsCard: View {
                                 .font(DSFont.heading)
                             ProBadge()
                         }
-                        Text(pro.hasPro ? L("Zarządzaj subskrypcją") : L("Więcej numerów, integracji i przypomnienia o miejscu"))
+                        Text(pro.hasPro ? L("Zarządzaj subskrypcją") : L("Więcej numerów telefonu i integracji"))
                             .font(DSFont.secondary)
                             .foregroundStyle(DS.text2)
                     }
@@ -162,9 +159,9 @@ struct ProPaywall: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 18) {
+                VStack(spacing: 22) {
                     heading
-                    VStack(spacing: 15) {
+                    VStack(spacing: 18) {
                         ForEach(benefits) { item in
                             benefit(item)
                         }
@@ -203,11 +200,11 @@ struct ProPaywall: View {
     private var heading: some View {
         VStack(spacing: 12) {
             HStack(spacing: 0) {
+                endpoint("person.2.fill")
+                route
+                AppMark(size: 68)
+                route
                 endpoint("shippingbox.fill")
-                route
-                AppMark(size: 62)
-                route
-                endpoint("house.fill")
             }
             .accessibilityHidden(true)
             Text(verbatim: "Multi Parcels Pro")
@@ -244,9 +241,9 @@ struct ProPaywall: View {
                     .background(DS.surface, in: RoundedRectangle(cornerRadius: DS.controlRadius))
                     .accessibilityHidden(true)
             }
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 4) {
                 Text(item.title).font(DSFont.rowTitleStrong)
-                Text(item.detail).font(DSFont.secondary).foregroundStyle(DS.text2)
+                Text(item.detail).font(DSFont.body).foregroundStyle(DS.text2)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -322,7 +319,7 @@ struct ProPaywall: View {
                 }
             }
             .font(DSFont.secondaryStrong)
-            Text(L("Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje."))
+            Text(L("W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu."))
                 .font(DSFont.secondary)
                 .foregroundStyle(DS.text2)
         }

@@ -132,8 +132,6 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Senza accesso alla posizione, inserisci l’indirizzo a mano.
 Bez zmian. Do odbioru: %@.
 Nessuna novità. Da ritirare: %@.
-Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Puoi aggiungere gratis 1 numero di telefono e 3 integrazioni.
 Blokada %@
 Blocco con %@
 Blokada aplikacji
@@ -770,8 +768,6 @@ Odbierz paczkę
 Ritira il pacco
 Odbierz paczkę po drodze
 Ritira il pacco lungo la strada
-Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Ricevi un promemoria vicino al punto di ritiro o quando torni a casa.
 Odbiorca
 Destinatario
 Odbiorca ma czas do
@@ -1488,6 +1484,8 @@ W transporcie
 In transito
 W trasie
 In viaggio
+W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
+La versione gratuita include 1 numero di telefono, 3 integrazioni e promemoria per luogo.
 Warunki użytkowania
 Condizioni d’uso
 Wersja
@@ -1502,8 +1500,8 @@ Więcej
 Altro
 Więcej niż 3 integracje
 Più di 3 integrazioni
-Więcej numerów, integracji i przypomnienia o miejscu
-Più numeri, più integrazioni e promemoria basati sulla posizione
+Więcej numerów telefonu i integracji
+Più numeri di telefono e integrazioni
 Wpisz kod z SMS-a
 Inserisci il codice SMS
 Wpisz numer przesyłki

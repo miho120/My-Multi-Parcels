@@ -980,11 +980,9 @@
     "Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.": "Målinger fra de seneste HTTP-anmodninger og iOS-rapporter bliver på din enhed. Du kan kopiere dem uden logoplysninger.",
     "Kilka numerów, jedna lista": "Flere numre, én liste",
     "Więcej niż 3 integracje": "Flere end 3 integrationer",
-    "Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.": "Få en påmindelse nær afhentningsstedet eller når du kommer hjem.",
     "Śledź razem paczki prywatne i służbowe.": "Følg både private pakker og arbejdspakker ét sted.",
     "Połącz wszystkie swoje konta u przewoźników.": "Tilknyt alle dine konti hos transportører.",
     "Zarządzaj subskrypcją": "Administrer abonnement",
-    "Więcej numerów, integracji i przypomnienia o miejscu": "Flere numre, flere integrationer og stedbaserede påmindelser",
     "%@ rocznie": "%@ om året",
     "%@ miesięcznie": "%@ om måneden",
     "Oszczędzasz %@% w porównaniu z planem miesięcznym": "Spar %@ % i forhold til månedsabonnementet",
@@ -996,12 +994,13 @@
     "Nie udało się pobrać planów z App Store.": "Kunne ikke hente abonnementer fra App Store.",
     "Przywróć zakupy": "Gendan køb",
     "Zostań przy wersji bezpłatnej": "Behold den gratis version",
-    "Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.": "Du kan tilføje 1 telefonnummer og 3 integrationer gratis.",
     "Polityka prywatności": "Anonymitetspolitik",
     "Warunki użytkowania": "Brugsvilkår",
     "Zakup czeka na zatwierdzenie.": "Dit køb afventer godkendelse.",
     "Nie udało się potwierdzić zakupu. Spróbuj ponownie.": "Købet kunne ikke bekræftes. Prøv igen.",
-    "Nie znaleziono aktywnej subskrypcji.": "Der blev ikke fundet et aktivt abonnement."
+    "Nie znaleziono aktywnej subskrypcji.": "Der blev ikke fundet et aktivt abonnement.",
+    "Więcej numerów telefonu i integracji": "Flere telefonnumre og integrationer",
+    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "Gratisversionen omfatter 1 telefonnummer, 3 integrationer og lokalitetspåmindelser."
   },
   "plurals": {
     "accounts": {

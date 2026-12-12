@@ -132,8 +132,6 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Ilma asukohaloata sisesta aadress käsitsi.
 Bez zmian. Do odbioru: %@.
 Muutusi pole. Ootel: %@.
-Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Tasuta saad lisada 1 telefoninumbri ja 3 integratsiooni.
 Blokada %@
 %@ lukk
 Blokada aplikacji
@@ -770,8 +768,6 @@ Odbierz paczkę
 Võta pakk välja
 Odbierz paczkę po drodze
 Võta pakk möödaminnes kaasa
-Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Saa meeldetuletus väljastuspunkti lähedal või koju jõudes.
 Odbiorca
 Saaja
 Odbiorca ma czas do
@@ -1488,6 +1484,8 @@ W transporcie
 Transpordis
 W trasie
 Teel
+W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
+Tasuta versioon sisaldab 1 telefoninumbrit, 3 integratsiooni ja asukoha meeldetuletusi.
 Warunki użytkowania
 Kasutustingimused
 Wersja
@@ -1502,8 +1500,8 @@ Więcej
 Veel
 Więcej niż 3 integracje
 Rohkem kui 3 integratsiooni
-Więcej numerów, integracji i przypomnienia o miejscu
-Rohkem numbreid, integratsioone ja asukohapõhised meeldetuletused
+Więcej numerów telefonu i integracji
+Rohkem telefoninumbreid ja integratsioone
 Wpisz kod z SMS-a
 Sisesta SMS-iga saadud kood
 Wpisz numer przesyłki

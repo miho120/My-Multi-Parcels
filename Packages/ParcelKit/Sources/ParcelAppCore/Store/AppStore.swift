@@ -1039,9 +1039,9 @@ public final class AppStore {
         let reminders = NotificationPlanner.pickupReminders(parcels: parcels, overrides: overridesByID, resolver: resolver,
                                                             settings: settings, now: now, calendar: deps.calendar)
         await deps.notifications.replacePending(withPrefix: NotificationPlanner.reminderPrefix, by: reminders)
-        let places = hasPro ? NotificationPlanner.placeReminders(parcels: parcels, overrides: overridesByID, resolver: resolver,
+        let places = NotificationPlanner.placeReminders(parcels: parcels, overrides: overridesByID, resolver: resolver,
                                                         settings: settings, home: homePlace?.location, now: now,
-                                                        calendar: deps.calendar) : []
+                                                        calendar: deps.calendar)
         await deps.notifications.replacePending(withPrefix: NotificationPlanner.placePrefix, by: places)
         let badge = settings.badgeEnabled ? ListOrganizer.badgeCount(listInput()) : 0
         await deps.notifications.setBadge(badge)

@@ -980,11 +980,9 @@
     "Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.": "Meetgegevens van recente HTTP-verzoeken en iOS-rapporten blijven op je apparaat. Je kunt ze zonder de logboekdetails kopiëren.",
     "Kilka numerów, jedna lista": "Meerdere nummers, één lijst",
     "Więcej niż 3 integracje": "Meer dan 3 integraties",
-    "Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.": "Krijg een herinnering in de buurt van het afhaalpunt of wanneer je thuiskomt.",
     "Śledź razem paczki prywatne i służbowe.": "Volg je privé- en werkpakketten samen.",
     "Połącz wszystkie swoje konta u przewoźników.": "Koppel al je accounts bij vervoerders.",
     "Zarządzaj subskrypcją": "Abonnement beheren",
-    "Więcej numerów, integracji i przypomnienia o miejscu": "Meer nummers, meer integraties en locatiegebonden herinneringen",
     "%@ rocznie": "%@ per jaar",
     "%@ miesięcznie": "%@ per maand",
     "Oszczędzasz %@% w porównaniu z planem miesięcznym": "Bespaar %@% ten opzichte van het maandabonnement",
@@ -996,12 +994,13 @@
     "Nie udało się pobrać planów z App Store.": "Kan abonnementen niet laden uit de App Store.",
     "Przywróć zakupy": "Aankopen herstellen",
     "Zostań przy wersji bezpłatnej": "Gratis versie behouden",
-    "Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.": "Je kunt gratis 1 telefoonnummer en 3 integraties toevoegen.",
     "Polityka prywatności": "Privacybeleid",
     "Warunki użytkowania": "Gebruiksvoorwaarden",
     "Zakup czeka na zatwierdzenie.": "Je aankoop wacht op goedkeuring.",
     "Nie udało się potwierdzić zakupu. Spróbuj ponownie.": "Kan de aankoop niet bevestigen. Probeer het opnieuw.",
-    "Nie znaleziono aktywnej subskrypcji.": "Geen actief abonnement gevonden."
+    "Nie znaleziono aktywnej subskrypcji.": "Geen actief abonnement gevonden.",
+    "Więcej numerów telefonu i integracji": "Meer telefoonnummers en integraties",
+    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "De gratis versie biedt 1 telefoonnummer, 3 integraties en locatieherinneringen."
   },
   "plurals": {
     "accounts": {

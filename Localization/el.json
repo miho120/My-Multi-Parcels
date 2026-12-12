@@ -980,11 +980,9 @@
     "Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.": "Οι μετρήσεις από τα πρόσφατα αιτήματα HTTP και τις αναφορές iOS παραμένουν στη συσκευή σου. Μπορείς να τις αντιγράψεις χωρίς τις λεπτομέρειες του αρχείου καταγραφής.",
     "Kilka numerów, jedna lista": "Πολλοί αριθμοί, μία λίστα",
     "Więcej niż 3 integracje": "Πάνω από 3 διασυνδέσεις",
-    "Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.": "Λάβετε υπενθύμιση κοντά στο σημείο παραλαβής ή όταν επιστρέφετε σπίτι.",
     "Śledź razem paczki prywatne i służbowe.": "Παρακολουθήστε μαζί τα προσωπικά και τα επαγγελματικά σας δέματα.",
     "Połącz wszystkie swoje konta u przewoźników.": "Συνδέστε όλους τους λογαριασμούς σας στις μεταφορικές.",
     "Zarządzaj subskrypcją": "Διαχείριση συνδρομής",
-    "Więcej numerów, integracji i przypomnienia o miejscu": "Περισσότεροι αριθμοί, διασυνδέσεις και υπενθυμίσεις βάσει τοποθεσίας",
     "%@ rocznie": "%@ τον χρόνο",
     "%@ miesięcznie": "%@ τον μήνα",
     "Oszczędzasz %@% w porównaniu z planem miesięcznym": "Εξοικονομήστε %@% σε σχέση με τη μηνιαία συνδρομή",
@@ -996,12 +994,13 @@
     "Nie udało się pobrać planów z App Store.": "Δεν ήταν δυνατή η φόρτωση των συνδρομών από το App Store.",
     "Przywróć zakupy": "Επαναφορά αγορών",
     "Zostań przy wersji bezpłatnej": "Συνέχεια με τη δωρεάν έκδοση",
-    "Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.": "Μπορείτε να προσθέσετε δωρεάν 1 αριθμό τηλεφώνου και 3 διασυνδέσεις.",
     "Polityka prywatności": "Πολιτική απορρήτου",
     "Warunki użytkowania": "Όροι χρήσης",
     "Zakup czeka na zatwierdzenie.": "Η αγορά σας περιμένει έγκριση.",
     "Nie udało się potwierdzić zakupu. Spróbuj ponownie.": "Δεν ήταν δυνατή η επιβεβαίωση της αγοράς. Δοκιμάστε ξανά.",
-    "Nie znaleziono aktywnej subskrypcji.": "Δεν βρέθηκε ενεργή συνδρομή."
+    "Nie znaleziono aktywnej subskrypcji.": "Δεν βρέθηκε ενεργή συνδρομή.",
+    "Więcej numerów telefonu i integracji": "Περισσότεροι αριθμοί τηλεφώνου και διασυνδέσεις",
+    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "Η δωρεάν έκδοση περιλαμβάνει 1 αριθμό τηλεφώνου, 3 διασυνδέσεις και υπενθυμίσεις τοποθεσίας."
   },
   "plurals": {
     "accounts": {

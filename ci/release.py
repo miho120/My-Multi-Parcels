@@ -17,8 +17,8 @@ steps and use Parcels > + to track by number. Linking a carrier is optional and 
 To review without a real parcel, turn on Settings > About > Demo mode and relaunch the app. Demo mode
 uses isolated sample data. Turn it off and relaunch to return to the real free account.
 In normal mode, tap the Pro card at the top of Settings to purchase or restore. Free includes one phone
-number and three carrier connections. Both subscriptions unlock more numbers, more connections and
-location reminders. An eligible Apple Account gets a single two-week trial across the group.
+number, three carrier connections and location reminders. Both subscriptions unlock additional phone
+numbers and carrier connections. An eligible Apple Account gets a single two-week trial across the group.
 Location is optional. The system monitors pickup points and home for reminders on the device."""
 CONTACT = {"contactFirstName": "REVIEW_FIRST_NAME", "contactLastName": "REVIEW_LAST_NAME",
            "contactPhone": "REVIEW_PHONE"}

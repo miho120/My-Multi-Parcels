@@ -980,11 +980,9 @@
     "Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.": "Naujausių HTTP užklausų ir „iOS“ ataskaitų rodikliai lieka įrenginyje. Juos gali kopijuoti be žurnalo informacijos.",
     "Kilka numerów, jedna lista": "Keli numeriai, vienas sąrašas",
     "Więcej niż 3 integracje": "Daugiau nei 3 integracijos",
-    "Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.": "Gaukite priminimą šalia atsiėmimo punkto arba grįžus namo.",
     "Śledź razem paczki prywatne i służbowe.": "Stebėkite asmenines ir darbo siuntas vienoje vietoje.",
     "Połącz wszystkie swoje konta u przewoźników.": "Prijunkite visas savo vežėjų paskyras.",
     "Zarządzaj subskrypcją": "Tvarkyti prenumeratą",
-    "Więcej numerów, integracji i przypomnienia o miejscu": "Daugiau numerių, integracijų ir priminimai pagal vietą",
     "%@ rocznie": "%@ per metus",
     "%@ miesięcznie": "%@ per mėnesį",
     "Oszczędzasz %@% w porównaniu z planem miesięcznym": "Sutaupykite %@ %, palyginti su mėnesio planu",
@@ -996,12 +994,13 @@
     "Nie udało się pobrać planów z App Store.": "Nepavyko įkelti planų iš „App Store“.",
     "Przywróć zakupy": "Atkurti pirkinius",
     "Zostań przy wersji bezpłatnej": "Pasilikti nemokamą versiją",
-    "Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.": "Nemokamai galite pridėti 1 telefono numerį ir 3 integracijas.",
     "Polityka prywatności": "Privatumo politika",
     "Warunki użytkowania": "Naudojimo sąlygos",
     "Zakup czeka na zatwierdzenie.": "Pirkinys laukia patvirtinimo.",
     "Nie udało się potwierdzić zakupu. Spróbuj ponownie.": "Nepavyko patvirtinti pirkimo. Bandykite dar kartą.",
-    "Nie znaleziono aktywnej subskrypcji.": "Aktyvios prenumeratos nerasta."
+    "Nie znaleziono aktywnej subskrypcji.": "Aktyvios prenumeratos nerasta.",
+    "Więcej numerów telefonu i integracji": "Daugiau telefono numerių ir integracijų",
+    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "Nemokama versija apima 1 telefono numerį, 3 integracijas ir priminimus pagal vietą."
   },
   "plurals": {
     "accounts": {

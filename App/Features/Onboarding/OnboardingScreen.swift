@@ -34,7 +34,7 @@ struct OnboardingScreen: View {
     }
 
     private var placesOn: Bool {
-        store.hasPro && (store.settings.nearPickupReminderEnabled || store.settings.homeReminderEnabled)
+        store.settings.nearPickupReminderEnabled || store.settings.homeReminderEnabled
     }
 
     /// Przypomnienia są włączone i mają komplet zgód — tylko wtedy podsumowanie mówi, że działają.
@@ -167,8 +167,7 @@ struct OnboardingScreen: View {
             } label: {
                 HStack {
                     Text(primaryTitle)
-                    if (flow.step == .places && !store.hasPro) ||
-                        (flow.step == .number && !phoneDigits.isEmpty && !store.canAddProfile) {
+                    if flow.step == .number && !phoneDigits.isEmpty && !store.canAddProfile {
                         ProBadge()
                     }
                 }
@@ -627,7 +626,7 @@ struct OnboardingScreen: View {
                     .padding(.leading, 50)
                 placeToggle("house", L("Po powrocie do domu"),
                             isOn: placeBinding(\.homeReminderEnabled, needsHome: true))
-                if store.hasPro && store.settings.homeReminderEnabled {
+                if store.settings.homeReminderEnabled {
                     Hairline()
                         .padding(.leading, 50)
                     homeRow
@@ -643,40 +642,22 @@ struct OnboardingScreen: View {
     }
 
     private func placeToggle(_ symbol: String, _ title: String, isOn: Binding<Bool>) -> some View {
-        Group {
-            if store.hasPro {
-                Toggle(isOn: isOn) {
-                    placeLabel(symbol, title)
-                }
-                .tint(DS.accentFill)
-            } else {
-                Button { paywall = .places } label: {
-                    HStack {
-                        placeLabel(symbol, title)
-                        Spacer()
-                        ProBadge()
-                    }
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
+        Toggle(isOn: isOn) {
+            HStack(spacing: 12) {
+                Image(systemName: symbol)
+                    .font(DSFont.rowTitle)
+                    .foregroundStyle(DS.accent)
+                    .frame(width: 24)
+                Text(title)
+                    .font(DSFont.rowTitle)
+                    .foregroundStyle(DS.text)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
+        .tint(DS.accentFill)
         .disabled(isWorking)
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-    }
-
-    private func placeLabel(_ symbol: String, _ title: String) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: symbol)
-                .font(DSFont.rowTitle)
-                .foregroundStyle(DS.accent)
-                .frame(width: 24)
-            Text(title)
-                .font(DSFont.rowTitle)
-                .foregroundStyle(DS.text)
-                .fixedSize(horizontal: false, vertical: true)
-        }
     }
 
     /// Wskazany dom z promieniem; dotknięcie otwiera mapę.
@@ -760,10 +741,6 @@ struct OnboardingScreen: View {
     /// nie padło) i na lokalizację. Dom trzeba jeszcze wskazać — mapa otwiera się dopiero, gdy wiadomo, co
     /// użytkownik odpowiedział na pytanie o lokalizację, żeby mogła zacząć od pozycji telefonu.
     private func enablePlaceReminder(_ keyPath: WritableKeyPath<AppSettings, Bool>, needsHome: Bool) {
-        guard store.hasPro else {
-            paywall = .places
-            return
-        }
         store.updateSettings { settings in
             settings[keyPath: keyPath] = true
         }

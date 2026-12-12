@@ -132,8 +132,6 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Sem acesso à localização, introduza a morada manualmente.
 Bez zmian. Do odbioru: %@.
 Sem alterações. Para recolher: %@.
-Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Pode adicionar 1 número de telefone e 3 integrações gratuitamente.
 Blokada %@
 Bloqueio com %@
 Blokada aplikacji
@@ -770,8 +768,6 @@ Odbierz paczkę
 Recolha a encomenda
 Odbierz paczkę po drodze
 Recolha a encomenda pelo caminho
-Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Receba um lembrete perto do ponto de recolha ou ao chegar a casa.
 Odbiorca
 Destinatário
 Odbiorca ma czas do
@@ -1488,6 +1484,8 @@ W transporcie
 Em trânsito
 W trasie
 Em trânsito
+W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
+A versão gratuita inclui 1 número de telefone, 3 integrações e lembretes por localização.
 Warunki użytkowania
 Termos de utilização
 Wersja
@@ -1502,8 +1500,8 @@ Więcej
 Mais
 Więcej niż 3 integracje
 Mais de 3 integrações
-Więcej numerów, integracji i przypomnienia o miejscu
-Mais números, mais integrações e lembretes por localização
+Więcej numerów telefonu i integracji
+Mais números de telefone e integrações
 Wpisz kod z SMS-a
 Introduza o código do SMS
 Wpisz numer przesyłki

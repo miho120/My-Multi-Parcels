@@ -132,8 +132,6 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Brez dovoljenja za lokacijo vnesite naslov ročno.
 Bez zmian. Do odbioru: %@.
 Brez sprememb. Za prevzem: %@.
-Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Brezplačno lahko dodate 1 telefonsko številko in 3 integracije.
 Blokada %@
 Zaklep s %@
 Blokada aplikacji
@@ -770,8 +768,6 @@ Odbierz paczkę
 Prevzemite paket
 Odbierz paczkę po drodze
 Prevzemite paket spotoma
-Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Prejmite opomnik v bližini prevzemnega mesta ali ob prihodu domov.
 Odbiorca
 Prejemnik
 Odbiorca ma czas do
@@ -1488,6 +1484,8 @@ W transporcie
 V prevozu
 W trasie
 Na poti
+W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
+Brezplačna različica vključuje 1 telefonsko številko, 3 integracije in lokacijske opomnike.
 Warunki użytkowania
 Pogoji uporabe
 Wersja
@@ -1502,8 +1500,8 @@ Więcej
 Več
 Więcej niż 3 integracje
 Več kot 3 integracije
-Więcej numerów, integracji i przypomnienia o miejscu
-Več številk, integracij in lokacijski opomniki
+Więcej numerów telefonu i integracji
+Več telefonskih številk in integracij
 Wpisz kod z SMS-a
 Vnesite kodo iz SMS-a
 Wpisz numer przesyłki

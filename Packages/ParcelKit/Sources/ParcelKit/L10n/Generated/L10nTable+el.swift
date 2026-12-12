@@ -132,8 +132,6 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Χωρίς άδεια τοποθεσίας, εισαγάγετε τη διεύθυνση χειροκίνητα.
 Bez zmian. Do odbioru: %@.
 Καμία αλλαγή. Προς παραλαβή: %@.
-Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Μπορείτε να προσθέσετε δωρεάν 1 αριθμό τηλεφώνου και 3 διασυνδέσεις.
 Blokada %@
 Κλείδωμα με %@
 Blokada aplikacji
@@ -770,8 +768,6 @@ Odbierz paczkę
 Παραλάβετε το δέμα
 Odbierz paczkę po drodze
 Παραλάβετε το δέμα στον δρόμο σας
-Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Λάβετε υπενθύμιση κοντά στο σημείο παραλαβής ή όταν επιστρέφετε σπίτι.
 Odbiorca
 Παραλήπτης
 Odbiorca ma czas do
@@ -1488,6 +1484,8 @@ W transporcie
 Σε μεταφορά
 W trasie
 Καθ’ οδόν
+W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
+Η δωρεάν έκδοση περιλαμβάνει 1 αριθμό τηλεφώνου, 3 διασυνδέσεις και υπενθυμίσεις τοποθεσίας.
 Warunki użytkowania
 Όροι χρήσης
 Wersja
@@ -1502,8 +1500,8 @@ Więcej
 Περισσότερα
 Więcej niż 3 integracje
 Πάνω από 3 διασυνδέσεις
-Więcej numerów, integracji i przypomnienia o miejscu
-Περισσότεροι αριθμοί, διασυνδέσεις και υπενθυμίσεις βάσει τοποθεσίας
+Więcej numerów telefonu i integracji
+Περισσότεροι αριθμοί τηλεφώνου και διασυνδέσεις
 Wpisz kod z SMS-a
 Εισαγάγετε τον κωδικό SMS
 Wpisz numer przesyłki

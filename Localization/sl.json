@@ -980,11 +980,9 @@
     "Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.": "Meritve iz zadnjih zahtev HTTP in poročil sistema iOS ostanejo v napravi. Kopiraš jih lahko brez podrobnosti iz dnevnika.",
     "Kilka numerów, jedna lista": "Več številk, en seznam",
     "Więcej niż 3 integracje": "Več kot 3 integracije",
-    "Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.": "Prejmite opomnik v bližini prevzemnega mesta ali ob prihodu domov.",
     "Śledź razem paczki prywatne i służbowe.": "Spremljajte zasebne in službene pakete na enem mestu.",
     "Połącz wszystkie swoje konta u przewoźników.": "Povežite vse svoje račune pri dostavnih službah.",
     "Zarządzaj subskrypcją": "Upravljaj naročnino",
-    "Więcej numerów, integracji i przypomnienia o miejscu": "Več številk, integracij in lokacijski opomniki",
     "%@ rocznie": "%@ letno",
     "%@ miesięcznie": "%@ mesečno",
     "Oszczędzasz %@% w porównaniu z planem miesięcznym": "Prihranite %@ % v primerjavi z mesečnim paketom",
@@ -996,12 +994,13 @@
     "Nie udało się pobrać planów z App Store.": "Paketov ni bilo mogoče naložiti iz trgovine App Store.",
     "Przywróć zakupy": "Obnovi nakupe",
     "Zostań przy wersji bezpłatnej": "Ohrani brezplačno različico",
-    "Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.": "Brezplačno lahko dodate 1 telefonsko številko in 3 integracije.",
     "Polityka prywatności": "Pravilnik o zasebnosti",
     "Warunki użytkowania": "Pogoji uporabe",
     "Zakup czeka na zatwierdzenie.": "Nakup čaka na odobritev.",
     "Nie udało się potwierdzić zakupu. Spróbuj ponownie.": "Nakupa ni bilo mogoče potrditi. Poskusite znova.",
-    "Nie znaleziono aktywnej subskrypcji.": "Najdena ni bila nobena aktivna naročnina."
+    "Nie znaleziono aktywnej subskrypcji.": "Najdena ni bila nobena aktivna naročnina.",
+    "Więcej numerów telefonu i integracji": "Več telefonskih številk in integracij",
+    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "Brezplačna različica vključuje 1 telefonsko številko, 3 integracije in lokacijske opomnike."
   },
   "plurals": {
     "accounts": {

@@ -132,8 +132,6 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Fără acces la localizare, introduceți adresa manual.
 Bez zmian. Do odbioru: %@.
 Nicio schimbare. De ridicat: %@.
-Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Puteți adăuga gratuit 1 număr de telefon și 3 integrări.
 Blokada %@
 Blocare cu %@
 Blokada aplikacji
@@ -770,8 +768,6 @@ Odbierz paczkę
 Ridicați coletul
 Odbierz paczkę po drodze
 Ridicați coletul din drum
-Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Primiți o reamintire aproape de punctul de ridicare sau când ajungeți acasă.
 Odbiorca
 Destinatar
 Odbiorca ma czas do
@@ -1488,6 +1484,8 @@ W transporcie
 În tranzit
 W trasie
 Pe traseu
+W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
+Versiunea gratuită include 1 număr de telefon, 3 integrări și reamintiri după loc.
 Warunki użytkowania
 Condiții de utilizare
 Wersja
@@ -1502,8 +1500,8 @@ Więcej
 Mai multe
 Więcej niż 3 integracje
 Peste 3 integrări
-Więcej numerów, integracji i przypomnienia o miejscu
-Mai multe numere, integrări și reamintiri după loc
+Więcej numerów telefonu i integracji
+Mai multe numere de telefon și integrări
 Wpisz kod z SMS-a
 Introduceți codul din SMS
 Wpisz numer przesyłki

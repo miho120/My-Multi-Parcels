@@ -132,8 +132,6 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Helyhozzáférés nélkül írja be kézzel a címet.
 Bez zmian. Do odbioru: %@.
 Nincs változás. Átvehető: %@.
-Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Ingyenesen 1 telefonszámot és 3 integrációt adhat hozzá.
 Blokada %@
 Appzár: %@
 Blokada aplikacji
@@ -770,8 +768,6 @@ Odbierz paczkę
 Vegye át a csomagot
 Odbierz paczkę po drodze
 Vegye át a csomagot útközben
-Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Kapjon emlékeztetőt az átvételi pont közelében vagy amikor hazaér.
 Odbiorca
 Címzett
 Odbiorca ma czas do
@@ -1488,6 +1484,8 @@ W transporcie
 Szállítás alatt
 W trasie
 Úton
+W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
+Az ingyenes verzió 1 telefonszámot, 3 integrációt és helyalapú emlékeztetőket tartalmaz.
 Warunki użytkowania
 Használati feltételek
 Wersja
@@ -1502,8 +1500,8 @@ Więcej
 Továbbiak
 Więcej niż 3 integracje
 Több mint 3 integráció
-Więcej numerów, integracji i przypomnienia o miejscu
-Több szám, több integráció és helyalapú emlékeztetők
+Więcej numerów telefonu i integracji
+Több telefonszám és integráció
 Wpisz kod z SMS-a
 Írja be az SMS-kódot
 Wpisz numer przesyłki

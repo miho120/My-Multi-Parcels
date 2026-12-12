@@ -5,9 +5,15 @@ import ParcelKit
 public enum AppCountry: String, Codable, CaseIterable, Sendable {
     case poland = "PL"
 
+    public var name: String {
+        switch self {
+        case .poland: return L("Polska")
+        }
+    }
+
     public var label: String {
         switch self {
-        case .poland: return "🇵🇱 " + L("Polska")
+        case .poland: return "🇵🇱 " + name
         }
     }
 }

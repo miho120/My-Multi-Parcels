@@ -980,11 +980,9 @@
     "Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.": "Mjerenja iz nedavnih HTTP zahtjeva i izvješća sustava iOS ostaju na uređaju. Možeš ih kopirati bez pojedinosti iz dnevnika.",
     "Kilka numerów, jedna lista": "Više brojeva, jedan popis",
     "Więcej niż 3 integracje": "Više od 3 integracije",
-    "Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.": "Primite podsjetnik blizu mjesta preuzimanja ili po povratku kući.",
     "Śledź razem paczki prywatne i służbowe.": "Pratite privatne i poslovne pakete na jednom mjestu.",
     "Połącz wszystkie swoje konta u przewoźników.": "Povežite sve svoje račune kod dostavnih službi.",
     "Zarządzaj subskrypcją": "Upravljaj pretplatom",
-    "Więcej numerów, integracji i przypomnienia o miejscu": "Više brojeva, integracija i lokacijski podsjetnici",
     "%@ rocznie": "%@ godišnje",
     "%@ miesięcznie": "%@ mjesečno",
     "Oszczędzasz %@% w porównaniu z planem miesięcznym": "Uštedite %@ % u odnosu na mjesečni plan",
@@ -996,12 +994,13 @@
     "Nie udało się pobrać planów z App Store.": "Nije moguće učitati planove iz App Storea.",
     "Przywróć zakupy": "Obnovi kupnje",
     "Zostań przy wersji bezpłatnej": "Zadrži besplatnu verziju",
-    "Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.": "Možete besplatno dodati 1 telefonski broj i 3 integracije.",
     "Polityka prywatności": "Pravila privatnosti",
     "Warunki użytkowania": "Uvjeti korištenja",
     "Zakup czeka na zatwierdzenie.": "Kupnja čeka odobrenje.",
     "Nie udało się potwierdzić zakupu. Spróbuj ponownie.": "Nije moguće potvrditi kupnju. Pokušajte ponovno.",
-    "Nie znaleziono aktywnej subskrypcji.": "Nije pronađena aktivna pretplata."
+    "Nie znaleziono aktywnej subskrypcji.": "Nije pronađena aktivna pretplata.",
+    "Więcej numerów telefonu i integracji": "Više telefonskih brojeva i integracija",
+    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "Besplatna verzija uključuje 1 telefonski broj, 3 integracije i lokacijske podsjetnike."
   },
   "plurals": {
     "accounts": {

@@ -132,8 +132,6 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Без дозволу на геолокацію введіть адресу вручну.
 Bez zmian. Do odbioru: %@.
 Без змін. До отримання: %@.
-Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Безплатно можна додати 1 номер телефону та 3 інтеграції.
 Blokada %@
 Блокування з %@
 Blokada aplikacji
@@ -770,8 +768,6 @@ Odbierz paczkę
 Заберіть посилку
 Odbierz paczkę po drodze
 Заберіть посилку дорогою
-Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Отримуйте нагадування поблизу пункту видачі або після повернення додому.
 Odbiorca
 Отримувач
 Odbiorca ma czas do
@@ -1488,6 +1484,8 @@ W transporcie
 Транспортується
 W trasie
 На маршруті
+W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
+Безплатний план включає 1 номер телефону, 3 інтеграції та нагадування за місцем.
 Warunki użytkowania
 Умови використання
 Wersja
@@ -1502,8 +1500,8 @@ Więcej
 Ще
 Więcej niż 3 integracje
 Понад 3 інтеграції
-Więcej numerów, integracji i przypomnienia o miejscu
-Більше номерів, інтеграцій і нагадування за місцем
+Więcej numerów telefonu i integracji
+Більше номерів телефону та інтеграцій
 Wpisz kod z SMS-a
 Введіть код із SMS
 Wpisz numer przesyłki

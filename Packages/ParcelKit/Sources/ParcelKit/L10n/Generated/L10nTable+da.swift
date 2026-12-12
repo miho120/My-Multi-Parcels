@@ -132,8 +132,6 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Uden adgang til lokalitet skal du indtaste adressen manuelt.
 Bez zmian. Do odbioru: %@.
 Ingen ændringer. Til afhentning: %@.
-Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Du kan tilføje 1 telefonnummer og 3 integrationer gratis.
 Blokada %@
 Lås med %@
 Blokada aplikacji
@@ -770,8 +768,6 @@ Odbierz paczkę
 Hent din pakke
 Odbierz paczkę po drodze
 Hent pakken på vejen
-Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Få en påmindelse nær afhentningsstedet eller når du kommer hjem.
 Odbiorca
 Modtager
 Odbiorca ma czas do
@@ -1488,6 +1484,8 @@ W transporcie
 Under transport
 W trasie
 Undervejs
+W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
+Gratisversionen omfatter 1 telefonnummer, 3 integrationer og lokalitetspåmindelser.
 Warunki użytkowania
 Brugsvilkår
 Wersja
@@ -1502,8 +1500,8 @@ Więcej
 Mere
 Więcej niż 3 integracje
 Flere end 3 integrationer
-Więcej numerów, integracji i przypomnienia o miejscu
-Flere numre, flere integrationer og stedbaserede påmindelser
+Więcej numerów telefonu i integracji
+Flere telefonnumre og integrationer
 Wpisz kod z SMS-a
 Indtast SMS-koden
 Wpisz numer przesyłki
