@@ -18,6 +18,8 @@ struct DiagnosticsScreen: View {
         List {
             accountsSection
                 .dsFormRow()
+            metricsSection
+                .dsFormRow()
             probeSection
                 .dsFormRow()
             crashSection
@@ -33,6 +35,14 @@ struct DiagnosticsScreen: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
+                    if !measurements.isEmpty {
+                        Button {
+                            UIPasteboard.general.string = metricsText
+                            copied.toggle()
+                        } label: {
+                            Label(L("Kopiuj same pomiary"), systemImage: "chart.bar")
+                        }
+                    }
                     Button {
                         UIPasteboard.general.string = reportText
                         copied.toggle()
@@ -44,6 +54,7 @@ struct DiagnosticsScreen: View {
                         store.deps.httpLog?.clear()
                         httpEntries = []
                         CrashRecorder.clear()
+                        DeviceMetrics.shared.clear()
                         lastCrash = nil
                         carPlayTrail = []
                     } label: {
@@ -112,6 +123,67 @@ struct DiagnosticsScreen: View {
             }
         }
         .padding(.vertical, 2)
+    }
+
+    // MARK: Pomiary
+
+    private struct MeasurementRow: Identifiable {
+        let title: String
+        let value: String
+        var id: String { title }
+    }
+
+    private var measurements: [MeasurementRow] {
+        var rows: [MeasurementRow] = []
+        let http = HTTPMetrics(entries: httpEntries)
+        if http.requests > 0 {
+            rows.append(.init(title: L("Błędy / żądania HTTP"), value: "\(http.errors) / \(http.requests)"))
+            if let p95 = http.p95Milliseconds {
+                rows.append(.init(title: L("Czas żądania (p95)"), value: "\(p95) ms"))
+            }
+        }
+        let metrics = DeviceMetrics.shared.metrics
+        if let daily = metrics.performance {
+            rows.append(.init(title: L("Raport dzienny"), value: daily.end.formatted(date: .numeric, time: .shortened)))
+            if let seconds = daily.foregroundSeconds {
+                rows.append(.init(title: L("Czas na ekranie"), value: Duration.seconds(seconds).formatted(.time(pattern: .hourMinuteSecond))))
+            }
+            if let mb = daily.peakMemoryMB {
+                rows.append(.init(title: L("Szczytowe użycie pamięci"), value: "\(mb.formatted(.number.precision(.fractionLength(1)))) MB"))
+            }
+        }
+        if let issues = metrics.diagnostics {
+            rows.append(.init(title: L("Ostatni raport o problemach"), value: issues.end.formatted(date: .numeric, time: .shortened)))
+            rows.append(.init(title: L("Awarie / zawieszenia"), value: "\(issues.crashes) / \(issues.hangs)"))
+        }
+        return rows
+    }
+
+    private var metricsSection: some View {
+        let rows = measurements
+        return Section {
+            if rows.isEmpty {
+                Text(L("Brak pomiarów"))
+                    .font(DSFont.body)
+                    .foregroundStyle(DS.text3)
+            }
+            ForEach(rows) { row in
+                LabeledContent {
+                    Text(row.value).font(DSFont.metaMono).foregroundStyle(DS.text3)
+                } label: {
+                    Text(row.title).font(DSFont.body).foregroundStyle(DS.text)
+                }
+            }
+        } header: {
+            DSSectionLabel(title: L("Wydajność i błędy"))
+        } footer: {
+            Text(L("Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika."))
+        }
+    }
+
+    private var metricsText: String {
+        (["Multi Parcels \(BuildInfo.versionText)"] + measurements.map { "\($0.title): \($0.value)" })
+            .joined(separator: "\n")
     }
 
     // MARK: Test połączeń
@@ -319,7 +391,7 @@ struct DiagnosticsScreen: View {
 
     /// Raport tekstowy do wklejenia np. w zgłoszeniu błędu. Numery telefonów są zamaskowane.
     private var reportText: String {
-        var lines: [String] = ["Multi Parcels \(BuildInfo.versionText)", ""]
+        var lines: [String] = [metricsText, ""]
         for account in store.accounts {
             let state: AccountSyncState = store.syncState(account.id)
             let error: String = state.lastError ?? "ok"

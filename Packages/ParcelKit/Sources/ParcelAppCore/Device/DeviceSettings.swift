@@ -1,10 +1,22 @@
 import Foundation
 import ParcelKit
 
-/// Ustawienia tego urządzenia. Nie trafiają do iCloud: blokada, język i samouczek dotyczą jednego telefonu.
+/// Obsługiwane kraje, niezależne od języka interfejsu. W pliku zapisujemy kod ISO 3166-1.
+public enum AppCountry: String, Codable, CaseIterable, Sendable {
+    case poland = "PL"
+
+    public var label: String {
+        switch self {
+        case .poland: return "🇵🇱 " + L("Polska")
+        }
+    }
+}
+
+/// Ustawienia tego urządzenia. Nie trafiają do iCloud: blokada, język, kraj i samouczek dotyczą jednego telefonu.
 public struct DeviceSettings: Codable, Equatable, Sendable {
     /// Kod wybranego języka (`"en"`, `"uk"`…); `nil` oznacza język systemu.
     public var languageCode: String?
+    public var country: AppCountry = .poland
     /// Aplikację otwiera dopiero Face ID, Touch ID albo kod urządzenia.
     public var appLockEnabled: Bool = false
     /// Po ilu sekundach poza aplikacją blokada wraca (0 = od razu).
@@ -22,6 +34,7 @@ public struct DeviceSettings: Codable, Equatable, Sendable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         let d = DeviceSettings()
         languageCode = (try? c.decodeIfPresent(String.self, forKey: .languageCode)) ?? nil
+        country = c.value(.country, default: d.country)
         appLockEnabled = c.value(.appLockEnabled, default: d.appLockEnabled)
         appLockDelay = c.value(.appLockDelay, default: d.appLockDelay)
         onboardingCompleted = c.value(.onboardingCompleted, default: d.onboardingCompleted)

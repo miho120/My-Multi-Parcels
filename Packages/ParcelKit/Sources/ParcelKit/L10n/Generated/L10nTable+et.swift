@@ -16,10 +16,14 @@ extension L10nTables {
 %@ km
 %@ m
 %@ m
+%@ miesięcznie
+%@ kuus
 %@ min
 %@ min
 %@ min temu
 %@ min tagasi
+%@ rocznie
+%@ aastas
 %@ w drodze
 %@ teel
 %@ wymaga ponownego logowania
@@ -44,6 +48,8 @@ extension L10nTables {
 %@: nähtav
 %@: wyłączony
 %@: välja lülitatud
+14 dni bezpłatnie, potem %@.
+14 päeva tasuta, seejärel %@.
 API odpowiada 401 bez sesji — adres i nagłówki bez zmian
 API vastab ilma seansita 401 - aadress ja päised on muutmata
 API paczek bez tokenu
@@ -110,6 +116,8 @@ Automat otwiera skrytkę…
 Pakiautomaat avab kappi…
 Automat paczkowy
 Pakiautomaat
+Awarie / zawieszenia
+Krahhid / hangumised
 Bez automatycznego śledzenia
 Automaatset jälgimist pole
 Bez grupowania
@@ -124,6 +132,8 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Ilma asukohaloata sisesta aadress käsitsi.
 Bez zmian. Do odbioru: %@.
 Muutusi pole. Ootel: %@.
+Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
+Tasuta saad lisada 1 telefoninumbri ja 3 integratsiooni.
 Blokada %@
 %@ lukk
 Blokada aplikacji
@@ -150,6 +160,8 @@ Brak paczek
 Pakke pole
 Brak paczek w drodze
 Teel pakke pole
+Brak pomiarów
+Mõõdikuid veel pole
 Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.
 Ühendus vedajaga puudub. Kontrolli internetiühendust ja proovi uuesti.
 Brak wysłanych
@@ -178,12 +190,18 @@ Błąd połączenia: %@
 Ühenduse viga: %@
 Błąd: %@
 Viga: %@
+Błędy / żądania HTTP
+Vead / HTTP-päringud
 Cała lista aktywnych
 Kõik aktiivsed pakid
 Ciemny
 Tume
 Co jest na liście
 Mis on loendis
+Czas na ekranie
+Ekraaniaeg
+Czas żądania (p95)
+Päringu kestus (p95)
 Czeka na nadanie
 Ootab saatmist
 Czeka na odbiorcę
@@ -406,6 +424,8 @@ Jutro
 Homme
 Język
 Keel
+Język i kraj
+Keel ja riik
 Język okien systemowych — otwórz Ustawienia
 Süsteemiakende keel - ava Seaded
 Język: %@
@@ -422,6 +442,8 @@ Kierunek
 Suund
 Kilka numerów naraz: prywatny, firmowy, rodziny
 Mitu numbrit korraga: isiklik, töö, pere
+Kilka numerów, jedna lista
+Mitu numbrit, üks loend
 Klucz API DHL został odrzucony
 DHL-i API võti lükati tagasi
 Klucze API
@@ -462,10 +484,14 @@ Konta
 Kontod
 Konta, połączenia, ostatnie żądania
 Kontod, ühendused, viimased päringud
+Kontakt i opinie
+Kontakt ja tagasiside
 Konto przewoźnika
 Vedaja konto
 Kopia w pliku
 Varukoopia failis
+Kopiuj adres e-mail
+Kopeeri meiliaadress
 Kopiuj kod
 Kopeeri kood
 Kopiuj kod nadania
@@ -476,8 +502,12 @@ Kopiuj numer przesyłki
 Kopeeri jälgimisnumber
 Kopiuj raport
 Kopeeri aruanne
+Kopiuj same pomiary
+Kopeeri ainult mõõdikud
 Kończę logowanie…
 Lõpetan sisselogimist…
+Kraj
+Riik
 Krok %@ z %@
 Samm %@/%@
 Książki
@@ -606,10 +636,16 @@ Nie udało się odczytać pliku konfiguracji
 Seadistusfaili ei õnnestunud lugeda
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Jagatud pakki ei õnnestunud lugeda - palu see uuesti saata.
+Nie udało się otworzyć poczty
+Meilirakendust ei saanud avada
 Nie udało się otworzyć skrytki.
 Kappi ei õnnestunud avada.
+Nie udało się pobrać planów z App Store.
+Pakette ei õnnestunud App Store’ist laadida.
 Nie udało się potwierdzić tożsamości.
 Isikut ei õnnestunud tuvastada.
+Nie udało się potwierdzić zakupu. Spróbuj ponownie.
+Ostu ei õnnestunud kinnitada. Proovi uuesti.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Kapi avamist ei õnnestunud ette valmistada. Värskenda pakke või logi vahelehel „Kontod“ uuesti vedaja kontole sisse.
 Nie udało się przygotować pliku.
@@ -624,6 +660,8 @@ Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj 
 Aadressi ei õnnestunud leida. Kontrolli internetiühendust ja proovi uuesti.
 Nie ustawiono
 Pole määratud
+Nie znaleziono aktywnej subskrypcji.
+Aktiivset tellimust ei leitud.
 Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Sellist aadressi ei leitud. Lisa linn või sihtnumber.
 Niedoręczona
@@ -732,6 +770,8 @@ Odbierz paczkę
 Võta pakk välja
 Odbierz paczkę po drodze
 Võta pakk möödaminnes kaasa
+Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
+Saa meeldetuletus väljastuspunkti lähedal või koju jõudes.
 Odbiorca
 Saaja
 Odbiorca ma czas do
@@ -800,6 +840,8 @@ Opóźnienie doręczenia
 Tarne hilineb
 Opóźnienie w magazynie
 Viivitus laos
+Ostatni raport o problemach
+Viimane probleemiaruanne
 Ostatnia awaria
 Viimane krahh
 Ostatnia zmiana
@@ -810,6 +852,8 @@ Ostatnie udane sprawdzenie: %@ · %@
 Viimane õnnestunud kontroll: %@ · %@
 Ostatnie żądania HTTP
 Viimased HTTP-päringud
+Oszczędzasz %@% w porównaniu z planem miesięcznym
+Säästa kuupaketiga võrreldes %@%
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Kas avada kapp pakiautomaadis %@? Tee seda alles siis, kui seisad pakiautomaadi juures.
 Otworzyć skrytkę w automacie %@?
@@ -956,6 +1000,12 @@ Pokaż ukryte (%@)
 Kuva peidetud (%@)
 Pokaż wszystkie
 Kuva kõik
+Polityka prywatności
+Privaatsuspoliitika
+Polska
+Poola
+Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.
+Hiljutiste HTTP-päringute ja iOS-i aruannete mõõdikud jäävad sinu seadmesse. Saad need kopeerida ilma logi üksikasjadeta.
 Pomiń
 Jäta vahele
 Postęp: %@
@@ -994,6 +1044,8 @@ Połącz
 Ühenda
 Połącz przewoźników
 Ühenda vedajad
+Połącz wszystkie swoje konta u przewoźników.
+Ühenda kõik oma vedajate kontod.
 Połączono
 Ühendatud
 Prezent dla Oli
@@ -1106,6 +1158,8 @@ Przypomnij przed wygaśnięciem buildu
 Tuleta meelde enne järgu aegumist
 Przytrzymaj puste miejsce na ekranie początkowym.
 Puuduta ja hoia avakuval tühja kohta.
+Przywróć zakupy
+Taasta ostud
 Punkt odbioru
 Väljastuspunkt
 Punkt odbioru: %@
@@ -1114,6 +1168,8 @@ Pytaj za każdym razem
 Küsi iga kord
 Później
 Hiljem
+Raport dzienny
+Päevaaruanne
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Ülejäänu saad seadistada siis, kui soovid. Praegu on sul olemas:
 Rodzina
@@ -1212,6 +1268,12 @@ Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
 Vedaja veebilehte kontrollitakse ainult siis, kui rakendus on avatud
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Puuduta „Muuda“, seejärel „Lisa vidin“.
+Subskrybuj Pro
+Telli Pro
+Subskrypcja jest aktywna
+Tellimus on aktiivne
+Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
+Tellimus pikeneb automaatselt. Saad selle App Store’is tühistada vähemalt 24 tundi enne pikenemist.
 Synchronizacja
 Sünkroonimine
 Synchronizacja wyłączona
@@ -1240,6 +1302,8 @@ Szczegóły paczki
 Paki üksikasjad
 Szczegóły wybranej paczki pojawią się tutaj.
 Siin kuvatakse valitud paki üksikasjad.
+Szczytowe użycie pamięci
+Suurim mälukasutus
 Szukaj paczki, nadawcy, numeru
 Otsi pakki, saatjat, numbrit
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1424,6 +1488,8 @@ W transporcie
 Transpordis
 W trasie
 Teel
+Warunki użytkowania
+Kasutustingimused
 Wersja
 Versioon
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
@@ -1434,6 +1500,10 @@ Widżety
 Vidinad
 Więcej
 Veel
+Więcej niż 3 integracje
+Rohkem kui 3 integratsiooni
+Więcej numerów, integracji i przypomnienia o miejscu
+Rohkem numbreid, integratsioone ja asukohapõhised meeldetuletused
 Wpisz kod z SMS-a
 Sisesta SMS-iga saadud kood
 Wpisz numer przesyłki
@@ -1468,6 +1538,8 @@ Wyczyść dziennik
 Tühjenda logi
 Wyczyść filtry
 Tühjenda filtrid
+Wydajność i błędy
+Jõudlus ja vead
 Wydana do doręczenia
 Kulleriga teel
 Wydana kurierowi do doręczenia
@@ -1486,6 +1558,8 @@ Wymaga uwagi
 Vajab tähelepanu
 Wymagane ponowne logowanie
 Vaja on uuesti sisse logida
+Wypróbuj za darmo przez 14 dni
+Proovi 14 päeva tasuta
 Wysyłam
 Saadan
 Wysyłam polecenie do %@…
@@ -1540,6 +1614,8 @@ Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce
 Seadistus on imporditud. Logi vahelehel „Kontod“ uuesti vedajate kontodele sisse.
 Zakończone
 Lõpetatud
+Zakup czeka na zatwierdzenie.
+Ost ootab heakskiitu.
 Zakładka Konta
 Vaheleht „Kontod“
 Zalogowano
@@ -1582,6 +1658,8 @@ Zapisz klucze
 Salvesta võtmed
 Zareklamowana w automacie Paczkomat
 Kaebus esitatud pakiautomaadis Paczkomat
+Zarządzaj subskrypcją
+Halda tellimust
 Zawsze
 Alati
 Zawsze włączone
@@ -1616,6 +1694,8 @@ Zobacz, jak to działa
 Vaata, kuidas see töötab
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Sind logitakse kõigi vedajate kontodelt välja. Seda toimingut ei saa tagasi võtta.
+Zostań przy wersji bezpłatnej
+Jätka tasuta versiooniga
 Zsynchronizowano z iCloud.
 Sünkroonitud iCloudiga.
 Zwrot butów
@@ -1908,6 +1988,8 @@ UPS-i pakkide jälgimiseks numbri järgi on vaja oma UPS-i arendajaandmeid (Clie
 Jälgimine vedaja veebilehel
 Śledzenie po numerze
 Jälgimine numbri järgi
+Śledź razem paczki prywatne i służbowe.
+Jälgi isiklikke ja tööpakke ühes kohas.
 Średni
 Keskmine
 śledzenie po numerze

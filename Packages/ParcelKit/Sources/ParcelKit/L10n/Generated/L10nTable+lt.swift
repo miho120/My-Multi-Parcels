@@ -16,10 +16,14 @@ prieš %@ val.
 %@ km
 %@ m
 %@ m
+%@ miesięcznie
+%@ per mėnesį
 %@ min
 %@ min.
 %@ min temu
 prieš %@ min.
+%@ rocznie
+%@ per metus
 %@ w drodze
 %@ pakeliui
 %@ wymaga ponownego logowania
@@ -44,6 +48,8 @@ prieš %@ min.
 %@: rodomas
 %@: wyłączony
 %@: išjungtas
+14 dni bezpłatnie, potem %@.
+14 dienų nemokamai, vėliau %@.
 API odpowiada 401 bez sesji — adres i nagłówki bez zmian
 be seanso API atsako 401, adresas ir antraštės nepakito
 API paczek bez tokenu
@@ -110,6 +116,8 @@ Automat otwiera skrytkę…
 Paštomatas atidaro skyrelį…
 Automat paczkowy
 Paštomatas
+Awarie / zawieszenia
+Strigtys / užstrigimai
 Bez automatycznego śledzenia
 Be automatinio sekimo
 Bez grupowania
@@ -124,6 +132,8 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Be leidimo naudoti vietą adresą įveskite rankiniu būdu.
 Bez zmian. Do odbioru: %@.
 Pokyčių nėra. Atsiimti: %@.
+Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
+Nemokamai gali pridėti 1 telefono numerį ir 3 integracijas.
 Blokada %@
 „%@“ užraktas
 Blokada aplikacji
@@ -150,6 +160,8 @@ Brak paczek
 Siuntų nėra
 Brak paczek w drodze
 Siuntų pakeliui nėra
+Brak pomiarów
+Rodiklių dar nėra
 Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.
 Nėra ryšio su vežėju. Patikrinkite interneto ryšį ir bandykite dar kartą.
 Brak wysłanych
@@ -178,12 +190,18 @@ Błąd połączenia: %@
 Ryšio klaida: %@
 Błąd: %@
 Klaida: %@
+Błędy / żądania HTTP
+Klaidos / HTTP užklausos
 Cała lista aktywnych
 Visas aktyvių siuntų sąrašas
 Ciemny
 Tamsi
 Co jest na liście
 Kas rodoma sąraše
+Czas na ekranie
+Laikas ekrane
+Czas żądania (p95)
+Užklausos trukmė (p95)
 Czeka na nadanie
 Laukia išsiuntimo
 Czeka na odbiorcę
@@ -406,6 +424,8 @@ Jutro
 Rytoj
 Język
 Kalba
+Język i kraj
+Kalba ir šalis
 Język okien systemowych — otwórz Ustawienia
 Sistemos langų kalba: atidarykite „Nustatymus“
 Język: %@
@@ -422,6 +442,8 @@ Kierunek
 Kryptis
 Kilka numerów naraz: prywatny, firmowy, rodziny
 Keli numeriai vienu metu: asmeninis, darbo, šeimos
+Kilka numerów, jedna lista
+Keli numeriai, vienas sąrašas
 Klucz API DHL został odrzucony
 „DHL“ API raktas atmestas
 Klucze API
@@ -462,10 +484,14 @@ Konta
 Paskyros
 Konta, połączenia, ostatnie żądania
 Paskyros, ryšiai, paskutinės užklausos
+Kontakt i opinie
+Kontaktai ir atsiliepimai
 Konto przewoźnika
 Vežėjo paskyra
 Kopia w pliku
 Kopija faile
+Kopiuj adres e-mail
+Kopijuoti el. pašto adresą
 Kopiuj kod
 Kopijuoti kodą
 Kopiuj kod nadania
@@ -476,8 +502,12 @@ Kopiuj numer przesyłki
 Kopijuoti siuntos numerį
 Kopiuj raport
 Kopijuoti ataskaitą
+Kopiuj same pomiary
+Kopijuoti tik rodiklius
 Kończę logowanie…
 Baigiama prisijungti…
+Kraj
+Šalis
 Krok %@ z %@
 %@ žingsnis iš %@
 Książki
@@ -606,10 +636,16 @@ Nie udało się odczytać pliku konfiguracji
 Nepavyko nuskaityti konfigūracijos failo
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Nepavyko nuskaityti bendrinamos siuntos. Paprašykite atsiųsti dar kartą.
+Nie udało się otworzyć poczty
+Nepavyko atidaryti el. pašto programos
 Nie udało się otworzyć skrytki.
 Nepavyko atidaryti skyrelio.
+Nie udało się pobrać planów z App Store.
+Nepavyko įkelti planų iš „App Store“.
 Nie udało się potwierdzić tożsamości.
 Nepavyko patvirtinti tapatybės.
+Nie udało się potwierdzić zakupu. Spróbuj ponownie.
+Nepavyko patvirtinti pirkimo. Bandyk dar kartą.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Nepavyko paruošti skyrelio atidarymo. Atnaujinkite siuntas arba skirtuke „Paskyros“ iš naujo prisijunkite prie vežėjo.
 Nie udało się przygotować pliku.
@@ -624,6 +660,8 @@ Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj 
 Nepavyko rasti adreso. Patikrinkite interneto ryšį ir bandykite dar kartą.
 Nie ustawiono
 Nenustatyta
+Nie znaleziono aktywnej subskrypcji.
+Aktyvios prenumeratos nerasta.
 Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Tokio adreso nerasta. Pridėkite miestą arba pašto kodą.
 Niedoręczona
@@ -732,6 +770,8 @@ Odbierz paczkę
 Atsiimkite siuntą
 Odbierz paczkę po drodze
 Atsiimkite siuntą pakeliui
+Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
+Gauk priminimą šalia atsiėmimo punkto arba grįžus namo.
 Odbiorca
 Gavėjas
 Odbiorca ma czas do
@@ -800,6 +840,8 @@ Opóźnienie doręczenia
 Pristatymas vėluoja
 Opóźnienie w magazynie
 Vėlavimas sandėlyje
+Ostatni raport o problemach
+Naujausia problemų ataskaita
 Ostatnia awaria
 Paskutinė strigtis
 Ostatnia zmiana
@@ -810,6 +852,8 @@ Ostatnie udane sprawdzenie: %@ · %@
 Paskutinis sėkmingas patikrinimas: %@ · %@
 Ostatnie żądania HTTP
 Paskutinės HTTP užklausos
+Oszczędzasz %@% w porównaniu z planem miesięcznym
+Sutaupyk %@ %, palyginti su mėnesio planu
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Atidaryti skyrelį paštomate %@? Darykite tai tik stovėdami prie paštomato.
 Otworzyć skrytkę w automacie %@?
@@ -956,6 +1000,12 @@ Pokaż ukryte (%@)
 Rodyti paslėptas (%@)
 Pokaż wszystkie
 Rodyti viską
+Polityka prywatności
+Privatumo politika
+Polska
+Lenkija
+Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.
+Naujausių HTTP užklausų ir „iOS“ ataskaitų rodikliai lieka įrenginyje. Juos gali kopijuoti be žurnalo informacijos.
 Pomiń
 Praleisti
 Postęp: %@
@@ -994,6 +1044,8 @@ Połącz
 Prijungti
 Połącz przewoźników
 Prijunkite vežėjus
+Połącz wszystkie swoje konta u przewoźników.
+Prijunk visas savo vežėjų paskyras.
 Połączono
 Prijungta
 Prezent dla Oli
@@ -1106,6 +1158,8 @@ Przypomnij przed wygaśnięciem buildu
 Priminti prieš galiojimo pabaigą
 Przytrzymaj puste miejsce na ekranie początkowym.
 Palieskite ir palaikykite tuščią vietą pradžios ekrane.
+Przywróć zakupy
+Atkurti pirkinius
 Punkt odbioru
 Atsiėmimo punktas
 Punkt odbioru: %@
@@ -1114,6 +1168,8 @@ Pytaj za każdym razem
 Klausti kiekvieną kartą
 Później
 Vėliau
+Raport dzienny
+Dienos ataskaita
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Visa kita nustatysite, kada panorėsite. Štai ką jau turite:
 Rodzina
@@ -1212,6 +1268,12 @@ Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
 Vežėjo svetainė tikrinama tik tada, kai programa atidaryta
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Bakstelėkite „Redaguoti“, tada „Pridėti valdiklį“.
+Subskrybuj Pro
+Prenumeruoti „Pro“
+Subskrypcja jest aktywna
+Prenumerata aktyvi
+Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
+Prenumerata pratęsiama automatiškai. Ją gali atšaukti „App Store“ likus bent 24 valandoms iki pratęsimo.
 Synchronizacja
 Sinchronizavimas
 Synchronizacja wyłączona
@@ -1240,6 +1302,8 @@ Szczegóły paczki
 Siuntos informacija
 Szczegóły wybranej paczki pojawią się tutaj.
 Čia bus rodoma pasirinktos siuntos informacija.
+Szczytowe użycie pamięci
+Didžiausias atminties naudojimas
 Szukaj paczki, nadawcy, numeru
 Ieškoti siuntos, siuntėjo, numerio
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1424,6 +1488,8 @@ W transporcie
 Vežama
 W trasie
 Kelyje
+Warunki użytkowania
+Naudojimo sąlygos
 Wersja
 Versija
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
@@ -1434,6 +1500,10 @@ Widżety
 Valdikliai
 Więcej
 Daugiau
+Więcej niż 3 integracje
+Daugiau nei 3 integracijos
+Więcej numerów, integracji i przypomnienia o miejscu
+Daugiau numerių, integracijų ir priminimai pagal vietą
 Wpisz kod z SMS-a
 Įveskite kodą iš SMS
 Wpisz numer przesyłki
@@ -1468,6 +1538,8 @@ Wyczyść dziennik
 Valyti žurnalą
 Wyczyść filtry
 Valyti filtrus
+Wydajność i błędy
+Našumas ir klaidos
 Wydana do doręczenia
 Išvežta pristatyti
 Wydana kurierowi do doręczenia
@@ -1486,6 +1558,8 @@ Wymaga uwagi
 Reikia dėmesio
 Wymagane ponowne logowanie
 Reikia prisijungti iš naujo
+Wypróbuj za darmo przez 14 dni
+Išbandyti 14 dienų nemokamai
 Wysyłam
 Siunčiu
 Wysyłam polecenie do %@…
@@ -1540,6 +1614,8 @@ Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce
 Konfigūracija importuota. Skirtuke „Paskyros“ iš naujo prisijunkite prie vežėjų.
 Zakończone
 Užbaigtos
+Zakup czeka na zatwierdzenie.
+Pirkinys laukia patvirtinimo.
 Zakładka Konta
 Skirtukas „Paskyros“
 Zalogowano
@@ -1582,6 +1658,8 @@ Zapisz klucze
 Įrašyti raktus
 Zareklamowana w automacie Paczkomat
 Pretenzija pateikta paštomate „Paczkomat“
+Zarządzaj subskrypcją
+Tvarkyti prenumeratą
 Zawsze
 Visada
 Zawsze włączone
@@ -1616,6 +1694,8 @@ Zobacz, jak to działa
 Pažiūrėkite, kaip tai veikia
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Būsite atjungti nuo visų vežėjų. Šio veiksmo anuliuoti negalėsite.
+Zostań przy wersji bezpłatnej
+Pasilikti nemokamą versiją
 Zsynchronizowano z iCloud.
 Sinchronizuota su „iCloud“.
 Zwrot butów
@@ -1908,6 +1988,8 @@ PLN
 Sekimas vežėjo svetainėje
 Śledzenie po numerze
 Sekimas pagal numerį
+Śledź razem paczki prywatne i służbowe.
+Stebėk asmenines ir darbo siuntas vienoje vietoje.
 Średni
 Vidutinis
 śledzenie po numerze

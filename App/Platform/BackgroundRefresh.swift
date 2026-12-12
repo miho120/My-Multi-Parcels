@@ -44,6 +44,7 @@ enum BackgroundRefresh {
         let work = Task { @MainActor in
             let store = AppEnvironment.shared.store
             schedule(minutes: store.settings.backgroundRefreshMinutes)
+            await AppEnvironment.shared.pro.refreshAccess()
             let summary = await store.refresh(reason: .background)
             task.setTaskCompleted(success: summary.failures == 0)
         }

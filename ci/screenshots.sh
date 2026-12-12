@@ -171,7 +171,7 @@ capture() {
     xcrun simctl io "$DEVICE" screenshot --display="$display" "$SHOTS/$1-d$display.png" >/dev/null 2>&1
   done
   # Mniejsze pliki wystarczają do oceny układu; do App Store potrzebna jest pełna rozdzielczość.
-  if [ "${FULL_SIZE:-0}" != 1 ]; then
+  if [ "${FULL_SIZE:-0}" != 1 ] && [ "$screen" != paywall ]; then
     for file in "$SHOTS/$1.png" "$SHOTS/$1"-d*.png; do
       [ -f "$file" ] && sips -Z 1300 "$file" >/dev/null 2>&1
     done

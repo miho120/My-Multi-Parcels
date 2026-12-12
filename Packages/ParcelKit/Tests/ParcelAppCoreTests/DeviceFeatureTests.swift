@@ -102,6 +102,21 @@ import ParcelKit
 
 @MainActor
 @Suite struct DeviceSettingsTests {
+    @Test func countrySelectionIsIndependentOfLanguage() throws {
+        let legacy = try AppJSON.decode(DeviceSettings.self, from: Data(#"{"languageCode":"de"}"#.utf8))
+        #expect(legacy.country == .poland)
+        #expect(legacy.language == .de)
+        let future = try AppJSON.decode(DeviceSettings.self, from: Data(#"{"country":"XX","appLockEnabled":true}"#.utf8))
+        #expect(future.country == .poland)
+        #expect(future.appLockEnabled)
+        let json = try AppJSON.encode(legacy)
+        let payload = try JSONSerialization.jsonObject(with: json)
+        let fields = try #require(payload as? [String: Any])
+        #expect(fields["country"] as? String == "PL")
+        let label = L10n.$override.withValue(.en) { legacy.country.label }
+        #expect(label == "🇵🇱 Poland")
+    }
+
     @Test func defaultsAndTolerantDecoding() throws {
         let fresh = DeviceSettings()
         #expect(fresh.language == nil)
@@ -153,6 +168,7 @@ import ParcelKit
         let text = String(decoding: exported, as: UTF8.self)
         #expect(!text.contains("appLockEnabled"))
         #expect(!text.contains("languageCode"))
+        #expect(!text.contains("\"country\""))
         for value in harness.cloud.allValues {
             #expect(!String(decoding: value, as: UTF8.self).contains("appLockEnabled"))
         }

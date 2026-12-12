@@ -114,6 +114,7 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
         renderList()
         Task { @MainActor in
             // Magazyn sam pilnuje odstępów: 10 s po naciśnięciu „Odśwież”, minuta przy powrocie do listy.
+            await AppEnvironment.shared.pro.refreshAccess()
             _ = await store.refresh(reason: reason)
             isRefreshing = false
             renderList()

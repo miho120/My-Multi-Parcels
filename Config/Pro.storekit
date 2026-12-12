@@ -1,0 +1,88 @@
+{
+  "identifier": "9E506409-C766-4CF8-B782-48530A05174A",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "pl_PL",
+    "_storefront": "POL",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "32A25602-5CC0-4D9C-9F93-7D68811511D5",
+      "localizations": [],
+      "name": "Multi Parcels Pro",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "5.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "8AF2F63F-16E8-4B60-B2D9-13E50ABFD640",
+          "introductoryOffer": {
+            "internalID": "A09A40C9-1442-4FCC-991A-1B9A753A551A",
+            "numberOfPeriods": 1,
+            "paymentMode": "free",
+            "subscriptionPeriod": "P2W"
+          },
+          "localizations": [
+            {
+              "description": "Więcej numerów, integracji i alerty miejsc",
+              "displayName": "Pro na miesiąc",
+              "locale": "pl_PL"
+            },
+            {
+              "description": "More numbers, integrations and place alerts",
+              "displayName": "Pro Monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.miho120.MyMultiParcels.pro.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Multi Parcels Pro Monthly",
+          "subscriptionGroupID": "32A25602-5CC0-4D9C-9F93-7D68811511D5",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "29.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "76F0B9E4-8B57-445E-B659-3062148334B3",
+          "introductoryOffer": {
+            "internalID": "EF0975F6-07A6-4B25-9375-54A0308F1D69",
+            "numberOfPeriods": 1,
+            "paymentMode": "free",
+            "subscriptionPeriod": "P2W"
+          },
+          "localizations": [
+            {
+              "description": "Więcej numerów, integracji i alerty miejsc",
+              "displayName": "Pro na rok",
+              "locale": "pl_PL"
+            },
+            {
+              "description": "More numbers, integrations and place alerts",
+              "displayName": "Pro Yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.miho120.MyMultiParcels.pro.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Multi Parcels Pro Yearly",
+          "subscriptionGroupID": "32A25602-5CC0-4D9C-9F93-7D68811511D5",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

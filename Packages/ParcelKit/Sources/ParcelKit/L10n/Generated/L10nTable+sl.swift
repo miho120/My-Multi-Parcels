@@ -16,10 +16,14 @@ pred %@ h
 %@ km
 %@ m
 %@ m
+%@ miesięcznie
+%@ mesečno
 %@ min
 %@ min
 %@ min temu
 pred %@ min
+%@ rocznie
+%@ letno
 %@ w drodze
 %@ na poti
 %@ wymaga ponownego logowania
@@ -44,6 +48,8 @@ pred %@ min
 %@: prikazano
 %@: wyłączony
 %@: izklopljeno
+14 dni bezpłatnie, potem %@.
+14 dni brezplačno, nato %@.
 API odpowiada 401 bez sesji — adres i nagłówki bez zmian
 API brez seje vrne 401, naslov in glave nespremenjeni
 API paczek bez tokenu
@@ -110,6 +116,8 @@ Automat otwiera skrytkę…
 Paketomat odpira predal …
 Automat paczkowy
 Paketomat
+Awarie / zawieszenia
+Zrušitve / zamrznitve
 Bez automatycznego śledzenia
 Brez samodejnega sledenja
 Bez grupowania
@@ -124,6 +132,8 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Brez dovoljenja za lokacijo vnesite naslov ročno.
 Bez zmian. Do odbioru: %@.
 Brez sprememb. Za prevzem: %@.
+Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
+Brezplačno lahko dodaš 1 telefonsko številko in 3 integracije.
 Blokada %@
 Zaklep s %@
 Blokada aplikacji
@@ -150,6 +160,8 @@ Brak paczek
 Ni paketov
 Brak paczek w drodze
 Ni paketov na poti
+Brak pomiarów
+Meritev še ni
 Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.
 Ni povezave s prevoznikom. Preverite internet in poskusite znova.
 Brak wysłanych
@@ -178,12 +190,18 @@ Błąd połączenia: %@
 Napaka povezave: %@
 Błąd: %@
 Napaka: %@
+Błędy / żądania HTTP
+Napake / zahteve HTTP
 Cała lista aktywnych
 Celoten seznam aktivnih
 Ciemny
 Temni
 Co jest na liście
 Kaj je na seznamu
+Czas na ekranie
+Čas pred zaslonom
+Czas żądania (p95)
+Trajanje zahteve (p95)
 Czeka na nadanie
 Čaka na oddajo
 Czeka na odbiorcę
@@ -406,6 +424,8 @@ Jutro
 Jutri
 Język
 Jezik
+Język i kraj
+Jezik in država
 Język okien systemowych — otwórz Ustawienia
 Jezik sistemskih oken - odpri Nastavitve
 Język: %@
@@ -422,6 +442,8 @@ Kierunek
 Smer
 Kilka numerów naraz: prywatny, firmowy, rodziny
 Več številk hkrati: zasebna, službena, družinska
+Kilka numerów, jedna lista
+Več številk, en seznam
 Klucz API DHL został odrzucony
 Ključ API DHL je bil zavrnjen
 Klucze API
@@ -462,10 +484,14 @@ Konta
 Računi
 Konta, połączenia, ostatnie żądania
 Računi, povezave, zadnje zahteve
+Kontakt i opinie
+Stik in povratne informacije
 Konto przewoźnika
 Račun pri prevozniku
 Kopia w pliku
 Kopija v datoteki
+Kopiuj adres e-mail
+Kopiraj e-poštni naslov
 Kopiuj kod
 Kopiraj kodo
 Kopiuj kod nadania
@@ -476,8 +502,12 @@ Kopiuj numer przesyłki
 Kopiraj sledilno številko
 Kopiuj raport
 Kopiraj poročilo
+Kopiuj same pomiary
+Kopiraj samo meritve
 Kończę logowanie…
 Dokončevanje prijave …
+Kraj
+Država
 Krok %@ z %@
 Korak %@ od %@
 Książki
@@ -606,10 +636,16 @@ Nie udało się odczytać pliku konfiguracji
 Datoteke s konfiguracijo ni bilo mogoče prebrati
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Deljenega paketa ni bilo mogoče prebrati. Prosite za vnovično pošiljanje.
+Nie udało się otworzyć poczty
+Aplikacije za e-pošto ni bilo mogoče odpreti
 Nie udało się otworzyć skrytki.
 Predala ni bilo mogoče odpreti.
+Nie udało się pobrać planów z App Store.
+Paketov ni bilo mogoče naložiti iz trgovine App Store.
 Nie udało się potwierdzić tożsamości.
 Identitete ni bilo mogoče potrditi.
+Nie udało się potwierdzić zakupu. Spróbuj ponownie.
+Nakupa ni bilo mogoče potrditi. Poskusi znova.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Odpiranja predala ni bilo mogoče pripraviti. Osvežite pakete ali se znova prijavite pri prevozniku v zavihku Računi.
 Nie udało się przygotować pliku.
@@ -624,6 +660,8 @@ Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj 
 Naslova ni bilo mogoče najti. Preverite internetno povezavo in poskusite znova.
 Nie ustawiono
 Ni nastavljeno
+Nie znaleziono aktywnej subskrypcji.
+Najdena ni bila nobena aktivna naročnina.
 Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Takega naslova ni bilo mogoče najti. Dodajte kraj ali poštno številko.
 Niedoręczona
@@ -732,6 +770,8 @@ Odbierz paczkę
 Prevzemite paket
 Odbierz paczkę po drodze
 Prevzemite paket spotoma
+Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
+Prejmi opomnik v bližini prevzemnega mesta ali ob prihodu domov.
 Odbiorca
 Prejemnik
 Odbiorca ma czas do
@@ -800,6 +840,8 @@ Opóźnienie doręczenia
 Zamuda pri dostavi
 Opóźnienie w magazynie
 Zamuda v skladišču
+Ostatni raport o problemach
+Zadnje poročilo o težavah
 Ostatnia awaria
 Zadnja zrušitev
 Ostatnia zmiana
@@ -810,6 +852,8 @@ Ostatnie udane sprawdzenie: %@ · %@
 Zadnje uspešno preverjanje: %@ · %@
 Ostatnie żądania HTTP
 Zadnje zahteve HTTP
+Oszczędzasz %@% w porównaniu z planem miesięcznym
+Prihrani %@ % v primerjavi z mesečnim paketom
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Želite odpreti predal na lokaciji %@? To storite šele, ko stojite pri paketomatu.
 Otworzyć skrytkę w automacie %@?
@@ -956,6 +1000,12 @@ Pokaż ukryte (%@)
 Prikaži skrite (%@)
 Pokaż wszystkie
 Prikaži vse
+Polityka prywatności
+Pravilnik o zasebnosti
+Polska
+Poljska
+Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.
+Meritve iz zadnjih zahtev HTTP in poročil sistema iOS ostanejo v napravi. Kopiraš jih lahko brez podrobnosti iz dnevnika.
 Pomiń
 Preskoči
 Postęp: %@
@@ -994,6 +1044,8 @@ Połącz
 Poveži
 Połącz przewoźników
 Povežite prevoznike
+Połącz wszystkie swoje konta u przewoźników.
+Poveži vse svoje račune pri dostavnih službah.
 Połączono
 Povezano
 Prezent dla Oli
@@ -1106,6 +1158,8 @@ Przypomnij przed wygaśnięciem buildu
 Opomni pred potekom različice
 Przytrzymaj puste miejsce na ekranie początkowym.
 Pridržite prazen prostor na domačem zaslonu.
+Przywróć zakupy
+Obnovi nakupe
 Punkt odbioru
 Prevzemna točka
 Punkt odbioru: %@
@@ -1114,6 +1168,8 @@ Pytaj za każdym razem
 Vprašaj vsakič
 Później
 Pozneje
+Raport dzienny
+Dnevno poročilo
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Ostalo nastavite, kadar želite. To že imate:
 Rodzina
@@ -1212,6 +1268,12 @@ Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
 Stran prevoznika se preverja samo, ko je aplikacija odprta
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Tapnite »Uredi«, nato »Dodaj pripomoček«.
+Subskrybuj Pro
+Naroči se na Pro
+Subskrypcja jest aktywna
+Naročnina je aktivna
+Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
+Naročnina se samodejno podaljšuje. V trgovini App Store jo lahko prekličeš vsaj 24 ur pred podaljšanjem.
 Synchronizacja
 Sinhronizacija
 Synchronizacja wyłączona
@@ -1240,6 +1302,8 @@ Szczegóły paczki
 Podrobnosti paketa
 Szczegóły wybranej paczki pojawią się tutaj.
 Tukaj bodo prikazane podrobnosti izbranega paketa.
+Szczytowe użycie pamięci
+Največja poraba pomnilnika
 Szukaj paczki, nadawcy, numeru
 Išči paket, pošiljatelja, številko
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1424,6 +1488,8 @@ W transporcie
 V prevozu
 W trasie
 Na poti
+Warunki użytkowania
+Pogoji uporabe
 Wersja
 Različica
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
@@ -1434,6 +1500,10 @@ Widżety
 Pripomočki
 Więcej
 Več
+Więcej niż 3 integracje
+Več kot 3 integracije
+Więcej numerów, integracji i przypomnienia o miejscu
+Več številk, integracij in opomniki glede na lokacijo
 Wpisz kod z SMS-a
 Vnesite kodo iz SMS-a
 Wpisz numer przesyłki
@@ -1468,6 +1538,8 @@ Wyczyść dziennik
 Počisti dnevnik
 Wyczyść filtry
 Počisti filtre
+Wydajność i błędy
+Zmogljivost in napake
 Wydana do doręczenia
 Predano v dostavo
 Wydana kurierowi do doręczenia
@@ -1486,6 +1558,8 @@ Wymaga uwagi
 Zahteva pozornost
 Wymagane ponowne logowanie
 Potrebna je vnovična prijava
+Wypróbuj za darmo przez 14 dni
+Preizkusi brezplačno za 14 dni
 Wysyłam
 Pošiljam
 Wysyłam polecenie do %@…
@@ -1540,6 +1614,8 @@ Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce
 Konfiguracija je uvožena. Znova se prijavite pri prevoznikih v zavihku Računi.
 Zakończone
 Zaključeni
+Zakup czeka na zatwierdzenie.
+Nakup čaka na odobritev.
 Zakładka Konta
 Zavihek Računi
 Zalogowano
@@ -1582,6 +1658,8 @@ Zapisz klucze
 Shrani ključe
 Zareklamowana w automacie Paczkomat
 Reklamirano v paketomatu Paczkomat
+Zarządzaj subskrypcją
+Upravljaj naročnino
 Zawsze
 Vedno
 Zawsze włączone
@@ -1616,6 +1694,8 @@ Zobacz, jak to działa
 Oglejte si, kako deluje
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Odjavljeni boste pri vseh prevoznikih. Tega dejanja ni mogoče razveljaviti.
+Zostań przy wersji bezpłatnej
+Ohrani brezplačno različico
 Zsynchronizowano z iCloud.
 Sinhronizirano z iCloudom.
 Zwrot butów
@@ -1908,6 +1988,8 @@ Sledenje UPS po številki zahteva lastne razvijalske podatke UPS (Client ID in C
 Sledenje na strani prevoznika
 Śledzenie po numerze
 Sledenje po številki
+Śledź razem paczki prywatne i służbowe.
+Spremljaj zasebne in službene pakete na enem mestu.
 Średni
 Srednji
 śledzenie po numerze

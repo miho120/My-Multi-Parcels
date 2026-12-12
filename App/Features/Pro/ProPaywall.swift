@@ -1,0 +1,405 @@
+import SwiftUI
+import StoreKit
+import ParcelKit
+
+enum ProLinks {
+    static var privacy: URL {
+        URL(string: "https://github.com/miho120/My-Multi-Parcels/blob/main/AppStore/site/\(L10n.language.rawValue)/privacy.md")!
+    }
+
+    static let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
+}
+
+enum ProFeature: String, CaseIterable, Identifiable {
+    case places, numbers, integrations
+
+    var id: String { rawValue }
+
+    fileprivate var symbol: String {
+        switch self {
+        case .places: "bell.badge"
+        case .numbers: "phone.badge.plus"
+        case .integrations: "shippingbox"
+        }
+    }
+
+    fileprivate var title: String {
+        switch self {
+        case .places: L("Przypomnienia o miejscu")
+        case .numbers: L("Kilka numerów, jedna lista")
+        case .integrations: L("Więcej niż 3 integracje")
+        }
+    }
+
+    fileprivate var detail: String {
+        switch self {
+        case .places: L("Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.")
+        case .numbers: L("Śledź razem paczki prywatne i służbowe.")
+        case .integrations: L("Połącz wszystkie swoje konta u przewoźników.")
+        }
+    }
+}
+
+struct ProBadge: View {
+    var body: some View {
+        Text(verbatim: "PRO")
+            .font(.caption2.weight(.heavy))
+            .tracking(0.6)
+            .foregroundStyle(.white)
+            .padding(.horizontal, 7)
+            .padding(.vertical, 3)
+            .background(DS.accentFill, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+            .fixedSize()
+            .accessibilityLabel(Text(verbatim: "Pro"))
+    }
+}
+
+/// Pierwsza sekcja ustawień. Cena i oferta próbna pojawiają się dopiero po otwarciu arkusza.
+struct ProSettingsCard: View {
+    @Environment(ProStore.self) private var pro
+    @Environment(\.dynamicTypeSize) private var typeSize
+    let action: () -> Void
+
+    var body: some View {
+        Section {
+            Button(action: action) {
+                HStack(spacing: 12) {
+                    if !typeSize.isAccessibilitySize {
+                        AppMark(size: 44)
+                    }
+                    VStack(alignment: .leading, spacing: 5) {
+                        HStack(spacing: 6) {
+                            Text(verbatim: "Multi Parcels")
+                                .font(DSFont.heading)
+                            ProBadge()
+                        }
+                        Text(pro.hasPro ? L("Zarządzaj subskrypcją") : L("Więcej numerów, integracji i przypomnienia o miejscu"))
+                            .font(DSFont.secondary)
+                            .foregroundStyle(DS.text2)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right")
+                        .font(DSFont.meta)
+                        .foregroundStyle(DS.text2)
+                        .accessibilityHidden(true)
+                }
+                .foregroundStyle(DS.text)
+                .padding(.vertical, 6)
+                .contentShape(Rectangle())
+                .accessibilityElement(children: .combine)
+            }
+            .buttonStyle(.plain)
+            .dsFormRow()
+        }
+    }
+}
+
+/// Tylko dane potrzebne do wyświetlenia planu. Cena pobrana przez StoreKit obejmuje cały okres.
+private struct PlanOffer: Identifiable {
+    let id: ProPlan
+    let price: Decimal
+    let currency: String
+    let displayPrice: String
+    let hasTrial: Bool
+
+    var rate: String {
+        id == .yearly ? L("\(displayPrice) rocznie") : L("\(displayPrice) miesięcznie")
+    }
+
+    func saving(comparedTo monthly: PlanOffer?) -> String? {
+        guard id == .yearly, let monthly, monthly.currency == currency, monthly.price > 0 else { return nil }
+        let fullYear = 12 * monthly.price
+        let percent = NSDecimalNumber(decimal: (fullYear - price) * 100 / fullYear).intValue
+        guard percent > 0 else { return nil }
+        return L("Oszczędzasz \(percent)% w porównaniu z planem miesięcznym")
+    }
+}
+
+struct ProPaywall: View {
+    @Environment(ProStore.self) private var pro
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.motionEnabled) private var motionEnabled
+    @Environment(\.purchase) private var purchaseAction
+
+    @State private var selected: ProPlan = .yearly
+    @State private var loading = true
+    @State private var showsManagement = false
+    @State private var status: String?
+
+    /// Funkcja, którą właśnie wybrano, pojawia się na początku listy korzyści.
+    var feature: ProFeature? = nil
+
+    private var benefits: [ProFeature] {
+        guard let feature else { return ProFeature.allCases }
+        return [feature] + ProFeature.allCases.filter { $0 != feature }
+    }
+
+    private var isScreenshot: Bool {
+        #if DEBUG && targetEnvironment(simulator)
+        let launch = LaunchOptions.current
+        return launch.isDemo && launch.screen == "paywall"
+        #else
+        return false
+        #endif
+    }
+
+    private var offers: [PlanOffer] {
+        #if DEBUG && targetEnvironment(simulator)
+        if isScreenshot {
+            return [
+                PlanOffer(id: .yearly, price: 29.99, currency: "PLN", displayPrice: "29,99 zł", hasTrial: true),
+                PlanOffer(id: .monthly, price: 5.99, currency: "PLN", displayPrice: "5,99 zł", hasTrial: true)
+            ]
+        }
+        #endif
+        return [ProPlan.yearly, .monthly].compactMap { plan in
+            guard let product = pro.product(for: plan) else { return nil }
+            return PlanOffer(id: plan, price: product.price, currency: product.priceFormatStyle.currencyCode,
+                             displayPrice: product.displayPrice, hasTrial: pro.hasTrial(for: plan))
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 22) {
+                    heading
+                    VStack(spacing: 15) {
+                        ForEach(benefits) { item in
+                            benefit(item)
+                        }
+                    }
+                    if pro.hasPro && !isScreenshot {
+                        management
+                    } else {
+                        purchaseOptions
+                    }
+                    policies
+                }
+                .frame(maxWidth: 480)
+                .padding(.horizontal, 22)
+                .padding(.bottom, 24)
+                .frame(maxWidth: .infinity)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .dsScreenBackground()
+            .toolbarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(L("Zamknij"), systemImage: "xmark") { dismiss() }
+                }
+            }
+        }
+        .foregroundStyle(DS.text)
+        .tint(DS.text)
+        .manageSubscriptionsSheet(isPresented: $showsManagement)
+        .task(id: pro.hasPro) {
+            if !pro.hasPro || isScreenshot {
+                await load()
+            }
+        }
+    }
+
+    private var heading: some View {
+        VStack(spacing: 12) {
+            HStack(spacing: 0) {
+                endpoint("shippingbox.fill")
+                route
+                AppMark(size: 62)
+                route
+                endpoint("house.fill")
+            }
+            .frame(width: 232)
+            .accessibilityHidden(true)
+            Text(verbatim: "Multi Parcels Pro")
+                .font(.title.weight(.bold))
+                .accessibilityAddTraits(.isHeader)
+                .multilineTextAlignment(.center)
+        }
+    }
+
+    private var route: some View {
+        Path { path in
+            path.move(to: CGPoint(x: 0, y: 12))
+            path.addCurve(to: CGPoint(x: 68, y: 12),
+                          control1: CGPoint(x: 32, y: -18), control2: CGPoint(x: 36, y: 42))
+        }
+        .stroke(DS.accent.opacity(0.65), style: StrokeStyle(lineWidth: 2, lineCap: .round, dash: [2, 5]))
+        .frame(width: 68, height: 24)
+    }
+
+    private func endpoint(_ symbol: String) -> some View {
+        Image(systemName: symbol)
+            .font(.system(size: 16, weight: .medium))
+            .foregroundStyle(DS.text2)
+            .frame(width: 32, height: 32)
+    }
+
+    private func benefit(_ item: ProFeature) -> some View {
+        HStack(alignment: .top, spacing: 13) {
+            Image(systemName: item.symbol)
+                .font(.title3)
+                .foregroundStyle(DS.accent)
+                .frame(width: 40, height: 40)
+                .background(DS.surface, in: RoundedRectangle(cornerRadius: DS.controlRadius))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.title).font(DSFont.rowTitleStrong)
+                Text(item.detail).font(DSFont.secondary).foregroundStyle(DS.text2)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var management: some View {
+        VStack(spacing: 12) {
+            Label(L("Subskrypcja jest aktywna"), systemImage: "checkmark.circle.fill")
+                .font(DSFont.bodyStrong)
+                .foregroundStyle(DS.text)
+            Button(L("Zarządzaj subskrypcją")) { showsManagement = true }
+                .buttonStyle(ProActionStyle())
+        }
+    }
+
+    private var purchaseOptions: some View {
+        let plans = offers
+        return VStack(spacing: 12) {
+            if loading {
+                ProgressView()
+            } else if let choice = plans.first(where: { $0.id == selected }) ?? plans.first {
+                let monthly = plans.first { $0.id == .monthly }
+                ForEach(plans) { plan in
+                    planButton(plan, selected: plan.id == choice.id, saving: plan.saving(comparedTo: monthly))
+                }
+                .selectionHaptics(trigger: selected)
+                VStack(spacing: 4) {
+                    Text(choice.hasTrial ? L("14 dni bezpłatnie, potem \(choice.rate).") : choice.rate)
+                        .font(DSFont.bodyStrong)
+                    Text(L("Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem."))
+                        .font(DSFont.secondary)
+                        .foregroundStyle(DS.text2)
+                }
+                .padding(.top, 4)
+                Button(choice.hasTrial ? L("Wypróbuj za darmo przez 14 dni") : L("Subskrybuj Pro")) {
+                    guard !isScreenshot else { return }
+                    status = nil
+                    Task {
+                        let result = await pro.purchase(choice.id, using: purchaseAction)
+                        handle(result)
+                    }
+                }
+                .buttonStyle(ProActionStyle())
+                .disabled(pro.isBusy)
+            } else {
+                Text(L("Nie udało się pobrać planów z App Store."))
+                    .font(DSFont.body)
+                Button(L("Spróbuj ponownie")) { Task { await load() } }
+                    .buttonStyle(ProActionStyle())
+            }
+            if pro.isBusy && !loading {
+                ProgressView()
+            }
+            if let status {
+                Text(status)
+                    .font(DSFont.bodyStrong)
+                    .foregroundStyle(DS.text)
+            }
+            Button(L("Przywróć zakupy")) {
+                guard !isScreenshot else { return }
+                status = nil
+                Task {
+                    let result = await pro.restore()
+                    handle(result)
+                }
+            }
+            .font(DSFont.bodyStrong)
+            .frame(minHeight: 44)
+            .disabled(pro.isBusy)
+            Button(L("Zostań przy wersji bezpłatnej")) { dismiss() }
+                .font(DSFont.body)
+                .frame(minHeight: 44)
+            Text(L("Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje."))
+                .font(DSFont.secondary)
+                .foregroundStyle(DS.text2)
+        }
+        .multilineTextAlignment(.center)
+    }
+
+    private func planButton(_ plan: PlanOffer, selected: Bool, saving: String?) -> some View {
+        let shape = RoundedRectangle(cornerRadius: DS.radius, style: .continuous)
+        return Button {
+            withMotion(motionEnabled) {
+                self.selected = plan.id
+                status = nil
+            }
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                    .font(.title3)
+                    .foregroundStyle(selected ? DS.accent : DS.text2)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(plan.rate).font(DSFont.heading)
+                    if let saving {
+                        Text(saving).font(DSFont.secondary).foregroundStyle(DS.text2)
+                    }
+                }
+                .multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+            }
+            .padding(14)
+            .background(selected ? DS.accent.opacity(0.08) : DS.surface, in: shape)
+            .overlay {
+                shape.strokeBorder(selected ? DS.accent : DS.lineStrong, lineWidth: selected ? 2 : 1)
+            }
+            .contentShape(shape)
+        }
+        .buttonStyle(.plain)
+        .disabled(pro.isBusy)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    private var policies: some View {
+        HStack(spacing: 20) {
+            Link(L("Polityka prywatności"), destination: ProLinks.privacy)
+            Link(L("Warunki użytkowania"), destination: ProLinks.terms)
+        }
+        .multilineTextAlignment(.center)
+        .font(DSFont.secondary)
+        .frame(minHeight: 44)
+    }
+
+    private func load() async {
+        loading = true
+        status = nil
+        if !isScreenshot { await pro.loadProducts() }
+        loading = false
+    }
+
+    private func handle(_ result: ProResult) {
+        switch result {
+        case .success: dismiss()
+        case .cancelled: break
+        case .pending: status = L("Zakup czeka na zatwierdzenie.")
+        case .unavailable: status = L("Nie udało się pobrać planów z App Store.")
+        case .failed: status = L("Nie udało się potwierdzić zakupu. Spróbuj ponownie.")
+        case .nothingToRestore: status = L("Nie znaleziono aktywnej subskrypcji.")
+        }
+    }
+}
+
+/// Główny przycisk jak DSButtonStyle, ale bez obcinania dłuższych tłumaczeń i dużego tekstu.
+private struct ProActionStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(DSFont.heading)
+            .foregroundStyle(DS.bg)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity, minHeight: 52)
+            .background(DS.text, in: RoundedRectangle(cornerRadius: DS.controlRadius))
+            .opacity(configuration.isPressed ? 0.72 : 1)
+    }
+}

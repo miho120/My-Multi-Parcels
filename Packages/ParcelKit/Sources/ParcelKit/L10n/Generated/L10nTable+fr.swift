@@ -16,10 +16,14 @@ il y a %@ h
 %@ km
 %@ m
 %@ m
+%@ miesięcznie
+%@ par mois
 %@ min
 %@ min
 %@ min temu
 il y a %@ min
+%@ rocznie
+%@ par an
 %@ w drodze
 %@ en transit
 %@ wymaga ponownego logowania
@@ -44,6 +48,8 @@ casier n° %@ en partant du haut
 %@ : visible
 %@: wyłączony
 %@ : désactivé
+14 dni bezpłatnie, potem %@.
+14 jours gratuits, puis %@.
 API odpowiada 401 bez sesji — adres i nagłówki bez zmian
 l’API répond 401 sans session : adresse et en-têtes inchangés
 API paczek bez tokenu
@@ -110,6 +116,8 @@ Automat otwiera skrytkę…
 La consigne ouvre le casier…
 Automat paczkowy
 Consigne à colis
+Awarie / zawieszenia
+Plantages / blocages
 Bez automatycznego śledzenia
 Pas de suivi automatique
 Bez grupowania
@@ -124,6 +132,8 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Sans accès à votre position, saisissez l’adresse manuellement.
 Bez zmian. Do odbioru: %@.
 Aucun changement. À retirer : %@.
+Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
+Vous pouvez ajouter gratuitement 1 numéro de téléphone et 3 intégrations.
 Blokada %@
 Verrouillage par %@
 Blokada aplikacji
@@ -150,6 +160,8 @@ Brak paczek
 Aucun colis
 Brak paczek w drodze
 Aucun colis en transit
+Brak pomiarów
+Aucune mesure
 Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.
 Pas de connexion avec le transporteur. Vérifiez votre accès à Internet et réessayez.
 Brak wysłanych
@@ -178,12 +190,18 @@ Błąd połączenia: %@
 Erreur de connexion : %@
 Błąd: %@
 Erreur : %@
+Błędy / żądania HTTP
+Erreurs / requêtes HTTP
 Cała lista aktywnych
 Tous les colis actifs
 Ciemny
 Sombre
 Co jest na liście
 Contenu de la liste
+Czas na ekranie
+Temps à l’écran
+Czas żądania (p95)
+Durée des requêtes (p95)
 Czeka na nadanie
 En attente d’expédition
 Czeka na odbiorcę
@@ -406,6 +424,8 @@ Jutro
 Demain
 Język
 Langue
+Język i kraj
+Langue et pays
 Język okien systemowych — otwórz Ustawienia
 Langue des fenêtres système : ouvrir Réglages
 Język: %@
@@ -422,6 +442,8 @@ Kierunek
 Sens
 Kilka numerów naraz: prywatny, firmowy, rodziny
 Plusieurs numéros à la fois : perso, pro, famille
+Kilka numerów, jedna lista
+Plusieurs numéros, une seule liste
 Klucz API DHL został odrzucony
 La clé API DHL a été refusée
 Klucze API
@@ -462,10 +484,14 @@ Konta
 Comptes
 Konta, połączenia, ostatnie żądania
 Comptes, connexions, dernières requêtes
+Kontakt i opinie
+Contact et suggestions
 Konto przewoźnika
 Compte transporteur
 Kopia w pliku
 Copie dans un fichier
+Kopiuj adres e-mail
+Copier l’adresse e-mail
 Kopiuj kod
 Copier le code
 Kopiuj kod nadania
@@ -476,8 +502,12 @@ Kopiuj numer przesyłki
 Copier le numéro de suivi
 Kopiuj raport
 Copier le rapport
+Kopiuj same pomiary
+Copier uniquement les mesures
 Kończę logowanie…
 Finalisation de la connexion…
+Kraj
+Pays
 Krok %@ z %@
 Étape %@ sur %@
 Książki
@@ -606,10 +636,16 @@ Nie udało się odczytać pliku konfiguracji
 Impossible de lire le fichier de configuration
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Impossible de lire le colis partagé : demandez qu’on vous le renvoie.
+Nie udało się otworzyć poczty
+Impossible d’ouvrir l’app de messagerie
 Nie udało się otworzyć skrytki.
 Impossible d’ouvrir le casier.
+Nie udało się pobrać planów z App Store.
+Impossible de charger les forfaits depuis l’App Store.
 Nie udało się potwierdzić tożsamości.
 Impossible de confirmer votre identité.
+Nie udało się potwierdzić zakupu. Spróbuj ponownie.
+Impossible de confirmer l’achat. Réessayez.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Impossible de préparer l’ouverture du casier. Actualisez les colis ou reconnectez-vous au transporteur dans l’onglet Comptes.
 Nie udało się przygotować pliku.
@@ -624,6 +660,8 @@ Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj 
 Impossible de trouver l’adresse. Vérifiez votre connexion Internet et réessayez.
 Nie ustawiono
 Non défini
+Nie znaleziono aktywnej subskrypcji.
+Aucun abonnement actif trouvé.
 Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Adresse introuvable. Ajoutez la ville ou le code postal.
 Niedoręczona
@@ -732,6 +770,8 @@ Odbierz paczkę
 Retirez votre colis
 Odbierz paczkę po drodze
 Retirez votre colis en chemin
+Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
+Recevez un rappel à proximité du point de retrait ou à votre retour chez vous.
 Odbiorca
 Destinataire
 Odbiorca ma czas do
@@ -800,6 +840,8 @@ Opóźnienie doręczenia
 Livraison retardée
 Opóźnienie w magazynie
 Retard à l’entrepôt
+Ostatni raport o problemach
+Dernier rapport d’incident
 Ostatnia awaria
 Dernier plantage
 Ostatnia zmiana
@@ -810,6 +852,8 @@ Ostatnie udane sprawdzenie: %@ · %@
 Dernière vérification réussie : %@ · %@
 Ostatnie żądania HTTP
 Dernières requêtes HTTP
+Oszczędzasz %@% w porównaniu z planem miesięcznym
+Économisez %@ % par rapport au forfait mensuel
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Ouvrir le casier de la consigne %@ ? Ne le faites qu’une fois sur place.
 Otworzyć skrytkę w automacie %@?
@@ -956,6 +1000,12 @@ Pokaż ukryte (%@)
 Afficher les masqués (%@)
 Pokaż wszystkie
 Tout afficher
+Polityka prywatności
+Politique de confidentialité
+Polska
+Pologne
+Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.
+Les mesures des dernières requêtes HTTP et des rapports iOS restent sur votre appareil. Vous pouvez les copier sans les détails du journal.
 Pomiń
 Passer
 Postęp: %@
@@ -994,6 +1044,8 @@ Połącz
 Connecter
 Połącz przewoźników
 Connectez vos transporteurs
+Połącz wszystkie swoje konta u przewoźników.
+Connectez tous vos comptes de transporteurs.
 Połączono
 Connecté
 Prezent dla Oli
@@ -1106,6 +1158,8 @@ Przypomnij przed wygaśnięciem buildu
 Rappel avant l’expiration du build
 Przytrzymaj puste miejsce na ekranie początkowym.
 Touchez de façon prolongée une zone vide de l’écran d’accueil.
+Przywróć zakupy
+Restaurer les achats
 Punkt odbioru
 Point de retrait
 Punkt odbioru: %@
@@ -1114,6 +1168,8 @@ Pytaj za każdym razem
 Toujours demander
 Później
 Plus tard
+Raport dzienny
+Rapport quotidien
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Vous réglerez le reste quand vous voudrez. Voici ce qui est déjà prêt :
 Rodzina
@@ -1212,6 +1268,12 @@ Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
 Le site du transporteur n’est consulté que lorsque l’app est ouverte
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Touchez « Modifier », puis « Ajouter un widget ».
+Subskrybuj Pro
+S’abonner à Pro
+Subskrypcja jest aktywna
+Votre abonnement est actif
+Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
+L’abonnement se renouvelle automatiquement. Vous pouvez l’annuler dans l’App Store au moins 24 heures avant le renouvellement.
 Synchronizacja
 Synchronisation
 Synchronizacja wyłączona
@@ -1240,6 +1302,8 @@ Szczegóły paczki
 Détails du colis
 Szczegóły wybranej paczki pojawią się tutaj.
 Les détails du colis sélectionné s’afficheront ici.
+Szczytowe użycie pamięci
+Pic d’utilisation de la mémoire
 Szukaj paczki, nadawcy, numeru
 Colis, expéditeur, numéro
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1424,6 +1488,8 @@ W transporcie
 En cours de transport
 W trasie
 En route
+Warunki użytkowania
+Conditions d’utilisation
 Wersja
 Version
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
@@ -1434,6 +1500,10 @@ Widżety
 Widgets
 Więcej
 Plus
+Więcej niż 3 integracje
+Plus de 3 intégrations
+Więcej numerów, integracji i przypomnienia o miejscu
+Plus de numéros, plus d’intégrations et des rappels géolocalisés
 Wpisz kod z SMS-a
 Saisissez le code SMS
 Wpisz numer przesyłki
@@ -1468,6 +1538,8 @@ Wyczyść dziennik
 Effacer le journal
 Wyczyść filtry
 Effacer les filtres
+Wydajność i błędy
+Performances et erreurs
 Wydana do doręczenia
 Parti en livraison
 Wydana kurierowi do doręczenia
@@ -1486,6 +1558,8 @@ Wymaga uwagi
 Attention requise
 Wymagane ponowne logowanie
 Reconnexion requise
+Wypróbuj za darmo przez 14 dni
+Essayer gratuitement pendant 14 jours
 Wysyłam
 J’envoie
 Wysyłam polecenie do %@…
@@ -1540,6 +1614,8 @@ Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce
 Configuration importée. Reconnectez-vous aux transporteurs dans l’onglet Comptes.
 Zakończone
 Terminés
+Zakup czeka na zatwierdzenie.
+Votre achat est en attente d’approbation.
 Zakładka Konta
 Onglet Comptes
 Zalogowano
@@ -1582,6 +1658,8 @@ Zapisz klucze
 Enregistrer les clés
 Zareklamowana w automacie Paczkomat
 Réclamation déposée à la consigne Paczkomat
+Zarządzaj subskrypcją
+Gérer l’abonnement
 Zawsze
 Toujours
 Zawsze włączone
@@ -1616,6 +1694,8 @@ Zobacz, jak to działa
 Voici comment ça marche
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Vous serez déconnecté de tous les transporteurs. Cette action est irréversible.
+Zostań przy wersji bezpłatnej
+Garder la version gratuite
 Zsynchronizowano z iCloud.
 Synchronisé avec iCloud.
 Zwrot butów
@@ -1908,6 +1988,8 @@ Le suivi UPS par numéro nécessite vos propres identifiants de développeur UPS
 Suivi sur le site du transporteur
 Śledzenie po numerze
 Suivi par numéro
+Śledź razem paczki prywatne i służbowe.
+Suivez vos colis personnels et professionnels au même endroit.
 Średni
 Moyen
 śledzenie po numerze

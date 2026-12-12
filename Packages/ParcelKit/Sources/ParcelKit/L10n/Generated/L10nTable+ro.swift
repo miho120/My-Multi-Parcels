@@ -16,10 +16,14 @@ acum %@ h
 %@ km
 %@ m
 %@ m
+%@ miesięcznie
+%@ pe lună
 %@ min
 %@ min
 %@ min temu
 acum %@ min
+%@ rocznie
+%@ pe an
 %@ w drodze
 %@ în tranzit
 %@ wymaga ponownego logowania
@@ -44,6 +48,8 @@ compartimentul %@ de sus
 %@: vizibil
 %@: wyłączony
 %@: dezactivat
+14 dni bezpłatnie, potem %@.
+14 zile gratuite, apoi %@.
 API odpowiada 401 bez sesji — adres i nagłówki bez zmian
 API-ul răspunde cu 401 fără sesiune - adresa și anteturile neschimbate
 API paczek bez tokenu
@@ -110,6 +116,8 @@ Automat otwiera skrytkę…
 Lockerul deschide compartimentul…
 Automat paczkowy
 Locker
+Awarie / zawieszenia
+Închideri neașteptate / blocări
 Bez automatycznego śledzenia
 Fără urmărire automată
 Bez grupowania
@@ -124,6 +132,8 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Fără acces la localizare, introduceți adresa manual.
 Bez zmian. Do odbioru: %@.
 Nicio schimbare. De ridicat: %@.
+Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
+Poți adăuga gratuit 1 număr de telefon și 3 integrări.
 Blokada %@
 Blocare cu %@
 Blokada aplikacji
@@ -150,6 +160,8 @@ Brak paczek
 Niciun colet
 Brak paczek w drodze
 Niciun colet în tranzit
+Brak pomiarów
+Încă nu există măsurători
 Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.
 Nicio conexiune cu transportatorul. Verificați internetul și încercați din nou.
 Brak wysłanych
@@ -178,12 +190,18 @@ Błąd połączenia: %@
 Eroare de conexiune: %@
 Błąd: %@
 Eroare: %@
+Błędy / żądania HTTP
+Erori / cereri HTTP
 Cała lista aktywnych
 Toată lista coletelor active
 Ciemny
 Întunecată
 Co jest na liście
 Ce apare în listă
+Czas na ekranie
+Timp pe ecran
+Czas żądania (p95)
+Durata cererii (p95)
 Czeka na nadanie
 Așteaptă expedierea
 Czeka na odbiorcę
@@ -406,6 +424,8 @@ Jutro
 Mâine
 Język
 Limbă
+Język i kraj
+Limbă și țară
 Język okien systemowych — otwórz Ustawienia
 Limba ferestrelor de sistem - deschideți Configurări
 Język: %@
@@ -422,6 +442,8 @@ Kierunek
 Direcție
 Kilka numerów naraz: prywatny, firmowy, rodziny
 Mai multe numere deodată: personal, de serviciu, al familiei
+Kilka numerów, jedna lista
+Mai multe numere, o singură listă
 Klucz API DHL został odrzucony
 Cheia API DHL a fost respinsă
 Klucze API
@@ -462,10 +484,14 @@ Konta
 Conturi
 Konta, połączenia, ostatnie żądania
 Conturi, conexiuni, solicitări recente
+Kontakt i opinie
+Contact și sugestii
 Konto przewoźnika
 Cont de transportator
 Kopia w pliku
 Copie în fișier
+Kopiuj adres e-mail
+Copiază adresa de e-mail
 Kopiuj kod
 Copiați codul
 Kopiuj kod nadania
@@ -476,8 +502,12 @@ Kopiuj numer przesyłki
 Copiați numărul de urmărire
 Kopiuj raport
 Copiați raportul
+Kopiuj same pomiary
+Copiază doar măsurătorile
 Kończę logowanie…
 Se finalizează autentificarea…
+Kraj
+Țară
 Krok %@ z %@
 Pasul %@ din %@
 Książki
@@ -606,10 +636,16 @@ Nie udało się odczytać pliku konfiguracji
 Fișierul de configurație nu a putut fi citit
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Coletul partajat nu a putut fi citit - cereți să vă fie trimis din nou.
+Nie udało się otworzyć poczty
+Aplicația de e-mail nu a putut fi deschisă
 Nie udało się otworzyć skrytki.
 Compartimentul nu a putut fi deschis.
+Nie udało się pobrać planów z App Store.
+Nu s-au putut încărca planurile din App Store.
 Nie udało się potwierdzić tożsamości.
 Identitatea nu a putut fi confirmată.
+Nie udało się potwierdzić zakupu. Spróbuj ponownie.
+Nu s-a putut confirma achiziția. Încearcă din nou.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Deschiderea compartimentului nu a putut fi pregătită. Reîmprospătați coletele sau autentificați-vă din nou la transportator în fila Conturi.
 Nie udało się przygotować pliku.
@@ -624,6 +660,8 @@ Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj 
 Adresa nu a putut fi găsită. Verificați conexiunea la internet și încercați din nou.
 Nie ustawiono
 Neconfigurat
+Nie znaleziono aktywnej subskrypcji.
+Nu s-a găsit niciun abonament activ.
 Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Adresa nu a fost găsită. Adăugați orașul sau codul poștal.
 Niedoręczona
@@ -732,6 +770,8 @@ Odbierz paczkę
 Ridicați coletul
 Odbierz paczkę po drodze
 Ridicați coletul din drum
+Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
+Primești un memento aproape de punctul de ridicare sau când ajungi acasă.
 Odbiorca
 Destinatar
 Odbiorca ma czas do
@@ -800,6 +840,8 @@ Opóźnienie doręczenia
 Livrare întârziată
 Opóźnienie w magazynie
 Întârziere în depozit
+Ostatni raport o problemach
+Ultimul raport de probleme
 Ostatnia awaria
 Ultima blocare
 Ostatnia zmiana
@@ -810,6 +852,8 @@ Ostatnie udane sprawdzenie: %@ · %@
 Ultima verificare reușită: %@ · %@
 Ostatnie żądania HTTP
 Solicitări HTTP recente
+Oszczędzasz %@% w porównaniu z planem miesięcznym
+Economisești %@% față de planul lunar
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Deschideți compartimentul din %@? Faceți asta doar când sunteți lângă locker.
 Otworzyć skrytkę w automacie %@?
@@ -956,6 +1000,12 @@ Pokaż ukryte (%@)
 Afișați cele ascunse (%@)
 Pokaż wszystkie
 Afișați tot
+Polityka prywatności
+Politica de confidențialitate
+Polska
+Polonia
+Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.
+Măsurătorile din cererile HTTP recente și din rapoartele iOS rămân pe dispozitivul tău. Le poți copia fără detaliile jurnalului.
 Pomiń
 Omiteți
 Postęp: %@
@@ -994,6 +1044,8 @@ Połącz
 Conectați
 Połącz przewoźników
 Conectați transportatorii
+Połącz wszystkie swoje konta u przewoźników.
+Conectează toate conturile tale de la firmele de curierat.
 Połączono
 Conectat
 Prezent dla Oli
@@ -1106,6 +1158,8 @@ Przypomnij przed wygaśnięciem buildu
 Reamintiți-mi înainte de expirarea buildului
 Przytrzymaj puste miejsce na ekranie początkowym.
 Țineți apăsat pe o zonă goală de pe ecranul principal.
+Przywróć zakupy
+Restaurează achizițiile
 Punkt odbioru
 Punct de ridicare
 Punkt odbioru: %@
@@ -1114,6 +1168,8 @@ Pytaj za każdym razem
 Întreabă de fiecare dată
 Później
 Mai târziu
+Raport dzienny
+Raport zilnic
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Restul îl configurați când doriți. Iată ce aveți deja:
 Rodzina
@@ -1212,6 +1268,12 @@ Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
 Site-ul transportatorului este verificat doar cu aplicația deschisă
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Apăsați „Editați”, apoi „Adăugați widget”.
+Subskrybuj Pro
+Abonează-te la Pro
+Subskrypcja jest aktywna
+Abonamentul tău este activ
+Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
+Abonamentul se reînnoiește automat. Îl poți anula în App Store cu cel puțin 24 de ore înainte de reînnoire.
 Synchronizacja
 Sincronizare
 Synchronizacja wyłączona
@@ -1240,6 +1302,8 @@ Szczegóły paczki
 Detaliile coletului
 Szczegóły wybranej paczki pojawią się tutaj.
 Aici vor apărea detaliile coletului selectat.
+Szczytowe użycie pamięci
+Utilizare maximă a memoriei
 Szukaj paczki, nadawcy, numeru
 Căutați colet, expeditor, număr
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1424,6 +1488,8 @@ W transporcie
 În tranzit
 W trasie
 Pe traseu
+Warunki użytkowania
+Condiții de utilizare
 Wersja
 Versiune
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
@@ -1434,6 +1500,10 @@ Widżety
 Widgeturi
 Więcej
 Mai multe
+Więcej niż 3 integracje
+Peste 3 integrări
+Więcej numerów, integracji i przypomnienia o miejscu
+Mai multe numere, integrări și mementouri în funcție de locație
 Wpisz kod z SMS-a
 Introduceți codul din SMS
 Wpisz numer przesyłki
@@ -1468,6 +1538,8 @@ Wyczyść dziennik
 Ștergeți jurnalul
 Wyczyść filtry
 Resetați filtrele
+Wydajność i błędy
+Performanță și erori
 Wydana do doręczenia
 Predat spre livrare
 Wydana kurierowi do doręczenia
@@ -1486,6 +1558,8 @@ Wymaga uwagi
 Necesită atenție
 Wymagane ponowne logowanie
 Reautentificare necesară
+Wypróbuj za darmo przez 14 dni
+Încearcă gratuit timp de 14 zile
 Wysyłam
 Trimit
 Wysyłam polecenie do %@…
@@ -1540,6 +1614,8 @@ Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce
 Configurația a fost importată. Autentificați-vă din nou la transportatori în fila Conturi.
 Zakończone
 Finalizate
+Zakup czeka na zatwierdzenie.
+Achiziția așteaptă aprobarea.
 Zakładka Konta
 Fila Conturi
 Zalogowano
@@ -1582,6 +1658,8 @@ Zapisz klucze
 Salvați cheile
 Zareklamowana w automacie Paczkomat
 Reclamație depusă la lockerul Paczkomat
+Zarządzaj subskrypcją
+Gestionează abonamentul
 Zawsze
 Întotdeauna
 Zawsze włączone
@@ -1616,6 +1694,8 @@ Zobacz, jak to działa
 Vedeți cum funcționează
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Vă veți deconecta de la toți transportatorii. Această acțiune nu poate fi anulată.
+Zostań przy wersji bezpłatnej
+Continuă cu versiunea gratuită
 Zsynchronizowano z iCloud.
 Sincronizat cu iCloud.
 Zwrot butów
@@ -1908,6 +1988,8 @@ Urmărirea UPS după număr necesită date proprii de dezvoltator UPS (Client ID
 Urmărire pe site-ul transportatorului
 Śledzenie po numerze
 Urmărire după număr
+Śledź razem paczki prywatne i służbowe.
+Urmărește la un loc coletele personale și pe cele de serviciu.
 Średni
 Mediu
 śledzenie po numerze

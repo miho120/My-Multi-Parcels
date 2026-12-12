@@ -16,10 +16,14 @@ extension L10nTables {
 %@ km
 %@ m
 %@ m
+%@ miesięcznie
+Havonta %@
 %@ min
 %@ perc
 %@ min temu
 %@ perce
+%@ rocznie
+Évente %@
 %@ w drodze
 %@ úton
 %@ wymaga ponownego logowania
@@ -44,6 +48,8 @@ extension L10nTables {
 %@: látható
 %@: wyłączony
 %@: kikapcsolva
+14 dni bezpłatnie, potem %@.
+14 napig ingyenes, utána %@.
 API odpowiada 401 bez sesji — adres i nagłówki bez zmian
 az API munkamenet nélkül 401-et ad - a cím és a fejlécek változatlanok
 API paczek bez tokenu
@@ -110,6 +116,8 @@ Automat otwiera skrytkę…
 Az automata nyitja a rekeszt…
 Automat paczkowy
 Csomagautomata
+Awarie / zawieszenia
+Összeomlások / lefagyások
 Bez automatycznego śledzenia
 Nincs automatikus követés
 Bez grupowania
@@ -124,6 +132,8 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Helyhozzáférés nélkül írja be kézzel a címet.
 Bez zmian. Do odbioru: %@.
 Nincs változás. Átvehető: %@.
+Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
+Ingyenesen 1 telefonszámot és 3 integrációt adhatsz hozzá.
 Blokada %@
 Appzár: %@
 Blokada aplikacji
@@ -150,6 +160,8 @@ Brak paczek
 Nincs csomag
 Brak paczek w drodze
 Nincs úton lévő csomag
+Brak pomiarów
+Még nincsenek mérési adatok
 Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.
 Nincs kapcsolat a futárcéggel. Ellenőrizze az internetet, és próbálja újra.
 Brak wysłanych
@@ -178,12 +190,18 @@ Błąd połączenia: %@
 Kapcsolódási hiba: %@
 Błąd: %@
 Hiba: %@
+Błędy / żądania HTTP
+Hibák / HTTP-kérések
 Cała lista aktywnych
 Az aktív csomagok teljes listája
 Ciemny
 Sötét
 Co jest na liście
 Mi szerepel a listán
+Czas na ekranie
+Képernyőidő
+Czas żądania (p95)
+Kérés időtartama (p95)
 Czeka na nadanie
 Feladásra vár
 Czeka na odbiorcę
@@ -406,6 +424,8 @@ Jutro
 Holnap
 Język
 Nyelv
+Język i kraj
+Nyelv és ország
 Język okien systemowych — otwórz Ustawienia
 Rendszerablakok nyelve - Beállítások megnyitása
 Język: %@
@@ -422,6 +442,8 @@ Kierunek
 Irány
 Kilka numerów naraz: prywatny, firmowy, rodziny
 Több szám egyszerre: magán, céges, családi
+Kilka numerów, jedna lista
+Több szám, egy lista
 Klucz API DHL został odrzucony
 A DHL API-kulcsot elutasították
 Klucze API
@@ -462,10 +484,14 @@ Konta
 Fiókok
 Konta, połączenia, ostatnie żądania
 Fiókok, kapcsolatok, legutóbbi kérések
+Kontakt i opinie
+Kapcsolat és visszajelzés
 Konto przewoźnika
 Fiók a futárcégnél
 Kopia w pliku
 Másolat fájlban
+Kopiuj adres e-mail
+E-mail-cím másolása
 Kopiuj kod
 Kód másolása
 Kopiuj kod nadania
@@ -476,8 +502,12 @@ Kopiuj numer przesyłki
 Csomagszám másolása
 Kopiuj raport
 Jelentés másolása
+Kopiuj same pomiary
+Csak a mérési adatok másolása
 Kończę logowanie…
 Bejelentkezés befejezése…
+Kraj
+Ország
 Krok %@ z %@
 %@. lépés, összesen: %@
 Książki
@@ -606,10 +636,16 @@ Nie udało się odczytać pliku konfiguracji
 Nem sikerült beolvasni a konfigurációs fájlt
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Nem sikerült beolvasni a megosztott csomagot - kérje, hogy küldjék el újra.
+Nie udało się otworzyć poczty
+Nem sikerült megnyitni a levelezőappot
 Nie udało się otworzyć skrytki.
 Nem sikerült kinyitni a rekeszt.
+Nie udało się pobrać planów z App Store.
+Nem sikerült betölteni a csomagokat az App Store-ból.
 Nie udało się potwierdzić tożsamości.
 Nem sikerült ellenőrizni a személyazonosságot.
+Nie udało się potwierdzić zakupu. Spróbuj ponownie.
+Nem sikerült megerősíteni a vásárlást. Próbáld újra.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Nem sikerült előkészíteni a rekesz nyitását. Frissítse a csomagokat, vagy jelentkezzen be újra a futárcégnél a Fiókok lapon.
 Nie udało się przygotować pliku.
@@ -624,6 +660,8 @@ Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj 
 Nem sikerült megtalálni a címet. Ellenőrizze az internetkapcsolatot, és próbálja újra.
 Nie ustawiono
 Nincs beállítva
+Nie znaleziono aktywnej subskrypcji.
+Nem található aktív előfizetés.
 Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Nem található ilyen cím. Adja meg a települést vagy az irányítószámot is.
 Niedoręczona
@@ -732,6 +770,8 @@ Odbierz paczkę
 Vegye át a csomagot
 Odbierz paczkę po drodze
 Vegye át a csomagot útközben
+Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
+Kapj emlékeztetőt az átvételi pont közelében vagy amikor hazaérsz.
 Odbiorca
 Címzett
 Odbiorca ma czas do
@@ -800,6 +840,8 @@ Opóźnienie doręczenia
 A kézbesítés késik
 Opóźnienie w magazynie
 Késés a raktárban
+Ostatni raport o problemach
+Legutóbbi hibajelentés
 Ostatnia awaria
 Legutóbbi összeomlás
 Ostatnia zmiana
@@ -810,6 +852,8 @@ Ostatnie udane sprawdzenie: %@ · %@
 Utolsó sikeres ellenőrzés: %@ · %@
 Ostatnie żądania HTTP
 Legutóbbi HTTP-kérések
+Oszczędzasz %@% w porównaniu z planem miesięcznym
+A havi csomaghoz képest %@%-ot takarítasz meg
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Kinyitja a rekeszt itt: %@? Csak akkor tegye, ha már az automatánál áll.
 Otworzyć skrytkę w automacie %@?
@@ -956,6 +1000,12 @@ Pokaż ukryte (%@)
 Rejtettek megjelenítése (%@)
 Pokaż wszystkie
 Összes megjelenítése
+Polityka prywatności
+Adatvédelmi szabályzat
+Polska
+Lengyelország
+Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.
+A legutóbbi HTTP-kérések és iOS-jelentések mérési adatai az eszközödön maradnak. A napló részletei nélkül is másolhatod őket.
 Pomiń
 Kihagyás
 Postęp: %@
@@ -994,6 +1044,8 @@ Połącz
 Társítás
 Połącz przewoźników
 Futárcégek társítása
+Połącz wszystkie swoje konta u przewoźników.
+Kapcsold össze az összes futárszolgálati fiókodat.
 Połączono
 Társítva
 Prezent dla Oli
@@ -1106,6 +1158,8 @@ Przypomnij przed wygaśnięciem buildu
 Emlékeztető a build lejárta előtt
 Przytrzymaj puste miejsce na ekranie początkowym.
 Tartsa megérintve a Főképernyő egy üres részét.
+Przywróć zakupy
+Vásárlások visszaállítása
 Punkt odbioru
 Átvételi pont
 Punkt odbioru: %@
@@ -1114,6 +1168,8 @@ Pytaj za każdym razem
 Mindig kérdezzen rá
 Później
 Később
+Raport dzienny
+Napi jelentés
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 A többit bármikor beállíthatja. Ami már megvan:
 Rodzina
@@ -1212,6 +1268,12 @@ Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
 A futárcég webhelyének ellenőrzése csak nyitott app mellett működik
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Koppintson a „Szerkesztés”, majd a „Widget hozzáadása” elemre.
+Subskrybuj Pro
+Előfizetés a Pro verzióra
+Subskrypcja jest aktywna
+Az előfizetésed aktív
+Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
+Az előfizetés automatikusan megújul. Az App Store-ban legalább 24 órával a megújulás előtt lemondhatod.
 Synchronizacja
 Szinkronizálás
 Synchronizacja wyłączona
@@ -1240,6 +1302,8 @@ Szczegóły paczki
 Csomag részletei
 Szczegóły wybranej paczki pojawią się tutaj.
 Itt jelennek meg a kiválasztott csomag részletei.
+Szczytowe użycie pamięci
+Memóriahasználat csúcsértéke
 Szukaj paczki, nadawcy, numeru
 Csomag, feladó, szám keresése
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1424,6 +1488,8 @@ W transporcie
 Szállítás alatt
 W trasie
 Úton
+Warunki użytkowania
+Használati feltételek
 Wersja
 Verzió
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
@@ -1434,6 +1500,10 @@ Widżety
 Widgetek
 Więcej
 Továbbiak
+Więcej niż 3 integracje
+Több mint 3 integráció
+Więcej numerów, integracji i przypomnienia o miejscu
+Több szám, több integráció és helyalapú emlékeztetők
 Wpisz kod z SMS-a
 Írja be az SMS-kódot
 Wpisz numer przesyłki
@@ -1468,6 +1538,8 @@ Wyczyść dziennik
 Napló törlése
 Wyczyść filtry
 Szűrők törlése
+Wydajność i błędy
+Teljesítmény és hibák
 Wydana do doręczenia
 Kiszállítás alatt
 Wydana kurierowi do doręczenia
@@ -1486,6 +1558,8 @@ Wymaga uwagi
 Figyelmet igényel
 Wymagane ponowne logowanie
 Újbóli bejelentkezés szükséges
+Wypróbuj za darmo przez 14 dni
+Próbáld ki ingyen 14 napig
 Wysyłam
 Kimenő
 Wysyłam polecenie do %@…
@@ -1540,6 +1614,8 @@ Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce
 A konfiguráció importálva. Jelentkezzen be újra a futárcégeknél a Fiókok lapon.
 Zakończone
 Lezárt
+Zakup czeka na zatwierdzenie.
+A vásárlás jóváhagyásra vár.
 Zakładka Konta
 Fiókok lap
 Zalogowano
@@ -1582,6 +1658,8 @@ Zapisz klucze
 Kulcsok mentése
 Zareklamowana w automacie Paczkomat
 Reklamáció bejelentve a Paczkomat automatánál
+Zarządzaj subskrypcją
+Előfizetés kezelése
 Zawsze
 Mindig
 Zawsze włączone
@@ -1616,6 +1694,8 @@ Zobacz, jak to działa
 Nézze meg, hogyan működik
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Az app minden futárcégnél kijelentkezteti Önt. Ez a művelet nem vonható vissza.
+Zostań przy wersji bezpłatnej
+Maradok az ingyenes verziónál
 Zsynchronizowano z iCloud.
 Szinkronizálva az iClouddal.
 Zwrot butów
@@ -1908,6 +1988,8 @@ A UPS csomagszám alapján történő követéséhez saját UPS fejlesztői adat
 Követés a futárcég webhelyén
 Śledzenie po numerze
 Követés csomagszám alapján
+Śledź razem paczki prywatne i służbowe.
+Kövesd egy helyen a magán- és munkahelyi csomagjaidat.
 Średni
 Közepes
 śledzenie po numerze

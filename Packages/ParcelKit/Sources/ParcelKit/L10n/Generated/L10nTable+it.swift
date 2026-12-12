@@ -16,10 +16,14 @@ extension L10nTables {
 %@ km
 %@ m
 %@ m
+%@ miesięcznie
+%@ al mese
 %@ min
 %@ min
 %@ min temu
 %@ min fa
+%@ rocznie
+%@ all’anno
 %@ w drodze
 %@ in transito
 %@ wymaga ponownego logowania
@@ -44,6 +48,8 @@ extension L10nTables {
 %@: visibile
 %@: wyłączony
 %@: disattivato
+14 dni bezpłatnie, potem %@.
+14 giorni gratis, poi %@.
 API odpowiada 401 bez sesji — adres i nagłówki bez zmian
 L’API risponde 401 senza sessione - indirizzo e intestazioni invariati
 API paczek bez tokenu
@@ -110,6 +116,8 @@ Automat otwiera skrytkę…
 Il locker apre lo scomparto…
 Automat paczkowy
 Locker
+Awarie / zawieszenia
+Arresti anomali / blocchi
 Bez automatycznego śledzenia
 Nessun tracciamento automatico
 Bez grupowania
@@ -124,6 +132,8 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Senza accesso alla posizione, inserisci l’indirizzo a mano.
 Bez zmian. Do odbioru: %@.
 Nessuna novità. Da ritirare: %@.
+Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
+Puoi aggiungere gratis 1 numero di telefono e 3 integrazioni.
 Blokada %@
 Blocco con %@
 Blokada aplikacji
@@ -150,6 +160,8 @@ Brak paczek
 Nessun pacco
 Brak paczek w drodze
 Nessun pacco in transito
+Brak pomiarów
+Nessuna metrica disponibile
 Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.
 Nessuna connessione con il corriere. Controlla internet e riprova.
 Brak wysłanych
@@ -178,12 +190,18 @@ Błąd połączenia: %@
 Errore di connessione: %@
 Błąd: %@
 Errore: %@
+Błędy / żądania HTTP
+Errori / richieste HTTP
 Cała lista aktywnych
 Elenco completo degli attivi
 Ciemny
 Scuro
 Co jest na liście
 Cosa c’è nell’elenco
+Czas na ekranie
+Tempo sullo schermo
+Czas żądania (p95)
+Durata della richiesta (p95)
 Czeka na nadanie
 In attesa di spedizione
 Czeka na odbiorcę
@@ -406,6 +424,8 @@ Jutro
 Domani
 Język
 Lingua
+Język i kraj
+Lingua e paese
 Język okien systemowych — otwórz Ustawienia
 Lingua delle finestre di sistema - apri Impostazioni
 Język: %@
@@ -422,6 +442,8 @@ Kierunek
 Direzione
 Kilka numerów naraz: prywatny, firmowy, rodziny
 Più numeri insieme: personale, di lavoro, di famiglia
+Kilka numerów, jedna lista
+Più numeri, un solo elenco
 Klucz API DHL został odrzucony
 La chiave API DHL è stata rifiutata
 Klucze API
@@ -462,10 +484,14 @@ Konta
 Account
 Konta, połączenia, ostatnie żądania
 Account, connessioni, ultime richieste
+Kontakt i opinie
+Contatti e suggerimenti
 Konto przewoźnika
 Account del corriere
 Kopia w pliku
 Backup su file
+Kopiuj adres e-mail
+Copia indirizzo email
 Kopiuj kod
 Copia codice
 Kopiuj kod nadania
@@ -476,8 +502,12 @@ Kopiuj numer przesyłki
 Copia numero di tracciamento
 Kopiuj raport
 Copia report
+Kopiuj same pomiary
+Copia solo le metriche
 Kończę logowanie…
 Sto completando l’accesso…
+Kraj
+Paese
 Krok %@ z %@
 Passo %@ di %@
 Książki
@@ -606,10 +636,16 @@ Nie udało się odczytać pliku konfiguracji
 Impossibile leggere il file di configurazione
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Impossibile leggere il pacco condiviso - chiedi di inviarlo di nuovo.
+Nie udało się otworzyć poczty
+Impossibile aprire l’app di posta
 Nie udało się otworzyć skrytki.
 Impossibile aprire lo scomparto.
+Nie udało się pobrać planów z App Store.
+Impossibile caricare i piani dall’App Store.
 Nie udało się potwierdzić tożsamości.
 Impossibile verificare la tua identità.
+Nie udało się potwierdzić zakupu. Spróbuj ponownie.
+Impossibile confermare l’acquisto. Riprova.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Impossibile preparare l’apertura dello scomparto. Aggiorna i pacchi o accedi di nuovo al corriere nella scheda Account.
 Nie udało się przygotować pliku.
@@ -624,6 +660,8 @@ Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj 
 Impossibile trovare l’indirizzo. Controlla la connessione a internet e riprova.
 Nie ustawiono
 Da impostare
+Nie znaleziono aktywnej subskrypcji.
+Nessun abbonamento attivo trovato.
 Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Indirizzo non trovato. Aggiungi la città o il CAP.
 Niedoręczona
@@ -732,6 +770,8 @@ Odbierz paczkę
 Ritira il pacco
 Odbierz paczkę po drodze
 Ritira il pacco lungo la strada
+Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
+Ricevi un promemoria vicino al punto di ritiro o quando torni a casa.
 Odbiorca
 Destinatario
 Odbiorca ma czas do
@@ -800,6 +840,8 @@ Opóźnienie doręczenia
 Consegna in ritardo
 Opóźnienie w magazynie
 Ritardo in magazzino
+Ostatni raport o problemach
+Ultimo resoconto dei problemi
 Ostatnia awaria
 Ultimo arresto anomalo
 Ostatnia zmiana
@@ -810,6 +852,8 @@ Ostatnie udane sprawdzenie: %@ · %@
 Ultimo controllo riuscito: %@ · %@
 Ostatnie żądania HTTP
 Ultime richieste HTTP
+Oszczędzasz %@% w porównaniu z planem miesięcznym
+Risparmi il %@% rispetto al piano mensile
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Aprire lo scomparto presso %@? Fallo solo quando sei davanti al locker.
 Otworzyć skrytkę w automacie %@?
@@ -956,6 +1000,12 @@ Pokaż ukryte (%@)
 Mostra nascosti (%@)
 Pokaż wszystkie
 Mostra tutto
+Polityka prywatności
+Informativa sulla privacy
+Polska
+Polonia
+Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.
+Le metriche delle ultime richieste HTTP e dei resoconti iOS restano sul dispositivo. Puoi copiarle senza i dettagli del registro.
 Pomiń
 Salta
 Postęp: %@
@@ -994,6 +1044,8 @@ Połącz
 Collega
 Połącz przewoźników
 Collega i corrieri
+Połącz wszystkie swoje konta u przewoźników.
+Collega tutti i tuoi account dei corrieri.
 Połączono
 Collegato
 Prezent dla Oli
@@ -1106,6 +1158,8 @@ Przypomnij przed wygaśnięciem buildu
 Avvisami prima che la build scada
 Przytrzymaj puste miejsce na ekranie początkowym.
 Tieni premuto un punto vuoto della schermata Home.
+Przywróć zakupy
+Ripristina acquisti
 Punkt odbioru
 Punto di ritiro
 Punkt odbioru: %@
@@ -1114,6 +1168,8 @@ Pytaj za każdym razem
 Chiedi ogni volta
 Później
 Più avanti
+Raport dzienny
+Resoconto giornaliero
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Il resto puoi impostarlo quando vuoi. Ecco cosa hai già:
 Rodzina
@@ -1212,6 +1268,12 @@ Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
 Il sito del corriere viene controllato solo con l’app aperta
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Tocca “Modifica”, poi “Aggiungi widget”.
+Subskrybuj Pro
+Abbonati a Pro
+Subskrypcja jest aktywna
+Il tuo abbonamento è attivo
+Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
+L’abbonamento si rinnova automaticamente. Puoi annullarlo nell’App Store almeno 24 ore prima del rinnovo.
 Synchronizacja
 Sincronizzazione
 Synchronizacja wyłączona
@@ -1240,6 +1302,8 @@ Szczegóły paczki
 Dettagli del pacco
 Szczegóły wybranej paczki pojawią się tutaj.
 Qui compariranno i dettagli del pacco selezionato.
+Szczytowe użycie pamięci
+Picco di utilizzo della memoria
 Szukaj paczki, nadawcy, numeru
 Cerca pacco, mittente, numero
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1424,6 +1488,8 @@ W transporcie
 In transito
 W trasie
 In viaggio
+Warunki użytkowania
+Condizioni d’uso
 Wersja
 Versione
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
@@ -1434,6 +1500,10 @@ Widżety
 Widget
 Więcej
 Altro
+Więcej niż 3 integracje
+Più di 3 integrazioni
+Więcej numerów, integracji i przypomnienia o miejscu
+Più numeri, più integrazioni e promemoria basati sulla posizione
 Wpisz kod z SMS-a
 Inserisci il codice SMS
 Wpisz numer przesyłki
@@ -1468,6 +1538,8 @@ Wyczyść dziennik
 Cancella registro
 Wyczyść filtry
 Cancella filtri
+Wydajność i błędy
+Prestazioni ed errori
 Wydana do doręczenia
 In consegna
 Wydana kurierowi do doręczenia
@@ -1486,6 +1558,8 @@ Wymaga uwagi
 Richiede attenzione
 Wymagane ponowne logowanie
 Nuovo accesso richiesto
+Wypróbuj za darmo przez 14 dni
+Prova gratis per 14 giorni
 Wysyłam
 Spedisco
 Wysyłam polecenie do %@…
@@ -1540,6 +1614,8 @@ Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce
 Configurazione importata. Accedi di nuovo ai corrieri nella scheda Account.
 Zakończone
 Conclusi
+Zakup czeka na zatwierdzenie.
+Il tuo acquisto è in attesa di approvazione.
 Zakładka Konta
 Scheda Account
 Zalogowano
@@ -1582,6 +1658,8 @@ Zapisz klucze
 Salva chiavi
 Zareklamowana w automacie Paczkomat
 Reclamo presentato al locker Paczkomat
+Zarządzaj subskrypcją
+Gestisci abbonamento
 Zawsze
 Sempre
 Zawsze włączone
@@ -1616,6 +1694,8 @@ Zobacz, jak to działa
 Guarda come funziona
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Uscirai da tutti i corrieri. Questa azione non può essere annullata.
+Zostań przy wersji bezpłatnej
+Continua con la versione gratuita
 Zsynchronizowano z iCloud.
 Sincronizzato con iCloud.
 Zwrot butów
@@ -1908,6 +1988,8 @@ Il tracciamento UPS per numero richiede le tue credenziali sviluppatore UPS (Cli
 Tracciamento sul sito del corriere
 Śledzenie po numerze
 Tracciamento per numero
+Śledź razem paczki prywatne i służbowe.
+Segui insieme i tuoi pacchi personali e di lavoro.
 Średni
 Medio
 śledzenie po numerze

@@ -16,10 +16,14 @@ extension L10nTables {
 %@ km
 %@ m
 %@ m
+%@ miesięcznie
+%@ per month
 %@ min
 %@ min
 %@ min temu
 %@ min ago
+%@ rocznie
+%@ per year
 %@ w drodze
 %@ in transit
 %@ wymaga ponownego logowania
@@ -44,6 +48,8 @@ compartment %@ from the top
 %@: shown
 %@: wyłączony
 %@: off
+14 dni bezpłatnie, potem %@.
+14 days free, then %@.
 API odpowiada 401 bez sesji — adres i nagłówki bez zmian
 API returns 401 without a session - address and headers unchanged
 API paczek bez tokenu
@@ -110,6 +116,8 @@ Automat otwiera skrytkę…
 Opening the compartment…
 Automat paczkowy
 Parcel locker
+Awarie / zawieszenia
+Crashes / hangs
 Bez automatycznego śledzenia
 No automatic tracking
 Bez grupowania
@@ -124,6 +132,8 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Without location access, enter the address manually.
 Bez zmian. Do odbioru: %@.
 No changes. To collect: %@.
+Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
+You can add 1 phone number and 3 integrations for free.
 Blokada %@
 %@ lock
 Blokada aplikacji
@@ -150,6 +160,8 @@ Brak paczek
 No parcels
 Brak paczek w drodze
 No parcels in transit
+Brak pomiarów
+No metrics yet
 Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.
 No connection to the carrier. Check your internet and try again.
 Brak wysłanych
@@ -178,12 +190,18 @@ Błąd połączenia: %@
 Connection error: %@
 Błąd: %@
 Error: %@
+Błędy / żądania HTTP
+Errors / HTTP requests
 Cała lista aktywnych
 Full list of active parcels
 Ciemny
 Dark
 Co jest na liście
 What’s in the list
+Czas na ekranie
+Time on screen
+Czas żądania (p95)
+Request time (p95)
 Czeka na nadanie
 Awaiting dispatch
 Czeka na odbiorcę
@@ -406,6 +424,8 @@ Jutro
 Tomorrow
 Język
 Language
+Język i kraj
+Language and country
 Język okien systemowych — otwórz Ustawienia
 System dialog language - open Settings
 Język: %@
@@ -422,6 +442,8 @@ Kierunek
 Direction
 Kilka numerów naraz: prywatny, firmowy, rodziny
 Several numbers at once: personal, work, family
+Kilka numerów, jedna lista
+Several numbers, one list
 Klucz API DHL został odrzucony
 The DHL API key was rejected
 Klucze API
@@ -462,10 +484,14 @@ Konta
 Accounts
 Konta, połączenia, ostatnie żądania
 Accounts, connections, recent requests
+Kontakt i opinie
+Contact and feedback
 Konto przewoźnika
 Carrier account
 Kopia w pliku
 Backup to file
+Kopiuj adres e-mail
+Copy email address
 Kopiuj kod
 Copy code
 Kopiuj kod nadania
@@ -476,8 +502,12 @@ Kopiuj numer przesyłki
 Copy tracking number
 Kopiuj raport
 Copy report
+Kopiuj same pomiary
+Copy metrics only
 Kończę logowanie…
 Finishing login…
+Kraj
+Country
 Krok %@ z %@
 Step %@ of %@
 Książki
@@ -606,10 +636,16 @@ Nie udało się odczytać pliku konfiguracji
 Couldn’t read the configuration file
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Couldn’t read the shared parcel - ask for it to be sent again.
+Nie udało się otworzyć poczty
+Couldn’t open the email app
 Nie udało się otworzyć skrytki.
 Couldn’t open the compartment.
+Nie udało się pobrać planów z App Store.
+Couldn’t load plans from the App Store.
 Nie udało się potwierdzić tożsamości.
 Couldn’t verify your identity.
+Nie udało się potwierdzić zakupu. Spróbuj ponownie.
+Couldn’t confirm the purchase. Try again.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Couldn’t prepare to open the compartment. Refresh your parcels or log in to the carrier again in the Accounts tab.
 Nie udało się przygotować pliku.
@@ -624,6 +660,8 @@ Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj 
 Couldn’t find the address. Check your internet connection and try again.
 Nie ustawiono
 Not set
+Nie znaleziono aktywnej subskrypcji.
+No active subscription found.
 Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Address not found. Add the city or postcode.
 Niedoręczona
@@ -732,6 +770,8 @@ Odbierz paczkę
 Collect your parcel
 Odbierz paczkę po drodze
 Collect your parcel on the way
+Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
+Get a reminder near the pickup point or when you get home.
 Odbiorca
 Recipient
 Odbiorca ma czas do
@@ -800,6 +840,8 @@ Opóźnienie doręczenia
 Delivery delayed
 Opóźnienie w magazynie
 Delayed at warehouse
+Ostatni raport o problemach
+Latest issue report
 Ostatnia awaria
 Last crash
 Ostatnia zmiana
@@ -810,6 +852,8 @@ Ostatnie udane sprawdzenie: %@ · %@
 Last successful check: %@ · %@
 Ostatnie żądania HTTP
 Recent HTTP requests
+Oszczędzasz %@% w porównaniu z planem miesięcznym
+Save %@% compared with the monthly plan
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Open the compartment at %@? Only do this once you’re standing at the parcel locker.
 Otworzyć skrytkę w automacie %@?
@@ -956,6 +1000,12 @@ Pokaż ukryte (%@)
 Show hidden (%@)
 Pokaż wszystkie
 Show all
+Polityka prywatności
+Privacy policy
+Polska
+Poland
+Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.
+Metrics from recent HTTP requests and iOS reports stay on your device. You can copy them without the log details.
 Pomiń
 Skip
 Postęp: %@
@@ -994,6 +1044,8 @@ Połącz
 Connect
 Połącz przewoźników
 Connect carriers
+Połącz wszystkie swoje konta u przewoźników.
+Connect all your carrier accounts.
 Połączono
 Connected
 Prezent dla Oli
@@ -1106,6 +1158,8 @@ Przypomnij przed wygaśnięciem buildu
 Remind before build expires
 Przytrzymaj puste miejsce na ekranie początkowym.
 Touch and hold an empty area on the Home Screen.
+Przywróć zakupy
+Restore purchases
 Punkt odbioru
 Pickup point
 Punkt odbioru: %@
@@ -1114,6 +1168,8 @@ Pytaj za każdym razem
 Ask every time
 Później
 Later
+Raport dzienny
+Daily report
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 You can set up the rest whenever you like. Here’s what you already have:
 Rodzina
@@ -1212,6 +1268,12 @@ Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
 The carrier’s website is only checked while the app is open
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Tap “Edit”, then “Add Widget”.
+Subskrybuj Pro
+Subscribe to Pro
+Subskrypcja jest aktywna
+Your subscription is active
+Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
+Your subscription renews automatically. You can cancel in the App Store at least 24 hours before renewal.
 Synchronizacja
 Sync
 Synchronizacja wyłączona
@@ -1240,6 +1302,8 @@ Szczegóły paczki
 Parcel details
 Szczegóły wybranej paczki pojawią się tutaj.
 Details of the selected parcel will appear here.
+Szczytowe użycie pamięci
+Peak memory usage
 Szukaj paczki, nadawcy, numeru
 Search parcel, sender, number
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1424,6 +1488,8 @@ W transporcie
 In transit
 W trasie
 In transit
+Warunki użytkowania
+Terms of use
 Wersja
 Version
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
@@ -1434,6 +1500,10 @@ Widżety
 Widgets
 Więcej
 More
+Więcej niż 3 integracje
+More than 3 integrations
+Więcej numerów, integracji i przypomnienia o miejscu
+More numbers, more integrations and location reminders
 Wpisz kod z SMS-a
 Enter the SMS code
 Wpisz numer przesyłki
@@ -1468,6 +1538,8 @@ Wyczyść dziennik
 Clear log
 Wyczyść filtry
 Clear filters
+Wydajność i błędy
+Performance and errors
 Wydana do doręczenia
 Out for delivery
 Wydana kurierowi do doręczenia
@@ -1486,6 +1558,8 @@ Wymaga uwagi
 Needs attention
 Wymagane ponowne logowanie
 You need to log in again
+Wypróbuj za darmo przez 14 dni
+Try free for 14 days
 Wysyłam
 Sending
 Wysyłam polecenie do %@…
@@ -1540,6 +1614,8 @@ Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce
 Configuration imported. Log in to your carriers again in the Accounts tab.
 Zakończone
 Completed
+Zakup czeka na zatwierdzenie.
+Your purchase is awaiting approval.
 Zakładka Konta
 Accounts tab
 Zalogowano
@@ -1582,6 +1658,8 @@ Zapisz klucze
 Save keys
 Zareklamowana w automacie Paczkomat
 Complaint filed at a Paczkomat locker
+Zarządzaj subskrypcją
+Manage subscription
 Zawsze
 Always
 Zawsze włączone
@@ -1616,6 +1694,8 @@ Zobacz, jak to działa
 See how it works
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 You’ll be logged out of all carriers. This can’t be undone.
+Zostań przy wersji bezpłatnej
+Stay on the free plan
 Zsynchronizowano z iCloud.
 Synced with iCloud.
 Zwrot butów
@@ -1908,6 +1988,8 @@ Tracking UPS by number needs your own UPS developer credentials (Client ID and C
 Tracking on carrier’s website
 Śledzenie po numerze
 Tracking by number
+Śledź razem paczki prywatne i służbowe.
+Track work and personal parcels together.
 Średni
 Medium
 śledzenie po numerze

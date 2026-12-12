@@ -26,7 +26,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
         case .list: return L("Lista paczek")
         case .refresh: return L("Sprawdzanie paczek")
         case .appearance: return L("Wygląd")
-        case .language: return L("Język")
+        case .language: return L("Język i kraj")
         case .security: return L("Blokada aplikacji")
         case .numbers: return L("Zakładka Konta")
         case .widgets: return L("Widżety")
@@ -86,6 +86,8 @@ struct SettingsScreen: View {
     @Environment(AppRouter.self) private var router
     @Environment(AppSession.self) private var session
 
+    @State private var showsPro = false
+    @State private var proFeature: ProFeature?
     @State private var path: [SettingsPage] = []
 
     /// Strona pokazywana w prawej kolumnie układu szerokiego; bez wyboru — pierwsza ze spisu.
@@ -118,6 +120,12 @@ struct SettingsScreen: View {
                 }
             }
         }
+        .sheet(isPresented: $showsPro) {
+            ProPaywall(feature: proFeature)
+        }
+        .onChange(of: store.hasPro) { _, active in
+            if !active && path.contains(.places) { path = [] }
+        }
         .onChange(of: router.demoPresentation, initial: true) { _, name in
             applyDemo(name)
         }
@@ -125,33 +133,53 @@ struct SettingsScreen: View {
 
     private func menu(isWide: Bool) -> some View {
         Form {
+            ProSettingsCard {
+                proFeature = nil
+                showsPro = true
+            }
             group(L("Paczki"), [.notifications, .places, .list, .refresh], isWide: isWide)
             group(L("Aplikacja"), [.appearance, .language, .security, .numbers], isWide: isWide)
             group(L("Poza aplikacją"), [.widgets, .carPlay], isWide: isWide)
             group(L("Dane"), [.data, .apiKeys, .diagnostics], isWide: isWide)
-            group(nil, [.about], isWide: isWide)
+            Section {
+                ContactMenuRow()
+                    .dsFormRow()
+                menuRow(.about, isWide: isWide)
+            }
         }
         .dsForm()
         .navigationTitle(L("Ustawienia"))
         .toolbarTitleDisplayMode(.inlineLarge)
     }
 
-    private func group(_ title: String?, _ pages: [SettingsPage], isWide: Bool) -> some View {
+    private func group(_ title: String, _ pages: [SettingsPage], isWide: Bool) -> some View {
         Section {
             ForEach(pages, id: \.self) { page in
                 menuRow(page, isWide: isWide)
             }
         } header: {
-            if let title {
-                DSSectionLabel(title: title)
-            }
+            DSSectionLabel(title: title)
         }
     }
 
     /// Wiersz spisu: w wąskim układzie wsuwa stronę na stos, w szerokim wybiera ją do prawej kolumny.
     @ViewBuilder
     private func menuRow(_ page: SettingsPage, isWide: Bool) -> some View {
-        if isWide {
+        if page == .places && !store.hasPro {
+            Button {
+                proFeature = .places
+                showsPro = true
+            } label: {
+                HStack {
+                    SettingsMenuRow(page: page, summary: L("Punkt odbioru") + " · " + L("Dom"))
+                    Spacer()
+                    ProBadge()
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .dsFormRow()
+        } else if isWide {
             let isSelected: Bool = page == selectedPage
             Button {
                 path = [page]
@@ -210,7 +238,8 @@ struct SettingsScreen: View {
             return settings.theme.title
         case .language:
             let name: String = session.language.nativeName
-            return session.languageChoice == nil ? L("Systemowy (\(name))") : name
+            let language = session.languageChoice == nil ? L("Systemowy (\(name))") : name
+            return "\(store.device.country.label) · \(language)"
         case .security:
             guard store.device.appLockEnabled else { return L("Wyłączona") }
             return "\(session.biometry.name.capitalizedFirst) · \(store.device.lockDelay.label)"
@@ -234,6 +263,7 @@ struct SettingsScreen: View {
     /// Tryb demo: otwiera wskazaną stronę ustawień do zrzutu ekranu.
     private func applyDemo(_ name: String?) {
         guard store.isDemo else { return }
+        showsPro = name == "paywall"
         if let page = SettingsPage.demo(name) {
             // Ta sama strona zostaje nietknięta — inaczej zniknęłaby podstrona, którą właśnie otwiera tryb demo.
             if path != [page] {
@@ -245,14 +275,53 @@ struct SettingsScreen: View {
     }
 }
 
-/// Wiersz spisu ustawień: ikona na kafelku, tytuł i stan strony.
+/// Kontakt nie jest podstroną. Gdy nie ma klienta poczty, można skopiować adres.
+private struct ContactMenuRow: View {
+    @Environment(\.openURL) private var openURL
+    @State private var showsAddress = false
+    private let address = "hello@home-labs.pl"
+
+    var body: some View {
+        Button {
+            guard let url = URL(string: "mailto:\(address)") else { return }
+            openURL(url) { opened in
+                showsAddress = !opened
+            }
+        } label: {
+            SettingsMenuLabel(title: L("Kontakt i opinie"), symbol: "envelope", summary: address)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .alert(L("Nie udało się otworzyć poczty"), isPresented: $showsAddress) {
+            Button(L("Kopiuj adres e-mail")) {
+                UIPasteboard.general.string = address
+            }
+            Button(L("Zamknij"), role: .cancel) {}
+        } message: {
+            Text(verbatim: address)
+        }
+    }
+}
+
 struct SettingsMenuRow: View {
     let page: SettingsPage
     let summary: String
 
     var body: some View {
+        SettingsMenuLabel(title: page.title, symbol: page.symbol, summary: summary)
+    }
+}
+
+/// Wiersz spisu ustawień: ikona na kafelku, tytuł i stan strony.
+private struct SettingsMenuLabel: View {
+    let title: String
+    let symbol: String
+    let summary: String
+
+    var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: page.symbol)
+            Image(systemName: symbol)
                 .font(DSFont.body)
                 .foregroundStyle(DS.text2)
                 .frame(width: 30, height: 30)
@@ -261,7 +330,7 @@ struct SettingsMenuRow: View {
                         .fill(DS.fill)
                 }
             VStack(alignment: .leading, spacing: 2) {
-                Text(page.title)
+                Text(title)
                     .font(DSFont.rowTitle)
                     .foregroundStyle(DS.text)
                 Text(summary)

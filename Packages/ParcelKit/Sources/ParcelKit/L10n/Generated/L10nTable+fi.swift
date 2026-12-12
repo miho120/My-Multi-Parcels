@@ -16,10 +16,14 @@ extension L10nTables {
 %@ km
 %@ m
 %@ m
+%@ miesięcznie
+%@ kuukaudessa
 %@ min
 %@ min
 %@ min temu
 %@ min sitten
+%@ rocznie
+%@ vuodessa
 %@ w drodze
 %@ matkalla
 %@ wymaga ponownego logowania
@@ -44,6 +48,8 @@ extension L10nTables {
 %@: näkyvissä
 %@: wyłączony
 %@: pois päältä
+14 dni bezpłatnie, potem %@.
+14 päivää ilmaiseksi, sen jälkeen %@.
 API odpowiada 401 bez sesji — adres i nagłówki bez zmian
 API vastaa 401 ilman istuntoa - osoite ja otsakkeet ennallaan
 API paczek bez tokenu
@@ -110,6 +116,8 @@ Automat otwiera skrytkę…
 Automaatti avaa lokeroa…
 Automat paczkowy
 Pakettiautomaatti
+Awarie / zawieszenia
+Kaatumiset / jumittumiset
 Bez automatycznego śledzenia
 Ei automaattista seurantaa
 Bez grupowania
@@ -124,6 +132,8 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Jos et salli sijainnin käyttöä, kirjoita osoite käsin.
 Bez zmian. Do odbioru: %@.
 Ei muutoksia. Noudettavissa: %@.
+Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
+Voit lisätä maksutta 1 puhelinnumeron ja 3 integraatiota.
 Blokada %@
 Vaadi %@
 Blokada aplikacji
@@ -150,6 +160,8 @@ Brak paczek
 Ei paketteja
 Brak paczek w drodze
 Ei paketteja matkalla
+Brak pomiarów
+Ei vielä mittaustietoja
 Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.
 Ei yhteyttä kuljetusyhtiöön. Tarkista internetyhteys ja yritä uudelleen.
 Brak wysłanych
@@ -178,12 +190,18 @@ Błąd połączenia: %@
 Yhteysvirhe: %@
 Błąd: %@
 Virhe: %@
+Błędy / żądania HTTP
+Virheet / HTTP-pyynnöt
 Cała lista aktywnych
 Koko aktiivisten lista
 Ciemny
 Tumma
 Co jest na liście
 Mitä listalla näkyy
+Czas na ekranie
+Ruutuaika
+Czas żądania (p95)
+Pyynnön kesto (p95)
 Czeka na nadanie
 Odottaa lähettämistä
 Czeka na odbiorcę
@@ -406,6 +424,8 @@ Jutro
 Huomenna
 Język
 Kieli
+Język i kraj
+Kieli ja maa
 Język okien systemowych — otwórz Ustawienia
 Järjestelmäikkunoiden kieli - avaa Asetukset
 Język: %@
@@ -422,6 +442,8 @@ Kierunek
 Suunta
 Kilka numerów naraz: prywatny, firmowy, rodziny
 Monta numeroa kerralla: oma, työ, perhe
+Kilka numerów, jedna lista
+Useita numeroita, yksi lista
 Klucz API DHL został odrzucony
 DHL:n API-avain hylättiin
 Klucze API
@@ -462,10 +484,14 @@ Konta
 Tilit
 Konta, połączenia, ostatnie żądania
 Tilit, yhteydet, viimeisimmät pyynnöt
+Kontakt i opinie
+Yhteydenotto ja palaute
 Konto przewoźnika
 Kuljetusyhtiön tili
 Kopia w pliku
 Varmuuskopio tiedostona
+Kopiuj adres e-mail
+Kopioi sähköpostiosoite
 Kopiuj kod
 Kopioi koodi
 Kopiuj kod nadania
@@ -476,8 +502,12 @@ Kopiuj numer przesyłki
 Kopioi seurantakoodi
 Kopiuj raport
 Kopioi raportti
+Kopiuj same pomiary
+Kopioi vain mittaustiedot
 Kończę logowanie…
 Viimeistellään kirjautumista…
+Kraj
+Maa
 Krok %@ z %@
 Vaihe %@/%@
 Książki
@@ -606,10 +636,16 @@ Nie udało się odczytać pliku konfiguracji
 Määritystiedostoa ei voitu lukea
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Jaettua pakettia ei voitu lukea. Pyydä lähettämään se uudelleen.
+Nie udało się otworzyć poczty
+Sähköpostisovellusta ei voitu avata
 Nie udało się otworzyć skrytki.
 Lokeron avaaminen epäonnistui.
+Nie udało się pobrać planów z App Store.
+Tilausten lataaminen App Storesta epäonnistui.
 Nie udało się potwierdzić tożsamości.
 Tunnistautuminen epäonnistui.
+Nie udało się potwierdzić zakupu. Spróbuj ponownie.
+Oston vahvistaminen epäonnistui. Yritä uudelleen.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Lokeron avaamisen valmistelu epäonnistui. Päivitä paketit tai kirjaudu kuljetusyhtiön tilille uudelleen Tilit-välilehdellä.
 Nie udało się przygotować pliku.
@@ -624,6 +660,8 @@ Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj 
 Osoitteen haku epäonnistui. Tarkista internetyhteys ja yritä uudelleen.
 Nie ustawiono
 Ei asetettu
+Nie znaleziono aktywnej subskrypcji.
+Voimassa olevaa tilausta ei löytynyt.
 Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Osoitetta ei löytynyt. Lisää kaupunki tai postinumero.
 Niedoręczona
@@ -732,6 +770,8 @@ Odbierz paczkę
 Nouda paketti
 Odbierz paczkę po drodze
 Nouda paketti matkan varrelta
+Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
+Saat muistutuksen noutopisteen lähellä tai kun palaat kotiin.
 Odbiorca
 Vastaanottaja
 Odbiorca ma czas do
@@ -800,6 +840,8 @@ Opóźnienie doręczenia
 Toimitus viivästyy
 Opóźnienie w magazynie
 Viivästys varastossa
+Ostatni raport o problemach
+Viimeisin ongelmaraportti
 Ostatnia awaria
 Viimeisin kaatuminen
 Ostatnia zmiana
@@ -810,6 +852,8 @@ Ostatnie udane sprawdzenie: %@ · %@
 Viimeisin onnistunut tarkistus: %@ · %@
 Ostatnie żądania HTTP
 Viimeisimmät HTTP-pyynnöt
+Oszczędzasz %@% w porównaniu z planem miesięcznym
+Säästät %@ % kuukausitilaukseen verrattuna
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Avataanko lokero automaatissa %@? Tee tämä vasta, kun olet automaatin luona.
 Otworzyć skrytkę w automacie %@?
@@ -956,6 +1000,12 @@ Pokaż ukryte (%@)
 Näytä kätketyt (%@)
 Pokaż wszystkie
 Näytä kaikki
+Polityka prywatności
+Tietosuojakäytäntö
+Polska
+Puola
+Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.
+Viimeisimpien HTTP-pyyntöjen ja iOS-raporttien mittaustiedot pysyvät laitteessasi. Voit kopioida ne ilman lokitietoja.
 Pomiń
 Ohita
 Postęp: %@
@@ -994,6 +1044,8 @@ Połącz
 Yhdistä
 Połącz przewoźników
 Yhdistä kuljetusyhtiöt
+Połącz wszystkie swoje konta u przewoźników.
+Yhdistä kaikki kuljetusyhtiöiden tilisi.
 Połączono
 Yhdistetty
 Prezent dla Oli
@@ -1106,6 +1158,8 @@ Przypomnij przed wygaśnięciem buildu
 Muistuta ennen version vanhenemista
 Przytrzymaj puste miejsce na ekranie początkowym.
 Pidä Koti-valikon tyhjää kohtaa painettuna.
+Przywróć zakupy
+Palauta ostot
 Punkt odbioru
 Noutopiste
 Punkt odbioru: %@
@@ -1114,6 +1168,8 @@ Pytaj za każdym razem
 Kysy joka kerta
 Później
 Myöhemmin
+Raport dzienny
+Päiväraportti
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Loput voit määrittää milloin haluat. Tämä on jo valmiina:
 Rodzina
@@ -1212,6 +1268,12 @@ Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
 Kuljetusyhtiön sivusto tarkistetaan vain, kun sovellus on auki
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Napauta ”Muokkaa” ja sitten ”Lisää widgetti”.
+Subskrybuj Pro
+Tilaa Pro
+Subskrypcja jest aktywna
+Tilauksesi on voimassa
+Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
+Tilaus uusiutuu automaattisesti. Voit perua sen App Storessa vähintään 24 tuntia ennen uusiutumista.
 Synchronizacja
 Synkronointi
 Synchronizacja wyłączona
@@ -1240,6 +1302,8 @@ Szczegóły paczki
 Paketin tiedot
 Szczegóły wybranej paczki pojawią się tutaj.
 Valitun paketin tiedot näkyvät tässä.
+Szczytowe użycie pamięci
+Muistin enimmäiskäyttö
 Szukaj paczki, nadawcy, numeru
 Hae pakettia, lähettäjää, koodia
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1424,6 +1488,8 @@ W transporcie
 Kuljetuksessa
 W trasie
 Matkalla
+Warunki użytkowania
+Käyttöehdot
 Wersja
 Versio
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
@@ -1434,6 +1500,10 @@ Widżety
 Widgetit
 Więcej
 Lisätoiminnot
+Więcej niż 3 integracje
+Yli 3 integraatiota
+Więcej numerów, integracji i przypomnienia o miejscu
+Lisää numeroita, integraatioita ja sijaintiin perustuvia muistutuksia
 Wpisz kod z SMS-a
 Kirjoita SMS-koodi
 Wpisz numer przesyłki
@@ -1468,6 +1538,8 @@ Wyczyść dziennik
 Tyhjennä loki
 Wyczyść filtry
 Tyhjennä suodattimet
+Wydajność i błędy
+Suorituskyky ja virheet
 Wydana do doręczenia
 Lähtenyt jakeluun
 Wydana kurierowi do doręczenia
@@ -1486,6 +1558,8 @@ Wymaga uwagi
 Vaatii huomiota
 Wymagane ponowne logowanie
 Uusi kirjautuminen vaaditaan
+Wypróbuj za darmo przez 14 dni
+Kokeile 14 päivää ilmaiseksi
 Wysyłam
 Lähetän
 Wysyłam polecenie do %@…
@@ -1540,6 +1614,8 @@ Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce
 Määritykset tuotu. Kirjaudu kuljetusyhtiöiden tileille uudelleen Tilit-välilehdellä.
 Zakończone
 Päättyneet
+Zakup czeka na zatwierdzenie.
+Osto odottaa hyväksyntää.
 Zakładka Konta
 Tilit-välilehti
 Zalogowano
@@ -1582,6 +1658,8 @@ Zapisz klucze
 Tallenna avaimet
 Zareklamowana w automacie Paczkomat
 Reklamoitu Paczkomat-automaatilla
+Zarządzaj subskrypcją
+Hallitse tilausta
 Zawsze
 Aina
 Zawsze włączone
@@ -1616,6 +1694,8 @@ Zobacz, jak to działa
 Katso, miten se toimii
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Sinut kirjataan ulos kaikkien kuljetusyhtiöiden tileiltä. Tätä toimintoa ei voi perua.
+Zostań przy wersji bezpłatnej
+Jatka ilmaisversiolla
 Zsynchronizowano z iCloud.
 Synkronoitu iCloudiin.
 Zwrot butów
@@ -1908,6 +1988,8 @@ UPS-seuranta koodilla vaatii omat UPS:n kehittäjätunnukset (Client ID ja Clien
 Seuranta kuljetusyhtiön sivustolla
 Śledzenie po numerze
 Seuranta koodilla
+Śledź razem paczki prywatne i służbowe.
+Seuraa omia ja työpaketteja samassa paikassa.
 Średni
 Keskikokoinen
 śledzenie po numerze

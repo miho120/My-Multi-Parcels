@@ -16,10 +16,14 @@ hace %@ h
 %@ km
 %@ m
 %@ m
+%@ miesięcznie
+%@ al mes
 %@ min
 %@ min
 %@ min temu
 hace %@ min
+%@ rocznie
+%@ al año
 %@ w drodze
 %@ en camino
 %@ wymaga ponownego logowania
@@ -44,6 +48,8 @@ compartimento %@ desde arriba
 %@: visible
 %@: wyłączony
 %@: desactivado
+14 dni bezpłatnie, potem %@.
+14 días gratis, después %@.
 API odpowiada 401 bez sesji — adres i nagłówki bez zmian
 la API responde 401 sin sesión: dirección y cabeceras sin cambios
 API paczek bez tokenu
@@ -110,6 +116,8 @@ Automat otwiera skrytkę…
 Abriendo el compartimento…
 Automat paczkowy
 Taquilla de paquetería
+Awarie / zawieszenia
+Cierres inesperados / bloqueos
 Bez automatycznego śledzenia
 Sin seguimiento automático
 Bez grupowania
@@ -124,6 +132,8 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Sin permiso de ubicación, escribe la dirección a mano.
 Bez zmian. Do odbioru: %@.
 Sin cambios. Por recoger: %@.
+Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
+Puedes añadir gratis 1 número de teléfono y 3 integraciones.
 Blokada %@
 Bloqueo con %@
 Blokada aplikacji
@@ -150,6 +160,8 @@ Brak paczek
 Sin paquetes
 Brak paczek w drodze
 Sin paquetes en camino
+Brak pomiarów
+Aún no hay métricas
 Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.
 No hay conexión con el transportista. Comprueba tu conexión a internet e inténtalo de nuevo.
 Brak wysłanych
@@ -178,12 +190,18 @@ Błąd połączenia: %@
 Error de conexión: %@
 Błąd: %@
 Error: %@
+Błędy / żądania HTTP
+Errores / solicitudes HTTP
 Cała lista aktywnych
 Lista completa de activos
 Ciemny
 Oscuro
 Co jest na liście
 Qué hay en la lista
+Czas na ekranie
+Tiempo en pantalla
+Czas żądania (p95)
+Duración de la solicitud (p95)
 Czeka na nadanie
 Pendiente de envío
 Czeka na odbiorcę
@@ -406,6 +424,8 @@ Jutro
 Mañana
 Język
 Idioma
+Język i kraj
+Idioma y país
 Język okien systemowych — otwórz Ustawienia
 Idioma de las ventanas del sistema: abre Ajustes
 Język: %@
@@ -422,6 +442,8 @@ Kierunek
 Tipo
 Kilka numerów naraz: prywatny, firmowy, rodziny
 Varios números a la vez: personal, de trabajo, de la familia
+Kilka numerów, jedna lista
+Varios números, una lista
 Klucz API DHL został odrzucony
 La clave de API de DHL ha sido rechazada
 Klucze API
@@ -462,10 +484,14 @@ Konta
 Cuentas
 Konta, połączenia, ostatnie żądania
 Cuentas, conexiones, últimas solicitudes
+Kontakt i opinie
+Contacto y sugerencias
 Konto przewoźnika
 Cuenta del transportista
 Kopia w pliku
 Copia en archivo
+Kopiuj adres e-mail
+Copiar dirección de correo
 Kopiuj kod
 Copiar código
 Kopiuj kod nadania
@@ -476,8 +502,12 @@ Kopiuj numer przesyłki
 Copiar número de seguimiento
 Kopiuj raport
 Copiar informe
+Kopiuj same pomiary
+Copiar solo las métricas
 Kończę logowanie…
 Iniciando sesión…
+Kraj
+País
 Krok %@ z %@
 Paso %@ de %@
 Książki
@@ -606,10 +636,16 @@ Nie udało się odczytać pliku konfiguracji
 No se ha podido leer el archivo de configuración
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 No se ha podido leer el paquete compartido: pide que te lo envíen de nuevo.
+Nie udało się otworzyć poczty
+No se pudo abrir la app de correo
 Nie udało się otworzyć skrytki.
 No se ha podido abrir el compartimento.
+Nie udało się pobrać planów z App Store.
+No se han podido cargar los planes del App Store.
 Nie udało się potwierdzić tożsamości.
 No se ha podido verificar tu identidad.
+Nie udało się potwierdzić zakupu. Spróbuj ponownie.
+No se ha podido confirmar la compra. Inténtalo de nuevo.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 No se ha podido preparar la apertura del compartimento. Actualiza los paquetes o vuelve a iniciar sesión en el transportista en la pestaña Cuentas.
 Nie udało się przygotować pliku.
@@ -624,6 +660,8 @@ Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj 
 No se ha podido buscar la dirección. Comprueba la conexión a internet e inténtalo de nuevo.
 Nie ustawiono
 Sin configurar
+Nie znaleziono aktywnej subskrypcji.
+No se ha encontrado ninguna suscripción activa.
 Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 No se ha encontrado esa dirección. Añade la ciudad o el código postal.
 Niedoręczona
@@ -732,6 +770,8 @@ Odbierz paczkę
 Recoge tu paquete
 Odbierz paczkę po drodze
 Recoge tu paquete de camino
+Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
+Recibe un recordatorio cerca del punto de recogida o al llegar a casa.
 Odbiorca
 Destinatario
 Odbiorca ma czas do
@@ -800,6 +840,8 @@ Opóźnienie doręczenia
 Entrega con retraso
 Opóźnienie w magazynie
 Retraso en el almacén
+Ostatni raport o problemach
+Último informe de problemas
 Ostatnia awaria
 Último fallo
 Ostatnia zmiana
@@ -810,6 +852,8 @@ Ostatnie udane sprawdzenie: %@ · %@
 Última comprobación correcta: %@ · %@
 Ostatnie żądania HTTP
 Últimas solicitudes HTTP
+Oszczędzasz %@% w porównaniu z planem miesięcznym
+Ahorra un %@ % frente al plan mensual
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 ¿Abrir el compartimento en %@? Hazlo solo cuando estés junto a la taquilla.
 Otworzyć skrytkę w automacie %@?
@@ -956,6 +1000,12 @@ Pokaż ukryte (%@)
 Mostrar ocultos (%@)
 Pokaż wszystkie
 Mostrar todos
+Polityka prywatności
+Política de privacidad
+Polska
+Polonia
+Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.
+Las métricas de las últimas solicitudes HTTP y los informes de iOS se guardan en tu dispositivo. Puedes copiarlas sin los detalles del registro.
 Pomiń
 Omitir
 Postęp: %@
@@ -994,6 +1044,8 @@ Połącz
 Conectar
 Połącz przewoźników
 Conecta tus transportistas
+Połącz wszystkie swoje konta u przewoźników.
+Conecta todas tus cuentas de transportistas.
 Połączono
 Conectado
 Prezent dla Oli
@@ -1106,6 +1158,8 @@ Przypomnij przed wygaśnięciem buildu
 Avisar antes de que caduque la compilación
 Przytrzymaj puste miejsce na ekranie początkowym.
 Mantén pulsada una zona vacía de la pantalla de inicio.
+Przywróć zakupy
+Restaurar compras
 Punkt odbioru
 Punto de recogida
 Punkt odbioru: %@
@@ -1114,6 +1168,8 @@ Pytaj za każdym razem
 Preguntar siempre
 Później
 Más tarde
+Raport dzienny
+Informe diario
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 El resto puedes configurarlo cuando quieras. Esto es lo que ya tienes:
 Rodzina
@@ -1212,6 +1268,12 @@ Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
 La web del transportista solo se comprueba con la app abierta
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Toca “Editar” y luego “Añadir widget”.
+Subskrybuj Pro
+Suscribirme a Pro
+Subskrypcja jest aktywna
+Tu suscripción está activa
+Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
+La suscripción se renueva automáticamente. Puedes cancelarla en el App Store al menos 24 horas antes de la renovación.
 Synchronizacja
 Sincronización
 Synchronizacja wyłączona
@@ -1240,6 +1302,8 @@ Szczegóły paczki
 Detalles del paquete
 Szczegóły wybranej paczki pojawią się tutaj.
 Aquí aparecerán los detalles del paquete seleccionado.
+Szczytowe użycie pamięci
+Uso máximo de memoria
 Szukaj paczki, nadawcy, numeru
 Buscar paquete, remitente, número
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1424,6 +1488,8 @@ W transporcie
 En tránsito
 W trasie
 En ruta
+Warunki użytkowania
+Condiciones de uso
 Wersja
 Versión
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
@@ -1434,6 +1500,10 @@ Widżety
 Widgets
 Więcej
 Más
+Więcej niż 3 integracje
+Más de 3 integraciones
+Więcej numerów, integracji i przypomnienia o miejscu
+Más números, más integraciones y recordatorios por ubicación
 Wpisz kod z SMS-a
 Escribe el código del SMS
 Wpisz numer przesyłki
@@ -1468,6 +1538,8 @@ Wyczyść dziennik
 Borrar registro
 Wyczyść filtry
 Borrar filtros
+Wydajność i błędy
+Rendimiento y errores
 Wydana do doręczenia
 En reparto
 Wydana kurierowi do doręczenia
@@ -1486,6 +1558,8 @@ Wymaga uwagi
 Requiere atención
 Wymagane ponowne logowanie
 Hay que volver a iniciar sesión
+Wypróbuj za darmo przez 14 dni
+Prueba gratis durante 14 días
 Wysyłam
 Lo envío
 Wysyłam polecenie do %@…
@@ -1540,6 +1614,8 @@ Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce
 Configuración importada. Vuelve a iniciar sesión en los transportistas en la pestaña Cuentas.
 Zakończone
 Finalizados
+Zakup czeka na zatwierdzenie.
+Tu compra está pendiente de aprobación.
 Zakładka Konta
 Pestaña Cuentas
 Zalogowano
@@ -1582,6 +1658,8 @@ Zapisz klucze
 Guardar claves
 Zareklamowana w automacie Paczkomat
 Reclamación presentada en una taquilla Paczkomat
+Zarządzaj subskrypcją
+Gestionar suscripción
 Zawsze
 Siempre
 Zawsze włączone
@@ -1616,6 +1694,8 @@ Zobacz, jak to działa
 Mira cómo funciona
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Se cerrará tu sesión en todos los transportistas. Esta acción no se puede deshacer.
+Zostań przy wersji bezpłatnej
+Seguir con la versión gratuita
 Zsynchronizowano z iCloud.
 Sincronizado con iCloud.
 Zwrot butów
@@ -1908,6 +1988,8 @@ El seguimiento de UPS por número requiere tus propias credenciales de desarroll
 Seguimiento en la web del transportista
 Śledzenie po numerze
 Seguimiento por número
+Śledź razem paczki prywatne i służbowe.
+Sigue tus paquetes personales y de trabajo en un solo lugar.
 Średni
 Mediano
 śledzenie po numerze

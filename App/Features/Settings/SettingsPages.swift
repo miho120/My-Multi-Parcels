@@ -615,6 +615,8 @@ struct AboutSettingsPage: View {
                 }
                 .padding(.vertical, 4)
                 LabeledContent(L("Wersja"), value: BuildInfo.versionText)
+                Link(L("Polityka prywatności"), destination: ProLinks.privacy)
+                Link(L("Warunki użytkowania"), destination: ProLinks.terms)
                 if let expiry = BuildInfo.testFlightExpiry {
                     LabeledContent(L("Build TestFlight ważny do"), value: DayFormatter().fullDate(expiry))
                     Toggle(L("Przypomnij przed wygaśnięciem buildu"), isOn: store.binding(\.testFlightReminder))

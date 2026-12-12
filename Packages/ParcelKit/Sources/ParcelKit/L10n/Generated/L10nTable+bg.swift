@@ -16,10 +16,14 @@ extension L10nTables {
 %@ км
 %@ m
 %@ м
+%@ miesięcznie
+%@ месечно
 %@ min
 %@ мин
 %@ min temu
 преди %@ мин
+%@ rocznie
+%@ годишно
 %@ w drodze
 %@ на път
 %@ wymaga ponownego logowania
@@ -44,6 +48,8 @@ extension L10nTables {
 %@: видим
 %@: wyłączony
 %@: изключен
+14 dni bezpłatnie, potem %@.
+14 дни безплатно, след това %@.
 API odpowiada 401 bez sesji — adres i nagłówki bez zmian
 API отговаря с 401 без сесия - адресът и заглавките са без промяна
 API paczek bez tokenu
@@ -110,6 +116,8 @@ Automat otwiera skrytkę…
 Автоматът отваря клетката…
 Automat paczkowy
 Автомат за пратки
+Awarie / zawieszenia
+Сривове / блокирания
 Bez automatycznego śledzenia
 Без автоматично проследяване
 Bez grupowania
@@ -124,6 +132,8 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Без достъп до местоположението въведете адреса ръчно.
 Bez zmian. Do odbioru: %@.
 Без промени. За получаване: %@.
+Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
+Можеш да добавиш безплатно 1 телефонен номер и 3 интеграции.
 Blokada %@
 Заключване с %@
 Blokada aplikacji
@@ -150,6 +160,8 @@ Brak paczek
 Няма пратки
 Brak paczek w drodze
 Няма пратки на път
+Brak pomiarów
+Все още няма измервания
 Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.
 Няма връзка с превозвача. Проверете интернет връзката и опитайте отново.
 Brak wysłanych
@@ -178,12 +190,18 @@ Błąd połączenia: %@
 Грешка при свързване: %@
 Błąd: %@
 Грешка: %@
+Błędy / żądania HTTP
+Грешки / HTTP заявки
 Cała lista aktywnych
 Целият списък с активни
 Ciemny
 Тъмен
 Co jest na liście
 Какво има в списъка
+Czas na ekranie
+Време пред екрана
+Czas żądania (p95)
+Време за заявка (p95)
 Czeka na nadanie
 Чака изпращане
 Czeka na odbiorcę
@@ -406,6 +424,8 @@ Jutro
 Утре
 Język
 Език
+Język i kraj
+Език и държава
 Język okien systemowych — otwórz Ustawienia
 Език на системните прозорци - отворете Настройки
 Język: %@
@@ -422,6 +442,8 @@ Kierunek
 Посока
 Kilka numerów naraz: prywatny, firmowy, rodziny
 Няколко номера наведнъж: личен, служебен, на семейството
+Kilka numerów, jedna lista
+Няколко номера, един списък
 Klucz API DHL został odrzucony
 API ключът за DHL беше отхвърлен
 Klucze API
@@ -462,10 +484,14 @@ Konta
 Акаунти
 Konta, połączenia, ostatnie żądania
 Акаунти, връзки, последни заявки
+Kontakt i opinie
+Контакт и обратна връзка
 Konto przewoźnika
 Акаунт при превозвача
 Kopia w pliku
 Резервно копие във файл
+Kopiuj adres e-mail
+Копирай имейл адреса
 Kopiuj kod
 Копирай кода
 Kopiuj kod nadania
@@ -476,8 +502,12 @@ Kopiuj numer przesyłki
 Копирай номера на пратката
 Kopiuj raport
 Копирай отчета
+Kopiuj same pomiary
+Копирай само измерванията
 Kończę logowanie…
 Завършване на входа…
+Kraj
+Държава
 Krok %@ z %@
 Стъпка %@ от %@
 Książki
@@ -606,10 +636,16 @@ Nie udało się odczytać pliku konfiguracji
 Файлът с конфигурацията не можа да бъде прочетен
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Споделената пратка не можа да бъде прочетена - помолете да ви я изпратят отново.
+Nie udało się otworzyć poczty
+Неуспешно отваряне на приложението за поща
 Nie udało się otworzyć skrytki.
 Клетката не можа да се отвори.
+Nie udało się pobrać planów z App Store.
+Плановете не можаха да се заредят от App Store.
 Nie udało się potwierdzić tożsamości.
 Самоличността не можа да бъде потвърдена.
+Nie udało się potwierdzić zakupu. Spróbuj ponownie.
+Покупката не можа да се потвърди. Опитай отново.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Отварянето на клетката не можа да се подготви. Обновете пратките или влезте отново в акаунта при превозвача в раздела „Акаунти“.
 Nie udało się przygotować pliku.
@@ -624,6 +660,8 @@ Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj 
 Адресът не можа да бъде намерен. Проверете интернет връзката и опитайте отново.
 Nie ustawiono
 Не е зададено
+Nie znaleziono aktywnej subskrypcji.
+Не е намерен активен абонамент.
 Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Няма намерен такъв адрес. Добавете град или пощенски код.
 Niedoręczona
@@ -732,6 +770,8 @@ Odbierz paczkę
 Получете пратката
 Odbierz paczkę po drodze
 Вземете пратката по пътя
+Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
+Получавай напомняне близо до пункта за получаване или при прибиране у дома.
 Odbiorca
 Получател
 Odbiorca ma czas do
@@ -800,6 +840,8 @@ Opóźnienie doręczenia
 Забавяне на доставката
 Opóźnienie w magazynie
 Забавяне в склада
+Ostatni raport o problemach
+Последен отчет за проблеми
 Ostatnia awaria
 Последен срив
 Ostatnia zmiana
@@ -810,6 +852,8 @@ Ostatnie udane sprawdzenie: %@ · %@
 Последна успешна проверка: %@ · %@
 Ostatnie żądania HTTP
 Последни HTTP заявки
+Oszczędzasz %@% w porównaniu z planem miesięcznym
+Спестяваш %@% спрямо месечния план
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Да се отвори ли клетката в %@? Направете го едва когато сте до автомата.
 Otworzyć skrytkę w automacie %@?
@@ -956,6 +1000,12 @@ Pokaż ukryte (%@)
 Покажи скритите (%@)
 Pokaż wszystkie
 Покажи всички
+Polityka prywatności
+Политика за поверителност
+Polska
+Полша
+Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.
+Измерванията от последните HTTP заявки и отчетите на iOS остават на устройството ти. Можеш да ги копираш без подробностите от дневника.
 Pomiń
 Пропусни
 Postęp: %@
@@ -994,6 +1044,8 @@ Połącz
 Свържи
 Połącz przewoźników
 Свържете превозвачи
+Połącz wszystkie swoje konta u przewoźników.
+Свържи всичките си профили при куриери.
 Połączono
 Свързано
 Prezent dla Oli
@@ -1106,6 +1158,8 @@ Przypomnij przed wygaśnięciem buildu
 Напомни преди изтичане на билда
 Przytrzymaj puste miejsce na ekranie początkowym.
 Докоснете и задръжте празно място на Начален екран.
+Przywróć zakupy
+Възстановяване на покупките
 Punkt odbioru
 Пункт за получаване
 Punkt odbioru: %@
@@ -1114,6 +1168,8 @@ Pytaj za każdym razem
 Питай всеки път
 Później
 По-късно
+Raport dzienny
+Дневен отчет
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Останалото можете да настроите, когато пожелаете. Ето какво вече имате:
 Rodzina
@@ -1212,6 +1268,12 @@ Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
 Сайтът на превозвача се проверява само при отворено приложение
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Докоснете „Редактирай“, след това „Добави изпълним модул“.
+Subskrybuj Pro
+Абонирай се за Pro
+Subskrypcja jest aktywna
+Абонаментът ти е активен
+Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
+Абонаментът се подновява автоматично. Можеш да го отмениш в App Store поне 24 часа преди подновяването.
 Synchronizacja
 Синхронизация
 Synchronizacja wyłączona
@@ -1240,6 +1302,8 @@ Szczegóły paczki
 Подробности за пратката
 Szczegóły wybranej paczki pojawią się tutaj.
 Тук ще се появят подробностите за избраната пратка.
+Szczytowe użycie pamięci
+Пиково използване на паметта
 Szukaj paczki, nadawcy, numeru
 Търсене на пратка, подател, номер
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1424,6 +1488,8 @@ W transporcie
 В транзит
 W trasie
 Пътува
+Warunki użytkowania
+Условия за ползване
 Wersja
 Версия
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
@@ -1434,6 +1500,10 @@ Widżety
 Изпълними модули
 Więcej
 Още
+Więcej niż 3 integracje
+Повече от 3 интеграции
+Więcej numerów, integracji i przypomnienia o miejscu
+Повече номера, интеграции и напомняния по местоположение
 Wpisz kod z SMS-a
 Въведете кода от SMS-а
 Wpisz numer przesyłki
@@ -1468,6 +1538,8 @@ Wyczyść dziennik
 Изчисти дневника
 Wyczyść filtry
 Изчисти филтрите
+Wydajność i błędy
+Производителност и грешки
 Wydana do doręczenia
 Излязла за доставка
 Wydana kurierowi do doręczenia
@@ -1486,6 +1558,8 @@ Wymaga uwagi
 Изисква внимание
 Wymagane ponowne logowanie
 Нужен е повторен вход
+Wypróbuj za darmo przez 14 dni
+Изпробвай безплатно за 14 дни
 Wysyłam
 Изпращам
 Wysyłam polecenie do %@…
@@ -1540,6 +1614,8 @@ Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce
 Конфигурацията е импортирана. Влезте отново в акаунтите при превозвачите в раздела „Акаунти“.
 Zakończone
 Приключени
+Zakup czeka na zatwierdzenie.
+Покупката чака одобрение.
 Zakładka Konta
 Раздел „Акаунти“
 Zalogowano
@@ -1582,6 +1658,8 @@ Zapisz klucze
 Запази ключовете
 Zareklamowana w automacie Paczkomat
 Рекламация, подадена в автомат Paczkomat
+Zarządzaj subskrypcją
+Управление на абонамента
 Zawsze
 Винаги
 Zawsze włączone
@@ -1616,6 +1694,8 @@ Zobacz, jak to działa
 Вижте как работи
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Ще излезете от акаунтите при всички превозвачи. Това действие не може да бъде отменено.
+Zostań przy wersji bezpłatnej
+Оставам на безплатната версия
 Zsynchronizowano z iCloud.
 Синхронизирано с iCloud.
 Zwrot butów
@@ -1908,6 +1988,8 @@ zł
 Проследяване на сайта на превозвача
 Śledzenie po numerze
 Проследяване по номер
+Śledź razem paczki prywatne i służbowe.
+Следи личните и служебните си пратки на едно място.
 Średni
 Среден
 śledzenie po numerze

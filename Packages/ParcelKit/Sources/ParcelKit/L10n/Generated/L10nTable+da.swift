@@ -16,10 +16,14 @@ for %@ t siden
 %@ km
 %@ m
 %@ m
+%@ miesięcznie
+%@ om måneden
 %@ min
 %@ min
 %@ min temu
 for %@ min siden
+%@ rocznie
+%@ om året
 %@ w drodze
 %@ på vej
 %@ wymaga ponownego logowania
@@ -44,6 +48,8 @@ for %@ min siden
 %@: vises
 %@: wyłączony
 %@: slået fra
+14 dni bezpłatnie, potem %@.
+14 dage gratis, derefter %@.
 API odpowiada 401 bez sesji — adres i nagłówki bez zmian
 API svarer 401 uden session - adresse og headere uændret
 API paczek bez tokenu
@@ -110,6 +116,8 @@ Automat otwiera skrytkę…
 Pakkeboksen åbner rummet…
 Automat paczkowy
 Pakkeboks
+Awarie / zawieszenia
+Nedbrud / fastfrysninger
 Bez automatycznego śledzenia
 Ingen automatisk sporing
 Bez grupowania
@@ -124,6 +132,8 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Uden adgang til lokalitet skal du indtaste adressen manuelt.
 Bez zmian. Do odbioru: %@.
 Ingen ændringer. Til afhentning: %@.
+Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
+Du kan tilføje 1 telefonnummer og 3 integrationer gratis.
 Blokada %@
 Lås med %@
 Blokada aplikacji
@@ -150,6 +160,8 @@ Brak paczek
 Ingen pakker
 Brak paczek w drodze
 Ingen pakker på vej
+Brak pomiarów
+Ingen målinger endnu
 Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.
 Ingen forbindelse til transportøren. Tjek din internetforbindelse, og prøv igen.
 Brak wysłanych
@@ -178,12 +190,18 @@ Błąd połączenia: %@
 Forbindelsesfejl: %@
 Błąd: %@
 Fejl: %@
+Błędy / żądania HTTP
+Fejl / HTTP-anmodninger
 Cała lista aktywnych
 Hele listen over aktive
 Ciemny
 Mørk
 Co jest na liście
 Hvad vises på listen
+Czas na ekranie
+Skærmtid
+Czas żądania (p95)
+Svartid (p95)
 Czeka na nadanie
 Afventer afsendelse
 Czeka na odbiorcę
@@ -406,6 +424,8 @@ Jutro
 I morgen
 Język
 Sprog
+Język i kraj
+Sprog og land
 Język okien systemowych — otwórz Ustawienia
 Sprog i systemdialoger - åbn Indstillinger
 Język: %@
@@ -422,6 +442,8 @@ Kierunek
 Retning
 Kilka numerów naraz: prywatny, firmowy, rodziny
 Flere numre på én gang: privat, arbejde, familie
+Kilka numerów, jedna lista
+Flere numre, én liste
 Klucz API DHL został odrzucony
 API-nøglen fra DHL blev afvist
 Klucze API
@@ -462,10 +484,14 @@ Konta
 Konti
 Konta, połączenia, ostatnie żądania
 Konti, forbindelser, seneste forespørgsler
+Kontakt i opinie
+Kontakt og feedback
 Konto przewoźnika
 Transportørkonto
 Kopia w pliku
 Sikkerhedskopi i fil
+Kopiuj adres e-mail
+Kopiér e-mailadresse
 Kopiuj kod
 Kopier kode
 Kopiuj kod nadania
@@ -476,8 +502,12 @@ Kopiuj numer przesyłki
 Kopier pakkenummer
 Kopiuj raport
 Kopier rapport
+Kopiuj same pomiary
+Kopiér kun målinger
 Kończę logowanie…
 Afslutter login…
+Kraj
+Land
 Krok %@ z %@
 Trin %@ af %@
 Książki
@@ -606,10 +636,16 @@ Nie udało się odczytać pliku konfiguracji
 Konfigurationsfilen kunne ikke læses
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Den delte pakke kunne ikke læses - bed om at få den sendt igen.
+Nie udało się otworzyć poczty
+Kunne ikke åbne mailappen
 Nie udało się otworzyć skrytki.
 Rummet kunne ikke åbnes.
+Nie udało się pobrać planów z App Store.
+Kunne ikke hente abonnementer fra App Store.
 Nie udało się potwierdzić tożsamości.
 Din identitet kunne ikke bekræftes.
+Nie udało się potwierdzić zakupu. Spróbuj ponownie.
+Købet kunne ikke bekræftes. Prøv igen.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Åbningen af rummet kunne ikke forberedes. Opdater pakkerne, eller log ind hos transportøren igen under fanen Konti.
 Nie udało się przygotować pliku.
@@ -624,6 +660,8 @@ Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj 
 Adressen kunne ikke findes. Tjek din internetforbindelse, og prøv igen.
 Nie ustawiono
 Ikke indstillet
+Nie znaleziono aktywnej subskrypcji.
+Der blev ikke fundet et aktivt abonnement.
 Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Adressen blev ikke fundet. Tilføj by eller postnummer.
 Niedoręczona
@@ -732,6 +770,8 @@ Odbierz paczkę
 Hent din pakke
 Odbierz paczkę po drodze
 Hent pakken på vejen
+Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
+Få en påmindelse nær afhentningsstedet eller når du kommer hjem.
 Odbiorca
 Modtager
 Odbiorca ma czas do
@@ -800,6 +840,8 @@ Opóźnienie doręczenia
 Levering forsinket
 Opóźnienie w magazynie
 Forsinket på lager
+Ostatni raport o problemach
+Seneste problemrapport
 Ostatnia awaria
 Seneste nedbrud
 Ostatnia zmiana
@@ -810,6 +852,8 @@ Ostatnie udane sprawdzenie: %@ · %@
 Seneste vellykkede tjek: %@ · %@
 Ostatnie żądania HTTP
 Seneste HTTP-forespørgsler
+Oszczędzasz %@% w porównaniu z planem miesięcznym
+Spar %@ % i forhold til månedsabonnementet
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Vil du åbne rummet i %@? Gør det først, når du står ved pakkeboksen.
 Otworzyć skrytkę w automacie %@?
@@ -956,6 +1000,12 @@ Pokaż ukryte (%@)
 Vis skjulte (%@)
 Pokaż wszystkie
 Vis alle
+Polityka prywatności
+Anonymitetspolitik
+Polska
+Polen
+Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.
+Målinger fra de seneste HTTP-anmodninger og iOS-rapporter bliver på din enhed. Du kan kopiere dem uden logoplysninger.
 Pomiń
 Spring over
 Postęp: %@
@@ -994,6 +1044,8 @@ Połącz
 Forbind
 Połącz przewoźników
 Forbind transportører
+Połącz wszystkie swoje konta u przewoźników.
+Tilknyt alle dine konti hos transportører.
 Połączono
 Forbundet
 Prezent dla Oli
@@ -1106,6 +1158,8 @@ Przypomnij przed wygaśnięciem buildu
 Påmind, før buildet udløber
 Przytrzymaj puste miejsce na ekranie początkowym.
 Hold en finger på et tomt område på hjemmeskærmen.
+Przywróć zakupy
+Gendan køb
 Punkt odbioru
 Afhentningssted
 Punkt odbioru: %@
@@ -1114,6 +1168,8 @@ Pytaj za każdym razem
 Spørg hver gang
 Później
 Senere
+Raport dzienny
+Daglig rapport
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Resten kan du indstille, når du vil. Her er, hvad du allerede har:
 Rodzina
@@ -1212,6 +1268,12 @@ Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
 Transportørens hjemmeside tjekkes kun, mens appen er åben
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Tryk på ”Rediger” og derefter på ”Tilføj widget”.
+Subskrybuj Pro
+Abonner på Pro
+Subskrypcja jest aktywna
+Dit abonnement er aktivt
+Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
+Abonnementet fornyes automatisk. Du kan opsige det i App Store senest 24 timer før fornyelse.
 Synchronizacja
 Synkronisering
 Synchronizacja wyłączona
@@ -1240,6 +1302,8 @@ Szczegóły paczki
 Pakkens detaljer
 Szczegóły wybranej paczki pojawią się tutaj.
 Her vises detaljerne for den valgte pakke.
+Szczytowe użycie pamięci
+Højeste hukommelsesforbrug
 Szukaj paczki, nadawcy, numeru
 Søg pakke, afsender, nummer
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1424,6 +1488,8 @@ W transporcie
 Under transport
 W trasie
 Undervejs
+Warunki użytkowania
+Brugsvilkår
 Wersja
 Version
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
@@ -1434,6 +1500,10 @@ Widżety
 Widgets
 Więcej
 Mere
+Więcej niż 3 integracje
+Flere end 3 integrationer
+Więcej numerów, integracji i przypomnienia o miejscu
+Flere numre, flere integrationer og stedbaserede påmindelser
 Wpisz kod z SMS-a
 Indtast SMS-koden
 Wpisz numer przesyłki
@@ -1468,6 +1538,8 @@ Wyczyść dziennik
 Ryd log
 Wyczyść filtry
 Ryd filtre
+Wydajność i błędy
+Ydeevne og fejl
 Wydana do doręczenia
 Ude til levering
 Wydana kurierowi do doręczenia
@@ -1486,6 +1558,8 @@ Wymaga uwagi
 Kræver opmærksomhed
 Wymagane ponowne logowanie
 Du skal logge ind igen
+Wypróbuj za darmo przez 14 dni
+Prøv gratis i 14 dage
 Wysyłam
 Jeg sender
 Wysyłam polecenie do %@…
@@ -1540,6 +1614,8 @@ Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce
 Konfigurationen er importeret. Log ind hos transportørerne igen under fanen Konti.
 Zakończone
 Afsluttede
+Zakup czeka na zatwierdzenie.
+Dit køb afventer godkendelse.
 Zakładka Konta
 Fanen Konti
 Zalogowano
@@ -1582,6 +1658,8 @@ Zapisz klucze
 Gem nøgler
 Zareklamowana w automacie Paczkomat
 Reklamation oprettet ved Paczkomat
+Zarządzaj subskrypcją
+Administrer abonnement
 Zawsze
 Altid
 Zawsze włączone
@@ -1616,6 +1694,8 @@ Zobacz, jak to działa
 Se, hvordan det virker
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Du bliver logget ud hos alle transportører. Handlingen kan ikke fortrydes.
+Zostań przy wersji bezpłatnej
+Behold den gratis version
 Zsynchronizowano z iCloud.
 Synkroniseret med iCloud.
 Zwrot butów
@@ -1908,6 +1988,8 @@ Sporing af UPS med pakkenummer kræver dine egne udvikleroplysninger fra UPS (Cl
 Sporing på transportørens hjemmeside
 Śledzenie po numerze
 Sporing med pakkenummer
+Śledź razem paczki prywatne i służbowe.
+Følg både private pakker og arbejdspakker ét sted.
 Średni
 Mellem
 śledzenie po numerze

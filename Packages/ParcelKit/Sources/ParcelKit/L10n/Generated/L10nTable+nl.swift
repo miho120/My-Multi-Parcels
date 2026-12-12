@@ -16,10 +16,14 @@ extension L10nTables {
 %@ km
 %@ m
 %@ m
+%@ miesięcznie
+%@ per maand
 %@ min
 %@ min
 %@ min temu
 %@ min geleden
+%@ rocznie
+%@ per jaar
 %@ w drodze
 %@ onderweg
 %@ wymaga ponownego logowania
@@ -44,6 +48,8 @@ Log opnieuw in bij %@
 %@: zichtbaar
 %@: wyłączony
 %@: uit
+14 dni bezpłatnie, potem %@.
+14 dagen gratis, daarna %@.
 API odpowiada 401 bez sesji — adres i nagłówki bez zmian
 API antwoordt 401 zonder sessie - adres en headers ongewijzigd
 API paczek bez tokenu
@@ -110,6 +116,8 @@ Automat otwiera skrytkę…
 De automaat opent het kluisje…
 Automat paczkowy
 Pakketautomaat
+Awarie / zawieszenia
+Crashes / vastlopers
 Bez automatycznego śledzenia
 Geen automatische tracking
 Bez grupowania
@@ -124,6 +132,8 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Zonder toegang tot je locatie voer je het adres handmatig in.
 Bez zmian. Do odbioru: %@.
 Geen wijzigingen. Af te halen: %@.
+Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
+Je kunt gratis 1 telefoonnummer en 3 integraties toevoegen.
 Blokada %@
 Vergrendeling met %@
 Blokada aplikacji
@@ -150,6 +160,8 @@ Brak paczek
 Geen pakketten
 Brak paczek w drodze
 Geen pakketten onderweg
+Brak pomiarów
+Nog geen meetgegevens
 Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.
 Geen verbinding met de vervoerder. Controleer je internet en probeer het opnieuw.
 Brak wysłanych
@@ -178,12 +190,18 @@ Błąd połączenia: %@
 Verbindingsfout: %@
 Błąd: %@
 Fout: %@
+Błędy / żądania HTTP
+Fouten / HTTP-verzoeken
 Cała lista aktywnych
 Alle actieve pakketten
 Ciemny
 Donker
 Co jest na liście
 Wat in de lijst staat
+Czas na ekranie
+Schermtijd
+Czas żądania (p95)
+Verzoekduur (p95)
 Czeka na nadanie
 Wacht op verzending
 Czeka na odbiorcę
@@ -406,6 +424,8 @@ Jutro
 Morgen
 Język
 Taal
+Język i kraj
+Taal en land
 Język okien systemowych — otwórz Ustawienia
 Taal van systeemvensters - open Instellingen
 Język: %@
@@ -422,6 +442,8 @@ Kierunek
 Richting
 Kilka numerów naraz: prywatny, firmowy, rodziny
 Meerdere nummers tegelijk: privé, werk, gezin
+Kilka numerów, jedna lista
+Meerdere nummers, één lijst
 Klucz API DHL został odrzucony
 De API-sleutel van DHL is geweigerd
 Klucze API
@@ -462,10 +484,14 @@ Konta
 Accounts
 Konta, połączenia, ostatnie żądania
 Accounts, verbindingen, recente verzoeken
+Kontakt i opinie
+Contact en feedback
 Konto przewoźnika
 Account bij vervoerder
 Kopia w pliku
 Reservekopie in bestand
+Kopiuj adres e-mail
+Kopieer e-mailadres
 Kopiuj kod
 Kopieer code
 Kopiuj kod nadania
@@ -476,8 +502,12 @@ Kopiuj numer przesyłki
 Kopieer trackingnummer
 Kopiuj raport
 Kopieer rapport
+Kopiuj same pomiary
+Alleen meetgegevens kopiëren
 Kończę logowanie…
 Inloggen afronden…
+Kraj
+Land
 Krok %@ z %@
 Stap %@ van %@
 Książki
@@ -606,10 +636,16 @@ Nie udało się odczytać pliku konfiguracji
 Kan het configuratiebestand niet lezen
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Kan het gedeelde pakket niet lezen - vraag om het opnieuw te sturen.
+Nie udało się otworzyć poczty
+Kan de mailapp niet openen
 Nie udało się otworzyć skrytki.
 Kan het kluisje niet openen.
+Nie udało się pobrać planów z App Store.
+Kan abonnementen niet laden uit de App Store.
 Nie udało się potwierdzić tożsamości.
 Kan je identiteit niet bevestigen.
+Nie udało się potwierdzić zakupu. Spróbuj ponownie.
+Kan de aankoop niet bevestigen. Probeer het opnieuw.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Kan het openen van het kluisje niet voorbereiden. Ververs je pakketten of log opnieuw in bij de vervoerder op het tabblad Accounts.
 Nie udało się przygotować pliku.
@@ -624,6 +660,8 @@ Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj 
 Kan het adres niet vinden. Controleer je internetverbinding en probeer het opnieuw.
 Nie ustawiono
 Niet ingesteld
+Nie znaleziono aktywnej subskrypcji.
+Geen actief abonnement gevonden.
 Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Adres niet gevonden. Voeg de plaats of postcode toe.
 Niedoręczona
@@ -732,6 +770,8 @@ Odbierz paczkę
 Haal je pakket af
 Odbierz paczkę po drodze
 Haal je pakket onderweg op
+Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
+Krijg een herinnering in de buurt van het afhaalpunt of wanneer je thuiskomt.
 Odbiorca
 Ontvanger
 Odbiorca ma czas do
@@ -800,6 +840,8 @@ Opóźnienie doręczenia
 Bezorging vertraagd
 Opóźnienie w magazynie
 Vertraging in magazijn
+Ostatni raport o problemach
+Laatste probleemrapport
 Ostatnia awaria
 Laatste crash
 Ostatnia zmiana
@@ -810,6 +852,8 @@ Ostatnie udane sprawdzenie: %@ · %@
 Laatste geslaagde controle: %@ · %@
 Ostatnie żądania HTTP
 Recente HTTP-verzoeken
+Oszczędzasz %@% w porównaniu z planem miesięcznym
+Bespaar %@% ten opzichte van het maandabonnement
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Kluisje in %@ openen? Doe dit pas als je bij de automaat staat.
 Otworzyć skrytkę w automacie %@?
@@ -956,6 +1000,12 @@ Pokaż ukryte (%@)
 Toon verborgen (%@)
 Pokaż wszystkie
 Toon alles
+Polityka prywatności
+Privacybeleid
+Polska
+Polen
+Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.
+Meetgegevens van recente HTTP-verzoeken en iOS-rapporten blijven op je apparaat. Je kunt ze zonder de logboekdetails kopiëren.
 Pomiń
 Sla over
 Postęp: %@
@@ -994,6 +1044,8 @@ Połącz
 Koppel
 Połącz przewoźników
 Koppel vervoerders
+Połącz wszystkie swoje konta u przewoźników.
+Koppel al je accounts bij vervoerders.
 Połączono
 Gekoppeld
 Prezent dla Oli
@@ -1106,6 +1158,8 @@ Przypomnij przed wygaśnięciem buildu
 Herinner voordat build verloopt
 Przytrzymaj puste miejsce na ekranie początkowym.
 Houd je vinger op een lege plek op het beginscherm.
+Przywróć zakupy
+Aankopen herstellen
 Punkt odbioru
 Afhaalpunt
 Punkt odbioru: %@
@@ -1114,6 +1168,8 @@ Pytaj za każdym razem
 Vraag elke keer
 Później
 Later
+Raport dzienny
+Dagrapport
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 De rest stel je in wanneer je wilt. Dit heb je al:
 Rodzina
@@ -1212,6 +1268,12 @@ Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
 De website van de vervoerder wordt alleen gecontroleerd als de app geopend is
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Tik op ‘Wijzig’ en daarna op ‘Voeg widget toe’.
+Subskrybuj Pro
+Abonneren op Pro
+Subskrypcja jest aktywna
+Je abonnement is actief
+Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
+Je abonnement wordt automatisch verlengd. Je kunt het uiterlijk 24 uur voor de verlenging opzeggen in de App Store.
 Synchronizacja
 Synchronisatie
 Synchronizacja wyłączona
@@ -1240,6 +1302,8 @@ Szczegóły paczki
 Pakketdetails
 Szczegóły wybranej paczki pojawią się tutaj.
 Hier verschijnen de details van het gekozen pakket.
+Szczytowe użycie pamięci
+Piekgeheugengebruik
 Szukaj paczki, nadawcy, numeru
 Zoek pakket, afzender, nummer
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1424,6 +1488,8 @@ W transporcie
 Onderweg
 W trasie
 Onderweg
+Warunki użytkowania
+Gebruiksvoorwaarden
 Wersja
 Versie
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
@@ -1434,6 +1500,10 @@ Widżety
 Widgets
 Więcej
 Meer
+Więcej niż 3 integracje
+Meer dan 3 integraties
+Więcej numerów, integracji i przypomnienia o miejscu
+Meer nummers, meer integraties en locatiegebonden herinneringen
 Wpisz kod z SMS-a
 Voer de sms-code in
 Wpisz numer przesyłki
@@ -1468,6 +1538,8 @@ Wyczyść dziennik
 Wis logboek
 Wyczyść filtry
 Wis filters
+Wydajność i błędy
+Prestaties en fouten
 Wydana do doręczenia
 Bezorger is onderweg
 Wydana kurierowi do doręczenia
@@ -1486,6 +1558,8 @@ Wymaga uwagi
 Vraagt aandacht
 Wymagane ponowne logowanie
 Opnieuw inloggen vereist
+Wypróbuj za darmo przez 14 dni
+14 dagen gratis proberen
 Wysyłam
 Verzenden
 Wysyłam polecenie do %@…
@@ -1540,6 +1614,8 @@ Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce
 Configuratie geïmporteerd. Log opnieuw in bij de vervoerders op het tabblad Accounts.
 Zakończone
 Afgerond
+Zakup czeka na zatwierdzenie.
+Je aankoop wacht op goedkeuring.
 Zakładka Konta
 Tabblad Accounts
 Zalogowano
@@ -1582,6 +1658,8 @@ Zapisz klucze
 Bewaar sleutels
 Zareklamowana w automacie Paczkomat
 Klacht ingediend bij Paczkomat-automaat
+Zarządzaj subskrypcją
+Abonnement beheren
 Zawsze
 Altijd
 Zawsze włączone
@@ -1616,6 +1694,8 @@ Zobacz, jak to działa
 Bekijk hoe het werkt
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Je wordt uitgelogd bij alle vervoerders. Dit kan niet ongedaan worden gemaakt.
+Zostań przy wersji bezpłatnej
+Gratis versie behouden
 Zsynchronizowano z iCloud.
 Gesynchroniseerd met iCloud.
 Zwrot butów
@@ -1908,6 +1988,8 @@ Voor UPS-tracking op nummer zijn eigen ontwikkelaarsgegevens van UPS nodig (Clie
 Volgen op website van vervoerder
 Śledzenie po numerze
 Tracking op nummer
+Śledź razem paczki prywatne i służbowe.
+Volg je privé- en werkpakketten samen.
 Średni
 Middelgroot
 śledzenie po numerze

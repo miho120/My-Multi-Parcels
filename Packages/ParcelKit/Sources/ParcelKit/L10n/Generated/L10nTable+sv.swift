@@ -16,10 +16,14 @@ för %@ tim sedan
 %@ km
 %@ m
 %@ m
+%@ miesięcznie
+%@ per månad
 %@ min
 %@ min
 %@ min temu
 för %@ min sedan
+%@ rocznie
+%@ per år
 %@ w drodze
 %@ på väg
 %@ wymaga ponownego logowania
@@ -44,6 +48,8 @@ lucka %@ uppifrån
 %@: visas
 %@: wyłączony
 %@: av
+14 dni bezpłatnie, potem %@.
+14 dagar gratis, därefter %@.
 API odpowiada 401 bez sesji — adres i nagłówki bez zmian
 API:et svarar 401 utan session - adress och HTTP-huvuden är oförändrade
 API paczek bez tokenu
@@ -110,6 +116,8 @@ Automat otwiera skrytkę…
 Paketautomaten öppnar luckan…
 Automat paczkowy
 Paketautomat
+Awarie / zawieszenia
+Krascher / låsningar
 Bez automatycznego śledzenia
 Ingen automatisk spårning
 Bez grupowania
@@ -124,6 +132,8 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Utan platsåtkomst anger du adressen manuellt.
 Bez zmian. Do odbioru: %@.
 Inga ändringar. Att hämta: %@.
+Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
+Du kan lägga till 1 telefonnummer och 3 integrationer gratis.
 Blokada %@
 Lås med %@
 Blokada aplikacji
@@ -150,6 +160,8 @@ Brak paczek
 Inga paket
 Brak paczek w drodze
 Inga paket på väg
+Brak pomiarów
+Inga mätvärden än
 Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.
 Ingen anslutning till transportören. Kontrollera internetanslutningen och försök igen.
 Brak wysłanych
@@ -178,12 +190,18 @@ Błąd połączenia: %@
 Anslutningsfel: %@
 Błąd: %@
 Fel: %@
+Błędy / żądania HTTP
+Fel / HTTP-förfrågningar
 Cała lista aktywnych
 Hela listan med aktiva
 Ciemny
 Mörkt
 Co jest na liście
 Vad som visas i listan
+Czas na ekranie
+Skärmtid
+Czas żądania (p95)
+Svarstid (p95)
 Czeka na nadanie
 Väntar på inlämning
 Czeka na odbiorcę
@@ -406,6 +424,8 @@ Jutro
 I morgon
 Język
 Språk
+Język i kraj
+Språk och land
 Język okien systemowych — otwórz Ustawienia
 Språk i systemets dialogrutor - öppna Inställningar
 Język: %@
@@ -422,6 +442,8 @@ Kierunek
 Riktning
 Kilka numerów naraz: prywatny, firmowy, rodziny
 Flera nummer samtidigt: privat, jobb, familj
+Kilka numerów, jedna lista
+Flera nummer, en lista
 Klucz API DHL został odrzucony
 API-nyckeln för DHL avvisades
 Klucze API
@@ -462,10 +484,14 @@ Konta
 Konton
 Konta, połączenia, ostatnie żądania
 Konton, anslutningar, senaste anrop
+Kontakt i opinie
+Kontakt och feedback
 Konto przewoźnika
 Transportörskonto
 Kopia w pliku
 Säkerhetskopia som fil
+Kopiuj adres e-mail
+Kopiera e-postadress
 Kopiuj kod
 Kopiera kod
 Kopiuj kod nadania
@@ -476,8 +502,12 @@ Kopiuj numer przesyłki
 Kopiera spårningsnummer
 Kopiuj raport
 Kopiera rapport
+Kopiuj same pomiary
+Kopiera endast mätvärden
 Kończę logowanie…
 Slutför inloggningen…
+Kraj
+Land
 Krok %@ z %@
 Steg %@ av %@
 Książki
@@ -606,10 +636,16 @@ Nie udało się odczytać pliku konfiguracji
 Det gick inte att läsa konfigurationsfilen
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Det gick inte att läsa det delade paketet - be om att få det skickat igen.
+Nie udało się otworzyć poczty
+Kunde inte öppna e-postappen
 Nie udało się otworzyć skrytki.
 Det gick inte att öppna luckan.
+Nie udało się pobrać planów z App Store.
+Kunde inte hämta prenumerationer från App Store.
 Nie udało się potwierdzić tożsamości.
 Det gick inte att bekräfta din identitet.
+Nie udało się potwierdzić zakupu. Spróbuj ponownie.
+Det gick inte att bekräfta köpet. Försök igen.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Det gick inte att förbereda öppningen av luckan. Uppdatera paketen eller logga in hos transportören igen under fliken Konton.
 Nie udało się przygotować pliku.
@@ -624,6 +660,8 @@ Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj 
 Det gick inte att hitta adressen. Kontrollera internetanslutningen och försök igen.
 Nie ustawiono
 Inte angivet
+Nie znaleziono aktywnej subskrypcji.
+Ingen aktiv prenumeration hittades.
 Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Adressen hittades inte. Lägg till ort eller postnummer.
 Niedoręczona
@@ -732,6 +770,8 @@ Odbierz paczkę
 Hämta ditt paket
 Odbierz paczkę po drodze
 Hämta paketet på vägen
+Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
+Få en påminnelse nära utlämningsstället eller när du kommer hem.
 Odbiorca
 Mottagare
 Odbiorca ma czas do
@@ -800,6 +840,8 @@ Opóźnienie doręczenia
 Leveransen är försenad
 Opóźnienie w magazynie
 Försening på lagret
+Ostatni raport o problemach
+Senaste problemrapporten
 Ostatnia awaria
 Senaste kraschen
 Ostatnia zmiana
@@ -810,6 +852,8 @@ Ostatnie udane sprawdzenie: %@ · %@
 Senaste lyckade uppdatering: %@ · %@
 Ostatnie żądania HTTP
 Senaste HTTP-anrop
+Oszczędzasz %@% w porównaniu z planem miesięcznym
+Spara %@ % jämfört med månadsprenumerationen
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Öppna luckan i %@? Gör det först när du står vid paketautomaten.
 Otworzyć skrytkę w automacie %@?
@@ -956,6 +1000,12 @@ Pokaż ukryte (%@)
 Visa dolda (%@)
 Pokaż wszystkie
 Visa alla
+Polityka prywatności
+Integritetspolicy
+Polska
+Polen
+Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.
+Mätvärden från de senaste HTTP-förfrågningarna och iOS-rapporterna stannar på din enhet. Du kan kopiera dem utan logginformation.
 Pomiń
 Hoppa över
 Postęp: %@
@@ -994,6 +1044,8 @@ Połącz
 Anslut
 Połącz przewoźników
 Anslut transportörer
+Połącz wszystkie swoje konta u przewoźników.
+Anslut alla dina konton hos transportörer.
 Połączono
 Ansluten
 Prezent dla Oli
@@ -1106,6 +1158,8 @@ Przypomnij przed wygaśnięciem buildu
 Påminn innan bygget går ut
 Przytrzymaj puste miejsce na ekranie początkowym.
 Håll på ett tomt område på hemskärmen.
+Przywróć zakupy
+Återskapa köp
 Punkt odbioru
 Utlämningsställe
 Punkt odbioru: %@
@@ -1114,6 +1168,8 @@ Pytaj za każdym razem
 Fråga varje gång
 Później
 Senare
+Raport dzienny
+Daglig rapport
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Resten ställer du in när du vill. Det här har du redan:
 Rodzina
@@ -1212,6 +1268,12 @@ Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
 Transportörens webbplats kontrolleras bara när appen är öppen
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Tryck på ”Ändra” och sedan på ”Lägg till widget”.
+Subskrybuj Pro
+Prenumerera på Pro
+Subskrypcja jest aktywna
+Din prenumeration är aktiv
+Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
+Prenumerationen förnyas automatiskt. Du kan säga upp den i App Store senast 24 timmar före förnyelsen.
 Synchronizacja
 Synkronisering
 Synchronizacja wyłączona
@@ -1240,6 +1302,8 @@ Szczegóły paczki
 Paketdetaljer
 Szczegóły wybranej paczki pojawią się tutaj.
 Här visas detaljerna för det valda paketet.
+Szczytowe użycie pamięci
+Högsta minnesanvändning
 Szukaj paczki, nadawcy, numeru
 Sök paket, avsändare, nummer
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1424,6 +1488,8 @@ W transporcie
 Under transport
 W trasie
 På väg
+Warunki użytkowania
+Användarvillkor
 Wersja
 Version
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
@@ -1434,6 +1500,10 @@ Widżety
 Widgetar
 Więcej
 Mer
+Więcej niż 3 integracje
+Fler än 3 integrationer
+Więcej numerów, integracji i przypomnienia o miejscu
+Fler nummer, fler integrationer och platsbaserade påminnelser
 Wpisz kod z SMS-a
 Ange koden från SMS:et
 Wpisz numer przesyłki
@@ -1468,6 +1538,8 @@ Wyczyść dziennik
 Rensa logg
 Wyczyść filtry
 Rensa filter
+Wydajność i błędy
+Prestanda och fel
 Wydana do doręczenia
 Ute för leverans
 Wydana kurierowi do doręczenia
@@ -1486,6 +1558,8 @@ Wymaga uwagi
 Kräver uppmärksamhet
 Wymagane ponowne logowanie
 Ny inloggning krävs
+Wypróbuj za darmo przez 14 dni
+Prova gratis i 14 dagar
 Wysyłam
 Skickar
 Wysyłam polecenie do %@…
@@ -1540,6 +1614,8 @@ Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce
 Konfigurationen har importerats. Logga in hos transportörerna igen under fliken Konton.
 Zakończone
 Avslutade
+Zakup czeka na zatwierdzenie.
+Köpet väntar på godkännande.
 Zakładka Konta
 Fliken Konton
 Zalogowano
@@ -1582,6 +1658,8 @@ Zapisz klucze
 Spara nycklar
 Zareklamowana w automacie Paczkomat
 Reklamerat i en Paczkomat
+Zarządzaj subskrypcją
+Hantera prenumeration
 Zawsze
 Alltid
 Zawsze włączone
@@ -1616,6 +1694,8 @@ Zobacz, jak to działa
 Se hur det fungerar
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Du loggas ut från alla transportörer. Det här går inte att ångra.
+Zostań przy wersji bezpłatnej
+Behåll gratisversionen
 Zsynchronizowano z iCloud.
 Synkroniserat med iCloud.
 Zwrot butów
@@ -1908,6 +1988,8 @@ Spårning av UPS via nummer kräver egna utvecklaruppgifter från UPS (Client ID
 Spårning på transportörens webbplats
 Śledzenie po numerze
 Spårning via nummer
+Śledź razem paczki prywatne i służbowe.
+Följ dina privata paket och jobbpaket på samma ställe.
 Średni
 Medelstor
 śledzenie po numerze
