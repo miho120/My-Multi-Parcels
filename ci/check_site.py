@@ -11,12 +11,14 @@ STORE = Path(__file__).resolve().parents[1] / "AppStore"
 ROOT = json.loads((STORE / "config.json").read_text())["site_url"].rstrip("/")
 
 
-def check(url):
+def check(url, expected=None):
+    if expected is None:
+        expected = f'<link rel="canonical" href="{url}">'.encode()
     for delay in (0, 3, 10):
         time.sleep(delay)
         try:
             with urlopen(url, timeout=15) as response:
-                if response.status != 200 or f'<link rel="canonical" href="{url}">' not in response.read().decode():
+                if response.status != 200 or expected not in response.read():
                     raise ValueError(f"Niewłaściwa strona pod adresem {url}")
             return
         except (OSError, ValueError) as error:
@@ -30,7 +32,10 @@ if __name__ == "__main__":
             for page in ("", "privacy.html", "support.html")]
     if not urls:
         raise SystemExit("Brak stron do sprawdzenia")
-    check(urls[0])
+    check(ROOT + "/", b"Multi Parcels")
+    check(ROOT + "/assets/style.css", b":root")
+    check(ROOT + "/assets/icon.png", b"\x89PNG")
+    check(ROOT + "/assets/shots/pl/3.webp", b"WEBP")
     with ThreadPoolExecutor(max_workers=4) as pool:
-        list(pool.map(check, urls[1:]))
+        list(pool.map(check, urls))
     print(f"Potwierdzono poprawne odpowiedzi HTTPS i adresy kanoniczne dla {len(urls)} stron w {ROOT}.")

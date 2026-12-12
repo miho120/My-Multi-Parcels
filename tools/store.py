@@ -223,7 +223,7 @@ def command_check(arguments):
     missing = [lang for lang in LANGUAGES if lang not in languages()]
     settings = config()
     if not settings.get("contact_email") or not settings.get("site_url"):
-        print("AppStore/config.json — potrzebny kontakt oraz adres strony lub repozytorium")
+        print("AppStore/config.json — potrzebny kontakt oraz adres strony")
         failed += 1
     if missing and not arguments:
         print("uwaga: brak tekstów w językach: " + ", ".join(missing))
