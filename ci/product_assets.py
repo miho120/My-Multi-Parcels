@@ -24,6 +24,36 @@ PLACEMENTS = "appAssetLibraryPlacements"
 IMAGE_READY = {"COMPLETE", "PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "APPROVED"}
 PLACEMENT_READY = {"ACTIVE", "PARENT_PREPARE_FOR_SUBMISSION", "PARENT_READY_FOR_REVIEW", "PARENT_APPROVED"}
 
+# Wyłącznie materiały z 0121966:AppStore/product. Identyfikator to prefiks SHA-256
+# użyty przy pierwszym załadowaniu, a rozmiar i nazwa pliku muszą się również zgadzać.
+PREVIOUS = {
+    "header": ("MMP-f7737323e6c6e9b1ad3b20d4a0", 6692076),
+    "cs": ("MMP-56d9f3c2c2fca751eb315831f4", 472882),
+    "da": ("MMP-15b4a943deb9613cce212f0bd8", 461737),
+    "de": ("MMP-1cc8eed83a8f05b61c011e2b1e", 470371),
+    "el": ("MMP-a8a84ec38de564175da173b8b1", 470944),
+    "en": ("MMP-7b375d646fa904d8419817e525", 466575),
+    "es": ("MMP-88c541ed91edab32f486a8d9e5", 466124),
+    "fi": ("MMP-4922cc8ab8c1940e58ef93d052", 471368),
+    "fr": ("MMP-cda5e5181de0fd6d95b023573f", 464103),
+    "hr": ("MMP-ab965fc4407ab1f39f2b0359c9", 466606),
+    "hu": ("MMP-41e71d731e8faa023f786f6055", 470515),
+    "it": ("MMP-d1de303aff95a4b47194b5a151", 468542),
+    "nl": ("MMP-55b070bfb02ab1806c1ed59b26", 467068),
+    "pl": ("MMP-f9a8f8262e36fa8f7b2ad4e0bd", 472670),
+    "pt": ("MMP-9e63a11476b2eadc44ffc1281c", 462093),
+    "ro": ("MMP-6fc2c12f3927183a0462285762", 461358),
+    "sk": ("MMP-f247be9f497db7bf3ebdede1bd", 444981),
+    "sl": ("MMP-2553704983fb429deb81d8cec6", 466798),
+    "sv": ("MMP-b6d7a80e2d19739c461d0a7965", 460306),
+    "uk": ("MMP-bb837ec41b4b66bc4d9b324e39", 478131),
+}
+DRAFT_STATES = {"PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW"}
+
+
+def _metadata(name, size):
+    return {"fileName": name + ".png", "fileSize": size, "category": CATEGORY, "referenceName": name}
+
 
 def _artwork(file):
     # Wymiary z App Store Connect Help > Creative assets specifications. PNG RGB bez tRNS.
@@ -47,7 +77,7 @@ def _artwork(file):
 
     # Apple nie udostępnia sumy kontrolnej w Asset Library. Obie nazwy identyfikują treść.
     name = "MMP-" + hashlib.sha256(content).hexdigest()[:26]
-    attrs = {"fileName": name + ".png", "fileSize": len(content), "category": CATEGORY, "referenceName": name}
+    attrs = _metadata(name, len(content))
     return content, attrs, struct.unpack_from(">II", content, 16)
 
 
@@ -120,12 +150,46 @@ def _check_slot(entry, image):
             raise StoreError(f"Nie można potwierdzić przypisania grafiki. Stan Apple {state}.")
 
 
-def _confirm(api, loc, desired):
+def _previous(loc, entry, images):
+    locale = loc.get("attributes", {}).get("locale")
+    language = next((lang for lang, group in STORE_LOCALES.items() if locale in group), None)
+    attrs = entry["attributes"]
+    if (language not in PREVIOUS or entry["type"] != PLACEMENTS or attrs.get("placementGroup") != PROFILE
+            or attrs.get("mediaType") != "IMAGE" or attrs["state"] not in
+            {"PARENT_PREPARE_FOR_SUBMISSION", "PARENT_READY_FOR_REVIEW", "ACTIVE"}):
+        raise StoreError("Miejsce w App Store zajmuje inny materiał lub wersja nie jest szkicem.")
+    key = "header" if attrs["placementType"] == HEADER else language
+    old = _image(images, _metadata(*PREVIOUS[key]))
+    _check_slot(entry, old)
+    if old["attributes"]["state"] not in DRAFT_STATES | {"COMPLETE"}:
+        raise StoreError("Poprzednia grafika nie jest już w szkicu.")
+    return old
+
+
+def _recheck(api, loc, slot, original, old):
+    # Przed zamianą sprawdź wersję i język po stronie Apple oraz pierwotne ID przypisania.
+    result = api.request("GET", f"/v1/appStoreVersionLocalizations/{loc['id']}", {"include": "appStoreVersion"})
+    parent = result["data"]
+    versions = [v for v in result.get("included", []) if v["type"] == "appStoreVersions"]
+    if (ref(parent) != ref(loc) or parent["attributes"]["locale"] != loc["attributes"]["locale"]
+            or len(versions) != 1 or versions[0]["attributes"]["appVersionState"] not in DRAFT_STATES
+            or versions[0]["attributes"]["platform"] != "IOS"):
+        raise StoreError("Nie udało się potwierdzić szkicu i języka przed zamianą grafiki.")
+    image = api.request("GET", f"/v1/{IMAGES}/{old['id']}")["data"]
+    current = _slots(api, loc).get(slot)
+    if ref(current) != ref(original) or ref(_previous(loc, current, [image])) != ref(old):
+        raise StoreError("Przypisanie zmieniło się podczas przygotowania grafik.")
+
+
+def _confirm(api, loc, desired, previous=None):
     for _ in range(30):
         actual = _slots(api, loc)
         ready = True
         for slot, image in desired.items():
             entry = actual.get(slot)
+            if previous and ref(entry) == ref(previous) and entry["relationships"]["image"]["data"] != ref(image):
+                ready = False
+                continue
             _check_slot(entry, image)
             if not entry or entry["attributes"]["state"] not in PLACEMENT_READY:
                 ready = False
@@ -133,6 +197,53 @@ def _confirm(api, loc, desired):
             return
         time.sleep(2)
     raise StoreError("Apple nie potwierdziło przypisania grafiki do wersji językowej.")
+
+
+def _assign(api, loc, slot, image, original=None):
+    attrs = {"placementType": slot[0], "placementGroup": slot[1]}
+    rels = {"appStoreVersionLocalization": loc, "image": image}
+    if original:
+        rels["placementToSwapOut"] = original
+    try:
+        return api.create(PLACEMENTS, attrs, **rels)
+    except StoreError as exc:
+        if exc.status not in {0, 409, 500, 502, 503, 504}:
+            raise
+        entry = _slots(api, loc).get(slot)
+        if not entry or ref(entry) == ref(original):
+            raise
+        _check_slot(entry, image)
+        return entry
+
+
+def _replace(api, loc, slot, image, original, old):
+    _recheck(api, loc, slot, original, old)
+    try:
+        # Zamiana w jednym żądaniu zachowuje grafikę w bibliotece i nie opróżnia miejsca.
+        _assign(api, loc, slot, image, original)
+    except StoreError as exc:
+        # W starszym wariancie API brak relacji zamiany. Błąd uprawnień, stanu,
+        # konflikt lub brak odpowiedzi nie oznacza braku obsługi tej relacji.
+        reason = str(exc).lower()
+        if (exc.status not in {400, 409, 422} or "placementtoswapout" not in reason
+                or not any(word in reason for word in ("unknown relationship", "not supported", "not a relationship",
+                                                       "unexpected relationship", "not a valid relationship"))):
+            raise
+        _recheck(api, loc, slot, original, old)
+        try:
+            api.request("DELETE", f"/v1/{PLACEMENTS}/{original['id']}")
+            _assign(api, loc, slot, image)
+            _confirm(api, loc, {slot: image}, previous=original)
+        except StoreError as failure:
+            # Przy utraconej odpowiedzi nigdy nie nadpisuj nowego lub ręcznego przypisania.
+            actual = _slots(api, loc).get(slot)
+            if not actual:
+                _assign(api, loc, slot, old)
+                _confirm(api, loc, {slot: old})
+                raise StoreError("Przywrócono poprzednią grafikę po błędzie zamiany.") from failure
+            raise
+        return
+    _confirm(api, loc, {slot: image}, previous=original)
 
 
 def apply(api, app, placements):
@@ -165,32 +276,27 @@ def apply(api, app, placements):
     images = {name: _image(existing, attrs) for name, (_, attrs) in assets.items()}
 
     # Przed pierwszym zapisem sprawdź wszystkie języki, również przy wznowieniu przerwanego zadania.
-    occupied = {}
+    occupied, replacements = {}, {}
     for key, loc in locales.items():
         occupied[key] = _slots(api, loc)
         for slot, name in slots[key].items():
-            _check_slot(occupied[key].get(slot), images[name])
+            entry = occupied[key].get(slot)
+            if entry and entry.get("relationships", {}).get("image", {}).get("data") != ref(images[name]):
+                replacements[key, slot] = _previous(loc, entry, existing)
+            else:
+                _check_slot(entry, images[name])
+
+    # Zanim ruszymy pierwsze istniejące przypisanie, wszystkie pliki muszą być gotowe.
+    for name, (content, attrs) in assets.items():
+        images[name] = _prepare_image(api, library, images[name], attrs, content)
 
     for key, loc in locales.items():
-        desired = {}
-        for (kind, profile), name in slots[key].items():
-            content, attrs = assets[name]
-            image = _prepare_image(api, library, images[name], attrs, content)
-            images[name] = image
-            desired[(kind, profile)] = image
-            if (kind, profile) in occupied[key]:
-                continue
-            try:
-                api.create(PLACEMENTS, {"placementType": kind, "placementGroup": profile},
-                           appStoreVersionLocalization=loc, image=image)
-            except StoreError as exc:
-                # Możliwy równoległy zapis lub utracona odpowiedź. Uznaj tylko ten sam obraz w tym samym miejscu.
-                if exc.status not in {0, 409, 500, 502, 503, 504}:
-                    raise
-                entry = _slots(api, loc).get((kind, profile))
-                if not entry:
-                    raise
-                _check_slot(entry, image)
+        desired = {slot: images[name] for slot, name in slots[key].items()}
+        for slot, image in desired.items():
+            if (key, slot) in replacements:
+                _replace(api, loc, slot, image, occupied[key][slot], replacements[key, slot])
+            elif slot not in occupied[key]:
+                _assign(api, loc, slot, image)
         _confirm(api, loc, desired)
         print(f"Potwierdzono grafiki {loc.get('attributes', {}).get('locale', '')}", flush=True)
     return sum(map(len, slots.values()))
