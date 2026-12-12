@@ -68,6 +68,9 @@ public struct ParcelRowModel: Identifiable, Hashable, Sendable {
     public var eta: ETAEstimate?
     /// Czas na odbiór paczki czekającej w punkcie — wiersz rysuje z niego pasek. Puste dla pozostałych paczek.
     public var countdown: PickupCountdown? = nil
+    /// Ulica i miasto punktu odbioru: ekran samochodu dopisuje je do wiersza paczki czekającej w punkcie.
+    public var pickupStreet: String? = nil
+    public var pickupCity: String? = nil
 
     /// Paczka udostępniona przez inną osobę (etykieta pokazuje jej numer).
     public var isShared: Bool { tags.contains(where: \.isShared) }
@@ -362,7 +365,9 @@ public enum ListOrganizer {
             isUnread: tracked.isUnread,
             hasCustomName: customName != nil,
             eta: eta,
-            countdown: countdown
+            countdown: countdown,
+            pickupStreet: parcel.pickupPoint?.street?.nilIfBlank,
+            pickupCity: parcel.pickupPoint?.city?.nilIfBlank
         )
 
         let searchParts: [String?] = [title, parcel.sender, parcel.recipient, parcel.trackingNumber, parcel.carrier.displayName,

@@ -101,9 +101,11 @@ Dla paczek **wysłanych** znaczenie odwraca się tam, gdzie odwraca się rola: �
   znaczek na rogu znaku przewoźnika (nie kropka przy nazwie — ta należy do numeru telefonu).
 - **Pasek czasu na odbiór**: paczka czekająca w punkcie z terminem ma pod drugą linią wiersza pasek
   o wysokości 3 pt na torze `fillStrong` (w szczegółach 4 pt, pod terminem na karcie odbioru). Wypełnienie to
-  czas, który został, liczony od wstawienia paczki do terminu, więc pasek skraca się do zera. Kolor niesie
-  to samo znaczenie co termin obok: `amber` („do odbioru”), w ostatniej dobie `red`; po terminie zostaje
-  sam tor w przygaszonej czerwieni. Pasek przelicza się co minutę i jest ukryty przed VoiceOver, bo termin
+  czas, który został, liczony od wstawienia paczki do terminu, więc pasek skraca się do zera. Kolor to płynna
+  skala `green` → `amber` → `red` (`PickupCountdown.heat`): zielony tuż po wstawieniu, bursztynowy, gdy zostaje
+  doba (wtedy termin obok robi się czerwony), czerwony przy samym terminie. Skala trzyma się zegara, a nie
+  długości okna, więc czerwień zawsze znaczy „zostały godziny”. Mieszanie idzie w dwóch odcinkach, żeby środek
+  był czystym bursztynem. Po terminie zostaje sam tor w przygaszonej czerwieni. Pasek przelicza się co minutę i jest ukryty przed VoiceOver, bo termin
   stoi obok słowami. Paczki nadane (czeka odbiorca) i paczki bez terminu paska nie mają.
 - **Szczegóły**: linia identyfikatora (przewoźnik · numer, krój o stałej szerokości), znak z tytułem, chipy
   właściwości, karta kodu albo terminu na wyniesionej powierzchni, czteroodcinkowy pasek etapów, oś czasu,
