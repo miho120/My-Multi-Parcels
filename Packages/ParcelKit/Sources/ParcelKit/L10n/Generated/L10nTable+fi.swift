@@ -92,8 +92,6 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Sovelluksella ei ole pääsyä sijaintiin, joten se ei voi tarkistaa, oletko automaatin luona.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Sovelluksella ei ole pääsyä sijaintiin. Salli se järjestelmän asetuksissa tai kirjoita osoite.
-Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Sovellus muistuttaa odottavasta paketista, kun olet noutopisteen lähellä tai palaat kotiin.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Sovellus käyttää puhelimen kieltä tai, jos se ei tue sitä, englantia.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -258,6 +256,8 @@ Dodaj
 Lisää
 Dodaj do moich paczek
 Lisää paketteihini
+Dodaj miejsce
+Lisää paikka
 Dodaj numer
 Lisää numero
 Dodaj numer i zaloguj się do przewoźnika.
@@ -302,6 +302,8 @@ Doręczono
 Toimitettu
 Dostaniesz powiadomienie, gdy kurier wyjedzie, paczka trafi do automatu albo kończy się termin odbioru.
 Saat ilmoituksen, kun kuljettaja lähtee liikkeelle, paketti saapuu automaattiin tai noutoaika on päättymässä.
+Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.
+Saat muistutuksen noutopisteen tai valitsemasi paikan lähellä. Tallennetut osoitteet pysyvät tällä laitteella.
 Dostarczona
 Toimitettu
 Dostawa: %@
@@ -348,6 +350,8 @@ GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS hylkäsi kirjautumisen (%@) - yritä uudelleen
 Gdy aplikacja jest otwarta
 Kun sovellus on auki
+Gdy dotrę na miejsce
+Kun saavun paikalle
 Gotowa do odbioru
 Valmis noudettavaksi
 Gotowa do odbioru w automacie
@@ -442,6 +446,8 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Monta numeroa kerralla: oma, työ, perhe
 Kilka numerów, jedna lista
 Useita numeroita, yksi lista
+Kilka zapisanych miejsc
+Useita tallennettuja paikkoja
 Klucz API DHL został odrzucony
 DHL:n API-avain hylättiin
 Klucze API
@@ -604,6 +610,8 @@ Nawiguj w aplikacji
 Navigoi sovelluksella
 Nazwa
 Nimi
+Nazwa miejsca
+Paikan nimi
 Nazwa paczki
 Paketin nimi
 Nazwa pojawia się przy paczkach jako znacznik z kolorową kropką.
@@ -806,8 +814,8 @@ Odebrana w punkcie
 Noudettu noutopisteestä
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Noudettu. Paketti siirtyy historiaan eikä jää listalle turhaan.
-Odległość od domu
-Etäisyys kotoa
+Odległość od miejsca
+Etäisyys paikasta
 Odległość od punktu
 Etäisyys noutopisteestä
 Odmowa przyjęcia
@@ -826,8 +834,6 @@ Ogranicz animacje
 Vähennä liikettä
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Järjestelmän ikkunat (lupakyselyt, jakosivu) käyttävät kieltä, joka sovellukselle on valittu iPhonen asetuksissa.
-Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
-Alueita valvoo järjestelmä: sovellus ei seuraa sijaintiasi. Kotiosoitteesi pysyy vain tässä laitteessa.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Valinnainen. Sovelluksen tunnukset osoitteesta developer.ups.com (tuote Tracking). UPS myöntää ne vain niille, joilla on UPS:n lähettäjätilin numero.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -950,8 +956,6 @@ Po 5 minutach
 5 minuutin kuluttua
 Po minucie
 Minuutin kuluttua
-Po powrocie do domu
-Kotiin palatessa
 Po wyłączeniu zamiast logo przewoźnika zobaczysz kafelek z jego skrótem. Zmiana jest widoczna po ponownym otwarciu ekranu.
 Kun asetus on pois päältä, logon tilalla näkyy ruutu, jossa on kuljetusyhtiön lyhenne. Muutos näkyy, kun avaat näytön uudelleen.
 Pobranie
@@ -1144,8 +1148,6 @@ Przypomnienia o miejscu włączysz w Ustawieniach
 Sijaintimuistutukset voit ottaa käyttöön Asetuksissa
 Przypomnienie o czekającej paczce
 Muistutus odottavasta paketista
-Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
-Muistutus odottavista paketeista, kun palaat kotiin. Alueita valvoo järjestelmä: sovellus ei seuraa sijaintiasi eikä sen tarvitse olla auki. Tarkan sijainnin käyttöoikeus ”Appia käytettäessä” riittää, ja voit halutessasi valita vaihtoehdon ”Aina”. Kun paketti on noudettu, muistutus poistuu seuraavan tarkistuksen yhteydessä. Kotiosoitteesi pysyy vain tässä laitteessa.
 Przypomnienie o terminie odbioru
 Muistutus noutoajan päättymisestä
 Przypomnienie, gdy znajdziesz się w pobliżu punktu, w którym czeka paczka. Położenie punktu podają InPost, DHL, DPD i Allegro. Przy jeździe samochodem wybierz większą odległość, bo system zauważa wjazd w okolicę z opóźnieniem.
@@ -1154,6 +1156,8 @@ Przypomnij przed terminem
 Muistuta ennen määräaikaa
 Przypomnij przed wygaśnięciem buildu
 Muistuta ennen version vanhenemista
+Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych miejsc. Adresy zostają tylko na tym urządzeniu.
+Muistutamme odottavista paketeista, kun saavut johonkin tallennetuista paikoista. Osoitteet säilyvät vain tällä laitteella.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Pidä Koti-valikon tyhjää kohtaa painettuna.
 Przywróć zakupy
@@ -1344,6 +1348,8 @@ Termin odbioru minął
 Noutoaika päättynyt
 Test połączeń
 Yhteystesti
+To miejsce jest już na liście.
+Paikka on jo luettelossa.
 To nie jest paczka udostępniona z Multi Parcels.
 Tämä ei ole Multi Parcels -sovelluksesta jaettu paketti.
 To przykładowa paczka. Dotknij jej, żeby przesunąć ją do następnego etapu.
@@ -1418,6 +1424,8 @@ Upłynął termin odbioru paczki magazynowanej
 Säilytetyn paketin noutoaika päättynyt
 Ustalam Twoją pozycję…
 Määritetään sijaintiasi…
+Ustaw przypomnienia w domu i w pracy.
+Aseta muistutuksia kotiin ja töihin.
 Ustawienia
 Asetukset
 Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
@@ -1486,12 +1494,14 @@ W transporcie
 Kuljetuksessa
 W trasie
 Matkalla
-W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
-Ilmaisversioon sisältyy 1 puhelinnumero, 3 integraatiota ja sijaintimuistutukset.
+W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
+Ilmaisversiossa ensimmäinen paikka on käytössä. Muut paikat säilyvät tallessa.
 Warunki użytkowania
 Käyttöehdot
 Wersja
 Versio
+Wersja bezpłatna obejmuje 1 numer telefonu, 3 integracje, 1 zapisane miejsce i przypomnienia przy punktach odbioru.
+Ilmaisversioon sisältyy 1 puhelinnumero, 3 integraatiota, 1 tallennettu paikka ja muistutukset noutopisteiden lähellä.
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
 Widgetti näyttää saman kuin lista ”Aktiiviset”: ei kätkettyjä paketteja eikä pois päältä olevien numeroiden paketteja.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
@@ -1502,8 +1512,8 @@ Więcej
 Lisätoiminnot
 Więcej niż 3 integracje
 Yli 3 integraatiota
-Więcej numerów telefonu i integracji
-Lisää puhelinnumeroita ja integraatioita
+Więcej numerów, integracji i zapisanych miejsc
+Lisää numeroita, integraatioita ja tallennettuja paikkoja
 Wpisz kod z SMS-a
 Kirjoita SMS-koodi
 Wpisz numer przesyłki
@@ -1560,6 +1570,8 @@ Wymagane ponowne logowanie
 Uusi kirjautuminen vaaditaan
 Wypróbuj za darmo przez 14 dni
 Kokeile 14 päivää ilmaiseksi
+Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.
+Tarkka sijainti sovellusta käytettäessä riittää. Lupa ”Aina” on valinnainen.
 Wysyłam
 Lähetän
 Wysyłam polecenie do %@…
@@ -1648,6 +1660,8 @@ Zamówienie złożone
 Tilaus tehty
 Zapisana pozycja
 Tallennettu sijainti
+Zapisane miejsca
+Tallennetut paikat
 Zapisane miejsce
 Tallennettu paikka
 Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów. „WWW” to strona przewoźnika otwarta do śledzenia po numerze.
@@ -1782,6 +1796,8 @@ grudnia
 joulukuuta
 iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
 iCloudiin tallennetaan numerot, omat nimet, asetukset, tililista ja käsin lisätyt paketit. Istuntotunnukset eivät koskaan poistu tämän laitteen avainnipusta, joten uudessa puhelimessa sinun täytyy kirjautua kuljetusyhtiöiden tileille uudelleen.
+iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
+iOS seuraa aluetta myös sovelluksen ollessa suljettuna. Tarkan sijainnin käyttö sovellusta käytettäessä riittää. Voit halutessasi valita myös ”Aina”.
 inny adres tokenów: %@
 tunnusosoite muuttunut: %@
 jutro

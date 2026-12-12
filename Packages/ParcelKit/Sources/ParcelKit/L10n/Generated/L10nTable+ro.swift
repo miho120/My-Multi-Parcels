@@ -92,8 +92,6 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Aplicația nu are acces la localizare, așa că nu poate verifica dacă sunteți lângă locker.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Aplicația nu are acces la localizare. Activați-l în configurările sistemului sau introduceți adresa.
-Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Aplicația vă reamintește de coletul care așteaptă când sunteți în apropierea punctului de ridicare sau când ajungeți acasă.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Aplicația folosește limba telefonului, iar dacă nu o cunoaște, engleza.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -258,6 +256,8 @@ Dodaj
 Adăugați
 Dodaj do moich paczek
 Adăugați la coletele mele
+Dodaj miejsce
+Adăugați un loc
 Dodaj numer
 Adăugați număr
 Dodaj numer i zaloguj się do przewoźnika.
@@ -302,6 +302,8 @@ Doręczono
 Livrat
 Dostaniesz powiadomienie, gdy kurier wyjedzie, paczka trafi do automatu albo kończy się termin odbioru.
 Primiți o notificare când curierul pornește spre dvs., când coletul ajunge în locker sau când se apropie termenul de ridicare.
+Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.
+Vei primi un memento în apropierea unui punct de ridicare sau a unui loc ales de tine. Adresele salvate rămân pe acest dispozitiv.
 Dostarczona
 Livrat
 Dostawa: %@
@@ -348,6 +350,8 @@ GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS a respins autentificarea (%@) - încercați din nou
 Gdy aplikacja jest otwarta
 Când aplicația este deschisă
+Gdy dotrę na miejsce
+Când ajung
 Gotowa do odbioru
 Gata de ridicare
 Gotowa do odbioru w automacie
@@ -442,6 +446,8 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Mai multe numere deodată: personal, de serviciu, al familiei
 Kilka numerów, jedna lista
 Mai multe numere, o singură listă
+Kilka zapisanych miejsc
+Mai multe locuri salvate
 Klucz API DHL został odrzucony
 Cheia API DHL a fost respinsă
 Klucze API
@@ -604,6 +610,8 @@ Nawiguj w aplikacji
 Navigați cu
 Nazwa
 Nume
+Nazwa miejsca
+Numele locului
 Nazwa paczki
 Numele coletului
 Nazwa pojawia się przy paczkach jako znacznik z kolorową kropką.
@@ -806,8 +814,8 @@ Odebrana w punkcie
 Ridicat de la punct
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Ridicat. Coletul trece în istoric și nu mai aglomerează lista.
-Odległość od domu
-Distanța față de casă
+Odległość od miejsca
+Distanța față de loc
 Odległość od punktu
 Distanța față de punct
 Odmowa przyjęcia
@@ -826,8 +834,6 @@ Ogranicz animacje
 Reduceți animațiile
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Ferestrele sistemului (permisiuni, foaia de partajare) folosesc limba aleasă pentru aplicație în Configurările iPhone-ului.
-Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
-Zonele sunt urmărite de sistem: aplicația nu vă urmărește poziția. Adresa de acasă rămâne doar pe acest dispozitiv.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Opțional. Datele aplicației de pe developer.ups.com (produsul Tracking). UPS le oferă doar celor care au un număr de cont de expeditor.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -950,8 +956,6 @@ Po 5 minutach
 După 5 minute
 Po minucie
 După 1 minut
-Po powrocie do domu
-La întoarcerea acasă
 Po wyłączeniu zamiast logo przewoźnika zobaczysz kafelek z jego skrótem. Zmiana jest widoczna po ponownym otwarciu ekranu.
 Dacă dezactivați opțiunea, în locul siglei transportatorului veți vedea o casetă cu abrevierea lui. Schimbarea se vede după redeschiderea ecranului.
 Pobranie
@@ -1144,8 +1148,6 @@ Przypomnienia o miejscu włączysz w Ustawieniach
 Reamintirile după loc le activați în Configurări
 Przypomnienie o czekającej paczce
 Reamintire despre coletul care așteaptă
-Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
-Reamintire despre coletele care așteaptă, când ajungeți acasă. Zonele sunt urmărite de sistem: aplicația nu vă urmărește poziția și nu trebuie să fie deschisă. Este suficient accesul la localizarea exactă „La utilizarea aplicației”, iar „Întotdeauna” îl puteți acorda dacă preferați. După ridicarea coletului, reamintirea dispare la următoarea verificare a coletelor. Adresa de acasă rămâne doar pe acest dispozitiv.
 Przypomnienie o terminie odbioru
 Reamintire pentru termenul de ridicare
 Przypomnienie, gdy znajdziesz się w pobliżu punktu, w którym czeka paczka. Położenie punktu podają InPost, DHL, DPD i Allegro. Przy jeździe samochodem wybierz większą odległość, bo system zauważa wjazd w okolicę z opóźnieniem.
@@ -1154,6 +1156,8 @@ Przypomnij przed terminem
 Reamintiți-mi înainte de termen
 Przypomnij przed wygaśnięciem buildu
 Reamintiți-mi înainte de expirarea buildului
+Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych miejsc. Adresy zostają tylko na tym urządzeniu.
+Vă reamintim de coletele care așteaptă când ajungeți într-unul dintre locurile salvate. Adresele rămân doar pe acest dispozitiv.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Țineți apăsat pe o zonă goală de pe ecranul principal.
 Przywróć zakupy
@@ -1344,6 +1348,8 @@ Termin odbioru minął
 Termenul de ridicare a expirat
 Test połączeń
 Testul conexiunilor
+To miejsce jest już na liście.
+Acest loc este deja în listă.
 To nie jest paczka udostępniona z Multi Parcels.
 Acesta nu este un colet partajat din Multi Parcels.
 To przykładowa paczka. Dotknij jej, żeby przesunąć ją do następnego etapu.
@@ -1418,6 +1424,8 @@ Upłynął termin odbioru paczki magazynowanej
 Termenul de ridicare a coletului depozitat a expirat
 Ustalam Twoją pozycję…
 Se determină poziția…
+Ustaw przypomnienia w domu i w pracy.
+Configurați reamintiri acasă și la serviciu.
 Ustawienia
 Configurări
 Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
@@ -1486,12 +1494,14 @@ W transporcie
 În tranzit
 W trasie
 Pe traseu
-W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
-Versiunea gratuită include 1 număr de telefon, 3 integrări și reamintiri după loc.
+W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
+În versiunea gratuită este activ primul loc. Celelalte rămân salvate.
 Warunki użytkowania
 Condiții de utilizare
 Wersja
 Versiune
+Wersja bezpłatna obejmuje 1 numer telefonu, 3 integracje, 1 zapisane miejsce i przypomnienia przy punktach odbioru.
+Versiunea gratuită include 1 număr de telefon, 3 integrări, 1 loc salvat și reamintiri în apropierea punctelor de ridicare.
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
 Widgetul afișează același lucru ca lista „Active”: fără coletele ascunse și fără cele de pe numerele dezactivate.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
@@ -1502,8 +1512,8 @@ Więcej
 Mai multe
 Więcej niż 3 integracje
 Peste 3 integrări
-Więcej numerów telefonu i integracji
-Mai multe numere de telefon și integrări
+Więcej numerów, integracji i zapisanych miejsc
+Mai multe numere, integrări și locuri salvate
 Wpisz kod z SMS-a
 Introduceți codul din SMS
 Wpisz numer przesyłki
@@ -1560,6 +1570,8 @@ Wymagane ponowne logowanie
 Reautentificare necesară
 Wypróbuj za darmo przez 14 dni
 Încercați gratuit timp de 14 zile
+Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.
+Este suficientă localizarea precisă în timpul utilizării aplicației. Permisiunea „Întotdeauna” este opțională.
 Wysyłam
 Trimit
 Wysyłam polecenie do %@…
@@ -1648,6 +1660,8 @@ Zamówienie złożone
 Comandă plasată
 Zapisana pozycja
 Poziție salvată
+Zapisane miejsca
+Locuri salvate
 Zapisane miejsce
 Loc salvat
 Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów. „WWW” to strona przewoźnika otwarta do śledzenia po numerze.
@@ -1782,6 +1796,8 @@ grudnia
 decembrie
 iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
 iCloud păstrează numerele, aliasurile, configurările, lista de conturi și coletele adăugate manual. Tokenurile de autentificare nu părăsesc niciodată portcheiul acestui dispozitiv, așa că pe un telefon nou vă autentificați din nou la transportatori.
+iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
+iOS monitorizează zona chiar și când aplicația este închisă. Este suficient accesul la localizarea precisă în timpul utilizării aplicației. Poți alege și „Întotdeauna”.
 inny adres tokenów: %@
 altă adresă pentru tokenuri: %@
 jutro

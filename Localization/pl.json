@@ -61,8 +61,8 @@
   "system": {
     "CFBundleDisplayName": "Multi Parcels",
     "NSFaceIDUsageDescription": "Multi Parcels używa Face ID, żeby aplikację z kodami odbioru paczek mogła otworzyć tylko uprawniona osoba.",
-    "NSLocationAlwaysAndWhenInUseUsageDescription": "Ze zgodą „Zawsze” Multi Parcels może przypominać o czekających paczkach w pobliżu punktu odbioru albo po powrocie do domu także wtedy, gdy aplikacja nie jest otwarta. Pozycję odczytuje tylko przy zdalnym otwieraniu skrytki i przy zapisywaniu miejsca „dom”.",
-    "NSLocationWhenInUseUsageDescription": "Multi Parcels używa lokalizacji, żeby zdalnie otworzyć skrytkę dopiero wtedy, gdy stoisz przy automacie, oraz żeby przypomnieć o czekających paczkach w pobliżu punktu odbioru albo po powrocie do domu.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "Zgoda „Zawsze” pozwala Multi Parcels korzystać z lokalizacji w tle przy przypomnieniach w pobliżu punktu odbioru lub zapisanego miejsca. Okolic pilnuje iOS. Zgoda jest opcjonalna.",
+    "NSLocationWhenInUseUsageDescription": "Multi Parcels używa lokalizacji, żeby sprawdzić, czy jesteś przy automacie przed otwarciem skrytki, zapisać miejsce na mapie i ustawić przypomnienia o odbiorze paczek.",
     "Odśwież paczki": "Odśwież paczki",
     "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach."
   }

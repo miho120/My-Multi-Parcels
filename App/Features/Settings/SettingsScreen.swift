@@ -211,7 +211,10 @@ struct SettingsScreen: View {
         case .places:
             var parts: [String] = []
             if settings.nearPickupReminderEnabled { parts.append(L("Punkt odbioru")) }
-            if settings.homeReminderEnabled { parts.append(L("Dom")) }
+            if settings.homeReminderEnabled {
+                let active = store.savedPlaces.filter { store.canUsePlace($0.id) }
+                parts.append(contentsOf: active.map(\.displayName))
+            }
             return parts.isEmpty ? L("Wyłączone") : parts.joined(separator: ", ")
         case .list:
             return L("Doręczone, terminy, historia")

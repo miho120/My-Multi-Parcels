@@ -167,9 +167,9 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var nearPickupReminderEnabled: Bool = false
     /// Promień „w pobliżu punktu odbioru”, w metrach.
     public var nearPickupRadius: Int = 500
-    /// Przypomnienie o czekających paczkach po powrocie do domu (miejsce „dom” jest zapisane tylko na urządzeniu).
+    /// Przypomnienie o czekających paczkach w miejscach zapisanych na urządzeniu.
     public var homeReminderEnabled: Bool = false
-    /// Promień „jestem w domu”, w metrach.
+    /// Promień pierwszego miejsca ze starszych wersji. Nowe miejsca mają własne promienie.
     public var homeRadius: Int = 200
     /// Aplikacja otwierana przyciskiem „Nawiguj” (`NavigationApp.rawValue`); pusty tekst — pytaj za każdym razem.
     public var navigationApp: String = NavigationChoice.askEveryTime
@@ -235,14 +235,24 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public static let homeRadiusOptions: [Int] = [100, 150, 200, 300, 400, 500, 750, 1000, 1500, 2000]
 }
 
-/// Miejsce zapisane wyłącznie na tym urządzeniu (dom): nie trafia do iCloud ani do eksportu konfiguracji.
-public struct SavedPlace: Codable, Equatable, Sendable {
+/// Miejsce zapisane wyłącznie na tym urządzeniu, poza iCloud i eksportem konfiguracji.
+public struct SavedPlace: Codable, Equatable, Identifiable, Sendable {
+    public let id: String
+    public var name: String
+    /// Pusta nazwa oznacza dom ze starszej wersji. Tłumaczenie podąża za językiem aplikacji.
+    public var displayName: String { name.nilIfBlank ?? L("Dom") }
+    public var radius: Int
     public var location: GeoPoint
+    var isValid: Bool { id.nilIfBlank != nil && location.isValid && (100...2000).contains(radius) }
     /// Opis do pokazania w ustawieniach (adres albo „bieżąca lokalizacja”).
     public var label: String?
     public var savedAt: Date
 
-    public init(location: GeoPoint, label: String? = nil, savedAt: Date) {
+    public init(location: GeoPoint, label: String? = nil, savedAt: Date, id: String = UUID().uuidString,
+                name: String = "", radius: Int = 200) {
+        self.id = id
+        self.name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        self.radius = radius
         self.location = location
         self.label = label?.nilIfBlank
         self.savedAt = savedAt

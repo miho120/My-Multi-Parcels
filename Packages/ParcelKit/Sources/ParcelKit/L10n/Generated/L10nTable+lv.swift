@@ -92,8 +92,6 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Lietotnei nav piekļuves atrašanās vietai, tāpēc tā nevar pārbaudīt, vai stāvat pie pakomāta.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Lietotnei nav piekļuves atrašanās vietai. Ieslēdziet to sistēmas iestatījumos vai ievadiet adresi.
-Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Lietotne atgādinās par gaidošu paku, kad būsiet saņemšanas punkta tuvumā vai atgriezīsieties mājās.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Lietotne izmanto tālruņa valodu, bet, ja tā netiek atbalstīta, angļu valodu.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -258,6 +256,8 @@ Dodaj
 Pievienot
 Dodaj do moich paczek
 Pievienot manām pakām
+Dodaj miejsce
+Pievienot vietu
 Dodaj numer
 Pievienot numuru
 Dodaj numer i zaloguj się do przewoźnika.
@@ -302,6 +302,8 @@ Doręczono
 Piegādāta
 Dostaniesz powiadomienie, gdy kurier wyjedzie, paczka trafi do automatu albo kończy się termin odbioru.
 Saņemsiet paziņojumu, kad kurjers izbrauks, paka nonāks pakomātā vai tuvosies saņemšanas termiņa beigas.
+Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.
+Saņemsi atgādinājumu saņemšanas punkta vai izvēlētās vietas tuvumā. Saglabātās adreses paliek šajā ierīcē.
 Dostarczona
 Piegādāta
 Dostawa: %@
@@ -348,6 +350,8 @@ GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS noraidīja pierakstīšanos (%@) - mēģiniet vēlreiz
 Gdy aplikacja jest otwarta
 Kad lietotne ir atvērta
+Gdy dotrę na miejsce
+Kad ieradīšos
 Gotowa do odbioru
 Gatava saņemšanai
 Gotowa do odbioru w automacie
@@ -442,6 +446,8 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Vairāki numuri reizē: privātais, darba, ģimenes
 Kilka numerów, jedna lista
 Vairāki numuri, viens saraksts
+Kilka zapisanych miejsc
+Vairākas saglabātas vietas
 Klucz API DHL został odrzucony
 DHL API atslēga tika noraidīta
 Klucze API
@@ -604,6 +610,8 @@ Nawiguj w aplikacji
 Navigēt ar
 Nazwa
 Nosaukums
+Nazwa miejsca
+Vietas nosaukums
 Nazwa paczki
 Pakas nosaukums
 Nazwa pojawia się przy paczkach jako znacznik z kolorową kropką.
@@ -806,8 +814,8 @@ Odebrana w punkcie
 Saņemta punktā
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Saņemta. Paka pāriet uz vēsturi un nepiesārņo sarakstu.
-Odległość od domu
-Attālums no mājām
+Odległość od miejsca
+Attālums no vietas
 Odległość od punktu
 Attālums no punkta
 Odmowa przyjęcia
@@ -826,8 +834,6 @@ Ogranicz animacje
 Samazināt animācijas
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Sistēmas logi (atļaujas, kopīgošanas lapa) izmanto valodu, kas lietotnei iestatīta iPhone iestatījumos.
-Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
-Apkaimes uzrauga sistēma: lietotne neizseko jūsu atrašanās vietu. Māju adrese paliek tikai šajā ierīcē.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Neobligāti. Lietotnes dati no developer.ups.com (produkts Tracking). UPS tos izsniedz tikai tiem, kam ir sūtītāja konta numurs.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -950,8 +956,6 @@ Po 5 minutach
 Pēc 5 minūtēm
 Po minucie
 Pēc 1 minūtes
-Po powrocie do domu
-Atgriežoties mājās
 Po wyłączeniu zamiast logo przewoźnika zobaczysz kafelek z jego skrótem. Zmiana jest widoczna po ponownym otwarciu ekranu.
 Ja izslēgts, pārvadātāja logotipa vietā redzēsiet lauciņu ar tā saīsinājumu. Izmaiņas būs redzamas, kad atvērsiet ekrānu no jauna.
 Pobranie
@@ -1144,8 +1148,6 @@ Przypomnienia o miejscu włączysz w Ustawieniach
 Vietas atgādinājumus var ieslēgt Iestatījumos
 Przypomnienie o czekającej paczce
 Atgādinājums par gaidošu paku
-Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
-Atgādinājums par gaidošajām pakām, kad atgriežaties mājās. Apkaimes uzrauga sistēma: lietotne neizseko jūsu atrašanās vietu, un tai nav jābūt atvērtai. Pietiek ar precīzas atrašanās vietas atļauju „Lietotnes lietošanas laikā”, bet, ja vēlaties, varat piešķirt „Vienmēr”. Pēc pakas saņemšanas atgādinājums pazūd nākamajā paku pārbaudē. Māju adrese paliek tikai šajā ierīcē.
 Przypomnienie o terminie odbioru
 Atgādinājums par saņemšanas termiņu
 Przypomnienie, gdy znajdziesz się w pobliżu punktu, w którym czeka paczka. Położenie punktu podają InPost, DHL, DPD i Allegro. Przy jeździe samochodem wybierz większą odległość, bo system zauważa wjazd w okolicę z opóźnieniem.
@@ -1154,6 +1156,8 @@ Przypomnij przed terminem
 Atgādināt pirms termiņa
 Przypomnij przed wygaśnięciem buildu
 Atgādināt pirms būvējuma termiņa beigām
+Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych miejsc. Adresy zostają tylko na tym urządzeniu.
+Kad ieradīsieties kādā no saglabātajām vietām, atgādināsim par gaidošajām pakām. Adreses paliek tikai šajā ierīcē.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Pieskarieties tukšai vietai sākuma ekrānā un turiet.
 Przywróć zakupy
@@ -1344,6 +1348,8 @@ Termin odbioru minął
 Saņemšanas termiņš beidzies
 Test połączeń
 Savienojumu tests
+To miejsce jest już na liście.
+Šī vieta jau ir sarakstā.
 To nie jest paczka udostępniona z Multi Parcels.
 Šī nav no Multi Parcels kopīgota paka.
 To przykładowa paczka. Dotknij jej, żeby przesunąć ją do następnego etapu.
@@ -1418,6 +1424,8 @@ Upłynął termin odbioru paczki magazynowanej
 Glabātās pakas saņemšanas termiņš beidzies
 Ustalam Twoją pozycję…
 Nosaka jūsu atrašanās vietu…
+Ustaw przypomnienia w domu i w pracy.
+Iestatiet atgādinājumus mājās un darbā.
 Ustawienia
 Iestatījumi
 Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
@@ -1486,12 +1494,14 @@ W transporcie
 Transportēšanā
 W trasie
 Maršrutā
-W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
-Bezmaksas versijā ir 1 tālruņa numurs, 3 integrācijas un vietas atgādinājumi.
+W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
+Bezmaksas versijā ir aktīva pirmā vieta. Pārējās vietas paliek saglabātas.
 Warunki użytkowania
 Lietošanas noteikumi
 Wersja
 Versija
+Wersja bezpłatna obejmuje 1 numer telefonu, 3 integracje, 1 zapisane miejsce i przypomnienia przy punktach odbioru.
+Bezmaksas versijā ir 1 tālruņa numurs, 3 integrācijas, 1 saglabāta vieta un atgādinājumi saņemšanas punktu tuvumā.
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
 Logrīks rāda to pašu, ko saraksts „Aktīvās”: bez paslēptajām pakām un pakām no izslēgtiem numuriem.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
@@ -1502,8 +1512,8 @@ Więcej
 Vairāk
 Więcej niż 3 integracje
 Vairāk nekā 3 integrācijas
-Więcej numerów telefonu i integracji
-Vairāk tālruņa numuru un integrāciju
+Więcej numerów, integracji i zapisanych miejsc
+Vairāk numuru, integrāciju un saglabātu vietu
 Wpisz kod z SMS-a
 Ievadiet kodu no SMS
 Wpisz numer przesyłki
@@ -1560,6 +1570,8 @@ Wymagane ponowne logowanie
 Jāpierakstās vēlreiz
 Wypróbuj za darmo przez 14 dni
 Izmēģiniet 14 dienas bez maksas
+Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.
+Pietiek ar precīzu atrašanās vietu lietotnes izmantošanas laikā. Atļauja „Vienmēr” nav obligāta.
 Wysyłam
 Sūtu
 Wysyłam polecenie do %@…
@@ -1648,6 +1660,8 @@ Zamówienie złożone
 Pasūtījums veikts
 Zapisana pozycja
 Saglabātā pozīcija
+Zapisane miejsca
+Saglabātās vietas
 Zapisane miejsce
 Saglabātā vieta
 Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów. „WWW” to strona przewoźnika otwarta do śledzenia po numerze.
@@ -1782,6 +1796,8 @@ grudnia
 decembris
 iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
 iCloud glabā numurus, nosaukumus, iestatījumus, kontu sarakstu un manuāli pievienotās pakas. Pierakstīšanās marķieri nekad neatstāj šīs ierīces atslēgu ķēdi, tāpēc jaunā tālrunī pie pārvadātājiem būs jāpierakstās vēlreiz.
+iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
+iOS uzrauga apkārtni arī tad, kad lietotne ir aizvērta. Pietiek ar piekļuvi precīzai atrašanās vietai lietotnes izmantošanas laikā. Ja vēlies, vari izvēlēties arī “Vienmēr”.
 inny adres tokenów: %@
 cita marķieru adrese: %@
 jutro

@@ -92,8 +92,6 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Η εφαρμογή δεν έχει πρόσβαση στην τοποθεσία, επομένως δεν μπορεί να ελέγξει αν βρίσκεστε στο locker.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Η εφαρμογή δεν έχει πρόσβαση στην τοποθεσία. Ενεργοποιήστε την στις ρυθμίσεις συστήματος ή εισαγάγετε διεύθυνση.
-Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Η εφαρμογή θα σας υπενθυμίσει το δέμα που περιμένει όταν βρεθείτε κοντά στο σημείο παραλαβής ή επιστρέψετε σπίτι.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Η εφαρμογή χρησιμοποιεί τη γλώσσα του τηλεφώνου και, αν δεν την υποστηρίζει, τα Αγγλικά.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -258,6 +256,8 @@ Dodaj
 Προσθήκη
 Dodaj do moich paczek
 Προσθήκη στα δέματά μου
+Dodaj miejsce
+Προσθήκη τοποθεσίας
 Dodaj numer
 Προσθήκη αριθμού
 Dodaj numer i zaloguj się do przewoźnika.
@@ -302,6 +302,8 @@ Doręczono
 Παραδόθηκε
 Dostaniesz powiadomienie, gdy kurier wyjedzie, paczka trafi do automatu albo kończy się termin odbioru.
 Θα λάβετε γνωστοποίηση όταν ξεκινήσει ο διανομέας, όταν το δέμα φτάσει στο locker ή όταν λήγει η προθεσμία παραλαβής.
+Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.
+Θα λάβεις υπενθύμιση κοντά σε σημείο παραλαβής ή σε μέρος που επιλέγεις. Οι αποθηκευμένες διευθύνσεις μένουν σε αυτή τη συσκευή.
 Dostarczona
 Παραδόθηκε
 Dostawa: %@
@@ -348,6 +350,8 @@ GLS odrzucił logowanie (%@) — spróbuj ponownie
 Η GLS απέρριψε τη σύνδεση (%@) - δοκιμάστε ξανά
 Gdy aplikacja jest otwarta
 Όταν η εφαρμογή είναι ανοιχτή
+Gdy dotrę na miejsce
+Κατά την άφιξή μου
 Gotowa do odbioru
 Έτοιμο για παραλαβή
 Gotowa do odbioru w automacie
@@ -442,6 +446,8 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Πολλοί αριθμοί μαζί: προσωπικός, επαγγελματικός, οικογενειακός
 Kilka numerów, jedna lista
 Πολλοί αριθμοί, μία λίστα
+Kilka zapisanych miejsc
+Πολλές αποθηκευμένες τοποθεσίες
 Klucz API DHL został odrzucony
 Το κλειδί API της DHL απορρίφθηκε
 Klucze API
@@ -604,6 +610,8 @@ Nawiguj w aplikacji
 Πλοήγηση με
 Nazwa
 Όνομα
+Nazwa miejsca
+Όνομα τοποθεσίας
 Nazwa paczki
 Όνομα δέματος
 Nazwa pojawia się przy paczkach jako znacznik z kolorową kropką.
@@ -806,8 +814,8 @@ Odebrana w punkcie
 Παραλήφθηκε από το σημείο
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Παραλήφθηκε. Το δέμα περνά στο ιστορικό και δεν γεμίζει τη λίστα.
-Odległość od domu
-Απόσταση από το σπίτι
+Odległość od miejsca
+Απόσταση από την τοποθεσία
 Odległość od punktu
 Απόσταση από το σημείο
 Odmowa przyjęcia
@@ -826,8 +834,6 @@ Ogranicz animacje
 Μείωση κίνησης
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Τα παράθυρα του συστήματος (άδειες, φύλλο κοινής χρήσης) εμφανίζονται στη γλώσσα που έχει οριστεί για την εφαρμογή στις Ρυθμίσεις του iPhone.
-Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
-Τις περιοχές τις παρακολουθεί το σύστημα: η εφαρμογή δεν παρακολουθεί τη θέση σας. Η διεύθυνση του σπιτιού μένει μόνο σε αυτήν τη συσκευή.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Προαιρετικά. Στοιχεία εφαρμογής από το developer.ups.com (προϊόν Tracking). Η UPS τα δίνει μόνο σε όσους έχουν αριθμό λογαριασμού αποστολέα.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -950,8 +956,6 @@ Po 5 minutach
 Μετά από 5 λεπτά
 Po minucie
 Μετά από 1 λεπτό
-Po powrocie do domu
-Όταν επιστρέφετε σπίτι
 Po wyłączeniu zamiast logo przewoźnika zobaczysz kafelek z jego skrótem. Zmiana jest widoczna po ponownym otwarciu ekranu.
 Αν απενεργοποιηθεί, αντί για το λογότυπο του μεταφορέα θα βλέπετε ένα πλακίδιο με τη συντομογραφία του. Η αλλαγή φαίνεται όταν ανοίξετε ξανά την οθόνη.
 Pobranie
@@ -1144,8 +1148,6 @@ Przypomnienia o miejscu włączysz w Ustawieniach
 Ενεργοποιήστε τις υπενθυμίσεις τοποθεσίας από τις Ρυθμίσεις
 Przypomnienie o czekającej paczce
 Υπενθύμιση για δέμα που περιμένει
-Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
-Υπενθύμιση για τα δέματα που περιμένουν, όταν επιστρέψετε σπίτι. Τις περιοχές τις παρακολουθεί το σύστημα: η εφαρμογή δεν παρακολουθεί τη θέση σας και δεν χρειάζεται να είναι ανοιχτή. Αρκεί η άδεια ακριβούς τοποθεσίας «Κατά τη χρήση της εφαρμογής», ενώ μπορείτε να δώσετε και «Πάντα» αν προτιμάτε. Μετά την παραλαβή του δέματος, η υπενθύμιση εξαφανίζεται στον επόμενο έλεγχο δεμάτων. Η διεύθυνση του σπιτιού μένει μόνο σε αυτήν τη συσκευή.
 Przypomnienie o terminie odbioru
 Υπενθύμιση προθεσμίας παραλαβής
 Przypomnienie, gdy znajdziesz się w pobliżu punktu, w którym czeka paczka. Położenie punktu podają InPost, DHL, DPD i Allegro. Przy jeździe samochodem wybierz większą odległość, bo system zauważa wjazd w okolicę z opóźnieniem.
@@ -1154,6 +1156,8 @@ Przypomnij przed terminem
 Υπενθύμιση πριν από τη λήξη
 Przypomnij przed wygaśnięciem buildu
 Υπενθύμιση πριν από τη λήξη του build
+Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych miejsc. Adresy zostają tylko na tym urządzeniu.
+Θα σας υπενθυμίσουμε τα δέματα που περιμένουν όταν φτάσετε σε μια από τις αποθηκευμένες τοποθεσίες. Οι διευθύνσεις μένουν μόνο σε αυτή τη συσκευή.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Αγγίξτε παρατεταμένα ένα κενό σημείο στην οθόνη Αφετηρίας.
 Przywróć zakupy
@@ -1344,6 +1348,8 @@ Termin odbioru minął
 Η προθεσμία παραλαβής έληξε
 Test połączeń
 Δοκιμή συνδέσεων
+To miejsce jest już na liście.
+Η τοποθεσία υπάρχει ήδη στη λίστα.
 To nie jest paczka udostępniona z Multi Parcels.
 Αυτό δεν είναι κοινόχρηστο δέμα από το Multi Parcels.
 To przykładowa paczka. Dotknij jej, żeby przesunąć ją do następnego etapu.
@@ -1418,6 +1424,8 @@ Upłynął termin odbioru paczki magazynowanej
 Έληξε η προθεσμία παραλαβής του φυλασσόμενου δέματος
 Ustalam Twoją pozycję…
 Εντοπισμός της θέσης σας…
+Ustaw przypomnienia w domu i w pracy.
+Ορίστε υπενθυμίσεις στο σπίτι και στη δουλειά.
 Ustawienia
 Ρυθμίσεις
 Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
@@ -1486,12 +1494,14 @@ W transporcie
 Σε μεταφορά
 W trasie
 Καθ’ οδόν
-W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
-Η δωρεάν έκδοση περιλαμβάνει 1 αριθμό τηλεφώνου, 3 διασυνδέσεις και υπενθυμίσεις τοποθεσίας.
+W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
+Στη δωρεάν έκδοση είναι ενεργή η πρώτη τοποθεσία. Οι υπόλοιπες παραμένουν αποθηκευμένες.
 Warunki użytkowania
 Όροι χρήσης
 Wersja
 Έκδοση
+Wersja bezpłatna obejmuje 1 numer telefonu, 3 integracje, 1 zapisane miejsce i przypomnienia przy punktach odbioru.
+Η δωρεάν έκδοση περιλαμβάνει 1 αριθμό τηλεφώνου, 3 διασυνδέσεις, 1 αποθηκευμένη τοποθεσία και υπενθυμίσεις κοντά σε σημεία παραλαβής.
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
 Το γουίτζετ δείχνει ό,τι και η λίστα «Ενεργά»: χωρίς τα κρυφά δέματα και χωρίς όσα ανήκουν σε απενεργοποιημένους αριθμούς.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
@@ -1502,8 +1512,8 @@ Więcej
 Περισσότερα
 Więcej niż 3 integracje
 Πάνω από 3 διασυνδέσεις
-Więcej numerów telefonu i integracji
-Περισσότεροι αριθμοί τηλεφώνου και διασυνδέσεις
+Więcej numerów, integracji i zapisanych miejsc
+Περισσότεροι αριθμοί, διασυνδέσεις και αποθηκευμένες τοποθεσίες
 Wpisz kod z SMS-a
 Εισαγάγετε τον κωδικό SMS
 Wpisz numer przesyłki
@@ -1560,6 +1570,8 @@ Wymagane ponowne logowanie
 Απαιτείται νέα σύνδεση
 Wypróbuj za darmo przez 14 dni
 Δωρεάν δοκιμή για 14 ημέρες
+Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.
+Αρκεί η ακριβής τοποθεσία κατά τη χρήση της εφαρμογής. Η άδεια «Πάντα» είναι προαιρετική.
 Wysyłam
 Στέλνω
 Wysyłam polecenie do %@…
@@ -1648,6 +1660,8 @@ Zamówienie złożone
 Η παραγγελία υποβλήθηκε
 Zapisana pozycja
 Αποθηκευμένη θέση
+Zapisane miejsca
+Αποθηκευμένες τοποθεσίες
 Zapisane miejsce
 Αποθηκευμένη τοποθεσία
 Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów. „WWW” to strona przewoźnika otwarta do śledzenia po numerze.
@@ -1782,6 +1796,8 @@ grudnia
 Δεκεμβρίου
 iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
 Το iCloud αποθηκεύει τους αριθμούς, τα ψευδώνυμα, τις ρυθμίσεις, τη λίστα λογαριασμών και τα δέματα που προστέθηκαν χειροκίνητα. Τα token σύνδεσης δεν φεύγουν ποτέ από την κλειδοθήκη αυτής της συσκευής: σε νέο τηλέφωνο θα χρειαστεί να συνδεθείτε ξανά στους μεταφορείς.
+iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
+Το iOS παρακολουθεί την περιοχή ακόμα κι όταν η εφαρμογή είναι κλειστή. Αρκεί η πρόσβαση στην ακριβή τοποθεσία κατά τη χρήση της εφαρμογής. Αν θέλεις, μπορείς να επιλέξεις «Πάντα».
 inny adres tokenów: %@
 διαφορετική διεύθυνση token: %@
 jutro

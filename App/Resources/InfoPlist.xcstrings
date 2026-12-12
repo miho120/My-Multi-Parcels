@@ -293,139 +293,139 @@
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "С разрешение „Винаги“ Multi Parcels може да ви напомня за чакащи пратки близо до пункт за получаване или при прибиране у дома дори когато приложението не е отворено. Местоположението се отчита само при дистанционно отваряне на клетка и при запазване на мястото „дом“."
+            "value": "Разрешението „Винаги“ позволява на Multi Parcels да използва местоположението във фонов режим за напомняния близо до пункт за получаване или запазено място. iOS следи тези зони. Разрешението е по избор."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "S oprávněním „Vždy“ může Multi Parcels připomínat čekající zásilky poblíž výdejního místa nebo po návratu domů, i když aplikace není otevřená. Polohu zjišťuje jen při otevírání schránky na dálku a při ukládání místa „domov“."
+            "value": "Oprávnění „Vždy“ umožňuje Multi Parcels používat polohu na pozadí pro připomenutí v blízkosti výdejního nebo uloženého místa. Oblasti sleduje iOS. Toto oprávnění je volitelné."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Med tilladelsen ”Altid” kan Multi Parcels minde dig om ventende pakker, når du er i nærheden af et afhentningssted eller kommer hjem, også når appen ikke er åben. Din position aflæses kun ved fjernåbning af et rum, og når du gemmer stedet ”hjem”."
+            "value": "Med tilladelsen ”Altid” kan Multi Parcels bruge din lokalitet i baggrunden til påmindelser i nærheden af et afhentningssted eller et gemt sted. iOS overvåger områderne. Tilladelsen er valgfri."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mit der Erlaubnis „Immer“ kann Multi Parcels dich auch bei geschlossener App an wartende Pakete erinnern, wenn du in der Nähe eines Abholpunkts bist oder nach Hause kommst. Den Standort ruft die App nur beim Fernöffnen eines Fachs und beim Speichern des Orts „Zuhause“ ab."
+            "value": "Mit „Immer“ kann Multi Parcels deinen Standort im Hintergrund für Erinnerungen in der Nähe von Abholpunkten oder gespeicherten Orten verwenden. iOS überwacht die Bereiche. Diese Erlaubnis ist optional."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Με την άδεια «Πάντα», το Multi Parcels μπορεί να σας υπενθυμίζει τα δέματα που περιμένουν όταν βρίσκεστε κοντά σε σημείο παραλαβής ή επιστρέφετε σπίτι, ακόμη και όταν η εφαρμογή δεν είναι ανοιχτή. Διαβάζει τη θέση σας μόνο κατά το άνοιγμα θυρίδας εξ αποστάσεως και κατά την αποθήκευση της τοποθεσίας «σπίτι»."
+            "value": "Με την άδεια «Πάντα», το Multi Parcels μπορεί να χρησιμοποιεί την τοποθεσία σας στο παρασκήνιο για υπενθυμίσεις κοντά σε σημείο παραλαβής ή αποθηκευμένη τοποθεσία. Το iOS παρακολουθεί τις περιοχές. Η άδεια είναι προαιρετική."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "With “Always” access, Multi Parcels can remind you about waiting parcels when you’re near a pickup point or back home, even when the app isn’t open. It only reads your position when opening a compartment remotely and when saving your “home” place."
+            "value": "“Always” lets Multi Parcels use your location in the background for reminders near a pickup point or a saved place. iOS monitors the areas. This permission is optional."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Con el permiso “Siempre”, Multi Parcels puede recordarte los paquetes que te esperan cuando estés cerca de un punto de recogida o al volver a casa, incluso si la app no está abierta. Solo lee tu posición al abrir un compartimento a distancia y al guardar el lugar “casa”."
+            "value": "El permiso “Siempre” permite a Multi Parcels usar tu ubicación en segundo plano para enviarte recordatorios cerca de un punto de recogida o de un lugar guardado. iOS supervisa estas zonas. Este permiso es opcional."
           }
         },
         "et": {
           "stringUnit": {
             "state": "translated",
-            "value": "Loaga „Alati“ saab Multi Parcels ootel pakke meelde tuletada väljastuspunkti lähedal või koju jõudes ka siis, kui rakendus pole avatud. Asukohta loeb rakendus ainult kapi kaugavamisel ja koha „kodu“ salvestamisel."
+            "value": "Loaga „Alati“ saab Multi Parcels kasutada asukohta taustal, et saata meeldetuletusi väljastuspunkti või salvestatud koha lähedal. Piirkondi jälgib iOS. Luba pole kohustuslik."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kun valitset ”Aina”, Multi Parcels voi muistuttaa odottavista paketeista noutopisteen lähellä tai kotiin palatessasi myös silloin, kun sovellus ei ole auki. Sijaintisi luetaan vain, kun avaat lokeron etänä tai tallennat paikan ”koti”."
+            "value": "Lupa ”Aina” antaa Multi Parcelsin käyttää sijaintiasi taustalla muistutuksiin noutopisteen tai tallennetun paikan lähellä. iOS valvoo näitä alueita. Lupa on valinnainen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Avec l’autorisation « Toujours », Multi Parcels peut vous rappeler les colis en attente à proximité d’un point de retrait ou à votre retour au domicile, même lorsque l’app n’est pas ouverte. Votre position n’est lue que lors de l’ouverture à distance d’un casier et de l’enregistrement du lieu « domicile »."
+            "value": "L’autorisation « Toujours » permet à Multi Parcels d’utiliser votre position en arrière-plan pour les rappels près d’un point de retrait ou d’un lieu enregistré. iOS surveille ces zones. Cette autorisation est facultative."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uz dopuštenje „Uvijek” Multi Parcels može podsjećati na pakete koji čekaju u blizini mjesta preuzimanja ili po povratku kući i kad aplikacija nije otvorena. Položaj očitava samo pri daljinskom otvaranju pretinca i pri spremanju mjesta „dom”."
+            "value": "Dopuštenje „Uvijek” aplikaciji Multi Parcels omogućuje upotrebu lokacije u pozadini za podsjetnike u blizini mjesta preuzimanja ili spremljenog mjesta. Ta područja nadzire iOS. Dopuštenje nije obavezno."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A „Mindig” engedéllyel a Multi Parcels akkor is emlékeztetheti a várakozó csomagokra átvételi pont közelében vagy hazaérkezéskor, ha az app nincs megnyitva. A helyzetét csak a rekesz távoli nyitásakor és az „otthon” hely mentésekor olvassa ki."
+            "value": "A „Mindig” engedéllyel a Multi Parcels a háttérben is használhatja a helyzetét, hogy egy átvételi pont vagy mentett hely közelében emlékeztesse. A területeket az iOS figyeli. Az engedély megadása nem kötelező."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Con l’autorizzazione “Sempre”, Multi Parcels può ricordarti i pacchi in attesa quando sei vicino a un punto di ritiro o torni a casa, anche se l’app non è aperta. Legge la posizione solo per aprire lo scomparto da remoto e per salvare il luogo “casa”."
+            "value": "L’autorizzazione “Sempre” consente a Multi Parcels di usare la posizione in background per i promemoria vicino a un punto di ritiro o a un luogo salvato. iOS monitora queste aree. L’autorizzazione è facoltativa."
           }
         },
         "lt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gavusi leidimą „Visada“, „Multi Parcels“ gali priminti apie laukiančias siuntas netoli atsiėmimo punkto arba grįžus namo net tada, kai programa neatidaryta. Buvimo vietą ji nuskaito tik nuotoliu atidarydama skyrelį ir įrašydama vietą „namai“."
+            "value": "Leidimas „Visada“ leidžia „Multi Parcels“ naudoti buvimo vietą fone ir siųsti priminimus netoli atsiėmimo punkto arba įrašytos vietos. Šias zonas stebi „iOS“. Leidimas neprivalomas."
           }
         },
         "lv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ar atļauju „Vienmēr” Multi Parcels var atgādināt par gaidošajām pakām saņemšanas punkta tuvumā vai pēc atgriešanās mājās arī tad, kad lietotne nav atvērta. Atrašanās vietu tā nolasa tikai tad, kad attālināti atverat nodalījumu vai saglabājat vietu „mājas”."
+            "value": "Atļauja „Vienmēr” ļauj Multi Parcels izmantot atrašanās vietu fonā, lai nosūtītu atgādinājumus saņemšanas punkta vai saglabātas vietas tuvumā. Šīs zonas pārrauga iOS. Atļauja nav obligāta."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Met de toestemming ‘Altijd’ kan Multi Parcels je ook als de app niet geopend is herinneren aan pakketten die klaarliggen, wanneer je in de buurt van een afhaalpunt bent of thuiskomt. Je positie wordt alleen gelezen bij het op afstand openen van een kluisje en bij het bewaren van de plek ‘Thuis’."
+            "value": "Met ‘Altijd’ kan Multi Parcels je locatie op de achtergrond gebruiken voor herinneringen in de buurt van een afhaalpunt of een bewaarde plek. iOS bewaakt deze gebieden. Deze toestemming is optioneel."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ze zgodą „Zawsze” Multi Parcels może przypominać o czekających paczkach w pobliżu punktu odbioru albo po powrocie do domu także wtedy, gdy aplikacja nie jest otwarta. Pozycję odczytuje tylko przy zdalnym otwieraniu skrytki i przy zapisywaniu miejsca „dom”."
+            "value": "Zgoda „Zawsze” pozwala Multi Parcels korzystać z lokalizacji w tle przy przypomnieniach w pobliżu punktu odbioru lub zapisanego miejsca. Okolic pilnuje iOS. Zgoda jest opcjonalna."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Com a permissão “Sempre”, o Multi Parcels pode lembrar as encomendas à espera quando estiver perto de um ponto de recolha ou ao chegar a casa, mesmo com a aplicação fechada. Só lê a posição ao abrir remotamente um compartimento e ao guardar o local “casa”."
+            "value": "A permissão “Sempre” permite ao Multi Parcels usar a localização em segundo plano para enviar lembretes perto de um ponto de recolha ou de um local guardado. O iOS monitoriza estas áreas. A permissão é opcional."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cu permisiunea „Întotdeauna”, Multi Parcels vă poate reaminti de coletele care așteaptă atunci când sunteți în apropierea unui punct de ridicare sau când ajungeți acasă, chiar dacă aplicația nu este deschisă. Poziția este citită doar la deschiderea de la distanță a unui compartiment și la salvarea locului „acasă”."
+            "value": "Permisiunea „Întotdeauna” permite aplicației Multi Parcels să utilizeze localizarea în fundal pentru reamintiri în apropierea unui punct de ridicare sau a unui loc salvat. iOS monitorizează zonele. Permisiunea este opțională."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "S povolením „Vždy“ môže Multi Parcels pripomínať čakajúce zásielky v blízkosti výdajného miesta alebo po návrate domov aj vtedy, keď aplikácia nie je otvorená. Polohu zisťuje len pri otváraní schránky na diaľku a pri ukladaní miesta „domov“."
+            "value": "Povolenie „Vždy“ umožňuje aplikácii Multi Parcels používať polohu na pozadí na pripomienky v blízkosti výdajného alebo uloženého miesta. Oblasti sleduje iOS. Toto povolenie je voliteľné."
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Z dovoljenjem »Vedno« vas lahko Multi Parcels opomni na čakajoče pakete v bližini prevzemne točke ali ob vrnitvi domov tudi takrat, ko aplikacija ni odprta. Položaj prebere samo pri odpiranju predala na daljavo in pri shranjevanju lokacije »dom«."
+            "value": "Dovoljenje »Vedno« aplikaciji Multi Parcels omogoča uporabo lokacije v ozadju za opomnike v bližini prevzemne točke ali shranjene lokacije. Območja spremlja iOS. Dovoljenje ni obvezno."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Med ”Alltid” kan Multi Parcels påminna dig om väntande paket när du är nära ett utlämningsställe eller kommer hem, även när appen inte är öppen. Positionen läses bara av när du fjärröppnar en lucka och när du sparar platsen ”hem”."
+            "value": "Med ”Alltid” kan Multi Parcels använda din plats i bakgrunden för påminnelser nära ett utlämningsställe eller en sparad plats. iOS övervakar områdena. Behörigheten är valfri."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Із дозволом «Завжди» Multi Parcels може нагадувати про посилки, що чекають на вас, поблизу пункту видачі або після повернення додому, навіть коли застосунок не відкрито. Місцеперебування зчитується лише під час дистанційного відкриття комірки та збереження місця «дім»."
+            "value": "Дозвіл «Завжди» дає Multi Parcels змогу використовувати геопозицію у фоновому режимі для нагадувань поблизу пункту видачі або збереженого місця. За цими зонами стежить iOS. Цей дозвіл необов’язковий."
           }
         }
       }
@@ -436,139 +436,139 @@
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Multi Parcels използва местоположението, за да отваря клетката дистанционно едва когато сте до автомата, както и за да ви напомня за чакащи пратки близо до пункт за получаване или при прибиране у дома."
+            "value": "Multi Parcels използва местоположението, за да провери дали сте до автомата, преди да отвори клетка, да запази място на картата и да зададе напомняния за получаване на пратки."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Multi Parcels používá polohu, aby bylo možné otevřít schránku na dálku až ve chvíli, kdy stojíte u boxu, a připomenout čekající zásilky poblíž výdejního místa nebo po návratu domů."
+            "value": "Multi Parcels používá polohu k ověření, že jste před otevřením schránky u boxu, k uložení místa na mapě a k nastavení připomenutí vyzvednutí zásilek."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Multi Parcels bruger din lokalitet, så et rum først kan åbnes på afstand, når du står ved pakkeboksen, og til at minde dig om ventende pakker, når du er i nærheden af et afhentningssted eller kommer hjem."
+            "value": "Multi Parcels bruger din lokalitet til at tjekke, om du står ved pakkeboksen, før et rum åbnes, til at gemme et sted på kortet og til at indstille påmindelser om at hente pakker."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Multi Parcels verwendet deinen Standort, um ein Fach erst dann aus der Ferne zu öffnen, wenn du am Automaten stehst, und um dich an wartende Pakete zu erinnern, wenn du in der Nähe eines Abholpunkts bist oder nach Hause kommst."
+            "value": "Multi Parcels prüft anhand deines Standorts vor dem Öffnen eines Fachs, ob du am Automaten bist. Außerdem dient der Standort dazu, einen Ort auf der Karte zu speichern und Abholerinnerungen einzurichten."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Το Multi Parcels χρησιμοποιεί την τοποθεσία για να ανοίγει τη θυρίδα εξ αποστάσεως μόνο όταν βρίσκεστε μπροστά στο locker, καθώς και για να σας υπενθυμίζει τα δέματα που περιμένουν όταν βρίσκεστε κοντά σε σημείο παραλαβής ή επιστρέφετε σπίτι."
+            "value": "Το Multi Parcels χρησιμοποιεί την τοποθεσία σας για να ελέγχει αν βρίσκεστε μπροστά στο locker πριν ανοίξει μια θυρίδα, να αποθηκεύει μια τοποθεσία στον χάρτη και να ορίζει υπενθυμίσεις παραλαβής δεμάτων."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Multi Parcels uses your location to open a compartment remotely only when you’re standing at the parcel locker, and to remind you about waiting parcels when you’re near a pickup point or back home."
+            "value": "Multi Parcels uses your location to check that you’re at the parcel locker before opening a compartment, save a place on the map and set parcel pickup reminders."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Multi Parcels usa tu ubicación para abrir un compartimento a distancia solo cuando estás junto a la taquilla y para recordarte los paquetes que te esperan cuando estés cerca de un punto de recogida o al volver a casa."
+            "value": "Multi Parcels usa tu ubicación para comprobar que estás junto a la taquilla antes de abrir un compartimento, guardar un lugar en el mapa y configurar recordatorios de recogida de paquetes."
           }
         },
         "et": {
           "stringUnit": {
             "state": "translated",
-            "value": "Multi Parcels kasutab asukohta, et avada kapp eemalt alles siis, kui seisad pakiautomaadi juures, ning et tuletada ootel pakke meelde väljastuspunkti lähedal või koju jõudes."
+            "value": "Multi Parcels kasutab asukohta selleks, et enne kapi avamist kontrollida, kas oled pakiautomaadi juures, salvestada koht kaardil ja määrata pakkide kättesaamise meeldetuletusi."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Multi Parcels käyttää sijaintia, jotta lokeron voi avata etänä vasta, kun olet automaatin luona, ja jotta sovellus voi muistuttaa odottavista paketeista noutopisteen lähellä tai kotiin palatessasi."
+            "value": "Multi Parcels tarkistaa sijaintisi avulla, oletko pakettiautomaatilla ennen lokeron avaamista. Sijaintia käytetään myös paikan tallentamiseen kartalle ja pakettien noutomuistutusten asettamiseen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Multi Parcels utilise votre position pour n’ouvrir un casier à distance que lorsque vous êtes devant la consigne, et pour vous rappeler les colis en attente à proximité d’un point de retrait ou à votre retour au domicile."
+            "value": "Multi Parcels utilise votre position pour vérifier que vous êtes devant la consigne avant d’ouvrir un casier, enregistrer un lieu sur la carte et configurer des rappels de retrait de colis."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Multi Parcels koristi lokaciju kako bi pretinac na daljinu otvorio tek kad ste kod paketomata te kako bi vas podsjetio na pakete koji čekaju u blizini mjesta preuzimanja ili po povratku kući."
+            "value": "Multi Parcels koristi lokaciju za provjeru jeste li kod paketomata prije otvaranja pretinca, spremanje mjesta na karti i postavljanje podsjetnika za preuzimanje paketa."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Multi Parcels arra használja a helyzetét, hogy a rekeszt csak akkor nyissa ki távolról, amikor Ön az automatánál áll, valamint hogy emlékeztesse a várakozó csomagokra átvételi pont közelében vagy hazaérkezéskor."
+            "value": "A Multi Parcels a helyzete alapján ellenőrzi a rekesz nyitása előtt, hogy Ön az automatánál áll-e. A helyzetét arra is használja, hogy helyet mentsen a térképen és csomagátvételi emlékeztetőket állítson be."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Multi Parcels usa la posizione per aprire lo scomparto da remoto solo quando sei davanti al locker e per ricordarti i pacchi in attesa quando sei vicino a un punto di ritiro o torni a casa."
+            "value": "Multi Parcels usa la posizione per verificare che tu sia al locker prima di aprire uno scomparto, salvare un luogo sulla mappa e impostare promemoria per il ritiro dei pacchi."
           }
         },
         "lt": {
           "stringUnit": {
             "state": "translated",
-            "value": "„Multi Parcels“ naudoja vietą, kad skyrelį nuotoliu atidarytų tik tada, kai stovite prie paštomato, ir kad primintų apie laukiančias siuntas netoli atsiėmimo punkto arba grįžus namo."
+            "value": "„Multi Parcels“ naudoja vietą, kad prieš atidarydama skyrelį patikrintų, ar esate prie paštomato, įrašytų vietą žemėlapyje ir nustatytų siuntų atsiėmimo priminimus."
           }
         },
         "lv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Multi Parcels izmanto atrašanās vietu, lai attālināti atvērtu nodalījumu tikai tad, kad stāvat pie pakomāta, un lai atgādinātu par gaidošajām pakām saņemšanas punkta tuvumā vai pēc atgriešanās mājās."
+            "value": "Multi Parcels izmanto atrašanās vietu, lai pirms nodalījuma atvēršanas pārbaudītu, vai esat pie pakomāta, saglabātu vietu kartē un iestatītu atgādinājumus par paku saņemšanu."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Multi Parcels gebruikt je locatie om een kluisje pas op afstand te openen als je bij de pakketautomaat staat, en om je te herinneren aan pakketten die klaarliggen wanneer je in de buurt van een afhaalpunt bent of thuiskomt."
+            "value": "Multi Parcels gebruikt je locatie om te controleren of je bij de pakketautomaat staat voordat een kluisje opent, een plek op de kaart te bewaren en herinneringen voor het ophalen van pakketten in te stellen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Multi Parcels używa lokalizacji, żeby zdalnie otworzyć skrytkę dopiero wtedy, gdy stoisz przy automacie, oraz żeby przypomnieć o czekających paczkach w pobliżu punktu odbioru albo po powrocie do domu."
+            "value": "Multi Parcels używa lokalizacji, żeby sprawdzić, czy jesteś przy automacie przed otwarciem skrytki, zapisać miejsce na mapie i ustawić przypomnienia o odbiorze paczek."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Multi Parcels usa a localização para só abrir remotamente um compartimento quando estiver junto ao cacifo e para lembrar as encomendas à espera quando estiver perto de um ponto de recolha ou ao chegar a casa."
+            "value": "O Multi Parcels usa a localização para confirmar que está junto ao cacifo antes de abrir um compartimento, guardar um local no mapa e definir lembretes de recolha de encomendas."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Multi Parcels folosește localizarea pentru a deschide de la distanță un compartiment doar atunci când sunteți lângă locker și pentru a vă reaminti de coletele care așteaptă atunci când sunteți în apropierea unui punct de ridicare sau când ajungeți acasă."
+            "value": "Multi Parcels folosește localizarea pentru a verifica dacă sunteți lângă locker înainte de a deschide un compartiment, pentru a salva un loc pe hartă și pentru a configura reamintiri privind ridicarea coletelor."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Multi Parcels používa polohu, aby schránku na diaľku otvorila až vtedy, keď stojíte pri balíkomate, a aby pripomenula čakajúce zásielky v blízkosti výdajného miesta alebo po návrate domov."
+            "value": "Multi Parcels používa polohu na overenie, či ste pred otvorením schránky pri balíkomate, na uloženie miesta na mape a na nastavenie pripomienok na vyzdvihnutie zásielok."
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Multi Parcels uporablja lokacijo, da predal na daljavo odpre šele, ko stojite pri paketomatu, ter da vas opomni na čakajoče pakete v bližini prevzemne točke ali ob vrnitvi domov."
+            "value": "Multi Parcels uporablja lokacijo za preverjanje, ali ste pri paketomatu pred odpiranjem predala, shranjevanje lokacije na zemljevidu in nastavitev opomnikov za prevzem paketov."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Multi Parcels använder din plats för att fjärröppna luckan först när du står vid paketautomaten, och för att påminna dig om väntande paket när du är nära ett utlämningsställe eller kommer hem."
+            "value": "Multi Parcels använder din plats för att se om du står vid paketautomaten innan en lucka öppnas, spara en plats på kartan och ställa in påminnelser om att hämta paket."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Multi Parcels використовує геолокацію, щоб дистанційно відкривати комірку, лише коли ви стоїте біля поштомата, а також щоб нагадувати про посилки, що чекають на вас, поблизу пункту видачі або після повернення додому."
+            "value": "Multi Parcels використовує геопозицію, щоб перевірити, чи ви біля поштомата, перш ніж відкрити комірку, зберегти місце на карті й налаштувати нагадування про отримання посилок."
           }
         }
       }

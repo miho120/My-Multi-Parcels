@@ -92,8 +92,6 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 L’app n’a pas accès à votre position et ne peut donc pas vérifier que vous êtes devant la consigne.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 L’app n’a pas accès à votre position. Activez l’accès dans les réglages du système ou saisissez l’adresse.
-Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-L’app vous rappelle qu’un colis vous attend quand vous êtes près du point de retrait ou à votre retour au domicile.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 L’app utilise la langue du téléphone ou, si elle n’est pas disponible, l’anglais.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -258,6 +256,8 @@ Dodaj
 Ajouter
 Dodaj do moich paczek
 Ajouter à mes colis
+Dodaj miejsce
+Ajouter un lieu
 Dodaj numer
 Ajouter un numéro
 Dodaj numer i zaloguj się do przewoźnika.
@@ -302,6 +302,8 @@ Doręczono
 Livré
 Dostaniesz powiadomienie, gdy kurier wyjedzie, paczka trafi do automatu albo kończy się termin odbioru.
 Vous recevez une notification quand le livreur part en tournée, quand le colis arrive en consigne ou quand le délai de retrait touche à sa fin.
+Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.
+Vous recevrez un rappel à proximité d’un point de retrait ou d’un lieu de votre choix. Les adresses enregistrées restent sur cet appareil.
 Dostarczona
 Livré
 Dostawa: %@
@@ -348,6 +350,8 @@ GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS a refusé la connexion (%@) : réessayez
 Gdy aplikacja jest otwarta
 Lorsque l’app est ouverte
+Gdy dotrę na miejsce
+À mon arrivée
 Gotowa do odbioru
 Prêt à retirer
 Gotowa do odbioru w automacie
@@ -442,6 +446,8 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Plusieurs numéros à la fois : perso, pro, famille
 Kilka numerów, jedna lista
 Plusieurs numéros, une seule liste
+Kilka zapisanych miejsc
+Plusieurs lieux enregistrés
 Klucz API DHL został odrzucony
 La clé API DHL a été refusée
 Klucze API
@@ -604,6 +610,8 @@ Nawiguj w aplikacji
 Ouvrir l’itinéraire dans
 Nazwa
 Nom
+Nazwa miejsca
+Nom du lieu
 Nazwa paczki
 Nom du colis
 Nazwa pojawia się przy paczkach jako znacznik z kolorową kropką.
@@ -806,8 +814,8 @@ Odebrana w punkcie
 Retiré au point de retrait
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Colis retiré. Il passe dans l’historique et n’encombre plus la liste.
-Odległość od domu
-Distance du domicile
+Odległość od miejsca
+Distance du lieu
 Odległość od punktu
 Distance du point
 Odmowa przyjęcia
@@ -826,8 +834,6 @@ Ogranicz animacje
 Réduire les animations
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Les fenêtres système (autorisations, feuille de partage) utilisent la langue définie pour l’app dans les réglages de l’iPhone.
-Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
-C’est le système qui surveille les zones : l’app ne suit pas votre position. L’adresse du domicile reste uniquement sur cet appareil.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Facultatif. Identifiants d’application de developer.ups.com (produit Tracking) : UPS ne les délivre qu’aux titulaires d’un numéro de compte expéditeur.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -950,8 +956,6 @@ Po 5 minutach
 Après 5 minutes
 Po minucie
 Après 1 minute
-Po powrocie do domu
-De retour au domicile
 Po wyłączeniu zamiast logo przewoźnika zobaczysz kafelek z jego skrótem. Zmiana jest widoczna po ponownym otwarciu ekranu.
 Si l’option est désactivée, une vignette avec l’abréviation du transporteur remplace son logo. Le changement est visible à la réouverture de l’écran.
 Pobranie
@@ -1144,8 +1148,6 @@ Przypomnienia o miejscu włączysz w Ustawieniach
 Activez les rappels selon le lieu dans Réglages
 Przypomnienie o czekającej paczce
 Rappel : colis en attente
-Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
-Rappel des colis en attente quand vous rentrez chez vous. C’est le système qui surveille les zones : l’app ne suit pas votre position et n’a pas besoin d’être ouverte. L’autorisation de position exacte « Lorsque l’app est active » suffit ; vous pouvez accorder « Toujours » si vous préférez. Une fois le colis retiré, le rappel disparaît à la prochaine vérification des colis. L’adresse du domicile reste uniquement sur cet appareil.
 Przypomnienie o terminie odbioru
 Rappel du délai de retrait
 Przypomnienie, gdy znajdziesz się w pobliżu punktu, w którym czeka paczka. Położenie punktu podają InPost, DHL, DPD i Allegro. Przy jeździe samochodem wybierz większą odległość, bo system zauważa wjazd w okolicę z opóźnieniem.
@@ -1154,6 +1156,8 @@ Przypomnij przed terminem
 Rappel avant l’échéance
 Przypomnij przed wygaśnięciem buildu
 Rappel avant l’expiration du build
+Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych miejsc. Adresy zostają tylko na tym urządzeniu.
+Nous vous rappellerons les colis en attente à votre arrivée dans l’un des lieux enregistrés. Les adresses restent uniquement sur cet appareil.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Touchez de façon prolongée une zone vide de l’écran d’accueil.
 Przywróć zakupy
@@ -1344,6 +1348,8 @@ Termin odbioru minął
 Délai de retrait dépassé
 Test połączeń
 Test des connexions
+To miejsce jest już na liście.
+Ce lieu figure déjà dans la liste.
 To nie jest paczka udostępniona z Multi Parcels.
 Ce n’est pas un colis partagé depuis Multi Parcels.
 To przykładowa paczka. Dotknij jej, żeby przesunąć ją do następnego etapu.
@@ -1418,6 +1424,8 @@ Upłynął termin odbioru paczki magazynowanej
 Délai de retrait du colis stocké expiré
 Ustalam Twoją pozycję…
 Localisation en cours…
+Ustaw przypomnienia w domu i w pracy.
+Activez les rappels à la maison et au travail.
 Ustawienia
 Réglages
 Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
@@ -1486,12 +1494,14 @@ W transporcie
 En cours de transport
 W trasie
 En route
-W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
-La version gratuite inclut 1 numéro de téléphone, 3 intégrations et les rappels selon le lieu.
+W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
+Seul le premier lieu est actif dans la version gratuite. Les autres restent enregistrés.
 Warunki użytkowania
 Conditions d’utilisation
 Wersja
 Version
+Wersja bezpłatna obejmuje 1 numer telefonu, 3 integracje, 1 zapisane miejsce i przypomnienia przy punktach odbioru.
+La version gratuite inclut 1 numéro de téléphone, 3 intégrations, 1 lieu enregistré et des rappels près des points de retrait.
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
 Le widget affiche la même chose que la liste « Actifs » : sans les colis masqués ni ceux des numéros désactivés.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
@@ -1502,8 +1512,8 @@ Więcej
 Plus
 Więcej niż 3 integracje
 Plus de 3 intégrations
-Więcej numerów telefonu i integracji
-Plus de numéros de téléphone et d’intégrations
+Więcej numerów, integracji i zapisanych miejsc
+Plus de numéros, d’intégrations et de lieux enregistrés
 Wpisz kod z SMS-a
 Saisissez le code SMS
 Wpisz numer przesyłki
@@ -1560,6 +1570,8 @@ Wymagane ponowne logowanie
 Reconnexion requise
 Wypróbuj za darmo przez 14 dni
 Essayer gratuitement pendant 14 jours
+Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.
+La position exacte lorsque vous utilisez l’app suffit. L’autorisation « Toujours » est facultative.
 Wysyłam
 J’envoie
 Wysyłam polecenie do %@…
@@ -1648,6 +1660,8 @@ Zamówienie złożone
 Commande passée
 Zapisana pozycja
 Position enregistrée
+Zapisane miejsca
+Lieux enregistrés
 Zapisane miejsce
 Lieu enregistré
 Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów. „WWW” to strona przewoźnika otwarta do śledzenia po numerze.
@@ -1782,6 +1796,8 @@ grudnia
 décembre
 iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
 iCloud conserve les numéros, les alias, les réglages, la liste des comptes et les colis ajoutés manuellement. Les jetons de connexion ne quittent jamais le trousseau de cet appareil : sur un nouveau téléphone, vous devrez vous reconnecter aux transporteurs.
+iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
+iOS surveille la zone même si l’app est fermée. L’accès à la position exacte pendant l’utilisation de l’app suffit. Vous pouvez aussi choisir « Toujours ».
 inny adres tokenów: %@
 adresse des jetons différente : %@
 jutro

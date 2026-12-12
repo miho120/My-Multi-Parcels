@@ -92,8 +92,6 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Appen har inte tillgång till din plats och kan därför inte kontrollera att du står vid paketautomaten.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Appen har inte tillgång till din plats. Slå på platsåtkomst i systeminställningarna eller ange en adress.
-Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Appen påminner dig om ett väntande paket när du är nära utlämningsstället eller kommer hem.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Appen använder telefonens språk, eller engelska om språket inte stöds.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -258,6 +256,8 @@ Dodaj
 Lägg till
 Dodaj do moich paczek
 Lägg till bland mina paket
+Dodaj miejsce
+Lägg till plats
 Dodaj numer
 Lägg till nummer
 Dodaj numer i zaloguj się do przewoźnika.
@@ -302,6 +302,8 @@ Doręczono
 Levererat
 Dostaniesz powiadomienie, gdy kurier wyjedzie, paczka trafi do automatu albo kończy się termin odbioru.
 Du får en notis när budet ger sig av, när ett paket kommer till en paketautomat eller när hämttiden håller på att gå ut.
+Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.
+Du får en påminnelse nära ett utlämningsställe eller en plats du väljer. Sparade adresser stannar på den här enheten.
 Dostarczona
 Levererat
 Dostawa: %@
@@ -348,6 +350,8 @@ GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS avvisade inloggningen (%@) - försök igen
 Gdy aplikacja jest otwarta
 När appen är öppen
+Gdy dotrę na miejsce
+När jag kommer fram
 Gotowa do odbioru
 Klart att hämta
 Gotowa do odbioru w automacie
@@ -442,6 +446,8 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Flera nummer samtidigt: privat, jobb, familj
 Kilka numerów, jedna lista
 Flera nummer, en lista
+Kilka zapisanych miejsc
+Flera sparade platser
 Klucz API DHL został odrzucony
 API-nyckeln för DHL avvisades
 Klucze API
@@ -604,6 +610,8 @@ Nawiguj w aplikacji
 Navigera med
 Nazwa
 Namn
+Nazwa miejsca
+Platsens namn
 Nazwa paczki
 Paketnamn
 Nazwa pojawia się przy paczkach jako znacznik z kolorową kropką.
@@ -806,8 +814,8 @@ Odebrana w punkcie
 Hämtat på utlämningsstället
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Hämtat. Paketet flyttas till historiken och skräpar inte ner listan.
-Odległość od domu
-Avstånd från hemmet
+Odległość od miejsca
+Avstånd från platsen
 Odległość od punktu
 Avstånd från stället
 Odmowa przyjęcia
@@ -826,8 +834,6 @@ Ogranicz animacje
 Minska rörelser
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Systemets dialogrutor (behörigheter, delningsbladet) använder det språk som är inställt för appen i Inställningar på iPhone.
-Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
-Systemet bevakar områdena: appen spårar inte din position. Din hemadress sparas bara på den här enheten.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Valfritt. Appuppgifter från developer.ups.com (produkten Tracking). UPS ger dem bara till den som har ett avsändarkontonummer.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -950,8 +956,6 @@ Po 5 minutach
 Efter 5 minuter
 Po minucie
 Efter 1 minut
-Po powrocie do domu
-När du kommer hem
 Po wyłączeniu zamiast logo przewoźnika zobaczysz kafelek z jego skrótem. Zmiana jest widoczna po ponownym otwarciu ekranu.
 När det här är avstängt visas en ruta med transportörens förkortning i stället för logotypen. Ändringen syns när du öppnar skärmen igen.
 Pobranie
@@ -1144,8 +1148,6 @@ Przypomnienia o miejscu włączysz w Ustawieniach
 Platspåminnelser slår du på i Inställningar
 Przypomnienie o czekającej paczce
 Påminnelse om ett väntande paket
-Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
-En påminnelse om väntande paket när du kommer hem. Systemet bevakar områdena: appen spårar inte din position och behöver inte vara öppen. Det räcker med exakt platsinfo och ”När appen används”, men du kan välja ”Alltid” om du föredrar det. När paketet är hämtat försvinner påminnelsen nästa gång paketen uppdateras. Din hemadress sparas bara på den här enheten.
 Przypomnienie o terminie odbioru
 Påminnelse innan hämttiden går ut
 Przypomnienie, gdy znajdziesz się w pobliżu punktu, w którym czeka paczka. Położenie punktu podają InPost, DHL, DPD i Allegro. Przy jeździe samochodem wybierz większą odległość, bo system zauważa wjazd w okolicę z opóźnieniem.
@@ -1154,6 +1156,8 @@ Przypomnij przed terminem
 Påminn i förväg
 Przypomnij przed wygaśnięciem buildu
 Påminn innan bygget går ut
+Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych miejsc. Adresy zostają tylko na tym urządzeniu.
+Vi påminner dig om väntande paket när du kommer till en av dina sparade platser. Adresserna sparas bara på den här enheten.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Håll på ett tomt område på hemskärmen.
 Przywróć zakupy
@@ -1344,6 +1348,8 @@ Termin odbioru minął
 Hämttiden har gått ut
 Test połączeń
 Anslutningstest
+To miejsce jest już na liście.
+Platsen finns redan i listan.
 To nie jest paczka udostępniona z Multi Parcels.
 Det här är inte ett paket som delats från Multi Parcels.
 To przykładowa paczka. Dotknij jej, żeby przesunąć ją do następnego etapu.
@@ -1418,6 +1424,8 @@ Upłynął termin odbioru paczki magazynowanej
 Hämttiden för det lagrade paketet har gått ut
 Ustalam Twoją pozycję…
 Fastställer din position…
+Ustaw przypomnienia w domu i w pracy.
+Ställ in påminnelser hemma och på jobbet.
 Ustawienia
 Inställningar
 Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
@@ -1486,12 +1494,14 @@ W transporcie
 Under transport
 W trasie
 På väg
-W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
-I gratisversionen ingår 1 telefonnummer, 3 integrationer och platspåminnelser.
+W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
+I gratisversionen är den första platsen aktiv. Övriga platser finns kvar.
 Warunki użytkowania
 Användarvillkor
 Wersja
 Version
+Wersja bezpłatna obejmuje 1 numer telefonu, 3 integracje, 1 zapisane miejsce i przypomnienia przy punktach odbioru.
+I gratisversionen ingår 1 telefonnummer, 3 integrationer, 1 sparad plats och påminnelser nära utlämningsställen.
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
 Widgeten visar samma sak som listan ”Aktiva”: utan dolda paket och utan paket från avstängda nummer.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
@@ -1502,8 +1512,8 @@ Więcej
 Mer
 Więcej niż 3 integracje
 Fler än 3 integrationer
-Więcej numerów telefonu i integracji
-Fler telefonnummer och integrationer
+Więcej numerów, integracji i zapisanych miejsc
+Fler nummer, integrationer och sparade platser
 Wpisz kod z SMS-a
 Ange koden från SMS:et
 Wpisz numer przesyłki
@@ -1560,6 +1570,8 @@ Wymagane ponowne logowanie
 Ny inloggning krävs
 Wypróbuj za darmo przez 14 dni
 Prova gratis i 14 dagar
+Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.
+Exakt plats när du använder appen räcker. Behörigheten ”Alltid” är valfri.
 Wysyłam
 Skickar
 Wysyłam polecenie do %@…
@@ -1648,6 +1660,8 @@ Zamówienie złożone
 Beställning lagd
 Zapisana pozycja
 Sparad position
+Zapisane miejsca
+Sparade platser
 Zapisane miejsce
 Sparad plats
 Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów. „WWW” to strona przewoźnika otwarta do śledzenia po numerze.
@@ -1782,6 +1796,8 @@ grudnia
 december
 iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
 iCloud lagrar nummer, alias, inställningar, kontolistan och manuellt tillagda paket. Inloggningstoken lämnar aldrig den här enhetens nyckelring, så på en ny telefon behöver du logga in hos transportörerna igen.
+iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
+iOS bevakar området även när appen är stängd. Det räcker med tillgång till exakt plats när appen används. Du kan också välja ”Alltid”.
 inny adres tokenów: %@
 annan tokenadress: %@
 jutro

@@ -92,8 +92,6 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Programai neleidžiama naudoti vietos, todėl ji negali patikrinti, ar esate prie paštomato.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Programai neleidžiama naudoti vietos. Įjunkite leidimą sistemos nustatymuose arba įveskite adresą.
-Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Programa primins apie laukiančią siuntą, kai būsite netoli atsiėmimo punkto arba grįšite namo.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Programa naudoja telefono kalbą, o jei jos nepalaiko, anglų.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -258,6 +256,8 @@ Dodaj
 Pridėti
 Dodaj do moich paczek
 Pridėti prie mano siuntų
+Dodaj miejsce
+Pridėti vietą
 Dodaj numer
 Pridėti numerį
 Dodaj numer i zaloguj się do przewoźnika.
@@ -302,6 +302,8 @@ Doręczono
 Pristatyta
 Dostaniesz powiadomienie, gdy kurier wyjedzie, paczka trafi do automatu albo kończy się termin odbioru.
 Gausite pranešimą, kai kurjeris išvyks, siunta atsidurs paštomate arba ims baigtis atsiėmimo terminas.
+Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.
+Priminimą gausi šalia atsiėmimo punkto arba pasirinktos vietos. Įrašyti adresai lieka šiame įrenginyje.
 Dostarczona
 Pristatyta
 Dostawa: %@
@@ -348,6 +350,8 @@ GLS odrzucił logowanie (%@) — spróbuj ponownie
 „GLS“ atmetė prisijungimą (%@), bandykite dar kartą
 Gdy aplikacja jest otwarta
 Kai programa atidaryta
+Gdy dotrę na miejsce
+Kai atvyksiu
 Gotowa do odbioru
 Paruošta atsiimti
 Gotowa do odbioru w automacie
@@ -442,6 +446,8 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Keli numeriai vienu metu: asmeninis, darbo, šeimos
 Kilka numerów, jedna lista
 Keli numeriai, vienas sąrašas
+Kilka zapisanych miejsc
+Kelios įrašytos vietos
 Klucz API DHL został odrzucony
 „DHL“ API raktas atmestas
 Klucze API
@@ -604,6 +610,8 @@ Nawiguj w aplikacji
 Naviguoti naudojant
 Nazwa
 Pavadinimas
+Nazwa miejsca
+Vietos pavadinimas
 Nazwa paczki
 Siuntos pavadinimas
 Nazwa pojawia się przy paczkach jako znacznik z kolorową kropką.
@@ -806,8 +814,8 @@ Odebrana w punkcie
 Atsiimta punkte
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Atsiimta. Siunta perkeliama į istoriją ir neužgriozdina sąrašo.
-Odległość od domu
-Atstumas nuo namų
+Odległość od miejsca
+Atstumas nuo vietos
 Odległość od punktu
 Atstumas nuo punkto
 Odmowa przyjęcia
@@ -826,8 +834,6 @@ Ogranicz animacje
 Sumažinti judesį
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Sistemos langai (leidimai, bendrinimo lapas) rodomi ta kalba, kuri programai nustatyta „iPhone“ nustatymuose.
-Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
-Zonas stebi sistema: programa neseka jūsų buvimo vietos. Namų adresas lieka tik šiame įrenginyje.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Nebūtina. Programos prisijungimo duomenys iš developer.ups.com (produktas „Tracking“). „UPS“ juos išduoda tik turintiems siuntėjo paskyros numerį.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -950,8 +956,6 @@ Po 5 minutach
 Po 5 minučių
 Po minucie
 Po 1 minutės
-Po powrocie do domu
-Grįžus namo
 Po wyłączeniu zamiast logo przewoźnika zobaczysz kafelek z jego skrótem. Zmiana jest widoczna po ponownym otwarciu ekranu.
 Išjungus vietoj vežėjo logotipo matysite plytelę su jo santrumpa. Pakeitimas matomas iš naujo atidarius ekraną.
 Pobranie
@@ -1144,8 +1148,6 @@ Przypomnienia o miejscu włączysz w Ustawieniach
 Priminimus pagal vietą įjungsite skirtuke „Nustatymai“
 Przypomnienie o czekającej paczce
 Priminimas apie laukiančią siuntą
-Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
-Priminimas apie laukiančias siuntas, kai grįšite namo. Zonas stebi sistema: programa neseka jūsų buvimo vietos ir neturi būti atidaryta. Pakanka leidimo naudoti tikslią vietą „Naudojant programą“, o „Visada“ galite suteikti, jei norite. Atsiėmus siuntą, priminimas dingsta per artimiausią siuntų patikrinimą. Namų adresas lieka tik šiame įrenginyje.
 Przypomnienie o terminie odbioru
 Priminimas apie atsiėmimo terminą
 Przypomnienie, gdy znajdziesz się w pobliżu punktu, w którym czeka paczka. Położenie punktu podają InPost, DHL, DPD i Allegro. Przy jeździe samochodem wybierz większą odległość, bo system zauważa wjazd w okolicę z opóźnieniem.
@@ -1154,6 +1156,8 @@ Przypomnij przed terminem
 Priminti prieš terminą
 Przypomnij przed wygaśnięciem buildu
 Priminti prieš galiojimo pabaigą
+Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych miejsc. Adresy zostają tylko na tym urządzeniu.
+Atvykus į vieną iš įrašytų vietų priminsime apie laukiančias siuntas. Adresai lieka tik šiame įrenginyje.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Palieskite ir palaikykite tuščią vietą pradžios ekrane.
 Przywróć zakupy
@@ -1344,6 +1348,8 @@ Termin odbioru minął
 Atsiėmimo terminas baigėsi
 Test połączeń
 Ryšių testas
+To miejsce jest już na liście.
+Ši vieta jau yra sąraše.
 To nie jest paczka udostępniona z Multi Parcels.
 Tai nėra siunta, bendrinta iš „Multi Parcels“.
 To przykładowa paczka. Dotknij jej, żeby przesunąć ją do następnego etapu.
@@ -1418,6 +1424,8 @@ Upłynął termin odbioru paczki magazynowanej
 Saugomos siuntos atsiėmimo terminas baigėsi
 Ustalam Twoją pozycję…
 Nustatoma jūsų buvimo vieta…
+Ustaw przypomnienia w domu i w pracy.
+Nustatykite priminimus namuose ir darbe.
 Ustawienia
 Nustatymai
 Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
@@ -1486,12 +1494,14 @@ W transporcie
 Vežama
 W trasie
 Kelyje
-W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
-Nemokama versija apima 1 telefono numerį, 3 integracijas ir priminimus pagal vietą.
+W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
+Nemokamoje versijoje veikia pirmoji vieta. Kitos lieka įrašytos.
 Warunki użytkowania
 Naudojimo sąlygos
 Wersja
 Versija
+Wersja bezpłatna obejmuje 1 numer telefonu, 3 integracje, 1 zapisane miejsce i przypomnienia przy punktach odbioru.
+Nemokama versija apima 1 telefono numerį, 3 integracijas, 1 įrašytą vietą ir priminimus netoli atsiėmimo punktų.
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
 Valdiklis rodo tą patį, ką sąrašas „Aktyvios“: be paslėptų siuntų ir be siuntų iš išjungtų numerių.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
@@ -1502,8 +1512,8 @@ Więcej
 Daugiau
 Więcej niż 3 integracje
 Daugiau nei 3 integracijos
-Więcej numerów telefonu i integracji
-Daugiau telefono numerių ir integracijų
+Więcej numerów, integracji i zapisanych miejsc
+Daugiau numerių, integracijų ir įrašytų vietų
 Wpisz kod z SMS-a
 Įveskite kodą iš SMS
 Wpisz numer przesyłki
@@ -1560,6 +1570,8 @@ Wymagane ponowne logowanie
 Reikia prisijungti iš naujo
 Wypróbuj za darmo przez 14 dni
 Išbandyti 14 dienų nemokamai
+Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.
+Pakanka tikslios vietos naudojant programą. Leidimas „Visada“ neprivalomas.
 Wysyłam
 Siunčiu
 Wysyłam polecenie do %@…
@@ -1648,6 +1660,8 @@ Zamówienie złożone
 Užsakymas pateiktas
 Zapisana pozycja
 Įrašyta buvimo vieta
+Zapisane miejsca
+Įrašytos vietos
 Zapisane miejsce
 Įrašyta vieta
 Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów. „WWW” to strona przewoźnika otwarta do śledzenia po numerze.
@@ -1782,6 +1796,8 @@ grudnia
 gruodžio
 iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
 „iCloud“ saugo numerius, pavadinimus, nustatymus, paskyrų sąrašą ir rankiniu būdu pridėtas siuntas. Prisijungimo raktai niekada nepalieka šio įrenginio raktinės, todėl naujame telefone prie vežėjų prisijungsite iš naujo.
+iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
+„iOS“ stebi vietovę net ir uždarius programėlę. Pakanka leisti pasiekti tikslią buvimo vietą naudojant programėlę. Jei nori, gali pasirinkti „Visada“.
 inny adres tokenów: %@
 kitas prieigos raktų adresas: %@
 jutro

@@ -92,8 +92,6 @@ Aplikacja nie ma dostępu do lokalizacji, więc nie może sprawdzić, czy stoisz
 Appen har ikke adgang til din lokalitet og kan derfor ikke tjekke, om du står ved pakkeboksen.
 Aplikacja nie ma dostępu do lokalizacji. Włącz go w ustawieniach systemu albo wpisz adres.
 Appen har ikke adgang til din lokalitet. Slå adgangen til i systemindstillingerne, eller indtast en adresse.
-Aplikacja przypomni o czekającej paczce, gdy będziesz w pobliżu punktu odbioru albo wrócisz do domu.
-Appen minder dig om en ventende pakke, når du er i nærheden af afhentningsstedet eller kommer hjem.
 Aplikacja wybiera język telefonu, a gdy go nie zna — angielski.
 Appen bruger telefonens sprog eller engelsk, hvis den ikke kan sproget.
 Aplikację otwiera dopiero %@. W przełączniku aplikacji zamiast paczek widać pusty ekran. Gdy biometria zawiedzie, system zapyta o kod urządzenia.
@@ -258,6 +256,8 @@ Dodaj
 Tilføj
 Dodaj do moich paczek
 Føj til mine pakker
+Dodaj miejsce
+Tilføj sted
 Dodaj numer
 Tilføj nummer
 Dodaj numer i zaloguj się do przewoźnika.
@@ -302,6 +302,8 @@ Doręczono
 Leveret
 Dostaniesz powiadomienie, gdy kurier wyjedzie, paczka trafi do automatu albo kończy się termin odbioru.
 Du får en notifikation, når buddet kører ud, pakken lander i en pakkeboks, eller afhentningsfristen er ved at udløbe.
+Dostaniesz przypomnienie w pobliżu punktu odbioru lub wybranego miejsca. Zapisane adresy zostają na tym urządzeniu.
+Du får en påmindelse i nærheden af et afhentningssted eller et sted, du vælger. Gemte adresser bliver på denne enhed.
 Dostarczona
 Leveret
 Dostawa: %@
@@ -348,6 +350,8 @@ GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS afviste login (%@) - prøv igen
 Gdy aplikacja jest otwarta
 Når appen er åben
+Gdy dotrę na miejsce
+Når jeg ankommer
 Gotowa do odbioru
 Klar til afhentning
 Gotowa do odbioru w automacie
@@ -442,6 +446,8 @@ Kilka numerów naraz: prywatny, firmowy, rodziny
 Flere numre på én gang: privat, arbejde, familie
 Kilka numerów, jedna lista
 Flere numre, én liste
+Kilka zapisanych miejsc
+Flere gemte steder
 Klucz API DHL został odrzucony
 API-nøglen fra DHL blev afvist
 Klucze API
@@ -604,6 +610,8 @@ Nawiguj w aplikacji
 Naviger med
 Nazwa
 Navn
+Nazwa miejsca
+Stedets navn
 Nazwa paczki
 Pakkens navn
 Nazwa pojawia się przy paczkach jako znacznik z kolorową kropką.
@@ -806,8 +814,8 @@ Odebrana w punkcie
 Afhentet på afhentningssted
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Afhentet. Pakken flyttes til historikken og fylder ikke på listen.
-Odległość od domu
-Afstand fra hjem
+Odległość od miejsca
+Afstand fra stedet
 Odległość od punktu
 Afstand fra stedet
 Odmowa przyjęcia
@@ -826,8 +834,6 @@ Ogranicz animacje
 Reducer bevægelse
 Okna systemu (zgody, arkusz udostępniania) mają język ustawiony dla aplikacji w ustawieniach iPhone’a.
 Systemdialoger (tilladelser, delingsarket) bruger det sprog, der er valgt for appen i Indstillinger på iPhone.
-Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji. Adres domu zostaje wyłącznie na tym urządzeniu.
-Systemet holder øje med områderne: Appen sporer ikke din position. Din hjemmeadresse bliver kun på denne enhed.
 Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy.
 Valgfrit. Appens adgangsoplysninger fra developer.ups.com (produktet Tracking). UPS udsteder dem kun til indehavere af et afsenderkontonummer.
 Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle.
@@ -950,8 +956,6 @@ Po 5 minutach
 Efter 5 minutter
 Po minucie
 Efter 1 minut
-Po powrocie do domu
-Når du kommer hjem
 Po wyłączeniu zamiast logo przewoźnika zobaczysz kafelek z jego skrótem. Zmiana jest widoczna po ponownym otwarciu ekranu.
 Når det er slået fra, ser du en flise med transportørens forkortelse i stedet for logoet. Ændringen kan ses, når du åbner skærmen igen.
 Pobranie
@@ -1144,8 +1148,6 @@ Przypomnienia o miejscu włączysz w Ustawieniach
 Lokalitetspåmindelser slår du til i Indstillinger
 Przypomnienie o czekającej paczce
 Påmindelse om ventende pakke
-Przypomnienie o czekających paczkach, gdy wrócisz do domu. Okolic pilnuje system — aplikacja nie śledzi Twojej pozycji i nie musi być otwarta; wystarcza zgoda na dokładną lokalizację „Podczas używania aplikacji”, a „Zawsze” możesz nadać, jeśli wolisz. Po odbiorze paczki przypomnienie znika przy najbliższym sprawdzeniu paczek. Adres domu zostaje wyłącznie na tym urządzeniu.
-En påmindelse om ventende pakker, når du kommer hjem. Systemet holder øje med områderne: Appen sporer ikke din position og behøver ikke være åben. Adgang til præcis lokalitet ”Ved brug af appen” er nok, og du kan vælge ”Altid”, hvis du foretrækker det. Når pakken er hentet, forsvinder påmindelsen ved næste pakketjek. Din hjemmeadresse bliver kun på denne enhed.
 Przypomnienie o terminie odbioru
 Påmindelse om afhentningsfrist
 Przypomnienie, gdy znajdziesz się w pobliżu punktu, w którym czeka paczka. Położenie punktu podają InPost, DHL, DPD i Allegro. Przy jeździe samochodem wybierz większą odległość, bo system zauważa wjazd w okolicę z opóźnieniem.
@@ -1154,6 +1156,8 @@ Przypomnij przed terminem
 Påmind før fristen
 Przypomnij przed wygaśnięciem buildu
 Påmind, før buildet udløber
+Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych miejsc. Adresy zostają tylko na tym urządzeniu.
+Vi minder dig om ventende pakker, når du ankommer til et af dine gemte steder. Adresserne gemmes kun på denne enhed.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Hold en finger på et tomt område på hjemmeskærmen.
 Przywróć zakupy
@@ -1344,6 +1348,8 @@ Termin odbioru minął
 Afhentningsfristen er udløbet
 Test połączeń
 Forbindelsestest
+To miejsce jest już na liście.
+Stedet er allerede på listen.
 To nie jest paczka udostępniona z Multi Parcels.
 Dette er ikke en pakke delt fra Multi Parcels.
 To przykładowa paczka. Dotknij jej, żeby przesunąć ją do następnego etapu.
@@ -1418,6 +1424,8 @@ Upłynął termin odbioru paczki magazynowanej
 Afhentningsfristen for den opbevarede pakke er udløbet
 Ustalam Twoją pozycję…
 Finder din position…
+Ustaw przypomnienia w domu i w pracy.
+Indstil påmindelser derhjemme og på arbejdet.
 Ustawienia
 Indstillinger
 Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty.
@@ -1486,12 +1494,14 @@ W transporcie
 Under transport
 W trasie
 Undervejs
-W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
-Gratisversionen omfatter 1 telefonnummer, 3 integrationer og lokalitetspåmindelser.
+W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
+I gratisversionen er det første sted aktivt. De øvrige steder forbliver gemt.
 Warunki użytkowania
 Brugsvilkår
 Wersja
 Version
+Wersja bezpłatna obejmuje 1 numer telefonu, 3 integracje, 1 zapisane miejsce i przypomnienia przy punktach odbioru.
+Gratisversionen omfatter 1 telefonnummer, 3 integrationer, 1 gemt sted og påmindelser i nærheden af afhentningssteder.
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
 Widgetten viser det samme som listen ”Aktive”: uden skjulte pakker og pakker fra numre, der er slået fra.
 Widżet pokaże paczki na ekranie początkowym i w CarPlay
@@ -1502,8 +1512,8 @@ Więcej
 Mere
 Więcej niż 3 integracje
 Flere end 3 integrationer
-Więcej numerów telefonu i integracji
-Flere telefonnumre og integrationer
+Więcej numerów, integracji i zapisanych miejsc
+Flere numre, integrationer og gemte steder
 Wpisz kod z SMS-a
 Indtast SMS-koden
 Wpisz numer przesyłki
@@ -1560,6 +1570,8 @@ Wymagane ponowne logowanie
 Du skal logge ind igen
 Wypróbuj za darmo przez 14 dni
 Prøv gratis i 14 dage
+Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny.
+Præcis lokalitet, mens du bruger appen, er nok. Tilladelsen ”Altid” er valgfri.
 Wysyłam
 Jeg sender
 Wysyłam polecenie do %@…
@@ -1648,6 +1660,8 @@ Zamówienie złożone
 Ordre afgivet
 Zapisana pozycja
 Gemt position
+Zapisane miejsca
+Gemte steder
 Zapisane miejsce
 Gemt sted
 Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, treści i tokenów. „WWW” to strona przewoźnika otwarta do śledzenia po numerze.
@@ -1782,6 +1796,8 @@ grudnia
 december
 iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
 iCloud gemmer dine numre, aliasser, indstillinger, kontolisten og manuelt tilføjede pakker. Logintokens forlader aldrig nøgleringen på denne enhed, så på en ny telefon skal du logge ind hos transportørerne igen.
+iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
+iOS holder øje med området, selv når appen er lukket. Det er nok at give adgang til præcis lokalitet, når du bruger appen. Du kan også vælge ”Altid”.
 inny adres tokenów: %@
 anden tokenadresse: %@
 jutro
