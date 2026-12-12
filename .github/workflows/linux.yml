@@ -50,6 +50,7 @@ jobs:
         run: |
           python3 tools/test_asc.py
           python3 tools/test_subscriptions.py
+          python3 tools/test_promotion.py
           python3 tools/test_listing.py
           python3 tools/test_product_assets.py
           python3 tools/test_release.py

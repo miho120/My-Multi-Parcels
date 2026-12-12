@@ -116,7 +116,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Plany Pro i oferta wstępna
-        run: python3 ci/subscriptions.py --apply --screenshot AppStore/review/paywall.png
+        run: python3 ci/subscriptions.py --apply --verify-pricing --screenshot AppStore/review/paywall.png
         env:
           VERSION: ${{ inputs.version }}
           BUILD: ${{ inputs.build }}

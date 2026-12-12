@@ -18,6 +18,7 @@ import time
 from zoneinfo import ZoneInfo
 
 import asc
+from promotion import verify_configured_prices
 from store_api import StoreAPI, StoreError, ref, resource
 
 TERRITORY = {"type": "territories", "id": "POL"}
@@ -295,7 +296,7 @@ def plan_metadata(api, app, sub, plan, screenshot):
     review_image(api, sub, screenshot)
 
 
-def apply(api, app, group, screenshot):
+def apply(api, app, group, screenshot, *, verify_pricing=False):
     owner, subs = resolve(api, app, group, create=True)
     localize(api, owner, group["subscriptions"][0], group_name=group["name"])
     errors = []
@@ -304,7 +305,11 @@ def apply(api, app, group, screenshot):
         try:
             # Apple odrzuca cennik z HTTP 409, gdy plan nie jest jeszcze dostępny w Polsce.
             availability(api, sub)
-            pricing(api, sub, plan["displayPrice"])
+            if verify_pricing:
+                verify_configured_prices(api, sub)
+                print("Potwierdzono polską cenę na start i harmonogram cen regularnych.", flush=True)
+            else:
+                pricing(api, sub, plan["displayPrice"])
             trial(api, sub)
             plan_metadata(api, app, sub, plan, screenshot)
             availability(api, sub)
@@ -378,6 +383,7 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--apply", action="store_true")
     mode.add_argument("--draft", metavar="VERSION")
+    parser.add_argument("--verify-pricing", action="store_true", help="Sprawdź harmonogram bez zmiany cen.")
     parser.add_argument("--screenshot", type=Path)
     parser.add_argument("--build")
     args = parser.parse_args()
@@ -392,7 +398,7 @@ def main():
             screenshot = args.screenshot.read_bytes()
             if not screenshot.startswith(b"\x89PNG\r\n\x1a\n"):
                 raise StoreError("Brak zrzutu PNG dla recenzenta.")
-            apply(api, app, group, screenshot)
+            apply(api, app, group, screenshot, verify_pricing=args.verify_pricing)
             report.notice("Skonfigurowano dwa plany Pro w Polsce, z 14-dniowym okresem próbnym.")
         else:
             draft(api, app, group, args.draft, args.build)
