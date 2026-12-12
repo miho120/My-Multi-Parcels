@@ -31,6 +31,11 @@ final class DemoDirector {
         isListening = true
         DemoDirector.current = self
         DemoScreens.registerObservers()
+        #if DEBUG && targetEnvironment(simulator)
+        if ProcessInfo.processInfo.arguments.contains("-demoReduceMotion") {
+            store.updateSettings { $0.reduceMotion = true }
+        }
+        #endif
         rotate(to: orientation)
         if let initialScreen {
             show(initialScreen)

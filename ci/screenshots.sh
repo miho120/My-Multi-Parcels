@@ -108,13 +108,25 @@ if ! limited "${BOOT_TIMEOUT:-420}" xcrun simctl bootstatus "$DEVICE" -b > "$SHO
 fi
 step "symulator gotowy"
 
+# Nadpisanie paska stanu potrafi zawisnąć na świeżo uruchomionym symulatorze (iPhone Duo) — to tylko kosmetyka
+# zrzutu (godzina 9:41), więc nie czekamy na nie długo.
+limited 25 xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+limited 240 xcrun simctl install "$DEVICE" "$APP" > "$SHOTS/../install.txt" 2>&1
+INSTALL_STATUS=$?
+echo "simctl install: $INSTALL_STATUS" >> "$SHOTS/../install.txt"
+cat "$SHOTS/../install.txt"
+if [ "$INSTALL_STATUS" -ne 0 ]; then
+  echo "Nie udało się zainstalować aplikacji w symulatorze"
+  exit 1
+fi
+step "aplikacja zainstalowana"
 # Ustawienia dotyczą wyłącznie wybranego symulatora. Nie każdy Xcode obsługuje
 # reduce_motion. Czytamy stan przed zmianą i po niej, żeby raport opisywał rzeczywisty zrzut.
 ax_restore=""
 restore_accessibility() {
   local pair
   for pair in $ax_restore; do
-    limited 10 xcrun simctl ui "$DEVICE" "${pair%%=*}" "${pair#*=}" \
+    limited 45 xcrun simctl ui "$DEVICE" "${pair%%=*}" "${pair#*=}" \
       || echo "::warning::Nie udało się przywrócić ${pair%%=*}"
   done
   ax_restore=""
@@ -122,7 +134,14 @@ restore_accessibility() {
 
 set_accessibility() {
   local option="$1" desired="$2" before after
-  before=$(limited 10 xcrun simctl ui "$DEVICE" "$option" 2>/dev/null) || before=unsupported
+  if ! before=$(limited 45 xcrun simctl ui "$DEVICE" "$option" 2>/dev/null); then
+    # Usługa UI bywa niedostępna jeszcze przez chwilę po uruchomieniu symulatora.
+    if [ "$option" = reduce_motion ]; then
+      before=unsupported
+    else
+      before=$(limited 60 xcrun simctl ui "$DEVICE" "$option") || return 1
+    fi
+  fi
   case "$before" in
     ""|unknown|unsupported)
       echo "$option: $before"
@@ -132,9 +151,9 @@ set_accessibility() {
   esac
   if [ "$before" != "$desired" ]; then
     ax_restore="$ax_restore $option=$before"
-    limited 10 xcrun simctl ui "$DEVICE" "$option" "$desired" || return 1
+    limited 45 xcrun simctl ui "$DEVICE" "$option" "$desired" || return 1
   fi
-  after=$(limited 10 xcrun simctl ui "$DEVICE" "$option") || return 1
+  after=$(limited 45 xcrun simctl ui "$DEVICE" "$option") || return 1
   echo "$option: $before -> $after (oczekiwano $desired)"
   [ "$after" = "$desired" ]
 }
@@ -150,21 +169,12 @@ if [ "${AX_SCREENSHOTS:-0}" = 1 ]; then
     echo "::error::Nie udało się potwierdzić ustawień dostępności symulatora"
     exit 1
   fi
+  if grep -q '^reduce_motion: unsupported' "$SHOTS/accessibility.txt"; then
+    echo "Ogranicz animacje: ustawienie aplikacji w trybie demo" >> "$SHOTS/accessibility.txt"
+  fi
   cat "$SHOTS/accessibility.txt"
 fi
 
-# Nadpisanie paska stanu potrafi zawisnąć na świeżo uruchomionym symulatorze (iPhone Duo) — to tylko kosmetyka
-# zrzutu (godzina 9:41), więc nie czekamy na nie długo.
-limited 25 xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
-limited 240 xcrun simctl install "$DEVICE" "$APP" > "$SHOTS/../install.txt" 2>&1
-INSTALL_STATUS=$?
-echo "simctl install: $INSTALL_STATUS" >> "$SHOTS/../install.txt"
-cat "$SHOTS/../install.txt"
-if [ "$INSTALL_STATUS" -ne 0 ]; then
-  echo "Nie udało się zainstalować aplikacji w symulatorze"
-  exit 1
-fi
-step "aplikacja zainstalowana"
 # Informacyjnie: czy system zarejestrował rozszerzenie z widżetem (build CI nie jest podpisany, więc może go pominąć).
 xcrun simctl spawn "$DEVICE" pluginkit -m -p com.apple.widgetkit-extension 2>&1 | grep -i "$BUNDLE_ID" \
   > "$SHOTS/../widget-registered.txt" || echo "nie zarejestrowano" > "$SHOTS/../widget-registered.txt"
@@ -194,6 +204,9 @@ SCREENS="${SCREENS:-list list-sent list-hidden list-grouped list-numbers list-fi
 SETTLE="${SETTLE:-2.5}"
 APPEARANCES="${APPEARANCES:-light dark}"
 EXTRA_ARGS=()
+if [ "${AX_SCREENSHOTS:-0}" = 1 ] && grep -q '^reduce_motion: unsupported' "$SHOTS/accessibility.txt"; then
+  EXTRA_ARGS+=(-demoReduceMotion)
+fi
 # Ekran do oceny polskiej oferty powinien otworzyć się jako pierwszy (argument -screen).
 if [ "${SCREENS%% *}" = paywall ]; then
   APP_LANG="${APP_LANG:-pl}"
