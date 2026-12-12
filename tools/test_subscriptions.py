@@ -249,6 +249,43 @@ class SubscriptionTests(unittest.TestCase):
         self.assertEqual(len(self.created("reviewSubmissionItems")), 4)
         self.assertEqual(len(self.created("reviewSubmissions")), 1)
 
+    def test_apple_locks_draft_description_then_returns_it_to_the_same_submission(self):
+        target = {"type": "subscriptionVersions", "id": "sv", "attributes": {"state": "READY_FOR_REVIEW"}}
+        sub = {"type": "subscriptions", "id": "sub"}
+        draft = {"type": "reviewSubmissions", "id": "draft",
+                 "attributes": {"state": "READY_FOR_REVIEW", "platform": "IOS"}}
+        entry = {"type": "reviewSubmissionItems", "id": "entry", "attributes": {"state": "READY_FOR_REVIEW"},
+                 "relationships": {"subscriptionVersion": {"data": pro.ref(target)}}}
+        api = Mock()
+        api.list.side_effect = [[target], [draft], [entry], [], [entry]]
+        api.request.return_value = {"data": {"attributes": {"state": "PREPARE_FOR_SUBMISSION"}}}
+        with patch.object(pro, "localize", side_effect=[StoreError("DESCRIPTION", 409), None]), \
+                patch.object(pro, "review_image") as image:
+            pro.plan_metadata(api, APP, sub, self.group["subscriptions"][0], PNG)
+            image.assert_called_once_with(api, sub, PNG)
+        self.assertEqual(api.request.call_args_list[0].args, ("DELETE", pro.path(entry)))
+        api.create.assert_called_once_with("reviewSubmissionItems", reviewSubmission=draft, subscriptionVersion=target)
+
+    def test_reattach_after_failure_and_never_change_a_submitted_item(self):
+        target = {"type": "subscriptionVersions", "id": "sv", "attributes": {"state": "READY_FOR_REVIEW"}}
+        draft = {"type": "reviewSubmissions", "id": "draft",
+                 "attributes": {"state": "READY_FOR_REVIEW", "platform": "IOS"}}
+        entry = {"type": "reviewSubmissionItems", "id": "r", "attributes": {"state": "READY_FOR_REVIEW"},
+                 "relationships": {"subscriptionVersion": {"data": pro.ref(target)}}}
+        api = Mock()
+        api.list.side_effect = [[draft], [entry], [], [entry], [draft]]
+        api.request.return_value = {"data": {"attributes": {"state": "PREPARE_FOR_SUBMISSION"}}}
+        with self.assertRaisesRegex(StoreError, "test failure"):
+            with pro.edit_draft_item(api, APP, target):
+                raise StoreError("test failure")
+        api.create.assert_called_once_with("reviewSubmissionItems", reviewSubmission=draft, subscriptionVersion=target)
+        api.request.reset_mock()
+        draft["attributes"]["submittedDate"] = "2026-12-01"
+        with self.assertRaises(StoreError):
+            with pro.edit_draft_item(api, APP, target):
+                self.fail("Edytowanie wysłanego zgłoszenia")
+        api.request.assert_not_called()
+
     def test_draft_requires_exact_build_and_is_idempotent(self):
         self.configure()
         with self.assertRaises(StoreError):

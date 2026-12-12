@@ -2,10 +2,14 @@
 """Odczytaj stan wersji, dystrybucji w Polsce i wymagania dla strony produktu."""
 
 import os
+from collections import Counter
+import hashlib
+from pathlib import Path
 import sys
 import json
 
 import asc
+import subscriptions
 from store_api import StoreAPI, StoreError
 
 HEADER = "PRODUCT_PAGE_HEADER_ASSET"
@@ -30,9 +34,33 @@ def check_app(api, app):
                        {"include": "territory", "limit": 200})
     poland = next(m["attributes"] for m in markets if m["relationships"]["territory"]["data"]["id"] == "POL")
     print("POL - dostępność", poland.get("available"), "status", poland.get("contentStatuses"))
+    drafts = api.list(root + "/reviewSubmissions", {"filter[platform]": "IOS", "filter[state]": "READY_FOR_REVIEW"})
+    for draft in drafts:
+        kinds = "appStoreVersion,subscriptionGroupVersion,subscriptionVersion,appAssetLibraryImage"
+        items = api.list(f"/v1/reviewSubmissions/{draft['id']}/items", {"include": kinds, "limit": 200})
+        counts = Counter((key, item["attributes"]["state"]) for item in items
+                         for key, rel in item.get("relationships", {}).items() if rel.get("data"))
+        print("Szkic iOS", draft["attributes"]["state"], "wysłany", bool(draft["attributes"].get("submittedDate")),
+              "liczba pozycji", len(items), dict(counts))
+    with open(Path(asc.ROOT) / "AppStore/review/paywall.png", "rb") as file:
+        expected = hashlib.md5(file.read()).hexdigest()
+    plans = {p["productID"]: p for p in subscriptions.catalog()["subscriptions"]}
     for group in api.list(root + "/subscriptionGroups"):
         for sub in api.list(f"/v1/subscriptionGroups/{group['id']}/subscriptions"):
-            print("Subskrypcja", sub["attributes"]["productId"], sub["attributes"]["state"])
+            product = sub["attributes"]["productId"]
+            if product not in plans:
+                continue
+            plan = plans[product]
+            descriptions = {loc["locale"]: loc["description"] for loc in plan["localizations"]}
+            rows = api.list(f"/v1/subscriptions/{sub['id']}/subscriptionLocalizations")
+            matched = {loc["attributes"]["locale"] for loc in rows if loc["attributes"].get("description") ==
+                       descriptions["pl_PL" if loc["attributes"]["locale"] == "pl" else "en_US"]}
+            art = api.request("GET", f"/v1/subscriptions/{sub['id']}/appStoreReviewScreenshot", optional=True)
+            image = ((art or {}).get("data") or {}).get("attributes", {})
+            verified = ((image.get("sourceFileChecksum") or "").lower() == expected and
+                        (image.get("assetDeliveryState") or {}).get("state") == "COMPLETE")
+            print("Subskrypcja", product, sub["attributes"]["state"], "aktualne opisy", sorted(matched),
+                  "aktualny zrzut Pro", verified)
 
 
 def specifications(api):
