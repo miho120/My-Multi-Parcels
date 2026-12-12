@@ -15,8 +15,8 @@ from store_api import StoreAPI, StoreError, ref  # noqa: E402
 
 APP = {"type": "apps", "id": "app"}
 LIBRARY = {"type": "appAssetLibraries", "id": "library"}
-PL = {"type": "appStoreVersionLocalizations", "id": "pl"}
-EN = {"type": "appStoreVersionLocalizations", "id": "en"}
+PL = {"type": "appStoreVersionLocalizations", "id": "pl", "attributes": {"locale": "pl"}}
+EN = {"type": "appStoreVersionLocalizations", "id": "en", "attributes": {"locale": "en-GB"}}
 
 
 def png(width, height, colour=2, fill=0):
@@ -36,6 +36,9 @@ class Library:
         self.writes = []
         self.after_upload = "PREPARE_FOR_SUBMISSION"
         self.conflict = False
+        self.atomic = True
+        self.fail_assignment = False
+        self.version_state = "READY_FOR_REVIEW"
 
     def request(self, method, path, params=None, body=None):
         if method == "GET":
@@ -45,6 +48,10 @@ class Library:
                 return 200, {"data": list(self.images.values())}
             if path.startswith("/v1/appStoreVersionLocalizations/") and path.endswith("/placements"):
                 return 200, {"data": self.slots[path.split("/")[3]]}
+            if path.startswith("/v1/appStoreVersionLocalizations/"):
+                loc = {"pl": PL, "en": EN}[path.split("/")[3]]
+                return 200, {"data": loc, "included": [{"type": "appStoreVersions", "id": "v",
+                             "attributes": {"appVersionState": self.version_state, "platform": "IOS"}}]}
             if path.startswith("/v1/appAssetLibraryImages/"):
                 image = self.images[path.split("/")[-1]]
                 if image["attributes"]["state"] == "UPLOAD_COMPLETE":
@@ -52,6 +59,13 @@ class Library:
                 return 200, {"data": image}
 
         self.writes.append((method, path))
+        if method == "DELETE" and path.startswith("/v1/appAssetLibraryPlacements/"):
+            for entries in self.slots.values():
+                for entry in entries:
+                    if path == "/v1/appAssetLibraryPlacements/" + entry["id"]:
+                        entries.remove(entry)
+                        return 204, None
+            raise AssertionError("Nieznane przypisanie.")
         data = body["data"]
         if method == "POST" and path == "/v1/appAssetLibraryImages":
             assert data["relationships"]["assetLibrary"]["data"] == LIBRARY
@@ -71,6 +85,16 @@ class Library:
         if method == "POST" and path == "/v1/appAssetLibraryPlacements":
             assert data["attributes"]["placementGroup"] == "DEFAULT_PROFILE"
             locale = data["relationships"]["appStoreVersionLocalization"]["data"]["id"]
+            original = data["relationships"].pop("placementToSwapOut", {}).get("data")
+            if original:
+                if not self.atomic:
+                    return 400, {"errors": [{"detail": "Unknown relationship 'placementToSwapOut'"}]}
+                previous = next(p for p in self.slots[locale] if ref(p) == original)
+                assert previous["attributes"]["placementType"] == data["attributes"]["placementType"]
+                self.slots[locale].remove(previous)
+            elif self.fail_assignment:
+                self.fail_assignment = False
+                return 422, {"errors": [{"detail": "Cannot assign image"}]}
             placement = {"id": str(len(self.writes)), **data}
             placement["attributes"].update(mediaType="IMAGE", state="PARENT_READY_FOR_REVIEW")
             self.slots[locale].append(placement)
@@ -138,6 +162,55 @@ class ProductAssetsTests(unittest.TestCase):
         with self.assertRaisesRegex(StoreError, "inny materiał"):
             assets.apply(self.api, APP, self.rows)
         self.assertEqual(self.apple.writes, [])
+
+    def previous(self, loc=PL, kind=assets.SEARCH, key="pl"):
+        attrs = assets._metadata(*assets.PREVIOUS[key])
+        image = {"id": "old-" + key, "type": assets.IMAGES, "attributes": dict(attrs, state="READY_FOR_REVIEW")}
+        self.apple.images[image["id"]] = image
+        row = {"type": assets.PLACEMENTS, "id": f"old-{loc['id']}-{kind}",
+               "attributes": {"placementType": kind, "placementGroup": assets.PROFILE,
+                              "mediaType": "IMAGE", "state": "PARENT_READY_FOR_REVIEW"},
+               "relationships": {"image": {"data": ref(image)}}}
+        self.apple.slots[loc["id"]].append(row)
+        return row
+
+    def test_atomic_swap_verified_per_locale_and_shared_header(self):
+        for loc, lang in [(PL, "pl"), (EN, "en")]:
+            self.previous(loc, assets.HEADER, "header")
+            self.previous(loc, assets.SEARCH, lang)
+        self.assertEqual(assets.apply(self.api, APP, self.rows), 4)
+        self.assertEqual(len(self.apple.images), 6)
+        self.assertFalse(any(m == "DELETE" for m, _ in self.apple.writes))
+        self.assertEqual(self.apple.writes[-4:], [("POST", "/v1/appAssetLibraryPlacements")] * 4)
+        self.apple.writes.clear()
+        self.assertEqual(assets.apply(self.api, APP, self.rows), 4)
+        self.assertEqual(self.apple.writes, [])
+
+    def test_refuse_previous_artwork_for_another_locale(self):
+        self.previous(key="en")
+        with self.assertRaises(StoreError):
+            assets.apply(self.api, APP, self.rows)
+        self.assertEqual(self.apple.writes, [])
+
+    def test_no_swap_if_draft_no_longer_editable(self):
+        original = self.previous()
+        self.apple.version_state = "IN_REVIEW"
+        with self.assertRaisesRegex(StoreError, "szkicu"):
+            assets.apply(self.api, APP, self.rows[1:2])
+        self.assertEqual(self.apple.slots["pl"], [original])
+        self.assertFalse(any("Placements" in path for _, path in self.apple.writes))
+
+    def test_unsupported_swap_restores_previous_placement_if_assignment_fails(self):
+        original = self.previous()
+        self.apple.atomic = False
+        self.apple.fail_assignment = True
+        with self.assertRaisesRegex(StoreError, "Przywrócono"):
+            assets.apply(self.api, APP, self.rows[1:2])
+        self.assertEqual([path for method, path in self.apple.writes if method == "DELETE"],
+                         ["/v1/appAssetLibraryPlacements/" + original["id"]])
+        self.assertEqual(self.apple.slots["pl"][0]["relationships"]["image"], original["relationships"]["image"])
+        self.assertEqual(assets.apply(self.api, APP, self.rows[1:2]), 1)
+        self.assertEqual(len(self.apple.images), 2)
 
     def test_file_validation_before_upload(self):
         invalid = self.folder / "invalid.png"
