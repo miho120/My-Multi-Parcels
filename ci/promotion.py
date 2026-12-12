@@ -90,8 +90,8 @@ def _prices(api, sub, start, points, territories):
         raise StoreError("Inna data lub status ceny standardowej. Pozostawiono bez zmian.")
     if today < start and old is None:
         raise StoreError("Brak ceny promocyjnej przed planowaną podwyżką.")
-    if today > start and old is not None and not old.get("preserved"):
-        raise StoreError("Poprzednia cena po promocji nie ma oznaczenia preserved.")
+    if old is not None and old.get("preserved") is not True:
+        raise StoreError("Apple nie potwierdziło zachowania ceny promocyjnej przy odnowieniu.")
     return True
 
 

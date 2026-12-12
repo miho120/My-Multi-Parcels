@@ -10,17 +10,9 @@ import time
 import asc
 from listing import editable
 from store_api import StoreAPI, StoreError, resource
-from subscriptions import TERRITORY, path
+from subscriptions import PRICE_NOTE, TERRITORY, path
 
 PREVIOUS_NOTES = """Multi Parcels tracks parcels in Poland. No app account is required. Skip optional onboarding
-steps and use Parcels > + to track by number. Linking a carrier is optional and may require SMS.
-To review without a real parcel, turn on Settings > About > Demo mode and relaunch the app. Demo mode
-uses isolated sample data. Turn it off and relaunch to return to the real free account.
-In normal mode, tap the Pro card at the top of Settings to purchase or restore. Free includes one phone
-number, three carrier connections and location reminders. Both subscriptions unlock additional phone
-numbers and carrier connections. An eligible Apple Account gets a single two-week trial across the group.
-Location is optional. The system monitors pickup points and home for reminders on the device."""
-NOTES = """Multi Parcels tracks parcels in Poland. No app account is required. Skip optional onboarding
 steps and use Parcels > + to track by number. Linking a carrier is optional and may require SMS.
 To review without a real parcel, turn on Settings > About > Demo mode and relaunch the app. Demo mode
 uses isolated sample data. Turn it off and relaunch to return to the real free account.
@@ -31,6 +23,7 @@ An eligible Apple Account gets a single two-week trial across the group.
 Open Settings > Location reminders to add a place, set a name and choose its radius. The system monitors
 pickup points and saved places on the device. Location access is optional. During onboarding, you may
 skip the Always option and keep While Using the App for location reminders."""
+NOTES = PREVIOUS_NOTES + "\n" + PRICE_NOTE
 CONTACT = {"contactFirstName": "REVIEW_FIRST_NAME", "contactLastName": "REVIEW_LAST_NAME",
            "contactPhone": "REVIEW_PHONE"}
 BOOLEANS = """advertising datingAndRelationships gambling healthOrWellnessTopics lootBox messagingAndChat
@@ -58,7 +51,7 @@ def review(api, app, version, report):
     if saved.get("demoAccountRequired") is None:
         attrs["demoAccountRequired"] = False
     notes = saved.get("notes") or ""
-    if PREVIOUS_NOTES in notes:
+    if PREVIOUS_NOTES in notes and NOTES not in notes:
         attrs["notes"] = notes.replace(PREVIOUS_NOTES, NOTES)
     elif NOTES not in notes:
         attrs["notes"] = "\n\n".join(filter(None, [notes, NOTES]))

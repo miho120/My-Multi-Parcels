@@ -28,15 +28,16 @@ PREVIOUS_DESCRIPTIONS = {
     "pl_PL": "Więcej numerów telefonu i integracji",
     "en_US": "More phone numbers and integrations",
 }
-# AppStore/review/paywall.png z wersji fc8253b. Apple przechowuje MD5 w sourceFileChecksum.
-PREVIOUS_PAYWALL_MD5 = "dcf1244c397686101f623cb427ec8b85"
-PREVIOUS_REVIEW_NOTE = (
-    "Complete or skip onboarding and open Settings > Pro (top card). Choose the monthly or yearly plan. "
-    "Both unlock additional phone numbers and more than three integrations. Location reminders are free. "
-    "A 14-day free trial is available once per eligible Apple Account in this group. No carrier credentials "
-    "are required to open the paywall or restore purchases. The intended storefront is Poland."
+# Zrzut z wersji a93848c. Apple wystawia MD5 w sourceFileChecksum.
+PREVIOUS_PAYWALL_MD5 = "51f69726803538e39aa815fad90a30b1"
+PRICE_NOTE = (
+    "In Poland, subscriptions started through January 31, 2027 renew at the launch price "
+    "(PLN 5.99 monthly or PLN 29.99 annually) while the same plan stays active. From February 1, "
+    "2027 the standard prices for new subscriptions are PLN 9.99 and PLN 59.99 respectively. "
+    "The 40% and 50% comparisons use those scheduled prices for the same billing period. "
+    "This is a storefront price schedule. No redemption code is required."
 )
-REVIEW_NOTE = (
+PREVIOUS_REVIEW_NOTE = (
     "Complete or skip onboarding and open Settings > Pro (top card). Choose the monthly or yearly plan. "
     "Free includes one phone number, three carrier connections and one named place. Pickup point reminders "
     "are always free. Both plans unlock additional phone numbers, more than three carrier connections "
@@ -44,6 +45,7 @@ REVIEW_NOTE = (
     "this group. No carrier credentials or location access are required to open the paywall or restore "
     "purchases. The intended storefront is Poland."
 )
+REVIEW_NOTE = PREVIOUS_REVIEW_NOTE + " " + PRICE_NOTE
 
 
 def catalog():
@@ -95,7 +97,7 @@ def resolve(api, app, group, create):
         if not sub or any(sub["attributes"].get(k) != attrs[k] for k in ("subscriptionPeriod", "groupLevel")):
             raise StoreError(f"Brak produktu lub niezgodny okres bądź poziom subskrypcji {product}.")
         note = sub["attributes"].get("reviewNote") or ""
-        if create and (not note or PREVIOUS_REVIEW_NOTE in note):
+        if create and REVIEW_NOTE not in note and (not note or PREVIOUS_REVIEW_NOTE in note):
             api.patch(sub, {"reviewNote": note.replace(PREVIOUS_REVIEW_NOTE, REVIEW_NOTE) or REVIEW_NOTE})
         subscriptions.append(sub)
     return owner, subscriptions
@@ -282,9 +284,11 @@ def edit_draft_item(api, app, target):
 def plan_metadata(api, app, sub, plan, screenshot):
     try:
         localize(api, sub, plan)
+        review_image(api, sub, screenshot)
     except StoreError as exc:
-        # Gdy przeniesiono plan do szkicu, Apple blokuje DESCRIPTION mimo READY_TO_SUBMIT.
-        if exc.status != 409 or "description" not in str(exc).lower():
+        # W niewysłanym szkicu Apple może zablokować opis lub wymianę zrzutu dla recenzenta.
+        if exc.status != 409 or not any(key in str(exc).lower() for key in
+                                        ("description", "subscriptionappstorereviewscreenshots")):
             raise
         version = review_version(api, sub)
         if not version or version["attributes"]["state"] != "READY_FOR_REVIEW":
@@ -292,8 +296,6 @@ def plan_metadata(api, app, sub, plan, screenshot):
         with edit_draft_item(api, app, version):
             localize(api, sub, plan)
             review_image(api, sub, screenshot)
-        return
-    review_image(api, sub, screenshot)
 
 
 def apply(api, app, group, screenshot, *, verify_pricing=False):

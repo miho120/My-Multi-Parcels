@@ -76,8 +76,9 @@ class Apple:
         self.posts.append(data)
         if not self.ignore_post:
             pid = rel["subscriptionPricePoint"]["data"]["id"]
-            self.data["/v1/subscriptions/" + sid + "/prices"].append(
-                price(sid, pid.split("-")[1], data["attributes"]["startDate"]))
+            rows = self.data["/v1/subscriptions/" + sid + "/prices"]
+            rows[0]["attributes"]["preserved"] = data["attributes"]["preserveCurrentPrice"]
+            rows.append(price(sid, pid.split("-")[1], data["attributes"]["startDate"]))
         return 201, {"data": {"type": "subscriptionPrices", "id": sid}}
 
 
@@ -189,13 +190,23 @@ class PromotionTests(unittest.TestCase):
         self.assertEqual([p["relationships"]["subscription"]["data"]["id"] for p in self.apple.posts],
                          ["monthly", "yearly"])
 
+    def test_preservation_is_required_as_soon_as_apple_shows_the_schedule(self):
+        self.apply()
+        for flag in (False, None):
+            self.rows[0]["attributes"]["preserved"] = flag
+            with self.assertRaisesRegex(StoreError, "odnowieniu"):
+                self.apply()
+            for day in (date(2027, 1, 31), date(2027, 2, 1), date(2027, 2, 2)):
+                self.today.return_value = day
+                with self.assertRaisesRegex(StoreError, "odnowieniu"):
+                    promo.verify_configured_prices(self.api, self.apple.subs[1])
+            self.today.return_value = date(2027, 1, 1)
+        self.assertEqual(len(self.apple.posts), 2)
+
     def test_post_switch_readback_with_or_without_preserved_subscribers(self):
         self.apply()
         self.today.return_value = date(2027, 2, 2)
         yearly = self.apple.subs[1]
-        with self.assertRaises(StoreError):
-            promo.verify_configured_prices(self.api, yearly)
-        self.rows[0]["attributes"]["preserved"] = True
         promo.verify_configured_prices(self.api, yearly)
         self.rows.pop(0)
         promo.verify_configured_prices(self.api, yearly)
