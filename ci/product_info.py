@@ -45,6 +45,11 @@ def check_app(api, app):
     for version in api.list(root + "/appStoreVersions", {"filter[platform]": "IOS"}):
         attrs = version["attributes"]
         print("iOS", attrs["versionString"], attrs["appVersionState"])
+        if attrs["appVersionState"] in {"PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW"}:
+            review = api.request("GET", f"/v1/appStoreVersions/{version['id']}/appStoreReviewDetail",
+                                 params={"fields[appStoreReviewDetails]": "notes"}, optional=True)
+            notes = ((review or {}).get("data") or {}).get("attributes", {}).get("notes")
+            print("Warunki cenowe w uwagach dla App Review", subscriptions.PRICE_NOTE in (notes or ""))
         build = api.request("GET", f"/v1/appStoreVersions/{version['id']}/build", optional=True)
         if (build or {}).get("data"):
             properties = build["data"]["attributes"]
@@ -83,8 +88,9 @@ def check_app(api, app):
             image = ((art or {}).get("data") or {}).get("attributes", {})
             verified = ((image.get("sourceFileChecksum") or "").lower() == expected and
                         (image.get("assetDeliveryState") or {}).get("state") == "COMPLETE")
+            notes = sub["attributes"].get("reviewNote") or ""
             print("Subskrypcja", product, sub["attributes"]["state"], "aktualne opisy", sorted(matched),
-                  "aktualny zrzut Pro", verified)
+                  "aktualny zrzut Pro", verified, "warunki cenowe w uwagach", subscriptions.PRICE_NOTE in notes)
             polish_prices(api, sub)
 
 
