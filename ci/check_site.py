@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import time
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 STORE = Path(__file__).resolve().parents[1] / "AppStore"
 ROOT = json.loads((STORE / "config.json").read_text())["site_url"].rstrip("/")
@@ -17,7 +17,8 @@ def check(url, expected=None):
     for delay in (0, 3, 10):
         time.sleep(delay)
         try:
-            with urlopen(url, timeout=15) as response:
+            request = Request(url, headers={"User-Agent": "MultiParcels-SiteCheck/1.0 (+https://multiparcels.home-labs.pl/)"})
+            with urlopen(request, timeout=15) as response:
                 if response.status != 200 or expected not in response.read():
                     raise ValueError(f"Niewłaściwa strona pod adresem {url}")
             return
