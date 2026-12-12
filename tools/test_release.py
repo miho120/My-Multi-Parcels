@@ -1,0 +1,63 @@
+"""Przypisywanie builda i przygotowanie wersji bez wysyłania do recenzji."""
+import io
+import os
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import Mock, patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ci"))
+import release as r
+from store_api import StoreError
+
+APP = {"type": "apps", "id": "1"}
+VERSION = {"type": "appStoreVersions", "id": "2", "attributes": {"versionString": "1.0"}}
+BUILD = {"type": "builds", "id": "3", "attributes": {"version": "123", "processingState": "VALID",
+                                                     "expired": False, "usesNonExemptEncryption": False}}
+
+
+class ReleaseTests(unittest.TestCase):
+    def setUp(self):
+        self.api = Mock()
+        self.output = io.StringIO()
+        self.report = r.asc.Report(self.output)
+
+    def test_exact_build_only(self):
+        self.api.list.return_value = [BUILD]
+        self.api.request.return_value = None
+        r.attach(self.api, APP, VERSION, "123", self.report)
+        self.api.patch.assert_called_once_with(VERSION, build=BUILD)
+        self.api.patch.reset_mock()
+        with self.assertRaises(StoreError):
+            r.attach(self.api, APP, VERSION, "124", self.report)
+        self.api.patch.assert_not_called()
+
+    @patch.dict(os.environ, {}, clear=True)
+    def test_contact_keeps_private_fields_and_notes(self):
+        saved = {"attributes": {"notes": "Original", "contactFirstName": "Existing"}}
+        beta = {"attributes": {"contactLastName": "Person", "contactPhone": "+1234567890"}}
+        self.api.request.side_effect = [{"data": saved}, {"data": beta}]
+        r.review(self.api, APP, VERSION, self.report)
+        attrs = self.api.patch.call_args.args[1]
+        self.assertNotIn("contactFirstName", attrs)
+        self.assertEqual(attrs["contactPhone"], "+1234567890")
+        self.assertNotIn("+1234567890", self.output.getvalue())
+        self.assertTrue(attrs["notes"].startswith("Original"))
+        self.assertFalse(self.report.errors)
+
+    def test_existing_availability_and_price_are_preserved(self):
+        self.api.request.return_value = {"data": {"id": "1"}}
+        r.availability(self.api, APP)
+        r.free_download(self.api, APP)
+        self.assertEqual([c.args[0] for c in self.api.request.call_args_list], ["GET", "GET"])
+
+    def test_no_paid_default(self):
+        self.api.request.return_value = None
+        self.api.list.return_value = [{"attributes": {"customerPrice": "0.99"}}]
+        with self.assertRaises(StoreError):
+            r.free_download(self.api, APP)
+        self.api.request.assert_called_once()
+
+
+if __name__ == "__main__":
+    unittest.main()

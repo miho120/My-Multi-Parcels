@@ -147,9 +147,9 @@ def review_image(api, sub, content):
     if not image:
         image = api.create("subscriptionAppStoreReviewScreenshots",
                            {"fileName": "MultiParcelsPro.png", "fileSize": len(content)}, subscription=sub)
+        image = api.upload(image, content)
     elif (image["attributes"].get("assetDeliveryState") or {}).get("state") == "AWAITING_UPLOAD":
         image = api.request("GET", path(image))["data"]
-    if image["attributes"].get("uploadOperations"):
         image = api.upload(image, content)
     for _ in range(30):
         state = (image["attributes"].get("assetDeliveryState") or {}).get("state")

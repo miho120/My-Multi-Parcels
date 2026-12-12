@@ -51,6 +51,7 @@ jobs:
           python3 tools/test_asc.py
           python3 tools/test_subscriptions.py
           python3 tools/test_listing.py
+          python3 tools/test_release.py
           python3 tools/check_shell.py
           bash -n ci/testflight.sh
           bash -n ci/ios.sh

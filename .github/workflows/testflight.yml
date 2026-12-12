@@ -54,6 +54,9 @@ jobs:
   upload:
     name: Archiwum i wysyłka (Xcode 27)
     needs: preflight
+    outputs:
+      build: ${{ steps.archive.outputs.build }}
+      version: ${{ steps.archive.outputs.version }}
     if: github.event_name != 'workflow_dispatch' || (inputs.mode != 'check' && inputs.mode != 'crashes')
     runs-on: xcode-27
     timeout-minutes: 30
@@ -64,6 +67,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Podpis, archiwum i wysyłka
+        id: archive
         run: ci/testflight.sh
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
@@ -108,3 +112,12 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
+
+  distribution:
+    needs: upload
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[distribution]')
+    uses: ./.github/workflows/distribution.yml
+    with:
+      version: ${{ needs.upload.outputs.version }}
+      build: ${{ needs.upload.outputs.build }}
+    secrets: inherit

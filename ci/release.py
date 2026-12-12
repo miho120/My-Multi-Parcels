@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Uzupełnij edytowalną wersję iOS bez publikacji. Poczekaj na konkretny build TestFlight."""
+
+import argparse
+from decimal import Decimal
+import os
+import sys
+import time
+
+import asc
+from listing import editable
+from store_api import StoreAPI, StoreError, resource
+from subscriptions import TERRITORY, path
+
+NOTES = """Multi Parcels tracks parcels in Poland. No app account is required. Skip optional onboarding
+steps and use Parcels > + to track by number. Linking a carrier is optional and may require SMS.
+To review without a real parcel, turn on Settings > About > Demo mode and relaunch the app. Demo mode
+uses isolated sample data. Turn it off and relaunch to return to the real free account.
+In normal mode, tap the Pro card at the top of Settings to purchase or restore. Free includes one phone
+number and three carrier connections. Both subscriptions unlock more numbers, more connections and
+location reminders. An eligible Apple Account gets a single two-week trial across the group.
+Location is optional. The system monitors pickup points and home for reminders on the device."""
+CONTACT = {"contactFirstName": "REVIEW_FIRST_NAME", "contactLastName": "REVIEW_LAST_NAME",
+           "contactPhone": "REVIEW_PHONE"}
+BOOLEANS = """advertising datingAndRelationships gambling healthOrWellnessTopics lootBox messagingAndChat
+parentalControls ageAssurance sharedLocation socialMedia socialMediaAgeRestricted unrestrictedWebAccess
+userGeneratedContent""".split()
+FREQUENCY = """alcoholTobaccoOrDrugUseOrReferences contests gamblingSimulated gunsOrOtherWeapons
+medicalOrTreatmentInformation profanityOrCrudeHumor sexualContentGraphicAndNudity sexualContentOrNudity
+horrorOrFearThemes matureOrSuggestiveThemes violenceCartoonOrFantasy violenceRealisticProlongedGraphicOrSadistic
+violenceRealistic""".split()
+
+
+def related(api, parent, name, params=None):
+    response = api.request("GET", path(parent) + "/" + name, params=params, optional=True)
+    return (response or {}).get("data")
+
+
+def review(api, app, version, report):
+    detail = related(api, version, "appStoreReviewDetail")
+    saved = detail["attributes"] if detail else {}
+    beta = related(api, app, "betaAppReviewDetail", {"fields[betaAppReviewDetails]": ",".join(CONTACT)})
+    fallback = beta["attributes"] if beta else {}
+    attrs = {"contactEmail": "hello@home-labs.pl", "demoAccountRequired": False}
+    if NOTES not in (saved.get("notes") or ""):
+        attrs["notes"] = "\n\n".join(filter(None, [saved.get("notes"), NOTES]))
+    for key, secret in CONTACT.items():
+        value = os.getenv(secret) or fallback.get(key)
+        if not saved.get(key):
+            if value:
+                attrs[key] = value
+            else:
+                report.error("Brakuje pola kontaktowego App Review. Dodaj sekret " + secret)
+    try:
+        if detail:
+            api.patch(detail, attrs)
+        else:
+            api.create("appStoreReviewDetails", attrs, appStoreVersion=version)
+    except StoreError as exc:
+        # Nie wypisuj wartości prywatnych pól, które mogły trafić do odpowiedzi Apple.
+        raise StoreError(f"Apple nie przyjęło danych kontaktowych lub uwag do recenzji (HTTP {exc.status}).") from None
+
+
+def age_rating(api, info):
+    current = related(api, info, "ageRatingDeclaration")
+    if not current:
+        raise StoreError("Brak deklaracji wieku do uzupełnienia.")
+    defaults = {**dict.fromkeys(BOOLEANS, False), **dict.fromkeys(FREQUENCY, "NONE")}
+    missing = {k: v for k, v in defaults.items() if current["attributes"].get(k) is None}
+    if missing:
+        api.patch(current, missing)
+
+
+def categories(api, info):
+    data = api.request("GET", path(info), {"include": "primaryCategory,secondaryCategory"})["data"]
+    defaults = {"primaryCategory": "UTILITIES", "secondaryCategory": "SHOPPING"}
+    relations = data["relationships"]
+    existing = {(relations[key]["data"] or {}).get("id") for key in defaults}
+    updates = {k: {"type": "appCategories", "id": v} for k, v in defaults.items()
+               if not relations[k]["data"] and v not in existing}
+    if updates:
+        api.patch(info, **updates)
+
+
+def free_download(api, app):
+    # Istniejącego cennika nie zmieniamy. Brak planu cenowego w nowej aplikacji oznacza brak dystrybucji.
+    if related(api, app, "appPriceSchedule"):
+        return
+    points = api.list(path(app) + "/appPricePoints", {"filter[territory]": "POL", "limit": 200})
+    point = next((p for p in points if Decimal(p["attributes"]["customerPrice"]) == 0), None)
+    if not point:
+        raise StoreError("Brak ceny 0 PLN dla aplikacji.")
+    price = resource("appPrices", {}, {"appPricePoint": point})
+    price["id"] = "${free}"
+    schedule = resource("appPriceSchedules", None, {"app": app, "manualPrices": [price], "baseTerritory": TERRITORY})
+    api.request("POST", "/v1/appPriceSchedules", body={"data": schedule, "included": [price]})
+
+
+def availability(api, app):
+    if related(api, app, "appAvailabilityV2"):
+        return
+    polish = resource("territoryAvailabilities", {"available": True, "preOrderEnabled": False}, {"territory": TERRITORY})
+    polish["id"] = "${poland}"
+    data = resource("appAvailabilities", {"availableInNewTerritories": False},
+                    {"app": app, "territoryAvailabilities": [polish]})
+    api.request("POST", "/v2/appAvailabilities", body={"data": data, "included": [polish]})
+
+
+def attach(api, app, version, number, report):
+    filters = {"filter[app]": app["id"], "filter[version]": number, "filter[preReleaseVersion.platform]": "IOS",
+               "filter[preReleaseVersion.version]": version["attributes"]["versionString"]}
+    for attempt in range(60):
+        builds = api.list("/v1/builds", filters)
+        if len(builds) > 1:
+            raise StoreError("Niejednoznaczny numer builda.")
+        if builds:
+            build = builds[0]
+            attrs = build["attributes"]
+            if attrs["version"] != number or attrs["processingState"] in ("FAILED", "INVALID") or attrs["expired"]:
+                raise StoreError("Nieprawidłowy build " + number)
+            if attrs["processingState"] == "VALID":
+                if attrs.get("usesNonExemptEncryption") is None:
+                    api.patch(build, {"usesNonExemptEncryption": False})
+                selected = related(api, version, "build")
+                if not selected or selected["id"] != build["id"]:
+                    api.patch(version, build=build)
+                report.notice(f"TestFlight VALID. Przypisano build {number} do wersji iOS.")
+                return
+        if attempt % 4 == 0:
+            report.info(f"Czekam na przetworzenie builda {number} przez Apple.")
+        time.sleep(30)
+    raise StoreError("Apple jeszcze nie potwierdziło przetworzenia builda " + number)
+
+
+def prepare(api, args, report):
+    app = api.app(asc.identifiers(os.environ)[0])
+    report.notice(f"https://appstoreconnect.apple.com/apps/{app['id']}/distribution/ios/version/inflight")
+    info, version, update = editable(api, app, args.version)
+    steps = [("Kategorie", lambda: categories(api, info)), ("Wiek", lambda: age_rating(api, info)),
+             ("Recenzja", lambda: review(api, app, version, report))]
+    if not version["attributes"].get("copyright"):
+        copyright_text = os.getenv("APP_COPYRIGHT") or "2026 Home Labs"
+        steps.append(("Prawa autorskie", lambda: api.patch(version, {"copyright": copyright_text})))
+    if not update:
+        steps.extend([("Pobranie", lambda: free_download(api, app)), ("Rynek", lambda: availability(api, app))])
+    steps.append(("Build", lambda: attach(api, app, version, args.build, report)))
+    for title, action in steps:
+        try:
+            action()
+            report.info(title + " - zakończono")
+        except StoreError as error:
+            report.error(f"{title} - {error}")
+    return int(bool(report.errors))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", required=True)
+    parser.add_argument("--build", required=True)
+    args = parser.parse_args()
+    try:
+        sys.exit(prepare(StoreAPI.from_env(), args, asc.Report()))
+    except (OSError, ValueError, StoreError) as error:
+        asc.Report().error(str(error))
+        sys.exit(1)

@@ -1,9 +1,17 @@
+import Foundation
 import Testing
 @testable import ParcelAppCore
 import ParcelKit
 
 @MainActor
 @Suite struct ProAccessTests {
+    @Test func annualSaving() {
+        #expect(ProPricing.savingsPercent(yearly: 29.99, monthly: 5.99) == 58)
+        #expect(ProPricing.savingsPercent(yearly: 59.99, monthly: 5) == nil)
+        #expect(ProPricing.savingsPercent(yearly: 60, monthly: 5) == nil)
+        #expect(ProPricing.savingsPercent(yearly: 60, monthly: 0) == nil)
+    }
+
     @Test func limitsAndDowngrade() async throws {
         let providers = [Carrier.inpost, .dpd, .dhl, .gls].map { FakeProvider($0) }
         let harness = Harness(providers: providers)

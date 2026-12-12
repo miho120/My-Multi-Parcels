@@ -1,0 +1,135 @@
+name: App Store Connect (szkic)
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      build:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      version:
+        required: true
+        default: '1.0'
+        type: string
+      build:
+        description: 'Numer przesłanego builda TestFlight'
+        required: true
+        type: string
+      scope:
+        type: choice
+        options: [all, listing, subscriptions, review, draft]
+        default: all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prepare-app-store
+  cancel-in-progress: false
+
+jobs:
+  graphics:
+    if: github.ref == 'refs/heads/main' && (!inputs.scope || inputs.scope == 'all' || inputs.scope == 'listing')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Przygotuj galerie iPhone i iPad
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-inter fonts-jetbrains-mono
+          python3 -m pip install --user pillow
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          python3 tools/store.py check
+          node AppStore/screenshots/compose.js --format iphone,ipad
+          python3 tools/store.py export
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distribution-listing
+          path: AppStore/fastlane/
+          retention-days: 7
+
+  listing:
+    needs: graphics
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: distribution-listing
+          path: AppStore/fastlane
+      - name: Teksty i galerie
+        run: python3 ci/listing.py --version "$VERSION"
+        env:
+          VERSION: ${{ inputs.version }}
+          BUILD: ${{ inputs.build }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
+
+  subscriptions:
+    if: github.ref == 'refs/heads/main' && (!inputs.scope || inputs.scope == 'all' || inputs.scope == 'subscriptions')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - name: Plany Pro i oferta wstępna
+        run: python3 ci/subscriptions.py --apply --screenshot AppStore/review/paywall.png
+        env:
+          VERSION: ${{ inputs.version }}
+          BUILD: ${{ inputs.build }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
+
+  review:
+    if: github.ref == 'refs/heads/main' && (!inputs.scope || inputs.scope == 'all' || inputs.scope == 'review')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - name: Wersja, dane App Review i przypisanie builda po przetworzeniu
+        run: python3 ci/release.py --version "$VERSION" --build "$BUILD"
+        env:
+          VERSION: ${{ inputs.version }}
+          BUILD: ${{ inputs.build }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
+          APP_COPYRIGHT: ${{ vars.APP_COPYRIGHT }}
+          REVIEW_FIRST_NAME: ${{ secrets.REVIEW_FIRST_NAME }}
+          REVIEW_LAST_NAME: ${{ secrets.REVIEW_LAST_NAME }}
+          REVIEW_PHONE: ${{ secrets.REVIEW_PHONE }}
+
+  draft:
+    needs: [listing, subscriptions, review]
+    if: >-
+      always() && !cancelled() && github.ref == 'refs/heads/main' &&
+      (inputs.scope == 'draft' || (needs.listing.result == 'success' &&
+      needs.subscriptions.result == 'success' && needs.review.result == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Szkic do recenzji bez wysyłki
+        run: python3 ci/subscriptions.py --draft "$VERSION" --build "$BUILD"
+        env:
+          VERSION: ${{ inputs.version }}
+          BUILD: ${{ inputs.build }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}

@@ -1,6 +1,7 @@
 import SwiftUI
 import StoreKit
 import ParcelKit
+import ParcelAppCore
 
 enum ProLinks {
     static var privacy: URL {
@@ -107,10 +108,8 @@ private struct PlanOffer: Identifiable {
     }
 
     func saving(comparedTo monthly: PlanOffer?) -> String? {
-        guard id == .yearly, let monthly, monthly.currency == currency, monthly.price > 0 else { return nil }
-        let fullYear = 12 * monthly.price
-        let percent = NSDecimalNumber(decimal: (fullYear - price) * 100 / fullYear).intValue
-        guard percent > 0 else { return nil }
+        guard id == .yearly, let monthly, monthly.currency == currency,
+              let percent = ProPricing.savingsPercent(yearly: price, monthly: monthly.price) else { return nil }
         return L("Oszczędzasz \(percent)% w porównaniu z planem miesięcznym")
     }
 }
@@ -347,7 +346,10 @@ struct ProPaywall: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(plan.rate).font(DSFont.heading)
                     if let saving {
-                        Text(saving).font(DSFont.secondary).foregroundStyle(DS.text2)
+                        Text(saving)
+                            .font(DSFont.secondaryStrong)
+                            .foregroundStyle(DS.accent)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .multilineTextAlignment(.leading)
