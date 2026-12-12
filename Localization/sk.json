@@ -980,11 +980,9 @@
     "Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.": "Merania z posledných požiadaviek HTTP a hlásení iOS zostávajú v zariadení. Môžeš ich skopírovať bez podrobností z denníka.",
     "Kilka numerów, jedna lista": "Viac čísel, jeden zoznam",
     "Więcej niż 3 integracje": "Viac ako 3 integrácie",
-    "Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.": "Nechajte si pripomenúť balík pri výdajnom mieste alebo po návrate domov.",
     "Śledź razem paczki prywatne i służbowe.": "Sledujte súkromné aj pracovné balíky spolu.",
     "Połącz wszystkie swoje konta u przewoźników.": "Prepojte všetky svoje účty u dopravcov.",
     "Zarządzaj subskrypcją": "Spravovať predplatné",
-    "Więcej numerów, integracji i przypomnienia o miejscu": "Viac čísel, integrácií a pripomienky podľa polohy",
     "%@ rocznie": "%@ ročne",
     "%@ miesięcznie": "%@ mesačne",
     "Oszczędzasz %@% w porównaniu z planem miesięcznym": "Ušetríte %@ % oproti mesačnému plánu",
@@ -996,12 +994,14 @@
     "Nie udało się pobrać planów z App Store.": "Plány sa nepodarilo načítať z App Store.",
     "Przywróć zakupy": "Obnoviť nákupy",
     "Zostań przy wersji bezpłatnej": "Zostať pri bezplatnej verzii",
-    "Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.": "Zadarmo môžete pridať 1 telefónne číslo a 3 integrácie.",
     "Polityka prywatności": "Ochrana súkromia",
     "Warunki użytkowania": "Podmienky používania",
     "Zakup czeka na zatwierdzenie.": "Nákup čaká na schválenie.",
     "Nie udało się potwierdzić zakupu. Spróbuj ponownie.": "Nákup sa nepodarilo potvrdiť. Skúste to znova.",
-    "Nie znaleziono aktywnej subskrypcji.": "Nenašlo sa žiadne aktívne predplatné."
+    "Nie znaleziono aktywnej subskrypcji.": "Nenašlo sa žiadne aktívne predplatné.",
+    "Więcej numerów telefonu i integracji": "Viac telefónnych čísel a integrácií",
+    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "Bezplatná verzia zahŕňa 1 telefónne číslo, 3 integrácie a pripomienky podľa polohy.",
+    "Oceń aplikację": "Ohodnotiť aplikáciu"
   },
   "plurals": {
     "accounts": {

@@ -2,10 +2,6 @@
 
 A leggyakoribb kérdések. Ha itt nem találja a választ, írjon nekünk.
 
-## Mit tartalmaz a Multi Parcels Pro?
-
-Kövessen csomagokat ingyen 1 telefonszámmal és legfeljebb 3 futárfiókkal. A Pro több számot, fiókot és helyalapú emlékeztetőket kínál. A Pro-előfizetés választható. A jogosultaknak az első 14 nap ingyenes. Ezután az Apple a csomagtól függően havonta vagy évente számláz. A megújulás elkerüléséhez legalább 24 órával az időszak vége előtt mondja le Apple-fiókjában.
-
 ## Hogyan adhatok hozzá csomagokat?
 
 Adjon hozzá egy telefonszámot, majd jelentkezzen be a futárcégnél. A csomagok maguktól megjelennek. Egy-egy küldeményt csomagszám alapján is hozzáadhat.
@@ -17,6 +13,10 @@ Az app három helyzetben emlékeztet a csomagra: amikor annak az automatának va
 ## Átvehetem egy családtagom csomagjait? (Pro)
 
 Igen, az ő beleegyezésével. Adja hozzá a családtagja telefonszámát külön számként, és jelentkezzen be az ő fiókjába a futárcégnél, például azzal az SMS-kóddal, amelyet ő kap meg. A csomagjai saját névvel és színnel jelennek meg Önnél, az emlékeztetők pedig segítenek útközben átvenni őket.
+
+## Mit tartalmaz a Multi Parcels Pro?
+
+A Pro több számot és fiókot kínál. Kövessen csomagokat ingyen 1 telefonszámmal, legfeljebb 3 futárfiókkal és helyalapú emlékeztetőkkel. A Pro-előfizetés választható. A jogosultaknak az első 14 nap ingyenes. Ezután az Apple a csomagtól függően havonta vagy évente számláz. A megújulás elkerüléséhez legalább 24 órával az időszak vége előtt mondja le Apple-fiókjában.
 
 ## A futárcég újbóli bejelentkezést kér
 

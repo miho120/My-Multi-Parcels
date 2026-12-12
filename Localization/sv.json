@@ -980,11 +980,9 @@
     "Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.": "Mätvärden från de senaste HTTP-förfrågningarna och iOS-rapporterna stannar på din enhet. Du kan kopiera dem utan logginformation.",
     "Kilka numerów, jedna lista": "Flera nummer, en lista",
     "Więcej niż 3 integracje": "Fler än 3 integrationer",
-    "Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.": "Få en påminnelse nära utlämningsstället eller när du kommer hem.",
     "Śledź razem paczki prywatne i służbowe.": "Följ dina privata paket och jobbpaket på samma ställe.",
     "Połącz wszystkie swoje konta u przewoźników.": "Anslut alla dina konton hos transportörer.",
     "Zarządzaj subskrypcją": "Hantera prenumeration",
-    "Więcej numerów, integracji i przypomnienia o miejscu": "Fler nummer, fler integrationer och platsbaserade påminnelser",
     "%@ rocznie": "%@ per år",
     "%@ miesięcznie": "%@ per månad",
     "Oszczędzasz %@% w porównaniu z planem miesięcznym": "Spara %@ % jämfört med månadsprenumerationen",
@@ -996,12 +994,14 @@
     "Nie udało się pobrać planów z App Store.": "Kunde inte hämta prenumerationer från App Store.",
     "Przywróć zakupy": "Återskapa köp",
     "Zostań przy wersji bezpłatnej": "Behåll gratisversionen",
-    "Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.": "Du kan lägga till 1 telefonnummer och 3 integrationer gratis.",
     "Polityka prywatności": "Integritetspolicy",
     "Warunki użytkowania": "Användarvillkor",
     "Zakup czeka na zatwierdzenie.": "Köpet väntar på godkännande.",
     "Nie udało się potwierdzić zakupu. Spróbuj ponownie.": "Det gick inte att bekräfta köpet. Försök igen.",
-    "Nie znaleziono aktywnej subskrypcji.": "Ingen aktiv prenumeration hittades."
+    "Nie znaleziono aktywnej subskrypcji.": "Ingen aktiv prenumeration hittades.",
+    "Więcej numerów telefonu i integracji": "Fler telefonnummer och integrationer",
+    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "I gratisversionen ingår 1 telefonnummer, 3 integrationer och platspåminnelser.",
+    "Oceń aplikację": "Betygsätt appen"
   },
   "plurals": {
     "accounts": {

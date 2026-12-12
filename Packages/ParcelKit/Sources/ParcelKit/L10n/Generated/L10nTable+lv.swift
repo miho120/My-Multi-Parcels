@@ -132,8 +132,6 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Bez atrašanās vietas atļaujas ievadiet adresi manuāli.
 Bez zmian. Do odbioru: %@.
 Bez izmaiņām. Jāsaņem: %@.
-Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Bez maksas varat pievienot 1 tālruņa numuru un 3 integrācijas.
 Blokada %@
 Bloķēšana ar %@
 Blokada aplikacji
@@ -736,6 +734,8 @@ ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka nepieņēma SMS koda pieprasījumu - pārbaudiet tālruņa numuru
 Obiektyw z USA
 Objektīvs no ASV
+Oceń aplikację
+Novērtēt lietotni
 Oczekiwana dostawa
 Gaidāmā piegāde
 Oczekuje na nadanie
@@ -770,8 +770,6 @@ Odbierz paczkę
 Saņemiet paku
 Odbierz paczkę po drodze
 Saņemiet paku pa ceļam
-Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Saņemiet atgādinājumu saņemšanas punkta tuvumā vai atgriežoties mājās.
 Odbiorca
 Saņēmējs
 Odbiorca ma czas do
@@ -1488,6 +1486,8 @@ W transporcie
 Transportēšanā
 W trasie
 Maršrutā
+W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
+Bezmaksas versijā ir 1 tālruņa numurs, 3 integrācijas un vietas atgādinājumi.
 Warunki użytkowania
 Lietošanas noteikumi
 Wersja
@@ -1502,8 +1502,8 @@ Więcej
 Vairāk
 Więcej niż 3 integracje
 Vairāk nekā 3 integrācijas
-Więcej numerów, integracji i przypomnienia o miejscu
-Vairāk numuru, integrāciju un atgādinājumi pēc atrašanās vietas
+Więcej numerów telefonu i integracji
+Vairāk tālruņa numuru un integrāciju
 Wpisz kod z SMS-a
 Ievadiet kodu no SMS
 Wpisz numer przesyłki

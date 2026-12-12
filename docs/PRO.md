@@ -22,7 +22,8 @@ Użytkownik może skorzystać z oferty wstępnej raz w całej grupie. O dostępn
 | Działanie | Oczekiwany wynik |
 | --- | --- |
 | Dodaj pierwszy numer i trzy integracje. | Bez ekranu zakupu. |
-| Spróbuj dodać drugi numer, czwartą integrację lub wybrać przypomnienia o miejscu. | Pojawia się Pro. Zamknięcie arkusza pozostawia dotychczasowe dane. |
+| Spróbuj dodać drugi numer lub czwartą integrację. | Pojawia się Pro. Zamknięcie arkusza pozostawia dotychczasowe dane. |
+| Włącz przypomnienia o miejscu w samouczku i ustawieniach bez subskrypcji. | Nie pojawia się Pro. Oba przypomnienia działają także po wygaśnięciu planu. |
 | Otwórz Pro w ustawieniach i przełącz okres rozliczeniowy. | Zmieniają się cena całego okresu oraz kwota po 14 dniach. |
 | Anuluj zakup w oknie Apple. | Dostęp pozostaje bezpłatny. Ponowienie zakupu jest możliwe. |
 | Przetestuj „Poproś o zakup” (*Ask to Buy*). | Do akceptacji brak dostępu. Zatwierdzenie w menedżerze transakcji odblokowuje Pro. |

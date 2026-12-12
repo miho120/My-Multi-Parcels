@@ -1,12 +1,10 @@
-Sekojiet pakām bez maksas ar 1 tālruņa numuru un līdz 3 pārvadātāju kontiem. Pro piedāvā papildu numurus, kontus un atgādinājumus pēc atrašanās vietas.
-
-Pro abonements nav obligāts. Ja atbilstat nosacījumiem, pirmās 14 dienas ir bez maksas. Pēc tam Apple iekasē mēneša vai gada maksu atbilstoši plānam. Lai novērstu atjaunošanu, atceliet abonementu Apple kontā vismaz 24 stundas pirms perioda beigām.
+Sekojiet dažādu pārvadātāju pakām vienā sarakstā. Saņemiet atgādinājumu pie pakomāta un atrodiet saņemšanas kodu lietotnē.
 
 KO PROT
 - Automātiska paku izsekošana no pārvadātāju kontiem - jauni sūtījumi parādās paši
 - Vairāki tālruņa numuri reizē: privātais, darba, ģimenes - katram savs nosaukums un krāsa (Pro)
-- Atgādinājums, kad ejat garām pakomātam vai saņemšanas punktam, kurā gaida paka (Pro)
-- Atgādinājums, atgriežoties mājās, ja kaut kas vēl gaida saņemšanu (Pro)
+- Atgādinājums, kad ejat garām pakomātam vai saņemšanas punktam, kurā gaida paka
+- Atgādinājums, atgriežoties mājās, ja kaut kas vēl gaida saņemšanu
 - Atgādinājums pirms saņemšanas termiņa beigām
 - Saņemšanas kods un QR kods vienmēr pa rokai
 - Paziņojums par katru sūtījuma statusa maiņu
@@ -21,6 +19,10 @@ PĀRVADĀTĀJI
 Lietotne ir veidota pakām Polijā.
 Automātiski, kad pievienots konts: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Pēc sūtījuma numura: arī UPS un FedEx.
+
+Pro piedāvā papildu numurus un kontus. Sekojiet pakām bez maksas ar 1 numuru, līdz 3 pārvadātāju kontiem un atgādinājumiem pēc atrašanās vietas.
+
+Pro abonements nav obligāts. Ja atbilstat nosacījumiem, pirmās 14 dienas ir bez maksas. Pēc tam Apple iekasē mēneša vai gada maksu atbilstoši plānam. Lai novērstu atjaunošanu, atceliet abonementu Apple kontā vismaz 24 stundas pirms perioda beigām.
 
 PRIVĀTUMS
 Lietotnei nav sava servera. Pierakstīšanās dati paliek jūsu tālruņa atslēgu ķēdē, bet pakas - ierīcē. Numurus un iestatījumus starp ierīcēm var pārnest jūsu iCloud. Bez reklāmām un bez lietotāju izsekošanas.

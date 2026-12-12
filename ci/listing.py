@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Uzupełnij edytowalną wersję iOS z AppStore/fastlane. Bez usuwania zdjęć i wysyłki do recenzji."""
+"""Uzupełnij edytowalną wersję iOS z AppStore/fastlane. Bez wysyłki do recenzji."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -11,9 +11,10 @@ import sys
 import time
 
 import asc
-from store_api import StoreAPI, StoreError
+from store_api import StoreAPI, StoreError, ref
 
 EXPORT = Path(asc.ROOT) / "AppStore" / "fastlane"
+PREVIOUS = Path(asc.ROOT) / "build" / "previous-listing" / "screenshots"
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
 INFO = {"name": "name", "subtitle": "subtitle", "privacyPolicyUrl": "privacy_url"}
 LISTING = {"description": "description", "keywords": "keywords", "supportUrl": "support_url",
@@ -80,9 +81,61 @@ def delivery(item):
     return (item["attributes"].get("assetDeliveryState") or {}).get("state")
 
 
+def checksum(file):
+    return hashlib.md5(file.read_bytes()).hexdigest()
+
+
+def replace_reminders(api, group, path, files, existing):
+    """Zastąp tylko potwierdzoną planszę z etykietą Pro. Najpierw sprawdź nową, potem usuń starą."""
+    if len(files) != 7 or len(existing) not in (7, 8):
+        return existing
+    file = files[2]
+    if file.name not in ("03-reminders.png", "ipad-03-reminders.png"):
+        return existing
+    previous = PREVIOUS / file.parent.name / file.name
+    if not previous.exists():
+        return existing
+    old, new = checksum(previous), checksum(file)
+    if old == new:
+        return existing
+
+    def matches(item, digest):
+        return delivery(item) == "COMPLETE" and (item["attributes"].get("sourceFileChecksum") or "").lower() == digest
+
+    prior = next((item for item in existing if matches(item, old)), None)
+    if not prior:
+        return existing
+    rest = [item for item in existing if item != prior]
+    replacement = next((item for item in rest if matches(item, new)), None)
+    others = [item for item in rest if item != replacement]
+    if len(others) != 6 or any(not matches(item, checksum(f)) for item, f in zip(others, files[:2] + files[3:])):
+        raise StoreError("Inna wersja galerii. Pozostawiono wszystkie plansze.")
+    if not replacement:
+        content = file.read_bytes()
+        replacement = api.create("appScreenshots", {"fileName": file.stem + "-free.png", "fileSize": len(content)},
+                                 appScreenshotSet=group)
+        replacement = api.upload(replacement, content)
+        for _ in range(24):
+            if matches(replacement, new):
+                break
+            if delivery(replacement) == "FAILED":
+                raise StoreError("Apple odrzuciło nową planszę przypomnień.")
+            time.sleep(5)
+            replacement = api.request("GET", "/v1/appScreenshots/" + replacement["id"])["data"]
+        if not matches(replacement, new):
+            raise StoreError("Apple nie potwierdziło nowej planszy, zachowano poprzednią.")
+    desired = others[:2] + [replacement] + others[2:]
+    order = [ref(item) for item in desired + [prior]]
+    api.request("PATCH", f"/v1/appScreenshotSets/{group['id']}/relationships/appScreenshots", body={"data": order})
+    if [ref(item) for item in api.list(path)] != order:
+        raise StoreError("Apple nie potwierdziło kolejności, zachowano poprzednią planszę.")
+    api.request("DELETE", "/v1/appScreenshots/" + prior["id"])
+    return desired
+
+
 def upload_set(api, group, files):
     path = f"/v1/appScreenshotSets/{group['id']}/appScreenshots"
-    existing = api.list(path)
+    existing = replace_reminders(api, group, path, files, api.list(path))
     # Nie nadpisuj ręcznie dobranych zdjęć. Wznów urwany eksport tylko po sprawdzeniu kolejności i treści.
     if len(existing) > len(files):
         raise StoreError("Istnieje dłuższa galeria, pozostawiono ją bez zmian.")
@@ -93,7 +146,7 @@ def upload_set(api, group, files):
             if delivery(shot) == "AWAITING_UPLOAD" and attrs["fileName"] == file.name and attrs["fileSize"] == file.stat().st_size:
                 shot = api.request("GET", f"/v1/appScreenshots/{shot['id']}")["data"]
             elif (delivery(shot) in {"COMPLETE", "UPLOAD_COMPLETE"}
-                  and attrs.get("sourceFileChecksum") == hashlib.md5(file.read_bytes()).hexdigest()):
+                  and (attrs.get("sourceFileChecksum") or "").lower() == checksum(file)):
                 continue
             else:
                 raise StoreError(f"Konflikt przy {file.name}, stan {delivery(shot)}. Nie usunięto żadnej planszy.")

@@ -980,11 +980,9 @@
     "Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.": "Viimeisimpien HTTP-pyyntöjen ja iOS-raporttien mittaustiedot pysyvät laitteessasi. Voit kopioida ne ilman lokitietoja.",
     "Kilka numerów, jedna lista": "Useita numeroita, yksi lista",
     "Więcej niż 3 integracje": "Yli 3 integraatiota",
-    "Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.": "Saat muistutuksen noutopisteen lähellä tai kun palaat kotiin.",
     "Śledź razem paczki prywatne i służbowe.": "Seuraa omia ja työpaketteja samassa paikassa.",
     "Połącz wszystkie swoje konta u przewoźników.": "Yhdistä kaikki kuljetusyhtiöiden tilisi.",
     "Zarządzaj subskrypcją": "Hallitse tilausta",
-    "Więcej numerów, integracji i przypomnienia o miejscu": "Lisää numeroita, integraatioita ja sijaintiin perustuvia muistutuksia",
     "%@ rocznie": "%@ vuodessa",
     "%@ miesięcznie": "%@ kuukaudessa",
     "Oszczędzasz %@% w porównaniu z planem miesięcznym": "Säästät %@ % kuukausitilaukseen verrattuna",
@@ -996,12 +994,14 @@
     "Nie udało się pobrać planów z App Store.": "Tilausten lataaminen App Storesta epäonnistui.",
     "Przywróć zakupy": "Palauta ostot",
     "Zostań przy wersji bezpłatnej": "Jatka ilmaisversiolla",
-    "Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.": "Voit lisätä maksutta 1 puhelinnumeron ja 3 integraatiota.",
     "Polityka prywatności": "Tietosuojakäytäntö",
     "Warunki użytkowania": "Käyttöehdot",
     "Zakup czeka na zatwierdzenie.": "Osto odottaa hyväksyntää.",
     "Nie udało się potwierdzić zakupu. Spróbuj ponownie.": "Oston vahvistaminen epäonnistui. Yritä uudelleen.",
-    "Nie znaleziono aktywnej subskrypcji.": "Voimassa olevaa tilausta ei löytynyt."
+    "Nie znaleziono aktywnej subskrypcji.": "Voimassa olevaa tilausta ei löytynyt.",
+    "Więcej numerów telefonu i integracji": "Lisää puhelinnumeroita ja integraatioita",
+    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "Ilmaisversioon sisältyy 1 puhelinnumero, 3 integraatiota ja sijaintimuistutukset.",
+    "Oceń aplikację": "Arvioi sovellus"
   },
   "plurals": {
     "accounts": {

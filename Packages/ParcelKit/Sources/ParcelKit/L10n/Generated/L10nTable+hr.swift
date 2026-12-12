@@ -132,8 +132,6 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Bez pristupa lokaciji adresu unesite ručno.
 Bez zmian. Do odbioru: %@.
 Bez promjena. Za preuzimanje: %@.
-Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Možete besplatno dodati 1 telefonski broj i 3 integracije.
 Blokada %@
 Zaključavanje uz %@
 Blokada aplikacji
@@ -736,6 +734,8 @@ ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka nije prihvatio zahtjev za SMS kôd - provjerite telefonski broj
 Obiektyw z USA
 Objektiv iz SAD-a
+Oceń aplikację
+Ocijeni aplikaciju
 Oczekiwana dostawa
 Očekivana dostava
 Oczekuje na nadanie
@@ -770,8 +770,6 @@ Odbierz paczkę
 Preuzmite paket
 Odbierz paczkę po drodze
 Preuzmite paket usput
-Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Primite podsjetnik blizu mjesta preuzimanja ili po povratku kući.
 Odbiorca
 Primatelj
 Odbiorca ma czas do
@@ -1488,6 +1486,8 @@ W transporcie
 U prijevozu
 W trasie
 U prijevozu
+W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
+Besplatna verzija uključuje 1 telefonski broj, 3 integracije i lokacijske podsjetnike.
 Warunki użytkowania
 Uvjeti korištenja
 Wersja
@@ -1502,8 +1502,8 @@ Więcej
 Više
 Więcej niż 3 integracje
 Više od 3 integracije
-Więcej numerów, integracji i przypomnienia o miejscu
-Više brojeva, integracija i lokacijski podsjetnici
+Więcej numerów telefonu i integracji
+Više telefonskih brojeva i integracija
 Wpisz kod z SMS-a
 Unesite kôd iz SMS-a
 Wpisz numer przesyłki

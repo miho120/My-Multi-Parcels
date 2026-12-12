@@ -222,8 +222,8 @@ def command_check(arguments):
             print(f"{lang}: {problem}")
     missing = [lang for lang in LANGUAGES if lang not in languages()]
     settings = config()
-    if not settings.get("contact_email") or not (settings.get("site_url") or settings.get("github_site_url")):
-        print("AppStore/config.json — potrzebny kontakt oraz adres strony lub repozytorium")
+    if not settings.get("contact_email") or not settings.get("site_url"):
+        print("AppStore/config.json — potrzebny kontakt oraz adres strony")
         failed += 1
     if missing and not arguments:
         print("uwaga: brak tekstów w językach: " + ", ".join(missing))
@@ -258,12 +258,8 @@ def command_export(_arguments):
                         text = text.replace(british, american)
                 with open(os.path.join(target, name), "w", encoding="utf-8") as handle:
                     handle.write(text + "\n")
-            site = base_url(settings)
-            root = site or settings["github_site_url"].rstrip("/")
-            ext = "html" if site else "md"
-            pages = {"privacy": f"privacy.{ext}", "support": f"support.{ext}"}
-            if site:
-                pages["marketing"] = ""
+            root = base_url(settings)
+            pages = {"privacy": "privacy.html", "support": "support.html", "marketing": ""}
             for kind, page in pages.items():
                 if page and not os.path.isfile(os.path.join(SITE, lang, page)):
                     raise ValueError(f"Brak {lang}/{page} - uruchom python3 tools/store.py site")
@@ -413,7 +409,7 @@ def home_body(lang, site, captions, settings, shots_from, depth, here):
               else f'<span class="store soon">{esc(labels["soon"])}</span>')
     # Pierwsza grafika jest widoczna od razu, więc ładuje się bez zwłoki; reszta dopiero przy przewijaniu.
     shots = "".join(
-        f'<figure>{"<figcaption>Pro</figcaption>" if index < 3 else ""}<img src="{depth}assets/shots/{shots_from}/{index + 1}.webp" '
+        f'<figure>{"<figcaption>Pro</figcaption>" if index < 2 else ""}<img src="{depth}assets/shots/{shots_from}/{index + 1}.webp" '
         f'alt="{esc(caption["title"] + " - " + caption["text"])}" width="330" height="717" '
         f'{"fetchpriority=high" if index == 0 else "loading=lazy"}></figure>' for index, caption in enumerate(captions))
     questions = "".join(f"<h3>{esc(item['q'])}</h3>\n<p>{esc(item['a'])}</p>\n" for item in site["support"]["faq"])

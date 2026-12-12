@@ -132,8 +132,6 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Bez povolenia polohy zadajte adresu ručne.
 Bez zmian. Do odbioru: %@.
 Bez zmien. Na vyzdvihnutie: %@.
-Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Zadarmo môžete pridať 1 telefónne číslo a 3 integrácie.
 Blokada %@
 Zámok cez %@
 Blokada aplikacji
@@ -736,6 +734,8 @@ ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka neprijal žiadosť o SMS kód - skontrolujte telefónne číslo
 Obiektyw z USA
 Objektív z USA
+Oceń aplikację
+Ohodnotiť aplikáciu
 Oczekiwana dostawa
 Očakávané doručenie
 Oczekuje na nadanie
@@ -770,8 +770,6 @@ Odbierz paczkę
 Vyzdvihnite zásielku
 Odbierz paczkę po drodze
 Vyzdvihnite zásielku cestou
-Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Nechajte si pripomenúť balík pri výdajnom mieste alebo po návrate domov.
 Odbiorca
 Príjemca
 Odbiorca ma czas do
@@ -1488,6 +1486,8 @@ W transporcie
 V preprave
 W trasie
 Na trase
+W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
+Bezplatná verzia zahŕňa 1 telefónne číslo, 3 integrácie a pripomienky podľa polohy.
 Warunki użytkowania
 Podmienky používania
 Wersja
@@ -1502,8 +1502,8 @@ Więcej
 Viac
 Więcej niż 3 integracje
 Viac ako 3 integrácie
-Więcej numerów, integracji i przypomnienia o miejscu
-Viac čísel, integrácií a pripomienky podľa polohy
+Więcej numerów telefonu i integracji
+Viac telefónnych čísel a integrácií
 Wpisz kod z SMS-a
 Zadajte kód z SMS
 Wpisz numer przesyłki

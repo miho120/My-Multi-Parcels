@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - praćenje paketa na iPhoneu i iPadu",
-    "description": "Pratite pakete besplatno s 1 brojem telefona i do 3 računa dostavnih službi. Pro dodaje još brojeva, računa i podsjetnike prema lokaciji.",
+    "description": "Pratite pakete raznih dostavnih službi na jednom popisu. Primite podsjetnik blizu paketomata i pronađite kod za preuzimanje u aplikaciji.",
     "heading": "Automatsko praćenje paketa od mnogih prijevoznika"
   },
-  "tagline": "Pratite pakete besplatno s 1 brojem telefona i do 3 računa dostavnih službi. Pro dodaje još brojeva, računa i podsjetnike prema lokaciji.",
+  "tagline": "Pratite pakete raznih dostavnih službi na jednom popisu. Primite podsjetnik blizu paketomata i pronađite kod za preuzimanje u aplikaciji.",
   "labels": {
     "features": "Što sve može",
     "privacy": "Pravila o privatnosti",
@@ -96,10 +96,6 @@
     "intro": "Najčešća pitanja. Ako ovdje ne nađete odgovor, javite se.",
     "faq": [
       {
-        "q": "Što uključuje Multi Parcels Pro?",
-        "a": "Pratite pakete besplatno s 1 brojem telefona i do 3 računa dostavnih službi. Pro dodaje još brojeva, računa i podsjetnike prema lokaciji. Pretplata Pro nije obavezna. Ako ispunjavate uvjete, prvih 14 dana je besplatno. Zatim Apple naplaćuje mjesečno ili godišnje, ovisno o planu. Kako biste izbjegli obnovu, otkažite u Apple računu najmanje 24 sata prije kraja razdoblja."
-      },
-      {
         "q": "Kako dodati pakete?",
         "a": "Dodajte telefonski broj, a zatim se prijavite kod prijevoznika. Paketi će se pojaviti sami. Pojedini paket možete dodati i po broju pošiljke."
       },
@@ -110,6 +106,10 @@
       {
         "q": "Mogu li preuzimati pakete bliske osobe? (Pro)",
         "a": "Možete, uz njezin pristanak. Dodajte njezin telefonski broj kao zaseban broj i prijavite se na njezin račun kod prijevoznika, na primjer kodom iz SMS-a koji će dobiti. Njezini paketi pojavit će se kod vas s vlastitim nazivom i bojom, a podsjetnici će vam pomoći da ih preuzmete usput."
+      },
+      {
+        "q": "Što uključuje Multi Parcels Pro?",
+        "a": "Pro dodaje više brojeva i računa. Pratite pakete besplatno s 1 brojem, do 3 računa dostavnih službi i podsjetnicima prema lokaciji. Pretplata Pro nije obavezna. Ako ispunjavate uvjete, prvih 14 dana je besplatno. Zatim Apple naplaćuje mjesečno ili godišnje, ovisno o planu. Kako biste izbjegli obnovu, otkažite u Apple računu najmanje 24 sata prije kraja razdoblja."
       },
       {
         "q": "Prijevoznik traži ponovnu prijavu",

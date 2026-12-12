@@ -980,11 +980,9 @@
     "Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.": "Les mesures des dernières requêtes HTTP et des rapports iOS restent sur votre appareil. Vous pouvez les copier sans les détails du journal.",
     "Kilka numerów, jedna lista": "Plusieurs numéros, une seule liste",
     "Więcej niż 3 integracje": "Plus de 3 intégrations",
-    "Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.": "Recevez un rappel à proximité du point de retrait ou à votre retour chez vous.",
     "Śledź razem paczki prywatne i służbowe.": "Suivez vos colis personnels et professionnels au même endroit.",
     "Połącz wszystkie swoje konta u przewoźników.": "Connectez tous vos comptes de transporteurs.",
     "Zarządzaj subskrypcją": "Gérer l’abonnement",
-    "Więcej numerów, integracji i przypomnienia o miejscu": "Plus de numéros, plus d’intégrations et des rappels géolocalisés",
     "%@ rocznie": "%@ par an",
     "%@ miesięcznie": "%@ par mois",
     "Oszczędzasz %@% w porównaniu z planem miesięcznym": "Économisez %@ % par rapport au forfait mensuel",
@@ -996,12 +994,14 @@
     "Nie udało się pobrać planów z App Store.": "Impossible de charger les forfaits depuis l’App Store.",
     "Przywróć zakupy": "Restaurer les achats",
     "Zostań przy wersji bezpłatnej": "Garder la version gratuite",
-    "Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.": "Vous pouvez ajouter gratuitement 1 numéro de téléphone et 3 intégrations.",
     "Polityka prywatności": "Politique de confidentialité",
     "Warunki użytkowania": "Conditions d’utilisation",
     "Zakup czeka na zatwierdzenie.": "Votre achat est en attente d’approbation.",
     "Nie udało się potwierdzić zakupu. Spróbuj ponownie.": "Impossible de confirmer l’achat. Réessayez.",
-    "Nie znaleziono aktywnej subskrypcji.": "Aucun abonnement actif trouvé."
+    "Nie znaleziono aktywnej subskrypcji.": "Aucun abonnement actif trouvé.",
+    "Więcej numerów telefonu i integracji": "Plus de numéros de téléphone et d’intégrations",
+    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "La version gratuite inclut 1 numéro de téléphone, 3 intégrations et les rappels selon le lieu.",
+    "Oceń aplikację": "Noter l’app"
   },
   "plurals": {
     "accounts": {

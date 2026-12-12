@@ -980,11 +980,9 @@
     "Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.": "As métricas dos últimos pedidos HTTP e dos relatórios do iOS ficam no dispositivo. Podes copiá-las sem os detalhes do registo.",
     "Kilka numerów, jedna lista": "Vários números, uma lista",
     "Więcej niż 3 integracje": "Mais de 3 integrações",
-    "Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.": "Receba um lembrete perto do ponto de recolha ou ao chegar a casa.",
     "Śledź razem paczki prywatne i służbowe.": "Acompanhe as suas encomendas pessoais e de trabalho num só lugar.",
     "Połącz wszystkie swoje konta u przewoźników.": "Ligue todas as suas contas de transportadoras.",
     "Zarządzaj subskrypcją": "Gerir assinatura",
-    "Więcej numerów, integracji i przypomnienia o miejscu": "Mais números, mais integrações e lembretes por localização",
     "%@ rocznie": "%@ por ano",
     "%@ miesięcznie": "%@ por mês",
     "Oszczędzasz %@% w porównaniu z planem miesięcznym": "Poupe %@% em relação ao plano mensal",
@@ -996,12 +994,14 @@
     "Nie udało się pobrać planów z App Store.": "Não foi possível carregar os planos da App Store.",
     "Przywróć zakupy": "Restaurar compras",
     "Zostań przy wersji bezpłatnej": "Manter a versão gratuita",
-    "Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.": "Pode adicionar 1 número de telefone e 3 integrações gratuitamente.",
     "Polityka prywatności": "Política de privacidade",
     "Warunki użytkowania": "Termos de utilização",
     "Zakup czeka na zatwierdzenie.": "A compra aguarda aprovação.",
     "Nie udało się potwierdzić zakupu. Spróbuj ponownie.": "Não foi possível confirmar a compra. Tente novamente.",
-    "Nie znaleziono aktywnej subskrypcji.": "Não foi encontrada nenhuma assinatura ativa."
+    "Nie znaleziono aktywnej subskrypcji.": "Não foi encontrada nenhuma assinatura ativa.",
+    "Więcej numerów telefonu i integracji": "Mais números de telefone e integrações",
+    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "A versão gratuita inclui 1 número de telefone, 3 integrações e lembretes por localização.",
+    "Oceń aplikację": "Avaliar a app"
   },
   "plurals": {
     "accounts": {

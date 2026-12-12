@@ -1,2 +1,2 @@
-- Siga encomendas grátis com 1 número e até 3 ligações a transportadoras. O Pro inclui mais números, ligações e lembretes por localização.
+- Siga encomendas de várias transportadoras numa só lista. Receba um lembrete perto do cacifo e consulte o código de recolha na aplicação.
 - Encontra a escolha do país e o contacto nas definições.

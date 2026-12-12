@@ -132,8 +132,6 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Zonder toegang tot je locatie voer je het adres handmatig in.
 Bez zmian. Do odbioru: %@.
 Geen wijzigingen. Af te halen: %@.
-Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Je kunt gratis 1 telefoonnummer en 3 integraties toevoegen.
 Blokada %@
 Vergrendeling met %@
 Blokada aplikacji
@@ -736,6 +734,8 @@ ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka heeft het verzoek om een sms-code niet geaccepteerd - controleer het telefoonnummer
 Obiektyw z USA
 Lens uit de VS
+Oceń aplikację
+Beoordeel de app
 Oczekiwana dostawa
 Verwachte bezorging
 Oczekuje na nadanie
@@ -770,8 +770,6 @@ Odbierz paczkę
 Haal je pakket af
 Odbierz paczkę po drodze
 Haal je pakket onderweg op
-Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Krijg een herinnering in de buurt van het afhaalpunt of wanneer je thuiskomt.
 Odbiorca
 Ontvanger
 Odbiorca ma czas do
@@ -1488,6 +1486,8 @@ W transporcie
 Onderweg
 W trasie
 Onderweg
+W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
+De gratis versie biedt 1 telefoonnummer, 3 integraties en locatieherinneringen.
 Warunki użytkowania
 Gebruiksvoorwaarden
 Wersja
@@ -1502,8 +1502,8 @@ Więcej
 Meer
 Więcej niż 3 integracje
 Meer dan 3 integraties
-Więcej numerów, integracji i przypomnienia o miejscu
-Meer nummers, meer integraties en locatiegebonden herinneringen
+Więcej numerów telefonu i integracji
+Meer telefoonnummers en integraties
 Wpisz kod z SMS-a
 Voer de sms-code in
 Wpisz numer przesyłki

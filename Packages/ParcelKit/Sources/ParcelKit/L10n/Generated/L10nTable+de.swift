@@ -132,8 +132,6 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Ohne Standortzugriff gib die Adresse bitte manuell ein.
 Bez zmian. Do odbioru: %@.
 Keine Änderungen. Abholbereit: %@.
-Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Du kannst 1 Telefonnummer und 3 Integrationen kostenlos hinzufügen.
 Blokada %@
 Sperre mit %@
 Blokada aplikacji
@@ -736,6 +734,8 @@ ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka hat die SMS-Code-Anfrage abgelehnt - prüfe die Telefonnummer
 Obiektyw z USA
 Objektiv aus den USA
+Oceń aplikację
+App bewerten
 Oczekiwana dostawa
 Erwartete Lieferung
 Oczekuje na nadanie
@@ -770,8 +770,6 @@ Odbierz paczkę
 Paket abholen
 Odbierz paczkę po drodze
 Hol dein Paket unterwegs ab
-Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Lass dich in der Nähe der Abholstelle oder bei der Rückkehr nach Hause erinnern.
 Odbiorca
 Empfänger
 Odbiorca ma czas do
@@ -1488,6 +1486,8 @@ W transporcie
 Im Transport
 W trasie
 Unterwegs
+W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
+Die kostenlose Version umfasst 1 Telefonnummer, 3 Integrationen und ortsabhängige Erinnerungen.
 Warunki użytkowania
 Nutzungsbedingungen
 Wersja
@@ -1502,8 +1502,8 @@ Więcej
 Mehr
 Więcej niż 3 integracje
 Mehr als 3 Integrationen
-Więcej numerów, integracji i przypomnienia o miejscu
-Mehr Nummern, Integrationen und ortsabhängige Erinnerungen
+Więcej numerów telefonu i integracji
+Mehr Telefonnummern und Integrationen
 Wpisz kod z SMS-a
 Gib den Code aus der SMS ein
 Wpisz numer przesyłki

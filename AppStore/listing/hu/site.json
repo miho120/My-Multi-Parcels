@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - automatikus csomagkövetés iPhone-ra, iPadre",
-    "description": "Kövessen csomagokat ingyen 1 telefonszámmal és legfeljebb 3 futárfiókkal. A Pro több számot, fiókot és helyalapú emlékeztetőket kínál.",
+    "description": "Kövesse több futárszolgálat csomagjait egy listán. Az automata közelében emlékeztetőt kap, az átvételi kódot pedig megtalálja az appban.",
     "heading": "Automatikus csomagkövetés sok futárcégtől"
   },
-  "tagline": "Kövessen csomagokat ingyen 1 telefonszámmal és legfeljebb 3 futárfiókkal. A Pro több számot, fiókot és helyalapú emlékeztetőket kínál.",
+  "tagline": "Kövesse több futárszolgálat csomagjait egy listán. Az automata közelében emlékeztetőt kap, az átvételi kódot pedig megtalálja az appban.",
   "labels": {
     "features": "Mit tud",
     "privacy": "Adatvédelmi irányelvek",
@@ -96,10 +96,6 @@
     "intro": "A leggyakoribb kérdések. Ha itt nem találja a választ, írjon nekünk.",
     "faq": [
       {
-        "q": "Mit tartalmaz a Multi Parcels Pro?",
-        "a": "Kövessen csomagokat ingyen 1 telefonszámmal és legfeljebb 3 futárfiókkal. A Pro több számot, fiókot és helyalapú emlékeztetőket kínál. A Pro-előfizetés választható. A jogosultaknak az első 14 nap ingyenes. Ezután az Apple a csomagtól függően havonta vagy évente számláz. A megújulás elkerüléséhez legalább 24 órával az időszak vége előtt mondja le Apple-fiókjában."
-      },
-      {
         "q": "Hogyan adhatok hozzá csomagokat?",
         "a": "Adjon hozzá egy telefonszámot, majd jelentkezzen be a futárcégnél. A csomagok maguktól megjelennek. Egy-egy küldeményt csomagszám alapján is hozzáadhat."
       },
@@ -110,6 +106,10 @@
       {
         "q": "Átvehetem egy családtagom csomagjait? (Pro)",
         "a": "Igen, az ő beleegyezésével. Adja hozzá a családtagja telefonszámát külön számként, és jelentkezzen be az ő fiókjába a futárcégnél, például azzal az SMS-kóddal, amelyet ő kap meg. A csomagjai saját névvel és színnel jelennek meg Önnél, az emlékeztetők pedig segítenek útközben átvenni őket."
+      },
+      {
+        "q": "Mit tartalmaz a Multi Parcels Pro?",
+        "a": "A Pro több számot és fiókot kínál. Kövessen csomagokat ingyen 1 telefonszámmal, legfeljebb 3 futárfiókkal és helyalapú emlékeztetőkkel. A Pro-előfizetés választható. A jogosultaknak az első 14 nap ingyenes. Ezután az Apple a csomagtól függően havonta vagy évente számláz. A megújulás elkerüléséhez legalább 24 órával az időszak vége előtt mondja le Apple-fiókjában."
       },
       {
         "q": "A futárcég újbóli bejelentkezést kér",

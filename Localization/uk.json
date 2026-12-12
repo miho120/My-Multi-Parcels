@@ -980,11 +980,9 @@
     "Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.": "Показники останніх запитів HTTP і звітів iOS залишаються на пристрої. Їх можна скопіювати без подробиць журналу.",
     "Kilka numerów, jedna lista": "Кілька номерів, один список",
     "Więcej niż 3 integracje": "Понад 3 інтеграції",
-    "Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.": "Отримуйте нагадування поблизу пункту видачі або після повернення додому.",
     "Śledź razem paczki prywatne i służbowe.": "Відстежуйте особисті та робочі посилки разом.",
     "Połącz wszystkie swoje konta u przewoźników.": "Підключіть усі свої облікові записи перевізників.",
     "Zarządzaj subskrypcją": "Керувати підпискою",
-    "Więcej numerów, integracji i przypomnienia o miejscu": "Більше номерів, інтеграцій і нагадування за місцем",
     "%@ rocznie": "%@ на рік",
     "%@ miesięcznie": "%@ на місяць",
     "Oszczędzasz %@% w porównaniu z planem miesięcznym": "Заощаджуйте %@% порівняно з місячним планом",
@@ -996,12 +994,14 @@
     "Nie udało się pobrać planów z App Store.": "Не вдалося завантажити плани з App Store.",
     "Przywróć zakupy": "Відновити покупки",
     "Zostań przy wersji bezpłatnej": "Залишитися на безплатному плані",
-    "Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.": "Безплатно можна додати 1 номер телефону та 3 інтеграції.",
     "Polityka prywatności": "Політика конфіденційності",
     "Warunki użytkowania": "Умови використання",
     "Zakup czeka na zatwierdzenie.": "Покупка очікує на схвалення.",
     "Nie udało się potwierdzić zakupu. Spróbuj ponownie.": "Не вдалося підтвердити покупку. Спробуйте ще раз.",
-    "Nie znaleziono aktywnej subskrypcji.": "Активну підписку не знайдено."
+    "Nie znaleziono aktywnej subskrypcji.": "Активну підписку не знайдено.",
+    "Więcej numerów telefonu i integracji": "Більше номерів телефону та інтеграцій",
+    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "Безплатний план включає 1 номер телефону, 3 інтеграції та нагадування за місцем.",
+    "Oceń aplikację": "Оцінити застосунок"
   },
   "plurals": {
     "accounts": {

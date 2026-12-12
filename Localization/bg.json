@@ -980,11 +980,9 @@
     "Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.": "Измерванията от последните HTTP заявки и отчетите на iOS остават на устройството ти. Можеш да ги копираш без подробностите от дневника.",
     "Kilka numerów, jedna lista": "Няколко номера, един списък",
     "Więcej niż 3 integracje": "Повече от 3 интеграции",
-    "Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.": "Получавайте напомняне близо до пункта за получаване или при прибиране у дома.",
     "Śledź razem paczki prywatne i służbowe.": "Следете личните и служебните си пратки на едно място.",
     "Połącz wszystkie swoje konta u przewoźników.": "Свържете всичките си профили при куриери.",
     "Zarządzaj subskrypcją": "Управление на абонамента",
-    "Więcej numerów, integracji i przypomnienia o miejscu": "Повече номера, интеграции и напомняния по местоположение",
     "%@ rocznie": "%@ годишно",
     "%@ miesięcznie": "%@ месечно",
     "Oszczędzasz %@% w porównaniu z planem miesięcznym": "Спестявате %@% спрямо месечния план",
@@ -996,12 +994,14 @@
     "Nie udało się pobrać planów z App Store.": "Плановете не можаха да се заредят от App Store.",
     "Przywróć zakupy": "Възстановяване на покупките",
     "Zostań przy wersji bezpłatnej": "Оставам на безплатната версия",
-    "Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.": "Можете да добавите безплатно 1 телефонен номер и 3 интеграции.",
     "Polityka prywatności": "Политика за поверителност",
     "Warunki użytkowania": "Условия за ползване",
     "Zakup czeka na zatwierdzenie.": "Покупката чака одобрение.",
     "Nie udało się potwierdzić zakupu. Spróbuj ponownie.": "Покупката не можа да се потвърди. Опитайте отново.",
-    "Nie znaleziono aktywnej subskrypcji.": "Не е намерен активен абонамент."
+    "Nie znaleziono aktywnej subskrypcji.": "Не е намерен активен абонамент.",
+    "Więcej numerów telefonu i integracji": "Повече телефонни номера и интеграции",
+    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "Безплатната версия включва 1 телефонен номер, 3 интеграции и напомняния по място.",
+    "Oceń aplikację": "Оцени приложението"
   },
   "plurals": {
     "accounts": {

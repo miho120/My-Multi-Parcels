@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - suivi de colis automatique, iPhone et iPad",
-    "description": "Suivez vos colis gratuitement avec 1 numéro et jusqu’à 3 comptes transporteur. Pro ajoute des numéros, des comptes et des rappels selon le lieu.",
+    "description": "Suivez les colis de plusieurs transporteurs sur une seule liste. Recevez un rappel près de la consigne et retrouvez le code de retrait dans l’app.",
     "heading": "Suivi de colis automatique chez de nombreux transporteurs"
   },
-  "tagline": "Suivez vos colis gratuitement avec 1 numéro et jusqu’à 3 comptes transporteur. Pro ajoute des numéros, des comptes et des rappels selon le lieu.",
+  "tagline": "Suivez les colis de plusieurs transporteurs sur une seule liste. Recevez un rappel près de la consigne et retrouvez le code de retrait dans l’app.",
   "labels": {
     "features": "Ce que fait l’app",
     "privacy": "Politique de confidentialité",
@@ -96,10 +96,6 @@
     "intro": "Les questions les plus fréquentes. Si la réponse n’y figure pas, écrivez-nous.",
     "faq": [
       {
-        "q": "Que comprend Multi Parcels Pro ?",
-        "a": "Suivez vos colis gratuitement avec 1 numéro et jusqu’à 3 comptes transporteur. Pro ajoute des numéros, des comptes et des rappels selon le lieu. L’abonnement Pro est facultatif. Si vous êtes éligible, les 14 premiers jours sont gratuits. Apple facture ensuite le mois ou l’année selon le forfait. Pour éviter le renouvellement, résiliez depuis votre compte Apple au moins 24 heures avant la fin de la période."
-      },
-      {
         "q": "Comment ajouter des colis ?",
         "a": "Ajoutez un numéro de téléphone, puis connectez-vous à un transporteur. Les colis apparaissent tout seuls. Vous pouvez aussi ajouter un seul colis avec son numéro de suivi."
       },
@@ -110,6 +106,10 @@
       {
         "q": "Puis-je retirer les colis d’un proche ? (Pro)",
         "a": "Oui, avec son accord. Ajoutez son numéro de téléphone comme un numéro à part et connectez-vous à son compte chez le transporteur, par exemple avec le code que votre proche recevra par SMS. Ses colis apparaîtront sur votre téléphone avec leur propre nom et leur propre couleur, et les rappels vous aideront à les retirer en chemin."
+      },
+      {
+        "q": "Que comprend Multi Parcels Pro ?",
+        "a": "Pro ajoute des numéros et des comptes. Suivez vos colis gratuitement avec 1 numéro, jusqu’à 3 comptes transporteur et des rappels selon le lieu. L’abonnement Pro est facultatif. Si vous êtes éligible, les 14 premiers jours sont gratuits. Apple facture ensuite le mois ou l’année selon le forfait. Pour éviter le renouvellement, résiliez depuis votre compte Apple au moins 24 heures avant la fin de la période."
       },
       {
         "q": "Un transporteur me demande de me reconnecter",

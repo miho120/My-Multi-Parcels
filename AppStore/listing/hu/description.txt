@@ -1,12 +1,10 @@
-Kövessen csomagokat ingyen 1 telefonszámmal és legfeljebb 3 futárfiókkal. A Pro több számot, fiókot és helyalapú emlékeztetőket kínál.
-
-A Pro-előfizetés választható. A jogosultaknak az első 14 nap ingyenes. Ezután az Apple a csomagtól függően havonta vagy évente számláz. A megújulás elkerüléséhez legalább 24 órával az időszak vége előtt mondja le Apple-fiókjában.
+Kövesse több futárszolgálat csomagjait egy listán. Az automata közelében emlékeztetőt kap, az átvételi kódot pedig megtalálja az appban.
 
 MIT TUD
 - Automatikus csomagkövetés a futárcégeknél lévő fiókokból - az új küldemények maguktól megjelennek
 - Több telefonszám egyszerre: magán, céges, családi - mindegyik saját névvel és színnel (Pro)
-- Emlékeztető, amikor olyan automata vagy átvételi pont mellett halad el, ahol csomag várja (Pro)
-- Emlékeztető hazaérkezéskor, ha még vár valami átvételre (Pro)
+- Emlékeztető, amikor olyan automata vagy átvételi pont mellett halad el, ahol csomag várja
+- Emlékeztető hazaérkezéskor, ha még vár valami átvételre
 - Emlékeztető az átvételi határidő lejárta előtt
 - Átvételi kód és QR-kód mindig kéznél
 - Értesítés minden állapotváltozásról
@@ -21,6 +19,10 @@ FUTÁRCÉGEK
 Az app a lengyelországi csomagokhoz készült.
 Automatikusan, a fiók társítása után: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Csomagszám alapján: UPS és FedEx is.
+
+A Pro több számot és fiókot kínál. Kövessen csomagokat ingyen 1 telefonszámmal, legfeljebb 3 futárfiókkal és helyalapú emlékeztetőkkel.
+
+A Pro-előfizetés választható. A jogosultaknak az első 14 nap ingyenes. Ezután az Apple a csomagtól függően havonta vagy évente számláz. A megújulás elkerüléséhez legalább 24 órával az időszak vége előtt mondja le Apple-fiókjában.
 
 ADATVÉDELEM
 Az appnak nincs saját szervere. A bejelentkezési adatok a telefonja kulcskarikáján maradnak, a csomagok pedig az eszközén. A számokat és a beállításokat a saját iCloudja viheti át az eszközei között. Nincs benne reklám, és nem követi Önt.

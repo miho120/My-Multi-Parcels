@@ -1,2 +1,2 @@
-- Jälgi pakke tasuta 1 telefoninumbri ja kuni 3 vedajakontoga. Pro lisab rohkem numbreid, kontosid ja asukohapõhiseid meeldetuletusi.
+- Jälgi eri vedajate pakke ühes nimekirjas. Saad pakiautomaadi juures meeldetuletuse ja leiad rakendusest paki kättesaamise koodi.
 - Riigi valiku ja kontaktid leiad seadetest.

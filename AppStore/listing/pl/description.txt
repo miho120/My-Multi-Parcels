@@ -1,12 +1,10 @@
-Śledź paczki za darmo. Połącz 1 numer telefonu i do 3 kont przewoźników. Pro dodaje kolejne numery, więcej połączeń i przypomnienia o miejscu.
-
-Subskrypcja Pro jest opcjonalna. Jeśli kwalifikujesz się do oferty, pierwsze 14 dni masz za darmo. Potem Apple pobiera opłatę co miesiąc lub co rok, zależnie od planu. Aby uniknąć odnowienia, anuluj subskrypcję na koncie Apple co najmniej 24 godziny przed końcem bieżącego okresu.
+Śledź paczki od różnych przewoźników na jednej liście. Gdy mijasz automat, dostaniesz przypomnienie. Kod odbioru znajdziesz w aplikacji.
 
 CO POTRAFI
 - Automatyczne śledzenie paczek z kont przewoźników - nowe przesyłki pojawiają się same
 - Kilka numerów telefonu naraz: prywatny, firmowy, rodziny - każdy z własną nazwą i kolorem (Pro)
-- Przypomnienie, gdy mijasz automat albo punkt, w którym czeka paczka (Pro)
-- Przypomnienie przy powrocie do domu, jeśli coś jeszcze czeka na odbiór (Pro)
+- Przypomnienie, gdy mijasz automat albo punkt, w którym czeka paczka
+- Przypomnienie przy powrocie do domu, jeśli coś jeszcze czeka na odbiór
 - Przypomnienie przed końcem terminu odbioru
 - Kod odbioru i kod QR zawsze pod ręką
 - Powiadomienie o każdej zmianie statusu przesyłki
@@ -21,6 +19,10 @@ PRZEWOŹNICY
 Aplikacja jest zrobiona z myślą o paczkach w Polsce.
 Automatycznie, po połączeniu konta: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Po numerze przesyłki: także UPS i FedEx.
+
+Z Pro dodasz kolejne numery telefonu i połączysz więcej kont przewoźników. Bezpłatnie możesz korzystać z jednego numeru, maksymalnie trzech integracji i wszystkich przypomnień o miejscu.
+
+Subskrypcja Pro jest opcjonalna. Jeśli kwalifikujesz się do oferty, pierwsze 14 dni masz za darmo. Potem Apple pobiera opłatę co miesiąc lub co rok, zależnie od planu. Aby uniknąć odnowienia, anuluj subskrypcję na koncie Apple co najmniej 24 godziny przed końcem bieżącego okresu.
 
 PRYWATNOŚĆ
 Aplikacja nie ma własnego serwera. Loginy zostają w pęku kluczy Twojego telefonu, a paczki - na urządzeniu. Numery i ustawienia może przenosić między urządzeniami Twój iCloud. Bez reklam i bez śledzenia.

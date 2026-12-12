@@ -132,8 +132,6 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Without location access, enter the address manually.
 Bez zmian. Do odbioru: %@.
 No changes. To collect: %@.
-Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-You can add 1 phone number and 3 integrations for free.
 Blokada %@
 %@ lock
 Blokada aplikacji
@@ -736,6 +734,8 @@ ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka didn’t accept the SMS code request - check the phone number
 Obiektyw z USA
 Lens from the USA
+Oceń aplikację
+Rate the app
 Oczekiwana dostawa
 Expected delivery
 Oczekuje na nadanie
@@ -770,8 +770,6 @@ Odbierz paczkę
 Collect your parcel
 Odbierz paczkę po drodze
 Collect your parcel on the way
-Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Get a reminder near the pickup point or when you get home.
 Odbiorca
 Recipient
 Odbiorca ma czas do
@@ -1488,6 +1486,8 @@ W transporcie
 In transit
 W trasie
 In transit
+W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
+The free plan includes 1 phone number, 3 integrations and location reminders.
 Warunki użytkowania
 Terms of use
 Wersja
@@ -1502,8 +1502,8 @@ Więcej
 More
 Więcej niż 3 integracje
 More than 3 integrations
-Więcej numerów, integracji i przypomnienia o miejscu
-More numbers, more integrations and location reminders
+Więcej numerów telefonu i integracji
+More phone numbers and integrations
 Wpisz kod z SMS-a
 Enter the SMS code
 Wpisz numer przesyłki

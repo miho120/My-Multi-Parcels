@@ -980,11 +980,9 @@
     "Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.": "Messwerte aus den letzten HTTP-Anfragen und iOS-Berichten bleiben auf deinem Gerät. Du kannst sie ohne Protokolldetails kopieren.",
     "Kilka numerów, jedna lista": "Mehrere Nummern, eine Liste",
     "Więcej niż 3 integracje": "Mehr als 3 Integrationen",
-    "Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.": "Lass dich in der Nähe der Abholstelle oder bei der Rückkehr nach Hause erinnern.",
     "Śledź razem paczki prywatne i służbowe.": "Behalte private und berufliche Pakete zusammen im Blick.",
     "Połącz wszystkie swoje konta u przewoźników.": "Verbinde alle deine Konten bei Paketdiensten.",
     "Zarządzaj subskrypcją": "Abo verwalten",
-    "Więcej numerów, integracji i przypomnienia o miejscu": "Mehr Nummern, Integrationen und ortsabhängige Erinnerungen",
     "%@ rocznie": "%@ pro Jahr",
     "%@ miesięcznie": "%@ pro Monat",
     "Oszczędzasz %@% w porównaniu z planem miesięcznym": "Spare %@ % gegenüber dem Monatsabo",
@@ -996,12 +994,14 @@
     "Nie udało się pobrać planów z App Store.": "Die Abos konnten nicht aus dem App Store geladen werden.",
     "Przywróć zakupy": "Käufe wiederherstellen",
     "Zostań przy wersji bezpłatnej": "Kostenlose Version behalten",
-    "Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.": "Du kannst 1 Telefonnummer und 3 Integrationen kostenlos hinzufügen.",
     "Polityka prywatności": "Datenschutzrichtlinie",
     "Warunki użytkowania": "Nutzungsbedingungen",
     "Zakup czeka na zatwierdzenie.": "Der Kauf wartet auf Genehmigung.",
     "Nie udało się potwierdzić zakupu. Spróbuj ponownie.": "Der Kauf konnte nicht bestätigt werden. Versuche es erneut.",
-    "Nie znaleziono aktywnej subskrypcji.": "Kein aktives Abo gefunden."
+    "Nie znaleziono aktywnej subskrypcji.": "Kein aktives Abo gefunden.",
+    "Więcej numerów telefonu i integracji": "Mehr Telefonnummern und Integrationen",
+    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "Die kostenlose Version umfasst 1 Telefonnummer, 3 Integrationen und ortsabhängige Erinnerungen.",
+    "Oceń aplikację": "App bewerten"
   },
   "plurals": {
     "accounts": {

@@ -1,12 +1,10 @@
-Jälgi pakke tasuta 1 telefoninumbri ja kuni 3 vedajakontoga. Pro lisab rohkem numbreid, kontosid ja asukohapõhiseid meeldetuletusi.
-
-Pro tellimus on valikuline. Kui vastad tingimustele, on esimesed 14 päeva tasuta. Seejärel võtab Apple vastavalt paketile kuu- või aastatasu. Uuenemise vältimiseks tühista tellimus Apple’i kontol vähemalt 24 tundi enne perioodi lõppu.
+Jälgi eri vedajate pakke ühes nimekirjas. Saad pakiautomaadi juures meeldetuletuse ja leiad rakendusest paki kättesaamise koodi.
 
 MIDA RAKENDUS OSKAB
 - Automaatne pakkide jälgimine vedajate kontodelt - uued saadetised ilmuvad ise
 - Mitu telefoninumbrit korraga: isiklik, töö, pere - igaühel oma nimi ja värv (Pro)
-- Meeldetuletus, kui möödud pakiautomaadist või väljastuspunktist, kus pakk ootab (Pro)
-- Meeldetuletus koju jõudes, kui midagi on veel välja võtmata (Pro)
+- Meeldetuletus, kui möödud pakiautomaadist või väljastuspunktist, kus pakk ootab
+- Meeldetuletus koju jõudes, kui midagi on veel välja võtmata
 - Meeldetuletus enne hoiuaja lõppu
 - Uksekood ja QR-kood alati käepärast
 - Märguanne iga olekumuutuse kohta
@@ -21,6 +19,10 @@ VEDAJAD
 Rakendus on tehtud Poolas liikuvate pakkide jaoks.
 Automaatselt, kui konto on ühendatud: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Jälgimisnumbri järgi: ka UPS ja FedEx.
+
+Pro lisab numbreid ja kontosid. Jälgi pakke tasuta 1 telefoninumbri ja kuni 3 vedajakontoga. Asukohapõhised meeldetuletused on tasuta.
+
+Pro tellimus on valikuline. Kui vastad tingimustele, on esimesed 14 päeva tasuta. Seejärel võtab Apple vastavalt paketile kuu- või aastatasu. Uuenemise vältimiseks tühista tellimus Apple’i kontol vähemalt 24 tundi enne perioodi lõppu.
 
 PRIVAATSUS
 Rakendusel ei ole oma serverit. Sisselogimisandmed jäävad sinu telefoni võtmehoidjasse ja pakid seadmesse. Numbrid ja seaded võivad seadmete vahel liikuda sinu enda iCloudi kaudu. Reklaame ei ole ja sind ei jälgita.

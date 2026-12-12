@@ -42,6 +42,7 @@ struct ParcelListScreen: View {
                 }
             }
         }
+        .modifier(ReviewAfterDelivery(isBusy: renameTarget != nil || shareTarget != nil || !searchText.isEmpty))
         .sheet(isPresented: $router.showsAddParcel) {
             AddParcelSheet()
         }

@@ -2,10 +2,6 @@
 
 Las preguntas más frecuentes. Si no encuentras aquí la respuesta, escríbenos.
 
-## ¿Qué incluye Multi Parcels Pro?
-
-Sigue tus paquetes gratis con 1 número y hasta 3 conexiones con transportistas. Pro añade más números, conexiones y recordatorios por ubicación. La suscripción Pro es opcional. Si cumples los requisitos, los primeros 14 días son gratis. Después Apple cobra cada mes o año según el plan. Para evitar la renovación, cancela en tu cuenta de Apple al menos 24 horas antes de que acabe el periodo.
-
 ## ¿Cómo añado paquetes?
 
 Añade un número de teléfono y luego inicia sesión en un transportista. Los paquetes aparecerán solos. También puedes añadir un solo envío con su número de seguimiento.
@@ -17,6 +13,10 @@ La app te recuerda un paquete en tres situaciones: cuando estás cerca de la taq
 ## ¿Puedo recoger los paquetes de un familiar? (Pro)
 
 Sí, con su permiso. Añade su número de teléfono como un número aparte e inicia sesión en su cuenta del transportista, por ejemplo con el código que recibirá por SMS. Sus paquetes aparecerán en tu teléfono con su propio nombre y color, y los recordatorios te ayudarán a recogerlos de camino.
+
+## ¿Qué incluye Multi Parcels Pro?
+
+Pro añade más números y cuentas. Sigue tus paquetes gratis con 1 número, hasta 3 cuentas de transportistas y recordatorios por ubicación. La suscripción Pro es opcional. Si cumples los requisitos, los primeros 14 días son gratis. Después Apple cobra cada mes o año según el plan. Para evitar la renovación, cancela en tu cuenta de Apple al menos 24 horas antes de que acabe el periodo.
 
 ## Un transportista me pide que vuelva a iniciar sesión
 

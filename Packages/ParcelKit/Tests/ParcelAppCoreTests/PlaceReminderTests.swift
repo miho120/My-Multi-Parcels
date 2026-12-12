@@ -243,11 +243,8 @@ import ParcelKit
         #expect(places.contains { $0.region?.center == home })
         #expect(store.homePlace?.label == "Polna 5, Warszawa")
 
+        // Powrót do Free nie wyłącza przypomnień o domu ani punkcie odbioru.
         store.setProAccess(false)
-        await store.updateRemindersAndBadge()
-        #expect(!harness.poster.pending.contains { $0.kind == .placeReminder })
-        #expect(store.settings.homeReminderEnabled)
-        store.setProAccess(true)
         await store.updateRemindersAndBadge()
         #expect(harness.poster.pending.filter { $0.kind == .placeReminder }.count == 2)
 
@@ -269,7 +266,7 @@ import ParcelKit
         let poster = GatedPoster()
         var deps = harness.deps
         deps.notifications = poster
-        let store = AppStore(deps: deps, hasPro: true)
+        let store = AppStore(deps: deps)
         try harness.addAccount(store, carrier: .inpost)
         await store.refresh(reason: .manual)
         poster.reset()

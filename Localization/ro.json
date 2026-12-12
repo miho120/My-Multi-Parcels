@@ -980,11 +980,9 @@
     "Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.": "Măsurătorile din cererile HTTP recente și din rapoartele iOS rămân pe dispozitivul tău. Le poți copia fără detaliile jurnalului.",
     "Kilka numerów, jedna lista": "Mai multe numere, o singură listă",
     "Więcej niż 3 integracje": "Peste 3 integrări",
-    "Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.": "Primiți o reamintire aproape de punctul de ridicare sau când ajungeți acasă.",
     "Śledź razem paczki prywatne i służbowe.": "Urmăriți la un loc coletele personale și pe cele de serviciu.",
     "Połącz wszystkie swoje konta u przewoźników.": "Conectați toate conturile de la firmele de curierat.",
     "Zarządzaj subskrypcją": "Gestionați abonamentul",
-    "Więcej numerów, integracji i przypomnienia o miejscu": "Mai multe numere, integrări și reamintiri după loc",
     "%@ rocznie": "%@ pe an",
     "%@ miesięcznie": "%@ pe lună",
     "Oszczędzasz %@% w porównaniu z planem miesięcznym": "Economisiți %@% față de planul lunar",
@@ -996,12 +994,14 @@
     "Nie udało się pobrać planów z App Store.": "Nu s-au putut încărca planurile din App Store.",
     "Przywróć zakupy": "Restaurați achizițiile",
     "Zostań przy wersji bezpłatnej": "Continuați cu versiunea gratuită",
-    "Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.": "Puteți adăuga gratuit 1 număr de telefon și 3 integrări.",
     "Polityka prywatności": "Politica de confidențialitate",
     "Warunki użytkowania": "Condiții de utilizare",
     "Zakup czeka na zatwierdzenie.": "Achiziția așteaptă aprobarea.",
     "Nie udało się potwierdzić zakupu. Spróbuj ponownie.": "Nu s-a putut confirma achiziția. Încercați din nou.",
-    "Nie znaleziono aktywnej subskrypcji.": "Nu s-a găsit niciun abonament activ."
+    "Nie znaleziono aktywnej subskrypcji.": "Nu s-a găsit niciun abonament activ.",
+    "Więcej numerów telefonu i integracji": "Mai multe numere de telefon și integrări",
+    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "Versiunea gratuită include 1 număr de telefon, 3 integrări și reamintiri după loc.",
+    "Oceń aplikację": "Evaluează aplicația"
   },
   "plurals": {
     "accounts": {

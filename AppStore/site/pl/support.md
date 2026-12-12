@@ -2,10 +2,6 @@
 
 Najczęstsze pytania. Jeśli nie ma tu odpowiedzi, napisz.
 
-## Co obejmuje Multi Parcels Pro?
-
-Śledź paczki za darmo. Połącz 1 numer telefonu i do 3 kont przewoźników. Pro dodaje kolejne numery, więcej połączeń i przypomnienia o miejscu. Subskrypcja Pro jest opcjonalna. Jeśli kwalifikujesz się do oferty, pierwsze 14 dni masz za darmo. Potem Apple pobiera opłatę co miesiąc lub co rok, zależnie od planu. Aby uniknąć odnowienia, anuluj subskrypcję na koncie Apple co najmniej 24 godziny przed końcem bieżącego okresu.
-
 ## Jak dodać paczki?
 
 Dodaj numer telefonu, a potem zaloguj się do przewoźnika. Paczki pojawią się same. Pojedynczą przesyłkę dodasz też po numerze.
@@ -17,6 +13,10 @@ Aplikacja przypomni o paczce w trzech sytuacjach: gdy jesteś blisko automatu al
 ## Czy mogę odbierać paczki bliskiej osoby? (Pro)
 
 Tak, za jej zgodą. Dodaj jej numer telefonu jako osobny numer i zaloguj się na jej konto u przewoźnika, na przykład kodem z SMS-a, który dostanie. Jej paczki pojawią się u Ciebie z własną nazwą i kolorem, a przypomnienia pomogą odebrać je po drodze.
+
+## Co obejmuje Multi Parcels Pro?
+
+Z Pro dodasz kolejne numery telefonu i połączysz więcej kont przewoźników. Bezpłatnie możesz korzystać z jednego numeru, maksymalnie trzech integracji i wszystkich przypomnień o miejscu. Subskrypcja Pro jest opcjonalna. Jeśli kwalifikujesz się do oferty, pierwsze 14 dni masz za darmo. Potem Apple pobiera opłatę co miesiąc lub co rok, zależnie od planu. Aby uniknąć odnowienia, anuluj subskrypcję na koncie Apple co najmniej 24 godziny przed końcem bieżącego okresu.
 
 ## Przewoźnik prosi o ponowne logowanie
 

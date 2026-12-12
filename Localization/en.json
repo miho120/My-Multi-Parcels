@@ -980,11 +980,9 @@
     "Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.": "Metrics from recent HTTP requests and iOS reports stay on your device. You can copy them without the log details.",
     "Kilka numerów, jedna lista": "Several numbers, one list",
     "Więcej niż 3 integracje": "More than 3 integrations",
-    "Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.": "Get a reminder near the pickup point or when you get home.",
     "Śledź razem paczki prywatne i służbowe.": "Track work and personal parcels together.",
     "Połącz wszystkie swoje konta u przewoźników.": "Connect all your carrier accounts.",
     "Zarządzaj subskrypcją": "Manage subscription",
-    "Więcej numerów, integracji i przypomnienia o miejscu": "More numbers, more integrations and location reminders",
     "%@ rocznie": "%@ per year",
     "%@ miesięcznie": "%@ per month",
     "Oszczędzasz %@% w porównaniu z planem miesięcznym": "Save %@% compared with the monthly plan",
@@ -996,12 +994,14 @@
     "Nie udało się pobrać planów z App Store.": "Couldn’t load plans from the App Store.",
     "Przywróć zakupy": "Restore purchases",
     "Zostań przy wersji bezpłatnej": "Stay on the free plan",
-    "Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.": "You can add 1 phone number and 3 integrations for free.",
     "Polityka prywatności": "Privacy policy",
     "Warunki użytkowania": "Terms of use",
     "Zakup czeka na zatwierdzenie.": "Your purchase is awaiting approval.",
     "Nie udało się potwierdzić zakupu. Spróbuj ponownie.": "Couldn’t confirm the purchase. Try again.",
-    "Nie znaleziono aktywnej subskrypcji.": "No active subscription found."
+    "Nie znaleziono aktywnej subskrypcji.": "No active subscription found.",
+    "Więcej numerów telefonu i integracji": "More phone numbers and integrations",
+    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "The free plan includes 1 phone number, 3 integrations and location reminders.",
+    "Oceń aplikację": "Rate the app"
   },
   "plurals": {
     "accounts": {

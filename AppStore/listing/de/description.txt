@@ -1,12 +1,10 @@
-Verfolge Pakete gratis mit 1 Telefonnummer und bis zu 3 Paketdienstkonten. Pro bietet mehr Nummern, mehr Konten und ortsabhängige Erinnerungen.
-
-Das Pro-Abo ist optional. Bei Berechtigung sind die ersten 14 Tage gratis. Danach rechnet Apple je nach Tarif monatlich oder jährlich ab. Kündige in deinem Apple Account mindestens 24 Stunden vor Ablauf, um die Verlängerung zu vermeiden.
+Verfolge Pakete verschiedener Paketdienste in einer Liste. Erhalte eine Erinnerung am Paketautomaten und finde den Abholcode in der App.
 
 FUNKTIONEN
 - Automatische Sendungsverfolgung über deine Paketdienst-Konten - neue Pakete erscheinen von selbst
 - Mehrere Telefonnummern zugleich: privat, beruflich, Familie - jede mit eigenem Namen und eigener Farbe (Pro)
-- Erinnerung, wenn du am Paketautomaten oder Abholpunkt vorbeikommst, an dem ein Paket wartet (Pro)
-- Erinnerung, wenn du nach Hause kommst und noch etwas abzuholen ist (Pro)
+- Erinnerung, wenn du am Paketautomaten oder Abholpunkt vorbeikommst, an dem ein Paket wartet
+- Erinnerung, wenn du nach Hause kommst und noch etwas abzuholen ist
 - Erinnerung, bevor die Abholfrist abläuft
 - Abholcode und QR-Code immer griffbereit
 - Mitteilung bei jeder Änderung des Sendungsstatus
@@ -21,6 +19,10 @@ PAKETDIENSTE
 Die App ist für Pakete in Polen gemacht.
 Automatisch, sobald du ein Konto verbindest: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Per Sendungsnummer: auch UPS und FedEx.
+
+Pro bietet mehr Nummern und Konten. Verfolge Pakete gratis mit 1 Nummer, bis zu 3 Paketdienstkonten und ortsabhängigen Erinnerungen.
+
+Das Pro-Abo ist optional. Bei Berechtigung sind die ersten 14 Tage gratis. Danach rechnet Apple je nach Tarif monatlich oder jährlich ab. Kündige in deinem Apple Account mindestens 24 Stunden vor Ablauf, um die Verlängerung zu vermeiden.
 
 DATENSCHUTZ
 Die App hat keinen eigenen Server. Deine Zugangsdaten bleiben im Schlüsselbund deines iPhone und deine Pakete auf dem Gerät. Nummern und Einstellungen lassen sich über deine iCloud zwischen deinen Geräten synchronisieren. Keine Werbung, kein Tracking.

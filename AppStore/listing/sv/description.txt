@@ -1,12 +1,10 @@
-Spåra paket gratis med 1 telefonnummer och upp till 3 transportörskonton. Pro ger fler nummer, fler konton och platsbaserade påminnelser.
-
-Pro är ett valfritt abonnemang. Om du är berättigad är de första 14 dagarna gratis. Därefter tar Apple betalt månadsvis eller årsvis beroende på val. Avsluta via ditt Apple-konto minst 24 timmar före periodens slut för att undvika förnyelse.
+Spåra paket från flera transportörer i en lista. Få en påminnelse vid paketautomaten och hitta din hämtkod i appen.
 
 DET HÄR KAN APPEN
 - Automatisk paketspårning via dina transportörskonton - nya försändelser dyker upp av sig själva
 - Flera telefonnummer samtidigt: privat, jobb, familj - vart och ett med eget namn och egen färg (Pro)
-- Påminnelse när du passerar paketautomaten eller utlämningsstället där ett paket väntar (Pro)
-- Påminnelse när du kommer hem, om något fortfarande väntar på att hämtas (Pro)
+- Påminnelse när du passerar paketautomaten eller utlämningsstället där ett paket väntar
+- Påminnelse när du kommer hem, om något fortfarande väntar på att hämtas
 - Påminnelse innan hämttiden går ut
 - Hämtkod och QR-kod alltid nära till hands
 - Notis vid varje statusändring
@@ -21,6 +19,10 @@ TRANSPORTÖRER
 Appen är gjord för paket i Polen.
 Automatiskt, när du har anslutit ett konto: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Med spårningsnummer: även UPS och FedEx.
+
+Pro ger fler nummer och konton. Spåra paket gratis med 1 telefonnummer, upp till 3 transportörskonton och platsbaserade påminnelser.
+
+Pro är ett valfritt abonnemang. Om du är berättigad är de första 14 dagarna gratis. Därefter tar Apple betalt månadsvis eller årsvis beroende på val. Avsluta via ditt Apple-konto minst 24 timmar före periodens slut för att undvika förnyelse.
 
 INTEGRITET
 Appen har ingen egen server. Dina inloggningar stannar i telefonens nyckelring och paketen på enheten. Nummer och inställningar kan följa med mellan dina enheter via ditt eget iCloud. Ingen reklam och ingen som spårar dig.

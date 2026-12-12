@@ -53,8 +53,9 @@ Tekst promocyjny się nie liczy, a opisu sklep nie przeszukuje (czyta go za to G
 - Pierwsze trzy plansze widać w wynikach wyszukiwania bez wchodzenia na stronę aplikacji, więc są to: lista
   paczek, „paczki dodają się same” i przypomnienia o odbiorze (ekran blokady z powiadomieniami: w pobliżu
   automatu, przed terminem, po powrocie do domu). Dalej: kod odbioru, widżety, udostępnianie, prywatność.
-- O pozycji decydują też pobrania i oceny. Tego nie da się przygotować z góry - po starcie warto poprosić
-  pierwszych użytkowników o ocenę. Aplikacja sama o ocenę nie prosi; można to dodać później.
+- Po trzech dniach korzystania z paczek i powrocie ze szczegółów doręczonej przesyłki aplikacja raz
+  wywołuje systemową prośbę o ocenę. O jej pokazaniu decyduje iOS. W TestFlight system jej nie wyświetla.
+  Ręczne otwarcie formularza w ustawieniach wyłącza automatyczną prośbę na tej instalacji.
 
 `store.py check` pilnuje limitów, powtórzeń, nazw firm i tego, żeby słowa kluczowe wykorzystywały miejsce.
 
@@ -140,17 +141,21 @@ do szkicu, a `all` wykonuje całość. Żaden z tych kroków nie wysyła aplikac
 
 1. **Kontakt i polityka prywatności** są w `config.json` i `listing/<język>/site.json`.
    Po zmianie uruchom `python3 tools/store.py site` i zapisz wygenerowane pliki HTML oraz Markdown.
-   Aplikacja odsyła do publicznego dokumentu `site/<język>/privacy.md` w gałęzi `main`.
-2. **Adresy dla Apple** pochodzą z `github_site_url` i prowadzą do dokumentów Markdown w tym samym
-   repozytorium. Dopóki pole `site_url` pozostaje puste, adres marketingowy jest pomijany.
-   Po uruchomieniu hostingu HTML wpisanie tego pola i odtworzenie strony włączy eksport linków do niej.
+   Aplikacja otwiera politykę pod adresem `https://multiparcels.home-labs.pl/<język>/privacy.html`.
+2. **Adresy dla Apple** pochodzą z `site_url`. Linki prowadzą do strony aplikacji, polityki prywatności
+   i pomocy w języku danej wersji sklepu. Po zmianie strony zaktualizuj w GitOps rewizję repozytorium
+   z katalogiem `AppStore/site`. Dostępność opublikowanych stron sprawdzisz przez `python3 ci/check_site.py`.
 3. **Teksty i grafiki** trafiają do edytowalnej wersji w App Store Connect przez
    `python3 ci/listing.py --version 1.0` po wykonaniu `node AppStore/screenshots/compose.js --format iphone,ipad`
    i `python3 tools/store.py export`. Skrypt używa tych samych sekretów co TestFlight.
    Wymaga siedmiu plansz każdego formatu dla wszystkich języków sklepu. Wznawia przerwany zestaw,
-   zgłasza konflikt z innymi plikami, niczego nie usuwa i nie wysyła wersji do recenzji.
+   zgłasza konflikt z innymi plikami i nie wysyła wersji do recenzji. Poprzednią planszę 03 z oznaczeniem
+   Pro zastępuje dopiero po porównaniu sumy kontrolnej z poprzednim eksportem, potwierdzeniu nowego
+   pliku i kolejności w galerii przez Apple.
    Pole „Co nowego” trafia tylko do aktualizacji. Opcjonalnych plansz Duo nie wysyłamy przez API.
-4. **Multi Parcels Pro** to opcjonalna subskrypcja miesięczna lub roczna. Pobranie aplikacji
+4. **Multi Parcels Pro** to opcjonalna subskrypcja miesięczna lub roczna na dodatkowe numery
+   i integracje. Bez subskrypcji można korzystać z jednego numeru, trzech integracji oraz
+   wszystkich przypomnień, w tym przypomnień o miejscu. Pobranie aplikacji
    pozostaje bezpłatne (`free: true`). Warunki i link do standardowej umowy Apple są w opisach.
    Ceny i okres próbny dla uprawnionych osób określa konfiguracja subskrypcji.
 5. **Prywatność aplikacji.** MetricKit działa na urządzeniu. Udostępnianiem analiz i raportów

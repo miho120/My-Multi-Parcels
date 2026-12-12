@@ -2,10 +2,6 @@
 
 De meestgestelde vragen. Staat het antwoord er niet bij, stuur dan een bericht.
 
-## Wat biedt Multi Parcels Pro?
-
-Volg pakketten gratis met 1 telefoonnummer en tot 3 vervoerderskoppelingen. Pro biedt extra nummers, koppelingen en locatieherinneringen. Het Pro-abonnement is optioneel. Als je in aanmerking komt, zijn de eerste 14 dagen gratis. Daarna brengt Apple het bedrag per maand of per jaar in rekening. Zeg minstens 24 uur voor afloop op via je Apple Account om verlenging te voorkomen.
-
 ## Hoe voeg ik pakketten toe?
 
 Voeg een telefoonnummer toe en log daarna in bij een vervoerder. Je pakketten verschijnen vanzelf. Een losse zending kun je ook toevoegen met het trackingnummer.
@@ -17,6 +13,10 @@ De app herinnert je in drie situaties aan een pakket: als je in de buurt bent va
 ## Kan ik pakketten van een gezinslid afhalen? (Pro)
 
 Ja, met toestemming van je gezinslid. Voeg het telefoonnummer toe als apart nummer en log in op het account van je gezinslid bij de vervoerder, bijvoorbeeld met de sms-code die hij of zij ontvangt. De pakketten verschijnen bij jou met een eigen naam en kleur, en de herinneringen helpen je om ze onderweg af te halen.
+
+## Wat biedt Multi Parcels Pro?
+
+Pro biedt extra nummers en koppelingen. Volg pakketten gratis met 1 telefoonnummer, tot 3 vervoerderskoppelingen en locatieherinneringen. Het Pro-abonnement is optioneel. Als je in aanmerking komt, zijn de eerste 14 dagen gratis. Daarna brengt Apple het bedrag per maand of per jaar in rekening. Zeg minstens 24 uur voor afloop op via je Apple Account om verlenging te voorkomen.
 
 ## Een vervoerder vraagt me opnieuw in te loggen
 

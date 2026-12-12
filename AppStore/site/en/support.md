@@ -2,10 +2,6 @@
 
 The most common questions. If the answer is not here, write to us.
 
-## What does Multi Parcels Pro include?
-
-Track parcels for free with 1 phone number and up to 3 carrier connections. Pro adds more numbers, extra connections and location reminders. Pro is optional. Eligible subscribers get 14 days free. Apple then charges monthly or yearly, depending on the plan. To avoid renewal, cancel in your Apple Account at least 24 hours before the current period ends.
-
 ## How do I add parcels?
 
 Add a phone number, then sign in to a carrier. Parcels show up by themselves. You can also add a single shipment by its tracking number.
@@ -17,6 +13,10 @@ The app reminds you about a parcel in three situations: when you are near the lo
 ## Can I collect parcels for a family member? (Pro)
 
 Yes, with their consent. Add their phone number as a separate number and sign in to their carrier account, for example with the SMS code they receive. Their parcels show up on your phone with their own name and colour, and reminders help you collect them on the way.
+
+## What does Multi Parcels Pro include?
+
+Pro lets you add more phone numbers and connect more carrier accounts. The free plan includes one phone number, up to three carrier connections and all location reminders. Pro is optional. Eligible subscribers get 14 days free. Apple then charges monthly or yearly, depending on the plan. To avoid renewal, cancel in your Apple Account at least 24 hours before the current period ends.
 
 ## A carrier asks me to sign in again
 

@@ -132,8 +132,6 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Sans accès à votre position, saisissez l’adresse manuellement.
 Bez zmian. Do odbioru: %@.
 Aucun changement. À retirer : %@.
-Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Vous pouvez ajouter gratuitement 1 numéro de téléphone et 3 intégrations.
 Blokada %@
 Verrouillage par %@
 Blokada aplikacji
@@ -736,6 +734,8 @@ ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka a refusé la demande de code SMS : vérifiez le numéro de téléphone
 Obiektyw z USA
 Objectif des USA
+Oceń aplikację
+Noter l’app
 Oczekiwana dostawa
 Livraison attendue
 Oczekuje na nadanie
@@ -770,8 +770,6 @@ Odbierz paczkę
 Retirez votre colis
 Odbierz paczkę po drodze
 Retirez votre colis en chemin
-Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Recevez un rappel à proximité du point de retrait ou à votre retour chez vous.
 Odbiorca
 Destinataire
 Odbiorca ma czas do
@@ -1488,6 +1486,8 @@ W transporcie
 En cours de transport
 W trasie
 En route
+W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
+La version gratuite inclut 1 numéro de téléphone, 3 intégrations et les rappels selon le lieu.
 Warunki użytkowania
 Conditions d’utilisation
 Wersja
@@ -1502,8 +1502,8 @@ Więcej
 Plus
 Więcej niż 3 integracje
 Plus de 3 intégrations
-Więcej numerów, integracji i przypomnienia o miejscu
-Plus de numéros, plus d’intégrations et des rappels géolocalisés
+Więcej numerów telefonu i integracji
+Plus de numéros de téléphone et d’intégrations
 Wpisz kod z SMS-a
 Saisissez le code SMS
 Wpisz numer przesyłki

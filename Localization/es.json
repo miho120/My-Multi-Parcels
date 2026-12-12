@@ -980,11 +980,9 @@
     "Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.": "Las métricas de las últimas solicitudes HTTP y los informes de iOS se guardan en tu dispositivo. Puedes copiarlas sin los detalles del registro.",
     "Kilka numerów, jedna lista": "Varios números, una lista",
     "Więcej niż 3 integracje": "Más de 3 integraciones",
-    "Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.": "Recibe un recordatorio cerca del punto de recogida o al llegar a casa.",
     "Śledź razem paczki prywatne i służbowe.": "Sigue tus paquetes personales y de trabajo en un solo lugar.",
     "Połącz wszystkie swoje konta u przewoźników.": "Conecta todas tus cuentas de transportistas.",
     "Zarządzaj subskrypcją": "Gestionar suscripción",
-    "Więcej numerów, integracji i przypomnienia o miejscu": "Más números, más integraciones y recordatorios por ubicación",
     "%@ rocznie": "%@ al año",
     "%@ miesięcznie": "%@ al mes",
     "Oszczędzasz %@% w porównaniu z planem miesięcznym": "Ahorra un %@ % frente al plan mensual",
@@ -996,12 +994,14 @@
     "Nie udało się pobrać planów z App Store.": "No se han podido cargar los planes del App Store.",
     "Przywróć zakupy": "Restaurar compras",
     "Zostań przy wersji bezpłatnej": "Seguir con la versión gratuita",
-    "Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.": "Puedes añadir gratis 1 número de teléfono y 3 integraciones.",
     "Polityka prywatności": "Política de privacidad",
     "Warunki użytkowania": "Condiciones de uso",
     "Zakup czeka na zatwierdzenie.": "Tu compra está pendiente de aprobación.",
     "Nie udało się potwierdzić zakupu. Spróbuj ponownie.": "No se ha podido confirmar la compra. Inténtalo de nuevo.",
-    "Nie znaleziono aktywnej subskrypcji.": "No se ha encontrado ninguna suscripción activa."
+    "Nie znaleziono aktywnej subskrypcji.": "No se ha encontrado ninguna suscripción activa.",
+    "Więcej numerów telefonu i integracji": "Más números de teléfono e integraciones",
+    "W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.": "La versión gratuita incluye 1 número de teléfono, 3 integraciones y recordatorios por ubicación.",
+    "Oceń aplikację": "Valorar la app"
   },
   "plurals": {
     "accounts": {

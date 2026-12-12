@@ -2,10 +2,6 @@
 
 Nejčastější dotazy. Když tu odpověď nenajdete, napište nám.
 
-## Co obsahuje Multi Parcels Pro?
-
-Sledujte zásilky zdarma s 1 telefonním číslem a až 3 připojeními k dopravcům. Pro přidává další čísla, připojení a připomínky podle polohy. Předplatné Pro je volitelné. Pokud máte na nabídku nárok, získáte 14 dní zdarma. Poté Apple účtuje poplatek měsíčně nebo ročně podle tarifu. Obnovení zabráníte zrušením předplatného v účtu Apple nejméně 24 hodin před koncem období.
-
 ## Jak přidám zásilky?
 
 Přidejte telefonní číslo a pak se přihlaste k dopravci. Zásilky se objeví samy. Jednotlivou zásilku přidáte i podle čísla zásilky.
@@ -17,6 +13,10 @@ Aplikace připomene zásilku ve třech situacích: když jste poblíž boxu nebo
 ## Můžu vyzvedávat zásilky někoho blízkého? (Pro)
 
 Ano, s jeho souhlasem. Přidejte jeho telefonní číslo jako samostatné číslo a přihlaste se k jeho účtu u dopravce, například kódem z SMS, který mu přijde. Jeho zásilky se u vás objeví s vlastním názvem a barvou a připomenutí vám pomohou vyzvednout je po cestě.
+
+## Co obsahuje Multi Parcels Pro?
+
+Pro přidává další čísla a účty. Sledujte zásilky zdarma s 1 číslem, až 3 účty u dopravců a připomínkami podle polohy. Předplatné Pro je volitelné. Pokud máte na nabídku nárok, získáte 14 dní zdarma. Poté Apple účtuje poplatek měsíčně nebo ročně podle tarifu. Obnovení zabráníte zrušením předplatného v účtu Apple nejméně 24 hodin před koncem období.
 
 ## Dopravce žádá nové přihlášení
 

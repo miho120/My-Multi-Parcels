@@ -132,8 +132,6 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Be leidimo naudoti vietą adresą įveskite rankiniu būdu.
 Bez zmian. Do odbioru: %@.
 Pokyčių nėra. Atsiimti: %@.
-Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Nemokamai galite pridėti 1 telefono numerį ir 3 integracijas.
 Blokada %@
 „%@“ užraktas
 Blokada aplikacji
@@ -736,6 +734,8 @@ ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 „ORLEN Paczka“ nepriėmė SMS kodo užklausos, patikrinkite telefono numerį
 Obiektyw z USA
 Objektyvas iš JAV
+Oceń aplikację
+Įvertinti programėlę
 Oczekiwana dostawa
 Numatomas pristatymas
 Oczekuje na nadanie
@@ -770,8 +770,6 @@ Odbierz paczkę
 Atsiimkite siuntą
 Odbierz paczkę po drodze
 Atsiimkite siuntą pakeliui
-Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Gaukite priminimą šalia atsiėmimo punkto arba grįžus namo.
 Odbiorca
 Gavėjas
 Odbiorca ma czas do
@@ -1488,6 +1486,8 @@ W transporcie
 Vežama
 W trasie
 Kelyje
+W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
+Nemokama versija apima 1 telefono numerį, 3 integracijas ir priminimus pagal vietą.
 Warunki użytkowania
 Naudojimo sąlygos
 Wersja
@@ -1502,8 +1502,8 @@ Więcej
 Daugiau
 Więcej niż 3 integracje
 Daugiau nei 3 integracijos
-Więcej numerów, integracji i przypomnienia o miejscu
-Daugiau numerių, integracijų ir priminimai pagal vietą
+Więcej numerów telefonu i integracji
+Daugiau telefono numerių ir integracijų
 Wpisz kod z SMS-a
 Įveskite kodą iš SMS
 Wpisz numer przesyłki

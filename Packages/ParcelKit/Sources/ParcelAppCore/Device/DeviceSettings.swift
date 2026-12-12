@@ -5,9 +5,15 @@ import ParcelKit
 public enum AppCountry: String, Codable, CaseIterable, Sendable {
     case poland = "PL"
 
+    public var name: String {
+        switch self {
+        case .poland: return L("Polska")
+        }
+    }
+
     public var label: String {
         switch self {
-        case .poland: return "🇵🇱 " + L("Polska")
+        case .poland: return "🇵🇱 " + name
         }
     }
 }
@@ -17,6 +23,19 @@ public struct DeviceSettings: Codable, Equatable, Sendable {
     /// Kod wybranego języka (`"en"`, `"uk"`…); `nil` oznacza język systemu.
     public var languageCode: String?
     public var country: AppCountry = .poland
+    // Do trzech różnych dni z prawdziwymi paczkami, bez danych przesyłek i bez synchronizacji.
+    private var parcelDays: [Int] = []
+
+    public mutating func recordParcelDay(_ date: Date, calendar: Calendar = .current) {
+        guard parcelDays.count < 3, let day = calendar.ordinality(of: .day, in: .era, for: date),
+              !parcelDays.contains(day) else { return }
+        parcelDays.append(day)
+    }
+
+    public func canAskForReview(delivered: Bool, alreadyRequested: Bool) -> Bool {
+        delivered && !alreadyRequested && parcelDays.count >= 3
+    }
+
     /// Aplikację otwiera dopiero Face ID, Touch ID albo kod urządzenia.
     public var appLockEnabled: Bool = false
     /// Po ilu sekundach poza aplikacją blokada wraca (0 = od razu).
@@ -35,6 +54,7 @@ public struct DeviceSettings: Codable, Equatable, Sendable {
         let d = DeviceSettings()
         languageCode = (try? c.decodeIfPresent(String.self, forKey: .languageCode)) ?? nil
         country = c.value(.country, default: d.country)
+        parcelDays = c.value(.parcelDays, default: d.parcelDays)
         appLockEnabled = c.value(.appLockEnabled, default: d.appLockEnabled)
         appLockDelay = c.value(.appLockDelay, default: d.appLockDelay)
         onboardingCompleted = c.value(.onboardingCompleted, default: d.onboardingCompleted)

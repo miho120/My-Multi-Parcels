@@ -1,12 +1,10 @@
-Volg pakketten gratis met 1 telefoonnummer en tot 3 vervoerderskoppelingen. Pro biedt extra nummers, koppelingen en locatieherinneringen.
-
-Het Pro-abonnement is optioneel. Als je in aanmerking komt, zijn de eerste 14 dagen gratis. Daarna brengt Apple het bedrag per maand of per jaar in rekening. Zeg minstens 24 uur voor afloop op via je Apple Account om verlenging te voorkomen.
+Volg pakketten van verschillende vervoerders in één lijst. Krijg een herinnering bij de pakketautomaat en vind je afhaalcode in de app.
 
 WAT DE APP KAN
 - Automatische track & trace via je accounts bij vervoerders - nieuwe zendingen verschijnen vanzelf
 - Meerdere telefoonnummers tegelijk: privé, werk, gezin - elk met een eigen naam en kleur (Pro)
-- Een herinnering als je langs de automaat of het afhaalpunt komt waar een pakket klaarligt (Pro)
-- Een herinnering als je thuiskomt en er nog iets klaarligt (Pro)
+- Een herinnering als je langs de automaat of het afhaalpunt komt waar een pakket klaarligt
+- Een herinnering als je thuiskomt en er nog iets klaarligt
 - Een herinnering voordat de afhaaltermijn verloopt
 - Afhaalcode en QR-code altijd bij de hand
 - Een melding bij elke statuswijziging van je zending
@@ -21,6 +19,10 @@ VERVOERDERS
 De app is gemaakt voor pakketten in Polen.
 Automatisch, zodra je een account koppelt: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Met het trackingnummer: ook UPS en FedEx.
+
+Pro biedt extra nummers en koppelingen. Volg pakketten gratis met 1 telefoonnummer, tot 3 vervoerderskoppelingen en locatieherinneringen.
+
+Het Pro-abonnement is optioneel. Als je in aanmerking komt, zijn de eerste 14 dagen gratis. Daarna brengt Apple het bedrag per maand of per jaar in rekening. Zeg minstens 24 uur voor afloop op via je Apple Account om verlenging te voorkomen.
 
 PRIVACY
 De app heeft geen eigen server. Je inloggegevens blijven in de sleutelhanger van je telefoon en je pakketten op je apparaat. Je nummers en instellingen kunnen via je eigen iCloud mee naar je andere apparaten. Geen reclame en geen trackers.

@@ -2,10 +2,6 @@
 
 Die häufigsten Fragen. Wenn du hier keine Antwort findest, schreib uns.
 
-## Was enthält Multi Parcels Pro?
-
-Verfolge Pakete gratis mit 1 Telefonnummer und bis zu 3 Paketdienstkonten. Pro bietet mehr Nummern, mehr Konten und ortsabhängige Erinnerungen. Das Pro-Abo ist optional. Bei Berechtigung sind die ersten 14 Tage gratis. Danach rechnet Apple je nach Tarif monatlich oder jährlich ab. Kündige in deinem Apple Account mindestens 24 Stunden vor Ablauf, um die Verlängerung zu vermeiden.
-
 ## Wie füge ich Pakete hinzu?
 
 Füge eine Telefonnummer hinzu und melde dich dann bei einem Paketdienst an. Die Pakete erscheinen automatisch. Eine einzelne Sendung kannst du auch per Sendungsnummer hinzufügen.
@@ -17,6 +13,10 @@ Die App erinnert dich in drei Situationen an ein Paket: wenn du in der Nähe des
 ## Kann ich Pakete für jemanden abholen, der mir nahesteht? (Pro)
 
 Ja, wenn die Person einverstanden ist. Füge ihre Telefonnummer als eigene Nummer hinzu und melde dich in ihrem Konto beim Paketdienst an, zum Beispiel mit dem SMS-Code, den sie bekommt. Dann erscheinen ihre Pakete bei dir mit eigenem Namen und eigener Farbe, und die Erinnerungen helfen dir, sie auf dem Weg abzuholen.
+
+## Was enthält Multi Parcels Pro?
+
+Pro bietet mehr Nummern und Konten. Verfolge Pakete gratis mit 1 Nummer, bis zu 3 Paketdienstkonten und ortsabhängigen Erinnerungen. Das Pro-Abo ist optional. Bei Berechtigung sind die ersten 14 Tage gratis. Danach rechnet Apple je nach Tarif monatlich oder jährlich ab. Kündige in deinem Apple Account mindestens 24 Stunden vor Ablauf, um die Verlängerung zu vermeiden.
 
 ## Ein Paketdienst verlangt eine erneute Anmeldung
 

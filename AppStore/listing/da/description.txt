@@ -1,12 +1,10 @@
-Spor pakker gratis med 1 telefonnummer og op til 3 transportørkonti. Pro giver flere numre, flere konti og stedbaserede påmindelser.
-
-Pro er et valgfrit abonnement. Hvis du er berettiget, er de første 14 dage gratis. Derefter opkræver Apple betaling hver måned eller hvert år afhængigt af dit valg. Opsig på din Apple-konto mindst 24 timer inden periodens udløb for at undgå fornyelse.
+Spor pakker fra flere transportører på én liste. Få en påmindelse ved pakkeboksen og find din afhentningskode i appen.
 
 DET KAN APPEN
 - Automatisk pakkesporing via dine transportørkonti - nye forsendelser dukker op af sig selv
 - Flere telefonnumre på én gang: privat, arbejde, familie - hvert med sit eget navn og sin egen farve (Pro)
-- Påmindelse, når du passerer pakkeboksen eller afhentningsstedet, hvor en pakke venter (Pro)
-- Påmindelse, når du kommer hjem, hvis noget stadig venter på afhentning (Pro)
+- Påmindelse, når du passerer pakkeboksen eller afhentningsstedet, hvor en pakke venter
+- Påmindelse, når du kommer hjem, hvis noget stadig venter på afhentning
 - Påmindelse, før afhentningsfristen udløber
 - Afhentningskode og QR-kode altid lige ved hånden
 - Notifikation ved hver statusændring
@@ -21,6 +19,10 @@ TRANSPORTØRER
 Appen er lavet til pakker i Polen.
 Automatisk, når du har forbundet en konto: InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Med pakkenummer: også UPS og FedEx.
+
+Pro giver flere numre og konti. Spor pakker gratis med 1 telefonnummer, op til 3 transportørkonti og stedbaserede påmindelser.
+
+Pro er et valgfrit abonnement. Hvis du er berettiget, er de første 14 dage gratis. Derefter opkræver Apple betaling hver måned eller hvert år afhængigt af dit valg. Opsig på din Apple-konto mindst 24 timer inden periodens udløb for at undgå fornyelse.
 
 PRIVATLIV
 Appen har ingen egen server. Dine logins bliver i telefonens nøglering, og pakkerne bliver på enheden. Numre og indstillinger kan følge med mellem dine enheder via din egen iCloud. Ingen reklamer og ingen sporing af dig.

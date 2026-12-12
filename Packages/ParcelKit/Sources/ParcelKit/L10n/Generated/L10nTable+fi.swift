@@ -132,8 +132,6 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Jos et salli sijainnin käyttöä, kirjoita osoite käsin.
 Bez zmian. Do odbioru: %@.
 Ei muutoksia. Noudettavissa: %@.
-Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
-Voit lisätä maksutta 1 puhelinnumeron ja 3 integraatiota.
 Blokada %@
 Vaadi %@
 Blokada aplikacji
@@ -736,6 +734,8 @@ ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka ei hyväksynyt SMS-koodin pyyntöä - tarkista puhelinnumero
 Obiektyw z USA
 Objektiivi USA:sta
+Oceń aplikację
+Arvioi sovellus
 Oczekiwana dostawa
 Odotettu toimitus
 Oczekuje na nadanie
@@ -770,8 +770,6 @@ Odbierz paczkę
 Nouda paketti
 Odbierz paczkę po drodze
 Nouda paketti matkan varrelta
-Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
-Saat muistutuksen noutopisteen lähellä tai kun palaat kotiin.
 Odbiorca
 Vastaanottaja
 Odbiorca ma czas do
@@ -1488,6 +1486,8 @@ W transporcie
 Kuljetuksessa
 W trasie
 Matkalla
+W wersji bezpłatnej masz 1 numer telefonu, 3 integracje i przypomnienia o miejscu.
+Ilmaisversioon sisältyy 1 puhelinnumero, 3 integraatiota ja sijaintimuistutukset.
 Warunki użytkowania
 Käyttöehdot
 Wersja
@@ -1502,8 +1502,8 @@ Więcej
 Lisätoiminnot
 Więcej niż 3 integracje
 Yli 3 integraatiota
-Więcej numerów, integracji i przypomnienia o miejscu
-Lisää numeroita, integraatioita ja sijaintiin perustuvia muistutuksia
+Więcej numerów telefonu i integracji
+Lisää puhelinnumeroita ja integraatioita
 Wpisz kod z SMS-a
 Kirjoita SMS-koodi
 Wpisz numer przesyłki

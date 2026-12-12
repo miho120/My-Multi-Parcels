@@ -1,12 +1,10 @@
-Suivez vos colis gratuitement avec 1 numéro et jusqu’à 3 comptes transporteur. Pro ajoute des numéros, des comptes et des rappels selon le lieu.
-
-L’abonnement Pro est facultatif. Si vous êtes éligible, les 14 premiers jours sont gratuits. Apple facture ensuite le mois ou l’année selon le forfait. Pour éviter le renouvellement, résiliez depuis votre compte Apple au moins 24 heures avant la fin de la période.
+Suivez les colis de plusieurs transporteurs sur une seule liste. Recevez un rappel près de la consigne et retrouvez le code de retrait dans l’app.
 
 CE QUE FAIT L’APP
 - Suivi automatique des colis depuis vos comptes transporteurs - les nouveaux apparaissent tout seuls
 - Plusieurs numéros de téléphone à la fois : personnel, travail, famille - chacun avec son nom et sa couleur (Pro)
-- Un rappel quand vous passez près de la consigne ou du point de retrait où un colis vous attend (Pro)
-- Un rappel quand vous rentrez chez vous, s’il reste un colis à retirer (Pro)
+- Un rappel quand vous passez près de la consigne ou du point de retrait où un colis vous attend
+- Un rappel quand vous rentrez chez vous, s’il reste un colis à retirer
 - Un rappel avant la fin du délai de retrait
 - Code de retrait et code QR toujours sous la main
 - Une notification à chaque changement de statut d’un colis
@@ -21,6 +19,10 @@ TRANSPORTEURS
 L’app est conçue pour les colis en Pologne.
 Automatiquement, une fois le compte connecté : InPost, DPD, DHL, GLS, ORLEN Paczka, Pocztex, Allegro.
 Avec le numéro de suivi : UPS et FedEx aussi.
+
+Pro ajoute des numéros et des comptes. Suivez vos colis gratuitement avec 1 numéro, jusqu’à 3 comptes transporteur et des rappels selon le lieu.
+
+L’abonnement Pro est facultatif. Si vous êtes éligible, les 14 premiers jours sont gratuits. Apple facture ensuite le mois ou l’année selon le forfait. Pour éviter le renouvellement, résiliez depuis votre compte Apple au moins 24 heures avant la fin de la période.
 
 CONFIDENTIALITÉ
 L’app n’a pas son propre serveur. Vos identifiants restent dans le trousseau de votre téléphone, et vos colis sur l’appareil. Vos numéros et vos réglages peuvent passer d’un appareil à l’autre via votre propre iCloud. Sans publicité ni pistage.

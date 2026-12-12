@@ -8,6 +8,7 @@
 import argparse
 import datetime
 from decimal import Decimal
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -21,11 +22,23 @@ from store_api import StoreAPI, StoreError, ref
 TERRITORY = {"type": "territories", "id": "POL"}
 PERIODS = {"P1M": "ONE_MONTH", "P1Y": "ONE_YEAR"}
 OFFER = {"duration": "TWO_WEEKS", "offerMode": "FREE_TRIAL", "numberOfPeriods": 1}
-REVIEW_NOTE = (
+PREVIOUS_DESCRIPTIONS = {
+    "pl_PL": "Więcej numerów, integracji i alerty miejsc",
+    "en_US": "More numbers, integrations and place alerts",
+}
+# AppStore/review/paywall.png z wersji f7faf63. Apple przechowuje MD5 w sourceFileChecksum.
+PREVIOUS_PAYWALL_MD5 = "9fdb08301c8e53edd1423ebbe06c19af"
+PREVIOUS_REVIEW_NOTE = (
     "Complete or skip onboarding and open Settings > Pro (top card). Choose the monthly or yearly plan. "
     "Both unlock the same features: additional phone numbers, more than three integrations and location "
     "reminders. A 14-day free trial is available once per eligible Apple Account in this group. No carrier "
     "credentials are required to open the paywall or restore purchases. The intended storefront is Poland."
+)
+REVIEW_NOTE = (
+    "Complete or skip onboarding and open Settings > Pro (top card). Choose the monthly or yearly plan. "
+    "Both unlock additional phone numbers and more than three integrations. Location reminders are free. "
+    "A 14-day free trial is available once per eligible Apple Account in this group. No carrier credentials "
+    "are required to open the paywall or restore purchases. The intended storefront is Poland."
 )
 
 
@@ -77,7 +90,7 @@ def resolve(api, app, group, create):
             sub = api.create("subscriptions", attrs, group=owner)
         if not sub or any(sub["attributes"].get(k) != attrs[k] for k in ("subscriptionPeriod", "groupLevel")):
             raise StoreError(f"Brak produktu lub niezgodny okres bądź poziom subskrypcji {product}.")
-        if create and not sub["attributes"].get("reviewNote") and sub["attributes"].get("state") == "MISSING_METADATA":
+        if create and sub["attributes"].get("reviewNote") in (None, "", PREVIOUS_REVIEW_NOTE):
             api.patch(sub, {"reviewNote": REVIEW_NOTE})
         subscriptions.append(sub)
     return owner, subscriptions
@@ -86,7 +99,7 @@ def resolve(api, app, group, create):
 def localize(api, item, plan, group_name=None):
     relationship = "subscriptionGroup" if group_name else "subscription"
     kind = relationship + "Localizations"
-    existing = {v["attributes"]["locale"] for v in api.list(path(item) + "/" + kind)}
+    existing = {v["attributes"]["locale"]: v for v in api.list(path(item) + "/" + kind)}
     for loc in plan["localizations"]:
         locales = {"pl_PL": ["pl"], "en_US": ["en-GB", "en-US"]}[loc["locale"]]
         for locale in locales:
@@ -95,6 +108,10 @@ def localize(api, item, plan, group_name=None):
                 if not group_name:
                     attrs["description"] = loc["description"]
                 api.create(kind, attrs, **{relationship: item})
+            elif not group_name:
+                current = existing[locale]
+                if current["attributes"].get("description") == PREVIOUS_DESCRIPTIONS[loc["locale"]]:
+                    api.patch(current, {"description": loc["description"]})
 
 
 def pricing(api, sub, amount):
@@ -144,6 +161,15 @@ def trial(api, sub):
 def review_image(api, sub, content):
     result = api.request("GET", path(sub) + "/appStoreReviewScreenshot", optional=True)
     image = (result or {}).get("data")
+    checksum = hashlib.md5(content).hexdigest()
+    if image and (image["attributes"].get("assetDeliveryState") or {}).get("state") == "COMPLETE":
+        previous = (image["attributes"].get("sourceFileChecksum") or "").lower()
+        if previous == checksum:
+            return
+        if previous != PREVIOUS_PAYWALL_MD5:
+            raise StoreError("Istnieje inny zrzut dla recenzenta. Zachowano go bez zmian.")
+        api.request("DELETE", path(image))
+        image = None
     if not image:
         image = api.create("subscriptionAppStoreReviewScreenshots",
                            {"fileName": "MultiParcelsPro.png", "fileSize": len(content)}, subscription=sub)

@@ -87,7 +87,6 @@ struct SettingsScreen: View {
     @Environment(AppSession.self) private var session
 
     @State private var showsPro = false
-    @State private var proFeature: ProFeature?
     @State private var path: [SettingsPage] = []
 
     /// Strona pokazywana w prawej kolumnie układu szerokiego; bez wyboru — pierwsza ze spisu.
@@ -121,10 +120,7 @@ struct SettingsScreen: View {
             }
         }
         .sheet(isPresented: $showsPro) {
-            ProPaywall(feature: proFeature)
-        }
-        .onChange(of: store.hasPro) { _, active in
-            if !active && path.contains(.places) { path = [] }
+            ProPaywall()
         }
         .onChange(of: router.demoPresentation, initial: true) { _, name in
             applyDemo(name)
@@ -134,7 +130,6 @@ struct SettingsScreen: View {
     private func menu(isWide: Bool) -> some View {
         Form {
             ProSettingsCard {
-                proFeature = nil
                 showsPro = true
             }
             group(L("Paczki"), [.notifications, .places, .list, .refresh], isWide: isWide)
@@ -143,6 +138,8 @@ struct SettingsScreen: View {
             group(L("Dane"), [.data, .apiKeys, .diagnostics], isWide: isWide)
             Section {
                 ContactMenuRow()
+                    .dsFormRow()
+                ReviewMenuRow()
                     .dsFormRow()
                 menuRow(.about, isWide: isWide)
             }
@@ -165,21 +162,7 @@ struct SettingsScreen: View {
     /// Wiersz spisu: w wąskim układzie wsuwa stronę na stos, w szerokim wybiera ją do prawej kolumny.
     @ViewBuilder
     private func menuRow(_ page: SettingsPage, isWide: Bool) -> some View {
-        if page == .places && !store.hasPro {
-            Button {
-                proFeature = .places
-                showsPro = true
-            } label: {
-                HStack {
-                    SettingsMenuRow(page: page, summary: L("Punkt odbioru") + " · " + L("Dom"))
-                    Spacer()
-                    ProBadge()
-                }
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .dsFormRow()
-        } else if isWide {
+        if isWide {
             let isSelected: Bool = page == selectedPage
             Button {
                 path = [page]
@@ -239,7 +222,7 @@ struct SettingsScreen: View {
         case .language:
             let name: String = session.language.nativeName
             let language = session.languageChoice == nil ? L("Systemowy (\(name))") : name
-            return "\(store.device.country.label) · \(language)"
+            return "\(store.device.country.name) · \(language)"
         case .security:
             guard store.device.appLockEnabled else { return L("Wyłączona") }
             return "\(session.biometry.name.capitalizedFirst) · \(store.device.lockDelay.label)"
@@ -301,6 +284,26 @@ private struct ContactMenuRow: View {
         } message: {
             Text(verbatim: address)
         }
+    }
+}
+
+/// Ręczny wybór zawsze prowadzi do formularza oceny, także po automatycznej prośbie.
+private struct ReviewMenuRow: View {
+    @Environment(\.openURL) private var openURL
+    @AppStorage("appReviewRequested") private var reviewRequested = false
+
+    var body: some View {
+        Button {
+            guard let url = URL(string: "https://apps.apple.com/app/id6844902234?action=write-review") else { return }
+            openURL(url) { opened in
+                if opened { reviewRequested = true }
+            }
+        } label: {
+            SettingsMenuLabel(title: L("Oceń aplikację"), symbol: "star", summary: "App Store")
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }
 
