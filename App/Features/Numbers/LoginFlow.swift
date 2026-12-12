@@ -189,7 +189,7 @@ struct SMSLoginView: View {
         do {
             let engine: RefreshEngine = store.deps.engine
             try await engine.confirmCode(code.trimmingCharacters(in: .whitespaces), pending)
-            let account: CarrierAccount = store.completeLogin(pending)
+            let account: CarrierAccount = try store.completeLogin(pending)
             AppEnvironment.shared.askForNotificationsIfNeeded()
             didSucceed = true
             let appStore = store
@@ -356,7 +356,7 @@ struct WebLoginView: View {
             do {
                 guard let name = try await store.deps.engine.completeCookieLogin(login, cookie: cookie) else { return }
                 isFinishing = true
-                let account: CarrierAccount = store.completeLogin(login, loginName: name)
+                let account: CarrierAccount = try store.completeLogin(login, loginName: name)
                 AppEnvironment.shared.askForNotificationsIfNeeded()
                 let appStore = store
                 Task {
@@ -375,7 +375,7 @@ struct WebLoginView: View {
         Task {
             do {
                 _ = try await store.deps.engine.completeWebLogin(login, callbackURL: callbackURL)
-                let account: CarrierAccount = store.completeLogin(login)
+                let account: CarrierAccount = try store.completeLogin(login)
                 AppEnvironment.shared.askForNotificationsIfNeeded()
                 let appStore = store
                 Task {

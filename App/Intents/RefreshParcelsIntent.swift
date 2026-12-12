@@ -11,6 +11,7 @@ struct RefreshParcelsIntent: AppIntent {
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let store = AppEnvironment.shared.store
+        await AppEnvironment.shared.pro.refreshAccess()
         let summary = await store.refresh(reason: .shortcut)
         let text: String
         if summary.skipped {

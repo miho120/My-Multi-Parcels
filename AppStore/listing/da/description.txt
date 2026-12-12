@@ -1,12 +1,12 @@
-Multi Parcels sporer dine pakker automatisk - fra mange transportører og flere telefonnumre, på én liste. Og appen minder dig om at hente dem, når du alligevel kommer forbi: ved pakkeboksen, hvor en pakke venter, eller lige før du er hjemme.
+Spor pakker gratis med 1 telefonnummer og op til 3 transportørkonti. Pro giver flere numre, flere konti og stedbaserede påmindelser.
 
-Du forbinder dine transportørkonti én gang, og så dukker pakkerne op af sig selv. Du slipper for at taste pakkenumre ind og for at skifte mellem flere apps. Tilføj også et familiemedlems nummer, hvis vedkommende er med på det - så ser du også de pakker på din telefon og kan hente dem på vejen, før du går ind ad døren.
+Pro er et valgfrit abonnement. Hvis du er berettiget, er de første 14 dage gratis. Derefter opkræver Apple betaling hver måned eller hvert år afhængigt af dit valg. Opsig på din Apple-konto mindst 24 timer inden periodens udløb for at undgå fornyelse.
 
 DET KAN APPEN
 - Automatisk pakkesporing via dine transportørkonti - nye forsendelser dukker op af sig selv
-- Flere telefonnumre på én gang: privat, arbejde, familie - hvert med sit eget navn og sin egen farve
-- Påmindelse, når du passerer pakkeboksen eller afhentningsstedet, hvor en pakke venter
-- Påmindelse, når du kommer hjem, hvis noget stadig venter på afhentning
+- Flere telefonnumre på én gang: privat, arbejde, familie - hvert med sit eget navn og sin egen farve (Pro)
+- Påmindelse, når du passerer pakkeboksen eller afhentningsstedet, hvor en pakke venter (Pro)
+- Påmindelse, når du kommer hjem, hvis noget stadig venter på afhentning (Pro)
 - Påmindelse, før afhentningsfristen udløber
 - Afhentningskode og QR-kode altid lige ved hånden
 - Notifikation ved hver statusændring
@@ -27,3 +27,6 @@ Appen har ingen egen server. Dine logins bliver i telefonens nøglering, og pakk
 
 GODT AT VIDE
 Multi Parcels er en uafhængig app. Den er ikke tilknyttet nogen transportør og bliver ikke støttet af nogen af dem. Firmanavnene tilhører deres ejere og er kun nævnt for at vise, hvis pakker du kan spore. Appen opretter forbindelse til transportørerne på samme måde som deres egne apps, så hvis en transportør ændrer noget, kan nogle funktioner holde op med at virke i en periode.
+
+Brugsvilkår (Apple EULA)
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

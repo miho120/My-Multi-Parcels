@@ -113,7 +113,7 @@ function page(css, slide, c, index, rawFile, format) {
       <div class="glow g2" style="background:${slide.glow[1]}"></div>
       ${ring(slide.turn)}
       <div class="grain"></div>
-      <div class="caption"><h1>${glue(caption.title)}</h1><p>${glue(caption.text)}</p></div>
+      <div class="caption"><h1>${glue(caption.title)}</h1><p>${index < 3 ? '<b class="pro">Pro</b>&nbsp;' : ''}${glue(caption.text)}</p></div>
       ${device}
     </div></body></html>`;
 }
@@ -176,6 +176,19 @@ async function main() {
         await pageHandle.evaluate(() => document.fonts.ready);
         const fit = await fitCaption(pageHandle, size);
         if (!fit.fits || fit.lines > 2) problems.push(`${where}, hasło nie mieści się (${c.slides[index].title})`);
+        // Dłuższe tłumaczenia mają się mieścić również przy zastępczym kroju pisma.
+        await pageHandle.evaluate(() => {
+          for (const label of document.querySelectorAll('.btn span, .widget .wt, .wrow .t, .row .st')) {
+            if (label.scrollWidth <= label.clientWidth + 1) continue;
+            const button = label.closest('.btn');
+            if (button) button.style.paddingInline = '6px';
+            const size = parseFloat(getComputedStyle(label).fontSize);
+            const minimum = button ? 12 : 10.5;
+            for (let next = size - 0.5; next >= minimum && label.scrollWidth > label.clientWidth + 1; next -= 0.5) {
+              label.style.fontSize = next + 'px';
+            }
+          }
+        });
         const clipped = await pageHandle.evaluate(() => [...document.querySelectorAll('.btn span, .tabbar .tab span, .toptabs span, .sheet h3, .lock h3, .props div, .notif .top span, .widget .wd, .widget .wt, .wrow .t, .row .st, .row .title, .fullcode .name')]
           .filter((el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1).map((el) => el.textContent));
         for (const text of clipped) problems.push(`${where}, tekst ucięty: „${text}”`);

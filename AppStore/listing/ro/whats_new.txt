@@ -1,7 +1,2 @@
-- Versiune pentru iPad și iPhone Duo - lista și detaliile coletului una lângă alta
-- Mod peisaj pe iPhone
-- Partajarea unui colet cu altcineva - ca fișier, ca mesaj sau prin cod QR
-- Blocarea aplicației cu Face ID sau Touch ID
-- Interfață în 23 de limbi
-- Configurări grupate pe categorii
-- Tutorial la prima deschidere
+- Urmăriți colete gratuit cu 1 număr de telefon și până la 3 conturi de curier. Pro adaugă numere, conturi și mementouri în funcție de locație.
+- În configurări găsiți alegerea țării și opțiunea de contact.

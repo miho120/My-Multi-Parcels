@@ -1,12 +1,12 @@
-Multi Parcels urmărește automat coletele de la mai mulți transportatori și de pe mai multe numere de telefon - într-o singură listă. Și vă reamintește să le ridicați când vă sunt în drum: lângă lockerul în care așteaptă un colet sau chiar înainte să ajungeți acasă.
+Urmăriți colete gratuit cu 1 număr de telefon și până la 3 conturi de curier. Pro adaugă numere, conturi și mementouri în funcție de locație.
 
-Conectați conturile de transportator o singură dată, iar coletele apar singure. Fără să copiați numere de urmărire și fără să deschideți mai multe aplicații. Adăugați și numărul unei persoane apropiate, cu acordul ei - îi vedeți coletele pe telefonul dvs. și le ridicați în drum, înainte să intrați în casă.
+Abonamentul Pro este opțional. Dacă sunteți eligibil, primele 14 zile sunt gratuite. Apoi Apple percepe o taxă lunară sau anuală, în funcție de plan. Pentru a evita reînnoirea, anulați din contul Apple cu cel puțin 24 de ore înainte de sfârșitul perioadei.
 
 CE ȘTIE SĂ FACĂ
 - Urmărire automată a coletelor din conturile de transportator - coletele noi apar singure
-- Mai multe numere de telefon deodată: personal, de serviciu, al familiei - fiecare cu propriul nume și propria culoare
-- Reamintire când treceți pe lângă lockerul sau punctul în care așteaptă un colet
-- Reamintire la întoarcerea acasă, dacă mai aveți ceva de ridicat
+- Mai multe numere de telefon deodată: personal, de serviciu, al familiei - fiecare cu propriul nume și propria culoare (Pro)
+- Reamintire când treceți pe lângă lockerul sau punctul în care așteaptă un colet (Pro)
+- Reamintire la întoarcerea acasă, dacă mai aveți ceva de ridicat (Pro)
 - Reamintire înainte să expire termenul de ridicare
 - Codul de ridicare și codul QR, mereu la îndemână
 - Notificare la fiecare schimbare de status a coletului
@@ -27,3 +27,6 @@ Aplicația nu are server propriu. Datele de autentificare rămân în portcheiul
 
 BINE DE ȘTIUT
 Multi Parcels este o aplicație independentă. Nu este afiliată niciunui transportator și nu este susținută de niciunul dintre ei. Numele companiilor aparțin proprietarilor lor și apar doar ca să știți ale cui colete le puteți urmări. Aplicația se conectează la transportatori la fel ca aplicațiile lor, așa că, atunci când un transportator schimbă ceva, unele funcții pot să nu meargă o vreme.
+
+Condiții de utilizare (Apple EULA)
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

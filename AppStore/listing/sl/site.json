@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - sledenje pošiljk za iPhone in iPad",
-    "description": "Aplikacija za iPhone in iPad, ki sama sledi paketom iz računov pri prevoznikih in z več številk. Na prevzem opomni pri paketomatu in na poti domov.",
+    "description": "Brezplačno sledite paketom z 1 telefonsko številko in do 3 povezavami z dostavnimi službami. Pro doda več številk, povezav in opomnike glede na lokacijo.",
     "heading": "Samodejno sledenje pošiljk različnih prevoznikov"
   },
-  "tagline": "Račune pri prevoznikih povežete enkrat in paketi se dodajajo sami - z več telefonskih številk, na enem seznamu. Aplikacija vas opomni na prevzem, ko greste mimo paketomata ali se vračate domov.",
+  "tagline": "Brezplačno sledite paketom z 1 telefonsko številko in do 3 povezavami z dostavnimi službami. Pro doda več številk, povezav in opomnike glede na lokacijo.",
   "labels": {
     "features": "Kaj zmore",
     "privacy": "Pravilnik o zasebnosti",
@@ -22,7 +22,7 @@
     {
       "h": "Na kratko",
       "p": [
-        "Multi Parcels nima lastnega strežnika. Razvijalec aplikacije ne zbira vaših podatkov, nima dostopa do njih in jih nikomur ne posreduje. V aplikaciji ni ne oglasov ne orodij za sledenje uporabnikom."
+        "Aplikacija nima lastnega strežnika ali oglasov. Razvijalec nima dostopa do vaših paketov. Apple obdeluje plačila, aplikacija pa preverja dostop do Pro v napravi prek StoreKit."
       ]
     },
     {
@@ -75,7 +75,8 @@
     {
       "h": "Diagnostika",
       "p": [
-        "Diagnostično poročilo nastane v telefonu in ga zapusti samo, če ga sami komu pošljete. Telefonske številke in kode so v njem skrite."
+        "Diagnostično poročilo nastane v telefonu in ga zapusti samo, če ga sami komu pošljete. Telefonske številke in kode so v njem skrite.",
+        "MetricKit zagotavlja podatke o delovanju v napravi. Če v sistemskih nastavitvah omogočite deljenje analitike, lahko Apple razvijalcu pošlje statistiko uporabe in poročila o sesutjih. Če nam pišete, prejmemo vaš e-poštni naslov in sporočilo, da lahko odgovorimo."
       ]
     },
     {
@@ -95,6 +96,10 @@
     "intro": "Najpogostejša vprašanja. Če odgovora ni tukaj, nam pišite.",
     "faq": [
       {
+        "q": "Kaj vključuje Multi Parcels Pro?",
+        "a": "Brezplačno sledite paketom z 1 telefonsko številko in do 3 povezavami z dostavnimi službami. Pro doda več številk, povezav in opomnike glede na lokacijo. Naročnina Pro je izbirna. Če ste upravičeni do ponudbe, je prvih 14 dni brezplačnih. Nato Apple zaračuna mesečno ali letno glede na paket. Za preprečitev podaljšanja prekličite naročnino v računu Apple vsaj 24 ur pred koncem obdobja."
+      },
+      {
         "q": "Kako dodam pakete?",
         "a": "Dodajte telefonsko številko in se nato prijavite pri prevozniku. Paketi se prikažejo sami. Posamezno pošiljko lahko dodate tudi s sledilno številko."
       },
@@ -103,7 +108,7 @@
         "a": "Aplikacija vas na paket opomni v treh primerih: ko ste blizu paketomata ali prevzemne točke, kjer čaka, ko se vrnete domov in ko se izteka rok za prevzem. To vklopite v Nastavitvah: Obvestila in Lokacijski opomniki. Območja spremlja sistem telefona - aplikacija ne sledi vašemu položaju in ni treba, da je odprta."
       },
       {
-        "q": "Ali lahko prevzemam pakete bližnje osebe?",
+        "q": "Ali lahko prevzemam pakete bližnje osebe? (Pro)",
         "a": "Da, z njenim soglasjem. Njeno telefonsko številko dodajte kot ločeno številko in se prijavite v njen račun pri prevozniku, na primer s kodo iz sporočila SMS, ki jo bo prejela. Njeni paketi se pri vas prikažejo s svojim imenom in barvo, opomniki pa vam pomagajo, da jih prevzamete spotoma."
       },
       {

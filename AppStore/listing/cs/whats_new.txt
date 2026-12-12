@@ -1,7 +1,2 @@
-- Verze pro iPad a iPhone Duo - seznam a podrobnosti zásilky vedle sebe
-- Zobrazení na šířku na iPhonu
-- Sdílení zásilky s někým dalším - souborem, zprávou nebo QR kódem
-- Zámek aplikace pomocí Face ID nebo Touch ID
-- 23 jazyků rozhraní
-- Nastavení rozdělené do kategorií
-- Průvodce při prvním spuštění
+- Sledujte zásilky zdarma s 1 telefonním číslem a až 3 připojeními k dopravcům. Pro přidává další čísla, připojení a připomínky podle polohy.
+- Výběr země a kontakt na vývojáře najdete v nastavení.

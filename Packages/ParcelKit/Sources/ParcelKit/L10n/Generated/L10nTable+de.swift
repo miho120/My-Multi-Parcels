@@ -16,10 +16,14 @@ vor %@ Std.
 %@ km
 %@ m
 %@ m
+%@ miesięcznie
+%@ pro Monat
 %@ min
 %@ Min.
 %@ min temu
 vor %@ Min.
+%@ rocznie
+%@ pro Jahr
 %@ w drodze
 %@ unterwegs
 %@ wymaga ponownego logowania
@@ -44,6 +48,8 @@ vor %@ Min.
 %@: sichtbar
 %@: wyłączony
 %@: deaktiviert
+14 dni bezpłatnie, potem %@.
+14 Tage kostenlos, danach %@.
 API odpowiada 401 bez sesji — adres i nagłówki bez zmian
 API antwortet ohne Sitzung mit 401 - Adresse und Header unverändert
 API paczek bez tokenu
@@ -110,6 +116,8 @@ Automat otwiera skrytkę…
 Der Automat öffnet das Fach …
 Automat paczkowy
 Paketautomat
+Awarie / zawieszenia
+Abstürze / Hänger
 Bez automatycznego śledzenia
 Kein automatisches Tracking
 Bez grupowania
@@ -124,6 +132,8 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Ohne Standortzugriff gib die Adresse bitte manuell ein.
 Bez zmian. Do odbioru: %@.
 Keine Änderungen. Abholbereit: %@.
+Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
+Du kannst 1 Telefonnummer und 3 Integrationen kostenlos hinzufügen.
 Blokada %@
 Sperre mit %@
 Blokada aplikacji
@@ -150,6 +160,8 @@ Brak paczek
 Keine Pakete
 Brak paczek w drodze
 Keine Pakete unterwegs
+Brak pomiarów
+Noch keine Messwerte
 Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.
 Keine Verbindung zum Paketdienst. Prüfe deine Internetverbindung und versuche es erneut.
 Brak wysłanych
@@ -178,12 +190,18 @@ Błąd połączenia: %@
 Verbindungsfehler: %@
 Błąd: %@
 Fehler: %@
+Błędy / żądania HTTP
+Fehler / HTTP-Anfragen
 Cała lista aktywnych
 Alle aktiven Pakete
 Ciemny
 Dunkel
 Co jest na liście
 Was die Liste zeigt
+Czas na ekranie
+Bildschirmzeit
+Czas żądania (p95)
+Anfragedauer (p95)
 Czeka na nadanie
 Wartet auf Versand
 Czeka na odbiorcę
@@ -406,6 +424,8 @@ Jutro
 Morgen
 Język
 Sprache
+Język i kraj
+Sprache und Land
 Język okien systemowych — otwórz Ustawienia
 Sprache der Systemdialoge - Einstellungen öffnen
 Język: %@
@@ -422,6 +442,8 @@ Kierunek
 Richtung
 Kilka numerów naraz: prywatny, firmowy, rodziny
 Mehrere Nummern zugleich: privat, beruflich, Familie
+Kilka numerów, jedna lista
+Mehrere Nummern, eine Liste
 Klucz API DHL został odrzucony
 Der DHL-API-Schlüssel wurde abgelehnt
 Klucze API
@@ -462,10 +484,14 @@ Konta
 Konten
 Konta, połączenia, ostatnie żądania
 Konten, Verbindungen, letzte Anfragen
+Kontakt i opinie
+Kontakt und Feedback
 Konto przewoźnika
 Paketdienst-Konto
 Kopia w pliku
 Sicherung als Datei
+Kopiuj adres e-mail
+E-Mail-Adresse kopieren
 Kopiuj kod
 Code kopieren
 Kopiuj kod nadania
@@ -476,8 +502,12 @@ Kopiuj numer przesyłki
 Sendungsnummer kopieren
 Kopiuj raport
 Bericht kopieren
+Kopiuj same pomiary
+Nur Messwerte kopieren
 Kończę logowanie…
 Anmeldung wird abgeschlossen …
+Kraj
+Land
 Krok %@ z %@
 Schritt %@ von %@
 Książki
@@ -606,10 +636,16 @@ Nie udało się odczytać pliku konfiguracji
 Die Konfigurationsdatei konnte nicht gelesen werden
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Das geteilte Paket konnte nicht gelesen werden. Bitte die Person, es erneut zu senden.
+Nie udało się otworzyć poczty
+Mail-App konnte nicht geöffnet werden
 Nie udało się otworzyć skrytki.
 Das Fach konnte nicht geöffnet werden.
+Nie udało się pobrać planów z App Store.
+Die Abos konnten nicht aus dem App Store geladen werden.
 Nie udało się potwierdzić tożsamości.
 Die Identität konnte nicht bestätigt werden.
+Nie udało się potwierdzić zakupu. Spróbuj ponownie.
+Der Kauf konnte nicht bestätigt werden. Versuche es erneut.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Das Öffnen des Fachs konnte nicht vorbereitet werden. Aktualisiere die Pakete oder melde dich im Tab „Konten“ erneut beim Paketdienst an.
 Nie udało się przygotować pliku.
@@ -624,6 +660,8 @@ Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj 
 Die Adresse konnte nicht gesucht werden. Prüfe deine Internetverbindung und versuche es erneut.
 Nie ustawiono
 Nicht festgelegt
+Nie znaleziono aktywnej subskrypcji.
+Kein aktives Abo gefunden.
 Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Adresse nicht gefunden. Ergänze den Ort oder die Postleitzahl.
 Niedoręczona
@@ -732,6 +770,8 @@ Odbierz paczkę
 Paket abholen
 Odbierz paczkę po drodze
 Hol dein Paket unterwegs ab
+Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
+Lass dich in der Nähe der Abholstelle oder bei der Rückkehr nach Hause erinnern.
 Odbiorca
 Empfänger
 Odbiorca ma czas do
@@ -800,6 +840,8 @@ Opóźnienie doręczenia
 Zustellung verzögert
 Opóźnienie w magazynie
 Verzögerung im Lager
+Ostatni raport o problemach
+Letzter Problembericht
 Ostatnia awaria
 Letzter Absturz
 Ostatnia zmiana
@@ -810,6 +852,8 @@ Ostatnie udane sprawdzenie: %@ · %@
 Zuletzt erfolgreich: %@ · %@
 Ostatnie żądania HTTP
 Letzte HTTP-Anfragen
+Oszczędzasz %@% w porównaniu z planem miesięcznym
+Spare %@ % gegenüber dem Monatsabo
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Fach bei %@ öffnen? Tu das erst, wenn du am Automaten stehst.
 Otworzyć skrytkę w automacie %@?
@@ -956,6 +1000,12 @@ Pokaż ukryte (%@)
 Ausgeblendete anzeigen (%@)
 Pokaż wszystkie
 Alle anzeigen
+Polityka prywatności
+Datenschutzrichtlinie
+Polska
+Polen
+Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.
+Messwerte aus den letzten HTTP-Anfragen und iOS-Berichten bleiben auf deinem Gerät. Du kannst sie ohne Protokolldetails kopieren.
 Pomiń
 Überspringen
 Postęp: %@
@@ -994,6 +1044,8 @@ Połącz
 Verbinden
 Połącz przewoźników
 Verbinde Paketdienste
+Połącz wszystkie swoje konta u przewoźników.
+Verbinde alle deine Konten bei Paketdiensten.
 Połączono
 Verbunden
 Prezent dla Oli
@@ -1106,6 +1158,8 @@ Przypomnij przed wygaśnięciem buildu
 Vor Ablauf des Builds erinnern
 Przytrzymaj puste miejsce na ekranie początkowym.
 Halte eine leere Stelle auf dem Home-Bildschirm gedrückt.
+Przywróć zakupy
+Käufe wiederherstellen
 Punkt odbioru
 Abholpunkt
 Punkt odbioru: %@
@@ -1114,6 +1168,8 @@ Pytaj za każdym razem
 Jedes Mal fragen
 Później
 Später
+Raport dzienny
+Tagesbericht
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Den Rest stellst du ein, wann du willst. Das hast du schon:
 Rodzina
@@ -1212,6 +1268,12 @@ Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
 Die Seite des Paketdienstes wird nur bei geöffneter App abgerufen
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Tippe auf „Bearbeiten“ und dann auf „Widget hinzufügen“.
+Subskrybuj Pro
+Pro abonnieren
+Subskrypcja jest aktywna
+Dein Abo ist aktiv
+Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
+Dein Abo verlängert sich automatisch. Du kannst es im App Store mindestens 24 Stunden vor der Verlängerung kündigen.
 Synchronizacja
 Synchronisierung
 Synchronizacja wyłączona
@@ -1240,6 +1302,8 @@ Szczegóły paczki
 Paketdetails
 Szczegóły wybranej paczki pojawią się tutaj.
 Hier erscheinen die Details des ausgewählten Pakets.
+Szczytowe użycie pamięci
+Maximaler Speicherbedarf
 Szukaj paczki, nadawcy, numeru
 Paket, Absender, Nummer suchen
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1424,6 +1488,8 @@ W transporcie
 Im Transport
 W trasie
 Unterwegs
+Warunki użytkowania
+Nutzungsbedingungen
 Wersja
 Version
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
@@ -1434,6 +1500,10 @@ Widżety
 Widgets
 Więcej
 Mehr
+Więcej niż 3 integracje
+Mehr als 3 Integrationen
+Więcej numerów, integracji i przypomnienia o miejscu
+Mehr Nummern, Integrationen und ortsabhängige Erinnerungen
 Wpisz kod z SMS-a
 Gib den Code aus der SMS ein
 Wpisz numer przesyłki
@@ -1468,6 +1538,8 @@ Wyczyść dziennik
 Protokoll leeren
 Wyczyść filtry
 Filter zurücksetzen
+Wydajność i błędy
+Leistung und Fehler
 Wydana do doręczenia
 In Zustellung
 Wydana kurierowi do doręczenia
@@ -1486,6 +1558,8 @@ Wymaga uwagi
 Braucht Aufmerksamkeit
 Wymagane ponowne logowanie
 Erneute Anmeldung erforderlich
+Wypróbuj za darmo przez 14 dni
+14 Tage kostenlos testen
 Wysyłam
 Versenden
 Wysyłam polecenie do %@…
@@ -1540,6 +1614,8 @@ Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce
 Konfiguration importiert. Melde dich im Tab „Konten“ erneut bei den Paketdiensten an.
 Zakończone
 Abgeschlossen
+Zakup czeka na zatwierdzenie.
+Der Kauf wartet auf Genehmigung.
 Zakładka Konta
 Tab „Konten“
 Zalogowano
@@ -1582,6 +1658,8 @@ Zapisz klucze
 Schlüssel speichern
 Zareklamowana w automacie Paczkomat
 Am Paczkomat reklamiert
+Zarządzaj subskrypcją
+Abo verwalten
 Zawsze
 Immer
 Zawsze włączone
@@ -1616,6 +1694,8 @@ Zobacz, jak to działa
 So funktioniert’s
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Du wirst bei allen Paketdiensten abgemeldet. Das lässt sich nicht rückgängig machen.
+Zostań przy wersji bezpłatnej
+Kostenlose Version behalten
 Zsynchronizowano z iCloud.
 Mit iCloud synchronisiert.
 Zwrot butów
@@ -1908,6 +1988,8 @@ UPS-Tracking per Sendungsnummer braucht eigene UPS-Entwicklerdaten (Client ID un
 Tracking beim Paketdienst
 Śledzenie po numerze
 Tracking per Sendungsnummer
+Śledź razem paczki prywatne i służbowe.
+Behalte private und berufliche Pakete zusammen im Blick.
 Średni
 Mittel
 śledzenie po numerze

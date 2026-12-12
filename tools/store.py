@@ -46,6 +46,7 @@ FASTLANE_NAMES = {"name.txt": "name.txt", "subtitle.txt": "subtitle.txt", "promo
                   "keywords.txt": "keywords.txt", "description.txt": "description.txt",
                   "whats_new.txt": "release_notes.txt"}
 APP_NAME = "Multi Parcels"
+EULA = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
 # Nazwa w sklepie: marka i - po dwukropku - krótka fraza, po której ludzie szukają (razem najwyżej 30 znaków).
 NAME_SEPARATOR = ": "
 # Teksty strony WWW dla wyszukiwarek: tytuł karty, opis pod wynikiem, nagłówek strony.
@@ -174,6 +175,8 @@ def check_language(lang, master):
         if len(keywords) < KEYWORDS_MINIMUM:
             problems.append(f"keywords.txt: wykorzystane {len(keywords)} ze 100 znaków (co najmniej {KEYWORDS_MINIMUM})")
     description = found.get("description.txt", "")
+    if EULA not in description or "14" not in description or "Pro" not in description:
+        problems.append("description.txt: wymagany opis Pro, okres próbny i link do umowy Apple")
     for carrier in CARRIERS_IN_DESCRIPTION:
         if description and carrier not in description:
             problems.append(f"description.txt: brak przewoźnika {carrier}")
@@ -219,9 +222,9 @@ def command_check(arguments):
             print(f"{lang}: {problem}")
     missing = [lang for lang in LANGUAGES if lang not in languages()]
     settings = config()
-    for key in ("contact_email", "site_url"):
-        if not settings.get(key):
-            print(f"uwaga: AppStore/config.json — puste pole {key} (potrzebne przed publikacją)")
+    if not settings.get("contact_email") or not (settings.get("site_url") or settings.get("github_site_url")):
+        print("AppStore/config.json — potrzebny kontakt oraz adres strony lub repozytorium")
+        failed += 1
     if missing and not arguments:
         print("uwaga: brak tekstów w językach: " + ", ".join(missing))
     print(f"store check: języki {len(wanted)}, problemy {failed}")
@@ -255,12 +258,17 @@ def command_export(_arguments):
                         text = text.replace(british, american)
                 with open(os.path.join(target, name), "w", encoding="utf-8") as handle:
                     handle.write(text + "\n")
-            site = settings.get("site_url", "").rstrip("/")
+            site = base_url(settings)
+            root = site or settings["github_site_url"].rstrip("/")
+            ext = "html" if site else "md"
+            pages = {"privacy": f"privacy.{ext}", "support": f"support.{ext}"}
             if site:
-                for name, page in (("privacy_url.txt", "privacy.html"), ("support_url.txt", "support.html"),
-                                   ("marketing_url.txt", "")):
-                    with open(os.path.join(target, name), "w", encoding="utf-8") as handle:
-                        handle.write(f"{site}/{lang}/{page}\n")
+                pages["marketing"] = ""
+            for kind, page in pages.items():
+                if page and not os.path.isfile(os.path.join(SITE, lang, page)):
+                    raise ValueError(f"Brak {lang}/{page} - uruchom python3 tools/store.py site")
+                with open(os.path.join(target, kind + "_url.txt"), "w", encoding="utf-8") as handle:
+                    handle.write(f"{root}/{lang}/{page}\n")
             # fastlane rozpoznaje urządzenie po wymiarach obrazu: iPhone i iPad leżą w jednym katalogu.
             # Plansze iPhone'a Duo idą osobno (screenshots-duo) — fastlane może jeszcze nie znać tych wymiarów,
             # a nieznany rozmiar zatrzymuje całą wysyłkę; do App Store Connect wgrywa się je wtedy ręcznie.
@@ -299,7 +307,8 @@ def description_html(text):
         items = [line[2:] for line in lines if line.startswith("- ")]
         plain = [line for line in lines if not line.startswith("- ")]
         for line in plain:
-            parts.append(f"<p>{esc(line)}</p>")
+            value = f'<a href="{EULA}">Apple EULA</a>' if line == EULA else esc(line)
+            parts.append(f"<p>{value}</p>")
         if items:
             parts.append("<ul>" + "".join(f"<li>{esc(item)}</li>" for item in items) + "</ul>")
     return "\n".join(parts)
@@ -385,7 +394,7 @@ def layout(lang, page, title, description, body, site, settings, built, shots_fr
 
 
 def contact(settings):
-    return settings.get("contact_email") or "support@example.com"
+    return settings["contact_email"]
 
 
 def shorten(text, limit):
@@ -404,7 +413,7 @@ def home_body(lang, site, captions, settings, shots_from, depth, here):
               else f'<span class="store soon">{esc(labels["soon"])}</span>')
     # Pierwsza grafika jest widoczna od razu, więc ładuje się bez zwłoki; reszta dopiero przy przewijaniu.
     shots = "".join(
-        f'<figure><img src="{depth}assets/shots/{shots_from}/{index + 1}.webp" '
+        f'<figure>{"<figcaption>Pro</figcaption>" if index < 3 else ""}<img src="{depth}assets/shots/{shots_from}/{index + 1}.webp" '
         f'alt="{esc(caption["title"] + " - " + caption["text"])}" width="330" height="717" '
         f'{"fetchpriority=high" if index == 0 else "loading=lazy"}></figure>' for index, caption in enumerate(captions))
     questions = "".join(f"<h3>{esc(item['q'])}</h3>\n<p>{esc(item['a'])}</p>\n" for item in site["support"]["faq"])
@@ -442,6 +451,23 @@ def app_data(lang, site, settings, built, shots_from):
     return data
 
 
+def write_markdown(folder, site, settings):
+    """GitHub wyświetla te same informacje bez hostingu HTML, także w linkach z aplikacji."""
+    labels = site["labels"]
+    privacy = [f"# {APP_NAME} - {labels['privacy']}", f"{labels['updated']} {settings['privacy_updated']}"]
+    support = [f"# {APP_NAME} - {labels['support']}", site["support"]["intro"]]
+    for section in site["privacy"]:
+        privacy.extend(["## " + section["h"], *section["p"]])
+    for item in site["support"]["faq"]:
+        support.extend(["## " + item["q"], item["a"]])
+    mail = contact(settings)
+    for name, lines in (("privacy", privacy), ("support", support)):
+        lines.extend(["## " + labels["contact"], f"[{mail}](mailto:{mail})",
+                      f"[{labels['privacy']}](privacy.md) · [{labels['support']}](support.md) · [Apple EULA]({EULA})"])
+        with open(os.path.join(folder, name + ".md"), "w", encoding="utf-8") as handle:
+            handle.write("\n\n".join(lines) + "\n")
+
+
 def build_language(lang, settings, shots_from, built):
     site = json_file(lang, "site.json")
     captions = json_file(lang, "captions.json")["slides"]
@@ -468,6 +494,7 @@ def build_language(lang, settings, shots_from, built):
                               json_ld(faq))}
     folder = os.path.join(SITE, lang)
     os.makedirs(folder, exist_ok=True)
+    write_markdown(folder, site, settings)
     for name, (title, description, body, extra) in pages.items():
         with open(os.path.join(folder, name), "w", encoding="utf-8") as handle:
             handle.write(layout(lang, name, title, description, body, site, settings, built, shots_from, extra))
@@ -591,8 +618,6 @@ def command_site(_arguments):
     missing = [lang for lang in built if lang not in with_shots]
     if missing:
         print("uwaga: brak grafik (użyto zastępczych) dla: " + ", ".join(missing))
-    if not settings.get("contact_email"):
-        print("uwaga: brak contact_email w AppStore/config.json — na stronie jest adres zastępczy support@example.com")
     print(f"store site: {len(built)} języków w AppStore/site")
     return 0
 

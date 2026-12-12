@@ -16,10 +16,14 @@ extension L10nTables {
 %@ χλμ.
 %@ m
 %@ μ.
+%@ miesięcznie
+%@ τον μήνα
 %@ min
 %@ λεπ.
 %@ min temu
 πριν από %@ λεπ.
+%@ rocznie
+%@ τον χρόνο
 %@ w drodze
 %@ καθ’ οδόν
 %@ wymaga ponownego logowania
@@ -44,6 +48,8 @@ extension L10nTables {
 %@: εμφανίζεται
 %@: wyłączony
 %@: δεν εμφανίζεται
+14 dni bezpłatnie, potem %@.
+14 ημέρες δωρεάν και έπειτα %@.
 API odpowiada 401 bez sesji — adres i nagłówki bez zmian
 το API απαντά 401 χωρίς συνεδρία - διεύθυνση και κεφαλίδες δεν άλλαξαν
 API paczek bez tokenu
@@ -110,6 +116,8 @@ Automat otwiera skrytkę…
 Το locker ανοίγει τη θυρίδα…
 Automat paczkowy
 Locker
+Awarie / zawieszenia
+Τερματισμοί / κολλήματα
 Bez automatycznego śledzenia
 Χωρίς αυτόματη παρακολούθηση
 Bez grupowania
@@ -124,6 +132,8 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Χωρίς άδεια τοποθεσίας, εισαγάγετε τη διεύθυνση χειροκίνητα.
 Bez zmian. Do odbioru: %@.
 Καμία αλλαγή. Προς παραλαβή: %@.
+Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
+Μπορείτε να προσθέσετε δωρεάν 1 αριθμό τηλεφώνου και 3 διασυνδέσεις.
 Blokada %@
 Κλείδωμα με %@
 Blokada aplikacji
@@ -150,6 +160,8 @@ Brak paczek
 Κανένα δέμα
 Brak paczek w drodze
 Κανένα δέμα καθ’ οδόν
+Brak pomiarów
+Δεν υπάρχουν ακόμα μετρήσεις
 Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.
 Δεν υπάρχει σύνδεση με τον μεταφορέα. Ελέγξτε το διαδίκτυο και δοκιμάστε ξανά.
 Brak wysłanych
@@ -178,12 +190,18 @@ Błąd połączenia: %@
 Σφάλμα σύνδεσης: %@
 Błąd: %@
 Σφάλμα: %@
+Błędy / żądania HTTP
+Σφάλματα / αιτήματα HTTP
 Cała lista aktywnych
 Όλη η λίστα ενεργών
 Ciemny
 Σκούρο
 Co jest na liście
 Τι εμφανίζεται στη λίστα
+Czas na ekranie
+Χρόνος στην οθόνη
+Czas żądania (p95)
+Διάρκεια αιτήματος (p95)
 Czeka na nadanie
 Περιμένει αποστολή
 Czeka na odbiorcę
@@ -406,6 +424,8 @@ Jutro
 Αύριο
 Język
 Γλώσσα
+Język i kraj
+Γλώσσα και χώρα
 Język okien systemowych — otwórz Ustawienia
 Γλώσσα παραθύρων συστήματος - ανοίξτε τις Ρυθμίσεις
 Język: %@
@@ -422,6 +442,8 @@ Kierunek
 Κατεύθυνση
 Kilka numerów naraz: prywatny, firmowy, rodziny
 Πολλοί αριθμοί μαζί: προσωπικός, επαγγελματικός, οικογενειακός
+Kilka numerów, jedna lista
+Πολλοί αριθμοί, μία λίστα
 Klucz API DHL został odrzucony
 Το κλειδί API της DHL απορρίφθηκε
 Klucze API
@@ -462,10 +484,14 @@ Konta
 Λογαριασμοί
 Konta, połączenia, ostatnie żądania
 Λογαριασμοί, συνδέσεις, πρόσφατα αιτήματα
+Kontakt i opinie
+Επικοινωνία και σχόλια
 Konto przewoźnika
 Λογαριασμός μεταφορέα
 Kopia w pliku
 Αντίγραφο σε αρχείο
+Kopiuj adres e-mail
+Αντιγραφή διεύθυνσης email
 Kopiuj kod
 Αντιγραφή κωδικού
 Kopiuj kod nadania
@@ -476,8 +502,12 @@ Kopiuj numer przesyłki
 Αντιγραφή αριθμού αποστολής
 Kopiuj raport
 Αντιγραφή αναφοράς
+Kopiuj same pomiary
+Αντιγραφή μόνο μετρήσεων
 Kończę logowanie…
 Ολοκλήρωση σύνδεσης…
+Kraj
+Χώρα
 Krok %@ z %@
 Βήμα %@ από %@
 Książki
@@ -606,10 +636,16 @@ Nie udało się odczytać pliku konfiguracji
 Δεν ήταν δυνατή η ανάγνωση του αρχείου διαμόρφωσης
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Δεν ήταν δυνατή η ανάγνωση του κοινόχρηστου δέματος - ζητήστε να σας το στείλουν ξανά.
+Nie udało się otworzyć poczty
+Δεν ήταν δυνατό το άνοιγμα της εφαρμογής email
 Nie udało się otworzyć skrytki.
 Δεν ήταν δυνατό το άνοιγμα της θυρίδας.
+Nie udało się pobrać planów z App Store.
+Δεν ήταν δυνατή η φόρτωση των συνδρομών από το App Store.
 Nie udało się potwierdzić tożsamości.
 Δεν ήταν δυνατή η επαλήθευση της ταυτότητας.
+Nie udało się potwierdzić zakupu. Spróbuj ponownie.
+Δεν ήταν δυνατή η επιβεβαίωση της αγοράς. Δοκιμάστε ξανά.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Δεν ήταν δυνατή η προετοιμασία για το άνοιγμα της θυρίδας. Ανανεώστε τα δέματα ή συνδεθείτε ξανά στον μεταφορέα από την καρτέλα Λογαριασμοί.
 Nie udało się przygotować pliku.
@@ -624,6 +660,8 @@ Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj 
 Δεν ήταν δυνατή η εύρεση της διεύθυνσης. Ελέγξτε τη σύνδεση στο διαδίκτυο και δοκιμάστε ξανά.
 Nie ustawiono
 Δεν έχει οριστεί
+Nie znaleziono aktywnej subskrypcji.
+Δεν βρέθηκε ενεργή συνδρομή.
 Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Δεν βρέθηκε τέτοια διεύθυνση. Προσθέστε πόλη ή ταχυδρομικό κώδικα.
 Niedoręczona
@@ -732,6 +770,8 @@ Odbierz paczkę
 Παραλάβετε το δέμα
 Odbierz paczkę po drodze
 Παραλάβετε το δέμα στον δρόμο σας
+Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
+Λάβετε υπενθύμιση κοντά στο σημείο παραλαβής ή όταν επιστρέφετε σπίτι.
 Odbiorca
 Παραλήπτης
 Odbiorca ma czas do
@@ -800,6 +840,8 @@ Opóźnienie doręczenia
 Καθυστέρηση παράδοσης
 Opóźnienie w magazynie
 Καθυστέρηση στην αποθήκη
+Ostatni raport o problemach
+Τελευταία αναφορά προβλημάτων
 Ostatnia awaria
 Τελευταία κατάρρευση
 Ostatnia zmiana
@@ -810,6 +852,8 @@ Ostatnie udane sprawdzenie: %@ · %@
 Τελευταίος επιτυχής έλεγχος: %@ · %@
 Ostatnie żądania HTTP
 Πρόσφατα αιτήματα HTTP
+Oszczędzasz %@% w porównaniu z planem miesięcznym
+Εξοικονομήστε %@% σε σχέση με τη μηνιαία συνδρομή
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Άνοιγμα θυρίδας στο %@; Κάντε το μόνο όταν βρίσκεστε μπροστά στο locker.
 Otworzyć skrytkę w automacie %@?
@@ -956,6 +1000,12 @@ Pokaż ukryte (%@)
 Εμφάνιση κρυφών (%@)
 Pokaż wszystkie
 Εμφάνιση όλων
+Polityka prywatności
+Πολιτική απορρήτου
+Polska
+Πολωνία
+Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.
+Οι μετρήσεις από τα πρόσφατα αιτήματα HTTP και τις αναφορές iOS παραμένουν στη συσκευή σου. Μπορείς να τις αντιγράψεις χωρίς τις λεπτομέρειες του αρχείου καταγραφής.
 Pomiń
 Παράλειψη
 Postęp: %@
@@ -994,6 +1044,8 @@ Połącz
 Σύνδεση
 Połącz przewoźników
 Συνδέστε τους μεταφορείς
+Połącz wszystkie swoje konta u przewoźników.
+Συνδέστε όλους τους λογαριασμούς σας στις μεταφορικές.
 Połączono
 Συνδέθηκε
 Prezent dla Oli
@@ -1106,6 +1158,8 @@ Przypomnij przed wygaśnięciem buildu
 Υπενθύμιση πριν από τη λήξη του build
 Przytrzymaj puste miejsce na ekranie początkowym.
 Αγγίξτε παρατεταμένα ένα κενό σημείο στην οθόνη Αφετηρίας.
+Przywróć zakupy
+Επαναφορά αγορών
 Punkt odbioru
 Σημείο παραλαβής
 Punkt odbioru: %@
@@ -1114,6 +1168,8 @@ Pytaj za każdym razem
 Ερώτηση κάθε φορά
 Później
 Αργότερα
+Raport dzienny
+Ημερήσια αναφορά
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Τα υπόλοιπα τα ρυθμίζετε όποτε θέλετε. Δείτε τι έχετε ήδη:
 Rodzina
@@ -1212,6 +1268,12 @@ Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
 Ο ιστότοπος του μεταφορέα ελέγχεται μόνο όταν η εφαρμογή είναι ανοιχτή
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Αγγίξτε «Επεξεργασία» και μετά «Προσθήκη γουίτζετ».
+Subskrybuj Pro
+Συνδρομή στο Pro
+Subskrypcja jest aktywna
+Η συνδρομή σας είναι ενεργή
+Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
+Η συνδρομή ανανεώνεται αυτόματα. Μπορείτε να την ακυρώσετε στο App Store τουλάχιστον 24 ώρες πριν από την ανανέωση.
 Synchronizacja
 Συγχρονισμός
 Synchronizacja wyłączona
@@ -1240,6 +1302,8 @@ Szczegóły paczki
 Λεπτομέρειες δέματος
 Szczegóły wybranej paczki pojawią się tutaj.
 Εδώ θα εμφανιστούν οι λεπτομέρειες του επιλεγμένου δέματος.
+Szczytowe użycie pamięci
+Μέγιστη χρήση μνήμης
 Szukaj paczki, nadawcy, numeru
 Αναζήτηση δέματος, αποστολέα, αριθμού
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1424,6 +1488,8 @@ W transporcie
 Σε μεταφορά
 W trasie
 Καθ’ οδόν
+Warunki użytkowania
+Όροι χρήσης
 Wersja
 Έκδοση
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
@@ -1434,6 +1500,10 @@ Widżety
 Γουίτζετ
 Więcej
 Περισσότερα
+Więcej niż 3 integracje
+Πάνω από 3 διασυνδέσεις
+Więcej numerów, integracji i przypomnienia o miejscu
+Περισσότεροι αριθμοί, διασυνδέσεις και υπενθυμίσεις βάσει τοποθεσίας
 Wpisz kod z SMS-a
 Εισαγάγετε τον κωδικό SMS
 Wpisz numer przesyłki
@@ -1468,6 +1538,8 @@ Wyczyść dziennik
 Εκκαθάριση καταγραφής
 Wyczyść filtry
 Εκκαθάριση φίλτρων
+Wydajność i błędy
+Απόδοση και σφάλματα
 Wydana do doręczenia
 Βγήκε για παράδοση
 Wydana kurierowi do doręczenia
@@ -1486,6 +1558,8 @@ Wymaga uwagi
 Απαιτείται προσοχή
 Wymagane ponowne logowanie
 Απαιτείται νέα σύνδεση
+Wypróbuj za darmo przez 14 dni
+Δωρεάν δοκιμή για 14 ημέρες
 Wysyłam
 Στέλνω
 Wysyłam polecenie do %@…
@@ -1540,6 +1614,8 @@ Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce
 Η διαμόρφωση εισήχθη. Συνδεθείτε ξανά στους μεταφορείς από την καρτέλα Λογαριασμοί.
 Zakończone
 Ολοκληρωμένα
+Zakup czeka na zatwierdzenie.
+Η αγορά σας περιμένει έγκριση.
 Zakładka Konta
 Καρτέλα Λογαριασμοί
 Zalogowano
@@ -1582,6 +1658,8 @@ Zapisz klucze
 Αποθήκευση κλειδιών
 Zareklamowana w automacie Paczkomat
 Υποβλήθηκε παράπονο στο locker Paczkomat
+Zarządzaj subskrypcją
+Διαχείριση συνδρομής
 Zawsze
 Πάντα
 Zawsze włączone
@@ -1616,6 +1694,8 @@ Zobacz, jak to działa
 Δείτε πώς λειτουργεί
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Θα αποσυνδεθείτε από όλους τους μεταφορείς. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.
+Zostań przy wersji bezpłatnej
+Συνέχεια με τη δωρεάν έκδοση
 Zsynchronizowano z iCloud.
 Συγχρονίστηκε με το iCloud.
 Zwrot butów
@@ -1908,6 +1988,8 @@ zł
 Παρακολούθηση στον ιστότοπο του μεταφορέα
 Śledzenie po numerze
 Παρακολούθηση με αριθμό
+Śledź razem paczki prywatne i służbowe.
+Παρακολουθήστε μαζί τα προσωπικά και τα επαγγελματικά σας δέματα.
 Średni
 Μεσαίο
 śledzenie po numerze

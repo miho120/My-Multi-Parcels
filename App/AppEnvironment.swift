@@ -27,6 +27,7 @@ struct LaunchOptions {
 final class AppEnvironment {
     static let shared = AppEnvironment()
 
+    let pro = ProStore()
     let launch: LaunchOptions
     let store: AppStore
     let router: AppRouter
@@ -77,6 +78,12 @@ final class AppEnvironment {
         let store = self.store
         self.session = AppSession(store: store, router: router, language: language)
         demoDirector?.session = session
+        pro.onAccessChange = { [weak store] active in
+            guard let store else { return }
+            store.setProAccess(active)
+            Task { await store.updateRemindersAndBadge() }
+        }
+        pro.start()
         location.onAccessChange = {
             poster.regionsAllowed = location.canMonitorPlaces
             Task {
@@ -90,6 +97,7 @@ final class AppEnvironment {
         // Pliki przygotowane do udostępnienia zawierają kody odbioru — nie zostają po poprzednim uruchomieniu.
         ShareFiles.clean()
         guard !launch.isDemo, cloudObserver == nil else { return }
+        DeviceMetrics.shared.start()
         let store = self.store
         cloudObserver = NotificationCenter.default.addObserver(
             forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification,

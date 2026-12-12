@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - automatisch pakket volgen op iPhone en iPad",
-    "description": "App voor iPhone en iPad die je pakketten zelf volgt, via je accounts bij vervoerders en meerdere nummers. Herinnering bij de automaat en op weg naar huis.",
+    "description": "Volg pakketten gratis met 1 telefoonnummer en tot 3 vervoerderskoppelingen. Pro biedt extra nummers, koppelingen en locatieherinneringen.",
     "heading": "Automatisch pakketten volgen bij veel vervoerders"
   },
-  "tagline": "Koppel je accounts bij vervoerders één keer en je pakketten verschijnen vanzelf - van meerdere telefoonnummers, in één lijst. De app herinnert je aan het afhalen als je de automaat passeert of thuiskomt.",
+  "tagline": "Volg pakketten gratis met 1 telefoonnummer en tot 3 vervoerderskoppelingen. Pro biedt extra nummers, koppelingen en locatieherinneringen.",
   "labels": {
     "features": "Wat de app kan",
     "privacy": "Privacybeleid",
@@ -22,7 +22,7 @@
     {
       "h": "In het kort",
       "p": [
-        "Multi Parcels heeft geen eigen server. De maker van de app verzamelt je gegevens niet, kan er niet bij en geeft ze aan niemand door. De app bevat geen reclame en geen trackers."
+        "De app heeft geen eigen server of advertenties. De ontwikkelaar heeft geen toegang tot je pakketten. Apple verwerkt betalingen en de app controleert je Pro-toegang op je apparaat via StoreKit."
       ]
     },
     {
@@ -75,7 +75,8 @@
     {
       "h": "Diagnose",
       "p": [
-        "Het diagnoserapport wordt op je telefoon gemaakt en verlaat die alleen als je het zelf naar iemand stuurt. Telefoonnummers en codes zijn erin verborgen."
+        "Het diagnoserapport wordt op je telefoon gemaakt en verlaat die alleen als je het zelf naar iemand stuurt. Telefoonnummers en codes zijn erin verborgen.",
+        "MetricKit biedt prestatiegegevens op je apparaat. Als je het delen van analyses toestaat in de systeeminstellingen, kan Apple gebruiksstatistieken en crashrapporten delen met de ontwikkelaar. Als je ons schrijft, ontvangen we je e-mailadres en bericht om je te antwoorden."
       ]
     },
     {
@@ -95,6 +96,10 @@
     "intro": "De meestgestelde vragen. Staat het antwoord er niet bij, stuur dan een bericht.",
     "faq": [
       {
+        "q": "Wat biedt Multi Parcels Pro?",
+        "a": "Volg pakketten gratis met 1 telefoonnummer en tot 3 vervoerderskoppelingen. Pro biedt extra nummers, koppelingen en locatieherinneringen. Het Pro-abonnement is optioneel. Als je in aanmerking komt, zijn de eerste 14 dagen gratis. Daarna brengt Apple het bedrag per maand of per jaar in rekening. Zeg minstens 24 uur voor afloop op via je Apple Account om verlenging te voorkomen."
+      },
+      {
         "q": "Hoe voeg ik pakketten toe?",
         "a": "Voeg een telefoonnummer toe en log daarna in bij een vervoerder. Je pakketten verschijnen vanzelf. Een losse zending kun je ook toevoegen met het trackingnummer."
       },
@@ -103,7 +108,7 @@
         "a": "De app herinnert je in drie situaties aan een pakket: als je in de buurt bent van de automaat of het afhaalpunt waar het klaarligt, als je thuiskomt en als de afhaaltermijn bijna verloopt. Je zet dit aan in Instellingen: Meldingen en Locatieherinneringen. Het systeem van je telefoon bewaakt de gebieden - de app volgt je positie niet en hoeft niet geopend te zijn."
       },
       {
-        "q": "Kan ik pakketten van een gezinslid afhalen?",
+        "q": "Kan ik pakketten van een gezinslid afhalen? (Pro)",
         "a": "Ja, met toestemming van je gezinslid. Voeg het telefoonnummer toe als apart nummer en log in op het account van je gezinslid bij de vervoerder, bijvoorbeeld met de sms-code die hij of zij ontvangt. De pakketten verschijnen bij jou met een eigen naam en kleur, en de herinneringen helpen je om ze onderweg af te halen."
       },
       {

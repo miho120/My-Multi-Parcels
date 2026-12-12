@@ -1,7 +1,2 @@
-- Nu för iPad och iPhone Duo - lista och paketdetaljer sida vid sida
-- Liggande läge på iPhone
-- Dela ett paket med någon annan - som fil, som meddelande eller med QR-kod
-- Applås med Face ID eller Touch ID
-- Appen finns på 23 språk
-- Inställningarna är ordnade i kategorier
-- En kort introduktion första gången du öppnar appen
+- Spåra paket gratis med 1 telefonnummer och upp till 3 transportörskonton. Pro ger fler nummer, fler konton och platsbaserade påminnelser.
+- Du hittar landsval och kontakt i Inställningar.

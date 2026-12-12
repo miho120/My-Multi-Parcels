@@ -1,7 +1,2 @@
-- Jetzt für iPad und iPhone Duo - Liste und Paketdetails nebeneinander
-- Querformat auf dem iPhone
-- Paket mit jemand anderem teilen - als Datei, als Nachricht oder per QR-Code
-- App-Sperre mit Face ID oder Touch ID
-- Oberfläche in 23 Sprachen
-- Einstellungen nach Kategorien geordnet
-- Einführung beim ersten Start
+- Verfolge Pakete gratis mit 1 Telefonnummer und bis zu 3 Paketdienstkonten. Pro bietet mehr Nummern, mehr Konten und ortsabhängige Erinnerungen.
+- Länderauswahl und Kontakt findest du in den Einstellungen.

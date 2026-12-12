@@ -9,6 +9,7 @@ struct MyMultiParcelsApp: App {
         WindowGroup {
             RootView()
                 .environment(AppEnvironment.shared.store)
+                .environment(AppEnvironment.shared.pro)
                 .environment(AppEnvironment.shared.router)
                 .environment(AppEnvironment.shared.session)
                 .environment(AppEnvironment.shared.location)

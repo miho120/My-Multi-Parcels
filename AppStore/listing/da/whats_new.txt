@@ -1,7 +1,2 @@
-- Nu til iPad og iPhone Duo - liste og pakkedetaljer side om side
-- Liggende visning på iPhone
-- Del en pakke med en anden - som fil, som besked eller med en QR-kode
-- Applås med Face ID eller Touch ID
-- Appen findes på 23 sprog
-- Indstillingerne er ordnet i kategorier
-- En kort introduktion, første gang du åbner appen
+- Spor pakker gratis med 1 telefonnummer og op til 3 transportørkonti. Pro giver flere numre, flere konti og stedbaserede påmindelser.
+- Du finder landevalg og kontakt i Indstillinger.

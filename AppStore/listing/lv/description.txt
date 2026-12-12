@@ -1,12 +1,12 @@
-Multi Parcels automātiski izseko pakas no daudziem pārvadātājiem un vairākiem tālruņa numuriem - vienā sarakstā. Un atgādina tās saņemt tad, kad jums ir pa ceļam: pie pakomāta, kurā gaida paka, vai pie pašām mājām.
+Sekojiet pakām bez maksas ar 1 tālruņa numuru un līdz 3 pārvadātāju kontiem. Pro piedāvā papildu numurus, kontus un atgādinājumus pēc atrašanās vietas.
 
-Pārvadātāju kontus pievienojat vienreiz, un pakas parādās pašas. Nav jāpārraksta sūtījumu numuri un nav jālēkā no lietotnes uz lietotni. Pievienojiet arī tuvinieka numuru, ar viņa piekrišanu - viņa pakas redzēsiet savā tālrunī un saņemsiet pa ceļam, vēl pirms pārnākat mājās.
+Pro abonements nav obligāts. Ja atbilstat nosacījumiem, pirmās 14 dienas ir bez maksas. Pēc tam Apple iekasē mēneša vai gada maksu atbilstoši plānam. Lai novērstu atjaunošanu, atceliet abonementu Apple kontā vismaz 24 stundas pirms perioda beigām.
 
 KO PROT
 - Automātiska paku izsekošana no pārvadātāju kontiem - jauni sūtījumi parādās paši
-- Vairāki tālruņa numuri reizē: privātais, darba, ģimenes - katram savs nosaukums un krāsa
-- Atgādinājums, kad ejat garām pakomātam vai saņemšanas punktam, kurā gaida paka
-- Atgādinājums, atgriežoties mājās, ja kaut kas vēl gaida saņemšanu
+- Vairāki tālruņa numuri reizē: privātais, darba, ģimenes - katram savs nosaukums un krāsa (Pro)
+- Atgādinājums, kad ejat garām pakomātam vai saņemšanas punktam, kurā gaida paka (Pro)
+- Atgādinājums, atgriežoties mājās, ja kaut kas vēl gaida saņemšanu (Pro)
 - Atgādinājums pirms saņemšanas termiņa beigām
 - Saņemšanas kods un QR kods vienmēr pa rokai
 - Paziņojums par katru sūtījuma statusa maiņu
@@ -27,3 +27,6 @@ Lietotnei nav sava servera. Pierakstīšanās dati paliek jūsu tālruņa atslē
 
 SVARĪGI
 Multi Parcels ir neatkarīga lietotne. Tā nav saistīta ne ar vienu pārvadātāju, un neviens no tiem to neatbalsta. Uzņēmumu nosaukumi pieder to īpašniekiem un ir minēti tikai tāpēc, lai būtu skaidrs, kuru pārvadātāju pakas var izsekot. Lietotne savienojas ar pārvadātājiem tāpat kā pašu pārvadātāju lietotnes, tāpēc, ja pārvadātājs kaut ko maina, daļa funkciju kādu laiku var nedarboties.
+
+Lietošanas noteikumi (Apple EULA)
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

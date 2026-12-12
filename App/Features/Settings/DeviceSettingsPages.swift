@@ -5,7 +5,20 @@ import ParcelAppCore
 
 // Strony ustawień dotyczące tego urządzenia: język, blokada i CarPlay. Nie są synchronizowane przez iCloud.
 
-// MARK: - Język
+// MARK: - Język i kraj
+
+/// Wspólny wybór kraju w samouczku i ustawieniach.
+struct CountryPicker: View {
+    @Environment(AppStore.self) private var store
+
+    var body: some View {
+        Picker(L("Kraj"), selection: store.deviceBinding(\.country)) {
+            ForEach(AppCountry.allCases, id: \.self) { country in
+                Text(country.label).tag(country)
+            }
+        }
+    }
+}
 
 struct LanguageSettingsPage: View {
     @Environment(AppSession.self) private var session
@@ -13,6 +26,13 @@ struct LanguageSettingsPage: View {
 
     var body: some View {
         Form {
+            Section {
+                CountryPicker()
+                    .pickerStyle(.menu)
+                    .tint(DS.text2)
+            }
+            .dsFormRow()
+
             Section {
                 languageRow(nil)
             } footer: {

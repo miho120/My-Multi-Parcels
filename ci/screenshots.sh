@@ -147,6 +147,10 @@ SCREENS="${SCREENS:-list list-sent list-hidden list-grouped list-numbers list-fi
 SETTLE="${SETTLE:-2.5}"
 APPEARANCES="${APPEARANCES:-light dark}"
 EXTRA_ARGS=()
+# Ekran do oceny polskiej oferty powinien otworzyć się jako pierwszy (argument -screen).
+if [ "${SCREENS%% *}" = paywall ]; then
+  APP_LANG="${APP_LANG:-pl}"
+fi
 if [ -n "${APP_LANG:-}" ]; then
   EXTRA_ARGS+=(-lang "$APP_LANG")
 fi
@@ -171,7 +175,7 @@ capture() {
     xcrun simctl io "$DEVICE" screenshot --display="$display" "$SHOTS/$1-d$display.png" >/dev/null 2>&1
   done
   # Mniejsze pliki wystarczają do oceny układu; do App Store potrzebna jest pełna rozdzielczość.
-  if [ "${FULL_SIZE:-0}" != 1 ]; then
+  if [ "${FULL_SIZE:-0}" != 1 ] && [ "$screen" != paywall ]; then
     for file in "$SHOTS/$1.png" "$SHOTS/$1"-d*.png; do
       [ -f "$file" ] && sips -Z 1300 "$file" >/dev/null 2>&1
     done

@@ -1,12 +1,12 @@
-Multi Parcels seuraa pakettejasi automaattisesti - monelta kuljetusyhtiöltä ja useasta puhelinnumerosta, yhdellä listalla. Ja se muistuttaa noudosta silloin, kun paketti on matkasi varrella: automaatilla, jossa se odottaa, tai juuri ennen kotiovea.
+Seuraa paketteja maksutta 1 puhelinnumerolla ja enintään 3 kuljetustilillä. Pro tarjoaa lisää numeroita ja tilejä sekä sijaintimuistutukset.
 
-Yhdistät kuljetusyhtiöiden tilit kerran, ja paketit ilmestyvät listalle itsestään. Seurantakoodeja ei tarvitse näppäillä, eikä sovelluksesta toiseen tarvitse hyppiä. Lisää myös läheisesi numero, hänen luvallaan - näet hänen pakettinsa omassa puhelimessasi ja noudat ne matkan varrelta, ennen kuin astut ovesta sisään.
+Pro-tilaus on valinnainen. Jos olet oikeutettu tarjoukseen, ensimmäiset 14 päivää ovat maksuttomia. Sen jälkeen Apple laskuttaa kuukausittain tai vuosittain. Voit estää uusimisen peruuttamalla tilauksen Apple-tililläsi vähintään 24 tuntia ennen kauden loppua.
 
 MITÄ SOVELLUS OSAA
 - Automaattinen pakettien seuranta kuljetusyhtiöiden tileiltä - uudet lähetykset ilmestyvät itsestään
-- Monta puhelinnumeroa kerralla: oma, työ, perhe - jokaisella oma nimi ja väri
-- Muistutus, kun ohitat automaatin tai noutopisteen, jossa paketti odottaa
-- Muistutus kotiin palatessa, jos jotain on vielä noutamatta
+- Monta puhelinnumeroa kerralla: oma, työ, perhe - jokaisella oma nimi ja väri (Pro)
+- Muistutus, kun ohitat automaatin tai noutopisteen, jossa paketti odottaa (Pro)
+- Muistutus kotiin palatessa, jos jotain on vielä noutamatta (Pro)
 - Muistutus ennen noutoajan päättymistä
 - Noutokoodi ja QR-koodi aina käsillä
 - Ilmoitus jokaisesta tilamuutoksesta
@@ -27,3 +27,6 @@ Sovelluksella ei ole omaa palvelinta. Kirjautumistiedot pysyvät puhelimesi avai
 
 HYVÄ TIETÄÄ
 Multi Parcels on riippumaton sovellus. Se ei ole sidoksissa mihinkään kuljetusyhtiöön eikä minkään kuljetusyhtiön tukema. Yritysten nimet kuuluvat omistajilleen ja näkyvät vain, jotta olisi selvää, kenen paketteja voi seurata. Sovellus on yhteydessä kuljetusyhtiöihin samalla tavalla kuin niiden omat sovellukset, joten kun kuljetusyhtiö muuttaa jotain, osa toiminnoista voi olla hetken poissa käytöstä.
+
+Käyttöehdot (Apple EULA)
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

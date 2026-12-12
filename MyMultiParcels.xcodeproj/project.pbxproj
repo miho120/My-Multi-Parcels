@@ -39,6 +39,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		4D4D5000000000000000003F /* Pro.storekit */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pro.storekit; sourceTree = "<group>"; };
 		4D4D50000000000000000006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		4D4D50000000000000000007 /* MyMultiParcels.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MyMultiParcels.entitlements; sourceTree = "<group>"; };
 		4D4D50000000000000000008 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
@@ -114,6 +115,7 @@
 				4D4D50000000000000000006 /* Info.plist */,
 				4D4D50000000000000000007 /* MyMultiParcels.entitlements */,
 				4D4D50000000000000000008 /* Signing.xcconfig */,
+				4D4D5000000000000000003F /* Pro.storekit */,
 				4D4D5000000000000000001B /* WidgetInfo.plist */,
 				4D4D5000000000000000001C /* MyMultiParcelsWidget.entitlements */,
 			);

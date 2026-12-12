@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - siuntų sekimas „iPhone“ ir „iPad“",
-    "description": "„iPhone“ ir „iPad“ programėlė, kuri pati seka siuntas iš vežėjų paskyrų ir kelių numerių. Primena atsiimti prie paštomato ir pakeliui namo. Be reklamų.",
+    "description": "Sekite siuntas nemokamai su 1 telefono numeriu ir iki 3 vežėjų paskyrų. Pro suteikia daugiau numerių, paskyrų ir priminimus pagal vietą.",
     "heading": "Automatinis daugelio vežėjų siuntų sekimas"
   },
-  "tagline": "Prijunkite vežėjų paskyras vieną kartą, ir siuntos atsiras pačios - iš kelių telefono numerių, viename sąraše. Programa primins jas atsiimti, kai eisite pro paštomatą arba grįšite namo.",
+  "tagline": "Sekite siuntas nemokamai su 1 telefono numeriu ir iki 3 vežėjų paskyrų. Pro suteikia daugiau numerių, paskyrų ir priminimus pagal vietą.",
   "labels": {
     "features": "Galimybės",
     "privacy": "Privatumo politika",
@@ -22,7 +22,7 @@
     {
       "h": "Trumpai",
       "p": [
-        "„Multi Parcels“ neturi savo serverio. Programos kūrėjas jūsų duomenų nerenka, negali jų pasiekti ir niekam jų neperduoda. Programoje nėra nei reklamų, nei naudotojų sekimo įrankių."
+        "Programėlė neturi savo serverio ar reklamų. Kūrėjas neturi prieigos prie jūsų siuntų. Mokėjimus apdoroja Apple, o prieigą prie Pro programėlė tikrina įrenginyje per StoreKit."
       ]
     },
     {
@@ -75,7 +75,8 @@
     {
       "h": "Diagnostika",
       "p": [
-        "Diagnostikos ataskaita sukuriama telefone ir iš jo iškeliauja tik tada, kai patys ją kam nors išsiunčiate. Telefono numeriai ir kodai joje paslėpti."
+        "Diagnostikos ataskaita sukuriama telefone ir iš jo iškeliauja tik tada, kai patys ją kam nors išsiunčiate. Telefono numeriai ir kodai joje paslėpti.",
+        "MetricKit teikia veikimo duomenis įrenginyje. Jei sistemos nustatymuose leisite dalytis analize, Apple gali perduoti kūrėjui naudojimo statistiką ir strigčių ataskaitas. Jei mums parašysite, gausime jūsų el. pašto adresą ir žinutę, kad galėtume atsakyti."
       ]
     },
     {
@@ -95,6 +96,10 @@
     "intro": "Dažniausi klausimai. Jei atsakymo čia nėra, parašykite.",
     "faq": [
       {
+        "q": "Ką apima Multi Parcels Pro?",
+        "a": "Sekite siuntas nemokamai su 1 telefono numeriu ir iki 3 vežėjų paskyrų. Pro suteikia daugiau numerių, paskyrų ir priminimus pagal vietą. Pro prenumerata neprivaloma. Jei atitinkate sąlygas, pirmosios 14 dienų nemokamos. Vėliau Apple ima mėnesinį arba metinį mokestį pagal planą. Kad prenumerata nebūtų pratęsta, atšaukite ją Apple paskyroje likus bent 24 valandoms iki laikotarpio pabaigos."
+      },
+      {
         "q": "Kaip pridėti siuntas?",
         "a": "Pridėkite telefono numerį, tada prisijunkite prie vežėjo. Siuntos atsiras pačios. Pavienę siuntą galite pridėti ir pagal siuntos numerį."
       },
@@ -103,7 +108,7 @@
         "a": "Programa primins apie siuntą trimis atvejais: kai esate netoli paštomato ar atsiėmimo punkto, kuriame ji laukia, kai grįžtate namo ir kai artėja atsiėmimo termino pabaiga. Tai įjungsite skirtuke „Nustatymai“: „Pranešimai“ ir „Priminimai pagal vietą“. Zonas stebi telefono sistema - programa jūsų buvimo vietos neseka ir jai nebūtina būti atidarytai."
       },
       {
-        "q": "Ar galiu atsiimti artimo žmogaus siuntas?",
+        "q": "Ar galiu atsiimti artimo žmogaus siuntas? (Pro)",
         "a": "Taip, jam sutikus. Pridėkite jo telefono numerį kaip atskirą numerį ir prisijunkite prie jo paskyros pas vežėją, pavyzdžiui, SMS kodu, kurį jis gaus. Jo siuntos atsiras pas jus su savo pavadinimu ir spalva, o priminimai padės jas atsiimti pakeliui."
       },
       {

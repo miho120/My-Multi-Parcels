@@ -119,21 +119,43 @@ Device Hub. Skrypt zapisuje więc oba ekrany (`*-d1.png` zewnętrzny, `*-d3.png`
 czarny, dopóki ktoś nie otworzy symulatora ręcznie. Dlatego plansze Duo są makietami zgodnymi z wytycznymi
 Apple dla otwartego telefonu, a nie zrzutami.
 
+## Szkic do recenzji w App Store Connect
+
+Po scaleniu do `main` z oboma znacznikami `[testflight] [distribution]` workflow TestFlight przekazuje
+wersję i numer dokładnie tego archiwum do workflow **App Store Connect (szkic)**. Samo `[testflight]`
+wciąż służy wyłącznie testerom. Przy ponowieniu dla istniejącego builda wybierz w Actions workflow
+szkicu, wersję, numer builda i zakres. `review` przypisuje build po uzyskaniu stanu VALID,
+`subscriptions` ustawia polskie plany, `listing` wysyła materiały, `draft` dodaje gotowe pozycje
+do szkicu, a `all` wykonuje całość. Żaden z tych kroków nie wysyła aplikacji do recenzji.
+
+- Zrzut z symulatora do recenzji planów zapisujemy w `AppStore/review/paywall.png`. Po zmianie ekranu
+  wygeneruj go przez `[ios-shots:paywall] [ios-look:light] [ios-on:max]` i sprawdź przed podmianą.
+- Pola kontaktowe pochodzą z App Review lub TestFlight. Jeśli ich tam nie ma, użyj sekretów
+  `REVIEW_FIRST_NAME`, `REVIEW_LAST_NAME`, `REVIEW_PHONE`. Publiczną informację o prawach autorskich
+  można ustawić zmienną `APP_COPYRIGHT`. Nie wpisuj telefonu ani danych dostępowych do repozytorium.
+- Po zakończeniu sprawdź stan umów, oświadczenia o prywatności, prawach do treści i status DSA w panelu
+  Apple. Skrypt nie akceptuje umów ani nie składa tych deklaracji w imieniu właściciela.
+
 ## Lista kroków
 
-1. **Dane kontaktowe.** Wpisz w `config.json` adres e-mail do kontaktu (`contact_email`) i uruchom
-   `python3 tools/store.py site`. Bez tego na stronie jest adres zastępczy `support@example.com`.
-2. **Strona WWW.** Wybierz adres (np. GitHub Pages z publicznego repozytorium, Cloudflare Pages, Netlify),
-   wpisz go jako `site_url` w `config.json`, uruchom `python3 tools/store.py site` i dopiero wtedy wgraj
-   katalog `site/` - adres jest potrzebny w samych plikach strony. Polityka prywatności:
-   `<site_url>/<język>/privacy.html`, pomoc: `<site_url>/<język>/support.html`.
-3. **Teksty i grafiki.** `python3 tools/store.py export`, a potem `fastlane deliver --metadata_path
-   AppStore/fastlane/metadata --screenshots_path AppStore/fastlane/screenshots --skip_binary_upload
-   --force` z kluczem API App Store Connect. Można też wkleić teksty ręcznie - są w `listing/<język>/`.
-   Plansze iPhone'a Duo (`AppStore/fastlane/screenshots-duo/`) wgraj osobno - patrz „Grafiki”.
-4. **Informacje o aplikacji.** Kategoria: Narzędzia, dodatkowa: Zakupy. Wiek: 4+.
-5. **Prywatność aplikacji.** Aplikacja nie ma serwera i niczego nie wysyła twórcy, więc deklaracja to
-   „Dane nie są zbierane”. Dane logowania trafiają wyłącznie do przewoźnika, którego użytkownik sam wybiera.
+1. **Kontakt i polityka prywatności** są w `config.json` i `listing/<język>/site.json`.
+   Po zmianie uruchom `python3 tools/store.py site` i zapisz wygenerowane pliki HTML oraz Markdown.
+   Aplikacja odsyła do publicznego dokumentu `site/<język>/privacy.md` w gałęzi `main`.
+2. **Adresy dla Apple** pochodzą z `github_site_url` i prowadzą do dokumentów Markdown w tym samym
+   repozytorium. Dopóki pole `site_url` pozostaje puste, adres marketingowy jest pomijany.
+   Po uruchomieniu hostingu HTML wpisanie tego pola i odtworzenie strony włączy eksport linków do niej.
+3. **Teksty i grafiki** trafiają do edytowalnej wersji w App Store Connect przez
+   `python3 ci/listing.py --version 1.0` po wykonaniu `node AppStore/screenshots/compose.js --format iphone,ipad`
+   i `python3 tools/store.py export`. Skrypt używa tych samych sekretów co TestFlight.
+   Wymaga siedmiu plansz każdego formatu dla wszystkich języków sklepu. Wznawia przerwany zestaw,
+   zgłasza konflikt z innymi plikami, niczego nie usuwa i nie wysyła wersji do recenzji.
+   Pole „Co nowego” trafia tylko do aktualizacji. Opcjonalnych plansz Duo nie wysyłamy przez API.
+4. **Multi Parcels Pro** to opcjonalna subskrypcja miesięczna lub roczna. Pobranie aplikacji
+   pozostaje bezpłatne (`free: true`). Warunki i link do standardowej umowy Apple są w opisach.
+   Ceny i okres próbny dla uprawnionych osób określa konfiguracja subskrypcji.
+5. **Prywatność aplikacji.** MetricKit działa na urządzeniu. Udostępnianiem analiz i raportów
+   o awariach zarządza Apple. Wiadomości na adres pomocy wysyła sam użytkownik.
+   Przy deklaracji prywatności w App Store Connect uwzględnij też zasady obsługi tych wiadomości.
 6. **Szyfrowanie.** Aplikacja używa tylko szyfrowania systemowego (HTTPS) - w projekcie jest już
    `ITSAppUsesNonExemptEncryption = NO`.
 7. **Status przedsiębiorcy (DSA).** Żeby aplikacja była dostępna w Unii Europejskiej, w App Store Connect

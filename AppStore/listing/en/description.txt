@@ -1,12 +1,12 @@
-Multi Parcels tracks your parcels automatically - from many carriers and several phone numbers, in one list. And it reminds you to collect them when you are passing by: next to the locker where a parcel is waiting, or just before you get home.
+Track parcels for free with 1 phone number and up to 3 carrier connections. Pro adds more numbers, extra connections and location reminders.
 
-Connect your carrier accounts once and parcels add themselves. No tracking numbers to type, no jumping between apps. Add a family member's number too, with their consent - you see their parcels on your phone and collect them on the way, before you walk in the door.
+Pro is optional. Eligible subscribers get 14 days free. Apple then charges monthly or yearly, depending on the plan. To avoid renewal, cancel in your Apple Account at least 24 hours before the current period ends.
 
 WHAT IT DOES
 - Automatic parcel tracking from your carrier accounts - new deliveries show up by themselves
-- Several phone numbers at once: personal, work, family - each with its own name and colour
-- A reminder when you pass the locker or pickup point where a parcel is waiting
-- A reminder when you get home, if something is still waiting to be collected
+- Several phone numbers at once: personal, work, family - each with its own name and colour (Pro)
+- A reminder when you pass the locker or pickup point where a parcel is waiting (Pro)
+- A reminder when you get home, if something is still waiting to be collected (Pro)
 - A reminder before the pickup deadline runs out
 - Pickup code and QR code always at hand
 - A notification for every delivery status change
@@ -27,3 +27,6 @@ The app has no server of its own. Logins stay in the keychain of your phone and 
 
 GOOD TO KNOW
 Multi Parcels is an independent app. It is not affiliated with or endorsed by any carrier. Company names belong to their owners and appear only to show whose parcels you can track. The app talks to carriers the same way their own apps do, so when a carrier changes something, some features may stop working for a while.
+
+Terms of Use (Apple EULA)
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

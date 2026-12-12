@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - urmărire colete pe iPhone și iPad",
-    "description": "Aplicație de iPhone și iPad care urmărește singură coletele din conturile de transportator și de pe mai multe numere. Reamintiri la locker și spre casă.",
+    "description": "Urmăriți colete gratuit cu 1 număr de telefon și până la 3 conturi de curier. Pro adaugă numere, conturi și mementouri în funcție de locație.",
     "heading": "Urmărire automată a coletelor de la mai mulți transportatori"
   },
-  "tagline": "Conectați conturile de transportator o singură dată, iar coletele apar singure - de pe mai multe numere de telefon, într-o singură listă. Aplicația vă reamintește să le ridicați când treceți pe lângă locker sau mergeți spre casă.",
+  "tagline": "Urmăriți colete gratuit cu 1 număr de telefon și până la 3 conturi de curier. Pro adaugă numere, conturi și mementouri în funcție de locație.",
   "labels": {
     "features": "Ce știe să facă",
     "privacy": "Politica de confidențialitate",
@@ -22,7 +22,7 @@
     {
       "h": "Pe scurt",
       "p": [
-        "Multi Parcels nu are server propriu. Dezvoltatorul aplicației nu vă colectează datele, nu are acces la ele și nu le transmite nimănui. În aplicație nu există reclame și nici instrumente de urmărire."
+        "Aplicația nu are server propriu sau reclame. Dezvoltatorul nu are acces la coletele dvs. Apple gestionează plățile, iar aplicația verifică accesul la Pro pe dispozitiv prin StoreKit."
       ]
     },
     {
@@ -75,7 +75,8 @@
     {
       "h": "Diagnosticare",
       "p": [
-        "Raportul de diagnosticare este creat pe telefon și pleacă de pe el doar dacă îl trimiteți dvs. cuiva. Numerele de telefon și codurile sunt ascunse în raport."
+        "Raportul de diagnosticare este creat pe telefon și pleacă de pe el doar dacă îl trimiteți dvs. cuiva. Numerele de telefon și codurile sunt ascunse în raport.",
+        "MetricKit oferă date de performanță pe dispozitiv. Dacă permiteți partajarea analizelor în configurările sistemului, Apple poate trimite dezvoltatorului statistici de utilizare și rapoarte de blocare. Dacă ne scrieți, primim adresa de e-mail și mesajul pentru a vă răspunde."
       ]
     },
     {
@@ -95,6 +96,10 @@
     "intro": "Cele mai frecvente întrebări. Dacă nu găsiți răspunsul aici, scrieți-ne.",
     "faq": [
       {
+        "q": "Ce include Multi Parcels Pro?",
+        "a": "Urmăriți colete gratuit cu 1 număr de telefon și până la 3 conturi de curier. Pro adaugă numere, conturi și mementouri în funcție de locație. Abonamentul Pro este opțional. Dacă sunteți eligibil, primele 14 zile sunt gratuite. Apoi Apple percepe o taxă lunară sau anuală, în funcție de plan. Pentru a evita reînnoirea, anulați din contul Apple cu cel puțin 24 de ore înainte de sfârșitul perioadei."
+      },
+      {
         "q": "Cum adaug colete?",
         "a": "Adăugați un număr de telefon, apoi autentificați-vă la transportator. Coletele apar singure. Un singur colet îl puteți adăuga și după numărul de urmărire."
       },
@@ -103,7 +108,7 @@
         "a": "Aplicația vă reamintește de colet în trei situații: când sunteți aproape de lockerul sau de punctul în care așteaptă, când vă întoarceți acasă și când se apropie sfârșitul termenului de ridicare. Le activați în Configurări: Notificări și Reamintiri după loc. Zonele sunt supravegheate de sistemul telefonului - aplicația nu vă urmărește poziția și nu trebuie să fie deschisă."
       },
       {
-        "q": "Pot ridica coletele unei persoane apropiate?",
+        "q": "Pot ridica coletele unei persoane apropiate? (Pro)",
         "a": "Da, cu acordul ei. Adăugați numărul ei de telefon ca număr separat și autentificați-vă în contul ei de la transportator, de exemplu cu codul din SMS pe care îl primește. Coletele ei apar la dvs. cu propriul nume și propria culoare, iar reamintirile vă ajută să le ridicați în drum."
       },
       {

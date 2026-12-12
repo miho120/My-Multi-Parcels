@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - sledovanie zásielok pre iPhone a iPad",
-    "description": "Aplikácia pre iPhone a iPad sama sleduje zásielky z účtov u dopravcov a z viacerých čísel. Pripomenie ich pri balíkomate aj cestou domov. Bez reklám.",
+    "description": "Sledujte zásielky zadarmo s 1 telefónnym číslom a až 3 pripojeniami k dopravcom. Pro pridáva ďalšie čísla, pripojenia a pripomienky podľa polohy.",
     "heading": "Automatické sledovanie zásielok od mnohých dopravcov"
   },
-  "tagline": "Pripojte účty u dopravcov raz a zásielky sa potom pridávajú samy - z viacerých telefónnych čísel, v jednom zozname. Aplikácia pripomenie vyzdvihnutie, keď idete okolo balíkomatu alebo sa vraciate domov.",
+  "tagline": "Sledujte zásielky zadarmo s 1 telefónnym číslom a až 3 pripojeniami k dopravcom. Pro pridáva ďalšie čísla, pripojenia a pripomienky podľa polohy.",
   "labels": {
     "features": "Čo dokáže",
     "privacy": "Zásady ochrany súkromia",
@@ -22,7 +22,7 @@
     {
       "h": "V skratke",
       "p": [
-        "Multi Parcels nemá vlastný server. Vývojár aplikácie vaše údaje nezbiera, nemá k nim prístup a nikomu ich neposkytuje. V aplikácii nie sú reklamy ani sledovacie nástroje."
+        "Aplikácia nemá vlastný server ani reklamy. Vývojár nemá prístup k vašim zásielkam. Platby spracúva Apple a aplikácia overuje prístup k Pro v zariadení cez StoreKit."
       ]
     },
     {
@@ -75,7 +75,8 @@
     {
       "h": "Diagnostika",
       "p": [
-        "Diagnostický report vzniká v telefóne a opustí ho len vtedy, keď ho niekomu pošlete vy. Telefónne čísla a kódy sú v ňom skryté."
+        "Diagnostický report vzniká v telefóne a opustí ho len vtedy, keď ho niekomu pošlete vy. Telefónne čísla a kódy sú v ňom skryté.",
+        "MetricKit poskytuje údaje o výkone v zariadení. Ak v systéme povolíte zdieľanie analýz, Apple môže vývojárovi posielať štatistiky používania a správy o zlyhaniach. Ak nám napíšete, dostaneme vašu e-mailovú adresu a správu, aby sme mohli odpovedať."
       ]
     },
     {
@@ -95,6 +96,10 @@
     "intro": "Najčastejšie otázky. Ak tu odpoveď nenájdete, napíšte nám.",
     "faq": [
       {
+        "q": "Čo obsahuje Multi Parcels Pro?",
+        "a": "Sledujte zásielky zadarmo s 1 telefónnym číslom a až 3 pripojeniami k dopravcom. Pro pridáva ďalšie čísla, pripojenia a pripomienky podľa polohy. Predplatné Pro je voliteľné. Ak máte na ponuku nárok, získate 14 dní zadarmo. Potom Apple účtuje poplatok mesačne alebo ročne podľa programu. Obnoveniu zabránite zrušením predplatného v účte Apple aspoň 24 hodín pred koncom obdobia."
+      },
+      {
         "q": "Ako pridám zásielky?",
         "a": "Pridajte telefónne číslo a potom sa prihláste k dopravcovi. Zásielky sa zobrazia samy. Jednotlivú zásielku pridáte aj podľa čísla zásielky."
       },
@@ -103,7 +108,7 @@
         "a": "Aplikácia pripomenie zásielku v troch situáciách: keď ste v blízkosti balíkomatu alebo výdajného miesta, kde čaká, keď sa vraciate domov a keď sa blíži koniec termínu vyzdvihnutia. Zapnete ich v Nastaveniach: „Hlásenia“ a „Pripomienky podľa polohy“. Okolie stráži systém telefónu - aplikácia nesleduje vašu polohu a nemusí byť otvorená."
       },
       {
-        "q": "Môžem vyzdvihovať zásielky niekoho blízkeho?",
+        "q": "Môžem vyzdvihovať zásielky niekoho blízkeho? (Pro)",
         "a": "Áno, s jeho súhlasom. Pridajte jeho telefónne číslo ako samostatné číslo a prihláste sa do jeho účtu u dopravcu, napríklad kódom z SMS, ktorý dostane. Jeho zásielky sa u vás zobrazia s vlastným názvom a farbou a pripomienky vám pomôžu vyzdvihnúť ich po ceste."
       },
       {

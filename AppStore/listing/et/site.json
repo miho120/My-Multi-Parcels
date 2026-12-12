@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - automaatne paki jälgimine, iPhone ja iPad",
-    "description": "iPhone’i ja iPadi rakendus, mis jälgib pakke ise - vedajate kontodelt ja mitmelt numbrilt. Tuletab pakki meelde pakiautomaadi juures ja koduteel.",
+    "description": "Jälgi pakke tasuta 1 telefoninumbri ja kuni 3 vedajakontoga. Pro lisab rohkem numbreid, kontosid ja asukohapõhiseid meeldetuletusi.",
     "heading": "Automaatne paki jälgimine paljudelt vedajatelt"
   },
-  "tagline": "Ühenda vedajate kontod üks kord ja pakid lisanduvad ise - mitmelt telefoninumbrilt ühte loendisse. Rakendus tuletab pakki meelde, kui möödud pakiautomaadist või lähed koju.",
+  "tagline": "Jälgi pakke tasuta 1 telefoninumbri ja kuni 3 vedajakontoga. Pro lisab rohkem numbreid, kontosid ja asukohapõhiseid meeldetuletusi.",
   "labels": {
     "features": "Mida rakendus oskab",
     "privacy": "Privaatsuspoliitika",
@@ -22,7 +22,7 @@
     {
       "h": "Lühidalt",
       "p": [
-        "Multi Parcelsil ei ole oma serverit. Rakenduse arendaja ei kogu sinu andmeid, ei pääse neile ligi ega anna neid kellelegi edasi. Rakenduses ei ole reklaame ega jälgimisvahendeid."
+        "Rakendusel pole oma serverit ega reklaame. Arendajal pole juurdepääsu sinu pakkidele. Makseid töötleb Apple ja rakendus kontrollib Pro kasutusõigust seadmes StoreKiti kaudu."
       ]
     },
     {
@@ -75,7 +75,8 @@
     {
       "h": "Diagnostika",
       "p": [
-        "Diagnostikaaruanne koostatakse telefonis ja lahkub sealt ainult siis, kui saadad selle ise kellelegi. Telefoninumbrid ja koodid on selles peidetud."
+        "Diagnostikaaruanne koostatakse telefonis ja lahkub sealt ainult siis, kui saadad selle ise kellelegi. Telefoninumbrid ja koodid on selles peidetud.",
+        "MetricKit pakub seadmes jõudlusandmeid. Kui lubad süsteemi seadetes analüüsi jagamise, võib Apple edastada arendajale kasutusstatistikat ja krahhiaruandeid. Kui meile kirjutad, saame vastamiseks sinu e-posti aadressi ja sõnumi."
       ]
     },
     {
@@ -95,6 +96,10 @@
     "intro": "Kõige sagedasemad küsimused. Kui siit vastust ei leia, kirjuta meile.",
     "faq": [
       {
+        "q": "Mida sisaldab Multi Parcels Pro?",
+        "a": "Jälgi pakke tasuta 1 telefoninumbri ja kuni 3 vedajakontoga. Pro lisab rohkem numbreid, kontosid ja asukohapõhiseid meeldetuletusi. Pro tellimus on valikuline. Kui vastad tingimustele, on esimesed 14 päeva tasuta. Seejärel võtab Apple vastavalt paketile kuu- või aastatasu. Uuenemise vältimiseks tühista tellimus Apple’i kontol vähemalt 24 tundi enne perioodi lõppu."
+      },
+      {
         "q": "Kuidas pakke lisada?",
         "a": "Lisa telefoninumber ja logi seejärel vedaja kontole sisse. Pakid ilmuvad ise. Üksiku saadetise saad lisada ka jälgimisnumbri järgi."
       },
@@ -103,7 +108,7 @@
         "a": "Rakendus tuletab pakki meelde kolmes olukorras: kui oled pakiautomaadi või väljastuspunkti lähedal, kus pakk ootab, kui jõuad koju ja kui hoiuaeg hakkab lõppema. Sisse lülitad need Seadetes: Märguanded ja Asukoha meeldetuletused. Alasid jälgib telefoni süsteem - rakendus ei jälgi sinu asukohta ega pea olema avatud."
       },
       {
-        "q": "Kas saan lähedase pakke välja võtta?",
+        "q": "Kas saan lähedase pakke välja võtta? (Pro)",
         "a": "Jah, tema nõusolekul. Lisa tema telefoninumber eraldi numbrina ja logi sisse tema kontole vedaja juures, näiteks SMS-koodiga, mille ta saab. Tema pakid ilmuvad sinu loendisse oma nime ja värviga ning meeldetuletused aitavad need tee pealt ära võtta."
       },
       {

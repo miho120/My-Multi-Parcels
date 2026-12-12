@@ -37,6 +37,7 @@ struct NumbersScreen: View {
     @Environment(AppRouter.self) private var router
     @Environment(\.motionEnabled) private var motionEnabled
 
+    @State private var paywall: ProFeature?
     @State private var editorTarget: ProfileEditorTarget?
     @State private var loginTarget: LoginTarget?
 
@@ -66,11 +67,22 @@ struct NumbersScreen: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
-                        editorTarget = ProfileEditorTarget.new
+                        if store.canAddProfile {
+                            editorTarget = ProfileEditorTarget.new
+                        } else {
+                            paywall = .numbers
+                        }
                     } label: {
-                        Label(L("Dodaj numer"), systemImage: "plus")
+                        HStack(spacing: 5) {
+                            Image(systemName: "plus")
+                            if !store.canAddProfile { ProBadge() }
+                        }
+                        .accessibilityLabel(Text(L("Dodaj numer") + (store.canAddProfile ? "" : " Pro")))
                     }
                 }
+            }
+            .sheet(item: $paywall) { feature in
+                ProPaywall(feature: feature)
             }
             .sheet(item: $editorTarget) { target in
                 ProfileEditorSheet(target: target)
@@ -216,7 +228,12 @@ struct NumbersScreen: View {
                     .lineLimit(2)
             }
             Spacer(minLength: 8)
-            if account.state == .needsLogin {
+            if !store.canUseAccount(account) {
+                Button {
+                    paywall = store.canUseProfile(profile.id) ? .integrations : .numbers
+                } label: { ProBadge() }
+                .buttonStyle(.plain)
+            } else if account.state == .needsLogin {
                 Button(L("Zaloguj")) {
                     loginTarget = LoginTarget(carrier: account.carrier, profile: profile, existingAccountID: account.id)
                 }
@@ -239,7 +256,13 @@ struct NumbersScreen: View {
             .tint(DS.red)
         }
         .contextMenu {
-            accountMenu(account, profile: profile)
+            if store.canUseAccount(account) {
+                accountMenu(account, profile: profile)
+            } else {
+                Button("Multi Parcels Pro") {
+                    paywall = store.canUseProfile(profile.id) ? .integrations : .numbers
+                }
+            }
         }
     }
 
@@ -273,6 +296,7 @@ struct NumbersScreen: View {
     }
 
     private func statusText(_ account: CarrierAccount, _ state: AccountSyncState) -> String {
+        if !store.canUseAccount(account) { return L("Sprawdzanie wstrzymane") }
         if account.state == .needsLogin { return L("Sesja wygasła — zaloguj się ponownie") }
         if !account.isEnabled { return L("Sprawdzanie wstrzymane") }
         if let error = state.lastError { return L("Błąd: \(error)") }
@@ -294,42 +318,64 @@ struct NumbersScreen: View {
         return DS.text3
     }
 
+    @ViewBuilder
     private func addCarrierMenu(_ profile: PhoneProfile, existing: [CarrierAccount]) -> some View {
         let used: Set<Carrier> = Set(existing.map { $0.carrier })
         let available: [Carrier] = Carrier.accountCarriers.filter { !used.contains($0) }
-        return Menu {
-            ForEach(available, id: \.self) { carrier in
-                Button {
-                    loginTarget = LoginTarget(carrier: carrier, profile: profile)
-                } label: {
-                    Label {
-                        Text(carrier.isExperimental ? L("\(carrier.displayName) (eksperymentalnie)") : carrier.displayName)
-                    } icon: {
-                        if let image = CarrierIcon.menuImage(for: carrier) {
-                            Image(uiImage: image)
-                        } else {
-                            Image(systemName: carrier.skin.symbol)
+        if !store.canAddIntegration(to: profile.id) && !available.isEmpty {
+            Button {
+                paywall = store.canUseProfile(profile.id) ? .integrations : .numbers
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "plus")
+                        .frame(width: Self.iconSize, height: Self.iconSize)
+                    Text(L("Dodaj przewoźnika"))
+                    ProBadge()
+                    Spacer()
+                }
+                .font(DSFont.body)
+                .foregroundStyle(DS.text2)
+                .padding(.leading, Self.accountIndent)
+                .padding(.trailing, DS.margin)
+                .padding(.vertical, 6)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        } else {
+            Menu {
+                ForEach(available, id: \.self) { carrier in
+                    Button {
+                        loginTarget = LoginTarget(carrier: carrier, profile: profile)
+                    } label: {
+                        Label {
+                            Text(carrier.isExperimental ? L("\(carrier.displayName) (eksperymentalnie)") : carrier.displayName)
+                        } icon: {
+                            if let image = CarrierIcon.menuImage(for: carrier) {
+                                Image(uiImage: image)
+                            } else {
+                                Image(systemName: carrier.skin.symbol)
+                            }
                         }
                     }
                 }
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "plus")
+                        .font(DSFont.bodyStrong)
+                        .frame(width: Self.iconSize, height: Self.iconSize)
+                    Text(existing.isEmpty ? L("Zaloguj do przewoźnika") : L("Dodaj przewoźnika"))
+                        .font(DSFont.body)
+                    Spacer(minLength: 0)
+                }
+                .foregroundStyle(DS.text3)
+                .padding(.leading, Self.accountIndent)
+                .padding(.trailing, DS.margin)
+                .padding(.vertical, 6)
+                .contentShape(Rectangle())
             }
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "plus")
-                    .font(DSFont.bodyStrong)
-                    .frame(width: Self.iconSize, height: Self.iconSize)
-                Text(existing.isEmpty ? L("Zaloguj do przewoźnika") : L("Dodaj przewoźnika"))
-                    .font(DSFont.body)
-                Spacer(minLength: 0)
-            }
-            .foregroundStyle(DS.text3)
-            .padding(.leading, Self.accountIndent)
-            .padding(.trailing, DS.margin)
-            .padding(.vertical, 6)
-            .contentShape(Rectangle())
+            .buttonStyle(.plain)
+            .disabled(available.isEmpty)
         }
-        .buttonStyle(.plain)
-        .disabled(available.isEmpty)
     }
 }
 

@@ -1,0 +1,65 @@
+# Multi Parcels - Política de privacidade
+
+Última atualização 2026-12-12
+
+## Em resumo
+
+A aplicação não tem servidor próprio nem publicidade. O programador não tem acesso às suas encomendas. A Apple gere os pagamentos e a aplicação verifica o acesso ao Pro no dispositivo através do StoreKit.
+
+## O que fica no telemóvel
+
+Os números de telefone e os respetivos nomes, a lista de encomendas com o histórico, as definições e o local marcado como casa ficam guardados no seu dispositivo.
+
+Os dados de início de sessão nas contas das transportadoras ficam no porta-chaves do iOS e não saem deste dispositivo.
+
+## iCloud
+
+Se deixar a sincronização ativada, os números, os respetivos nomes, as definições, a lista de contas e as encomendas adicionadas manualmente vão para o seu iCloud privado. É a sua conta Apple - o programador da aplicação não tem acesso a ela. Pode desativar a sincronização nas definições da aplicação.
+
+## Ligações às transportadoras
+
+Para mostrar as encomendas, a aplicação liga-se diretamente aos serviços das transportadoras em que inicia sessão ou cujo número de seguimento introduz. Chega-lhes o mesmo que indica nas aplicações delas: número de telefone ou e-mail, código do SMS, números de seguimento.
+
+Cada transportadora trata estes dados de acordo com a sua própria política de privacidade.
+
+## Localização
+
+A aplicação só pede a localização se ativar os lembretes por localização (perto de um ponto de recolha ou ao chegar a casa) ou a abertura remota do compartimento. A posição é verificada no telemóvel.
+
+Uma exceção: quando abre um compartimento remotamente, a sua posição é enviada à transportadora, porque o serviço dela assim o exige.
+
+## Mapas
+
+Os mapas e a pesquisa de locais vêm dos Mapas da Apple. Para mostrar o percurso de uma encomenda, a aplicação envia para lá os nomes das localidades do histórico da encomenda e, quando define a sua casa, a morada que escreve. Não junta o número de seguimento nem os seus dados.
+
+Quando inicia a navegação até um ponto de recolha, a morada desse ponto passa para a aplicação de mapas que escolher.
+
+## Notificações e Face ID
+
+As notificações são criadas no telemóvel - a aplicação não tem servidor de notificações.
+
+O Face ID e o Touch ID são verificados pelo iOS. A aplicação recebe apenas a resposta: sim ou não.
+
+## Partilha de uma encomenda
+
+Quando partilha uma encomenda, é você quem escolhe a quem a envia e como. A mensagem contém os dados apenas dessa encomenda. O código de recolha e o seu número de telefone só são incluídos se os selecionar.
+
+## Diagnóstico
+
+O relatório de diagnóstico é criado no telemóvel e só sai dele se for você a enviá-lo a alguém. Os números de telefone e os códigos aparecem ocultos no relatório.
+
+O MetricKit fornece dados de desempenho no dispositivo. Se permitir a partilha de análises nas definições do sistema, a Apple pode enviar ao programador estatísticas de utilização e relatórios de falhas. Se nos escrever, recebemos o seu endereço de email e a mensagem para responder.
+
+## Eliminação dos dados
+
+Apague a aplicação e os dados desaparecem do telemóvel. A cópia no iCloud apaga-se nas definições do iCloud. As contas nas transportadoras são separadas - eliminam-se junto de cada transportadora.
+
+## Alterações
+
+Quando algo mudar, esta página passa a mostrar uma nova versão com uma nova data.
+
+## Contacto
+
+[hello@home-labs.pl](mailto:hello@home-labs.pl)
+
+[Política de privacidade](privacy.md) · [Ajuda](support.md) · [Apple EULA](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/)

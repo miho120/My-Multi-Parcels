@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - pakettien seuranta iPhonelle ja iPadille",
-    "description": "Sovellus iPhonelle ja iPadille seuraa paketteja itse kuljetusyhtiöiden tileiltä ja monesta numerosta. Muistuttaa noudosta automaatilla ja kotimatkalla.",
+    "description": "Seuraa paketteja maksutta 1 puhelinnumerolla ja enintään 3 kuljetustilillä. Pro tarjoaa lisää numeroita ja tilejä sekä sijaintimuistutukset.",
     "heading": "Automaattinen pakettien seuranta monelta kuljetusyhtiöltä"
   },
-  "tagline": "Yhdistä kuljetusyhtiöiden tilit kerran, ja paketit ilmestyvät itsestään - useasta puhelinnumerosta yhdelle listalle. Sovellus muistuttaa noudosta, kun ohitat automaatin tai palaat kotiin.",
+  "tagline": "Seuraa paketteja maksutta 1 puhelinnumerolla ja enintään 3 kuljetustilillä. Pro tarjoaa lisää numeroita ja tilejä sekä sijaintimuistutukset.",
   "labels": {
     "features": "Mitä sovellus osaa",
     "privacy": "Tietosuojakäytäntö",
@@ -22,7 +22,7 @@
     {
       "h": "Lyhyesti",
       "p": [
-        "Multi Parcels -sovelluksella ei ole omaa palvelinta. Sovelluksen kehittäjä ei kerää tietojasi, ei pääse niihin käsiksi eikä luovuta niitä kenellekään. Sovelluksessa ei ole mainoksia eikä seurantatyökaluja."
+        "Sovelluksella ei ole omaa palvelinta eikä mainoksia. Kehittäjä ei näe pakettejasi. Apple hoitaa maksut, ja sovellus tarkistaa Pro-käyttöoikeuden laitteellasi StoreKitin avulla."
       ]
     },
     {
@@ -75,7 +75,8 @@
     {
       "h": "Diagnostiikka",
       "p": [
-        "Diagnostiikkaraportti syntyy puhelimessa ja poistuu sieltä vain, jos lähetät sen itse jollekulle. Puhelinnumerot ja koodit on siinä piilotettu."
+        "Diagnostiikkaraportti syntyy puhelimessa ja poistuu sieltä vain, jos lähetät sen itse jollekulle. Puhelinnumerot ja koodit on siinä piilotettu.",
+        "MetricKit tarjoaa suorituskykytietoja laitteellasi. Jos sallit analyysien jakamisen järjestelmäasetuksissa, Apple voi jakaa kehittäjälle käyttötilastoja ja kaatumisraportteja. Jos kirjoitat meille, saamme sähköpostiosoitteesi ja viestisi vastaamista varten."
       ]
     },
     {
@@ -95,6 +96,10 @@
     "intro": "Yleisimmät kysymykset. Jos vastausta ei löydy täältä, kirjoita meille.",
     "faq": [
       {
+        "q": "Mitä Multi Parcels Pro sisältää?",
+        "a": "Seuraa paketteja maksutta 1 puhelinnumerolla ja enintään 3 kuljetustilillä. Pro tarjoaa lisää numeroita ja tilejä sekä sijaintimuistutukset. Pro-tilaus on valinnainen. Jos olet oikeutettu tarjoukseen, ensimmäiset 14 päivää ovat maksuttomia. Sen jälkeen Apple laskuttaa kuukausittain tai vuosittain. Voit estää uusimisen peruuttamalla tilauksen Apple-tililläsi vähintään 24 tuntia ennen kauden loppua."
+      },
+      {
         "q": "Miten lisään paketteja?",
         "a": "Lisää puhelinnumero ja kirjaudu sitten kuljetusyhtiön tilille. Paketit ilmestyvät itsestään. Yksittäisen lähetyksen voit lisätä myös seurantakoodilla."
       },
@@ -103,7 +108,7 @@
         "a": "Sovellus muistuttaa paketista kolmessa tilanteessa: kun olet lähellä automaattia tai noutopistettä, jossa paketti odottaa, kun palaat kotiin ja kun noutoaika on päättymässä. Muistutukset otat käyttöön Asetuksissa: Ilmoitukset ja Sijaintimuistutukset. Alueita valvoo puhelimen järjestelmä - sovellus ei seuraa sijaintiasi, eikä sen tarvitse olla auki."
       },
       {
-        "q": "Voinko noutaa läheiseni paketteja?",
+        "q": "Voinko noutaa läheiseni paketteja? (Pro)",
         "a": "Kyllä, hänen luvallaan. Lisää hänen puhelinnumeronsa erillisenä numerona ja kirjaudu hänen kuljetusyhtiötililleen, esimerkiksi SMS-koodilla, jonka hän saa. Hänen pakettinsa näkyvät sinulla omalla nimellään ja värillään, ja muistutukset auttavat noutamaan ne matkan varrelta."
       },
       {

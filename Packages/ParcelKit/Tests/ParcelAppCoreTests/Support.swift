@@ -222,7 +222,7 @@ struct Harness {
     }
 
     @MainActor func makeStore() -> AppStore {
-        AppStore(deps: deps)
+        AppStore(deps: deps, hasPro: true)
     }
 
     /// Dodaje numer i zalogowane konto przewoźnika.
@@ -231,7 +231,7 @@ struct Harness {
         let profile = try store.profiles.first { $0.phone == phone } ?? store.addProfile(phone: phone, alias: alias)
         let pending = try store.deps.engine.beginLogin(carrier: carrier, profileID: profile.id, login: phone)
         secrets.save(AccountSecrets(accessToken: "token", deviceID: "device"), for: pending.accountID)
-        return store.completeLogin(pending)
+        return try store.completeLogin(pending)
     }
 }
 

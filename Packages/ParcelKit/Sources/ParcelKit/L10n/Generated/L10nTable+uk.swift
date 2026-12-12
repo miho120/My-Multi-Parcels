@@ -16,10 +16,14 @@ extension L10nTables {
 %@ км
 %@ m
 %@ м
+%@ miesięcznie
+%@ на місяць
 %@ min
 %@ хв
 %@ min temu
 %@ хв тому
+%@ rocznie
+%@ на рік
 %@ w drodze
 %@ у дорозі
 %@ wymaga ponownego logowania
@@ -44,6 +48,8 @@ extension L10nTables {
 %@: видимий
 %@: wyłączony
 %@: вимкнений
+14 dni bezpłatnie, potem %@.
+14 днів безплатно, далі %@.
 API odpowiada 401 bez sesji — adres i nagłówki bez zmian
 API відповідає 401 без сеансу, адреса й заголовки без змін
 API paczek bez tokenu
@@ -110,6 +116,8 @@ Automat otwiera skrytkę…
 Поштомат відкриває комірку…
 Automat paczkowy
 Поштомат
+Awarie / zawieszenia
+Збої / зависання
 Bez automatycznego śledzenia
 Без автоматичного відстеження
 Bez grupowania
@@ -124,6 +132,8 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Без дозволу на геолокацію введіть адресу вручну.
 Bez zmian. Do odbioru: %@.
 Без змін. До отримання: %@.
+Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
+Безплатно можна додати 1 номер телефону та 3 інтеграції.
 Blokada %@
 Блокування з %@
 Blokada aplikacji
@@ -150,6 +160,8 @@ Brak paczek
 Немає посилок
 Brak paczek w drodze
 Немає посилок у дорозі
+Brak pomiarów
+Показників ще немає
 Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.
 Немає зʼєднання з перевізником. Перевірте інтернет і спробуйте ще раз.
 Brak wysłanych
@@ -178,12 +190,18 @@ Błąd połączenia: %@
 Помилка зʼєднання: %@
 Błąd: %@
 Помилка: %@
+Błędy / żądania HTTP
+Помилки / запити HTTP
 Cała lista aktywnych
 Увесь список активних
 Ciemny
 Темна
 Co jest na liście
 Що є у списку
+Czas na ekranie
+Час на екрані
+Czas żądania (p95)
+Час запиту (p95)
 Czeka na nadanie
 Чекає на відправлення
 Czeka na odbiorcę
@@ -406,6 +424,8 @@ Jutro
 Завтра
 Język
 Мова
+Język i kraj
+Мова й країна
 Język okien systemowych — otwórz Ustawienia
 Мова системних вікон: відкрити Параметри
 Język: %@
@@ -422,6 +442,8 @@ Kierunek
 Напрямок
 Kilka numerów naraz: prywatny, firmowy, rodziny
 Кілька номерів одразу: особистий, робочий, родинний
+Kilka numerów, jedna lista
+Кілька номерів, один список
 Klucz API DHL został odrzucony
 Ключ API DHL відхилено
 Klucze API
@@ -462,10 +484,14 @@ Konta
 Акаунти
 Konta, połączenia, ostatnie żądania
 Акаунти, зʼєднання, останні запити
+Kontakt i opinie
+Зв’язок і відгуки
 Konto przewoźnika
 Акаунт перевізника
 Kopia w pliku
 Копія у файлі
+Kopiuj adres e-mail
+Скопіювати адресу електронної пошти
 Kopiuj kod
 Копіювати код
 Kopiuj kod nadania
@@ -476,8 +502,12 @@ Kopiuj numer przesyłki
 Копіювати трек-номер
 Kopiuj raport
 Копіювати звіт
+Kopiuj same pomiary
+Копіювати лише показники
 Kończę logowanie…
 Завершуємо вхід…
+Kraj
+Країна
 Krok %@ z %@
 Крок %@ з %@
 Książki
@@ -606,10 +636,16 @@ Nie udało się odczytać pliku konfiguracji
 Не вдалося прочитати файл конфігурації
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Не вдалося прочитати спільну посилку. Попросіть надіслати її ще раз.
+Nie udało się otworzyć poczty
+Не вдалося відкрити пошту
 Nie udało się otworzyć skrytki.
 Не вдалося відкрити комірку.
+Nie udało się pobrać planów z App Store.
+Не вдалося завантажити плани з App Store.
 Nie udało się potwierdzić tożsamości.
 Не вдалося підтвердити особу.
+Nie udało się potwierdzić zakupu. Spróbuj ponownie.
+Не вдалося підтвердити покупку. Спробуйте ще раз.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Не вдалося підготувати відкриття комірки. Оновіть посилки або знову ввійдіть в акаунт перевізника на вкладці «Акаунти».
 Nie udało się przygotować pliku.
@@ -624,6 +660,8 @@ Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj 
 Не вдалося знайти адресу. Перевірте зʼєднання з інтернетом і спробуйте ще раз.
 Nie ustawiono
 Не задано
+Nie znaleziono aktywnej subskrypcji.
+Активну підписку не знайдено.
 Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Такої адреси не знайдено. Додайте місто або поштовий індекс.
 Niedoręczona
@@ -732,6 +770,8 @@ Odbierz paczkę
 Заберіть посилку
 Odbierz paczkę po drodze
 Заберіть посилку дорогою
+Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
+Отримуйте нагадування поблизу пункту видачі або після повернення додому.
 Odbiorca
 Отримувач
 Odbiorca ma czas do
@@ -800,6 +840,8 @@ Opóźnienie doręczenia
 Затримка доставки
 Opóźnienie w magazynie
 Затримка на складі
+Ostatni raport o problemach
+Останній звіт про проблеми
 Ostatnia awaria
 Останній збій
 Ostatnia zmiana
@@ -810,6 +852,8 @@ Ostatnie udane sprawdzenie: %@ · %@
 Остання успішна перевірка: %@ · %@
 Ostatnie żądania HTTP
 Останні HTTP-запити
+Oszczędzasz %@% w porównaniu z planem miesięcznym
+Заощаджуйте %@% порівняно з місячним планом
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Відкрити комірку в %@? Робіть це, лише коли стоїте біля поштомата.
 Otworzyć skrytkę w automacie %@?
@@ -956,6 +1000,12 @@ Pokaż ukryte (%@)
 Показати приховані (%@)
 Pokaż wszystkie
 Показати всі
+Polityka prywatności
+Політика конфіденційності
+Polska
+Польща
+Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.
+Показники останніх запитів HTTP і звітів iOS залишаються на пристрої. Їх можна скопіювати без подробиць журналу.
 Pomiń
 Пропустити
 Postęp: %@
@@ -994,6 +1044,8 @@ Połącz
 Підключити
 Połącz przewoźników
 Підключіть перевізників
+Połącz wszystkie swoje konta u przewoźników.
+Підключіть усі свої облікові записи перевізників.
 Połączono
 Підключено
 Prezent dla Oli
@@ -1106,6 +1158,8 @@ Przypomnij przed wygaśnięciem buildu
 Нагадати про завершення дії збірки
 Przytrzymaj puste miejsce na ekranie początkowym.
 Торкніть і утримуйте порожнє місце на Початковому екрані.
+Przywróć zakupy
+Відновити покупки
 Punkt odbioru
 Пункт видачі
 Punkt odbioru: %@
@@ -1114,6 +1168,8 @@ Pytaj za każdym razem
 Запитувати щоразу
 Później
 Пізніше
+Raport dzienny
+Щоденний звіт
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Решту можна налаштувати будь-коли. Ось що у вас уже є:
 Rodzina
@@ -1212,6 +1268,12 @@ Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
 Сайт перевізника перевіряється, лише коли застосунок відкрито
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Торкніть «Змінити», потім «Додати віджет».
+Subskrybuj Pro
+Оформити підписку Pro
+Subskrypcja jest aktywna
+Підписка активна
+Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
+Підписка поновлюється автоматично. Ви можете скасувати її в App Store щонайменше за 24 години до поновлення.
 Synchronizacja
 Синхронізація
 Synchronizacja wyłączona
@@ -1240,6 +1302,8 @@ Szczegóły paczki
 Деталі посилки
 Szczegóły wybranej paczki pojawią się tutaj.
 Тут з’являться подробиці вибраної посилки.
+Szczytowe użycie pamięci
+Пікове використання пам’яті
 Szukaj paczki, nadawcy, numeru
 Посилка, відправник, номер
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1424,6 +1488,8 @@ W transporcie
 Транспортується
 W trasie
 На маршруті
+Warunki użytkowania
+Умови використання
 Wersja
 Версія
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
@@ -1434,6 +1500,10 @@ Widżety
 Віджети
 Więcej
 Ще
+Więcej niż 3 integracje
+Понад 3 інтеграції
+Więcej numerów, integracji i przypomnienia o miejscu
+Більше номерів, інтеграцій і нагадування за місцем
 Wpisz kod z SMS-a
 Введіть код із SMS
 Wpisz numer przesyłki
@@ -1468,6 +1538,8 @@ Wyczyść dziennik
 Очистити журнал
 Wyczyść filtry
 Скинути фільтри
+Wydajność i błędy
+Продуктивність і помилки
 Wydana do doręczenia
 Передана на доставку
 Wydana kurierowi do doręczenia
@@ -1486,6 +1558,8 @@ Wymaga uwagi
 Потребує уваги
 Wymagane ponowne logowanie
 Потрібен повторний вхід
+Wypróbuj za darmo przez 14 dni
+Спробуйте 14 днів безплатно
 Wysyłam
 Надсилаю
 Wysyłam polecenie do %@…
@@ -1540,6 +1614,8 @@ Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce
 Конфігурацію імпортовано. Знову ввійдіть в акаунти перевізників на вкладці «Акаунти».
 Zakończone
 Завершені
+Zakup czeka na zatwierdzenie.
+Покупка очікує на схвалення.
 Zakładka Konta
 Вкладка «Акаунти»
 Zalogowano
@@ -1582,6 +1658,8 @@ Zapisz klucze
 Зберегти ключі
 Zareklamowana w automacie Paczkomat
 Подано рекламацію в поштоматі Paczkomat
+Zarządzaj subskrypcją
+Керувати підпискою
 Zawsze
 Завжди
 Zawsze włączone
@@ -1616,6 +1694,8 @@ Zobacz, jak to działa
 Подивіться, як це працює
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Ви вийдете з акаунтів усіх перевізників. Цю дію неможливо скасувати.
+Zostań przy wersji bezpłatnej
+Залишитися на безплатному плані
 Zsynchronizowano z iCloud.
 Синхронізовано з iCloud.
 Zwrot butów
@@ -1908,6 +1988,8 @@ zł
 Відстеження на сайті перевізника
 Śledzenie po numerze
 Відстеження за трек-номером
+Śledź razem paczki prywatne i służbowe.
+Відстежуйте особисті та робочі посилки разом.
 Średni
 Середній
 śledzenie po numerze

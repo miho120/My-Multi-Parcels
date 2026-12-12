@@ -461,5 +461,8 @@ if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
     echo "Build pojawi się w App Store Connect → TestFlight. Testerzy z grupy z automatyczną dystrybucją dostaną go sami."
   } >> "$GITHUB_STEP_SUMMARY"
 fi
+if [ -n "${GITHUB_OUTPUT:-}" ]; then
+  printf 'version=%s\nbuild=%s\n' "$VERSION" "$ARCHIVED_BUILD" >> "$GITHUB_OUTPUT"
+fi
 annotate notice "$SUMMARY"
 exit 0

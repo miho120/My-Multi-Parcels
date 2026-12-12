@@ -135,6 +135,7 @@ struct RootView: View {
         if !session.showsOnboarding {
             AppEnvironment.shared.askForNotificationsIfNeeded()
         }
+        await AppEnvironment.shared.pro.refreshAccess()
         _ = await store.refresh(reason: .appOpened)
         while !Task.isCancelled {
             let minutes: Int = max(1, store.settings.foregroundRefreshMinutes)

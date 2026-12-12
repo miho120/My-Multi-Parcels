@@ -16,10 +16,14 @@ pred %@ h
 %@ km
 %@ m
 %@ m
+%@ miesięcznie
+%@ mesačne
 %@ min
 %@ min
 %@ min temu
 pred %@ min
+%@ rocznie
+%@ ročne
 %@ w drodze
 %@ na ceste
 %@ wymaga ponownego logowania
@@ -44,6 +48,8 @@ pred %@ min
 %@: viditeľné
 %@: wyłączony
 %@: vypnuté
+14 dni bezpłatnie, potem %@.
+14 dní zadarmo, potom %@.
 API odpowiada 401 bez sesji — adres i nagłówki bez zmian
 API odpovedá 401 bez relácie - adresa a hlavičky bez zmeny
 API paczek bez tokenu
@@ -110,6 +116,8 @@ Automat otwiera skrytkę…
 Balíkomat otvára schránku…
 Automat paczkowy
 Balíkomat
+Awarie / zawieszenia
+Pády / zamrznutia
 Bez automatycznego śledzenia
 Bez automatického sledovania
 Bez grupowania
@@ -124,6 +132,8 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Bez povolenia polohy zadajte adresu ručne.
 Bez zmian. Do odbioru: %@.
 Bez zmien. Na vyzdvihnutie: %@.
+Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
+Zadarmo môžete pridať 1 telefónne číslo a 3 integrácie.
 Blokada %@
 Zámok cez %@
 Blokada aplikacji
@@ -150,6 +160,8 @@ Brak paczek
 Žiadne zásielky
 Brak paczek w drodze
 Žiadne zásielky na ceste
+Brak pomiarów
+Zatiaľ žiadne merania
 Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.
 Žiadne spojenie s dopravcom. Skontrolujte internet a skúste to znova.
 Brak wysłanych
@@ -178,12 +190,18 @@ Błąd połączenia: %@
 Chyba pripojenia: %@
 Błąd: %@
 Chyba: %@
+Błędy / żądania HTTP
+Chyby / požiadavky HTTP
 Cała lista aktywnych
 Celý zoznam aktívnych
 Ciemny
 Tmavý
 Co jest na liście
 Čo je v zozname
+Czas na ekranie
+Čas na obrazovke
+Czas żądania (p95)
+Trvanie požiadavky (p95)
 Czeka na nadanie
 Čaká na podanie
 Czeka na odbiorcę
@@ -406,6 +424,8 @@ Jutro
 Zajtra
 Język
 Jazyk
+Język i kraj
+Jazyk a krajina
 Język okien systemowych — otwórz Ustawienia
 Jazyk systémových okien - otvorte Nastavenia
 Język: %@
@@ -422,6 +442,8 @@ Kierunek
 Smer
 Kilka numerów naraz: prywatny, firmowy, rodziny
 Viac čísel naraz: súkromné, firemné, rodinné
+Kilka numerów, jedna lista
+Viac čísel, jeden zoznam
 Klucz API DHL został odrzucony
 Kľúč API DHL bol zamietnutý
 Klucze API
@@ -462,10 +484,14 @@ Konta
 Účty
 Konta, połączenia, ostatnie żądania
 Účty, pripojenia, posledné požiadavky
+Kontakt i opinie
+Kontakt a spätná väzba
 Konto przewoźnika
 Účet u dopravcu
 Kopia w pliku
 Kópia v súbore
+Kopiuj adres e-mail
+Kopírovať e-mailovú adresu
 Kopiuj kod
 Kopírovať kód
 Kopiuj kod nadania
@@ -476,8 +502,12 @@ Kopiuj numer przesyłki
 Kopírovať číslo zásielky
 Kopiuj raport
 Kopírovať report
+Kopiuj same pomiary
+Kopírovať iba merania
 Kończę logowanie…
 Dokončujem prihlásenie…
+Kraj
+Krajina
 Krok %@ z %@
 Krok %@ z %@
 Książki
@@ -606,10 +636,16 @@ Nie udało się odczytać pliku konfiguracji
 Súbor s konfiguráciou sa nepodarilo načítať
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Zdieľanú zásielku sa nepodarilo načítať - požiadajte o opätovné odoslanie.
+Nie udało się otworzyć poczty
+Nepodarilo sa otvoriť poštu
 Nie udało się otworzyć skrytki.
 Schránku sa nepodarilo otvoriť.
+Nie udało się pobrać planów z App Store.
+Plány sa nepodarilo načítať z App Store.
 Nie udało się potwierdzić tożsamości.
 Totožnosť sa nepodarilo overiť.
+Nie udało się potwierdzić zakupu. Spróbuj ponownie.
+Nákup sa nepodarilo potvrdiť. Skúste to znova.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Otvorenie schránky sa nepodarilo pripraviť. Obnovte zásielky alebo sa znova prihláste k dopravcovi na karte Účty.
 Nie udało się przygotować pliku.
@@ -624,6 +660,8 @@ Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj 
 Adresu sa nepodarilo nájsť. Skontrolujte pripojenie na internet a skúste to znova.
 Nie ustawiono
 Nenastavené
+Nie znaleziono aktywnej subskrypcji.
+Nenašlo sa žiadne aktívne predplatné.
 Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Takáto adresa sa nenašla. Doplňte mesto alebo PSČ.
 Niedoręczona
@@ -732,6 +770,8 @@ Odbierz paczkę
 Vyzdvihnite zásielku
 Odbierz paczkę po drodze
 Vyzdvihnite zásielku cestou
+Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
+Nechajte si pripomenúť balík pri výdajnom mieste alebo po návrate domov.
 Odbiorca
 Príjemca
 Odbiorca ma czas do
@@ -800,6 +840,8 @@ Opóźnienie doręczenia
 Oneskorenie doručenia
 Opóźnienie w magazynie
 Oneskorenie v sklade
+Ostatni raport o problemach
+Posledné hlásenie problémov
 Ostatnia awaria
 Posledný pád
 Ostatnia zmiana
@@ -810,6 +852,8 @@ Ostatnie udane sprawdzenie: %@ · %@
 Posledná úspešná kontrola: %@ · %@
 Ostatnie żądania HTTP
 Posledné požiadavky HTTP
+Oszczędzasz %@% w porównaniu z planem miesięcznym
+Ušetríte %@ % oproti mesačnému plánu
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Otvoriť schránku v %@? Urobte to, až keď stojíte pri balíkomate.
 Otworzyć skrytkę w automacie %@?
@@ -956,6 +1000,12 @@ Pokaż ukryte (%@)
 Zobraziť skryté (%@)
 Pokaż wszystkie
 Zobraziť všetky
+Polityka prywatności
+Ochrana súkromia
+Polska
+Poľsko
+Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.
+Merania z posledných požiadaviek HTTP a hlásení iOS zostávajú v zariadení. Môžeš ich skopírovať bez podrobností z denníka.
 Pomiń
 Preskočiť
 Postęp: %@
@@ -994,6 +1044,8 @@ Połącz
 Pripojiť
 Połącz przewoźników
 Pripojte dopravcov
+Połącz wszystkie swoje konta u przewoźników.
+Prepojte všetky svoje účty u dopravcov.
 Połączono
 Pripojené
 Prezent dla Oli
@@ -1106,6 +1158,8 @@ Przypomnij przed wygaśnięciem buildu
 Pripomenúť pred vypršaním buildu
 Przytrzymaj puste miejsce na ekranie początkowym.
 Podržte prst na prázdnom mieste na ploche.
+Przywróć zakupy
+Obnoviť nákupy
 Punkt odbioru
 Výdajné miesto
 Punkt odbioru: %@
@@ -1114,6 +1168,8 @@ Pytaj za każdym razem
 Vždy sa opýtať
 Później
 Neskôr
+Raport dzienny
+Denný prehľad
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Zvyšok nastavíte, keď budete chcieť. Toto už máte:
 Rodzina
@@ -1212,6 +1268,12 @@ Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
 Stránka dopravcu sa kontroluje len pri otvorenej aplikácii
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Klepnite na „Upraviť“, potom na „Pridať widget“.
+Subskrybuj Pro
+Predplatiť si Pro
+Subskrypcja jest aktywna
+Predplatné je aktívne
+Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
+Predplatné sa obnovuje automaticky. V App Store ho môžete zrušiť aspoň 24 hodín pred obnovením.
 Synchronizacja
 Synchronizácia
 Synchronizacja wyłączona
@@ -1240,6 +1302,8 @@ Szczegóły paczki
 Podrobnosti zásielky
 Szczegóły wybranej paczki pojawią się tutaj.
 Tu sa zobrazia podrobnosti vybranej zásielky.
+Szczytowe użycie pamięci
+Maximálne využitie pamäte
 Szukaj paczki, nadawcy, numeru
 Hľadať zásielku, odosielateľa, číslo
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1424,6 +1488,8 @@ W transporcie
 V preprave
 W trasie
 Na trase
+Warunki użytkowania
+Podmienky používania
 Wersja
 Verzia
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
@@ -1434,6 +1500,10 @@ Widżety
 Widgety
 Więcej
 Viac
+Więcej niż 3 integracje
+Viac ako 3 integrácie
+Więcej numerów, integracji i przypomnienia o miejscu
+Viac čísel, integrácií a pripomienky podľa polohy
 Wpisz kod z SMS-a
 Zadajte kód z SMS
 Wpisz numer przesyłki
@@ -1468,6 +1538,8 @@ Wyczyść dziennik
 Vymazať denník
 Wyczyść filtry
 Zrušiť filtre
+Wydajność i błędy
+Výkon a chyby
 Wydana do doręczenia
 Odovzdaná na doručenie
 Wydana kurierowi do doręczenia
@@ -1486,6 +1558,8 @@ Wymaga uwagi
 Vyžaduje pozornosť
 Wymagane ponowne logowanie
 Vyžaduje sa opätovné prihlásenie
+Wypróbuj za darmo przez 14 dni
+Vyskúšať na 14 dní zadarmo
 Wysyłam
 Posielam
 Wysyłam polecenie do %@…
@@ -1540,6 +1614,8 @@ Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce
 Konfigurácia je importovaná. Prihláste sa znova k dopravcom na karte Účty.
 Zakończone
 Ukončené
+Zakup czeka na zatwierdzenie.
+Nákup čaká na schválenie.
 Zakładka Konta
 Karta Účty
 Zalogowano
@@ -1582,6 +1658,8 @@ Zapisz klucze
 Uložiť kľúče
 Zareklamowana w automacie Paczkomat
 Reklamovaná v balíkomate Paczkomat
+Zarządzaj subskrypcją
+Spravovať predplatné
 Zawsze
 Vždy
 Zawsze włączone
@@ -1616,6 +1694,8 @@ Zobacz, jak to działa
 Pozrite sa, ako to funguje
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Odhlásime vás od všetkých dopravcov. Túto akciu nemožno vrátiť späť.
+Zostań przy wersji bezpłatnej
+Zostať pri bezplatnej verzii
 Zsynchronizowano z iCloud.
 Synchronizované s iCloudom.
 Zwrot butów
@@ -1908,6 +1988,8 @@ Sledovanie UPS podľa čísla vyžaduje vlastné vývojárske údaje UPS (Client
 Sledovanie na stránke dopravcu
 Śledzenie po numerze
 Sledovanie podľa čísla
+Śledź razem paczki prywatne i służbowe.
+Sledujte súkromné aj pracovné balíky spolu.
 Średni
 Stredný
 śledzenie po numerze

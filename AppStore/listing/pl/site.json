@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - automatyczne śledzenie paczek, iPhone i iPad",
-    "description": "Aplikacja na iPhone i iPad sama śledzi paczki z kont przewoźników i z kilku numerów. Przypomni o odbiorze przy automacie i w drodze do domu. Bez reklam.",
+    "description": "Śledź paczki za darmo. Połącz 1 numer telefonu i do 3 kont przewoźników. Pro dodaje kolejne numery, więcej połączeń i przypomnienia o miejscu.",
     "heading": "Automatyczne śledzenie paczek od wielu przewoźników"
   },
-  "tagline": "Połącz konta przewoźników raz, a paczki dodają się same - z kilku numerów telefonu, na jednej liście. Aplikacja przypomni o odbiorze, gdy mijasz automat albo wracasz do domu.",
+  "tagline": "Śledź paczki za darmo. Połącz 1 numer telefonu i do 3 kont przewoźników. Pro dodaje kolejne numery, więcej połączeń i przypomnienia o miejscu.",
   "labels": {
     "features": "Co potrafi",
     "privacy": "Polityka prywatności",
@@ -22,7 +22,7 @@
     {
       "h": "W skrócie",
       "p": [
-        "Multi Parcels nie ma własnego serwera. Twórca aplikacji nie zbiera Twoich danych, nie ma do nich dostępu i nikomu ich nie przekazuje. W aplikacji nie ma reklam ani narzędzi śledzących."
+        "Aplikacja nie ma własnego serwera ani reklam. Twórca nie ma dostępu do Twoich paczek. Apple obsługuje płatności, a aplikacja sprawdza dostęp do Pro na urządzeniu przez StoreKit."
       ]
     },
     {
@@ -75,7 +75,8 @@
     {
       "h": "Diagnostyka",
       "p": [
-        "Raport diagnostyczny powstaje na telefonie i opuszcza go tylko wtedy, gdy sam go komuś wyślesz. Numery telefonów i kody są w nim ukryte."
+        "Raport diagnostyczny powstaje na telefonie i opuszcza go tylko wtedy, gdy sam go komuś wyślesz. Numery telefonów i kody są w nim ukryte.",
+        "MetricKit dostarcza dane o działaniu aplikacji na urządzeniu. Jeśli zezwolisz na udostępnianie analiz w systemie, Apple może przekazywać twórcy statystyki użycia i raporty o awariach. Jeśli napiszesz do nas, otrzymamy Twój adres e-mail i treść wiadomości, by odpowiedzieć."
       ]
     },
     {
@@ -95,6 +96,10 @@
     "intro": "Najczęstsze pytania. Jeśli nie ma tu odpowiedzi, napisz.",
     "faq": [
       {
+        "q": "Co obejmuje Multi Parcels Pro?",
+        "a": "Śledź paczki za darmo. Połącz 1 numer telefonu i do 3 kont przewoźników. Pro dodaje kolejne numery, więcej połączeń i przypomnienia o miejscu. Subskrypcja Pro jest opcjonalna. Jeśli kwalifikujesz się do oferty, pierwsze 14 dni masz za darmo. Potem Apple pobiera opłatę co miesiąc lub co rok, zależnie od planu. Aby uniknąć odnowienia, anuluj subskrypcję na koncie Apple co najmniej 24 godziny przed końcem bieżącego okresu."
+      },
+      {
         "q": "Jak dodać paczki?",
         "a": "Dodaj numer telefonu, a potem zaloguj się do przewoźnika. Paczki pojawią się same. Pojedynczą przesyłkę dodasz też po numerze."
       },
@@ -103,7 +108,7 @@
         "a": "Aplikacja przypomni o paczce w trzech sytuacjach: gdy jesteś blisko automatu albo punktu, w którym czeka, gdy wracasz do domu i gdy zbliża się koniec terminu odbioru. Włączysz to w Ustawieniach: Powiadomienia i Przypomnienia o miejscu. Okolic pilnuje system telefonu - aplikacja nie śledzi Twojej pozycji i nie musi być otwarta."
       },
       {
-        "q": "Czy mogę odbierać paczki bliskiej osoby?",
+        "q": "Czy mogę odbierać paczki bliskiej osoby? (Pro)",
         "a": "Tak, za jej zgodą. Dodaj jej numer telefonu jako osobny numer i zaloguj się na jej konto u przewoźnika, na przykład kodem z SMS-a, który dostanie. Jej paczki pojawią się u Ciebie z własną nazwą i kolorem, a przypomnienia pomogą odebrać je po drodze."
       },
       {

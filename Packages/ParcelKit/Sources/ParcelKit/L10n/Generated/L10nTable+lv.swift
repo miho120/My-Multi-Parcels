@@ -16,10 +16,14 @@ pirms %@ h
 %@ km
 %@ m
 %@ m
+%@ miesięcznie
+%@ mēnesī
 %@ min
 %@ min
 %@ min temu
 pirms %@ min
+%@ rocznie
+%@ gadā
 %@ w drodze
 %@ ceļā
 %@ wymaga ponownego logowania
@@ -44,6 +48,8 @@ pirms %@ min
 %@: redzams
 %@: wyłączony
 %@: izslēgts
+14 dni bezpłatnie, potem %@.
+14 dienas bez maksas, pēc tam %@.
 API odpowiada 401 bez sesji — adres i nagłówki bez zmian
 API bez sesijas atbild ar 401 - adrese un galvenes bez izmaiņām
 API paczek bez tokenu
@@ -110,6 +116,8 @@ Automat otwiera skrytkę…
 Pakomāts atver nodalījumu…
 Automat paczkowy
 Pakomāts
+Awarie / zawieszenia
+Avārijas / sastingšanas
 Bez automatycznego śledzenia
 Bez automātiskas izsekošanas
 Bez grupowania
@@ -124,6 +132,8 @@ Bez zgody na lokalizację wpisz adres ręcznie.
 Bez atrašanās vietas atļaujas ievadiet adresi manuāli.
 Bez zmian. Do odbioru: %@.
 Bez izmaiņām. Jāsaņem: %@.
+Bezpłatnie możesz dodać 1 numer telefonu i 3 integracje.
+Bez maksas varat pievienot 1 tālruņa numuru un 3 integrācijas.
 Blokada %@
 Bloķēšana ar %@
 Blokada aplikacji
@@ -150,6 +160,8 @@ Brak paczek
 Nav paku
 Brak paczek w drodze
 Nav paku ceļā
+Brak pomiarów
+Mērījumu vēl nav
 Brak połączenia z przewoźnikiem. Sprawdź internet i spróbuj ponownie.
 Nav savienojuma ar pārvadātāju. Pārbaudiet internetu un mēģiniet vēlreiz.
 Brak wysłanych
@@ -178,12 +190,18 @@ Błąd połączenia: %@
 Savienojuma kļūda: %@
 Błąd: %@
 Kļūda: %@
+Błędy / żądania HTTP
+Kļūdas / HTTP pieprasījumi
 Cała lista aktywnych
 Viss aktīvo paku saraksts
 Ciemny
 Tumšs
 Co jest na liście
 Kas ir sarakstā
+Czas na ekranie
+Ekrāna laiks
+Czas żądania (p95)
+Pieprasījuma ilgums (p95)
 Czeka na nadanie
 Gaida nosūtīšanu
 Czeka na odbiorcę
@@ -406,6 +424,8 @@ Jutro
 Rīt
 Język
 Valoda
+Język i kraj
+Valoda un valsts
 Język okien systemowych — otwórz Ustawienia
 Sistēmas logu valoda - atvērt Iestatījumus
 Język: %@
@@ -422,6 +442,8 @@ Kierunek
 Virziens
 Kilka numerów naraz: prywatny, firmowy, rodziny
 Vairāki numuri reizē: privātais, darba, ģimenes
+Kilka numerów, jedna lista
+Vairāki numuri, viens saraksts
 Klucz API DHL został odrzucony
 DHL API atslēga tika noraidīta
 Klucze API
@@ -462,10 +484,14 @@ Konta
 Konti
 Konta, połączenia, ostatnie żądania
 Konti, savienojumi, pēdējie pieprasījumi
+Kontakt i opinie
+Saziņa un atsauksmes
 Konto przewoźnika
 Pārvadātāja konts
 Kopia w pliku
 Dublējums failā
+Kopiuj adres e-mail
+Kopēt e-pasta adresi
 Kopiuj kod
 Kopēt kodu
 Kopiuj kod nadania
@@ -476,8 +502,12 @@ Kopiuj numer przesyłki
 Kopēt sūtījuma numuru
 Kopiuj raport
 Kopēt pārskatu
+Kopiuj same pomiary
+Kopēt tikai mērījumus
 Kończę logowanie…
 Pabeidz pierakstīšanos…
+Kraj
+Valsts
 Krok %@ z %@
 %@. solis no %@
 Książki
@@ -606,10 +636,16 @@ Nie udało się odczytać pliku konfiguracji
 Neizdevās nolasīt konfigurācijas failu
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
 Neizdevās nolasīt kopīgoto paku - palūdziet to nosūtīt vēlreiz.
+Nie udało się otworzyć poczty
+Neizdevās atvērt e-pasta lietotni
 Nie udało się otworzyć skrytki.
 Neizdevās atvērt nodalījumu.
+Nie udało się pobrać planów z App Store.
+Neizdevās ielādēt plānus no App Store.
 Nie udało się potwierdzić tożsamości.
 Neizdevās apstiprināt identitāti.
+Nie udało się potwierdzić zakupu. Spróbuj ponownie.
+Neizdevās apstiprināt pirkumu. Mēģiniet vēlreiz.
 Nie udało się przygotować otwarcia skrytki. Odśwież paczki albo zaloguj się ponownie do przewoźnika w zakładce Konta.
 Neizdevās sagatavot nodalījuma atvēršanu. Atsvaidziniet pakas vai vēlreiz pierakstieties pie pārvadātāja cilnē Konti.
 Nie udało się przygotować pliku.
@@ -624,6 +660,8 @@ Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj 
 Neizdevās atrast adresi. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz.
 Nie ustawiono
 Nav iestatīts
+Nie znaleziono aktywnej subskrypcji.
+Aktīvs abonements nav atrasts.
 Nie znaleziono takiego adresu. Dopisz miasto albo kod pocztowy.
 Šāda adrese nav atrasta. Pievienojiet pilsētu vai pasta indeksu.
 Niedoręczona
@@ -732,6 +770,8 @@ Odbierz paczkę
 Saņemiet paku
 Odbierz paczkę po drodze
 Saņemiet paku pa ceļam
+Odbierz przypomnienie przy punkcie odbioru lub po powrocie do domu.
+Saņemiet atgādinājumu saņemšanas punkta tuvumā vai atgriežoties mājās.
 Odbiorca
 Saņēmējs
 Odbiorca ma czas do
@@ -800,6 +840,8 @@ Opóźnienie doręczenia
 Piegāde kavējas
 Opóźnienie w magazynie
 Kavēšanās noliktavā
+Ostatni raport o problemach
+Pēdējais problēmu pārskats
 Ostatnia awaria
 Pēdējā avārija
 Ostatnia zmiana
@@ -810,6 +852,8 @@ Ostatnie udane sprawdzenie: %@ · %@
 Pēdējā sekmīgā pārbaude: %@ · %@
 Ostatnie żądania HTTP
 Pēdējie HTTP pieprasījumi
+Oszczędzasz %@% w porównaniu z planem miesięcznym
+Ietaupiet %@ % salīdzinājumā ar mēneša plānu
 Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Vai atvērt nodalījumu pakomātā %@? Dariet to tikai tad, kad stāvat pie pakomāta.
 Otworzyć skrytkę w automacie %@?
@@ -956,6 +1000,12 @@ Pokaż ukryte (%@)
 Rādīt paslēptās (%@)
 Pokaż wszystkie
 Rādīt visus
+Polityka prywatności
+Privātuma politika
+Polska
+Polija
+Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Możesz skopiować je bez szczegółów dziennika.
+Pēdējo HTTP pieprasījumu un iOS pārskatu mērījumi paliek tavā ierīcē. Vari tos kopēt bez žurnāla datiem.
 Pomiń
 Izlaist
 Postęp: %@
@@ -994,6 +1044,8 @@ Połącz
 Pieslēgt
 Połącz przewoźników
 Pieslēdziet pārvadātājus
+Połącz wszystkie swoje konta u przewoźników.
+Pievienojiet visus savus pārvadātāju kontus.
 Połączono
 Pieslēgts
 Prezent dla Oli
@@ -1106,6 +1158,8 @@ Przypomnij przed wygaśnięciem buildu
 Atgādināt pirms būvējuma termiņa beigām
 Przytrzymaj puste miejsce na ekranie początkowym.
 Pieskarieties tukšai vietai sākuma ekrānā un turiet.
+Przywróć zakupy
+Atjaunot pirkumus
 Punkt odbioru
 Saņemšanas punkts
 Punkt odbioru: %@
@@ -1114,6 +1168,8 @@ Pytaj za każdym razem
 Jautāt katru reizi
 Później
 Vēlāk
+Raport dzienny
+Dienas pārskats
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Pārējo iestatīsiet, kad vēlēsieties. Lūk, kas jums jau ir:
 Rodzina
@@ -1212,6 +1268,12 @@ Strona przewoźnika jest sprawdzana tylko przy otwartej aplikacji
 Pārvadātāja vietne tiek pārbaudīta tikai tad, kad lietotne ir atvērta
 Stuknij „Edytuj”, potem „Dodaj widżet”.
 Pieskarieties „Rediģēt”, pēc tam „Pievienot logrīku”.
+Subskrybuj Pro
+Abonēt Pro
+Subskrypcja jest aktywna
+Abonements ir aktīvs
+Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co najmniej 24 godziny przed odnowieniem.
+Abonements tiek atjaunots automātiski. Varat to atcelt veikalā App Store vismaz 24 stundas pirms atjaunošanas.
 Synchronizacja
 Sinhronizācija
 Synchronizacja wyłączona
@@ -1240,6 +1302,8 @@ Szczegóły paczki
 Pakas detaļas
 Szczegóły wybranej paczki pojawią się tutaj.
 Šeit būs redzama izvēlētās pakas informācija.
+Szczytowe użycie pamięci
+Maksimālais atmiņas lietojums
 Szukaj paczki, nadawcy, numeru
 Meklēt paku, sūtītāju, numuru
 Słuchawki bezprzewodowe z redukcją szumów
@@ -1424,6 +1488,8 @@ W transporcie
 Transportēšanā
 W trasie
 Maršrutā
+Warunki użytkowania
+Lietošanas noteikumi
 Wersja
 Versija
 Widżet pokazuje to samo co lista „Aktywne”: bez paczek ukrytych i z wyłączonych numerów.
@@ -1434,6 +1500,10 @@ Widżety
 Logrīki
 Więcej
 Vairāk
+Więcej niż 3 integracje
+Vairāk nekā 3 integrācijas
+Więcej numerów, integracji i przypomnienia o miejscu
+Vairāk numuru, integrāciju un atgādinājumi pēc atrašanās vietas
 Wpisz kod z SMS-a
 Ievadiet kodu no SMS
 Wpisz numer przesyłki
@@ -1468,6 +1538,8 @@ Wyczyść dziennik
 Notīrīt žurnālu
 Wyczyść filtry
 Notīrīt filtrus
+Wydajność i błędy
+Veiktspēja un kļūdas
 Wydana do doręczenia
 Nodota piegādei
 Wydana kurierowi do doręczenia
@@ -1486,6 +1558,8 @@ Wymaga uwagi
 Prasa uzmanību
 Wymagane ponowne logowanie
 Jāpierakstās vēlreiz
+Wypróbuj za darmo przez 14 dni
+Izmēģiniet 14 dienas bez maksas
 Wysyłam
 Sūtu
 Wysyłam polecenie do %@…
@@ -1540,6 +1614,8 @@ Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce
 Konfigurācija importēta. Vēlreiz pierakstieties pie pārvadātājiem cilnē Konti.
 Zakończone
 Pabeigtās
+Zakup czeka na zatwierdzenie.
+Pirkums gaida apstiprinājumu.
 Zakładka Konta
 Cilne Konti
 Zalogowano
@@ -1582,6 +1658,8 @@ Zapisz klucze
 Saglabāt atslēgas
 Zareklamowana w automacie Paczkomat
 Reklamācija pieteikta Paczkomat pakomātā
+Zarządzaj subskrypcją
+Pārvaldīt abonementu
 Zawsze
 Vienmēr
 Zawsze włączone
@@ -1616,6 +1694,8 @@ Zobacz, jak to działa
 Apskatiet, kā tas darbojas
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Notiks izrakstīšanās no visiem pārvadātājiem. Šo darbību nevar atsaukt.
+Zostań przy wersji bezpłatnej
+Palikt pie bezmaksas versijas
 Zsynchronizowano z iCloud.
 Sinhronizēts ar iCloud.
 Zwrot butów
@@ -1908,6 +1988,8 @@ UPS izsekošanai pēc numura vajadzīgi savi UPS izstrādātāja dati (Client ID
 Izsekošana pārvadātāja vietnē
 Śledzenie po numerze
 Izsekošana pēc numura
+Śledź razem paczki prywatne i służbowe.
+Sekojiet privātajiem un darba sūtījumiem vienuviet.
 Średni
 Vidējs
 śledzenie po numerze

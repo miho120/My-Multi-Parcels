@@ -20,6 +20,7 @@ struct OnboardingScreen: View {
     @State private var phone: String = ""
     @State private var alias: String = ""
     @State private var numberError: String?
+    @State private var paywall: ProFeature?
     @State private var loginTarget: LoginTarget?
     @State private var showsLanguages: Bool = false
     @State private var notifications: UNAuthorizationStatus = .notDetermined
@@ -33,7 +34,7 @@ struct OnboardingScreen: View {
     }
 
     private var placesOn: Bool {
-        store.settings.nearPickupReminderEnabled || store.settings.homeReminderEnabled
+        store.hasPro && (store.settings.nearPickupReminderEnabled || store.settings.homeReminderEnabled)
     }
 
     /// Przypomnienia są włączone i mają komplet zgód — tylko wtedy podsumowanie mówi, że działają.
@@ -69,6 +70,9 @@ struct OnboardingScreen: View {
             DS.bg.ignoresSafeArea()
         }
         .interactiveDismissDisabled()
+        .sheet(item: $paywall) { feature in
+            ProPaywall(feature: feature)
+        }
         .sheet(item: $loginTarget) { target in
             LoginFlowSheet(target: target)
                 .environment(store)
@@ -161,7 +165,13 @@ struct OnboardingScreen: View {
             Button {
                 primaryAction()
             } label: {
-                Text(primaryTitle)
+                HStack {
+                    Text(primaryTitle)
+                    if (flow.step == .places && !store.hasPro) ||
+                        (flow.step == .number && !phoneDigits.isEmpty && !store.canAddProfile) {
+                        ProBadge()
+                    }
+                }
             }
             .buttonStyle(DSButtonStyle(kind: .primary, height: 50))
             .disabled(isWorking)
@@ -290,31 +300,62 @@ struct OnboardingScreen: View {
             heading(L("Wszystkie paczki w jednym miejscu"),
                     L("Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami."))
             VStack(alignment: .leading, spacing: 16) {
-                point("person.2", L("Kilka numerów naraz: prywatny, firmowy, rodziny"))
+                if store.hasPro {
+                    point("person.2", L("Kilka numerów naraz: prywatny, firmowy, rodziny"))
+                } else {
+                    Button { paywall = .numbers } label: {
+                        HStack(spacing: 8) {
+                            point("person.2", L("Kilka numerów naraz: prywatny, firmowy, rodziny"))
+                            ProBadge()
+                        }
+                        .multilineTextAlignment(.leading)
+                    }
+                    .buttonStyle(.plain)
+                }
                 point("bell", L("Powiadomienie o każdej zmianie statusu"))
                 point("key", L("Loginy i kody zostają tylko na Twoim telefonie"))
             }
-            Button {
-                showsLanguages = true
-            } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: "globe")
-                    Text(session.language.nativeName)
-                    Image(systemName: "chevron.down")
-                        .font(Font.caption2.weight(.semibold))
-                        .foregroundStyle(DS.text3)
-                }
-                .font(DSFont.bodyStrong)
-                .foregroundStyle(DS.text)
-                .padding(.horizontal, 12)
-                .frame(height: 36)
-                .background {
-                    RoundedRectangle(cornerRadius: DS.chipRadius, style: .continuous)
-                        .fill(DS.fill)
-                }
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) { regionControls }
+                VStack(alignment: .leading, spacing: 10) { regionControls }
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel(Text(L("Język: \(session.language.nativeName)")))
+        }
+    }
+
+    @ViewBuilder
+    private var regionControls: some View {
+        Button {
+            showsLanguages = true
+        } label: {
+            selectionLabel(session.language.nativeName, symbol: "globe")
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(L("Język: \(session.language.nativeName)")))
+
+        Menu {
+            CountryPicker().pickerStyle(.inline)
+        } label: {
+            selectionLabel(store.device.country.label)
+        }
+        .accessibilityLabel(Text(L("Kraj")))
+        .accessibilityValue(Text(store.device.country.label))
+    }
+
+    private func selectionLabel(_ title: String, symbol: String? = nil) -> some View {
+        HStack(spacing: 8) {
+            if let symbol { Image(systemName: symbol) }
+            Text(title)
+            Image(systemName: "chevron.down")
+                .font(Font.caption2.weight(.semibold))
+                .foregroundStyle(DS.text3)
+        }
+        .font(DSFont.bodyStrong)
+        .foregroundStyle(DS.text)
+        .padding(.horizontal, 12)
+        .frame(minHeight: 44)
+        .background {
+            RoundedRectangle(cornerRadius: DS.chipRadius, style: .continuous)
+                .fill(DS.fill)
         }
     }
 
@@ -447,6 +488,10 @@ struct OnboardingScreen: View {
     }
 
     private func addNumber() {
+        guard store.canAddProfile else {
+            paywall = .numbers
+            return
+        }
         do {
             let name: String = alias.trimmingCharacters(in: .whitespaces)
             _ = try store.addProfile(phone: phone, alias: name.isEmpty ? L("Prywatny") : name)
@@ -462,7 +507,7 @@ struct OnboardingScreen: View {
     }
 
     private var carriers: some View {
-        let profile: PhoneProfile? = store.profiles.last
+        let profile: PhoneProfile? = store.hasPro ? store.profiles.last : store.profiles.first
         let connected: Set<Carrier> = Set(store.accounts.filter { $0.profileID == profile?.id }.map { $0.carrier })
         return VStack(alignment: .leading, spacing: 22) {
             heading(L("Połącz przewoźników"),
@@ -491,10 +536,16 @@ struct OnboardingScreen: View {
                                 .foregroundStyle(DS.green)
                                 .accessibilityLabel(Text(L("Połączono")))
                         } else if let profile {
-                            Button(L("Połącz")) {
-                                loginTarget = LoginTarget(carrier: carrier, profile: profile)
+                            if store.canAddIntegration(to: profile.id) {
+                                Button(L("Połącz")) {
+                                    loginTarget = LoginTarget(carrier: carrier, profile: profile)
+                                }
+                                .buttonStyle(DSButtonStyle(kind: .secondary, expands: false, height: 32))
+                            } else {
+                                Button { paywall = .integrations } label: {
+                                    ProBadge().frame(minWidth: 44, minHeight: 44)
+                                }
                             }
-                            .buttonStyle(DSButtonStyle(kind: .secondary, expands: false, height: 32))
                         }
                     }
                     .padding(.horizontal, 14)
@@ -576,7 +627,7 @@ struct OnboardingScreen: View {
                     .padding(.leading, 50)
                 placeToggle("house", L("Po powrocie do domu"),
                             isOn: placeBinding(\.homeReminderEnabled, needsHome: true))
-                if store.settings.homeReminderEnabled {
+                if store.hasPro && store.settings.homeReminderEnabled {
                     Hairline()
                         .padding(.leading, 50)
                     homeRow
@@ -592,22 +643,40 @@ struct OnboardingScreen: View {
     }
 
     private func placeToggle(_ symbol: String, _ title: String, isOn: Binding<Bool>) -> some View {
-        Toggle(isOn: isOn) {
-            HStack(spacing: 12) {
-                Image(systemName: symbol)
-                    .font(DSFont.rowTitle)
-                    .foregroundStyle(DS.accent)
-                    .frame(width: 24)
-                Text(title)
-                    .font(DSFont.rowTitle)
-                    .foregroundStyle(DS.text)
-                    .fixedSize(horizontal: false, vertical: true)
+        Group {
+            if store.hasPro {
+                Toggle(isOn: isOn) {
+                    placeLabel(symbol, title)
+                }
+                .tint(DS.accentFill)
+            } else {
+                Button { paywall = .places } label: {
+                    HStack {
+                        placeLabel(symbol, title)
+                        Spacer()
+                        ProBadge()
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
             }
         }
-        .tint(DS.accentFill)
         .disabled(isWorking)
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
+    }
+
+    private func placeLabel(_ symbol: String, _ title: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: symbol)
+                .font(DSFont.rowTitle)
+                .foregroundStyle(DS.accent)
+                .frame(width: 24)
+            Text(title)
+                .font(DSFont.rowTitle)
+                .foregroundStyle(DS.text)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     /// Wskazany dom z promieniem; dotknięcie otwiera mapę.
@@ -691,6 +760,10 @@ struct OnboardingScreen: View {
     /// nie padło) i na lokalizację. Dom trzeba jeszcze wskazać — mapa otwiera się dopiero, gdy wiadomo, co
     /// użytkownik odpowiedział na pytanie o lokalizację, żeby mogła zacząć od pozycji telefonu.
     private func enablePlaceReminder(_ keyPath: WritableKeyPath<AppSettings, Bool>, needsHome: Bool) {
+        guard store.hasPro else {
+            paywall = .places
+            return
+        }
         store.updateSettings { settings in
             settings[keyPath: keyPath] = true
         }

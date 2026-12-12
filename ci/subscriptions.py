@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Pro w App Store Connect. Nie wysyła do oceny i nie modyfikuje aktywnych cenników.
+
+    python3 ci/subscriptions.py --apply --screenshot paywall-light.png
+    python3 ci/subscriptions.py --draft 1.0 --build 123
+"""
+
+import argparse
+import datetime
+from decimal import Decimal
+import json
+import os
+from pathlib import Path
+import sys
+import time
+from zoneinfo import ZoneInfo
+
+import asc
+from store_api import StoreAPI, StoreError, ref
+
+TERRITORY = {"type": "territories", "id": "POL"}
+PERIODS = {"P1M": "ONE_MONTH", "P1Y": "ONE_YEAR"}
+OFFER = {"duration": "TWO_WEEKS", "offerMode": "FREE_TRIAL", "numberOfPeriods": 1}
+REVIEW_NOTE = (
+    "Complete or skip onboarding and open Settings > Pro (top card). Choose the monthly or yearly plan. "
+    "Both unlock the same features: additional phone numbers, more than three integrations and location "
+    "reminders. A 14-day free trial is available once per eligible Apple Account in this group. No carrier "
+    "credentials are required to open the paywall or restore purchases. The intended storefront is Poland."
+)
+
+
+def catalog():
+    """Te same identyfikatory, ceny i teksty co w lokalnych testach StoreKit."""
+    config = json.loads((Path(asc.ROOT) / "Config/Pro.storekit").read_text(encoding="utf-8"))
+    group, = config["subscriptionGroups"]
+    plans = group["subscriptions"]
+    expected = {"P1M": Decimal("5.99"), "P1Y": Decimal("29.99")}
+    if len(plans) != 2 or {p["recurringSubscriptionPeriod"]: Decimal(p["displayPrice"]) for p in plans} != expected:
+        raise StoreError("Niezgodne ceny lub okresy Pro.")
+    for plan in plans:
+        trial = plan["introductoryOffer"]
+        if (trial["numberOfPeriods"], trial["paymentMode"], trial["subscriptionPeriod"]) != (1, "free", "P2W"):
+            raise StoreError("Okres próbny Pro musi trwać dwa tygodnie.")
+        for loc in plan["localizations"]:
+            if not (1 <= len(loc["displayName"]) <= 30 and 1 <= len(loc["description"]) <= 45):
+                raise StoreError(f"Niepoprawna długość tekstów Pro ({loc['locale']}).")
+    return group
+
+
+def path(item):
+    return f"/v1/{item['type']}/{item['id']}"
+
+
+def resolve(api, app, group, create):
+    groups = api.list(path(app) + "/subscriptionGroups")
+    matches = [g for g in groups if g["attributes"]["referenceName"] == group["name"]]
+    if not matches and create:
+        matches = [api.create("subscriptionGroups", {"referenceName": group["name"]}, app=app)]
+    if len(matches) != 1:
+        raise StoreError("Nie udało się wskazać grupy Multi Parcels Pro.")
+    owner = matches[0]
+    existing = api.list(path(owner) + "/subscriptions")
+    known = {plan["productID"] for plan in group["subscriptions"]}
+    if any(s["attributes"]["productId"] not in known for s in existing):
+        raise StoreError("Istniejąca grupa zawiera inne produkty. Pozostawiono ją bez zmian.")
+    if create and any(s["attributes"].get("state") not in {"MISSING_METADATA", "READY_TO_SUBMIT"}
+                      for s in existing):
+        raise StoreError("Produkty Pro nie są w stanie edytowalnym. Pomijam konfigurację.")
+    subscriptions = []
+    for plan in group["subscriptions"]:
+        product = plan["productID"]
+        sub = next((s for s in existing if s["attributes"]["productId"] == product), None)
+        attrs = {"name": plan["referenceName"], "productId": product,
+                 "subscriptionPeriod": PERIODS[plan["recurringSubscriptionPeriod"]],
+                 "groupLevel": plan["groupNumber"], "reviewNote": REVIEW_NOTE}
+        if not sub and create:
+            sub = api.create("subscriptions", attrs, group=owner)
+        if not sub or any(sub["attributes"].get(k) != attrs[k] for k in ("subscriptionPeriod", "groupLevel")):
+            raise StoreError(f"Brak produktu lub niezgodny okres bądź poziom subskrypcji {product}.")
+        if create and not sub["attributes"].get("reviewNote") and sub["attributes"].get("state") == "MISSING_METADATA":
+            api.patch(sub, {"reviewNote": REVIEW_NOTE})
+        subscriptions.append(sub)
+    return owner, subscriptions
+
+
+def localize(api, item, plan, group_name=None):
+    relationship = "subscriptionGroup" if group_name else "subscription"
+    kind = relationship + "Localizations"
+    existing = {v["attributes"]["locale"] for v in api.list(path(item) + "/" + kind)}
+    for loc in plan["localizations"]:
+        locales = {"pl_PL": ["pl"], "en_US": ["en-GB", "en-US"]}[loc["locale"]]
+        for locale in locales:
+            if locale not in existing:
+                attrs = {"locale": locale, "name": group_name or loc["displayName"]}
+                if not group_name:
+                    attrs["description"] = loc["description"]
+                api.create(kind, attrs, **{relationship: item})
+
+
+def pricing(api, sub, amount):
+    params = {"filter[territory]": TERRITORY["id"], "filter[planType]": "UPFRONT"}
+    points = api.list(path(sub) + "/pricePoints", {**params, "limit": 8000})
+    point = next((p for p in points if Decimal(p["attributes"]["customerPrice"]) == Decimal(amount)), None)
+    if not point:
+        raise StoreError(f"Apple nie oferuje dokładnie {amount} PLN. Nie wybrano innej ceny.")
+    prices = api.list(path(sub) + "/prices", {**params, "include": "subscriptionPricePoint"})
+    if prices:
+        if not all(p["relationships"]["subscriptionPricePoint"]["data"]["id"] == point["id"] for p in prices):
+            raise StoreError("Istnieje inny cennik Pro. Pozostawiono go bez zmian.")
+    else:
+        api.create("subscriptionPrices", {"planType": "UPFRONT"}, subscription=sub,
+                   territory=TERRITORY, subscriptionPricePoint=point)
+
+
+def availability(api, sub):
+    # UPFRONT = płatność za każdy okres z góry (także dla subskrypcji miesięcznej).
+    plans = api.list(path(sub) + "/planAvailabilities", {"include": "availableTerritories"})
+    upfront = next((p for p in plans if p["attributes"]["planType"] == "UPFRONT"), None)
+    if not upfront:
+        api.create("subscriptionPlanAvailabilities", {"planType": "UPFRONT", "availableInNewTerritories": False},
+                   subscription=sub, availableTerritories=[TERRITORY])
+        return
+    territories = upfront["relationships"]["availableTerritories"]["data"]
+    if not territories:
+        api.patch(upfront, {"availableInNewTerritories": False}, availableTerritories=[TERRITORY])
+    elif territories != [TERRITORY] or upfront["attributes"].get("availableInNewTerritories"):
+        raise StoreError("Istniejąca dostępność Pro wykracza poza Polskę. Pozostawiono ją bez zmian.")
+
+
+def trial(api, sub):
+    offers = api.list(path(sub) + "/introductoryOffers", {"filter[territory]": TERRITORY["id"]})
+    today = datetime.datetime.now(ZoneInfo("Europe/Warsaw")).date().isoformat()
+    for offer in offers:
+        attrs = offer["attributes"]
+        if attrs.get("endDate") and attrs["endDate"] < today:
+            continue
+        if (all(attrs.get(k) == v for k, v in OFFER.items()) and not attrs.get("endDate")
+                and (attrs.get("startDate") or "") <= today):
+            return
+        raise StoreError("Istnieje inna aktywna lub zaplanowana oferta. Pozostawiono ją bez zmian.")
+    api.create("subscriptionIntroductoryOffers", {**OFFER, "startDate": today}, subscription=sub, territory=TERRITORY)
+
+
+def review_image(api, sub, content):
+    result = api.request("GET", path(sub) + "/appStoreReviewScreenshot", optional=True)
+    image = (result or {}).get("data")
+    if not image:
+        image = api.create("subscriptionAppStoreReviewScreenshots",
+                           {"fileName": "MultiParcelsPro.png", "fileSize": len(content)}, subscription=sub)
+        image = api.upload(image, content)
+    elif (image["attributes"].get("assetDeliveryState") or {}).get("state") == "AWAITING_UPLOAD":
+        image = api.request("GET", path(image))["data"]
+        image = api.upload(image, content)
+    for _ in range(30):
+        state = (image["attributes"].get("assetDeliveryState") or {}).get("state")
+        if state == "COMPLETE":
+            return
+        if state == "FAILED":
+            raise StoreError("Apple odrzuciło zrzut dla recenzenta.")
+        time.sleep(2)
+        image = api.request("GET", path(image))["data"]
+    raise StoreError("Apple nie potwierdziło jeszcze przetworzenia zrzutu dla recenzenta.")
+
+
+def apply(api, app, group, screenshot):
+    owner, subs = resolve(api, app, group, create=True)
+    localize(api, owner, group["subscriptions"][0], group_name=group["name"])
+    errors = []
+    for plan, sub in zip(group["subscriptions"], subs):
+        print(f"Konfiguruję {plan['productID']} ({plan['displayPrice']} PLN).", flush=True)
+        try:
+            localize(api, sub, plan)
+            pricing(api, sub, plan["displayPrice"])
+            availability(api, sub)
+            trial(api, sub)
+            review_image(api, sub, screenshot)
+        except StoreError as error:
+            errors.append(f"{plan['productID']} – {error}")
+    if errors:
+        raise StoreError(" ".join(errors))
+
+
+def review_version(api, item):
+    versions = api.list(path(item) + "/versions")
+    editable = [v for v in versions if v["attributes"]["state"] in {"PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW"}]
+    if len(editable) == 1:
+        return editable[0]
+    if not editable and any(v["attributes"]["state"] == "APPROVED" for v in versions):
+        return None
+    raise StoreError(f"Nie udało się wskazać wersji do oceny dla {item['type']} {item['id']}.")
+
+
+def draft(api, app, group, version, build):
+    """Przygotuj tylko koszyk z wersją, grupą i planami. Wysłanie należy do wydawcy."""
+    versions = api.list(path(app) + "/appStoreVersions", {"filter[platform]": "IOS", "filter[versionString]": version})
+    if len(versions) != 1 or versions[0]["attributes"]["versionString"] != version:
+        raise StoreError(f"Nie znaleziono wersji iOS {version}.")
+    current = versions[0]
+    selected = api.request("GET", path(current) + "/build")["data"]
+    if not selected or selected["attributes"]["version"] != build or selected["attributes"]["processingState"] != "VALID":
+        raise StoreError(f"Do wersji {version} nie przypisano zaakceptowanego buildu {build}.")
+    owner, subs = resolve(api, app, group, create=False)
+    targets = [current] + [review_version(api, item) for item in [owner] + subs]
+    targets = [target for target in targets if target]
+    drafts = api.list(path(app) + "/reviewSubmissions", {"filter[platform]": "IOS", "filter[state]": "READY_FOR_REVIEW"})
+    if len(drafts) > 1:
+        raise StoreError("Znaleziono kilka szkiców zgłoszenia iOS.")
+    submission = drafts[0] if drafts else api.create("reviewSubmissions", {"platform": "IOS"}, app=app)
+    links = {"appStoreVersions": "appStoreVersion", "subscriptionVersions": "subscriptionVersion",
+             "subscriptionGroupVersions": "subscriptionGroupVersion"}
+    for target in targets:
+        # Apple może powiązać zależności przy dodawaniu poprzedniego elementu.
+        items = api.list(path(submission) + "/items", {"include": ",".join(links.values())})
+        present = []
+        for item in items:
+            if item["attributes"]["state"] == "REMOVED":
+                continue
+            related = [rel.get("data") for rel in item.get("relationships", {}).values() if rel.get("data")]
+            if len(related) != 1 or related[0] not in [ref(t) for t in targets]:
+                raise StoreError("Szkic zawiera inne pozycje. Nie zmieniono ich.")
+            present += related
+        if ref(target) not in present:
+            api.create("reviewSubmissionItems", reviewSubmission=submission, **{links[target["type"]]: target})
+    return submission
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--apply", action="store_true")
+    mode.add_argument("--draft", metavar="VERSION")
+    parser.add_argument("--screenshot", type=Path)
+    parser.add_argument("--build")
+    args = parser.parse_args()
+    if args.apply and not args.screenshot or args.draft and not args.build:
+        parser.error("--apply wymaga --screenshot, a --draft wymaga --build.")
+    report = asc.Report()
+    try:
+        group = catalog()
+        api = StoreAPI.from_env()
+        app = api.app(asc.identifiers(os.environ)[0])
+        if args.apply:
+            screenshot = args.screenshot.read_bytes()
+            if not screenshot.startswith(b"\x89PNG\r\n\x1a\n"):
+                raise StoreError("Brak zrzutu PNG dla recenzenta.")
+            apply(api, app, group, screenshot)
+            report.notice("Skonfigurowano dwa plany Pro w Polsce, z 14-dniowym okresem próbnym.")
+        else:
+            draft(api, app, group, args.draft, args.build)
+            report.notice(f"Przygotowano szkic do oceny iOS {args.draft} ({args.build}). Nie wysłano go do Apple.")
+    except (OSError, ValueError, StoreError) as error:
+        report.error(str(error))
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

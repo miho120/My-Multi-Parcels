@@ -69,6 +69,7 @@ public enum SharedImportResult: Equatable, Sendable {
 }
 
 public enum StoreError: Error, Equatable, CustomStringConvertible {
+    case proRequired
     case invalidPhone
     case duplicatePhone
     case invalidNumber
@@ -77,6 +78,7 @@ public enum StoreError: Error, Equatable, CustomStringConvertible {
 
     public var description: String {
         switch self {
+        case .proRequired: return "Multi Parcels Pro"
         case .invalidPhone: return L("Numer telefonu powinien mieć 9 cyfr")
         case .duplicatePhone: return L("Ten numer jest już dodany")
         case .invalidNumber: return L("Wpisz numer przesyłki")
@@ -108,6 +110,35 @@ public final class AppStore {
     /// Ustawienia tego urządzenia (blokada, język, samouczek) — poza synchronizacją iCloud.
     public private(set) var device: DeviceSettings
     public let isDemo: Bool
+    // Uprawnienia pochodzą ze StoreKit na tym urządzeniu, nigdy z eksportu ani z iCloud.
+    public private(set) var hasPro: Bool
+
+    public func setProAccess(_ active: Bool) {
+        hasPro = isDemo || active
+    }
+
+    public var canAddProfile: Bool { hasPro || profiles.isEmpty }
+
+    public func canUseProfile(_ id: String) -> Bool {
+        hasPro || profiles.first?.id == id
+    }
+
+    // Po wygaśnięciu zachowujemy historię, sesje i preferencje. Nadal odświeżamy trzy
+    // najstarsze integracje pierwszego numeru. Kolejność jest stabilna po scaleniu z iCloud.
+    private func freeAccounts(_ profileID: String) -> [CarrierAccount] {
+        accounts.filter { $0.profileID == profileID }.sorted {
+            $0.createdAt == $1.createdAt ? $0.id < $1.id : $0.createdAt < $1.createdAt
+        }
+    }
+
+    public func canAddIntegration(to profileID: String) -> Bool {
+        hasPro || (canUseProfile(profileID) && freeAccounts(profileID).count < 3)
+    }
+
+    public func canUseAccount(_ account: CarrierAccount) -> Bool {
+        hasPro || (canUseProfile(account.profileID) &&
+            freeAccounts(account.profileID).prefix(3).contains { $0.id == account.id })
+    }
 
     @ObservationIgnored public let deps: AppDependencies
     @ObservationIgnored private var manualAttempts: [String: Date]
@@ -142,7 +173,8 @@ public final class AppStore {
         var lastRefreshAt: Date?
     }
 
-    public init(deps: AppDependencies, isDemo: Bool = false) {
+    public init(deps: AppDependencies, isDemo: Bool = false, hasPro: Bool = false) {
+        self.hasPro = isDemo || hasPro
         self.deps = deps
         self.isDemo = isDemo
         var state = LocalState()
@@ -266,7 +298,7 @@ public final class AppStore {
 
     /// Konta wymagające ponownego logowania.
     public var accountsNeedingLogin: [CarrierAccount] {
-        config.accounts.items.filter { $0.state == .needsLogin }
+        config.accounts.items.filter { $0.state == .needsLogin && canUseAccount($0) }
     }
 
     /// Liczba na plakietce zakładki „Konta”: konta wymagające ponownego logowania; zero, gdy plakietka jest wyłączona.
@@ -305,6 +337,7 @@ public final class AppStore {
 
     @discardableResult
     public func addProfile(phone: String, alias: String, colorHex: String? = nil) throws -> PhoneProfile {
+        guard canAddProfile else { throw StoreError.proRequired }
         let normalized = PhoneNumber.normalize(phone)
         guard normalized.count == 9 else { throw StoreError.invalidPhone }
         guard !config.profiles.items.contains(where: { $0.phone == normalized }) else { throw StoreError.duplicatePhone }
@@ -318,6 +351,7 @@ public final class AppStore {
     }
 
     public func updateProfile(_ profile: PhoneProfile) throws {
+        guard self.profile(profile.id) != nil else { throw StoreError.invalidPhone }
         var updated = profile
         updated.phone = PhoneNumber.normalize(profile.phone)
         guard updated.phone.count == 9 else { throw StoreError.invalidPhone }
@@ -387,8 +421,15 @@ public final class AppStore {
 
     /// Rejestruje konto po udanym logowaniu (nowe albo ponownie zalogowane).
     @discardableResult
-    public func completeLogin(_ pending: PendingLogin, loginName: String? = nil) -> CarrierAccount {
-        var account = account(pending.accountID)
+    public func completeLogin(_ pending: PendingLogin, loginName: String? = nil) throws -> CarrierAccount {
+        // Limity mogły zmienić się podczas logowania, np. po scaleniu z iCloud.
+        let existing = account(pending.accountID)
+        guard profile(pending.profileID) != nil,
+              existing.map({ canUseAccount($0) }) ?? canAddIntegration(to: pending.profileID) else {
+            if existing == nil { deps.secrets.removeSecrets(for: pending.accountID) }
+            throw StoreError.proRequired
+        }
+        var account = existing
             ?? CarrierAccount(id: pending.accountID, carrier: pending.carrier, profileID: pending.profileID, login: pending.login,
                               createdAt: deps.now())
         account.state = .active
@@ -719,7 +760,7 @@ public final class AppStore {
     // MARK: Odświeżanie
 
     func isDue(_ account: CarrierAccount, reason: RefreshReason, now: Date) -> Bool {
-        guard account.isEnabled, account.state == .active else { return false }
+        guard canUseAccount(account), account.isEnabled, account.state == .active else { return false }
         let state = syncStates[account.id] ?? AccountSyncState()
         if let next = state.nextAllowedAt, next > now, reason != .manual { return false }
         guard let last = state.lastAttemptAt else { return true }
@@ -797,7 +838,7 @@ public final class AppStore {
     /// Odświeża jedno konto od razu (po zalogowaniu).
     @discardableResult
     public func refreshAccount(_ id: String) async -> RefreshSummary {
-        guard let account = account(id), !isDemo else { return RefreshSummary() }
+        guard let account = account(id), canUseAccount(account), !isDemo else { return RefreshSummary() }
         var state = syncStates[id] ?? AccountSyncState()
         state.lastAttemptAt = deps.now()
         syncStates[id] = state
@@ -998,9 +1039,9 @@ public final class AppStore {
         let reminders = NotificationPlanner.pickupReminders(parcels: parcels, overrides: overridesByID, resolver: resolver,
                                                             settings: settings, now: now, calendar: deps.calendar)
         await deps.notifications.replacePending(withPrefix: NotificationPlanner.reminderPrefix, by: reminders)
-        let places = NotificationPlanner.placeReminders(parcels: parcels, overrides: overridesByID, resolver: resolver,
+        let places = hasPro ? NotificationPlanner.placeReminders(parcels: parcels, overrides: overridesByID, resolver: resolver,
                                                         settings: settings, home: homePlace?.location, now: now,
-                                                        calendar: deps.calendar)
+                                                        calendar: deps.calendar) : []
         await deps.notifications.replacePending(withPrefix: NotificationPlanner.placePrefix, by: places)
         let badge = settings.badgeEnabled ? ListOrganizer.badgeCount(listInput()) : 0
         await deps.notifications.setBadge(badge)

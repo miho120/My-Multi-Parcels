@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Multi Parcels - spåra paket automatiskt på iPhone och iPad",
-    "description": "App för iPhone och iPad som själv spårar dina paket - från dina transportörskonton och flera nummer. Påminner vid paketautomaten och på vägen hem.",
+    "description": "Spåra paket gratis med 1 telefonnummer och upp till 3 transportörskonton. Pro ger fler nummer, fler konton och platsbaserade påminnelser.",
     "heading": "Automatisk paketspårning från många transportörer"
   },
-  "tagline": "Anslut dina transportörskonton en gång, så dyker paketen upp av sig själva - från flera telefonnummer, i en enda lista. Appen påminner dig om att hämta dem när du passerar paketautomaten eller kommer hem.",
+  "tagline": "Spåra paket gratis med 1 telefonnummer och upp till 3 transportörskonton. Pro ger fler nummer, fler konton och platsbaserade påminnelser.",
   "labels": {
     "features": "Det här kan appen",
     "privacy": "Integritetspolicy",
@@ -22,7 +22,7 @@
     {
       "h": "Kort sagt",
       "p": [
-        "Multi Parcels har ingen egen server. Appens utvecklare samlar inte in dina uppgifter, kommer inte åt dem och lämnar dem inte vidare till någon. Appen har ingen reklam och inga spårningsverktyg."
+        "Appen har ingen egen server eller reklam. Utvecklaren har inte tillgång till dina paket. Apple hanterar betalningar och appen kontrollerar åtkomst till Pro på enheten via StoreKit."
       ]
     },
     {
@@ -75,7 +75,8 @@
     {
       "h": "Diagnostik",
       "p": [
-        "Diagnostikrapporten skapas på telefonen och lämnar den bara om du själv skickar den till någon. Telefonnummer och koder är dolda i den."
+        "Diagnostikrapporten skapas på telefonen och lämnar den bara om du själv skickar den till någon. Telefonnummer och koder är dolda i den.",
+        "MetricKit ger prestandadata på enheten. Om du tillåter delning av analysdata i systeminställningarna kan Apple dela användningsstatistik och kraschrapporter med utvecklaren. Om du skriver till oss får vi din e-postadress och ditt meddelande för att kunna svara."
       ]
     },
     {
@@ -95,6 +96,10 @@
     "intro": "De vanligaste frågorna. Hittar du inte svaret här, så hör av dig.",
     "faq": [
       {
+        "q": "Vad ingår i Multi Parcels Pro?",
+        "a": "Spåra paket gratis med 1 telefonnummer och upp till 3 transportörskonton. Pro ger fler nummer, fler konton och platsbaserade påminnelser. Pro är ett valfritt abonnemang. Om du är berättigad är de första 14 dagarna gratis. Därefter tar Apple betalt månadsvis eller årsvis beroende på val. Avsluta via ditt Apple-konto minst 24 timmar före periodens slut för att undvika förnyelse."
+      },
+      {
         "q": "Hur lägger jag till paket?",
         "a": "Lägg till ett telefonnummer och logga sedan in hos en transportör. Paketen dyker upp av sig själva. Ett enstaka paket kan du också lägga till med spårningsnumret."
       },
@@ -103,7 +108,7 @@
         "a": "Appen påminner dig om ett paket i tre lägen: när du är nära paketautomaten eller utlämningsstället där det väntar, när du kommer hem och när hämttiden snart går ut. Du slår på det i Inställningar: Notiser och Platspåminnelser. Telefonens system bevakar områdena - appen spårar inte din position och behöver inte vara öppen."
       },
       {
-        "q": "Kan jag hämta paket åt en familjemedlem?",
+        "q": "Kan jag hämta paket åt en familjemedlem? (Pro)",
         "a": "Ja, om personen samtycker. Lägg till telefonnumret som ett eget nummer och logga in på personens konto hos transportören, till exempel med SMS-koden som personen får. Paketen dyker upp hos dig med eget namn och egen färg, och påminnelserna hjälper dig att hämta dem på vägen."
       },
       {
