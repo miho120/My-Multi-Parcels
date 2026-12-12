@@ -405,3 +405,141 @@ import ParcelKit
         #expect(CarrierSkin.skin(for: .dpd).codeInkHex == "#FFFFFF")
     }
 }
+
+@Suite struct PickupCountdownTests {
+    let hour: TimeInterval = 3600
+
+    func ready(stored: Date? = nil, deadline: Date?) -> Parcel {
+        var parcel = makeParcel(.inpost, "900", .readyForPickup, sender: "Allegro")
+        parcel.storedAt = stored
+        parcel.pickupDeadline = deadline
+        return parcel
+    }
+
+    func row(_ tracked: TrackedParcel) -> ParcelRowModel {
+        let input = ListInput(parcels: [], now: testNow, calendar: testCalendar)
+        return ListOrganizer.makeItem(tracked, override: nil, profiles: [], hidden: false, input: input,
+                                      formatter: DayFormatter(calendar: testCalendar)).row
+    }
+
+    @Test func barShrinksFromFullToEmpty() {
+        let countdown = PickupCountdown(start: testNow, deadline: testNow.addingTimeInterval(48 * hour))
+        #expect(countdown.fraction(at: testNow) == 1)
+        #expect(countdown.fraction(at: testNow.addingTimeInterval(12 * hour)) == 0.75)
+        #expect(countdown.fraction(at: testNow.addingTimeInterval(24 * hour)) == 0.5)
+        #expect(countdown.fraction(at: testNow.addingTimeInterval(48 * hour)) == 0)
+        // Zegar telefonu cofnięty przed wstawienie paczki albo dawno po terminie: pasek zostaje w granicach.
+        #expect(countdown.fraction(at: testNow.addingTimeInterval(-5 * hour)) == 1)
+        #expect(countdown.fraction(at: testNow.addingTimeInterval(90 * hour)) == 0)
+        #expect(countdown.remaining(at: testNow.addingTimeInterval(47 * hour)) == hour)
+        #expect(countdown.remaining(at: testNow.addingTimeInterval(49 * hour)) == 0)
+    }
+
+    @Test func colourChangesInTheLastDayAndAfterTheDeadline() {
+        let countdown = PickupCountdown(start: testNow, deadline: testNow.addingTimeInterval(48 * hour))
+        #expect(countdown.phase(at: testNow) == .plenty)
+        #expect(countdown.phase(at: testNow.addingTimeInterval(24 * hour - 1)) == .plenty)
+        #expect(countdown.phase(at: testNow.addingTimeInterval(24 * hour)) == .ending)
+        #expect(countdown.phase(at: testNow.addingTimeInterval(47 * hour)) == .ending)
+        #expect(countdown.phase(at: testNow.addingTimeInterval(48 * hour)) == .expired)
+        #expect(countdown.phase(at: testNow.addingTimeInterval(60 * hour)) == .expired)
+    }
+
+    @Test func windowStartsWhenTheParcelWasStored() {
+        let stored = testNow.addingTimeInterval(-10 * hour)
+        let deadline = testNow.addingTimeInterval(38 * hour)
+        let countdown = PickupCountdown(parcel: ready(stored: stored, deadline: deadline))
+        #expect(countdown == PickupCountdown(start: stored, deadline: deadline))
+    }
+
+    @Test func withoutStoredDateTheWindowStartsAtTheFirstReadyEvent() {
+        let deadline = testNow.addingTimeInterval(60 * hour)
+        var parcel = ready(deadline: deadline)
+        parcel.statusChangedAt = testNow.addingTimeInterval(-2 * hour)
+        // Historia jest od najnowszego zdarzenia: przypomnienie o odbiorze, wstawienie do automatu, droga.
+        parcel.events = [
+            TrackingEvent(date: testNow.addingTimeInterval(-2 * hour), title: "Przypomnienie", status: .readyForPickup),
+            TrackingEvent(date: testNow.addingTimeInterval(-12 * hour), title: "W automacie", status: .readyForPickup),
+            TrackingEvent(date: testNow.addingTimeInterval(-30 * hour), title: "W drodze", status: .inTransit),
+        ]
+        #expect(PickupCountdown(parcel: parcel)?.start == testNow.addingTimeInterval(-12 * hour))
+        // Bez historii zostaje chwila ostatniej zmiany statusu.
+        parcel.events = []
+        #expect(PickupCountdown(parcel: parcel)?.start == testNow.addingTimeInterval(-2 * hour))
+    }
+
+    @Test func unknownOrBrokenStartFallsBackToTheTypicalWindow() {
+        let deadline = testNow.addingTimeInterval(20 * hour)
+        // Nic nie wiadomo o początku: typowe 48 godzin przed terminem.
+        #expect(PickupCountdown(parcel: ready(deadline: deadline))?.start == deadline.addingTimeInterval(-48 * hour))
+        // Data wstawienia po terminie albo tuż przed nim to błąd w danych, nie okno na odbiór.
+        let late = ready(stored: deadline.addingTimeInterval(hour), deadline: deadline)
+        #expect(PickupCountdown(parcel: late)?.start == deadline.addingTimeInterval(-48 * hour))
+        let tooClose = ready(stored: deadline.addingTimeInterval(-60), deadline: deadline)
+        #expect(PickupCountdown(parcel: tooClose)?.start == deadline.addingTimeInterval(-48 * hour))
+    }
+
+    @Test func onlyParcelsWaitingForTheUserGetTheBar() {
+        let deadline = testNow.addingTimeInterval(30 * hour)
+        #expect(PickupCountdown(parcel: ready(deadline: deadline)) != nil)
+        // Bez terminu nie ma czego odliczać.
+        #expect(PickupCountdown(parcel: ready(deadline: nil)) == nil)
+        // Paczka w drodze może mieć zapisany stary termin, ale jeszcze nie czeka.
+        var transit = makeParcel(.inpost, "901", .inTransit)
+        transit.pickupDeadline = deadline
+        #expect(PickupCountdown(parcel: transit) == nil)
+        // Na paczkę nadaną przez użytkownika czeka odbiorca.
+        var sent = makeSent(.inpost, "902", .readyForPickup, recipient: "Jan")
+        sent.pickupDeadline = deadline
+        #expect(PickupCountdown(parcel: sent) == nil)
+    }
+
+    @Test func listRowCarriesTheCountdown() {
+        let stored = testNow.addingTimeInterval(-18 * hour)
+        let deadline = testNow.addingTimeInterval(30 * hour)
+        let waiting = row(track(ready(stored: stored, deadline: deadline)))
+        #expect(waiting.countdown == PickupCountdown(start: stored, deadline: deadline))
+        #expect(!waiting.isUrgent)
+        #expect(waiting.countdown?.phase(at: testNow) == .plenty)
+
+        // Ostatnia doba: termin robi się pilny dokładnie wtedy, gdy pasek zmienia kolor.
+        let ending = row(track(ready(stored: stored, deadline: testNow.addingTimeInterval(24 * hour))))
+        #expect(ending.isUrgent)
+        #expect(ending.countdown?.phase(at: testNow) == .ending)
+
+        // Po terminie pasek zostaje, pusty.
+        let expired = row(track(ready(stored: stored, deadline: testNow.addingTimeInterval(-hour))))
+        #expect(expired.timeText == "Termin odbioru minął")
+        #expect(expired.countdown?.phase(at: testNow) == .expired)
+        #expect(expired.countdown?.fraction(at: testNow) == 0)
+
+        #expect(row(track(ready(deadline: nil))).countdown == nil)
+        var transit = makeParcel(.dpd, "903", .inTransit, changed: testNow.addingTimeInterval(-hour))
+        transit.pickupDeadline = deadline
+        #expect(row(track(transit)).countdown == nil)
+        var sent = makeSent(.inpost, "904", .readyForPickup, recipient: "Jan")
+        sent.pickupDeadline = deadline
+        #expect(row(track(sent)).countdown == nil)
+        // Paczka, która zniknęła u przewoźnika, niczego już nie odlicza.
+        var gone = track(ready(stored: stored, deadline: deadline))
+        gone.goneAt = testNow.addingTimeInterval(-hour)
+        #expect(row(gone).countdown == nil)
+    }
+
+    @Test func detailCarriesTheSameCountdown() {
+        let stored = testNow.addingTimeInterval(-18 * hour)
+        let deadline = testNow.addingTimeInterval(30 * hour)
+        func detail(_ parcel: Parcel) -> ParcelDetailModel {
+            DetailBuilder.make(tracked: track(parcel), override: nil, profiles: [], settings: AppSettings(),
+                               canAutoTrack: true, now: testNow, calendar: testCalendar)
+        }
+        let waiting = detail(ready(stored: stored, deadline: deadline))
+        #expect(waiting.deadlineText != nil)
+        #expect(waiting.countdown == PickupCountdown(start: stored, deadline: deadline))
+        // Paczka nadana: termin odbiorcy jest opisany słowami, bez paska.
+        var sent = makeSent(.inpost, "905", .readyForPickup, recipient: "Jan")
+        sent.pickupDeadline = deadline
+        #expect(detail(sent).deadlineText != nil)
+        #expect(detail(sent).countdown == nil)
+    }
+}

@@ -3,7 +3,7 @@ import ParcelKit
 import ParcelAppCore
 
 /// Wiersz paczki: znak przewoźnika, nazwa ze znacznikiem numeru, a pod spodem status i termin,
-/// po prawej kod albo etykieta z terminem dostawy.
+/// po prawej kod albo etykieta z terminem dostawy. Paczka czekająca w punkcie ma jeszcze pasek czasu na odbiór.
 struct ParcelRow: View {
     let row: ParcelRowModel
 
@@ -18,6 +18,10 @@ struct ParcelRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 titleLine
                 statusLine
+                if let countdown = row.countdown {
+                    PickupCountdownBar(countdown: countdown)
+                        .padding(.top, 2)
+                }
             }
         }
         .padding(.horizontal, DS.margin)

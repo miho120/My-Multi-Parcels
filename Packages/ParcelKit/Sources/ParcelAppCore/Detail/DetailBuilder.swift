@@ -198,6 +198,8 @@ public struct ParcelDetailModel: Sendable, Equatable {
     public var codeLabel: String
     public var pickupPoint: PickupPoint?
     public var deadlineText: String?
+    /// Czas na odbiór do narysowania paskiem pod terminem; puste, gdy paczka nie czeka na użytkownika.
+    public var countdown: PickupCountdown?
     public var facts: [DetailFact]
     public var timeline: [HistoryEntry]
     public var route: ParcelRoute?
@@ -328,6 +330,7 @@ public enum DetailBuilder {
             codeLabel: outgoing ? L("Kod nadania") : L("Kod odbioru"),
             pickupPoint: parcel.pickupPoint,
             deadlineText: deadlineText,
+            countdown: row.countdown,
             facts: facts,
             timeline: timeline,
             route: settings.showMap ? RouteBuilder.route(for: parcel, places: places) : nil,
