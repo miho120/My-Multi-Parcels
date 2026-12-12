@@ -6,6 +6,7 @@ import ParcelAppCore
 /// Mapa trasy paczki: skąd → gdzie teraz → dokąd. Trasa jest przybliżona (odcinki między miejscowościami).
 struct ParcelMapCard: View {
     @Environment(\.motionEnabled) private var motionEnabled
+    @Environment(\.dynamicTypeSize) private var typeSize
     let route: ParcelRoute
 
     @State private var camera: MapCameraPosition = .automatic
@@ -16,13 +17,18 @@ struct ParcelMapCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
+            let stacked = typeSize >= .xxLarge
+            let layout = stacked
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+                : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+            layout {
                 DSSectionLabel(title: L("Trasa"))
-                Spacer(minLength: 8)
-                Text(caption)
+                if !stacked { Spacer(minLength: 8) }
+                Text(stacked ? routeSummary : caption)
                     .font(DSFont.secondary)
                     .foregroundStyle(DS.text3)
-                    .lineLimit(1)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityLabel(Text(routeSummary))
             }
             map
                 .frame(height: 220)
@@ -32,8 +38,8 @@ struct ParcelMapCard: View {
                         .strokeBorder(DS.line, lineWidth: DS.hairline)
                 }
         }
-        .onAppear {
-            flyIn()
+        .task(id: motionEnabled) {
+            await flyIn()
         }
         .onChange(of: route) { _, _ in
             // Trasa bywa uzupełniana po chwili (miejscowości spoza Polski) — kadr ma objąć nowe punkty.
@@ -57,10 +63,27 @@ struct ParcelMapCard: View {
             ForEach(route.stops) { stop in
                 Annotation(stop.name, coordinate: coordinate(stop.location), anchor: .center) {
                     RouteStopMarker(role: stop.role, tint: tint)
+                        .accessibilityLabel(Text(stopSummary(stop)))
                 }
             }
         }
         .mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll))
+    }
+
+    // Kolejność i znaczenie znaczników są dostępne bez przesuwania mapy.
+    private var routeSummary: String {
+        route.stops.map(stopSummary).joined(separator: "\n")
+    }
+
+    private func stopSummary(_ stop: RouteStop) -> String {
+        let role: String
+        switch stop.role {
+        case .origin: role = L("Miejsce nadania")
+        case .waypoint: role = L("W drodze")
+        case .current: role = L("Położenie")
+        case .destination: role = L("Miejsce przeznaczenia")
+        }
+        return role + " · " + stop.name
     }
 
     private var caption: String {
@@ -92,19 +115,19 @@ struct ParcelMapCard: View {
     }
 
     /// Przelot kamery: od szerokiego ujęcia do trasy.
-    private func flyIn() {
-        guard !didAnimate else { return }
-        didAnimate = true
+    private func flyIn() async {
         guard motionEnabled else {
+            didAnimate = true
             camera = .region(region(scale: 1))
             return
         }
+        guard !didAnimate else { return }
         camera = .region(region(scale: 3))
-        Task {
-            try? await Task.sleep(for: .milliseconds(350))
-            withAnimation(.easeInOut(duration: 1.4)) {
-                camera = .region(region(scale: 1))
-            }
+        try? await Task.sleep(for: .milliseconds(350))
+        guard !Task.isCancelled else { return }
+        didAnimate = true
+        withAnimation(.easeInOut(duration: 1.4)) {
+            camera = .region(region(scale: 1))
         }
     }
 }
@@ -118,7 +141,7 @@ struct RouteStopMarker: View {
 
     var body: some View {
         ZStack {
-            if role == .current {
+            if role == .current && motionEnabled {
                 Circle()
                     .fill(tint.opacity(0.30))
                     .frame(width: 44, height: 44)

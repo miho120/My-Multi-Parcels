@@ -31,6 +31,9 @@ struct HomePlaceScreen: View {
     @Environment(\.motionEnabled) private var motionEnabled
     @Environment(\.verticalSizeClass) private var verticalSizeClass
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @AccessibilityFocusState private var addressFocused: Bool
+
     @State private var completer: AddressCompleter = AddressCompleter()
     @State private var query: String = ""
     @State private var isSearching: Bool = false
@@ -105,7 +108,7 @@ struct HomePlaceScreen: View {
 
     /// Tyle sekund mapa może jechać do ustawionego miejsca (animacja z zapasem).
     private static let travelTime: TimeInterval = 0.8
-    private static let searchFieldHeight: CGFloat = 42
+    private static let searchFieldHeight: CGFloat = 44
     /// Wysokość paska wyszukiwania: pole z odstępem nad nim i pod nim.
     private static let searchBarHeight: CGFloat = searchFieldHeight + 16
 
@@ -136,11 +139,43 @@ struct HomePlaceScreen: View {
         query.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    var body: some View {
+    // Przy dużym tekście mapa i panel mogą razem przekroczyć wysokość ekranu.
+    // Podczas szukania mapa zostaje zamontowana, żeby nie zgubić środka ani zbliżenia.
+    private var scrollingEditor: some View {
+        ScrollView {
+            VStack(spacing: 0) {
+                if !isSearching { nameBar }
+                searchBar
+                if isSearching { suggestionRows }
+                mapArea
+                    .frame(height: 300)
+                    .frame(height: isSearching ? 0 : nil)
+                    .clipped()
+                    .allowsHitTesting(!isSearching)
+                    .accessibilityHidden(isSearching)
+                    .padding(.horizontal, DS.margin)
+                if !isSearching { panel }
+            }
+            .frame(maxWidth: DSLayout.readableWidth)
+            .frame(maxWidth: .infinity)
+        }
+        .scrollDismissesKeyboard(.interactively)
+    }
+
+    @ViewBuilder
+    private var editorContent: some View {
+        if typeSize >= .xxxLarge {
+            scrollingEditor
+        } else {
+            standardEditor
+        }
+    }
+
+    private var standardEditor: some View {
         // Niski ekran (telefon poziomo): mapa z lewej, ustawienia z prawej — inaczej mapa byłaby paskiem.
         let wide: Bool = verticalSizeClass == .compact
         let layout: AnyLayout = wide ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
-        GeometryReader { proxy in
+        return GeometryReader { proxy in
             layout {
                 VStack(spacing: 0) {
                     nameBar
@@ -149,6 +184,8 @@ struct HomePlaceScreen: View {
                         .accessibilityHidden(isSearching)
                 }
                 panelArea(wide: wide, width: proxy.size.width)
+                    .accessibilityHidden(isSearching)
+                    .disabled(isSearching)
             }
         }
         // Mapa i panel mają stały rozmiar: klawiatura wysuwa się nad nie, a nie je ściska.
@@ -162,6 +199,10 @@ struct HomePlaceScreen: View {
                     .transition(.opacity)
             }
         }
+    }
+
+    var body: some View {
+        editorContent
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
             keyboardShown = true
             note("kb+")
@@ -183,6 +224,7 @@ struct HomePlaceScreen: View {
                         Image(systemName: "trash")
                     }
                     .accessibilityLabel(Text(L("Usuń zapisane miejsce")))
+                    .accessibilityValue(Text(saved.displayName))
                     .confirmationDialog(saved.displayName, isPresented: $showsDeleteConfirmation, titleVisibility: .visible) {
                         Button(L("Usuń zapisane miejsce"), role: .destructive) {
                             store.removePlace(saved.id)
@@ -299,19 +341,26 @@ struct HomePlaceScreen: View {
         }
         .font(DSFont.rowTitle)
         .padding(.horizontal, 12)
-        .frame(height: Self.searchFieldHeight)
+        .frame(minHeight: Self.searchFieldHeight)
         .background(DS.fill, in: RoundedRectangle(cornerRadius: DS.controlRadius, style: .continuous))
         .padding(.horizontal, DS.margin)
         .padding(.vertical, 8)
         .disabled(isSearching)
+        .accessibilityHidden(isSearching)
     }
 
     private var searchBar: some View {
-        HStack(spacing: 12) {
+        let layout = typeSize >= .xxxLarge
+            ? AnyLayout(VStackLayout(alignment: .trailing, spacing: 4))
+            : AnyLayout(HStackLayout(spacing: 12))
+        return layout {
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass")
                     .foregroundStyle(DS.text3)
+                    .accessibilityHidden(true)
                 TextField(L("Ulica i numer, miasto"), text: $query)
+                    .accessibilityLabel(Text(L("Ulica i numer, miasto")))
+                    .accessibilityHint(Text(L("Zacznij pisać adres i wybierz go z podpowiedzi.")))
                     .textContentType(.fullStreetAddress)
                     .autocorrectionDisabled()
                     .submitLabel(.search)
@@ -328,7 +377,9 @@ struct HomePlaceScreen: View {
                         query = ""
                     } label: {
                         Image(systemName: "xmark.circle.fill")
-                            .foregroundStyle(DS.text4)
+                            .foregroundStyle(DS.text2)
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(Text(L("Wyczyść")))
@@ -336,7 +387,7 @@ struct HomePlaceScreen: View {
             }
             .font(DSFont.rowTitle)
             .padding(.horizontal, 12)
-            .frame(height: Self.searchFieldHeight)
+            .frame(minHeight: Self.searchFieldHeight)
             .background {
                 RoundedRectangle(cornerRadius: DS.controlRadius, style: .continuous)
                     .fill(DS.fill)
@@ -347,6 +398,7 @@ struct HomePlaceScreen: View {
                         await cancelSearch()
                     }
                 }
+                .frame(minHeight: 44)
                 .disabled(isClosingSearch)
                 .font(DSFont.rowTitle)
                 .foregroundStyle(DS.accent)
@@ -390,37 +442,41 @@ struct HomePlaceScreen: View {
                 .overlay(alignment: .top) {
                     Hairline()
                 }
-                .accessibilityHidden(isSearching)
         }
     }
 
     private var suggestions: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 0) {
-                ForEach(completer.suggestions) { suggestion in
-                    Button {
-                        Task {
-                            await choose(suggestion)
-                        }
-                    } label: {
-                        SuggestionRow(suggestion: suggestion)
-                    }
-                    .buttonStyle(RowButtonStyle())
-                    .disabled(isResolving || isClosingSearch)
-                    Hairline()
-                        .padding(.leading, DS.margin + 34)
-                }
-                Text(suggestionsNote)
-                    .font(DSFont.secondary)
-                    .foregroundStyle(DS.text3)
-                    .padding(.horizontal, DS.margin)
-                    .padding(.vertical, 14)
-            }
-            .frame(maxWidth: DSLayout.readableWidth, alignment: .leading)
-            .frame(maxWidth: .infinity)
+            suggestionRows
         }
         .scrollDismissesKeyboard(.interactively)
         .background(DS.bg)
+    }
+
+    private var suggestionRows: some View {
+        LazyVStack(alignment: .leading, spacing: 0) {
+            ForEach(completer.suggestions) { suggestion in
+                Button {
+                    Task {
+                        await choose(suggestion)
+                    }
+                } label: {
+                    SuggestionRow(suggestion: suggestion)
+                }
+                .buttonStyle(RowButtonStyle())
+                .accessibilityInputLabels([Text(suggestion.title)])
+                .disabled(isResolving || isClosingSearch)
+                Hairline()
+                    .padding(.leading, DS.margin + 34)
+            }
+            Text(suggestionsNote)
+                .font(DSFont.secondary)
+                .foregroundStyle(DS.text3)
+                .padding(.horizontal, DS.margin)
+                .padding(.vertical, 14)
+        }
+        .frame(maxWidth: DSLayout.readableWidth, alignment: .leading)
+        .frame(maxWidth: .infinity)
     }
 
     private var suggestionsNote: String {
@@ -475,6 +531,10 @@ struct HomePlaceScreen: View {
                 move(to: target, reframe: false)
             }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(L("Wybrane miejsce")))
+        .accessibilityValue(Text(mapPosition))
+        .accessibilityActions { mapCommands }
         .overlay {
             HomePin(isActive: canPlace)
         }
@@ -497,9 +557,25 @@ struct HomePlaceScreen: View {
                     .allowsHitTesting(false)
             }
         }
-        .overlay(alignment: .bottomTrailing) {
-            locateButton
-                .padding(12)
+        .overlay(alignment: .bottom) {
+            HStack {
+                Menu {
+                    mapCommands
+                } label: {
+                    Image(systemName: "arrow.up.and.down.and.arrow.left.and.right")
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(DS.accent)
+                        .frame(width: 44, height: 44)
+                        .background(DS.bg, in: Circle())
+                        .shadow(color: Color.black.opacity(0.12), radius: 6, y: 2)
+                }
+                .accessibilityLabel(Text(L("Przesuń pinezkę")))
+                .accessibilityInputLabels([Text(L("Przesuń pinezkę")), Text(L("Wybrane miejsce"))])
+                .accessibilityValue(Text(mapPosition))
+                Spacer()
+                locateButton
+            }
+            .padding(12)
         }
         .overlay(alignment: .topLeading) {
             // Tryb demo (zrzuty z CI): po wybraniu adresu mapa powinna trafić pod pinezkę od razu, bez dosuwania.
@@ -546,6 +622,45 @@ struct HomePlaceScreen: View {
         return "off\(off) in\(inset) d\(Int(cameraDistance)) s\(Int(visibleSpan))"
     }
 
+    // Te same kroki są w menu na ekranie (Sterowanie głosowe, przełączniki)
+    // i w czynnościach VoiceOver. Zmiana skali pozwala także zmniejszyć krok.
+    private var mapPosition: String {
+        if let shownLabel { return shownLabel }
+        return String(format: "%.5f°, %.5f°", center.latitude, center.longitude)
+    }
+
+    @ViewBuilder
+    private var mapCommands: some View {
+        let interval = max(5, visibleSpan / 20)
+        let increment: Double = interval < 100 ? 5 : (interval < 950 ? 10 : 100)
+        let metres = (interval / increment).rounded() * increment
+        let step = Phrases.distance(metres)
+        Button(L("Na północ o \(step)")) { shiftPin(north: metres) }
+        Button(L("Na południe o \(step)")) { shiftPin(north: -metres) }
+        Button(L("Na wschód o \(step)")) { shiftPin(east: metres) }
+        Button(L("Na zachód o \(step)")) { shiftPin(east: -metres) }
+        Button(L("Przybliż mapę")) { zoom(0.5) }
+        Button(L("Oddal mapę")) { zoom(2) }
+    }
+
+    private func shiftPin(north: Double = 0, east: Double = 0) {
+        let origin = MKMapPoint(coordinate(center))
+        let scale = MKMapPointsPerMeterAtLatitude(center.latitude)
+        let moved = MKMapPoint(x: origin.x + east * scale, y: origin.y - north * scale).coordinate
+        let point = GeoPoint(latitude: moved.latitude, longitude: moved.longitude)
+        guard point.isValid else { return }
+        hasAnchor = true
+        // Przy drobnym ruchu także odświeżamy adres dla VoiceOver.
+        labelPoint = nil
+        move(to: point, reframe: false, distance: cameraDistance)
+    }
+
+    private func zoom(_ factor: Double) {
+        guard cameraDistance > 0 else { return }
+        hasAnchor = true
+        move(to: center, reframe: false, distance: cameraDistance * factor)
+    }
+
     private var locateButton: some View {
         Button {
             Task {
@@ -585,7 +700,8 @@ struct HomePlaceScreen: View {
                 Image(systemName: "mappin")
                     .font(DSFont.body)
                     .foregroundStyle(DS.text2)
-                    .frame(width: 30, height: 30)
+                    .frame(minWidth: 30, minHeight: 30)
+                    .accessibilityHidden(true)
                     .background {
                         RoundedRectangle(cornerRadius: 8, style: .continuous)
                             .fill(DS.fill)
@@ -594,7 +710,9 @@ struct HomePlaceScreen: View {
                     Text(placeTitle)
                         .font(DSFont.bodyStrong)
                         .foregroundStyle(DS.text)
-                        .lineLimit(2)
+                        .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityFocused($addressFocused)
                     Text(placeNote)
                         .font(DSFont.secondary)
                         .foregroundStyle(DS.text3)
@@ -602,17 +720,21 @@ struct HomePlaceScreen: View {
                 }
             }
             VStack(alignment: .leading, spacing: 4) {
-                HStack {
+                let layout = typeSize >= .xxxLarge
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                    : AnyLayout(HStackLayout(spacing: 8))
+                layout {
                     Text(L("Odległość od miejsca"))
                         .font(DSFont.body)
                         .foregroundStyle(DS.text)
-                    Spacer(minLength: 8)
+                    if typeSize < .xxxLarge { Spacer(minLength: 0) }
                     Text(Phrases.distance(Double(radius)))
                         .font(DSFont.bodyStrong)
                         .monospacedDigit()
                         .foregroundStyle(DS.text)
-                        .contentTransition(.numericText())
+                        .contentTransition(motionEnabled ? .numericText() : .identity)
                 }
+                .accessibilityHidden(true)
                 Slider(value: $radiusStep, in: 0...Double(AppSettings.homeRadiusOptions.count - 1), step: 1,
                        onEditingChanged: { editing in
                            if !editing {
@@ -621,6 +743,14 @@ struct HomePlaceScreen: View {
                        })
                 .accessibilityLabel(Text(L("Odległość od miejsca")))
                 .accessibilityValue(Text(Phrases.distance(Double(radius))))
+                .accessibilityAdjustableAction { direction in
+                    switch direction {
+                    case .increment: radiusStep = min(radiusStep + 1, Double(AppSettings.homeRadiusOptions.count - 1))
+                    case .decrement: radiusStep = max(radiusStep - 1, 0)
+                    @unknown default: return
+                    }
+                    reframeForRadius()
+                }
             }
             .selectionHaptics(trigger: radius)
             Button {
@@ -803,9 +933,11 @@ struct HomePlaceScreen: View {
     }
 
     /// Przenosi pinezkę (czyli środek mapy). `reframe` dobiera kadr do okręgu; bez niego zostaje bieżące zbliżenie.
-    private func move(to point: GeoPoint, label known: String? = nil, reframe: Bool, animated: Bool = true) {
+    private func move(to point: GeoPoint, label known: String? = nil, reframe: Bool, animated: Bool = true, distance: Double? = nil) {
         let span: Double?
-        if reframe {
+        if let distance, distance > 0 {
+            span = nil
+        } else if reframe {
             span = HomePlacePicker.span(forRadius: radius)
         } else if !canPlace || cameraDistance <= 0 {
             // Dotknięcie mapy oddalonej na cały kraj najpierw przybliża okolicę — pinezkę ustawia się potem.
@@ -817,7 +949,7 @@ struct HomePlaceScreen: View {
         if let span {
             position = .region(region(center: point, span: span))
         } else {
-            position = .camera(MapCamera(centerCoordinate: coordinate(point), distance: cameraDistance))
+            position = .camera(MapCamera(centerCoordinate: coordinate(point), distance: distance ?? cameraDistance))
         }
         if let known {
             label = known
@@ -978,6 +1110,7 @@ struct HomePlaceScreen: View {
         }
         hasAnchor = true
         move(to: fix.location, reframe: true)
+        addressFocused = true
     }
 
     /// Wybrana podpowiedź: Mapy Apple zamieniają ją na współrzędne, a pinezka przenosi się w to miejsce.
@@ -1043,6 +1176,7 @@ struct HomePlaceScreen: View {
         // Chwila dla mapy na narysowanie nowego miejsca, zanim odsłoni je lista.
         try? await Task.sleep(for: .milliseconds(150))
         endSearch()
+        addressFocused = true
     }
 
     /// Adres dla współrzędnych — tylko do opisu w ustawieniach; bez niego zostaje „Zapisana pozycja”.
@@ -1108,6 +1242,7 @@ private struct HomePin: View {
 }
 
 private struct SuggestionRow: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let suggestion: AddressCompleter.Suggestion
 
     var body: some View {
@@ -1115,23 +1250,26 @@ private struct SuggestionRow: View {
             Image(systemName: "mappin")
                 .font(DSFont.body)
                 .foregroundStyle(DS.text3)
-                .frame(width: 22)
+                .frame(minWidth: 22)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(suggestion.title)
                     .font(DSFont.rowTitle)
                     .foregroundStyle(DS.text)
-                    .lineLimit(1)
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
                 if !suggestion.subtitle.isEmpty {
                     Text(suggestion.subtitle)
                         .font(DSFont.secondary)
                         .foregroundStyle(DS.text3)
-                        .lineLimit(1)
+                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
                 }
             }
             Spacer(minLength: 0)
         }
         .padding(.horizontal, DS.margin)
         .padding(.vertical, 10)
+        .frame(minHeight: 44)
+        .accessibilityElement(children: .combine)
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())
     }

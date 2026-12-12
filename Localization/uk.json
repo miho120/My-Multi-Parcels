@@ -213,7 +213,6 @@
     "Klucze API": "Ключі API",
     "Klucze API — opcjonalnie": "Ключі API (необовʼязково)",
     "Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.": "Ключі зберігаються лише у вʼязці ключів цього пристрою.",
-    "Kod %@": "Код %@",
     "Kod QR": "QR-код",
     "Kod QR z udostępnianą paczką": "QR-код посилки, якою ви ділитеся",
     "Kod nadania": "Код відправлення",
@@ -1015,7 +1014,17 @@
     "Oferta na start": "Вступна пропозиція",
     "Do %@ dla nowych subskrybentów.": "Для нових передплатників до %@.",
     "Zachowasz tę cenę przy kolejnych odnowieniach.": "Ця ціна збережеться під час наступних поновлень підписки.",
-    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Умови пропозиції змінилися. Перевірте їх і знову виберіть план."
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Умови пропозиції змінилися. Перевірте їх і знову виберіть план.",
+    "Przesuń pinezkę": "Перемістити шпильку",
+    "Na północ o %@": "%@ на північ",
+    "Na południe o %@": "%@ на південь",
+    "Na wschód o %@": "%@ на схід",
+    "Na zachód o %@": "%@ на захід",
+    "Przybliż mapę": "Наблизити карту",
+    "Oddal mapę": "Віддалити карту",
+    "Skopiowano": "Скопійовано",
+    "Kopiuj": "Копіювати",
+    "Maksymalna jasność": "Максимальна яскравість"
   },
   "plurals": {
     "accounts": {

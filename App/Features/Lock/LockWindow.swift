@@ -26,11 +26,15 @@ final class LockWindow {
                 window.overrideUserInterfaceStyle = LockWindow.style(for: theme)
                 continue
             }
-            let host = UIHostingController(rootView: LockScreen().environment(session))
+            let host = UIHostingController(rootView: LockScreen()
+                .environment(session)
+                .environment(\.motionEnabled, false)
+            )
             host.view.accessibilityViewIsModal = true
             let created = UIWindow(windowScene: scene)
             created.windowLevel = UIWindow.Level(rawValue: UIWindow.Level.alert.rawValue + 1)
             created.overrideUserInterfaceStyle = LockWindow.style(for: theme)
+            created.accessibilityViewIsModal = true
             created.rootViewController = host
             created.isHidden = false
             windows[identifier] = created
@@ -39,14 +43,17 @@ final class LockWindow {
         if createdAny {
             // Klawiatura ma własne okno ponad naszym — chowamy ją, żeby nie została nad zasłoną.
             UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+            UIAccessibility.post(notification: .screenChanged, argument: nil)
         }
     }
 
     func hide() {
+        guard !windows.isEmpty else { return }
         for window in windows.values {
             LockWindow.discard(window)
         }
         windows = [:]
+        UIAccessibility.post(notification: .screenChanged, argument: nil)
     }
 
     private static func discard(_ window: UIWindow) {

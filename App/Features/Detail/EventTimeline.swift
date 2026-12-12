@@ -54,6 +54,7 @@ struct EventTimeline: View {
 }
 
 struct TimelineRow: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let entry: HistoryEntry
     let isLast: Bool
 
@@ -64,7 +65,9 @@ struct TimelineRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             rail
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
+                if typeSize >= .xxLarge { timestamp }
                 Text(entry.title)
                     .font(entry.isLatest ? DSFont.bodyStrong : DSFont.body)
                     .foregroundStyle(isProblem ? DS.red : (entry.isLatest ? DS.text : DS.text2))
@@ -82,14 +85,21 @@ struct TimelineRow: View {
                 }
             }
             .padding(.bottom, isLast ? 0 : 16)
-            Spacer(minLength: 8)
-            Text(when)
-                .font(DSFont.meta)
-                .monospacedDigit()
-                .foregroundStyle(DS.text3)
-                .lineLimit(1)
-                .padding(.top, 2)
+            if typeSize < .xxLarge {
+                Spacer(minLength: 8)
+                timestamp
+            }
         }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var timestamp: some View {
+        Text(when)
+            .font(DSFont.meta)
+            .monospacedDigit()
+            .foregroundStyle(DS.text3)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, 2)
     }
 
     /// Szyna osi: linia łącząca zdarzenia i znacznik — pełny dla najnowszego, pusty dla starszych.
@@ -110,9 +120,9 @@ struct TimelineRow: View {
     @ViewBuilder
     private var marker: some View {
         if isProblem {
-            Circle()
-                .fill(DS.red)
-                .frame(width: 9, height: 9)
+            Image(systemName: "exclamationmark.triangle.fill")
+                .font(.system(size: 12, weight: .bold))
+                .foregroundStyle(DS.red)
         } else if entry.isLatest {
             Circle()
                 .fill(DS.text)

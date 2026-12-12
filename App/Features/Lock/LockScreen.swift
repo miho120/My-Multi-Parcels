@@ -7,34 +7,49 @@ import ParcelAppCore
 struct LockScreen: View {
     @Environment(AppSession.self) private var session
 
+    @AccessibilityFocusState private var errorFocused: Bool
+
     var body: some View {
-        ZStack {
-            DS.bg.ignoresSafeArea()
-            VStack(spacing: 18) {
-                Spacer()
-                AppMark(size: 84)
-                Text("Multi Parcels")
-                    .font(DSFont.title)
-                    .foregroundStyle(DS.text)
-                if session.lock.isLocked {
-                    Text(L("Aplikacja jest zablokowana"))
-                        .font(DSFont.body)
-                        .foregroundStyle(DS.text2)
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(spacing: 18) {
+                    Spacer()
+                    AppMark(size: 84)
+                    Text("Multi Parcels")
+                        .font(DSFont.title)
+                        .foregroundStyle(DS.text)
+                        .accessibilityAddTraits(.isHeader)
+                    if session.lock.isLocked {
+                        Text(L("Aplikacja jest zablokowana"))
+                            .font(DSFont.body)
+                            .foregroundStyle(DS.text2)
+                    }
+                    Spacer()
+                    if session.lock.isLocked {
+                        unlockControls
+                    }
                 }
-                Spacer()
-                if session.lock.isLocked {
-                    unlockControls
-                }
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 28)
+                .padding(.bottom, 36)
+                .frame(maxWidth: .infinity, minHeight: proxy.size.height)
             }
-            .padding(.horizontal, 28)
-            .padding(.bottom, 36)
+            .scrollBounceBehavior(.basedOnSize)
+        }
+        .background(DS.bg.ignoresSafeArea())
+        .accessibilityElement(children: .contain)
+        .accessibilityAddTraits(.isModal)
+        .onChange(of: session.lockMessage) { _, message in
+            errorFocused = message != nil
         }
     }
 
     private var unlockControls: some View {
         VStack(spacing: 12) {
             if let message = session.lockMessage {
-                Text(message)
+                Label(message, systemImage: "exclamationmark.triangle")
+                    .accessibilityLabel(Text(L("Błąd: \(message)")))
+                    .accessibilityFocused($errorFocused)
                     .font(DSFont.secondary)
                     .foregroundStyle(DS.red)
                     .multilineTextAlignment(.center)
@@ -48,6 +63,7 @@ struct LockScreen: View {
                 Label(session.biometry.unlockTitle, systemImage: session.biometry.symbol)
             }
             .buttonStyle(DSButtonStyle(kind: .primary, height: 50))
+            .accessibilityLabel(Text(session.biometry.unlockTitle))
             .disabled(session.isAuthenticating)
         }
         // Na iPadzie przycisk nie rozciąga się na cały ekran.

@@ -462,8 +462,6 @@ Klucze API — opcjonalnie
 API-nycklar - valfritt
 Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
 Nycklarna sparas bara i den här enhetens nyckelring.
-Kod %@
-Kod %@
 Kod QR
 QR-kod
 Kod QR z udostępnianą paczką
@@ -500,6 +498,8 @@ Konto przewoźnika
 Transportörskonto
 Kopia w pliku
 Säkerhetskopia som fil
+Kopiuj
+Kopiera
 Kopiuj adres e-mail
 Kopiera e-postadress
 Kopiuj kod
@@ -564,6 +564,8 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
 Platstjänster är blockerade av begränsningar på den här enheten
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.
 Platstjänster är blockerade av begränsningar på den här enheten. Använd hämtkoden på paketautomatens skärm.
+Maksymalna jasność
+Maximal ljusstyrka
 Mapa trasy w szczegółach
 Ruttkarta i detaljerna
 Mapy Apple
@@ -592,6 +594,14 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 På låsskärmen: håll på skärmen, tryck på ”Anpassa” och lägg till widgeten Multi Parcels.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 Lägg till widgeten ”Paket” på widgetskärmen i CarPlay. Den visar paket att hämta och paket på väg.
+Na południe o %@
+%@ söderut
+Na północ o %@
+%@ norrut
+Na wschód o %@
+%@ österut
+Na zachód o %@
+%@ västerut
 Nadana
 Skickat
 Nadana przez Ciebie
@@ -804,6 +814,8 @@ Odblokuj przez %@
 Lås upp med %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Positionen är för inexakt (±%@). %@
+Oddal mapę
+Zooma ut på kartan
 Odebrana
 Hämtat
 Odebrana (zdalne otwarcie)
@@ -1094,6 +1106,8 @@ Przesuwa przykładową paczkę do następnego etapu
 Flyttar exempelpaketet till nästa steg
 Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
 Flytta kartan eller tryck på en plats för att placera nålen. Cirkeln visar området där du får påminnelsen.
+Przesuń pinezkę
+Flytta nålen
 Przesyłka %@
 Försändelse med %@
 Przesyłka dotarła do sortowni
@@ -1124,6 +1138,8 @@ Przewoźników połączysz w zakładce Konta
 Transportörer ansluter du under fliken Konton
 Przy wejściu do pasażu
 Vid ingången till gallerian
+Przybliż mapę
+Zooma in på kartan
 Przybliż mapę, żeby ustawić pinezkę.
 Zooma in för att placera nålen.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1216,6 +1232,8 @@ Sklep fotograficzny
 Fotobutik
 Sklep sportowy
 Sportbutik
+Skopiowano
+Kopierat
 Skrytka
 Lucka
 Skrytka %@

@@ -10,6 +10,8 @@ struct RemoteOpenSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.scenePhase) private var scenePhase
     let flow: RemoteOpenFlow
 
     @State private var showsConfirmation: Bool = false
@@ -51,6 +53,19 @@ struct RemoteOpenSheet: View {
             if phase == .open || phase == .finished {
                 successCount += 1
             }
+            // Zmiana stanu skrytki wymaga reakcji. Nie ogłaszamy co sekundę odczytów GPS.
+            guard scenePhase == .active else { return }
+            let announcement: String
+            switch phase {
+            case .open:
+                let parts: [String?] = [L("Skrytka otwarta"), flow.compartment?.name, flow.compartment?.positionText]
+                announcement = parts.compactMap { $0 }.joined(separator: ", ")
+            case .notClosed: announcement = L("Automat nadal widzi otwartą skrytkę. Dociśnij drzwiczki, aż się zatrzasną.")
+            case .finished: announcement = L("Gotowe — paczka odebrana, skrytka zamknięta.")
+            case .failed(let reason): announcement = reason
+            default: return
+            }
+            UIAccessibility.post(notification: .announcement, argument: announcement)
         }
         .successHaptics(trigger: successCount)
         .confirmationDialog(confirmationTitle, isPresented: $showsConfirmation, titleVisibility: .visible) {
@@ -85,8 +100,9 @@ struct RemoteOpenSheet: View {
                 Text(CodeFormat.grouped(flow.shipmentNumber))
                     .font(DSFont.metaMono)
                     .foregroundStyle(DS.text3)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                    .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : 0.7)
+                    .parcelIdentifier(flow.shipmentNumber)
             }
             Spacer(minLength: 0)
         }
@@ -180,7 +196,8 @@ struct RemoteOpenSheet: View {
             Image(systemName: icon)
                 .font(DSFont.heading)
                 .foregroundStyle(tint)
-                .frame(width: 24)
+                .frame(width: typeSize.isAccessibilitySize ? nil : 24)
+                .accessibilityHidden(true)
             Text(text)
                 .font(DSFont.body)
                 .foregroundStyle(DS.text)
@@ -202,6 +219,7 @@ struct RemoteOpenSheet: View {
     private func progressCard(_ text: String) -> some View {
         HStack(spacing: 14) {
             ProgressView()
+                .accessibilityHidden(true)
             Text(text)
                 .font(DSFont.body)
                 .foregroundStyle(DS.text)
@@ -244,10 +262,10 @@ struct RemoteOpenSheet: View {
     private var compartmentText: some View {
         if let name = flow.compartment?.name {
             Text(L("Skrytka \(name)"))
-                .font(.system(size: 34, weight: .semibold))
+                .font(.largeTitle.weight(.semibold))
                 .foregroundStyle(DS.text)
-                .minimumScaleFactor(0.6)
-                .lineLimit(1)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
         }
         if let position = flow.compartment?.positionText {
             Text(position)

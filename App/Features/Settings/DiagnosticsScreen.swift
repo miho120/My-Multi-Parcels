@@ -6,6 +6,13 @@ import ParcelAppCore
 /// Przydatny, gdy przewoźnik zmieni swoje nieoficjalne API.
 struct DiagnosticsScreen: View {
     @Environment(AppStore.self) private var store
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var rowLayout: AnyLayout {
+        typeSize >= .xxxLarge
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(spacing: 8))
+    }
 
     @State private var httpEntries: [HTTPLogEntry] = []
     @State private var copied: Bool = false
@@ -35,6 +42,12 @@ struct DiagnosticsScreen: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
+                    Button {
+                        Task { await reload() }
+                    } label: {
+                        Label(L("Odśwież"), systemImage: "arrow.clockwise")
+                    }
+                    .disabled(store.isRefreshing)
                     if !measurements.isEmpty {
                         Button {
                             UIPasteboard.general.string = metricsText
@@ -70,13 +83,15 @@ struct DiagnosticsScreen: View {
             lastCrash = CrashRecorder.lastCrash
             carPlayTrail = CrashRecorder.carPlayTrail
         }
-        .refreshable {
-            _ = await store.refresh(reason: .manual)
-            // Strony przewoźników (UPS, DHL, FedEx) są sprawdzane po zwykłym odświeżeniu — tu czekamy na komplet wpisów.
-            await store.waitForCarrierSites()
-            httpEntries = store.deps.httpLog?.entries ?? []
-        }
+        .refreshable { await reload() }
         .successHaptics(trigger: copied)
+    }
+
+    private func reload() async {
+        _ = await store.refresh(reason: .manual)
+        // Strony przewoźników są sprawdzane po zwykłym odświeżeniu.
+        await store.waitForCarrierSites()
+        httpEntries = store.deps.httpLog?.entries ?? []
     }
 
     private var accountsSection: some View {
@@ -98,15 +113,18 @@ struct DiagnosticsScreen: View {
         let state: AccountSyncState = store.syncState(account.id)
         let profileName: String = store.profile(account.profileID)?.displayName ?? "—"
         return VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 8) {
-                CarrierIcon(carrier: account.carrier, size: 22)
+            rowLayout {
+                if typeSize < .xxxLarge {
+                    CarrierIcon(carrier: account.carrier, size: 22)
+                        .accessibilityHidden(true)
+                }
                 Text(account.carrier.displayName)
                     .font(DSFont.bodyStrong)
                     .foregroundStyle(DS.text)
                 Text(profileName)
                     .font(DSFont.meta)
                     .foregroundStyle(DS.text3)
-                Spacer()
+                if typeSize < .xxxLarge { Spacer() }
                 if store.canUseAccount(account) {
                     Text(account.state == .needsLogin ? L("wymaga logowania") : L("aktywne"))
                         .font(DSFont.meta)
@@ -123,12 +141,14 @@ struct DiagnosticsScreen: View {
                     .foregroundStyle(DS.text3)
             }
             if let error = state.lastError {
-                Text(error)
+                Label(error, systemImage: "exclamationmark.triangle")
+                    .accessibilityLabel(Text(L("Błąd: \(error)")))
                     .font(DSFont.secondary)
                     .foregroundStyle(DS.red)
             }
         }
         .padding(.vertical, 2)
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: Pomiary
@@ -221,11 +241,12 @@ struct DiagnosticsScreen: View {
     }
 
     private func probeRow(_ result: LiveProbe.Result) -> some View {
-        HStack(alignment: .top, spacing: 10) {
+        rowLayout {
             Image(systemName: result.isOK ? "checkmark" : "xmark")
+                .accessibilityLabel(Text(result.isOK ? "OK" : L("błąd")))
                 .font(Font.caption.weight(.bold))
                 .foregroundStyle(result.isOK ? DS.green : DS.red)
-                .frame(width: 16)
+                .frame(minWidth: 16)
                 .padding(.top, 3)
             VStack(alignment: .leading, spacing: 2) {
                 Text(result.title)
@@ -236,11 +257,12 @@ struct DiagnosticsScreen: View {
                     .foregroundStyle(DS.text3)
                     .textSelection(.enabled)
             }
-            Spacer(minLength: 4)
+            if typeSize < .xxxLarge { Spacer(minLength: 4) }
             Text("\(result.durationMs) ms")
                 .font(DSFont.metaMono)
-                .foregroundStyle(DS.text4)
+                .foregroundStyle(DS.text2)
         }
+        .accessibilityElement(children: .combine)
     }
 
     /// Sondy idą po kolei, żeby nie zasypywać serwerów równoległymi żądaniami.
@@ -312,16 +334,17 @@ struct DiagnosticsScreen: View {
     private func logRow(_ entry: SyncLogEntry) -> some View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: entry.isError ? "xmark" : "checkmark")
+                .accessibilityLabel(Text(entry.isError ? L("błąd") : "OK"))
                 .font(Font.caption.weight(.bold))
                 .foregroundStyle(entry.isError ? DS.red : DS.green)
-                .frame(width: 16)
+                .frame(minWidth: 16)
                 .padding(.top, 3)
             VStack(alignment: .leading, spacing: 2) {
-                HStack(alignment: .firstTextBaseline) {
+                rowLayout {
                     Text(entry.title)
                         .font(DSFont.body)
                         .foregroundStyle(DS.text)
-                    Spacer()
+                    if typeSize < .xxxLarge { Spacer() }
                     Text(DayFormatter().relativeDayAndTime(entry.date, now: Date()))
                         .font(DSFont.meta)
                         .foregroundStyle(DS.text3)
@@ -332,6 +355,7 @@ struct DiagnosticsScreen: View {
                     .textSelection(.enabled)
             }
         }
+        .accessibilityElement(children: .combine)
     }
 
     private var httpSection: some View {
@@ -354,31 +378,37 @@ struct DiagnosticsScreen: View {
 
     private func httpRow(_ entry: HTTPLogEntry) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            HStack(spacing: 6) {
+            rowLayout {
                 Text(entry.method)
                     .font(DSFont.metaMono)
                     .foregroundStyle(DS.text)
-                Text(statusText(entry))
+                Label(statusText(entry), systemImage: statusIcon(entry))
                     .font(DSFont.metaMono)
                     .foregroundStyle(statusColor(entry))
-                Spacer()
+                if typeSize < .xxxLarge { Spacer() }
                 Text("\(entry.durationMs) ms")
                     .font(DSFont.metaMono)
-                    .foregroundStyle(DS.text4)
+                    .foregroundStyle(DS.text2)
             }
             Text(entry.url)
                 .font(.caption2.monospaced())
                 .foregroundStyle(DS.text3)
-                .lineLimit(2)
+                .lineLimit(typeSize >= .xxxLarge ? nil : 2)
             if let note = entry.note {
                 // Przy udanym żądaniu notatka to opis danych (strony przewoźników), a nie błąd.
                 let isSuccess: Bool = entry.status.map { (200..<300).contains($0) } ?? false
                 Text(note)
                     .font(.caption2)
                     .foregroundStyle(isSuccess ? DS.text3 : DS.red)
-                    .lineLimit(isSuccess ? 4 : nil)
+                    .lineLimit(isSuccess && typeSize < .xxxLarge ? 4 : nil)
             }
         }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func statusIcon(_ entry: HTTPLogEntry) -> String {
+        guard let status = entry.status, status < 400 else { return "xmark" }
+        return status >= 300 ? "arrow.turn.up.right" : "checkmark"
     }
 
     private func statusText(_ entry: HTTPLogEntry) -> String {

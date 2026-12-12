@@ -36,7 +36,9 @@ func withMotion(_ enabled: Bool, _ animation: Animation = .snappy, _ change: () 
             change()
         }
     } else {
-        change()
+        var transaction = Transaction(animation: nil)
+        transaction.disablesAnimations = true
+        withTransaction(transaction, change)
     }
 }
 
@@ -128,6 +130,7 @@ private struct DSListRowBackground: View {
                 if isSelected {
                     RoundedRectangle(cornerRadius: DS.controlRadius, style: .continuous)
                         .fill(DS.fill)
+                        .overlay(alignment: .leading) { SelectionMark() }
                         .padding(.horizontal, 8)
                         .padding(.vertical, 1)
                 }
@@ -145,9 +148,19 @@ private struct DSFormRowBackground: View {
                 if isSelected {
                     RoundedRectangle(cornerRadius: DS.controlRadius, style: .continuous)
                         .fill(DS.fillStrong)
+                        .overlay(alignment: .leading) { SelectionMark() }
                         .padding(4)
                 }
             }
+    }
+}
+
+/// Położenie znacznika odróżnia zaznaczony wiersz także w skali szarości.
+private struct SelectionMark: View {
+    var body: some View {
+        Capsule().fill(DS.text).frame(width: 3)
+            .padding(.vertical, 9)
+            .accessibilityHidden(true)
     }
 }
 
@@ -155,6 +168,7 @@ private struct DSFormRowBackground: View {
 
 /// Etykieta sekcji: mały, spokojny napis z opcjonalnym licznikiem.
 struct DSSectionLabel: View {
+    @Environment(\.motionEnabled) private var motionEnabled
     let title: String
     var count: Int?
 
@@ -166,11 +180,13 @@ struct DSSectionLabel: View {
                 Text("\(count)")
                     .monospacedDigit()
                     .foregroundStyle(DS.text4)
-                    .contentTransition(.numericText())
+                    .contentTransition(motionEnabled ? .numericText() : .identity)
             }
         }
         .font(DSFont.label)
         .textCase(nil)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
     }
 }
 
@@ -195,6 +211,8 @@ struct DSButtonStyle: ButtonStyle {
 /// Wygląd przycisku jako osobny widok — tylko widok może odczytać ze środowiska, czy przycisk jest aktywny.
 private struct DSButtonBody: View {
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.motionEnabled) private var motionEnabled
+    @Environment(\.colorSchemeContrast) private var contrast
     let configuration: ButtonStyleConfiguration
     let kind: DSButtonStyle.Kind
     let expands: Bool
@@ -203,17 +221,25 @@ private struct DSButtonBody: View {
     var body: some View {
         configuration.label
             .font(DSFont.bodyStrong)
-            .lineLimit(1)
+            .lineLimit(nil)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(ink)
             .padding(.horizontal, 14)
-            .frame(maxWidth: expands ? CGFloat.infinity : nil)
-            .frame(height: height)
+            .padding(.vertical, 8)
+            .frame(minWidth: 44, maxWidth: expands ? CGFloat.infinity : nil, minHeight: max(44, height))
             .background {
                 RoundedRectangle(cornerRadius: DS.controlRadius, style: .continuous)
                     .fill(kind == .primary ? DS.text : DS.fill)
             }
+            .overlay {
+                if contrast == .increased {
+                    RoundedRectangle(cornerRadius: DS.controlRadius).strokeBorder(DS.lineStrong, lineWidth: 1.5)
+                }
+            }
+            .contentShape(Rectangle())
             .opacity(opacity)
-            .animation(.snappy(duration: 0.15), value: configuration.isPressed)
+            .animation(motionEnabled ? .snappy(duration: 0.15) : nil, value: configuration.isPressed)
     }
 
     private var opacity: Double {
@@ -232,12 +258,14 @@ private struct DSButtonBody: View {
 
 /// Wiersz listy jako przycisk: podświetlenie całego wiersza przy dotknięciu.
 struct RowButtonStyle: ButtonStyle {
+    @Environment(\.motionEnabled) private var motionEnabled
+
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .background {
                 configuration.isPressed ? DS.surface : Color.clear
             }
-            .animation(.snappy(duration: 0.15), value: configuration.isPressed)
+            .animation(motionEnabled ? .snappy(duration: 0.15) : nil, value: configuration.isPressed)
     }
 }
 
@@ -251,18 +279,22 @@ struct PropertyChip<Content: View>: View {
         }
         .font(DSFont.label)
         .foregroundStyle(DS.text)
-        .lineLimit(1)
+        .lineLimit(nil)
+        .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, 10)
-        .frame(height: 30)
+        .padding(.vertical, 4)
+        .frame(minHeight: 30)
         .background {
             RoundedRectangle(cornerRadius: DS.chipRadius, style: .continuous)
                 .fill(DS.fill)
         }
+        .accessibilityElement(children: .combine)
     }
 }
 
 /// Chip filtra: zaznaczony ma odwrócony kontrast, niezaznaczony — tylko obrys.
 struct FilterChip<Content: View>: View {
+    @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiate
     let isOn: Bool
     let action: () -> Void
     @ViewBuilder let content: () -> Content
@@ -270,13 +302,18 @@ struct FilterChip<Content: View>: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 6) {
+                if isOn && differentiate {
+                    Image(systemName: "checkmark").accessibilityHidden(true)
+                }
                 content()
             }
             .font(DSFont.label)
-            .lineLimit(1)
+            .lineLimit(nil)
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(isOn ? DS.bg : DS.text2)
             .padding(.horizontal, 10)
-            .frame(height: 30)
+            .padding(.vertical, 5)
+            .frame(minWidth: 44, minHeight: 30)
             .background {
                 RoundedRectangle(cornerRadius: DS.chipRadius, style: .continuous)
                     .fill(isOn ? DS.text : Color.clear)
@@ -285,6 +322,7 @@ struct FilterChip<Content: View>: View {
                 RoundedRectangle(cornerRadius: DS.chipRadius, style: .continuous)
                     .strokeBorder(isOn ? Color.clear : DS.lineStrong, lineWidth: DS.hairline)
             }
+            .frame(minHeight: 44)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -294,6 +332,7 @@ struct FilterChip<Content: View>: View {
 
 /// Zakładki tekstowe: zaznaczona dostaje wypełnienie, pozostałe są samym napisem.
 struct TextTab: View {
+    @Environment(\.motionEnabled) private var motionEnabled
     let title: String
     let count: Int
     let isOn: Bool
@@ -308,17 +347,26 @@ struct TextTab: View {
                     Text("\(count)")
                         .monospacedDigit()
                         .foregroundStyle(isOn ? DS.text3 : DS.text4)
-                        .contentTransition(.numericText())
+                        .contentTransition(motionEnabled ? .numericText() : .identity)
                 }
             }
             .font(DSFont.bodyStrong)
-            .lineLimit(1)
+            .lineLimit(nil)
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 12)
-            .frame(height: 34)
+            .padding(.vertical, 6)
+            .frame(minHeight: 34)
             .background {
                 RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .fill(isOn ? DS.fill : Color.clear)
             }
+            .overlay(alignment: .bottom) {
+                if isOn {
+                    Capsule().fill(DS.text).frame(width: 18, height: 2)
+                        .accessibilityHidden(true)
+                }
+            }
+            .frame(minHeight: 44)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -341,9 +389,11 @@ struct DSRowLabelStyle: LabelStyle {
             configuration.icon
                 .font(DSFont.body)
                 .foregroundStyle(iconColor)
-                .frame(width: 22)
+                .frame(minWidth: 22)
+                .accessibilityHidden(true)
             configuration.title
                 .foregroundStyle(titleColor)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -412,9 +462,11 @@ struct FlowLayout: Layout {
                 y += rowHeight + lineSpacing
                 rowHeight = 0
             }
-            frames.append(CGRect(x: x, y: y, width: width, height: size.height))
+            let height = size.width > maxWidth
+                ? subview.sizeThatFits(ProposedViewSize(width: width, height: nil)).height : size.height
+            frames.append(CGRect(x: x, y: y, width: width, height: height))
             x += width + spacing
-            rowHeight = max(rowHeight, size.height)
+            rowHeight = max(rowHeight, height)
         }
         return frames
     }

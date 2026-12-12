@@ -213,7 +213,6 @@
     "Klucze API": "API-Schlüssel",
     "Klucze API — opcjonalnie": "API-Schlüssel (optional)",
     "Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.": "Die Schlüssel werden ausschließlich im Schlüsselbund dieses Geräts gespeichert.",
-    "Kod %@": "Code %@",
     "Kod QR": "QR-Code",
     "Kod QR z udostępnianą paczką": "QR-Code mit dem geteilten Paket",
     "Kod nadania": "Versandcode",
@@ -1015,7 +1014,17 @@
     "Oferta na start": "Einführungsangebot",
     "Do %@ dla nowych subskrybentów.": "Für neue Abonnenten bis %@.",
     "Zachowasz tę cenę przy kolejnych odnowieniach.": "Bei jeder Verlängerung behältst du diesen Preis.",
-    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Das Angebot hat sich geändert. Prüfe die Bedingungen und wähle erneut einen Tarif."
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Das Angebot hat sich geändert. Prüfe die Bedingungen und wähle erneut einen Tarif.",
+    "Przesuń pinezkę": "Stecknadel verschieben",
+    "Na północ o %@": "Um %@ nach Norden",
+    "Na południe o %@": "Um %@ nach Süden",
+    "Na wschód o %@": "Um %@ nach Osten",
+    "Na zachód o %@": "Um %@ nach Westen",
+    "Przybliż mapę": "Karte vergrößern",
+    "Oddal mapę": "Karte verkleinern",
+    "Skopiowano": "Kopiert",
+    "Kopiuj": "Kopieren",
+    "Maksymalna jasność": "Maximale Helligkeit"
   },
   "plurals": {
     "accounts": {

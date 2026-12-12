@@ -462,8 +462,6 @@ Klucze API — opcjonalnie
 Ключі API (необовʼязково)
 Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
 Ключі зберігаються лише у вʼязці ключів цього пристрою.
-Kod %@
-Код %@
 Kod QR
 QR-код
 Kod QR z udostępnianą paczką
@@ -500,6 +498,8 @@ Konto przewoźnika
 Акаунт перевізника
 Kopia w pliku
 Копія у файлі
+Kopiuj
+Копіювати
 Kopiuj adres e-mail
 Скопіювати адресу електронної пошти
 Kopiuj kod
@@ -564,6 +564,8 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
 Геолокацію заблоковано обмеженнями цього пристрою
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.
 Геолокацію заблоковано обмеженнями цього пристрою. Введіть код отримання на екрані поштомата.
+Maksymalna jasność
+Максимальна яскравість
 Mapa trasy w szczegółach
 Карта маршруту в деталях
 Mapy Apple
@@ -592,6 +594,14 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 На Замкненому екрані: торкніть і утримуйте екран, виберіть «Налаштувати» й додайте віджет Multi Parcels.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 На екрані віджетів CarPlay додайте віджет «Посилки»: він показує посилки до отримання та в дорозі.
+Na południe o %@
+%@ на південь
+Na północ o %@
+%@ на північ
+Na wschód o %@
+%@ на схід
+Na zachód o %@
+%@ на захід
 Nadana
 Відправлена
 Nadana przez Ciebie
@@ -804,6 +814,8 @@ Odblokuj przez %@
 Розблокувати з %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Геолокацію визначено надто неточно (±%@). %@
+Oddal mapę
+Віддалити карту
 Odebrana
 Отримана
 Odebrana (zdalne otwarcie)
@@ -1094,6 +1106,8 @@ Przesuwa przykładową paczkę do następnego etapu
 Переводить приклад посилки на наступний етап
 Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
 Пересуньте карту або торкніться місця, щоб поставити шпильку. Коло позначає зону, у якій ви отримаєте нагадування.
+Przesuń pinezkę
+Перемістити шпильку
 Przesyłka %@
 Відправлення %@
 Przesyłka dotarła do sortowni
@@ -1124,6 +1138,8 @@ Przewoźników połączysz w zakładce Konta
 Перевізників можна підключити на вкладці «Акаунти»
 Przy wejściu do pasażu
 Біля входу до пасажу
+Przybliż mapę
+Наблизити карту
 Przybliż mapę, żeby ustawić pinezkę.
 Наблизьте карту, щоб поставити шпильку.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1216,6 +1232,8 @@ Sklep fotograficzny
 Фотомагазин
 Sklep sportowy
 Спортивний магазин
+Skopiowano
+Скопійовано
 Skrytka
 Комірка
 Skrytka %@

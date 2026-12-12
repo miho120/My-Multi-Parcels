@@ -213,7 +213,6 @@
     "Klucze API": "API ключове",
     "Klucze API — opcjonalnie": "API ключове - по избор",
     "Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.": "Ключовете се съхраняват само в ключодържателя на това устройство.",
-    "Kod %@": "Код %@",
     "Kod QR": "QR код",
     "Kod QR z udostępnianą paczką": "QR код със споделяната пратка",
     "Kod nadania": "Код за изпращане",
@@ -1015,7 +1014,17 @@
     "Oferta na start": "Встъпителна оферта",
     "Do %@ dla nowych subskrybentów.": "За нови абонати до %@.",
     "Zachowasz tę cenę przy kolejnych odnowieniach.": "Запазвате тази цена при следващите подновявания.",
-    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Офертата се промени. Проверете условията и изберете план отново."
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Офертата се промени. Проверете условията и изберете план отново.",
+    "Przesuń pinezkę": "Премести кабарчето",
+    "Na północ o %@": "С %@ на север",
+    "Na południe o %@": "С %@ на юг",
+    "Na wschód o %@": "С %@ на изток",
+    "Na zachód o %@": "С %@ на запад",
+    "Przybliż mapę": "Приближи картата",
+    "Oddal mapę": "Отдалечи картата",
+    "Skopiowano": "Копирано",
+    "Kopiuj": "Копирай",
+    "Maksymalna jasność": "Максимална яркост"
   },
   "plurals": {
     "accounts": {

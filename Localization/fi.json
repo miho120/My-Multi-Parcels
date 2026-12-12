@@ -213,7 +213,6 @@
     "Klucze API": "API-avaimet",
     "Klucze API — opcjonalnie": "API-avaimet (valinnainen)",
     "Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.": "Avaimet säilytetään vain tämän laitteen avainnipussa.",
-    "Kod %@": "Koodi %@",
     "Kod QR": "QR-koodi",
     "Kod QR z udostępnianą paczką": "Jaettavan paketin QR-koodi",
     "Kod nadania": "Lähetyskoodi",
@@ -1015,7 +1014,17 @@
     "Oferta na start": "Aloitustarjous",
     "Do %@ dla nowych subskrybentów.": "Uusille tilaajille %@ asti.",
     "Zachowasz tę cenę przy kolejnych odnowieniach.": "Hinta pysyy samana, kun tilauksesi uusiutuu.",
-    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Tarjous on muuttunut. Tarkista ehdot ja valitse tilaus uudelleen."
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Tarjous on muuttunut. Tarkista ehdot ja valitse tilaus uudelleen.",
+    "Przesuń pinezkę": "Siirrä nastaa",
+    "Na północ o %@": "%@ pohjoiseen",
+    "Na południe o %@": "%@ etelään",
+    "Na wschód o %@": "%@ itään",
+    "Na zachód o %@": "%@ länteen",
+    "Przybliż mapę": "Lähennä karttaa",
+    "Oddal mapę": "Loitonna karttaa",
+    "Skopiowano": "Kopioitu",
+    "Kopiuj": "Kopioi",
+    "Maksymalna jasność": "Enimmäiskirkkaus"
   },
   "plurals": {
     "accounts": {

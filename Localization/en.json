@@ -213,7 +213,6 @@
     "Klucze API": "API keys",
     "Klucze API — opcjonalnie": "API keys - optional",
     "Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.": "Keys are stored only in this device’s keychain.",
-    "Kod %@": "Code %@",
     "Kod QR": "QR code",
     "Kod QR z udostępnianą paczką": "QR code for the shared parcel",
     "Kod nadania": "Drop-off code",
@@ -1015,7 +1014,17 @@
     "Oferta na start": "Introductory offer",
     "Do %@ dla nowych subskrybentów.": "For new subscribers until %@.",
     "Zachowasz tę cenę przy kolejnych odnowieniach.": "You’ll keep this price when your subscription renews.",
-    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "The offer has changed. Check the terms and select a plan again."
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "The offer has changed. Check the terms and select a plan again.",
+    "Przesuń pinezkę": "Move pin",
+    "Na północ o %@": "Move %@ north",
+    "Na południe o %@": "Move %@ south",
+    "Na wschód o %@": "Move %@ east",
+    "Na zachód o %@": "Move %@ west",
+    "Przybliż mapę": "Zoom in on map",
+    "Oddal mapę": "Zoom out on map",
+    "Skopiowano": "Copied",
+    "Kopiuj": "Copy",
+    "Maksymalna jasność": "Maximum brightness"
   },
   "plurals": {
     "accounts": {

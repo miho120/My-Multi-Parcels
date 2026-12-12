@@ -88,6 +88,7 @@ struct LanguageSettingsPage: View {
                     Image(systemName: "checkmark")
                         .font(DSFont.bodyStrong)
                         .foregroundStyle(DS.accent)
+                        .accessibilityHidden(true)
                 }
             }
             .contentShape(Rectangle())
@@ -231,11 +232,12 @@ struct CarPlaySettingsPage: View {
             Text(number)
                 .font(DSFont.metaMono)
                 .foregroundStyle(DS.text3)
-                .frame(width: 18)
+                .frame(minWidth: 18)
             Text(text)
                 .font(DSFont.body)
                 .foregroundStyle(DS.text)
                 .fixedSize(horizontal: false, vertical: true)
         }
+        .accessibilityElement(children: .combine)
     }
 }

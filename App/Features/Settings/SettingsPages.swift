@@ -122,6 +122,7 @@ struct NotificationSettingsPage: View {
 // MARK: - Przypomnienia o miejscu
 
 struct PlaceSettingsPage: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(AppStore.self) private var store
     @Environment(AppRouter.self) private var router
     @Environment(LocationService.self) private var location
@@ -228,11 +229,15 @@ struct PlaceSettingsPage: View {
                     .contentShape(Rectangle())
                     .accessibilityElement(children: .combine)
                 }
+                .accessibilityInputLabels([Text(L("Dodaj miejsce"))])
             }
         } header: {
-            HStack {
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+                : AnyLayout(HStackLayout())
+            layout {
                 DSSectionLabel(title: L("Zapisane miejsca"))
-                Spacer()
+                if !typeSize.isAccessibilitySize { Spacer() }
                 if store.hasPro {
                     Text("\(store.savedPlaces.count) / \(NotificationPlanner.maxSavedPlaces)")
                         .monospacedDigit()
@@ -252,7 +257,11 @@ struct PlaceSettingsPage: View {
     /// Po wygaśnięciu Pro można nadal usunąć każde z miejsc, także nieaktywne.
     private func savedPlaceRow(_ place: SavedPlace) -> some View {
         let unlocked = store.canUsePlace(place.id)
-        return HStack(spacing: 10) {
+        let summary = (place.label ?? L("Zapisana pozycja")) + " · " + Phrases.distance(Double(place.radius))
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+            : AnyLayout(HStackLayout(spacing: 10))
+        return layout {
             Button {
                 if unlocked {
                     editor = .edit(place.id)
@@ -260,38 +269,46 @@ struct PlaceSettingsPage: View {
                     showsPro = true
                 }
             } label: {
-                HStack(spacing: 10) {
+                layout {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(place.displayName)
                             .font(DSFont.rowTitle)
                             .foregroundStyle(DS.text)
-                            .lineLimit(2)
-                        Text((place.label ?? L("Zapisana pozycja")) + " · " + Phrases.distance(Double(place.radius)))
+                            .lineLimit(typeSize >= .xxxLarge ? nil : 2)
+                        Text(summary)
                             .font(DSFont.secondary)
                             .foregroundStyle(DS.text2)
-                            .lineLimit(2)
+                            .lineLimit(typeSize >= .xxxLarge ? nil : 2)
                     }
-                    Spacer(minLength: 0)
-                    if unlocked {
+                    if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                    if unlocked && !typeSize.isAccessibilitySize {
                         Image(systemName: "chevron.right")
                             .font(Font.caption.weight(.semibold))
                             .foregroundStyle(DS.text3)
                             .accessibilityHidden(true)
-                    } else {
+                    } else if !unlocked {
                         ProBadge()
                     }
                 }
-                .frame(minHeight: 44)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 .contentShape(Rectangle())
                 .accessibilityElement(children: .combine)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(Text(place.displayName))
+            .accessibilityValue(Text(unlocked ? summary : "Pro · " + summary))
+            .accessibilityInputLabels([Text(place.displayName), Text(summary)])
             if !unlocked {
                 Button(role: .destructive) {
                     pendingRemoval = place
                 } label: {
-                    Image(systemName: "trash")
-                        .frame(width: 44, height: 44)
+                    if typeSize.isAccessibilitySize {
+                        Label(L("Usuń zapisane miejsce"), systemImage: "trash")
+                            .frame(minHeight: 44)
+                    } else {
+                        Image(systemName: "trash")
+                            .frame(width: 44, height: 44)
+                    }
                 }
                 .buttonStyle(.borderless)
                 .accessibilityLabel(Text(L("Usuń zapisane miejsce") + " · " + place.displayName))
@@ -498,18 +515,23 @@ struct RefreshSettingsPage: View {
 // MARK: - Wygląd
 
 struct AppearanceSettingsPage: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(AppStore.self) private var store
     @State private var showsLogos: Bool = BrandMarks.isEnabled
 
     var body: some View {
         Form {
             Section {
-                Picker(L("Motyw"), selection: store.binding(\.theme)) {
+                let picker = Picker(L("Motyw"), selection: store.binding(\.theme)) {
                     ForEach(ThemeMode.allCases, id: \.self) { mode in
                         Text(mode.title).tag(mode)
                     }
                 }
-                .pickerStyle(.segmented)
+                if typeSize >= .xxLarge {
+                    picker.pickerStyle(.inline)
+                } else {
+                    picker.pickerStyle(.segmented)
+                }
             } header: {
                 DSSectionLabel(title: L("Motyw"))
             }
@@ -680,6 +702,7 @@ struct DataSettingsPage: View {
 // MARK: - O aplikacji
 
 struct AboutSettingsPage: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(AppStore.self) private var store
     @Environment(AppSession.self) private var session
     /// Zapisany wybór trybu demonstracyjnego; działa od następnego uruchomienia aplikacji.
@@ -689,11 +712,12 @@ struct AboutSettingsPage: View {
         Form {
             Section {
                 HStack(spacing: 14) {
-                    AppMark(size: 52)
+                    if !typeSize.isAccessibilitySize { AppMark(size: 52) }
                     VStack(alignment: .leading, spacing: 3) {
                         Text("Multi Parcels")
                             .font(DSFont.heading)
                             .foregroundStyle(DS.text)
+                            .accessibilityAddTraits(.isHeader)
                         Text(L("Wszystkie paczki z wielu numerów w jednym miejscu"))
                             .font(DSFont.secondary)
                             .foregroundStyle(DS.text3)

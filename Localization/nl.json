@@ -213,7 +213,6 @@
     "Klucze API": "API-sleutels",
     "Klucze API — opcjonalnie": "API-sleutels - optioneel",
     "Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.": "Sleutels worden uitsluitend bewaard in de sleutelhanger van dit apparaat.",
-    "Kod %@": "Code %@",
     "Kod QR": "QR-code",
     "Kod QR z udostępnianą paczką": "QR-code met het gedeelde pakket",
     "Kod nadania": "Verzendcode",
@@ -1015,7 +1014,17 @@
     "Oferta na start": "Introductieaanbieding",
     "Do %@ dla nowych subskrybentów.": "Voor nieuwe abonnees tot %@.",
     "Zachowasz tę cenę przy kolejnych odnowieniach.": "Je behoudt deze prijs bij elke verlenging.",
-    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "De aanbieding is gewijzigd. Controleer de voorwaarden en kies opnieuw een abonnement."
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "De aanbieding is gewijzigd. Controleer de voorwaarden en kies opnieuw een abonnement.",
+    "Przesuń pinezkę": "Verplaats speld",
+    "Na północ o %@": "%@ naar het noorden",
+    "Na południe o %@": "%@ naar het zuiden",
+    "Na wschód o %@": "%@ naar het oosten",
+    "Na zachód o %@": "%@ naar het westen",
+    "Przybliż mapę": "Zoom in op de kaart",
+    "Oddal mapę": "Zoom uit op de kaart",
+    "Skopiowano": "Gekopieerd",
+    "Kopiuj": "Kopieer",
+    "Maksymalna jasność": "Maximale helderheid"
   },
   "plurals": {
     "accounts": {

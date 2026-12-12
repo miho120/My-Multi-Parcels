@@ -131,6 +131,7 @@ struct PieSlice: Shape {
 
 /// Znak statusu z nazwą — druga linia wiersza, chip właściwości.
 struct StatusLabel: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let status: ParcelStatus
     let text: String
     var direction: ParcelDirection = .incoming
@@ -138,15 +139,16 @@ struct StatusLabel: View {
 
     var body: some View {
         HStack(spacing: 6) {
-            StatusRing(status: status, direction: direction, size: ringSize)
+            StatusRing(status: status, direction: direction, size: typeSize.isAccessibilitySize ? ringSize * 1.5 : ringSize)
             Text(text)
-                .lineLimit(1)
+                .lineLimit(typeSize >= .xxLarge ? nil : 1)
         }
     }
 }
 
 /// Znacznik numeru telefonu: kolorowa kropka i alias.
 struct ProfileTagLabel: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let name: String
     let color: Color
 
@@ -155,8 +157,9 @@ struct ProfileTagLabel: View {
             Circle()
                 .fill(color)
                 .frame(width: 6, height: 6)
+                .accessibilityHidden(true)
             Text(name)
-                .lineLimit(1)
+                .lineLimit(typeSize >= .xxLarge ? nil : 1)
         }
         .font(DSFont.meta)
         .foregroundStyle(DS.text3)

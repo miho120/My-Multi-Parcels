@@ -462,8 +462,6 @@ Klucze API — opcjonalnie
 API-Schlüssel (optional)
 Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
 Die Schlüssel werden ausschließlich im Schlüsselbund dieses Geräts gespeichert.
-Kod %@
-Code %@
 Kod QR
 QR-Code
 Kod QR z udostępnianą paczką
@@ -500,6 +498,8 @@ Konto przewoźnika
 Paketdienst-Konto
 Kopia w pliku
 Sicherung als Datei
+Kopiuj
+Kopieren
 Kopiuj adres e-mail
 E-Mail-Adresse kopieren
 Kopiuj kod
@@ -564,6 +564,8 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
 Der Standort ist durch Beschränkungen auf diesem Gerät gesperrt
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.
 Der Standort ist durch Beschränkungen auf diesem Gerät gesperrt. Gib den Abholcode am Automaten ein.
+Maksymalna jasność
+Maximale Helligkeit
 Mapa trasy w szczegółach
 Routenkarte in den Details
 Mapy Apple
@@ -592,6 +594,14 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 Auf dem Sperrbildschirm: Halte den Bildschirm gedrückt, tippe auf „Anpassen“ und füge das Widget von Multi Parcels hinzu.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 Füge auf dem Widget-Bildschirm von CarPlay das Widget „Pakete“ hinzu. Es zeigt abholbereite Pakete und Pakete unterwegs.
+Na południe o %@
+Um %@ nach Süden
+Na północ o %@
+Um %@ nach Norden
+Na wschód o %@
+Um %@ nach Osten
+Na zachód o %@
+Um %@ nach Westen
 Nadana
 Versendet
 Nadana przez Ciebie
@@ -804,6 +814,8 @@ Odblokuj przez %@
 Mit %@ entsperren
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Der Standort ist zu ungenau (±%@). %@
+Oddal mapę
+Karte verkleinern
 Odebrana
 Abgeholt
 Odebrana (zdalne otwarcie)
@@ -1094,6 +1106,8 @@ Przesuwa przykładową paczkę do następnego etapu
 Schickt das Beispielpaket zur nächsten Etappe
 Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
 Verschiebe die Karte oder tippe auf eine Stelle, um die Stecknadel zu setzen. Der Kreis zeigt den Bereich, in dem du die Erinnerung bekommst.
+Przesuń pinezkę
+Stecknadel verschieben
 Przesyłka %@
 Sendung %@
 Przesyłka dotarła do sortowni
@@ -1124,6 +1138,8 @@ Przewoźników połączysz w zakładce Konta
 Paketdienste verbindest du im Tab „Konten“
 Przy wejściu do pasażu
 Am Eingang der Passage
+Przybliż mapę
+Karte vergrößern
 Przybliż mapę, żeby ustawić pinezkę.
 Zoome näher heran, um die Stecknadel zu setzen.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1216,6 +1232,8 @@ Sklep fotograficzny
 Fotogeschäft
 Sklep sportowy
 Sportgeschäft
+Skopiowano
+Kopiert
 Skrytka
 Fach
 Skrytka %@

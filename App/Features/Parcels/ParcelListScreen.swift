@@ -7,6 +7,8 @@ struct ParcelListScreen: View {
     @Environment(AppStore.self) private var store
     @Environment(AppRouter.self) private var router
     @Environment(\.motionEnabled) private var motionEnabled
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Namespace private var zoomNamespace
     @State private var searchText: String = ""
     @State private var renameTarget: ParcelRowModel?
@@ -36,8 +38,12 @@ struct ParcelListScreen: View {
                 NavigationStack(path: $router.parcelPath) {
                     listColumn(isWide: false)
                         .navigationDestination(for: ParcelLink.self) { link in
-                            ParcelDetailScreen(parcelID: link.id)
-                                .navigationTransition(.zoom(sourceID: link.id, in: zoomNamespace))
+                            if motionEnabled {
+                                ParcelDetailScreen(parcelID: link.id)
+                                    .navigationTransition(.zoom(sourceID: link.id, in: zoomNamespace))
+                            } else {
+                                ParcelDetailScreen(parcelID: link.id)
+                            }
                         }
                 }
             }
@@ -89,8 +95,15 @@ struct ParcelListScreen: View {
 
     // MARK: Lista
 
+    private var hasFilters: Bool { !store.parcels.isEmpty || !store.profiles.isEmpty }
+
     private func listContent(isWide: Bool) -> some View {
         List {
+            // W dużym tekście nagłówek przewija się z listą. W poziomie mieści się wtedy cała paczka.
+            if hasFilters && typeSize.isAccessibilitySize {
+                FilterChipsBar()
+                    .dsListRow()
+            }
             if refresher.isRefreshing {
                 PullRefreshRow()
                     .dsListRow()
@@ -136,7 +149,7 @@ struct ParcelListScreen: View {
         .safeAreaInset(edge: .top, spacing: 0) {
             VStack(spacing: 0) {
                 // Przy pierwszym uruchomieniu (bez paczek i numerów) filtry nie mają czego filtrować.
-                if !store.parcels.isEmpty || !store.profiles.isEmpty {
+                if hasFilters && !typeSize.isAccessibilitySize {
                     FilterChipsBar()
                 }
             }
@@ -158,21 +171,29 @@ struct ParcelListScreen: View {
         .matchedTransitionSource(id: row.id, in: zoomNamespace)
         .dsListRow(isSelected: isSelected)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+        // Ten sam zestaw co w menu długiego naciśnięcia, również bez gestów przesuwania.
+        .accessibilityActions {
+            rowMenu(row)
+        }
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-            Button {
-                toggleHidden(row)
-            } label: {
-                Label(row.isHidden ? L("Pokaż") : L("Ukryj"), systemImage: row.isHidden ? "eye" : "eye.slash")
+            if !voiceOver {
+                Button {
+                    toggleHidden(row)
+                } label: {
+                    Label(row.isHidden ? L("Pokaż") : L("Ukryj"), systemImage: row.isHidden ? "eye" : "eye.slash")
+                }
+                .tint(DS.text3)
             }
-            .tint(DS.text3)
         }
         .swipeActions(edge: .leading, allowsFullSwipe: false) {
-            Button {
-                renameTarget = row
-            } label: {
-                Label(L("Nazwa"), systemImage: "pencil")
+            if !voiceOver {
+                Button {
+                    renameTarget = row
+                } label: {
+                    Label(L("Nazwa"), systemImage: "pencil")
+                }
+                .tint(DS.accentFill)
             }
-            .tint(DS.accentFill)
         }
         .contextMenu {
             rowMenu(row)
@@ -246,6 +267,7 @@ struct ParcelListScreen: View {
                     .foregroundStyle(DS.text3)
                     .frame(maxWidth: .infinity)
                     .padding(.top, 14)
+                    .frame(minHeight: 44)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -261,7 +283,9 @@ struct ParcelListScreen: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityInputLabels([Text(L("Odśwież"))])
         .accessibilityHint(Text(L("Sprawdza paczki teraz")))
+        .disabled(refresher.isRefreshing || store.isRefreshing)
     }
 
     // MARK: Pasek narzędzi
@@ -321,11 +345,15 @@ struct ParcelSectionHeader: View {
             .padding(.horizontal, DS.margin)
             .padding(.top, 16)
             .padding(.bottom, 5)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(.isHeader)
+        .accessibilityLabel(Text(section.title))
+        .accessibilityValue(Text(LN("parcels", section.rows.count)))
+        .accessibilityHint(Text(section.isCollapsed ? L("Pokaż") : L("Ukryj")))
+        .accessibilityInputLabels([Text(section.title)])
     }
 
     /// Znak grupy: status (dla grup po statusie), znak przewoźnika albo kropka numeru.
@@ -369,13 +397,16 @@ struct RefreshStatusLine: View {
                 }
             } else if store.isDemo {
                 Text(L("Tryb demo — przykładowe dane"))
+            } else {
+                Text(L("Odśwież"))
             }
         }
         .font(DSFont.meta)
-        .foregroundStyle(DS.text4)
+        .foregroundStyle(DS.text3)
         .frame(maxWidth: .infinity)
         .padding(.top, 18)
         .padding(.bottom, 8)
+        .frame(minHeight: 44)
     }
 }
 
@@ -395,7 +426,7 @@ struct LoginNeededBanner: View {
                 Text(message)
                     .font(DSFont.secondary)
                     .foregroundStyle(DS.text2)
-                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
                     .multilineTextAlignment(.leading)
                 Spacer(minLength: 4)
                 Image(systemName: "chevron.right")

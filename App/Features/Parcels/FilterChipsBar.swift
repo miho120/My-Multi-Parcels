@@ -6,10 +6,19 @@ import ParcelAppCore
 struct FilterChipsBar: View {
     @Environment(AppStore.self) private var store
     @Environment(\.motionEnabled) private var motionEnabled
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            directionTabs
+            if typeSize >= .xxLarge {
+                ScrollView(.horizontal) {
+                    directionTabs
+                }
+                .scrollIndicators(.hidden)
+                .defaultScrollAnchor(store.listPrefs.direction == .outgoing ? .trailing : .leading)
+            } else {
+                directionTabs
+            }
             chips
         }
         .background {
@@ -31,6 +40,9 @@ struct FilterChipsBar: View {
                         }
                     }
                 }
+                .accessibilityLabel(Text(direction.title))
+                .accessibilityValue(Text(LN("parcels", store.snapshot.directionCounts[direction] ?? 0)))
+                .accessibilityInputLabels([Text(direction.title)])
             }
             Spacer(minLength: 0)
         }
@@ -85,10 +97,12 @@ struct FilterChipsBar: View {
             if showsCount {
                 Text("\(count)")
                     .monospacedDigit()
-                    .contentTransition(.numericText())
-                    .opacity(0.55)
+                    .contentTransition(motionEnabled ? .numericText() : .identity)
             }
         }
+        .accessibilityLabel(Text(scope.title(for: store.listPrefs.direction)))
+        .accessibilityValue(Text(LN("parcels", count)))
+        .accessibilityInputLabels([Text(scope.title(for: store.listPrefs.direction))])
     }
 
     /// Chip numeru: dotknięcie włącza albo wyłącza paczki tego numeru na liście.
@@ -108,17 +122,21 @@ struct FilterChipsBar: View {
             }
             .font(DSFont.label)
             .lineLimit(1)
-            .foregroundStyle(enabled ? DS.text : DS.text4)
+            .foregroundStyle(enabled ? DS.text : DS.text3)
             .padding(.horizontal, 10)
-            .frame(height: 30)
+            .padding(.vertical, 5)
+            .frame(minWidth: 44, minHeight: 30)
             .overlay {
                 RoundedRectangle(cornerRadius: DS.chipRadius, style: .continuous)
                     .strokeBorder(DS.lineStrong, lineWidth: DS.hairline)
             }
+            .frame(minHeight: 44)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(enabled ? L("\(profile.displayName): widoczny") : L("\(profile.displayName): wyłączony")))
+        .accessibilityInputLabels([Text(profile.displayName)])
+        .accessibilityAddTraits(enabled ? .isSelected : [])
     }
 }
 

@@ -8,6 +8,7 @@
 # Zmienne środowiskowe:
 #   SCREENS      lista ekranów (domyślnie wszystkie),
 #   APPEARANCES  motywy, domyślnie "light dark",
+#   AX_SCREENSHOTS 1 = Dynamic Type AX3 oraz dostępne ustawienia kontrastu i ruchu w simctl,
 #   APP_LANG     język aplikacji (`-lang de`), domyślnie język symulatora,
 #   BRAND_LOGOS  0 = kafelki z literami zamiast znaków przewoźników (zrzuty do App Store),
 #   FULL_SIZE    1 = bez pomniejszania (zrzuty do App Store muszą mieć pełną rozdzielczość),
@@ -106,6 +107,52 @@ if ! limited "${BOOT_TIMEOUT:-420}" xcrun simctl bootstatus "$DEVICE" -b > "$SHO
   exit 1
 fi
 step "symulator gotowy"
+
+# Ustawienia dotyczą wyłącznie wybranego symulatora. Nie każdy Xcode obsługuje
+# reduce_motion. Czytamy stan przed zmianą i po niej, żeby raport opisywał rzeczywisty zrzut.
+ax_restore=""
+restore_accessibility() {
+  local pair
+  for pair in $ax_restore; do
+    limited 10 xcrun simctl ui "$DEVICE" "${pair%%=*}" "${pair#*=}" \
+      || echo "::warning::Nie udało się przywrócić ${pair%%=*}"
+  done
+  ax_restore=""
+}
+
+set_accessibility() {
+  local option="$1" desired="$2" before after
+  before=$(limited 10 xcrun simctl ui "$DEVICE" "$option" 2>/dev/null) || before=unsupported
+  case "$before" in
+    ""|unknown|unsupported)
+      echo "$option: $before"
+      [ "$option" != content_size ]
+      return
+      ;;
+  esac
+  if [ "$before" != "$desired" ]; then
+    ax_restore="$ax_restore $option=$before"
+    limited 10 xcrun simctl ui "$DEVICE" "$option" "$desired" || return 1
+  fi
+  after=$(limited 10 xcrun simctl ui "$DEVICE" "$option") || return 1
+  echo "$option: $before -> $after (oczekiwano $desired)"
+  [ "$after" = "$desired" ]
+}
+
+if [ "${AX_SCREENSHOTS:-0}" = 1 ]; then
+  trap restore_accessibility EXIT
+  if ! {
+    set_accessibility content_size accessibility-extra-large &&
+    set_accessibility increase_contrast enabled &&
+    set_accessibility reduce_motion enabled
+  } > "$SHOTS/accessibility.txt" 2>&1; then
+    cat "$SHOTS/accessibility.txt"
+    echo "::error::Nie udało się potwierdzić ustawień dostępności symulatora"
+    exit 1
+  fi
+  cat "$SHOTS/accessibility.txt"
+fi
+
 # Nadpisanie paska stanu potrafi zawisnąć na świeżo uruchomionym symulatorze (iPhone Duo) — to tylko kosmetyka
 # zrzutu (godzina 9:41), więc nie czekamy na nie długo.
 limited 25 xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
@@ -217,6 +264,10 @@ for appearance in $APPEARANCES; do
     fi
     sleep "$SETTLE"
     capture "$screen-$appearance"
+    if [ "${AX_SCREENSHOTS:-0}" = 1 ] && { [ "$running" != 1 ] || [ ! -s "$SHOTS/$screen-$appearance.png" ]; }; then
+      echo "::error::Brak potwierdzenia ekranu lub pliku $screen-$appearance.png"
+      exit 1
+    fi
     # Przy tym ekranie aplikacja robi próbę ekranu samochodu; wynik ocenia ci/ios.sh.
     if [ "$screen" = "settings-carplay" ] && [ -n "$DATA" ] && [ ! -f "$SHOTS/../carplay-check.txt" ]; then
       cp "$DATA/Library/Caches/carplay-check.txt" "$SHOTS/../carplay-check.txt" 2>/dev/null \
@@ -226,6 +277,10 @@ for appearance in $APPEARANCES; do
 done
 step "zrzuty gotowe"
 xcrun simctl terminate "$DEVICE" "$BUNDLE_ID" 2>/dev/null || true
+if [ "${AX_SCREENSHOTS:-0}" = 1 ]; then
+  restore_accessibility
+  trap - EXIT
+fi
 if [ "${KEEP_BOOTED:-0}" != 1 ]; then
   xcrun simctl shutdown "$DEVICE" 2>/dev/null || true
 fi

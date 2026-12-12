@@ -21,11 +21,14 @@ enum DSLayout {
 /// ale dwie kolumny byłyby na nim węższe niż mały telefon.
 struct AdaptiveColumns<Content: View>: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var typeSize
     @ViewBuilder let content: (_ isWide: Bool) -> Content
 
     var body: some View {
         GeometryReader { proxy in
-            content(horizontalSizeClass == .regular && proxy.size.width >= DSLayout.twoColumnMinWidth)
+            // Wąski pasek boczny na iPadzie zostawiał miejsce tylko na kilka dużych liter.
+            content(!typeSize.isAccessibilitySize && horizontalSizeClass == .regular &&
+                    proxy.size.width >= DSLayout.twoColumnMinWidth)
         }
     }
 }

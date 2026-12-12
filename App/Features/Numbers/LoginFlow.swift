@@ -4,6 +4,7 @@ import ParcelAppCore
 
 /// Arkusz logowania do przewoźnika: formularz SMS albo strona logowania w przeglądarce.
 struct LoginFlowSheet: View {
+    @Environment(\.dismiss) private var dismiss
     let target: LoginTarget
 
     var body: some View {
@@ -25,6 +26,11 @@ struct LoginFlowSheet: View {
         case .none:
             ContentUnavailableView(L("Brak logowania"), systemImage: "person.slash",
                                    description: Text(L("Paczki tego przewoźnika dodasz ręcznie po numerze przesyłki.")))
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(L("Zamknij")) { dismiss() }
+                    }
+                }
         }
     }
 }
@@ -34,6 +40,7 @@ struct SMSLoginView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @Environment(\.motionEnabled) private var motionEnabled
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     let target: LoginTarget
 
@@ -44,6 +51,8 @@ struct SMSLoginView: View {
     @State private var resendAllowedAt: Date = Date.distantPast
     @State private var didSucceed: Bool = false
     @FocusState private var codeFocused: Bool
+    private enum Field: Hashable { case code, failure }
+    @AccessibilityFocusState private var readerFocus: Field?
 
     private var codeWasSent: Bool { pending != nil }
 
@@ -61,16 +70,20 @@ struct SMSLoginView: View {
                         .font(DSFont.body)
                         .foregroundStyle(DS.red)
                         .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityLabel(Text(L("Błąd: \(errorText)")))
+                        .accessibilityFocused($readerFocus, equals: .failure)
+                        .task(id: errorText) { readerFocus = .failure }
                 }
                 Text(L("Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu."))
                     .font(DSFont.secondary)
-                    .foregroundStyle(DS.text3)
+                    .foregroundStyle(DS.text2)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, DS.margin)
             .padding(.top, 16)
             .padding(.bottom, 28)
         }
+        .scrollDismissesKeyboard(.interactively)
         .dsScreenBackground()
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
@@ -83,14 +96,30 @@ struct SMSLoginView: View {
     }
 
     private var header: some View {
-        HStack(spacing: 14) {
-            CarrierIcon(carrier: target.carrier, size: 46)
-            VStack(alignment: .leading, spacing: 4) {
-                ProfileTagLabel(name: target.profile.displayName, color: target.profile.color)
-                Text(PhoneNumber.formatted(target.profile.phone))
-                    .font(.system(size: 22, weight: .semibold, design: .monospaced))
-                    .foregroundStyle(DS.text)
+        let profile = target.profile
+        let number = PhoneNumber.formatted(profile.phone)
+        return HStack(spacing: 14) {
+            if !typeSize.isAccessibilitySize {
+                CarrierIcon(carrier: target.carrier, size: 46)
+                    .accessibilityHidden(true)
             }
+            VStack(alignment: .leading, spacing: 4) {
+                if profile.displayName != number {
+                    if typeSize.isAccessibilitySize {
+                        Text(profile.displayName)
+                            .font(DSFont.body)
+                            .foregroundStyle(DS.text2)
+                    } else {
+                        ProfileTagLabel(name: profile.displayName, color: profile.color)
+                    }
+                }
+                Text(number)
+                    .font(.title2.weight(.semibold).monospaced())
+                    .foregroundStyle(DS.text)
+                    .speechSpellsOutCharacters(true)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
         }
     }
@@ -109,20 +138,27 @@ struct SMSLoginView: View {
             }
         }
         .buttonStyle(DSButtonStyle(kind: .primary))
+        .accessibilityLabel(Text(L("Wyślij kod SMS")))
         .disabled(isWorking)
     }
 
     private var codeBlock: some View {
         VStack(alignment: .leading, spacing: 12) {
             DSSectionLabel(title: L("Kod weryfikacyjny"))
-            TextField(L("Kod z SMS-a"), text: $code)
+            TextField(typeSize.isAccessibilitySize ? "" : L("Kod z SMS-a"), text: $code)
                 .keyboardType(.numberPad)
                 .textContentType(.oneTimeCode)
-                .font(.system(size: 26, weight: .semibold, design: .monospaced))
+                .font(.title.weight(.semibold).monospaced())
                 .multilineTextAlignment(.center)
                 .focused($codeFocused)
-                .frame(height: 58)
+                .frame(minHeight: 58)
                 .dsCard(radius: DS.controlRadius)
+                .accessibilityLabel(Text(L("Kod z SMS-a")))
+                .accessibilityFocused($readerFocus, equals: .code)
+                .onAppear {
+                    codeFocused = true
+                    readerFocus = .code
+                }
             Button {
                 Task {
                     await confirm()
@@ -136,6 +172,7 @@ struct SMSLoginView: View {
                 }
             }
             .buttonStyle(DSButtonStyle(kind: .primary))
+            .accessibilityLabel(Text(L("Zaloguj")))
             .disabled(isWorking || code.trimmingCharacters(in: .whitespaces).count < 4)
             TimelineView(.periodic(from: Date(), by: 1)) { context in
                 resendButton(now: context.date)
@@ -154,6 +191,7 @@ struct SMSLoginView: View {
                 .monospacedDigit()
         }
         .buttonStyle(DSButtonStyle(kind: .secondary))
+        .accessibilityInputLabels([Text(L("Wyślij kod ponownie"))])
         .disabled(isWorking || remaining > 0)
     }
 
@@ -176,6 +214,7 @@ struct SMSLoginView: View {
             // Grzeczność wobec przewoźnika (i limitów SMS): kolejny kod najwcześniej za minutę.
             resendAllowedAt = Date().addingTimeInterval(60)
             codeFocused = true
+            readerFocus = .code
         } catch {
             errorText = error.userMessage
         }
@@ -218,12 +257,21 @@ struct WebLoginView: View {
     /// Sprawdzanie ciasteczka sesji w toku (logowanie sesją strony).
     @State private var isCheckingSession: Bool = false
     @State private var lastSessionCheck: Date = Date.distantPast
+    @AccessibilityFocusState private var errorFocused: Bool
 
     var body: some View {
-        VStack(spacing: 0) {
-            hint
-            Hairline()
-            browser
+        GeometryReader { proxy in
+            VStack(spacing: 0) {
+                // Przy dużym tekście lub po wysunięciu klawiatury opis przewija się osobno.
+                // Nie odtwarzamy WKWebView przy zmianie rozmiaru okna w trakcie logowania.
+                ViewThatFits(in: .vertical) {
+                    hint
+                    ScrollView { hint }
+                }
+                .frame(maxHeight: proxy.size.height / 3)
+                Hairline()
+                browser
+            }
         }
         .dsScreenBackground()
         .toolbar {
@@ -233,8 +281,9 @@ struct WebLoginView: View {
                 }
             }
             ToolbarItem(placement: .topBarTrailing) {
-                if isLoadingPage || isFinishing {
+                if errorText == nil && (isLoadingPage || isFinishing) {
                     ProgressView()
+                        .accessibilityLabel(Text(isFinishing ? L("Kończę logowanie…") : target.carrier.displayName))
                 } else {
                     Button {
                         restart()
@@ -257,6 +306,7 @@ struct WebLoginView: View {
                 .font(DSFont.secondaryStrong)
                 .foregroundStyle(DS.green)
                 .padding(.top, 1)
+                .accessibilityHidden(true)
             Text(hintText)
                 .font(DSFont.secondary)
                 .foregroundStyle(DS.text2)
@@ -279,6 +329,8 @@ struct WebLoginView: View {
         if let errorText {
             ContentUnavailableView {
                 Label(L("Logowanie nie powiodło się"), systemImage: "exclamationmark.triangle")
+                    .accessibilityFocused($errorFocused)
+                    .task(id: errorText) { errorFocused = true }
             } description: {
                 Text(errorText)
             } actions: {
@@ -295,6 +347,8 @@ struct WebLoginView: View {
                     .foregroundStyle(DS.text2)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(Text(L("Kończę logowanie…")))
         } else if let pending, let request = pending.webRequest {
             LoginWebView(
                 startURL: request.startURL,

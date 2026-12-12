@@ -321,20 +321,24 @@ struct SettingsMenuRow: View {
 
 /// Wiersz spisu ustawień: ikona na kafelku, tytuł i stan strony.
 private struct SettingsMenuLabel: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let title: String
     let symbol: String
     let summary: String
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: symbol)
-                .font(DSFont.body)
-                .foregroundStyle(DS.text2)
-                .frame(width: 30, height: 30)
-                .background {
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .fill(DS.fill)
-                }
+            if !typeSize.isAccessibilitySize {
+                Image(systemName: symbol)
+                    .font(DSFont.body)
+                    .foregroundStyle(DS.text2)
+                    .frame(width: 30, height: 30)
+                    .background {
+                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                            .fill(DS.fill)
+                    }
+                    .accessibilityHidden(true)
+            }
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(DSFont.rowTitle)
@@ -342,11 +346,15 @@ private struct SettingsMenuLabel: View {
                 Text(summary)
                     .font(DSFont.secondary)
                     .foregroundStyle(DS.text3)
-                    .lineLimit(1)
+                    .lineLimit(typeSize >= .xxxLarge ? nil : 1)
             }
+            .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.vertical, 2)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(title))
+        .accessibilityValue(Text(summary))
+        .accessibilityInputLabels([Text(title)])
     }
 }
 

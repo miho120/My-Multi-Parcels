@@ -9,6 +9,7 @@ struct IncomingShareSheet: View {
     @Environment(AppSession.self) private var session
     @Environment(\.dismiss) private var dismiss
 
+    @Environment(\.dynamicTypeSize) private var typeSize
     let share: IncomingShare
 
     /// Paczkę z własnego konta przewoźnika znamy lepiej niż z cudzego opisu — wtedy tylko ją pokazujemy.
@@ -45,7 +46,8 @@ struct IncomingShareSheet: View {
             .navigationTitle(L("Udostępniona paczka"))
             .navigationBarTitleDisplayMode(.inline)
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium, .large])
+        .accessibilityAction(.escape) { dismiss() }
     }
 
     private var note: some View {

@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import ParcelKit
 import ParcelAppCore
 
@@ -9,6 +10,8 @@ struct AddParcelSheet: View {
     @Environment(AppSession.self) private var session
     @Environment(\.dismiss) private var dismiss
     @Environment(\.motionEnabled) private var motionEnabled
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
 
     @State private var number: String = ""
     @State private var name: String = ""
@@ -17,6 +20,8 @@ struct AddParcelSheet: View {
     @State private var direction: ParcelDirection = .incoming
     @State private var errorText: String?
     @FocusState private var numberFocused: Bool
+
+    private var expanded: Bool { typeSize >= .xxLarge }
 
     private var cleanedNumber: String {
         CarrierDetector.clean(number)
@@ -41,13 +46,17 @@ struct AddParcelSheet: View {
                 numberSection
                 carrierSection
                 detailsSection
+            }
+            .safeAreaInset(edge: .top, spacing: 0) {
                 if let errorText {
-                    Section {
-                        Label(errorText, systemImage: "exclamationmark.triangle")
-                            .font(DSFont.secondary)
-                            .foregroundStyle(DS.red)
-                            .dsFormRow()
-                    }
+                    Label(errorText, systemImage: "exclamationmark.triangle")
+                        .font(DSFont.secondary)
+                        .foregroundStyle(DS.red)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, DS.margin)
+                        .padding(.vertical, 6)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(DS.bg)
                 }
             }
             .scrollContentBackground(.hidden)
@@ -80,13 +89,14 @@ struct AddParcelSheet: View {
                     direction = .outgoing
                     number = "0000777888999D"
                     name = L("Zwrot do sklepu")
-                } else {
+                } else if !voiceOver {
                     numberFocused = true
                 }
             }
         }
         .presentationDetents([.large])
         .onChange(of: number) { _, value in
+            errorText = nil
             openSharedParcel(in: value)
         }
     }
@@ -104,27 +114,42 @@ struct AddParcelSheet: View {
         }
     }
 
+    private var directionPicker: some View {
+        Picker(L("Kierunek"), selection: $direction) {
+            Text(L("Odbieram")).tag(ParcelDirection.incoming)
+            Text(L("Wysyłam")).tag(ParcelDirection.outgoing)
+        }
+    }
+
     private var directionSection: some View {
         Section {
-            Picker(L("Kierunek"), selection: $direction) {
-                Text(L("Odbieram")).tag(ParcelDirection.incoming)
-                Text(L("Wysyłam")).tag(ParcelDirection.outgoing)
+            if expanded {
+                directionPicker.pickerStyle(.inline).dsFormRow()
+            } else {
+                directionPicker
+                    .pickerStyle(.segmented)
+                    .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+                    .listRowBackground(Color.clear)
             }
-            .pickerStyle(.segmented)
-            .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
-            .listRowBackground(Color.clear)
         }
+    }
+
+    private var entryLayout: AnyLayout {
+        expanded ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
     }
 
     private var numberSection: some View {
         Section {
-            HStack(spacing: 10) {
-                TextField(L("Numer przesyłki"), text: $number)
+            entryLayout {
+                TextField(L("Numer przesyłki"), text: $number, axis: expanded ? .vertical : .horizontal)
                     .font(.body.monospaced())
                     .textInputAutocapitalization(.characters)
                     .autocorrectionDisabled()
                     .focused($numberFocused)
                     .submitLabel(.done)
+                    .lineLimit(1...4)
+                    .privacySensitive()
+                    .accessibilityLabel(Text(L("Numer przesyłki")))
                 PasteButton(payloadType: String.self) { values in
                     let pasted: String = values.first ?? ""
                     DispatchQueue.main.async {
@@ -134,6 +159,7 @@ struct AddParcelSheet: View {
                 .labelStyle(.iconOnly)
                 .buttonBorderShape(.capsule)
                 .tint(DS.accentFill)
+                .frame(minWidth: 44, minHeight: 44)
             }
             .dsFormRow()
         } header: {
@@ -153,7 +179,7 @@ struct AddParcelSheet: View {
 
     private var carrierSection: some View {
         Section {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 76), spacing: 6)], spacing: 6) {
+            LazyVGrid(columns: [GridItem(expanded ? .flexible() : .adaptive(minimum: 76), spacing: 6)], spacing: 6) {
                 ForEach(Carrier.manualCarriers, id: \.self) { item in
                     carrierButton(item)
                 }
@@ -171,22 +197,31 @@ struct AddParcelSheet: View {
     private func carrierButton(_ item: Carrier) -> some View {
         let selected: Bool = carrier == item
         let suggested: Bool = candidates.contains(item)
+        let title = item == .other ? L("Inny") : item.displayName
+        let layout = expanded ? AnyLayout(HStackLayout(spacing: 10)) : AnyLayout(VStackLayout(spacing: 6))
         return Button {
             withMotion(motionEnabled) {
                 pickedCarrier = item
+                errorText = nil
             }
         } label: {
-            VStack(spacing: 6) {
+            layout {
                 CarrierIcon(carrier: item, size: 26)
-                Text(item == .other ? L("Inny") : item.displayName)
-                    .font(.caption2.weight(.medium))
+                    .accessibilityHidden(true)
+                Text(title)
+                    .font(expanded ? DSFont.bodyStrong : .caption2.weight(.medium))
                     .foregroundStyle(selected ? DS.text : DS.text2)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.75)
+                    .lineLimit(expanded ? nil : 1)
+                    .minimumScaleFactor(expanded ? 1 : 0.75)
+                    .multilineTextAlignment(.leading)
+                if expanded {
+                    Spacer(minLength: 0)
+                    if selected { Image(systemName: "checkmark") }
+                }
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 9)
-            .padding(.horizontal, 4)
+            .padding(.horizontal, expanded ? 12 : 4)
             .background {
                 RoundedRectangle(cornerRadius: DS.controlRadius, style: .continuous)
                     .fill(selected ? DS.fill : DS.surface)
@@ -197,7 +232,12 @@ struct AddParcelSheet: View {
             }
             .overlay(alignment: .topTrailing) {
                 // Kropka: przewoźnik pasuje do kształtu wpisanego numeru.
-                if suggested && !selected {
+                if selected && !expanded {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.caption)
+                        .foregroundStyle(DS.text)
+                        .padding(4)
+                } else if suggested && !selected {
                     Circle()
                         .fill(DS.accent)
                         .frame(width: 6, height: 6)
@@ -206,7 +246,8 @@ struct AddParcelSheet: View {
             }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(Text(item.displayName))
+        .accessibilityLabel(Text(title))
+        .accessibilityInputLabels([Text(title)])
         .accessibilityAddTraits(selected ? AccessibilityTraits.isSelected : AccessibilityTraits())
     }
 
@@ -237,21 +278,30 @@ struct AddParcelSheet: View {
     private var detailsSection: some View {
         Section {
             TextField(direction == .outgoing ? L("Nazwa, np. „Zwrot butów” (opcjonalnie)") : L("Nazwa, np. „Buty dla Ani” (opcjonalnie)"),
-                      text: $name)
+                      text: $name, axis: expanded ? .vertical : .horizontal)
+                .accessibilityLabel(Text(L("Nazwa paczki")))
+                .lineLimit(1...4)
                 .dsFormRow()
             if !store.profiles.isEmpty {
-                Picker(L("Numer telefonu"), selection: $profileID) {
-                    Text(L("Bez przypisania")).tag("")
-                    ForEach(store.profiles) { profile in
-                        Text(profile.displayName).tag(profile.id)
-                    }
+                if expanded {
+                    profilePicker.pickerStyle(.inline).dsFormRow()
+                } else {
+                    profilePicker.dsFormRow()
                 }
-                .tint(DS.text2)
-                .dsFormRow()
             }
         } header: {
             DSSectionLabel(title: L("Szczegóły"))
         }
+    }
+
+    private var profilePicker: some View {
+        Picker(L("Numer telefonu"), selection: $profileID) {
+            Text(L("Bez przypisania")).tag("")
+            ForEach(store.profiles) { profile in
+                Text(profile.displayName).tag(profile.id)
+            }
+        }
+        .tint(DS.text2)
     }
 
     private func add() {
@@ -279,7 +329,10 @@ struct AddParcelSheet: View {
             AppEnvironment.shared.askForNotificationsIfNeeded()
             dismiss()
         } catch {
-            errorText = message(for: error)
+            numberFocused = false
+            let failure = message(for: error)
+            errorText = failure
+            UIAccessibility.post(notification: .announcement, argument: failure)
         }
     }
 
@@ -295,6 +348,7 @@ struct AddParcelSheet: View {
 struct RenameSheet: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     let parcelID: String
     let currentName: String
@@ -307,7 +361,9 @@ struct RenameSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField(suggestion, text: $text)
+                    TextField(suggestion, text: $text, axis: typeSize >= .xxLarge ? .vertical : .horizontal)
+                        .accessibilityLabel(Text(L("Nazwa paczki")))
+                        .lineLimit(1...4)
                         .focused($focused)
                         .submitLabel(.done)
                         .onSubmit {
@@ -340,7 +396,7 @@ struct RenameSheet: View {
                 focused = true
             }
         }
-        .presentationDetents([.height(240)])
+        .presentationDetents(typeSize >= .xxLarge ? [.large] : [.height(240), .large])
     }
 
     private func save() {

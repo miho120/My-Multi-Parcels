@@ -462,8 +462,6 @@ Klucze API — opcjonalnie
 API-nøgler - valgfrit
 Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
 Nøglerne gemmes kun i nøgleringen på denne enhed.
-Kod %@
-Kode %@
 Kod QR
 QR-kode
 Kod QR z udostępnianą paczką
@@ -500,6 +498,8 @@ Konto przewoźnika
 Transportørkonto
 Kopia w pliku
 Sikkerhedskopi i fil
+Kopiuj
+Kopier
 Kopiuj adres e-mail
 Kopiér e-mailadresse
 Kopiuj kod
@@ -564,6 +564,8 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
 Lokalitet er blokeret af begrænsninger på denne enhed
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.
 Lokalitet er blokeret af begrænsninger på denne enhed. Brug afhentningskoden på pakkeboksens skærm.
+Maksymalna jasność
+Maksimal lysstyrke
 Mapa trasy w szczegółach
 Rutekort i detaljer
 Mapy Apple
@@ -592,6 +594,14 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 På den låste skærm: Hold en finger på skærmen, tryk på ”Tilpas”, og tilføj Multi Parcels-widgetten.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 Tilføj widgetten ”Pakker” på CarPlays widgetskærm. Den viser pakker til afhentning og på vej.
+Na południe o %@
+%@ mod syd
+Na północ o %@
+%@ mod nord
+Na wschód o %@
+%@ mod øst
+Na zachód o %@
+%@ mod vest
 Nadana
 Afsendt
 Nadana przez Ciebie
@@ -804,6 +814,8 @@ Odblokuj przez %@
 Lås op med %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Positionen er for upræcis (±%@). %@
+Oddal mapę
+Zoom ud på kortet
 Odebrana
 Afhentet
 Odebrana (zdalne otwarcie)
@@ -1094,6 +1106,8 @@ Przesuwa przykładową paczkę do następnego etapu
 Flytter eksempelpakken til næste trin
 Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
 Flyt kortet, eller tryk på et sted for at placere nålen. Cirklen er det område, hvor du får påmindelsen.
+Przesuń pinezkę
+Flyt nålen
 Przesyłka %@
 %@-forsendelse
 Przesyłka dotarła do sortowni
@@ -1124,6 +1138,8 @@ Przewoźników połączysz w zakładce Konta
 Transportører forbinder du under fanen Konti
 Przy wejściu do pasażu
 Ved indgangen til butikscentret
+Przybliż mapę
+Zoom ind på kortet
 Przybliż mapę, żeby ustawić pinezkę.
 Zoom ind for at placere nålen.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1216,6 +1232,8 @@ Sklep fotograficzny
 Fotobutik
 Sklep sportowy
 Sportsbutik
+Skopiowano
+Kopieret
 Skrytka
 Rum
 Skrytka %@

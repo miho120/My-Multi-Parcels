@@ -61,6 +61,15 @@ struct ProSettingsCard: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     let action: () -> Void
 
+    private var summary: String {
+        pro.hasPro ? L("Zarządzaj subskrypcją") : L("Więcej numerów, integracji i zapisanych miejsc")
+    }
+
+    private var titleLayout: AnyLayout {
+        typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+            : AnyLayout(HStackLayout(spacing: 6))
+    }
+
     var body: some View {
         Section {
             Button(action: action) {
@@ -69,20 +78,23 @@ struct ProSettingsCard: View {
                         AppMark(size: 44)
                     }
                     VStack(alignment: .leading, spacing: 5) {
-                        HStack(spacing: 6) {
+                        titleLayout {
                             Text(verbatim: "Multi Parcels")
                                 .font(DSFont.heading)
                             ProBadge()
                         }
-                        Text(pro.hasPro ? L("Zarządzaj subskrypcją") : L("Więcej numerów, integracji i zapisanych miejsc"))
+                        Text(summary)
                             .font(DSFont.secondary)
                             .foregroundStyle(DS.text2)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
-                    Spacer(minLength: 0)
-                    Image(systemName: "chevron.right")
-                        .font(DSFont.meta)
-                        .foregroundStyle(DS.text2)
-                        .accessibilityHidden(true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    if !typeSize.isAccessibilitySize {
+                        Image(systemName: "chevron.right")
+                            .font(DSFont.meta)
+                            .foregroundStyle(DS.text2)
+                            .accessibilityHidden(true)
+                    }
                 }
                 .foregroundStyle(DS.text)
                 .padding(.vertical, 6)
@@ -90,6 +102,9 @@ struct ProSettingsCard: View {
                 .accessibilityElement(children: .combine)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(Text(verbatim: "Multi Parcels Pro"))
+            .accessibilityValue(Text(summary))
+            .accessibilityInputLabels([Text(verbatim: "Multi Parcels Pro"), Text(verbatim: "Pro"), Text(summary)])
             .dsFormRow()
         }
     }
@@ -118,6 +133,10 @@ private struct PlanOffer: Identifiable {
 
     var rate: String {
         id.rate(displayPrice)
+    }
+
+    var billing: String {
+        hasTrial ? L("14 dni bezpłatnie, potem \(rate).") : rate
     }
 
     static func launch(plan: ProPlan, price: Decimal, currency: String,
@@ -151,6 +170,8 @@ struct ProPaywall: View {
     @State private var loading = true
     @State private var showsManagement = false
     @State private var status: String?
+    @AccessibilityFocusState private var statusFocused: Bool
+    @AccessibilityFocusState private var plansUnavailableFocused: Bool
 
     /// Funkcja, którą właśnie wybrano, pojawia się na początku listy korzyści.
     var feature: ProFeature? = nil
@@ -208,7 +229,7 @@ struct ProPaywall: View {
                     policies
                 }
                 .frame(maxWidth: 480)
-                .padding(.horizontal, 22)
+                .padding(.horizontal, typeSize.isAccessibilitySize ? 14 : 22)
                 .padding(.bottom, 24)
                 .frame(maxWidth: .infinity)
             }
@@ -316,6 +337,7 @@ struct ProPaywall: View {
         return VStack(spacing: 12) {
             if loading {
                 ProgressView()
+                    .accessibilityLabel(Text(verbatim: "Multi Parcels Pro"))
             } else if let choice = plans.first(where: { $0.id == selected }) ?? plans.first {
                 let monthly = plans.first { $0.id == .monthly }
                 if choice.promotion != nil {
@@ -333,7 +355,7 @@ struct ProPaywall: View {
                     planButton(plan, selected: plan.id == choice.id, saving: plan.saving(comparedTo: monthly))
                 }
                 VStack(spacing: 4) {
-                    Text(choice.hasTrial ? L("14 dni bezpłatnie, potem \(choice.rate).") : choice.rate)
+                    Text(choice.billing)
                         .font(DSFont.bodyStrong)
                     if choice.promotion != nil {
                         Text(L("Zachowasz tę cenę przy kolejnych odnowieniach."))
@@ -345,6 +367,7 @@ struct ProPaywall: View {
                         .foregroundStyle(DS.text2)
                 }
                 .padding(.top, 4)
+                .accessibilityElement(children: .combine)
                 Button(choice.hasTrial ? L("Wypróbuj za darmo przez 14 dni") : L("Subskrybuj Pro")) {
                     guard !isScreenshot else { return }
                     status = nil
@@ -358,19 +381,27 @@ struct ProPaywall: View {
                 }
                 .buttonStyle(ProActionStyle())
                 .disabled(pro.isBusy)
+                .opacity(pro.isBusy ? 0.55 : 1)
+                // Koszt musi być dostępny również przy bezpośrednim przejściu do przycisku.
+                .accessibilityValue(Text(choice.billing))
             } else {
                 Text(L("Nie udało się pobrać planów z App Store."))
                     .font(DSFont.body)
+                    .accessibilityFocused($plansUnavailableFocused)
+                    .onAppear { plansUnavailableFocused = true }
                 Button(L("Spróbuj ponownie")) { Task { await load() } }
                     .buttonStyle(ProActionStyle())
             }
             if pro.isBusy && !loading {
                 ProgressView()
+                    .accessibilityLabel(Text(verbatim: "App Store"))
             }
             if let status {
                 Text(status)
                     .font(DSFont.bodyStrong)
                     .foregroundStyle(DS.text)
+                    .accessibilityFocused($statusFocused)
+                    .task(id: status) { statusFocused = true }
             }
             footerLayout {
                 Button {
@@ -446,7 +477,10 @@ struct ProPaywall: View {
                 status = nil
             }
         } label: {
-            HStack(spacing: 12) {
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+                : AnyLayout(HStackLayout(spacing: 12))
+            layout {
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                     .font(.title3)
                     .foregroundStyle(selected ? DS.accent : DS.text2)
@@ -464,6 +498,7 @@ struct ProPaywall: View {
         .buttonStyle(.plain)
         .disabled(pro.isBusy)
         .accessibilityElement(children: .combine)
+        .accessibilityInputLabels([Text(plan.rate), Text(plan.displayPrice)])
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
@@ -512,6 +547,7 @@ private struct ProActionStyle: ButtonStyle {
             .font(DSFont.heading)
             .foregroundStyle(DS.bg)
             .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
             .frame(maxWidth: .infinity, minHeight: 52)

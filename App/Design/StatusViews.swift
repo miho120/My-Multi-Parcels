@@ -5,6 +5,7 @@ import ParcelAppCore
 /// Czteroetapowy pasek postępu: cztery cienkie odcinki, bieżący wyróżniony.
 struct StageTrack: View {
     @Environment(\.motionEnabled) private var motionEnabled
+    @Environment(\.dynamicTypeSize) private var typeSize
     let status: ParcelStatus
     var direction: ParcelDirection = .incoming
     var showsLabels: Bool = true
@@ -34,10 +35,23 @@ struct StageTrack: View {
         status.isProblem ? DS.red : DS.text
     }
 
+    private var currentLabel: String {
+        if status.isProblem || current < 0 { return status.label }
+        return labels[current]
+    }
+
     var body: some View {
-        HStack(alignment: .top, spacing: 4) {
-            ForEach(0..<4, id: \.self) { index in
-                segment(index)
+        VStack(alignment: .leading, spacing: 7) {
+            HStack(alignment: .top, spacing: 4) {
+                ForEach(0..<4, id: \.self) { index in
+                    segment(index)
+                }
+            }
+            if showsLabels && typeSize >= .xxLarge {
+                Text(currentLabel)
+                    .font(DSFont.bodyStrong)
+                    .foregroundStyle(tint)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .onAppear {
@@ -46,7 +60,7 @@ struct StageTrack: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(L("Postęp: \(status.label)")))
+        .accessibilityLabel(Text(L("Postęp: \(currentLabel)")))
     }
 
     private func segment(_ index: Int) -> some View {
@@ -55,13 +69,13 @@ struct StageTrack: View {
         return VStack(alignment: .leading, spacing: 7) {
             Capsule()
                 .fill(reached ? (isCurrent ? tint : DS.text3) : DS.fillStrong)
-                .frame(height: 3)
-            if showsLabels {
+                .frame(height: isCurrent ? 6 : 3)
+                .frame(height: 6)
+            if showsLabels && typeSize < .xxLarge {
                 Text(labels[index])
                     .font(isCurrent ? Font.caption2.weight(.semibold) : Font.caption2.weight(.medium))
                     .foregroundStyle(isCurrent ? DS.text : (index < current ? DS.text3 : DS.text4))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.75)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -79,19 +93,22 @@ struct ShimmerBar: View {
             .fill(DS.fill)
             .frame(height: height)
             .overlay {
-                GeometryReader { proxy in
-                    LinearGradient(colors: [Color.clear, DS.text.opacity(0.12), Color.clear],
-                                   startPoint: .leading, endPoint: .trailing)
-                        .frame(width: proxy.size.width * 0.5)
-                        .offset(x: proxy.size.width * phase)
+                if motionEnabled {
+                    GeometryReader { proxy in
+                        LinearGradient(colors: [Color.clear, DS.text.opacity(0.12), Color.clear],
+                                       startPoint: .leading, endPoint: .trailing)
+                            .frame(width: proxy.size.width * 0.5)
+                            .offset(x: proxy.size.width * phase)
+                    }
+                    .clipShape(RoundedRectangle(cornerRadius: height / 2, style: .continuous))
+                    .onAppear {
+                        phase = -1
+                        withAnimation(.linear(duration: 1.3).repeatForever(autoreverses: false)) {
+                            phase = 1.2
+                        }
+                    }
                 }
-                .clipShape(RoundedRectangle(cornerRadius: height / 2, style: .continuous))
             }
-            .onAppear {
-                guard motionEnabled else { return }
-                withAnimation(.linear(duration: 1.3).repeatForever(autoreverses: false)) {
-                    phase = 1.2
-                }
-            }
+            .accessibilityHidden(true)
     }
 }

@@ -4,6 +4,9 @@ import ParcelAppCore
 
 /// Nagłówek szczegółów: linia identyfikatora, znak przewoźnika z nazwą paczki i chipy właściwości.
 struct DetailHeader: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.motionEnabled) private var motionEnabled
+    @Environment(\.redactionReasons) private var redaction
     let detail: ParcelDetailModel
 
     private struct ChipItem: Identifiable {
@@ -47,8 +50,10 @@ struct DetailHeader: View {
             idLine
             HStack(alignment: .center, spacing: 12) {
                 CarrierIcon(carrier: detail.carrier, size: 40)
+                    .accessibilityHidden(true)
                 Text(detail.title)
                     .font(DSFont.title)
+                    .accessibilityAddTraits(.isHeader)
                     .foregroundStyle(DS.text)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -58,7 +63,7 @@ struct DetailHeader: View {
                 Text(value)
                     .font(DSFont.body)
                     .foregroundStyle(detail.isUrgent ? DS.red : DS.text2)
-                    .contentTransition(.numericText())
+                    .contentTransition(motionEnabled ? .numericText() : .identity)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -72,15 +77,20 @@ struct DetailHeader: View {
             Text(idText)
                 .font(DSFont.metaMono)
                 .foregroundStyle(DS.text3)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : 0.7)
+                .privacySensitive()
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(detail.carrier.displayName))
+        .accessibilityValue(Text(verbatim: redaction.contains(.privacy) ? "" : (number ?? "")).speechSpellsOutCharacters())
     }
 
     private var chips: some View {
-        FlowLayout(spacing: 8, lineSpacing: 8) {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(FlowLayout(spacing: 8, lineSpacing: 8))
+        return layout {
             PropertyChip {
                 StatusRing(status: detail.status, direction: detail.direction, size: 15)
                 Text(detail.statusText)
@@ -125,6 +135,7 @@ struct DetailHeader: View {
 
 /// Termin dostawy paczki w drodze: duża data i przebieg trasy.
 struct DeliverySummaryCard: View {
+    @Environment(\.motionEnabled) private var motionEnabled
     let caption: String
     let value: String
     var routeText: String?
@@ -137,17 +148,18 @@ struct DeliverySummaryCard: View {
             Text(value)
                 .font(Font.title2.weight(.semibold))
                 .foregroundStyle(DS.text)
-                .contentTransition(.numericText())
+                .contentTransition(motionEnabled ? .numericText() : .identity)
                 .fixedSize(horizontal: false, vertical: true)
             if let routeText {
                 Text(routeText)
                     .font(DSFont.secondary)
                     .foregroundStyle(DS.text2)
-                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .dsCard()
+        .accessibilityElement(children: .combine)
     }
 }

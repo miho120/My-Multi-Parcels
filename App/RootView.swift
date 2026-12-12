@@ -9,6 +9,10 @@ struct RootView: View {
     @Environment(AppSession.self) private var session
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var reduceMotion: Bool { systemReduceMotion || store.settings.reduceMotion }
 
     private var colorScheme: ColorScheme? {
         switch store.settings.theme {
@@ -24,6 +28,7 @@ struct RootView: View {
             tabs
                 // Zmiana języka przebudowuje wszystkie ekrany — teksty powstają przy rysowaniu widoku.
                 .id(session.language)
+                .accessibilityHidden(session.lock.isCovered)
             if session.lock.isCovered {
                 // Zasłona w samym widoku działa od pierwszej klatki; osobne okno (LockWindow) przykrywa też arkusze.
                 LockScreen()
@@ -35,8 +40,6 @@ struct RootView: View {
         .tint(DS.text)
         .preferredColorScheme(colorScheme)
         .environment(\.locale, Locale(identifier: session.language.localeIdentifier))
-        .environment(\.motionEnabled, !(store.settings.reduceMotion || systemReduceMotion))
-        .environment(\.hapticsEnabled, store.settings.hapticsEnabled)
         .task {
             AppEnvironment.shared.demoDirector?.start(initialScreen: AppEnvironment.shared.launch.screen,
                                                       orientation: AppEnvironment.shared.launch.orientation)
@@ -71,6 +74,15 @@ struct RootView: View {
         } message: {
             Text(session.notice ?? "")
         }
+        // Ustawienia obejmują też samouczek i otwierane nad zakładkami arkusze.
+        .environment(\.motionEnabled, !reduceMotion)
+        .environment(\.hapticsEnabled, store.settings.hapticsEnabled)
+        .transaction { transaction in
+            if reduceMotion {
+                transaction.animation = nil
+                transaction.disablesAnimations = true
+            }
+        }
     }
 
     private var tabs: some View {
@@ -88,7 +100,7 @@ struct RootView: View {
                 SettingsScreen()
             }
         }
-        .tabBarMinimizeBehavior(.onScrollDown)
+        .tabBarMinimizeBehavior(reduceMotion || voiceOver || typeSize.isAccessibilitySize ? .never : .onScrollDown)
     }
 
     private var noticeBinding: Binding<Bool> {

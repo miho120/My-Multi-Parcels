@@ -39,6 +39,7 @@ struct ShareParcelSheet: View {
     @Environment(AppRouter.self) private var router
     @Environment(\.dismiss) private var dismiss
 
+    @Environment(\.dynamicTypeSize) private var typeSize
     let parcelID: String
 
     @State private var includesCode: Bool = true
@@ -121,7 +122,10 @@ struct ShareParcelSheet: View {
                     Toggle(isOn: $includesCode) {
                         Label(L("Dołącz kod odbioru"), systemImage: "key")
                             .labelStyle(DSRowLabelStyle())
+                            .fixedSize(horizontal: false, vertical: true)
                     }
+                    .accessibilityHint(Text(L("Kto ma kod odbioru, może odebrać paczkę. Wysyłaj go tylko zaufanej osobie.")))
+                    .padding(.vertical, typeSize.isAccessibilitySize ? 10 : 0)
                     .padding(.horizontal, 16)
                     .frame(minHeight: 48)
                 }
@@ -132,7 +136,11 @@ struct ShareParcelSheet: View {
                     Toggle(isOn: $includesPhone) {
                         Label(L("Dołącz mój numer: \(PhoneNumber.formatted(phone))"), systemImage: "phone")
                             .labelStyle(DSRowLabelStyle())
+                            .fixedSize(horizontal: false, vertical: true)
                     }
+                    .privacySensitive()
+                    .accessibilityHint(Text(L("Twój numer będzie etykietą tej paczki na liście drugiej osoby.")))
+                    .padding(.vertical, typeSize.isAccessibilitySize ? 10 : 0)
                     .padding(.horizontal, 16)
                     .frame(minHeight: 48)
                 }
@@ -163,7 +171,8 @@ struct ShareParcelSheet: View {
                 }
                 .buttonStyle(DSButtonStyle(kind: .primary, height: 50))
             }
-            HStack(spacing: 10) {
+            let layout = typeSize >= .xxLarge ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
+            layout {
                 ShareLink(item: ParcelShareCodec.text(for: shared, now: Date())) {
                     Label(L("Jako tekst"), systemImage: "text.bubble")
                 }
@@ -210,6 +219,7 @@ struct ShareParcelSheet: View {
 
 /// Opis udostępnianej paczki: przewoźnik, nazwa, status, punkt, termin — taki sam u nadawcy i u odbiorcy.
 struct SharedParcelSummary: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let parcel: SharedParcel
     /// U odbiorcy pokazujemy kod; u nadawcy wystarczy przełącznik „Dołącz kod odbioru”.
     var showsCode: Bool = true
@@ -222,28 +232,34 @@ struct SharedParcelSummary: View {
                     Text(parcel.name?.nilIfBlank ?? parcel.sender?.nilIfBlank ?? parcel.carrier.displayName)
                         .font(DSFont.rowTitleStrong)
                         .foregroundStyle(DS.text)
-                        .lineLimit(2)
-                    StatusLabel(status: parcel.status, text: statusText)
-                        .font(DSFont.body)
-                        .foregroundStyle(DS.text2)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                    HStack(spacing: 6) {
+                        StatusRing(status: parcel.status, size: 15)
+                            .accessibilityHidden(true)
+                        Text(statusText)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .font(DSFont.body)
+                    .foregroundStyle(DS.text2)
                 }
                 Spacer(minLength: 0)
             }
             VStack(alignment: .leading, spacing: 10) {
                 if let phone = parcel.phone {
-                    fact("person", L("Od"), PhoneNumber.formatted(phone))
+                    fact("person", L("Od"), PhoneNumber.formatted(phone), identifier: phone)
                 }
                 if let point = parcel.pickupPoint, !point.isEmpty {
                     fact("mappin.and.ellipse", L("Punkt odbioru"),
                          [point.name?.nilIfBlank, point.addressLine].compactMap { $0 }.joined(separator: ", "))
                 }
                 if showsCode, let code = parcel.pickupCode?.nilIfBlank {
-                    fact("key", L("Kod odbioru"), CodeFormat.spaced(code), mono: true)
+                    fact("key", L("Kod odbioru"), CodeFormat.spaced(code), identifier: code)
                 }
                 if let deadline = parcel.pickupDeadline {
                     fact("clock", L("Termin"), DayFormatter().pickupDeadline(deadline, now: Date()))
                 }
-                fact("number", L("Numer przesyłki"), CodeFormat.grouped(parcel.number), mono: true)
+                fact("number", L("Numer przesyłki"), CodeFormat.grouped(parcel.number), identifier: parcel.number)
             }
         }
         .padding(16)
@@ -255,21 +271,35 @@ struct SharedParcelSummary: View {
         LT(parcel.statusText?.nilIfBlank ?? StatusNormalizer.sourceLabel(for: parcel.status))
     }
 
-    private func fact(_ symbol: String, _ label: String, _ value: String, mono: Bool = false) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Image(systemName: symbol)
-                .font(DSFont.secondary)
-                .foregroundStyle(DS.text3)
-                .frame(width: 20)
-            Text(label)
-                .font(DSFont.body)
-                .foregroundStyle(DS.text3)
-            Spacer(minLength: 8)
-            Text(value)
-                .font(mono ? DSFont.mono : DSFont.body)
-                .foregroundStyle(DS.text)
-                .multilineTextAlignment(.trailing)
-                .fixedSize(horizontal: false, vertical: true)
+    private func fact(_ symbol: String, _ label: String, _ value: String, identifier: String? = nil) -> some View {
+        let stacked = typeSize >= .xxLarge
+        let layout = stacked
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 10))
+        return layout {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                Image(systemName: symbol)
+                    .font(DSFont.secondary)
+                    .frame(width: typeSize.isAccessibilitySize ? nil : 20)
+                    .accessibilityHidden(true)
+                Text(label)
+                    .font(DSFont.body)
+            }
+            .foregroundStyle(DS.text3)
+            if !stacked { Spacer(minLength: 8) }
+            Group {
+                if let identifier {
+                    Text(value)
+                        .font(DSFont.mono)
+                        .parcelIdentifier(identifier)
+                } else {
+                    Text(value)
+                        .font(DSFont.body)
+                }
+            }
+            .foregroundStyle(DS.text)
+            .multilineTextAlignment(stacked ? .leading : .trailing)
+            .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)
     }

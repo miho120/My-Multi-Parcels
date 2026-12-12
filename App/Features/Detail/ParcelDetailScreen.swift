@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import ParcelKit
 import ParcelAppCore
 
@@ -8,6 +9,7 @@ struct ParcelDetailScreen: View {
     @Environment(AppRouter.self) private var router
     @Environment(\.motionEnabled) private var motionEnabled
 
+    @Environment(\.dynamicTypeSize) private var typeSize
     let parcelID: String
 
     @State private var showsRename: Bool = false
@@ -19,7 +21,7 @@ struct ParcelDetailScreen: View {
 
     /// Dwie kolumny kart, gdy szczegóły mają dość miejsca (iPad w poziomie, otwarty iPhone Duo bez listy).
     private var usesTwoColumns: Bool {
-        availableWidth >= DSLayout.detailTwoColumnMinWidth
+        !typeSize.isAccessibilitySize && availableWidth >= DSLayout.detailTwoColumnMinWidth
     }
 
     var body: some View {
@@ -143,7 +145,9 @@ struct ParcelDetailScreen: View {
     private func header(_ detail: ParcelDetailModel) -> some View {
         DetailHeader(detail: detail)
             .overlay {
-                ConfettiBurst(trigger: celebration)
+                if motionEnabled {
+                    ConfettiBurst(trigger: celebration)
+                }
             }
     }
 
@@ -278,17 +282,19 @@ struct ParcelDetailScreen: View {
         .dsCard()
     }
 
+    private var optionLayout: AnyLayout {
+        typeSize >= .xxLarge
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(spacing: 12))
+    }
+
     private func notificationRow(_ detail: ParcelDetailModel) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: detail.notificationsEffective ? "bell" : "bell.slash")
+        optionLayout {
+            Label(L("Powiadomienia"), systemImage: detail.notificationsEffective ? "bell" : "bell.slash")
+                .labelStyle(DSRowLabelStyle())
                 .font(DSFont.body)
-                .foregroundStyle(DS.text3)
-                .frame(width: 22)
-                .contentTransition(.symbolEffect(.replace))
-            Text(L("Powiadomienia"))
-                .font(DSFont.body)
-                .foregroundStyle(DS.text)
-            Spacer()
+                .accessibilityHidden(true)
+            if typeSize < .xxLarge { Spacer() }
             Picker(L("Powiadomienia"), selection: notificationBinding(detail)) {
                 Text(L("Jak dla numeru")).tag(NotificationMode.inherit)
                 Text(L("Włączone")).tag(NotificationMode.on)
@@ -297,8 +303,11 @@ struct ParcelDetailScreen: View {
             .labelsHidden()
             .pickerStyle(.menu)
             .tint(DS.text2)
-            .fixedSize()
+            .fixedSize(horizontal: typeSize < .xxLarge, vertical: true)
+            .accessibilityLabel(Text(L("Powiadomienia")))
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, typeSize >= .xxLarge ? 10 : 0)
         .padding(.leading, 16)
         .padding(.trailing, 6)
         .frame(minHeight: 48)
@@ -306,15 +315,12 @@ struct ParcelDetailScreen: View {
 
     /// Paczkę dodaną ręcznie można przypisać do jednego z numerów (etykieta i powiadomienia tego numeru).
     private func profileRow(_ detail: ParcelDetailModel) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: "phone")
+        optionLayout {
+            Label(L("Numer telefonu"), systemImage: "phone")
+                .labelStyle(DSRowLabelStyle())
                 .font(DSFont.body)
-                .foregroundStyle(DS.text3)
-                .frame(width: 22)
-            Text(L("Numer telefonu"))
-                .font(DSFont.body)
-                .foregroundStyle(DS.text)
-            Spacer()
+                .accessibilityHidden(true)
+            if typeSize < .xxLarge { Spacer() }
             Picker(L("Numer telefonu"), selection: profileBinding(detail)) {
                 Text(L("Bez przypisania")).tag("")
                 ForEach(store.profiles) { profile in
@@ -324,8 +330,11 @@ struct ParcelDetailScreen: View {
             .labelsHidden()
             .pickerStyle(.menu)
             .tint(DS.text2)
-            .fixedSize()
+            .fixedSize(horizontal: typeSize < .xxLarge, vertical: true)
+            .accessibilityLabel(Text(L("Numer telefonu")))
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, typeSize >= .xxLarge ? 10 : 0)
         .padding(.leading, 16)
         .padding(.trailing, 6)
         .frame(minHeight: 48)
@@ -400,7 +409,7 @@ struct ActionRow: View {
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) {
+        Button(role: isDestructive ? .destructive : nil, action: action) {
             ActionRowLabel(title: title, symbol: symbol, isDestructive: isDestructive)
         }
         .buttonStyle(.plain)
@@ -408,6 +417,7 @@ struct ActionRow: View {
 }
 
 struct ActionRowLabel: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let title: String
     let symbol: String
     var isDestructive: Bool = false
@@ -418,8 +428,10 @@ struct ActionRowLabel: View {
             Image(systemName: symbol)
                 .font(DSFont.body)
                 .foregroundStyle(isDestructive ? DS.red : DS.text3)
-                .frame(width: 22)
+                .frame(width: typeSize.isAccessibilitySize ? nil : 22)
+                .accessibilityHidden(true)
             Text(title)
+                .fixedSize(horizontal: false, vertical: true)
                 .font(DSFont.body)
                 .foregroundStyle(isDestructive ? DS.red : DS.text)
             Spacer()
@@ -427,8 +439,10 @@ struct ActionRowLabel: View {
                 Image(systemName: trailingSymbol)
                     .font(Font.caption.weight(.semibold))
                     .foregroundStyle(DS.text4)
+                    .accessibilityHidden(true)
             }
         }
+        .padding(.vertical, typeSize.isAccessibilitySize ? 10 : 0)
         .padding(.horizontal, 16)
         .frame(minHeight: 48)
         .contentShape(Rectangle())
@@ -437,6 +451,8 @@ struct ActionRowLabel: View {
 
 /// Dane przesyłki: nadawca, numer, rozmiar… Etykieta po lewej, wartość po prawej; dotknięcie kopiuje wartość.
 struct FactsList: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.motionEnabled) private var motionEnabled
     let facts: [DetailFact]
     @State private var copiedID: String?
 
@@ -463,40 +479,57 @@ struct FactsList: View {
                 factLabel(fact)
             }
             .buttonStyle(.plain)
+            .accessibilityInputLabels([Text(fact.label), Text(copyTitle(fact))])
         } else {
             factLabel(fact)
         }
     }
 
+    private func copyTitle(_ fact: DetailFact) -> String {
+        if fact.id == "number", fact.label == L("Numer przesyłki") { return L("Kopiuj numer przesyłki") }
+        return L("Kopiuj") + " " + fact.label
+    }
+
     private func factLabel(_ fact: DetailFact) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
+        let stacked = typeSize >= .xxLarge
+        let layout = stacked
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 12))
+        return layout {
             Text(fact.label)
                 .font(DSFont.body)
                 .foregroundStyle(DS.text3)
-                .lineLimit(1)
-                .layoutPriority(1)
-            Spacer(minLength: 12)
-            Text(fact.id == "number" ? CodeFormat.grouped(fact.value) : fact.value)
-                .font(fact.isCopyable ? DSFont.mono : Font.subheadline.weight(.medium))
-                .foregroundStyle(DS.text)
-                .multilineTextAlignment(.trailing)
-                // Numery i telefony zostają w jednym wierszu — długi numer się zwęża, zamiast łamać.
-                .lineLimit(fact.isCopyable ? 1 : 3)
-                .minimumScaleFactor(fact.isCopyable ? 0.6 : 1)
-            if fact.isCopyable {
-                Image(systemName: copiedID == fact.id ? "checkmark" : "doc.on.doc")
-                    .font(DSFont.meta)
-                    .foregroundStyle(copiedID == fact.id ? DS.green : DS.text4)
-                    .contentTransition(.symbolEffect(.replace))
+                .accessibilityLabel(Text(fact.isCopyable ? copyTitle(fact) : fact.label))
+            if !stacked { Spacer(minLength: 12) }
+            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                if fact.isCopyable {
+                    Text(fact.id == "number" ? CodeFormat.grouped(fact.value) : fact.value)
+                        .font(DSFont.mono)
+                        .parcelIdentifier(fact.value)
+                    Image(systemName: copiedID == fact.id ? "checkmark" : "doc.on.doc")
+                        .font(DSFont.meta)
+                        .foregroundStyle(copiedID == fact.id ? DS.green : DS.text4)
+                        .contentTransition(motionEnabled ? .symbolEffect(.replace) : .identity)
+                        .accessibilityHidden(true)
+                } else {
+                    Text(fact.value)
+                        .font(Font.subheadline.weight(.medium))
+                }
             }
+            .foregroundStyle(DS.text)
+            .multilineTextAlignment(stacked ? .leading : .trailing)
+            .fixedSize(horizontal: false, vertical: true)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.vertical, 12)
         .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
     }
 
     private func copy(_ fact: DetailFact) {
         guard fact.isCopyable else { return }
         UIPasteboard.general.string = fact.value
+        UIAccessibility.post(notification: .announcement, argument: L("Skopiowano"))
         copiedID = fact.id
         Task {
             try? await Task.sleep(for: .seconds(1.5))
@@ -525,6 +558,7 @@ struct ConfettiBurst: View {
             }
         }
         .allowsHitTesting(false)
+        .accessibilityHidden(true)
         .onChange(of: trigger) { _, _ in
             fire()
         }
