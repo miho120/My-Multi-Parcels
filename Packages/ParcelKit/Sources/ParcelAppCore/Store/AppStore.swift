@@ -88,8 +88,18 @@ public enum StoreError: Error, Equatable, CustomStringConvertible {
     }
 }
 
+// JVM obsługuje główny wątek Androida własną pętlą zdarzeń. Zadania magazynu
+// w bibliotece JNI wymagają seryjnego wykonawcy niezależnego od tej pętli.
+#if os(Android) || PARCEL_JNI
+@globalActor public actor ParcelStoreActor {
+    public static let shared = ParcelStoreActor()
+}
+#else
+public typealias ParcelStoreActor = MainActor
+#endif
+
 /// Główny magazyn stanu aplikacji: numery, konta, paczki, ustawienia i gotowa do wyświetlenia lista.
-@MainActor
+@ParcelStoreActor
 @Observable
 public final class AppStore {
     // MARK: Stan obserwowany przez widoki
@@ -1102,7 +1112,7 @@ public final class AppStore {
         // zostawiłyby w systemie przypomnienia z obu stanów, więc każdy następny czeka na poprzedni
         // i układa plan z danych aktualnych w chwili, gdy przychodzi jego kolej.
         let previous = reminderUpdate
-        let update = Task { @MainActor [weak self] in
+        let update = Task { @ParcelStoreActor [weak self] in
             await previous?.value
             await self?.planRemindersAndBadge()
         }

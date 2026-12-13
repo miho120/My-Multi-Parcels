@@ -1,0 +1,14 @@
+{
+  "title": "Multi Parcels – pakkesporing",
+  "shortDescription": "Find din hentekode, og se hvor og hvornår du skal hente pakken",
+  "releaseNotes": "Spor pakker, du sender og modtager, på telefon og tablet. Få en påmindelse, når det er tid til at hente en pakke.",
+  "subscription": {
+    "title": "Multi Parcels Pro",
+    "benefits": [
+      "Flere telefonnumre",
+      "Flere konti hos transportører",
+      "Op til 8 gemte steder"
+    ],
+    "description": "Tilføj flere telefonnumre og konti hos transportører. Få påmindelser ved op til otte steder, du selv vælger."
+  }
+}

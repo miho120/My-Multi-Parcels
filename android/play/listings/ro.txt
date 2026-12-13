@@ -1,0 +1,17 @@
+Urmăriți coletele mai multor curieri într-o listă. Vedeți codurile de ridicare și primiți mementouri lângă locker sau într-un loc ales. Aplicația este făcută pentru coletele din Polonia.
+
+• Urmărire automată a coletelor din conturile de transportator
+• Urmărire după numărul coletului, când nu aveți cont la transportator
+• Coletele trimise și retururile, alături de cele pe care le primiți
+• Notificare la fiecare schimbare de status a coletului
+• Reamintire înainte să expire termenul de ridicare
+• Partajarea unui colet cu altcineva – cu sau fără codul de ridicare
+
+Pentru mementouri în apropierea unui punct de ridicare sau a unui loc salvat, aplicația are nevoie de acces la locație în fundal.
+
+În versiunea gratuită puteți adăuga un număr de telefon și până la trei conturi de curier. Sunt incluse mementourile la punctele de ridicare și un loc salvat.
+
+Multi Parcels Pro
+Adăugați mai multe numere de telefon și conturi de curier. Primiți mementouri în până la opt locuri alese de dumneavoastră. Abonamentul Pro este opțional. Dacă sunteți eligibil, îl puteți încerca gratuit timp de 14 zile. Apoi abonamentul se reînnoiește automat, iar Google Play percepe tariful lunar sau anual al planului ales. Pentru a evita următoarea plată, anulați abonamentul în Google Play înainte de sfârșitul perioadei de probă sau al perioadei curente.
+
+Multi Parcels este o aplicație independentă.

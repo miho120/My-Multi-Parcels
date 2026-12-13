@@ -1,0 +1,4 @@
+<resources>
+    <string name="refresh">Actualiser les colis</string>
+    <string name="add">Ajouter un colis</string>
+</resources>

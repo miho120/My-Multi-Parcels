@@ -1,0 +1,16 @@
+{
+  "title": "Multi Parcels – śledź paczki",
+  "shortDescription": "Sprawdź, co już czeka w automacie, gdzie odebrać paczkę i ile masz czasu",
+  "releaseNotes": "Śledź przesyłki na telefonie i tablecie. Przeglądaj paczki odbierane i wysłane, sprawdzaj kody odbioru i ustaw przypomnienia.",
+  "subscription": {
+    "title": "Multi Parcels Pro",
+    "benefits": ["Kolejne numery telefonu", "Więcej kont przewoźników", "Do 8 zapisanych miejsc"],
+    "description": "Śledź przesyłki z wielu numerów telefonu i kont przewoźników. Wybierz do ośmiu miejsc, w których chcesz dostać przypomnienie."
+  },
+  "alt": {
+    "01-list": "Lista paczek z nazwami przewoźników, statusem i terminami odbioru.",
+    "02-detail": "Szczegóły wybranej przesyłki z historią zmian statusu.",
+    "03-accounts": "Numery telefonu i przypisane do nich konta przewoźników.",
+    "04-settings": "Ustawienia powiadomień, przypomnień i wyglądu aplikacji."
+  }
+}

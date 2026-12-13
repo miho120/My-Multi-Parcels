@@ -1,0 +1,17 @@
+Siga encomendas de várias transportadoras numa lista. Consulte os códigos de recolha e receba lembretes perto do cacifo ou do local escolhido. A aplicação foi feita a pensar nas encomendas na Polónia.
+
+• Seguimento automático de encomendas a partir das contas das transportadoras
+• Seguimento por número, quando não tem conta na transportadora
+• Encomendas enviadas e devoluções ao lado das que recebe
+• Notificação a cada alteração de estado da encomenda
+• Lembrete antes de o prazo de recolha terminar
+• Partilha de uma encomenda com outra pessoa – com ou sem o código de recolha
+
+Os lembretes perto de um ponto de recolha ou de um local guardado requerem acesso à localização em segundo plano.
+
+A versão gratuita inclui um número de telefone, até três contas de transportadoras, lembretes nos pontos de recolha e um local guardado.
+
+Multi Parcels Pro
+Associe mais números de telefone e contas de transportadoras. Receba lembretes de recolha em até oito locais à sua escolha. A subscrição Pro é opcional. Se cumprir os requisitos, pode experimentar o Pro gratuitamente durante 14 dias. Depois, a subscrição é renovada automaticamente e o Google Play cobra a mensalidade ou anuidade do plano escolhido. Para evitar a próxima cobrança, cancele a subscrição no Google Play antes do fim do período experimental ou do período em curso.
+
+O Multi Parcels é uma aplicação independente.

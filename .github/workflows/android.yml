@@ -1,0 +1,197 @@
+name: Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'claude/android*']
+    paths:
+      - 'android/**'
+      - 'Packages/ParcelKit/**'
+      - 'Shared/Logos.xcassets/**'
+      - 'App/Resources/Assets.xcassets/AppIcon.appiconset/**'
+      - 'AppStore/product/header.png'
+      - 'AppStore/site/android/**'
+      - 'Localization/*.json'
+      - '.github/workflows/android*.yml'
+  pull_request:
+    paths: ['android/**', 'Packages/ParcelKit/**', '.github/workflows/android*.yml']
+permissions:
+  contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  native:
+    if: github.event_name != 'pull_request' || !startsWith(github.head_ref, 'claude/android') || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        id: libs
+        with:
+          path: android/app/src/main/jniLibs
+          key: parcel-native-3-${{ hashFiles('android/native/**', 'Packages/ParcelKit/Package.swift', 'Packages/ParcelKit/Sources/**') }}
+      - name: Swift i JNI
+        if: steps.libs.outputs.cache-hit != 'true'
+        run: bash android/native/build.sh test
+      - name: ARM64 i x86_64
+        if: steps.libs.outputs.cache-hit != 'true'
+        run: bash android/native/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parcel-native
+          path: android/app/src/main/jniLibs/
+          retention-days: 1
+          if-no-files-found: error
+
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    needs: native
+    outputs:
+      signed: ${{ steps.signing.outputs.signed }}
+    env:
+      PLAY_LICENSE_KEY: ${{ vars.PLAY_LICENSE_KEY }}
+      ANDROID_AUTO: ${{ vars.ANDROID_AUTO }}
+      ANDROID_VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: parcel-native
+          path: android/app/src/main/jniLibs
+      - name: Pakiety SDK i środowisko JDK
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/wrapper
+            ~/.gradle/caches/modules-2
+          key: parcel-android-2-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle/wrapper/**') }}
+      - name: Testy i pakiet do testów interfejsu
+        run: |
+          python3 -m unittest discover -s android/play
+          python3 android/i18n/translate.py --check
+          python3 android/play/play.py check
+          cd android
+          ./gradlew --max-workers=3 testDebugUnitTest assembleDebug assembleDebugAndroidTest
+          python3 native/verify_apk.py app/build/outputs/apk/debug/app-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-test
+          path: android/app/build/outputs/apk/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Pakiet AAB
+        id: signing
+        env:
+          STORE: ${{ github.ref == 'refs/heads/main' && secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 || '' }}
+          ANDROID_UPLOAD_KEY_ALIAS: ${{ github.ref == 'refs/heads/main' && secrets.ANDROID_UPLOAD_KEY_ALIAS || '' }}
+          ANDROID_UPLOAD_KEY_PASSWORD: ${{ github.ref == 'refs/heads/main' && secrets.ANDROID_UPLOAD_KEY_PASSWORD || '' }}
+          ANDROID_UPLOAD_STORE_PASSWORD: ${{ github.ref == 'refs/heads/main' && secrets.ANDROID_UPLOAD_STORE_PASSWORD || '' }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$STORE" ]]; then
+            umask 077
+            export ANDROID_UPLOAD_KEYSTORE="$RUNNER_TEMP/upload.p12"
+            trap 'rm -f "$ANDROID_UPLOAD_KEYSTORE"' EXIT
+            printf '%s' "$STORE" | base64 --decode > "$ANDROID_UPLOAD_KEYSTORE"
+            unset STORE
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+          cd android
+          ./gradlew --max-workers=3 bundleRelease
+          if [[ -n "${ANDROID_UPLOAD_KEYSTORE:-}" ]]; then
+            jarsigner -verify app/build/outputs/bundle/release/app-release.aab | grep -F 'jar verified'
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.signing.outputs.signed == 'true' && 'android-release' || 'android-unsigned' }}
+          path: android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+      - name: Lint
+        run: cd android && ./gradlew lintDebug --max-workers=3
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-reports
+          path: android/app/build/reports/
+          retention-days: 7
+
+  devices:
+    runs-on: ubuntu-24.04
+    needs: build
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-test
+          path: android/app/build/outputs/apk
+      - name: Telefony i tablety
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$PATH"
+          sudo chmod 666 /dev/kvm
+          image="system-images;android-35;google_apis;x86_64"
+          sdkmanager "emulator" "$image"
+          # Recent command line tools use the XDG directory while the emulator
+          # still searches ~/.android. Give both the same explicit AVD path.
+          export ANDROID_USER_HOME="$HOME/.android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          avd="$ANDROID_AVD_HOME/parcels.avd"
+          echo no | avdmanager create avd --force --name parcels --path "$avd" --package "$image" --device pixel_6
+          test -s "$avd/config.ini"
+          printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-35\n' "$avd" > "$ANDROID_AVD_HOME/parcels.ini"
+          emulator -list-avds | grep -Fx parcels
+          adb start-server
+          emulator -avd parcels -no-window -no-snapshot -no-boot-anim -no-audio -no-metrics -gpu swiftshader -camera-back none -camera-front none -memory 3072 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          pid=$!
+          trap 'adb emu kill || true' EXIT
+          timeout 360 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do kill -0 "$1" || exit 1; sleep 2; done' _ "$pid"
+          adb shell input keyevent 82
+          bash android/ci/device.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-qa
+          path: |
+            build/raw/
+            build/qa/
+          retention-days: 7
+      - if: failure()
+        run: tail -60 "$RUNNER_TEMP/emulator.log" || true
+      - name: Karta Google Play
+        run: |
+          if ! command -v convert && ! command -v magick; then
+            sudo apt-get update -qq
+            sudo apt-get install -y imagemagick
+          fi
+          bash android/play/materials.sh build/raw build/android-screenshots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-screenshots
+          path: build/android-screenshots/
+          if-no-files-found: error
+  publish:
+    needs: [build, devices]
+    if: github.ref == 'refs/heads/main' && vars.GOOGLE_PLAY_ENABLED == 'true' && needs.build.outputs.signed == 'true'
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    uses: ./.github/workflows/android-publish.yml

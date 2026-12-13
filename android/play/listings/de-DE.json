@@ -1,0 +1,14 @@
+{
+  "title": "Multi Parcels – Paket-Tracking",
+  "shortDescription": "Finde Abholcode, Abholort und Frist für deine Pakete auf einen Blick",
+  "releaseNotes": "Verfolge eingehende Pakete und Rücksendungen auf Smartphone und Tablet. Lass dich an die Abholung erinnern.",
+  "subscription": {
+    "title": "Multi Parcels Pro",
+    "benefits": [
+      "Weitere Telefonnummern",
+      "Mehr Konten bei Paketdiensten",
+      "Bis zu 8 gespeicherte Orte"
+    ],
+    "description": "Verbinde weitere Telefonnummern und Konten bei Paketdiensten. Erhalte Erinnerungen an bis zu acht Orten deiner Wahl."
+  }
+}

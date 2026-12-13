@@ -1,0 +1,17 @@
+Sigue los paquetes de varios transportistas en una lista. Consulta los códigos de recogida y recibe avisos cerca de la taquilla o del lugar elegido. La app está pensada para paquetes en Polonia.
+
+• Seguimiento automático de paquetes desde tus cuentas de transportistas
+• ¿Sin cuenta con el transportista? Basta con el número de seguimiento
+• Paquetes enviados y devoluciones junto a los que recibes
+• Una notificación por cada cambio de estado de un paquete
+• Un recordatorio antes de que venza el plazo de recogida
+• Compartir un paquete con otra persona – con o sin código de recogida
+
+Los avisos cerca de un punto de recogida o de un lugar guardado necesitan acceso a la ubicación en segundo plano.
+
+Puedes vincular un número de teléfono y hasta tres cuentas de transportistas gratis. También se incluyen los avisos en puntos de recogida y en un lugar guardado.
+
+Multi Parcels Pro
+Añade más números de teléfono y cuentas de transportistas. Recibe avisos de recogida en hasta ocho lugares que elijas. La suscripción Pro es opcional. Si cumples los requisitos, puedes probarla gratis durante 14 días. Después se renueva automáticamente y Google Play cobra la cuota mensual o anual del plan elegido. Para evitar el siguiente cargo, cancela la suscripción en Google Play antes de que termine la prueba o el periodo en curso.
+
+Multi Parcels es una app independiente.

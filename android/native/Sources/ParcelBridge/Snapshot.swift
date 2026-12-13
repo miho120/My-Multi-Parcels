@@ -1,0 +1,178 @@
+import Foundation
+import ParcelAppCore
+import ParcelKit
+
+private extension Date {
+    var millis: Double { (timeIntervalSince1970 * 1000).rounded() }
+}
+
+func fields<T: Encodable>(_ value: T) throws -> Object {
+    let encoded = try JSONEncoder().encode(value)
+    guard let object = try JSONSerialization.jsonObject(with: encoded) as? Object else { throw BridgeError.invalid }
+    return object
+}
+
+/// Only the fields used for display leave this boundary. In particular, account
+/// secrets, raw HTTP traffic and provider data never appear in Compose models.
+@ParcelStoreActor
+struct Snapshot {
+    let store: AppStore
+
+    func make(boostBrightness: Bool) -> Object {
+        let list = store.snapshot
+        var settings = (try? fields(store.settings)) ?? [:]
+        settings["boostBrightness"] = boostBrightness
+        settings.removeValue(forKey: "testFlightReminder")
+        settings.removeValue(forKey: "iCloudSyncEnabled")
+
+        var result: Object = [
+            "demo": store.isDemo, "pro": store.hasPro, "paywall": false,
+            "canAddPlace": store.canAddPlace, "canAddProfile": store.canAddProfile,
+            "profiles": store.profiles.map(profile),
+            "accounts": store.accounts.map(account),
+            "places": store.savedPlaces.map(place),
+            "log": store.log.map(log),
+            "configuredKeys": ["dhl": store.apiKeys.hasDHL, "ups": store.apiKeys.hasUPS, "fedex": store.apiKeys.hasFedEx],
+            "search": store.searchText, "settings": settings, "prefs": (try? fields(store.listPrefs)) ?? [:],
+            "sections": list.sections.map(section),
+            "parcels": store.parcels.compactMap(parcel),
+            "hiddenCount": list.hiddenCount, "badge": store.toPickupCount, "accountsBadge": store.numbersBadgeCount,
+            "scopeCounts": Dictionary(uniqueKeysWithValues: list.scopeCounts.map { ($0.key.rawValue, $0.value) }),
+            "directionCounts": Dictionary(uniqueKeysWithValues: list.directionCounts.map { ($0.key.rawValue, $0.value) }),
+        ]
+        let alerts = store.deps.notifications as? AndroidNotifications
+        let upcoming = alerts?.pending ?? []
+        result["notifications"] = (alerts?.drain() ?? []).map(alert)
+        result["reminders"] = upcoming.filter { $0.fireDate != nil }.map(alert)
+        result["regions"] = upcoming.filter { $0.region != nil }.map(alert)
+        result["lastRefresh"] = store.lastRefreshAt?.millis
+        return result
+    }
+
+    /// WorkManager stores an opaque identifier and timestamp. Rebuild the plan
+    /// using the latest parcel and user preferences, not notification text saved
+    /// when the job was scheduled. A late job cannot outlive the pickup window.
+    func due(at timestamp: Double, id: String?) -> [Object] {
+        let now = store.deps.now()
+        let date = Date(timeIntervalSince1970: timestamp / 1000)
+        let age = now.timeIntervalSince(date)
+        guard !store.isDemo, age >= -1, age < 86_400 else { return [] }
+        let plan = NotificationPlanner.pickupReminders(
+            parcels: store.parcels, overrides: store.overrides, resolver: store.resolver,
+            settings: store.settings, now: date.addingTimeInterval(-1), calendar: store.deps.calendar
+        )
+        return plan.filter { item in
+            guard id == nil || id == item.id, item.fireDate?.millis == timestamp.rounded(),
+                  let parcelID = item.parcelID, let deadline = store.tracked(parcelID)?.parcel.pickupDeadline
+            else { return false }
+            return deadline > now
+        }.map(alert)
+    }
+
+    private func profile(_ p: PhoneProfile) -> Object {
+        ["id": p.id, "phone": p.phone, "alias": p.alias, "displayName": p.displayName,
+         "colorHex": p.colorHex, "isEnabled": p.isEnabled, "notifications": p.notifications.rawValue,
+         "canUse": store.canUseProfile(p.id), "canAddIntegration": store.canAddIntegration(to: p.id)]
+    }
+
+    private func account(_ a: CarrierAccount) -> Object {
+        let state = store.syncState(a.id)
+        let count = store.activeParcelCount(forAccount: a.id)
+        var object: Object = [
+            "id": a.id, "carrier": a.carrier.rawValue, "profileID": a.profileID, "login": a.login,
+            "isEnabled": a.isEnabled, "state": a.state.rawValue, "count": count, "canUse": store.canUseAccount(a),
+        ]
+        object["lastError"] = state.lastError
+        object["lastSuccess"] = state.lastSuccessAt?.millis
+        object["statusText"] = accountStatus(a, state, count)
+        return object
+    }
+
+    private func accountStatus(_ account: CarrierAccount, _ state: AccountSyncState, _ count: Int) -> String {
+        guard store.canUseAccount(account), account.isEnabled else { return L("Sprawdzanie wstrzymane") }
+        guard account.state == .active else { return L("Sesja wygasła — zaloguj się ponownie") }
+        if let message = state.lastError { return L("Błąd: \(message)") }
+        guard let checked = state.lastSuccessAt else { return L("Czeka na pierwsze sprawdzenie") }
+        var pieces = [count == 0 ? L("Brak paczek w drodze") : Phrases.parcels(count)]
+        let sent = store.activeSentCount(forAccount: account.id)
+        if sent > 0 { pieces.append(L("wysłane: \(sent)")) }
+        pieces.append(DayFormatter(calendar: store.deps.calendar).ago(checked, now: store.deps.now()))
+        return pieces.joined(separator: " · ")
+    }
+
+    private func place(_ p: SavedPlace) -> Object {
+        var object: Object = ["id": p.id, "name": p.displayName, "lat": p.location.latitude,
+                              "lon": p.location.longitude, "radius": p.radius, "canUse": store.canUsePlace(p.id)]
+        object["label"] = p.label
+        return object
+    }
+
+    private func log(_ item: SyncLogEntry) -> Object {
+        var object: Object = ["id": item.id, "date": item.date.millis, "title": item.title, "message": item.message,
+                              "isError": item.isError, "durationMs": item.durationMs]
+        object["carrier"] = item.carrier?.rawValue
+        return object
+    }
+
+    private func alert(_ item: LocalNotification) -> Object {
+        var object: Object = ["id": item.id, "title": item.title, "body": item.body]
+        object["subtitle"] = item.subtitle
+        object["parcelID"] = item.parcelID
+        object["fireDate"] = item.fireDate?.millis
+        object["lat"] = item.region?.center.latitude
+        object["lon"] = item.region?.center.longitude
+        object["radius"] = item.region?.radius
+        return object
+    }
+
+    private func section(_ section: ParcelSection) -> Object {
+        ["id": section.id, "title": section.title, "collapsed": section.isCollapsed, "rows": section.rows.map(\.id)]
+    }
+
+    private func parcel(_ record: TrackedParcel) -> Object? {
+        guard let row = store.row(for: record.id), let detail = store.detail(for: record.id) else { return nil }
+        var object: Object = [
+            "id": record.id, "carrier": row.carrier.rawValue, "carrierName": row.carrier.displayName,
+            "title": row.title, "number": row.trackingNumber, "status": row.status.rawValue,
+            "statusText": row.statusText, "direction": row.direction.rawValue, "stage": row.stage,
+            "manual": detail.isManual, "hidden": detail.isHidden, "unread": row.isUnread,
+            "urgent": row.isUrgent, "notifications": detail.notifications.rawValue,
+            "tags": row.tags.map { ["id": $0.id, "name": $0.name, "colorHex": $0.colorHex] },
+            "codeLabel": detail.codeLabel, "canOpen": detail.canOpenRemotely,
+            "needsCarrierSite": detail.needsCarrierSite,
+            "facts": detail.facts.map { ["label": $0.label, "value": $0.value] },
+            "timeline": detail.timeline.map(history), "route": (detail.route?.stops ?? []).map(stop),
+        ]
+        object["profileID"] = store.manualParcel(record.id)?.profileID ?? row.tags.first?.id
+        object["timeText"] = row.timeText
+        object["etaLabel"] = row.etaLabel
+        object["deadline"] = row.countdown?.deadline.millis
+        object["countdownStart"] = row.countdown?.start.millis
+        object["deadlineText"] = detail.deadlineText
+        object["fraction"] = row.countdown?.fraction(at: store.deps.now())
+        object["heat"] = row.countdown?.heat(at: store.deps.now())
+        object["code"] = detail.pickupCode
+        object["qr"] = detail.qrPayload
+        object["point"] = detail.pickupPoint?.name
+        object["address"] = detail.pickupPoint?.addressLine
+        object["lat"] = detail.pickupPoint?.location?.latitude
+        object["lon"] = detail.pickupPoint?.location?.longitude
+        object["hint"] = detail.pickupPoint?.hint
+        object["url"] = detail.trackingURL?.scheme == "https" ? detail.trackingURL?.absoluteString : nil
+        object["summary"] = detail.summary
+        return object
+    }
+
+    private func history(_ entry: HistoryEntry) -> Object {
+        var item: Object = ["title": entry.title]
+        item["detail"] = entry.detail
+        item["place"] = entry.place
+        item["day"] = entry.dayText
+        item["time"] = entry.timeText
+        return item
+    }
+
+    private func stop(_ stop: RouteStop) -> Object {
+        ["name": stop.name, "lat": stop.location.latitude, "lon": stop.location.longitude, "role": stop.role.rawValue]
+    }
+}

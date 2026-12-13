@@ -1,0 +1,16 @@
+{
+  "title": "Multi Parcels – track packages",
+  "shortDescription": "See which parcels are ready, where to pick them up and how long you have",
+  "releaseNotes": "Track parcels on your phone or tablet. View incoming and outgoing shipments, check pickup codes and set reminders.",
+  "subscription": {
+    "title": "Multi Parcels Pro",
+    "benefits": ["More phone numbers", "More carrier accounts", "Up to 8 saved places"],
+    "description": "Track parcels across phone numbers and carrier accounts. Set pickup reminders at up to eight places."
+  },
+  "alt": {
+    "01-list": "Parcel list with carriers, delivery status and pickup deadlines.",
+    "02-detail": "Details of a selected parcel, including its tracking history.",
+    "03-accounts": "Phone numbers and their linked carrier accounts.",
+    "04-settings": "Settings for notifications, reminders and app appearance."
+  }
+}

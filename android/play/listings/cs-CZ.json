@@ -1,0 +1,14 @@
+{
+  "title": "Multi Parcels – sleduj zásilky",
+  "shortDescription": "Zjistěte, kde na vás čeká balík, jaký má kód a do kdy si ho vyzvednout",
+  "releaseNotes": "Sledujte příchozí i odeslané zásilky na telefonu a tabletu. Nastavte si připomínky k vyzvednutí.",
+  "subscription": {
+    "title": "Multi Parcels Pro",
+    "benefits": [
+      "Další telefonní čísla",
+      "Více účtů u dopravců",
+      "Až 8 uložených míst"
+    ],
+    "description": "Přidejte další telefonní čísla a účty u dopravců. Nastavte si připomínky na osmi místech podle svého výběru."
+  }
+}

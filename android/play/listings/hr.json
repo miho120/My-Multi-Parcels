@@ -1,0 +1,14 @@
+{
+  "title": "Multi Parcels – prati pakete",
+  "shortDescription": "Provjerite gdje vas čeka paket, koji vam kod treba i do kada ga možete preuzeti",
+  "releaseNotes": "Pratite dolazne i poslane pakete na telefonu ili tabletu. Uključite podsjetnike za preuzimanje.",
+  "subscription": {
+    "title": "Multi Parcels Pro",
+    "benefits": [
+      "Više telefonskih brojeva",
+      "Više računa dostavnih službi",
+      "Do 8 spremljenih mjesta"
+    ],
+    "description": "Dodajte više telefonskih brojeva i računa dostavnih službi. Primajte podsjetnike na najviše osam odabranih mjesta."
+  }
+}

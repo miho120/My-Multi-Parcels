@@ -1,0 +1,14 @@
+{
+  "title": "Multi Parcels – suivi de colis",
+  "shortDescription": "Consultez le lieu, le code et la date limite de retrait de vos colis",
+  "releaseNotes": "Suivez vos envois et vos retours sur téléphone ou tablette. Activez les rappels de retrait.",
+  "subscription": {
+    "title": "Multi Parcels Pro",
+    "benefits": [
+      "Numéros de téléphone supplémentaires",
+      "Plus de comptes transporteurs",
+      "Jusqu’à 8 lieux enregistrés"
+    ],
+    "description": "Ajoutez d’autres numéros de téléphone et comptes transporteurs. Recevez des rappels de retrait dans huit lieux de votre choix."
+  }
+}

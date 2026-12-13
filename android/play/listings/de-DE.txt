@@ -1,0 +1,17 @@
+Verfolge Pakete verschiedener Paketdienste in einer Liste. Finde Abholcodes und erhalte Erinnerungen am Automaten oder an einem Ort deiner Wahl. Die App ist für Pakete in Polen gemacht.
+
+• Automatische Sendungsverfolgung über deine Paketdienst-Konten
+• Tracking per Sendungsnummer, wenn du kein Konto beim Paketdienst hast
+• Ausgehende Pakete und Retouren neben den eingehenden
+• Mitteilung bei jeder Änderung des Sendungsstatus
+• Erinnerung, bevor die Abholfrist abläuft
+• Paket mit jemand anderem teilen – mit oder ohne Abholcode
+
+Für Erinnerungen in der Nähe eines Paketshops, eines Automaten oder eines gespeicherten Ortes braucht die App im Hintergrund Zugriff auf deinen Standort.
+
+Kostenlos kannst du eine Telefonnummer und bis zu drei Konten bei Paketdiensten verbinden. Erinnerungen an Abholstellen und einem gespeicherten Ort sind inklusive.
+
+Multi Parcels Pro
+Verbinde weitere Telefonnummern und Konten bei Paketdiensten. Erhalte Erinnerungen an bis zu acht Orten deiner Wahl. Das Pro-Abo ist optional. Wenn du die Voraussetzungen erfüllst, kannst du Pro 14 Tage kostenlos testen. Danach verlängert sich das Abo automatisch. Google Play berechnet je nach Tarif den Monats- oder Jahrespreis. Kündige in Google Play vor Ablauf der Testphase oder des aktuellen Abrechnungszeitraums, um die nächste Zahlung zu vermeiden.
+
+Multi Parcels ist eine unabhängige App.

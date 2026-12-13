@@ -1,0 +1,95 @@
+name: Google Play · testy i karta aplikacji
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'draft = AAB i karta, listing = sama karta, internal = wydaj testerom, catalog = skonfiguruj Pro, prices = sprawdź zmianę cen'
+        type: choice
+        options: [draft, listing, internal, catalog, prices]
+        default: draft
+      run_id:
+        description: 'Numer uruchomienia android.yml z main (ostatni człon URL). Pomijamy dla catalog i prices.'
+        type: string
+        required: false
+  schedule:
+    # First attempt just after midnight Warsaw time on February 1. Retries are idempotent.
+    - cron: '6,36 23 31 1 *'
+    - cron: '16 0,7,17 1-3 2 *'
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+
+concurrency:
+  group: multiparcels-google-play
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'schedule' || vars.GOOGLE_PLAY_PRICES == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MODE: ${{ github.event_name == 'schedule' && 'prices' || inputs.mode || (vars.GOOGLE_PLAY_AUTO_TEST == 'true' && 'internal') || 'draft' }}
+      SOURCE_RUN: ${{ inputs.run_id || github.run_id }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Sprawdź metadane i reguły publikacji
+        run: |
+          python3 android/play/play.py check
+          python3 -m unittest discover -s android/play
+      - name: Sprawdź pochodzenie artefaktów
+        if: env.MODE != 'catalog' && env.MODE != 'prices'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" | jq -e \
+            --arg id "$SOURCE_RUN" --arg caller "$GITHUB_RUN_ID" --arg sha "$GITHUB_SHA" --arg repo "$GITHUB_REPOSITORY" '
+             .head_branch == "main" and .head_repository.full_name == $repo and
+             .path == ".github/workflows/android.yml" and (.event == "push" or .event == "workflow_dispatch") and
+             ((($id == $caller) and (.head_sha == $sha)) or .conclusion == "success")' >/dev/null
+      - name: Podpisany pakiet
+        if: env.MODE == 'draft' || env.MODE == 'internal'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: android-release
+          path: ${{ runner.temp }}/release
+          github-token: ${{ github.token }}
+          run-id: ${{ env.SOURCE_RUN }}
+      - name: Materiały z tego samego uruchomienia
+        if: env.MODE == 'draft' || env.MODE == 'listing'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: android-screenshots
+          path: ${{ runner.temp }}/screens
+          github-token: ${{ github.token }}
+          run-id: ${{ env.SOURCE_RUN }}
+      - name: Logowanie przez Google Cloud Workload Identity Federation
+        id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: ${{ vars.PLAY_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.PLAY_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Zapis w Google Play
+        env:
+          PLAY_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          options=()
+          case "$MODE" in
+            draft|listing) options+=(--assets "$RUNNER_TEMP/screens") ;;
+          esac
+          case "$MODE" in
+            draft|internal) options+=(--bundle-dir "$RUNNER_TEMP/release") ;;
+          esac
+          python3 android/play/play.py "$MODE" "${options[@]}"

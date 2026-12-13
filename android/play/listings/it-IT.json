@@ -1,0 +1,14 @@
+{
+  "title": "Multi Parcels – traccia pacchi",
+  "shortDescription": "Controlla dove ti aspetta il pacco, il codice e la scadenza per il ritiro",
+  "releaseNotes": "Segui i pacchi in arrivo e quelli spediti dal telefono o dal tablet. Attiva i promemoria per il ritiro.",
+  "subscription": {
+    "title": "Multi Parcels Pro",
+    "benefits": [
+      "Altri numeri di telefono",
+      "Più account dei corrieri",
+      "Fino a 8 luoghi salvati"
+    ],
+    "description": "Aggiungi altri numeri di telefono e account dei corrieri. Ricevi promemoria per il ritiro in un massimo di otto luoghi a tua scelta."
+  }
+}

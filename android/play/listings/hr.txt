@@ -1,0 +1,17 @@
+Pratite pakete raznih dostavnih službi na jednom popisu. Pogledajte kodove za preuzimanje i primite podsjetnik kod paketomata ili odabranog mjesta. Aplikacija je napravljena za pakete u Poljskoj.
+
+• Automatsko praćenje paketa s računa kod prijevoznika
+• Praćenje po broju pošiljke kad nemate račun kod prijevoznika
+• Poslani paketi i povrati uz one koje primate
+• Obavijest o svakoj promjeni statusa pošiljke
+• Podsjetnik prije isteka roka za preuzimanje
+• Dijeljenje paketa s drugom osobom – s kodom za preuzimanje ili bez njega
+
+Za podsjetnike u blizini mjesta preuzimanja ili spremljenog mjesta potreban je pristup lokaciji u pozadini.
+
+U besplatnoj verziji možete dodati jedan telefonski broj i do tri računa dostavnih službi. Uključeni su podsjetnici kod mjesta preuzimanja i jedno spremljeno mjesto.
+
+Multi Parcels Pro
+Dodajte više telefonskih brojeva i računa dostavnih službi. Primajte podsjetnike na najviše osam odabranih mjesta. Pretplata Pro nije obvezna. Ako ispunjavate uvjete, možete je besplatno isprobati 14 dana. Nakon toga Google Play automatski obnavlja pretplatu i naplaćuje mjesečnu ili godišnju naknadu prema odabranom planu. Kako biste izbjegli iduću naplatu, otkažite pretplatu na Google Playu prije isteka probnog ili tekućeg razdoblja.
+
+Multi Parcels je neovisna aplikacija.

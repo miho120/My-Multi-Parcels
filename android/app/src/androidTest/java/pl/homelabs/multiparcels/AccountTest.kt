@@ -1,0 +1,94 @@
+package pl.homelabs.multiparcels
+
+import android.net.Uri
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.After
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class CarrierRedirectTest {
+    private fun login(target: String) = CarrierRedirect(
+        Uri.Builder().scheme("https").authority("login.example.org").path("authorize")
+            .appendQueryParameter("redirect_uri", target)
+            .appendQueryParameter("state", "attempt-1").build()
+    )
+
+    @Test fun onlyExactCallbacksWithThisAttemptsStateAreAccepted() {
+        for (target in listOf(
+            "https://account.inpost-group.com/callback",
+            "pocztex://auth/redirect",
+            "msauth://pl.gls.mygls/token%2Btest%3D"
+        )) {
+            val redirect = login(target)
+            val ok = "?code=example&state=attempt-1"
+            assertTrue(redirect.isAuthorized(Uri.parse(target + ok)))
+            assertFalse(redirect.isAuthorized(Uri.parse("$target/other$ok")))
+            assertFalse(redirect.isAuthorized(Uri.parse("$target?code=example")))
+            assertFalse(redirect.isAuthorized(Uri.parse("$target?state=attempt-2")))
+            assertFalse(redirect.isAuthorized(Uri.parse("$target$ok&state=attempt-2")))
+        }
+        val https = login("https://account.inpost-group.com/callback")
+        assertFalse(https.isAuthorized(Uri.parse("https://account.inpost-group.com.invalid/callback?state=attempt-1")))
+        assertFalse(https.isAuthorized(Uri.parse("http://account.inpost-group.com/callback?state=attempt-1")))
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
+class AccountTest {
+    @get:Rule val ui = createAndroidComposeRule<MainActivity>()
+    private lateinit var vm: ParcelViewModel
+
+    @Before fun enterOfflineSession() {
+        vm = ui.activity.vm
+        ui.waitUntil(20_000) { vm.snapshot.has("settings") }
+        ui.runOnIdle {
+            vm.send("demo") {
+                vm.onboarding = false
+                vm.tab = 1
+            }
+        }
+        ui.waitUntil(20_000) { vm.demo && vm.tab == 1 }
+        ui.waitForIdle()
+    }
+
+    @After fun leaveOfflineSession() {
+        if (::vm.isInitialized && vm.demo) {
+            ui.runOnIdle { vm.send("exitDemo") }
+            ui.waitUntil(20_000) { !vm.demo }
+        }
+    }
+
+    @Test fun invalidNumberCannotBeSavedAndValidNumberIsNormalised() {
+        ui.onNodeWithTag("addProfile").performClick()
+        ui.onNodeWithTag("phone").performTextInput("123")
+        ui.onNodeWithTag("saveProfile").assertIsNotEnabled()
+        ui.onNodeWithTag("phone").performTextReplacement("+48 700 000 111")
+        ui.onNodeWithTag("alias").performTextInput("Android Demo")
+        ui.onNodeWithTag("alias").performImeAction()
+        ui.onNodeWithTag("saveProfile").performScrollTo().assertIsEnabled().performClick()
+        ui.waitUntil(10_000) {
+            vm.snapshot.objects("profiles").any {
+                it.optString("phone") == "700000111" && it.optString("alias") == "Android Demo"
+            }
+        }
+        assertTrue(vm.demo)
+    }
+
+    @Test fun choosingAnSmsCarrierInDemoDoesNotOfferToSendRealMessages() {
+        ui.onNodeWithTag("profiles").performScrollToIndex(1)
+        ui.onAllNodesWithTag("connectCarrier").onFirst().performClick()
+        // The first demo number is already connected to DPD but not to DHL.
+        ui.onNodeWithTag("connect-dpd").assertDoesNotExist()
+        ui.onNodeWithTag("connect-dhl").performScrollTo().performClick()
+        ui.onNodeWithText(t("Tryb demonstracyjny — brak połączeń sieciowych", "Demo mode. No network connections."))
+            .assertIsDisplayed()
+        ui.onNodeWithText(t("Wyślij kod SMS", "Send SMS code")).assertDoesNotExist()
+        ui.onNodeWithTag("smsCode").assertDoesNotExist()
+    }
+}

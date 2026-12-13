@@ -1,0 +1,14 @@
+{
+  "title": "Multi Parcels – rastrea envíos",
+  "shortDescription": "Consulta dónde recoger tu paquete, hasta cuándo y con qué código",
+  "releaseNotes": "Sigue tus envíos y devoluciones en el móvil o la tableta. Activa los avisos de recogida.",
+  "subscription": {
+    "title": "Multi Parcels Pro",
+    "benefits": [
+      "Más números de teléfono",
+      "Más cuentas de transportistas",
+      "Hasta 8 lugares guardados"
+    ],
+    "description": "Añade más números de teléfono y cuentas de transportistas. Recibe avisos de recogida en hasta ocho lugares que elijas."
+  }
+}

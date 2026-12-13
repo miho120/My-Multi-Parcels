@@ -1,0 +1,122 @@
+package pl.homelabs.multiparcels
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.After
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class ParcelUiTest {
+    @get:Rule val ui = createAndroidComposeRule<MainActivity>()
+    private lateinit var vm: ParcelViewModel
+
+    @Before fun enterDemo() {
+        vm = ui.activity.vm
+        ui.waitUntil(20_000) { vm.snapshot.has("settings") }
+        ui.runOnIdle {
+            vm.send("demo") {
+                vm.onboarding = false
+                vm.tab = 0
+                vm.selected = null
+            }
+        }
+        ui.waitUntil(20_000) { vm.demo && !vm.onboarding && !vm.busy }
+        ui.waitForIdle()
+    }
+
+    @After fun exitDemo() {
+        if (::vm.isInitialized && vm.demo) {
+            ui.runOnIdle { vm.send("exitDemo") }
+            ui.waitUntil(20_000) { !vm.demo }
+        }
+    }
+
+    @Test fun detectsNumberAndRespectsManualOverrideOnOuterTile() {
+        ui.onNodeWithTag("addParcel").performClick()
+        ui.onNodeWithTag("confirmAdd").assertIsNotEnabled()
+        ui.onNodeWithTag("trackingNumber").performTextInput("0000777888999D")
+        ui.onNodeWithTag("trackingNumber").performImeAction()
+        ui.waitUntil(15_000) { "dpd" in vm.snapshot.strings("candidates") && !vm.busy }
+        ui.onNodeWithTag("carrier-dpd").performScrollTo().assertIsSelected()
+        ui.onNodeWithTag("carrier-orlen").performScrollTo().performClick().assertIsSelected()
+        ui.onNodeWithTag("carrier-dpd").assertIsNotSelected()
+        ui.onNodeWithTag("confirmAdd").performScrollTo().assertIsEnabled().performClick()
+        ui.waitUntil(15_000) { vm.selected == "orlen:0000777888999D" && !vm.showAdd }
+        assertTrue(vm.demo)
+    }
+
+    @Test fun pickupCodeCanBeOpenedAndReadOneDigitAtATime() {
+        val parcel = vm.snapshot.objects("parcels").first { it.optString("code") == "482913" }
+        val id = parcel.getString("id")
+        ui.onNodeWithTag("parcelList").performScrollToNode(hasTestTag("parcel-$id"))
+        ui.onNodeWithTag("parcel-$id").assertHasClickAction().performClick()
+        ui.waitUntil(15_000) { vm.selected == id }
+        ui.onNodeWithTag("pickupCode").performScrollTo().performClick()
+        ui.onNodeWithTag("fullCode").assertIsDisplayed()
+        ui.onAllNodesWithContentDescription("4 8 2 9 1 3").onLast().assertExists()
+        ui.onAllNodesWithContentDescription(t("Kod QR", "QR code")).onLast().assertExists()
+    }
+
+    @Test fun outgoingToSendFilterShowsOnlyParcelsReadyForDropOff() {
+        ui.onNodeWithTag("direction-outgoing").performClick()
+        ui.waitUntil(15_000) { vm.settings.length() > 0 && vm.snapshot.optJSONObject("prefs")?.optString("direction") == "outgoing" }
+        ui.onNodeWithTag("scope-toPickup").performScrollTo().performClick()
+        ui.waitUntil(15_000) { vm.snapshot.optJSONObject("prefs")?.optString("scope") == "toPickup" }
+        ui.runOnIdle {
+            val ids = vm.snapshot.objects("sections").flatMap { it.strings("rows") }
+            val shown = vm.snapshot.objects("parcels").filter { it.optString("id") in ids }
+            assertTrue(shown.isNotEmpty())
+            assertTrue(shown.all { it.optString("direction") == "outgoing" && it.optString("status") == "created" })
+        }
+    }
+
+    @Test fun pastedShareNeedsConsentAndCanBeDeclined() {
+        val count = vm.snapshot.objects("parcels").size
+        ui.runOnIdle {
+            vm.payload = """{"app":"mmp","v":1,"c":"dpd","n":"0077772223334D","at":${System.currentTimeMillis() / 1000}}"""
+        }
+        ui.waitUntil(15_000) { ui.onAllNodesWithText("0077772223334D").fetchSemanticsNodes().isNotEmpty() }
+        ui.onNodeWithTag("incomingShare").assertIsDisplayed()
+        ui.onNodeWithText(t("Nie dodawaj", "Don’t add")).performClick()
+        ui.runOnIdle {
+            assertNull(vm.payload)
+            assertEquals(count, vm.snapshot.objects("parcels").size)
+        }
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
+class CarrierGridTest {
+    @get:Rule val ui = createComposeRule()
+
+    @Test fun narrowWindowWithLargeTextKeepsLastCarrierReachable() {
+        val selected = mutableStateOf("orlen")
+        ui.setContent {
+            ParcelTheme(dark = true) {
+                CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale = 1.8f)) {
+                    Column(Modifier.width(310.dp).verticalScroll(rememberScrollState())) {
+                        CarrierTiles(selected.value, emptyList()) { selected.value = it }
+                    }
+                }
+            }
+        }
+        ui.onNodeWithTag("carrier-orlen").performScrollTo().assertIsSelected()
+        ui.onNodeWithTag("carrier-other").performScrollTo().assertIsDisplayed().performClick().assertIsSelected()
+    }
+}
