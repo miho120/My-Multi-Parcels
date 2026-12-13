@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="1536" android:viewportHeight="1536">
+    <!-- Center the 1024-unit artwork from tools/assets/icon.svg in the visible 72 dp.
+         Android reserves another 18 dp on each side for launcher motion. -->
+    <group android:translateX="256" android:translateY="256">
+        <!-- Cut out the package and the space around the dot so the same alpha
+             mask also works with Android's themed icons. -->
+        <path android:fillColor="#FFFFFF" android:fillType="evenOdd"
+            android:pathData="M502,866 C502,866 262,638.3 262,452
+                A240,240 0,0 1,572.30,222.527
+                A118,118 0,0 0,729.046,374.216
+                A240,240 0,0 1,742,452 C742,638.3 502,866 502,866 Z
+                M451.5,349 H552.5 A52.5,52.5 0,0 1,605,401.5
+                V502.5 A52.5,52.5 0,0 1,552.5,555
+                H451.5 A52.5,52.5 0,0 1,399,502.5
+                V401.5 A52.5,52.5 0,0 1,451.5,349 Z"/>
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="28"
+            android:strokeLineCap="round" android:pathData="M502,360.3 V425.2"/>
+        <path android:fillColor="#FFC53D"
+            android:pathData="M612,266 A70,70 0,1 1,752,266 A70,70 0,1 1,612,266 Z"/>
+    </group>
+</vector>
