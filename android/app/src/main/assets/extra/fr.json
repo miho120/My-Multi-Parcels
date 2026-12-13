@@ -26,7 +26,6 @@
     "Liczba kont do zalogowania": "Nombre de comptes à reconnecter",
     "Liczba paczek do odbioru": "Nombre de colis à retirer",
     "Mapa trasy": "Carte du trajet dans les détails",
-    "Miejsce": "Lieu",
     "Multi Parcels korzysta z dokładnej lokalizacji także w tle, gdy aplikacja jest zamknięta, aby przypominać o paczkach w pobliżu wybranych miejsc. Możesz pominąć tę funkcję.": "Multi Parcels utilise votre position précise en arrière-plan, même lorsque l’application est fermée, pour vous rappeler vos colis près des lieux choisis. Cette option est facultative.",
     "Najpierw ustaw kod blokady urządzenia.": "Configurez le verrouillage de l’écran.",
     "Nawigacja": "Navigation",
@@ -41,7 +40,6 @@
     "Nie udało się pobrać planów z Google Play.": "Impossible de charger les offres depuis Google Play.",
     "Nie udało się potwierdzić pozycji przy automacie. Użyj kodu odbioru lub spróbuj ponownie.": "Impossible de confirmer votre présence à la consigne. Utilisez le code de retrait ou réessayez.",
     "Nie udało się przygotować kodu QR.": "Impossible de créer le code QR.",
-    "Nie znaleziono miejsca. Wpisz współrzędne.": "Lieu introuvable. Saisissez les coordonnées.",
     "Niebieski": "Bleu",
     "Oczekiwanie na synchronizację": "En attente de synchronisation",
     "Odblokuj biometrią lub kodem urządzenia": "Déverrouiller par biométrie ou code de l’appareil",
@@ -50,7 +48,6 @@
     "Otwórz Uprawnienia → Lokalizacja i wybierz „Zezwalaj zawsze”. Android będzie wykrywał wejście w wybrany obszar nawet po zamknięciu aplikacji.": "Ouvrez Autorisations → Localisation et choisissez « Toujours autoriser ». Android détectera votre entrée dans la zone même si l’application est fermée.",
     "Plik pozostanie u wybranego dostawcy.": "Le fichier restera chez le fournisseur choisi.",
     "Podaj od 6 do 40 liter lub cyfr": "Saisissez entre 6 et 40 lettres ou chiffres.",
-    "Pokaż na mapie": "Afficher sur la carte",
     "Pomarańczowy": "Orange",
     "Pomoc": "Aide",
     "Potwierdź zamknięcie": "Confirmer la fermeture",
@@ -102,7 +99,6 @@
     "Zezwól najpierw na dokładną lokalizację podczas używania aplikacji. W kolejnym kroku włącz dostęp w tle, aby otrzymywać przypomnienia w pobliżu punktu, gdy aplikacja jest zamknięta.": "Autorisez d’abord la position précise pendant l’utilisation. Activez ensuite l’accès en arrière-plan pour recevoir les rappels près du point de retrait, même si l’application est fermée.",
     "Zezwól zawsze": "Toujours autoriser",
     "Zielony": "Vert",
-    "Znajdź adres": "Rechercher une adresse",
     "dni": "jours",
     "Żółty": "Jaune"
   }

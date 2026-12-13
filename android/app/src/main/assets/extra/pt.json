@@ -26,7 +26,6 @@
     "Liczba kont do zalogowania": "Número de contas que requerem acesso",
     "Liczba paczek do odbioru": "Número de encomendas a recolher",
     "Mapa trasy": "Mapa do percurso nos detalhes",
-    "Miejsce": "Local",
     "Multi Parcels korzysta z dokładnej lokalizacji także w tle, gdy aplikacja jest zamknięta, aby przypominać o paczkach w pobliżu wybranych miejsc. Możesz pominąć tę funkcję.": "O Multi Parcels usa a sua localização exata em segundo plano, mesmo com a aplicação fechada, para enviar lembretes de encomendas perto dos locais escolhidos. Esta função é opcional.",
     "Najpierw ustaw kod blokady urządzenia.": "Configure o bloqueio de ecrã.",
     "Nawigacja": "Navegação",
@@ -41,7 +40,6 @@
     "Nie udało się pobrać planów z Google Play.": "Não foi possível carregar os planos do Google Play.",
     "Nie udało się potwierdzić pozycji przy automacie. Użyj kodu odbioru lub spróbuj ponownie.": "Não foi possível confirmar a sua localização junto ao cacifo. Use o código de recolha ou tente novamente.",
     "Nie udało się przygotować kodu QR.": "Não foi possível criar o código QR.",
-    "Nie znaleziono miejsca. Wpisz współrzędne.": "Local não encontrado. Introduza as coordenadas.",
     "Niebieski": "Azul",
     "Oczekiwanie na synchronizację": "A aguardar sincronização",
     "Odblokuj biometrią lub kodem urządzenia": "Desbloquear com biometria ou código do dispositivo",
@@ -50,7 +48,6 @@
     "Otwórz Uprawnienia → Lokalizacja i wybierz „Zezwalaj zawsze”. Android będzie wykrywał wejście w wybrany obszar nawet po zamknięciu aplikacji.": "Abra Permissões → Localização e escolha «Permitir sempre». O Android detetará a entrada na área mesmo com a aplicação fechada.",
     "Plik pozostanie u wybranego dostawcy.": "O ficheiro permanecerá no fornecedor escolhido.",
     "Podaj od 6 do 40 liter lub cyfr": "Introduza de 6 a 40 letras ou algarismos.",
-    "Pokaż na mapie": "Mostrar no mapa",
     "Pomarańczowy": "Laranja",
     "Pomoc": "Ajuda",
     "Potwierdź zamknięcie": "Confirmar fecho",
@@ -102,7 +99,6 @@
     "Zezwól najpierw na dokładną lokalizację podczas używania aplikacji. W kolejnym kroku włącz dostęp w tle, aby otrzymywać przypomnienia w pobliżu punktu, gdy aplikacja jest zamknięta.": "Primeiro, autorize a localização exata durante a utilização. Depois, ative o acesso em segundo plano para receber lembretes perto do ponto de recolha com a aplicação fechada.",
     "Zezwól zawsze": "Permitir sempre",
     "Zielony": "Verde",
-    "Znajdź adres": "Procurar morada",
     "dni": "dias",
     "Żółty": "Amarelo"
   }

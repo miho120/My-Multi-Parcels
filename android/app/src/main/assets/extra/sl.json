@@ -26,7 +26,6 @@
     "Liczba kont do zalogowania": "Število računov, ki zahtevajo prijavo",
     "Liczba paczek do odbioru": "Število paketov za prevzem",
     "Mapa trasy": "Zemljevid poti v podrobnostih",
-    "Miejsce": "Mesto",
     "Multi Parcels korzysta z dokładnej lokalizacji także w tle, gdy aplikacja jest zamknięta, aby przypominać o paczkach w pobliżu wybranych miejsc. Możesz pominąć tę funkcję.": "Multi Parcels uporablja vašo natančno lokacijo v ozadju tudi pri zaprti aplikaciji, da vas v bližini izbranih mest opomni na pakete. To funkcijo lahko preskočite.",
     "Najpierw ustaw kod blokady urządzenia.": "Nastavite zaklepanje zaslona.",
     "Nawigacja": "Navigacija",
@@ -41,7 +40,6 @@
     "Nie udało się pobrać planów z Google Play.": "Paketov ni bilo mogoče naložiti iz trgovine Google Play.",
     "Nie udało się potwierdzić pozycji przy automacie. Użyj kodu odbioru lub spróbuj ponownie.": "Vaše lokacije pri paketomatu ni mogoče potrditi. Uporabite kodo za prevzem ali poskusite znova.",
     "Nie udało się przygotować kodu QR.": "Kode QR ni mogoče ustvariti.",
-    "Nie znaleziono miejsca. Wpisz współrzędne.": "Mesta ni mogoče najti. Vnesite koordinate.",
     "Niebieski": "Modra",
     "Oczekiwanie na synchronizację": "Čakanje na sinhronizacijo",
     "Odblokuj biometrią lub kodem urządzenia": "Odkleni z biometrijo ali kodo naprave",
@@ -50,7 +48,6 @@
     "Otwórz Uprawnienia → Lokalizacja i wybierz „Zezwalaj zawsze”. Android będzie wykrywał wejście w wybrany obszar nawet po zamknięciu aplikacji.": "Odprite Dovoljenja → Lokacija in izberite »Vedno dovoli«. Android bo zaznal vstop na izbrano območje tudi pri zaprti aplikaciji.",
     "Plik pozostanie u wybranego dostawcy.": "Datoteka bo ostala pri izbranem ponudniku.",
     "Podaj od 6 do 40 liter lub cyfr": "Vnesite od 6 do 40 črk ali števk.",
-    "Pokaż na mapie": "Prikaži na zemljevidu",
     "Pomarańczowy": "Oranžna",
     "Pomoc": "Pomoč",
     "Potwierdź zamknięcie": "Potrdi zaprtje",
@@ -102,7 +99,6 @@
     "Zezwól najpierw na dokładną lokalizację podczas używania aplikacji. W kolejnym kroku włącz dostęp w tle, aby otrzymywać przypomnienia w pobliżu punktu, gdy aplikacja jest zamknięta.": "Najprej dovolite natančno lokacijo med uporabo. Nato omogočite dostop v ozadju za opomnike pri prevzemnem mestu tudi pri zaprti aplikaciji.",
     "Zezwól zawsze": "Vedno dovoli",
     "Zielony": "Zelena",
-    "Znajdź adres": "Poišči naslov",
     "dni": "dni",
     "Żółty": "Rumena"
   }

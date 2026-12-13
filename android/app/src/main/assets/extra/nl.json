@@ -26,7 +26,6 @@
     "Liczba kont do zalogowania": "Aantal accounts waarvoor je moet inloggen",
     "Liczba paczek do odbioru": "Aantal af te halen pakketten",
     "Mapa trasy": "Routekaart in details",
-    "Miejsce": "Plek",
     "Multi Parcels korzysta z dokładnej lokalizacji także w tle, gdy aplikacja jest zamknięta, aby przypominać o paczkach w pobliżu wybranych miejsc. Możesz pominąć tę funkcję.": "Multi Parcels gebruikt je exacte locatie op de achtergrond, ook als de app gesloten is, om je bij gekozen plekken aan pakketten te herinneren. Je kunt deze functie overslaan.",
     "Najpierw ustaw kod blokady urządzenia.": "Stel een schermvergrendeling in.",
     "Nawigacja": "Navigatie",
@@ -41,7 +40,6 @@
     "Nie udało się pobrać planów z Google Play.": "Kan abonnementen niet laden via Google Play.",
     "Nie udało się potwierdzić pozycji przy automacie. Użyj kodu odbioru lub spróbuj ponownie.": "Kan je locatie bij de pakketautomaat niet bevestigen. Gebruik de afhaalcode of probeer het opnieuw.",
     "Nie udało się przygotować kodu QR.": "Kan geen QR-code maken.",
-    "Nie znaleziono miejsca. Wpisz współrzędne.": "Plek niet gevonden. Voer de coördinaten in.",
     "Niebieski": "Blauw",
     "Oczekiwanie na synchronizację": "Wachten op synchronisatie",
     "Odblokuj biometrią lub kodem urządzenia": "Ontgrendelen met biometrie of apparaatcode",
@@ -50,7 +48,6 @@
     "Otwórz Uprawnienia → Lokalizacja i wybierz „Zezwalaj zawsze”. Android będzie wykrywał wejście w wybrany obszar nawet po zamknięciu aplikacji.": "Open Rechten → Locatie en kies ‘Altijd toestaan’. Android merkt ook als de app gesloten is wanneer je het gebied binnenkomt.",
     "Plik pozostanie u wybranego dostawcy.": "Het bestand blijft bij de gekozen aanbieder.",
     "Podaj od 6 do 40 liter lub cyfr": "Voer 6 tot 40 letters of cijfers in.",
-    "Pokaż na mapie": "Tonen op de kaart",
     "Pomarańczowy": "Oranje",
     "Pomoc": "Hulp",
     "Potwierdź zamknięcie": "Sluiting bevestigen",
@@ -102,7 +99,6 @@
     "Zezwól najpierw na dokładną lokalizację podczas używania aplikacji. W kolejnym kroku włącz dostęp w tle, aby otrzymywać przypomnienia w pobliżu punktu, gdy aplikacja jest zamknięta.": "Sta eerst je exacte locatie toe tijdens het gebruik. Geef daarna toegang op de achtergrond voor herinneringen bij het afhaalpunt, ook als de app gesloten is.",
     "Zezwól zawsze": "Sta altijd toe",
     "Zielony": "Groen",
-    "Znajdź adres": "Adres zoeken",
     "dni": "dagen",
     "Żółty": "Geel"
   }

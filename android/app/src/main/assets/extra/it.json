@@ -26,7 +26,6 @@
     "Liczba kont do zalogowania": "Numero di account da ricollegare",
     "Liczba paczek do odbioru": "Numero di pacchi da ritirare",
     "Mapa trasy": "Mappa del percorso nei dettagli",
-    "Miejsce": "Luogo",
     "Multi Parcels korzysta z dokładnej lokalizacji także w tle, gdy aplikacja jest zamknięta, aby przypominać o paczkach w pobliżu wybranych miejsc. Możesz pominąć tę funkcję.": "Multi Parcels usa la posizione precisa in background, anche quando l’app è chiusa, per ricordarti i pacchi vicino ai luoghi scelti. Puoi saltare questa funzione.",
     "Najpierw ustaw kod blokady urządzenia.": "Imposta il blocco schermo.",
     "Nawigacja": "Navigazione",
@@ -41,7 +40,6 @@
     "Nie udało się pobrać planów z Google Play.": "Impossibile caricare i piani da Google Play.",
     "Nie udało się potwierdzić pozycji przy automacie. Użyj kodu odbioru lub spróbuj ponownie.": "Impossibile confermare la tua posizione vicino all’armadietto. Usa il codice di ritiro o riprova.",
     "Nie udało się przygotować kodu QR.": "Impossibile generare il codice QR.",
-    "Nie znaleziono miejsca. Wpisz współrzędne.": "Luogo non trovato. Inserisci le coordinate.",
     "Niebieski": "Blu",
     "Oczekiwanie na synchronizację": "In attesa di sincronizzazione",
     "Odblokuj biometrią lub kodem urządzenia": "Sblocca con dati biometrici o codice del dispositivo",
@@ -50,7 +48,6 @@
     "Otwórz Uprawnienia → Lokalizacja i wybierz „Zezwalaj zawsze”. Android będzie wykrywał wejście w wybrany obszar nawet po zamknięciu aplikacji.": "Apri Autorizzazioni → Posizione e scegli «Consenti sempre». Android rileverà l’ingresso nell’area anche ad app chiusa.",
     "Plik pozostanie u wybranego dostawcy.": "Il file rimarrà presso il fornitore scelto.",
     "Podaj od 6 do 40 liter lub cyfr": "Inserisci da 6 a 40 lettere o cifre.",
-    "Pokaż na mapie": "Mostra sulla mappa",
     "Pomarańczowy": "Arancione",
     "Pomoc": "Assistenza",
     "Potwierdź zamknięcie": "Conferma la chiusura",
@@ -102,7 +99,6 @@
     "Zezwól najpierw na dokładną lokalizację podczas używania aplikacji. W kolejnym kroku włącz dostęp w tle, aby otrzymywać przypomnienia w pobliżu punktu, gdy aplikacja jest zamknięta.": "Prima consenti la posizione precisa durante l’uso dell’app. Poi attiva l’accesso in background per ricevere promemoria vicino al punto di ritiro anche con l’app chiusa.",
     "Zezwól zawsze": "Consenti sempre",
     "Zielony": "Verde",
-    "Znajdź adres": "Cerca indirizzo",
     "dni": "giorni",
     "Żółty": "Giallo"
   }

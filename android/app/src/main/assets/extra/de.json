@@ -26,7 +26,6 @@
     "Liczba kont do zalogowania": "Anzahl der Konten mit Anmeldebedarf",
     "Liczba paczek do odbioru": "Anzahl der Pakete zur Abholung",
     "Mapa trasy": "Routenkarte in den Details",
-    "Miejsce": "Ort",
     "Multi Parcels korzysta z dokładnej lokalizacji także w tle, gdy aplikacja jest zamknięta, aby przypominać o paczkach w pobliżu wybranych miejsc. Możesz pominąć tę funkcję.": "Multi Parcels nutzt deinen genauen Standort auch im Hintergrund bei geschlossener App, um dich in der Nähe ausgewählter Orte an Pakete zu erinnern. Du kannst diese Funktion überspringen.",
     "Najpierw ustaw kod blokady urządzenia.": "Richte eine Displaysperre ein.",
     "Nawigacja": "Navigation",
@@ -41,7 +40,6 @@
     "Nie udało się pobrać planów z Google Play.": "Die Abos konnten nicht von Google Play geladen werden.",
     "Nie udało się potwierdzić pozycji przy automacie. Użyj kodu odbioru lub spróbuj ponownie.": "Dein Standort am Automaten konnte nicht bestätigt werden. Nutze den Abholcode oder versuche es erneut.",
     "Nie udało się przygotować kodu QR.": "Der QR-Code konnte nicht erstellt werden.",
-    "Nie znaleziono miejsca. Wpisz współrzędne.": "Ort nicht gefunden. Gib die Koordinaten ein.",
     "Niebieski": "Blau",
     "Oczekiwanie na synchronizację": "Warten auf Synchronisierung",
     "Odblokuj biometrią lub kodem urządzenia": "Mit Biometrie oder Gerätecode entsperren",
@@ -50,7 +48,6 @@
     "Otwórz Uprawnienia → Lokalizacja i wybierz „Zezwalaj zawsze”. Android będzie wykrywał wejście w wybrany obszar nawet po zamknięciu aplikacji.": "Öffne Berechtigungen → Standort und wähle „Immer zulassen“. Android erkennt auch bei geschlossener App, wenn du das gewählte Gebiet betrittst.",
     "Plik pozostanie u wybranego dostawcy.": "Die Datei bleibt beim gewählten Anbieter.",
     "Podaj od 6 do 40 liter lub cyfr": "Gib 6 bis 40 Buchstaben oder Ziffern ein.",
-    "Pokaż na mapie": "Auf der Karte anzeigen",
     "Pomarańczowy": "Orange",
     "Pomoc": "Hilfe",
     "Potwierdź zamknięcie": "Schließen bestätigen",
@@ -102,7 +99,6 @@
     "Zezwól najpierw na dokładną lokalizację podczas używania aplikacji. W kolejnym kroku włącz dostęp w tle, aby otrzymywać przypomnienia w pobliżu punktu, gdy aplikacja jest zamknięta.": "Erlaube zuerst den genauen Standort bei Nutzung der App. Aktiviere dann den Zugriff im Hintergrund, um auch bei geschlossener App in der Nähe der Abholstelle erinnert zu werden.",
     "Zezwól zawsze": "Immer erlauben",
     "Zielony": "Grün",
-    "Znajdź adres": "Adresse suchen",
     "dni": "Tage",
     "Żółty": "Gelb"
   }

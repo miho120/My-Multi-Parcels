@@ -88,6 +88,7 @@ internal class Alerts(private val app: ParcelApplication) {
                     .setInputData(workDataOf("id" to id, "date" to date)).addTag("deadlines").build())
         }
         if (op == "erase") {
+            clearMapTiles(app)
             work.cancelAllWorkByTag("deadlines")
             app.getSystemService(NotificationManager::class.java).cancelAll()
         }
