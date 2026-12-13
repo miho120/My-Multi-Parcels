@@ -18,7 +18,7 @@ def ratio(a, b):
 
 
 def palette():
-    path = Path(__file__).resolve().parents[1] / "Shared/Design/Tokens.swift"
+    path = Path(__file__).resolve().parents[1] / "ios/Shared/Design/Tokens.swift"
     colors = {}
     for name, variants in re.findall(r"static let (\w+): Color = dynamic\((.+?)\)", path.read_text()):
         colors[name] = {key: bytes.fromhex(value) for key, value in

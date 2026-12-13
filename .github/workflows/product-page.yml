@@ -17,7 +17,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Wersja, dostępność w Polsce i wymagania Asset Library
-        run: python3 ci/product_info.py
+        run: python3 ci/ios/product_info.py
         env:
           APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}

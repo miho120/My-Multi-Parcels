@@ -21,6 +21,8 @@ xcuserdata/
 Package.resolved
 
 # Lokalna konfiguracja podpisywania (Team ID, własny bundle id) — nie trafia do repo
+ios/Config/Local.xcconfig
+# Poprzednia lokalizacja w istniejących kopiach repozytorium
 Config/Local.xcconfig
 
 # Narzędzia
@@ -33,7 +35,10 @@ node_modules/
 
 # Robocze porcje tłumaczeń (tools/l10n_work.py)
 Localization/_work/
+shared/Localization/_work/
 
-# Wyniki generowane dla App Store (node AppStore/screenshots/compose.js, python3 tools/store.py export)
+# Wyniki generowane dla App Store, również sprzed przenosin
+store/apple/screenshots/out/
+store/apple/fastlane/
 AppStore/screenshots/out/
 AppStore/fastlane/

@@ -25,5 +25,5 @@ Licznik błędów obejmuje brak odpowiedzi i kody HTTP od 400 wzwyż w buforze d
 
 ## Testy
 
-- `swift test --package-path Packages/ParcelKit --filter HealthMetricsTests` sprawdza klasyfikację odpowiedzi HTTP, p95, odczyt zapisanych raportów i ponowne dostarczenie tych samych danych.
+- `swift test --package-path shared/ParcelKit --filter HealthMetricsTests` sprawdza klasyfikację odpowiedzi HTTP, p95, odczyt zapisanych raportów i ponowne dostarczenie tych samych danych.
 - Uruchom aplikację poza trybem demo z Xcode na urządzeniu, otwórz dziennik i wybierz **Debug → Simulate MetricKit Payloads**. Sprawdź wartości w dzienniku, ich obecność po ponownym uruchomieniu, kopiowanie samych pomiarów i usunięcie danych po wyczyszczeniu dziennika.

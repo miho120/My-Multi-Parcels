@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Kontrola manifestu scen aplikacji: scena CarPlay musi być zadeklarowana w Info.plist.
 
-    python3 tools/check_scene_manifest.py                  — plik źródłowy Config/Info.plist i ustawienia projektu
+    python3 tools/check_scene_manifest.py                  — plik źródłowy ios/Config/Info.plist i ustawienia projektu
     python3 tools/check_scene_manifest.py <Info.plist>     — Info.plist zbudowanej aplikacji (nazwy klas rozwinięte)
 
 CarPlay bierze klasę sceny i klasę delegata z manifestu scen (dokumentacja Apple: „Building your app's initial
@@ -14,7 +14,7 @@ import plistlib
 import re
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ios")
 SOURCE = os.path.join(ROOT, "Config", "Info.plist")
 PROJECT = os.path.join(ROOT, "MyMultiParcels.xcodeproj", "project.pbxproj")
 ROLE = "CPTemplateApplicationSceneSessionRoleApplication"
@@ -60,12 +60,12 @@ def source_problems():
     except OSError:
         delegate = ""
     if not re.search(r"\bfinal class %s\b[^{]*\bCPTemplateApplicationSceneDelegate\b" % DELEGATE, delegate):
-        problems.append("App/CarPlay/CarPlaySceneDelegate.swift: brak klasy %s zgodnej z "
+        problems.append("ios/App/CarPlay/CarPlaySceneDelegate.swift: brak klasy %s zgodnej z "
                         "CPTemplateApplicationSceneDelegate — manifest wskazuje ją po nazwie" % DELEGATE)
     project = open(PROJECT, encoding="utf-8").read()
     if "INFOPLIST_KEY_UIApplicationSceneManifest_Generation" in project:
         problems.append("project.pbxproj: INFOPLIST_KEY_UIApplicationSceneManifest_Generation generuje manifest "
-                        "bez sceny CarPlay — manifest ma pochodzić z Config/Info.plist")
+                        "bez sceny CarPlay — manifest ma pochodzić z ios/Config/Info.plist")
     return problems
 
 

@@ -38,4 +38,4 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-        run: python3 ci/accessibility.py --mode="$MODE" --features="$FEATURES"
+        run: python3 ci/ios/accessibility.py --mode="$MODE" --features="$FEATURES"

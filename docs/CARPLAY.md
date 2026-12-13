@@ -11,8 +11,8 @@ nigdy nie pokazuje kodów odbioru.
 ## 2. Aplikacja na ekranie samochodu
 
 Apple przyznał aplikacji uprawnienie CarPlay w kategorii **Driving Task**
-(`com.apple.developer.carplay-driving-task`). Kod jest w `App/CarPlay/`, a logika i teksty w
-`Packages/ParcelKit/Sources/ParcelAppCore/CarPlay/` (z testami).
+(`com.apple.developer.carplay-driving-task`). Kod jest w `ios/App/CarPlay/`, a logika i teksty w
+`shared/ParcelKit/Sources/ParcelAppCore/CarPlay/` (z testami).
 
 Co potrafi:
 
@@ -88,13 +88,13 @@ Ustawienia -> CarPlay w aplikacji pokazują stan tego przełącznika: „Włącz
 ### Scena CarPlay i jej kontrole
 
 CarPlay bierze klasę sceny i delegata z manifestu scen aplikacji, dlatego scena jest zadeklarowana
-w `Config/Info.plist` (`UIApplicationSceneManifest`, rola `CPTemplateApplicationSceneSessionRoleApplication`:
+w `ios/Config/Info.plist` (`UIApplicationSceneManifest`, rola `CPTemplateApplicationSceneSessionRoleApplication`:
 klasa `CPTemplateApplicationScene`, delegat `CarPlaySceneDelegate`). Bez tego wpisu system nie ma komu przekazać
 ekranu samochodu i zamyka aplikację zaraz po otwarciu. `AppDelegate` zwraca tę samą konfigurację z klasami
 ustawionymi wprost.
 
 - `tools/check_scene_manifest.py` sprawdza wpis w źródłach (Linux, każdy push), w zbudowanej aplikacji
-  (`ci/ios.sh`) i w archiwum przed wysyłką do TestFlight (`ci/testflight.sh`).
+  (`ci/ios/ios.sh`) i w archiwum przed wysyłką do TestFlight (`ci/ios/testflight.sh`).
 - Próba ekranu w symulatorze (`CarPlaySelfCheck`, przy zrzucie `settings-carplay`): czy system znajduje scenę
   i delegata po nazwach z manifestu oraz czy lista, karta każdej paczki demo i okno potwierdzenia składają się
   z prawdziwych szablonów CarPlay bez wyjątku i bez złamania zasad kategorii. Stos szablonów udaje atrapa
@@ -114,15 +114,15 @@ kroku nie da się zrobić przez API, więc CI go nie wykona.
 3. Zaznacz przyznane uprawnienie CarPlay - pozycję z „CarPlay” i „Driving Task” w nazwie na liście
    Capabilities, a jeśli jej tam nie ma, w zakładce Additional Capabilities - i kliknij Save.
 
-Profili nie trzeba odświeżać ręcznie: `ci/asc.py` tworzy nowe przy każdej wysyłce.
+Profili nie trzeba odświeżać ręcznie: `ci/ios/asc.py` tworzy nowe przy każdej wysyłce.
 
 ### Jak CI sprawdza uprawnienie
 
-`ci/asc.py` porównuje uprawnienia CarPlay z `Config/MyMultiParcels.entitlements` ze świeżym profilem:
+`ci/ios/asc.py` porównuje uprawnienia CarPlay z `ios/Config/MyMultiParcels.entitlements` ze świeżym profilem:
 
-- profil ma uprawnienie - build powstaje z aplikacją CarPlay, a `ci/testflight.sh` sprawdza, czy uprawnienie
+- profil ma uprawnienie - build powstaje z aplikacją CarPlay, a `ci/ios/testflight.sh` sprawdza, czy uprawnienie
   jest w podpisanym archiwum (komunikat „…z aplikacją CarPlay”),
-- profil go nie ma - wysyłka się nie wysypuje: `ci/testflight.sh` pomija klucz w tym jednym buildzie, a przebieg
+- profil go nie ma - wysyłka się nie wysypuje: `ci/ios/testflight.sh` pomija klucz w tym jednym buildzie, a przebieg
   dostaje ostrzeżenie z instrukcją z poprzedniego punktu (komunikat „…bez aplikacji CarPlay”).
 
 Tryb `check` workflow „TestFlight” robi to samo bez budowania, więc stan uprawnienia widać w minutę i bez

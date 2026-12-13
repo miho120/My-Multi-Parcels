@@ -4,16 +4,16 @@
   python3 tools/make_app_icon.py
 
 Powstają (wszystkie RGB, bez kanału alfa):
-  App/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png          ikona podstawowa
-  App/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024-dark.png     wariant ciemny: grafit, kropka bursztynowa
-  App/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024-tinted.png   wariant tonowany: skala szarości, kolor
+  shared/Assets/Assets.xcassets/AppIcon.appiconset/icon-1024.png          ikona podstawowa
+  shared/Assets/Assets.xcassets/AppIcon.appiconset/icon-1024-dark.png     wariant ciemny: grafit, kropka bursztynowa
+  shared/Assets/Assets.xcassets/AppIcon.appiconset/icon-1024-tinted.png   wariant tonowany: skala szarości, kolor
                                                                           nadaje system
-  App/Resources/Assets.xcassets/AppMark.imageset/AppMark@{1,2,3}x.png     znak na ekranach aplikacji (podstawowy)
+  shared/Assets/Assets.xcassets/AppMark.imageset/AppMark@{1,2,3}x.png     znak na ekranach aplikacji (podstawowy)
 
 Warianty różnią się od źródła tylko kolorami (tabela VARIANTS), rysunek jest jeden.
 
 Wymaga node z Playwrightem (tools/render_svg.js) i Pillow. Grafiki do App Store i strona biorą ikonę z tych samych
-plików, więc po zmianie: node AppStore/screenshots/compose.js && python3 tools/store.py site.
+plików, więc po zmianie: node store/apple/screenshots/compose.js && python3 tools/store.py site.
 """
 import json
 import os
@@ -25,7 +25,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE = os.path.join(ROOT, "tools", "assets", "icon.svg")
-CATALOG = os.path.join(ROOT, "App", "Resources", "Assets.xcassets")
+CATALOG = os.path.join(ROOT, "shared", "Assets", "Assets.xcassets")
 MARK_POINTS = 96  # największe użycie w aplikacji to 84 pt
 
 # plik -> zamiany kolorów względem źródła (tło góra, tło dół, kropka); pinezka zostaje biała

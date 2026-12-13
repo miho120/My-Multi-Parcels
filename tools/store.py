@@ -2,11 +2,11 @@
 """Strona aplikacji w App Store i strona WWW: kontrola tekstów, eksport i budowanie.
 
     python3 tools/store.py check     limity App Store, myślniki, komplet plików w każdym języku
-    python3 tools/store.py export    układ katalogów fastlane (AppStore/fastlane) do wysyłki `fastlane deliver`
-    python3 tools/store.py site      statyczna strona WWW z opisem, polityką prywatności i pomocą (AppStore/site)
+    python3 tools/store.py export    układ katalogów fastlane (store/apple/fastlane) do wysyłki `fastlane deliver`
+    python3 tools/store.py site      statyczna strona WWW z opisem, polityką prywatności i pomocą (store/website)
 
-Źródłem są pliki AppStore/listing/<język>/ (wzorzec: pl) i AppStore/config.json. Grafiki powstają osobno:
-node AppStore/screenshots/compose.js.
+Źródłem są pliki store/apple/listing/<język>/ (wzorzec: pl) i store/apple/config.json. Grafiki powstają osobno:
+node store/apple/screenshots/compose.js.
 """
 import html
 import json
@@ -16,12 +16,14 @@ import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LISTING = os.path.join(ROOT, "AppStore", "listing")
-CONFIG = os.path.join(ROOT, "AppStore", "config.json")
-SHOTS = os.path.join(ROOT, "AppStore", "screenshots", "out")
-SITE = os.path.join(ROOT, "AppStore", "site")
-SITE_SOURCE = os.path.join(ROOT, "AppStore", "site-src")
-FASTLANE = os.path.join(ROOT, "AppStore", "fastlane")
+STORE = os.path.join(ROOT, "store")
+APPLE = os.path.join(STORE, "apple")
+LISTING = os.path.join(APPLE, "listing")
+CONFIG = os.path.join(APPLE, "config.json")
+SHOTS = os.path.join(APPLE, "screenshots", "out")
+SITE = os.path.join(STORE, "website")
+SITE_SOURCE = os.path.join(STORE, "website-src")
+FASTLANE = os.path.join(APPLE, "fastlane")
 
 # Kolejność jak w aplikacji; nazwy własne języków do wyboru języka na stronie.
 LANGUAGES = {
@@ -223,7 +225,7 @@ def command_check(arguments):
     missing = [lang for lang in LANGUAGES if lang not in languages()]
     settings = config()
     if not settings.get("contact_email") or not settings.get("site_url"):
-        print("AppStore/config.json — potrzebny kontakt oraz adres strony")
+        print("store/apple/config.json — potrzebny kontakt oraz adres strony")
         failed += 1
     if missing and not arguments:
         print("uwaga: brak tekstów w językach: " + ", ".join(missing))
@@ -285,7 +287,7 @@ def command_export(arguments):
                     handle.write(f"{root}/{lang}/{page}\n")
             export_gallery(lang, locale, "", "screenshots")
             export_gallery(lang, locale, "ipad", "screenshots", "ipad-")
-    print(f"store export: {count} wersji językowych w AppStore/fastlane")
+    print(f"store export: {count} wersji językowych w store/apple/fastlane")
     return 0
 
 
@@ -505,7 +507,7 @@ def build_language(lang, settings, shots_from, built):
 
 
 def build_shots(lang):
-    """Pomniejszone grafiki dla strony WWW; zwraca False, gdy języka nie ma jeszcze w AppStore/screenshots/out."""
+    """Pomniejszone grafiki dla strony WWW; zwraca False, gdy języka nie ma jeszcze w store/apple/screenshots/out."""
     source = os.path.join(SHOTS, lang)
     names = slide_files(source)
     if not names:
@@ -573,7 +575,7 @@ def command_site(_arguments):
     os.makedirs(assets, exist_ok=True)
     shutil.copy(os.path.join(SITE_SOURCE, "style.css"), os.path.join(assets, "style.css"))
     from PIL import Image
-    icon = Image.open(os.path.join(ROOT, "App", "Resources", "Assets.xcassets", "AppIcon.appiconset", "icon-1024.png"))
+    icon = Image.open(os.path.join(ROOT, "shared", "Assets", "Assets.xcassets", "AppIcon.appiconset", "icon-1024.png"))
     icon.convert("RGB").resize((256, 256), Image.LANCZOS).save(os.path.join(assets, "icon.png"), optimize=True)
     with_shots = {lang for lang in built if build_shots(lang) or os.path.isdir(os.path.join(assets, "shots", lang))}
     for lang in with_shots:
@@ -616,12 +618,12 @@ def command_site(_arguments):
         with open(os.path.join(SITE, "robots.txt"), "w", encoding="utf-8") as handle:
             handle.write(f"User-agent: *\nAllow: /\n\nSitemap: {base_url(settings)}/sitemap.xml\n")
     else:
-        print("uwaga: brak site_url w AppStore/config.json — bez adresu kanonicznego, wersji językowych (hreflang), "
+        print("uwaga: brak site_url w store/apple/config.json — bez adresu kanonicznego, wersji językowych (hreflang), "
               "podglądu linku i mapy witryny; uzupełnij adres i zbuduj stronę ponownie")
     missing = [lang for lang in built if lang not in with_shots]
     if missing:
         print("uwaga: brak grafik (użyto zastępczych) dla: " + ", ".join(missing))
-    print(f"store site: {len(built)} języków w AppStore/site")
+    print(f"store site: {len(built)} języków w store/website")
     return 0
 
 

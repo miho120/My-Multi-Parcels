@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Warsztat tłumacza: dzieli teksty interfejsu na porcje, a przetłumaczone porcje składa w Localization/<język>.json.
+"""Warsztat tłumacza: dzieli teksty interfejsu na porcje, a przetłumaczone porcje składa w shared/Localization/<język>.json.
 
-    python3 tools/l10n_work.py export          — zapisuje porcje do Localization/_work/source/
-    python3 tools/l10n_work.py merge <język>   — składa Localization/_work/<język>/*.json i sprawdza wynik
+    python3 tools/l10n_work.py export          — zapisuje porcje do shared/Localization/_work/source/
+    python3 tools/l10n_work.py merge <język>   — składa shared/Localization/_work/<język>/*.json i sprawdza wynik
     python3 tools/l10n_work.py check <język>   — sprawdza gotowy plik jednego języka
     python3 tools/l10n_work.py missing         — spisuje teksty dodane w kodzie po tłumaczeniu (_work/missing.json)
     python3 tools/l10n_work.py patch <język>   — dopisuje teksty z _work/<język>/patch.json (polski tekst → tłumaczenie)
@@ -11,7 +11,7 @@
 Porcja źródłowa (`source/NN.json`) to słownik `identyfikator → {"pl": tekst, "where": plik}`.
 Tłumacz zapisuje `<język>/NN.json` jako słownik `identyfikator → tłumaczenie`, a w `<język>/extra.json`
 wzorce dat, odmiany przez liczby i teksty systemowe (kształt jak w `source/extra.json`).
-Katalog `_work` jest roboczy i nie trafia do repozytorium; zasady tłumaczenia opisuje Localization/README.md.
+Katalog `_work` jest roboczy i nie trafia do repozytorium; zasady tłumaczenia opisuje shared/Localization/README.md.
 """
 
 from __future__ import annotations
@@ -91,7 +91,7 @@ def style_notes(language, data, strings):
 
 
 def exported_keys():
-    """Identyfikator → polski tekst z ostatniego eksportu (Localization/_work/source)."""
+    """Identyfikator → polski tekst z ostatniego eksportu (shared/Localization/_work/source)."""
     keys = {}
     folder = os.path.join(WORK, "source")
     for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
@@ -167,7 +167,7 @@ def command_merge(language: str) -> int:
         with open(os.path.join(l10n.LOCALIZATION, f"{language}.json"), "w", encoding="utf-8") as handle:
             json.dump(data, handle, ensure_ascii=False, indent=2)
             handle.write("\n")
-        print(f"l10n_work: zapisano Localization/{language}.json")
+        print(f"l10n_work: zapisano shared/Localization/{language}.json")
         return 0
     return 1
 
@@ -177,7 +177,7 @@ def command_check(language: str) -> int:
 
 
 def command_missing() -> int:
-    """Zapisuje teksty, których brakuje w którymkolwiek języku, do Localization/_work/missing.json."""
+    """Zapisuje teksty, których brakuje w którymkolwiek języku, do shared/Localization/_work/missing.json."""
     strings, _, _ = l10n.collect_sources()
     missing = {}
     for language in l10n.LANGUAGES:
@@ -191,12 +191,12 @@ def command_missing() -> int:
     with open(os.path.join(WORK, "missing.json"), "w", encoding="utf-8") as handle:
         json.dump(missing, handle, ensure_ascii=False, indent=1)
         handle.write("\n")
-    print(f"l10n_work: brakujących tekstów: {len(missing)} → Localization/_work/missing.json")
+    print(f"l10n_work: brakujących tekstów: {len(missing)} → shared/Localization/_work/missing.json")
     return 0
 
 
 def command_patch(language: str) -> int:
-    """Dopisuje do języka teksty z Localization/_work/<język>/patch.json (polski tekst → tłumaczenie)."""
+    """Dopisuje do języka teksty z shared/Localization/_work/<język>/patch.json (polski tekst → tłumaczenie)."""
     path = os.path.join(WORK, language, "patch.json")
     if language not in l10n.LANGUAGES or language == "pl" or not os.path.exists(path):
         print(f"l10n_work: brak pliku {path}")
@@ -217,7 +217,7 @@ def command_patch(language: str) -> int:
         with open(os.path.join(l10n.LOCALIZATION, f"{language}.json"), "w", encoding="utf-8") as handle:
             json.dump(data, handle, ensure_ascii=False, indent=2)
             handle.write("\n")
-        print(f"l10n_work: zapisano Localization/{language}.json")
+        print(f"l10n_work: zapisano shared/Localization/{language}.json")
     return result
 
 

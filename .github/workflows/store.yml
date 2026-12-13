@@ -39,14 +39,14 @@ jobs:
           LANGUAGES: ${{ inputs.languages }}
         run: |
           if [ -n "$LANGUAGES" ]; then
-            node AppStore/screenshots/compose.js --lang "$LANGUAGES"
+            node store/apple/screenshots/compose.js --lang "$LANGUAGES"
           else
-            node AppStore/screenshots/compose.js
+            node store/apple/screenshots/compose.js
           fi
       - name: Układ fastlane
         run: python3 tools/store.py export
       - uses: actions/upload-artifact@v4
         with:
           name: app-store-listing
-          path: AppStore/fastlane
+          path: store/apple/fastlane
           retention-days: 14

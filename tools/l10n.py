@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tłumaczenia interfejsu: wyciąganie kluczy ze źródeł, kontrola kompletności, generowanie tabel.
 
-Źródłem prawdy są pliki Localization/<język>.json:
+Źródłem prawdy są pliki shared/Localization/<język>.json:
 
     {
       "strings": {"Paczki": "Parcels", ...},          # klucz = polski tekst z L("…"); wstawki to %@
@@ -27,18 +27,18 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LOCALIZATION = os.path.join(ROOT, "Localization")
-GENERATED = os.path.join(ROOT, "Packages", "ParcelKit", "Sources", "ParcelKit", "L10n", "Generated")
+LOCALIZATION = os.path.join(ROOT, "shared", "Localization")
+GENERATED = os.path.join(ROOT, "shared", "ParcelKit", "Sources", "ParcelKit", "L10n", "Generated")
 SOURCE_DIRS = [
-    os.path.join("Packages", "ParcelKit", "Sources", "ParcelKit"),
-    os.path.join("Packages", "ParcelKit", "Sources", "ParcelAppCore"),
-    "App",
-    "Shared",
-    "Widget",
+    os.path.join("shared", "ParcelKit", "Sources", "ParcelKit"),
+    os.path.join("shared", "ParcelKit", "Sources", "ParcelAppCore"),
+    os.path.join("ios", "App"),
+    os.path.join("ios", "Shared"),
+    os.path.join("ios", "Widget"),
 ]
-INFO_PLIST_CATALOG = os.path.join(ROOT, "App", "Resources", "InfoPlist.xcstrings")
-WIDGET_INFO_PLIST_CATALOG = os.path.join(ROOT, "Widget", "InfoPlist.xcstrings")
-INTENTS_CATALOG = os.path.join(ROOT, "App", "Resources", "Localizable.xcstrings")
+INFO_PLIST_CATALOG = os.path.join(ROOT, "ios", "App", "Resources", "InfoPlist.xcstrings")
+WIDGET_INFO_PLIST_CATALOG = os.path.join(ROOT, "ios", "Widget", "InfoPlist.xcstrings")
+INTENTS_CATALOG = os.path.join(ROOT, "ios", "App", "Resources", "Localizable.xcstrings")
 
 LANGUAGES = ["pl", "en", "uk", "cs", "sk", "de", "fr", "es", "it", "pt", "nl", "sv", "da", "fi", "el", "hu",
              "ro", "bg", "hr", "sl", "lt", "lv", "et"]
@@ -479,7 +479,7 @@ def command_missing(language: str) -> int:
 
 LINT_SKIP_FILES = {
     # Wzorce do rozpoznawania statusów przewoźników i tablice znaków — to dane wejściowe, nie interfejs.
-    os.path.join("Packages", "ParcelKit", "Sources", "ParcelKit", "Markup", "MarkupScanner.swift"),
+    os.path.join("shared", "ParcelKit", "Sources", "ParcelKit", "Markup", "MarkupScanner.swift"),
 }
 
 

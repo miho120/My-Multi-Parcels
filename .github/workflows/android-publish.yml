@@ -42,8 +42,8 @@ jobs:
           persist-credentials: false
       - name: Sprawdź metadane i reguły publikacji
         run: |
-          python3 android/play/play.py check
-          python3 -m unittest discover -s android/play
+          python3 store/google/play.py check
+          python3 -m unittest discover -s store/google
       - name: Sprawdź pochodzenie artefaktów
         if: env.MODE != 'catalog' && env.MODE != 'prices'
         env:
@@ -92,4 +92,4 @@ jobs:
           case "$MODE" in
             draft|internal) options+=(--bundle-dir "$RUNNER_TEMP/release") ;;
           esac
-          python3 android/play/play.py "$MODE" "${options[@]}"
+          python3 store/google/play.py "$MODE" "${options[@]}"

@@ -46,7 +46,7 @@ System nie kopiuje Linear — bierze zasady i dopasowuje je do tego, co w paczka
 | Gotowe | `#1E9A5A` | `#4FB886` |
 | Problem | `#D8434A` | `#EC5E5E` |
 
-Definicje: `Shared/Design/Tokens.swift` (`DS`, `DSFont`) — wspólne dla aplikacji i widżetu.
+Definicje: `ios/Shared/Design/Tokens.swift` (`DS`, `DSFont`) — wspólne dla aplikacji i widżetu.
 
 ### Barwy przewoźników jako akcent
 
@@ -116,7 +116,7 @@ Dla paczek **wysłanych** znaczenie odwraca się tam, gdzie odwraca się rola: �
   dla znaczeń — „w drodze”, nieprzeczytana zmiana, włączony przełącznik.
 - **Widżet**: te same klocki (znak przewoźnika, znak statusu, znacznik numeru) na tym samym tle.
 - **Szerokie ekrany** (iPad, otwarty iPhone Duo): o układzie decyduje szerokość okna, nigdy rodzaj urządzenia
-  ani orientacja (`App/Design/Layout.swift`). Od 700 pt przy regularnej klasie szerokości lista i szczegóły
+  ani orientacja (`ios/App/Design/Layout.swift`). Od 700 pt przy regularnej klasie szerokości lista i szczegóły
   stoją obok siebie w systemowym `NavigationSplitView` — zaznaczona paczka ma wypełnione tło wiersza, a gdy nic
   nie jest wybrane, po prawej jest spokojna podpowiedź. Ustawienia działają tak samo: menu po lewej, strona
   po prawej. Poniżej 700 pt (telefon, zamknięty Duo, wąskie okno iPada) zostaje układ telefonu z przejściem

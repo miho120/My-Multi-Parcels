@@ -6,7 +6,7 @@ let package = Package(
     products: [
         .library(name: "ParcelBridge", type: .dynamic, targets: ["ParcelBridge"]),
     ],
-    dependencies: [.package(path: "../../Packages/ParcelKit")],
+    dependencies: [.package(path: "../../shared/ParcelKit")],
     targets: [
         .target(name: "ParcelBridge", dependencies: [
             .product(name: "ParcelAppCore", package: "ParcelKit"),

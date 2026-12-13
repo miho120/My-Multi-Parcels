@@ -8,7 +8,7 @@ Linux ma bash 5, więc próby na sucho tych błędów nie pokażą. Reguły:
  - „… | grep -q” w skrypcie z pipefail: grep kończy po pierwszym trafieniu, piszący dostaje SIGPIPE i potok
    uchodzi za nieudany — zależnie od rozmiaru danych, więc na atrapach tego nie widać. Zamiast potoku: case.
 
-Użycie: tools/check_shell.py [pliki…] — bez argumentów sprawdza ci/*.sh. Kod wyjścia 1, gdy coś znaleziono.
+Użycie: tools/check_shell.py [pliki…] — bez argumentów sprawdza ci/ios/*.sh. Kod wyjścia 1, gdy coś znaleziono.
 """
 import glob
 import os
@@ -76,7 +76,7 @@ def self_check():
 
 def main(argv):
     self_check()
-    paths = argv[1:] or sorted(glob.glob(os.path.join(ROOT, "ci", "*.sh")))
+    paths = argv[1:] or sorted(glob.glob(os.path.join(ROOT, "ci", "ios", "*.sh")))
     if not paths:
         print("Brak skryptów do sprawdzenia")
         return 1

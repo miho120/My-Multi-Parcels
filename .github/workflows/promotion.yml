@@ -35,7 +35,7 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
           if [[ "$MODE" == schedule ]]; then
-            python3 ci/promotion.py --apply
+            python3 ci/ios/promotion.py --apply
           else
-            python3 ci/promotion.py
+            python3 ci/ios/promotion.py
           fi

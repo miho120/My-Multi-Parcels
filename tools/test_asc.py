@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Testy ci/asc.py — uruchamiane na Linuksie, bez sieci i bez prawdziwego klucza.
+"""Testy ci/ios/asc.py — uruchamiane na Linuksie, bez sieci i bez prawdziwego klucza.
 
     python3 tools/test_asc.py
 """
@@ -14,7 +14,7 @@ import sys
 import tempfile
 import time
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ci"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ci", "ios"))
 import asc  # noqa: E402
 
 FAILURES = []
@@ -787,7 +787,7 @@ def write_entitlements(path, carplay=()):
 
 
 def read_env(directory, names):
-    """Wartości z signing.env tak, jak zobaczy je bash w ci/testflight.sh."""
+    """Wartości z signing.env tak, jak zobaczy je bash w ci/ios/testflight.sh."""
     script = 'source "$1" && shift && for name in "$@"; do printf "%s=[%s]\\n" "$name" "${!name}"; done'
     shell = subprocess.run(["bash", "-c", script, "bash", os.path.join(directory, "signing.env")] + list(names),
                            capture_output=True, text=True, check=False)
@@ -806,7 +806,7 @@ def test_carplay(work, key_path):
     check(asc.declared_entitlements(os.path.join(work, "nie-ma.entitlements")) == {}, "brak pliku uprawnień to brak uprawnień")
     # Aplikacja może prosić tylko o jedną kategorię CarPlay — Apple nie pozwala ich łączyć.
     check(asc.carplay_keys(asc.declared_entitlements(REPO_ENTITLEMENTS)) == [DRIVING_TASK],
-          "Config/MyMultiParcels.entitlements: jedna kategoria CarPlay (driving task)")
+          "ios/Config/MyMultiParcels.entitlements: jedna kategoria CarPlay (driving task)")
 
     env = dict(base_env(key_path), BUILD_NUMBER="2612101900")
     previous = asc.APP_ENTITLEMENTS

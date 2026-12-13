@@ -1,6 +1,6 @@
 # Testowanie Multi Parcels Pro
 
-[Konfiguracja StoreKit](../Config/Pro.storekit) zawiera jedną grupę i dwa plany na tym samym poziomie.
+[Konfiguracja StoreKit](../ios/Config/Pro.storekit) zawiera jedną grupę i dwa plany na tym samym poziomie.
 Użytkownik może skorzystać z oferty wstępnej raz w całej grupie. O dostępności oferty decyduje StoreKit.
 
 ## Oferta na start w Polsce
@@ -21,14 +21,14 @@ nowych subskrybentów. Nie traktujemy jej jako historycznej ceny sprzed premiery
   również wariant z pełnymi cenami w lokalnej kopii konfiguracji StoreKit.
 - W App Store Connect obie zmiany cen zawierają `preserveCurrentPrice: true`. Workflow
   **Cennik startowy Pro** domyślnie odczytuje stan. Tryb `schedule` planuje tylko brakujące wpisy
-  z `ci/promotion.py` dla niewysłanych produktów. Zwykła dystrybucja weryfikuje zapisany harmonogram.
+  z `ci/ios/promotion.py` dla niewysłanych produktów. Zwykła dystrybucja weryfikuje zapisany harmonogram.
 - Przed zmianą daty sprawdź wpisy w Apple dla obu planów. Aktualizuj razem harmonogram,
   `ProPricing.LaunchPrice`, konfigurację testową, notatki dla recenzji, testy i zrzut Pro.
 
 ## Symulator w Xcode
 
 1. W lokalnej kopii schematu aplikacji wybierz *Edit Scheme → Run → Options → StoreKit Configuration → Pro.storekit*.
-   Jeśli pliku brakuje na liście, dodaj `Config/Pro.storekit` do projektu bez przypisywania do celu aplikacji.
+   Jeśli pliku brakuje na liście, dodaj `ios/Config/Pro.storekit` do projektu bez przypisywania do celu aplikacji.
 2. Uruchom aplikację bez trybu demo. W *Debug → StoreKit → Manage Transactions* możesz wyczyścić lokalne transakcje
    i przyspieszyć odnowienia. Zmiany w tym oknie dotyczą tylko lokalnego środowiska testowego.
 3. Po testach przywróć ustawienie *None*. W TestFlight ceny i produkty pochodzą z piaskownicy App Store Connect.

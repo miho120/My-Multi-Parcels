@@ -6,15 +6,27 @@ on:
     branches: [main, 'claude/android*']
     paths:
       - 'android/**'
-      - 'Packages/ParcelKit/**'
-      - 'Shared/Logos.xcassets/**'
-      - 'App/Resources/Assets.xcassets/AppIcon.appiconset/**'
-      - 'AppStore/product/header.png'
-      - 'AppStore/site/android/**'
-      - 'Localization/*.json'
+      - 'ci/android/**'
+      - 'store/google/**'
+      - 'shared/ParcelKit/**'
+      - 'shared/Assets/Logos.xcassets/**'
+      - 'shared/Assets/Assets.xcassets/AppIcon.appiconset/**'
+      - 'store/apple/product/header.png'
+      - 'store/website/android/**'
+      - 'shared/Localization/*.json'
       - '.github/workflows/android*.yml'
   pull_request:
-    paths: ['android/**', 'Packages/ParcelKit/**', '.github/workflows/android*.yml']
+    paths:
+      - 'android/**'
+      - 'ci/android/**'
+      - 'store/google/**'
+      - 'shared/ParcelKit/**'
+      - 'shared/Assets/Logos.xcassets/**'
+      - 'shared/Assets/Assets.xcassets/AppIcon.appiconset/**'
+      - 'store/apple/product/header.png'
+      - 'store/website/android/**'
+      - 'shared/Localization/*.json'
+      - '.github/workflows/android*.yml'
 permissions:
   contents: read
 concurrency:
@@ -34,7 +46,7 @@ jobs:
         id: libs
         with:
           path: android/app/src/main/jniLibs
-          key: parcel-native-3-${{ hashFiles('android/native/**', 'Packages/ParcelKit/Package.swift', 'Packages/ParcelKit/Sources/**') }}
+          key: parcel-native-3-${{ hashFiles('android/native/**', 'shared/ParcelKit/Package.swift', 'shared/ParcelKit/Sources/**') }}
       - name: Swift i JNI
         if: steps.libs.outputs.cache-hit != 'true'
         run: bash android/native/build.sh test
@@ -78,9 +90,9 @@ jobs:
           key: parcel-android-2-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle/wrapper/**') }}
       - name: Testy i pakiet do testów interfejsu
         run: |
-          python3 -m unittest discover -s android/play
+          python3 -m unittest discover -s store/google
           python3 android/i18n/translate.py --check
-          python3 android/play/play.py check
+          python3 store/google/play.py check
           cd android
           ./gradlew --max-workers=3 testDebugUnitTest assembleDebug assembleDebugAndroidTest
           python3 native/verify_apk.py app/build/outputs/apk/debug/app-debug.apk
@@ -164,7 +176,7 @@ jobs:
           trap 'adb emu kill || true' EXIT
           timeout 360 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do kill -0 "$1" || exit 1; sleep 2; done' _ "$pid"
           adb shell input keyevent 82
-          bash android/ci/device.sh
+          bash ci/android/device.sh
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -181,7 +193,7 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y imagemagick
           fi
-          bash android/play/materials.sh build/raw build/android-screenshots
+          bash store/google/materials.sh build/raw build/android-screenshots
       - uses: actions/upload-artifact@v4
         with:
           name: android-screenshots

@@ -42,7 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Sekrety, klucz, konto Apple i próba generalna podpisu
-        run: python3 ci/asc.py preflight
+        run: python3 ci/ios/asc.py preflight
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -69,7 +69,7 @@ jobs:
       - uses: actions/checkout@v5
       - name: Podpis, archiwum i wysyłka
         id: archive
-        run: ci/testflight.sh
+        run: ci/ios/testflight.sh
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -92,7 +92,7 @@ jobs:
       # gdy zadanie zostało przerwane albo przekroczyło limit czasu. Trwałego certyfikatu nie dotyka.
       - name: Sprzątanie profili z tego przebiegu
         if: always()
-        run: python3 ci/asc.py cleanup "$RUNNER_TEMP/testflight-work/signing" || true
+        run: python3 ci/ios/asc.py cleanup "$RUNNER_TEMP/testflight-work/signing" || true
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -108,7 +108,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Ostatnie zgłoszenia awarii
-        run: python3 ci/asc.py crashes
+        run: python3 ci/ios/asc.py crashes
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}

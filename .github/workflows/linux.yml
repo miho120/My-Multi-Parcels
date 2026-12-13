@@ -24,14 +24,14 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Build (ścisła współbieżność, ostrzeżenia jako błędy)
-        working-directory: Packages/ParcelKit
+        working-directory: shared/ParcelKit
         run: swift build -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors
       - name: Testy
-        working-directory: Packages/ParcelKit
+        working-directory: shared/ParcelKit
         run: swift test
       - name: Składnia plików aplikacji i widżetu
         run: |
-          find App Shared Widget -name '*.swift' -print0 | xargs -0 -r swiftc -frontend -parse
+          find ios/App ios/Shared ios/Widget -name '*.swift' -print0 | xargs -0 -r swiftc -frontend -parse
 
   project:
     name: Projekt Xcode
@@ -56,10 +56,10 @@ jobs:
           python3 tools/test_release.py
           python3 tools/test_accessibility.py
           python3 tools/test_contrast.py
-          bash -n ci/screenshots.sh
+          bash -n ci/ios/screenshots.sh
           python3 tools/check_shell.py
-          bash -n ci/testflight.sh
-          bash -n ci/ios.sh
+          bash -n ci/ios/testflight.sh
+          bash -n ci/ios/ios.sh
 
   site:
     name: Publiczne strony aplikacji
@@ -70,4 +70,4 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - run: python3 ci/check_site.py
+      - run: python3 ci/ios/check_site.py
