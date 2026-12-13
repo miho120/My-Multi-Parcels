@@ -1,6 +1,10 @@
 package pl.homelabs.multiparcels
 
+import android.graphics.Color
+import android.graphics.drawable.AdaptiveIconDrawable
+import android.os.Build
 import android.security.NetworkSecurityPolicy
+import androidx.core.graphics.drawable.toBitmap
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
@@ -20,6 +24,26 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class RuntimeTest {
+    @Test fun launcherArtworkFitsTheAdaptiveIconSafeZone() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val icon = context.getDrawable(context.applicationInfo.icon) as AdaptiveIconDrawable
+        // Android reserves a 66 dp safe circle inside each 108 dp adaptive layer.
+        val foreground = requireNotNull(icon.foreground).toBitmap(108, 108)
+        var visible = false
+        for (y in 0 until 108) for (x in 0 until 108) {
+            if (Color.alpha(foreground.getPixel(x, y)) == 0) continue
+            visible = true
+            val dx = x - 53.5
+            val dy = y - 53.5
+            assertTrue("Artwork outside safe zone at $x,$y", dx * dx + dy * dy <= 33 * 33)
+        }
+        assertTrue("Missing launcher artwork", visible)
+        if (Build.VERSION.SDK_INT >= 33) {
+            val themed = requireNotNull(icon.monochrome).toBitmap(108, 108)
+            assertTrue(foreground.extractAlpha().sameAs(themed.extractAlpha()))
+        }
+    }
+
     @Test fun geofenceSurvivesRelocalizationButNotMovingAPlace() {
         val alert = JSONObject().put("id", "place-reminder.near.123").put("body", "Paczki")
             .put("lat", 54.35).put("lon", 18.64).put("radius", 200)
