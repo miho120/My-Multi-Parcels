@@ -194,13 +194,17 @@ def update_internal(call, edit, texts, bundle, status):
         return
     notes = [{"language": lang, "text": t["releaseNotes"]} for lang, t in texts.items()]
     release = {"name": f"Multi Parcels {code}", "versionCodes": [str(code)], "status": status, "releaseNotes": notes}
-    call("PUT", path, {"track": "internal", "releases": [release]})
+    # Staging a newer draft must leave the existing release available to testers.
+    retained = [r for r in releases if r["status"] != "draft"] if status == "draft" else []
+    call("PUT", path, {"track": "internal", "releases": retained + [release]})
     print(f"Staged build {code} on internal track ({status})")
 
 
-def publish(call, mode, texts, assets=None, bundle=None):
+def publish(call, mode, texts, assets=None, bundle=None, *, allow_review=False):
     if mode not in {"draft", "internal", "listing"}:
         raise ValueError("Unknown publish mode")
+    if allow_review and mode not in {"draft", "listing"}:
+        raise ValueError("Review consent only applies to draft and listing")
     edit = "edits/" + call("POST", "edits", {})["id"]
     try:
         if mode != "internal":
@@ -209,9 +213,19 @@ def publish(call, mode, texts, assets=None, bundle=None):
             update_internal(call, edit, texts, bundle, "completed" if mode == "internal" else "draft")
         call("POST", edit + ":validate", {})
         options = {"changesInReviewBehavior": "ERROR_IF_IN_REVIEW"}
-        if mode != "internal":
+        # Google rejects this parameter (even when false) for apps with automatic review.
+        # Never change review policy on retry or cancel an ongoing review.
+        if mode != "internal" and not allow_review:
             options["changesNotSentForReview"] = "true"
-        call("POST", edit + ":commit", {}, query=options)
+        try:
+            call("POST", edit + ":commit", {}, query=options)
+        except RuntimeError as error:
+            if "changesNotSentForReview" in options and "changesNotSentForReview must not be set" in str(error):
+                raise RuntimeError(
+                    "Google wymaga automatycznej weryfikacji. Nie zapisano zmian. "
+                    "Jeśli się zgadzasz, uruchom ręcznie ten sam tryb z zaznaczoną opcją allow_review."
+                ) from error
+            raise
     except Exception:
         try:
             call("DELETE", edit)
@@ -223,18 +237,21 @@ def publish(call, mode, texts, assets=None, bundle=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("check", "draft", "listing", "internal", "catalog", "prices"))
+    parser.add_argument("mode", choices=("check", "draft", "listing", "internal", "catalog", "prices", "status"))
     parser.add_argument("--assets", type=Path)
     parser.add_argument("--bundle-dir", type=Path)
+    parser.add_argument("--allow-review", action="store_true", help="Allow Google to review this listing or draft automatically")
     args = parser.parse_args()
+    if args.allow_review and args.mode not in {"draft", "listing"}:
+        parser.error("--allow-review only applies to draft and listing")
     texts = listings()
     for page in ("privacy", "terms", "support"):
         contents = (SITE / (page + ".html")).read_text()
         if not all(token in contents for token in ('id="pl"', 'id="en"', CONTACT["contactEmail"])):
             raise ValueError(f"Missing Android page content in {page}")
-    if args.mode in {"draft", "listing"} and not args.assets:
+    if args.mode in {"draft", "listing", "status"} and not args.assets:
         parser.error("--assets required")
-    if args.mode in {"draft", "internal"} and not args.bundle_dir:
+    if args.mode in {"draft", "internal", "status"} and not args.bundle_dir:
         parser.error("--bundle-dir required")
     if args.assets:
         validate_assets(args.assets)
@@ -244,10 +261,18 @@ def main():
         return
     if not os.getenv("PLAY_TOKEN"):
         parser.error("Expected a short-lived access token in PLAY_TOKEN")
-    if args.mode in {"catalog", "prices"}:
+    if args.mode == "status":
+        from catalog import inspect_catalog
+        from status import inspect_store
+
+        store_ok = inspect_store(api, texts, args.assets, bundle)
+        catalog_ok = inspect_catalog(api, texts)
+        if not (store_ok and catalog_ok):
+            print("::warning::Stan Google Play różni się od wybranej kompilacji lub konfiguracji Pro.")
+    elif args.mode in {"catalog", "prices"}:
         configure(api, texts, prices_only=args.mode == "prices")
     else:
-        publish(api, args.mode, texts, args.assets, bundle)
+        publish(api, args.mode, texts, args.assets, bundle, allow_review=args.allow_review)
 
 
 if __name__ == "__main__":

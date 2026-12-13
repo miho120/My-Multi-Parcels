@@ -141,3 +141,41 @@ def configure(api, texts, prices_only=False, now=None):
         if offer["state"] != "ACTIVE":
             raise ValueError(f"Play did not confirm {offer_id}")
         print(f"Configured {key} with {offer_id}")
+
+
+def inspect_catalog(api, texts, now=None):
+    """Verify the published catalog without creating, activating or repricing products."""
+    sub = api("GET", SUB, optional=True)
+    if sub is None:
+        print("Brak subskrypcji Multi Parcels Pro w Google Play.")
+        return False
+
+    languages = set(texts) & {row.get("languageCode") for row in sub.get("listings", [])}
+    print(f"Tłumaczenia Pro {len(languages)}/{len(texts)}")
+    standard = (now or datetime.now(WARSAW)) >= CUTOFF
+    plans = sub.get("basePlans", [])
+    try:
+        # After the cutoff the helper proposes a correction if a launch price remains.
+        matches = len(plans) == len(PLANS) and check_or_update(plans, standard) == plans
+    except (KeyError, ValueError):
+        matches = False
+    active = {p.get("basePlanId") for p in plans if p.get("state") == "ACTIVE"} & PLANS.keys()
+    print(f"Aktywne plany Pro {len(active)}/{len(PLANS)}")
+    if not matches:
+        print("Plany, region lub ceny różnią się od konfiguracji dla Polski.")
+    ok = matches and len(active) == len(PLANS) and len(languages) == len(texts)
+    for key, (_, intro, regular) in PLANS.items():
+        expected = trial(key)
+        path = f"{SUB}/basePlans/{key}/offers/{expected['offerId']}"
+        offer = api("GET", path, optional=True) if key in active else None
+        valid = offer is not None and offer.get("state") == "ACTIVE"
+        if valid:
+            try:
+                verify_trial(offer, expected)
+            except ValueError:
+                valid = False
+        amount = f" · {regular if standard else intro},99 zł" if matches else ""
+        status = "aktywny" if valid else "brak lub niezgodny"
+        print(f"{key}{amount} · okres próbny 14 dni {status}")
+        ok = ok and valid
+    return ok

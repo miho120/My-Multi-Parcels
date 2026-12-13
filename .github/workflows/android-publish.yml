@@ -4,14 +4,18 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'draft = AAB i karta, listing = sama karta, internal = wydaj testerom, catalog = skonfiguruj Pro, prices = sprawdź zmianę cen'
+        description: 'draft = AAB i karta, listing = sama karta, internal = wydaj testerom, catalog = skonfiguruj Pro, prices = sprawdź zmianę cen, status = porównaj z Google Play'
         type: choice
-        options: [draft, listing, internal, catalog, prices]
+        options: [draft, listing, internal, catalog, prices, status]
         default: draft
       run_id:
         description: 'Numer uruchomienia android.yml z main (ostatni człon URL). Pomijamy dla catalog i prices.'
         type: string
         required: false
+      allow_review:
+        description: 'Tylko draft lub listing. Zezwalam na automatyczną weryfikację zmian przez Google przy tym zapisie.'
+        type: boolean
+        default: false
   schedule:
     # First attempt just after midnight Warsaw time on February 1. Retries are idempotent.
     - cron: '6,36 23 31 1 *'
@@ -56,7 +60,7 @@ jobs:
              .path == ".github/workflows/android.yml" and (.event == "push" or .event == "workflow_dispatch") and
              ((($id == $caller) and (.head_sha == $sha)) or .conclusion == "success")' >/dev/null
       - name: Podpisany pakiet
-        if: env.MODE == 'draft' || env.MODE == 'internal'
+        if: env.MODE == 'draft' || env.MODE == 'internal' || env.MODE == 'status'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: android-release
@@ -64,7 +68,7 @@ jobs:
           github-token: ${{ github.token }}
           run-id: ${{ env.SOURCE_RUN }}
       - name: Materiały z tego samego uruchomienia
-        if: env.MODE == 'draft' || env.MODE == 'listing'
+        if: env.MODE == 'draft' || env.MODE == 'listing' || env.MODE == 'status'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: android-screenshots
@@ -81,15 +85,19 @@ jobs:
           access_token_scopes: https://www.googleapis.com/auth/androidpublisher
           create_credentials_file: false
           export_environment_variables: false
-      - name: Zapis w Google Play
+      - name: Google Play
         env:
           PLAY_TOKEN: ${{ steps.auth.outputs.access_token }}
+          ALLOW_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.allow_review == true }}
         run: |
           options=()
           case "$MODE" in
-            draft|listing) options+=(--assets "$RUNNER_TEMP/screens") ;;
+            draft|listing|status) options+=(--assets "$RUNNER_TEMP/screens") ;;
           esac
           case "$MODE" in
-            draft|internal) options+=(--bundle-dir "$RUNNER_TEMP/release") ;;
+            draft|internal|status) options+=(--bundle-dir "$RUNNER_TEMP/release") ;;
           esac
+          if [[ "$ALLOW_REVIEW" == true ]]; then
+            options+=(--allow-review)
+          fi
           python3 store/google/play.py "$MODE" "${options[@]}"

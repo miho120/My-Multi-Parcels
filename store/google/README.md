@@ -21,7 +21,8 @@ Wykonaj [instrukcję podpisu Androida krok po kroku](SIGNING.md). Obejmuje macOS
 1. W [Actions → Android](https://github.com/miho120/My-Multi-Parcels/actions/workflows/android.yml) otwórz udany przebieg z `main` po ustawieniu sekretów. Poczekaj na testy i zrzuty. Na razie pozostaw `GOOGLE_PLAY_ENABLED` puste.
 2. Z artefaktu **android-release** wypakuj podpisany plik `.aab`. W Play Console otwórz **Test and release → Testing → Internal testing → Create new release**. Wgraj ten plik i zapisz wersję roboczą. Pakietu nie trzeba publikować w produkcji.
 3. Dodaj listę wewnętrznych testerów w **Internal testing → Testers**. Do zakupów testowych dopisz konta Google w **Settings → License testing**. Kopiuj link dołączenia do testu dopiero po rozpoczęciu udostępniania. Instalacja z linku Google Play zapewnia właściwą obsługę zakupów.
-4. W **Monetize with Play → Monetization setup → Licensing** skopiuj publiczny klucz RSA Base64 aplikacji bez odstępów i nagłówków. Wpisz go jako zmienną `PLAY_LICENSE_KEY` w GitHub. Od kolejnej kompilacji będzie używany do dodatkowej weryfikacji podpisów zakupów.
+4. W sekcji zarabiania w Google Play otwórz **Konfiguracja zarabiania → Licencjonowanie** (**Monetize with Play → Monetization setup → Licensing**). Skopiuj publiczny klucz RSA Base64 aplikacji bez nagłówków. Wpisz go jako [zmienną Actions](https://github.com/miho120/My-Multi-Parcels/settings/variables/actions) `PLAY_LICENSE_KEY`. Na `main` działa również sekret o tej nazwie, jeżeli zmienna jest pusta. Klucz publiczny trafia do aplikacji. Nie wpisuj tu zawartości prywatnego pliku `.p12`.
+5. Uruchom nowy przebieg Android z `main`. W logu kompilacji sprawdź komunikat `Google Play license key: valid RSA public key`. Potwierdza on format klucza. Sprawdź również zakup z konta testowego. Zmiana zmiennej w GitHub nie aktualizuje już wgranego AAB.
 
 Google wymaga [pierwszego pakietu wgranego przez Play Console](https://developers.google.com/android-publisher/edits) i ręcznego zaakceptowania oświadczeń. Jeżeli w Play Console aplikacja pozostaje w stanie Draft, API może tworzyć wyłącznie wersje robocze. Pierwszą wersję wewnętrzną udostępnij testującym z Play Console po sprawdzeniu konfiguracji.
 
@@ -50,6 +51,7 @@ W [Actions → Google Play · testy i karta aplikacji](https://github.com/miho12
 | `internal` | tak | Udostępnia pakiet grupie wewnętrznej. Zachowuje kartę sklepu. |
 | `catalog` | nie | Tworzy i aktywuje plany oraz okresy próbne Pro dla Polski i dodaje brakujące tłumaczenia Pro. Zachowuje istniejące opisy. Ta operacja działa bezpośrednio na katalogu, niezależnie od szkicu wydania. |
 | `prices` | nie | Sprawdza datę promocji i ceny. Po promocji aktualizuje ceny nowych subskrypcji. |
+| `status` | tak | Porównuje zapisane dane, kolejność i sumy kontrolne grafik, podpisany AAB, wersje testowe oraz stan Pro z wybraną kompilacją i konfiguracją. Usuwa roboczą sesję odczytu bez zapisywania zmian. Rozbieżności zgłasza jako ostrzeżenie. |
 
 Najpierw wybierz `listing` dla ręcznie wgranej wersji i `catalog` dla Pro. Uzupełnij [deklaracje aplikacji](DECLARATIONS.md). Potem ustaw poniższe [zmienne Actions](https://github.com/miho120/My-Multi-Parcels/settings/variables/actions) w repozytorium.
 
@@ -59,7 +61,19 @@ Najpierw wybierz `listing` dla ręcznie wgranej wersji i `catalog` dla Pro. Uzup
 | `GOOGLE_PLAY_AUTO_TEST` | Razem z poprzednią zmienną przełącza kolejne wydania na automatyczną dystrybucję wyłącznie do testerów wewnętrznych. Kartę odświeżasz osobno przez `listing`. |
 | `GOOGLE_PLAY_PRICES` | Uruchamia zaplanowaną zmianę cen po zakończeniu promocji. |
 
-Tryby `listing` i `draft` zarządzają całymi galeriami PL/EN i polami tekstowymi wszystkich 23 tłumaczeń. Przy zmianach wykonanych w konsoli zapisz je również w repozytorium przed uruchomieniem. Wydanie aktualizuje wyłącznie ścieżkę `internal`. Google może odmówić zapisu z `changesNotSentForReview=true` ze względu na stan aplikacji. Workflow zatrzyma się wtedy bez ponowienia zapisu z innymi warunkami recenzji. Przy pierwszym wydaniu skorzystaj z materiałów w artefakcie i sprawdź stan w panelu. Publikacja produkcyjna i wysyłanie do recenzji należą do właściciela.
+Dopisek `[play-check]` w tytule lub treści commita na `main` pozwala jednorazowo zbudować i sprawdzić AAB przed wysłaniem do Google. Zachowuje artefakty do późniejszego ręcznego uruchomienia i pozostawia konfigurację kolejnych wydań bez zmian.
+
+Tryby `listing` i `draft` zarządzają całymi galeriami PL/EN i polami tekstowymi wszystkich 23 tłumaczeń. Przy zmianach wykonanych w konsoli zapisz je również w repozytorium przed uruchomieniem. Automatyzacja aktualizuje wyłącznie ścieżkę wydań `internal`. Karta sklepu jest wspólna dla ścieżek.
+
+### Błąd 400 przy zapisie karty
+
+Google może odpowiedzieć `Changes are sent for review automatically. The query parameter changesNotSentForReview must not be set.` Oznacza to, że dla aplikacji w tym stanie [zapis przez API](https://developers.google.com/android-publisher/api-ref/rest/v3/edits/commit) wymaga dopuszczenia automatycznej weryfikacji. Pole `changesNotSentForReview` jest przeznaczone m.in. dla zmian po odrzuceniu. Domyślna próba zapisu zatrzymuje się w razie odmowy.
+
+1. Jeżeli chcesz zachować ręczne zatwierdzenie, pozostaw `allow_review` odznaczone. Materiały z `android-screenshots` możesz wprowadzić w konsoli. Sprawdź też oczekujące zmiany w **Przeglądzie publikowania**.
+2. Jeśli zgadzasz się na automatyczną weryfikację, uruchom ręcznie **Google Play · testy i karta aplikacji** na `main`. Wybierz `listing` dla samej karty lub `draft` dla karty ze szkicem testów wewnętrznych. Podaj `run_id` i zaznacz `allow_review`. Zgoda dotyczy tylko tego uruchomienia. Google może skierować zmiany karty do weryfikacji. Nowy AAB w trybie `draft` pozostaje szkicem.
+3. Uruchom `status` z tym samym `run_id` i odznaczonym `allow_review`. Sprawdź w logu liczbę zgodnych tłumaczeń, galerii i planów Pro. Przy `listing` wcześniejsza aktywna wersja AAB może różnić się od wskazanej kompilacji.
+
+Skrypt zatrzymuje się, gdy trwa już weryfikacja. Nie anuluje jej ani nie ponawia zapisu ze zmienioną zgodą. Do udostępnienia nowej wersji testerom służy osobny tryb `internal`. Produkcja pozostaje pod kontrolą właściciela.
 
 ## Cennik i testy
 
