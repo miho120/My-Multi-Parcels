@@ -1,0 +1,14 @@
+{
+  "title": "Multi Parcels – jälgi pakke",
+  "shortDescription": "Vaata, kus pakk ootab, millal sellele järele minna ja mis on uksekood",
+  "releaseNotes": "Jälgi saadetud ja saabuvaid pakke telefonis või tahvelarvutis. Lülita sisse paki kättesaamise meeldetuletused.",
+  "subscription": {
+    "title": "Multi Parcels Pro",
+    "benefits": [
+      "Rohkem telefoninumbreid",
+      "Rohkem vedajakontosid",
+      "Kuni 8 salvestatud kohta"
+    ],
+    "description": "Lisa telefoninumbreid ja vedajakontosid. Saa meeldetuletusi kuni kaheksas enda valitud kohas."
+  }
+}

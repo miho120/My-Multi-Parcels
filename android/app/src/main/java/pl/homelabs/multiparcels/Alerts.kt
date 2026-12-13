@@ -45,6 +45,20 @@ private fun Context.deliver(alert: JSONObject) {
     if (Build.VERSION.SDK_INT < 33 || has(POST_NOTIFICATIONS)) manager.notify(alert.optString("id").hashCode(), notice)
 }
 
+internal fun Context.sendTestNotification() = deliver(JSONObject()
+    .put("id", "test").put("title", "Multi Parcels")
+    .put("body", t("Tak będą wyglądały powiadomienia o zmianie statusu paczki.", "This is what parcel status notifications will look like.")))
+
+private fun digest(text: String) = MessageDigest.getInstance("SHA-256")
+    .digest(text.encodeToByteArray()).joinToString("") { "%02x".format(it) }
+
+// Swift's notification ID includes localized text and the deadline. A fence
+// must keep its identity across changes to that content while the app sleeps.
+internal fun JSONObject.fenceID(): String {
+    val kind = getString("id").substringBeforeLast('.')
+    return digest(listOf(kind, getDouble("lat"), getDouble("lon"), getDouble("radius")).joinToString("|"))
+}
+
 internal class Alerts(private val app: ParcelApplication) {
     private val work = WorkManager.getInstance(app)
     private val prefs = app.prefs
@@ -52,7 +66,7 @@ internal class Alerts(private val app: ParcelApplication) {
 
     fun apply(snapshot: JSONObject, op: String) {
         snapshot.objects("notifications").forEach { app.deliver(it) }
-        if (op in setOf("search", "detect", "seen", "toggleSection", "share", "previewParcel")) return
+        if (op in setOf("search", "detect", "seen", "toggleSection", "share", "previewParcel", "lockerStatus")) return
         val s = snapshot.getJSONObject("settings")
         val enabled = snapshot.objects("accounts").isNotEmpty() || snapshot.objects("parcels").any { it.optBoolean("manual") }
         val minutes = if (enabled) s.optInt("backgroundRefreshMinutes", 30) else 0
@@ -78,8 +92,8 @@ internal class Alerts(private val app: ParcelApplication) {
             app.getSystemService(NotificationManager::class.java).cancelAll()
         }
         registerRegions(snapshot.objects("regions"))
-        val widget = snapshot.objects("parcels").joinToString { it.optString("id") + it.optString("title") +
-            it.optString("statusText") + it.optBoolean("hidden") } + prefs.getBoolean("lock", false)
+        val widget = snapshot.visibleIncoming().joinToString { it.optString("id") + it.optString("title") +
+            it.optString("statusText") } + prefs.getBoolean("lock", false)
         if (lastWidget != widget || op == "snapshot") {
             lastWidget = widget
             updateWidgets(app, snapshot)
@@ -90,10 +104,8 @@ internal class Alerts(private val app: ParcelApplication) {
     private fun registerRegions(regions: List<JSONObject>) {
         val key = "regionDigest"
         val allowed = app.backgroundLocation()
-        val signature = if (regions.isEmpty() || !allowed) "" else
-            MessageDigest.getInstance("SHA-256").digest(regions.joinToString { r ->
-                listOf("id","lat","lon","radius").joinToString { r.getString(it) }
-            }.encodeToByteArray()).joinToString("") { "%02x".format(it) }
+        val entries = if (allowed) regions.associateBy { it.fenceID() } else emptyMap()
+        val signature = if (entries.isEmpty()) "" else digest(entries.keys.sorted().joinToString())
         if (prefs.getString(key, "") == signature) return
         val pending = PendingIntent.getBroadcast(app, 31, Intent(app, RegionReceiver::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE)
@@ -102,8 +114,8 @@ internal class Alerts(private val app: ParcelApplication) {
             Tasks.await(client.removeGeofences(pending), 8, TimeUnit.SECONDS)
             prefs.edit().remove(key).apply()
             if (signature.isNotEmpty()) {
-                val fences = regions.map { entry ->
-                    Geofence.Builder().setRequestId(entry.getString("id"))
+                val fences = entries.map { (id, entry) ->
+                    Geofence.Builder().setRequestId(id)
                         .setCircularRegion(entry.getDouble("lat"), entry.getDouble("lon"), entry.getDouble("radius").toFloat())
                         .setExpirationDuration(Geofence.NEVER_EXPIRE)
                         .setTransitionTypes(Geofence.GEOFENCE_TRANSITION_ENTER).build()
@@ -128,9 +140,8 @@ class ParcelWorker(context: Context, params: WorkerParameters) : CoroutineWorker
             when {
                 ids != null -> {
                     val data = app.execute("snapshot")
-                    if (app.backgroundLocation()) data.objects("regions").filter {
-                        it.optString("id") in ids
-                    }.forEach { app.deliver(it) }
+                    if (app.backgroundLocation() && !data.optBoolean("demo")) data.objects("regions")
+                        .distinctBy { it.fenceID() }.filter { it.fenceID() in ids }.forEach { app.deliver(it) }
                 }
                 id != null -> {
                     val data = app.execute("due", "date" to inputData.getLong("date", 0L))
@@ -156,6 +167,7 @@ class RegionReceiver : BroadcastReceiver() {
         val event = GeofencingEvent.fromIntent(intent) ?: return
         if (event.hasError()) {
             (context.applicationContext as ParcelApplication).prefs.edit().remove("regionDigest").apply()
+            restore(context)
             return
         }
         if (event.geofenceTransition != Geofence.GEOFENCE_TRANSITION_ENTER) return
@@ -183,13 +195,12 @@ class ParcelWidget : AppWidgetProvider() {
     override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: android.os.Bundle) = restore(context)
 }
 
-private fun updateWidgets(app: ParcelApplication, data: JSONObject) {
+internal fun updateWidgets(app: ParcelApplication, data: JSONObject) {
     val manager = AppWidgetManager.getInstance(app)
     val ids = manager.getAppWidgetIds(ComponentName(app, ParcelWidget::class.java))
     val locked = app.prefs.getBoolean("lock", false)
-    val active = data.objects("parcels").filter {
-        it.optString("direction") == "incoming" && !it.optBoolean("hidden") &&
-            it.optString("status") !in setOf("delivered","cancelled","returned")
+    val active = data.visibleIncoming().filter {
+        it.optString("status") !in setOf("delivered","cancelled","returned")
     }.sortedByDescending { it.optString("status") == "readyForPickup" }
     for (widgetID in ids) {
         val rows = ((manager.getAppWidgetOptions(widgetID).getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT) - 36) / 46).coerceIn(1, 6)

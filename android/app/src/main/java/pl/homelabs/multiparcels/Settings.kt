@@ -1,7 +1,11 @@
 package pl.homelabs.multiparcels
 
 import android.app.KeyguardManager
+import android.app.NotificationManager
 import android.content.*
+import android.icu.text.MeasureFormat
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.lifecycle.viewModelScope
@@ -31,6 +35,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.*
+import org.json.JSONObject
 import java.text.DateFormat
 import java.util.*
 
@@ -200,9 +205,13 @@ private fun PreferencePage(vm: ParcelViewModel, page: String) {
     val context = LocalContext.current
     val settings = vm.settings
     val notifications = notificationPermission(vm)
+    fun alertsAllowed() = context.getSystemService(NotificationManager::class.java).areNotificationsEnabled()
+    val durations = remember(language) {
+        MeasureFormat.getInstance(java.util.Locale.forLanguageTag(language), MeasureFormat.FormatWidth.SHORT)
+    }
     @Composable fun toggle(key: String, label: String) {
         SwitchLine(label, settings.optBoolean(key)) {
-            if (key == "notificationsEnabled" && it) notifications()
+            if (key == "notificationsEnabled" && it && !alertsAllowed()) notifications()
             vm.send("settings", key to it)
         }
     }
@@ -211,7 +220,13 @@ private fun PreferencePage(vm: ParcelViewModel, page: String) {
             it.toString() to when (it) {
                 0 -> t("Wyłączone", "Off")
                 -1 -> t("Zawsze", "Always")
-                else -> "$it $suffix"
+                else -> durations.formatMeasures(when {
+                    key == "historyDays" -> Measure(it, MeasureUnit.DAY)
+                    suffix == "h" -> Measure(it, MeasureUnit.HOUR)
+                    it % 1440 == 0 -> Measure(it / 1440, MeasureUnit.DAY)
+                    it % 60 == 0 -> Measure(it / 60, MeasureUnit.HOUR)
+                    else -> Measure(it, MeasureUnit.MINUTE)
+                })
             }
         }) { vm.send("settings", key to it.toInt()) }
     }
@@ -230,10 +245,14 @@ private fun PreferencePage(vm: ParcelViewModel, page: String) {
                 toggle("badgeEnabled", t("Liczba paczek do odbioru", "Pickup badge"))
                 toggle("pickupReminderEnabled", t("Przypomnienie o odbiorze", "Pickup reminder"))
                 amount("pickupReminderHours", t("Przed końcem terminu", "Before the deadline"), listOf(2,6,12,24), "h")
+                Entry(t("Wyślij testowe powiadomienie", "Send test notification"), icon = Icons.Default.NotificationsActive) {
+                    if (alertsAllowed()) context.sendTestNotification() else notifications()
+                }
             }
             "places" -> Places(vm)
             "list" -> {
-                amount("keepDeliveredMinutes", t("Doręczone na liście aktywnych", "Keep delivered in active"), listOf(0,30,60,720,1440,2880,10080,-1), "min")
+                amount("keepDeliveredMinutes", t("Doręczone na liście aktywnych", "Keep delivered in active"),
+                    listOf(0,10,30,60,180,360,720,1440,2880,4320,10080,20160,-1), "min")
                 toggle("hideDeadLabels", t("Ukrywaj nieaktywne etykiety", "Hide inactive labels"))
                 toggle("showEstimates", t("Szacowany termin dostawy", "Estimated delivery"))
                 toggle("showETALabel", t("Etykieta z terminem dostawy", "Delivery date label"))
@@ -277,8 +296,21 @@ private fun PreferencePage(vm: ParcelViewModel, page: String) {
                         lock = it
                         vm.app.prefs.edit().putBoolean("lock", it).apply()
                         (context as? MainActivity)?.applyPrivacy()
-                        if (it) vm.locked = true
+                        if (it) {
+                            vm.locked = true
+                            updateWidgets(vm.app, JSONObject())
+                        }
                         vm.send("snapshot")
+                    }
+                }
+                if (lock) {
+                    var minutes by remember { mutableIntStateOf(vm.app.prefs.getInt("lockDelay", 0)) }
+                    Choice(t("Blokuj ponownie", "Lock again"), minutes.toString(), mapOf(
+                        "0" to t("Od razu", "Immediately"), "1" to t("Po minucie", "After 1 minute"),
+                        "5" to t("Po 5 minutach", "After 5 minutes"), "15" to t("Po 15 minutach", "After 15 minutes")
+                    )) {
+                        minutes = it.toInt()
+                        vm.app.prefs.edit().putInt("lockDelay", minutes).apply()
                     }
                 }
                 Text(t("Blokada ukrywa treść widżetów i blokuje zrzuty ekranu.",
@@ -400,7 +432,12 @@ private fun DataActions(vm: ParcelViewModel) {
             vm.send("erase") {
                 if (!vm.demo) {
                     vm.viewModelScope.launch(Dispatchers.IO) { clearStaleShares(vm.app, all = true) }
-                    vm.app.prefs.edit().remove("onboarded").apply()
+                    vm.app.prefs.edit().remove("onboarded").remove("lock").remove("androidAuto")
+                        .remove("maps").remove("days").remove("lastDay").remove("lockDelay").apply()
+                    vm.navPackage = null
+                    vm.selected = null
+                    vm.settingsPage = null
+                    vm.tab = 0
                     vm.onboarding = true
                 }
             }

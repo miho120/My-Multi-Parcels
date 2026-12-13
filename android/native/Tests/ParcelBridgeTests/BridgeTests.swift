@@ -383,3 +383,58 @@ extension BridgeTests {
         }
     }
 }
+
+private struct LockerFixture: RemoteOpenProvider {
+    let carrier = Carrier.inpost
+    let closed: Bool
+    func fetchParcels(_ context: ProviderContext) async throws -> [Parcel] { [] }
+    func openCompartment(number: String, fix: DeviceFix, _ context: ProviderContext) async throws -> RemoteOpening {
+        RemoteOpening(carrier: carrier, shipmentNumber: number, door: .open, canReopen: true)
+    }
+    func doorState(of opening: RemoteOpening, awaiting wanted: DoorState, _ context: ProviderContext) async throws -> DoorReading {
+        DoorReading(state: .open)
+    }
+    func confirmClosed(_ opening: RemoteOpening, _ context: ProviderContext) async throws -> Bool { closed }
+    func reopenCompartment(_ opening: RemoteOpening, fix: DeviceFix, _ context: ProviderContext) async throws -> RemoteOpening {
+        Issue.record("Unexpected reopen without an eligible carrier account")
+        return opening
+    }
+    func abandon(_ opening: RemoteOpening, _ context: ProviderContext) async {}
+}
+
+extension BridgeTests {
+    @Test func lockerStatusAndExplicitLeaveNeverAbandonAnOpenDoor() async throws {
+        let client = Client()
+        try await client.send("init")
+        let id = "inpost:TEST"
+        let args: Object = ["id": id]
+        let target = GeoPoint(latitude: 52.22, longitude: 21.01)
+        let context = ProviderContext(http: HTTPSession(transport: CarrierFixture()), secrets: SecretsBox(), login: "600100200")
+        for closed in [false, true] {
+            let endpoint = RemoteOpenEndpoint(accountID: "test", provider: LockerFixture(closed: closed), context: context)
+            let flow = RemoteOpenFlow(parcelID: id, carrier: .inpost, shipmentNumber: "TEST", target: target,
+                                      pointName: nil, endpoints: [endpoint])
+            client.session.locker = flow
+            await flow.open(fix: DeviceFix(location: target, accuracy: 3, date: Date()))
+            let opened = try await client.send("lockerStatus", args)
+            #expect(opened.object("locker").string("phase") == "open" && opened.object("locker").bool("canReopen"))
+            try await client.send("leaveLocker", args, expectsError: true)
+            try await client.send("reopenLocker", args, expectsError: true)
+            try await client.send("reopenLocker", ["id": id, "confirmed": true, "lat": 52.22, "lon": 21.01,
+                                                   "accuracy": 3, "date": Date().timeIntervalSince1970 * 1000], expectsError: true)
+            let checked = try await client.send("closeLocker", args)
+            #expect(checked.object("locker").string("phase") == (closed ? "finished" : "notClosed"))
+            #expect(checked.object("locker").bool("canReopen") == !closed)
+            try await client.send("leaveLocker", ["id": "wrong"], expectsError: true)
+            let status = try await client.send("lockerStatus", args)
+            #expect(status.string("activeLockerID") == (closed ? "" : id))
+            let left = try await client.send("leaveLocker", args)
+            #expect(left["activeLockerID"] == nil && left["locker"] == nil)
+            try await client.send("lockerStatus", args, expectsError: true)
+        }
+        try await client.send("demo")
+        for op in ["openLocker", "reopenLocker", "leaveLocker", "closeLocker", "lockerStatus"] {
+            try await client.send(op, args, expectsError: true)
+        }
+    }
+}

@@ -33,6 +33,14 @@ class StoreTest {
                     vm.send("demo") { vm.tab = 0; vm.selected = null; vm.onboarding = false }
                 }
                 ui.waitUntil(30_000) { vm.demo && !vm.onboarding && !vm.busy }
+                // The normal demo includes an expired session to teach reconnection.
+                // Use a clean, signed-in sample profile for the store.
+                ui.runOnIdle {
+                    check(vm.demo)
+                    vm.snapshot.objects("accounts").filter { it.optString("state") == "needsLogin" }
+                        .forEach { vm.send("removeAccount", "id" to it.getString("id")) }
+                }
+                settled()
                 val ready = vm.snapshot.objects("parcels").first { it.optString("code") == "482913" }
                 val path = File(activity.filesDir, "gallery/$locale/$device").apply { mkdirs() }
                 fun capture(name: String) {

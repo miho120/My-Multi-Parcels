@@ -116,7 +116,7 @@ extension AndroidSession {
             }
         case "webResult":
             if !store.isDemo { await live.browser.respond(args) }
-        case "openLocker", "closeLocker":
+        case "openLocker", "closeLocker", "reopenLocker", "lockerStatus", "leaveLocker":
             output["locker"] = try await lockerAction(args, store: store)
         default: throw BridgeError.invalid
         }

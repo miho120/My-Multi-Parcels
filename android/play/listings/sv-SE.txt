@@ -1,0 +1,17 @@
+Spåra paket från flera transportörer i en lista. Se dina hämtkoder och få påminnelser vid paketautomaten eller en plats du väljer. Appen är gjord för paket i Polen.
+
+• Automatisk paketspårning via dina transportörskonton
+• Spåra paket med spårningsnummer när du inte har något konto hos transportören
+• Skickade paket och returer bredvid dem du tar emot
+• Notis vid varje statusändring
+• Påminnelse innan hämttiden går ut
+• Dela ett paket med någon annan – med eller utan hämtkod
+
+För att få påminnelser nära ett ombud eller en sparad plats behöver du ge appen åtkomst till din plats i bakgrunden.
+
+Gratisversionen omfattar ett telefonnummer, upp till tre transportörskonton, påminnelser vid ombud och en sparad plats.
+
+Multi Parcels Pro
+Lägg till fler telefonnummer och konton hos transportörer. Få påminnelser på upp till åtta platser som du själv väljer. Pro är en valfri prenumeration. Om du uppfyller villkoren kan du prova Pro utan kostnad i 14 dagar. Därefter förnyas prenumerationen automatiskt och Google Play debiterar dig varje månad eller varje år enligt ditt val. Avsluta prenumerationen i Google Play innan provperioden eller den aktuella perioden löper ut för att undvika nästa debitering.
+
+Multi Parcels är en oberoende app.

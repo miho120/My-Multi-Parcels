@@ -1,0 +1,14 @@
+{
+  "title": "Multi Parcels – csomagkövetés",
+  "shortDescription": "Nézze meg, hol várja a csomagja, meddig és milyen kóddal veheti át",
+  "releaseNotes": "Kövesse a beérkező és feladott csomagokat telefonon és táblagépen. Állítson be átvételi emlékeztetőket.",
+  "subscription": {
+    "title": "Multi Parcels Pro",
+    "benefits": [
+      "További telefonszámok",
+      "Több futárszolgálati fiók",
+      "Akár 8 mentett hely"
+    ],
+    "description": "Adjon hozzá további telefonszámokat és futárszolgálati fiókokat. Kérjen emlékeztetőt akár nyolc kiválasztott helyen."
+  }
+}

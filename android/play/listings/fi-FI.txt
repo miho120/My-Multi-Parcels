@@ -1,0 +1,17 @@
+Seuraa eri kuljetusyhtiöiden paketteja yhdellä listalla. Katso noutokoodit ja saa muistutus pakettiautomaatilla tai valitsemassasi paikassa. Sovellus on tehty Puolassa kulkevia paketteja varten.
+
+• Automaattinen pakettien seuranta kuljetusyhtiöiden tileiltä
+• Seuranta seurantakoodilla, kun sinulla ei ole tiliä kuljetusyhtiöllä
+• Lähetetyt paketit ja palautukset saapuvien rinnalla
+• Ilmoitus jokaisesta tilamuutoksesta
+• Muistutus ennen noutoajan päättymistä
+• Paketin jakaminen toiselle – noutokoodin kanssa tai ilman
+
+Muistutukset noutopisteen tai tallennetun paikan lähellä edellyttävät, että sovellus saa käyttää sijaintiasi taustalla.
+
+Maksuttomassa versiossa voit käyttää yhtä puhelinnumeroa ja enintään kolmea kuljetusyhtiön tiliä. Saat muistutuksia noutopisteissä ja yhdessä tallennetussa paikassa.
+
+Multi Parcels Pro
+Liitä useita puhelinnumeroita ja kuljetusyhtiöiden tilejä. Saat muistutuksia jopa kahdeksassa valitsemassasi paikassa. Pro-tilaus on valinnainen. Jos täytät ehdot, voit kokeilla sitä maksutta 14 päivää. Sen jälkeen tilaus uusiutuu automaattisesti ja Google Play veloittaa valitsemasi kuukausi- tai vuosimaksun. Voit välttää seuraavan veloituksen peruuttamalla tilauksen Google Playssa ennen kokeilujakson tai nykyisen laskutuskauden päättymistä.
+
+Multi Parcels on riippumaton sovellus.

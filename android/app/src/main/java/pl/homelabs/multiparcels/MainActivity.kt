@@ -104,6 +104,8 @@ class MainActivity : FragmentActivity() {
     override fun onResume() {
         super.onResume()
         applyPrivacy()
+        if (android.os.SystemClock.elapsedRealtime() < vm.graceUntil) vm.locked = false
+        vm.graceUntil = 0L
         if (vm.locked) unlock()
         else if (cameFromBackground && !vm.onboarding && !vm.demo) vm.send("refresh", "reason" to "appOpened")
         cameFromBackground = false
@@ -113,6 +115,8 @@ class MainActivity : FragmentActivity() {
     override fun onStop() {
         if (!isChangingConfigurations && !prompting) {
             cameFromBackground = true
+            vm.graceUntil = if (vm.locked) 0L else android.os.SystemClock.elapsedRealtime() +
+                vm.app.prefs.getInt("lockDelay", 0).coerceIn(0, 15) * 60_000L
             vm.locked = vm.app.prefs.getBoolean("lock", false)
         }
         super.onStop()

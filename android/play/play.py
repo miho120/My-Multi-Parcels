@@ -17,11 +17,19 @@ from catalog import PACKAGE, configure
 BASE = Path(__file__).resolve().parent
 SITE = BASE.parents[1] / "AppStore" / "site" / "android"
 URL = "https://multiparcels.home-labs.pl/android"
-LOCALES = ("pl-PL", "en-US")
+# Play uses both regional and language-only tags. See support.google.com/googleplay/android-developer/answer/9844778
+DEFAULT_LANGUAGE = "pl-PL"
+SCREENSHOT_LOCALES = (DEFAULT_LANGUAGE, "en-US")
+LOCALES = SCREENSHOT_LOCALES + (
+    "bg", "cs-CZ", "da-DK", "de-DE", "el-GR", "es-ES", "et", "fi-FI", "fr-FR", "hr", "hu-HU",
+    "it-IT", "lt", "lv", "nl-NL", "pt-PT", "ro", "sk", "sl", "sv-SE", "uk",
+)
 GALLERIES = {"phone": "phoneScreenshots", "tablet7": "sevenInchScreenshots", "tablet10": "tenInchScreenshots"}
 SCREENS = ("01-list", "02-detail", "03-accounts", "04-settings")
 CONTACT = {"contactEmail": "hello@home-labs.pl", "contactWebsite": URL + "/support.html"}
 LIMITS = {"title": 30, "shortDescription": 80, "fullDescription": 4000, "releaseNotes": 500}
+APPLE_ONLY = ("iOS", "Apple", "App Store", "iPhone", "iPad", "Face ID", "Touch ID", "iCloud",
+              "StoreKit", "CarPlay", "TestFlight", "iTunes")
 
 
 def listings():
@@ -30,11 +38,15 @@ def listings():
         source = BASE / "listings" / locale
         text = json.loads(source.with_suffix(".json").read_text())
         text["fullDescription"] = source.with_suffix(".txt").read_text().strip()
+        if any(s in json.dumps(text, ensure_ascii=False) for s in APPLE_ONLY):
+            raise ValueError(f"{locale}: remove references to Apple platforms")
         for key, limit in LIMITS.items():
             value = text[key]
-            if not 0 < len(value.strip()) <= limit or any(s in value for s in ("iOS", "Apple", "App Store", "iPhone", "iPad")):
+            if not value.strip() or len(value) > limit:
                 raise ValueError(f"{locale}: invalid {key}")
-        if set(text["alt"]) != set(SCREENS) or not all(text["alt"].values()):
+        if locale in SCREENSHOT_LOCALES and (
+            set(text.get("alt", {})) != set(SCREENS) or not all(text["alt"].values())
+        ):
             raise ValueError(f"{locale}: missing screenshot description")
         sub = text["subscription"]
         if not (0 < len(sub["title"]) <= 55 and 0 < len(sub["description"]) <= 200
@@ -66,7 +78,7 @@ def validate_png(path, kind):
 def validate_assets(assets):
     for kind in ("icon", "featureGraphic"):
         validate_png(assets / f"{kind}.png", kind)
-    for locale in LOCALES:
+    for locale in SCREENSHOT_LOCALES:
         for device in GALLERIES:
             folder = assets / locale / device
             hashes = {validate_png(folder / f"{shot}.png", device) for shot in SCREENS}
@@ -137,8 +149,8 @@ def image_set(call, path, files):
 
 def update_page(call, edit, texts, assets):
     details = call("GET", edit + "/details")
-    if details.get("defaultLanguage") not in texts:
-        raise ValueError("Expected default Play language pl-PL or en-US")
+    if details.get("defaultLanguage") != DEFAULT_LANGUAGE:
+        raise ValueError(f"Set the default Play language to {DEFAULT_LANGUAGE} before updating the listing")
     if any(details.get(k) != v for k, v in CONTACT.items()):
         call("PATCH", edit + "/details", CONTACT)
     for locale, text in texts.items():
@@ -150,6 +162,10 @@ def update_page(call, edit, texts, assets):
             if current and current.get("video"):
                 fields["video"] = current["video"]
             call("PUT", path, dict(fields, language=locale))
+        # Play inherits the default locale's graphics for text-only translations.
+        # Preserve any custom galleries added separately in Play Console.
+        if locale not in SCREENSHOT_LOCALES:
+            continue
         for kind in ("icon", "featureGraphic"):
             image_set(call, f"{path}/{kind}", [assets / f"{kind}.png"])
         for device, kind in GALLERIES.items():

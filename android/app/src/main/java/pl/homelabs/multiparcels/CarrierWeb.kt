@@ -27,7 +27,10 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 import java.util.UUID
@@ -86,6 +89,7 @@ private class LoginSession(context: Context) {
     val cookies: CookieManager
     var destroyed = false
         private set
+    var rendererGone = false
 
     init {
         if (WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE)) {
@@ -119,8 +123,10 @@ private class LoginSession(context: Context) {
 
     fun close() {
         destroyed = true
-        view.stopLoading()
-        view.webViewClient = WebViewClient()
+        if (!rendererGone) {
+            view.stopLoading()
+            view.webViewClient = WebViewClient()
+        }
         cookies.removeAllCookies(null)
         storage.deleteAllData()
         view.destroy()
@@ -169,6 +175,7 @@ internal fun LoginBrowser(
             delay((checked + 2000L - SystemClock.elapsedRealtime()).coerceAtLeast(0))
             checked = SystemClock.elapsedRealtime()
             // Only the cookie named by the existing provider is used, only on the carrier's own page.
+            if (session.rendererGone || session.destroyed) return@LaunchedEffect
             val page = session.view.url?.toUri() ?: return@LaunchedEffect
             if (!page.isSite(domain)) return@LaunchedEffect
             val value = session.cookies.getCookie("https://$domain/")?.split(';')
@@ -230,6 +237,7 @@ internal fun LoginBrowser(
             }
 
             override fun onRenderProcessGone(v: WebView, detail: RenderProcessGoneDetail): Boolean {
+                session.rendererGone = true
                 fail()
                 return true
             }
@@ -276,18 +284,26 @@ fun CarrierTracking(vm: ParcelViewModel) {
 
 private suspend fun trackPage(
     context: Context, lifecycle: Lifecycle, page: Uri, domain: String, marker: String, seconds: Long
-): PageResult {
-    if (!WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE)) return PageResult(unavailable = true)
-    if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) return PageResult(unavailable = true)
-    if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return PageResult(unavailable = true)
+): PageResult = coroutineScope {
+    val unavailable = PageResult(unavailable = true)
+    if (!WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE)) return@coroutineScope unavailable
+    if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) return@coroutineScope unavailable
+    if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return@coroutineScope unavailable
     val result = CompletableDeferred<PageResult>()
     val observer = LifecycleEventObserver { _, event ->
         if (event == Lifecycle.Event.ON_STOP) result.complete(PageResult(unavailable = true))
     }
     val view = WebView(context)
+    var rendererGone = false
+    var grace: Job? = null
+    var cookies: CookieManager? = null
+    var storage: WebStorage? = null
     try {
         lifecycle.addObserver(observer)
         WebViewCompat.setProfile(view, "public_tracking")
+        val profile = WebViewCompat.getProfile(view)
+        cookies = profile.cookieManager
+        storage = profile.webStorage
         view.configureBrowser()
         val rules = setOf("https://$domain", "https://*.$domain")
         var refusal: PageResult? = null
@@ -300,6 +316,7 @@ private suspend fun trackPage(
             }
 
             override fun onRenderProcessGone(v: WebView, detail: RenderProcessGoneDetail): Boolean {
+                rendererGone = true
                 result.complete(PageResult())
                 return true
             }
@@ -314,14 +331,27 @@ private suspend fun trackPage(
             val url = payload.optString("url").toUri()
             if (!url.isSite(domain) || url.path?.contains(marker) != true) return@addWebMessageListener
             val response = PageResult(payload.optInt("status"), payload.optString("body"))
-            if (response.status in 200..299) result.complete(response) else refusal = response
+            if (response.status in 200..299) {
+                result.complete(response)
+            } else {
+                refusal = response
+                // Match CarrierPageBrowser on iOS. Give the page's own retry four seconds.
+                if (grace == null) grace = launch {
+                    delay(4_000)
+                    result.complete(refusal ?: response)
+                }
+            }
         }
         WebViewCompat.addDocumentStartJavaScript(view, publicTrackingScript(marker), rules)
         view.loadUrl(page.toString())
-        return withTimeoutOrNull(seconds.coerceIn(1, 45) * 1000L) { result.await() } ?: refusal ?: PageResult()
+        withTimeoutOrNull(seconds.coerceIn(1, 45) * 1000L) { result.await() } ?: refusal ?: PageResult()
     } finally {
+        grace?.cancel()
         lifecycle.removeObserver(observer)
-        view.stopLoading()
+        if (!rendererGone) view.stopLoading()
+        // Tracking numbers must not be remembered by the next public web session.
+        cookies?.removeAllCookies(null)
+        storage?.deleteAllData()
         view.destroy()
     }
 }

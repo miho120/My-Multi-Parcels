@@ -1,0 +1,17 @@
+Sledite paketom različnih dostavnih služb na enem seznamu. Oglejte si kode za prevzem in prejmite opomnik pri paketomatu ali na izbranem kraju. Aplikacija je narejena za pakete na Poljskem.
+
+• Samodejno sledenje pošiljk iz računov pri prevoznikih
+• Sledenje po sledilni številki, kadar pri prevozniku nimate računa
+• Poslani paketi in vračila poleg tistih, ki jih prejemate
+• Obvestilo ob vsaki spremembi statusa pošiljke
+• Opomnik pred iztekom roka za prevzem
+• Deljenje paketa z drugo osebo – s kodo za prevzem ali brez nje
+
+Za opomnike v bližini prevzemne točke ali shranjenega kraja aplikacija potrebuje dostop do lokacije v ozadju.
+
+Brezplačna različica vključuje eno telefonsko številko, do tri povezave z dostavnimi službami, opomnike pri prevzemnih točkah in en shranjen kraj.
+
+Multi Parcels Pro
+Dodajte več telefonskih številk in računov dostavnih služb. Prejemajte opomnike na največ osmih izbranih krajih. Naročnina Pro je izbirna. Če izpolnjujete pogoje, jo lahko 14 dni brezplačno preizkušate. Nato se samodejno podaljša in Google Play vam zaračuna mesečno ali letno naročnino glede na izbrani paket. Naslednjemu plačilu se izognete tako, da naročnino prekličete v Googlu Play pred koncem preizkusnega ali tekočega obdobja.
+
+Multi Parcels je neodvisna aplikacija.

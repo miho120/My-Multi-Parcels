@@ -89,11 +89,12 @@ def configure(api, texts, prices_only=False, now=None):
     # Query the current regions version. PL base prices below are explicit end-user prices.
     regions = api("POST", "pricing:convertRegionPrices", {"price": price(5)})["regionVersion"]["version"]
     query = {"regionsVersion.version": regions}
+    localizations = [dict(t["subscription"], languageCode=lang) for lang, t in texts.items()]
     if sub is None:
         sub = api("POST", "subscriptions", {
             "packageName": PACKAGE, "productId": PRODUCT,
             "basePlans": [plan(k, standard) for k in PLANS],
-            "listings": [dict(t["subscription"], languageCode=lang) for lang, t in texts.items()],
+            "listings": localizations,
         }, query={**query, "productId": PRODUCT})
         print("Created subscription multiparcels_pro")
 
@@ -111,6 +112,17 @@ def configure(api, texts, prices_only=False, now=None):
         print("New subscriber prices updated. Existing price cohorts retained.")
     if prices_only:
         return
+
+    # Add missing translations without replacing text edited by the owner in Play Console.
+    existing = sub["listings"]
+    languages = {row["languageCode"] for row in existing}
+    missing = [row for row in localizations if row["languageCode"] not in languages]
+    if missing:
+        sub = api("PATCH", SUB, {
+            "packageName": PACKAGE, "productId": PRODUCT, "listings": existing + missing,
+        }, query={**query, "updateMask": "listings"})
+        if set(texts) - {row["languageCode"] for row in sub["listings"]}:
+            raise ValueError("Google Play did not confirm the requested Pro translations")
 
     for p in sub["basePlans"]:
         key = p["basePlanId"]

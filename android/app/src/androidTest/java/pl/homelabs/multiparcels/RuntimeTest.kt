@@ -10,12 +10,47 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertNotEquals
+import org.json.JSONObject
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class RuntimeTest {
+    @Test fun geofenceSurvivesRelocalizationButNotMovingAPlace() {
+        val alert = JSONObject().put("id", "place-reminder.near.123").put("body", "Paczki")
+            .put("lat", 54.35).put("lon", 18.64).put("radius", 200)
+        val original = alert.fenceID()
+        assertEquals(original, alert.put("body", "Parcels").put("id", "place-reminder.near.456").fenceID())
+        assertNotEquals(original, alert.put("lat", 54.36).fenceID())
+        assertNotEquals(original, alert.put("lat", 54.35).put("id", "place-reminder.home.789").fenceID())
+    }
+
+    @Test fun encryptedStateSurvivesReopeningAndRejectsTampering() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val path = File(context.cacheDir, "vault-test")
+        val sample = "Zażółć 📦 · 8675432186754321"
+        path.delete()
+        try {
+            val vault = PrivateState(path)
+            assertNull(vault.read())
+            vault.save(sample)
+            assertEquals(sample, PrivateState(path).read())
+            val first = path.readBytes()
+            assertFalse(first.decodeToString().contains(sample))
+            vault.save(sample)
+            assertFalse(first.contentEquals(path.readBytes()))
+            first[12] = (first[12].toInt() xor 1).toByte()
+            path.writeBytes(first)
+            assertTrue(runCatching { vault.read() }.isFailure)
+        } finally {
+            path.delete()
+        }
+    }
+
     @Test fun platformCertificatesAreReadableWithoutNetworkAccess() {
         assertFalse(NetworkSecurityPolicy.getInstance().isCleartextTrafficPermitted)
         // Same search order as Swift 6.4.3 FoundationNetworking on Android.

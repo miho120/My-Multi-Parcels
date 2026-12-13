@@ -1,0 +1,17 @@
+Segui i pacchi di più corrieri in un’unica lista. Trova i codici di ritiro e ricevi promemoria vicino al locker o al luogo scelto. L’app è pensata per i pacchi in Polonia.
+
+• Tracciamento automatico dei pacchi dagli account dei corrieri
+• Tracciamento per numero, quando non hai un account presso il corriere
+• Pacchi spediti e resi accanto a quelli in arrivo
+• Una notifica a ogni cambio di stato della spedizione
+• Un promemoria prima che scada il termine di ritiro
+• Condivisione di un pacco con un’altra persona – con o senza codice di ritiro
+
+I promemoria vicino ai punti di ritiro e ai luoghi salvati richiedono l’accesso alla posizione in background.
+
+La versione gratuita include un numero di telefono, fino a tre account dei corrieri, promemoria ai punti di ritiro e un luogo salvato.
+
+Multi Parcels Pro
+Aggiungi altri numeri di telefono e account dei corrieri. Ricevi promemoria per il ritiro in un massimo di otto luoghi a tua scelta. L’abbonamento Pro è facoltativo. Se hai i requisiti, puoi provarlo gratis per 14 giorni. Poi l’abbonamento si rinnova automaticamente e Google Play addebita il costo mensile o annuale del piano scelto. Per evitare il prossimo addebito, annulla l’abbonamento su Google Play prima della fine della prova o del periodo in corso.
+
+Multi Parcels è un’app indipendente.

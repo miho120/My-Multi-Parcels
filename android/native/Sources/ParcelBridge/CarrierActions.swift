@@ -61,30 +61,56 @@ extension AndroidSession {
         return ["accountID": account.id]
     }
 
-    func lockerAction(_ args: Object, store: AppStore) async throws -> Object {
+    func lockerAction(_ args: Object, store: AppStore) async throws -> Object? {
         let id = try args.required("id")
         let failure = CarrierError.unsupported(L("Nie udało się otworzyć skrytki."))
-        if args.string("op") == "openLocker" {
-            guard args.bool("confirmed"), !store.isDemo, locker?.blocksDismissal != true, locker?.phase != .notClosed,
+        guard !store.isDemo else { throw failure }
+        let op = args.string("op")
+        if op == "openLocker" || op == "reopenLocker" {
+            guard args.bool("confirmed"),
                   let timestamp = args["date"] as? Double, let accuracy = args["accuracy"] as? Double,
                   let flow = store.makeRemoteOpenFlow(for: id) else { throw failure }
             let date = Date(timeIntervalSince1970: timestamp / 1000)
             guard date <= store.deps.now() else { throw failure }
             let fix = DeviceFix(location: try args.coordinates(), accuracy: accuracy, date: date)
-            locker = flow
-            await flow.open(fix: fix)
+            if op == "openLocker" {
+                guard locker?.blocksDismissal != true, locker?.phase != .notClosed else { throw failure }
+                locker = flow
+                await flow.open(fix: fix)
+            } else {
+                guard let existing = locker, existing.parcelID == id, existing.canReopen,
+                      existing.phase == .open || existing.phase == .notClosed,
+                      existing.carrier == flow.carrier, existing.shipmentNumber == flow.shipmentNumber,
+                      existing.target == flow.target else { throw failure }
+                // The original flow owns the carrier session and rechecks proximity.
+                await existing.reopen(fix: fix)
+            }
         } else {
             guard let existing = locker, existing.parcelID == id else { throw failure }
-            await existing.confirmClosed()
+            switch op {
+            case "closeLocker": await existing.confirmClosed()
+            case "lockerStatus": break
+            case "leaveLocker":
+                switch existing.phase {
+                case .notClosed, .finished, .failed:
+                    existing.leave()
+                    locker = nil
+                    return nil
+                default: throw failure
+                }
+            default: throw failure
+            }
         }
         guard let flow = locker else { throw failure }
         var result: Object = [:]
+        result["canReopen"] = flow.canReopen && (flow.phase == .open || flow.phase == .notClosed)
         result["position"] = flow.compartment?.positionText
         result["name"] = flow.compartment?.name
         result["message"] = flow.note
         switch flow.phase {
         case .finished: result["phase"] = "finished"
         case .open: result["phase"] = "open"
+        case .checkingClosed: result["phase"] = "checkingClosed"
         case .notClosed: result["phase"] = "notClosed"
         case .failed(let reason):
             result["phase"] = "failed"

@@ -1,0 +1,17 @@
+Kövesse több futárszolgálat csomagjait egy listán. Nézze meg az átvételi kódokat, és kapjon emlékeztetőt az automatánál vagy a választott helyen. Az app a lengyelországi csomagokhoz készült.
+
+• Automatikus csomagkövetés a futárcégeknél lévő fiókokból
+• Követés csomagszám alapján, ha nincs fiókja a futárcégnél
+• Kimenő csomagok és visszaküldések a bejövők mellett
+• Értesítés minden állapotváltozásról
+• Emlékeztető az átvételi határidő lejárta előtt
+• Csomag megosztása mással – átvételi kóddal vagy anélkül
+
+Az átvételi pont vagy mentett hely közelében megjelenő emlékeztetőkhöz az alkalmazásnak a háttérben is hozzá kell férnie a helyadatokhoz.
+
+Ingyenesen egy telefonszám, legfeljebb három futárfiók, átvételi pontokhoz kötött emlékeztetők és egy mentett hely érhető el.
+
+Multi Parcels Pro
+Adjon hozzá további telefonszámokat és futárszolgálati fiókokat. Kérjen emlékeztetőt akár nyolc kiválasztott helyen. A Pro előfizetés választható. Ha jogosult rá, 14 napig ingyen kipróbálhatja. Ezután az előfizetés automatikusan megújul, és a Google Play a választott csomag szerint havonta vagy évente számítja fel a díjat. A következő terhelés elkerüléséhez mondja le az előfizetést a Google Playen a próbaidőszak vagy az aktuális időszak vége előtt.
+
+A Multi Parcels független app.

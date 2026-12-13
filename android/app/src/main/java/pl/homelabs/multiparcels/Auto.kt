@@ -40,16 +40,8 @@ internal data class PickupPoint(val name: String, val address: String, val coord
 }
 
 internal fun pickupPoints(data: JSONObject, now: Long = System.currentTimeMillis()): List<PickupPoint> {
-    if (data.optBoolean("demo")) return emptyList()
-    val profiles = data.objects("profiles").filter { it.optBoolean("canUse") && it.optBoolean("isEnabled") }
-        .map { it.optString("id") }.toSet()
-    return data.objects("parcels").asSequence()
-        .filter { it.optString("direction") == "incoming" && it.optString("status") == "readyForPickup" }
-        .filter { !it.optBoolean("hidden", true) && it.optLong("deadline", Long.MAX_VALUE) > now }
-        .filter { parcel ->
-            val owner = parcel.optString("profileID")
-            owner.isBlank() || owner in profiles || parcel.objects("tags").any { it.optString("id") in profiles }
-        }
+    return data.visibleIncoming().asSequence()
+        .filter { it.optString("status") == "readyForPickup" && it.optLong("deadline", Long.MAX_VALUE) > now }
         .sortedBy { it.optLong("deadline", Long.MAX_VALUE) }
         .mapNotNull { item ->
             val lat = item.optDouble("lat")

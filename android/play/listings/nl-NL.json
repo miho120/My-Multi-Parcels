@@ -1,0 +1,14 @@
+{
+  "title": "Multi Parcels – pakket volgen",
+  "shortDescription": "Bekijk waar en tot wanneer je een pakket kunt afhalen en vind de code",
+  "releaseNotes": "Volg inkomende en verzonden pakketten op je telefoon of tablet. Stel herinneringen in voor het ophalen.",
+  "subscription": {
+    "title": "Multi Parcels Pro",
+    "benefits": [
+      "Extra telefoonnummers",
+      "Meer accounts bij vervoerders",
+      "Tot 8 opgeslagen plekken"
+    ],
+    "description": "Voeg extra telefoonnummers en accounts bij vervoerders toe. Ontvang herinneringen op maximaal acht plekken naar keuze."
+  }
+}

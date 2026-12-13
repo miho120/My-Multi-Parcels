@@ -1,6 +1,6 @@
 # Multi Parcels w Google Play
 
-Aplikacja ma stały identyfikator **`pl.homelabs.multiparcels`**. Automatyzacja obsługuje kartę sklepu po polsku i angielsku, galerie telefonu i tabletów 7″ i 10″, abonament Pro oraz ścieżkę **Internal testing**. Dostęp do produkcji pozostaje u właściciela. Klucze, hasła i JSON konta usługi nie są potrzebne w rozmowie.
+Aplikacja ma stały identyfikator **`pl.homelabs.multiparcels`**. Automatyzacja obsługuje kartę sklepu w 23 językach, polskie i angielskie galerie telefonu i tabletów 7″ i 10″, abonament Pro oraz ścieżkę **Internal testing**. Dostęp do produkcji pozostaje u właściciela. Klucze, hasła i JSON konta usługi nie są potrzebne w rozmowie.
 
 ## Pierwsze uruchomienie
 
@@ -57,10 +57,10 @@ W [Actions → Google Play · testy i karta aplikacji](https://github.com/miho12
 
 | Tryb | Potrzebuje run_id | Wynik |
 | --- | --- | --- |
-| `listing` | tak | Aktualizuje e-mail i stronę pomocy, teksty, ikonę, grafikę i galerie PL/EN. |
+| `listing` | tak | Aktualizuje e-mail, stronę pomocy i teksty w 23 językach, a także ikonę, grafikę i galerie PL/EN. |
 | `draft` | tak | Jak `listing`, dodatkowo tworzy szkic wersji w testach wewnętrznych z podpisanym AAB i opisem zmian. Rozpoznaje już wgrany AAB po SHA-256. |
 | `internal` | tak | Udostępnia pakiet grupie wewnętrznej. Zachowuje kartę sklepu. |
-| `catalog` | nie | Tworzy i aktywuje plany oraz okresy próbne Pro dla Polski. Ta operacja działa bezpośrednio na katalogu, niezależnie od szkicu wydania. |
+| `catalog` | nie | Tworzy i aktywuje plany oraz okresy próbne Pro dla Polski i dodaje brakujące tłumaczenia Pro. Zachowuje istniejące opisy. Ta operacja działa bezpośrednio na katalogu, niezależnie od szkicu wydania. |
 | `prices` | nie | Sprawdza datę promocji i ceny. Po promocji aktualizuje ceny nowych subskrypcji. |
 
 Najpierw wybierz `listing` dla ręcznie wgranej wersji i `catalog` dla Pro. Uzupełnij [deklaracje aplikacji](DECLARATIONS.md). Potem ustaw poniższe [zmienne Actions](https://github.com/miho120/My-Multi-Parcels/settings/variables/actions) w repozytorium.
@@ -71,7 +71,7 @@ Najpierw wybierz `listing` dla ręcznie wgranej wersji i `catalog` dla Pro. Uzup
 | `GOOGLE_PLAY_AUTO_TEST` | Razem z poprzednią zmienną przełącza kolejne wydania na automatyczną dystrybucję wyłącznie do testerów wewnętrznych. Kartę odświeżasz osobno przez `listing`. |
 | `GOOGLE_PLAY_PRICES` | Uruchamia zaplanowaną zmianę cen po zakończeniu promocji. |
 
-Tryby `listing` i `draft` zarządzają całymi galeriami i polami tekstowymi PL/EN. Przy zmianach wykonanych w konsoli zapisz je również w repozytorium przed uruchomieniem. Wydanie aktualizuje wyłącznie ścieżkę `internal`. Google może odmówić zapisu z `changesNotSentForReview=true` ze względu na stan aplikacji. Workflow zatrzyma się wtedy bez ponowienia zapisu z innymi warunkami recenzji. Przy pierwszym wydaniu skorzystaj z materiałów w artefakcie i sprawdź stan w panelu. Publikacja produkcyjna i wysyłanie do recenzji należą do właściciela.
+Tryby `listing` i `draft` zarządzają całymi galeriami PL/EN i polami tekstowymi wszystkich 23 tłumaczeń. Przy zmianach wykonanych w konsoli zapisz je również w repozytorium przed uruchomieniem. Wydanie aktualizuje wyłącznie ścieżkę `internal`. Google może odmówić zapisu z `changesNotSentForReview=true` ze względu na stan aplikacji. Workflow zatrzyma się wtedy bez ponowienia zapisu z innymi warunkami recenzji. Przy pierwszym wydaniu skorzystaj z materiałów w artefakcie i sprawdź stan w panelu. Publikacja produkcyjna i wysyłanie do recenzji należą do właściciela.
 
 ## Cennik i testy
 
@@ -86,9 +86,22 @@ Harmonogram podejmuje pierwszą próbę o 00.06 czasu polskiego 1 lutego. GitHub
 
 W testach sprawdź nowe konto, oba plany, dostępność okresu próbnego tylko raz, anulowanie, zakup oczekujący, ponowne uruchomienie i wygaśnięcie Pro. Sprawdź też odmowę uprawnień oraz zachowanie danych po wygaśnięciu. Okresy płatności w testach licencyjnych są przyspieszone.
 
+## Tłumaczenia i galerie
+
+Domyślnym językiem karty jest **polski (`pl-PL`)**. Przed aktualizacją karty workflow sprawdza to ustawienie w Play Console. Wszystkie 23 języki aplikacji są dostępne w [wykazie języków Google Play](https://support.google.com/googleplay/android-developer/answer/9844778). Nazwy plików używają oznaczeń Play, które w części języków zawierają kod regionu.
+
+| Materiał | Języki Google Play |
+| --- | --- |
+| Teksty i własne galerie | `pl-PL`, `en-US` |
+| Teksty z domyślnymi grafikami | `bg`, `cs-CZ`, `da-DK`, `de-DE`, `el-GR`, `es-ES`, `et`, `fi-FI`, `fr-FR`, `hr`, `hu-HU`, `it-IT`, `lt`, `lv`, `nl-NL`, `pt-PT`, `ro`, `sk`, `sl`, `sv-SE`, `uk` |
+
+W każdej wersji językowej są tytuł, krótki i pełny opis, informacje o wydaniu oraz opis i korzyści Pro. Tłumaczenia dotyczą śledzenia paczek w Polsce. Przed premierą warto zlecić ich korektę rodzimym użytkownikom języków. Testy sprawdzają komplet materiałów, ograniczenia długości i zgodność języków z aplikacją.
+
+Play pokazuje polskie grafiki domyślne tam, gdzie brakuje lokalnych zrzutów. Dla angielskiego wysyłamy osobne galerie. Skrypt zachowuje wszystkie grafiki dodane ręcznie w pozostałych 21 językach.
+
 ## Materiały i kontrole lokalne
 
-- [listings](listings/) zawiera tytuły, opisy, informacje o wydaniu, opisy Pro i teksty alternatywne. Developer API nie przyjmuje pola tekstu alternatywnego dla zrzutów. Ustaw je w konsoli na podstawie `alt` w plikach JSON.
+- [listings](listings/) zawiera krótkie opisy i tytuły w plikach JSON oraz pełne opisy w plikach TXT. Developer API nie przyjmuje pola tekstu alternatywnego dla zrzutów. Ustaw je w konsoli na podstawie `alt` w plikach JSON PL/EN.
 - [Strony WWW](../../AppStore/site/android/) obejmują warunki, prywatność i pomoc w obu językach. Po zmianie sprawdź wdrożenie odpowiedniej rewizji strony w GitOps.
 - Artefakt `android-screenshots` zawiera 24 zrzuty z testów interfejsu w trybie demonstracyjnym, ikonę PNG 512 × 512 i grafikę PNG 1024 × 500 z oryginalną trasą i znakiem aplikacji. Zrzuty zachowują rzeczywisty układ i rozdzielczość. Każdy folder `{pl-PL,en-US}/{phone,tablet7,tablet10}` zawiera widoki listy, szczegółów, kont i ustawień.
 

@@ -1,0 +1,17 @@
+Sledujte zásilky různých dopravců v jednom seznamu. Najděte kódy k vyzvednutí a dostávejte připomínky u boxu nebo na zvoleném místě. Aplikace je určená pro zásilky v Polsku.
+
+• Automatické sledování zásilek z účtů u dopravců
+• Sledování podle čísla zásilky, když u dopravce nemáte účet
+• Odeslané zásilky a vratky vedle příchozích
+• Oznámení o každé změně stavu zásilky
+• Připomenutí před koncem termínu vyzvednutí
+• Sdílení zásilky s někým dalším – s výdejním kódem i bez něj
+
+Připomínky v blízkosti výdejního místa nebo uloženého místa vyžadují přístup k poloze na pozadí.
+
+Zdarma si můžete přidat jedno telefonní číslo a až tři účty u dopravců. Připomínky fungují u výdejních míst a na jednom uloženém místě.
+
+Multi Parcels Pro
+Přidejte další telefonní čísla a účty u dopravců. Nastavte si připomínky na osmi místech podle svého výběru. Předplatné Pro je volitelné. Pokud splňujete podmínky, můžete si ho na 14 dní vyzkoušet zdarma. Poté Google Play předplatné automaticky obnovuje a účtuje měsíční nebo roční poplatek podle zvoleného tarifu. Chcete-li předejít další platbě, zrušte předplatné na Google Play před koncem zkušebního nebo aktuálního období.
+
+Multi Parcels je nezávislá aplikace.

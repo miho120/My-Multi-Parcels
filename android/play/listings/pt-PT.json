@@ -1,0 +1,14 @@
+{
+  "title": "Multi Parcels – seguir envios",
+  "shortDescription": "Consulte o local, o código e a data limite para levantar a sua encomenda",
+  "releaseNotes": "Acompanhe as encomendas que envia e recebe no telemóvel ou tablet. Ative os lembretes de recolha.",
+  "subscription": {
+    "title": "Multi Parcels Pro",
+    "benefits": [
+      "Mais números de telefone",
+      "Mais contas de transportadoras",
+      "Até 8 locais guardados"
+    ],
+    "description": "Associe mais números de telefone e contas de transportadoras. Receba lembretes de recolha em até oito locais à sua escolha."
+  }
+}

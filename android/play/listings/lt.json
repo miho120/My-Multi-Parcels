@@ -1,0 +1,14 @@
+{
+  "title": "Multi Parcels – siuntų sekimas",
+  "shortDescription": "Patikrinkite, kur laukia siunta, jos atsiėmimo kodą ir terminą",
+  "releaseNotes": "Sekite gaunamas ir išsiųstas siuntas telefone arba planšetėje. Įjunkite atsiėmimo priminimus.",
+  "subscription": {
+    "title": "Multi Parcels Pro",
+    "benefits": [
+      "Daugiau telefono numerių",
+      "Daugiau vežėjų paskyrų",
+      "Iki 8 išsaugotų vietų"
+    ],
+    "description": "Pridėkite daugiau telefono numerių ir vežėjų paskyrų. Gaukite priminimus net aštuoniose pasirinktose vietose."
+  }
+}

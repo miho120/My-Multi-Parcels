@@ -1,0 +1,14 @@
+{
+  "title": "Multi Parcels – paketin tila",
+  "shortDescription": "Tarkista paketin noutopaikka, noutokoodi ja viimeinen noutopäivä",
+  "releaseNotes": "Seuraa saapuvia ja lähetettyjä paketteja puhelimella tai tabletilla. Ota noutomuistutukset käyttöön.",
+  "subscription": {
+    "title": "Multi Parcels Pro",
+    "benefits": [
+      "Lisää puhelinnumeroita",
+      "Lisää kuljetusyhtiöiden tilejä",
+      "Enintään 8 tallennettua paikkaa"
+    ],
+    "description": "Liitä useita puhelinnumeroita ja kuljetusyhtiöiden tilejä. Saat muistutuksia jopa kahdeksassa valitsemassasi paikassa."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Multi Parcels – izseko pakas",
+  "shortDescription": "Apskatiet, kur jūs gaida paka, tās saņemšanas kodu un termiņu",
+  "releaseNotes": "Sekojiet ienākošajām un nosūtītajām pakām tālrunī vai planšetdatorā. Ieslēdziet atgādinājumus par saņemšanu.",
+  "subscription": {
+    "title": "Multi Parcels Pro",
+    "benefits": [
+      "Vairāk tālruņa numuru",
+      "Vairāk pārvadātāju kontu",
+      "Līdz 8 saglabātām vietām"
+    ],
+    "description": "Pievienojiet papildu tālruņa numurus un pārvadātāju kontus. Saņemiet atgādinājumus līdz pat astoņās izvēlētās vietās."
+  }
+}

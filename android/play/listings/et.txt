@@ -1,0 +1,17 @@
+Jälgi eri vedajate pakke ühes nimekirjas. Vaata kättesaamiskoode ja saa meeldetuletusi pakiautomaadi või valitud koha läheduses. Rakendus on tehtud Poolas liikuvate pakkide jaoks.
+
+• Automaatne pakkide jälgimine vedajate kontodelt
+• Jälgimine jälgimisnumbri järgi, kui sul vedaja juures kontot pole
+• Saadetud pakid ja tagastused saabuvate kõrval
+• Märguanne iga olekumuutuse kohta
+• Meeldetuletus enne hoiuaja lõppu
+• Paki jagamine kellegi teisega – uksekoodiga või ilma
+
+Väljastuspunkti või salvestatud koha läheduses meeldetuletuste saamiseks vajab rakendus taustal juurdepääsu sinu asukohale.
+
+Tasuta versioonis saad lisada ühe telefoninumbri ja kuni kolm vedajakontot. Meeldetuletused toimivad väljastuskohtade juures ja ühes salvestatud kohas.
+
+Multi Parcels Pro
+Lisa telefoninumbreid ja vedajakontosid. Saa meeldetuletusi kuni kaheksas enda valitud kohas. Pro tellimus on vabatahtlik. Kui vastad tingimustele, saad Pro versiooni 14 päeva tasuta proovida. Seejärel pikeneb tellimus automaatselt ja Google Play võtab valitud paketi eest tasu kord kuus või aastas. Järgmise makse vältimiseks tühista tellimus Google Plays enne prooviperioodi või kehtiva tellimisperioodi lõppu.
+
+Multi Parcels on sõltumatu rakendus.

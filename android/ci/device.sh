@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # Run in a fresh AVD with an isolated data partition. No credentials or accounts.
 set -euo pipefail
+if [[ $(adb shell getprop ro.kernel.qemu | tr -d '\r') != 1 && $(adb shell getprop ro.boot.qemu | tr -d '\r') != 1 ]]; then
+    echo "Use a fresh Android emulator. This script clears app data." >&2
+    exit 1
+fi
 cd "$(dirname "$0")/../.."
 pkg=pl.homelabs.multiparcels
 artifacts="$PWD/build/qa"

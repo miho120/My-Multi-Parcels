@@ -502,6 +502,7 @@ private fun LockerDialog(vm: ParcelViewModel, parcel: JSONObject, close: () -> U
     val owner = LocalLifecycleOwner.current
     val id = parcel.optString("id")
     var phase by rememberSaveable(id) { mutableStateOf("ready") }
+    var canReopen by rememberSaveable(id) { mutableStateOf(false) }
     var note by rememberSaveable(id) { mutableStateOf("") }
     var denied by remember { mutableStateOf(false) }
     var locating by remember { mutableStateOf(false) }
@@ -515,16 +516,26 @@ private fun LockerDialog(vm: ParcelViewModel, parcel: JSONObject, close: () -> U
             "Allow precise location to confirm that you are at the locker.") else ""
     }
     val pending = vm.snapshot.optString("activeLockerID") == id
-    val needsClose = pending || phase == "open" || phase == "notClosed"
-    val busy = locating || vm.busy
+    val needsClose = pending || phase in setOf("open", "notClosed", "checkingClosed")
+    val busy = locating || vm.busy || phase == "checkingClosed"
     val finished = phase == "finished"
     fun update(result: JSONObject) {
         val locker = result.optJSONObject("locker") ?: return
         phase = locker.optString("phase")
+        canReopen = locker.optBoolean("canReopen")
         note = listOf("position", "name", "message").map { locker.optString(it) }
             .filter { it.isNotBlank() }.joinToString("\n")
     }
-    fun openConfirmed() {
+    LaunchedEffect(pending, phase) {
+        if (!pending) return@LaunchedEffect
+        while (true) {
+            kotlinx.coroutines.delay(2_000)
+            if (!vm.busy && !vm.locked && !locating && owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                vm.send("lockerStatus", "id" to id, failed = { phase = "notClosed"; note = it }, done = ::update)
+            }
+        }
+    }
+    fun openConfirmed(reopen: Boolean = false) {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             permission.launch(arrayOf(coarse, fine))
             return
@@ -549,7 +560,7 @@ private fun LockerDialog(vm: ParcelViewModel, parcel: JSONObject, close: () -> U
                         note = invalid
                     } else {
                         // ParcelKit also verifies fix accuracy, age and distance to this specific locker.
-                        vm.send("openLocker", "id" to id, "confirmed" to true, "lat" to fix.latitude,
+                        vm.send(if (reopen) "reopenLocker" else "openLocker", "id" to id, "confirmed" to true, "lat" to fix.latitude,
                             "lon" to fix.longitude, "accuracy" to fix.accuracy.toDouble(), "date" to fix.time,
                             failed = { note = it }, done = ::update)
                     }
@@ -585,6 +596,11 @@ private fun LockerDialog(vm: ParcelViewModel, parcel: JSONObject, close: () -> U
                     }
                 }
                 if (note.isNotBlank()) Text(note)
+                if (needsClose && canReopen && pending) {
+                    OutlinedButton(onClick = { openConfirmed(reopen = true) }, enabled = !busy) {
+                        Text(t("Otwórz ponownie", "Open again"))
+                    }
+                }
                 if (denied) TextButton(onClick = {
                     context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri()))
                 }) { Text(t("Otwórz ustawienia systemu", "Open system settings")) }
@@ -605,7 +621,9 @@ private fun LockerDialog(vm: ParcelViewModel, parcel: JSONObject, close: () -> U
         },
         dismissButton = {
             if (!finished && (!needsClose || phase == "notClosed"))
-                TextButton(enabled = !busy, onClick = close) { Text(t("Anuluj", "Cancel")) }
+                TextButton(enabled = !busy, onClick = {
+                    if (pending) vm.send("leaveLocker", "id" to id) { close() } else close()
+                }) { Text(t("Anuluj", "Cancel")) }
         }
     )
 }

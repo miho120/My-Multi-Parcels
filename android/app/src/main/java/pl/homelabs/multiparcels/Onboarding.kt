@@ -139,24 +139,33 @@ internal fun Places(vm: ParcelViewModel) {
     var fine by remember { mutableStateOf(c.has(ACCESS_FINE_LOCATION)) }
     var background by remember { mutableStateOf(c.backgroundLocation()) }
     var failed by remember { mutableStateOf(false) }
-    var disclose by remember { mutableStateOf(false) }
+    var disclose by rememberSaveable { mutableStateOf(false) }
+    var requested by rememberSaveable { mutableStateOf("nearPickupReminderEnabled") }
+    fun enable(key: String) {
+        if (c.backgroundLocation()) vm.send("settings", key to true)
+        else {
+            requested = key
+            disclose = true
+        }
+    }
+    fun permissionResult() {
+        fine = c.has(ACCESS_FINE_LOCATION)
+        background = c.backgroundLocation()
+        if (background) vm.send("settings", requested to true)
+    }
     val notification = notificationPermission(vm)
     val askForeground = rememberLauncherForActivityResult(RequestMultiplePermissions()) {
-        fine = c.has(ACCESS_FINE_LOCATION)
+        permissionResult()
         if (!fine) vm.message(t("Do przypomnień potrzebna jest dokładna lokalizacja.", "Precise location is needed for reminders."))
-        else if (c.backgroundLocation()) vm.send("settings", "nearPickupReminderEnabled" to true)
+        else if (!background) disclose = true
     }
-    val askBackground = rememberLauncherForActivityResult(RequestPermission()) {
-        if (it) vm.send("settings", "nearPickupReminderEnabled" to true)
-    }
+    val askBackground = rememberLauncherForActivityResult(RequestPermission()) { permissionResult() }
+    val openSettings = rememberLauncherForActivityResult(StartActivityForResult()) { permissionResult() }
     LifecycleResumeEffect(Unit) {
         fine = c.has(ACCESS_FINE_LOCATION)
         background = c.backgroundLocation()
         failed = vm.app.prefs.getBoolean("geoFailed", false)
-        if (background && vm.app.prefs.getBoolean("enableNear", false)) {
-            vm.app.prefs.edit().remove("enableNear").apply()
-            vm.send("settings", "nearPickupReminderEnabled" to true)
-        } else if (background) vm.send("snapshot")
+        if (background) vm.send("snapshot")
         onPauseOrDispose {}
     }
     if (!background) {
@@ -169,14 +178,13 @@ internal fun Places(vm: ParcelViewModel) {
     if (!c.getSystemService(NotificationManager::class.java).areNotificationsEnabled())
         Entry(t("Włącz powiadomienia", "Enable notifications"), action = notification)
     if (failed) Text(t("Sprawdź usługi lokalizacyjne i Google Play.", "Check location services and Google Play services."), Modifier.padding(16.dp))
-    SwitchLine(t("Przy punkcie odbioru", "Near a pickup point"), s.optBoolean("nearPickupReminderEnabled")) {
-        if (it && !background) disclose = true else vm.send("settings", "nearPickupReminderEnabled" to it)
+    SwitchLine(t("Przy punkcie odbioru", "Near a pickup point"), background && s.optBoolean("nearPickupReminderEnabled")) {
+        if (it) enable("nearPickupReminderEnabled") else vm.send("settings", "nearPickupReminderEnabled" to false)
     }
     Choice(t("Promień punktu odbioru", "Pickup radius"), s.optInt("nearPickupRadius").toString(),
         listOf(200, 500, 1000, 2000).associate { it.toString() to "$it m" }) { vm.send("settings", "nearPickupRadius" to it.toInt()) }
-    SwitchLine(t("W zapisanych miejscach", "At saved places"), s.optBoolean("homeReminderEnabled")) {
-        vm.send("settings", "homeReminderEnabled" to it)
-        if (it && !background) disclose = true
+    SwitchLine(t("W zapisanych miejscach", "At saved places"), background && s.optBoolean("homeReminderEnabled")) {
+        if (it) enable("homeReminderEnabled") else vm.send("settings", "homeReminderEnabled" to false)
     }
     places.forEach { place ->
         Entry(place.optString("name"), "${place.optInt("radius")} m " + (if (!place.optBoolean("canUse")) "· Pro" else ""),
@@ -199,18 +207,17 @@ internal fun Places(vm: ParcelViewModel) {
                 askForeground.launch(arrayOf(ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION))
             } else if (Build.VERSION.SDK_INT == 29 && fine) askBackground.launch(ACCESS_BACKGROUND_LOCATION)
             else {
-                vm.app.prefs.edit().putBoolean("enableNear", true).apply()
-                c.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${c.packageName}")))
+                openSettings.launch(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${c.packageName}")))
             }
         }) { Text(t("Dalej", "Continue")) } },
         dismissButton = { TextButton({ disclose = false }) { Text(t("Pomiń", "Skip")) } })
-    selected?.let { PlaceEditor(vm, it) { selected = null } }
+    selected?.let { PlaceEditor(vm, it, onAdded = { enable("homeReminderEnabled") }) { selected = null } }
 }
 
 @SuppressLint("MissingPermission")
 @Suppress("DEPRECATION")
 @Composable
-private fun PlaceEditor(vm: ParcelViewModel, initial: JSONObject, close: () -> Unit) {
+private fun PlaceEditor(vm: ParcelViewModel, initial: JSONObject, onAdded: () -> Unit, close: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var name by remember { mutableStateOf(initial.optString("name")) }
@@ -262,7 +269,7 @@ private fun PlaceEditor(vm: ParcelViewModel, initial: JSONObject, close: () -> U
             Button(onClick = {
                 vm.send("savePlace", "id" to initial.optString("id"), "name" to name.trim(), "label" to address,
                     "lat" to latitude, "lon" to longitude, "radius" to radius, failed = { error = it }) {
-                    if (!initial.has("id")) vm.send("settings", "homeReminderEnabled" to true)
+                    if (!initial.has("id")) onAdded()
                     close()
                 }
             }, enabled = !vm.busy && name.isNotBlank() && latitude != null && latitude in -90.0..90.0 &&

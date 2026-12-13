@@ -95,6 +95,11 @@ At a geofence event, match the opaque region ID against the latest snapshot.
 time and returns `due[]`. Display only these fresh notifications.
 
 `openLocker id confirmed lat lon accuracy date` requires explicit confirmation
-and a fresh device location. `closeLocker id` checks the door after the user
-closes it. The response includes `locker` with phase (open, notClosed, finished
-or failed), message?, position? and name?.
+and a fresh device location. `reopenLocker id confirmed lat lon accuracy date`
+requires the same checks, the original session and carrier permission.
+`closeLocker id` checks the door after the user closes it. `lockerStatus id`
+reads the latest state from the automatic door watcher. These commands return
+`locker` with phase (open, checkingClosed, notClosed, finished or failed),
+canReopen, message?, position? and name?. `leaveLocker id` releases only a
+matching notClosed, finished or failed session and omits `locker`. All locker
+commands are disabled in demo mode.

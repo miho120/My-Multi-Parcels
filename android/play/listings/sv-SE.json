@@ -1,0 +1,14 @@
+{
+  "title": "Multi Parcels – spåra paket",
+  "shortDescription": "Se var paketet väntar, hitta hämtkoden och kolla sista hämtdag",
+  "releaseNotes": "Spåra inkommande och skickade paket på mobilen eller surfplattan. Aktivera påminnelser om att hämta paket.",
+  "subscription": {
+    "title": "Multi Parcels Pro",
+    "benefits": [
+      "Fler telefonnummer",
+      "Fler konton hos transportörer",
+      "Upp till 8 sparade platser"
+    ],
+    "description": "Lägg till fler telefonnummer och konton hos transportörer. Få påminnelser på upp till åtta platser som du själv väljer."
+  }
+}

@@ -36,8 +36,20 @@ fun JSONObject.strings(key: String): List<String> {
     return (0 until items.length()).map { items.optString(it) }
 }
 
-private class PrivateState(app: Context) {
-    private val file = AtomicFile(File(app.noBackupFilesDir, "parcels.v1"))
+/** Only parcels from enabled profiles are eligible for display outside the app. */
+internal fun JSONObject.visibleIncoming(): List<JSONObject> {
+    if (optBoolean("demo")) return emptyList()
+    val profiles = objects("profiles").filter { it.optBoolean("canUse") && it.optBoolean("isEnabled") }
+        .map { it.optString("id") }.toSet()
+    return objects("parcels").filter { parcel ->
+        val owner = parcel.optString("profileID")
+        parcel.optString("direction") == "incoming" && !parcel.optBoolean("hidden", true) &&
+            (owner.isBlank() || owner in profiles || parcel.objects("tags").any { it.optString("id") in profiles })
+    }
+}
+
+internal class PrivateState(path: File) {
+    private val file = AtomicFile(path)
     private val key: SecretKey by lazy {
         val alias = "parcel-key-v1"
         val storage = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
@@ -77,7 +89,7 @@ private class PrivateState(app: Context) {
 class ParcelApplication : Application() {
     val prefs by lazy { getSharedPreferences("device", MODE_PRIVATE) }
     val billing by lazy { ProBilling(this) }
-    private val vault by lazy { PrivateState(this) }
+    private val vault by lazy { PrivateState(File(noBackupFilesDir, "parcels.v1")) }
     private val gate = Mutex()
     val data = MutableStateFlow(JSONObject())
     private var initialized = false
@@ -145,6 +157,8 @@ class ParcelViewModel(val app: ParcelApplication) : AndroidViewModel(app) {
     var startupError by mutableStateOf(false)
     var review by mutableStateOf(false)
     var locked by mutableStateOf(app.prefs.getBoolean("lock", false))
+    // Kept only in memory. A fresh process always requires authentication.
+    var graceUntil = 0L
     var languageChoice by mutableStateOf(app.prefs.getString("language", "").orEmpty())
     var navPackage by mutableStateOf(app.prefs.getString("maps", null))
     var notices = kotlinx.coroutines.channels.Channel<String>(kotlinx.coroutines.channels.Channel.BUFFERED)

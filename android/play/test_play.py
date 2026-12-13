@@ -52,18 +52,39 @@ class PriceTests(unittest.TestCase):
 
     def test_catalog_only_one_shared_trial(self):
         plans = [dict(p, state="DRAFT") for p in self.plans]
+        texts = play.listings()
+        listings = [dict(t["subscription"], languageCode=lang) for lang, t in texts.items()]
         api = Mock(side_effect=[
-            None, {"regionVersion": {"version": "r"}}, {"basePlans": plans},
+            None, {"regionVersion": {"version": "r"}}, {"basePlans": plans, "listings": listings},
             {}, None, dict(catalog.trial("monthly"), state="DRAFT"), {"state": "ACTIVE"},
             {}, None, dict(catalog.trial("annual"), state="DRAFT"), {"state": "ACTIVE"},
         ])
-        catalog.configure(api, play.listings(), now=self.launch)
+        catalog.configure(api, texts, now=self.launch)
+        self.assertEqual(api.call_args_list[2].args[2]["listings"], listings)
         offer_payloads = [x.args[2] for x in api.call_args_list if x.args[1].endswith("/offers")]
         self.assertEqual([p["offerId"] for p in offer_payloads], ["trial-monthly", "trial-annual"])
         for p in offer_payloads:
             self.assertEqual(p["targeting"]["acquisitionRule"]["scope"], {"thisSubscription": {}})
             self.assertEqual(p["phases"], [{"duration": "P14D", "recurrenceCount": 1,
                                              "regionalConfigs": [{"regionCode": "PL", "free": {}}]}])
+
+    def test_existing_subscription_keeps_owner_translations(self):
+        texts = play.listings()
+        existing = [{"languageCode": "pl-PL", "title": "Owner text"},
+                    {"languageCode": "en-GB", "title": "Owner extra translation"}]
+        added = [dict(t["subscription"], languageCode=k) for k, t in texts.items() if k != "pl-PL"]
+        api = Mock(side_effect=[
+            {"basePlans": self.plans, "listings": existing},
+            {"regionVersion": {"version": "r"}},
+            {"basePlans": self.plans, "listings": existing + added},
+            dict(catalog.trial("monthly"), state="ACTIVE"),
+            dict(catalog.trial("annual"), state="ACTIVE"),
+        ])
+        catalog.configure(api, texts, now=self.launch)
+        update = api.call_args_list[2]
+        self.assertEqual(update.args[:2], ("PATCH", catalog.SUB))
+        self.assertEqual(update.kwargs["query"]["updateMask"], "listings")
+        self.assertEqual(update.args[2]["listings"], existing + added)
 
     def test_rejects_unmanaged_prices_and_different_offers(self):
         for mutation in ({"state": "INACTIVE"}, {"basePlanId": "lifetime"},
@@ -118,6 +139,7 @@ class ReleaseTests(unittest.TestCase):
         release = api.call_args_list[4].args[2]["releases"][0]
         self.assertEqual(release["status"], "completed")
         self.assertEqual(release["versionCodes"], ["7"])
+        self.assertEqual({row["language"] for row in release["releaseNotes"]}, set(play.LOCALES))
         self.assertEqual(api.call_args.kwargs["query"]["changesInReviewBehavior"], "ERROR_IF_IN_REVIEW")
 
     def test_existing_bundle_reused_without_duplicate_upload(self):
@@ -156,8 +178,41 @@ class ReleaseTests(unittest.TestCase):
         play.image_set(api, "images", [path])
         api.assert_called_once_with("GET", "images")
 
+    def test_all_listings_with_only_two_gallery_sets(self):
+        def fake_api(method, path, *args, **kwargs):
+            if path.endswith("/details"):
+                return dict(play.CONTACT, defaultLanguage="pl-PL")
+            return None
+
+        api = Mock(side_effect=fake_api)
+        with patch.object(play, "image_set") as upload:
+            play.update_page(api, "edits/1", play.listings(), self.root)
+        writes = [c.args for c in api.call_args_list if c.args[0] == "PUT"]
+        self.assertEqual([body["language"] for _, _, body in writes], list(play.LOCALES))
+        self.assertEqual({c.args[1] for c in upload.call_args_list}, {
+            f"edits/1/listings/{locale}/{kind}" for locale in ("pl-PL", "en-US")
+            for kind in ("icon", "featureGraphic", *play.GALLERIES.values())
+        })
+        self.assertEqual(sum(len(c.args[2]) for c in upload.call_args_list if c.args[1].endswith("Screenshots")), 24)
+
+    def test_default_language_mismatch_fails_before_upload(self):
+        api = Mock(return_value={"defaultLanguage": "en-US"})
+        with self.assertRaisesRegex(ValueError, "pl-PL"):
+            play.update_page(api, "edits/1", play.listings(), self.root)
+        api.assert_called_once_with("GET", "edits/1/details")
+
     def test_locales_and_policy(self):
-        self.assertEqual(set(play.listings()), {"pl-PL", "en-US"})
+        languages = {p.stem for p in (play.BASE.parents[1] / "Localization").glob("*.json")}
+        texts = play.listings()
+        self.assertEqual(len(texts), 23)
+        self.assertEqual({k.split("-")[0] for k in texts}, languages)
+        for extension in ("*.json", "*.txt"):
+            self.assertEqual({f.stem for f in (play.BASE / "listings").glob(extension)}, set(texts))
+        for listing in texts.values():
+            self.assertIn("Google Play", listing["fullDescription"])
+            self.assertIn("14", listing["fullDescription"])
+            self.assertTrue(listing["title"].startswith("Multi Parcels"))
+            self.assertTrue(all(term not in listing["shortDescription"] for term in ("Pro ", "14 ")))
         for name in ("terms", "privacy", "support"):
             page = (play.SITE / f"{name}.html").read_text()
             self.assertIn(f'href="{play.URL}/{name}.html"', page)
