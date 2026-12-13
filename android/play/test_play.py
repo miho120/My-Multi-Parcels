@@ -10,9 +10,11 @@ from unittest.mock import Mock, patch
 from zipfile import ZipFile
 
 import catalog
+import data_safety
 import play
 
 
+@patch("catalog.print", new=lambda *args: None)
 class PriceTests(unittest.TestCase):
     def setUp(self):
         self.launch = datetime(2027, 1, 31, 22, 59, tzinfo=timezone.utc)
@@ -72,6 +74,9 @@ class PriceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 catalog.check_or_update(current, True)
         expected = catalog.trial("monthly")
+        weeks = dict(deepcopy(expected), state="ACTIVE")
+        weeks["phases"][0]["duration"] = "P2W"
+        catalog.verify_trial(weeks, expected)
         for mutation in ({"targeting": {}}, {"state": "INACTIVE"}, {"phases": []}):
             changed = dict(expected, state="ACTIVE")
             changed.update(mutation)
@@ -79,6 +84,7 @@ class PriceTests(unittest.TestCase):
                 catalog.verify_trial(changed, expected)
 
 
+@patch("play.print", new=lambda *args: None)
 class ReleaseTests(unittest.TestCase):
     def setUp(self):
         work = TemporaryDirectory()
@@ -156,6 +162,14 @@ class ReleaseTests(unittest.TestCase):
             page = (play.SITE / f"{name}.html").read_text()
             self.assertIn(f'href="{play.URL}/{name}.html"', page)
             self.assertNotIn("<script", page.lower())
+
+    def test_safety_template_requires_owner_input_for_unknown_questions(self):
+        self.assertEqual(data_safety.suggestion("PSL_UNKNOWN", ""), "")
+        self.assertEqual(data_safety.suggestion("PSL_DATA_TYPES_LOCATION", "PSL_PRECISE_LOCATION"), "TRUE")
+        self.assertEqual(data_safety.suggestion("PSL_DATA_TYPES_LOCATION", "PSL_APPROX_LOCATION"), "")
+        self.assertEqual(data_safety.suggestion("PSL_DATA_TYPES_FILES_AND_DOCS", "PSL_FILES_AND_DOCS"), "TRUE")
+        self.assertEqual(data_safety.suggestion("PSL_DATA_COLLECTION_ENCRYPTED_IN_TRANSIT", ""), "")
+        self.assertEqual(data_safety.suggestion("PSL_DATA_COLLECTION_USER_REQUEST_DELETE", ""), "")
 
 
 if __name__ == "__main__":

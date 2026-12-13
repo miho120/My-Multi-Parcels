@@ -60,7 +60,7 @@ Nagranie dotyczy deklaracji dostępu w tle. Galerie sklepu pozostają osobnym ze
 
 ## Data safety
 
-W **App content → Data safety** przy angielskim języku konsoli pobierz pusty szablon przez **Export to CSV**. Na komputerze uruchom poniższe polecenie z pobranym plikiem.
+Gotowy [szkic Data safety do importu](data-safety-draft.csv) powstał na podstawie angielskiego szablonu Google. Zawiera propozycję odpowiedzi do sprawdzenia przez właściciela. Niektóre pola wymagają Twojej decyzji. Jeżeli Google zmieni szablon, w **App content → Data safety** przy angielskim języku konsoli pobierz pusty szablon przez **Export to CSV**. Wygeneruj aktualny plik poniższym poleceniem.
 
 ```bash
 python3 android/play/data_safety.py ~/Downloads/data-safety.csv ~/Downloads/multiparcels-draft.csv
@@ -75,7 +75,8 @@ Skrypt tworzy lokalną propozycję odpowiedzi na podstawie [identyfikatorów Goo
 | Zakupy i oceny | Google Play obsługuje płatność, informację o zakupie i ewentualne opinie. Home Labs nie otrzymuje numeru karty. Sprawdź [informacje o ocenach](https://developer.android.com/guide/playcore/in-app-review#data-safety). |
 | Diagnostyka | Raporty lokalne i statystyki Android vitals w Play Console. Sprawdź [dane usług Google Play](https://developers.google.com/android/guides/play-data-disclosure) i raporty o awariach. Aplikacja nie zawiera zewnętrznych narzędzi reklamowych. |
 | Przekazywanie użytkownikom | Udostępnienie paczki, eksport i wiadomość do pomocy są inicjowane przez użytkownika. Oceń wyłączenia dla świadomego udostępnienia, niezależnych usług i przetwarzania wyłącznie na urządzeniu. |
-| Szyfrowanie | Ruch sieciowy do serwisów korzysta z HTTPS. Klucz szyfrowania stanu aplikacji jest w Android Keystore. Upewnij się, że działanie wszystkich integracji i SDK potwierdza deklarację transmisji. |
-| Usuwanie | Aplikacja nie tworzy własnego konta Home Labs. Wyczyszczenie pamięci Androida usuwa dane lokalne. Zapytania o usunięcie korespondencji kieruj do hello@home-labs.pl. Kontami zewnętrznymi zarządzają ich operatorzy. |
+| Synchronizacja dokumentu | Opcjonalna synchronizacja korzysta z Android Storage Access Framework. Użytkownik wybiera jeden plik lokalny lub w chmurze i wyraża zgodę. Podczas otwierania aplikacji, okresowego odświeżania i po wybraniu „Synchronizuj teraz” aplikacja scala konfiguracje. Dokument może zawierać imiona i aliasy, numery telefonów, loginy, identyfikatory kont, numery przesyłek, nazwy wpisane przez użytkownika, numer nadawcy i preferencje. Sprawdź kategorie Name, Other user-generated content oraz Files and docs w odniesieniu do faktycznego użycia. |
+| Szyfrowanie | Klucz szyfrowania lokalnej pamięci aplikacji jest w Android Keystore. Plik synchronizacji to otwarty JSON bez sesji, haseł, kluczy API, kodów odbioru i zapisanych miejsc. Połączenia z przewoźnikami korzystają z HTTPS. Sposób przesyłania dokumentu zależy od wybranego dostawcy, dlatego skrypt zostawia odpowiedź o szyfrowaniu transmisji właścicielowi. |
+| Usuwanie | Aplikacja nie tworzy własnego konta Home Labs. Wyczyszczenie pamięci Androida usuwa dane lokalne aplikacji. Odłącz dokument synchronizacji na każdym urządzeniu i usuń go u wybranego dostawcy. Zapytania o usunięcie korespondencji kieruj do hello@home-labs.pl. Kontami zewnętrznymi zarządzają ich operatorzy. |
 
 Pozostałe pola obejmują odpowiedzi o grupie docelowej, kwestionariusz klasyfikacji IARC, zobowiązania konsumenckie i prawa do materiałów. Aplikacja służy do obsługi przesyłek, bez funkcji finansowych, zdrowotnych, reklam i usług rządowych. Przed zatwierdzeniem sprawdź aktualną treść formularzy, zgodę na korzystanie z usług przewoźników i zakres deklaracji wymaganych dla konta w EOG.

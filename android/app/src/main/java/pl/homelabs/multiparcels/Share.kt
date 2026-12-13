@@ -34,6 +34,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.content.FileProvider
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import kotlinx.coroutines.CancellationException
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.qrcode.QRCodeWriter
@@ -57,13 +60,14 @@ internal fun shareParcelText(context: Context, text: String) {
 }
 
 // Each transfer has a new URI. A previous recipient must never gain access to a later export.
-private suspend fun shareParcelFile(context: Context, content: String) {
+private suspend fun shareParcelFile(context: Context, content: String, allowed: () -> Boolean) {
     val uri = withContext(Dispatchers.IO) {
         val dir = File(context.cacheDir, "shares").apply { mkdirs() }
         val file = File.createTempFile("MultiParcels-", ".mmparcel", dir)
         file.writeText(content)
         FileProvider.getUriForFile(context, context.packageName + ".files", file)
     }
+    if (!allowed()) return
     val send = Intent(Intent.ACTION_SEND).apply {
         type = "application/vnd.homelabs.mmparcel"
         putExtra(Intent.EXTRA_STREAM, uri)
@@ -83,6 +87,7 @@ internal fun clearStaleShares(context: Context, all: Boolean = false) {
 @Composable
 internal fun ShareParcel(vm: ParcelViewModel, parcel: JSONObject, onClose: () -> Unit) {
     val context = LocalContext.current
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
     val scope = rememberCoroutineScope()
     val id = parcel.optString("id")
     var includeCode by remember { mutableStateOf(false) }
@@ -91,6 +96,7 @@ internal fun ShareParcel(vm: ParcelViewModel, parcel: JSONObject, onClose: () ->
     var canShareCode by remember { mutableStateOf(false) }
     var canShareQR by remember { mutableStateOf(false) }
     var qr by remember { mutableStateOf("") }
+    fun allowed() = !vm.locked && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
     LaunchedEffect(id) {
         withContext(Dispatchers.IO) { clearStaleShares(context) }
         vm.send("share", "id" to id, "includesPhone" to false, "includesPickupCode" to false) {
@@ -102,12 +108,15 @@ internal fun ShareParcel(vm: ParcelViewModel, parcel: JSONObject, onClose: () ->
     fun share(mode: String) {
         vm.send("share", "id" to id, "includesPhone" to includePhone, "includesPickupCode" to includeCode) { result ->
             scope.launch {
+                if (!allowed()) return@launch
                 try {
                     when (mode) {
                         "qr" -> qr = result.getString("link")
                         "text" -> shareParcelText(context, result.getString("text"))
-                        "file" -> shareParcelFile(context, result.getString("file"))
+                        "file" -> shareParcelFile(context, result.getString("file"), ::allowed)
                     }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
                 } catch (_: Exception) {
                     vm.message(t("Nie udało się przygotować pliku.", "Couldn’t prepare the file."))
                 }
@@ -132,8 +141,9 @@ internal fun ShareParcel(vm: ParcelViewModel, parcel: JSONObject, onClose: () ->
                     color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
             }
             if (canSharePhone) {
+                val source = parcel.objects("tags").firstOrNull()?.optString("id")
                 val phone = vm.snapshot.objects("profiles").firstOrNull {
-                    it.optString("id") == parcel.optString("profileID")
+                    it.optString("id") == source
                 }?.optString("phone")?.chunked(3)?.joinToString(" ")
                 val phoneLabel = if (!phone.isNullOrBlank()) t("Dołącz mój numer: %s", "Include my phone number %s").format(phone)
                     else t("Numer telefonu", "Phone number")
@@ -194,7 +204,7 @@ internal fun CodeScreen(
             if (window != null && boost) window.attributes = window.attributes.apply { screenBrightness = 1f }
             onDispose {
                 window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-                if (original != null && window != null && boost)
+                if (original != null && boost)
                     window.attributes = window.attributes.apply { screenBrightness = original }
             }
         }
@@ -300,6 +310,7 @@ fun IncomingShare(vm: ParcelViewModel, payload: String, onClose: () -> Unit) {
             if (parcel != null) TextButton(enabled = !vm.busy, onClick = {
                 vm.send("importParcel", "text" to payload) { response ->
                     response.optString("resultID").takeIf { it.isNotBlank() }?.let { vm.tab = 0; vm.selected = it }
+                    vm.showAdd = false
                     onClose()
                 }
             }) { Text(t("Dodaj do moich paczek", "Add to my parcels")) }

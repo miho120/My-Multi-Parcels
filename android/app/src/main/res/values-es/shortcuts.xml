@@ -1,0 +1,4 @@
+<resources>
+    <string name="refresh">Actualizar paquetes</string>
+    <string name="add">Añadir paquete</string>
+</resources>

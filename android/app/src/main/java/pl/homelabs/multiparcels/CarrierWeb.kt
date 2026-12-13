@@ -18,12 +18,14 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.webkit.ProfileStore
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
@@ -35,8 +37,6 @@ private fun Uri.isSite(domain: String): Boolean {
     return scheme == "https" && encodedAuthority?.lowercase() in setOf(server, "$server:443") &&
         (server == domain || server.endsWith(".$domain"))
 }
-
-private fun supports(feature: String) = WebViewFeature.isFeatureSupported(feature)
 
 private fun webAvailable() = runCatching { WebView.getCurrentWebViewPackage() != null }.getOrDefault(false)
 
@@ -61,7 +61,7 @@ private fun WebView.configureBrowser() {
 
 /** Only an exact redirect target plus the nonce generated for this login can finish OAuth. */
 internal class CarrierRedirect(private val start: Uri) {
-    private val redirect = start.getQueryParameter("redirect_uri")?.let(Uri::parse)
+    private val redirect = start.getQueryParameter("redirect_uri")?.toUri()
     private val state = start.getQueryParameter("state")
 
     fun isTarget(url: Uri): Boolean {
@@ -81,14 +81,15 @@ internal class CarrierRedirect(private val start: Uri) {
 private class LoginSession(context: Context) {
     val view = WebView(context)
     private val name = "carrier_login_" + UUID.randomUUID()
-    private val profiles = supports(WebViewFeature.MULTI_PROFILE)
+    private val profiles: Boolean
     private val storage: WebStorage
     val cookies: CookieManager
     var destroyed = false
         private set
 
     init {
-        if (profiles) {
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE)) {
+            profiles = true
             val store = ProfileStore.getInstance()
             // WebView can retain a deleted view's profile until next process start.
             store.allProfileNames.filter { it.startsWith("carrier_login_") }.forEach {
@@ -99,6 +100,7 @@ private class LoginSession(context: Context) {
             cookies = profile.cookieManager
             storage = profile.webStorage
         } else {
+            profiles = false
             cookies = CookieManager.getInstance()
             storage = WebStorage.getInstance()
         }
@@ -122,7 +124,9 @@ private class LoginSession(context: Context) {
         cookies.removeAllCookies(null)
         storage.deleteAllData()
         view.destroy()
-        if (profiles) runCatching { ProfileStore.getInstance().deleteProfile(name) }
+        if (profiles && WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE)) {
+            runCatching { ProfileStore.getInstance().deleteProfile(name) }
+        }
     }
 }
 
@@ -135,7 +139,7 @@ internal fun LoginBrowser(
     onLogin: (String, Boolean) -> Unit
 ) {
     val id = request.getString("id")
-    val start = remember(id) { Uri.parse(request.optString("startURL")) }
+    val start = remember(id) { request.optString("startURL").toUri() }
     val domain = when (carrier) {
         "inpost" -> "inpost-group.com"
         "gls" -> "gls-group.net"
@@ -165,7 +169,7 @@ internal fun LoginBrowser(
             delay((checked + 2000L - SystemClock.elapsedRealtime()).coerceAtLeast(0))
             checked = SystemClock.elapsedRealtime()
             // Only the cookie named by the existing provider is used, only on the carrier's own page.
-            val page = session.view.url?.let(Uri::parse) ?: return@LaunchedEffect
+            val page = session.view.url?.toUri() ?: return@LaunchedEffect
             if (!page.isSite(domain)) return@LaunchedEffect
             val value = session.cookies.getCookie("https://$domain/")?.split(';')
                 ?.firstOrNull { it.substringBefore('=').trim() == cookieName }
@@ -207,7 +211,7 @@ internal fun LoginBrowser(
                 if (r.isForMainFrame) redirectOrBlock(r.url) else r.url.scheme != "https"
 
             override fun onPageStarted(v: WebView, url: String, favicon: Bitmap?) {
-                if (redirectOrBlock(Uri.parse(url))) v.stopLoading() else onLoading(true)
+                if (redirectOrBlock(url.toUri())) v.stopLoading() else onLoading(true)
             }
 
             override fun onPageFinished(v: WebView, url: String) {
@@ -253,15 +257,14 @@ fun CarrierTracking(vm: ParcelViewModel) {
     LaunchedEffect(id) {
         var result = PageResult(unavailable = true)
         try {
-            if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) ||
-                !webAvailable() || !supports(WebViewFeature.MULTI_PROFILE) ||
-                !supports(WebViewFeature.WEB_MESSAGE_LISTENER) || !supports(WebViewFeature.DOCUMENT_START_SCRIPT)
-            ) return@LaunchedEffect
-            val uri = Uri.parse(request.getString("pageURL"))
+            if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) || !webAvailable()) return@LaunchedEffect
+            val uri = request.getString("pageURL").toUri()
             val marker = request.getString("responseMarker")
             val domain = trackingSites.keys.firstOrNull { uri.isSite(it) && trackingSites[it] == marker }
                 ?: return@LaunchedEffect
             result = trackPage(context, lifecycle, uri, domain, marker, request.optLong("timeout", 20))
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (_: RuntimeException) {
             // A disabled or changing System WebView must not take down the parcel list.
         } finally {
@@ -274,13 +277,16 @@ fun CarrierTracking(vm: ParcelViewModel) {
 private suspend fun trackPage(
     context: Context, lifecycle: Lifecycle, page: Uri, domain: String, marker: String, seconds: Long
 ): PageResult {
+    if (!WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE)) return PageResult(unavailable = true)
+    if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) return PageResult(unavailable = true)
+    if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return PageResult(unavailable = true)
     val result = CompletableDeferred<PageResult>()
     val observer = LifecycleEventObserver { _, event ->
         if (event == Lifecycle.Event.ON_STOP) result.complete(PageResult(unavailable = true))
     }
-    lifecycle.addObserver(observer)
     val view = WebView(context)
     try {
+        lifecycle.addObserver(observer)
         WebViewCompat.setProfile(view, "public_tracking")
         view.configureBrowser()
         val rules = setOf("https://$domain", "https://*.$domain")
@@ -305,7 +311,7 @@ private suspend fun trackPage(
                 if (text.length > 4_194_304) return@addWebMessageListener
                 JSONObject(text)
             }.getOrNull() ?: return@addWebMessageListener
-            val url = Uri.parse(payload.optString("url"))
+            val url = payload.optString("url").toUri()
             if (!url.isSite(domain) || url.path?.contains(marker) != true) return@addWebMessageListener
             val response = PageResult(payload.optInt("status"), payload.optString("body"))
             if (response.status in 200..299) result.complete(response) else refusal = response

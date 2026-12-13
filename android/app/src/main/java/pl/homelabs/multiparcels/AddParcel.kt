@@ -95,7 +95,7 @@ fun AddParcelDialog(vm: ParcelViewModel, onClose: () -> Unit) {
                             if (input.length <= 32768) {
                                 focus.clearFocus()
                                 sharedMessage = input
-                            } else vm.message(t("Udostępniona paczka jest za duża, żeby ją wczytać.", "Shared parcel too large."))
+                            } else error = t("Udostępniona paczka jest za duża, żeby ją wczytać.", "Shared parcel too large.")
                         } else if (input.length <= 100) {
                             error = null
                             candidates = emptyList()
@@ -118,6 +118,7 @@ fun AddParcelDialog(vm: ParcelViewModel, onClose: () -> Unit) {
                 Text(t("Przewoźnik", "Carrier"), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall)
                 CarrierTiles(carrier, candidates) {
                     focus.clearFocus()
+                    error = null
                     picked = it
                 }
                 if (carrier == "gls" || carrier == "other") Text(
@@ -139,10 +140,7 @@ fun AddParcelDialog(vm: ParcelViewModel, onClose: () -> Unit) {
         }
     }
     sharedMessage?.let { payload ->
-        IncomingShare(vm, payload) {
-            sharedMessage = null
-            if (vm.selected != null) onClose()
-        }
+        IncomingShare(vm, payload) { sharedMessage = null }
     }
 }
 

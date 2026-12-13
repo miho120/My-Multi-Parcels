@@ -65,6 +65,11 @@ def check_or_update(current, standard):
 
 
 def verify_trial(offer, expected):
+    # Play may return a 14-day free period as two weeks. Keep every other rule exact.
+    offer = deepcopy(offer)
+    for phase in offer.get("phases", []):
+        if phase.get("duration") == "P2W":
+            phase["duration"] = "P14D"
     for field in ("offerId", "basePlanId", "targeting", "phases", "regionalConfigs"):
         if offer.get(field) != expected[field]:
             raise ValueError(f"Unexpected {field} for {expected['offerId']}")

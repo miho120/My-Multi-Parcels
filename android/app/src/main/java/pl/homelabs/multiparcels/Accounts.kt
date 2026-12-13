@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
+import androidx.core.graphics.toColorInt
 import org.json.JSONObject
 
 private val profileColors = listOf(
@@ -59,8 +60,7 @@ private fun colorName(hex: String) = when (hex) {
     else -> t("Brązowy", "Brown")
 }
 
-private fun String.markerColor(): Color =
-    runCatching { Color(android.graphics.Color.parseColor(this)) }.getOrDefault(Color.Gray)
+private fun String.markerColor(): Color = runCatching { Color(toColorInt()) }.getOrDefault(Color.Gray)
 
 internal fun JSONObject.formattedPhone() = optString("phone").chunked(3).joinToString(" ")
 

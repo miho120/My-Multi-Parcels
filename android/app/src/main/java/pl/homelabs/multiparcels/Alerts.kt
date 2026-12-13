@@ -172,6 +172,7 @@ private fun restore(context: Context) {
 
 class RestoreReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action != Intent.ACTION_BOOT_COMPLETED && intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
         (context.applicationContext as ParcelApplication).prefs.edit().remove("regionDigest").apply()
         restore(context)
     }

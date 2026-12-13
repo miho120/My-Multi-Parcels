@@ -10,6 +10,7 @@ on:
       - 'Shared/Logos.xcassets/**'
       - 'App/Resources/Assets.xcassets/AppIcon.appiconset/**'
       - 'AppStore/product/header.png'
+      - 'AppStore/site/android/**'
       - 'Localization/*.json'
       - '.github/workflows/android*.yml'
   pull_request:
@@ -35,6 +36,7 @@ jobs:
           path: android/app/src/main/jniLibs
           key: parcel-native-3-${{ hashFiles('android/native/**', 'Packages/ParcelKit/Package.swift', 'Packages/ParcelKit/Sources/**') }}
       - name: Swift i JNI
+        if: steps.libs.outputs.cache-hit != 'true'
         run: bash android/native/build.sh test
       - name: ARM64 i x86_64
         if: steps.libs.outputs.cache-hit != 'true'
@@ -77,6 +79,7 @@ jobs:
       - name: Testy i pakiet do testów interfejsu
         run: |
           python3 -m unittest discover -s android/play
+          python3 android/i18n/translate.py --check
           python3 android/play/play.py check
           cd android
           ./gradlew --max-workers=3 testDebugUnitTest assembleDebug assembleDebugAndroidTest
@@ -181,4 +184,3 @@ jobs:
       actions: read
       id-token: write
     uses: ./.github/workflows/android-publish.yml
-    secrets: inherit

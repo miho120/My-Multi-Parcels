@@ -42,8 +42,8 @@ gallery() {
     done
 }
 gallery phone 1080x1920 420 0
-gallery tablet7 1200x1920 300 0
-gallery tablet10 1200x1920 240 1
+gallery tablet7 1080x1920 270 0
+gallery tablet10 1080x1920 216 1
 resize 1080x2160 420 0
 adb shell pm clear "$pkg"
 run_tests smoke -e notClass "$pkg.StoreTest"

@@ -4,6 +4,7 @@ import android.app.KeyguardManager
 import android.content.*
 import android.net.Uri
 import androidx.activity.compose.BackHandler
+import androidx.lifecycle.viewModelScope
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.*
@@ -92,7 +93,7 @@ internal fun LanguageCountry(vm: ParcelViewModel) {
         locale.getDisplayLanguage(locale).replaceFirstChar { c -> c.titlecase(locale) }
     }
     Choice(t("Język", "Language"), vm.languageChoice, labels, vm::chooseLanguage)
-    Choice(t("Kraj", "Country"), "PL", mapOf("PL" to Locale("","PL").getDisplayCountry(Locale.forLanguageTag(language)))) {}
+    Choice(t("Kraj", "Country"), "PL", mapOf("PL" to Locale.forLanguageTag("und-PL").getDisplayCountry(Locale.forLanguageTag(language)))) {}
 }
 
 @Composable
@@ -112,7 +113,7 @@ private fun ProCard(vm: ParcelViewModel) {
         Image(painterResource(R.drawable.app_mark), null, Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)))
         Column(Modifier.weight(1f)) {
             Text("Multi Parcels Pro", fontWeight = FontWeight.Bold, color = colors.onPrimaryContainer, style = MaterialTheme.typography.titleMedium)
-            Text(if (vm.snapshot.optBoolean("pro")) t("Zarządzaj subskrypcją", "Manage subscription")
+            Text(if (vm.snapshot.optBoolean("pro") && !vm.demo) t("Zarządzaj subskrypcją", "Manage subscription")
                 else t("Więcej numerów, integracji i zapisanych miejsc", "More phone numbers, integrations and saved places"),
                 color = colors.onPrimaryContainer, style = MaterialTheme.typography.bodyMedium)
         }
@@ -123,7 +124,7 @@ private fun ProCard(vm: ParcelViewModel) {
 @Composable
 fun SettingsScreen(vm: ParcelViewModel, wide: Boolean) {
     val context = LocalContext.current
-    var page by rememberSaveable { mutableStateOf<String?>(null) }
+    val page = vm.settingsPage
     val sections = mapOf(
         "notifications" to (Icons.Default.NotificationsNone to t("Powiadomienia", "Notifications")),
         "places" to (Icons.Default.NearMe to t("Przypomnienia o miejscu", "Location reminders")),
@@ -139,7 +140,7 @@ fun SettingsScreen(vm: ParcelViewModel, wide: Boolean) {
         "about" to (Icons.Default.Info to t("O aplikacji", "About"))
     )
     val menuScroll = rememberScrollState()
-    BackHandler(page != null) { page = null }
+    BackHandler(page != null) { vm.settingsPage = null }
     Row(Modifier.fillMaxSize()) {
         if (wide || page == null) Column((if (wide) Modifier.width(340.dp) else Modifier.fillMaxWidth())
             .verticalScroll(menuScroll).padding(horizontal = 18.dp, vertical = 20.dp)) {
@@ -162,7 +163,7 @@ fun SettingsScreen(vm: ParcelViewModel, wide: Boolean) {
                         val (icon, label) = sections.getValue(id)
                         Entry(label, sub[id].orEmpty(), icon, Modifier.testTag("settings-$id").background(
                             if (wide && page == id) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent
-                        )) { page = id }
+                        )) { vm.settingsPage = id }
                     }
                 }
             }
@@ -185,7 +186,7 @@ fun SettingsScreen(vm: ParcelViewModel, wide: Boolean) {
         if (selected != null) key(selected) {
             Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 16.dp)) {
-                    if (!wide) IconButton(onClick = { page = null }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, t("Wróć", "Back")) }
+                    if (!wide) IconButton(onClick = { vm.settingsPage = null }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, t("Wróć", "Back")) }
                     Text(sections.getValue(selected).second, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                 }
                 PreferencePage(vm, selected)
@@ -251,6 +252,10 @@ private fun PreferencePage(vm: ParcelViewModel, page: String) {
             "look" -> {
                 Choice(t("Motyw", "Theme"), settings.optString("theme"), mapOf("system" to t("Systemowy", "System"),
                     "light" to t("Jasny", "Light"), "dark" to t("Ciemny", "Dark"))) { vm.send("settings", "theme" to it) }
+                toggle("hapticsEnabled", t("Haptyka", "Haptics"))
+                Entry(t("Ogranicz animacje", "Reduce motion"), t("Otwórz ustawienia systemu", "Open system settings")) {
+                    context.startActivity(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                }
                 toggle("boostBrightness", t("Rozjaśnij ekran z kodem QR", "Brighten the QR code screen"))
             }
             "accounts" -> {
@@ -271,6 +276,7 @@ private fun PreferencePage(vm: ParcelViewModel, page: String) {
                     else {
                         lock = it
                         vm.app.prefs.edit().putBoolean("lock", it).apply()
+                        (context as? MainActivity)?.applyPrivacy()
                         if (it) vm.locked = true
                         vm.send("snapshot")
                     }
@@ -321,50 +327,79 @@ private fun Keys(vm: ParcelViewModel) {
 }
 
 @Composable
-private fun DataActions(vm: ParcelViewModel) {
-    val scope = rememberCoroutineScope()
+internal fun ConfigDocuments(vm: ParcelViewModel) {
+    // The system picker may background and lock the activity. Keep callbacks registered
+    // above navigation and defer reading or writing files until the user unlocks.
     val resolver = LocalContext.current.contentResolver
-    var erase by remember { mutableStateOf(false) }
-    var exported by remember { mutableStateOf<String?>(null) }
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
-        val data = exported
-        exported = null
-        if (uri != null && data != null) scope.launch {
-            val ok = withContext(Dispatchers.IO) { runCatching { checkNotNull(resolver.openOutputStream(uri)).use { it.write(data.encodeToByteArray()) } }.isSuccess }
-            vm.message(if (ok) t("Zapisano", "Saved") else t("Błąd zapisu", "Save failed"))
-        }
+        if (uri != null) vm.pendingDocument = "export" to uri
     }
     val load = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) scope.launch {
-            val data = withContext(Dispatchers.IO) { runCatching {
-                resolver.openInputStream(uri)?.bufferedReader()?.use { reader ->
-                    val result = StringBuilder()
-                    val buffer = CharArray(4096)
-                    while (true) {
-                        val count = reader.read(buffer)
-                        if (count < 0) break
-                        require(result.length + count <= 4_000_000)
-                        result.append(buffer, 0, count)
-                    }
-                    result.toString()
-                }
-            }.getOrNull() }
-            if (data != null) vm.send("import", "config" to data) { vm.message(t("Zaimportowano", "Imported")) }
-            else vm.message(t("Nie można odczytać pliku.", "Could not read the file."))
-        }
+        if (uri != null) vm.pendingDocument = "import" to uri
     }
+    LaunchedEffect(vm.locked, vm.fileRequest, vm.pendingDocument) {
+        if (vm.locked) return@LaunchedEffect
+        val request = vm.fileRequest
+        if (request != null) {
+            vm.fileRequest = null
+            try {
+                if (request == "export") save.launch("MultiParcels.json")
+                else load.launch(arrayOf("application/json"))
+            } catch (_: ActivityNotFoundException) {
+                vm.message(t("Nie można odczytać pliku.", "Could not read the file."))
+            }
+            return@LaunchedEffect
+        }
+        val (op, uri) = vm.pendingDocument ?: return@LaunchedEffect
+        try {
+            if (op == "export") {
+                val data = vm.app.execute("export").getString("config")
+                withContext(Dispatchers.IO) {
+                    checkNotNull(resolver.openOutputStream(uri, "wt")).use { it.write(data.encodeToByteArray()) }
+                }
+                vm.message(t("Zapisano", "Saved"))
+            } else {
+                val data = withContext(Dispatchers.IO) {
+                    checkNotNull(resolver.openInputStream(uri)).bufferedReader().use { reader ->
+                        val result = StringBuilder()
+                        val buffer = CharArray(4096)
+                        while (true) {
+                            val count = reader.read(buffer)
+                            if (count < 0) break
+                            require(result.length + count <= 4_000_000)
+                            result.append(buffer, 0, count)
+                        }
+                        result.toString()
+                    }
+                }
+                vm.send("import", "config" to data) { vm.message(t("Zaimportowano", "Imported")) }
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            vm.message(if (op == "export") t("Błąd zapisu", "Save failed") else t("Nie można odczytać pliku.", "Could not read the file."))
+        }
+        vm.pendingDocument = null
+    }
+}
+
+@Composable
+private fun DataActions(vm: ParcelViewModel) {
+    var erase by remember { mutableStateOf(false) }
+    if (!vm.demo) SyncSettings(vm)
     Text(t("Eksport zawiera numery telefonów i konfigurację. Nie obejmuje danych logowania ani miejsc.",
         "The export contains phone numbers and settings. It excludes login credentials and places."), Modifier.padding(16.dp))
-    Entry(t("Eksportuj konfigurację", "Export configuration")) { vm.send("export") { exported = it.getString("config"); save.launch("MultiParcels.json") } }
-    Entry(t("Importuj konfigurację", "Import configuration")) { load.launch(arrayOf("application/json")) }
+    Entry(t("Eksportuj konfigurację", "Export configuration")) { vm.fileRequest = "export" }
+    Entry(t("Importuj konfigurację", "Import configuration")) { vm.fileRequest = "import" }
     Entry(t("Usuń wszystkie dane", "Erase all data"), icon = Icons.Default.DeleteForever) { erase = true }
     if (erase) AlertDialog(onDismissRequest = { erase = false }, title = { Text(t("Usunąć wszystkie dane z urządzenia?", "Erase all data on this device?")) },
         text = { Text(t("Tej operacji nie można cofnąć. Subskrypcją zarządzasz w Google Play.", "This cannot be undone. Manage your subscription in Google Play.")) },
         confirmButton = { TextButton({
             erase = false
+            if (!vm.demo) vm.app.disconnectSync()
             vm.send("erase") {
                 if (!vm.demo) {
-                    scope.launch(Dispatchers.IO) { clearStaleShares(vm.app, all = true) }
+                    vm.viewModelScope.launch(Dispatchers.IO) { clearStaleShares(vm.app, all = true) }
                     vm.app.prefs.edit().remove("onboarded").apply()
                     vm.onboarding = true
                 }

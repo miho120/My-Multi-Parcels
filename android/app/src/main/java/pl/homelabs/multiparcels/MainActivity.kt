@@ -21,6 +21,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
@@ -48,6 +50,7 @@ class MainActivity : FragmentActivity() {
             override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
                 prompting = false
                 vm.locked = false
+                if (!vm.onboarding && !vm.demo) vm.send("refresh", "reason" to "appOpened")
             }
             override fun onAuthenticationError(errorCode: Int, errString: CharSequence) { prompting = false }
         })
@@ -83,7 +86,7 @@ class MainActivity : FragmentActivity() {
                     }
                 }
             }
-            CompositionLocalProvider(StorePictures provides storePictures) {
+            CompositionLocalProvider(LocalStorePictures provides storePictures) {
                 ParcelTheme(dark) {
                     Surface(Modifier.fillMaxSize()) {
                         key(vm.languageChoice) { AppContent(vm, ::unlock) }
@@ -93,7 +96,7 @@ class MainActivity : FragmentActivity() {
         }
     }
 
-    private fun applyPrivacy() {
+    internal fun applyPrivacy() {
         if (vm.app.prefs.getBoolean("lock", false)) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
     }
@@ -131,7 +134,6 @@ class MainActivity : FragmentActivity() {
         accept(intent)
     }
 
-    @Suppress("DEPRECATION")
     private fun accept(input: Intent) {
         when (input.action) {
             "$packageName.add" -> { vm.tab = 0; vm.showAdd = true }
@@ -142,9 +144,7 @@ class MainActivity : FragmentActivity() {
                     vm.payload = clip
                     return
                 }
-                val uri = input.data ?: if (Build.VERSION.SDK_INT >= 33)
-                    input.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
-                else input.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
+                val uri = input.data ?: androidx.core.content.IntentCompat.getParcelableExtra(input, Intent.EXTRA_STREAM, Uri::class.java)
                 if (uri?.scheme != "content" || uri.authority == "$packageName.files") return
                 lifecycleScope.launch {
                     vm.payload = withContext(Dispatchers.IO) {
@@ -169,6 +169,8 @@ class MainActivity : FragmentActivity() {
 
 @Composable
 private fun AppContent(vm: ParcelViewModel, unlock: () -> Unit) {
+    ConfigDocuments(vm)
+    SyncPicker(vm)
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(Unit) { for (notice in vm.notices) snackbar.showSnackbar(notice) }
     val screen = vm.tab
@@ -178,8 +180,14 @@ private fun AppContent(vm: ParcelViewModel, unlock: () -> Unit) {
     }
     Box(Modifier.fillMaxSize()) {
         when {
-            vm.locked -> Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
+            vm.locked -> Column(Modifier.align(Alignment.Center).safeDrawingPadding().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(Icons.Default.Lock, null, Modifier.size(44.dp))
+                if (!vm.app.getSystemService(KeyguardManager::class.java).isDeviceSecure) {
+                    Text(t("Ustaw blokadę ekranu urządzenia.", "Set a screen lock on your device."))
+                    TextButton(onClick = {
+                        vm.app.startActivity(Intent(android.provider.Settings.ACTION_SECURITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    }) { Text(t("Otwórz ustawienia systemu", "Open system settings")) }
+                }
                 Button(onClick = unlock, Modifier.padding(16.dp)) { Text(t("Odblokuj", "Unlock")) }
             }
             vm.startupError -> Button(onClick = { vm.send("snapshot") }, Modifier.align(Alignment.Center)) {
@@ -195,7 +203,7 @@ private fun AppContent(vm: ParcelViewModel, unlock: () -> Unit) {
                 if (!vm.onboarding) vm.payload?.let { IncomingShare(vm, it) { vm.payload = null } }
             }
         }
-        SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).safeDrawingPadding().imePadding().padding(bottom = 78.dp))
+        if (!vm.locked) SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).safeDrawingPadding().imePadding().padding(bottom = 78.dp))
     }
 }
 
@@ -203,8 +211,16 @@ private fun AppContent(vm: ParcelViewModel, unlock: () -> Unit) {
 private fun Navigation(vm: ParcelViewModel) {
     val tabs = listOf(t("Paczki", "Parcels"), t("Konta", "Accounts"), t("Ustawienia", "Settings"))
     val icons = listOf(Icons.Default.Inventory2, Icons.Default.AccountCircle, Icons.Default.Settings)
-    val counts = listOf(vm.snapshot.optInt("badge"), vm.snapshot.optInt("accountsBadge"), 0)
-    val select: (Int) -> Unit = { i -> if (i == vm.tab && i == 0) vm.selected = null; vm.tab = i }
+    val counts = listOf(if (vm.settings.optBoolean("badgeEnabled", true)) vm.snapshot.optInt("badge") else 0,
+        if (vm.settings.optBoolean("numbersTabBadge", true)) vm.snapshot.optInt("accountsBadge") else 0, 0)
+    val haptics = LocalHapticFeedback.current
+    val select: (Int) -> Unit = { i ->
+        if (i != vm.tab && vm.settings.optBoolean("hapticsEnabled", true))
+            haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+        if (i == vm.tab && i == 0) vm.selected = null
+        if (i != 2 || i == vm.tab) vm.settingsPage = null
+        vm.tab = i
+    }
     BackHandler(vm.tab != 0) { vm.tab = 0 }
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
         val rail = maxWidth >= 600.dp
@@ -223,7 +239,7 @@ private fun Navigation(vm: ParcelViewModel) {
                 }
             }
             Column(Modifier.weight(1f)) {
-                if (vm.demo && !StorePictures.current) {
+                if (vm.demo && !LocalStorePictures.current) {
                     Surface(color = MaterialTheme.colorScheme.primaryContainer) {
                         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(t("Tryb demonstracyjny", "Demo mode"), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)

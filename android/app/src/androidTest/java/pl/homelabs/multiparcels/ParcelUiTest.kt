@@ -73,6 +73,19 @@ class ParcelUiTest {
         ui.onAllNodesWithContentDescription(t("Kod QR", "QR code")).onLast().assertExists()
     }
 
+    @Test fun outgoingToSendFilterShowsOnlyParcelsReadyForDropOff() {
+        ui.onNodeWithTag("direction-outgoing").performClick()
+        ui.waitUntil(15_000) { vm.settings.length() > 0 && vm.snapshot.optJSONObject("prefs")?.optString("direction") == "outgoing" }
+        ui.onNodeWithTag("scope-toPickup").performScrollTo().performClick()
+        ui.waitUntil(15_000) { vm.snapshot.optJSONObject("prefs")?.optString("scope") == "toPickup" }
+        ui.runOnIdle {
+            val ids = vm.snapshot.objects("sections").flatMap { it.strings("rows") }
+            val shown = vm.snapshot.objects("parcels").filter { it.optString("id") in ids }
+            assertTrue(shown.isNotEmpty())
+            assertTrue(shown.all { it.optString("direction") == "outgoing" && it.optString("status") == "created" })
+        }
+    }
+
     @Test fun pastedShareNeedsConsentAndCanBeDeclined() {
         val count = vm.snapshot.objects("parcels").size
         ui.runOnIdle {

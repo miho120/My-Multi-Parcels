@@ -90,8 +90,9 @@ class ParcelApplication : Application() {
     }
 
     // All entry points (including workers and widget) share one native session.
-    suspend fun execute(op: String, vararg args: Pair<String, Any?>): JSONObject = withContext(Dispatchers.IO) {
+    suspend fun execute(op: String, vararg args: Pair<String, Any?>, guard: () -> Boolean = { true }): JSONObject = withContext(Dispatchers.IO) {
         gate.withLock {
+            check(guard())
             fun request(action: String, params: Array<out Pair<String, Any?>>): JSONObject {
                 unsavedState?.let { vault.save(it); unsavedState = null }
                 val input = JSONObject()
@@ -121,6 +122,7 @@ class ParcelApplication : Application() {
             }
             val result = request(op, args)
             if (!result.optBoolean("demo")) alerts.apply(result, op)
+            if (op == "refresh" && !result.optBoolean("demo")) scheduleConfigSync()
             result
         }
     }
@@ -131,6 +133,10 @@ class ParcelViewModel(val app: ParcelApplication) : AndroidViewModel(app) {
         private set
     var selected by mutableStateOf<String?>(null)
     var tab by mutableIntStateOf(0)
+    var settingsPage by mutableStateOf<String?>(null)
+    var syncRequest by mutableStateOf<String?>(null)
+    var fileRequest by mutableStateOf<String?>(null)
+    var pendingDocument by mutableStateOf<Pair<String, android.net.Uri>?>(null)
     var showAdd by mutableStateOf(false)
     var showPro by mutableStateOf(false)
     var onboarding by mutableStateOf(!app.prefs.getBoolean("onboarded", false))

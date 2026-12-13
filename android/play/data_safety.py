@@ -7,6 +7,10 @@ from pathlib import Path
 # Conservative draft. Review each flow against the current SDK disclosures and Play definitions.
 # The same action can send data off-device and to another party.
 USES = {
+    # Optional document sync can send plain-text configuration to a user-selected cloud provider.
+    "PSL_NAME": ("PSL_APP_FUNCTIONALITY",),
+    "PSL_USER_GENERATED_CONTENT": ("PSL_APP_FUNCTIONALITY",),
+    "PSL_FILES_AND_DOCS": ("PSL_APP_FUNCTIONALITY",),
     "PSL_EMAIL": ("PSL_APP_FUNCTIONALITY", "PSL_ACCOUNT_MANAGEMENT"),
     "PSL_USER_ACCOUNT": ("PSL_APP_FUNCTIONALITY", "PSL_ACCOUNT_MANAGEMENT"),
     "PSL_ADDRESS": ("PSL_APP_FUNCTIONALITY",),
@@ -19,8 +23,8 @@ USES = {
 
 
 def suggestion(question, option):
-    if question in {"PSL_DATA_COLLECTION_COLLECTS_PERSONAL_DATA",
-                    "PSL_DATA_COLLECTION_ENCRYPTED_IN_TRANSIT"}:
+    # The owner must assess transport security, including third-party document providers.
+    if question == "PSL_DATA_COLLECTION_COLLECTS_PERSONAL_DATA":
         return "TRUE"
     if question.startswith("PSL_DATA_TYPES_") and option in USES:
         return "TRUE"

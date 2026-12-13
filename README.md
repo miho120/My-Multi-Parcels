@@ -1,10 +1,16 @@
 # My Multi Parcels
 
-Natywna aplikacja na iPhone'a, iPhone'a Duo i iPada, która zbiera paczki z **wielu numerów telefonów** i **wielu przewoźników**
+Natywna aplikacja na iPhone'a, iPhone'a Duo, iPada oraz telefony i tablety z Androidem, która zbiera paczki z **wielu numerów telefonów** i **wielu przewoźników**
 na jednej liście — bez wpisywania numerów przesyłek i bez własnego serwera.
 
 Logujesz się do przewoźników tak jak w ich aplikacjach (numer telefonu + kod SMS albo strona logowania),
 osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostawy i powiadamia o zmianach statusu.
+
+| Platforma | Kod i dystrybucja |
+| --- | --- |
+| Android | [Kotlin i Compose, kompilacja, testy](android/README.md) · [Google Play](android/play/README.md) |
+| iOS i iPadOS | [SwiftUI](App/) · [WidgetKit](Widget/) · [App Store](AppStore/README.md) · instrukcja Xcode poniżej |
+| Wspólne | [Integracje, modele i reguły](Packages/ParcelKit/) · [tłumaczenia](Localization/) · [znaki przewoźników](Shared/Logos.xcassets/) |
 
 ## Wersja bezpłatna i Multi Parcels Pro
 

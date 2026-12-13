@@ -25,6 +25,7 @@ mkdir -p "$out"
 "$convert_cmd" "$root/AppStore/product/header.png" \
   -resize '1024x500^' -gravity center -extent 1024x500 -strip "PNG24:$out/featureGraphic.png"
 cp -R "$root/android/play/listings" "$out/"
+cp "$root/android/play/data-safety-draft.csv" "$root/android/play/DECLARATIONS.md" "$out/"
 for language in pl-PL en-US; do
   for device in phone tablet7 tablet10; do
     set_dir="$language/$device"

@@ -27,7 +27,10 @@ internal val languages = listOf("pl","en","uk","cs","sk","de","fr","es","it","pt
 internal fun setLanguage(context: Context, choice: String) {
     val code = choice.ifEmpty { Locale.getDefault().language }.takeIf { it in languages } ?: "en"
     catalog = if (code == "pl" || code == "en") JSONObject() else {
-        context.assets.open("strings/$code.json").bufferedReader().use { JSONObject(it.readText()).getJSONObject("strings") }
+        val shared = context.assets.open("strings/$code.json").bufferedReader().use { JSONObject(it.readText()).getJSONObject("strings") }
+        val extra = context.assets.open("extra/$code.json").bufferedReader().use { JSONObject(it.readText()).getJSONObject("strings") }
+        extra.keys().forEach { shared.put(it, extra.getString(it)) }
+        shared
     }
     language = code
 }
@@ -49,10 +52,10 @@ fun carrierName(id: String) = when (id) {
     else -> t("Inny", "Other")
 }
 
-internal val StorePictures = staticCompositionLocalOf { false }
+internal val LocalStorePictures = staticCompositionLocalOf { false }
 
 @Composable
-fun CarrierIcon(id: String, size: Dp = 40.dp, modifier: Modifier = Modifier) {
+fun CarrierIcon(id: String, size: Dp = 40.dp) {
     val icon = when (id) {
         "inpost" -> R.drawable.carrier_inpost
         "orlen" -> R.drawable.carrier_orlen
@@ -66,9 +69,9 @@ fun CarrierIcon(id: String, size: Dp = 40.dp, modifier: Modifier = Modifier) {
         else -> null
     }
     val shape = RoundedCornerShape(27)
-    Box(modifier.size(size).clip(shape).background(MaterialTheme.colorScheme.surfaceContainerHigh), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(size).clip(shape).background(MaterialTheme.colorScheme.surfaceContainerHigh), contentAlignment = Alignment.Center) {
         if (icon == null) Icon(Icons.Default.Inventory2, null, Modifier.fillMaxSize(.6f))
-        else if (StorePictures.current) {
+        else if (LocalStorePictures.current) {
             val color = when (id) {
                 "inpost", "dhl" -> 0xFFFFCF47
                 "pocztex", "orlen", "dpd" -> 0xFFF9BABA

@@ -43,6 +43,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.toColorInt
 import kotlinx.coroutines.delay
 import org.json.JSONArray
 import org.json.JSONObject
@@ -51,7 +52,7 @@ import org.json.JSONObject
 fun ParcelsScreen(vm: ParcelViewModel, wide: Boolean) {
     val parcels = remember(vm.snapshot) { vm.snapshot.objects("parcels").associateBy { it.optString("id") } }
     val id = vm.selected
-    val current = parcels[id]
+    val current = id?.let { parcels[it] }
     val state = rememberLazyListState()
     fun close() {
         vm.selected = null
@@ -183,6 +184,7 @@ private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, st
                 LazyColumn(Modifier.fillMaxSize().testTag("parcelList"), state = state, contentPadding = PaddingValues(bottom = 105.dp)) {
                     item("directions") {
                         DirectionTabs(direction, counts = data.optJSONObject("directionCounts")) {
+                            if (it != direction) vm.selected = null
                             vm.send("prefs", "direction" to it)
                         }
                     }
@@ -273,7 +275,7 @@ private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, st
         }
     }
     if (filterSheet) SortSheet(vm, prefs) { filterSheet = false }
-    parcels[contextID]?.let { parcel -> ParcelActions(vm, parcel) { contextID = null } }
+    contextID?.let { parcels[it] }?.let { parcel -> ParcelActions(vm, parcel) { contextID = null } }
 }
 
 @Composable
@@ -327,7 +329,10 @@ private fun ScopeChips(vm: ParcelViewModel, direction: String, scope: String) {
         items(labels.keys.toList(), key = { it }) { key ->
             val n = counts?.optInt(key) ?: 0
             FilterChip(selected = key == scope, shape = CircleShape, modifier = Modifier.testTag("scope-$key"),
-                onClick = { vm.send("prefs", "scope" to key) },
+                onClick = {
+                    if (key != scope) vm.selected = null
+                    vm.send("prefs", "scope" to key)
+                },
                 label = { Text(labels.getValue(key) + if (n > 0 && key != "all") "  $n" else "") },
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = MaterialTheme.colorScheme.onSurface,
@@ -344,7 +349,7 @@ internal fun spokenDigits(code: String) = code.filterNot { it.isWhitespace() }.t
 
 @Composable
 internal fun ProfileDot(tag: JSONObject) {
-    val color = runCatching { Color(android.graphics.Color.parseColor(tag.optString("colorHex"))) }
+    val color = runCatching { Color(tag.optString("colorHex").toColorInt()) }
         .getOrElse { MaterialTheme.colorScheme.primary }
     Box(Modifier.size(8.dp).background(color, CircleShape))
 }
@@ -494,7 +499,7 @@ internal fun Countdown(parcel: JSONObject) {
     if (!parcel.has("fraction")) return
     val start = parcel.optLong("countdownStart")
     val deadline = parcel.optLong("deadline")
-    val frozen = StorePictures.current
+    val frozen = LocalStorePictures.current
     val current by produceState(System.currentTimeMillis(), start, deadline, frozen) {
         while (!frozen && start > 0 && value < deadline) {
             delay(minOf(60_000L, deadline - value))

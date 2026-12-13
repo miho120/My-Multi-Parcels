@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -45,6 +46,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.location.LocationCompat
+import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.google.android.gms.location.CurrentLocationRequest
@@ -220,7 +222,8 @@ private fun PickupCard(parcel: JSONObject, vm: ParcelViewModel, onExpand: () -> 
         Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             if (code.isNotBlank() || payload.isNotBlank()) {
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
-                    val large = maxWidth < 270.dp || LocalDensity.current.fontScale > 1.16f || code.length > 8
+                    val scale = LocalDensity.current.fontScale
+                    val large = maxWidth < (groupedCode(code).length * 20 * scale + 126).dp || scale > 1.16f
                     val digits: @Composable (Modifier) -> Unit = { mod ->
                         Column(mod) {
                             Text(parcel.optString("codeLabel"), color = colors.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
@@ -312,7 +315,7 @@ private fun TimelineEvent(event: JSONObject, latest: Boolean, last: Boolean) {
 }
 
 private fun openPage(context: Context, url: String, vm: ParcelViewModel) {
-    val uri = Uri.parse(url)
+    val uri = url.toUri()
     if (uri.scheme != "https" || uri.host.isNullOrBlank()) return
     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
         .onFailure { vm.message(t("Nie można otworzyć strony.", "Can’t open this page.")) }
@@ -330,11 +333,14 @@ private fun navigate(context: Context, point: JSONObject, vm: ParcelViewModel) {
         "com.waze" -> "waze://?" + (if (coords != null) "ll=$place" else "q=$place") + "&navigate=yes"
         else -> "geo:0,0?q=$place"
     }
-    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(link))
+    val intent = Intent(Intent.ACTION_VIEW, link.toUri())
     if (!chosen.isNullOrBlank()) intent.setPackage(chosen)
-    val map = if (chosen.isNullOrBlank()) Intent.createChooser(intent, t("Nawiguj w aplikacji", "Navigate with")) else intent
-    runCatching { context.startActivity(map) }
-        .onFailure { openPage(context, "https://www.google.com/maps/dir/?api=1&destination=$place", vm) }
+    fun chooseMap() {
+        val geo = Intent(Intent.ACTION_VIEW, "geo:0,0?q=$place".toUri())
+        context.startActivity(Intent.createChooser(geo, t("Nawiguj w aplikacji", "Navigate with")))
+    }
+    if (chosen.isNullOrBlank()) chooseMap()
+    else runCatching { context.startActivity(intent) }.onFailure { chooseMap() }
 }
 
 @Composable
@@ -389,7 +395,7 @@ private fun RouteCard(route: List<JSONObject>, vm: ParcelViewModel) {
             }) {
                 Icon(Icons.Default.Map, null, Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text(t("Pokaż na mapie", "Show on map"))
+                Text(t("Pokaż", "Show") + " · Google Maps")
             }
         }
     }
@@ -463,7 +469,7 @@ internal fun ParcelActions(vm: ParcelViewModel, parcel: JSONObject, close: () ->
                     shareParcelText(context, parcel.optString("number"))
                     close()
                 }
-                if (parcel.has("url")) ParcelAction(Icons.Default.OpenInNew, t("Strona przewoźnika", "Carrier website")) {
+                if (parcel.has("url")) ParcelAction(Icons.AutoMirrored.Filled.OpenInNew, t("Strona przewoźnika", "Carrier website")) {
                     openPage(context, parcel.optString("url"), vm)
                     close()
                 }
@@ -524,6 +530,7 @@ private fun LockerDialog(vm: ParcelViewModel, parcel: JSONObject, close: () -> U
             return
         }
         if (vm.locked || vm.demo || vm.busy || !parcel.optBoolean("canOpen") || locating) return
+        denied = false
         locating = true
         note = ""
         val request = CurrentLocationRequest.Builder().setPriority(Priority.PRIORITY_HIGH_ACCURACY)
@@ -579,7 +586,7 @@ private fun LockerDialog(vm: ParcelViewModel, parcel: JSONObject, close: () -> U
                 }
                 if (note.isNotBlank()) Text(note)
                 if (denied) TextButton(onClick = {
-                    context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + context.packageName)))
+                    context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri()))
                 }) { Text(t("Otwórz ustawienia systemu", "Open system settings")) }
             }
         },
@@ -587,7 +594,7 @@ private fun LockerDialog(vm: ParcelViewModel, parcel: JSONObject, close: () -> U
             TextButton(enabled = !busy, onClick = {
                 when {
                     finished -> close()
-                    needsClose -> vm.send("closeLocker", "id" to id, failed = { note = it }, done = ::update)
+                    needsClose -> vm.send("closeLocker", "id" to id, failed = { phase = "notClosed"; note = it }, done = ::update)
                     else -> openConfirmed()
                 }
             }) { Text(when {
