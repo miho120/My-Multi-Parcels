@@ -41,8 +41,10 @@ class ContrastTests(unittest.TestCase):
             with self.subTest(theme=theme):
                 self.assertGreaterEqual(ratio(c["onAmber"], c["amber"]), 4.5)
                 self.assertGreaterEqual(ratio((255, 255, 255), c["accentFill"]), 4.5)
-                tinted = [a * 0.10 + b * 0.90 for a, b in zip(c["accent"], c["bg"])]
-                self.assertGreaterEqual(ratio(c["accent"], tinted), 4.5)
+                # Procent zniżki na zwykłej i zaznaczonej karcie planu Pro.
+                for base, alpha in [("surface", 0.10), ("bg", 1 - 0.9 * 0.92)]:
+                    tinted = [a * alpha + b * (1 - alpha) for a, b in zip(c["accent"], c[base])]
+                    self.assertGreaterEqual(ratio(c["accent"], tinted), 4.5)
 
 
 if __name__ == "__main__":

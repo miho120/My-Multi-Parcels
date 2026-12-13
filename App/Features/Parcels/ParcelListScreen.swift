@@ -74,7 +74,9 @@ struct ParcelListScreen: View {
             .toolbar {
                 toolbarContent
             }
-            .searchable(text: $searchText, prompt: Text(L("Szukaj paczki, nadawcy, numeru")))
+            // Przy większym tekście systemowy krótki napis mieści się też w wąskim oknie iPada.
+            .searchable(text: $searchText, prompt: typeSize >= .xxLarge || isWide
+                        ? nil : Text(L("Szukaj paczki, nadawcy, numeru")))
             .onChange(of: searchText) { _, value in
                 store.setSearchText(value)
             }

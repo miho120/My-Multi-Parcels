@@ -84,12 +84,10 @@ extension View {
     /// Nie pokazuj przewijanych opisów przez przyciski pływającego paska kart.
     /// System wyznacza dolny odstęp, również po obrocie i przy zmianie okna iPada.
     func dsBottomBarBackground() -> some View {
-        safeAreaInset(edge: .bottom, spacing: 0) {
-            DS.bg.frame(height: 1)
-                .background(DS.bg, ignoresSafeAreaEdges: .bottom)
-                .allowsHitTesting(false)
-                .accessibilityHidden(true)
-        }
+        // Oddzielamy krawędź listy od paska. Samo przykrycie tekstu tłem zostawia
+        // go w obszarze dostępnym dla czytnika, mimo że tekst nie jest widoczny.
+        padding(.bottom, 1)
+            .background(DS.bg, ignoresSafeAreaEdges: .bottom)
     }
 
     /// Systemowa stopka formularza dziedziczy półprzezroczysty kolor drugoplanowy.
@@ -194,11 +192,11 @@ struct DSSectionLabel: View {
     var body: some View {
         HStack(spacing: 7) {
             Text(title)
-                .foregroundStyle(DS.text3)
+                .foregroundStyle(DS.text2)
             if let count {
                 Text("\(count)")
                     .monospacedDigit()
-                    .foregroundStyle(DS.text4)
+                    .foregroundStyle(DS.text2)
                     .contentTransition(motionEnabled ? .numericText() : .identity)
             }
         }

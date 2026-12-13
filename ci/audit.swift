@@ -35,9 +35,10 @@ final class AccessibilityAuditTests: XCTestCase {
         // XCTest ma własny limit czasu na jedno wywołanie. Rozdzielamy kosztowne kontrole,
         // zachowując także wszystkie pozostałe, w tym dodane przez przyszłe wersje Xcode.
         let passes: [(String, XCUIAccessibilityAuditType)] = [
-            ("Dynamic Type", .dynamicType),
             ("contrast", .contrast),
-            ("other", .all.subtracting([.dynamicType, .contrast]))
+            ("other", .all.subtracting([.dynamicType, .contrast])),
+            // Ta kontrola zmienia układ ekranu. Nie mierz kontrastu w trakcie jego przywracania.
+            ("Dynamic Type", .dynamicType)
         ]
         for (name, types) in passes {
             runAudit(app, types: types, context: "\(screen) · \(name)")
