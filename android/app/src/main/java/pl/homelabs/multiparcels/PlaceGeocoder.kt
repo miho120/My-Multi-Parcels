@@ -23,6 +23,10 @@ internal suspend fun searchPlaces(context: Context, query: String): List<PlaceRe
     return placeSuggestions(lookup(context.applicationContext, query = text))
 }
 
+// Unlike the reminder editor, carrier scans can be on any continent.
+internal suspend fun lookupRouteCity(context: Context, query: String): List<Address> =
+    lookup(context.applicationContext, query = query, preferPoland = false)
+
 /** A missing address must never prevent saving a point picked on the map. */
 internal suspend fun addressForPlace(context: Context, latitude: Double, longitude: Double): String? {
     if (latitude !in -90.0..90.0 || longitude !in -180.0..180.0) return null
@@ -80,7 +84,8 @@ private suspend fun lookup(
     context: Context,
     query: String? = null,
     latitude: Double = 0.0,
-    longitude: Double = 0.0
+    longitude: Double = 0.0,
+    preferPoland: Boolean = true
 ): List<Address> = withTimeoutOrNull(8_000L) {
     suspendCancellableCoroutine<List<Address>> { result ->
         val request = FutureTask<Unit> {
@@ -97,11 +102,17 @@ private suspend fun lookup(
                             if (result.isActive) result.resumeWithException(IOException("Geocoder unavailable"))
                         }
                     }
-                    if (query != null) geocoder.getFromLocationName(query, 10, SOUTH, WEST, NORTH, EAST, listener)
-                    else geocoder.getFromLocation(latitude, longitude, 1, listener)
+                    when {
+                        query == null -> geocoder.getFromLocation(latitude, longitude, 1, listener)
+                        preferPoland -> geocoder.getFromLocationName(query, 10, SOUTH, WEST, NORTH, EAST, listener)
+                        else -> geocoder.getFromLocationName(query, 10, listener)
+                    }
                 } else {
-                    val addresses = if (query != null) geocoder.getFromLocationName(query, 10, SOUTH, WEST, NORTH, EAST)
-                    else geocoder.getFromLocation(latitude, longitude, 1)
+                    val addresses = when {
+                        query == null -> geocoder.getFromLocation(latitude, longitude, 1)
+                        preferPoland -> geocoder.getFromLocationName(query, 10, SOUTH, WEST, NORTH, EAST)
+                        else -> geocoder.getFromLocationName(query, 10)
+                    }
                     if (result.isActive) result.resume(addresses.orEmpty())
                 }
             } catch (error: Exception) {

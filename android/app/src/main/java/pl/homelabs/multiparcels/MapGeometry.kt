@@ -8,15 +8,26 @@ internal data class VisibleTile(val tile: MapTile, val left: Int, val top: Int, 
 /** Web Mercator camera. Gesture offsets are in dp relative to the pin at the viewport center. */
 internal data class MapGeometry(val latitude: Double, val longitude: Double, val zoom: Double) {
     companion object {
+        const val WORLD_ZOOM = 0.0
         const val MIN_ZOOM = 3.0
         const val MAX_ZOOM = 19.0
         const val PLACEMENT_ZOOM = 11.0
         const val MAX_LATITUDE = 85.0511287798066
-        private const val TILE_DP = 256.0
+        const val TILE_DP = 256.0
         private const val EARTH_METRES = 40075016.68557849
 
         private fun circumference(latitude: Double): Double =
             EARTH_METRES * cos(Math.toRadians(latitude.coerceIn(-MAX_LATITUDE, MAX_LATITUDE)))
+
+        fun projectX(longitude: Double) = (longitude + 180.0) / 360.0
+        fun projectY(latitude: Double) =
+            (1 - asinh(tan(Math.toRadians(latitude.coerceIn(-MAX_LATITUDE, MAX_LATITUDE)))) / PI) / 2
+
+        fun centered(x: Double, y: Double, newZoom: Double): MapGeometry {
+            val lat = Math.toDegrees(atan(sinh(PI * (1 - 2 * y.coerceIn(0.0, 1.0)))))
+            val lon = (x - floor(x)) * 360 - 180
+            return MapGeometry(lat, lon, newZoom)
+        }
 
         fun zoomForRadius(latitude: Double, radius: Int, viewportDp: Double = 280.0): Double {
             val span = max(700.0, radius * 5.0)
@@ -25,23 +36,20 @@ internal data class MapGeometry(val latitude: Double, val longitude: Double, val
         }
     }
 
-    private val worldX = (longitude + 180.0) / 360.0
-    private val worldY = (1 - asinh(tan(Math.toRadians(latitude.coerceIn(-MAX_LATITUDE, MAX_LATITUDE)))) / PI) / 2
-    private val worldDp = TILE_DP * 2.0.pow(zoom)
+    val worldX = projectX(longitude)
+    val worldY = projectY(latitude)
+    val worldDp = TILE_DP * 2.0.pow(zoom)
     val metresPerDp = circumference(latitude) / worldDp
-
-    private fun centered(x: Double, y: Double, newZoom: Double): MapGeometry {
-        val lat = Math.toDegrees(atan(sinh(PI * (1 - 2 * y.coerceIn(0.0, 1.0)))))
-        val lon = (x - floor(x)) * 360 - 180
-        return MapGeometry(lat, lon, newZoom)
-    }
 
     fun tap(x: Double, y: Double): MapGeometry =
         centered(worldX + x / worldDp, worldY + y / worldDp, if (zoom < PLACEMENT_ZOOM) 13.0 else zoom)
 
     // Keep the map point under the previous finger centroid under the moving fingers.
-    fun transform(focusX: Double, focusY: Double, panX: Double, panY: Double, scale: Double): MapGeometry {
-        val next = (zoom + log2(scale)).coerceIn(MIN_ZOOM, MAX_ZOOM)
+    fun transform(
+        focusX: Double, focusY: Double, panX: Double, panY: Double, scale: Double,
+        minimumZoom: Double = MIN_ZOOM
+    ): MapGeometry {
+        val next = (zoom + log2(scale)).coerceIn(minimumZoom, MAX_ZOOM)
         val nextWorld = TILE_DP * 2.0.pow(next)
         return centered(
             worldX + focusX / worldDp - (focusX + panX) / nextWorld,

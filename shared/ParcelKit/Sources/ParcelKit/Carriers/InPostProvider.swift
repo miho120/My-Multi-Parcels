@@ -146,6 +146,7 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
     private func get(_ url: URL, token: String, _ context: ProviderContext) async throws -> HTTPResponse {
         var headers = Self.baseHeaders(deviceID: await deviceID(context))
         headers["Authorization"] = "Bearer \(token)"
+        headers["Accept-Language"] = L10n.language.localeIdentifier.replacingOccurrences(of: "_", with: "-")
         return try await context.http.send(.get(url, headers: headers))
     }
 
@@ -272,6 +273,7 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
 
         let point = pickupPoint(from: json["pickUpPoint"])
         parcel.pickupPoint = point
+        parcel.originPlace = city(json.at("dropOffPoint.addressDetails.city"))
         parcel.destinationPlace = point?.city
         if point != nil {
             parcel.deliveryMethod = .locker
@@ -302,7 +304,6 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
             parcel.destinationPlace = point.city
             parcel.deliveryMethod = .locker
         }
-        parcel.originPlace = json.at("dropOffPoint.addressDetails.city").text
         if parcel.status != .delivered {
             parcel.deliveredAt = nil
         }
@@ -329,28 +330,51 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
         return point.isEmpty ? nil : point
     }
 
-    /// Historia z `events[]` (opisy od InPost), a gdy jej brak — z `eventLog[]` (same kody statusów).
+    private static func city(_ field: JSONValue) -> String? {
+        guard case let .string(value) = field else { return nil }
+        return value.nilIfBlank
+    }
+
+    /// Tylko miejscowość przypisana do zdarzenia. Adres nadawcy nie potwierdza miejsca nadania.
+    private static func eventCity(_ entry: JSONValue) -> String? {
+        city(entry.at("addressDetails.city")) ?? city(entry.at("location.addressDetails.city"))
+            ?? city(entry.at("location.city")) ?? city(entry["city"])
+    }
+
+    private static func isStatusScan(_ entry: JSONValue) -> Bool {
+        guard let type = entry["type"].text else { return true }
+        return type.uppercased() == "PARCEL_STATUS"
+    }
+
+    /// Historia z `events[]` (opisy od InPost), a gdy jej brak — z `eventLog[]` (kody statusów).
     private static func events(from json: JSONValue) -> [TrackingEvent] {
         let log = json["eventLog"].array
-        // `events[]` nie niesie kodu statusu — dobieramy go z `eventLog[]` po dacie zdarzenia.
-        var codeByDate: [Date: String] = [:]
-        for entry in log {
-            if let date = entry["date"].date, let code = statusCode(of: entry), codeByDate[date] == nil {
-                codeByDate[date] = code
+        var logByDate: [Date: [JSONValue]] = [:]
+        for entry in log where isStatusScan(entry) {
+            if let date = entry["date"].date, statusCode(of: entry) != nil {
+                logByDate[date, default: []].append(entry)
             }
         }
         let described = json["events"].array.compactMap { entry -> TrackingEvent? in
             let date = entry["date"].date
-            let code = statusCode(of: entry) ?? date.flatMap { codeByDate[$0] }
+            // Kilka skanów może mieć ten sam czas. Uzupełniamy dane tylko przy jednoznacznym dopasowaniu.
+            let ownCode = statusCode(of: entry)
+            let matches = (date.flatMap { logByDate[$0] } ?? []).filter {
+                ownCode == nil || statusCode(of: $0)?.uppercased() == ownCode?.uppercased()
+            }
+            let matched = matches.count == 1 ? matches.first : nil
+            let code = ownCode ?? matched.flatMap(statusCode(of:))
             guard let title = entry["eventTitle"].text ?? code.map(title(forCode:)) else { return nil }
-            return event(date: date, code: code, title: title, detail: entry["eventDescription"].text)
+            return event(date: date, code: code, title: title, detail: entry["eventDescription"].text,
+                         place: eventCity(entry) ?? matched.flatMap(eventCity))
         }
         if !described.isEmpty {
             return described
         }
         return log.compactMap { entry -> TrackingEvent? in
             guard let code = statusCode(of: entry) else { return nil }
-            return event(date: entry["date"].date, code: code, title: title(forCode: code), detail: nil)
+            return event(date: entry["date"].date, code: code, title: title(forCode: code), detail: nil,
+                         place: isStatusScan(entry) ? eventCity(entry) : nil)
         }
     }
 
@@ -362,12 +386,13 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
         StatusNormalizer.rawLabel(code, carrier: .inpost) ?? code
     }
 
-    private static func event(date: Date?, code: String?, title: String, detail: String?) -> TrackingEvent {
+    private static func event(date: Date?, code: String?, title: String, detail: String?, place: String?) -> TrackingEvent {
         TrackingEvent(
             date: date,
             code: code,
             title: title,
             detail: detail,
+            place: place,
             status: code.map { StatusNormalizer.normalize($0, carrier: .inpost) }
         )
     }

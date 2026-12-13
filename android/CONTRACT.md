@@ -42,8 +42,16 @@ direction, stage, manual, hidden, unread, urgent, notifications, profileID?,
 timeText?, etaLabel?, deadline?, deadlineText?, countdownStart?, fraction?, heat?,
 code?, qr?, codeLabel, point?, address?, lat?, lon?, hint?, url?, canOpen,
 needsCarrierSite and summary?. Nested lists are `tags` (id, name, colorHex),
-`facts` (label, value), `timeline` (title, detail?, place?, day?, time?) and
-`route` (name, lat, lon, role).
+`facts` (label, value), `timeline` (title, detail?, summary?, original?, status?, place?, day?, time?)
+and `route` (name, lat, lon, role). The bridge localizes history on every snapshot.
+`summary` selects an Android translation for a known carrier message (`received`,
+`temporaryLocker`, `withCourier`). Show `original` only when the user expands
+that event. One known stop is enough for the route map.
+
+`routeQueries` contains up to 12 pending city and country names when the route map
+is enabled outside demo mode. Resolve only the open parcel's queries using the
+system geocoder. The bridge checks answers against the current parcel before
+saving them. Omit failed requests so a later lookup can retry.
 
 Use the raw enum values from [Carrier](../shared/ParcelKit/Sources/ParcelKit/Models/Carrier.swift)
 and [Parcel](../shared/ParcelKit/Sources/ParcelKit/Models/Parcel.swift).
@@ -59,6 +67,7 @@ When an item is created, its ID is returned in `resultID`.
 | Lifecycle | `init state?` once at process start, `snapshot`, `demo`, `exitDemo`, `erase` |
 | Data | `export` returns the JSON string `config`, `import config`, `clearLog` |
 | Options | `settings`, `prefs`, `apiKeys` accept only the fields to change at the root. API key names are dhlAPIKey, upsClientID, upsClientSecret, fedexClientID, fedexClientSecret |
+| Route | `routePlaces id results` with an array of `{query, name, lat, lon}` or `{query, missing: true}` |
 | Places | `savePlace id? name label? lat lon radius`, `removePlace id` |
 | Profiles | `addProfile phone alias colorHex? notifications?`, `editProfile id phone? alias? colorHex? notifications?`, `enableProfile id enabled`, `deleteProfile id` |
 | Integrations | `enableAccount id enabled`, `removeAccount id`, `refreshAccount id` |
