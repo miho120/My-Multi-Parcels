@@ -13,8 +13,17 @@ ANSWERS = {
     # HTTPS-only carrier transport and WebViews. Google encrypts data in transit.
     # The user selects their own document provider (Google Play Help 10787469).
     "PSL_DATA_COLLECTION_ENCRYPTED_IN_TRANSIT": "TRUE",
-    # The Android privacy policy gives a deletion contact for support data.
-    "PSL_DATA_COLLECTION_USER_REQUEST_DELETE": "TRUE",
+    # Users can link existing accounts. Home Labs does not register users.
+    "PSL_HAS_OUTSIDE_APP_ACCOUNTS": "TRUE",
+    "PSL_OUTSIDE_APP_ACCOUNT_TYPE_SPECIFY": (
+        "Users register directly on carriers' or shopping services' websites or apps and link existing accounts."
+    ),
+    "PSL_DATA_DELETION_URL": "https://multiparcels.home-labs.pl/android/privacy.html#usuwanie",
+}
+CHOICES = {
+    "PSL_SUPPORTED_ACCOUNT_CREATION_METHODS": "PSL_ACM_NONE",
+    "PSL_SUPPORT_DATA_DELETION_BY_USER": "DATA_DELETION_YES",
+    "PSL_OUTSIDE_APP_ACCOUNT_TYPES": "PSL_OUTSIDE_APP_ACCOUNT_TYPE_OTHER",
 }
 USES = {
     # Optional document sync can send plain-text configuration to a user-selected cloud provider.
@@ -46,6 +55,8 @@ COLLECTED_ONLY = {
 def suggestion(question, option):
     if question in ANSWERS and not option:
         return ANSWERS[question]
+    if question in CHOICES and option == CHOICES[question]:
+        return "TRUE"
     if question.startswith("PSL_DATA_TYPES_") and option in USES:
         return "TRUE"
     if not question.startswith("PSL_DATA_USAGE_RESPONSES:"):
@@ -77,9 +88,11 @@ def validate(rows):
         if len(row) != 5 or tuple(row[:2]) in keys:
             raise ValueError("Invalid or duplicate Data safety field")
         keys.add(tuple(row[:2]))
-    # Google's English template has 3 general questions and 38 types with 19 follow-ups each.
-    if len(keys) != 763 or not all((q, "") in keys for q in ANSWERS):
-        raise ValueError("Review updated Google Play Data safety template")
+    # The old sample from Google Help omits mandatory account and deletion questions.
+    # Check machine IDs only, so translations, labels and row order do not affect the check.
+    schema = "\n".join(sorted(f"{q},{opt}" for q, opt in keys))
+    if hashlib.sha256(schema.encode()).hexdigest() != "c32993edab47c0f9a2fce768db31e948be23c14d6ca888fdab0b8455db2715e6":
+        raise ValueError("Use the current Play Console export with account creation and data deletion fields")
     selected = {option for question, option in keys if question.startswith("PSL_DATA_TYPES_") and option in USES}
     if selected != set(USES):
         raise ValueError(f"Unrecognized data categories: {set(USES) - selected}")
