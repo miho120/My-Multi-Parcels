@@ -1,6 +1,7 @@
 package pl.homelabs.multiparcels
 
 import androidx.compose.ui.test.*
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -16,7 +17,6 @@ class StoreTest {
 
     @Test fun gallery() {
         val device = InstrumentationRegistry.getArguments().getString("gallery") ?: return
-        val instrumentation = InstrumentationRegistry.getInstrumentation()
         val activity = ui.activity
         val vm = activity.vm
         ui.waitUntil(40_000) { vm.snapshot.has("settings") }
@@ -48,8 +48,9 @@ class StoreTest {
                     check(vm.demo && !vm.locked && !vm.showPro && vm.payload == null)
                     ui.mainClock.advanceTimeBy(600)
                     ui.waitForIdle()
-                    Thread.sleep(450)
-                    val bitmap = checkNotNull(instrumentation.uiAutomation.takeScreenshot())
+                    // Capture the rendered app window, excluding the emulator's
+                    // notification area and any unrelated system overlays.
+                    val bitmap = ui.onRoot().captureToImage().asAndroidBitmap()
                     check(minOf(bitmap.width, bitmap.height) >= 1080)
                     check((device == "tablet10") == (bitmap.width > bitmap.height))
                     File(path, "$name.png").outputStream().use {
@@ -58,13 +59,20 @@ class StoreTest {
                     bitmap.recycle()
                 }
                 ui.onNodeWithTag("parcelList").assertIsDisplayed()
-                if (device == "tablet10") ui.runOnIdle {
-                    vm.selected = vm.snapshot.objects("parcels").first { it.optString("carrier") == "orlen" && it.optString("status") == "readyForPickup" }.getString("id")
+                if (device == "tablet10") {
+                    val other = vm.snapshot.objects("parcels").first {
+                        it.optString("carrier") == "orlen" && it.optString("status") == "readyForPickup"
+                    }
+                    ui.onNodeWithTag("parcel-${other.getString("id")}").performClick()
+                    settled()
+                    ui.onNodeWithTag("pickupCode").assertIsDisplayed()
+                    ui.onAllNodesWithContentDescription(spokenDigits(other.getString("code"))).onLast().assertIsDisplayed()
                 }
                 capture("01-list")
                 ui.runOnIdle { vm.selected = ready.getString("id") }
                 settled()
-                ui.onNodeWithTag("pickupCode").assertExists()
+                ui.onNodeWithTag("pickupCode").assertIsDisplayed()
+                ui.onAllNodesWithContentDescription("4 8 2 9 1 3").onLast().assertIsDisplayed()
                 capture("02-detail")
                 ui.onNodeWithTag("tab-1").performClick()
                 ui.onNodeWithTag("profiles").assertIsDisplayed()

@@ -233,14 +233,14 @@ private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, st
                             Row(Modifier.fillMaxWidth().clickable { vm.send("toggleSection", "id" to groupID) }
                                 .heightIn(min = 48.dp).padding(horizontal = 18.dp).semantics { heading() },
                                 verticalAlignment = Alignment.CenterVertically) {
-                                Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                                Row(Modifier.weight(1f, fill = false), verticalAlignment = Alignment.CenterVertically) {
                                     Text(title, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.titleSmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     Text(ids.size.toString(), Modifier.padding(start = 8.dp),
                                         style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                                 Icon(if (collapsed) Icons.Default.ExpandMore else Icons.Default.ExpandLess,
-                                    if (collapsed) t("Pokaż", "Show") else t("Ukryj", "Hide"), Modifier.size(20.dp))
+                                    if (collapsed) t("Pokaż", "Show") else t("Ukryj", "Hide"), Modifier.padding(start = 6.dp).size(20.dp))
                             }
                         }
                         if (!collapsed || title.isBlank()) items(ids, key = { "row-$groupID-$it" }, contentType = { "parcel" }) { key ->

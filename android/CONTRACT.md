@@ -90,7 +90,9 @@ accepts the same link, message or file contents after confirmation.
 
 ### Reminders and remote opening
 
-At a geofence event, match the opaque region ID against the latest snapshot.
+At a geofence event, match the request ID against the latest snapshot. Android
+hashes the region kind, coordinates and radius so the same place still matches
+when the language, date or list of waiting parcels has changed.
 `due date id?` revalidates the current pickup reminders at the original planned
 time and returns `due[]`. Display only these fresh notifications.
 
