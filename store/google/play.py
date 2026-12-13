@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Google Play Android Publisher v3. Test track only. No production rollout or legal attestations."""
+"""Google Play Android Publisher v3. Test releases, storefront and explicit Data safety updates."""
 
 import argparse
 import hashlib
@@ -237,11 +237,14 @@ def publish(call, mode, texts, assets=None, bundle=None, *, allow_review=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("check", "draft", "listing", "internal", "catalog", "prices", "status"))
+    parser.add_argument("mode", choices=("check", "draft", "listing", "internal", "catalog", "prices", "status", "safety"))
+    parser.add_argument("--safety-sha256", help="SHA-256 of the reviewed Data safety CSV")
     parser.add_argument("--assets", type=Path)
     parser.add_argument("--bundle-dir", type=Path)
     parser.add_argument("--allow-review", action="store_true", help="Allow Google to review this listing or draft automatically")
     args = parser.parse_args()
+    if (args.mode == "safety") != (args.safety_sha256 is not None):
+        parser.error("Use --safety-sha256 with safety only")
     if args.allow_review and args.mode not in {"draft", "listing"}:
         parser.error("--allow-review only applies to draft and listing")
     texts = listings()
@@ -261,7 +264,11 @@ def main():
         return
     if not os.getenv("PLAY_TOKEN"):
         parser.error("Expected a short-lived access token in PLAY_TOKEN")
-    if args.mode == "status":
+    if args.mode == "safety":
+        from data_safety import submit
+
+        submit(api, args.safety_sha256)
+    elif args.mode == "status":
         from catalog import inspect_catalog
         from status import inspect_store
 

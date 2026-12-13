@@ -4,12 +4,16 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'draft = AAB i karta, listing = sama karta, internal = wydaj testerom, catalog = skonfiguruj Pro, prices = sprawdź zmianę cen, status = porównaj z Google Play'
+        description: 'draft = AAB i karta, listing = sama karta, internal = wydaj testerom, catalog = skonfiguruj Pro, prices = sprawdź zmianę cen, status = porównaj z Google Play, safety = zapisz Bezpieczeństwo danych'
         type: choice
-        options: [draft, listing, internal, catalog, prices, status]
+        options: [draft, listing, internal, catalog, prices, status, safety]
         default: draft
       run_id:
-        description: 'Numer uruchomienia android.yml z main (ostatni człon URL). Pomijamy dla catalog i prices.'
+        description: 'Numer uruchomienia android.yml z main (ostatni człon URL). Pomijamy dla catalog, prices i safety.'
+        type: string
+        required: false
+      safety_sha256:
+        description: 'Tylko safety. SHA-256 sprawdzonego pliku data-safety-draft.csv, który zastąpi deklarację w Google Play.'
         type: string
         required: false
       allow_review:
@@ -49,7 +53,7 @@ jobs:
           python3 store/google/play.py check
           python3 -m unittest discover -s store/google
       - name: Sprawdź pochodzenie artefaktów
-        if: env.MODE != 'catalog' && env.MODE != 'prices'
+        if: env.MODE != 'catalog' && env.MODE != 'prices' && env.MODE != 'safety'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -89,8 +93,16 @@ jobs:
         env:
           PLAY_TOKEN: ${{ steps.auth.outputs.access_token }}
           ALLOW_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.allow_review == true }}
+          SAFETY_SHA256: ${{ github.event_name == 'workflow_dispatch' && inputs.safety_sha256 || '' }}
         run: |
           options=()
+          if [[ "$MODE" == safety || -n "$SAFETY_SHA256" ]]; then
+            [[ "$MODE" == safety && "$GITHUB_EVENT_NAME" == workflow_dispatch && "$SAFETY_SHA256" =~ ^[a-f0-9]{64}$ ]] || {
+              echo '::error::Wybierz tryb safety i podaj SHA-256 sprawdzonego CSV.'
+              exit 1
+            }
+            options+=(--safety-sha256 "$SAFETY_SHA256")
+          fi
           case "$MODE" in
             draft|listing|status) options+=(--assets "$RUNNER_TEMP/screens") ;;
           esac
