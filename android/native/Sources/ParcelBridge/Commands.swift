@@ -36,6 +36,20 @@ extension AndroidSession {
         case "clearFilters": store.clearFilters()
         case "savePlace": output["resultID"] = try savePlace(args, store: store)
         case "removePlace": store.removePlace(id)
+        case "routePlaces":
+            guard let results = args["results"] as? [Object], results.count <= 12 else { throw BridgeError.invalid }
+            // A refresh, removal or change of settings can race an outstanding lookup.
+            // Revalidate against the current parcel and ignore stale or unrelated answers.
+            let pending = store.placesToLocate(for: id).filter(\.isCityQuery)
+            let located = pending.compactMap { place -> AppStore.LocatedPlace? in
+                guard let result = results.first(where: { $0.string("query") == place.query }) else { return nil }
+                if result.bool("missing") {
+                    return AppStore.LocatedPlace(place: place, name: nil, location: nil)
+                }
+                guard let location = try? result.coordinates() else { return nil }
+                return AppStore.LocatedPlace(place: place, name: result.string("name"), location: location)
+            }
+            store.recordLocatedPlaces(located)
         case "addProfile", "editProfile": output["resultID"] = try profile(args, store: store)
         case "enableProfile": store.setProfileEnabled(id, args.bool("enabled"))
         case "deleteProfile": store.deleteProfile(id)

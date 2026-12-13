@@ -168,6 +168,49 @@ struct BridgeTests {
         #expect(done.rows("parcels").first?.string("status") == "delivered")
     }
 
+    @Test func routeLookupOnlyCachesPendingCitiesFromAnEnabledParcel() async throws {
+        let client = Client()
+        try await client.send("init")
+        let added = try await client.send("addParcel", ["carrier": "ups", "number": "1Z999AA10123456784"])
+        let id = added.string("resultID")
+        let pending = try await client.send("refreshParcel", ["id": id])
+        let response = """
+        {"trackDetails":[{"packageStatusType":"I","shipToAddress":{"city":"Krakow"},
+          "shipmentProgressActivities":[
+            {"location":"Koeln, Germany","activityScan":"Export scan","actCode":"EP"},
+            {"location":"Koeln, Germany","activityScan":"Arrival scan","actCode":"AR"},
+            {"location":"Street 123, Germany","activityScan":"Departure scan","actCode":"DP"}
+          ]}]}
+        """
+        let tracked = try await client.send("webResult", ["id": pending.object("webCapture").string("id"),
+                                                           "status": 200, "body": response])
+        let parcel = try #require(tracked.rows("parcels").first)
+        #expect(parcel["routeQueries"] as? [String] == ["Koeln, Germany"])
+        #expect(parcel.rows("route").map { $0.string("name") } == ["Kraków"])
+        #expect(parcel.rows("timeline").first?.string("status") == "inTransit")
+
+        let result: Object = ["query": "Koeln, Germany", "name": "Köln", "lat": 50.94, "lon": 6.96]
+        let hidden = try await client.send("settings", ["showMap": false])
+        #expect(hidden.rows("parcels").first?["routeQueries"] == nil)
+        _ = try await client.send("routePlaces", ["id": id, "results": [result]])
+        let restored = try await client.send("settings", ["showMap": true])
+        #expect(restored.rows("parcels").first?["routeQueries"] as? [String] == ["Koeln, Germany"])
+
+        let unrelated: Object = ["query": "Berlin, Germany", "lat": 52.52, "lon": 13.41]
+        let invalid: Object = ["query": "Koeln, Germany", "lat": 0.0, "lon": 0.0]
+        let ignored = try await client.send("routePlaces", ["id": id, "results": [unrelated, invalid]])
+        #expect(ignored.rows("parcels").first?["routeQueries"] as? [String] == ["Koeln, Germany"])
+
+        let updated = try await client.send("routePlaces", ["id": id, "results": [result]])
+        let reopened = try await Client().send("init", ["state": updated.string("state")])
+        let saved = try #require(reopened.rows("parcels").first)
+        #expect(saved["routeQueries"] == nil)
+        #expect(saved.rows("route").map { $0.string("name") } == ["Köln", "Kraków"])
+        #expect(saved.rows("route").map { $0.string("role") } == ["current", "destination"])
+        let demo = try await client.send("demo")
+        #expect(demo.rows("parcels").allSatisfy { $0["routeQueries"] == nil })
+    }
+
     @Test func backgroundTrackingNeverAsksForWebView() async throws {
         let client = Client()
         try await client.send("init")

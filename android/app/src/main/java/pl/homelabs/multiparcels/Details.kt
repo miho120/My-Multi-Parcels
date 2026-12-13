@@ -12,7 +12,6 @@ import android.os.SystemClock
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -32,10 +31,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -53,7 +49,6 @@ import com.google.android.gms.location.CurrentLocationRequest
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.CancellationTokenSource
-import kotlin.math.cos
 import org.json.JSONObject
 
 @Composable
@@ -69,6 +64,7 @@ internal fun ParcelDetails(vm: ParcelViewModel, parcel: JSONObject, close: () ->
     val header = parcel.optString("codeLabel")
     val events = parcel.objects("timeline")
     val route = parcel.objects("route")
+    ResolveRoutePlaces(vm, parcel)
     val color = MaterialTheme.colorScheme
     val manual = parcel.optBoolean("manual")
     LaunchedEffect(vm.snapshot.optString("activeLockerID")) {
@@ -111,7 +107,9 @@ internal fun ParcelDetails(vm: ParcelViewModel, parcel: JSONObject, close: () ->
                     }
                 }
             }
-            if (route.size > 1) item("route") { RouteCard(route, vm) }
+            if (route.isNotEmpty() && vm.settings.optBoolean("showMap", true)) item("route") {
+                key(id) { RouteCard(route, vm.demo) { url -> openPage(context, url, vm) } }
+            }
             if (events.isNotEmpty()) item("history") { SectionTitle(t("Historia", "History")) }
             itemsIndexed(events) { index, event ->
                 TimelineEvent(event, index == 0, index == events.lastIndex)
@@ -294,9 +292,16 @@ private fun PickupCard(parcel: JSONObject, vm: ParcelViewModel, onExpand: () -> 
 }
 
 @Composable
-private fun TimelineEvent(event: JSONObject, latest: Boolean, last: Boolean) {
+internal fun TimelineEvent(event: JSONObject, latest: Boolean, last: Boolean) {
     val colors = MaterialTheme.colorScheme
-    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).semantics(mergeDescendants = true) {},
+    val original = event.optString("original")
+    val stamp = listOf("day", "time", "place").map { event.optString(it) }.filter { it.isNotBlank() }
+    var expanded by rememberSaveable(original, stamp) { mutableStateOf(false) }
+    val action = if (original.isBlank()) Modifier else Modifier.testTag("historyOriginal")
+        .clickable(role = Role.Button, onClickLabel =
+            if (expanded) t("Ukryj oryginał", "Hide original") else t("Pokaż oryginał", "Show original")
+        ) { expanded = !expanded }.heightIn(min = 48.dp)
+    Row(Modifier.fillMaxWidth().then(action).height(IntrinsicSize.Min).semantics(mergeDescendants = true) {},
         horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         val color = if (latest) colors.primary else colors.outline
         Box(Modifier.width(16.dp).fillMaxHeight().padding(top = 4.dp), contentAlignment = Alignment.TopCenter) {
@@ -304,13 +309,26 @@ private fun TimelineEvent(event: JSONObject, latest: Boolean, last: Boolean) {
             Box(Modifier.size(12.dp).background(color, CircleShape))
         }
         Column(Modifier.weight(1f).padding(bottom = if (last) 0.dp else 18.dp)) {
-            val stamp = listOf("day", "time", "place").map { event.optString(it) }.filter { it.isNotBlank() }
             if (stamp.isNotEmpty()) Text(stamp.joinToString(" · "), style = MaterialTheme.typography.labelMedium,
                 color = if (latest) colors.primary else colors.onSurfaceVariant)
             Text(event.optString("title"), style = if (latest) MaterialTheme.typography.titleSmall else MaterialTheme.typography.bodyMedium)
-            if (event.has("detail")) Text(event.optString("detail"), style = MaterialTheme.typography.bodySmall,
+            val description = when (event.optString("summary")) {
+                "received" -> t("Przesyłka dotarła do odbiorcy.", "The parcel reached the recipient.")
+                "temporaryLocker" -> t("Sprawdź w powiadomieniu InPost, w którym automacie jest paczka.",
+                    "Check your InPost notification for the parcel locker location.")
+                "withCourier" -> t("Kurier ma już paczkę i jedzie do miejsca doręczenia.",
+                    "The courier has your parcel and is on the way to the delivery address.")
+                else -> event.optString("detail")
+            }
+            if (description.isNotBlank()) Text(description, style = MaterialTheme.typography.bodySmall,
                 color = colors.onSurfaceVariant)
+            if (expanded && original.isNotBlank()) Text(original, Modifier.padding(top = 8.dp),
+                style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
         }
+        if (original.isNotBlank()) Icon(
+            if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null,
+            Modifier.padding(top = 8.dp), tint = colors.onSurfaceVariant
+        )
     }
 }
 
@@ -341,64 +359,6 @@ private fun navigate(context: Context, point: JSONObject, vm: ParcelViewModel) {
     }
     if (chosen.isNullOrBlank()) chooseMap()
     else runCatching { context.startActivity(intent) }.onFailure { chooseMap() }
-}
-
-@Composable
-private fun RouteCard(route: List<JSONObject>, vm: ParcelViewModel) {
-    val stops = route.filter { it.has("lat") && it.has("lon") }
-    if (stops.size < 2) return
-    val context = LocalContext.current
-    val colors = MaterialTheme.colorScheme
-    val caption = stops.joinToString(" → ") { it.optString("name") }
-    SectionTitle(t("Trasa", "Route"))
-    Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp), color = colors.surfaceContainerLow) {
-        Column(Modifier.padding(16.dp)) {
-            // Draw the route locally. Only an explicit tap opens an external map.
-            Canvas(Modifier.fillMaxWidth().height(128.dp)) {
-                val meanLatitude = stops.map { it.optDouble("lat") }.average()
-                val scaleX = cos(Math.toRadians(meanLatitude)).toFloat()
-                val points = stops.map { Offset(it.optDouble("lon").toFloat() * scaleX, -it.optDouble("lat").toFloat()) }
-                val startX = points.minOf { it.x }
-                val startY = points.minOf { it.y }
-                val width = points.maxOf { it.x } - startX
-                val height = points.maxOf { it.y } - startY
-                val padding = 18.dp.toPx()
-                val scale = minOf((size.width - padding * 2) / width.coerceAtLeast(.001f),
-                    (size.height - padding * 2) / height.coerceAtLeast(.001f))
-                val centerPoint = Offset(startX + width / 2f, startY + height / 2f)
-                val screen = points.map { center + (it - centerPoint) * scale }
-                val gap = 22.dp.toPx()
-                val grid = colors.onSurface.copy(alpha = .09f)
-                for (x in 0..(size.width / gap).toInt()) {
-                    for (y in 0..(size.height / gap).toInt()) drawCircle(grid, 1.dp.toPx(), Offset(gap * x, gap * y))
-                }
-                screen.zipWithNext().forEachIndexed { index, (from, to) ->
-                    val ahead = stops[index].optString("role") == "current"
-                    drawLine(if (ahead) colors.outline else colors.primary, from, to, 3.dp.toPx(), StrokeCap.Round,
-                        pathEffect = if (ahead) PathEffect.dashPathEffect(floatArrayOf(9.dp.toPx(), 7.dp.toPx())) else null)
-                }
-                screen.forEachIndexed { index, point ->
-                    val current = stops[index].optString("role") == "current"
-                    if (current) drawCircle(colors.primary.copy(alpha = .14f), 16.dp.toPx(), point)
-                    drawCircle(colors.surface, 9.dp.toPx(), point)
-                    drawCircle(colors.primary, 6.dp.toPx(), point)
-                    if (!current) drawCircle(colors.surface, 3.dp.toPx(), point)
-                }
-            }
-            Text(caption, Modifier.padding(top = 12.dp), style = MaterialTheme.typography.bodyMedium)
-            TextButton(onClick = {
-                fun JSONObject.coordinates() = optDouble("lat").toString() + "," + optDouble("lon")
-                val intermediate = stops.drop(1).dropLast(1).take(3).joinToString("%7C") { it.coordinates() }
-                val link = "https://www.google.com/maps/dir/?api=1&origin=" + stops.first().coordinates() +
-                    "&destination=" + stops.last().coordinates() + if (intermediate.isEmpty()) "" else "&waypoints=$intermediate"
-                openPage(context, link, vm)
-            }) {
-                Icon(Icons.Default.Map, null, Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(t("Pokaż", "Show") + " · Google Maps")
-            }
-        }
-    }
 }
 
 @Composable

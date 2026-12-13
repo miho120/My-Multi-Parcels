@@ -200,6 +200,18 @@ import Testing
         #expect(request.headers["device-uid"] == "device-1")
     }
 
+    @Test func parcelListsRequestTheCurrentAppLanguage() async throws {
+        let transport = FakeTransport()
+        transport.on("GET", Self.listPath, body: Self.emptyList)
+        transport.on("GET", "/v2/parcels/sent", body: Self.emptyList)
+        let context = makeContext(transport, secrets: Self.secrets())
+
+        _ = try await L10n.$override.withValue(.pl) { try await provider.fetchParcels(context) }
+        _ = try await L10n.$override.withValue(.uk) { try await provider.fetchSentParcels(context) }
+
+        #expect(transport.requests.map { $0.headers["Accept-Language"] } == ["pl-PL", "uk-UA"])
+    }
+
     @Test func concurrentFetchesShareOneRefresh() async throws {
         let transport = FakeTransport()
         transport.on("POST", Self.tokenPath, body: Self.tokenResponse(access: "access-2", refresh: "refresh-2"))
@@ -488,6 +500,60 @@ import Testing
                           status: .outForDelivery),
             TrackingEvent(date: Self.utc(2026, 12, 3, 7, 0), code: "BRAND_NEW_CODE", title: "BRAND_NEW_CODE", status: .unknown),
         ])
+    }
+
+    @Test func mapsReceivedRouteFromDropOffAndMatchingStatusScans() throws {
+        let parcel = try #require(InPostProvider.parcel(from: [
+            "shipmentNumber": "1", "status": "DELIVERED",
+            "dropOffPoint": ["addressDetails": ["city": " Kraków "]],
+            "pickUpPoint": ["addressDetails": ["city": "Gdańsk"]],
+            "events": [
+                ["date": "2026-12-07T08:15:00Z", "eventTitle": "Delivered", "location": ["city": "Gdańsk"]],
+                ["date": "2026-12-06T16:00:00Z", "eventTitle": "Handed over for delivery"],
+            ],
+            "eventLog": [
+                ["date": "2026-12-06T16:00:00Z", "type": "NOTIFICATION", "name": "SMS", "city": "Poznań"],
+                ["date": "2026-12-06T16:00:00Z", "type": "PARCEL_STATUS", "name": "OUT_FOR_DELIVERY",
+                 "location": ["addressDetails": ["city": "Toruń"]]],
+                ["date": "2026-12-07T08:15:00Z", "name": "DELIVERED", "city": "Gdynia"],
+            ],
+        ]))
+        #expect(!parcel.isOutgoing)
+        #expect(parcel.originPlace == "Kraków")
+        #expect(parcel.destinationPlace == "Gdańsk")
+        #expect(parcel.events.map(\.code) == ["DELIVERED", "OUT_FOR_DELIVERY"])
+        #expect(parcel.events.map(\.place) == ["Gdańsk", "Toruń"])
+    }
+
+    @Test func neverBorrowsCitiesFromTheSenderOrAmbiguousScans() throws {
+        let parcel = try #require(InPostProvider.parcel(from: [
+            "shipmentNumber": "2",
+            "sender": ["addressDetails": ["city": "Kraków"]],
+            "events": [
+                ["date": "2026-12-06T16:00:00Z", "eventTitle": "In transit"],
+                ["date": "2026-12-06T15:00:00Z", "status": "CONFIRMED", "city": 42],
+            ],
+            "eventLog": [
+                ["date": "2026-12-06T16:00:00Z", "name": "OUT_FOR_DELIVERY", "city": "Bydgoszcz"],
+                ["date": "2026-12-06T16:00:00Z", "name": "ADOPTED_AT_TARGET_BRANCH", "city": "Toruń"],
+                ["date": "2026-12-06T15:00:00Z", "name": "TAKEN_BY_COURIER", "city": "Opole"],
+            ],
+        ]))
+        #expect(parcel.originPlace == nil)
+        #expect(parcel.events.count == 2)
+        #expect(parcel.events.allSatisfy { $0.place == nil })
+    }
+
+    @Test func usesEventLogCitiesWithoutDescriptionsOnTheSentList() throws {
+        let parcel = try #require(InPostProvider.sentParcel(from: [
+            "shipmentNumber": "3", "dropOffPoint": ["addressDetails": ["city": "Kraków"]],
+            "deliveryPoint": ["addressDetails": ["city": "Gdańsk"]],
+            "eventLog": [["status": "ADOPTED_AT_SORTING_CENTER", "addressDetails": ["city": "Łódź"]]],
+        ]))
+        #expect(parcel.isOutgoing)
+        #expect(parcel.originPlace == "Kraków")
+        #expect(parcel.destinationPlace == "Gdańsk")
+        #expect(parcel.events.map(\.place) == ["Łódź"])
     }
 
     @Test func mapsSizesAndFallsBackToStatusGroup() throws {

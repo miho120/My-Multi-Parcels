@@ -48,18 +48,49 @@ internal fun PlaceMap(
     latitude: Double, longitude: Double, zoom: Double, radius: Int,
     onMove: (Double, Double, Double) -> Unit, modifier: Modifier = Modifier
 ) {
+    val camera = MapGeometry(latitude, longitude, zoom.coerceIn(MapGeometry.MIN_ZOOM, MapGeometry.MAX_ZOOM))
+    var heightDp by remember { mutableDoubleStateOf(0.0) }
+    val density = LocalDensity.current.density.toDouble()
+    fun select(point: MapGeometry) = onMove(point.latitude, point.longitude, point.zoom)
+    MapSurface(
+        camera, onMove = ::select, modifier = modifier.onSizeChanged { heightDp = it.height / density },
+        tag = "placeMap", minimumZoom = MapGeometry.MIN_ZOOM, pickOnTap = true,
+        accessibility = Modifier.semantics {
+            contentDescription = t("Wybrane miejsce", "Selected place")
+            stateDescription = "%.5f°, %.5f°".format(latitude, longitude)
+            customActions = camera.moveActions(heightDp, ::select)
+        }
+    ) {
+        if (camera.zoom >= MapGeometry.PLACEMENT_ZOOM) {
+            drawPin((radius * density / camera.metresPerDp).toFloat())
+        }
+    }
+}
+
+/** A single tile cache, gesture model and attribution for both embedded maps. */
+@Composable
+internal fun MapSurface(
+    camera: MapGeometry,
+    onMove: (MapGeometry) -> Unit,
+    modifier: Modifier,
+    tag: String,
+    minimumZoom: Double,
+    accessibility: Modifier,
+    pickOnTap: Boolean = false,
+    offlineDiagram: Boolean = false,
+    overlay: DrawScope.() -> Unit
+) {
     val context = LocalContext.current
     val loader = LocalMapTileLoader.current
     val density = LocalDensity.current.density.toDouble()
-    val camera = MapGeometry(latitude, longitude, zoom.coerceIn(MapGeometry.MIN_ZOOM, MapGeometry.MAX_ZOOM))
     val current by rememberUpdatedState(camera)
     val move by rememberUpdatedState(onMove)
-    fun select(point: MapGeometry) = move(point.latitude, point.longitude, point.zoom)
+    fun select(point: MapGeometry) = move(point)
     var viewport by remember { mutableStateOf(IntSize.Zero) }
     var dragging by remember { mutableStateOf(false) }
     var attempt by remember { mutableIntStateOf(0) }
-    val images = remember(loader) { mutableStateMapOf<MapTile, ImageBitmap?>() }
-    val tiles = camera.visibleTiles(viewport.width, viewport.height, density)
+    val images = remember(loader, offlineDiagram) { mutableStateMapOf<MapTile, ImageBitmap?>() }
+    val tiles = if (offlineDiagram) emptyList() else camera.visibleTiles(viewport.width, viewport.height, density)
     val required = tiles.mapTo(mutableSetOf()) { it.tile }
 
     // Reproject tiles already on hand for one adjacent zoom level during a pinch.
@@ -68,7 +99,7 @@ internal fun PlaceMap(
     var lastLevel by remember { mutableIntStateOf(level) }
     var fallbackLevel by remember { mutableIntStateOf(level) }
     val previous = if (level != lastLevel) lastLevel else fallbackLevel
-    val fallback = if (abs(level - previous) == 1) {
+    val fallback = if (!offlineDiagram && abs(level - previous) == 1) {
         camera.visibleTiles(viewport.width, viewport.height, density, previous)
     } else emptyList()
     LaunchedEffect(level, required) {
@@ -96,13 +127,9 @@ internal fun PlaceMap(
     Box(modifier.clipToBounds().background(MaterialTheme.colorScheme.surfaceContainerHigh)) {
         Canvas(
             Modifier.matchParentSize().onSizeChanged { viewport = it }
-                .testTag("placeMap")
-                .semantics {
-                    contentDescription = t("Wybrane miejsce", "Selected place")
-                    stateDescription = "%.5f°, %.5f°".format(latitude, longitude)
-                    customActions = camera.moveActions(viewport.height / density, ::select)
-                }
-                .pointerInput(density) {
+                .testTag(tag).then(accessibility)
+                .pointerInput(density, minimumZoom, pickOnTap, offlineDiagram) {
+                    if (offlineDiagram) return@pointerInput
                     awaitEachGesture {
                         val down = awaitFirstDown()
                         var tap = true
@@ -123,12 +150,12 @@ internal fun PlaceMap(
                                     position = position.transform(
                                         (focus.x - size.width / 2f) / density,
                                         (focus.y - size.height / 2f) / density,
-                                        delta.x / density, delta.y / density, scale.toDouble()
+                                        delta.x / density, delta.y / density, scale.toDouble(), minimumZoom
                                     )
                                     select(position)
                                     event.changes.forEach { it.consume() }
                                 }
-                                if (tap && !first.pressed) {
+                                if (pickOnTap && tap && !first.pressed) {
                                     first.consume()
                                     select(position.tap(
                                         (first.position.x - size.width / 2f) / density,
@@ -147,11 +174,10 @@ internal fun PlaceMap(
                 drawImage(image, dstOffset = IntOffset(rect.left, rect.top),
                     dstSize = IntSize(rect.right - rect.left, rect.bottom - rect.top))
             }
-            if (camera.zoom >= MapGeometry.PLACEMENT_ZOOM) {
-                drawPin((radius * density / camera.metresPerDp).toFloat())
-            }
+            overlay()
         }
 
+        if (offlineDiagram) return@Box
         if (required.any { !images.containsKey(it) }) {
             LinearProgressIndicator(Modifier.fillMaxWidth().align(Alignment.TopCenter))
         }
@@ -171,11 +197,11 @@ internal fun PlaceMap(
             Column {
                 IconButton(
                     onClick = { select(camera.copy(zoom = min(MapGeometry.MAX_ZOOM, camera.zoom + 1))) },
-                    enabled = camera.zoom < MapGeometry.MAX_ZOOM, modifier = Modifier.testTag("placeMapZoomIn")
+                    enabled = camera.zoom < MapGeometry.MAX_ZOOM, modifier = Modifier.testTag(tag + "ZoomIn")
                 ) { Icon(Icons.Default.Add, t("Przybliż mapę", "Zoom in on map")) }
                 IconButton(
-                    onClick = { select(camera.copy(zoom = max(MapGeometry.MIN_ZOOM, camera.zoom - 1))) },
-                    enabled = camera.zoom > MapGeometry.MIN_ZOOM, modifier = Modifier.testTag("placeMapZoomOut")
+                    onClick = { select(camera.copy(zoom = max(minimumZoom, camera.zoom - 1))) },
+                    enabled = camera.zoom > minimumZoom, modifier = Modifier.testTag(tag + "ZoomOut")
                 ) { Icon(Icons.Default.Remove, t("Oddal mapę", "Zoom out on map")) }
             }
         }
@@ -212,7 +238,11 @@ private fun DrawScope.drawPin(radiusPx: Float) {
     drawCircle(blue.copy(alpha = .16f), radiusPx)
     drawCircle(Color.White, radiusPx, style = Stroke(4.dp.toPx()))
     drawCircle(blue, radiusPx, style = Stroke(2.dp.toPx()))
-    translate(center.x, center.y) {
+    drawMapPin(center, blue)
+}
+
+internal fun DrawScope.drawMapPin(tip: Offset, blue: Color) {
+    translate(tip.x, tip.y) {
         val pin = Path().apply {
             moveTo(0f, 0f)
             cubicTo(-6.dp.toPx(), -7.dp.toPx(), -14.dp.toPx(), -16.dp.toPx(), -14.dp.toPx(), -24.dp.toPx())

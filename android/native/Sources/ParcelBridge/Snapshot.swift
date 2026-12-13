@@ -134,14 +134,15 @@ struct Snapshot {
         var object: Object = [
             "id": record.id, "carrier": row.carrier.rawValue, "carrierName": row.carrier.displayName,
             "title": row.title, "number": row.trackingNumber, "status": row.status.rawValue,
-            "statusText": row.statusText, "direction": row.direction.rawValue, "stage": row.stage,
+            "statusText": HistoryText.rowLabel(record.parcel, fallback: row.statusText), "direction": row.direction.rawValue, "stage": row.stage,
             "manual": detail.isManual, "hidden": detail.isHidden, "unread": row.isUnread,
             "urgent": row.isUrgent, "notifications": detail.notifications.rawValue,
             "tags": row.tags.map { ["id": $0.id, "name": $0.name, "colorHex": $0.colorHex] },
             "codeLabel": detail.codeLabel, "canOpen": detail.canOpenRemotely,
             "needsCarrierSite": detail.needsCarrierSite,
             "facts": detail.facts.map { ["label": $0.label, "value": $0.value] },
-            "timeline": detail.timeline.map(history), "route": (detail.route?.stops ?? []).map(stop),
+            "timeline": zip(detail.timeline, record.parcel.events).map { history($0, event: $1, carrier: row.carrier) },
+            "route": (detail.route?.stops ?? []).map(stop),
         ]
         object["profileID"] = store.manualParcel(record.id)?.profileID ?? row.tags.first?.id
         object["timeText"] = row.timeText
@@ -158,14 +159,23 @@ struct Snapshot {
         object["lat"] = detail.pickupPoint?.location?.latitude
         object["lon"] = detail.pickupPoint?.location?.longitude
         object["hint"] = detail.pickupPoint?.hint
+        if store.settings.showMap, !store.isDemo {
+            let pending = RouteBuilder.placesToLocate(for: record.parcel, places: store.placeBook, now: store.deps.now())
+            let queries = pending.filter(\.isCityQuery).map(\.query)
+            if !queries.isEmpty { object["routeQueries"] = queries }
+        }
         object["url"] = detail.trackingURL?.scheme == "https" ? detail.trackingURL?.absoluteString : nil
         object["summary"] = detail.summary
         return object
     }
 
-    private func history(_ entry: HistoryEntry) -> Object {
-        var item: Object = ["title": entry.title]
-        item["detail"] = entry.detail
+    private func history(_ entry: HistoryEntry, event: TrackingEvent, carrier: Carrier) -> Object {
+        let text = HistoryText(event, carrier: carrier)
+        var item: Object = ["title": text.title]
+        item["status"] = entry.status?.rawValue
+        item["detail"] = text.detail
+        item["summary"] = text.summary
+        item["original"] = text.original
         item["place"] = entry.place
         item["day"] = entry.dayText
         item["time"] = entry.timeText
@@ -174,5 +184,20 @@ struct Snapshot {
 
     private func stop(_ stop: RouteStop) -> Object {
         ["name": stop.name, "lat": stop.location.latitude, "lon": stop.location.longitude, "role": stop.role.rawValue]
+    }
+}
+
+extension PlaceResolver.QualifiedPlace {
+    /// Only city, optional region code and country. Reject street numbers, codes,
+    /// contact details and extra address lines before anything can reach Geocoder.
+    var isCityQuery: Bool {
+        let parts = query.components(separatedBy: ", ")
+        guard parts.count == 2 || parts.count == 3 else { return false }
+        if parts.count == 3 {
+            let region = parts[1]
+            guard (2...3).contains(region.count), region.allSatisfy({ $0.isASCII && $0.isUppercase }) else { return false }
+        }
+        return parts[0].contains(where: \.isLetter)
+            && parts.allSatisfy { part in part.allSatisfy { $0.isLetter || " -.'’".contains($0) } }
     }
 }
