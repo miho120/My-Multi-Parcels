@@ -1,0 +1,101 @@
+name: Zgodność Androida
+
+on:
+  workflow_run:
+    workflows: [Android]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Udany przebieg Android z main. Puste pole wybiera najnowszy.'
+        type: string
+        required: false
+  push:
+    paths: ['.github/workflows/compatibility.yml']
+    branches: [main, 'claude/android-compatibility*']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: compatibility-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [28, 36]
+    steps:
+      # Download only the debug APKs from a successful first-party main build.
+      # Never check out PR code or pass publishing credentials to the emulator.
+      - name: Wybierz przebieg Android z main
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.event.workflow_run.id || inputs.run_id }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$RUN" ]]; then
+            RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/android.yml/runs?branch=main&status=success&per_page=20" \
+              --jq '[.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch")][0].id')
+          fi
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" | jq -e --arg repo "$GITHUB_REPOSITORY" '
+            .head_branch == "main" and .head_repository.full_name == $repo and
+            .path == ".github/workflows/android.yml" and .conclusion == "success" and
+            (.event == "push" or .event == "workflow_dispatch")'
+          echo "run=$RUN" >> "$GITHUB_OUTPUT"
+          echo "APK https://github.com/$GITHUB_REPOSITORY/actions/runs/$RUN" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: android-test
+          path: apk
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.source.outputs.run }}
+      - name: Sprawdź najstarszy i docelowy system
+        env:
+          API: ${{ matrix.api }}
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$PATH"
+          sudo chmod 666 /dev/kvm
+          image="system-images;android-$API;google_apis;x86_64"
+          sdkmanager "emulator" "$image"
+          export ANDROID_USER_HOME="$HOME/.android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME" reports
+          avd="$ANDROID_AVD_HOME/parcels.avd"
+          echo no | avdmanager create avd --force --name parcels --path "$avd" --package "$image" --device pixel_6
+          test -s "$avd/config.ini"
+          printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-%s\n' "$avd" "$API" > "$ANDROID_AVD_HOME/parcels.ini"
+          adb start-server
+          emulator -avd parcels -accel on -no-window -no-snapshot -no-boot-anim -no-audio -no-metrics -gpu swiftshader -camera-back none -camera-front none -memory 3072 > reports/emulator.log 2>&1 &
+          pid=$!
+          trap 'timeout 10 adb logcat -d -b crash > reports/crash.txt || true; adb emu kill || true' EXIT
+          timeout 360 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do kill -0 "$1" || exit 1; sleep 2; done' _ "$pid"
+          [[ $(adb shell getprop ro.build.version.sdk | tr -d '\r') == "$API" ]]
+          adb shell input keyevent 82
+          for setting in window_animation_scale transition_animation_scale animator_duration_scale; do
+            adb shell settings put global "$setting" 0
+          done
+          adb install -r apk/debug/app-debug.apk
+          adb install -r apk/androidTest/debug/app-debug-androidTest.apk
+          pkg=pl.homelabs.multiparcels
+          adb shell am instrument -w -e notClass "$pkg.StoreTest" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee reports/tests.txt
+          grep -Eq '^OK \([1-9][0-9]* tests?\)' reports/tests.txt
+      - if: failure()
+        run: tail -40 reports/emulator.log || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compatibility-api-${{ matrix.api }}
+          path: reports
+          retention-days: 7
