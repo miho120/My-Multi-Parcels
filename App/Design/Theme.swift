@@ -81,15 +81,6 @@ extension View {
         }
     }
 
-    /// Nie pokazuj przewijanych opisów przez przyciski pływającego paska kart.
-    /// System wyznacza dolny odstęp, również po obrocie i przy zmianie okna iPada.
-    func dsBottomBarBackground() -> some View {
-        // Oddzielamy krawędź listy od paska. Samo przykrycie tekstu tłem zostawia
-        // go w obszarze dostępnym dla czytnika, mimo że tekst nie jest widoczny.
-        padding(.bottom, 1)
-            .background(DS.bg, ignoresSafeAreaEdges: .bottom)
-    }
-
     /// Systemowa stopka formularza dziedziczy półprzezroczysty kolor drugoplanowy.
     func dsFooterText() -> some View {
         font(DSFont.secondary)
@@ -131,7 +122,6 @@ extension View {
         self
             .scrollContentBackground(.hidden)
             .dsScreenBackground()
-            .dsBottomBarBackground()
             .labelStyle(DSRowLabelStyle())
             .tint(DS.accentFill)
     }
