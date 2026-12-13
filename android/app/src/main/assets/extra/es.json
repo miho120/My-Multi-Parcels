@@ -26,7 +26,6 @@
     "Liczba kont do zalogowania": "Número de cuentas que requieren iniciar sesión",
     "Liczba paczek do odbioru": "Número de paquetes para recoger",
     "Mapa trasy": "Mapa de la ruta en los detalles",
-    "Miejsce": "Lugar",
     "Multi Parcels korzysta z dokładnej lokalizacji także w tle, gdy aplikacja jest zamknięta, aby przypominać o paczkach w pobliżu wybranych miejsc. Możesz pominąć tę funkcję.": "Multi Parcels utiliza tu ubicación precisa en segundo plano, incluso con la app cerrada, para recordarte los paquetes cerca de los lugares elegidos. Puedes omitir esta función.",
     "Najpierw ustaw kod blokady urządzenia.": "Configura un bloqueo de pantalla.",
     "Nawigacja": "Navegación",
@@ -41,7 +40,6 @@
     "Nie udało się pobrać planów z Google Play.": "No se han podido cargar los planes de Google Play.",
     "Nie udało się potwierdzić pozycji przy automacie. Użyj kodu odbioru lub spróbuj ponownie.": "No se ha podido verificar tu ubicación junto a la taquilla. Usa el código de recogida o vuelve a intentarlo.",
     "Nie udało się przygotować kodu QR.": "No se ha podido generar el código QR.",
-    "Nie znaleziono miejsca. Wpisz współrzędne.": "No se ha encontrado el lugar. Introduce las coordenadas.",
     "Niebieski": "Azul",
     "Oczekiwanie na synchronizację": "Esperando sincronización",
     "Odblokuj biometrią lub kodem urządzenia": "Desbloquear con biometría o con el código del dispositivo",
@@ -50,7 +48,6 @@
     "Otwórz Uprawnienia → Lokalizacja i wybierz „Zezwalaj zawsze”. Android będzie wykrywał wejście w wybrany obszar nawet po zamknięciu aplikacji.": "Abre Permisos → Ubicación y selecciona «Permitir siempre». Android detectará tu entrada en la zona elegida incluso con la app cerrada.",
     "Plik pozostanie u wybranego dostawcy.": "El archivo seguirá en el proveedor elegido.",
     "Podaj od 6 do 40 liter lub cyfr": "Introduce entre 6 y 40 letras o cifras.",
-    "Pokaż na mapie": "Mostrar en el mapa",
     "Pomarańczowy": "Naranja",
     "Pomoc": "Ayuda",
     "Potwierdź zamknięcie": "Confirmar cierre",
@@ -102,7 +99,6 @@
     "Zezwól najpierw na dokładną lokalizację podczas używania aplikacji. W kolejnym kroku włącz dostęp w tle, aby otrzymywać przypomnienia w pobliżu punktu, gdy aplikacja jest zamknięta.": "Primero permite el acceso a la ubicación precisa al usar la app. Luego activa el acceso en segundo plano para recibir avisos cerca del punto de recogida con la app cerrada.",
     "Zezwól zawsze": "Permitir siempre",
     "Zielony": "Verde",
-    "Znajdź adres": "Buscar dirección",
     "dni": "días",
     "Żółty": "Amarillo"
   }

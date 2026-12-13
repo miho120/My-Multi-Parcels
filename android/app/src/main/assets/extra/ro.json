@@ -26,7 +26,6 @@
     "Liczba kont do zalogowania": "Numărul conturilor care necesită conectare",
     "Liczba paczek do odbioru": "Numărul coletelor de ridicat",
     "Mapa trasy": "Harta traseului în detalii",
-    "Miejsce": "Loc",
     "Multi Parcels korzysta z dokładnej lokalizacji także w tle, gdy aplikacja jest zamknięta, aby przypominać o paczkach w pobliżu wybranych miejsc. Możesz pominąć tę funkcję.": "Multi Parcels folosește locația exactă în fundal, chiar și când aplicația este închisă, pentru a-ți aminti de colete lângă locurile alese. Poți omite această funcție.",
     "Najpierw ustaw kod blokady urządzenia.": "Configurează blocarea ecranului.",
     "Nawigacja": "Navigare",
@@ -41,7 +40,6 @@
     "Nie udało się pobrać planów z Google Play.": "Nu s-au putut încărca planurile din Google Play.",
     "Nie udało się potwierdzić pozycji przy automacie. Użyj kodu odbioru lub spróbuj ponownie.": "Nu s-a putut confirma locația ta lângă automat. Folosește codul de ridicare sau încearcă din nou.",
     "Nie udało się przygotować kodu QR.": "Nu s-a putut genera codul QR.",
-    "Nie znaleziono miejsca. Wpisz współrzędne.": "Locul nu a fost găsit. Introdu coordonatele.",
     "Niebieski": "Albastru",
     "Oczekiwanie na synchronizację": "În așteptarea sincronizării",
     "Odblokuj biometrią lub kodem urządzenia": "Deblocare prin biometrie sau codul dispozitivului",
@@ -50,7 +48,6 @@
     "Otwórz Uprawnienia → Lokalizacja i wybierz „Zezwalaj zawsze”. Android będzie wykrywał wejście w wybrany obszar nawet po zamknięciu aplikacji.": "Deschide Permisiuni → Locație și alege „Permite întotdeauna”. Android va detecta intrarea în zona aleasă chiar și când aplicația este închisă.",
     "Plik pozostanie u wybranego dostawcy.": "Fișierul va rămâne la furnizorul ales.",
     "Podaj od 6 do 40 liter lub cyfr": "Introdu între 6 și 40 de litere sau cifre.",
-    "Pokaż na mapie": "Arată pe hartă",
     "Pomarańczowy": "Portocaliu",
     "Pomoc": "Ajutor",
     "Potwierdź zamknięcie": "Confirmă închiderea",
@@ -102,7 +99,6 @@
     "Zezwól najpierw na dokładną lokalizację podczas używania aplikacji. W kolejnym kroku włącz dostęp w tle, aby otrzymywać przypomnienia w pobliżu punktu, gdy aplikacja jest zamknięta.": "Mai întâi permite locația exactă în timpul utilizării. Apoi activează accesul în fundal pentru a primi notificări lângă punctul de ridicare chiar și cu aplicația închisă.",
     "Zezwól zawsze": "Permiteți întotdeauna",
     "Zielony": "Verde",
-    "Znajdź adres": "Caută adresa",
     "dni": "zile",
     "Żółty": "Galben"
   }

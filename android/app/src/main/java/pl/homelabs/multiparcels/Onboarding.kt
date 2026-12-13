@@ -1,10 +1,8 @@
 package pl.homelabs.multiparcels
 
 import android.Manifest.permission.*
-import android.annotation.SuppressLint
 import android.app.NotificationManager
 import android.content.Intent
-import android.location.Geocoder
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
@@ -30,11 +28,6 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import com.google.android.gms.location.LocationServices
-import com.google.android.gms.location.Priority
-import com.google.android.gms.tasks.CancellationTokenSource
-import kotlinx.coroutines.*
-import org.json.JSONObject
 
 @Composable
 internal fun notificationPermission(vm: ParcelViewModel): () -> Unit {
@@ -135,7 +128,7 @@ internal fun Places(vm: ParcelViewModel) {
     val c = LocalContext.current
     val places = vm.snapshot.objects("places")
     val s = vm.settings
-    var selected by remember { mutableStateOf<JSONObject?>(null) }
+    var selectedID by rememberSaveable { mutableStateOf<String?>(null) }
     var fine by remember { mutableStateOf(c.has(ACCESS_FINE_LOCATION)) }
     var background by remember { mutableStateOf(c.backgroundLocation()) }
     var failed by remember { mutableStateOf(false) }
@@ -187,11 +180,12 @@ internal fun Places(vm: ParcelViewModel) {
         if (it) enable("homeReminderEnabled") else vm.send("settings", "homeReminderEnabled" to false)
     }
     places.forEach { place ->
-        Entry(place.optString("name"), "${place.optInt("radius")} m " + (if (!place.optBoolean("canUse")) "· Pro" else ""),
-            Icons.Default.Place) { selected = place }
+        val detail = listOfNotNull(place.optString("label").takeIf { it.isNotBlank() }, "${place.optInt("radius")} m",
+            "Pro".takeUnless { place.optBoolean("canUse") }).joinToString(" · ")
+        Entry(place.optString("name"), detail, Icons.Default.Place) { selectedID = place.getString("id") }
     }
     if (places.size < 8) Entry(t("Dodaj miejsce", "Add place"), if (!vm.snapshot.optBoolean("canAddPlace")) "Pro" else "", Icons.Default.Add) {
-        if (!vm.snapshot.optBoolean("canAddPlace")) vm.pro() else selected = JSONObject()
+        if (!vm.snapshot.optBoolean("canAddPlace")) vm.pro() else selectedID = ""
     }
     if (disclose) AlertDialog(
         onDismissRequest = { disclose = false },
@@ -211,69 +205,19 @@ internal fun Places(vm: ParcelViewModel) {
             }
         }) { Text(t("Dalej", "Continue")) } },
         dismissButton = { TextButton({ disclose = false }) { Text(t("Pomiń", "Skip")) } })
-    selected?.let { PlaceEditor(vm, it, onAdded = { enable("homeReminderEnabled") }) { selected = null } }
-}
-
-@SuppressLint("MissingPermission")
-@Suppress("DEPRECATION")
-@Composable
-private fun PlaceEditor(vm: ParcelViewModel, initial: JSONObject, onAdded: () -> Unit, close: () -> Unit) {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var name by remember { mutableStateOf(initial.optString("name")) }
-    var address by remember { mutableStateOf(initial.optString("label")) }
-    var lat by remember { mutableStateOf(initial.optString("lat")) }
-    var lon by remember { mutableStateOf(initial.optString("lon")) }
-    var radius by remember { mutableIntStateOf(initial.optInt("radius", 200)) }
-    var error by remember { mutableStateOf("") }
-    val source = remember { CancellationTokenSource() }
-    DisposableEffect(Unit) { onDispose { source.cancel() } }
-    val notFound = t("Nie znaleziono miejsca. Wpisz współrzędne.", "No location found. Enter coordinates.")
-    val latitude = lat.replace(',', '.').toDoubleOrNull()
-    val longitude = lon.replace(',', '.').toDoubleOrNull()
-    AlertDialog(onDismissRequest = close, title = { Text(t("Miejsce", "Place")) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                OutlinedTextField(name, { name = it.take(80) }, label = { Text(t("Nazwa", "Name")) }, singleLine = true)
-                OutlinedTextField(address, { address = it; lat = ""; lon = "" }, label = { Text(t("Adres", "Address")) })
-                TextButton(onClick = {
-                    scope.launch {
-                        val match = withContext(Dispatchers.IO) { runCatching {
-                            Geocoder(context).getFromLocationName(address, 1)?.firstOrNull()
-                        }.getOrNull() }
-                        if (match == null) error = notFound
-                        else { lat = match.latitude.toString(); lon = match.longitude.toString(); address = match.getAddressLine(0).orEmpty(); error = "" }
-                    }
-                }, enabled = address.isNotBlank()) { Text(t("Znajdź adres", "Find address")) }
-                if (context.has(ACCESS_FINE_LOCATION)) TextButton(onClick = {
-                    LocationServices.getFusedLocationProviderClient(context).getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, source.token)
-                        .addOnSuccessListener {
-                            if (it == null) error = notFound
-                            else { address = ""; lat = it.latitude.toString(); lon = it.longitude.toString(); error = "" }
-                        }.addOnFailureListener { error = notFound }
-                }) { Text(t("Użyj bieżącej lokalizacji", "Use current location")) }
-                OutlinedTextField(lat, { lat = it }, label = { Text(t("Szerokość geograficzna", "Latitude")) }, singleLine = true)
-                OutlinedTextField(lon, { lon = it }, label = { Text(t("Długość geograficzna", "Longitude")) }, singleLine = true)
-                Choice(t("Promień", "Radius"), radius.toString(), listOf(100,150,200,300,400,500,750,1000,1500,2000)
-                    .associate { it.toString() to "$it m" }) { radius = it.toInt() }
-                if (latitude != null && longitude != null) TextButton(onClick = {
-                    openUri(context, "geo:$latitude,$longitude?q=$latitude,$longitude")
-                }) { Text(t("Pokaż na mapie", "Show on map")) }
-                if (initial.has("id")) TextButton(onClick = { vm.send("removePlace", "id" to initial.getString("id")) { close() } }) {
-                    Text(t("Usuń miejsce", "Remove place"), color = MaterialTheme.colorScheme.error)
+    selectedID?.let { id ->
+        val initial = if (id.isEmpty()) null else (places.firstOrNull { it.optString("id") == id } ?: return@let)
+        var error by remember { mutableStateOf<String?>(null) }
+        PlaceEditor(initial, first = places.isEmpty(), demo = vm.demo, busy = vm.busy, error = error,
+            close = { selectedID = null },
+            remove = { vm.send("removePlace", "id" to id, failed = { error = it }) { selectedID = null } },
+            save = { name, point, radius ->
+                vm.send("savePlace", "id" to id, "name" to name, "label" to point.label,
+                    "lat" to point.latitude, "lon" to point.longitude, "radius" to radius,
+                    failed = { error = it }) {
+                    if (initial == null) enable("homeReminderEnabled")
+                    selectedID = null
                 }
-                if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
-            }
-        },
-        confirmButton = {
-            Button(onClick = {
-                vm.send("savePlace", "id" to initial.optString("id"), "name" to name.trim(), "label" to address,
-                    "lat" to latitude, "lon" to longitude, "radius" to radius, failed = { error = it }) {
-                    if (!initial.has("id")) onAdded()
-                    close()
-                }
-            }, enabled = !vm.busy && name.isNotBlank() && latitude != null && latitude in -90.0..90.0 &&
-                longitude != null && longitude in -180.0..180.0) { Text(t("Zapisz", "Save")) }
-        },
-        dismissButton = { TextButton(close) { Text(t("Anuluj", "Cancel")) } })
+            })
+    }
 }

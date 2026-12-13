@@ -26,7 +26,6 @@
     "Liczba kont do zalogowania": "Брой профили, изискващи вход",
     "Liczba paczek do odbioru": "Брой пратки за получаване",
     "Mapa trasy": "Карта на маршрута в подробностите",
-    "Miejsce": "Място",
     "Multi Parcels korzysta z dokładnej lokalizacji także w tle, gdy aplikacja jest zamknięta, aby przypominać o paczkach w pobliżu wybranych miejsc. Możesz pominąć tę funkcję.": "Multi Parcels използва точното ви местоположение във фонов режим дори при затворено приложение, за да ви напомня за пратки близо до избрани места. Можете да пропуснете функцията.",
     "Najpierw ustaw kod blokady urządzenia.": "Задайте заключване на екрана.",
     "Nawigacja": "Навигация",
@@ -41,7 +40,6 @@
     "Nie udało się pobrać planów z Google Play.": "Неуспешно зареждане на плановете от Google Play.",
     "Nie udało się potwierdzić pozycji przy automacie. Użyj kodu odbioru lub spróbuj ponownie.": "Местоположението ви при автомата не бе потвърдено. Използвайте кода за получаване или опитайте пак.",
     "Nie udało się przygotować kodu QR.": "Неуспешно създаване на QR код.",
-    "Nie znaleziono miejsca. Wpisz współrzędne.": "Мястото не е намерено. Въведете координати.",
     "Niebieski": "Синьо",
     "Oczekiwanie na synchronizację": "Изчаква се синхронизиране",
     "Odblokuj biometrią lub kodem urządzenia": "Отключване с биометрия или код на устройството",
@@ -50,7 +48,6 @@
     "Otwórz Uprawnienia → Lokalizacja i wybierz „Zezwalaj zawsze”. Android będzie wykrywał wejście w wybrany obszar nawet po zamknięciu aplikacji.": "Отворете Разрешения → Местоположение и изберете „Разрешаване винаги“. Android ще засече влизането в избраната зона и при затворено приложение.",
     "Plik pozostanie u wybranego dostawcy.": "Файлът остава при избрания доставчик.",
     "Podaj od 6 do 40 liter lub cyfr": "Въведете от 6 до 40 букви или цифри.",
-    "Pokaż na mapie": "Покажи на картата",
     "Pomarańczowy": "Оранжево",
     "Pomoc": "Помощ",
     "Potwierdź zamknięcie": "Потвърдете затварянето",
@@ -102,7 +99,6 @@
     "Zezwól najpierw na dokładną lokalizację podczas używania aplikacji. W kolejnym kroku włącz dostęp w tle, aby otrzymywać przypomnienia w pobliżu punktu, gdy aplikacja jest zamknięta.": "Първо разрешете точното местоположение при използване. После включете достъпа във фонов режим, за да получавате напомняния близо до пункта и при затворено приложение.",
     "Zezwól zawsze": "Винаги позволявай",
     "Zielony": "Зелено",
-    "Znajdź adres": "Намери адрес",
     "dni": "дни",
     "Żółty": "Жълто"
   }
