@@ -184,7 +184,8 @@ struct AddParcelSheet: View {
                     carrierButton(item)
                 }
             }
-            .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+            // Form zaokrągla także przezroczysty wiersz. Odsuwamy kafelki od jego narożników.
+            .listRowInsets(EdgeInsets(top: 6, leading: 6, bottom: 6, trailing: 6))
             .listRowBackground(Color.clear)
         } header: {
             DSSectionLabel(title: L("Przewoźnik"))
