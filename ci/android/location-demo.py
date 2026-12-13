@@ -100,17 +100,23 @@ def run():
             raise RuntimeError("Location services unavailable")
         key("HOME")
 
-    for _ in range(10):
-        sample("outside")
+    # Verify registration without printing private state.
+    prefs = shell("run-as", PACKAGE, "cat", "shared_prefs/device.xml")
+    if not re.search(r'<string name="regionDigest">[a-f0-9]+</string>', prefs):
+        raise RuntimeError("No regions registered, geoFailed=" + str('name="geoFailed" value="true"' in prefs))
+    print("Geofence registered")
+    shell("am", "start", "-W", "-n", "test.emulator.gps/.Drive")
+    for step in range(120):
+        sample("outside" if step < 20 else "enter")
         time.sleep(2)
-    for _ in range(75):
-        sample("enter")
-        time.sleep(3)
-        notifications = shell("dumpsys", "notification", "--noredact")
-        if "parcel waiting nearby" in notifications.lower():
+        if step % 10 == 0:
+            fix = shell("logcat", "-d", "-s", "EmulatorGPS:I").splitlines()
+            print(step, fix[-1] if fix else 'no GPS fix')
+        if "parcel waiting nearby" in shell("dumpsys", "notification", "--noredact").lower():
             break
     else:
         raise RuntimeError("No geofence notification was delivered")
+    key("HOME")
     with record("notification"):
         shell("cmd", "statusbar", "expand-notifications")
         time.sleep(2)

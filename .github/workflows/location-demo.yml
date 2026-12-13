@@ -43,7 +43,7 @@ jobs:
           export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$PATH"
           sudo chmod 666 /dev/kvm
           image="system-images;android-30;google_apis;x86_64"
-          sdkmanager "emulator" "$image"
+          sdkmanager "emulator" "$image" "platforms;android-35" "build-tools;35.0.0"
           export ANDROID_USER_HOME="$HOME/.android"
           export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
           export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
@@ -65,6 +65,7 @@ jobs:
             adb shell settings put global "$setting" 0.5
           done
           adb install apk/debug/app-debug.apk
+          bash ci/android/emulator-gps.sh
           python3 -u ci/android/location-demo.py
       - if: always()
         uses: actions/upload-artifact@v4
