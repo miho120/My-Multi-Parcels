@@ -1,31 +1,51 @@
-"""Fill a *blank* Data safety export by ID. This local file is for owner review only."""
+"""Fill a blank Play Data safety export by ID and submit only the reviewed CSV."""
 
 import argparse
 import csv
+import hashlib
+import io
 from pathlib import Path
 
-# Conservative draft. Review each flow against the current SDK disclosures and Play definitions.
-# The same action can send data off-device and to another party.
+# Review these whenever the active Android versions or SDKs change.
+FORM = Path(__file__).with_name("data-safety-draft.csv")
+ANSWERS = {
+    "PSL_DATA_COLLECTION_COLLECTS_PERSONAL_DATA": "TRUE",
+    # HTTPS-only carrier transport and WebViews. Google encrypts data in transit.
+    # The user selects their own document provider (Google Play Help 10787469).
+    "PSL_DATA_COLLECTION_ENCRYPTED_IN_TRANSIT": "TRUE",
+    # The Android privacy policy gives a deletion contact for support data.
+    "PSL_DATA_COLLECTION_USER_REQUEST_DELETE": "TRUE",
+}
 USES = {
     # Optional document sync can send plain-text configuration to a user-selected cloud provider.
     "PSL_NAME": ("PSL_APP_FUNCTIONALITY",),
     "PSL_USER_GENERATED_CONTENT": ("PSL_APP_FUNCTIONALITY",),
+    "PSL_OTHER_APP_ACTIVITY": ("PSL_APP_FUNCTIONALITY",),  # synced view preferences
     "PSL_FILES_AND_DOCS": ("PSL_APP_FUNCTIONALITY",),
     "PSL_EMAIL": ("PSL_APP_FUNCTIONALITY", "PSL_ACCOUNT_MANAGEMENT"),
     "PSL_USER_ACCOUNT": ("PSL_APP_FUNCTIONALITY", "PSL_ACCOUNT_MANAGEMENT"),
     "PSL_ADDRESS": ("PSL_APP_FUNCTIONALITY",),
+    "PSL_IN_APP_SEARCH_HISTORY": ("PSL_APP_FUNCTIONALITY",),  # address geocoding
     "PSL_PHONE": ("PSL_APP_FUNCTIONALITY", "PSL_ACCOUNT_MANAGEMENT"),
     "PSL_OTHER_PERSONAL": ("PSL_APP_FUNCTIONALITY",),
     "PSL_PRECISE_LOCATION": ("PSL_APP_FUNCTIONALITY",),
     "PSL_DEVICE_ID": ("PSL_APP_FUNCTIONALITY", "PSL_FRAUD_PREVENTION_SECURITY"),
     "PSL_PURCHASE_HISTORY": ("PSL_APP_FUNCTIONALITY",),
+    # Play Billing 8.3.0 sends diagnostics via Data Transport even for entitlement checks.
+    "PSL_PERFORMANCE_DIAGNOSTICS": ("PSL_ANALYTICS",),
+}
+REQUIRED = {"PSL_PERFORMANCE_DIAGNOSTICS"}
+COLLECTED_ONLY = {
+    "PSL_PURCHASE_HISTORY", "PSL_PERFORMANCE_DIAGNOSTICS",
+    # Service providers, user-directed file sync and explicit sharing actions.
+    "PSL_NAME", "PSL_USER_GENERATED_CONTENT", "PSL_FILES_AND_DOCS",
+    "PSL_OTHER_APP_ACTIVITY", "PSL_IN_APP_SEARCH_HISTORY",
 }
 
 
 def suggestion(question, option):
-    # The owner must assess transport security, including third-party document providers.
-    if question == "PSL_DATA_COLLECTION_COLLECTS_PERSONAL_DATA":
-        return "TRUE"
+    if question in ANSWERS and not option:
+        return ANSWERS[question]
     if question.startswith("PSL_DATA_TYPES_") and option in USES:
         return "TRUE"
     if not question.startswith("PSL_DATA_USAGE_RESPONSES:"):
@@ -33,37 +53,64 @@ def suggestion(question, option):
     _, item, key = question.split(":", maxsplit=2)
     if item not in USES:
         return ""
-    shared = item != "PSL_PURCHASE_HISTORY"
+    shared = item not in COLLECTED_ONLY
     if key == "PSL_DATA_USAGE_COLLECTION_AND_SHARING":
         if option == "PSL_DATA_USAGE_ONLY_COLLECTED" or (shared and option == "PSL_DATA_USAGE_ONLY_SHARED"):
             return "TRUE"
     elif key == "PSL_DATA_USAGE_EPHEMERAL":
         return "FALSE"
-    elif key == "DATA_USAGE_USER_CONTROL" and option == "PSL_DATA_USAGE_USER_CONTROL_OPTIONAL":
-        return "TRUE"
+    elif key == "DATA_USAGE_USER_CONTROL":
+        control = "REQUIRED" if item in REQUIRED else "OPTIONAL"
+        if option == f"PSL_DATA_USAGE_USER_CONTROL_{control}":
+            return "TRUE"
     elif key in ("DATA_USAGE_COLLECTION_PURPOSE", "DATA_USAGE_SHARING_PURPOSE"):
         if (key == "DATA_USAGE_COLLECTION_PURPOSE" or shared) and option in USES[item]:
             return "TRUE"
     return ""
 
 
+def validate(rows):
+    if not rows or len(rows[0]) != 5 or not rows[0][0].startswith("Question ID") or rows[0][2] != "Response value":
+        raise ValueError("Export a blank Google Play Data safety form in English.")
+    keys = set()
+    for row in rows[1:]:
+        if len(row) != 5 or tuple(row[:2]) in keys:
+            raise ValueError("Invalid or duplicate Data safety field")
+        keys.add(tuple(row[:2]))
+    # Google's English template has 3 general questions and 38 types with 19 follow-ups each.
+    if len(keys) != 763 or not all((q, "") in keys for q in ANSWERS):
+        raise ValueError("Review updated Google Play Data safety template")
+    selected = {option for question, option in keys if question.startswith("PSL_DATA_TYPES_") and option in USES}
+    if selected != set(USES):
+        raise ValueError(f"Unrecognized data categories: {set(USES) - selected}")
+
+
 def prepare(template, output):
     with template.open(encoding="utf-8-sig", newline="") as src:
         rows = list(csv.reader(src))
-    if not rows or len(rows[0]) < 3 or not rows[0][0].startswith("Question ID") or rows[0][2] != "Response value":
-        raise ValueError("Export a blank Google Play Data safety form in English.")
-    matched = set()
+    validate(rows)
     for row in rows[1:]:
         if row[2]:
             raise ValueError("Expected a blank export. Keep the existing declaration separate.")
         row[2] = suggestion(row[0], row[1])
-        if row[0].startswith("PSL_DATA_TYPES_") and row[2] == "TRUE":
-            matched.add(row[1])
-    if matched != set(USES):
-        raise ValueError(f"Unrecognized data categories. Review the current template: {set(USES) - matched}")
     with output.open("x", encoding="utf-8", newline="") as dst:
-        csv.writer(dst).writerows(rows)
+        csv.writer(dst, lineterminator="\n").writerows(rows)
     print(f"Draft in {output}. Review in Play Console before saving. No submission was made.")
+
+
+def submit(call, expected_sha256):
+    # applications.dataSafety replaces the declaration outside the edit/commit API.
+    raw = FORM.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected_sha256:
+        raise ValueError("Supply the SHA-256 of the reviewed Data safety CSV")
+    labels = raw.decode("utf-8")
+    rows = list(csv.reader(io.StringIO(labels, newline="")))
+    validate(rows)
+    for question, option, answer, _, _ in rows[1:]:
+        if answer != suggestion(question, option):
+            raise ValueError(f"Unexpected Data safety response for {question} {option}")
+    call("POST", "dataSafety", {"safetyLabels": labels})
+    print(f"Google Play accepted Data safety CSV {expected_sha256}. Check account questions in Play Console.")
 
 
 if __name__ == "__main__":

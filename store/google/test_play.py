@@ -1,6 +1,7 @@
 """Offline checks for the exact Play operations used by CI. No Google credentials needed."""
 
 from copy import deepcopy
+import csv
 from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
@@ -251,13 +252,48 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn(f'href="{play.URL}/{name}.html"', page)
             self.assertNotIn("<script", page.lower())
 
-    def test_safety_template_requires_owner_input_for_unknown_questions(self):
+    def test_safety_template_and_diagnostics(self):
         self.assertEqual(data_safety.suggestion("PSL_UNKNOWN", ""), "")
         self.assertEqual(data_safety.suggestion("PSL_DATA_TYPES_LOCATION", "PSL_PRECISE_LOCATION"), "TRUE")
         self.assertEqual(data_safety.suggestion("PSL_DATA_TYPES_LOCATION", "PSL_APPROX_LOCATION"), "")
         self.assertEqual(data_safety.suggestion("PSL_DATA_TYPES_FILES_AND_DOCS", "PSL_FILES_AND_DOCS"), "TRUE")
-        self.assertEqual(data_safety.suggestion("PSL_DATA_COLLECTION_ENCRYPTED_IN_TRANSIT", ""), "")
-        self.assertEqual(data_safety.suggestion("PSL_DATA_COLLECTION_USER_REQUEST_DELETE", ""), "")
+        self.assertEqual(data_safety.suggestion("PSL_DATA_COLLECTION_ENCRYPTED_IN_TRANSIT", ""), "TRUE")
+        self.assertEqual(data_safety.suggestion("PSL_DATA_COLLECTION_USER_REQUEST_DELETE", ""), "TRUE")
+        with data_safety.FORM.open(newline="") as src:
+            rows = list(csv.reader(src))[1:]
+        answers = {(q, opt): answer for q, opt, answer, _, _ in rows}
+        self.assertEqual({opt for (q, opt), value in answers.items()
+                          if q.startswith("PSL_DATA_TYPES_") and value}, set(data_safety.USES))
+        for item, purposes in data_safety.USES.items():
+            prefix = f"PSL_DATA_USAGE_RESPONSES:{item}:"
+            self.assertEqual(answers[prefix + "PSL_DATA_USAGE_EPHEMERAL", ""], "FALSE")
+            for purpose in purposes:
+                self.assertEqual(answers[prefix + "DATA_USAGE_COLLECTION_PURPOSE", purpose], "TRUE")
+            for control in ("REQUIRED", "OPTIONAL"):
+                selected = (control == "REQUIRED") == (item == "PSL_PERFORMANCE_DIAGNOSTICS")
+                self.assertEqual(answers[prefix + "DATA_USAGE_USER_CONTROL", "PSL_DATA_USAGE_USER_CONTROL_" + control],
+                                 "TRUE" if selected else "")
+        self.assertEqual(data_safety.USES["PSL_PERFORMANCE_DIAGNOSTICS"], ("PSL_ANALYTICS",))
+
+    @patch("data_safety.print", new=lambda *args: None)
+    def test_safety_only_posts_reviewed_csv_outside_release_edits(self):
+        body = data_safety.FORM.read_bytes()
+        call = Mock()
+        with self.assertRaisesRegex(ValueError, "SHA-256"):
+            data_safety.submit(call, "0" * 64)
+        call.assert_not_called()
+        data_safety.submit(call, sha256(body).hexdigest())
+        call.assert_called_once_with("POST", "dataSafety", {"safetyLabels": body.decode()})
+
+    def test_safety_rejects_partial_or_stale_csv_even_with_matching_hash(self):
+        body = data_safety.FORM.read_bytes()
+        for invalid in (body[:200], body.replace(b",,TRUE,", b",,,", 1)):
+            call = Mock()
+            with patch.object(data_safety, "FORM") as form:
+                form.read_bytes.return_value = invalid
+                with self.assertRaises(ValueError):
+                    data_safety.submit(call, sha256(invalid).hexdigest())
+            call.assert_not_called()
 
 
 if __name__ == "__main__":

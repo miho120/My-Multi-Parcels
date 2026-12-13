@@ -50,6 +50,7 @@ W [Actions → Google Play · testy i karta aplikacji](https://github.com/miho12
 | `draft` | tak | Jak `listing`, dodatkowo tworzy szkic wersji w testach wewnętrznych z podpisanym AAB i opisem zmian. Rozpoznaje już wgrany AAB po SHA-256. |
 | `internal` | tak | Udostępnia pakiet grupie wewnętrznej. Zachowuje kartę sklepu. |
 | `catalog` | nie | Tworzy i aktywuje plany oraz okresy próbne Pro dla Polski i dodaje brakujące tłumaczenia Pro. Zachowuje istniejące opisy. Ta operacja działa bezpośrednio na katalogu, niezależnie od szkicu wydania. |
+| `safety` | nie | Tylko na ręczne żądanie z sumą SHA-256 sprawdzonego CSV. Zastępuje deklarację „Bezpieczeństwo danych” bez tworzenia wydania. Zobacz [procedurę i zakres uprawnień](DECLARATIONS.md#data-safety). |
 | `prices` | nie | Sprawdza datę promocji i ceny. Po promocji aktualizuje ceny nowych subskrypcji. |
 | `status` | tak | Porównuje zapisane dane, kolejność i sumy kontrolne grafik, podpisany AAB, wersje testowe oraz stan Pro z wybraną kompilacją i konfiguracją. Usuwa roboczą sesję odczytu bez zapisywania zmian. Rozbieżności zgłasza jako ostrzeżenie. |
 
