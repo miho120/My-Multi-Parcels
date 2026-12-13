@@ -60,7 +60,7 @@ Nagranie dotyczy deklaracji dostępu w tle. Galerie sklepu pozostają osobnym ze
 
 ## Data safety
 
-Gotowy [szkic Data safety do importu](data-safety-draft.csv) powstał na podstawie angielskiego szablonu Google. Zawiera propozycję odpowiedzi do sprawdzenia przez właściciela. Niektóre pola wymagają Twojej decyzji. Jeżeli Google zmieni szablon, w **App content → Data safety** przy angielskim języku konsoli pobierz pusty szablon przez **Export to CSV**. Wygeneruj aktualny plik poniższym poleceniem.
+Gotowy [szkic Data safety do importu](data-safety-draft.csv) powstał na podstawie angielskiego szablonu Google. Zawiera propozycję odpowiedzi do sprawdzenia przez właściciela. Niektóre pola wymagają Twojej decyzji. Do aktualizacji użyj pustego eksportu w języku angielskim z **App content → Data safety → Export to CSV**. Przykład z pomocy Google może pomijać wymagane pola dotyczące tworzenia kont i usuwania danych. Skrypt sprawdza zestaw identyfikatorów pytań i odpowiedzi. Jeśli Google go zmieni, przejrzyj nowe pola przed aktualizacją testów i sumy kontrolnej schematu. Wygeneruj aktualny plik poniższym poleceniem.
 
 ```bash
 python3 store/google/data_safety.py ~/Downloads/data-safety.csv ~/Downloads/multiparcels-draft.csv
@@ -71,7 +71,7 @@ Skrypt tworzy lokalny plik według [identyfikatorów Google](https://support.goo
 - **Konsola Play**. Otwórz **Bezpieczeństwo danych**, wybierz import z pliku CSV, sprawdź podgląd i uzupełnij pozostałe pytania.
 - **GitHub Actions**. Konto usługi w zakresie Multi Parcels potrzebuje odczytu aplikacji i uprawnienia [Zarządzanie deklaracjami dotyczącymi zasad](https://support.google.com/googleplay/android-developer/answer/9844686?hl=pl). Po sprawdzeniu pliku z gałęzi `main` oblicz jego sumę poleceniem `shasum -a 256 store/google/data-safety-draft.csv`. W **Google Play · testy i karta aplikacji** wybierz `safety` i wklej 64 znaki skrótu w `safety_sha256`. Pozostaw puste `run_id` i wyłączone `allow_review`. Ręczne wywołanie [applications.dataSafety](https://developers.google.com/android-publisher/api-ref/rest/v3/applications/dataSafety) zastępuje odpowiedzi bezpośrednio. Google nie udostępnia tu podglądu, odczytu ani cofnięcia. Zwykła kompilacja, harmonogram i publikacja testowa nie zapisują tej deklaracji.
 
-**Po zapisie** sprawdź w panelu [pytania o konta](https://support.google.com/googleplay/android-developer/answer/13327111?hl=pl), których brakuje w CSV. Multi Parcels nie tworzy własnego konta aplikacji. Można połączyć istniejące konta przewoźników. Dla usuwania danych pomocy użyj [instrukcji usuwania](https://multiparcels.home-labs.pl/android/privacy.html#usuwanie). Potwierdzenie API dotyczy tylko pól CSV. Program nie nadpisuje istniejącej deklaracji. Przed potwierdzeniem porównaj ją z ostatecznym AAB, zachowaniem usług przewoźników i deklaracjami użytych SDK.
+**Po zapisie** sprawdź w panelu podsumowanie [pytań o konta](https://support.google.com/googleplay/android-developer/answer/13327111?hl=pl). CSV uwzględnia tworzenie kont, logowanie zewnętrzne oraz usuwanie danych. Multi Parcels nie tworzy własnego konta aplikacji. Można połączyć istniejące konta przewoźników. Dla usuwania danych pomocy użyj [instrukcji usuwania](https://multiparcels.home-labs.pl/android/privacy.html#usuwanie). Potwierdzenie API dotyczy tylko pól CSV. Program nie nadpisuje istniejącej deklaracji. Przed potwierdzeniem porównaj ją z ostatecznym AAB, zachowaniem usług przewoźników i deklaracjami użytych SDK.
 
 | Obszar | Co trzeba uwzględnić |
 | --- | --- |

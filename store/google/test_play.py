@@ -258,10 +258,17 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(data_safety.suggestion("PSL_DATA_TYPES_LOCATION", "PSL_APPROX_LOCATION"), "")
         self.assertEqual(data_safety.suggestion("PSL_DATA_TYPES_FILES_AND_DOCS", "PSL_FILES_AND_DOCS"), "TRUE")
         self.assertEqual(data_safety.suggestion("PSL_DATA_COLLECTION_ENCRYPTED_IN_TRANSIT", ""), "TRUE")
-        self.assertEqual(data_safety.suggestion("PSL_DATA_COLLECTION_USER_REQUEST_DELETE", ""), "TRUE")
         with data_safety.FORM.open(newline="") as src:
             rows = list(csv.reader(src))[1:]
         answers = {(q, opt): answer for q, opt, answer, _, _ in rows}
+        self.assertEqual(answers["PSL_SUPPORTED_ACCOUNT_CREATION_METHODS", "PSL_ACM_NONE"], "TRUE")
+        self.assertEqual(answers["PSL_HAS_OUTSIDE_APP_ACCOUNTS", ""], "TRUE")
+        self.assertEqual(answers["PSL_OUTSIDE_APP_ACCOUNT_TYPES", "PSL_OUTSIDE_APP_ACCOUNT_TYPE_OTHER"], "TRUE")
+        self.assertTrue(answers["PSL_OUTSIDE_APP_ACCOUNT_TYPE_SPECIFY", ""])
+        self.assertFalse(answers["PSL_ACCOUNT_DELETION_URL", ""])
+        self.assertEqual(answers["PSL_SUPPORT_DATA_DELETION_BY_USER", "DATA_DELETION_YES"], "TRUE")
+        self.assertEqual(answers["PSL_DATA_DELETION_URL", ""], play.URL + "/privacy.html#usuwanie")
+        self.assertIn('id="usuwanie"', (play.SITE / "privacy.html").read_text())
         self.assertEqual({opt for (q, opt), value in answers.items()
                           if q.startswith("PSL_DATA_TYPES_") and value}, set(data_safety.USES))
         for item, purposes in data_safety.USES.items():
@@ -284,6 +291,14 @@ class ReleaseTests(unittest.TestCase):
         call.assert_not_called()
         data_safety.submit(call, sha256(body).hexdigest())
         call.assert_called_once_with("POST", "dataSafety", {"safetyLabels": body.decode()})
+
+    def test_safety_rejects_legacy_form_even_with_same_row_count(self):
+        with data_safety.FORM.open(newline="") as src:
+            rows = list(csv.reader(src))
+        target = next(row for row in rows if row[1] == "PSL_ACM_NONE")
+        target[:2] = ["PSL_DATA_COLLECTION_USER_REQUEST_DELETE", ""]
+        with self.assertRaisesRegex(ValueError, "current Play Console export"):
+            data_safety.validate(rows)
 
     def test_safety_rejects_partial_or_stale_csv_even_with_matching_hash(self):
         body = data_safety.FORM.read_bytes()
