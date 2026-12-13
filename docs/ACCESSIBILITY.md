@@ -27,8 +27,8 @@ Przejdź każdą ścieżkę oddzielnie na iPhonie i iPadzie. Uwzględnij poziom�
 
 ## Kontrole automatyczne
 
-- `python3 tools/test_contrast.py` mierzy współczynnik WCAG dla par kolorów z `Shared/Design/Tokens.swift`. Próg dla tekstu wynosi 4,5 do 1. Dla mocnych obrysów w zwiększonym kontraście wynosi 3 do 1. Osobno sprawdź tekst na obrazach, mapach i powierzchniach przezroczystych.
+- `python3 tools/test_contrast.py` mierzy współczynnik WCAG dla par kolorów z `ios/Shared/Design/Tokens.swift`. Próg dla tekstu wynosi 4,5 do 1. Dla mocnych obrysów w zwiększonym kontraście wynosi 3 do 1. Osobno sprawdź tekst na obrazach, mapach i powierzchniach przezroczystych.
 - Znacznik `[ios-audit]` w komunikacie commita na gałęzi `claude/**` uruchamia `performAccessibilityAudit()` dla obu symulatorów. W Actions można też uruchomić audyt pojedynczej rodziny. Raport obejmuje listę, szczegóły, konta, ustawienia, miejsca, samouczek i Pro. Wymaga znalezienia właściwego ekranu.
 - `[ios-shots:list,detail,code,settings,add-filled,paywall] [ios-ax] [ios-on:iphone,ipad]` wykonuje zrzuty przy rozmiarze AX3. Plik `accessibility.txt` podaje ustawienia potwierdzone przez symulator.
 
-Audyt XCTest nie sprawdza poprawności wymowy, zrozumiałości komunikatów ani pełnej ścieżki bez dotyku. [Kryteria Apple](https://developer.apple.com/help/app-store-connect/manage-app-accessibility/overview-of-accessibility-nutrition-labels/) stosuje się do typowych zadań w aplikacji. [Deklaracje w sklepie](../AppStore/README.md#dostępność) potwierdzaj osobno po sprawdzeniu każdej funkcji.
+Audyt XCTest nie sprawdza poprawności wymowy, zrozumiałości komunikatów ani pełnej ścieżki bez dotyku. [Kryteria Apple](https://developer.apple.com/help/app-store-connect/manage-app-accessibility/overview-of-accessibility-nutrition-labels/) stosuje się do typowych zadań w aplikacji. [Deklaracje w sklepie](../store/apple/README.md#dostępność) potwierdzaj osobno po sprawdzeniu każdej funkcji.

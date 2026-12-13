@@ -1,4 +1,4 @@
-// Test skryptu wstrzykiwanego do stron śledzenia przewoźników (App/Platform/CarrierPageHook.swift).
+// Test skryptu wstrzykiwanego do stron śledzenia przewoźników (ios/App/Platform/CarrierPageHook.swift).
 // Uruchamia szablon z pliku Swift w prawdziwej przeglądarce (Chromium) na stronie-atrapie i sprawdza, co skrypt
 // przekazałby aplikacji. Użycie: node tools/test_page_hook.js
 const { chromium } = require('playwright');
@@ -9,7 +9,7 @@ const path = require('path');
 const MARKER = '/track/api/Track/GetStatus';
 
 function hookSource() {
-  const swift = fs.readFileSync(path.join(__dirname, '..', 'App', 'Platform', 'CarrierPageHook.swift'), 'utf8');
+  const swift = fs.readFileSync(path.join(__dirname, '..', 'ios', 'App', 'Platform', 'CarrierPageHook.swift'), 'utf8');
   const begin = swift.indexOf('#"""', swift.indexOf('// HOOK-BEGIN'));
   const end = swift.indexOf('"""#', begin);
   assert(begin > 0 && end > begin, 'nie znaleziono szablonu skryptu w pliku Swift');

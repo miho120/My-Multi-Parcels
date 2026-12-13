@@ -57,16 +57,16 @@ jobs:
           npx playwright install --with-deps chromium
           python3 tools/store.py check
           if [[ "$SCOPE" == duo ]]; then
-            node AppStore/screenshots/compose.js --format duo
+            node store/apple/screenshots/compose.js --format duo
             python3 tools/store.py export --duo-only
           else
-            node AppStore/screenshots/compose.js --format iphone,ipad,duo
+            node store/apple/screenshots/compose.js --format iphone,ipad,duo
             python3 tools/store.py export
           fi
       - uses: actions/upload-artifact@v4
         with:
           name: distribution-listing
-          path: AppStore/fastlane/
+          path: store/apple/fastlane/
           retention-days: 7
 
   listing:
@@ -78,7 +78,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: distribution-listing
-          path: AppStore/fastlane
+          path: store/apple/fastlane
       # Poprzedni eksport służy wyłącznie do potwierdzenia sum kontrolnych przed wymianą planszy 03.
       # Po wygaśnięciu artefaktu kolejne zgodne galerie nadal można weryfikować bez niego.
       - name: Wzorzec poprzednich plansz
@@ -92,13 +92,13 @@ jobs:
           path: build/previous-listing
       - name: Sprawdź publiczne adresy przed wpisaniem ich do App Store
         if: inputs.scope != 'duo'
-        run: python3 ci/check_site.py
+        run: python3 ci/ios/check_site.py
       - name: Teksty i galerie
         run: |
           if [[ "$SCOPE" == duo ]]; then
-            python3 ci/listing.py --version "$VERSION" --duo-only
+            python3 ci/ios/listing.py --version "$VERSION" --duo-only
           else
-            python3 ci/listing.py --version "$VERSION"
+            python3 ci/ios/listing.py --version "$VERSION"
           fi
         env:
           SCOPE: ${{ inputs.scope }}
@@ -116,7 +116,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Plany Pro i oferta wstępna
-        run: python3 ci/subscriptions.py --apply --verify-pricing --screenshot AppStore/review/paywall.png
+        run: python3 ci/ios/subscriptions.py --apply --verify-pricing --screenshot store/apple/review/paywall.png
         env:
           VERSION: ${{ inputs.version }}
           BUILD: ${{ inputs.build }}
@@ -132,7 +132,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Wersja, dane App Review i przypisanie builda po przetworzeniu
-        run: python3 ci/release.py --version "$VERSION" --build "$BUILD"
+        run: python3 ci/ios/release.py --version "$VERSION" --build "$BUILD"
         env:
           VERSION: ${{ inputs.version }}
           BUILD: ${{ inputs.build }}
@@ -158,7 +158,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Szkic do recenzji bez wysyłki
-        run: python3 ci/subscriptions.py --draft "$VERSION" --build "$BUILD"
+        run: python3 ci/ios/subscriptions.py --draft "$VERSION" --build "$BUILD"
         env:
           VERSION: ${{ inputs.version }}
           BUILD: ${{ inputs.build }}
@@ -179,7 +179,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Dostępność builda i instrukcje dla testerów
-        run: python3 ci/beta.py --version "$VERSION" --build "$BUILD"
+        run: python3 ci/ios/beta.py --version "$VERSION" --build "$BUILD"
         env:
           VERSION: ${{ inputs.version }}
           BUILD: ${{ inputs.build }}
@@ -198,7 +198,7 @@ jobs:
           persist-credentials: false
       - run: python3 tools/store.py check && python3 tools/store.py export
       - name: Teksty w istniejących lokalizacjach
-        run: python3 ci/listing.py --version "$VERSION" "--${SCOPE}-only"
+        run: python3 ci/ios/listing.py --version "$VERSION" "--${SCOPE}-only"
         env:
           SCOPE: ${{ inputs.scope == 'refresh' && 'texts' || inputs.scope }}
           VERSION: ${{ inputs.version }}
@@ -220,7 +220,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Nagłówek i wyniki wyszukiwania w istniejących lokalizacjach
-        run: python3 ci/product_assets.py --version "$VERSION"
+        run: python3 ci/ios/product_assets.py --version "$VERSION"
         env:
           VERSION: ${{ inputs.version }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}

@@ -8,7 +8,7 @@ import os
 import re
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ios")
 PROJECT = os.path.join(ROOT, "MyMultiParcels.xcodeproj")
 PBXPROJ = os.path.join(PROJECT, "project.pbxproj")
 SCHEME = os.path.join(PROJECT, "xcshareddata", "xcschemes", "MyMultiParcels.xcscheme")
@@ -241,7 +241,7 @@ def main():
         name = dependency.get("productName", "")
         check(f'.library(name: "{name}"' in package_text, f"pakiet nie ma produktu {name}")
 
-    # Pliki z grupy Config muszą istnieć.
+    # Ścieżki grup są względne wobec projektu w ios/, także dla katalogów spoza tego folderu.
     def group_paths(group_id, prefix):
         group = objects[group_id]
         base = os.path.join(prefix, group.get("path", "")) if group.get("path") else prefix
@@ -250,11 +250,31 @@ def main():
             if item.get("isa") == "PBXGroup":
                 yield from group_paths(child, base)
             elif item.get("isa") == "PBXFileReference" and item.get("sourceTree") == "<group>":
-                yield os.path.join(base, item.get("path", ""))
+                yield child, os.path.normpath(os.path.join(base, item.get("path", "")))
 
     if project.get("mainGroup") in objects:
-        for path in group_paths(project["mainGroup"], ""):
+        paths = dict(group_paths(project["mainGroup"], ""))
+        for ref, path in paths.items():
             check(os.path.exists(os.path.join(ROOT, path)), f"plik z projektu nie istnieje: {path}")
+            if path.endswith(".xcassets"):
+                check(objects[ref].get("lastKnownFileType") == "folder.assetcatalog", f"{path}: zły typ katalogu zasobów")
+                check(os.path.isfile(os.path.join(ROOT, path, "Contents.json")), f"{path}: brak Contents.json")
+
+        # Katalogi spoza folderów synchronizowanych wymagają jawnego przypisania do celów.
+        for target_id, target in targets.items():
+            catalogs = []
+            for phase_id in target.get("buildPhases", []):
+                phase = objects.get(phase_id, {})
+                if phase.get("isa") != "PBXResourcesBuildPhase":
+                    continue
+                for build_file in phase.get("files", []):
+                    path = paths.get(objects.get(build_file, {}).get("fileRef"), "")
+                    if path.endswith(".xcassets"):
+                        catalogs.append(path)
+            expected = ["../shared/Assets/Logos.xcassets"]
+            if target_id in apps:
+                expected.append("../shared/Assets/Assets.xcassets")
+            check(sorted(catalogs) == sorted(expected), f"{target.get('name')}: błędne katalogi w Resources: {catalogs}")
 
     configurations = of("XCBuildConfiguration")
     for config_list in of("XCConfigurationList").values():
@@ -339,7 +359,7 @@ def main():
             for name in files:
                 path = os.path.join(directory, name)
                 if name.endswith(".plist") or name.endswith(".entitlements"):
-                    errors.append(f"{os.path.relpath(path, ROOT)}: ten plik musi leżeć w Config/")
+                    errors.append(f"{os.path.relpath(path, ROOT)}: ten plik musi leżeć w ios/Config/")
                 if name.endswith(".swift") and re.search(r"^@main\b", open(path, encoding="utf-8").read(), re.M):
                     mains += 1
         if len(membership.get(folder, [])) > 1:

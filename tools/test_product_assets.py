@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import Mock, patch
 import zlib
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ci"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ci" / "ios"))
 import product_assets as assets  # noqa: E402
 from store_api import StoreAPI, StoreError, ref  # noqa: E402
 

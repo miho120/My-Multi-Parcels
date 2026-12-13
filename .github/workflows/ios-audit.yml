@@ -45,7 +45,7 @@ jobs:
             fi
           done
           xcodebuild -version
-          python3 ci/audit.py "$DEVICE"
+          python3 ci/ios/audit.py "$DEVICE"
       - name: Raport i zrzuty z XCTest
         if: always()
         uses: actions/upload-artifact@v4

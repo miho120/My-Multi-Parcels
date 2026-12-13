@@ -5,10 +5,10 @@ Natywny interfejs w Kotlinie i Jetpack Compose działa na telefonach i tabletach
 | Katalog | Zawartość |
 | --- | --- |
 | [app](app/) | Material 3, powiadomienia i zadania Androida, konta, mapy, płatności, testy urządzeniowe |
-| [native](native/README.md) | Swift SDK for Android i most JNI do wspólnych bibliotek [ParcelKit](../Packages/ParcelKit/) |
-| [i18n](i18n/) | Kontrola kluczy i tłumaczeń w 23 językach, wspólne teksty w [Localization](../Localization/) |
-| [ci](ci/) | Scenariusze testów i zrzutów na emulatorze |
-| [play](play/README.md) | Pierwsze wydanie, uprawnienia, produkty, opisy i materiały sklepu |
+| [native](native/README.md) | Swift SDK for Android i most JNI do wspólnych bibliotek [ParcelKit](../shared/ParcelKit/) |
+| [i18n](i18n/) | Kontrola kluczy i tłumaczeń w 23 językach, wspólne teksty w [Localization](../shared/Localization/) |
+| [ci/android](../ci/android/) | Scenariusze testów i zrzutów na emulatorze |
+| [store/google](../store/google/README.md) | Pierwsze wydanie, uprawnienia, produkty, opisy i materiały sklepu |
 
 ## Uruchomienie
 
@@ -38,13 +38,13 @@ Skrypt weryfikuje sumy SHA-256 pobieranych narzędzi. Biblioteki umieszcza w ign
 
 ## Testy i wydanie
 
-[Android w GitHub Actions](../.github/workflows/android.yml) sprawdza pakiet Swift i połączenie JNI, buduje APK do testów oraz AAB, weryfikuje wyrównanie kodu natywnego do 16 KiB, uruchamia testy instrumentacyjne i tworzy grafiki w PL i EN. Przebieg dla gałęzi roboczej nie otrzymuje klucza wydania. Na `main` automatyzacja korzysta z klucza przesyłania, gdy jest już skonfigurowany. Bez klucza tworzy artefakt `android-unsigned`. Publikacja po testach jest domyślnie wyłączona. Włącz ją zgodnie z [instrukcją Google Play](play/README.md).
+[Android w GitHub Actions](../.github/workflows/android.yml) sprawdza pakiet Swift i połączenie JNI, buduje APK do testów oraz AAB, weryfikuje wyrównanie kodu natywnego do 16 KiB, uruchamia testy instrumentacyjne i tworzy grafiki w PL i EN. Przebieg dla gałęzi roboczej nie otrzymuje klucza wydania. Na `main` automatyzacja korzysta z klucza przesyłania, gdy jest już skonfigurowany. Bez klucza tworzy artefakt `android-unsigned`. Publikacja po testach jest domyślnie wyłączona. Włącz ją zgodnie z [instrukcją Google Play](../store/google/README.md).
 
 - `android-test` zawiera **debug/app-debug.apk** do instalacji i dodatkowy APK testów. Wersję debug instaluje się na oddzielnym urządzeniu testowym. Podpis różni się od wydania w Google Play.
 - `android-release` zawiera podpisany pakiet do przesłania do Play Console.
 - `android-screenshots` zawiera ikonę, grafikę nagłówkową, opisy oraz galerie telefonu i dwóch rozmiarów tabletów. Zrzuty przedstawiają prawdziwe ekrany wersji demonstracyjnej. W galerii stosujemy litery przewoźników, tak jak w materiałach iOS.
 
-Do powtórzenia testów użyj świeżego emulatora API 35 z obrazem Google APIs. Polecenie `bash android/ci/device.sh` **czyści dane aplikacji na wskazanym urządzeniu** i zmienia ustawienia ekranu. Nie uruchamiaj go na swoim telefonie. Testy można uruchomić też przez `./gradlew connectedDebugAndroidTest` w katalogu Androida.
+Do powtórzenia testów użyj świeżego emulatora API 35 z obrazem Google APIs. Polecenie `bash ci/android/device.sh` **czyści dane aplikacji na wskazanym urządzeniu** i zmienia ustawienia ekranu. Nie uruchamiaj go na swoim telefonie. Testy można uruchomić też przez `./gradlew connectedDebugAndroidTest` w katalogu Androida.
 
 ### Kontrola przed udostępnieniem testerom
 
@@ -52,4 +52,4 @@ Do powtórzenia testów użyj świeżego emulatora API 35 z obrazem Google APIs.
 2. Z wykorzystaniem kont testowych sprawdź logowanie SMS, strony przewoźników, odnowienie sesji i zgodność statusów ze stroną przewoźnika. Testy automatyczne korzystają z lokalnych danych.
 3. Sprawdź zaplanowane przypomnienie, restart telefonu, przekroczenie granicy zapisanego miejsca i odmowę zgody na lokalizację. Otwieranie skrytki sprawdź przy automacie z własną przesyłką.
 4. Zainstaluj aplikację ze ścieżki wewnętrznej Google Play. Zweryfikuj zakup, odnowienie, anulowanie, przywracanie subskrypcji i ofertę dla konta, które wykorzystało już okres próbny.
-5. Uzupełnij [deklaracje](play/DECLARATIONS.md) i sprawdź raport przedpremierowy Play Console.
+5. Uzupełnij [deklaracje](../store/google/DECLARATIONS.md) i sprawdź raport przedpremierowy Play Console.

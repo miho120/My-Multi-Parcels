@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 
 import store
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ci"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ci" / "ios"))
 import listing
 
 

@@ -24,7 +24,7 @@ Optional fields are marked with `?`. Arrays are marked with `[]`.
 |---|---|
 | `demo`, `pro`, `canAddProfile`, `canAddPlace` | Boolean values |
 | `lastRefresh?`, `badge`, `accountsBadge`, `hiddenCount` | Refresh time and counts |
-| `settings`, `prefs`, `search` | [AppSettings and ListPreferences](../Packages/ParcelKit/Sources/ParcelAppCore/Models/AppModels.swift), plus local `settings.boostBrightness` and search text |
+| `settings`, `prefs`, `search` | [AppSettings and ListPreferences](../shared/ParcelKit/Sources/ParcelAppCore/Models/AppModels.swift), plus local `settings.boostBrightness` and search text |
 | `configuredKeys` | Boolean fields `dhl`, `ups`, `fedex` |
 | `profiles[]` | id, phone, alias, displayName, colorHex, isEnabled, notifications, canUse, canAddIntegration |
 | `accounts[]` | id, carrier, profileID, login, isEnabled, state, statusText, count, canUse, lastError?, lastSuccess? |
@@ -45,8 +45,8 @@ needsCarrierSite and summary?. Nested lists are `tags` (id, name, colorHex),
 `facts` (label, value), `timeline` (title, detail?, place?, day?, time?) and
 `route` (name, lat, lon, role).
 
-Use the raw enum values from [Carrier](../Packages/ParcelKit/Sources/ParcelKit/Models/Carrier.swift)
-and [Parcel](../Packages/ParcelKit/Sources/ParcelKit/Models/Parcel.swift).
+Use the raw enum values from [Carrier](../shared/ParcelKit/Sources/ParcelKit/Models/Carrier.swift)
+and [Parcel](../shared/ParcelKit/Sources/ParcelKit/Models/Parcel.swift).
 Notification overrides are `inherit`, `on` or `off`.
 
 ## Commands

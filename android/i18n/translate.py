@@ -10,7 +10,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[2]
 MAIN = ROOT / "android/app/src/main"
-SHARED = ROOT / "Localization"
+SHARED = ROOT / "shared" / "Localization"
 EXTRA = MAIN / "assets/extra"
 KOTLIN_STRING = r'"(?:\\.|[^"\\])*"'
 CALL = re.compile(r'\bt\(\s*(' + KOTLIN_STRING + r')\s*,\s*(' + KOTLIN_STRING + r')\s*,?\s*\)')

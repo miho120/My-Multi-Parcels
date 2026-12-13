@@ -3,7 +3,7 @@ name: iOS
 # Runner macOS w prywatnym repozytorium zużywa minuty ×10, dlatego build aplikacji startuje tylko:
 #  - ręcznie (Actions → iOS → Run workflow),
 #  - gdy komunikat commita zawiera [ios] (sam build) albo [ios-shots] (build + zrzuty ekranu);
-#    [ios-shots:list,detail] robi zrzuty tylko wymienionych ekranów (nazwy jak w ci/screenshots.sh);
+#    [ios-shots:list,detail] robi zrzuty tylko wymienionych ekranów (nazwy jak w ci/ios/screenshots.sh);
 #    [ios-on:max-landscape,duo,ipad] wybiera symulatory i orientację (domyślnie sam iPhone w pionie;
 #    max = iPhone Pro Max, który w poziomie ma szeroki układ; iPad i Duo startują na runnerze bardzo długo),
 #    [ios-look:light] ogranicza zrzuty do jednego motywu;
@@ -63,7 +63,7 @@ jobs:
           case "$COMMIT_MESSAGE" in
             *"[ios-ax]"*) export AX_SCREENSHOTS=1 SHOTS_DEADLINE=2070 TARGET_LIMIT=950 ;;
           esac
-          ci/ios.sh "$MODE"
+          ci/ios/ios.sh "$MODE"
         env:
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
       - name: Zrzuty przy dużej czcionce
@@ -75,6 +75,6 @@ jobs:
           retention-days: 7
       - name: Publikacja wyników
         if: always()
-        run: ci/publish.sh
+        run: ci/ios/publish.sh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

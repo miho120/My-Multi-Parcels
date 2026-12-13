@@ -9,7 +9,7 @@ import sys
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ci"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ci" / "ios"))
 import promotion as promo  # noqa: E402
 from store_api import StoreAPI, StoreError, resource  # noqa: E402
 

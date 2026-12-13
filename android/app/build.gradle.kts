@@ -6,15 +6,15 @@ plugins {
 
 val keyPath = System.getenv("ANDROID_UPLOAD_KEYSTORE")
 val sharedAssets = tasks.register<Sync>("sharedAssets") {
-    from("../../Localization") {
+    from("../../shared/Localization") {
         include("*.json")
         into("assets/strings")
     }
-    from("../../App/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png") {
+    from("../../shared/Assets/Assets.xcassets/AppIcon.appiconset/icon-1024.png") {
         rename { "app_mark.png" }
         into("res/drawable-nodpi")
     }
-    from("../../Shared/Logos.xcassets") {
+    from("../../shared/Assets/Logos.xcassets") {
         include("icon-*.imageset/*@3x.png")
         eachFile { path = "res/drawable-nodpi/" + name.replace("icon-", "carrier_").replace("@3x","") }
         includeEmptyDirs = false

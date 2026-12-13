@@ -6,7 +6,7 @@ import sys
 import unittest
 from unittest.mock import Mock, patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ci"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ci" / "ios"))
 import subscriptions as pro  # noqa: E402
 from store_api import StoreAPI, StoreError  # noqa: E402
 

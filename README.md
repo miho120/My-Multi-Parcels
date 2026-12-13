@@ -8,9 +8,21 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
 
 | Platforma | Kod i dystrybucja |
 | --- | --- |
-| Android | [Kotlin i Compose, kompilacja, testy](android/README.md) · [Google Play](android/play/README.md) |
-| iOS i iPadOS | [SwiftUI](App/) · [WidgetKit](Widget/) · [App Store](AppStore/README.md) · instrukcja Xcode poniżej |
-| Wspólne | [Integracje, modele i reguły](Packages/ParcelKit/) · [tłumaczenia](Localization/) · [znaki przewoźników](Shared/Logos.xcassets/) |
+| Android | [Kotlin i Compose, kompilacja, testy](android/README.md) · [Google Play](store/google/README.md) |
+| iOS i iPadOS | [SwiftUI](ios/App/) · [WidgetKit](ios/Widget/) · [App Store](store/apple/README.md) · [instrukcja Xcode](#budowanie) |
+| Wspólne | [Integracje, modele i reguły](shared/ParcelKit/) · [tłumaczenia](shared/Localization/) · [ikona aplikacji i logotypy przewoźników](shared/Assets/) |
+
+## Po zmianie układu repozytorium
+
+[Mapa katalogów](#architektura) wskazuje położenie kodu obu aplikacji, wspólnych zasobów i materiałów sklepów.
+Po pobraniu zmian wykonaj kroki dla swojej platformy.
+
+- **Dla iOS** przenieś lokalny plik `Config/Local.xcconfig` do `ios/Config/Local.xcconfig`, jeśli go masz.
+  Git pomija ten plik. Jeśli w nowym miejscu masz już konfigurację, porównaj oba pliki i zachowaj własne ustawienia.
+  Następnie otwórz ponownie projekt `ios/MyMultiParcels.xcodeproj` w Xcode.
+- **Dla Androida** ponownie zbuduj biblioteki natywne poleceniem `bash android/native/build.sh`
+  z katalogu głównego na Linuksie lub pobierz aktualny artefakt `parcel-native` zgodnie z [instrukcją](android/README.md#uruchomienie).
+  W Android Studio otwórz katalog `android/`.
 
 ## Wersja bezpłatna i Multi Parcels Pro
 
@@ -92,7 +104,7 @@ i przypomina o paczkach przy punktach odbioru oraz w pierwszym zapisanym miejscu
   portugalski, niderlandzki, szwedzki, duński, fiński, grecki, węgierski, rumuński, bułgarski, chorwacki,
   słoweński, litewski, łotewski i estoński. Domyślnie język systemu. Język i kraj wybierzesz w samouczku
   lub w *Ustawienia → Język i kraj*. Na razie dostępna jest Polska.
-  Jak dodawać i sprawdzać tłumaczenia: [Localization/README.md](Localization/README.md).
+  Zobacz, [jak dodawać i sprawdzać tłumaczenia](shared/Localization/README.md).
 - **Samouczek** przy pierwszym uruchomieniu pomaga dodać numer, zalogować się do przewoźnika, włączyć
   powiadomienia i wskazać pierwsze miejsce na mapie. Można go pominąć i odtworzyć z *Ustawienia → O aplikacji*.
   Blokady aplikacji w samouczku nie ma — włącza się ją w *Ustawienia → Blokada aplikacji*.
@@ -105,8 +117,7 @@ i przypomina o paczkach przy punktach odbioru oraz w pierwszym zapisanym miejscu
   O pokazaniu okna decyduje iOS. W TestFlight i w trybie demonstracyjnym aplikacja pomija tę prośbę.
 - Eksport/import konfiguracji, dziennik synchronizacji, tryb demonstracyjny (*Ustawienia → O aplikacji*).
 
-Strona aplikacji w App Store (teksty w 23 językach, grafiki, polityka prywatności, lista kroków publikacji):
-[AppStore/README.md](AppStore/README.md).
+Instrukcje publikacji i przygotowania grafik znajdziesz w przewodnikach dla [App Store](store/apple/README.md) i [Google Play](store/google/README.md).
 
 ## Przewoźnicy
 
@@ -181,16 +192,17 @@ Konto dodajesz jak przewoźnika: *Konta → Dodaj przewoźnika → Allegro*.
 
 ## Budowanie
 
-Wymagania: Xcode 27 (projekt otworzy się też w Xcode 26), iOS 26 lub nowszy, płatne konto Apple Developer
-(iCloud i TestFlight).
+Wersję na Androida zbudujesz według [instrukcji dla Android Studio i Gradle](android/README.md#uruchomienie).
 
-1. Sklonuj repozytorium i skopiuj plik z ustawieniami podpisywania:
+Do pracy nad wersją na iOS potrzebujesz Xcode 27 (projekt otworzy się też w Xcode 26), iOS 26 lub nowszego oraz płatnego konta Apple Developer do obsługi iCloud i TestFlight.
+
+1. Przy pierwszym uruchomieniu skopiuj przykład ustawień podpisywania. Wykonaj polecenie z katalogu głównego repozytorium.
    ```sh
-   cp Config/Local.xcconfig.example Config/Local.xcconfig
+   cp -n ios/Config/Local.xcconfig.example ios/Config/Local.xcconfig
    ```
-2. W `Config/Local.xcconfig` wpisz swój identyfikator zespołu (`DEVELOPMENT_TEAM`). Plik jest w `.gitignore`,
+2. W `ios/Config/Local.xcconfig` wpisz swój identyfikator zespołu (`DEVELOPMENT_TEAM`). Plik jest w `.gitignore`,
    więc `git pull` nie będzie z nim kolidował.
-3. Otwórz `MyMultiParcels.xcodeproj`, wybierz swój telefon i uruchom (⌘R).
+3. Otwórz `ios/MyMultiParcels.xcodeproj`, wybierz swój telefon i uruchom (⌘R).
    Xcode sam utworzy profile z uprawnieniami iCloud (key-value storage) i grupy aplikacji.
 4. TestFlight: *Product → Archive → Distribute App → TestFlight (Internal Only)* — albo bez Xcode,
    prosto z GitHuba: [TestFlight z CI](#testflight-z-ci).
@@ -202,20 +214,20 @@ Aplikacja przekazuje widżetowi listę paczek przez **grupę aplikacji** `group.
 - Jeśli Xcode zgłosi, że profil nie obejmuje grupy aplikacji: zaznacz cel *MyMultiParcels*, otwórz
   *Signing & Capabilities → App Groups* i odśwież listę (albo zaznacz grupę) — Xcode zarejestruje ją na Twoim
   koncie. To samo dla celu *MyMultiParcelsWidget*.
-- Własny identyfikator aplikacji? W `Config/Local.xcconfig` ustaw razem `PRODUCT_BUNDLE_IDENTIFIER`
+- Własny identyfikator aplikacji? W `ios/Config/Local.xcconfig` ustaw razem `PRODUCT_BUNDLE_IDENTIFIER`
   i `APP_GROUP_IDENTIFIER` (np. `group.pl.twojanazwa.MyMultiParcels`). Widżet dostaje identyfikator aplikacji
   z końcówką `.Widget` automatycznie.
 
 Tryb demo (przykładowe dane, bez sieci): uruchom z argumentami `-demo 1`
 (*Product → Scheme → Edit Scheme → Run → Arguments*). Dodatkowy argument `-screen <nazwa>` otwiera od razu wybrany
-ekran (lista nazw: `App/Demo/DemoDirector.swift`) — tak powstają zrzuty ekranu w CI.
+ekran (lista nazw: `ios/App/Demo/DemoDirector.swift`) — tak powstają zrzuty ekranu w CI.
 
 ### Czy API przewoźników nadal działają?
 
 Integracje korzystają z nieoficjalnych API, więc warto umieć szybko sprawdzić, czy coś się nie zmieniło:
 
 - w aplikacji: *Ustawienia → Dziennik synchronizacji → Sprawdź połączenia*,
-- z terminala (macOS albo Linux): `swift run --package-path Packages/ParcelKit parcelctl probe`.
+- z terminala (macOS albo Linux): `swift run --package-path shared/ParcelKit parcelctl probe`.
 
 Sprawdzane są wyłącznie publiczne kroki — strony logowania, serwery API bez tokenu, wyzwanie proof-of-work DHL,
 token aplikacji ORLEN i śledzenie po numerze. Test niczego nie loguje i nie wysyła SMS-ów.
@@ -283,7 +295,7 @@ i `group.pl.twojanazwa.MyMultiParcels`) — zawsze obie razem.
   zawierają grupę aplikacji i iCloud — i profile usuwa. Dopiero potem rusza runner macOS, więc błąd konfiguracji
   nie kosztuje minut macOS. Przy okazji mówi, czy profil ma uprawnienie CarPlay: jeśli nie, build i tak wyjdzie,
   tylko bez aplikacji na ekranie samochodu (ostrzeżenie podaje, co kliknąć — [docs/CARPLAY.md](docs/CARPLAY.md)).
-- Zadanie **Archiwum i wysyłka** (`ci/testflight.sh`): certyfikat z zapisu i świeże profile, tym razem do użycia
+- Zadanie **Archiwum i wysyłka** (`ci/ios/testflight.sh`): certyfikat z zapisu i świeże profile, tym razem do użycia
   (tymczasowy pęk kluczy), `xcodebuild archive` w konfiguracji `Release` z podpisem ręcznym, kontrola uprawnień
   w archiwum (bez grupy aplikacji i iCloud build nie wychodzi), eksport pliku `.ipa` i wysyłka (`altool`;
   gdy nie potwierdzi wysyłki — `xcodebuild`). Po nieudanym przebiegu pełne logi są w artefakcie
@@ -291,14 +303,14 @@ i `group.pl.twojanazwa.MyMultiParcels`) — zawsze obie razem.
 - Tryb **crashes** (Actions → TestFlight → Run workflow → `crashes`; sam Linux) wypisuje w adnotacjach przebiegu
   ostatnie zapisy awarii przesłane z TestFlight: rodzaj wyjątku i ślad stosu, bez adresu e-mail i identyfikatorów
   urządzenia. Zapis trafia do Apple dopiero, gdy tester po awarii wybierze „Udostępnij” w oknie TestFlight.
-- Xcode nie loguje się do Apple i niczym nie zarządza — podpisuje lokalnie tym, co przygotował `ci/asc.py`.
-  Styl podpisu jest w `Config/Signing.xcconfig` (`Automatic` dla pracy w Xcode); CI nadpisuje go na `Manual`
+- Xcode nie loguje się do Apple i niczym nie zarządza — podpisuje lokalnie tym, co przygotował `ci/ios/asc.py`.
+  Styl podpisu jest w `ios/Config/Signing.xcconfig` (`Automatic` dla pracy w Xcode); CI nadpisuje go na `Manual`
   w generowanym `Local.xcconfig`.
 - Numer builda to znacznik czasu UTC (`yymmddHHMM`), więc każda wysyłka ma numer wyższy od poprzedniej.
   Wersję (`MARKETING_VERSION`) zmienia się w projekcie.
 - Domyślnie build trafia tylko do testów wewnętrznych (`testFlightInternalTestingOnly`).
   Oba znaczniki `[testflight] [distribution]` w commicie na main przygotowują archiwum także do App Store
-  oraz [szkic do recenzji](AppStore/README.md). Ostatni krok wysłania należy do wydawcy.
+  oraz [szkic do recenzji](store/apple/README.md). Ostatni krok wysłania należy do wydawcy.
 - **Certyfikat „Apple Distribution” jest jeden i trwały.** Test wstępny tworzy go przy pierwszym przebiegu
   i zapisuje w gałęzi `ci-signing` tego repozytorium: certyfikat, metadane i klucz prywatny **zaszyfrowany**
   (PKCS#8, AES-256). Hasło jest wyprowadzane z sekretu `ASC_KEY_P8` w trakcie przebiegu i nigdzie nie jest
@@ -424,33 +436,29 @@ Widżet działa na tej samej zasadzie: nowe statusy dostaje wtedy, gdy aplikacja
 
 ## Architektura
 
-```
-MyMultiParcels.xcodeproj   projekt pisany ręcznie (foldery synchronizowane, lokalny pakiet, dwa cele)
-Config/                    Info.plist i entitlements obu celów, Signing.xcconfig (+ lokalny Local.xcconfig)
-App/                       widoki SwiftUI i cienkie adaptery iOS (Keychain, iCloud, powiadomienia, zadania w tle)
-Widget/                    rozszerzenie WidgetKit: oś czasu i wybór układu dla rodziny widżetu
-Shared/                    kod i zasoby wspólne dla aplikacji i widżetu: system wizualny (tokeny, znak przewoźnika,
-                           znak statusu), widoki widżetu, logotypy
-docs/DESIGN.md             zasady wyglądu i ich uzasadnienie
-Packages/ParcelKit/
-  Sources/ParcelKit        modele, HTTP, krypto, przewoźnicy, śledzenie po numerze, termin dostawy, geografia
-  Sources/ParcelAppCore    stan aplikacji, lista, scalanie, powiadomienia, synchronizacja iCloud, dane widżetu, demo
-  Sources/parcelctl        narzędzie wiersza poleceń
-  Tests/                   testy na nagranych odpowiedziach przewoźników
-ci/, .github/workflows/    budowanie i testy
-```
+| Katalog | Zawartość |
+| --- | --- |
+| [ios](ios/) | Projekt Xcode, interfejs SwiftUI w `ios/App/`, rozszerzenie WidgetKit w `ios/Widget/`, wspólne widoki obu celów w `ios/Shared/` i ustawienia podpisu w `ios/Config/`. |
+| [android](android/) | Projekt Gradle, interfejs Kotlin i Jetpack Compose w `app/`, połączenie z pakietem Swift przez JNI w `native/`. |
+| [shared/ParcelKit](shared/ParcelKit/) | Modele i integracje w `Sources/ParcelKit/`, stan aplikacji i reguły w `Sources/ParcelAppCore/`, narzędzie `parcelctl` oraz testy w `Tests/`. |
+| [shared/Localization](shared/Localization/) | Tłumaczenia interfejsu używane przez obie platformy. |
+| [shared/Assets](shared/Assets/) | Ikona aplikacji i logotypy przewoźników. |
+| [store/apple](store/apple/) i [store/google](store/google/) | Materiały sklepów i instrukcje dystrybucji. |
+| [store/website](store/website/) | Publiczna strona z pomocą i polityką prywatności. Arkusz stylów pochodzi z [store/website-src](store/website-src/). |
+| [ci/ios](ci/ios/), [ci/android](ci/android/) i [.github/workflows](.github/workflows/) | Automatyzacja kompilacji, testów i publikacji. |
+| [tools](tools/) i [docs](docs/) | Generatory, narzędzia do kontroli projektu i dokumentacja, w tym [zasady wyglądu](docs/DESIGN.md). |
 
-Cała logika jest w pakiecie Swift bez zależności zewnętrznych — kompiluje się i testuje także na Linuksie:
+Wspólny pakiet Swift możesz zbudować i przetestować także na Linuksie.
 
 ```sh
-cd Packages/ParcelKit
+cd shared/ParcelKit
 swift build -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors
 swift test
 ```
 
-CI: testy pakietu na Linuksie przy każdym pushu; budowanie aplikacji na macOS tylko na żądanie
-(ręcznie albo gdy komunikat commita zawiera `[ios]` / `[ios-shots]`), bo w prywatnym repozytorium minuty macOS
-liczą się dziesięciokrotnie. `[ios-shots:list,detail]` ogranicza zrzuty do wymienionych ekranów,
+GitHub Actions sprawdza pakiet na Linuksie. [Workflow Android](.github/workflows/android.yml) buduje aplikację
+i uruchamia testy urządzeniowe po zmianach dotyczących Androida. Kompilację iOS na macOS uruchomisz ręcznie
+albo przez `[ios]` lub `[ios-shots]` w komunikacie commita. `[ios-shots:list,detail]` ogranicza zrzuty do wymienionych ekranów,
 `[ios-device]` buduje konfigurację `Release` na urządzenie (bez podpisu). Wysyłka do TestFlight to osobny
 workflow — [TestFlight z CI](#testflight-z-ci).
 
