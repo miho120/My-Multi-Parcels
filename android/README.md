@@ -9,6 +9,7 @@ Natywny interfejs w Kotlinie i Jetpack Compose działa na telefonach i tabletach
 | [i18n](i18n/) | Kontrola kluczy i tłumaczeń w 23 językach, wspólne teksty w [Localization](../shared/Localization/) |
 | [ci/android](../ci/android/) | Scenariusze testów i zrzutów na emulatorze |
 | [store/google](../store/google/README.md) | Pierwsze wydanie, uprawnienia, produkty, opisy i materiały sklepu |
+| [Podpis Androida](../store/google/SIGNING.md) | Tworzenie pliku `.p12`, cztery sekrety GitHub i sprawdzenie podpisu AAB |
 
 ## Uruchomienie
 

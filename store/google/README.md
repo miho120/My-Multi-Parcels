@@ -12,25 +12,13 @@ Aplikacja ma stały identyfikator **`pl.homelabs.multiparcels`**. Automatyzacja 
 
 ### 2. Skonfiguruj podpis w GitHub Actions
 
-Jeżeli istnieje już klucz przesyłania tej aplikacji, użyj go. W przeciwnym razie na swoim komputerze z JDK 17+ i [GitHub CLI](https://cli.github.com/) wykonaj polecenia z katalogu poza repozytorium. `keytool` poprosi o hasło i dane certyfikatu. Przy formacie PKCS12 użyj tego samego silnego hasła do magazynu i klucza.
+**Skąd wziąć plik `.p12`?** Przy pierwszym wydaniu tworzysz go na swoim komputerze za pomocą `keytool` z JDK. Zawiera prywatny klucz przesyłania aplikacji. Jeśli Google Play zna już Twój klucz, użyj jego kopii i porównaj odcisk SHA-256 z Play Console.
 
-```bash
-umask 077
-keytool -genkeypair -v -keystore multiparcels-upload.p12 -storetype PKCS12 \
-  -alias upload -keyalg RSA -keysize 3072 -validity 10000
-repo=miho120/My-Multi-Parcels
-gh auth login
-base64 < multiparcels-upload.p12 | tr -d '\r\n' | gh secret set ANDROID_UPLOAD_KEYSTORE_BASE64 --repo "$repo"
-gh secret set ANDROID_UPLOAD_KEY_ALIAS --body upload --repo "$repo"
-gh secret set ANDROID_UPLOAD_STORE_PASSWORD --repo "$repo"
-gh secret set ANDROID_UPLOAD_KEY_PASSWORD --repo "$repo"
-```
-
-Dwa ostatnie polecenia odczytują hasło interaktywnie. Zachowaj zaszyfrowaną kopię magazynu i hasło w menedżerze haseł. Sekrety można też zapisać w [Settings → Secrets and variables → Actions → Secrets](https://github.com/miho120/My-Multi-Parcels/settings/secrets/actions). Chroń gałąź `main` i zmiany w workflow przed zapisem przez osoby bez uprawnień do wydania aplikacji.
+Wykonaj [instrukcję podpisu Androida krok po kroku](SIGNING.md). Obejmuje macOS, Windows i Linuksa, kopię zapasową, cztery sekrety GitHub oraz sprawdzenie podpisu. Po uzyskaniu artefaktu **android-release** przejdź do kroku 3.
 
 ### 3. Wgraj pierwszy pakiet
 
-1. W [Actions → Android](https://github.com/miho120/My-Multi-Parcels/actions/workflows/android.yml) uruchom kompilację z `main` i poczekaj na testy oraz zrzuty. Na razie pozostaw `GOOGLE_PLAY_ENABLED` puste.
+1. W [Actions → Android](https://github.com/miho120/My-Multi-Parcels/actions/workflows/android.yml) otwórz udany przebieg z `main` po ustawieniu sekretów. Poczekaj na testy i zrzuty. Na razie pozostaw `GOOGLE_PLAY_ENABLED` puste.
 2. Z artefaktu **android-release** wypakuj podpisany plik `.aab`. W Play Console otwórz **Test and release → Testing → Internal testing → Create new release**. Wgraj ten plik i zapisz wersję roboczą. Pakietu nie trzeba publikować w produkcji.
 3. Dodaj listę wewnętrznych testerów w **Internal testing → Testers**. Do zakupów testowych dopisz konta Google w **Settings → License testing**. Kopiuj link dołączenia do testu dopiero po rozpoczęciu udostępniania. Instalacja z linku Google Play zapewnia właściwą obsługę zakupów.
 4. W **Monetize with Play → Monetization setup → Licensing** skopiuj publiczny klucz RSA Base64 aplikacji bez odstępów i nagłówków. Wpisz go jako zmienną `PLAY_LICENSE_KEY` w GitHub. Od kolejnej kompilacji będzie używany do dodatkowej weryfikacji podpisów zakupów.
