@@ -246,7 +246,7 @@ Zakres `texts` zmienia tylko teksty istniejących stron. Żaden z tych kroków n
 [Lista prób na iPhonie i iPadzie](../docs/ACCESSIBILITY.md) obejmuje najważniejsze zadania. W GitHub Actions wybierz **App Store - deklaracje dostępności** na gałęzi `main`.
 
 - `inspect` odczytuje osobne deklaracje dla każdej rodziny urządzeń.
-- `draft` zapisuje brakujące szkice. W `features` wpisz po przecinku wyłącznie funkcje potwierdzone na obu rodzinach. Inna treść istniejącej deklaracji zatrzymuje zapis.
+- `draft` tworzy brakujące szkice i uzupełnia puste. W `features` wpisz po przecinku wyłącznie funkcje potwierdzone na obu rodzinach. Inna treść istniejącej deklaracji zatrzymuje zapis.
 - `publish` wymaga identycznego zestawu funkcji i wersji iOS dostępnej w sprzedaży. [Apple pozwala opublikować etykiety po premierze](https://developer.apple.com/help/app-store-connect/manage-app-accessibility/manage-accessibility-nutrition-labels/). Operacja dotyczy samych etykiet dostępności.
 
 Klucze to `dark`, `reduced-motion`, `without-color`, `larger-text`, `contrast`, `voiceover` oraz `voice-control`. Gdy wsparcie różni się między urządzeniami, edytuj deklaracje oddzielnie w App Store Connect.
