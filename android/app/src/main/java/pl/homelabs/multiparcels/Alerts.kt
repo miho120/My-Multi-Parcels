@@ -1,0 +1,207 @@
+package pl.homelabs.multiparcels
+
+import android.Manifest.permission.*
+import android.annotation.SuppressLint
+import android.app.*
+import android.appwidget.*
+import android.content.*
+import android.content.pm.PackageManager.PERMISSION_GRANTED
+import android.os.Build
+import android.widget.RemoteViews
+import androidx.core.app.NotificationCompat
+import androidx.work.*
+import com.google.android.gms.location.*
+import com.google.android.gms.tasks.Tasks
+import kotlinx.coroutines.CancellationException
+import org.json.JSONObject
+import java.security.MessageDigest
+import java.util.concurrent.TimeUnit
+
+internal fun Context.has(permission: String) = checkSelfPermission(permission) == PERMISSION_GRANTED
+internal fun Context.backgroundLocation() = has(ACCESS_FINE_LOCATION) &&
+    (Build.VERSION.SDK_INT < 29 || has(ACCESS_BACKGROUND_LOCATION))
+private const val SYNC = "parcel-background-sync"
+private const val CHANNEL = "parcel-updates"
+
+private fun Context.openParcel(id: String): PendingIntent = PendingIntent.getActivity(this, id.hashCode(),
+    Intent(this, MainActivity::class.java).apply {
+        if (id.isNotBlank()) putExtra("parcelID", id)
+        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+    }, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+
+private fun Context.deliver(alert: JSONObject) {
+    val manager = getSystemService(NotificationManager::class.java)
+    if (!manager.areNotificationsEnabled()) return
+    manager.createNotificationChannel(NotificationChannel(CHANNEL, t("Paczki", "Parcels"), NotificationManager.IMPORTANCE_DEFAULT))
+    val body = listOf(alert.optString("subtitle"), alert.optString("body")).filter(String::isNotBlank).joinToString("\n")
+    val notice = NotificationCompat.Builder(this, CHANNEL)
+        .setSmallIcon(R.drawable.parcel)
+        .setContentTitle(alert.optString("title")).setContentText(body)
+        .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+        .setContentIntent(openParcel(alert.optString("parcelID")))
+        .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+        .setCategory(NotificationCompat.CATEGORY_STATUS)
+        .setAutoCancel(true).build()
+    if (Build.VERSION.SDK_INT < 33 || has(POST_NOTIFICATIONS)) manager.notify(alert.optString("id").hashCode(), notice)
+}
+
+internal class Alerts(private val app: ParcelApplication) {
+    private val work = WorkManager.getInstance(app)
+    private val prefs = app.prefs
+    private var lastWidget: String? = null
+
+    fun apply(snapshot: JSONObject, op: String) {
+        snapshot.objects("notifications").forEach { app.deliver(it) }
+        if (op in setOf("search", "detect", "seen", "toggleSection", "share", "previewParcel")) return
+        val s = snapshot.getJSONObject("settings")
+        val enabled = snapshot.objects("accounts").isNotEmpty() || snapshot.objects("parcels").any { it.optBoolean("manual") }
+        val minutes = if (enabled) s.optInt("backgroundRefreshMinutes", 30) else 0
+        if (prefs.getInt("interval", 0) != minutes || op == "snapshot") {
+            if (minutes > 0) work.enqueueUniquePeriodicWork(SYNC, ExistingPeriodicWorkPolicy.UPDATE,
+                PeriodicWorkRequestBuilder<ParcelWorker>(minutes.coerceAtLeast(15).toLong(), TimeUnit.MINUTES)
+                    .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+                    .setInitialDelay(minutes.toLong(), TimeUnit.MINUTES).build())
+            else work.cancelUniqueWork(SYNC)
+            prefs.edit().putInt("interval", minutes).apply()
+        }
+        // Persist only opaque notification identifiers and due times in WorkManager.
+        for (alert in snapshot.objects("reminders")) {
+            val date = alert.optLong("fireDate")
+            val id = alert.getString("id")
+            work.enqueueUniqueWork("$id-$date", ExistingWorkPolicy.KEEP,
+                OneTimeWorkRequestBuilder<ParcelWorker>()
+                    .setInitialDelay((date - System.currentTimeMillis()).coerceAtLeast(0), TimeUnit.MILLISECONDS)
+                    .setInputData(workDataOf("id" to id, "date" to date)).addTag("deadlines").build())
+        }
+        if (op == "erase") {
+            work.cancelAllWorkByTag("deadlines")
+            app.getSystemService(NotificationManager::class.java).cancelAll()
+        }
+        registerRegions(snapshot.objects("regions"))
+        val widget = snapshot.objects("parcels").joinToString { it.optString("id") + it.optString("title") +
+            it.optString("statusText") + it.optBoolean("hidden") } + prefs.getBoolean("lock", false)
+        if (lastWidget != widget || op == "snapshot") {
+            lastWidget = widget
+            updateWidgets(app, snapshot)
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun registerRegions(regions: List<JSONObject>) {
+        val key = "regionDigest"
+        val allowed = app.backgroundLocation()
+        val signature = if (regions.isEmpty() || !allowed) "" else
+            MessageDigest.getInstance("SHA-256").digest(regions.joinToString { r ->
+                listOf("id","lat","lon","radius").joinToString { r.getString(it) }
+            }.encodeToByteArray()).joinToString("") { "%02x".format(it) }
+        if (prefs.getString(key, "") == signature) return
+        val pending = PendingIntent.getBroadcast(app, 31, Intent(app, RegionReceiver::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE)
+        try {
+            val client = LocationServices.getGeofencingClient(app)
+            Tasks.await(client.removeGeofences(pending), 8, TimeUnit.SECONDS)
+            prefs.edit().remove(key).apply()
+            if (signature.isNotEmpty()) {
+                val fences = regions.map { entry ->
+                    Geofence.Builder().setRequestId(entry.getString("id"))
+                        .setCircularRegion(entry.getDouble("lat"), entry.getDouble("lon"), entry.getDouble("radius").toFloat())
+                        .setExpirationDuration(Geofence.NEVER_EXPIRE)
+                        .setTransitionTypes(Geofence.GEOFENCE_TRANSITION_ENTER).build()
+                }
+                val request = GeofencingRequest.Builder().setInitialTrigger(0).addGeofences(fences).build()
+                Tasks.await(client.addGeofences(request, pending), 12, TimeUnit.SECONDS)
+            }
+            prefs.edit().putString(key, signature).putBoolean("geoFailed", false).apply()
+        } catch (_: Exception) {
+            prefs.edit().putBoolean("geoFailed", true).apply()
+        }
+    }
+}
+
+class ParcelWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+    override suspend fun doWork(): Result {
+        val app = applicationContext as ParcelApplication
+        val ids = inputData.getStringArray("regions")
+        val id = inputData.getString("id")
+        return try {
+            if (app.data.value.optBoolean("demo")) return Result.retry()
+            when {
+                ids != null -> {
+                    val data = app.execute("snapshot")
+                    if (app.backgroundLocation()) data.objects("regions").filter {
+                        it.optString("id") in ids
+                    }.forEach { app.deliver(it) }
+                }
+                id != null -> {
+                    val data = app.execute("due", "date" to inputData.getLong("date", 0L))
+                    data.objects("due").firstOrNull { it.optString("id") == id }?.let { app.deliver(it) }
+                }
+                inputData.getBoolean("restore", false) -> app.execute("snapshot")
+                else -> {
+                    app.billing.refreshForWorker()
+                    app.execute("refresh", "reason" to "background")
+                }
+            }
+            Result.success()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            if (runAttemptCount < 3) Result.retry() else Result.failure()
+        }
+    }
+}
+
+class RegionReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val event = GeofencingEvent.fromIntent(intent) ?: return
+        if (event.hasError()) {
+            (context.applicationContext as ParcelApplication).prefs.edit().remove("regionDigest").apply()
+            return
+        }
+        if (event.geofenceTransition != Geofence.GEOFENCE_TRANSITION_ENTER) return
+        val ids = event.triggeringGeofences?.map { it.requestId }?.toTypedArray() ?: return
+        WorkManager.getInstance(context).enqueue(OneTimeWorkRequestBuilder<ParcelWorker>()
+            .setInputData(workDataOf("regions" to ids)).build())
+    }
+}
+
+private fun restore(context: Context) {
+    WorkManager.getInstance(context).enqueueUniqueWork("restore", ExistingWorkPolicy.KEEP,
+        OneTimeWorkRequestBuilder<ParcelWorker>().setInputData(workDataOf("restore" to true)).build())
+}
+
+class RestoreReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        (context.applicationContext as ParcelApplication).prefs.edit().remove("regionDigest").apply()
+        restore(context)
+    }
+}
+
+class ParcelWidget : AppWidgetProvider() {
+    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) = restore(context)
+    override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: android.os.Bundle) = restore(context)
+}
+
+private fun updateWidgets(app: ParcelApplication, data: JSONObject) {
+    val manager = AppWidgetManager.getInstance(app)
+    val ids = manager.getAppWidgetIds(ComponentName(app, ParcelWidget::class.java))
+    val locked = app.prefs.getBoolean("lock", false)
+    val active = data.objects("parcels").filter {
+        it.optString("direction") == "incoming" && !it.optBoolean("hidden") &&
+            it.optString("status") !in setOf("delivered","cancelled","returned")
+    }.sortedByDescending { it.optString("status") == "readyForPickup" }
+    for (widgetID in ids) {
+        val rows = ((manager.getAppWidgetOptions(widgetID).getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT) - 36) / 46).coerceIn(1, 6)
+        val view = RemoteViews(app.packageName, R.layout.widget)
+        view.setOnClickPendingIntent(R.id.widget, app.openParcel(""))
+        view.setTextViewText(R.id.widget_title, if (locked) "Multi Parcels" else t("Paczki", "Parcels") + " · ${active.size}")
+        view.removeAllViews(R.id.widget_items)
+        if (!locked) active.take(rows).forEach { item ->
+            val row = RemoteViews(app.packageName, R.layout.widget_item)
+            row.setTextViewText(R.id.widget_item, item.getString("title") + " · " + item.optString("statusText"))
+            row.setOnClickPendingIntent(R.id.widget_item, app.openParcel(item.getString("id")))
+            view.addView(R.id.widget_items, row)
+        }
+        manager.updateAppWidget(widgetID, view)
+    }
+}

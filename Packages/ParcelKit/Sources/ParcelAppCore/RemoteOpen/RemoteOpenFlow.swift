@@ -104,7 +104,7 @@ public struct RemoteOpenEndpoint: Sendable {
 ///
 /// Stan jest jawny, bo każda faza oznacza co innego przy automacie: w `sending` i `waitingForDoor` drzwiczki
 /// mogą się zaraz otworzyć, w `open` paczka leży w otwartej skrytce, a `notClosed` wymaga reakcji użytkownika.
-@MainActor
+@ParcelStoreActor
 @Observable
 public final class RemoteOpenFlow {
     public enum Phase: Sendable, Equatable {
@@ -140,7 +140,7 @@ public final class RemoteOpenFlow {
     @ObservationIgnored private let endpoints: [RemoteOpenEndpoint]
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private let sleep: @Sendable (TimeInterval) async -> Void
-    @ObservationIgnored private let onFinished: @MainActor @Sendable () async -> Void
+    @ObservationIgnored private let onFinished: @ParcelStoreActor @Sendable () async -> Void
     @ObservationIgnored private var endpoint: RemoteOpenEndpoint?
     @ObservationIgnored private var opening: RemoteOpening?
     @ObservationIgnored private var watcher: Task<Void, Never>?
@@ -151,7 +151,7 @@ public final class RemoteOpenFlow {
     public init(parcelID: String, carrier: Carrier, shipmentNumber: String, target: GeoPoint, pointName: String?,
                 endpoints: [RemoteOpenEndpoint], now: @escaping @Sendable () -> Date = { Date() },
                 sleep: @escaping @Sendable (TimeInterval) async -> Void = RemoteOpenFlow.realSleep,
-                onFinished: @escaping @MainActor @Sendable () async -> Void = {}) {
+                onFinished: @escaping @ParcelStoreActor @Sendable () async -> Void = {}) {
         self.parcelID = parcelID
         self.carrier = carrier
         self.shipmentNumber = shipmentNumber

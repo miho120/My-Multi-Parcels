@@ -1,0 +1,8 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="add" android:shortcutShortLabel="@string/add" android:icon="@mipmap/ic_launcher">
+        <intent android:action="pl.homelabs.multiparcels.add" android:targetPackage="pl.homelabs.multiparcels" android:targetClass="pl.homelabs.multiparcels.MainActivity"/>
+    </shortcut>
+    <shortcut android:shortcutId="refresh" android:shortcutShortLabel="@string/refresh" android:icon="@mipmap/ic_launcher">
+        <intent android:action="pl.homelabs.multiparcels.refresh" android:targetPackage="pl.homelabs.multiparcels" android:targetClass="pl.homelabs.multiparcels.MainActivity"/>
+    </shortcut>
+</shortcuts>

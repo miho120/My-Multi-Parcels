@@ -1,0 +1,385 @@
+import Foundation
+import ParcelAppCore
+import ParcelKit
+import Testing
+@testable import ParcelBridge
+
+/// Test through the same JSON boundary used by Android, including number conversions.
+/// No device credentials, live carrier accounts or network access are required.
+@ParcelStoreActor
+private final class Client {
+    let session = AndroidSession(transport: CarrierFixture())
+    var pro = false
+    var language = "pl"
+
+    @discardableResult
+    func send(_ op: String, _ args: Object = [:], expectsError: Bool = false) async throws -> Object {
+        var request = args
+        request["op"] = op
+        request["pro"] = pro
+        request["lang"] = language
+        let payload = try JSONSerialization.data(withJSONObject: request)
+        let raw = await session.request(String(decoding: payload, as: UTF8.self))
+        let result = try #require(JSONSerialization.jsonObject(with: Data(raw.utf8)) as? Object)
+        #expect((result["error"] != nil) == expectsError, "Unexpected result for \(op)")
+        return result
+    }
+}
+
+private extension Dictionary where Key == String, Value == Any {
+    func rows(_ key: String) -> [Object] { self[key] as? [Object] ?? [] }
+    func object(_ key: String) -> Object { self[key] as? Object ?? [:] }
+}
+
+@Suite(.serialized)
+@ParcelStoreActor
+struct BridgeTests {
+    @Test func profilesPersistWhileAccessComesFromBilling() async throws {
+        let client = Client()
+        let empty = try await client.send("init")
+        #expect(empty.bool("canAddProfile") && empty.rows("profiles").isEmpty)
+        let first = try await client.send("addProfile", ["phone": "+48 600 100 200", "alias": "Dom 📦"])
+        #expect(first.rows("profiles").first?.string("phone") == "600100200")
+        let blocked = try await client.send("addProfile", ["phone": "500300700"], expectsError: true)
+        #expect(blocked.bool("paywall") && blocked.rows("profiles").count == 1)
+        client.pro = true
+        let second = try await client.send("addProfile", ["phone": "500300700", "alias": "Firma"])
+        #expect(second.rows("profiles").count == 2)
+        let edited = try await client.send("editProfile", ["id": second.string("resultID"), "notifications": "off"])
+        let restored = try await Client().send("init", ["state": edited.string("state")])
+        #expect(restored.rows("profiles").first?.string("alias") == "Dom 📦")
+        let last = try #require(restored.rows("profiles").last)
+        #expect(!restored.bool("pro") && !last.bool("canUse") && last.string("notifications") == "off")
+    }
+
+    @Test func demoDataHasDetailsAndNeverOverwritesRealData() async throws {
+        let client = Client()
+        try await client.send("init")
+        try await client.send("addProfile", ["phone": "500555777"])
+        let demo = try await client.send("demo")
+        #expect(demo.bool("demo"))
+        #expect(demo.rows("profiles").count == 2)
+        let parcels = demo.rows("parcels")
+        let pickup = try #require(parcels.first { $0.string("qr").hasPrefix("P|") })
+        #expect(!pickup.rows("timeline").isEmpty && !pickup.rows("facts").isEmpty)
+        #expect(!pickup.string("code").isEmpty && !pickup.string("point").isEmpty)
+        #expect(!pickup.bool("canOpen"))
+        let changed = try await client.send("rename", ["id": pickup.string("id"), "name": "Demo"])
+        #expect(changed["state"] == nil)
+        let back = try await client.send("exitDemo")
+        #expect(back.rows("profiles").first?.string("phone") == "500555777")
+        #expect(!back.bool("demo") && !back.bool("pro") && back.rows("parcels").isEmpty)
+    }
+
+    @Test func manualParcelsAndListOrganization() async throws {
+        let client = Client()
+        try await client.send("init")
+        let number = "1Z999AA10123456784"
+        let detected = try await client.send("detect", ["number": number])
+        #expect(detected["candidates"] as? [String] == ["ups"])
+        let added = try await client.send("addParcel", ["number": number, "name": "Zwrot", "direction": "outgoing"])
+        let id = added.string("resultID")
+        #expect(added.object("prefs").string("direction") == "outgoing")
+        #expect(added.rows("parcels").first?.string("title") == "Zwrot")
+        try await client.send("addParcel", ["number": number], expectsError: true)
+        let grouped = try await client.send("prefs", ["sort": "name", "grouping": "carrier", "carriers": ["ups"]])
+        #expect(grouped.rows("sections").first?["rows"] as? [String] == [id])
+        let hidden = try await client.send("hide", ["id": id, "hidden": true])
+        #expect(hidden.rows("sections").isEmpty)
+        let visible = try await client.send("prefs", ["showHidden": true])
+        #expect(visible.rows("sections").count == 1)
+        let filtered = try await client.send("search", ["text": "XXXXXXXX"])
+        #expect(filtered.rows("sections").isEmpty)
+        let removed = try await client.send("removeParcel", ["id": id])
+        #expect(removed.rows("parcels").isEmpty)
+    }
+
+    @Test func sharePreviewAndPrivacy() async throws {
+        let client = Client()
+        try await client.send("init")
+        let demo = try await client.send("demo")
+        let pickup = try #require(demo.rows("parcels").first { $0.string("qr").hasPrefix("P|") })
+        let onlyTracking = try await client.send("share", ["id": pickup.string("id")])
+        #expect(onlyTracking.bool("hasCode") && onlyTracking.bool("hasPhone"))
+        for key in ["file", "text"] {
+            #expect(!onlyTracking.string(key).contains(pickup.string("code")))
+            #expect(!onlyTracking.string(key).contains("600100200"))
+        }
+        let codeOnly = try await client.send("share", ["id": pickup.string("id"), "includesPickupCode": true])
+        #expect(codeOnly.string("file").contains(pickup.string("code")))
+        #expect(!codeOnly.string("file").contains("600100200"))
+        let shared = try await client.send("share", ["id": pickup.string("id"), "includesPickupCode": true,
+                                                      "includesPhone": true])
+        try await client.send("exitDemo")
+        for key in ["link", "text", "file"] {
+            let preview = try await client.send("previewParcel", ["text": shared.string(key)])
+            #expect(preview.rows("parcels").isEmpty)
+            #expect(preview.object("preview").string("phone") == "600100200")
+            #expect(preview.object("preview").string("number") == pickup.string("number"))
+        }
+        let imported = try await client.send("importParcel", ["text": shared.string("text")])
+        #expect(imported.rows("profiles").isEmpty)
+        #expect(imported.string("resultID") == pickup.string("id"))
+        #expect(imported.rows("parcels").first?.string("code") == pickup.string("code"))
+        #expect(imported.rows("parcels").first?.bool("canOpen") == false)
+        try await client.send("openLocker", ["id": pickup.string("id")], expectsError: true)
+        try await client.send("importParcel", ["text": "not a parcel"], expectsError: true)
+    }
+
+    @Test func placesAndDeadlinePlansTrackProAndNotificationChanges() async throws {
+        let client = Client()
+        try await client.send("init")
+        let first: Object = ["name": "Dom", "lat": 52.22, "lon": 21.01, "radius": 300]
+        let second: Object = ["name": "Firma", "lat": 52.21, "lon": 21.01, "radius": 100]
+        let saved = try await client.send("savePlace", first)
+        #expect(saved.rows("places").count == 1)
+        let denied = try await client.send("savePlace", second, expectsError: true)
+        #expect(denied.bool("paywall"))
+        client.pro = true
+        try await client.send("savePlace", second)
+        try await client.send("settings", ["homeReminderEnabled": true, "nearPickupReminderEnabled": true])
+        let delivery = SharedParcel(carrier: .inpost, number: "620012345678901234567890", status: .readyForPickup,
+                                    pickupDeadline: Date().addingTimeInterval(86_400),
+                                    pickupPoint: PickupPoint(name: "Test", location: GeoPoint(latitude: 52.20, longitude: 21.01)),
+                                    sharedAt: Date())
+        let file = String(decoding: try ParcelShareCodec.encode(delivery), as: UTF8.self)
+        let plans = try await client.send("importParcel", ["text": file])
+        #expect(plans.rows("regions").count == 3 && plans.rows("reminders").count == 1)
+        client.pro = false
+        let limited = try await client.send("snapshot")
+        #expect(limited.rows("regions").count == 2 && limited.rows("places").count == 2)
+        let muted = try await client.send("parcelNotifications", ["id": delivery.id, "notifications": "off"])
+        #expect(muted.rows("regions").isEmpty && muted.rows("reminders").isEmpty)
+    }
+
+    @Test func webHandoffMatchesRequestAndDoesNotBlockIO() async throws {
+        let client = Client()
+        try await client.send("init")
+        let item = try await client.send("addParcel", ["carrier": "ups", "number": "1Z999AA10123456784"])
+        let pending = try await client.send("refreshParcel", ["id": item.string("resultID")])
+        let capture = pending.object("webCapture")
+        let id = try #require(capture["id"] as? String)
+        #expect(capture.string("pageURL").hasPrefix("https://www.ups.com/"))
+        let stale = try await client.send("webResult", ["id": "stale", "unavailable": true])
+        #expect(stale.object("webCapture").string("id") == id)
+        let response = #"{"trackDetails":[{"packageStatus":"Delivered","packageStatusType":"D"}]}"#
+        let done = try await client.send("webResult", ["id": id, "status": 200, "body": response])
+        #expect(done["webCapture"] == nil)
+        #expect(done.rows("parcels").first?.string("status") == "delivered")
+    }
+
+    @Test func backgroundTrackingNeverAsksForWebView() async throws {
+        let client = Client()
+        try await client.send("init")
+        try await client.send("addParcel", ["carrier": "ups", "number": "1Z999AA10123456784"])
+        let result = try await client.send("refresh", ["reason": "background"])
+        #expect(result["webCapture"] == nil)
+        let active = try await client.send("refresh", ["reason": "appOpened"])
+        let id = try #require(active.object("webCapture")["id"] as? String)
+        let deferred = try await client.send("webResult", ["id": id, "unavailable": true])
+        #expect(deferred["webCapture"] == nil)
+    }
+
+    @Test func loginSessionRenewalAndRemoval() async throws {
+        let client = Client()
+        try await client.send("init")
+        let profile = try await client.send("addProfile", ["phone": "500500500"])
+        let profileID = profile.string("resultID")
+        let begin = try await client.send("loginBegin", ["profileID": profileID, "carrier": "dpd"])
+        let attempt = begin.object("login").string("id")
+        try await client.send("loginSMS", ["id": attempt])
+        let login = try await client.send("loginConfirm", ["id": attempt, "code": "123456"])
+        let id = login.string("accountID")
+        #expect(id != attempt && !id.isEmpty)
+        let fetched = try await client.send("refreshAccount", ["id": id])
+        #expect(fetched.rows("parcels").first?.string("status") == "outForDelivery")
+        #expect(fetched.rows("notifications").isEmpty)
+        let change = try await client.send("refreshAccount", ["id": id])
+        #expect(change.rows("parcels").first?.string("status") == "delivered")
+        #expect(change.rows("notifications").count == 1)
+        let next = try await client.send("snapshot")
+        #expect(next.rows("notifications").isEmpty)
+        let export = try await client.send("export")
+        #expect(!export.string("config").contains("FIXTURE_TOKEN"))
+        let restored = try await Client().send("init", ["state": change.string("state")])
+        #expect(restored.rows("accounts").first?.string("state") == "active")
+        let logout = try await client.send("removeAccount", ["id": id])
+        #expect(logout.rows("accounts").isEmpty && logout.rows("parcels").isEmpty)
+    }
+
+    @Test func webLoginRequestsAreEphemeral() async throws {
+        let client = Client()
+        try await client.send("init")
+        let profile = try await client.send("addProfile", ["phone": "600700800"])
+        let profileID = profile.string("resultID")
+        for carrier in ["inpost", "pocztex", "gls", "allegro"] {
+            let result = try await client.send("loginBegin", ["carrier": carrier, "profileID": profileID])
+            let request = result.object("login")
+            #expect(request.string("startURL").hasPrefix("https://"))
+            #expect(!request.string(carrier == "allegro" ? "cookieName" : "callbackPrefix").isEmpty)
+            #expect(result["state"] == nil)
+            try await client.send("loginCancel", ["id": request.string("id")])
+            try await client.send("loginWeb", ["id": request.string("id"), "url": "https://example.org"], expectsError: true)
+        }
+    }
+
+    @Test func configuredKeysStayOutOfPublicExportsAndDemo() async throws {
+        let client = Client()
+        try await client.send("init")
+        try await client.send("addProfile", ["phone": "500700800"])
+        let saved = try await client.send("apiKeys", ["dhlAPIKey": "LOCAL_SECRET"])
+        #expect(saved.object("configuredKeys").bool("dhl"))
+        let exported = try await client.send("export")
+        #expect(!exported.string("config").contains("LOCAL_SECRET"))
+        #expect(exported["state"] == nil)
+        let demo = try await client.send("demo")
+        #expect(!demo.object("configuredKeys").bool("dhl"))
+        try await client.send("exitDemo")
+        let cleared = try await client.send("erase")
+        #expect(!cleared.object("configuredKeys").bool("dhl") && cleared.rows("profiles").isEmpty)
+        let other = Client()
+        try await other.send("init")
+        let merged = try await other.send("import", ["config": exported.string("config")])
+        #expect(merged.rows("profiles").count == 1 && !merged.object("configuredKeys").bool("dhl"))
+    }
+
+    @Test func corruptVaultIsNotReplacedByEmptyData() async throws {
+        let client = Client()
+        let result = try await client.send("init", ["state": "not base64"], expectsError: true)
+        #expect(result.bool("fatal") && result["state"] == nil)
+        let next = try await client.send("snapshot", expectsError: true)
+        #expect(next.bool("fatal") && next["state"] == nil)
+    }
+}
+
+/// A fake transport exercises the normal DPD flow without sending an SMS.
+private actor CarrierFixture: HTTPTransport {
+    private var received = 0
+
+    func send(_ request: HTTPRequest) async throws -> HTTPResponse {
+        let path = request.url.path
+        let text: String
+        switch path {
+        case "/api/phone-verifications/500500500": text = "{}"
+        case "/api/users": text = #"{"code":"test"}"#
+        case "/auth/realms/DPD/protocol/openid-connect/token":
+            text = #"{"access_token":"FIXTURE_TOKEN","refresh_token":"FIXTURE_REFRESH","expires_in":3600}"#
+        case "/mdupackageservices/api/v1/packages":
+            guard request.url.query == "userContext=RECEIVER" else {
+                return HTTPResponse(status: 200, url: request.url, body: Data("[]".utf8))
+            }
+            received += 1
+            let status = received == 1 ? "HANDED_OVER_FOR_DELIVERY" : "DELIVERED"
+            text = #"[{"waybill":"0123456789123D","status":"\#(status)"}]"#
+        case "/mdupackageservices/api/v1/packages/0123456789123D": text = "{}"
+        default:
+            Issue.record("Unexpected request to fixture")
+            throw HTTPError.transport("fixture")
+        }
+        return HTTPResponse(status: 200, url: request.url, body: Data(text.utf8))
+    }
+}
+
+extension BridgeTests {
+    @Test func delayedWorkerRechecksExpiryAndMute() async throws {
+        let client = Client()
+        try await client.send("init")
+        let fireDate = Date().timeIntervalSince1970.rounded(.down) - 60
+        let parcel = SharedParcel(carrier: .inpost, number: "620012345678901234567890", status: .readyForPickup,
+                                  pickupDeadline: Date(timeIntervalSince1970: fireDate + 6 * 3600), sharedAt: Date())
+        let file = String(decoding: try ParcelShareCodec.encode(parcel), as: UTF8.self)
+        try await client.send("importParcel", ["text": file])
+        let due = try await client.send("due", ["date": fireDate * 1000])
+        let notification = try #require(due.rows("due").first)
+        #expect(notification.string("parcelID") == parcel.id)
+        let matching: Object = ["date": fireDate * 1000, "id": notification.string("id")]
+        let wrong = try await client.send("due", ["date": fireDate * 1000, "id": "stale"])
+        #expect(wrong.rows("due").isEmpty)
+        let right = try await client.send("due", matching)
+        #expect(right.rows("due").count == 1)
+        try await client.send("parcelNotifications", ["id": parcel.id, "notifications": "off"])
+        let muted = try await client.send("due", matching)
+        #expect(muted.rows("due").isEmpty)
+        try await client.send("parcelNotifications", ["id": parcel.id, "notifications": "on"])
+        let expired = SharedParcel(carrier: .dpd, number: "0000123456789U", status: .readyForPickup,
+                                   pickupDeadline: Date(timeIntervalSince1970: fireDate), sharedAt: Date())
+        let oldFile = String(decoding: try ParcelShareCodec.encode(expired), as: UTF8.self)
+        try await client.send("importParcel", ["text": oldFile])
+        let stale = try await client.send("due", ["date": (fireDate - 6 * 3600) * 1000])
+        #expect(stale.rows("due").isEmpty)
+    }
+
+    @Test func pendingWebRequestsRunInOrder() async throws {
+        let client = Client()
+        try await client.send("init")
+        let first = try await client.send("addParcel", ["carrier": "ups", "number": "1Z999AA10123456784"])
+        let active = try await client.send("refreshParcel", ["id": first.string("resultID")])
+        let firstID = try #require(active.object("webCapture")["id"] as? String)
+        let second = try await client.send("addParcel", ["carrier": "ups", "number": "1Z999AA10123456785"])
+        let waiting = try await client.send("refreshParcel", ["id": second.string("resultID")])
+        #expect(waiting.object("webCapture").string("id") == firstID)
+        let next = try await client.send("webResult", ["id": firstID, "unavailable": true])
+        let secondID = try #require(next.object("webCapture")["id"] as? String)
+        #expect(secondID != firstID)
+        let complete = try await client.send("webResult", ["id": secondID, "unavailable": true])
+        #expect(complete["webCapture"] == nil)
+    }
+}
+
+extension BridgeTests {
+    @Test func freeIntegrationLimitSurvivesConfigImport() async throws {
+        let client = Client()
+        try await client.send("init")
+        // Import a valid version-1 backup with exactly three integrations.
+        struct Backup: Encodable {
+            let version = 1
+            let exportedAt = Date()
+            var config = SyncedConfig()
+        }
+        let profile = PhoneProfile(phone: "500500500", alias: "Dom", colorHex: "#2255AA", sortIndex: 0)
+        var file = Backup()
+        file.config.profiles.upsert(profile, at: Date())
+        for carrier in [Carrier.inpost, .dpd, .dhl] {
+            let account = CarrierAccount(carrier: carrier, profileID: profile.id, login: profile.phone, createdAt: Date())
+            file.config.accounts.upsert(account, at: Date())
+        }
+        let json = String(decoding: try AppJSON.encode(file), as: UTF8.self)
+        let imported = try await client.send("import", ["config": json])
+        #expect(imported.rows("profiles").first?.bool("canAddIntegration") == false)
+        #expect(imported.rows("accounts").allSatisfy { $0.string("state") == "needsLogin" })
+        let request: Object = ["profileID": profile.id, "carrier": "gls"]
+        let denied = try await client.send("loginBegin", request, expectsError: true)
+        #expect(denied.bool("paywall") && denied["login"] == nil)
+        client.pro = true
+        let permitted = try await client.send("loginBegin", request)
+        #expect(!permitted.object("login").string("startURL").isEmpty)
+        client.pro = false
+        let renew: Object = ["profileID": profile.id, "carrier": "dpd"]
+        let previous = try await client.send("loginBegin", renew)
+        let current = try await client.send("loginBegin", renew)
+        let oldID = previous.object("login").string("id")
+        let currentID = current.object("login").string("id")
+        #expect(oldID != currentID)
+        try await client.send("loginCancel", ["id": oldID])
+        try await client.send("loginSMS", ["id": currentID])
+        file.config.profiles.items.append(profile)
+        let duplicate = String(decoding: try AppJSON.encode(file), as: UTF8.self)
+        let rejected = try await client.send("import", ["config": duplicate], expectsError: true)
+        #expect(rejected.rows("profiles").count == 1 && rejected["state"] == nil)
+    }
+
+    @Test func allLocalesKeepStableParcelIDsAndLocalizedText() async throws {
+        let client = Client()
+        try await client.send("init")
+        let added = try await client.send("addParcel", ["carrier": "other", "number": "ABC123456"])
+        let id = added.string("resultID")
+        for language in AppLanguage.allCases {
+            client.language = language.rawValue
+            let localized = try await client.send("snapshot")
+            let item = try #require(localized.rows("parcels").first)
+            #expect(item.string("id") == id)
+            #expect(item.string("carrierName") == (L10n.translation(of: "Inny", in: language) ?? "Inny"))
+            #expect(!item.string("codeLabel").isEmpty && !item.string("statusText").isEmpty)
+        }
+    }
+}

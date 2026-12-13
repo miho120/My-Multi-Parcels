@@ -1,0 +1,162 @@
+"""Offline checks for the exact Play operations used by CI. No Google credentials needed."""
+
+from copy import deepcopy
+from datetime import datetime, timezone
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import Mock, patch
+from zipfile import ZipFile
+
+import catalog
+import play
+
+
+class PriceTests(unittest.TestCase):
+    def setUp(self):
+        self.launch = datetime(2027, 1, 31, 22, 59, tzinfo=timezone.utc)
+        self.standard = datetime(2027, 1, 31, 23, 0, tzinfo=timezone.utc)
+        self.plans = [dict(catalog.plan(k, False), state="ACTIVE") for k in catalog.PLANS]
+
+    def test_exact_warsaw_cutoff_and_preserved_settings(self):
+        self.plans[0]["autoRenewingBasePlanType"]["gracePeriodDuration"] = "P3D"
+        api = Mock()
+        catalog.configure(api, {}, prices_only=True, now=self.launch)
+        api.assert_not_called()
+        api.side_effect = [
+            {"basePlans": self.plans},
+            {"regionVersion": {"version": "2026/01"}},
+            {"basePlans": [dict(catalog.plan(k, True), state="ACTIVE") for k in catalog.PLANS]},
+        ]
+        catalog.configure(api, {}, prices_only=True, now=self.standard)
+        self.assertEqual(len(api.mock_calls), 3)
+        method, path, body = api.call_args.args
+        self.assertEqual((method, path), ("PATCH", "subscriptions/multiparcels_pro"))
+        self.assertEqual(api.call_args.kwargs["query"], {"updateMask": "basePlans", "regionsVersion.version": "2026/01"})
+        self.assertEqual([p["regionalConfigs"][0]["price"] for p in body["basePlans"]],
+                         [catalog.price(9), catalog.price(59)])
+        self.assertEqual(body["basePlans"][0]["autoRenewingBasePlanType"]["gracePeriodDuration"], "P3D")
+        self.assertNotIn("state", body["basePlans"][0])
+        self.assertEqual(self.plans[0]["regionalConfigs"][0]["price"], catalog.price(5))
+
+    def test_existing_prices_left_alone(self):
+        api = Mock(side_effect=[
+            {"basePlans": catalog.check_or_update(self.plans, True)},
+            {"regionVersion": {"version": "r"}},
+        ])
+        catalog.configure(api, {}, prices_only=True, now=self.standard)
+        self.assertEqual(len(api.mock_calls), 2)
+
+    def test_catalog_only_one_shared_trial(self):
+        plans = [dict(p, state="DRAFT") for p in self.plans]
+        api = Mock(side_effect=[
+            None, {"regionVersion": {"version": "r"}}, {"basePlans": plans},
+            {}, None, dict(catalog.trial("monthly"), state="DRAFT"), {"state": "ACTIVE"},
+            {}, None, dict(catalog.trial("annual"), state="DRAFT"), {"state": "ACTIVE"},
+        ])
+        catalog.configure(api, play.listings(), now=self.launch)
+        offer_payloads = [x.args[2] for x in api.call_args_list if x.args[1].endswith("/offers")]
+        self.assertEqual([p["offerId"] for p in offer_payloads], ["trial-monthly", "trial-annual"])
+        for p in offer_payloads:
+            self.assertEqual(p["targeting"]["acquisitionRule"]["scope"], {"thisSubscription": {}})
+            self.assertEqual(p["phases"], [{"duration": "P14D", "recurrenceCount": 1,
+                                             "regionalConfigs": [{"regionCode": "PL", "free": {}}]}])
+
+    def test_rejects_unmanaged_prices_and_different_offers(self):
+        for mutation in ({"state": "INACTIVE"}, {"basePlanId": "lifetime"},
+                         {"regionalConfigs": [{"newSubscriberAvailability": True, "regionCode": "PL",
+                                               "price": catalog.price(1)}]}):
+            current = deepcopy(self.plans)
+            current[0].update(mutation)
+            with self.assertRaises(ValueError):
+                catalog.check_or_update(current, True)
+        expected = catalog.trial("monthly")
+        for mutation in ({"targeting": {}}, {"state": "INACTIVE"}, {"phases": []}):
+            changed = dict(expected, state="ACTIVE")
+            changed.update(mutation)
+            with self.assertRaises(ValueError):
+                catalog.verify_trial(changed, expected)
+
+
+class ReleaseTests(unittest.TestCase):
+    def setUp(self):
+        work = TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.root = Path(work.name)
+        self.file = self.root / "app.aab"
+        with ZipFile(self.file, "w") as archive:
+            archive.writestr("base/manifest/AndroidManifest.xml", b"fixture")
+            archive.writestr("META-INF/UPLOAD.RSA", b"signature placeholder")
+        self.metadata = {"versionCode": 7, "sha256": sha256(self.file.read_bytes()).hexdigest()}
+
+    def test_requires_a_single_signed_bundle(self):
+        self.assertEqual(play.signed_bundle(self.root), self.file)
+        other = self.root / "unsigned.aab"
+        with ZipFile(other, "w") as archive:
+            archive.writestr("base/manifest/AndroidManifest.xml", b"fixture")
+        with self.assertRaises(ValueError):
+            play.signed_bundle(self.root)
+        self.file.unlink()
+        with self.assertRaises(ValueError):
+            play.signed_bundle(self.root)
+
+    def test_only_internal_track_updated(self):
+        api = Mock(side_effect=[{"id": "a"}, {}, {}, self.metadata, {}, {}, {}])
+        play.publish(api, "internal", play.listings(), bundle=self.file)
+        self.assertEqual([c.args[:2] for c in api.call_args_list], [
+            ("POST", "edits"), ("GET", "edits/a/tracks/internal"), ("GET", "edits/a/bundles"),
+            ("POST", "edits/a/bundles"), ("PUT", "edits/a/tracks/internal"),
+            ("POST", "edits/a:validate"), ("POST", "edits/a:commit"),
+        ])
+        release = api.call_args_list[4].args[2]["releases"][0]
+        self.assertEqual(release["status"], "completed")
+        self.assertEqual(release["versionCodes"], ["7"])
+        self.assertEqual(api.call_args.kwargs["query"]["changesInReviewBehavior"], "ERROR_IF_IN_REVIEW")
+
+    def test_existing_bundle_reused_without_duplicate_upload(self):
+        api = Mock(side_effect=[{"id": "b"}, {}, {"bundles": [self.metadata]}, {}, {}, {}])
+        with patch.object(play, "update_page"):
+            play.publish(api, "draft", play.listings(), bundle=self.file)
+        self.assertEqual(api.call_args_list[3].args[2]["releases"][0]["status"], "draft")
+        self.assertEqual(api.call_args.kwargs["query"]["changesNotSentForReview"], "true")
+
+    def test_refuse_rollback_without_committing(self):
+        api = Mock(side_effect=[{"id": "c"}, {"releases": [{"versionCodes": ["8"], "status": "completed"}]},
+                                {"bundles": [self.metadata]}, {}])
+        with self.assertRaises(ValueError):
+            play.publish(api, "internal", play.listings(), bundle=self.file)
+        api.assert_called_with("DELETE", "edits/c")
+
+    def test_unknown_mode_rejected_before_credentials_used(self):
+        api = Mock()
+        with self.assertRaises(ValueError):
+            play.publish(api, "production", play.listings())
+        api.assert_not_called()
+
+    def test_invalid_images_stop_edit(self):
+        api = Mock(side_effect=[{"id": "d"}, {"defaultLanguage": "pl-PL"}, {}, None, {},
+                                {"images": []}, {}, {"images": []}, {}])
+        (self.root / "icon.png").write_bytes(b"fixture")
+        with self.assertRaises(ValueError):
+            play.publish(api, "listing", play.listings(), assets=self.root)
+        api.assert_called_with("DELETE", "edits/d")
+        self.assertFalse(any(c.args[1].endswith(":commit") for c in api.call_args_list))
+
+    def test_unchanged_gallery_skips_upload(self):
+        path = self.root / "test.png"
+        path.write_bytes(b"fixture")
+        api = Mock(return_value={"images": [{"sha256": sha256(path.read_bytes()).hexdigest()}]})
+        play.image_set(api, "images", [path])
+        api.assert_called_once_with("GET", "images")
+
+    def test_locales_and_policy(self):
+        self.assertEqual(set(play.listings()), {"pl-PL", "en-US"})
+        for name in ("terms", "privacy", "support"):
+            page = (play.SITE / f"{name}.html").read_text()
+            self.assertIn(f'href="{play.URL}/{name}.html"', page)
+            self.assertNotIn("<script", page.lower())
+
+
+if __name__ == "__main__":
+    unittest.main()

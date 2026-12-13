@@ -1,0 +1,19 @@
+Track packages from different carriers in Poland in one place. On your way home, see what’s waiting at the locker. At pickup, open the code without searching through messages from the courier.
+
+Where is my parcel?
+
+Link a carrier account to add new parcels automatically or type in a tracking number and choose a carrier. Switch to outgoing parcels to follow a return on its way back to the store.
+
+Open a shipment for its tracking history and pickup address. When the carrier provides a pickup code, you’ll find it with the parcel. On a wide tablet screen, browse the list and the selected parcel side by side.
+
+Pickup reminders
+
+Turn on notifications for status changes and approaching pickup deadlines. You can also get a reminder when you’re near the pickup point or a place you’ve saved. These reminders require background location access and depend on available carrier data and your device settings.
+
+More phone numbers and places
+
+Use one phone number and up to three carrier accounts for free. Pickup point reminders and one saved place are included. With Multi Parcels Pro, you can add more phone numbers and carrier accounts and save up to eight places.
+
+Pro is optional. Eligible users can try it free for 14 days. After the trial, Google Play charges the monthly or annual rate for the plan you select. To avoid the next charge, cancel in Google Play before the trial or current billing period ends.
+
+Multi Parcels is an independent app. Available features and data vary by carrier. The app connects directly to the services you choose. Home Labs does not run a server storing your parcels.

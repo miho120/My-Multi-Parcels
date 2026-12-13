@@ -1,0 +1,100 @@
+# Android and ParcelBridge
+
+`ParcelApplication.execute` in Kotlin serializes calls on an IO worker. Each call to
+`NativeBridge.request` exchanges UTF-8 JSON bytes. Arguments go at the top level
+alongside `op`, `lang` (language code) and `pro` (the entitlement from Play).
+All timestamps are Unix milliseconds.
+
+Each valid request returns a full snapshot and optional command-specific fields.
+A command error sets `error` to a user-facing message. A Pro boundary also sets
+`paywall`. If `fatal` is true the private data could not be restored or the
+message could not be decoded. Keep the existing file intact and stop using the
+session until initialization succeeds.
+
+`state` contains opaque base64 including account secrets. When it appears, Kotlin
+encrypts it with Android Keystore and writes it atomically under `noBackupFilesDir`
+before exposing the snapshot. Never log bridge messages. Use `export` for the
+separate configuration file compatible with iOS.
+
+## Snapshot
+
+Optional fields are marked with `?`. Arrays are marked with `[]`.
+
+| Keys | Value |
+|---|---|
+| `demo`, `pro`, `canAddProfile`, `canAddPlace` | Boolean values |
+| `lastRefresh?`, `badge`, `accountsBadge`, `hiddenCount` | Refresh time and counts |
+| `settings`, `prefs`, `search` | [AppSettings and ListPreferences](../Packages/ParcelKit/Sources/ParcelAppCore/Models/AppModels.swift), plus local `settings.boostBrightness` and search text |
+| `configuredKeys` | Boolean fields `dhl`, `ups`, `fedex` |
+| `profiles[]` | id, phone, alias, displayName, colorHex, isEnabled, notifications, canUse, canAddIntegration |
+| `accounts[]` | id, carrier, profileID, login, isEnabled, state, statusText, count, canUse, lastError?, lastSuccess? |
+| `places[]` | id, name, label?, lat, lon, radius, canUse |
+| `log[]` | id, date, carrier?, title, message, isError, durationMs |
+| `notifications[]` | Immediate alert with id, title, body, subtitle?, parcelID? |
+| `reminders[]`, `regions[]` | Same alert fields with fireDate for deadlines or lat, lon, radius for geofences |
+| `sections[]` | id, title, collapsed, rows[] containing parcel IDs |
+| `scopeCounts`, `directionCounts` | Count by enum value |
+| `parcels[]` | All parcels, including hidden and sent, each with fields listed below |
+| `activeLockerID?` | Parcel ID whose remote opening still needs attention |
+
+Each parcel includes id, carrier, carrierName, title, number, status, statusText,
+direction, stage, manual, hidden, unread, urgent, notifications, profileID?,
+timeText?, etaLabel?, deadline?, deadlineText?, countdownStart?, fraction?, heat?,
+code?, qr?, codeLabel, point?, address?, lat?, lon?, hint?, url?, canOpen,
+needsCarrierSite and summary?. Nested lists are `tags` (id, name, colorHex),
+`facts` (label, value), `timeline` (title, detail?, place?, day?, time?) and
+`route` (name, lat, lon, role).
+
+Use the raw enum values from [Carrier](../Packages/ParcelKit/Sources/ParcelKit/Models/Carrier.swift)
+and [Parcel](../Packages/ParcelKit/Sources/ParcelKit/Models/Parcel.swift).
+Notification overrides are `inherit`, `on` or `off`.
+
+## Commands
+
+Each command below starts with the `op` value, followed by any other root keys.
+When an item is created, its ID is returned in `resultID`.
+
+| Area | Requests |
+|---|---|
+| Lifecycle | `init state?` once at process start, `snapshot`, `demo`, `exitDemo`, `erase` |
+| Data | `export` returns the JSON string `config`, `import config`, `clearLog` |
+| Options | `settings`, `prefs`, `apiKeys` accept only the fields to change at the root. API key names are dhlAPIKey, upsClientID, upsClientSecret, fedexClientID, fedexClientSecret |
+| Places | `savePlace id? name label? lat lon radius`, `removePlace id` |
+| Profiles | `addProfile phone alias colorHex? notifications?`, `editProfile id phone? alias? colorHex? notifications?`, `enableProfile id enabled`, `deleteProfile id` |
+| Integrations | `enableAccount id enabled`, `removeAccount id`, `refreshAccount id` |
+| Refresh | `refresh reason?` with manual, appOpened, background, foreground or shortcut, `refreshParcel id` |
+| Add | `detect number` returns `candidates[]`, `addParcel carrier number direction name? profileID?` |
+| Edit | `removeParcel id`, `assign id profileID?`, `rename id name`, `hide id hidden`, `parcelNotifications id notifications` |
+| List | `search text`, `toggleSection id`, `clearFilters`, `seen id`, `seenAll` |
+
+### Sign-in and tracking
+
+`loginBegin profileID carrier accountID?` returns `login` with an ephemeral id,
+startURL?, callbackPrefix?, cookieName? and cookieDomain?. Pass this attempt ID
+to `loginSMS id`, `loginConfirm id code`, `loginWeb id url`, `loginCookie id cookie`
+(raw value) or `loginCancel id`. Successful completion returns `accountID`.
+Refresh the account separately.
+
+`webCapture` in a snapshot requests foreground WebView tracking. It contains id,
+pageURL, responseMarker and timeout in seconds. Call `webResult id status body`
+with the UTF-8 response text or `webResult id unavailable` with unavailable set
+to true. The response can contain the next request.
+
+### Sharing
+
+`share id includesPickupCode includesPhone` returns link, text, file (UTF-8
+.mmparcel string), fileName, hasCode, hasQR and hasPhone. The carrier QR can
+itself contain the phone number, so it requires both opt-ins. `previewParcel text`
+returns `preview` with carrier, number, name? and phone?. `importParcel text`
+accepts the same link, message or file contents after confirmation.
+
+### Reminders and remote opening
+
+At a geofence event, match the opaque region ID against the latest snapshot.
+`due date id?` revalidates the current pickup reminders at the original planned
+time and returns `due[]`. Display only these fresh notifications.
+
+`openLocker id confirmed lat lon accuracy date` requires explicit confirmation
+and a fresh device location. `closeLocker id` checks the door after the user
+closes it. The response includes `locker` with phase (open, notClosed, finished
+or failed), message?, position? and name?.
