@@ -1,3 +1,7 @@
+import java.security.KeyFactory
+import java.security.spec.X509EncodedKeySpec
+import java.util.Base64
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -33,8 +37,15 @@ android {
         versionCode = System.getenv("ANDROID_VERSION_CODE")?.toInt() ?: 1
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        val licenseKey = System.getenv("PLAY_LICENSE_KEY").orEmpty().trim()
-        require(licenseKey.matches(Regex("[a-zA-Z0-9+/=]*")))
+        val licenseKey = System.getenv("PLAY_LICENSE_KEY").orEmpty().filterNot { it.isWhitespace() }
+        if (licenseKey.isNotEmpty()) {
+            require(runCatching {
+                KeyFactory.getInstance("RSA").generatePublic(X509EncodedKeySpec(Base64.getDecoder().decode(licenseKey)))
+            }.isSuccess) { "PLAY_LICENSE_KEY must be the Base64 encoded RSA public key from Google Play Licensing." }
+            logger.lifecycle("Google Play license key: valid RSA public key")
+        } else {
+            logger.lifecycle("Google Play license key: absent (first build or local testing)")
+        }
         buildConfigField("String", "PLAY_LICENSE_KEY", "\"$licenseKey\"")
         buildConfigField("boolean", "ANDROID_AUTO", (System.getenv("ANDROID_AUTO") == "true").toString())
     }

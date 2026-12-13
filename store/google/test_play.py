@@ -149,6 +149,39 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(api.call_args_list[3].args[2]["releases"][0]["status"], "draft")
         self.assertEqual(api.call_args.kwargs["query"]["changesNotSentForReview"], "true")
 
+    def test_explicit_review_consent_does_not_promote_a_draft(self):
+        live = {"versionCodes": ["6"], "status": "completed"}
+        api = Mock(side_effect=[{"id": "b"}, {"releases": [live]}, {"bundles": [self.metadata]}, {}, {}, {}])
+        with patch.object(play, "update_page"):
+            play.publish(api, "draft", play.listings(), bundle=self.file, allow_review=True)
+        releases = api.call_args_list[3].args[2]["releases"]
+        self.assertEqual(releases[0], live)
+        self.assertEqual(releases[1]["status"], "draft")
+        self.assertEqual(api.call_args.kwargs["query"], {"changesInReviewBehavior": "ERROR_IF_IN_REVIEW"})
+
+    def test_listing_with_consent_never_touches_tracks(self):
+        api = Mock(side_effect=[{"id": "a"}, {}, {}])
+        with patch.object(play, "update_page"):
+            play.publish(api, "listing", play.listings(), allow_review=True)
+        self.assertEqual([c.args[1] for c in api.call_args_list], ["edits", "edits/a:validate", "edits/a:commit"])
+        self.assertEqual(api.call_args.kwargs["query"], {"changesInReviewBehavior": "ERROR_IF_IN_REVIEW"})
+
+    def test_automatic_review_error_is_not_retried_without_consent(self):
+        failure = RuntimeError("400 Changes are sent for review automatically. The query parameter changesNotSentForReview must not be set.")
+        api = Mock(side_effect=[{"id": "a"}, {}, failure, {}])
+        with patch.object(play, "update_page"), self.assertRaisesRegex(RuntimeError, "allow_review"):
+            play.publish(api, "listing", play.listings())
+        self.assertEqual([c.args[1] for c in api.call_args_list],
+                         ["edits", "edits/a:validate", "edits/a:commit", "edits/a"])
+        self.assertEqual(api.call_args_list[2].kwargs["query"]["changesNotSentForReview"], "true")
+        api.assert_called_with("DELETE", "edits/a")
+
+    def test_review_consent_rejected_for_internal(self):
+        api = Mock()
+        with self.assertRaises(ValueError):
+            play.publish(api, "internal", play.listings(), bundle=self.file, allow_review=True)
+        api.assert_not_called()
+
     def test_refuse_rollback_without_committing(self):
         api = Mock(side_effect=[{"id": "c"}, {"releases": [{"versionCodes": ["8"], "status": "completed"}]},
                                 {"bundles": [self.metadata]}, {}])

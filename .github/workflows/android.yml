@@ -67,7 +67,7 @@ jobs:
     outputs:
       signed: ${{ steps.signing.outputs.signed }}
     env:
-      PLAY_LICENSE_KEY: ${{ vars.PLAY_LICENSE_KEY }}
+      PLAY_LICENSE_KEY: ${{ vars.PLAY_LICENSE_KEY || (github.ref == 'refs/heads/main' && secrets.PLAY_LICENSE_KEY) || '' }}
       ANDROID_AUTO: ${{ vars.ANDROID_AUTO }}
       ANDROID_VERSION_CODE: ${{ github.run_number }}
     steps:
@@ -201,7 +201,9 @@ jobs:
           if-no-files-found: error
   publish:
     needs: [build, devices]
-    if: github.ref == 'refs/heads/main' && vars.GOOGLE_PLAY_ENABLED == 'true' && needs.build.outputs.signed == 'true'
+    if: >-
+      github.ref == 'refs/heads/main' && vars.GOOGLE_PLAY_ENABLED == 'true' &&
+      needs.build.outputs.signed == 'true' && !contains(github.event.head_commit.message, '[play-check]')
     permissions:
       contents: read
       actions: read
