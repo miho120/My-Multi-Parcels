@@ -213,7 +213,6 @@
     "Klucze API": "API võtmed",
     "Klucze API — opcjonalnie": "API võtmed - valikuline",
     "Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.": "Võtmeid hoitakse ainult selle seadme võtmehoidjas.",
-    "Kod %@": "Kood %@",
     "Kod QR": "QR-kood",
     "Kod QR z udostępnianą paczką": "Jagatava paki QR-kood",
     "Kod nadania": "Saatmiskood",
@@ -1015,7 +1014,17 @@
     "Oferta na start": "Tutvumispakkumine",
     "Do %@ dla nowych subskrybentów.": "Uutele tellijatele kuni %@.",
     "Zachowasz tę cenę przy kolejnych odnowieniach.": "See hind jääb kehtima ka tellimuse pikenemisel.",
-    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Pakkumine on muutunud. Vaata tingimused üle ja vali pakett uuesti."
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Pakkumine on muutunud. Vaata tingimused üle ja vali pakett uuesti.",
+    "Przesuń pinezkę": "Liiguta nööpnõela",
+    "Na północ o %@": "%@ põhja poole",
+    "Na południe o %@": "%@ lõuna poole",
+    "Na wschód o %@": "%@ ida poole",
+    "Na zachód o %@": "%@ lääne poole",
+    "Przybliż mapę": "Suumi kaarti lähemale",
+    "Oddal mapę": "Suumi kaarti kaugemale",
+    "Skopiowano": "Kopeeritud",
+    "Kopiuj": "Kopeeri",
+    "Maksymalna jasność": "Maksimaalne heledus"
   },
   "plurals": {
     "accounts": {

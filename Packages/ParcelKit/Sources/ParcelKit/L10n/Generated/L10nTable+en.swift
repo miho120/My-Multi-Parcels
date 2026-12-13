@@ -462,8 +462,6 @@ Klucze API — opcjonalnie
 API keys - optional
 Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
 Keys are stored only in this device’s keychain.
-Kod %@
-Code %@
 Kod QR
 QR code
 Kod QR z udostępnianą paczką
@@ -500,6 +498,8 @@ Konto przewoźnika
 Carrier account
 Kopia w pliku
 Backup to file
+Kopiuj
+Copy
 Kopiuj adres e-mail
 Copy email address
 Kopiuj kod
@@ -564,6 +564,8 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
 Location is blocked by this device’s restrictions
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.
 Location is blocked by this device’s restrictions. Use the pickup code on the parcel locker screen.
+Maksymalna jasność
+Maximum brightness
 Mapa trasy w szczegółach
 Route map in details
 Mapy Apple
@@ -592,6 +594,14 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 On the Lock Screen: touch and hold the screen, tap “Customise” and add the Multi Parcels widget.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 On the CarPlay widgets screen, add the “Parcels” widget. It shows parcels to collect and in transit.
+Na południe o %@
+Move %@ south
+Na północ o %@
+Move %@ north
+Na wschód o %@
+Move %@ east
+Na zachód o %@
+Move %@ west
 Nadana
 Sent
 Nadana przez Ciebie
@@ -804,6 +814,8 @@ Odblokuj przez %@
 Unlock with %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 The position reading is too inaccurate (±%@). %@
+Oddal mapę
+Zoom out on map
 Odebrana
 Collected
 Odebrana (zdalne otwarcie)
@@ -1094,6 +1106,8 @@ Przesuwa przykładową paczkę do następnego etapu
 Moves the sample parcel to the next stage
 Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
 Move the map or tap a spot to place the pin. The circle is the area where you will get the reminder.
+Przesuń pinezkę
+Move pin
 Przesyłka %@
 %@ parcel
 Przesyłka dotarła do sortowni
@@ -1124,6 +1138,8 @@ Przewoźników połączysz w zakładce Konta
 Connect carriers later in the Accounts tab
 Przy wejściu do pasażu
 By the shopping arcade entrance
+Przybliż mapę
+Zoom in on map
 Przybliż mapę, żeby ustawić pinezkę.
 Zoom in to place the pin.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1216,6 +1232,8 @@ Sklep fotograficzny
 Camera shop
 Sklep sportowy
 Sports shop
+Skopiowano
+Copied
 Skrytka
 Compartment
 Skrytka %@

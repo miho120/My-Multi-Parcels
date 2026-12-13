@@ -462,8 +462,6 @@ Klucze API — opcjonalnie
 API atslēgas - neobligāti
 Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
 Atslēgas tiek glabātas tikai šīs ierīces atslēgu ķēdē.
-Kod %@
-Kods %@
 Kod QR
 QR kods
 Kod QR z udostępnianą paczką
@@ -500,6 +498,8 @@ Konto przewoźnika
 Pārvadātāja konts
 Kopia w pliku
 Dublējums failā
+Kopiuj
+Kopēt
 Kopiuj adres e-mail
 Kopēt e-pasta adresi
 Kopiuj kod
@@ -564,6 +564,8 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
 Atrašanās vietu bloķē šīs ierīces ierobežojumi
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.
 Atrašanās vietu bloķē šīs ierīces ierobežojumi. Izmantojiet saņemšanas kodu pakomāta ekrānā.
+Maksymalna jasność
+Maksimālais spilgtums
 Mapa trasy w szczegółach
 Maršruta karte detaļās
 Mapy Apple
@@ -592,6 +594,14 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 Bloķēšanas ekrānā: pieskarieties ekrānam un turiet, izvēlieties „Pielāgot” un pievienojiet Multi Parcels logrīku.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 CarPlay logrīku ekrānā pievienojiet logrīku „Pakas”. Tas rāda saņemamās pakas un pakas ceļā.
+Na południe o %@
+Par %@ uz dienvidiem
+Na północ o %@
+Par %@ uz ziemeļiem
+Na wschód o %@
+Par %@ uz austrumiem
+Na zachód o %@
+Par %@ uz rietumiem
 Nadana
 Nosūtīta
 Nadana przez Ciebie
@@ -804,6 +814,8 @@ Odblokuj przez %@
 Atbloķēt ar %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Pozīcijas nolasījums ir pārāk neprecīzs (±%@). %@
+Oddal mapę
+Attālināt karti
 Odebrana
 Saņemta
 Odebrana (zdalne otwarcie)
@@ -1094,6 +1106,8 @@ Przesuwa przykładową paczkę do następnego etapu
 Pārvieto parauga paku uz nākamo posmu
 Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
 Pārvietojiet karti vai pieskarieties vietai, lai novietotu spraudīti. Aplis ir apkaime, kurā saņemsiet atgādinājumu.
+Przesuń pinezkę
+Pārvietot spraudīti
 Przesyłka %@
 Sūtījums %@
 Przesyłka dotarła do sortowni
@@ -1124,6 +1138,8 @@ Przewoźników połączysz w zakładce Konta
 Pārvadātājus var pieslēgt cilnē Konti
 Przy wejściu do pasażu
 Pie ieejas pasāžā
+Przybliż mapę
+Pietuvināt karti
 Przybliż mapę, żeby ustawić pinezkę.
 Pietuviniet karti, lai novietotu spraudīti.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1216,6 +1232,8 @@ Sklep fotograficzny
 Foto veikals
 Sklep sportowy
 Sporta veikals
+Skopiowano
+Nokopēts
 Skrytka
 Nodalījums
 Skrytka %@

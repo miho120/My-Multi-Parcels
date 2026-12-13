@@ -213,7 +213,6 @@
     "Klucze API": "Clés API",
     "Klucze API — opcjonalnie": "Clés API (facultatif)",
     "Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.": "Les clés sont conservées uniquement dans le trousseau de cet appareil.",
-    "Kod %@": "Code %@",
     "Kod QR": "Code QR",
     "Kod QR z udostępnianą paczką": "Code QR du colis partagé",
     "Kod nadania": "Code de dépôt",
@@ -1015,7 +1014,17 @@
     "Oferta na start": "Offre de lancement",
     "Do %@ dla nowych subskrybentów.": "Pour les nouveaux abonnés jusqu’au %@.",
     "Zachowasz tę cenę przy kolejnych odnowieniach.": "Vous conserverez ce tarif lors des prochains renouvellements.",
-    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "L’offre a changé. Vérifiez les conditions et choisissez à nouveau votre formule."
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "L’offre a changé. Vérifiez les conditions et choisissez à nouveau votre formule.",
+    "Przesuń pinezkę": "Déplacer le repère",
+    "Na północ o %@": "Déplacer de %@ vers le nord",
+    "Na południe o %@": "Déplacer de %@ vers le sud",
+    "Na wschód o %@": "Déplacer de %@ vers l’est",
+    "Na zachód o %@": "Déplacer de %@ vers l’ouest",
+    "Przybliż mapę": "Zoomer sur la carte",
+    "Oddal mapę": "Dézoomer sur la carte",
+    "Skopiowano": "Copié",
+    "Kopiuj": "Copier",
+    "Maksymalna jasność": "Luminosité maximale"
   },
   "plurals": {
     "accounts": {

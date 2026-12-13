@@ -213,7 +213,6 @@
     "Klucze API": "Κλειδιά API",
     "Klucze API — opcjonalnie": "Κλειδιά API - προαιρετικά",
     "Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.": "Τα κλειδιά αποθηκεύονται μόνο στην κλειδοθήκη αυτής της συσκευής.",
-    "Kod %@": "Κωδικός %@",
     "Kod QR": "Κωδικός QR",
     "Kod QR z udostępnianą paczką": "Κωδικός QR με το κοινόχρηστο δέμα",
     "Kod nadania": "Κωδικός κατάθεσης",
@@ -1015,7 +1014,17 @@
     "Oferta na start": "Εισαγωγική προσφορά",
     "Do %@ dla nowych subskrybentów.": "Για νέους συνδρομητές έως %@.",
     "Zachowasz tę cenę przy kolejnych odnowieniach.": "Θα διατηρήσετε αυτή την τιμή σε κάθε ανανέωση.",
-    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Η προσφορά άλλαξε. Ελέγξτε τους όρους και επιλέξτε ξανά πρόγραμμα."
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Η προσφορά άλλαξε. Ελέγξτε τους όρους και επιλέξτε ξανά πρόγραμμα.",
+    "Przesuń pinezkę": "Μετακίνηση πινέζας",
+    "Na północ o %@": "%@ προς τα βόρεια",
+    "Na południe o %@": "%@ προς τα νότια",
+    "Na wschód o %@": "%@ προς τα ανατολικά",
+    "Na zachód o %@": "%@ προς τα δυτικά",
+    "Przybliż mapę": "Μεγέθυνση χάρτη",
+    "Oddal mapę": "Σμίκρυνση χάρτη",
+    "Skopiowano": "Αντιγράφηκε",
+    "Kopiuj": "Αντιγραφή",
+    "Maksymalna jasność": "Μέγιστη φωτεινότητα"
   },
   "plurals": {
     "accounts": {

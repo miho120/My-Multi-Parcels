@@ -462,8 +462,6 @@ Klucze API — opcjonalnie
 API võtmed - valikuline
 Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
 Võtmeid hoitakse ainult selle seadme võtmehoidjas.
-Kod %@
-Kood %@
 Kod QR
 QR-kood
 Kod QR z udostępnianą paczką
@@ -500,6 +498,8 @@ Konto przewoźnika
 Vedaja konto
 Kopia w pliku
 Varukoopia failis
+Kopiuj
+Kopeeri
 Kopiuj adres e-mail
 Kopeeri meiliaadress
 Kopiuj kod
@@ -564,6 +564,8 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
 Asukoht on selle seadme piirangutega blokeeritud
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.
 Asukoht on selle seadme piirangutega blokeeritud. Sisesta uksekood pakiautomaadi ekraanil.
+Maksymalna jasność
+Maksimaalne heledus
 Mapa trasy w szczegółach
 Teekonna kaart üksikasjades
 Mapy Apple
@@ -592,6 +594,14 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 Lukustuskuval: puuduta ja hoia ekraani, vali „Kohanda“ ja lisa Multi Parcelsi vidin.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 Lisa CarPlay vidinate kuval vidin „Pakid“ - see näitab ootel ja teel olevaid pakke.
+Na południe o %@
+%@ lõuna poole
+Na północ o %@
+%@ põhja poole
+Na wschód o %@
+%@ ida poole
+Na zachód o %@
+%@ lääne poole
 Nadana
 Teele pandud
 Nadana przez Ciebie
@@ -804,6 +814,8 @@ Odblokuj przez %@
 Lukusta lahti %@ abil
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Asukoha näit on liiga ebatäpne (±%@). %@
+Oddal mapę
+Suumi kaarti kaugemale
 Odebrana
 Kätte saadud
 Odebrana (zdalne otwarcie)
@@ -1094,6 +1106,8 @@ Przesuwa przykładową paczkę do następnego etapu
 Viib näidispaki järgmisse etappi
 Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
 Nööpnõela paigutamiseks liiguta kaarti või puuduta kohta. Ring on ala, kus saad meeldetuletuse.
+Przesuń pinezkę
+Liiguta nööpnõela
 Przesyłka %@
 %@ saadetis
 Przesyłka dotarła do sortowni
@@ -1124,6 +1138,8 @@ Przewoźników połączysz w zakładce Konta
 Vedajad saad ühendada vahelehel „Kontod“
 Przy wejściu do pasażu
 Kaubakeskuse sissepääsu juures
+Przybliż mapę
+Suumi kaarti lähemale
 Przybliż mapę, żeby ustawić pinezkę.
 Nööpnõela paigutamiseks suumi kaarti lähemale.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1216,6 +1232,8 @@ Sklep fotograficzny
 Fotopood
 Sklep sportowy
 Spordipood
+Skopiowano
+Kopeeritud
 Skrytka
 Kapp
 Skrytka %@

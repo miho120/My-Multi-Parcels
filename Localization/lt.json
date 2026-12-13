@@ -213,7 +213,6 @@
     "Klucze API": "API raktai",
     "Klucze API — opcjonalnie": "API raktai (nebūtina)",
     "Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.": "Raktai saugomi tik šio įrenginio raktinėje.",
-    "Kod %@": "Kodas %@",
     "Kod QR": "QR kodas",
     "Kod QR z udostępnianą paczką": "QR kodas su bendrinama siunta",
     "Kod nadania": "Išsiuntimo kodas",
@@ -1015,7 +1014,17 @@
     "Oferta na start": "Pradinis pasiūlymas",
     "Do %@ dla nowych subskrybentów.": "Naujiems prenumeratoriams iki %@.",
     "Zachowasz tę cenę przy kolejnych odnowieniach.": "Ši kaina išliks ir vėliau pratęsiant prenumeratą.",
-    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Pasiūlymas pasikeitė. Peržiūrėkite sąlygas ir dar kartą pasirinkite planą."
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Pasiūlymas pasikeitė. Peržiūrėkite sąlygas ir dar kartą pasirinkite planą.",
+    "Przesuń pinezkę": "Perkelti smeigtuką",
+    "Na północ o %@": "%@ į šiaurę",
+    "Na południe o %@": "%@ į pietus",
+    "Na wschód o %@": "%@ į rytus",
+    "Na zachód o %@": "%@ į vakarus",
+    "Przybliż mapę": "Priartinti žemėlapį",
+    "Oddal mapę": "Atitolinti žemėlapį",
+    "Skopiowano": "Nukopijuota",
+    "Kopiuj": "Kopijuoti",
+    "Maksymalna jasność": "Didžiausias ryškumas"
   },
   "plurals": {
     "accounts": {

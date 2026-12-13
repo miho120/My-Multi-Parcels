@@ -213,7 +213,6 @@
     "Klucze API": "Ključi API",
     "Klucze API — opcjonalnie": "Ključi API (neobvezno)",
     "Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.": "Ključi se hranijo izključno v verigi ključev te naprave.",
-    "Kod %@": "Koda %@",
     "Kod QR": "Koda QR",
     "Kod QR z udostępnianą paczką": "Koda QR z deljenim paketom",
     "Kod nadania": "Koda za oddajo",
@@ -1015,7 +1014,17 @@
     "Oferta na start": "Uvodna ponudba",
     "Do %@ dla nowych subskrybentów.": "Za nove naročnike do %@.",
     "Zachowasz tę cenę przy kolejnych odnowieniach.": "To ceno boste obdržali ob vsakem podaljšanju.",
-    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Ponudba se je spremenila. Preverite pogoje in znova izberite naročnino."
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Ponudba se je spremenila. Preverite pogoje in znova izberite naročnino.",
+    "Przesuń pinezkę": "Premakni žebljiček",
+    "Na północ o %@": "Za %@ proti severu",
+    "Na południe o %@": "Za %@ proti jugu",
+    "Na wschód o %@": "Za %@ proti vzhodu",
+    "Na zachód o %@": "Za %@ proti zahodu",
+    "Przybliż mapę": "Približaj zemljevid",
+    "Oddal mapę": "Oddalji zemljevid",
+    "Skopiowano": "Kopirano",
+    "Kopiuj": "Kopiraj",
+    "Maksymalna jasność": "Največja svetlost"
   },
   "plurals": {
     "accounts": {

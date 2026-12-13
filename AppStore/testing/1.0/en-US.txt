@@ -1,3 +1,5 @@
+On iPhone or iPad, turn on VoiceOver. Open parcel details and listen to the pickup code one character at a time. Increase the text size and contrast, then try adding a parcel and using the map buttons to set a reminder location. If you report a problem, include the screen, device model and accessibility settings. Leave out pickup codes and tracking numbers.
+
 In the Polish storefront, check the launch rates of PLN 29.99 yearly (50% less) and PLN 5.99 monthly (40% less). On February 1, 2027, new subscriptions move to PLN 59.99 and PLN 9.99 respectively. Existing subscribers keep their launch rate when renewing the same active plan. Compare each plan with the Apple purchase sheet. Check the 14-day trial if eligible.
 
 In onboarding, enable notifications and precise location while using the app. You can skip the optional Always permission. Check that reminders near pickup points work without a subscription.

@@ -41,10 +41,11 @@ i przypomina o paczkach przy punktach odbioru oraz w pierwszym zapisanym miejscu
 - **Filtry, sortowanie, grupowanie**: zakres (aktywne / do odbioru / w drodze / historia), przewoźnik, numer;
   sortowanie po oczekiwanej dostawie (domyślnie), dacie nadania, ostatniej zmianie, przewoźniku, nazwie;
   grupowanie po numerze, przewoźniku, terminie albo statusie. Wszystko zapamiętywane między uruchomieniami.
+- **[Dostępność](docs/ACCESSIBILITY.md)** na iPhonie i iPadzie obejmuje m.in. odczyt kodu znak po znaku, większy tekst, zwiększony kontrast i obsługę mapy bez przeciągania.
 - **Duże ekrany**: na iPadzie i na otwartym iPhonie Duo lista i szczegóły paczki stoją obok siebie, a ustawienia
   mają menu po lewej i wybraną stronę po prawej. iPhone działa też poziomo. O układzie decyduje szerokość okna,
   nie rodzaj urządzenia, więc wąskie okno iPada (Split View, Stage Manager) wygląda jak telefon.
-- **Szczegóły paczki**: historia jako oś czasu, kod odbioru i kod QR (pełny ekran z podbitą jasnością),
+- **Szczegóły paczki**: historia jako oś czasu, kod odbioru i kod QR (pełny ekran z opcjonalnym zwiększeniem jasności),
   punkt odbioru z nawigacją, przybliżona mapa trasy, nadawca, własna nazwa, ukrywanie.
   „Nawiguj” otwiera trasę w wybranej aplikacji z zainstalowanych (Mapy Apple, Google Maps, Waze, Sygic,
   TomTom GO, Citymapper, Moovit) — domyślną ustawia się w ustawieniach albo aplikacja pyta za każdym razem.

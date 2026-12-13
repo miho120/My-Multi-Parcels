@@ -462,8 +462,6 @@ Klucze API — opcjonalnie
 API-sleutels - optioneel
 Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
 Sleutels worden uitsluitend bewaard in de sleutelhanger van dit apparaat.
-Kod %@
-Code %@
 Kod QR
 QR-code
 Kod QR z udostępnianą paczką
@@ -500,6 +498,8 @@ Konto przewoźnika
 Account bij vervoerder
 Kopia w pliku
 Reservekopie in bestand
+Kopiuj
+Kopieer
 Kopiuj adres e-mail
 Kopieer e-mailadres
 Kopiuj kod
@@ -564,6 +564,8 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
 Locatie is geblokkeerd door de beperkingen van dit apparaat
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.
 Locatie is geblokkeerd door de beperkingen van dit apparaat. Gebruik de afhaalcode op het scherm van de automaat.
+Maksymalna jasność
+Maximale helderheid
 Mapa trasy w szczegółach
 Routekaart in details
 Mapy Apple
@@ -592,6 +594,14 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 Op het toegangsscherm: houd je vinger op het scherm, tik op ‘Pas aan’ en voeg de widget van Multi Parcels toe.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 Voeg op het widgetscherm van CarPlay de widget ‘Pakketten’ toe. Die toont af te halen pakketten en pakketten onderweg.
+Na południe o %@
+%@ naar het zuiden
+Na północ o %@
+%@ naar het noorden
+Na wschód o %@
+%@ naar het oosten
+Na zachód o %@
+%@ naar het westen
 Nadana
 Verzonden
 Nadana przez Ciebie
@@ -804,6 +814,8 @@ Odblokuj przez %@
 Ontgrendel met %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 De positiebepaling is te onnauwkeurig (±%@). %@
+Oddal mapę
+Zoom uit op de kaart
 Odebrana
 Afgehaald
 Odebrana (zdalne otwarcie)
@@ -1094,6 +1106,8 @@ Przesuwa przykładową paczkę do następnego etapu
 Brengt het voorbeeldpakket naar de volgende stap
 Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
 Verschuif de kaart of tik op een plek om de speld te plaatsen. De cirkel is het gebied waarin je de herinnering krijgt.
+Przesuń pinezkę
+Verplaats speld
 Przesyłka %@
 Zending %@
 Przesyłka dotarła do sortowni
@@ -1124,6 +1138,8 @@ Przewoźników połączysz w zakładce Konta
 Vervoerders koppel je op het tabblad Accounts
 Przy wejściu do pasażu
 Bij de ingang van de passage
+Przybliż mapę
+Zoom in op de kaart
 Przybliż mapę, żeby ustawić pinezkę.
 Zoom in om de speld te plaatsen.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1216,6 +1232,8 @@ Sklep fotograficzny
 Fotowinkel
 Sklep sportowy
 Sportwinkel
+Skopiowano
+Gekopieerd
 Skrytka
 Kluisje
 Skrytka %@

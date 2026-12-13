@@ -213,7 +213,6 @@
     "Klucze API": "API-nøgler",
     "Klucze API — opcjonalnie": "API-nøgler - valgfrit",
     "Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.": "Nøglerne gemmes kun i nøgleringen på denne enhed.",
-    "Kod %@": "Kode %@",
     "Kod QR": "QR-kode",
     "Kod QR z udostępnianą paczką": "QR-kode med den delte pakke",
     "Kod nadania": "Indleveringskode",
@@ -1015,7 +1014,17 @@
     "Oferta na start": "Introduktionstilbud",
     "Do %@ dla nowych subskrybentów.": "For nye abonnenter frem til %@.",
     "Zachowasz tę cenę przy kolejnych odnowieniach.": "Du beholder prisen ved hver fornyelse.",
-    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Tilbuddet er ændret. Tjek vilkårene, og vælg et abonnement igen."
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Tilbuddet er ændret. Tjek vilkårene, og vælg et abonnement igen.",
+    "Przesuń pinezkę": "Flyt nålen",
+    "Na północ o %@": "%@ mod nord",
+    "Na południe o %@": "%@ mod syd",
+    "Na wschód o %@": "%@ mod øst",
+    "Na zachód o %@": "%@ mod vest",
+    "Przybliż mapę": "Zoom ind på kortet",
+    "Oddal mapę": "Zoom ud på kortet",
+    "Skopiowano": "Kopieret",
+    "Kopiuj": "Kopier",
+    "Maksymalna jasność": "Maksimal lysstyrke"
   },
   "plurals": {
     "accounts": {

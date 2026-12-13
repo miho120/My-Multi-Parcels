@@ -5,6 +5,7 @@ import ParcelAppCore
 /// Ustawienia → Widżety: podgląd widżetów na bieżących danych i instrukcja dodania.
 struct WidgetGalleryScreen: View {
     @Environment(AppStore.self) private var store
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     /// Wymiary widżetów na iPhonie (w punktach); na większych ekranach system pokazuje je nieco większe.
     private static let smallSide: CGFloat = 158
@@ -18,10 +19,13 @@ struct WidgetGalleryScreen: View {
 
     var body: some View {
         let content: WidgetContent = self.content
+        let layout = typeSize >= .xxLarge
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: 14))
         return ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 intro
-                HStack(alignment: .top, spacing: 14) {
+                layout {
                     preview(.small, content: content)
                     steps
                 }
@@ -48,10 +52,16 @@ struct WidgetGalleryScreen: View {
     private func preview(_ size: ParcelWidgetSize, content: WidgetContent) -> some View {
         let width: CGFloat = size == .small ? Self.smallSide : Self.mediumWidth
         let height: CGFloat = size == .large ? Self.largeHeight : Self.smallSide
+        let count = size == .small ? 1 : (size == .medium ? 3 : 8)
+        let description = content.rows.prefix(count).map { row in
+            let fields: [String?] = [row.carrier.displayName, row.title, row.statusText, row.timeText]
+            return fields.compactMap { $0 }.joined(separator: ", ")
+        }.joined(separator: ". ")
         return VStack(alignment: .leading, spacing: 8) {
             ParcelWidgetView(content: content, size: size)
                 .padding(16)
-                .frame(width: width, height: height)
+                .frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : width,
+                       minHeight: height, maxHeight: typeSize.isAccessibilitySize ? nil : height)
                 .background {
                     WidgetBackdrop()
                 }
@@ -63,13 +73,22 @@ struct WidgetGalleryScreen: View {
                 .allowsHitTesting(false)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text(L("Podgląd widżetu: \(size.title)")))
+                .accessibilityValue(Text(description))
             VStack(alignment: .leading, spacing: 1) {
                 Text(size.title)
                     .font(DSFont.bodyStrong)
+                    .accessibilityAddTraits(.isHeader)
                     .foregroundStyle(DS.text)
                 Text(size.caption)
                     .font(DSFont.secondary)
                     .foregroundStyle(DS.text3)
+                if typeSize.isAccessibilitySize {
+                    Text(description)
+                        .font(DSFont.body)
+                        .foregroundStyle(DS.text)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityHidden(true)
+                }
             }
         }
     }
@@ -89,12 +108,13 @@ struct WidgetGalleryScreen: View {
             Text("\(number)")
                 .font(DSFont.metaMono)
                 .foregroundStyle(DS.text3)
-                .frame(width: 14, alignment: .leading)
+                .frame(minWidth: 14, alignment: .leading)
             Text(text)
                 .font(DSFont.secondary)
                 .foregroundStyle(DS.text2)
                 .fixedSize(horizontal: false, vertical: true)
         }
+        .accessibilityElement(children: .combine)
     }
 
     private var notes: some View {
@@ -114,7 +134,8 @@ struct WidgetGalleryScreen: View {
             Image(systemName: symbol)
                 .font(DSFont.secondary)
                 .foregroundStyle(DS.text3)
-                .frame(width: 22)
+                .frame(minWidth: 22)
+                .accessibilityHidden(true)
             Text(text)
                 .font(DSFont.secondary)
                 .foregroundStyle(DS.text2)

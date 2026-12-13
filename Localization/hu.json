@@ -213,7 +213,6 @@
     "Klucze API": "API-kulcsok",
     "Klucze API — opcjonalnie": "API-kulcsok - nem kötelező",
     "Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.": "A kulcsokat az app kizárólag az eszköz kulcskarikáján tárolja.",
-    "Kod %@": "Kód: %@",
     "Kod QR": "QR-kód",
     "Kod QR z udostępnianą paczką": "A megosztott csomag QR-kódja",
     "Kod nadania": "Feladási kód",
@@ -1015,7 +1014,17 @@
     "Oferta na start": "Bevezető ajánlat",
     "Do %@ dla nowych subskrybentów.": "Új előfizetőknek %@ napjáig.",
     "Zachowasz tę cenę przy kolejnych odnowieniach.": "A későbbi megújításokkor is ez az ár marad érvényben.",
-    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Az ajánlat megváltozott. Ellenőrizd a feltételeket, és válassz újra csomagot."
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Az ajánlat megváltozott. Ellenőrizd a feltételeket, és válassz újra csomagot.",
+    "Przesuń pinezkę": "Gombostű áthelyezése",
+    "Na północ o %@": "%@ északra",
+    "Na południe o %@": "%@ délre",
+    "Na wschód o %@": "%@ keletre",
+    "Na zachód o %@": "%@ nyugatra",
+    "Przybliż mapę": "Térkép nagyítása",
+    "Oddal mapę": "Térkép kicsinyítése",
+    "Skopiowano": "Másolva",
+    "Kopiuj": "Másolás",
+    "Maksymalna jasność": "Maximális fényerő"
   },
   "plurals": {
     "accounts": {

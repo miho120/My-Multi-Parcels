@@ -240,3 +240,13 @@ Zakres `texts` zmienia tylko teksty istniejących stron. Żaden z tych kroków n
 - **Ikona.** Pinezka z paczką to motyw powszechny w branży (jest w wielu zestawach gotowych ikon), więc
   ikona jest własnym rysunkiem, ale nie jest mocno odróżniająca. Nie była porównywana z bazami znaków
   towarowych - przed publikacją warto przejrzeć TMview (wyszukiwanie obrazem) razem ze sprawdzeniem nazwy.
+
+## Dostępność
+
+[Lista prób na iPhonie i iPadzie](../docs/ACCESSIBILITY.md) obejmuje najważniejsze zadania. W GitHub Actions wybierz **App Store - deklaracje dostępności** na gałęzi `main`.
+
+- `inspect` odczytuje osobne deklaracje dla każdej rodziny urządzeń.
+- `draft` zapisuje brakujące szkice. W `features` wpisz po przecinku wyłącznie funkcje potwierdzone na obu rodzinach. Inna treść istniejącej deklaracji zatrzymuje zapis.
+- `publish` wymaga identycznego zestawu funkcji i wersji iOS dostępnej w sprzedaży. [Apple pozwala opublikować etykiety po premierze](https://developer.apple.com/help/app-store-connect/manage-app-accessibility/manage-accessibility-nutrition-labels/). Operacja dotyczy samych etykiet dostępności.
+
+Klucze to `dark`, `reduced-motion`, `without-color`, `larger-text`, `contrast`, `voiceover` oraz `voice-control`. Gdy wsparcie różni się między urządzeniami, edytuj deklaracje oddzielnie w App Store Connect.

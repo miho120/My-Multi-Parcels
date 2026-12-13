@@ -462,8 +462,6 @@ Klucze API — opcjonalnie
 Κλειδιά API - προαιρετικά
 Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
 Τα κλειδιά αποθηκεύονται μόνο στην κλειδοθήκη αυτής της συσκευής.
-Kod %@
-Κωδικός %@
 Kod QR
 Κωδικός QR
 Kod QR z udostępnianą paczką
@@ -500,6 +498,8 @@ Konto przewoźnika
 Λογαριασμός μεταφορέα
 Kopia w pliku
 Αντίγραφο σε αρχείο
+Kopiuj
+Αντιγραφή
 Kopiuj adres e-mail
 Αντιγραφή διεύθυνσης email
 Kopiuj kod
@@ -564,6 +564,8 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
 Η τοποθεσία είναι αποκλεισμένη από τους περιορισμούς αυτής της συσκευής
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.
 Η τοποθεσία είναι αποκλεισμένη από τους περιορισμούς αυτής της συσκευής. Χρησιμοποιήστε τον κωδικό παραλαβής στην οθόνη του locker.
+Maksymalna jasność
+Μέγιστη φωτεινότητα
 Mapa trasy w szczegółach
 Χάρτης διαδρομής στις λεπτομέρειες
 Mapy Apple
@@ -592,6 +594,14 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 Στην οθόνη κλειδώματος: αγγίξτε παρατεταμένα την οθόνη, αγγίξτε «Προσαρμογή» και προσθέστε το γουίτζετ Multi Parcels.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 Στην οθόνη γουίτζετ του CarPlay προσθέστε το γουίτζετ «Δέματα»: δείχνει τα δέματα προς παραλαβή και καθ’ οδόν.
+Na południe o %@
+%@ προς τα νότια
+Na północ o %@
+%@ προς τα βόρεια
+Na wschód o %@
+%@ προς τα ανατολικά
+Na zachód o %@
+%@ προς τα δυτικά
 Nadana
 Στάλθηκε
 Nadana przez Ciebie
@@ -804,6 +814,8 @@ Odblokuj przez %@
 Ξεκλείδωμα με %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Η μέτρηση της θέσης δεν είναι αρκετά ακριβής (±%@). %@
+Oddal mapę
+Σμίκρυνση χάρτη
 Odebrana
 Παραλήφθηκε
 Odebrana (zdalne otwarcie)
@@ -1094,6 +1106,8 @@ Przesuwa przykładową paczkę do następnego etapu
 Μετακινεί το ενδεικτικό δέμα στο επόμενο στάδιο
 Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
 Μετακινήστε τον χάρτη ή αγγίξτε ένα σημείο για να τοποθετήσετε την πινέζα. Ο κύκλος δείχνει την περιοχή στην οποία θα λάβετε την υπενθύμιση.
+Przesuń pinezkę
+Μετακίνηση πινέζας
 Przesyłka %@
 Αποστολή %@
 Przesyłka dotarła do sortowni
@@ -1124,6 +1138,8 @@ Przewoźników połączysz w zakładce Konta
 Συνδέστε μεταφορείς από την καρτέλα Λογαριασμοί
 Przy wejściu do pasażu
 Στην είσοδο της στοάς
+Przybliż mapę
+Μεγέθυνση χάρτη
 Przybliż mapę, żeby ustawić pinezkę.
 Μεγεθύνετε τον χάρτη για να τοποθετήσετε την πινέζα.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1216,6 +1232,8 @@ Sklep fotograficzny
 Κατάστημα φωτογραφικών
 Sklep sportowy
 Κατάστημα αθλητικών
+Skopiowano
+Αντιγράφηκε
 Skrytka
 Θυρίδα
 Skrytka %@

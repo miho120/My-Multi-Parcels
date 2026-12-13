@@ -1,0 +1,41 @@
+name: App Store - deklaracje dostępności
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Odczyt, zapis brakujących szkiców lub publikacja zgodnych szkiców po premierze'
+        type: choice
+        options: [inspect, draft, publish]
+        default: inspect
+        required: true
+      features:
+        description: 'Sprawdzone na iPhonie i iPadzie, po przecinku. dark, reduced-motion, without-color, larger-text, contrast, voiceover, voice-control'
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  accessibility:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: prepare-app-store
+      cancel-in-progress: false
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 tools/test_accessibility.py
+      - name: Deklaracje w App Store Connect
+        env:
+          MODE: ${{ inputs.mode }}
+          FEATURES: ${{ inputs.features }}
+          APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python3 ci/accessibility.py --mode="$MODE" --features="$FEATURES"

@@ -213,7 +213,6 @@
     "Klucze API": "API-nycklar",
     "Klucze API — opcjonalnie": "API-nycklar - valfritt",
     "Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.": "Nycklarna sparas bara i den här enhetens nyckelring.",
-    "Kod %@": "Kod %@",
     "Kod QR": "QR-kod",
     "Kod QR z udostępnianą paczką": "QR-kod för det delade paketet",
     "Kod nadania": "Inlämningskod",
@@ -1015,7 +1014,17 @@
     "Oferta na start": "Introduktionserbjudande",
     "Do %@ dla nowych subskrybentów.": "För nya prenumeranter fram till %@.",
     "Zachowasz tę cenę przy kolejnych odnowieniach.": "Du behåller priset när prenumerationen förnyas.",
-    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Erbjudandet har ändrats. Kontrollera villkoren och välj abonnemang igen."
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Erbjudandet har ändrats. Kontrollera villkoren och välj abonnemang igen.",
+    "Przesuń pinezkę": "Flytta nålen",
+    "Na północ o %@": "%@ norrut",
+    "Na południe o %@": "%@ söderut",
+    "Na wschód o %@": "%@ österut",
+    "Na zachód o %@": "%@ västerut",
+    "Przybliż mapę": "Zooma in på kartan",
+    "Oddal mapę": "Zooma ut på kartan",
+    "Skopiowano": "Kopierat",
+    "Kopiuj": "Kopiera",
+    "Maksymalna jasność": "Maximal ljusstyrka"
   },
   "plurals": {
     "accounts": {

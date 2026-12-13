@@ -462,8 +462,6 @@ Klucze API — opcjonalnie
 API-avaimet (valinnainen)
 Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
 Avaimet säilytetään vain tämän laitteen avainnipussa.
-Kod %@
-Koodi %@
 Kod QR
 QR-koodi
 Kod QR z udostępnianą paczką
@@ -500,6 +498,8 @@ Konto przewoźnika
 Kuljetusyhtiön tili
 Kopia w pliku
 Varmuuskopio tiedostona
+Kopiuj
+Kopioi
 Kopiuj adres e-mail
 Kopioi sähköpostiosoite
 Kopiuj kod
@@ -564,6 +564,8 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
 Tämän laitteen rajoitukset estävät sijainnin käytön
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.
 Tämän laitteen rajoitukset estävät sijainnin käytön. Käytä noutokoodia automaatin näytöllä.
+Maksymalna jasność
+Enimmäiskirkkaus
 Mapa trasy w szczegółach
 Reittikartta paketin tiedoissa
 Mapy Apple
@@ -592,6 +594,14 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 Lukitulla näytöllä: pidä näyttöä painettuna, valitse ”Muokkaa” ja lisää Multi Parcels -widgetti.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 Lisää CarPlayn widgettinäyttöön widgetti ”Paketit”. Se näyttää noudettavissa ja matkalla olevat paketit.
+Na południe o %@
+%@ etelään
+Na północ o %@
+%@ pohjoiseen
+Na wschód o %@
+%@ itään
+Na zachód o %@
+%@ länteen
 Nadana
 Lähetetty
 Nadana przez Ciebie
@@ -804,6 +814,8 @@ Odblokuj przez %@
 Avaa lukitus: %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Sijaintilukema on liian epätarkka (±%@). %@
+Oddal mapę
+Loitonna karttaa
 Odebrana
 Noudettu
 Odebrana (zdalne otwarcie)
@@ -1094,6 +1106,8 @@ Przesuwa przykładową paczkę do następnego etapu
 Siirtää esimerkkipaketin seuraavaan vaiheeseen
 Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
 Siirrä karttaa tai napauta kohtaa asettaaksesi nastan. Ympyrä on alue, jolla saat muistutuksen.
+Przesuń pinezkę
+Siirrä nastaa
 Przesyłka %@
 Lähetys %@
 Przesyłka dotarła do sortowni
@@ -1124,6 +1138,8 @@ Przewoźników połączysz w zakładce Konta
 Kuljetusyhtiöt voit yhdistää Tilit-välilehdellä
 Przy wejściu do pasażu
 Kauppakeskuksen sisäänkäynnillä
+Przybliż mapę
+Lähennä karttaa
 Przybliż mapę, żeby ustawić pinezkę.
 Lähennä karttaa, jotta voit asettaa nastan.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1216,6 +1232,8 @@ Sklep fotograficzny
 Kameraliike
 Sklep sportowy
 Urheilukauppa
+Skopiowano
+Kopioitu
 Skrytka
 Lokero
 Skrytka %@

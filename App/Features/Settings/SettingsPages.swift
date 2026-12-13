@@ -52,6 +52,7 @@ struct NotificationSettingsPage: View {
                 DSSectionLabel(title: L("Zmiany statusu"))
             } footer: {
                 Text(L("Ustawienia ogólne. Każdy numer (zakładka Konta) i każdą paczkę (szczegóły paczki) możesz ustawić osobno. „Paczki wysłane” to zmiany statusu przesyłek, które nadajesz Ty."))
+                    .dsFooterText()
             }
             .dsFormRow()
 
@@ -122,6 +123,7 @@ struct NotificationSettingsPage: View {
 // MARK: - Przypomnienia o miejscu
 
 struct PlaceSettingsPage: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(AppStore.self) private var store
     @Environment(AppRouter.self) private var router
     @Environment(LocationService.self) private var location
@@ -150,6 +152,7 @@ struct PlaceSettingsPage: View {
                 } footer: {
                     if location.access == .allowed, !location.isAlways {
                         Text(L("Wystarczy dokładna lokalizacja podczas używania aplikacji. Dostęp „Zawsze” jest opcjonalny."))
+                            .dsFooterText()
                     }
                 }
                 .dsFormRow()
@@ -169,6 +172,7 @@ struct PlaceSettingsPage: View {
                 DSSectionLabel(title: L("Punkt odbioru"))
             } footer: {
                 Text(L("Przypomnienie, gdy znajdziesz się w pobliżu punktu, w którym czeka paczka. Położenie punktu podają InPost, DHL, DPD i Allegro. Przy jeździe samochodem wybierz większą odległość, bo system zauważa wjazd w okolicę z opóźnieniem."))
+                    .dsFooterText()
             }
             .dsFormRow()
 
@@ -222,19 +226,26 @@ struct PlaceSettingsPage: View {
                 } label: {
                     HStack {
                         Label(L("Dodaj miejsce"), systemImage: "plus.circle")
+                            .font(DSFont.rowTitle)
                         Spacer()
                         if !store.canAddPlace { ProBadge() }
                     }
                     .contentShape(Rectangle())
                     .accessibilityElement(children: .combine)
                 }
+                .accessibilityInputLabels([Text(L("Dodaj miejsce"))])
             }
         } header: {
-            HStack {
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+                : AnyLayout(HStackLayout())
+            layout {
                 DSSectionLabel(title: L("Zapisane miejsca"))
-                Spacer()
+                if !typeSize.isAccessibilitySize { Spacer() }
                 if store.hasPro {
                     Text("\(store.savedPlaces.count) / \(NotificationPlanner.maxSavedPlaces)")
+                        .font(DSFont.label)
+                        .foregroundStyle(DS.text2)
                         .monospacedDigit()
                 }
             }
@@ -242,8 +253,10 @@ struct PlaceSettingsPage: View {
             VStack(alignment: .leading, spacing: 6) {
                 if !store.hasPro, store.savedPlaces.count > 1 {
                     Text(L("W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane."))
+                        .dsFooterText()
                 }
                 Text(L("Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych miejsc. Adresy zostają tylko na tym urządzeniu."))
+                    .dsFooterText()
             }
         }
         .dsFormRow()
@@ -252,7 +265,11 @@ struct PlaceSettingsPage: View {
     /// Po wygaśnięciu Pro można nadal usunąć każde z miejsc, także nieaktywne.
     private func savedPlaceRow(_ place: SavedPlace) -> some View {
         let unlocked = store.canUsePlace(place.id)
-        return HStack(spacing: 10) {
+        let summary = (place.label ?? L("Zapisana pozycja")) + " · " + Phrases.distance(Double(place.radius))
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+            : AnyLayout(HStackLayout(spacing: 10))
+        return layout {
             Button {
                 if unlocked {
                     editor = .edit(place.id)
@@ -260,38 +277,46 @@ struct PlaceSettingsPage: View {
                     showsPro = true
                 }
             } label: {
-                HStack(spacing: 10) {
+                layout {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(place.displayName)
                             .font(DSFont.rowTitle)
                             .foregroundStyle(DS.text)
-                            .lineLimit(2)
-                        Text((place.label ?? L("Zapisana pozycja")) + " · " + Phrases.distance(Double(place.radius)))
+                            .lineLimit(typeSize >= .xxxLarge ? nil : 2)
+                        Text(summary)
                             .font(DSFont.secondary)
                             .foregroundStyle(DS.text2)
-                            .lineLimit(2)
+                            .lineLimit(typeSize >= .xxxLarge ? nil : 2)
                     }
-                    Spacer(minLength: 0)
-                    if unlocked {
+                    if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                    if unlocked && !typeSize.isAccessibilitySize {
                         Image(systemName: "chevron.right")
                             .font(Font.caption.weight(.semibold))
                             .foregroundStyle(DS.text3)
                             .accessibilityHidden(true)
-                    } else {
+                    } else if !unlocked {
                         ProBadge()
                     }
                 }
-                .frame(minHeight: 44)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 .contentShape(Rectangle())
                 .accessibilityElement(children: .combine)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(Text(place.displayName))
+            .accessibilityValue(Text(unlocked ? summary : "Pro · " + summary))
+            .accessibilityInputLabels([Text(place.displayName), Text(summary)])
             if !unlocked {
                 Button(role: .destructive) {
                     pendingRemoval = place
                 } label: {
-                    Image(systemName: "trash")
-                        .frame(width: 44, height: 44)
+                    if typeSize.isAccessibilitySize {
+                        Label(L("Usuń zapisane miejsce"), systemImage: "trash")
+                            .frame(minHeight: 44)
+                    } else {
+                        Image(systemName: "trash")
+                            .frame(width: 44, height: 44)
+                    }
                 }
                 .buttonStyle(.borderless)
                 .accessibilityLabel(Text(L("Usuń zapisane miejsce") + " · " + place.displayName))
@@ -396,6 +421,7 @@ struct ListSettingsPage: View {
                 DSSectionLabel(title: L("Co jest na liście"))
             } footer: {
                 Text(L("Doręczone paczki zostają wśród aktywnych przez wybrany czas, potem trafiają do zakończonych. Martwa etykieta to przesyłka utworzona przez sprzedawcę, która od tygodnia nie ruszyła z miejsca."))
+                    .dsFooterText()
             }
             .dsFormRow()
 
@@ -406,6 +432,7 @@ struct ListSettingsPage: View {
                 DSSectionLabel(title: L("Termin dostawy"))
             } footer: {
                 Text(L("Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu."))
+                    .dsFooterText()
             }
             .dsFormRow()
 
@@ -420,6 +447,7 @@ struct ListSettingsPage: View {
                 DSSectionLabel(title: L("Szczegóły paczki"))
             } footer: {
                 Text(L("Trasa na mapie powstaje z miejscowości w historii przesyłki. Miejscowości spoza Polski aplikacja wyszukuje w Mapach Apple. Przycisk „Nawiguj” otwiera trasę do punktu odbioru w wybranej aplikacji. Do wyboru są te, które masz na tym urządzeniu."))
+                    .dsFooterText()
             }
             .dsFormRow()
         }
@@ -464,6 +492,7 @@ struct RefreshSettingsPage: View {
                 DSSectionLabel(title: L("Jak często"))
             } footer: {
                 Text(L("Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”."))
+                    .dsFooterText()
             }
             .dsFormRow()
 
@@ -498,18 +527,23 @@ struct RefreshSettingsPage: View {
 // MARK: - Wygląd
 
 struct AppearanceSettingsPage: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(AppStore.self) private var store
     @State private var showsLogos: Bool = BrandMarks.isEnabled
 
     var body: some View {
         Form {
             Section {
-                Picker(L("Motyw"), selection: store.binding(\.theme)) {
+                let picker = Picker(L("Motyw"), selection: store.binding(\.theme)) {
                     ForEach(ThemeMode.allCases, id: \.self) { mode in
                         Text(mode.title).tag(mode)
                     }
                 }
-                .pickerStyle(.segmented)
+                if typeSize >= .xxLarge {
+                    picker.pickerStyle(.inline)
+                } else {
+                    picker.pickerStyle(.segmented)
+                }
             } header: {
                 DSSectionLabel(title: L("Motyw"))
             }
@@ -529,6 +563,7 @@ struct AppearanceSettingsPage: View {
                 DSSectionLabel(title: L("Przewoźnicy"))
             } footer: {
                 Text(L("Po wyłączeniu zamiast logo przewoźnika zobaczysz kafelek z jego skrótem. Zmiana jest widoczna po ponownym otwarciu ekranu."))
+                    .dsFooterText()
             }
             .dsFormRow()
         }
@@ -555,6 +590,7 @@ struct NumbersSettingsPage: View {
                 Toggle(L("Licz ukryte paczki"), isOn: store.binding(\.countHiddenInNumbers))
             } footer: {
                 Text(L("Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia."))
+                    .dsFooterText()
             }
             .dsFormRow()
         }
@@ -589,6 +625,7 @@ struct DataSettingsPage: View {
                 DSSectionLabel(title: "iCloud")
             } footer: {
                 Text(L("iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie."))
+                    .dsFooterText()
             }
             .dsFormRow()
 
@@ -680,6 +717,7 @@ struct DataSettingsPage: View {
 // MARK: - O aplikacji
 
 struct AboutSettingsPage: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(AppStore.self) private var store
     @Environment(AppSession.self) private var session
     /// Zapisany wybór trybu demonstracyjnego; działa od następnego uruchomienia aplikacji.
@@ -689,11 +727,12 @@ struct AboutSettingsPage: View {
         Form {
             Section {
                 HStack(spacing: 14) {
-                    AppMark(size: 52)
+                    if !typeSize.isAccessibilitySize { AppMark(size: 52) }
                     VStack(alignment: .leading, spacing: 3) {
                         Text("Multi Parcels")
                             .font(DSFont.heading)
                             .foregroundStyle(DS.text)
+                            .accessibilityAddTraits(.isHeader)
                         Text(L("Wszystkie paczki z wielu numerów w jednym miejscu"))
                             .font(DSFont.secondary)
                             .foregroundStyle(DS.text3)
@@ -780,6 +819,7 @@ struct APIKeysScreen: View {
                 DSSectionLabel(title: "DHL")
             } footer: {
                 Text(L("Opcjonalnie. Darmowy klucz „Shipment Tracking – Unified” z developer.dhl.com (250 zapytań dziennie). Paczki z konta DHL (logowanie numerem) działają bez klucza."))
+                    .dsFooterText()
             }
             .dsFormRow()
             Section {
@@ -789,6 +829,7 @@ struct APIKeysScreen: View {
                 DSSectionLabel(title: "UPS")
             } footer: {
                 Text(L("Opcjonalnie. Dane aplikacji z developer.ups.com (produkt Tracking) — UPS wydaje je tylko posiadaczom numeru konta nadawcy."))
+                    .dsFooterText()
             }
             .dsFormRow()
             Section {
@@ -798,6 +839,7 @@ struct APIKeysScreen: View {
                 DSSectionLabel(title: "FedEx")
             } footer: {
                 Text(L("Opcjonalnie. Dane projektu z developer.fedex.com (Track API). Krajowe przesyłki FedEx Polska są sprawdzane bez nich także w tle."))
+                    .dsFooterText()
             }
             .dsFormRow()
             Section {
@@ -810,6 +852,7 @@ struct APIKeysScreen: View {
                 .disabled(keys == store.apiKeys)
             } footer: {
                 Text(L("Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia."))
+                    .dsFooterText()
             }
             .dsFormRow()
         }

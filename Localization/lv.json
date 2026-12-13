@@ -213,7 +213,6 @@
     "Klucze API": "API atslēgas",
     "Klucze API — opcjonalnie": "API atslēgas - neobligāti",
     "Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.": "Atslēgas tiek glabātas tikai šīs ierīces atslēgu ķēdē.",
-    "Kod %@": "Kods %@",
     "Kod QR": "QR kods",
     "Kod QR z udostępnianą paczką": "QR kods ar kopīgojamo paku",
     "Kod nadania": "Nosūtīšanas kods",
@@ -1015,7 +1014,17 @@
     "Oferta na start": "Ievadpiedāvājums",
     "Do %@ dla nowych subskrybentów.": "Jauniem abonentiem līdz %@.",
     "Zachowasz tę cenę przy kolejnych odnowieniach.": "Šī cena saglabāsies arī turpmākajās abonementa atjaunošanas reizēs.",
-    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Piedāvājums ir mainījies. Pārbaudiet nosacījumus un vēlreiz izvēlieties plānu."
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Piedāvājums ir mainījies. Pārbaudiet nosacījumus un vēlreiz izvēlieties plānu.",
+    "Przesuń pinezkę": "Pārvietot spraudīti",
+    "Na północ o %@": "Par %@ uz ziemeļiem",
+    "Na południe o %@": "Par %@ uz dienvidiem",
+    "Na wschód o %@": "Par %@ uz austrumiem",
+    "Na zachód o %@": "Par %@ uz rietumiem",
+    "Przybliż mapę": "Pietuvināt karti",
+    "Oddal mapę": "Attālināt karti",
+    "Skopiowano": "Nokopēts",
+    "Kopiuj": "Kopēt",
+    "Maksymalna jasność": "Maksimālais spilgtums"
   },
   "plurals": {
     "accounts": {

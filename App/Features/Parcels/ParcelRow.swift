@@ -5,22 +5,23 @@ import ParcelAppCore
 /// Wiersz paczki: znak przewoźnika, nazwa ze znacznikiem numeru, a pod spodem status i termin,
 /// po prawej kod albo etykieta z terminem dostawy. Paczka czekająca w punkcie ma jeszcze pasek czasu na odbiór.
 struct ParcelRow: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
+    @Environment(\.motionEnabled) private var motionEnabled
     let row: ParcelRowModel
 
     var body: some View {
-        HStack(alignment: .center, spacing: 12) {
-            CarrierIcon(carrier: row.carrier, size: 34)
-                .overlay(alignment: .topTrailing) {
-                    if row.isUnread {
-                        unreadBadge
+        Group {
+            if typeSize >= .xxLarge {
+                expandedRow
+            } else {
+                HStack(alignment: .center, spacing: 12) {
+                    carrierIcon
+                    VStack(alignment: .leading, spacing: 3) {
+                        titleLine
+                        statusLine
+                        countdown
                     }
-                }
-            VStack(alignment: .leading, spacing: 3) {
-                titleLine
-                statusLine
-                if let countdown = row.countdown {
-                    PickupCountdownBar(countdown: countdown)
-                        .padding(.top, 2)
                 }
             }
         }
@@ -28,8 +29,88 @@ struct ParcelRow: View {
         .padding(.vertical, 7)
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())
-        .opacity(row.isHidden ? 0.5 : 1)
-        .accessibilityElement(children: .combine)
+        .multilineTextAlignment(.leading)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(row.title))
+        .accessibilityValue(Text(spokenDetails))
+        .accessibilityInputLabels([Text(row.title), Text(row.carrier.displayName)])
+    }
+
+    // VoiceOver nie powinien odczytywać kodów odbioru ani telefonów nadawców przy przeglądaniu listy.
+    private var spokenDetails: String {
+        var parts = [row.carrier.displayName]
+        if row.isUnread { parts.append(L("Nowa zmiana")) }
+        if row.isHidden { parts.append(L("Ukryta")) }
+        if row.isManual { parts.append(L("Dodana ręcznie")) }
+        if !timeSaysItAll || row.timeText == nil { parts.append(row.status.label) }
+        if let time = inlineTime { parts.append(time) }
+        if let eta = row.etaLabel { parts.append(L("Dostawa: \(eta)")) }
+        if row.pickupCode != nil {
+            parts.append(row.direction == .outgoing ? L("Kod nadania") : L("Kod odbioru"))
+        }
+        return parts.joined(separator: ", ")
+    }
+
+    private var carrierIcon: some View {
+        CarrierIcon(carrier: row.carrier, size: 34)
+            .overlay(alignment: .topTrailing) {
+                if row.isUnread { unreadBadge }
+            }
+    }
+
+    @ViewBuilder private var countdown: some View {
+        if let countdown = row.countdown {
+            PickupCountdownBar(countdown: countdown)
+                .padding(.top, 2)
+        }
+    }
+
+    /// Kod i czas wykorzystują całą szerokość nawet w wąskiej kolumnie iPada.
+    private var expandedRow: some View {
+        VStack(alignment: .leading, spacing: 7) {
+            HStack(alignment: .top, spacing: 12) {
+                carrierIcon
+                Text(row.title)
+                    .font(row.isUnread ? DSFont.rowTitleStrong : DSFont.rowTitle)
+                    .foregroundStyle(DS.text)
+            }
+            if row.isManual { Label(L("Dodana ręcznie"), systemImage: "number") }
+            if row.isHidden { Label(L("Ukryta"), systemImage: "eye.slash") }
+            ForEach(row.tags) { tag in
+                HStack(spacing: 6) {
+                    Circle().fill(tag.color).frame(width: 8, height: 8)
+                    Text(tag.name).privacySensitive()
+                }
+            }
+            if !timeSaysItAll || row.timeText == nil {
+                HStack(spacing: 6) {
+                    if row.isUrgent && inlineTime == nil {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .foregroundStyle(DS.red)
+                    } else {
+                        StatusRing(status: row.status, direction: row.direction, size: 16)
+                    }
+                    Text(row.statusText)
+                }
+            }
+            if let time = inlineTime {
+                HStack(spacing: 6) {
+                    if row.isUrgent { Image(systemName: "exclamationmark.triangle.fill") }
+                    Text(time)
+                }
+                .foregroundStyle(row.isUrgent ? DS.red : DS.text)
+            }
+            if let code = row.pickupCode {
+                CodePill(code: code)
+            } else if let eta = row.etaLabel {
+                Text(L("Dostawa: \(eta)"))
+            }
+            countdown
+        }
+        .font(DSFont.secondary)
+        .foregroundStyle(DS.text2)
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.vertical, 6)
     }
 
     /// Zakończone paczki schodzą na drugi plan.
@@ -67,7 +148,7 @@ struct ParcelRow: View {
                     .fill(DS.bg)
             }
             .offset(x: 4, y: -4)
-            .transition(.scale.combined(with: .opacity))
+            .transition(motionEnabled ? AnyTransition.scale.combined(with: .opacity) : .identity)
             .accessibilityLabel(Text(L("Nowa zmiana")))
     }
 
@@ -97,7 +178,12 @@ struct ParcelRow: View {
 
     private var statusLine: some View {
         HStack(alignment: .center, spacing: 6) {
-            StatusRing(status: row.status, direction: row.direction, size: 15)
+            if differentiateWithoutColor && row.isUrgent {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundStyle(DS.red)
+            } else {
+                StatusRing(status: row.status, direction: row.direction, size: 15)
+            }
             statusTexts
             Spacer(minLength: 6)
             if let code = row.pickupCode {
@@ -138,15 +224,15 @@ struct ParcelRow: View {
 
 /// Kod odbioru albo nadania pokazany wprost w wierszu.
 struct CodePill: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let code: String
 
     var body: some View {
         Text(CodeFormat.spaced(code))
             .font(DSFont.mono)
             .foregroundStyle(DS.text)
-            .lineLimit(1)
-            // Kod nigdy nie jest ucinany — ustępuje tekst obok.
-            .fixedSize()
+            .lineLimit(typeSize >= .xxLarge ? nil : 1)
+            .fixedSize(horizontal: typeSize < .xxLarge, vertical: true)
             .padding(.horizontal, 7)
             .padding(.vertical, 2)
             .background {
@@ -155,7 +241,7 @@ struct CodePill: View {
             }
             .layoutPriority(2)
             .privacySensitive()
-            .accessibilityLabel(Text(L("Kod \(code)")))
+            .accessibilityHidden(true)
     }
 }
 

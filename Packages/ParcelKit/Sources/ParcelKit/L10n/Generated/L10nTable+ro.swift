@@ -462,8 +462,6 @@ Klucze API — opcjonalnie
 Chei API - opțional
 Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
 Cheile sunt păstrate doar în portcheiul acestui dispozitiv.
-Kod %@
-Cod %@
 Kod QR
 Cod QR
 Kod QR z udostępnianą paczką
@@ -500,6 +498,8 @@ Konto przewoźnika
 Cont de transportator
 Kopia w pliku
 Copie în fișier
+Kopiuj
+Copiați
 Kopiuj adres e-mail
 Copiază adresa de e-mail
 Kopiuj kod
@@ -564,6 +564,8 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
 Localizarea este blocată de restricțiile acestui dispozitiv
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.
 Localizarea este blocată de restricțiile acestui dispozitiv. Folosiți codul de ridicare pe ecranul lockerului.
+Maksymalna jasność
+Luminozitate maximă
 Mapa trasy w szczegółach
 Harta traseului în detalii
 Mapy Apple
@@ -592,6 +594,14 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 Pe ecranul de blocare: țineți apăsat pe ecran, apăsați „Personalizați” și adăugați widgetul Multi Parcels.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 Pe ecranul de widgeturi CarPlay, adăugați widgetul „Colete”. Acesta afișează coletele de ridicat și pe cele în tranzit.
+Na południe o %@
+%@ spre sud
+Na północ o %@
+%@ spre nord
+Na wschód o %@
+%@ spre est
+Na zachód o %@
+%@ spre vest
 Nadana
 Expediat
 Nadana przez Ciebie
@@ -804,6 +814,8 @@ Odblokuj przez %@
 Deblocați cu %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Poziția citită este prea imprecisă (±%@). %@
+Oddal mapę
+Depărtați harta
 Odebrana
 Ridicat
 Odebrana (zdalne otwarcie)
@@ -1094,6 +1106,8 @@ Przesuwa przykładową paczkę do następnego etapu
 Trece coletul de exemplu la etapa următoare
 Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
 Mutați harta sau atingeți un loc pentru a plasa pionul. Cercul este zona în care primiți reamintirea.
+Przesuń pinezkę
+Mutați pionul
 Przesyłka %@
 Expediere %@
 Przesyłka dotarła do sortowni
@@ -1124,6 +1138,8 @@ Przewoźników połączysz w zakładce Konta
 Transportatorii îi conectați în fila Conturi
 Przy wejściu do pasażu
 La intrarea în pasajul comercial
+Przybliż mapę
+Apropiați harta
 Przybliż mapę, żeby ustawić pinezkę.
 Apropiați harta pentru a plasa pionul.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1216,6 +1232,8 @@ Sklep fotograficzny
 Magazin foto
 Sklep sportowy
 Magazin sportiv
+Skopiowano
+Copiat
 Skrytka
 Compartiment
 Skrytka %@

@@ -1,0 +1,56 @@
+name: iOS - audyt dostępności XCTest
+
+# Niezależnie od wydania. Na gałęzi roboczej uruchamia się wyłącznie na jawne [ios-audit].
+on:
+  workflow_dispatch:
+    inputs:
+      device:
+        description: Symulator
+        type: choice
+        options: [iPhone, iPad]
+        default: iPhone
+  push:
+    branches: ['claude/**']
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ios-audit]')
+    name: Audyt XCTest (${{ matrix.device }})
+    strategy:
+      fail-fast: false
+      matrix:
+        device: ${{ fromJSON(github.event_name == 'push' && '["iPhone","iPad"]' || format('["{0}"]', inputs.device)) }}
+    runs-on: xcode-27
+    timeout-minutes: 30
+    concurrency:
+      group: ios-audit-${{ github.ref }}-${{ matrix.device }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Audyt ekranów demonstracyjnych
+        timeout-minutes: 28
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: |
+          for version in 27.2 27.1 27.0; do
+            candidate="/Applications/Xcode_${version}.app/Contents/Developer"
+            if [ -d "$candidate" ]; then
+              export DEVELOPER_DIR="$candidate"
+              break
+            fi
+          done
+          xcodebuild -version
+          python3 ci/audit.py "$DEVICE"
+      - name: Raport i zrzuty z XCTest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-audit-${{ matrix.device }}
+          path: build/audit/
+          retention-days: 7
+          if-no-files-found: warn

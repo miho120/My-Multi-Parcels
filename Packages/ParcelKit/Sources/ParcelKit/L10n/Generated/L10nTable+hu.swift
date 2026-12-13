@@ -462,8 +462,6 @@ Klucze API — opcjonalnie
 API-kulcsok - nem kötelező
 Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
 A kulcsokat az app kizárólag az eszköz kulcskarikáján tárolja.
-Kod %@
-Kód: %@
 Kod QR
 QR-kód
 Kod QR z udostępnianą paczką
@@ -500,6 +498,8 @@ Konto przewoźnika
 Fiók a futárcégnél
 Kopia w pliku
 Másolat fájlban
+Kopiuj
+Másolás
 Kopiuj adres e-mail
 E-mail-cím másolása
 Kopiuj kod
@@ -564,6 +564,8 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
 A helymeghatározást az eszköz korlátozásai letiltják
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.
 A helymeghatározást az eszköz korlátozásai letiltják. Használja az átvételi kódot az automata képernyőjén.
+Maksymalna jasność
+Maximális fényerő
 Mapa trasy w szczegółach
 Útvonaltérkép a részletekben
 Mapy Apple
@@ -592,6 +594,14 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 A zárolási képernyőn: tartsa megérintve a képernyőt, koppintson a „Testreszabás” gombra, és adja hozzá a Multi Parcels widgetet.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 A CarPlay widgetképernyőjén adja hozzá a „Csomagok” widgetet: az átvehető és az úton lévő csomagokat mutatja.
+Na południe o %@
+%@ délre
+Na północ o %@
+%@ északra
+Na wschód o %@
+%@ keletre
+Na zachód o %@
+%@ nyugatra
 Nadana
 Feladva
 Nadana przez Ciebie
@@ -804,6 +814,8 @@ Odblokuj przez %@
 Feloldás: %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 A helymeghatározás túl pontatlan (±%@). %@
+Oddal mapę
+Térkép kicsinyítése
 Odebrana
 Átvéve
 Odebrana (zdalne otwarcie)
@@ -1094,6 +1106,8 @@ Przesuwa przykładową paczkę do następnego etapu
 A mintacsomagot a következő szakaszba lépteti
 Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
 Mozgassa a térképet, vagy koppintson egy helyre a gombostű elhelyezéséhez. A kör az a terület, ahol emlékeztetőt kap.
+Przesuń pinezkę
+Gombostű áthelyezése
 Przesyłka %@
 %@ küldemény
 Przesyłka dotarła do sortowni
@@ -1124,6 +1138,8 @@ Przewoźników połączysz w zakładce Konta
 Futárcéget a Fiókok lapon társíthat
 Przy wejściu do pasażu
 Az üzletsor bejáratánál
+Przybliż mapę
+Térkép nagyítása
 Przybliż mapę, żeby ustawić pinezkę.
 Nagyítson a térképre a gombostű elhelyezéséhez.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1216,6 +1232,8 @@ Sklep fotograficzny
 Fotóbolt
 Sklep sportowy
 Sportbolt
+Skopiowano
+Másolva
 Skrytka
 Rekesz
 Skrytka %@

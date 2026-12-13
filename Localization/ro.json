@@ -213,7 +213,6 @@
     "Klucze API": "Chei API",
     "Klucze API — opcjonalnie": "Chei API - opțional",
     "Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.": "Cheile sunt păstrate doar în portcheiul acestui dispozitiv.",
-    "Kod %@": "Cod %@",
     "Kod QR": "Cod QR",
     "Kod QR z udostępnianą paczką": "Cod QR cu coletul partajat",
     "Kod nadania": "Cod de expediere",
@@ -1015,7 +1014,17 @@
     "Oferta na start": "Ofertă introductivă",
     "Do %@ dla nowych subskrybentów.": "Pentru abonații noi până la %@.",
     "Zachowasz tę cenę przy kolejnych odnowieniach.": "Veți păstra acest preț la următoarele reînnoiri.",
-    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Oferta s-a schimbat. Verifică termenii și alege din nou un abonament."
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "Oferta s-a schimbat. Verifică termenii și alege din nou un abonament.",
+    "Przesuń pinezkę": "Mutați pionul",
+    "Na północ o %@": "%@ spre nord",
+    "Na południe o %@": "%@ spre sud",
+    "Na wschód o %@": "%@ spre est",
+    "Na zachód o %@": "%@ spre vest",
+    "Przybliż mapę": "Apropiați harta",
+    "Oddal mapę": "Depărtați harta",
+    "Skopiowano": "Copiat",
+    "Kopiuj": "Copiați",
+    "Maksymalna jasność": "Luminozitate maximă"
   },
   "plurals": {
     "accounts": {

@@ -1,3 +1,5 @@
+Na iPhonie lub iPadzie włącz VoiceOver. Otwórz szczegóły paczki i sprawdź, czy kod jest czytany znak po znaku. Powiększ tekst, włącz większy kontrast i sprawdź, czy możesz dodać paczkę i ustawić miejsce przyciskami na mapie. W zgłoszeniu podaj ekran, model urządzenia i używane ustawienia dostępności. Pomiń kody odbioru i numery przesyłek.
+
 W polskim App Store sprawdź obie ceny na start. Roczna to 29,99 zł (50% mniej), a miesięczna 5,99 zł (40% mniej). Od 1 lutego 2027 nowi subskrybenci płacą odpowiednio 59,99 zł i 9,99 zł. Przy odnowieniu tego samego aktywnego planu zachowujesz cenę na start. Porównaj cenę w aplikacji z oknem zakupu Apple. Sprawdź też 14 dni próby dla uprawnionego konta.
 
 W samouczku włącz powiadomienia i dokładną lokalizację podczas używania aplikacji. Możesz pominąć opcjonalną zgodę „Zawsze”. Sprawdź, czy przypomnienia w pobliżu punktu odbioru działają bez subskrypcji.

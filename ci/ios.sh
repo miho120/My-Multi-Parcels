@@ -163,19 +163,22 @@ if [ "$MODE" = "shots" ]; then
   # Runner macOS liczy minuty dziesięciokrotnie, a symulatory iPada i Duo potrafią startować bardzo długo
   # (Duo: ok. 3,5 min pierwszego rozruchu i ponad minuta instalacji). Dlatego czas jest pilnowany dwa razy: każdy
   # cel ma limit TARGET_LIMIT sekund, a cały skrypt kończy zrzuty przed SHOTS_DEADLINE sekund od startu —
-  # wyniki zdążą się wtedy opublikować przed limitem zadania (20 min).
+  # wyniki zdążą się wtedy opublikować przed limitem zadania (20 min lub 38 min dla zrzutów dostępności).
   TARGETS="${SHOT_TARGETS:-iphone}"
+  shots_failed=0
   set -- $TARGETS
   while [ "$#" -gt 0 ]; do
     target="$1"
     shift
     if [ "$(shot_device "$target")" = "?" ]; then
       echo "::warning::Nieznany cel zrzutów: $target"
+      shots_failed=1
       continue
     fi
     limit=$(( ${SHOTS_DEADLINE:-1020} - SECONDS ))
     if [ "$limit" -lt 120 ]; then
       echo "::warning::Brak czasu na zrzuty ekranu ($target)"
+      shots_failed=1
       continue
     fi
     [ "$limit" -gt "${TARGET_LIMIT:-840}" ] && limit="${TARGET_LIMIT:-840}"
@@ -192,11 +195,16 @@ if [ "$MODE" = "shots" ]; then
       bash ci/screenshots.sh "$PRODUCTS/MyMultiParcels.app" "$BUNDLE_ID" "$directory"
     if [ "$?" -ne 0 ]; then
       echo "::warning::Nie udało się zrobić zrzutów ekranu ($target)"
+      shots_failed=1
       # Przerwany skrypt mógł zostawić uruchomiony symulator, który spowalnia resztę zadania.
       xcrun simctl shutdown all >/dev/null 2>&1 || true
     fi
     echo "::endgroup::"
   done
+  if [ "${AX_SCREENSHOTS:-0}" = 1 ] && [ "$shots_failed" = 1 ]; then
+    echo "::error::Niepełny zestaw zrzutów dostępności"
+    exit 1
+  fi
   # Próba ekranu samochodu na atrapie (CarPlaySelfCheck) biegnie w aplikacji przy zrzucie „settings-carplay”.
   # Plik bez końcowej linii KONIEC oznacza, że próba wywróciła aplikację na ostatnim zapisanym kroku.
   if [ -f "$OUT/carplay-check.txt" ]; then

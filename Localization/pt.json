@@ -213,7 +213,6 @@
     "Klucze API": "Chaves de API",
     "Klucze API — opcjonalnie": "Chaves de API - opcional",
     "Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.": "As chaves são guardadas apenas no porta-chaves deste dispositivo.",
-    "Kod %@": "Código %@",
     "Kod QR": "Código QR",
     "Kod QR z udostępnianą paczką": "Código QR da encomenda partilhada",
     "Kod nadania": "Código de envio",
@@ -1015,7 +1014,17 @@
     "Oferta na start": "Oferta inicial",
     "Do %@ dla nowych subskrybentów.": "Para novos assinantes até %@.",
     "Zachowasz tę cenę przy kolejnych odnowieniach.": "Vai manter este preço nas próximas renovações.",
-    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "A oferta mudou. Verifique as condições e volte a escolher um plano."
+    "Oferta się zmieniła. Sprawdź warunki i wybierz plan ponownie.": "A oferta mudou. Verifique as condições e volte a escolher um plano.",
+    "Przesuń pinezkę": "Mover o marcador",
+    "Na północ o %@": "%@ para norte",
+    "Na południe o %@": "%@ para sul",
+    "Na wschód o %@": "%@ para este",
+    "Na zachód o %@": "%@ para oeste",
+    "Przybliż mapę": "Aproximar o mapa",
+    "Oddal mapę": "Afastar o mapa",
+    "Skopiowano": "Copiado",
+    "Kopiuj": "Copiar",
+    "Maksymalna jasność": "Brilho máximo"
   },
   "plurals": {
     "accounts": {

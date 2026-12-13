@@ -462,8 +462,6 @@ Klucze API — opcjonalnie
 API klíče - volitelné
 Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
 Klíče jsou uloženy výhradně v klíčence tohoto zařízení.
-Kod %@
-Kód %@
 Kod QR
 QR kód
 Kod QR z udostępnianą paczką
@@ -500,6 +498,8 @@ Konto przewoźnika
 Účet u dopravce
 Kopia w pliku
 Záloha v souboru
+Kopiuj
+Kopírovat
 Kopiuj adres e-mail
 Kopírovat e-mailovou adresu
 Kopiuj kod
@@ -564,6 +564,8 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
 Polohu blokují omezení tohoto zařízení
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.
 Polohu blokují omezení tohoto zařízení. Použijte výdejní kód na displeji boxu.
+Maksymalna jasność
+Maximální jas
 Mapa trasy w szczegółach
 Mapa trasy v podrobnostech
 Mapy Apple
@@ -592,6 +594,14 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 Na zamčené obrazovce: podržte obrazovku, zvolte „Přizpůsobit“ a přidejte widget Multi Parcels.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 Na obrazovce widgetů CarPlay přidejte widget „Zásilky“. Zobrazuje zásilky k vyzvednutí a na cestě.
+Na południe o %@
+O %@ na jih
+Na północ o %@
+O %@ na sever
+Na wschód o %@
+O %@ na východ
+Na zachód o %@
+O %@ na západ
 Nadana
 Podána
 Nadana przez Ciebie
@@ -804,6 +814,8 @@ Odblokuj przez %@
 Odemknout pomocí %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Zjištěná poloha je příliš nepřesná (±%@). %@
+Oddal mapę
+Oddálit mapu
 Odebrana
 Vyzvednuta
 Odebrana (zdalne otwarcie)
@@ -1094,6 +1106,8 @@ Przesuwa przykładową paczkę do następnego etapu
 Posune ukázkovou zásilku do další fáze
 Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
 Posuňte mapu nebo klepněte na místo a umístěte špendlík. Kruh je oblast, ve které dostanete připomenutí.
+Przesuń pinezkę
+Posunout špendlík
 Przesyłka %@
 Zásilka %@
 Przesyłka dotarła do sortowni
@@ -1124,6 +1138,8 @@ Przewoźników połączysz w zakładce Konta
 Dopravce připojíte na panelu Účty
 Przy wejściu do pasażu
 U vchodu do pasáže
+Przybliż mapę
+Přiblížit mapu
 Przybliż mapę, żeby ustawić pinezkę.
 Přibližte mapu, abyste mohli umístit špendlík.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1216,6 +1232,8 @@ Sklep fotograficzny
 Fotoprodejna
 Sklep sportowy
 Sportovní obchod
+Skopiowano
+Zkopírováno
 Skrytka
 Schránka
 Skrytka %@

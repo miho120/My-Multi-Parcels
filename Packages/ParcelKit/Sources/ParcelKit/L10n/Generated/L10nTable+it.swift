@@ -462,8 +462,6 @@ Klucze API — opcjonalnie
 Chiavi API - facoltative
 Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
 Le chiavi sono conservate solo nel portachiavi di questo dispositivo.
-Kod %@
-Codice %@
 Kod QR
 Codice QR
 Kod QR z udostępnianą paczką
@@ -500,6 +498,8 @@ Konto przewoźnika
 Account del corriere
 Kopia w pliku
 Backup su file
+Kopiuj
+Copia
 Kopiuj adres e-mail
 Copia indirizzo email
 Kopiuj kod
@@ -564,6 +564,8 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
 La posizione è bloccata dalle restrizioni di questo dispositivo
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.
 La posizione è bloccata dalle restrizioni di questo dispositivo. Usa il codice di ritiro sullo schermo del locker.
+Maksymalna jasność
+Luminosità massima
 Mapa trasy w szczegółach
 Mappa del percorso nei dettagli
 Mapy Apple
@@ -592,6 +594,14 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 Sulla schermata di blocco: tieni premuto lo schermo, tocca “Personalizza” e aggiungi il widget Multi Parcels.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 Nella schermata dei widget di CarPlay aggiungi il widget “Pacchi”: mostra i pacchi da ritirare e in transito.
+Na południe o %@
+Sposta di %@ verso sud
+Na północ o %@
+Sposta di %@ verso nord
+Na wschód o %@
+Sposta di %@ verso est
+Na zachód o %@
+Sposta di %@ verso ovest
 Nadana
 Spedito
 Nadana przez Ciebie
@@ -804,6 +814,8 @@ Odblokuj przez %@
 Sblocca con %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 La posizione rilevata è troppo imprecisa (±%@). %@
+Oddal mapę
+Riduci la mappa
 Odebrana
 Ritirato
 Odebrana (zdalne otwarcie)
@@ -1094,6 +1106,8 @@ Przesuwa przykładową paczkę do następnego etapu
 Fa passare il pacco di esempio alla fase successiva
 Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
 Sposta la mappa o tocca un punto per posizionare il segnaposto. Il cerchio è la zona in cui riceverai il promemoria.
+Przesuń pinezkę
+Sposta il segnaposto
 Przesyłka %@
 Spedizione %@
 Przesyłka dotarła do sortowni
@@ -1124,6 +1138,8 @@ Przewoźników połączysz w zakładce Konta
 Puoi collegare i corrieri nella scheda Account
 Przy wejściu do pasażu
 All’ingresso della galleria
+Przybliż mapę
+Ingrandisci la mappa
 Przybliż mapę, żeby ustawić pinezkę.
 Ingrandisci la mappa per posizionare il segnaposto.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1216,6 +1232,8 @@ Sklep fotograficzny
 Negozio di fotografia
 Sklep sportowy
 Negozio di sport
+Skopiowano
+Copiato
 Skrytka
 Scomparto
 Skrytka %@

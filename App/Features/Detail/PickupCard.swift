@@ -5,6 +5,43 @@ import CoreImage.CIFilterBuiltins
 import ParcelKit
 import ParcelAppCore
 
+/// Kod i numer czytamy znak po znaku, bez grupowania tysięcy i pomijania początkowych zer.
+/// Gdy system zasłania dane, nie przekazujemy surowej wartości także do VoiceOver.
+private struct ParcelIdentifier: ViewModifier {
+    @Environment(\.redactionReasons) private var redaction
+    let value: String
+
+    func body(content: Content) -> some View {
+        content
+            .privacySensitive()
+            .accessibilityLabel(Text(verbatim: redaction.contains(.privacy) ? "" : value).speechSpellsOutCharacters())
+            .accessibilityHidden(redaction.contains(.privacy))
+    }
+}
+
+extension View {
+    func parcelIdentifier(_ value: String) -> some View {
+        modifier(ParcelIdentifier(value: value))
+    }
+}
+
+private struct ParcelCode: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .title) private var size: CGFloat = 40
+    let code: String
+    var fullScreen = false
+
+    var body: some View {
+        Text(verbatim: CodeFormat.spaced(code))
+            .font(.system(size: fullScreen ? size * 1.5 : size, weight: .semibold, design: .monospaced))
+            .foregroundStyle(DS.text)
+            .lineLimit(typeSize.isAccessibilitySize || code.count > 8 ? nil : 1)
+            .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : (fullScreen ? 0.4 : 0.5))
+            .fixedSize(horizontal: false, vertical: true)
+            .parcelIdentifier(code)
+    }
+}
+
 /// Generowanie kodu QR (CoreImage).
 enum QRCode {
     static func image(for text: String) -> UIImage? {
@@ -25,6 +62,7 @@ struct QRCodeView: View {
 
     var body: some View {
         content
+            .privacySensitive()
             .padding(10)
             .background {
                 RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.white)
@@ -52,6 +90,8 @@ struct PickupCard: View {
     @Environment(AppStore.self) private var store
     @Environment(AppRouter.self) private var router
     @Environment(\.openURL) private var openURL
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.motionEnabled) private var motionEnabled
     let detail: ParcelDetailModel
     @State private var showsFullCode: Bool = false
     /// Aplikacje do wyboru po naciśnięciu „Nawiguj” (gdy jest ich kilka i żadna nie jest ustawiona jako domyślna).
@@ -118,20 +158,18 @@ struct PickupCard: View {
     }
 
     private func codeRow(_ code: String) -> some View {
-        HStack(alignment: .top, spacing: 14) {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: 14))
+        return layout {
             VStack(alignment: .leading, spacing: 6) {
                 Text(detail.codeLabel)
                     .font(DSFont.label)
                     .foregroundStyle(DS.text3)
-                Text(CodeFormat.spaced(code))
-                    .font(.system(size: 40, weight: .semibold, design: .monospaced))
-                    .foregroundStyle(DS.text)
-                    .minimumScaleFactor(0.5)
-                    .lineLimit(1)
-                    .privacySensitive()
-                    .accessibilityLabel(Text("\(detail.codeLabel) \(code)"))
+                    .accessibilityAddTraits(.isHeader)
+                ParcelCode(code: code)
             }
-            Spacer(minLength: 8)
+            if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
             if let payload = detail.qrPayload {
                 Button {
                     showsFullCode = true
@@ -150,7 +188,8 @@ struct PickupCard: View {
             Image(systemName: "mappin.and.ellipse")
                 .font(DSFont.body)
                 .foregroundStyle(DS.text3)
-                .frame(width: 20)
+                .frame(width: typeSize.isAccessibilitySize ? nil : 20)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 if isOutgoing {
                     // Nadawca nadaje gdziekolwiek — ten punkt to miejsce, w którym paczkę odbierze adresat.
@@ -173,14 +212,16 @@ struct PickupCard: View {
                 }
             }
         }
+        .accessibilityElement(children: .combine)
     }
 
     private func deadlineRow(_ deadline: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: "clock")
+            Image(systemName: detail.isUrgent ? "exclamationmark.triangle.fill" : "clock")
                 .font(DSFont.body)
                 .foregroundStyle(detail.isUrgent ? DS.red : DS.amberText)
-                .frame(width: 20)
+                .frame(width: typeSize.isAccessibilitySize ? nil : 20)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(isOutgoing ? L("Odbiorca ma czas do") : L("Odbierz do"))
                     .font(DSFont.secondary)
@@ -188,13 +229,14 @@ struct PickupCard: View {
                 Text(deadline)
                     .font(DSFont.bodyStrong)
                     .foregroundStyle(detail.isUrgent ? DS.red : DS.text)
-                    .contentTransition(.numericText())
+                    .contentTransition(motionEnabled ? .numericText() : .identity)
                 if let countdown = detail.countdown {
                     PickupCountdownBar(countdown: countdown, height: 4)
                         .padding(.top, 7)
                 }
             }
         }
+        .accessibilityElement(children: .combine)
     }
 
     private func address(_ point: PickupPoint) -> String {
@@ -211,15 +253,22 @@ struct PickupCard: View {
 
     /// Wąska karta (zewnętrzny ekran iPhone'a Duo, długie tłumaczenia) nie mieści ikon obok napisów —
     /// wtedy zostają same napisy zamiast uciętych „Pokaż k…”.
+    @ViewBuilder
     private var buttons: some View {
-        ViewThatFits(in: .horizontal) {
-            buttonRow(showsIcons: true)
-            buttonRow(showsIcons: false)
+        if typeSize >= .xxLarge {
+            buttonRow(showsIcons: true, stacked: true)
+        } else {
+            ViewThatFits(in: .horizontal) {
+                buttonRow(showsIcons: true)
+                buttonRow(showsIcons: false)
+                buttonRow(showsIcons: true, stacked: true)
+            }
         }
     }
 
-    private func buttonRow(showsIcons: Bool) -> some View {
-        HStack(spacing: 8) {
+    private func buttonRow(showsIcons: Bool, stacked: Bool = false) -> some View {
+        let layout = stacked ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
+        return layout {
             if detail.pickupCode != nil {
                 Button {
                     showsFullCode = true
@@ -240,12 +289,17 @@ struct PickupCard: View {
                 Button {
                     copy(code)
                 } label: {
-                    Image(systemName: showsCopied ? "checkmark" : "doc.on.doc")
-                        .contentTransition(.symbolEffect(.replace))
-                        .frame(width: 20)
+                    if stacked {
+                        Label(showsCopied ? L("Skopiowano") : L("Kopiuj kod"), systemImage: showsCopied ? "checkmark" : "doc.on.doc")
+                    } else {
+                        Image(systemName: showsCopied ? "checkmark" : "doc.on.doc")
+                            .contentTransition(motionEnabled ? .symbolEffect(.replace) : .identity)
+                            .frame(width: 20)
+                    }
                 }
-                .buttonStyle(DSButtonStyle(kind: .secondary, expands: false))
+                .buttonStyle(DSButtonStyle(kind: .secondary, expands: stacked))
                 .accessibilityLabel(Text(L("Kopiuj kod")))
+                .accessibilityInputLabels([Text(L("Kopiuj kod")), Text(isOutgoing ? L("Kopiuj kod nadania") : L("Kopiuj kod odbioru"))])
             }
         }
     }
@@ -276,7 +330,7 @@ struct PickupCard: View {
     }
 
     private func copy(_ code: String) {
-        UIPasteboard.general.string = code
+        AppClipboard.copy(code)
         copyCount += 1
         showsCopied = true
         Task {
@@ -324,11 +378,12 @@ enum InstalledNavigationApps {
     }
 }
 
-/// Kod odbioru albo nadania i QR na pełnym ekranie, z podbitą jasnością — do zeskanowania przy automacie.
-/// Zawsze na białym tle: czytniki automatów gorzej radzą sobie z odwróconym kontrastem.
+/// Kod na pełnym ekranie. Tylko QR wymaga białego tła. Jasność zwiększamy na życzenie.
 struct FullCodeScreen: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var typeSize
     let detail: ParcelDetailModel
     @State private var previousBrightness: CGFloat?
 
@@ -337,21 +392,46 @@ struct FullCodeScreen: View {
             HStack {
                 CarrierBadge(carrier: detail.carrier, height: 34)
                 Spacer()
+                if detail.qrPayload != nil {
+                    Toggle(isOn: Binding(
+                        get: { previousBrightness != nil },
+                        set: { enabled in
+                            if enabled { raiseBrightness() } else { restoreBrightness() }
+                        }
+                    )) {
+                        Label(L("Maksymalna jasność"), systemImage: previousBrightness == nil ? "sun.max" : "sun.max.fill")
+                            .labelStyle(.iconOnly)
+                            .frame(minWidth: 44, minHeight: 44)
+                    }
+                    .toggleStyle(.button)
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text(L("Maksymalna jasność")))
+                }
                 Button {
                     dismiss()
                 } label: {
                     Image(systemName: "xmark")
                         .font(.headline)
-                        .foregroundStyle(Color.black)
-                        .padding(12)
+                        .foregroundStyle(DS.text)
+                        .frame(minWidth: 44, minHeight: 44)
                         .background {
-                            Circle().fill(Color.black.opacity(0.08))
+                            Circle().fill(DS.fill)
                         }
                 }
                 .accessibilityLabel(Text(L("Zamknij")))
             }
             Spacer(minLength: 0)
-            if verticalSizeClass == .compact {
+            if typeSize.isAccessibilitySize {
+                ScrollView {
+                    VStack(spacing: 16) {
+                        codeText
+                        qrCode
+                        pointName
+                    }
+                    .frame(maxWidth: .infinity)
+                    .multilineTextAlignment(.center)
+                }
+            } else if verticalSizeClass == .compact {
                 // Niski ekran (telefon w poziomie): kod QR i kod cyfrowy obok siebie, żeby oba były duże.
                 HStack(spacing: 32) {
                     qrCode
@@ -371,10 +451,11 @@ struct FullCodeScreen: View {
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background {
-            Color.white.ignoresSafeArea()
+            DS.bg.ignoresSafeArea()
         }
-        .onAppear {
-            raiseBrightness()
+        .accessibilityAction(.escape) { dismiss() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { restoreBrightness() }
         }
         .onDisappear {
             restoreBrightness()
@@ -386,6 +467,7 @@ struct FullCodeScreen: View {
         if let payload = detail.qrPayload {
             QRCodeView(payload: payload)
                 .frame(maxWidth: 300, maxHeight: 300)
+                .accessibilityLabel(Text(L("Kod QR")))
         }
     }
 
@@ -395,12 +477,9 @@ struct FullCodeScreen: View {
             VStack(spacing: 6) {
                 Text(detail.codeLabel)
                     .font(Font.subheadline.weight(.medium))
-                    .foregroundStyle(Color.black.opacity(0.55))
-                Text(CodeFormat.spaced(code))
-                    .font(.system(size: 60, weight: .semibold, design: .monospaced))
-                    .minimumScaleFactor(0.4)
-                    .lineLimit(1)
-                    .foregroundStyle(Color.black)
+                    .foregroundStyle(DS.text2)
+                    .accessibilityAddTraits(.isHeader)
+                ParcelCode(code: code, fullScreen: true)
             }
         }
     }
@@ -410,7 +489,7 @@ struct FullCodeScreen: View {
         if let name = detail.pickupPoint?.name {
             Text(name)
                 .font(.title3.weight(.semibold))
-                .foregroundStyle(Color.black.opacity(0.7))
+                .foregroundStyle(DS.text2)
         }
     }
 
@@ -420,13 +499,14 @@ struct FullCodeScreen: View {
     }
 
     private func raiseBrightness() {
-        guard let screen else { return }
+        guard previousBrightness == nil, let screen else { return }
         previousBrightness = screen.brightness
         screen.brightness = 1
     }
 
     private func restoreBrightness() {
-        guard let screen, let previousBrightness else { return }
-        screen.brightness = previousBrightness
+        guard let previousBrightness else { return }
+        if let screen, screen.brightness == 1 { screen.brightness = previousBrightness }
+        self.previousBrightness = nil
     }
 }

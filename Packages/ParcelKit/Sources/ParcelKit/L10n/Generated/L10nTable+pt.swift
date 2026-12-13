@@ -462,8 +462,6 @@ Klucze API — opcjonalnie
 Chaves de API - opcional
 Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
 As chaves são guardadas apenas no porta-chaves deste dispositivo.
-Kod %@
-Código %@
 Kod QR
 Código QR
 Kod QR z udostępnianą paczką
@@ -500,6 +498,8 @@ Konto przewoźnika
 Conta da transportadora
 Kopia w pliku
 Cópia em ficheiro
+Kopiuj
+Copiar
 Kopiuj adres e-mail
 Copiar endereço de e-mail
 Kopiuj kod
@@ -564,6 +564,8 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
 A localização está bloqueada pelas restrições deste dispositivo
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.
 A localização está bloqueada pelas restrições deste dispositivo. Use o código de recolha no ecrã do cacifo.
+Maksymalna jasność
+Brilho máximo
 Mapa trasy w szczegółach
 Mapa do percurso nos detalhes
 Mapy Apple
@@ -592,6 +594,14 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 No ecrã bloqueado: toque e mantenha o dedo no ecrã, toque em “Personalizar” e adicione o widget Multi Parcels.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 No ecrã de widgets do CarPlay, adicione o widget “Encomendas”. Mostra as encomendas para recolher e em trânsito.
+Na południe o %@
+%@ para sul
+Na północ o %@
+%@ para norte
+Na wschód o %@
+%@ para este
+Na zachód o %@
+%@ para oeste
 Nadana
 Enviada
 Nadana przez Ciebie
@@ -804,6 +814,8 @@ Odblokuj przez %@
 Desbloquear com %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 A leitura da posição é demasiado imprecisa (±%@). %@
+Oddal mapę
+Afastar o mapa
 Odebrana
 Recolhida
 Odebrana (zdalne otwarcie)
@@ -1094,6 +1106,8 @@ Przesuwa przykładową paczkę do następnego etapu
 Passa a encomenda de exemplo à etapa seguinte
 Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
 Mova o mapa ou toque num ponto para colocar o marcador. O círculo é a zona onde recebe o lembrete.
+Przesuń pinezkę
+Mover o marcador
 Przesyłka %@
 Envio %@
 Przesyłka dotarła do sortowni
@@ -1124,6 +1138,8 @@ Przewoźników połączysz w zakładce Konta
 Pode ligar transportadoras no separador Contas
 Przy wejściu do pasażu
 À entrada da galeria comercial
+Przybliż mapę
+Aproximar o mapa
 Przybliż mapę, żeby ustawić pinezkę.
 Aproxime o mapa para colocar o marcador.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1216,6 +1232,8 @@ Sklep fotograficzny
 Loja de fotografia
 Sklep sportowy
 Loja de desporto
+Skopiowano
+Copiado
 Skrytka
 Compartimento
 Skrytka %@

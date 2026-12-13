@@ -462,8 +462,6 @@ Klucze API — opcjonalnie
 API raktai (nebūtina)
 Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
 Raktai saugomi tik šio įrenginio raktinėje.
-Kod %@
-Kodas %@
 Kod QR
 QR kodas
 Kod QR z udostępnianą paczką
@@ -500,6 +498,8 @@ Konto przewoźnika
 Vežėjo paskyra
 Kopia w pliku
 Kopija faile
+Kopiuj
+Kopijuoti
 Kopiuj adres e-mail
 Kopijuoti el. pašto adresą
 Kopiuj kod
@@ -564,6 +564,8 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
 Vietos nustatymą blokuoja šio įrenginio apribojimai
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.
 Vietos nustatymą blokuoja šio įrenginio apribojimai. Įveskite atsiėmimo kodą paštomato ekrane.
+Maksymalna jasność
+Didžiausias ryškumas
 Mapa trasy w szczegółach
 Rodyti maršruto žemėlapį
 Mapy Apple
@@ -592,6 +594,14 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 Užrakintame ekrane: palieskite ir palaikykite ekraną, bakstelėkite „Tinkinti“ ir pridėkite „Multi Parcels“ valdiklį.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 „CarPlay“ valdiklių ekrane pridėkite valdiklį „Siuntos“. Jis rodo siuntas, kurios laukia atsiėmimo arba yra pakeliui.
+Na południe o %@
+%@ į pietus
+Na północ o %@
+%@ į šiaurę
+Na wschód o %@
+%@ į rytus
+Na zachód o %@
+%@ į vakarus
 Nadana
 Išsiųsta
 Nadana przez Ciebie
@@ -804,6 +814,8 @@ Odblokuj przez %@
 Atrakinti su „%@“
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Buvimo vieta nustatyta per netiksliai (±%@). %@
+Oddal mapę
+Atitolinti žemėlapį
 Odebrana
 Atsiimta
 Odebrana (zdalne otwarcie)
@@ -1094,6 +1106,8 @@ Przesuwa przykładową paczkę do następnego etapu
 Perkelia pavyzdinę siuntą į kitą etapą
 Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
 Pastumkite žemėlapį arba palieskite vietą, kad padėtumėte smeigtuką. Apskritimas žymi zoną, kurioje gausite priminimą.
+Przesuń pinezkę
+Perkelti smeigtuką
 Przesyłka %@
 Siunta %@
 Przesyłka dotarła do sortowni
@@ -1124,6 +1138,8 @@ Przewoźników połączysz w zakładce Konta
 Vežėjus prijungsite skirtuke „Paskyros“
 Przy wejściu do pasażu
 Prie įėjimo į pasažą
+Przybliż mapę
+Priartinti žemėlapį
 Przybliż mapę, żeby ustawić pinezkę.
 Priartinkite žemėlapį, kad galėtumėte padėti smeigtuką.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1216,6 +1232,8 @@ Sklep fotograficzny
 Fototechnikos parduotuvė
 Sklep sportowy
 Sporto parduotuvė
+Skopiowano
+Nukopijuota
 Skrytka
 Skyrelis
 Skrytka %@

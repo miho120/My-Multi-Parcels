@@ -23,6 +23,8 @@ struct LoginWebView: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView {
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = WKWebsiteDataStore(forIdentifier: storeIdentifier)
+        // Pozwalamy powiększać także formularz przewoźnika z ograniczeniem skali w metadanych.
+        configuration.ignoresViewportScaleLimits = true
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = context.coordinator
         webView.allowsBackForwardNavigationGestures = true

@@ -462,8 +462,6 @@ Klucze API — opcjonalnie
 Clés API (facultatif)
 Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
 Les clés sont conservées uniquement dans le trousseau de cet appareil.
-Kod %@
-Code %@
 Kod QR
 Code QR
 Kod QR z udostępnianą paczką
@@ -500,6 +498,8 @@ Konto przewoźnika
 Compte transporteur
 Kopia w pliku
 Copie dans un fichier
+Kopiuj
+Copier
 Kopiuj adres e-mail
 Copier l’adresse e-mail
 Kopiuj kod
@@ -564,6 +564,8 @@ Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
 La localisation est bloquée par les restrictions de cet appareil
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.
 La localisation est bloquée par les restrictions de cet appareil. Utilisez le code de retrait sur l’écran de la consigne.
+Maksymalna jasność
+Luminosité maximale
 Mapa trasy w szczegółach
 Carte du trajet dans les détails
 Mapy Apple
@@ -592,6 +594,14 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 Sur l’écran verrouillé : touchez l’écran de façon prolongée, puis « Personnaliser », et ajoutez le widget Multi Parcels.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 Sur l’écran des widgets CarPlay, ajoutez le widget « Colis » : il affiche les colis à retirer et en transit.
+Na południe o %@
+Déplacer de %@ vers le sud
+Na północ o %@
+Déplacer de %@ vers le nord
+Na wschód o %@
+Déplacer de %@ vers l’est
+Na zachód o %@
+Déplacer de %@ vers l’ouest
 Nadana
 Expédié
 Nadana przez Ciebie
@@ -804,6 +814,8 @@ Odblokuj przez %@
 Déverrouiller avec %@
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 La position relevée est trop imprécise (±%@). %@
+Oddal mapę
+Dézoomer sur la carte
 Odebrana
 Reçu
 Odebrana (zdalne otwarcie)
@@ -1094,6 +1106,8 @@ Przesuwa przykładową paczkę do następnego etapu
 Fait passer le colis d’exemple à l’étape suivante
 Przesuń mapę albo dotknij miejsca, żeby ustawić pinezkę. Okrąg to okolica, w której dostaniesz przypomnienie.
 Déplacez la carte ou touchez un endroit pour placer le repère. Le cercle représente la zone dans laquelle vous recevrez le rappel.
+Przesuń pinezkę
+Déplacer le repère
 Przesyłka %@
 Envoi %@
 Przesyłka dotarła do sortowni
@@ -1124,6 +1138,8 @@ Przewoźników połączysz w zakładce Konta
 Connectez les transporteurs dans l’onglet Comptes
 Przy wejściu do pasażu
 À l’entrée de la galerie
+Przybliż mapę
+Zoomer sur la carte
 Przybliż mapę, żeby ustawić pinezkę.
 Zoomez pour placer le repère.
 Przycisk działa do %@ od automatu. Aplikacja wysyła przewoźnikowi numer paczki i Twoją rzeczywistą pozycję — tym samym, nieoficjalnym połączeniem, z którego korzysta jego aplikacja. Gdyby coś poszło nie tak, wpisz kod odbioru na ekranie automatu.
@@ -1216,6 +1232,8 @@ Sklep fotograficzny
 Magasin photo
 Sklep sportowy
 Magasin de sport
+Skopiowano
+Copié
 Skrytka
 Casier
 Skrytka %@
