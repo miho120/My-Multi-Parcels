@@ -25,7 +25,7 @@ class PlaceEditorTest {
     private var saved: Triple<String, PlaceResult, Int>? = null
 
     private fun showEditor(
-        initial: JSONObject? = null,
+        initial: JSONObject? = null, demo: Boolean = false,
         search: suspend (Context, String) -> List<PlaceResult> = { _, _ -> emptyList() },
         reverse: suspend (Context, Double, Double) -> String? = { _, _, _ -> null }
     ) {
@@ -34,7 +34,7 @@ class PlaceEditorTest {
             MaterialTheme {
                 CompositionLocalProvider(LocalMapTileLoader provides { _, _, _, _ -> tile }) {
                     PlaceEditor(
-                        initial = initial, first = initial == null, demo = false, busy = false, error = null,
+                        initial = initial, first = initial == null, demo = demo, busy = false, error = null,
                         close = {}, remove = {}, save = { name, point, radius -> saved = Triple(name, point, radius) },
                         search = search, reverse = reverse, autoLocate = false
                     )
@@ -91,6 +91,23 @@ class PlaceEditorTest {
         compose.onNodeWithTag("placeName").performTextReplacement("Praca")
         compose.onNodeWithTag("placeSave").assertIsEnabled().performClick()
         compose.runOnIdle { assertEquals(Triple("Praca", warsaw, 500), saved) }
+    }
+
+    @Test fun demoUsesManualCoordinatesWithoutNetworkOrGps() {
+        showEditor(demo = true, search = { _, _ -> error("Unexpected search") },
+            reverse = { _, _, _ -> error("Unexpected lookup") })
+        compose.onNodeWithTag("placeMap").assertDoesNotExist()
+        compose.onNodeWithTag("openPlaceSearch").assertDoesNotExist()
+        compose.onNodeWithTag("locatePlace").assertDoesNotExist()
+        compose.onNodeWithTag("placeCoordinates").performClick()
+        compose.onNodeWithTag("latitude").performTextReplacement("52,23")
+        compose.onNodeWithTag("longitude").performTextReplacement("181")
+        compose.onNodeWithText(t("Gotowe", "Done")).assertIsNotEnabled()
+        compose.onNodeWithTag("longitude").performTextReplacement("21.01")
+        compose.onNodeWithText(t("Gotowe", "Done")).performClick()
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.onNodeWithTag("placeSave").assertIsEnabled().performClick()
+        compose.runOnIdle { assertEquals(PlaceResult(52.23, 21.01, ""), saved?.second) }
     }
 
     @Test fun changingZoomAndRadiusLeavesPinAndAddressInPlace() {

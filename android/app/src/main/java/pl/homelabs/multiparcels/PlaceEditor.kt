@@ -205,9 +205,12 @@ internal fun PlaceEditor(
                                 Text(t("Tryb demonstracyjny — brak połączeń sieciowych", "Demo mode. No network connections."))
                                 controls(Modifier.fillMaxWidth())
                             }
-                            maxWidth >= 640.dp && maxHeight >= 200.dp -> Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                                map(Modifier.weight(1f).fillMaxHeight())
-                                controls(Modifier.widthIn(max = 380.dp).fillMaxWidth(0.44f).verticalScroll(rememberScrollState()))
+                            maxWidth >= 640.dp -> {
+                                val panelWidth = (maxWidth * 0.44f).coerceIn(280.dp, 380.dp)
+                                Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+                                    map(Modifier.weight(1f).fillMaxHeight())
+                                    controls(Modifier.width(panelWidth).verticalScroll(rememberScrollState()))
+                                }
                             }
                             else -> {
                                 val mapHeight = (maxHeight - 242.dp).coerceIn(220.dp, 540.dp)
@@ -334,7 +337,7 @@ private fun PlaceControls(
     val radiusTitle = t("Promień", "Radius")
     Column(modifier.padding(vertical = 6.dp)) {
         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
-            .clickable(onClick = openCoordinates).padding(horizontal = 4.dp, vertical = 6.dp),
+            .testTag("placeCoordinates").clickable(onClick = openCoordinates).padding(horizontal = 4.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Default.Place, null, tint = MaterialTheme.colorScheme.primary)
             Text(
@@ -378,10 +381,10 @@ private fun CoordinateDialog(initial: MapGeometry?, close: () -> Unit, choose: (
     AlertDialog(onDismissRequest = close, title = { Text(t("Położenie", "Position")) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                OutlinedTextField(latitude, { latitude = it }, singleLine = true, isError = latitude.isNotBlank() && lat == null,
+                OutlinedTextField(latitude, { latitude = it }, Modifier.testTag("latitude"), singleLine = true, isError = latitude.isNotBlank() && lat == null,
                     label = { Text(t("Szerokość geograficzna", "Latitude")) },
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next))
-                OutlinedTextField(longitude, { longitude = it }, singleLine = true, isError = longitude.isNotBlank() && lon == null,
+                OutlinedTextField(longitude, { longitude = it }, Modifier.testTag("longitude"), singleLine = true, isError = longitude.isNotBlank() && lon == null,
                     label = { Text(t("Długość geograficzna", "Longitude")) })
             }
         },
