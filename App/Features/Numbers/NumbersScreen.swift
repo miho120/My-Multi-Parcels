@@ -71,7 +71,6 @@ struct NumbersScreen: View {
             // iPad i otwarty iPhone Duo: numery zostają w czytelnej kolumnie pośrodku.
             .dsReadableWidth()
             .dsScreenBackground()
-            .dsBottomBarBackground()
             .navigationTitle(L("Konta"))
             .toolbarTitleDisplayMode(.inlineLarge)
             .toolbar {

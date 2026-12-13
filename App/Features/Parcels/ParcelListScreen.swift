@@ -148,7 +148,6 @@ struct ParcelListScreen: View {
             await refreshNow()
         }
         .dsScreenBackground()
-        .dsBottomBarBackground()
         .safeAreaInset(edge: .top, spacing: 0) {
             VStack(spacing: 0) {
                 // Przy pierwszym uruchomieniu (bez paczek i numerów) filtry nie mają czego filtrować.
