@@ -1,0 +1,74 @@
+name: Google Play · nagranie przypomnienia
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/play-location-video]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: play-location-demo
+  cancel-in-progress: true
+
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Wybierz ostatnią przetestowaną kompilację z main
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/android.yml/runs?branch=main&status=success&per_page=30" \
+            --jq '[.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch")][0].id')
+          [[ "$run" =~ ^[0-9]+$ ]]
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "APK https://github.com/$GITHUB_REPOSITORY/actions/runs/$run" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: android-test
+          path: apk
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.source.outputs.run }}
+      - name: Nagraj zgodę systemową i sprawdź geofencing z testową paczką
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$PATH"
+          sudo chmod 666 /dev/kvm
+          image="system-images;android-30;google_apis;x86_64"
+          sdkmanager "emulator" "$image"
+          export ANDROID_USER_HOME="$HOME/.android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME" build/recording
+          avd="$ANDROID_AVD_HOME/demo.avd"
+          echo no | avdmanager create avd --force --name demo --path "$avd" --package "$image" --device pixel_4
+          printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-30\n' "$avd" > "$ANDROID_AVD_HOME/demo.ini"
+          adb start-server
+          emulator -avd demo -accel on -no-window -no-snapshot -no-boot-anim -no-audio -no-metrics -gpu swiftshader -camera-back none -camera-front none -memory 3072 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          pid=$!
+          trap 'adb emu kill || true' EXIT
+          timeout 360 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do kill -0 "$1" || exit 1; sleep 2; done' _ "$pid"
+          adb shell input keyevent 82
+          adb shell wm size 720x1280
+          adb shell wm density 280
+          adb shell settings put system screen_off_timeout 1200000
+          adb shell settings put secure location_mode 3
+          for setting in window_animation_scale transition_animation_scale animator_duration_scale; do
+            adb shell settings put global "$setting" 0.5
+          done
+          adb install apk/debug/app-debug.apk
+          python3 -u ci/android/location-demo.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: location-demo
+          path: build/recording/
+          retention-days: 7
