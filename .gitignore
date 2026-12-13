@@ -25,6 +25,13 @@ ios/Config/Local.xcconfig
 # Poprzednia lokalizacja w istniejących kopiach repozytorium
 Config/Local.xcconfig
 
+# Prywatne klucze podpisu także poza katalogiem android/
+*.p12
+*.p12.b64
+*.p12.base64
+*.jks
+*.keystore
+
 # Narzędzia
 __pycache__/
 *.pyc

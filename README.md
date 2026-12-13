@@ -8,7 +8,7 @@ osobno dla każdego numeru. Aplikacja sama pobiera paczki, wylicza termin dostaw
 
 | Platforma | Kod i dystrybucja |
 | --- | --- |
-| Android | [Kotlin i Compose, kompilacja, testy](android/README.md) · [Google Play](store/google/README.md) |
+| Android | [Kotlin i Compose, kompilacja, testy](android/README.md) · [Google Play](store/google/README.md) · [Klucz .p12 i sekrety GitHub krok po kroku](store/google/SIGNING.md) |
 | iOS i iPadOS | [SwiftUI](ios/App/) · [WidgetKit](ios/Widget/) · [App Store](store/apple/README.md) · [instrukcja Xcode](#budowanie) |
 | Wspólne | [Integracje, modele i reguły](shared/ParcelKit/) · [tłumaczenia](shared/Localization/) · [ikona aplikacji i logotypy przewoźników](shared/Assets/) |
 
