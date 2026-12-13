@@ -54,6 +54,7 @@ struct ParcelDetailScreen: View {
                     .frame(maxWidth: usesTwoColumns ? 1040 : DSLayout.readableWidth)
                     .frame(maxWidth: .infinity)
             }
+            .dsBottomBarBackground()
             .onGeometryChange(for: CGFloat.self) { geometry in
                 geometry.size.width
             } action: { value in

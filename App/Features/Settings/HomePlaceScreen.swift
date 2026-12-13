@@ -212,6 +212,8 @@ struct HomePlaceScreen: View {
             note("kb-")
         }
         .dsScreenBackground()
+        // W edytorze ostatni przycisk musi pozostać dostępny obok mapy i suwaka.
+        .toolbar(.hidden, for: .tabBar)
         .tint(DS.accentFill)
         .navigationTitle(saved?.displayName ?? L("Dodaj miejsce"))
         .navigationBarTitleDisplayMode(.inline)

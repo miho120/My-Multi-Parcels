@@ -145,7 +145,6 @@ struct SettingsScreen: View {
             }
         }
         .dsForm()
-        .dsBottomBarBackground()
         .navigationTitle(L("Ustawienia"))
         .toolbarTitleDisplayMode(.inlineLarge)
     }

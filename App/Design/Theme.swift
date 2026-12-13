@@ -133,6 +133,7 @@ extension View {
         self
             .scrollContentBackground(.hidden)
             .dsScreenBackground()
+            .dsBottomBarBackground()
             .labelStyle(DSRowLabelStyle())
             .tint(DS.accentFill)
     }
