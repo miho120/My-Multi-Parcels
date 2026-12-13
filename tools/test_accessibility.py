@@ -59,7 +59,11 @@ class Apple:
             item = next(i for i in self.items if path == PATH + "/" + i["id"])
             self.writes.append(body["data"])
             if not self.ignore:
-                item["attributes"]["state"] = "PUBLISHED"
+                attrs = body["data"]["attributes"]
+                if attrs.get("publish"):
+                    item["attributes"]["state"] = "PUBLISHED"
+                else:
+                    item["attributes"].update(attrs)
             return 200, {"data": deepcopy(item)}
         raise AssertionError((method, path))
 
@@ -100,6 +104,38 @@ class AccessibilityTests(unittest.TestCase):
              "relationships": {"app": {"data": {"type": "apps", "id": "app"}}}}
             for device in ("IPHONE", "IPAD")])
         self.assertEqual(self.apple.items[0], record("MAC", "PUBLISHED"))
+
+    def test_fill_empty_drafts_without_publishing_or_replacing(self):
+        for device in labels.DEVICES:
+            self.apple.items.append(record(device, supportsDarkInterface=False, supportsReducedMotion=None,
+                                           supportsVoiceControl=False))
+        labels.run(self.api, "draft", FEATURES)
+        labels.run(self.api, "draft", FEATURES)
+        self.assertEqual(self.apple.writes, [
+            {"id": device + "DRAFT", "type": labels.KIND, "attributes": FLAGS} for device in labels.DEVICES
+        ])
+        for item in self.apple.items:
+            self.assertEqual(item["attributes"]["state"], "DRAFT")
+            self.assertIs(item["attributes"]["supportsVoiceControl"], False)
+
+    def test_empty_published_record_or_partially_filled_draft_blocks_both(self):
+        for state, dark in (("PUBLISHED", False), ("DRAFT", True)):
+            self.apple.items = [
+                record("IPHONE", supportsDarkInterface=False, supportsReducedMotion=False),
+                record("IPAD", state, supportsDarkInterface=dark, supportsReducedMotion=False)
+            ]
+            with self.assertRaises(StoreError):
+                labels.run(self.api, "draft", FEATURES)
+        self.assertEqual(self.apple.writes, [])
+
+    def test_replaced_empty_draft_aborts_before_patch(self):
+        self.apple.items = [record("IPHONE", supportsDarkInterface=False, supportsReducedMotion=False)]
+        def replace_id():
+            self.apple.items[0]["id"] += "-new"
+        self.apple.on_read = replace_id
+        with self.assertRaises(StoreError):
+            labels.run(self.api, "draft", FEATURES)
+        self.assertEqual(self.apple.writes, [])
 
     def test_conflicts_abort_both_devices_before_write(self):
         for records in ([record("IPAD", supportsVoiceover=True)], [record("IPAD", "PUBLISHED", supportsDarkInterface=False)],

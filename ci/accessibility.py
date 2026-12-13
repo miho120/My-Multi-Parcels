@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Etykiety dostępności Multi Parcels dla iPhone'a i iPada.
-Domyślnie odczyt. Tryb draft tworzy brakujące szkice. Osobny tryb publish
+Domyślnie odczyt. Tryb draft tworzy brakujące szkice i uzupełnia puste. Osobny tryb publish
 wymaga opublikowanej wersji iOS i dokładnej zgodności z zapisanymi szkicami.
 """
 
@@ -52,7 +52,7 @@ def show(items):
 
 
 def plan(items, mode, requested):
-    """Przed każdym zapisem sprawdź oba urządzenia. Nigdy nie edytuj treści istniejącej deklaracji."""
+    """Przed każdym zapisem sprawdź oba urządzenia. Zachowaj istniejące zaznaczenia."""
     pending = {}
     for device in DEVICES:
         records = [i for i in items if i["attributes"]["deviceFamily"] == device
@@ -67,11 +67,17 @@ def plan(items, mode, requested):
         item = records[0]
         attrs = item["attributes"]
         if (item["type"] != KIND or attrs["state"] not in {"DRAFT", "PUBLISHED"}
-                or enabled(item) != requested
                 or any(key.startswith("supports") and value is not None and type(value) is not bool
                        for key, value in attrs.items())):
+            raise StoreError(f"{device} – nierozpoznana deklaracja. Pozostawiono ją bez zmian.")
+        current = enabled(item)
+        if mode == "draft" and attrs["state"] == "DRAFT" and not current:
+            # App Store Connect może już mieć pusty szkic dla danego urządzenia.
+            # PATCH ustawia tylko wskazane flagi. Nie usuwaj szkicu ani nie twórz drugiego.
+            pending[device] = item
+        elif current != requested:
             raise StoreError(f"{device} – istniejąca deklaracja jest inna. Pozostawiono ją bez zmian.")
-        if mode == "publish" and attrs["state"] == "DRAFT":
+        elif mode == "publish" and attrs["state"] == "DRAFT":
             pending[device] = item
     return pending
 
@@ -107,8 +113,11 @@ def run(api, mode="inspect", features=""):
         if fresh[device] != original:
             raise StoreError(f"{device} – deklaracja zmieniła się w czasie operacji.")
         if mode == "draft":
-            attrs = {"deviceFamily": device, **{key: True for key in sorted(requested)}}
-            saved = api.create(KIND, attrs, app=app)
+            flags = {key: True for key in sorted(requested)}
+            if original is None:
+                saved = api.create(KIND, {"deviceFamily": device, **flags}, app=app)
+            else:
+                saved = api.patch(original, flags)
         else:
             saved = api.patch(original, {"publish": True})
         expected = "DRAFT" if mode == "draft" else "PUBLISHED"

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Odczyt, zapis brakujących szkiców lub publikacja zgodnych szkiców po premierze'
+        description: 'Odczyt, zapis pustych lub brakujących szkiców lub publikacja zgodnych szkiców po premierze'
         type: choice
         options: [inspect, draft, publish]
         default: inspect
