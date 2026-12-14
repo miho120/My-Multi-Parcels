@@ -63,7 +63,7 @@ jobs:
       build: ${{ steps.archive.outputs.build }}
       version: ${{ steps.archive.outputs.version }}
     if: github.event_name != 'workflow_dispatch' || (inputs.mode != 'check' && inputs.mode != 'crashes')
-    runs-on: ${{ inputs.use_macos_26 && 'macos-26' || 'xcode-27' }}
+    runs-on: ${{ inputs.use_macos_26 && 'macos-26-intel' || 'xcode-27' }}
     timeout-minutes: 30
     # Na poziomie zadania: zwykłe commity (pominięte przebiegi) nie wchodzą w kolejkę i niczego nie anulują.
     concurrency:
