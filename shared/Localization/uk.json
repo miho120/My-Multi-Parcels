@@ -1068,7 +1068,8 @@
     "Nie można zapisać kodu dla tej paczki.": "Не вдалося зберегти код для цієї посилки.",
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "На екрані поштомата виберіть «Отримати посилку» та піднесіть QR-код до сканера.",
     "Usuń zapisany kod QR?": "Видалити збережений QR-код?",
-    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR-код буде видалено з даних цієї посилки. Фото залишиться без змін."
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR-код буде видалено з даних цієї посилки. Фото залишиться без змін.",
+    "Co nowego": "Що нового"
   },
   "plurals": {
     "accounts": {

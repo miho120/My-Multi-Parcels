@@ -139,6 +139,9 @@ class MainActivity : FragmentActivity() {
     }
 
     private fun accept(input: Intent) {
+        // A notification, shortcut or share should go straight to its destination,
+        // including the time spent asynchronously loading an incoming file.
+        if (input.action != Intent.ACTION_MAIN || input.hasExtra("parcelID")) vm.releaseNotes.defer()
         when (input.action) {
             "$packageName.add" -> { vm.tab = 0; vm.showAdd = true }
             "$packageName.refresh" -> if (!vm.locked) vm.send("refresh", "reason" to "shortcut")

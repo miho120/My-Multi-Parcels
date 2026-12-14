@@ -45,6 +45,8 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v5
+      - name: Sprawdź historię zmian dla iOS
+        run: python3 tools/release_history.py check --platforms ios
       - name: Sekrety, klucz, konto Apple i próba generalna podpisu
         run: python3 ci/ios/asc.py preflight
         env:

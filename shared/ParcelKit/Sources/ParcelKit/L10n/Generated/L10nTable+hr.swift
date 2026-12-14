@@ -200,6 +200,8 @@ Ciemny
 Tamna
 Co jest na liście
 Što je na popisu
+Co nowego
+Što je novo
 Cofnij oznaczenie
 Poništi oznaku
 Czas na ekranie

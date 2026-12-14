@@ -1068,7 +1068,8 @@
     "Nie można zapisać kodu dla tej paczki.": "Der kan ikke gemmes en kode til denne pakke.",
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Vælg »Hent pakke« på pakkeboksen, og hold QR-koden foran scanneren.",
     "Usuń zapisany kod QR?": "Fjern den gemte QR-kode?",
-    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR-koden fjernes fra denne pakke. Dit billede ændres ikke."
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR-koden fjernes fra denne pakke. Dit billede ændres ikke.",
+    "Co nowego": "Nyheder"
   },
   "plurals": {
     "accounts": {

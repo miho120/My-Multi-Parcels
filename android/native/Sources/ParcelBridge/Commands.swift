@@ -9,6 +9,14 @@ extension AndroidSession {
         var output: Object = [:]
         switch op {
         case "init", "snapshot", "demo", "exitDemo", "erase": break
+        case "releaseNotes":
+            let plan = ReleaseHistory.plan(currentVersion: args.string("currentVersion"),
+                                           lastSeenVersion: args["lastSeenVersion"] as? String,
+                                           wasOnboarded: args.bool("wasOnboarded"), platform: .android)
+            func entry(_ release: AppRelease) -> Object { ["version": release.version, "items": release.items] }
+            output["allReleases"] = plan.all.map(entry)
+            output["releaseUpdates"] = plan.updates.map(entry)
+            output["versionToRemember"] = plan.versionToRemember
         case "due":
             guard let date = args["date"] as? Double else { throw BridgeError.invalid }
             output["due"] = Snapshot(store: store).due(at: date, id: id.nilIfBlank)

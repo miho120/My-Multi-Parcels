@@ -200,6 +200,8 @@ Ciemny
 Sötét
 Co jest na liście
 Mi szerepel a listán
+Co nowego
+Újdonságok
 Cofnij oznaczenie
 Jelölés visszavonása
 Czas na ekranie

@@ -1068,7 +1068,8 @@
     "Nie można zapisać kodu dla tej paczki.": "Kode za ta paket ni mogoče shraniti.",
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Na paketomatu izberite »Prevzemi paket« in pokažite kodo QR čitalniku.",
     "Usuń zapisany kod QR?": "Želite odstraniti shranjeno kodo QR?",
-    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "Koda QR bo odstranjena iz podatkov o tem paketu. Fotografija bo ostala nespremenjena."
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "Koda QR bo odstranjena iz podatkov o tem paketu. Fotografija bo ostala nespremenjena.",
+    "Co nowego": "Novosti"
   },
   "plurals": {
     "accounts": {

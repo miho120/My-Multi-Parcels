@@ -1,3 +1,5 @@
+After updating an app where you finished onboarding, open the parcel list. “What’s new” should appear once. Reopen it in Settings to see all releases. On a clean install or a subsequent build of the same version, check that it stays closed.
+
 In demo mode, find the Vinted parcel at an ORLEN locker. Choose “Mark as collected” and check that the pickup count drops. Find it in “Awaiting confirmation”, undo the mark and check that the pickup code returns. With a real delivery, check that the temporary label clears once the carrier confirms collection.
 
 For the ORLEN parcel in demo mode, choose “Add QR code from photo”. Use a sample QR code without personal data. Check that you can cancel, confirm the parcel number, save, enlarge and remove the code. The PIN should remain. Check the App Store link too. Remote opening takes place in the ORLEN Paczka app.

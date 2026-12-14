@@ -200,6 +200,8 @@ Ciemny
 Темна
 Co jest na liście
 Що є у списку
+Co nowego
+Що нового
 Cofnij oznaczenie
 Скасувати позначку
 Czas na ekranie

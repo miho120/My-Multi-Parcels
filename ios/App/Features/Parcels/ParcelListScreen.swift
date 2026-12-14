@@ -33,11 +33,16 @@ struct ParcelListScreen: View {
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Namespace private var zoomNamespace
     @State private var searchText: String = ""
+    @State private var isSearching = false
     @State private var renameTarget: ParcelRowModel?
     @State private var shareTarget: ShareTarget?
     @State private var pickupChangeCount = 0
     @State private var refresher = PullRefreshModel()
     @State private var columns: NavigationSplitViewVisibility = .all
+
+    private var isBusy: Bool {
+        renameTarget != nil || shareTarget != nil || isSearching || !searchText.isEmpty
+    }
 
     var body: some View {
         @Bindable var router = router
@@ -72,7 +77,8 @@ struct ParcelListScreen: View {
             }
         }
         .selectionHaptics(trigger: pickupChangeCount)
-        .modifier(ReviewAfterDelivery(isBusy: renameTarget != nil || shareTarget != nil || !searchText.isEmpty))
+        .modifier(WhatsNewAfterUpdate(isBusy: isBusy))
+        .modifier(ReviewAfterDelivery(isBusy: isBusy))
         .sheet(isPresented: $router.showsAddParcel) {
             AddParcelSheet()
         }
@@ -99,7 +105,7 @@ struct ParcelListScreen: View {
                 toolbarContent
             }
             // Przy większym tekście systemowy krótki napis mieści się też w wąskim oknie iPada.
-            .searchable(text: $searchText, prompt: typeSize >= .xxLarge || isWide
+            .searchable(text: $searchText, isPresented: $isSearching, prompt: typeSize >= .xxLarge || isWide
                         ? nil : Text(L("Szukaj paczki, nadawcy, numeru")))
             .onChange(of: searchText) { _, value in
                 store.setSearchText(value)

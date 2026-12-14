@@ -44,6 +44,11 @@ jobs:
         run: python3 tools/check_scene_manifest.py
       - name: Tłumaczenia interfejsu (komplet i wstawki we wszystkich językach)
         run: python3 tools/l10n.py check
+      - name: Historia zmian w aplikacji
+        run: |
+          python3 tools/release_history.py check
+          python3 -m unittest tools.test_release_history tools.test_write_release_notes
+          bash -n ci/releases/draft.sh
       - name: Teksty strony w App Store (limity, myślniki, komplet plików)
         run: python3 tools/store.py check
       - name: Skrypty wysyłki do TestFlight

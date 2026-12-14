@@ -200,6 +200,8 @@ Ciemny
 Σκούρο
 Co jest na liście
 Τι εμφανίζεται στη λίστα
+Co nowego
+Τι νέο υπάρχει
 Cofnij oznaczenie
 Αναίρεση σήμανσης
 Czas na ekranie

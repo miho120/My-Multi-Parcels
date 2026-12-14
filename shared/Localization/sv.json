@@ -1068,7 +1068,8 @@
     "Nie można zapisać kodu dla tej paczki.": "Det går inte att spara en kod för det här paketet.",
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Välj ”Hämta paket” på paketboxen och håll QR-koden framför läsaren.",
     "Usuń zapisany kod QR?": "Ta bort den sparade QR-koden?",
-    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR-koden tas bort från det här paketet. Din bild ändras inte."
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR-koden tas bort från det här paketet. Din bild ändras inte.",
+    "Co nowego": "Nyheter"
   },
   "plurals": {
     "accounts": {

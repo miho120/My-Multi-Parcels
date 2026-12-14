@@ -1,0 +1,147 @@
+{
+  "version": "1.0.1",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "notes": {
+    "bg": [
+      "Отбележете пратката като получена, за да спрете напомнянията, преди превозвачът да промени статуса ѝ.",
+      "Сканирайте баркода на етикета, за да добавите пратка.",
+      "В настройките на списъка с пратки включете показването на получателя, за да видите за кого е всяка пратка.",
+      "Добавете от екранна снимка QR кода за получаване на пратка от ORLEN и го покажете на автомата."
+    ],
+    "cs": [
+      "Označte zásilku jako vyzvednutou a ztište připomínky ještě předtím, než dopravce aktualizuje její stav.",
+      "Přidejte zásilku naskenováním čárového kódu na přepravním štítku.",
+      "V nastavení seznamu zásilek zapněte „Zobrazovat příjemce zásilky“ a uvidíte, komu je zásilka určena.",
+      "Přidejte QR kód pro vyzvednutí zásilky ORLEN ze snímku obrazovky a ukažte ho u výdejního boxu."
+    ],
+    "da": [
+      "Markér en pakke som afhentet for at stoppe påmindelser, før transportøren opdaterer status.",
+      "Scan stregkoden på fragtetiketten for at tilføje en pakke.",
+      "Slå »Vis pakkens modtager« til i pakkelistens indstillinger for at se, hvem pakken er til.",
+      "Tilføj QR-koden til afhentning hos ORLEN fra et skærmbillede, og vis den ved pakkeboksen."
+    ],
+    "de": [
+      "Markiere ein Paket als abgeholt, um Erinnerungen zu stoppen, bevor der Paketdienst den Status aktualisiert.",
+      "Scanne den Barcode auf dem Versandetikett, um ein Paket hinzuzufügen.",
+      "Aktiviere in den Einstellungen der Paketliste „Paketempfänger anzeigen“, um zu sehen, für wen das Paket ist.",
+      "Füge den QR-Code zur Abholung bei ORLEN aus einem Screenshot hinzu und zeige ihn an der Paketstation."
+    ],
+    "el": [
+      "Σημάνετε το δέμα ως παραληφθέν για να σταματήσουν οι υπενθυμίσεις πριν ενημερώσει ο μεταφορέας την κατάστασή του.",
+      "Σαρώστε τον γραμμωτό κώδικα της ετικέτας για να προσθέσετε ένα δέμα.",
+      "Ενεργοποιήστε την εμφάνιση παραλήπτη στις ρυθμίσεις της λίστας δεμάτων για να δείτε για ποιον είναι κάθε δέμα.",
+      "Προσθέστε τον κωδικό QR παραλαβής της ORLEN από στιγμιότυπο οθόνης και δείξτε τον στο locker."
+    ],
+    "en": [
+      "Mark a parcel as collected to stop reminders before the carrier updates its status.",
+      "Scan the barcode on a shipping label to add a parcel.",
+      "Turn on recipient names in parcel list settings to see who each parcel is for.",
+      "Add an ORLEN collection QR code from a screenshot and show it at the locker."
+    ],
+    "es": [
+      "Marca un paquete como recogido para silenciar los recordatorios antes de que el transportista actualice su estado.",
+      "Escanea el código de barras de la etiqueta de envío para añadir un paquete.",
+      "Activa «Mostrar el destinatario del paquete» en los ajustes de la lista para saber a quién va dirigido cada envío.",
+      "Añade el código QR de recogida de ORLEN desde una captura de pantalla y muéstralo en la taquilla."
+    ],
+    "et": [
+      "Märkige pakk kättesaaduks, et peatada meeldetuletused juba enne seda, kui vedaja paki olekut uuendab.",
+      "Paki lisamiseks skannige pakisildil olev vöötkood.",
+      "Lülitage pakkide loendi seadetes sisse saaja nime kuvamine, et näha, kellele pakk on mõeldud.",
+      "Lisage kuvatõmmiselt ORLENi paki kättesaamise QR-kood ja näidake seda pakiautomaadi juures."
+    ],
+    "fi": [
+      "Merkitse paketti noudetuksi, niin muistutukset loppuvat jo ennen kuin kuljetusyhtiö päivittää paketin tilan.",
+      "Lisää paketti skannaamalla lähetystarran viivakoodi.",
+      "Ota pakettilistan asetuksissa käyttöön ”Näytä paketin vastaanottaja”, niin näet, kenelle kukin paketti on osoitettu.",
+      "Lisää ORLENin noutoon tarvittava QR-koodi kuvakaappauksesta ja näytä se pakettiautomaatilla."
+    ],
+    "fr": [
+      "Marquez un colis comme retiré pour arrêter les rappels avant que le transporteur ne mette son statut à jour.",
+      "Scannez le code-barres de l’étiquette d’envoi pour ajouter un colis.",
+      "Dans les réglages de la liste des colis, activez l’affichage du destinataire pour savoir à qui est destiné chaque colis.",
+      "Ajoutez le code QR de retrait ORLEN à partir d’une capture d’écran et présentez-le à la consigne."
+    ],
+    "hr": [
+      "Označite paket kao preuzet da biste zaustavili podsjetnike i prije nego što prijevoznik ažurira status.",
+      "Skenirajte crtični kod na naljepnici da biste dodali paket.",
+      "U postavkama popisa paketa uključite prikaz primatelja da biste vidjeli kome je paket namijenjen.",
+      "Dodajte QR kôd za preuzimanje paketa ORLEN sa snimke zaslona i pokažite ga na paketomatu."
+    ],
+    "hu": [
+      "Jelölje átvettként a csomagot, hogy az emlékeztetők már azelőtt leálljanak, hogy a futárcég frissítené az állapotot.",
+      "Csomag hozzáadásához olvassa be a címkén lévő vonalkódot.",
+      "A csomaglista beállításaiban kapcsolja be a címzettek megjelenítését, hogy lássa, kinek érkezett a csomag.",
+      "Adja hozzá az ORLEN átvételi QR-kódját egy képernyőképről, majd mutassa meg az automatánál."
+    ],
+    "it": [
+      "Segna un pacco come ritirato per interrompere i promemoria prima che il corriere aggiorni lo stato.",
+      "Scansiona il codice a barre sull’etichetta di spedizione per aggiungere un pacco.",
+      "Attiva “Mostra il destinatario del pacco” nelle impostazioni dell’elenco pacchi per vedere a chi è destinata ogni spedizione.",
+      "Aggiungi il codice QR di ritiro ORLEN da uno screenshot e mostralo al locker."
+    ],
+    "lt": [
+      "Pažymėkite siuntą kaip atsiimtą ir nebegausite priminimų, net jei vežėjas dar neatnaujino jos būsenos.",
+      "Norėdami pridėti siuntą, nuskaitykite brūkšninį kodą etiketėje.",
+      "Siuntų sąrašo nustatymuose įjunkite gavėjo rodymą, kad matytumėte, kam skirta siunta.",
+      "Pridėkite „ORLEN“ siuntos atsiėmimo QR kodą iš ekrano kopijos ir parodykite jį prie paštomato."
+    ],
+    "lv": [
+      "Atzīmējiet paku kā saņemtu, lai apturētu atgādinājumus, pirms pārvadātājs atjaunina tās statusu.",
+      "Lai pievienotu paku, skenējiet svītrkodu uz etiķetes.",
+      "Paku saraksta iestatījumos ieslēdziet saņēmēja rādīšanu, lai redzētu, kam paredzēta katra paka.",
+      "Pievienojiet ORLEN pakas saņemšanas QR kodu no ekrānuzņēmuma un parādiet to pie pakomāta."
+    ],
+    "nl": [
+      "Markeer een pakket als afgehaald om herinneringen te stoppen voordat de vervoerder de status bijwerkt.",
+      "Scan de barcode op het verzendlabel om een pakket toe te voegen.",
+      "Zet ‘Ontvanger van het pakket tonen’ aan in de instellingen van de pakkettenlijst om te zien voor wie elk pakket is.",
+      "Voeg de QR-code voor het afhalen bij ORLEN toe vanuit een schermafbeelding en toon de code bij de pakketautomaat."
+    ],
+    "pl": [
+      "Oznacz paczkę jako odebraną i wycisz przypomnienia, zanim przewoźnik zmieni status.",
+      "Dodaj paczkę, skanując kod kreskowy z etykiety.",
+      "W ustawieniach listy włącz dane odbiorcy, żeby zobaczyć, dla kogo jest paczka.",
+      "Dodaj kod QR odbioru ORLEN ze zrzutu ekranu i pokaż go przy automacie."
+    ],
+    "pt": [
+      "Marque uma encomenda como recolhida para silenciar os lembretes antes de a transportadora atualizar o estado.",
+      "Leia o código de barras da etiqueta de envio para adicionar uma encomenda.",
+      "Ative «Mostrar o destinatário da encomenda» nas definições da lista de encomendas para ver a quem se destina cada envio.",
+      "Adicione o código QR de recolha da ORLEN a partir de uma captura de ecrã e apresente-o no cacifo."
+    ],
+    "ro": [
+      "Marcați coletul ca ridicat pentru a opri mementourile înainte ca transportatorul să actualizeze starea coletului.",
+      "Scanați codul de bare de pe etichetă pentru a adăuga un colet.",
+      "Activați afișarea destinatarului în setările listei de colete ca să vedeți pentru cine este fiecare colet.",
+      "Adăugați codul QR de ridicare ORLEN dintr-o captură de ecran și prezentați-l la locker."
+    ],
+    "sk": [
+      "Označte zásielku ako vyzdvihnutú a stíšte pripomienky ešte skôr, ako dopravca aktualizuje jej stav.",
+      "Pridajte zásielku naskenovaním čiarového kódu na prepravnom štítku.",
+      "V nastaveniach zoznamu zásielok zapnite „Zobrazovať príjemcu zásielky“ a uvidíte, komu je zásielka určená.",
+      "Pridajte QR kód na vyzdvihnutie zásielky ORLEN zo snímky obrazovky a ukážte ho pri výdajnom boxe."
+    ],
+    "sl": [
+      "Označite paket kot prevzet, da ustavite opomnike, še preden prevoznik posodobi stanje paketa.",
+      "Paket dodate tako, da s kamero preberete črtno kodo na nalepki.",
+      "V nastavitvah seznama paketov vklopite prikaz prejemnika, da boste videli, komu je paket namenjen.",
+      "Dodajte kodo QR za prevzem paketa ORLEN s posnetka zaslona in jo pokažite na paketomatu."
+    ],
+    "sv": [
+      "Markera ett paket som hämtat för att slippa påminnelser innan transportören uppdaterar statusen.",
+      "Skanna streckkoden på fraktetiketten för att lägga till ett paket.",
+      "Aktivera ”Visa paketets mottagare” i paketlistans inställningar för att se vem paketet är till.",
+      "Lägg till QR-koden för hämtning hos ORLEN från en skärmavbild och visa den vid paketboxen."
+    ],
+    "uk": [
+      "Позначте посилку як отриману, щоб вимкнути нагадування ще до того, як перевізник оновить її статус.",
+      "Щоб додати посилку, відскануйте штрихкод на етикетці.",
+      "У налаштуваннях списку посилок увімкніть показ отримувача, щоб бачити, кому адресовано кожну посилку.",
+      "Додайте QR-код отримання посилки ORLEN зі знімка екрана й покажіть його біля поштомата."
+    ]
+  }
+}

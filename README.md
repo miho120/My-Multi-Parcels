@@ -66,6 +66,7 @@ i przypomina o paczkach przy punktach odbioru oraz w pierwszym zapisanym miejscu
   sortowanie po oczekiwanej dostawie (domyślnie), dacie nadania, ostatniej zmianie, przewoźniku, nazwie;
   grupowanie po numerze, przewoźniku, terminie albo statusie. Wszystko zapamiętywane między uruchomieniami.
 - **[Dostępność](docs/ACCESSIBILITY.md)** na iPhonie i iPadzie obejmuje m.in. odczyt kodu znak po znaku, większy tekst, zwiększony kontrast i obsługę mapy bez przeciągania.
+- **[Co nowego](docs/RELEASES.md)** pokazuje po aktualizacji zmiany od ostatniej używanej wersji. Pełna historia jest w ustawieniach.
 - **Duże ekrany**: na iPadzie i na otwartym iPhonie Duo lista i szczegóły paczki stoją obok siebie, a ustawienia
   mają menu po lewej i wybraną stronę po prawej. iPhone działa też poziomo. O układzie decyduje szerokość okna,
   nie rodzaj urządzenia, więc wąskie okno iPada (Split View, Stage Manager) wygląda jak telefon.

@@ -200,6 +200,8 @@ Ciemny
 Sombre
 Co jest na liście
 Contenu de la liste
+Co nowego
+Nouveautés
 Cofnij oznaczenie
 Annuler le marquage
 Czas na ekranie

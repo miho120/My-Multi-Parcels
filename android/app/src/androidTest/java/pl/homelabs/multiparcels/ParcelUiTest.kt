@@ -48,6 +48,16 @@ class ParcelUiTest {
         }
     }
 
+    @Test fun demoShowsFullReleaseHistoryOnlyWhenRequestedInSettings() {
+        ui.onNodeWithTag("releaseHighlights").assertDoesNotExist()
+        ui.onNodeWithTag("tab-2").performClick()
+        ui.onNodeWithTag("settings-whatsNew").performScrollTo().performClick()
+        ui.awaitTag("release-1.0.1")
+        ui.onNodeWithTag("release-1.0.1").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithTag("release-1.0").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithTag("releaseHighlights").assertDoesNotExist()
+    }
+
     @Test fun detectsNumberAndRespectsManualOverrideOnOuterTile() {
         ui.onNodeWithTag("addParcel").performClick()
         ui.onNodeWithTag("scanLabel", useUnmergedTree = true).assertHasClickAction().assertIsDisplayed()

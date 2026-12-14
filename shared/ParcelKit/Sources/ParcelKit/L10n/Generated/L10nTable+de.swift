@@ -200,6 +200,8 @@ Ciemny
 Dunkel
 Co jest na liście
 Was die Liste zeigt
+Co nowego
+Neuigkeiten
 Cofnij oznaczenie
 Markierung aufheben
 Czas na ekranie

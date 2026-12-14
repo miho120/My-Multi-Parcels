@@ -1,0 +1,101 @@
+{
+  "version": "1.0",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "notes": {
+    "bg": [
+      "Свържете акаунтите си при превозвачите и следете пратките за няколко телефонни номера в един списък.",
+      "Вижте кодовете си за получаване и настройте напомняния при приближаване до автомат или до дома."
+    ],
+    "cs": [
+      "Propojte účty u dopravců a sledujte zásilky pro více telefonních čísel v jednom seznamu.",
+      "Prohlížejte si výdejní kódy a nastavte si připomínky, které se zobrazí poblíž výdejního boxu nebo domova."
+    ],
+    "da": [
+      "Tilknyt dine konti hos transportørerne, og spor pakker til flere telefonnumre på én liste.",
+      "Se dine afhentningskoder, og indstil påmindelser, der vises, når du er tæt på en pakkeboks eller dit hjem."
+    ],
+    "de": [
+      "Verknüpfe deine Paketdienstkonten und verfolge Pakete für mehrere Telefonnummern in einer Liste.",
+      "Rufe deine Abholcodes ab und lass dich in der Nähe der Paketstation oder deines Zuhauses erinnern."
+    ],
+    "el": [
+      "Συνδέστε τους λογαριασμούς σας στους μεταφορείς και παρακολουθήστε δέματα για πολλούς αριθμούς τηλεφώνου σε μία λίστα.",
+      "Βρείτε τους κωδικούς παραλαβής σας και ορίστε υπενθυμίσεις για όταν πλησιάζετε σε locker ή στο σπίτι."
+    ],
+    "en": [
+      "Connect carrier accounts and track parcels for several phone numbers in one list.",
+      "Find your pickup codes and set reminders near a locker or home."
+    ],
+    "es": [
+      "Vincula tus cuentas de transportistas y sigue los paquetes de varios números de teléfono en una sola lista.",
+      "Consulta tus códigos de recogida y configura recordatorios para cuando estés cerca de una taquilla o de casa."
+    ],
+    "et": [
+      "Siduge oma vedajakontod ja jälgige mitme telefoninumbriga seotud pakke ühes loendis.",
+      "Vaadake uksekoode ja seadke meeldetuletusi ajaks, mil jõuate pakiautomaadi või kodu lähedale."
+    ],
+    "fi": [
+      "Yhdistä kuljetusyhtiöiden tilit ja seuraa useaan puhelinnumeroon liitettyjä paketteja yhdellä listalla.",
+      "Tarkista noutokoodit ja aseta muistutuksia, jotka saat pakettiautomaatin tai kodin lähellä."
+    ],
+    "fr": [
+      "Associez vos comptes de transporteurs et suivez les colis de plusieurs numéros de téléphone dans une seule liste.",
+      "Retrouvez vos codes de retrait et programmez des rappels près d’une consigne ou de chez vous."
+    ],
+    "hr": [
+      "Povežite račune prijevoznika i na jednom popisu pratite pakete za više telefonskih brojeva.",
+      "Pronađite svoje kodove za preuzimanje i postavite podsjetnike za dolazak u blizinu paketomata ili doma."
+    ],
+    "hu": [
+      "Kapcsolja össze a futárcégeknél használt fiókjait, és kövesse egy listán a több telefonszámhoz tartozó csomagokat.",
+      "Nézze meg az átvételi kódokat, és állítson be emlékeztetőt arra az esetre, ha csomagautomata vagy az otthona közelébe ér."
+    ],
+    "it": [
+      "Collega i tuoi account dei corrieri e segui i pacchi associati a più numeri di telefono in un unico elenco.",
+      "Consulta i codici di ritiro e imposta promemoria per quando sei vicino a un locker o a casa."
+    ],
+    "lt": [
+      "Susiekite vežėjų paskyras ir viename sąraše sekite siuntas, susietas su keliais telefono numeriais.",
+      "Peržiūrėkite atsiėmimo kodus ir nustatykite priminimus, kai priartėsite prie paštomato ar namų."
+    ],
+    "lv": [
+      "Piesaistiet savus kontus pie pārvadātājiem un vienā sarakstā sekojiet pakām, kas saistītas ar vairākiem tālruņa numuriem.",
+      "Skatiet saņemšanas kodus un iestatiet atgādinājumus, kad tuvojaties pakomātam vai mājām."
+    ],
+    "nl": [
+      "Koppel je accounts bij vervoerders en volg pakketten voor meerdere telefoonnummers in één lijst.",
+      "Bekijk je afhaalcodes en stel herinneringen in voor als je in de buurt van een pakketautomaat of je huis bent."
+    ],
+    "pl": [
+      "Połącz konta przewoźników i śledź paczki z kilku numerów telefonu na jednej liście.",
+      "Sprawdzaj kody odbioru i ustawiaj przypomnienia w pobliżu automatu lub domu."
+    ],
+    "pt": [
+      "Associe as suas contas das transportadoras e acompanhe as encomendas de vários números de telefone numa só lista.",
+      "Consulte os códigos de recolha e defina lembretes para quando estiver perto de um cacifo ou de casa."
+    ],
+    "ro": [
+      "Conectați conturile de la transportatori și urmăriți într-o singură listă coletele asociate mai multor numere de telefon.",
+      "Găsiți codurile de ridicare și setați mementouri pentru când vă apropiați de locker sau de casă."
+    ],
+    "sk": [
+      "Prepojte účty u dopravcov a sledujte zásielky pre viacero telefónnych čísel v jednom zozname.",
+      "Pozrite si výdajné kódy a nastavte si pripomienky, ktoré sa zobrazia v blízkosti výdajného boxu alebo domova."
+    ],
+    "sl": [
+      "Povežite račune pri prevoznikih in na enem seznamu spremljajte pakete za več telefonskih številk.",
+      "Poiščite kode za prevzem in nastavite opomnike za takrat, ko se približate paketomatu ali domu."
+    ],
+    "sv": [
+      "Koppla dina konton hos transportörerna och spåra paket för flera telefonnummer i en enda lista.",
+      "Se dina hämtkoder och ställ in påminnelser när du är nära en paketbox eller ditt hem."
+    ],
+    "uk": [
+      "Підключіть акаунти перевізників і відстежуйте посилки для кількох номерів телефону в одному списку.",
+      "Переглядайте коди отримання та налаштовуйте нагадування, коли наближаєтеся до поштомата чи дому."
+    ]
+  }
+}

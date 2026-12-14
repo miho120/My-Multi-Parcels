@@ -200,6 +200,8 @@ Ciemny
 Tamsi
 Co jest na liście
 Kas rodoma sąraše
+Co nowego
+Kas naujo
 Cofnij oznaczenie
 Atšaukti žymėjimą
 Czas na ekranie

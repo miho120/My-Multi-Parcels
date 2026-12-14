@@ -30,12 +30,15 @@ final class AppSession {
     /// Krótka informacja w oknie alertu (np. błąd odczytu udostępnionej paczki).
     var notice: String?
     var showsOnboarding: Bool
+    let updates: AppUpdates
 
     init(store: AppStore, router: AppRouter, language: AppLanguage) {
         self.store = store
         self.router = router
         self.language = language
         let isDemo: Bool = store.isDemo
+        self.updates = AppUpdates(currentVersion: BuildInfo.marketingVersion,
+                                  wasOnboarded: store.device.onboardingCompleted, isDemo: isDemo)
         self.biometry = isDemo ? BiometryKind.faceID : DeviceAuthenticator.kind()
         self.lock = AppLockState(enabled: store.device.appLockEnabled && !isDemo)
         let hasData: Bool = !store.profiles.isEmpty || !store.parcels.isEmpty

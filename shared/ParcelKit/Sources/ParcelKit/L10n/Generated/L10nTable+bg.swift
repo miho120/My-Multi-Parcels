@@ -200,6 +200,8 @@ Ciemny
 Тъмен
 Co jest na liście
 Какво има в списъка
+Co nowego
+Какво ново
 Cofnij oznaczenie
 Отмени отбелязването
 Czas na ekranie

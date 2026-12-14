@@ -200,6 +200,8 @@ Ciemny
 Scuro
 Co jest na liście
 Cosa c’è nell’elenco
+Co nowego
+Novità
 Cofnij oznaczenie
 Annulla modifica
 Czas na ekranie
