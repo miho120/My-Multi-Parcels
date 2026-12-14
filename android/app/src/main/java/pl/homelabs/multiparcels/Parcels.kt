@@ -276,6 +276,7 @@ private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, st
     }
     if (filterSheet) SortSheet(vm, prefs) { filterSheet = false }
     contextID?.let { parcels[it] }?.let { parcel -> ParcelActions(vm, parcel) { contextID = null } }
+    if (!filterSheet && contextID == null && !searching && !refreshing) AutomaticReleaseNotes(vm)
 }
 
 @Composable

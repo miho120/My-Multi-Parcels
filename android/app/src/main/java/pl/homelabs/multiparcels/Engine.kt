@@ -119,7 +119,8 @@ class ParcelApplication : Application() {
                 }
                 // Never retain an export, share payload or a login callback in observable state.
                 val visible = JSONObject(response, response.keys().asSequence().filterNot {
-                    it in setOf("config", "text", "file", "link", "fileName", "due", "preview", "login", "error", "paywall")
+                    it in setOf("config", "text", "file", "link", "fileName", "due", "preview", "login", "error", "paywall",
+                        "allReleases", "releaseUpdates", "versionToRemember")
                 }.toList().toTypedArray())
                 data.value = visible
                 return response
@@ -152,7 +153,8 @@ class ParcelViewModel(val app: ParcelApplication) : AndroidViewModel(app) {
     internal var orlenPhoto by mutableStateOf<OrlenPhotoRequest?>(null)
     var showAdd by mutableStateOf(false)
     var showPro by mutableStateOf(false)
-    var onboarding by mutableStateOf(!app.prefs.getBoolean("onboarded", false))
+    internal val releaseNotes = ReleaseNotesState(app.prefs)
+    var onboarding by mutableStateOf(!releaseNotes.wasOnboarded)
     var payload by mutableStateOf<String?>(null)
     var busy by mutableStateOf(false)
     var startupError by mutableStateOf(false)
@@ -171,7 +173,13 @@ class ParcelViewModel(val app: ParcelApplication) : AndroidViewModel(app) {
     init {
         viewModelScope.launch { app.data.collect { snapshot = it } }
         viewModelScope.launch {
-            app.billing.state.map { it.hasPro }.distinctUntilChanged().collect { send("snapshot") }
+            // The releaseNotes response already contains a full snapshot.
+            var first = true
+            app.billing.state.map { it.hasPro }.distinctUntilChanged().collect {
+                if (first && releaseNotes.needsCheck) releaseNotes.load(this@ParcelViewModel)
+                else send("snapshot")
+                first = false
+            }
         }
     }
 
@@ -229,6 +237,7 @@ class ParcelViewModel(val app: ParcelApplication) : AndroidViewModel(app) {
     fun reviewedDelivery() {
         if (demo || BuildConfig.DEBUG || app.prefs.getBoolean("rated", false) || app.prefs.getInt("days", 0) < 3) return
         app.prefs.edit().putBoolean("rated", true).apply()
+        releaseNotes.defer()
         review = true
     }
 }

@@ -200,6 +200,8 @@ Ciemny
 Dark
 Co jest na liście
 What’s in the list
+Co nowego
+What’s new
 Cofnij oznaczenie
 Undo collection
 Czas na ekranie

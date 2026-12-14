@@ -21,7 +21,8 @@ struct ReviewAfterDelivery: ViewModifier {
 
     private var canPresent: Bool {
         usingParcels && router.parcelPath.isEmpty && !router.showsAddParcel && !isBusy &&
-            session.incomingShare == nil && session.notice == nil
+            session.incomingShare == nil && session.notice == nil &&
+            !session.updates.canPresent && session.updates.presentingScene == nil
     }
 
     func body(content: Content) -> some View {

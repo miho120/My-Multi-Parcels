@@ -200,6 +200,8 @@ Ciemny
 Oscuro
 Co jest na liście
 Qué hay en la lista
+Co nowego
+Novedades
 Cofnij oznaczenie
 Deshacer marca
 Czas na ekranie

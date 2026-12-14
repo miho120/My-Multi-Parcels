@@ -34,6 +34,27 @@ private extension Dictionary where Key == String, Value == Any {
 @Suite(.serialized)
 @ParcelStoreActor
 struct BridgeTests {
+    @Test func releaseNotesAreLocalToTheInstallationAndMarketingVersion() async throws {
+        let client = Client()
+        try await client.send("init")
+        let current: Object = ["currentVersion": "1.0.1", "wasOnboarded": true]
+        let first = try await client.send("releaseNotes", ["currentVersion": "1.0.1", "wasOnboarded": false])
+        #expect(first.string("versionToRemember") == "1.0.1")
+        #expect(first.rows("releaseUpdates").isEmpty)
+        #expect(first.rows("allReleases").map { $0.string("version") } == ["1.0.1", "1.0"])
+        let migrated = try await client.send("releaseNotes", current)
+        #expect(migrated.rows("releaseUpdates").map { $0.string("version") } == ["1.0.1"])
+        var repeated = current
+        repeated["lastSeenVersion"] = "1.0.1"
+        client.language = "en"
+        let again = try await client.send("releaseNotes", repeated)
+        #expect(again["versionToRemember"] == nil)
+        #expect(again.rows("releaseUpdates").isEmpty)
+        let notes = try #require(again.rows("allReleases").first?["items"] as? [String])
+        #expect(notes.contains { $0.contains("ORLEN") })
+        #expect(notes != first.rows("allReleases").first?["items"] as? [String])
+    }
+
     @Test func profilesPersistWhileAccessComesFromBilling() async throws {
         let client = Client()
         let empty = try await client.send("init")

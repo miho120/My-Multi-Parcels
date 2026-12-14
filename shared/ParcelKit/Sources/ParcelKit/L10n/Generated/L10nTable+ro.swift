@@ -200,6 +200,8 @@ Ciemny
 Întunecată
 Co jest na liście
 Ce apare în listă
+Co nowego
+Noutăți
 Cofnij oznaczenie
 Anulează marcarea
 Czas na ekranie

@@ -200,6 +200,8 @@ Ciemny
 Tmavý
 Co jest na liście
 Co je v seznamu
+Co nowego
+Co je nového
 Cofnij oznaczenie
 Zrušit označení
 Czas na ekranie

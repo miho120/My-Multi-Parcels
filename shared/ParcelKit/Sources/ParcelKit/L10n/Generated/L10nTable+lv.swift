@@ -200,6 +200,8 @@ Ciemny
 Tumšs
 Co jest na liście
 Kas ir sarakstā
+Co nowego
+Jaunumi
 Cofnij oznaczenie
 Atcelt atzīmi
 Czas na ekranie

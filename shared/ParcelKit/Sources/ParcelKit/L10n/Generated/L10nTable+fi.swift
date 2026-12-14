@@ -200,6 +200,8 @@ Ciemny
 Tumma
 Co jest na liście
 Mitä listalla näkyy
+Co nowego
+Uutta
 Cofnij oznaczenie
 Poista merkintä
 Czas na ekranie

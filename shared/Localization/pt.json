@@ -1068,7 +1068,8 @@
     "Nie można zapisać kodu dla tej paczki.": "Não é possível guardar um código para esta encomenda.",
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "No cacifo, selecione «Recolher encomenda» e apresente o código QR ao leitor.",
     "Usuń zapisany kod QR?": "Remover o código QR guardado?",
-    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "O código QR será removido desta encomenda. A fotografia permanecerá inalterada."
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "O código QR será removido desta encomenda. A fotografia permanecerá inalterada.",
+    "Co nowego": "Novidades"
   },
   "plurals": {
     "accounts": {

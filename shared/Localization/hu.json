@@ -1068,7 +1068,8 @@
     "Nie można zapisać kodu dla tej paczki.": "Ehhez a csomaghoz nem lehet kódot menteni.",
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "A csomagautomatán válassza a „Csomag átvétele” lehetőséget, majd mutassa a QR-kódot az olvasónak.",
     "Usuń zapisany kod QR?": "Eltávolítja a mentett QR-kódot?",
-    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "A QR-kódot eltávolítjuk a csomag adatai közül. A fotó változatlan marad."
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "A QR-kódot eltávolítjuk a csomag adatai közül. A fotó változatlan marad.",
+    "Co nowego": "Újdonságok"
   },
   "plurals": {
     "accounts": {

@@ -17,6 +17,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
     case data
     case apiKeys
     case diagnostics
+    case whatsNew
     case about
 
     var title: String {
@@ -34,6 +35,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
         case .data: return L("Dane i iCloud")
         case .apiKeys: return L("Śledzenie po numerze")
         case .diagnostics: return L("Dziennik synchronizacji")
+        case .whatsNew: return L("Co nowego")
         case .about: return L("O aplikacji")
         }
     }
@@ -53,6 +55,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
         case .data: return "icloud"
         case .apiKeys: return "key.horizontal"
         case .diagnostics: return "stethoscope"
+        case .whatsNew: return "sparkles"
         case .about: return "info.circle"
         }
     }
@@ -71,6 +74,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
         case "settings-numbers": return .numbers
         case "settings-carplay": return .carPlay
         case "settings-data": return .data
+        case "settings-whats-new": return .whatsNew
         case "settings-about": return .about
         case "api-keys": return .apiKeys
         case "diagnostics": return .diagnostics
@@ -141,6 +145,7 @@ struct SettingsScreen: View {
                     .dsFormRow()
                 ReviewMenuRow()
                     .dsFormRow()
+                menuRow(.whatsNew, isWide: isWide)
                 menuRow(.about, isWide: isWide)
             }
         }
@@ -198,6 +203,9 @@ struct SettingsScreen: View {
         case .data: DataSettingsPage()
         case .apiKeys: APIKeysScreen()
         case .diagnostics: DiagnosticsScreen()
+        case .whatsNew:
+            WhatsNewScreen(releases: session.updates.history.all)
+                .onAppear { session.updates.markRead() }
         case .about: AboutSettingsPage()
         }
     }
@@ -241,6 +249,8 @@ struct SettingsScreen: View {
             return L("Klucze API — opcjonalnie")
         case .diagnostics:
             return L("Konta, połączenia, ostatnie żądania")
+        case .whatsNew:
+            return L("Wersja") + " " + BuildInfo.marketingVersion
         case .about:
             return BuildInfo.versionText
         }
@@ -394,11 +404,14 @@ extension AppStore {
 
 /// Informacje o buildzie: wersja i przybliżona data wygaśnięcia buildu TestFlight (90 dni od zbudowania).
 enum BuildInfo {
+    static var marketingVersion: String {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+    }
+
     static var versionText: String {
         let info: [String: Any] = Bundle.main.infoDictionary ?? [:]
-        let version: String = info["CFBundleShortVersionString"] as? String ?? "1.0"
         let build: String = info["CFBundleVersion"] as? String ?? "1"
-        return "\(version) (\(build))"
+        return "\(marketingVersion) (\(build))"
     }
 
     /// Buildy uruchamiane z Xcode mają wbudowany profil; build z TestFlight go nie ma, a jego paragon jest

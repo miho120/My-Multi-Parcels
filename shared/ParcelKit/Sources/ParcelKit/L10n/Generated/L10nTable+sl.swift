@@ -200,6 +200,8 @@ Ciemny
 Temni
 Co jest na liście
 Kaj je na seznamu
+Co nowego
+Novosti
 Cofnij oznaczenie
 Razveljavi oznako
 Czas na ekranie

@@ -200,6 +200,8 @@ Ciemny
 Mørk
 Co jest na liście
 Hvad vises på listen
+Co nowego
+Nyheder
 Cofnij oznaczenie
 Fjern markering
 Czas na ekranie

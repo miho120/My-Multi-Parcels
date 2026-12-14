@@ -62,7 +62,7 @@ struct RootView: View {
                 .preferredColorScheme(colorScheme)
                 .tint(DS.text)
         }
-        .sheet(item: $session.incomingShare) { share in
+        .sheet(item: incomingShareBinding) { share in
             IncomingShareSheet(share: share)
                 .environment(store)
                 .environment(session)
@@ -103,9 +103,17 @@ struct RootView: View {
         .tabBarMinimizeBehavior(reduceMotion || voiceOver || typeSize.isAccessibilitySize ? .never : .onScrollDown)
     }
 
+    /// Nowy link zamyka arkusz nowości. Z następnym arkuszem czekamy na koniec animacji.
+    private var incomingShareBinding: Binding<IncomingShare?> {
+        Binding(
+            get: { session.updates.presentingScene == nil ? session.incomingShare : nil },
+            set: { session.incomingShare = $0 }
+        )
+    }
+
     private var noticeBinding: Binding<Bool> {
         Binding(
-            get: { session.notice != nil },
+            get: { session.updates.presentingScene == nil && session.notice != nil },
             set: { shown in
                 if !shown {
                     session.notice = nil

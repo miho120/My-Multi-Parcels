@@ -200,6 +200,8 @@ Ciemny
 Tume
 Co jest na liście
 Mis on loendis
+Co nowego
+Mis on uut
 Cofnij oznaczenie
 Võta märge tagasi
 Czas na ekranie

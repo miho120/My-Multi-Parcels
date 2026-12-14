@@ -200,6 +200,8 @@ Ciemny
 Donker
 Co jest na liście
 Wat in de lijst staat
+Co nowego
+Wat is er nieuw?
 Cofnij oznaczenie
 Markering verwijderen
 Czas na ekranie

@@ -90,6 +90,7 @@ jobs:
           key: parcel-android-2-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle/wrapper/**') }}
       - name: Testy i pakiet do testów interfejsu
         run: |
+          python3 tools/release_history.py check --platforms android
           python3 -m unittest discover -s store/google
           python3 android/i18n/translate.py --check
           python3 store/google/play.py check

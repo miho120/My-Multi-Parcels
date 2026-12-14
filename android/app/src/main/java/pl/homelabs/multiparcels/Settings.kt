@@ -142,6 +142,7 @@ fun SettingsScreen(vm: ParcelViewModel, wide: Boolean) {
         "api" to (Icons.Default.Key to t("Śledzenie po numerze", "Track by number")),
         "data" to (Icons.Default.Storage to t("Dane", "Data")),
         "log" to (Icons.Default.MonitorHeart to t("Dziennik synchronizacji", "Sync log")),
+        "whatsNew" to (Icons.Default.NewReleases to t("Co nowego", "What’s new")),
         "about" to (Icons.Default.Info to t("O aplikacji", "About"))
     )
     val menuScroll = rememberScrollState()
@@ -334,6 +335,7 @@ private fun PreferencePage(vm: ParcelViewModel, page: String) {
                     }
                 }
             }
+            "whatsNew" -> ReleaseHistory(vm)
             "about" -> {
                 Text("Multi Parcels  ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", Modifier.padding(16.dp))
                 Entry(t("Samouczek", "Tutorial")) { vm.onboarding = true }

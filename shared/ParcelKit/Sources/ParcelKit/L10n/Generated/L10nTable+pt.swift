@@ -200,6 +200,8 @@ Ciemny
 Escuro
 Co jest na liście
 O que aparece na lista
+Co nowego
+Novidades
 Cofnij oznaczenie
 Anular marcação
 Czas na ekranie

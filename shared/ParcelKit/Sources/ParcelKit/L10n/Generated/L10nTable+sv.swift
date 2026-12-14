@@ -200,6 +200,8 @@ Ciemny
 Mörkt
 Co jest na liście
 Vad som visas i listan
+Co nowego
+Nyheter
 Cofnij oznaczenie
 Ta bort markeringen
 Czas na ekranie

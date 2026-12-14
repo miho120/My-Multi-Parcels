@@ -1,0 +1,116 @@
+name: Co nowego · przygotuj wydanie
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Wersja sklepu, np. 1.0.2. Puste pole uzupełnia brakujące wpisy bieżącej wersji.'
+        type: string
+      platforms:
+        description: 'Platformy'
+        type: choice
+        options: ['ios,android', ios, android]
+      highlights:
+        description: 'Opcjonalne krótkie opisy zmian zamiast tytułów commitów. Bez danych użytkowników.'
+        type: string
+      preview:
+        description: 'Test generatora na przykładowych zmianach. Bez zmian w repozytorium.'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - 'ios/MyMultiParcels.xcodeproj/project.pbxproj'
+      - 'android/app/build.gradle.kts'
+  pull_request:
+    paths:
+      - '.github/workflows/release-notes.yml'
+      - 'ci/releases/draft.sh'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notes-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    outputs:
+      generated: ${{ steps.draft.outputs.generated }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Wygeneruj i sprawdź 23 wersje językowe
+        id: draft
+        env:
+          PREVIEW: ${{ github.event_name == 'pull_request' || inputs.preview || false }}
+          VERSION: ${{ inputs.version }}
+          PLATFORMS: ${{ inputs.platforms || 'ios,android' }}
+          HIGHLIGHTS: ${{ inputs.highlights }}
+        run: bash ci/releases/draft.sh
+      - uses: actions/upload-artifact@v4
+        if: steps.draft.outputs.generated == 'true'
+        with:
+          name: release-notes
+          path: ${{ runner.temp }}/notes/*.json
+          if-no-files-found: error
+          retention-days: 7
+
+  prepare:
+    if: >-
+      github.event_name != 'pull_request' && github.ref == 'refs/heads/main' &&
+      !inputs.preview && needs.draft.outputs.generated == 'true'
+    needs: draft
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-notes
+          path: ${{ runner.temp }}/notes
+      - name: Sprawdź wpisy i zgodność z numerami wersji
+        run: |
+          set -euo pipefail
+          for draft in "$RUNNER_TEMP"/notes/*.json; do
+            python3 tools/release_history.py install --draft "$draft"
+          done
+          python3 tools/release_history.py check
+          git add shared/Releases shared/ParcelKit/Sources/ParcelAppCore/Releases/ReleaseCatalog.swift \
+            ios/MyMultiParcels.xcodeproj/project.pbxproj android/app/build.gradle.kts
+          git diff --cached --check
+      - name: Przygotuj PR do sprawdzenia
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$GITHUB_SHA" ]] || {
+            echo 'W trakcie generowania main się zmienił. Uruchom ponownie dla aktualnego kodu.'
+            exit 1
+          }
+          branch="releases/notes-$GITHUB_RUN_ID"
+          git switch -c "$branch"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Co nowego w kolejnym wydaniu [play-check]'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "HEAD:refs/heads/$branch"
+          echo "[Porównaj wpisy i otwórz PR]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)" >> "$GITHUB_STEP_SUMMARY"
+          if ! gh pr create --base main --head "$branch" --title 'Co nowego w kolejnym wydaniu [play-check]' \
+            --body 'Sprawdź zmiany i tłumaczenia wygenerowane przez AI. Historia trafi do aplikacji z następnym wydaniem. Ten proces nie wysyła aplikacji do sklepów.' \
+            2>"$RUNNER_TEMP/pr-error"; then
+            if grep -Fq 'GitHub Actions is not permitted to create or approve pull requests' "$RUNNER_TEMP/pr-error"; then
+              echo "::warning::Wpisy są na gałęzi $branch. Otwórz PR z linku w podsumowaniu."
+            else
+              cat "$RUNNER_TEMP/pr-error" >&2
+              exit 1
+            fi
+          fi
