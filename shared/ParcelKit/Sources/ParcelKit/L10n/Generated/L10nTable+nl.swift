@@ -560,8 +560,6 @@ Kurier w drodze do punktu
 Bezorger onderweg naar afhaalpunt
 Kurier wyjechał. O takich zmianach dostajesz powiadomienie.
 De bezorger is vertrokken. Bij zulke wijzigingen krijg je een melding.
-Kurier: %@
-Bezorger: %@
 Licz ukryte paczki
 Tel verborgen pakketten mee
 Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.
@@ -772,6 +770,8 @@ Numer
 Nummer
 Numer dodasz w zakładce Konta
 Een nummer voeg je toe op het tabblad Accounts
+Numer kuriera jest już niedostępny.
+Het nummer van de bezorger is niet meer beschikbaar.
 Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
 Het nummer van de afzender wordt de tag van dit pakket in je lijst. Het komt niet op het tabblad Accounts. De status wordt ververst als de vervoerder volgen op trackingnummer toestaat.
 Numer przesyłki
@@ -1736,6 +1736,10 @@ Zacznij pisać adres i wybierz go z podpowiedzi.
 Begin het adres te typen en kies het uit de suggesties.
 Zaczynamy
 Aan de slag
+Zadzwonić do kuriera?
+De bezorger bellen?
+Zadzwoń do kuriera
+Bezorger bellen
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
 Configuratie geïmporteerd. Log opnieuw in bij de vervoerders op het tabblad Accounts.
 Zakończone

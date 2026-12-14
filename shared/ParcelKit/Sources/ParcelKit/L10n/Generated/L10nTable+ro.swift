@@ -560,8 +560,6 @@ Kurier w drodze do punktu
 Curier în drum spre punct
 Kurier wyjechał. O takich zmianach dostajesz powiadomienie.
 Curierul a pornit spre dvs. Despre astfel de schimbări primiți o notificare.
-Kurier: %@
-Curier: %@
 Licz ukryte paczki
 Numărați coletele ascunse
 Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.
@@ -772,6 +770,8 @@ Numer
 Număr
 Numer dodasz w zakładce Konta
 Numărul îl adăugați în fila Conturi
+Numer kuriera jest już niedostępny.
+Numărul curierului nu mai este disponibil.
 Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
 Numărul persoanei care a partajat coletul va fi eticheta acestuia în lista dvs. Nu va fi adăugat în fila Conturi. Statusul va fi reîmprospătat dacă transportatorul permite urmărirea după numărul coletului.
 Numer przesyłki
@@ -1736,6 +1736,10 @@ Zacznij pisać adres i wybierz go z podpowiedzi.
 Începeți să scrieți adresa și alegeți-o din sugestii.
 Zaczynamy
 Să începem
+Zadzwonić do kuriera?
+Doriți să sunați curierul?
+Zadzwoń do kuriera
+Sunați curierul
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
 Configurația a fost importată. Autentificați-vă din nou la transportatori în fila Conturi.
 Zakończone

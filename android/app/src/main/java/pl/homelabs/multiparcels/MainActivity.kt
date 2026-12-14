@@ -139,6 +139,7 @@ class MainActivity : FragmentActivity() {
     }
 
     private fun accept(input: Intent) {
+        vm.courierRequestID = null
         // A notification, shortcut or share should go straight to its destination,
         // including the time spent asynchronously loading an incoming file.
         if (input.action != Intent.ACTION_MAIN || input.hasExtra("parcelID")) vm.releaseNotes.defer()
@@ -169,7 +170,11 @@ class MainActivity : FragmentActivity() {
                     if (vm.payload == null) vm.message(t("Nie można odczytać paczki.", "Could not read the parcel."))
                 }
             }
-            else -> input.getStringExtra("parcelID")?.let { vm.selected = it; vm.tab = 0 }
+            else -> input.getStringExtra("parcelID")?.let {
+                vm.selected = it
+                vm.tab = 0
+                if (input.action == COURIER_ACTION) vm.courierRequestID = it
+            }
         }
     }
 }

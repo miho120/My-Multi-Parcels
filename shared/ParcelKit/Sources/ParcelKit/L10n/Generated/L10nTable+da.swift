@@ -560,8 +560,6 @@ Kurier w drodze do punktu
 Bud på vej til afhentningssted
 Kurier wyjechał. O takich zmianach dostajesz powiadomienie.
 Buddet er kørt ud. Den slags ændringer får du en notifikation om.
-Kurier: %@
-Bud: %@
 Licz ukryte paczki
 Tæl skjulte pakker med
 Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.
@@ -772,6 +770,8 @@ Numer
 Nummer
 Numer dodasz w zakładce Konta
 Et nummer tilføjer du under fanen Konti
+Numer kuriera jest już niedostępny.
+Buddets nummer er ikke længere tilgængeligt.
 Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
 Afsenderens nummer bliver pakkens etiket på din liste. Det kommer ikke med under fanen Konti. Status opdateres, hvis transportøren tillader sporing med pakkenummer.
 Numer przesyłki
@@ -1736,6 +1736,10 @@ Zacznij pisać adres i wybierz go z podpowiedzi.
 Begynd at skrive adressen, og vælg den blandt forslagene.
 Zaczynamy
 Kom i gang
+Zadzwonić do kuriera?
+Vil du ringe til buddet?
+Zadzwoń do kuriera
+Ring til buddet
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
 Konfigurationen er importeret. Log ind hos transportørerne igen under fanen Konti.
 Zakończone

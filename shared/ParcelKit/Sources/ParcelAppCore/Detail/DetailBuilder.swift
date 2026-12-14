@@ -273,7 +273,9 @@ public enum DetailBuilder {
         fact("shipped", L("Nadano"), parcel.shippedAt.map { formatter.relativeDayAndTime($0, now: now) }, "paperplane")
         fact("delivered", L("Doręczono"), parcel.deliveredAt.map { formatter.relativeDayAndTime($0, now: now) }, "checkmark.circle")
         fact("courier", L("Kurier"), parcel.courierName, "person")
-        fact("courierPhone", L("Telefon kuriera"), parcel.courierPhone, "phone", copyable: true)
+        if let number = tracked.courierDialNumber(at: now) {
+            fact("courierPhone", L("Telefon kuriera"), PhoneNumber.formatted(number), "phone", copyable: true)
+        }
         fact("origin", L("Miejsce nadania"), parcel.originPlace, "mappin.and.ellipse")
         if parcel.pickupPoint == nil {
             fact("destination", L("Miejsce przeznaczenia"), parcel.destinationPlace, "mappin")

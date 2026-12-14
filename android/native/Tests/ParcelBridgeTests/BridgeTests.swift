@@ -81,6 +81,7 @@ struct BridgeTests {
         #expect(demo.bool("demo"))
         #expect(demo.rows("profiles").count == 2)
         let parcels = demo.rows("parcels")
+        #expect(parcels.allSatisfy { $0["courierDialNumber"] == nil })
         let pickup = try #require(parcels.first { $0.string("qr").hasPrefix("P|") })
         #expect(!pickup.rows("timeline").isEmpty && !pickup.rows("facts").isEmpty)
         #expect(!pickup.string("code").isEmpty && !pickup.string("point").isEmpty)
@@ -338,9 +339,17 @@ struct BridgeTests {
         #expect(id != attempt && !id.isEmpty)
         let fetched = try await client.send("refreshAccount", ["id": id])
         #expect(fetched.rows("parcels").first?.string("status") == "outForDelivery")
+        #expect(fetched.rows("parcels").first?.string("courierDialNumber") == "+48600100200")
         #expect(fetched.rows("notifications").isEmpty)
+        let attemptFailed = try await client.send("refreshAccount", ["id": id])
+        let notice = try #require(attemptFailed.rows("notifications").first)
+        #expect(notice.bool("offersCourierCall") && notice.bool("isMissedDeliveryAttempt"))
+        #expect(notice["courierDialNumber"] == nil && !notice.string("body").contains("600100200"))
+        #expect(attemptFailed.rows("parcels").first?.string("courierDialNumber") == "+48600100200")
         let change = try await client.send("refreshAccount", ["id": id])
         #expect(change.rows("parcels").first?.string("status") == "delivered")
+        #expect(change.rows("parcels").first?["courierDialNumber"] == nil)
+        #expect(change.rows("notifications").first?.bool("offersCourierCall") == false)
         #expect(change.rows("notifications").count == 1)
         let next = try await client.send("snapshot")
         #expect(next.rows("notifications").isEmpty)
@@ -415,8 +424,8 @@ private actor CarrierFixture: HTTPTransport {
                 return HTTPResponse(status: 200, url: request.url, body: Data("[]".utf8))
             }
             received += 1
-            let status = received == 1 ? "HANDED_OVER_FOR_DELIVERY" : "DELIVERED"
-            text = #"[{"waybill":"0123456789123D","status":"\#(status)"}]"#
+            let status = received == 1 ? "HANDED_OVER_FOR_DELIVERY" : received == 2 ? "UNSUCCESSFUL_DELIVERY" : "DELIVERED"
+            text = #"[{"waybill":"0123456789123D","status":"\#(status)","delivery":{"courier_phone":"600100200"}}]"#
         case "/mdupackageservices/api/v1/packages/0123456789123D": text = "{}"
         default:
             Issue.record("Unexpected request to fixture")

@@ -560,8 +560,6 @@ Kurier w drodze do punktu
 Kurjeris pakeliui į punktą
 Kurier wyjechał. O takich zmianach dostajesz powiadomienie.
 Kurjeris išvyko. Apie tokius pokyčius gaunate pranešimą.
-Kurier: %@
-Kurjeris: %@
 Licz ukryte paczki
 Skaičiuoti paslėptas siuntas
 Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.
@@ -772,6 +770,8 @@ Numer
 Numeris
 Numer dodasz w zakładce Konta
 Numerį pridėsite skirtuke „Paskyros“
+Numer kuriera jest już niedostępny.
+Kurjerio telefono numeris nebepasiekiamas.
 Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
 Siuntėjo numeris bus šios siuntos žyma jūsų sąraše. Į skirtuką „Paskyros“ jis nepateks. Būsena bus atnaujinama, jei vežėjas leidžia sekti pagal siuntos numerį.
 Numer przesyłki
@@ -1736,6 +1736,10 @@ Zacznij pisać adres i wybierz go z podpowiedzi.
 Pradėkite rašyti adresą ir pasirinkite jį iš pasiūlymų.
 Zaczynamy
 Pradėti
+Zadzwonić do kuriera?
+Skambinti kurjeriui?
+Zadzwoń do kuriera
+Skambinti kurjeriui
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
 Konfigūracija importuota. Skirtuke „Paskyros“ iš naujo prisijunkite prie vežėjų.
 Zakończone

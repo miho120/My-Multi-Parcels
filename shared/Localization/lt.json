@@ -246,7 +246,6 @@
     "Kurier pod drzwi": "Kurjeris iki durų",
     "Kurier w drodze do punktu": "Kurjeris pakeliui į punktą",
     "Kurier wyjechał. O takich zmianach dostajesz powiadomienie.": "Kurjeris išvyko. Apie tokius pokyčius gaunate pranešimą.",
-    "Kurier: %@": "Kurjeris: %@",
     "Licz ukryte paczki": "Skaičiuoti paslėptas siuntas",
     "Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.": "Šio skyrelio nuotolinių atidarymų limitas išnaudotas. Įveskite atsiėmimo kodą paštomato ekrane.",
     "Lista paczek": "Siuntų sąrašas",
@@ -1069,7 +1068,10 @@
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Paštomato ekrane pasirinkite „Atsiimti siuntą“ ir parodykite QR kodą skaitytuvui.",
     "Usuń zapisany kod QR?": "Pašalinti įrašytą QR kodą?",
     "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR kodas bus pašalintas iš šios siuntos duomenų. Nuotrauka liks nepakeista.",
-    "Co nowego": "Kas naujo"
+    "Co nowego": "Kas naujo",
+    "Zadzwoń do kuriera": "Skambinti kurjeriui",
+    "Zadzwonić do kuriera?": "Skambinti kurjeriui?",
+    "Numer kuriera jest już niedostępny.": "Kurjerio telefono numeris nebepasiekiamas."
   },
   "plurals": {
     "accounts": {

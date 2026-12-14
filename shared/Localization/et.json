@@ -246,7 +246,6 @@
     "Kurier pod drzwi": "Kulleriga koju",
     "Kurier w drodze do punktu": "Kuller on teel väljastuspunkti",
     "Kurier wyjechał. O takich zmianach dostajesz powiadomienie.": "Kuller asus teele. Selliste muutuste kohta saad märguande.",
-    "Kurier: %@": "Kuller: %@",
     "Licz ukryte paczki": "Loenda ka peidetud pakke",
     "Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.": "Selle kapi kaugavamiste limiit on täis. Sisesta uksekood pakiautomaadi ekraanil.",
     "Lista paczek": "Pakkide loend",
@@ -1069,7 +1068,10 @@
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Valige pakiautomaadi ekraanil „Võtan paki välja“ ja näidake QR-koodi skannerile.",
     "Usuń zapisany kod QR?": "Kas eemaldada salvestatud QR-kood?",
     "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR-kood eemaldatakse selle paki andmetest. Foto jääb muutmata.",
-    "Co nowego": "Mis on uut"
+    "Co nowego": "Mis on uut",
+    "Zadzwoń do kuriera": "Helista kullerile",
+    "Zadzwonić do kuriera?": "Kas helistada kullerile?",
+    "Numer kuriera jest już niedostępny.": "Kulleri telefoninumber pole enam saadaval."
   },
   "plurals": {
     "accounts": {

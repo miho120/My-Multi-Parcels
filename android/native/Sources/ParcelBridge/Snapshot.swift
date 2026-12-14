@@ -122,6 +122,8 @@ struct Snapshot {
         var object: Object = ["id": item.id, "title": item.title, "body": item.body]
         object["subtitle"] = item.subtitle
         object["parcelID"] = item.parcelID
+        object["offersCourierCall"] = item.offersCourierCall && !store.isDemo
+        object["isMissedDeliveryAttempt"] = item.isMissedDeliveryAttempt
         object["fireDate"] = item.fireDate?.millis
         object["lat"] = item.region?.center.latitude
         object["lon"] = item.region?.center.longitude
@@ -153,6 +155,7 @@ struct Snapshot {
             "route": row.isPickupPending ? [] : (detail.route?.stops ?? []).map(stop),
         ]
         object["profileID"] = store.manualParcel(record.id)?.profileID ?? row.tags.first?.id
+        if !store.isDemo { object["courierDialNumber"] = record.courierDialNumber(at: store.deps.now()) }
         if row.direction == .incoming { object["recipient"] = row.recipient }
         object["timeText"] = row.timeText
         object["etaLabel"] = row.etaLabel

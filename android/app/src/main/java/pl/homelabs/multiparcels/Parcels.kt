@@ -53,6 +53,9 @@ fun ParcelsScreen(vm: ParcelViewModel, wide: Boolean) {
     val parcels = remember(vm.snapshot) { vm.snapshot.objects("parcels").associateBy { it.optString("id") } }
     val id = vm.selected
     val current = id?.let { parcels[it] }
+    LaunchedEffect(id, current == null, vm.courierRequestID) {
+        if (vm.courierRequestID != id || current == null) vm.courierRequestID = null
+    }
     val state = rememberLazyListState()
     fun close() {
         vm.selected = null

@@ -246,7 +246,6 @@
     "Kurier pod drzwi": "Hemleverans",
     "Kurier w drodze do punktu": "Bud på väg till utlämningsstället",
     "Kurier wyjechał. O takich zmianach dostajesz powiadomienie.": "Budet har gett sig av. Sådana ändringar får du en notis om.",
-    "Kurier: %@": "Bud: %@",
     "Licz ukryte paczki": "Räkna dolda paket",
     "Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.": "Luckan kan inte fjärröppnas fler gånger. Använd hämtkoden på paketautomatens skärm.",
     "Lista paczek": "Paketlista",
@@ -1069,7 +1068,10 @@
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Välj ”Hämta paket” på paketboxen och håll QR-koden framför läsaren.",
     "Usuń zapisany kod QR?": "Ta bort den sparade QR-koden?",
     "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR-koden tas bort från det här paketet. Din bild ändras inte.",
-    "Co nowego": "Nyheter"
+    "Co nowego": "Nyheter",
+    "Zadzwoń do kuriera": "Ring budet",
+    "Zadzwonić do kuriera?": "Ringa budet?",
+    "Numer kuriera jest już niedostępny.": "Budets nummer är inte längre tillgängligt."
   },
   "plurals": {
     "accounts": {

@@ -37,8 +37,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
                                 didReceive response: UNNotificationResponse) async {
         let parcelID = response.notification.request.content.userInfo["parcelID"] as? String
         guard let parcelID else { return }
+        let askToCall = response.actionIdentifier == SystemNotificationPoster.courierAction
         await MainActor.run {
-            AppEnvironment.shared.router.open(parcelID: parcelID)
+            AppEnvironment.shared.router.open(parcelID: parcelID, askToCall: askToCall)
         }
     }
 }

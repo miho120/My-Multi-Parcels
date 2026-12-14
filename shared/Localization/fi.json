@@ -246,7 +246,6 @@
     "Kurier pod drzwi": "Kotiinkuljetus",
     "Kurier w drodze do punktu": "Kuljettaja vie noutopisteeseen",
     "Kurier wyjechał. O takich zmianach dostajesz powiadomienie.": "Kuljettaja on lähtenyt liikkeelle. Tällaisista muutoksista saat ilmoituksen.",
-    "Kurier: %@": "Kuljettaja: %@",
     "Licz ukryte paczki": "Laske kätketyt paketit",
     "Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.": "Tämän lokeron etäavausten enimmäismäärä on täynnä. Käytä noutokoodia automaatin näytöllä.",
     "Lista paczek": "Pakettilista",
@@ -1069,7 +1068,10 @@
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Valitse pakettiautomaatilla ”Nouda paketti” ja näytä QR-koodi lukijalle.",
     "Usuń zapisany kod QR?": "Poistetaanko tallennettu QR-koodi?",
     "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR-koodi poistetaan paketin tiedoista. Kuvasi säilyy ennallaan.",
-    "Co nowego": "Uutta"
+    "Co nowego": "Uutta",
+    "Zadzwoń do kuriera": "Soita kuljettajalle",
+    "Zadzwonić do kuriera?": "Soitetaanko kuljettajalle?",
+    "Numer kuriera jest już niedostępny.": "Kuljettajan numero ei ole enää saatavilla."
   },
   "plurals": {
     "accounts": {

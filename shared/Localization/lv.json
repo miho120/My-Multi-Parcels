@@ -246,7 +246,6 @@
     "Kurier pod drzwi": "Kurjers līdz durvīm",
     "Kurier w drodze do punktu": "Kurjers ceļā uz punktu",
     "Kurier wyjechał. O takich zmianach dostajesz powiadomienie.": "Kurjers ir izbraucis. Par šādām izmaiņām saņemat paziņojumu.",
-    "Kurier: %@": "Kurjers: %@",
     "Licz ukryte paczki": "Skaitīt paslēptās pakas",
     "Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.": "Šī nodalījuma attālināto atvēršanu limits ir izsmelts. Izmantojiet saņemšanas kodu pakomāta ekrānā.",
     "Lista paczek": "Paku saraksts",
@@ -1069,7 +1068,10 @@
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Pakomāta ekrānā izvēlieties “Saņemt paku” un parādiet QR kodu skenerim.",
     "Usuń zapisany kod QR?": "Noņemt saglabāto QR kodu?",
     "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR kods tiks noņemts no šīs pakas datiem. Fotoattēls paliks nemainīts.",
-    "Co nowego": "Jaunumi"
+    "Co nowego": "Jaunumi",
+    "Zadzwoń do kuriera": "Zvanīt kurjeram",
+    "Zadzwonić do kuriera?": "Vai zvanīt kurjeram?",
+    "Numer kuriera jest już niedostępny.": "Kurjera tālruņa numurs vairs nav pieejams."
   },
   "plurals": {
     "accounts": {

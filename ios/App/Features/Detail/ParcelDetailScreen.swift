@@ -7,6 +7,9 @@ import ParcelAppCore
 struct ParcelDetailScreen: View {
     @Environment(AppStore.self) private var store
     @Environment(AppRouter.self) private var router
+    @Environment(AppSession.self) private var session
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.openURL) private var openURL
     @Environment(\.motionEnabled) private var motionEnabled
 
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -16,6 +19,7 @@ struct ParcelDetailScreen: View {
     @State private var showsRemoveConfirmation: Bool = false
     @State private var shareTarget: ShareTarget?
     @State private var pickupChangeCount = 0
+    @State private var courierPrompt: CourierPrompt?
     @State private var celebration: Int = 0
     /// Szerokość ekranu szczegółów: od niej zależy, czy karty stoją w jednej, czy w dwóch kolumnach.
     @State private var availableWidth: CGFloat = 0
@@ -31,6 +35,29 @@ struct ParcelDetailScreen: View {
             .dsScreenBackground()
             .onAppear {
                 handleAppear()
+            }
+            .task(id: canHandleCourierRequest) {
+                guard canHandleCourierRequest else { return }
+                // Kilka okien iPada współdzieli jedno żądanie.
+                router.courierRequest = nil
+                guard !store.isDemo, let number = courierNumber else {
+                    session.notice = L("Numer kuriera jest już niedostępny.")
+                    return
+                }
+                courierPrompt = CourierPrompt(number: number)
+            }
+            .alert(courierPrompt?.copyOnly == true ? L("Telefon kuriera") : L("Zadzwonić do kuriera?"),
+                   isPresented: Binding(get: { courierPrompt != nil }, set: { if !$0 { courierPrompt = nil } }),
+                   presenting: courierPrompt) { prompt in
+                if !prompt.copyOnly {
+                    Button(L("Zadzwoń do kuriera")) { callCourier(prompt.number) }
+                }
+                Button(L("Kopiuj")) {
+                    if validateCourier(prompt.number) { AppClipboard.copy(prompt.number) }
+                }
+                Button(L("Anuluj"), role: .cancel) {}
+            } message: { prompt in
+                Text(verbatim: PhoneNumber.formatted(prompt.number)).speechSpellsOutCharacters()
             }
     }
 
@@ -174,6 +201,21 @@ struct ParcelDetailScreen: View {
             if let caption = detail.summaryCaption, let value = detail.summaryValue {
                 DeliverySummaryCard(caption: caption, value: value, routeText: routeText(detail))
             }
+            if let number = courierNumber {
+                Button {
+                    callCourier(number)
+                } label: {
+                    VStack(spacing: 4) {
+                        Label(L("Zadzwoń do kuriera"), systemImage: "phone.fill")
+                        Text(verbatim: PhoneNumber.formatted(number))
+                            .font(DSFont.metaMono)
+                            .parcelIdentifier(number)
+                    }
+                }
+                .buttonStyle(DSButtonStyle(kind: .primary, height: 50))
+                .accessibilityIdentifier("callCourier")
+                .disabled(store.isDemo)
+            }
             if detail.pickupCode != nil || detail.pickupPoint != nil || detail.orlenLocker {
                 PickupCard(detail: detail)
                     .id("pickup")
@@ -188,6 +230,43 @@ struct ParcelDetailScreen: View {
     private func pickupMarkButton(_ detail: ParcelDetailModel) -> some View {
         PickupMarkButton(parcelID: detail.id, pending: detail.isPickupPending, changeCount: $pickupChangeCount)
             .buttonStyle(DSButtonStyle(kind: .secondary))
+    }
+
+    private struct CourierPrompt {
+        let number: String
+        var copyOnly = false
+    }
+
+    private var courierNumber: String? {
+        store.tracked(parcelID)?.courierDialNumber(at: Date())
+    }
+
+    private var canHandleCourierRequest: Bool {
+        router.courierRequest == parcelID && phase == .active && !session.lock.isCovered &&
+            !session.isAuthenticating && !session.showsOnboarding && session.updates.presentingScene == nil &&
+            session.incomingShare == nil && session.notice == nil && !router.showsAddParcel &&
+            !showsRename && !showsRemoveConfirmation && shareTarget == nil && courierPrompt == nil
+    }
+
+    /// W trakcie wyświetlania pytania przewoźnik mógł zmienić numer albo potwierdzić doręczenie.
+    private func validateCourier(_ number: String) -> Bool {
+        guard !store.isDemo, phase == .active, !session.lock.isCovered, !session.isAuthenticating,
+              router.tab == .parcels, router.parcelPath.last?.id == parcelID else { return false }
+        guard courierNumber == number else {
+            session.notice = L("Numer kuriera jest już niedostępny.")
+            return false
+        }
+        return true
+    }
+
+    /// Po dotknięciu przycisku iOS prosi o potwierdzenie połączenia. Bez aplikacji Telefon można skopiować numer.
+    private func callCourier(_ number: String) {
+        guard validateCourier(number), let url = URL(string: "tel:\(number)") else { return }
+        openURL(url) { opened in
+            if !opened, validateCourier(number) {
+                courierPrompt = CourierPrompt(number: number, copyOnly: true)
+            }
+        }
     }
 
     /// Przebieg paczki: trasa, historia i dane.

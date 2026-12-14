@@ -560,8 +560,6 @@ Kurier w drodze do punktu
 Kurier unterwegs zum Abholpunkt
 Kurier wyjechał. O takich zmianach dostajesz powiadomienie.
 Der Kurier ist losgefahren. Über solche Änderungen bekommst du eine Mitteilung.
-Kurier: %@
-Kurier: %@
 Licz ukryte paczki
 Ausgeblendete Pakete mitzählen
 Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.
@@ -772,6 +770,8 @@ Numer
 Nummer
 Numer dodasz w zakładce Konta
 Eine Nummer fügst du im Tab „Konten“ hinzu
+Numer kuriera jest już niedostępny.
+Die Nummer des Kuriers ist nicht mehr verfügbar.
 Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
 Die Nummer des Absenders dient in deiner Liste als Markierung dieses Pakets. Sie erscheint nicht im Tab „Konten“. Der Status wird aktualisiert, wenn der Paketdienst das Tracking per Sendungsnummer erlaubt.
 Numer przesyłki
@@ -1736,6 +1736,10 @@ Zacznij pisać adres i wybierz go z podpowiedzi.
 Gib die Adresse ein und wähle sie aus den Vorschlägen.
 Zaczynamy
 Los geht’s
+Zadzwonić do kuriera?
+Den Kurier anrufen?
+Zadzwoń do kuriera
+Kurier anrufen
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
 Konfiguration importiert. Melde dich im Tab „Konten“ erneut bei den Paketdiensten an.
 Zakończone

@@ -560,8 +560,6 @@ Kurier w drodze do punktu
 Livreur en route vers le point
 Kurier wyjechał. O takich zmianach dostajesz powiadomienie.
 Le livreur est parti. Vous recevez une notification pour ce type de changement.
-Kurier: %@
-Livreur : %@
 Licz ukryte paczki
 Compter les colis masqués
 Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.
@@ -772,6 +770,8 @@ Numer
 Numéro
 Numer dodasz w zakładce Konta
 Ajoutez un numéro dans l’onglet Comptes
+Numer kuriera jest już niedostępny.
+Le numéro du livreur n’est plus disponible.
 Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
 Le numéro de la personne qui partage ce colis lui servira d’étiquette dans votre liste. Il ne sera pas ajouté à l’onglet Comptes. Le statut sera actualisé si le transporteur permet le suivi par numéro.
 Numer przesyłki
@@ -1736,6 +1736,10 @@ Zacznij pisać adres i wybierz go z podpowiedzi.
 Commencez à saisir l’adresse, puis choisissez-la parmi les suggestions.
 Zaczynamy
 C’est parti
+Zadzwonić do kuriera?
+Appeler le livreur ?
+Zadzwoń do kuriera
+Appeler le livreur
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
 Configuration importée. Reconnectez-vous aux transporteurs dans l’onglet Comptes.
 Zakończone

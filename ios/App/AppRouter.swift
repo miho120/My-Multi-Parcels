@@ -16,18 +16,25 @@ struct ParcelLink: Hashable {
 @MainActor
 @Observable
 final class AppRouter {
-    var tab: AppTab = .parcels
-    var parcelPath: [ParcelLink] = []
+    var tab: AppTab = .parcels {
+        didSet { if tab != .parcels { courierRequest = nil } }
+    }
+    var parcelPath: [ParcelLink] = [] {
+        didSet { if parcelPath.last?.id != courierRequest { courierRequest = nil } }
+    }
     var showsAddParcel = false
+    /// Powiadomienie przekazuje intencję. Numer odczytujemy ze szczegółów dopiero po odblokowaniu.
+    var courierRequest: String?
 
     /// Tryb demo: sekcja, do której bieżący ekran ma się przewinąć (zrzuty ekranu w CI).
     var demoAnchor: String?
     /// Tryb demo: arkusz albo podekran do otwarcia, np. `code`, `number-edit`, `diagnostics`.
     var demoPresentation: String?
 
-    func open(parcelID: String) {
+    func open(parcelID: String, askToCall: Bool = false) {
         tab = .parcels
         parcelPath = [ParcelLink(id: parcelID)]
+        courierRequest = askToCall ? parcelID : nil
     }
 
     /// Wiązanie „czy pokazać podekran demo o tej nazwie”.

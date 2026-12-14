@@ -560,8 +560,6 @@ Kurier w drodze do punktu
 Kurýr jede na výdejní místo
 Kurier wyjechał. O takich zmianach dostajesz powiadomienie.
 Kurýr vyjel. O takových změnách dostáváte oznámení.
-Kurier: %@
-Kurýr: %@
 Licz ukryte paczki
 Počítat skryté zásilky
 Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.
@@ -772,6 +770,8 @@ Numer
 Číslo
 Numer dodasz w zakładce Konta
 Číslo přidáte na panelu Účty
+Numer kuriera jest już niedostępny.
+Číslo kurýra už není k dispozici.
 Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
 Číslo odesílatele bude štítkem této zásilky ve vašem seznamu. Na panel Účty se nepřidá. Stav se bude aktualizovat, pokud dopravce umožňuje sledování podle čísla zásilky.
 Numer przesyłki
@@ -1736,6 +1736,10 @@ Zacznij pisać adres i wybierz go z podpowiedzi.
 Začněte psát adresu a vyberte ji z návrhů.
 Zaczynamy
 Začínáme
+Zadzwonić do kuriera?
+Zavolat kurýrovi?
+Zadzwoń do kuriera
+Zavolat kurýrovi
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
 Konfigurace byla importována. Přihlaste se znovu k dopravcům na panelu Účty.
 Zakończone

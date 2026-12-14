@@ -560,8 +560,6 @@ Kurier w drodze do punktu
 Autista in viaggio verso il punto
 Kurier wyjechał. O takich zmianach dostajesz powiadomienie.
 L’autista è partito. Per cambi come questo ricevi una notifica.
-Kurier: %@
-Autista: %@
 Licz ukryte paczki
 Conta i pacchi nascosti
 Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.
@@ -772,6 +770,8 @@ Numer
 Numero
 Numer dodasz w zakładce Konta
 Puoi aggiungere un numero nella scheda Account
+Numer kuriera jest już niedostępny.
+Il numero dell’autista non è più disponibile.
 Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
 Il numero del mittente sarà il tag di questo pacco nel tuo elenco. Non finirà nella scheda Account. Lo stato verrà aggiornato se il corriere consente il tracciamento per numero.
 Numer przesyłki
@@ -1736,6 +1736,10 @@ Zacznij pisać adres i wybierz go z podpowiedzi.
 Inizia a scrivere l’indirizzo e sceglilo tra i suggerimenti.
 Zaczynamy
 Iniziamo
+Zadzwonić do kuriera?
+Chiamare l’autista?
+Zadzwoń do kuriera
+Chiama l’autista
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
 Configurazione importata. Accedi di nuovo ai corrieri nella scheda Account.
 Zakończone

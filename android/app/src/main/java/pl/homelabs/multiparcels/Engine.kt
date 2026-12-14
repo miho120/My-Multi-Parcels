@@ -145,6 +145,7 @@ class ParcelViewModel(val app: ParcelApplication) : AndroidViewModel(app) {
     var snapshot by mutableStateOf(app.data.value)
         private set
     var selected by mutableStateOf<String?>(null)
+    internal var courierRequestID by mutableStateOf<String?>(null)
     var tab by mutableIntStateOf(0)
     var settingsPage by mutableStateOf<String?>(null)
     var syncRequest by mutableStateOf<String?>(null)

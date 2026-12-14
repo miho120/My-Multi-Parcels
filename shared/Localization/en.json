@@ -246,7 +246,6 @@
     "Kurier pod drzwi": "Courier delivery",
     "Kurier w drodze do punktu": "Courier on the way to pickup point",
     "Kurier wyjechał. O takich zmianach dostajesz powiadomienie.": "The courier has set off. You get a notification about changes like this.",
-    "Kurier: %@": "Courier: %@",
     "Licz ukryte paczki": "Count hidden parcels",
     "Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.": "The limit of remote openings for this compartment has been reached. Use the pickup code on the parcel locker screen.",
     "Lista paczek": "Parcel list",
@@ -1069,7 +1068,10 @@
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "On the locker, choose “Collect parcel” and show the QR code to the scanner.",
     "Usuń zapisany kod QR?": "Remove the saved QR code?",
     "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "The QR code will be removed from this parcel. Your photo will stay unchanged.",
-    "Co nowego": "What’s new"
+    "Co nowego": "What’s new",
+    "Zadzwoń do kuriera": "Call courier",
+    "Zadzwonić do kuriera?": "Call the courier?",
+    "Numer kuriera jest już niedostępny.": "The courier’s number is no longer available."
   },
   "plurals": {
     "accounts": {

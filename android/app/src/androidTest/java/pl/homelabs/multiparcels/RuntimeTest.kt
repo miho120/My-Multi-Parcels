@@ -1,5 +1,6 @@
 package pl.homelabs.multiparcels
 
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.os.Build
@@ -24,6 +25,48 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class RuntimeTest {
+    @Test fun courierActionIsPrivateImmutableAndDifferentForEachParcel() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val alert = JSONObject().put("title", "DPD").put("parcelID", "dpd:Aa")
+        assertTrue(context.parcelNotification(alert, "test").actions.isNullOrEmpty())
+        alert.put("offersCourierCall", true)
+        val notice = context.parcelNotification(alert, "test")
+        val action = notice.actions.single()
+        assertNotEquals(notice.contentIntent, action.actionIntent)
+        // "Aa" and "BB" have the same JVM hashCode.
+        assertNotEquals(action.actionIntent, context.openParcel("dpd:BB", courier = true))
+        if (Build.VERSION.SDK_INT >= 31) {
+            assertTrue(action.actionIntent.isImmutable)
+            assertTrue(action.isAuthenticationRequired)
+        }
+        assertTrue(context.parcelNotification(alert.put("parcelID", ""), "test").actions.isNullOrEmpty())
+    }
+
+    @Test fun dialerUsesOnlyConfirmedCurrentPhoneAndNeverStartsACall() {
+        val number = "+48600100200"
+        val row = JSONObject().put("id", "dpd:1").put("courierDialNumber", number)
+        val snapshot = JSONObject().put("parcels", org.json.JSONArray().put(row))
+        val intent = requireNotNull(snapshot.courierDialIntent("dpd:1", number))
+        assertEquals(Intent.ACTION_DIAL, intent.action)
+        assertEquals("tel", intent.data?.scheme)
+        assertEquals(number, intent.data?.schemeSpecificPart)
+        assertNull(snapshot.courierDialIntent("dpd:2", number))
+        assertNull(snapshot.courierDialIntent("dpd:1", "+48600100300"))
+        assertNull(snapshot.put("demo", true).courierDialIntent("dpd:1", number))
+        snapshot.put("demo", false)
+        row.put("isPickupPending", true)
+        assertNull(snapshot.courierDialIntent("dpd:1", number))
+        row.put("isPickupPending", false)
+        val regional = "+48911234567"
+        row.put("courierDialNumber", regional)
+        assertEquals(regional, snapshot.courierDialIntent("dpd:1", regional)?.data?.schemeSpecificPart)
+        for (invalid in listOf("", "112", "*123#", "$number;45", "$number,123", "tel:$number",
+            "+48700123456", "+48709123456", "+48555555555", "+48123123456")) {
+            row.put("courierDialNumber", invalid)
+            assertNull(snapshot.courierDialIntent("dpd:1", invalid))
+        }
+    }
+
     @Test fun launcherArtworkFitsTheAdaptiveIconSafeZone() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val icon = context.getDrawable(context.applicationInfo.icon) as AdaptiveIconDrawable
