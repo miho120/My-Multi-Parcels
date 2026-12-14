@@ -596,6 +596,10 @@ Motyw
 Teema
 Możliwe opóźnienie doręczenia
 Tarne võib hilineda
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+Multi Parcels hangib sellelt kontolt saadetiste andmeid. Saad konto sidumise igal ajal tühistada vahekaardil „Kontod“.
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+Multi Parcels tegutseb teenusepakkujast sõltumatult. Kontrolli, kas kasutustingimused lubavad andmeid automaatselt hankida.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 Multi Parcels kasutab vedajate mitteametlikke API-sid - samu, mida kasutavad nende endi rakendused. Kui miski lakkab töötamast, vaata sünkroonimislogi.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Jäta vahele
 Postęp: %@
 Edenemine: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Kinnitan, et olen tutvunud teenusepakkuja kasutustingimustega ja mul on õigus seda kontot kasutada. Soovin konto siduda rakendusega Multi Parcels.
 Powiadamiaj o
 Millest teavitada
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Juhata kohale
 Prywatny
 Isiklik
+Przejdź do logowania
+Jätka sisselogimisega
 Przejdź do paczek
 Mine pakkide juurde
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Hiljem
 Raport dzienny
 Päevaaruanne
+Regulamin dostawcy
+Teenusepakkuja kasutustingimused
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Ülejäänu saad seadistada siis, kui soovid. Praegu on sul olemas:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 Teel
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 Tasuta versioonis on aktiivne esimene koht. Teised kohad jäävad alles.
+Warunki korzystania
+Kasutustingimused
 Warunki użytkowania
 Kasutustingimused
 Wersja

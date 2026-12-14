@@ -596,6 +596,10 @@ Motyw
 Thema
 Możliwe opóźnienie doręczenia
 Bezorging mogelijk vertraagd
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+Multi Parcels haalt verzendgegevens op uit dit account. Je kunt het account op elk moment ontkoppelen op het tabblad Accounts.
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+Multi Parcels werkt onafhankelijk van de aanbieder. Controleer of de gebruiksvoorwaarden het automatisch ophalen van gegevens toestaan.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 Multi Parcels gebruikt de onofficiële API’s van vervoerders, dezelfde die hun eigen apps gebruiken. Werkt er iets niet meer, kijk dan in het synchronisatielogboek.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Sla over
 Postęp: %@
 Voortgang: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Ik bevestig dat ik de gebruiksvoorwaarden van de aanbieder ken en dit account mag gebruiken. Ik wil het koppelen aan Multi Parcels.
 Powiadamiaj o
 Melding bij
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Navigeer erheen
 Prywatny
 Privé
+Przejdź do logowania
+Verder naar inloggen
 Przejdź do paczek
 Ga naar pakketten
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Later
 Raport dzienny
 Dagrapport
+Regulamin dostawcy
+Gebruiksvoorwaarden van de aanbieder
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 De rest stel je in wanneer je wilt. Dit heb je al:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 Onderweg
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 In de gratis versie is de eerste plek actief. De andere plekken blijven bewaard.
+Warunki korzystania
+Gebruiksvoorwaarden
 Warunki użytkowania
 Gebruiksvoorwaarden
 Wersja

@@ -1043,7 +1043,13 @@
     "Wybierz przewoźnika dla tego numeru.": "Alegeți transportatorul pentru acest număr de telefon.",
     "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Permiteți accesul la cameră din configurări sau introduceți manual numărul de urmărire.",
     "Zgłoś reklamację": "Depuneți o reclamație",
-    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Nu aveți cont? Înregistrați-vă în aplicație sau pe site. Apoi reveniți aici și autentificați-vă."
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Nu aveți cont? Înregistrați-vă în aplicație sau pe site. Apoi reveniți aici și autentificați-vă.",
+    "Warunki korzystania": "Condiții de utilizare",
+    "Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.": "Multi Parcels va prelua datele despre colete din acest cont. Puteți deconecta contul oricând din fila „Conturi”.",
+    "Regulamin dostawcy": "Condițiile de utilizare ale furnizorului",
+    "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Confirm că am luat cunoștință de condițiile de utilizare ale furnizorului și că am dreptul să folosesc acest cont. Doresc să îl conectez la Multi Parcels.",
+    "Przejdź do logowania": "Continuați la autentificare",
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels funcționează independent de furnizor. Verificați dacă condițiile de utilizare permit preluarea automată a datelor."
   },
   "plurals": {
     "accounts": {

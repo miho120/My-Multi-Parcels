@@ -596,6 +596,10 @@ Motyw
 Način
 Możliwe opóźnienie doręczenia
 Možna zamuda pri dostavi
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+Multi Parcels bo iz tega računa pridobival podatke o pošiljkah. Povezavo z računom lahko kadar koli prekinete na zavihku »Računi«.
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+Multi Parcels deluje neodvisno od ponudnika. Preverite, ali pogoji uporabe dovoljujejo samodejno pridobivanje podatkov.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 Multi Parcels uporablja neuradne API-je prevoznikov, enake kot njihove aplikacije. Če kaj preneha delovati, poglejte v dnevnik sinhronizacije.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Preskoči
 Postęp: %@
 Napredek: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Potrjujem, da poznam ponudnikove pogoje uporabe in imam pravico uporabljati ta račun. Želim ga povezati z aplikacijo Multi Parcels.
 Powiadamiaj o
 Obveščaj o
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Vodi do točke
 Prywatny
 Zasebno
+Przejdź do logowania
+Nadaljuj na prijavo
 Przejdź do paczek
 Pojdi na pakete
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Pozneje
 Raport dzienny
 Dnevno poročilo
+Regulamin dostawcy
+Ponudnikovi pogoji uporabe
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Ostalo nastavite, kadar želite. To že imate:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 Na poti
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 V brezplačni različici je aktivna prva lokacija. Druge ostanejo shranjene.
+Warunki korzystania
+Pogoji uporabe
 Warunki użytkowania
 Pogoji uporabe
 Wersja

@@ -1043,7 +1043,13 @@
     "Wybierz przewoźnika dla tego numeru.": "Choose a carrier for this number.",
     "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Allow camera access in Settings or enter the tracking number manually.",
     "Zgłoś reklamację": "File a claim",
-    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Don’t have an account? Sign up in the app or on the website, then come back here and sign in."
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Don’t have an account? Sign up in the app or on the website, then come back here and sign in.",
+    "Warunki korzystania": "Terms of use",
+    "Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.": "Multi Parcels will retrieve parcel details from this account. You can disconnect it at any time in the Accounts tab.",
+    "Regulamin dostawcy": "Provider’s terms",
+    "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "I confirm I have read the provider’s terms and am entitled to use this account. I want to connect it to Multi Parcels.",
+    "Przejdź do logowania": "Continue to sign in",
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels operates independently of the provider. Check whether the provider’s terms allow automated access to parcel data."
   },
   "plurals": {
     "accounts": {

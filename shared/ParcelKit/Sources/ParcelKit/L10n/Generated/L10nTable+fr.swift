@@ -596,6 +596,10 @@ Motyw
 Thème
 Możliwe opóźnienie doręczenia
 Retard de livraison possible
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+Multi Parcels récupérera les données des colis depuis ce compte. Vous pouvez dissocier le compte à tout moment dans l’onglet Comptes.
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+Multi Parcels est indépendant du prestataire. Vérifiez si ses conditions d’utilisation autorisent la récupération automatique des données.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 Multi Parcels utilise les API non officielles des transporteurs, les mêmes que leurs propres apps. Si quelque chose ne fonctionne plus, consultez le journal de synchronisation.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Passer
 Postęp: %@
 Progression : %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Je confirme avoir pris connaissance des conditions d’utilisation du prestataire et avoir le droit d’utiliser ce compte. Je souhaite l’associer à Multi Parcels.
 Powiadamiaj o
 Me prévenir pour
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Itinéraire
 Prywatny
 Personnel
+Przejdź do logowania
+Passer à la connexion
 Przejdź do paczek
 Voir mes colis
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Plus tard
 Raport dzienny
 Rapport quotidien
+Regulamin dostawcy
+Conditions d’utilisation du prestataire
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Vous réglerez le reste quand vous voudrez. Voici ce qui est déjà prêt :
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 En route
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 Seul le premier lieu est actif dans la version gratuite. Les autres restent enregistrés.
+Warunki korzystania
+Conditions d’utilisation
 Warunki użytkowania
 Conditions d’utilisation
 Wersja

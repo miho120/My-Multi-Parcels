@@ -1043,7 +1043,13 @@
     "Wybierz przewoźnika dla tego numeru.": "Valitse kuljetusyhtiö tälle puhelinnumerolle.",
     "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Salli kameran käyttö asetuksissa tai syötä seurantakoodi käsin.",
     "Zgłoś reklamację": "Tee reklamaatio",
-    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Eikö sinulla ole tiliä? Rekisteröidy sovelluksessa tai verkkosivustolla. Palaa sitten tänne ja kirjaudu sisään."
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Eikö sinulla ole tiliä? Rekisteröidy sovelluksessa tai verkkosivustolla. Palaa sitten tänne ja kirjaudu sisään.",
+    "Warunki korzystania": "Käyttöehdot",
+    "Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.": "Multi Parcels hakee lähetystiedot tältä tililtä. Voit katkaista yhteyden tiliin milloin tahansa Tilit-välilehdellä.",
+    "Regulamin dostawcy": "Palveluntarjoajan käyttöehdot",
+    "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Vahvistan, että olen tutustunut palveluntarjoajan käyttöehtoihin ja että minulla on oikeus käyttää tätä tiliä. Haluan yhdistää tilin Multi Parcelsiin.",
+    "Przejdź do logowania": "Siirry kirjautumaan",
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels toimii palveluntarjoajasta riippumatta. Tarkista, sallivatko käyttöehdot tietojen automaattisen haun."
   },
   "plurals": {
     "accounts": {

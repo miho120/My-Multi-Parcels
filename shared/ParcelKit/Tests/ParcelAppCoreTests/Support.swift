@@ -229,7 +229,8 @@ struct Harness {
     @MainActor @discardableResult
     func addAccount(_ store: AppStore, carrier: Carrier, phone: String = "600100200", alias: String = "Prywatny") throws -> CarrierAccount {
         let profile = try store.profiles.first { $0.phone == phone } ?? store.addProfile(phone: phone, alias: alias)
-        let pending = try store.deps.engine.beginLogin(carrier: carrier, profileID: profile.id, login: phone)
+        let pending = try store.deps.engine.beginLogin(carrier: carrier, profileID: profile.id, login: phone,
+                                                      confirmedNoticeVersion: CarrierConnectionNotice.version)
         secrets.save(AccountSecrets(accessToken: "token", deviceID: "device"), for: pending.accountID)
         return try store.completeLogin(pending)
     }

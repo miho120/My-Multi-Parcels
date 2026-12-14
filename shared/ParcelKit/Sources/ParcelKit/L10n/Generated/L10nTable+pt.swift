@@ -596,6 +596,10 @@ Motyw
 Tema
 Możliwe opóźnienie doręczenia
 Possível atraso na entrega
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+O Multi Parcels irá obter os dados dos envios desta conta. Pode desassociá-la a qualquer momento no separador Contas.
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+O Multi Parcels funciona de forma independente do prestador de serviços. Verifique se as condições de utilização permitem a obtenção automática de dados.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 O Multi Parcels usa as API não oficiais das transportadoras, as mesmas que as aplicações delas usam. Se algo deixar de funcionar, consulte o registo de sincronização.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Ignorar
 Postęp: %@
 Progresso: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Confirmo que conheço as condições de utilização do prestador de serviços e que tenho o direito de utilizar esta conta. Quero associá-la ao Multi Parcels.
 Powiadamiaj o
 Notificar sobre
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Navegar até ao ponto
 Prywatny
 Pessoal
+Przejdź do logowania
+Avançar para o início de sessão
 Przejdź do paczek
 Ir para as encomendas
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Mais tarde
 Raport dzienny
 Relatório diário
+Regulamin dostawcy
+Condições de utilização do prestador de serviços
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Pode configurar o resto quando quiser. Eis o que já tem:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 Em trânsito
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 Na versão gratuita, só o primeiro local está ativo. Os restantes continuam guardados.
+Warunki korzystania
+Condições de utilização
 Warunki użytkowania
 Termos de utilização
 Wersja

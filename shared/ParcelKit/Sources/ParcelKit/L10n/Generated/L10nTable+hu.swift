@@ -596,6 +596,10 @@ Motyw
 Téma
 Możliwe opóźnienie doręczenia
 A kézbesítés késhet
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+A Multi Parcels ebből a fiókból fogja lekérni a csomagok adatait. A fiók összekapcsolását bármikor megszüntetheti a Fiókok lapon.
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+A Multi Parcels a szolgáltatótól függetlenül működik. Ellenőrizze, hogy a felhasználási feltételek engedélyezik-e az adatok automatikus lekérését.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 A Multi Parcels a futárcégek nem hivatalos API-jait használja, ugyanazokat, amelyeket a saját appjaik. Ha valami nem működik, nézze meg a szinkronizálási naplót.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Kihagyás
 Postęp: %@
 Előrehaladás: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Megerősítem, hogy ismerem a szolgáltató felhasználási feltételeit, és jogosult vagyok a fiók használatára. Szeretném összekapcsolni ezt a fiókot a Multi Parcels alkalmazással.
 Powiadamiaj o
 Miről értesítsen
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Útvonal a ponthoz
 Prywatny
 Magán
+Przejdź do logowania
+Tovább a bejelentkezéshez
 Przejdź do paczek
 Tovább a csomagokhoz
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Később
 Raport dzienny
 Napi jelentés
+Regulamin dostawcy
+A szolgáltató felhasználási feltételei
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 A többit bármikor beállíthatja. Ami már megvan:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 Úton
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 Az ingyenes verzióban az első hely aktív. A többi hely mentve marad.
+Warunki korzystania
+Felhasználási feltételek
 Warunki użytkowania
 Használati feltételek
 Wersja

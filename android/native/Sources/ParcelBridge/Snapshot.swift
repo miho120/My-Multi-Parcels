@@ -27,6 +27,10 @@ struct Snapshot {
 
         var result: Object = [
             "demo": store.isDemo, "pro": store.hasPro, "paywall": false,
+            "connectionNoticeVersion": CarrierConnectionNotice.version,
+            "carrierTerms": Dictionary(uniqueKeysWithValues: Carrier.accountCarriers.compactMap { carrier in
+                CarrierConnectionNotice.termsURL(for: carrier).map { (carrier.rawValue, $0.absoluteString) }
+            }),
             "canAddPlace": store.canAddPlace, "canAddProfile": store.canAddProfile,
             "profiles": store.profiles.map(profile),
             "accounts": store.accounts.map(account),

@@ -1043,7 +1043,13 @@
     "Wybierz przewoźnika dla tego numeru.": "Επιλέξτε μεταφορέα για αυτόν τον αριθμό τηλεφώνου.",
     "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Επιτρέψτε την πρόσβαση στην κάμερα από τις ρυθμίσεις ή εισαγάγετε τον αριθμό αποστολής χειροκίνητα.",
     "Zgłoś reklamację": "Υποβολή παραπόνου",
-    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Δεν έχετε λογαριασμό; Κάντε εγγραφή στην εφαρμογή ή στον ιστότοπο. Έπειτα επιστρέψτε εδώ και συνδεθείτε."
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Δεν έχετε λογαριασμό; Κάντε εγγραφή στην εφαρμογή ή στον ιστότοπο. Έπειτα επιστρέψτε εδώ και συνδεθείτε.",
+    "Warunki korzystania": "Όροι χρήσης",
+    "Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.": "Το Multi Parcels θα αντλεί στοιχεία αποστολών από αυτόν τον λογαριασμό. Μπορείτε να τον αποσυνδέσετε ανά πάσα στιγμή από την καρτέλα «Λογαριασμοί».",
+    "Regulamin dostawcy": "Όροι χρήσης του παρόχου",
+    "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Επιβεβαιώνω ότι γνωρίζω τους όρους χρήσης του παρόχου και έχω δικαίωμα να χρησιμοποιώ αυτόν τον λογαριασμό. Θέλω να τον συνδέσω με το Multi Parcels.",
+    "Przejdź do logowania": "Μετάβαση στη σύνδεση",
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Το Multi Parcels λειτουργεί ανεξάρτητα από τον πάροχο. Ελέγξτε αν οι όροι χρήσης επιτρέπουν την αυτόματη άντληση δεδομένων."
   },
   "plurals": {
     "accounts": {

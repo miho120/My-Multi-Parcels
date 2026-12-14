@@ -272,33 +272,48 @@ public final class PendingLogin: Sendable {
     public let webRequest: WebLoginRequest?
     /// Opis logowania sesją strony (dla Allegro).
     public let cookieRequest: CookieLoginRequest?
+    let confirmation: AccountSecrets.ConnectionConfirmation?
     let context: ProviderContext
 
     init(carrier: Carrier, accountID: String, profileID: String, login: String, webRequest: WebLoginRequest?,
-         cookieRequest: CookieLoginRequest? = nil, context: ProviderContext) {
+         cookieRequest: CookieLoginRequest? = nil, confirmation: AccountSecrets.ConnectionConfirmation?, context: ProviderContext) {
         self.carrier = carrier
         self.accountID = accountID
         self.profileID = profileID
         self.login = login
         self.webRequest = webRequest
         self.cookieRequest = cookieRequest
+        self.confirmation = confirmation
         self.context = context
     }
 }
 
 extension RefreshEngine {
     /// Rozpoczyna logowanie. Dla istniejącego konta zachowuje identyfikator urządzenia z poprzedniej sesji.
-    public func beginLogin(carrier: Carrier, profileID: String, login: String, existingAccountID: String? = nil) throws -> PendingLogin {
+    public func beginLogin(carrier: Carrier, profileID: String, login: String, existingAccountID: String? = nil,
+                           confirmedNoticeVersion: Int? = nil) throws -> PendingLogin {
         guard let provider = providerFor(carrier) else {
             throw CarrierError.unsupported(L("Logowanie do \(carrier.displayName) nie jest obsługiwane"))
         }
-        let accountID = existingAccountID ?? UUID().uuidString
+        let existingID = existingAccountID?.nilIfBlank
+        let confirmation: AccountSecrets.ConnectionConfirmation?
+        if existingID == nil {
+            guard confirmedNoticeVersion == CarrierConnectionNotice.version,
+                  let terms = CarrierConnectionNotice.termsURL(for: carrier) else {
+                throw CarrierError.loginRejected(L("Warunki korzystania"))
+            }
+            confirmation = .init(noticeVersion: CarrierConnectionNotice.version, confirmedAt: now(),
+                                 carrier: carrier, termsURL: terms)
+        } else {
+            confirmation = nil
+        }
+        let accountID = existingID ?? UUID().uuidString
         // Sekrety trafiają do magazynu dopiero po udanym logowaniu.
         let context = makeContext(accountID: accountID, carrier: carrier, login: login, persist: false)
         let webRequest = (provider as? WebLoginProvider)?.makeWebLogin(random: random)
         let cookieRequest = (provider as? CookieLoginProvider)?.makeCookieLogin()
         return PendingLogin(carrier: carrier, accountID: accountID, profileID: profileID, login: login, webRequest: webRequest,
-                            cookieRequest: cookieRequest, context: context)
+                            cookieRequest: cookieRequest, confirmation: confirmation, context: context)
     }
 
     /// Prosi przewoźnika o wysłanie kodu SMS.

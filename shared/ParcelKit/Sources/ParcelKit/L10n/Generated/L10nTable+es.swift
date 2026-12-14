@@ -596,6 +596,10 @@ Motyw
 Tema
 Możliwe opóźnienie doręczenia
 Posible retraso en la entrega
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+Multi Parcels obtendrá los datos de los envíos de esta cuenta. Puedes desvincularla en cualquier momento desde la pestaña Cuentas.
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+Multi Parcels funciona de forma independiente del proveedor. Comprueba si las condiciones de uso permiten obtener datos de forma automática.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 Multi Parcels usa las API no oficiales de los transportistas, las mismas que utilizan sus apps. Si algo deja de funcionar, echa un vistazo al registro de sincronización.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Omitir
 Postęp: %@
 Progreso: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Confirmo que conozco las condiciones de uso del proveedor y tengo derecho a usar esta cuenta. Quiero vincularla a Multi Parcels.
 Powiadamiaj o
 Avisar de
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Cómo llegar
 Prywatny
 Personal
+Przejdź do logowania
+Ir al inicio de sesión
 Przejdź do paczek
 Ir a los paquetes
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Más tarde
 Raport dzienny
 Informe diario
+Regulamin dostawcy
+Condiciones de uso del proveedor
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 El resto puedes configurarlo cuando quieras. Esto es lo que ya tienes:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 En ruta
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 En la versión gratuita solo está activo el primer lugar. Los demás siguen guardados.
+Warunki korzystania
+Condiciones de uso
 Warunki użytkowania
 Condiciones de uso
 Wersja

@@ -1043,7 +1043,13 @@
     "Wybierz przewoźnika dla tego numeru.": "Pasirinkite vežėją, kurį norite susieti su šiuo telefono numeriu.",
     "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Nustatymuose suteikite prieigą prie kameros arba įveskite siuntos numerį rankiniu būdu.",
     "Zgłoś reklamację": "Pateikti pretenziją",
-    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Neturite paskyros? Užsiregistruokite programėlėje arba svetainėje. Tada grįžkite čia ir prisijunkite."
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Neturite paskyros? Užsiregistruokite programėlėje arba svetainėje. Tada grįžkite čia ir prisijunkite.",
+    "Warunki korzystania": "Naudojimo sąlygos",
+    "Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.": "„Multi Parcels“ gaus siuntų duomenis iš šios paskyros. Paskyrą galite bet kada atsieti skirtuke „Paskyros“.",
+    "Regulamin dostawcy": "Paslaugų teikėjo naudojimo sąlygos",
+    "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Patvirtinu, kad žinau paslaugų teikėjo naudojimo sąlygas ir turiu teisę naudotis šia paskyra. Noriu ją susieti su „Multi Parcels“.",
+    "Przejdź do logowania": "Pereiti prie prisijungimo",
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "„Multi Parcels“ veikia nepriklausomai nuo paslaugų teikėjo. Patikrinkite, ar pagal naudojimo sąlygas leidžiama automatiškai gauti duomenis."
   },
   "plurals": {
     "accounts": {

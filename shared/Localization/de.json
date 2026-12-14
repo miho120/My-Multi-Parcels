@@ -1043,7 +1043,13 @@
     "Wybierz przewoźnika dla tego numeru.": "Wähle den Paketdienst für diese Telefonnummer aus.",
     "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Erlaube den Kamerazugriff in den Einstellungen oder gib die Sendungsnummer manuell ein.",
     "Zgłoś reklamację": "Reklamation einreichen",
-    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Noch kein Konto? Registriere dich in der App oder auf der Website. Kehre dann hierher zurück und melde dich an."
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Noch kein Konto? Registriere dich in der App oder auf der Website. Kehre dann hierher zurück und melde dich an.",
+    "Warunki korzystania": "Nutzungsbedingungen",
+    "Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.": "Multi Parcels ruft Sendungsdaten aus diesem Konto ab. Du kannst die Verknüpfung jederzeit im Tab „Konten“ aufheben.",
+    "Regulamin dostawcy": "Nutzungsbedingungen des Anbieters",
+    "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Ich bestätige, dass ich die Nutzungsbedingungen des Anbieters kenne und dieses Konto nutzen darf. Ich möchte es mit Multi Parcels verknüpfen.",
+    "Przejdź do logowania": "Weiter zur Anmeldung",
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels ist unabhängig vom Anbieter. Prüfe, ob die Nutzungsbedingungen den automatischen Abruf von Daten erlauben."
   },
   "plurals": {
     "accounts": {

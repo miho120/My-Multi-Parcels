@@ -596,6 +596,10 @@ Motyw
 Tema
 Możliwe opóźnienie doręczenia
 Possibile ritardo nella consegna
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+Multi Parcels recupererà i dati delle spedizioni da questo account. Puoi scollegarlo in qualsiasi momento dalla scheda Account.
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+Multi Parcels opera in modo indipendente dal fornitore. Verifica se le condizioni d’uso consentono il recupero automatico dei dati.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 Multi Parcels usa le API non ufficiali dei corrieri, le stesse usate dalle loro app. Se qualcosa smette di funzionare, dai un’occhiata al registro di sincronizzazione.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Salta
 Postęp: %@
 Avanzamento: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Confermo di conoscere le condizioni d’uso del fornitore e di avere il diritto di usare questo account. Desidero collegarlo a Multi Parcels.
 Powiadamiaj o
 Avvisami per
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Vai al punto
 Prywatny
 Personale
+Przejdź do logowania
+Vai all’accesso
 Przejdź do paczek
 Vai ai pacchi
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Più avanti
 Raport dzienny
 Resoconto giornaliero
+Regulamin dostawcy
+Condizioni d’uso del fornitore
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Il resto puoi impostarlo quando vuoi. Ecco cosa hai già:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 In viaggio
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 Nella versione gratuita è attivo il primo luogo. Gli altri restano salvati.
+Warunki korzystania
+Condizioni d’uso
 Warunki użytkowania
 Condizioni d’uso
 Wersja

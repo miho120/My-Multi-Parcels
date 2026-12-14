@@ -596,6 +596,10 @@ Motyw
 Tema
 Możliwe opóźnienie doręczenia
 Moguće kašnjenje dostave
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+Multi Parcels preuzimat će podatke o pošiljkama s ovog računa. Vezu s računom možete u bilo kojem trenutku prekinuti na kartici „Računi”.
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+Multi Parcels radi neovisno o pružatelju usluge. Provjerite dopuštaju li uvjeti korištenja automatsko preuzimanje podataka.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 Multi Parcels koristi neslužbene API-je prijevoznika, iste one koje koriste njihove aplikacije. Ako nešto prestane raditi, pogledajte dnevnik sinkronizacije.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Preskoči
 Postęp: %@
 Napredak: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Potvrđujem da poznajem uvjete korištenja pružatelja usluge i da imam pravo koristiti ovaj račun. Želim ga povezati s aplikacijom Multi Parcels.
 Powiadamiaj o
 Obavještavaj o
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Navigiraj do mjesta
 Prywatny
 Privatni
+Przejdź do logowania
+Nastavi na prijavu
 Przejdź do paczek
 Idi na pakete
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Kasnije
 Raport dzienny
 Dnevno izvješće
+Regulamin dostawcy
+Uvjeti korištenja pružatelja usluge
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Ostalo možete postaviti kad god želite. Evo što već imate:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 U prijevozu
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 U besplatnoj verziji aktivno je prvo mjesto. Ostala mjesta ostaju spremljena.
+Warunki korzystania
+Uvjeti korištenja
 Warunki użytkowania
 Uvjeti korištenja
 Wersja

@@ -1043,7 +1043,13 @@
     "Wybierz przewoźnika dla tego numeru.": "Изберете превозвач за този телефонен номер.",
     "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Разрешете достъпа до камерата от настройките или въведете номера на пратката ръчно.",
     "Zgłoś reklamację": "Подай рекламация",
-    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Нямате профил? Регистрирайте се в приложението или на сайта, след което се върнете тук и влезте в профила си."
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Нямате профил? Регистрирайте се в приложението или на сайта, след което се върнете тук и влезте в профила си.",
+    "Warunki korzystania": "Условия за ползване",
+    "Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.": "Multi Parcels ще извлича данни за пратките от този акаунт. Можете да прекъснете връзката с него по всяко време от раздел „Акаунти“.",
+    "Regulamin dostawcy": "Условия за ползване на доставчика",
+    "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Потвърждавам, че познавам условията за ползване на доставчика и имам право да използвам този акаунт. Искам да го свържа с Multi Parcels.",
+    "Przejdź do logowania": "Към входа",
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels работи независимо от доставчика. Проверете дали условията за ползване позволяват автоматично извличане на данни."
   },
   "plurals": {
     "accounts": {

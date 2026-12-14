@@ -469,10 +469,23 @@ public final class AppStore {
     public func completeLogin(_ pending: PendingLogin, loginName: String? = nil) throws -> CarrierAccount {
         // Limity mogły zmienić się podczas logowania, np. po scaleniu z iCloud.
         let existing = account(pending.accountID)
+        // Ponowne logowanie nie może odtworzyć w międzyczasie usuniętego konta.
+        if existing == nil, pending.confirmation == nil {
+            deps.secrets.removeSecrets(for: pending.accountID)
+            throw CarrierError.loginRejected(L("Warunki korzystania"))
+        }
         guard profile(pending.profileID) != nil,
               existing.map({ canUseAccount($0) }) ?? canAddIntegration(to: pending.profileID) else {
             if existing == nil { deps.secrets.removeSecrets(for: pending.accountID) }
             throw StoreError.proRequired
+        }
+        if let confirmation = pending.confirmation {
+            guard var session = deps.secrets.secrets(for: pending.accountID), !session.isEmpty else {
+                deps.secrets.removeSecrets(for: pending.accountID)
+                throw CarrierError.loginRejected(L("Logowanie nie powiodło się"))
+            }
+            session.connectionConfirmation = confirmation
+            deps.secrets.save(session, for: pending.accountID)
         }
         var account = existing
             ?? CarrierAccount(id: pending.accountID, carrier: pending.carrier, profileID: pending.profileID, login: pending.login,

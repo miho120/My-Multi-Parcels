@@ -74,6 +74,22 @@ public struct CarrierAccount: Codable, Identifiable, Hashable, Sendable {
 
 /// Dane uwierzytelniające konta — trzymane wyłącznie w Keychain.
 public struct AccountSecrets: Codable, Equatable, Sendable {
+    /// Potwierdzenie użytkownika Multi Parcels. Nie oznacza zgody udzielonej przez dostawcę.
+    public struct ConnectionConfirmation: Codable, Equatable, Sendable {
+        public let noticeVersion: Int
+        public let confirmedAt: Date
+        public let carrier: Carrier
+        public let termsURL: URL
+
+        public init(noticeVersion: Int, confirmedAt: Date, carrier: Carrier, termsURL: URL) {
+            self.noticeVersion = noticeVersion
+            self.confirmedAt = confirmedAt
+            self.carrier = carrier
+            self.termsURL = termsURL
+        }
+    }
+
+    public var connectionConfirmation: ConnectionConfirmation?
     public var accessToken: String?
     public var refreshToken: String?
     public var expiresAt: Date?

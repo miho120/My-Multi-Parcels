@@ -596,6 +596,10 @@ Motyw
 Tema
 Możliwe opóźnienie doręczenia
 Leveransen kan bli försenad
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+Multi Parcels hämtar uppgifter om försändelser från det här kontot. Du kan när som helst koppla bort kontot under fliken Konton.
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+Multi Parcels är oberoende av leverantören. Kontrollera om användarvillkoren tillåter att uppgifter hämtas automatiskt.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 Multi Parcels använder transportörernas inofficiella API:er, samma som deras egna appar använder. Om något slutar fungera kan du titta i synkloggen.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Hoppa över
 Postęp: %@
 Förlopp: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Jag bekräftar att jag har tagit del av leverantörens användarvillkor och har rätt att använda det här kontot. Jag vill koppla det till Multi Parcels.
 Powiadamiaj o
 Notiser om
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Navigera dit
 Prywatny
 Privat
+Przejdź do logowania
+Gå till inloggningen
 Przejdź do paczek
 Gå till paketen
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Senare
 Raport dzienny
 Daglig rapport
+Regulamin dostawcy
+Leverantörens användarvillkor
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Resten ställer du in när du vill. Det här har du redan:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 På väg
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 I gratisversionen är den första platsen aktiv. Övriga platser finns kvar.
+Warunki korzystania
+Användarvillkor
 Warunki użytkowania
 Användarvillkor
 Wersja

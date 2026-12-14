@@ -1,3 +1,5 @@
+Try adding a carrier account. Make sure the confirmation starts off and the link opens the right provider’s terms. Checking the box alone should not start sign-in. Cancel and reopen the screen to check that the confirmation is off again. Signing back into an existing account should skip this step.
+
 Open Accounts and check the instructions for connecting a carrier. Make sure the GLS sign-in form fits on the screen, including with larger text. If you have two DPD numbers, check that both accounts still refresh after a few days.
 
 Under Settings → Parcel list, turn on “Show parcel recipient”. Check the list, parcel details and search by last name. You can try this in demo mode.

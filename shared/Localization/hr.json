@@ -1043,7 +1043,13 @@
     "Wybierz przewoźnika dla tego numeru.": "Odaberite prijevoznika za ovaj telefonski broj.",
     "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "U postavkama dopustite pristup kameri ili ručno unesite broj pošiljke.",
     "Zgłoś reklamację": "Podnesi reklamaciju",
-    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Nemate račun? Registrirajte se u aplikaciji ili na web-stranici. Zatim se vratite ovamo i prijavite se."
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Nemate račun? Registrirajte se u aplikaciji ili na web-stranici. Zatim se vratite ovamo i prijavite se.",
+    "Warunki korzystania": "Uvjeti korištenja",
+    "Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.": "Multi Parcels preuzimat će podatke o pošiljkama s ovog računa. Vezu s računom možete u bilo kojem trenutku prekinuti na kartici „Računi”.",
+    "Regulamin dostawcy": "Uvjeti korištenja pružatelja usluge",
+    "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Potvrđujem da poznajem uvjete korištenja pružatelja usluge i da imam pravo koristiti ovaj račun. Želim ga povezati s aplikacijom Multi Parcels.",
+    "Przejdź do logowania": "Nastavi na prijavu",
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels radi neovisno o pružatelju usluge. Provjerite dopuštaju li uvjeti korištenja automatsko preuzimanje podataka."
   },
   "plurals": {
     "accounts": {

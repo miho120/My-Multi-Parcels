@@ -596,6 +596,10 @@ Motyw
 Θέμα
 Możliwe opóźnienie doręczenia
 Πιθανή καθυστέρηση παράδοσης
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+Το Multi Parcels θα αντλεί στοιχεία αποστολών από αυτόν τον λογαριασμό. Μπορείτε να τον αποσυνδέσετε ανά πάσα στιγμή από την καρτέλα «Λογαριασμοί».
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+Το Multi Parcels λειτουργεί ανεξάρτητα από τον πάροχο. Ελέγξτε αν οι όροι χρήσης επιτρέπουν την αυτόματη άντληση δεδομένων.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 Το Multi Parcels χρησιμοποιεί ανεπίσημα API των μεταφορέων, τα ίδια που χρησιμοποιούν οι εφαρμογές τους. Αν κάτι σταματήσει να λειτουργεί, ρίξτε μια ματιά στην καταγραφή συγχρονισμού.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Παράλειψη
 Postęp: %@
 Πρόοδος: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Επιβεβαιώνω ότι γνωρίζω τους όρους χρήσης του παρόχου και έχω δικαίωμα να χρησιμοποιώ αυτόν τον λογαριασμό. Θέλω να τον συνδέσω με το Multi Parcels.
 Powiadamiaj o
 Γνωστοποίηση για
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Οδηγίες προς το σημείο
 Prywatny
 Προσωπικό
+Przejdź do logowania
+Μετάβαση στη σύνδεση
 Przejdź do paczek
 Μετάβαση στα δέματα
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Αργότερα
 Raport dzienny
 Ημερήσια αναφορά
+Regulamin dostawcy
+Όροι χρήσης του παρόχου
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Τα υπόλοιπα τα ρυθμίζετε όποτε θέλετε. Δείτε τι έχετε ήδη:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 Καθ’ οδόν
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 Στη δωρεάν έκδοση είναι ενεργή η πρώτη τοποθεσία. Οι υπόλοιπες παραμένουν αποθηκευμένες.
+Warunki korzystania
+Όροι χρήσης
 Warunki użytkowania
 Όροι χρήσης
 Wersja

@@ -13,7 +13,7 @@ private struct CarrierSetupLink: View {
         case .dhl: return URL(string: "https://mojdhl.pl/")
         case .orlen: return URL(string: "https://www.orlenpaczka.pl/aplikacja/")
         case .gls: return URL(string: "https://gls-group.com/PL/pl/blog/aplikacja-myGLS/")
-        case .pocztex: return URL(string: "https://www.pocztex.pl/")
+        case .pocztex: return URL(string: "https://aplikacja.pocztex.pl/")
         case .allegro: return URL(string: "https://allegro.pl/rejestracja")
         case .ups, .fedex, .other: return nil
         }
@@ -123,16 +123,38 @@ struct CarrierConnectionHelp: View {
     }
 }
 
-/// Arkusz logowania do przewoźnika: formularz SMS albo strona logowania w przeglądarce.
+/// Zmiana dostawcy, numeru lub konta zawsze rozpoczyna osobną próbę połączenia.
 struct LoginFlowSheet: View {
-    @Environment(\.dismiss) private var dismiss
     let target: LoginTarget
 
     var body: some View {
+        CarrierAccountLogin(target: target)
+            .id([target.id, target.profile.phone, target.existingAccountID ?? ""])
+    }
+}
+
+private struct CarrierAccountLogin: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var confirmedNoticeVersion: Int?
+    let target: LoginTarget
+
+    private var needsConfirmation: Bool {
+        target.existingAccountID == nil && target.carrier.loginMethod != .none && confirmedNoticeVersion == nil
+    }
+
+    var body: some View {
         NavigationStack {
-            content
-                .navigationTitle(target.carrier.displayName)
-                .navigationBarTitleDisplayMode(.inline)
+            Group {
+                if needsConfirmation {
+                    CarrierConnectionConfirmation(target: target) {
+                        confirmedNoticeVersion = CarrierConnectionNotice.version
+                    }
+                } else {
+                    content
+                }
+            }
+            .navigationTitle(needsConfirmation ? L("Warunki korzystania") : target.carrier.displayName)
+            .navigationBarTitleDisplayMode(.inline)
         }
         .interactiveDismissDisabled()
     }
@@ -141,9 +163,9 @@ struct LoginFlowSheet: View {
     private var content: some View {
         switch target.carrier.loginMethod {
         case .sms:
-            SMSLoginView(target: target)
+            SMSLoginView(target: target, confirmedNoticeVersion: confirmedNoticeVersion)
         case .web:
-            WebLoginView(target: target)
+            WebLoginView(target: target, confirmedNoticeVersion: confirmedNoticeVersion)
         case .none:
             ContentUnavailableView(L("Brak logowania"), systemImage: "person.slash",
                                    description: Text(L("Paczki tego przewoźnika dodasz ręcznie po numerze przesyłki.")))
@@ -156,14 +178,105 @@ struct LoginFlowSheet: View {
     }
 }
 
+/// Otwieranie regulaminu i zaznaczenie przełącznika nie rozpoczynają logowania.
+private struct CarrierConnectionConfirmation: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
+    @State private var acknowledged = false
+    @State private var couldNotOpen = false
+    @AccessibilityFocusState private var errorFocused: Bool
+    let target: LoginTarget
+    let proceed: () -> Void
+
+    var body: some View {
+        let terms = CarrierConnectionNotice.termsURL(for: target.carrier)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: 16) {
+                    HStack(spacing: 12) {
+                        CarrierIcon(carrier: target.carrier, size: 44)
+                            .accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(target.carrier.displayName)
+                                .font(DSFont.title)
+                                .foregroundStyle(DS.text)
+                            Text(target.profile.displayName)
+                                .font(DSFont.secondary)
+                                .foregroundStyle(DS.text2)
+                                .privacySensitive()
+                        }
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(.isHeader)
+                    Text(L("Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta."))
+                        .font(DSFont.body)
+                        .foregroundStyle(DS.text)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(L("Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych."))
+                        .font(DSFont.secondary)
+                        .foregroundStyle(DS.text2)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if let terms {
+                        Button {
+                            openURL(terms) { opened in couldNotOpen = !opened }
+                        } label: {
+                            Label(L("Regulamin dostawcy"), systemImage: "arrow.up.right.square")
+                        }
+                        .buttonStyle(DSButtonStyle(kind: .secondary))
+                        .accessibilityAddTraits(.isLink)
+                        .accessibilityValue(Text(verbatim: terms.host() ?? ""))
+                    }
+                    if couldNotOpen || terms == nil {
+                        Label(L("Nie można otworzyć strony."), systemImage: "exclamationmark.triangle")
+                            .font(DSFont.body)
+                            .foregroundStyle(DS.red)
+                            .accessibilityFocused($errorFocused)
+                            .onAppear { errorFocused = true }
+                    }
+                }
+                .padding(16)
+                .dsCard()
+
+                Toggle(isOn: $acknowledged) {
+                    Text(L("Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels."))
+                        .font(DSFont.body)
+                        .foregroundStyle(DS.text)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .tint(DS.accentFill)
+                .disabled(terms == nil)
+                .accessibilityIdentifier("carrierNoticeAcknowledgement")
+
+                Button(L("Przejdź do logowania")) {
+                    guard acknowledged, terms != nil else { return }
+                    proceed()
+                }
+                .buttonStyle(DSButtonStyle(kind: .primary))
+                .disabled(!acknowledged || terms == nil)
+                .accessibilityIdentifier("carrierNoticeContinue")
+            }
+            .padding(DS.margin)
+            .frame(maxWidth: DSLayout.readableWidth)
+            .frame(maxWidth: .infinity)
+        }
+        .dsScreenBackground()
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button(L("Anuluj")) { dismiss() }
+            }
+        }
+    }
+}
+
 /// Logowanie numerem telefonu i kodem SMS (DPD, DHL, ORLEN Paczka).
-struct SMSLoginView: View {
+private struct SMSLoginView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @Environment(\.motionEnabled) private var motionEnabled
     @Environment(\.dynamicTypeSize) private var typeSize
 
     let target: LoginTarget
+    let confirmedNoticeVersion: Int?
 
     @State private var pending: PendingLogin?
     @State private var code: String = ""
@@ -340,7 +453,8 @@ struct SMSLoginView: View {
                 carrier: target.carrier,
                 profileID: target.profile.id,
                 login: target.profile.phone,
-                existingAccountID: target.existingAccountID
+                existingAccountID: target.existingAccountID,
+                confirmedNoticeVersion: confirmedNoticeVersion
             )
             try await engine.requestCode(login)
             withMotion(motionEnabled) {
@@ -378,11 +492,12 @@ struct SMSLoginView: View {
 }
 
 /// Logowanie na stronie przewoźnika we wbudowanej przeglądarce (InPost, GLS, Pocztex) albo serwisu zakupowego (Allegro).
-struct WebLoginView: View {
+private struct WebLoginView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
 
     let target: LoginTarget
+    let confirmedNoticeVersion: Int?
 
     @State private var pending: PendingLogin?
     @State private var attempt: Int = 0
@@ -550,7 +665,8 @@ struct WebLoginView: View {
                 carrier: target.carrier,
                 profileID: target.profile.id,
                 login: target.profile.phone,
-                existingAccountID: target.existingAccountID
+                existingAccountID: target.existingAccountID,
+                confirmedNoticeVersion: confirmedNoticeVersion
             )
             attempt += 1
         } catch {
