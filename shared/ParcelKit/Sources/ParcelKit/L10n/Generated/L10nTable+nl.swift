@@ -200,6 +200,8 @@ Ciemny
 Donker
 Co jest na liście
 Wat in de lijst staat
+Cofnij oznaczenie
+Markering verwijderen
 Czas na ekranie
 Schermtijd
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Ligt klaar in depot
 Czeka na pierwsze sprawdzenie
 Wacht op eerste controle
+Czeka na potwierdzenie
+Wacht op bevestiging
 Czeka od %@
 Ligt klaar sinds %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,8 @@ Czeka w: %@
 Ligt klaar bij: %@
 Czekam na świeży odczyt pozycji…
 Wachten op een nieuwe positiebepaling…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+De vervoerder moet de afhaling nog bevestigen. Je kunt de markering verwijderen.
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL heeft het kluisje niet geopend%@. Gebruik de afhaalcode op het scherm van de automaat.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -778,6 +784,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Waarover en voor welke nummers je meldingen krijgt, stel je later in.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka heeft het verzoek om een sms-code niet geaccepteerd - controleer het telefoonnummer
+ORLEN Paczka w App Store
+ORLEN Paczka in de App Store
 Obiektyw z USA
 Lens uit de VS
 Oceń aplikację
@@ -826,6 +834,8 @@ Odbiór
 Afhalen
 Odbiór od nadawcy
 Ophalen bij afzender
+Odbiór w aplikacji ORLEN Paczka
+Afhalen met ORLEN Paczka
 Odbiór własny w oddziale
 Zelf afhalen in depot
 Odblokuj
@@ -854,6 +864,8 @@ Odebrana w punkcie
 Afgehaald bij afhaalpunt
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Afgehaald. Het pakket gaat naar de geschiedenis, zodat je lijst overzichtelijk blijft.
+Odebrano · czeka na potwierdzenie
+Afgehaald · wacht op bevestiging
 Odległość od miejsca
 Afstand tot de plek
 Odległość od punktu
@@ -922,6 +934,8 @@ Otwórz ustawienia systemu
 Open systeeminstellingen
 Otwórz w Multi Parcels: %@
 Open in Multi Parcels: %@
+Oznacz jako odebraną
+Markeer als afgehaald
 Oznacz wszystkie jako przeczytane
 Markeer alles als gelezen
 Paczka
@@ -1166,6 +1180,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 Volgens de vervoerder ben je te ver van de automaat. Ga dichterbij staan en probeer het opnieuw.
 Przewoźników połączysz w zakładce Konta
 Vervoerders koppel je op het tabblad Accounts
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Selecteer bij de pakketautomaat dit pakket in de app ORLEN Paczka en tik op ‘Op afstand openen’. De app heeft toegang tot je locatie nodig.
 Przy wejściu do pasażu
 Bij de ingang van de passage
 Przybliż mapę

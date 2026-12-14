@@ -1049,7 +1049,15 @@
     "Regulamin dostawcy": "Condițiile de utilizare ale furnizorului",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Confirm că am luat cunoștință de condițiile de utilizare ale furnizorului și că am dreptul să folosesc acest cont. Doresc să îl conectez la Multi Parcels.",
     "Przejdź do logowania": "Continuați la autentificare",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels funcționează independent de furnizor. Verificați dacă condițiile de utilizare permit preluarea automată a datelor."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels funcționează independent de furnizor. Verificați dacă condițiile de utilizare permit preluarea automată a datelor.",
+    "Cofnij oznaczenie": "Anulează marcarea",
+    "Czeka na potwierdzenie": "În așteptarea confirmării",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "Așteptăm ca transportatorul să confirme ridicarea coletului. Puteți anula marcarea.",
+    "ORLEN Paczka w App Store": "ORLEN Paczka în App Store",
+    "Odbiór w aplikacji ORLEN Paczka": "Ridicare cu ORLEN Paczka",
+    "Odebrano · czeka na potwierdzenie": "Ridicat · în așteptarea confirmării",
+    "Oznacz jako odebraną": "Marchează ca ridicat",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "La locker, selectați acest colet în aplicația ORLEN Paczka și atingeți „Deschide de la distanță”. Este necesar accesul la locație."
   },
   "plurals": {
     "accounts": {

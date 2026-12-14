@@ -101,7 +101,13 @@ struct DetailHeader: View {
             : AnyLayout(FlowLayout(spacing: 8, lineSpacing: 8))
         return layout {
             PropertyChip {
-                StatusRing(status: detail.status, direction: detail.direction, size: 15)
+                if detail.isPickupPending {
+                    Image(systemName: "clock")
+                        .foregroundStyle(DS.text2)
+                        .accessibilityHidden(true)
+                } else {
+                    StatusRing(status: detail.status, direction: detail.direction, size: 15)
+                }
                 Text(detail.statusText)
             }
             ForEach(detail.tags) { tag in

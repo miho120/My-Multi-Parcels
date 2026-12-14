@@ -49,6 +49,7 @@ public struct WidgetData: Codable, Equatable, Sendable {
         var source = input
         source.prefs = ListPreferences()
         source.searchText = ""
+        source.parcels.removeAll(where: \.isPickupPending)
         let visible = ListOrganizer.organize(source).rows.prefix(parcelLimit).map(\.id)
         var order: [String: Int] = [:]
         for (offset, id) in visible.enumerated() where order[id] == nil {
@@ -184,7 +185,7 @@ public struct WidgetContent: Hashable, Sendable {
             return WidgetContent(date: now, state: .noData)
         }
         let snapshot = ListOrganizer.organize(data.listInput(now: now, calendar: calendar))
-        let rows = snapshot.rows.map { row in
+        let rows = snapshot.rows.filter { !$0.isPickupPending }.map { row in
             WidgetRow(id: row.id, carrier: row.carrier, title: row.title, status: row.status, statusText: row.statusText,
                       stage: row.stage, timeText: row.timeText, isUrgent: row.isUrgent, tag: row.tags.first,
                       pickupPointName: row.pickupPointName)

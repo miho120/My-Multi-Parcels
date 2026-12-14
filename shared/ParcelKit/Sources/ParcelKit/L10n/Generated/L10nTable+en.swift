@@ -200,6 +200,8 @@ Ciemny
 Dark
 Co jest na liście
 What’s in the list
+Cofnij oznaczenie
+Undo collection
 Czas na ekranie
 Time on screen
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Waiting for pickup at depot
 Czeka na pierwsze sprawdzenie
 Waiting for first check
+Czeka na potwierdzenie
+Awaiting confirmation
 Czeka od %@
 Waiting since %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,8 @@ Czeka w: %@
 Waiting at: %@
 Czekam na świeży odczyt pozycji…
 Waiting for a fresh position reading…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Waiting for the carrier to confirm collection. You can undo this mark.
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL didn’t open the compartment%@. Use the pickup code on the parcel locker screen.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -778,6 +784,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 You can choose later what to be notified about and for which numbers.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka didn’t accept the SMS code request - check the phone number
+ORLEN Paczka w App Store
+ORLEN Paczka on the App Store
 Obiektyw z USA
 Lens from the USA
 Oceń aplikację
@@ -826,6 +834,8 @@ Odbiór
 Pickup
 Odbiór od nadawcy
 Pickup from sender
+Odbiór w aplikacji ORLEN Paczka
+Collect with ORLEN Paczka
 Odbiór własny w oddziale
 Self-pickup at depot
 Odblokuj
@@ -854,6 +864,8 @@ Odebrana w punkcie
 Collected at pickup point
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Collected. The parcel moves to History and doesn’t clutter your list.
+Odebrano · czeka na potwierdzenie
+Collected · awaiting confirmation
 Odległość od miejsca
 Distance from place
 Odległość od punktu
@@ -922,6 +934,8 @@ Otwórz ustawienia systemu
 Open system settings
 Otwórz w Multi Parcels: %@
 Open in Multi Parcels: %@
+Oznacz jako odebraną
+Mark as collected
 Oznacz wszystkie jako przeczytane
 Mark all as read
 Paczka
@@ -1166,6 +1180,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 The carrier thinks you’re too far from the parcel locker. Move closer and try again.
 Przewoźników połączysz w zakładce Konta
 Connect carriers later in the Accounts tab
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+At the locker, select this parcel in ORLEN Paczka and tap “Open remotely”. Location access is required.
 Przy wejściu do pasażu
 By the shopping arcade entrance
 Przybliż mapę

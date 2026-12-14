@@ -200,6 +200,8 @@ Ciemny
 Mörkt
 Co jest na liście
 Vad som visas i listan
+Cofnij oznaczenie
+Ta bort markeringen
 Czas na ekranie
 Skärmtid
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Väntar på uthämtning på depån
 Czeka na pierwsze sprawdzenie
 Väntar på första uppdateringen
+Czeka na potwierdzenie
+Väntar på bekräftelse
 Czeka od %@
 Väntar sedan %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,8 @@ Czeka w: %@
 Väntar här: %@
 Czekam na świeży odczyt pozycji…
 Väntar på en färsk position…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Vi väntar på att transportören ska bekräfta hämtningen. Du kan ta bort markeringen.
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL öppnade inte luckan%@. Använd hämtkoden på paketautomatens skärm.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -778,6 +784,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Vad du vill få notiser om, och för vilka nummer, ställer du in senare.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka godtog inte begäran om SMS-kod - kontrollera telefonnumret
+ORLEN Paczka w App Store
+ORLEN Paczka på App Store
 Obiektyw z USA
 Objektiv från USA
 Oceń aplikację
@@ -826,6 +834,8 @@ Odbiór
 Uthämtning
 Odbiór od nadawcy
 Upphämtning hos avsändaren
+Odbiór w aplikacji ORLEN Paczka
+Hämta med ORLEN Paczka
 Odbiór własny w oddziale
 Egen uthämtning på depån
 Odblokuj
@@ -854,6 +864,8 @@ Odebrana w punkcie
 Hämtat på utlämningsstället
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Hämtat. Paketet flyttas till historiken och skräpar inte ner listan.
+Odebrano · czeka na potwierdzenie
+Hämtat · väntar på bekräftelse
 Odległość od miejsca
 Avstånd från platsen
 Odległość od punktu
@@ -922,6 +934,8 @@ Otwórz ustawienia systemu
 Öppna systeminställningarna
 Otwórz w Multi Parcels: %@
 Öppna i Multi Parcels: %@
+Oznacz jako odebraną
+Markera som hämtat
 Oznacz wszystkie jako przeczytane
 Markera alla som lästa
 Paczka
@@ -1166,6 +1180,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 Transportören anser att du är för långt från paketautomaten. Gå närmare och försök igen.
 Przewoźników połączysz w zakładce Konta
 Transportörer ansluter du under fliken Konton
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Välj det här paketet i appen ORLEN Paczka när du står vid paketboxen och tryck på ”Öppna på distans”. Appen behöver tillgång till din plats.
 Przy wejściu do pasażu
 Vid ingången till gallerian
 Przybliż mapę

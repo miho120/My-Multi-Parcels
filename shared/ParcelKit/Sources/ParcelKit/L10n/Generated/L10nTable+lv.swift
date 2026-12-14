@@ -200,6 +200,8 @@ Ciemny
 Tumšs
 Co jest na liście
 Kas ir sarakstā
+Cofnij oznaczenie
+Atcelt atzīmi
 Czas na ekranie
 Ekrāna laiks
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Gaida saņemšanu terminālī
 Czeka na pierwsze sprawdzenie
 Gaida pirmo pārbaudi
+Czeka na potwierdzenie
+Gaida apstiprinājumu
 Czeka od %@
 Gaida kopš %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,8 @@ Czeka w: %@
 Gaida šeit: %@
 Czekam na świeży odczyt pozycji…
 Gaida jaunu pozīcijas nolasījumu…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Gaidām, kad pārvadātājs apstiprinās pakas saņemšanu. Atzīmi varat atcelt.
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL neatvēra nodalījumu%@. Izmantojiet saņemšanas kodu pakomāta ekrānā.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -778,6 +784,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Par ko un kuriem numuriem paziņot, varēsiet iestatīt vēlāk.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka nepieņēma SMS koda pieprasījumu - pārbaudiet tālruņa numuru
+ORLEN Paczka w App Store
+ORLEN Paczka veikalā App Store
 Obiektyw z USA
 Objektīvs no ASV
 Oceń aplikację
@@ -826,6 +834,8 @@ Odbiór
 Saņemšana
 Odbiór od nadawcy
 Paņemšana no sūtītāja
+Odbiór w aplikacji ORLEN Paczka
+Saņemšana lietotnē ORLEN Paczka
 Odbiór własny w oddziale
 Saņemšana terminālī
 Odblokuj
@@ -854,6 +864,8 @@ Odebrana w punkcie
 Saņemta punktā
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Saņemta. Paka pāriet uz vēsturi un nepiesārņo sarakstu.
+Odebrano · czeka na potwierdzenie
+Saņemta · gaida apstiprinājumu
 Odległość od miejsca
 Attālums no vietas
 Odległość od punktu
@@ -922,6 +934,8 @@ Otwórz ustawienia systemu
 Atvērt sistēmas iestatījumus
 Otwórz w Multi Parcels: %@
 Atvērt lietotnē Multi Parcels: %@
+Oznacz jako odebraną
+Atzīmēt kā saņemtu
 Oznacz wszystkie jako przeczytane
 Atzīmēt visas kā lasītas
 Paczka
@@ -1166,6 +1180,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 Pārvadātājs uzskata, ka esat pārāk tālu no pakomāta. Pieejiet tuvāk un mēģiniet vēlreiz.
 Przewoźników połączysz w zakładce Konta
 Pārvadātājus var pieslēgt cilnē Konti
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Pie pakomāta lietotnē ORLEN Paczka izvēlieties šo paku un pieskarieties pogai “Atvērt attālināti”. Nepieciešama piekļuve atrašanās vietas datiem.
 Przy wejściu do pasażu
 Pie ieejas pasāžā
 Przybliż mapę

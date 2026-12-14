@@ -200,6 +200,8 @@ Ciemny
 Tamsi
 Co jest na liście
 Kas rodoma sąraše
+Cofnij oznaczenie
+Atšaukti žymėjimą
 Czas na ekranie
 Laikas ekrane
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Laukia atsiėmimo terminale
 Czeka na pierwsze sprawdzenie
 Laukia pirmojo patikrinimo
+Czeka na potwierdzenie
+Laukiama patvirtinimo
 Czeka od %@
 Laukia nuo %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,8 @@ Czeka w: %@
 Laukia punkte: %@
 Czekam na świeży odczyt pozycji…
 Laukiama naujų buvimo vietos duomenų…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Laukiame, kol vežėjas patvirtins siuntos atsiėmimą. Žymėjimą galite atšaukti.
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 „DHL“ neatidarė skyrelio%@. Įveskite atsiėmimo kodą paštomato ekrane.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -778,6 +784,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Apie ką ir kuriems numeriams pranešti, nustatysite vėliau.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 „ORLEN Paczka“ nepriėmė SMS kodo užklausos, patikrinkite telefono numerį
+ORLEN Paczka w App Store
+„ORLEN Paczka“ parduotuvėje „App Store“
 Obiektyw z USA
 Objektyvas iš JAV
 Oceń aplikację
@@ -826,6 +834,8 @@ Odbiór
 Atsiėmimas
 Odbiór od nadawcy
 Paėmimas iš siuntėjo
+Odbiór w aplikacji ORLEN Paczka
+Atsiėmimas per „ORLEN Paczka“
 Odbiór własny w oddziale
 Atsiėmimas terminale
 Odblokuj
@@ -854,6 +864,8 @@ Odebrana w punkcie
 Atsiimta punkte
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Atsiimta. Siunta perkeliama į istoriją ir neužgriozdina sąrašo.
+Odebrano · czeka na potwierdzenie
+Atsiimta · laukiama patvirtinimo
 Odległość od miejsca
 Atstumas nuo vietos
 Odległość od punktu
@@ -922,6 +934,8 @@ Otwórz ustawienia systemu
 Atidaryti sistemos nustatymus
 Otwórz w Multi Parcels: %@
 Atidaryti programoje „Multi Parcels“: %@
+Oznacz jako odebraną
+Pažymėti kaip atsiimtą
 Oznacz wszystkie jako przeczytane
 Žymėti visas kaip skaitytas
 Paczka
@@ -1166,6 +1180,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 Vežėjas nustatė, kad esate per toli nuo paštomato. Prieikite arčiau ir bandykite dar kartą.
 Przewoźników połączysz w zakładce Konta
 Vežėjus prijungsite skirtuke „Paskyros“
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Prie paštomato programėlėje „ORLEN Paczka“ pasirinkite šią siuntą ir palieskite „Atidaryti nuotoliniu būdu“. Reikia suteikti prieigą prie vietovės duomenų.
 Przy wejściu do pasażu
 Prie įėjimo į pasažą
 Przybliż mapę

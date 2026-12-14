@@ -200,6 +200,8 @@ Ciemny
 Scuro
 Co jest na liście
 Cosa c’è nell’elenco
+Cofnij oznaczenie
+Annulla modifica
 Czas na ekranie
 Tempo sullo schermo
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 In attesa di ritiro in filiale
 Czeka na pierwsze sprawdzenie
 In attesa del primo controllo
+Czeka na potwierdzenie
+In attesa di conferma
 Czeka od %@
 In attesa da %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,8 @@ Czeka w: %@
 In attesa presso: %@
 Czekam na świeży odczyt pozycji…
 Attendo una posizione aggiornata…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Il corriere deve ancora confermare il ritiro. Puoi annullare la modifica.
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL non ha aperto lo scomparto%@. Usa il codice di ritiro sullo schermo del locker.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -778,6 +784,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Più tardi potrai scegliere di cosa ricevere notifiche e per quali numeri.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka non ha accettato la richiesta del codice SMS - controlla il numero di telefono
+ORLEN Paczka w App Store
+ORLEN Paczka sull’App Store
 Obiektyw z USA
 Obiettivo dagli USA
 Oceń aplikację
@@ -826,6 +834,8 @@ Odbiór
 Ritiro
 Odbiór od nadawcy
 Ritiro presso il mittente
+Odbiór w aplikacji ORLEN Paczka
+Ritiro con ORLEN Paczka
 Odbiór własny w oddziale
 Ritiro in filiale
 Odblokuj
@@ -854,6 +864,8 @@ Odebrana w punkcie
 Ritirato al punto
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Ritirato. Il pacco passa nella cronologia e non ingombra l’elenco.
+Odebrano · czeka na potwierdzenie
+Ritirato · in attesa di conferma
 Odległość od miejsca
 Distanza dal luogo
 Odległość od punktu
@@ -922,6 +934,8 @@ Otwórz ustawienia systemu
 Apri impostazioni di sistema
 Otwórz w Multi Parcels: %@
 Apri in Multi Parcels: %@
+Oznacz jako odebraną
+Segna come ritirato
 Oznacz wszystkie jako przeczytane
 Segna tutti come letti
 Paczka
@@ -1166,6 +1180,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 Secondo il corriere sei troppo distante dal locker. Avvicinati e riprova.
 Przewoźników połączysz w zakładce Konta
 Puoi collegare i corrieri nella scheda Account
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Quando sei davanti al locker, seleziona questo pacco nell’app ORLEN Paczka e tocca “Apri a distanza”. È necessario l’accesso alla posizione.
 Przy wejściu do pasażu
 All’ingresso della galleria
 Przybliż mapę

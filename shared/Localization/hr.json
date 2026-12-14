@@ -1049,7 +1049,15 @@
     "Regulamin dostawcy": "Uvjeti korištenja pružatelja usluge",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Potvrđujem da poznajem uvjete korištenja pružatelja usluge i da imam pravo koristiti ovaj račun. Želim ga povezati s aplikacijom Multi Parcels.",
     "Przejdź do logowania": "Nastavi na prijavu",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels radi neovisno o pružatelju usluge. Provjerite dopuštaju li uvjeti korištenja automatsko preuzimanje podataka."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels radi neovisno o pružatelju usluge. Provjerite dopuštaju li uvjeti korištenja automatsko preuzimanje podataka.",
+    "Cofnij oznaczenie": "Poništi oznaku",
+    "Czeka na potwierdzenie": "Čeka potvrdu",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "Čekamo da prijevoznik potvrdi preuzimanje. Oznaku možete poništiti.",
+    "ORLEN Paczka w App Store": "ORLEN Paczka u App Storeu",
+    "Odbiór w aplikacji ORLEN Paczka": "Preuzimanje uz ORLEN Paczka",
+    "Odebrano · czeka na potwierdzenie": "Preuzet · čeka potvrdu",
+    "Oznacz jako odebraną": "Označi kao preuzet",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Kod paketomata odaberite ovaj paket u aplikaciji ORLEN Paczka i dodirnite „Otvori na daljinu”. Potreban je pristup lokaciji."
   },
   "plurals": {
     "accounts": {

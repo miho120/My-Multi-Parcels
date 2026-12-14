@@ -99,6 +99,7 @@ struct PickupCard: View {
     @State private var showsNavigationChoice: Bool = false
     @State private var openFlow: RemoteOpenFlow?
     @State private var showsOpenUnavailable: Bool = false
+    @State private var orlenLinkFailed = false
     @State private var copyCount: Int = 0
     @State private var showsCopied: Bool = false
 
@@ -131,6 +132,9 @@ struct PickupCard: View {
             if detail.canOpenRemotely {
                 remoteOpenButton
             }
+            if detail.orlenLocker {
+                orlenPickup
+            }
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -153,6 +157,34 @@ struct PickupCard: View {
                 showsFullCode = true
             } else if name == nil, showsFullCode {
                 showsFullCode = false
+            }
+        }
+    }
+
+    private var orlenPickup: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Divider()
+            Text(L("Odbiór w aplikacji ORLEN Paczka"))
+                .font(DSFont.label)
+                .foregroundStyle(DS.text)
+                .accessibilityAddTraits(.isHeader)
+            Text(L("Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji."))
+                .font(DSFont.secondary)
+                .foregroundStyle(DS.text2)
+                .fixedSize(horizontal: false, vertical: true)
+            if let page = URL(string: "https://apps.apple.com/pl/app/orlen-paczka/id1581130767") {
+                Button {
+                    openURL(page) { opened in orlenLinkFailed = !opened }
+                } label: {
+                    Label(L("ORLEN Paczka w App Store"), systemImage: "arrow.up.right.square")
+                }
+                .buttonStyle(DSButtonStyle(kind: .secondary))
+                .accessibilityAddTraits(.isLink)
+                .accessibilityIdentifier("orlenApp")
+            }
+            if orlenLinkFailed {
+                Label(L("Nie można otworzyć strony."), systemImage: "exclamationmark.triangle")
+                    .font(DSFont.secondary)
             }
         }
     }

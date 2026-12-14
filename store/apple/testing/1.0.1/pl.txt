@@ -1,3 +1,7 @@
+W trybie demonstracyjnym znajdź paczkę z Vinted w automacie ORLEN. Wybierz „Oznacz jako odebraną” i sprawdź, czy liczba paczek do odbioru zmalała. Odszukaj ją w sekcji „Czeka na potwierdzenie”, cofnij oznaczenie i sprawdź, czy kod pojawił się ponownie. Przy własnej paczce sprawdź też, czy po aktualizacji u przewoźnika znika status tymczasowy.
+
+W szczegółach paczki w automacie ORLEN sprawdź instrukcję odbioru i link do App Store. Zdalne otwarcie odbywa się w aplikacji ORLEN Paczka.
+
 Spróbuj dodać konto przewoźnika. Sprawdź, czy potwierdzenie jest wyłączone, a link otwiera warunki właściwego dostawcy. Samo zaznaczenie pola nie powinno uruchamiać logowania. Anuluj i sprawdź, czy po powrocie pole nadal jest wyłączone. Przy ponownym logowaniu do już połączonego konta pytanie nie powinno się pojawić.
 
 Otwórz Konta i sprawdź instrukcje dodawania przewoźnika. W oknie logowania do GLS zobacz, czy formularz mieści się na ekranie, również przy większym tekście. Przy dwóch numerach DPD sprawdź odświeżanie obu kont po kilku dniach.

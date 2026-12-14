@@ -200,6 +200,8 @@ Ciemny
 Tume
 Co jest na liście
 Mis on loendis
+Cofnij oznaczenie
+Võta märge tagasi
 Czas na ekranie
 Ekraaniaeg
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Ootab kättesaamist terminalis
 Czeka na pierwsze sprawdzenie
 Ootab esimest kontrolli
+Czeka na potwierdzenie
+Ootab kinnitust
 Czeka od %@
 Ootab alates %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,8 @@ Czeka w: %@
 Ootab kohas: %@
 Czekam na świeży odczyt pozycji…
 Ootan värsket asukohanäitu…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Ootame vedajalt kinnitust, et pakk on kätte saadud. Saate märke tagasi võtta.
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL ei avanud kappi%@. Sisesta uksekood pakiautomaadi ekraanil.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -778,6 +784,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Mille kohta ja milliste numbrite puhul märguandeid saata, saad seadistada hiljem.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka ei võtnud SMS-koodi taotlust vastu - kontrolli telefoninumbrit
+ORLEN Paczka w App Store
+ORLEN Paczka App Store’is
 Obiektyw z USA
 Objektiiv USA-st
 Oceń aplikację
@@ -826,6 +834,8 @@ Odbiór
 Kättesaamine
 Odbiór od nadawcy
 Vastuvõtt saatjalt
+Odbiór w aplikacji ORLEN Paczka
+Paki kättesaamine rakendusega ORLEN Paczka
 Odbiór własny w oddziale
 Ise järeletulemine terminalis
 Odblokuj
@@ -854,6 +864,8 @@ Odebrana w punkcie
 Kätte saadud väljastuspunktist
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Kätte saadud. Pakk liigub ajalukku ega risusta loendit.
+Odebrano · czeka na potwierdzenie
+Kätte saadud · ootab kinnitust
 Odległość od miejsca
 Kaugus kohast
 Odległość od punktu
@@ -922,6 +934,8 @@ Otwórz ustawienia systemu
 Ava süsteemi seaded
 Otwórz w Multi Parcels: %@
 Ava rakenduses Multi Parcels: %@
+Oznacz jako odebraną
+Märgi kättesaaduks
 Oznacz wszystkie jako przeczytane
 Märgi kõik loetuks
 Paczka
@@ -1166,6 +1180,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 Vedaja hinnangul oled pakiautomaadist liiga kaugel. Mine lähemale ja proovi uuesti.
 Przewoźników połączysz w zakładce Konta
 Vedajad saad ühendada vahelehel „Kontod“
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Valige pakiautomaadi juures rakenduses ORLEN Paczka see pakk ja puudutage nuppu „Ava kaugelt“. Rakendus vajab juurdepääsu teie asukohale.
 Przy wejściu do pasażu
 Kaubakeskuse sissepääsu juures
 Przybliż mapę

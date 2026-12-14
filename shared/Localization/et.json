@@ -1049,7 +1049,15 @@
     "Regulamin dostawcy": "Teenusepakkuja kasutustingimused",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Kinnitan, et olen tutvunud teenusepakkuja kasutustingimustega ja mul on õigus seda kontot kasutada. Soovin konto siduda rakendusega Multi Parcels.",
     "Przejdź do logowania": "Jätka sisselogimisega",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels tegutseb teenusepakkujast sõltumatult. Kontrolli, kas kasutustingimused lubavad andmeid automaatselt hankida."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels tegutseb teenusepakkujast sõltumatult. Kontrolli, kas kasutustingimused lubavad andmeid automaatselt hankida.",
+    "Cofnij oznaczenie": "Võta märge tagasi",
+    "Czeka na potwierdzenie": "Ootab kinnitust",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "Ootame vedajalt kinnitust, et pakk on kätte saadud. Saate märke tagasi võtta.",
+    "ORLEN Paczka w App Store": "ORLEN Paczka App Store’is",
+    "Odbiór w aplikacji ORLEN Paczka": "Paki kättesaamine rakendusega ORLEN Paczka",
+    "Odebrano · czeka na potwierdzenie": "Kätte saadud · ootab kinnitust",
+    "Oznacz jako odebraną": "Märgi kättesaaduks",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Valige pakiautomaadi juures rakenduses ORLEN Paczka see pakk ja puudutage nuppu „Ava kaugelt“. Rakendus vajab juurdepääsu teie asukohale."
   },
   "plurals": {
     "accounts": {

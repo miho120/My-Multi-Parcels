@@ -15,6 +15,7 @@ struct ParcelDetailScreen: View {
     @State private var showsRename: Bool = false
     @State private var showsRemoveConfirmation: Bool = false
     @State private var shareTarget: ShareTarget?
+    @State private var pickupChangeCount = 0
     @State private var celebration: Int = 0
     /// Szerokość ekranu szczegółów: od niej zależy, czy karty stoją w jednej, czy w dwóch kolumnach.
     @State private var availableWidth: CGFloat = 0
@@ -84,7 +85,7 @@ struct ParcelDetailScreen: View {
                 .environment(router)
         }
         .onChange(of: router.demoPresentation, initial: true) { _, name in
-            if store.isDemo, name == "share" || name == "share-qr" {
+            if store.isDemo, !detail.isPickupPending, name == "share" || name == "share-qr" {
                 shareTarget = ShareTarget(id: detail.id)
             }
         }
@@ -98,6 +99,7 @@ struct ParcelDetailScreen: View {
             Button(L("Anuluj"), role: .cancel) {}
         }
         .successHaptics(trigger: celebration)
+        .selectionHaptics(trigger: pickupChangeCount)
     }
 
     /// Uzupełnia trasę o miejsca, których nie zna wbudowana tabela. Wynik trafia do pamięci na urządzeniu,
@@ -154,17 +156,38 @@ struct ParcelDetailScreen: View {
     /// Stan paczki i to, czego potrzeba do odbioru albo nadania.
     @ViewBuilder
     private func primarySections(_ detail: ParcelDetailModel) -> some View {
-        if detail.needsCarrierSite {
-            carrierSiteNote(detail)
+        if detail.isPickupPending {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(L("Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie."))
+                    .font(DSFont.body)
+                    .foregroundStyle(DS.text)
+                    .fixedSize(horizontal: false, vertical: true)
+                pickupMarkButton(detail)
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .dsCard()
+        } else {
+            if detail.needsCarrierSite {
+                carrierSiteNote(detail)
+            }
+            if let caption = detail.summaryCaption, let value = detail.summaryValue {
+                DeliverySummaryCard(caption: caption, value: value, routeText: routeText(detail))
+            }
+            if detail.pickupCode != nil || detail.pickupPoint != nil || detail.orlenLocker {
+                PickupCard(detail: detail)
+                    .id("pickup")
+            }
+            if detail.canMarkPickedUp {
+                pickupMarkButton(detail)
+            }
+            StageTrack(status: detail.status, direction: detail.direction)
         }
-        if let caption = detail.summaryCaption, let value = detail.summaryValue {
-            DeliverySummaryCard(caption: caption, value: value, routeText: routeText(detail))
-        }
-        if detail.pickupCode != nil || detail.pickupPoint != nil {
-            PickupCard(detail: detail)
-                .id("pickup")
-        }
-        StageTrack(status: detail.status, direction: detail.direction)
+    }
+
+    private func pickupMarkButton(_ detail: ParcelDetailModel) -> some View {
+        PickupMarkButton(parcelID: detail.id, pending: detail.isPickupPending, changeCount: $pickupChangeCount)
+            .buttonStyle(DSButtonStyle(kind: .secondary))
     }
 
     /// Przebieg paczki: trasa, historia i dane.
@@ -246,10 +269,12 @@ struct ParcelDetailScreen: View {
 
     private func actionsCard(_ detail: ParcelDetailModel) -> some View {
         VStack(spacing: 0) {
-            ActionRow(title: L("Udostępnij paczkę"), symbol: "square.and.arrow.up") {
-                shareTarget = ShareTarget(id: detail.id)
+            if !detail.isPickupPending {
+                ActionRow(title: L("Udostępnij paczkę"), symbol: "square.and.arrow.up") {
+                    shareTarget = ShareTarget(id: detail.id)
+                }
+                ActionDivider()
             }
-            ActionDivider()
             ActionRow(title: L("Zmień nazwę"), symbol: "pencil") {
                 showsRename = true
             }
@@ -360,10 +385,15 @@ struct ParcelDetailScreen: View {
 
     private func detailMenu(_ detail: ParcelDetailModel) -> some View {
         Menu {
-            Button {
-                shareTarget = ShareTarget(id: detail.id)
-            } label: {
-                Label(L("Udostępnij paczkę"), systemImage: "square.and.arrow.up")
+            if detail.canMarkPickedUp || detail.isPickupPending {
+                PickupMarkButton(parcelID: detail.id, pending: detail.isPickupPending, changeCount: $pickupChangeCount)
+            }
+            if !detail.isPickupPending {
+                Button {
+                    shareTarget = ShareTarget(id: detail.id)
+                } label: {
+                    Label(L("Udostępnij paczkę"), systemImage: "square.and.arrow.up")
+                }
             }
             Button {
                 showsRename = true

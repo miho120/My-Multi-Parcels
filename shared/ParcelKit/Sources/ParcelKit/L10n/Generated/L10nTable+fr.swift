@@ -200,6 +200,8 @@ Ciemny
 Sombre
 Co jest na liście
 Contenu de la liste
+Cofnij oznaczenie
+Annuler le marquage
 Czas na ekranie
 Temps à l’écran
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 À retirer en agence
 Czeka na pierwsze sprawdzenie
 En attente de la première vérification
+Czeka na potwierdzenie
+En attente de confirmation
 Czeka od %@
 À retirer depuis %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,8 @@ Czeka w: %@
 Vous attend ici : %@
 Czekam na świeży odczyt pozycji…
 En attente d’une position à jour…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Le transporteur doit encore confirmer le retrait. Vous pouvez annuler le marquage.
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL n’a pas ouvert le casier%@. Utilisez le code de retrait sur l’écran de la consigne.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -778,6 +784,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Vous choisirez plus tard les événements et les numéros à notifier.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka a refusé la demande de code SMS : vérifiez le numéro de téléphone
+ORLEN Paczka w App Store
+ORLEN Paczka sur l’App Store
 Obiektyw z USA
 Objectif des USA
 Oceń aplikację
@@ -826,6 +834,8 @@ Odbiór
 Retrait
 Odbiór od nadawcy
 Collecte chez l’expéditeur
+Odbiór w aplikacji ORLEN Paczka
+Retrait avec ORLEN Paczka
 Odbiór własny w oddziale
 Retrait en agence
 Odblokuj
@@ -854,6 +864,8 @@ Odebrana w punkcie
 Retiré au point de retrait
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Colis retiré. Il passe dans l’historique et n’encombre plus la liste.
+Odebrano · czeka na potwierdzenie
+Retiré · en attente de confirmation
 Odległość od miejsca
 Distance du lieu
 Odległość od punktu
@@ -922,6 +934,8 @@ Otwórz ustawienia systemu
 Ouvrir les réglages du système
 Otwórz w Multi Parcels: %@
 Ouvrir dans Multi Parcels : %@
+Oznacz jako odebraną
+Marquer comme retiré
 Oznacz wszystkie jako przeczytane
 Tout marquer comme lu
 Paczka
@@ -1166,6 +1180,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 Le transporteur estime que vous êtes trop loin de la consigne. Rapprochez-vous et réessayez.
 Przewoźników połączysz w zakładce Konta
 Connectez les transporteurs dans l’onglet Comptes
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Devant la consigne, sélectionnez ce colis dans l’app ORLEN Paczka et touchez « Ouvrir à distance ». L’accès à votre position est nécessaire.
 Przy wejściu do pasażu
 À l’entrée de la galerie
 Przybliż mapę

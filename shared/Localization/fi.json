@@ -1049,7 +1049,15 @@
     "Regulamin dostawcy": "Palveluntarjoajan käyttöehdot",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Vahvistan, että olen tutustunut palveluntarjoajan käyttöehtoihin ja että minulla on oikeus käyttää tätä tiliä. Haluan yhdistää tilin Multi Parcelsiin.",
     "Przejdź do logowania": "Siirry kirjautumaan",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels toimii palveluntarjoajasta riippumatta. Tarkista, sallivatko käyttöehdot tietojen automaattisen haun."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels toimii palveluntarjoajasta riippumatta. Tarkista, sallivatko käyttöehdot tietojen automaattisen haun.",
+    "Cofnij oznaczenie": "Poista merkintä",
+    "Czeka na potwierdzenie": "Odottaa vahvistusta",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "Odotamme kuljetusyhtiön vahvistusta noudosta. Voit poistaa merkinnän.",
+    "ORLEN Paczka w App Store": "ORLEN Paczka – App Store",
+    "Odbiór w aplikacji ORLEN Paczka": "Nouto ORLEN Paczka -sovelluksella",
+    "Odebrano · czeka na potwierdzenie": "Noudettu · odottaa vahvistusta",
+    "Oznacz jako odebraną": "Merkitse noudetuksi",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Valitse pakettiautomaatilla tämä paketti ORLEN Paczka -sovelluksessa ja napauta ”Avaa etänä”. Sovellus tarvitsee pääsyn sijaintitietoihisi."
   },
   "plurals": {
     "accounts": {

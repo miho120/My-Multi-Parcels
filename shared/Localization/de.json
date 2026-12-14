@@ -1049,7 +1049,15 @@
     "Regulamin dostawcy": "Nutzungsbedingungen des Anbieters",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Ich bestätige, dass ich die Nutzungsbedingungen des Anbieters kenne und dieses Konto nutzen darf. Ich möchte es mit Multi Parcels verknüpfen.",
     "Przejdź do logowania": "Weiter zur Anmeldung",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels ist unabhängig vom Anbieter. Prüfe, ob die Nutzungsbedingungen den automatischen Abruf von Daten erlauben."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels ist unabhängig vom Anbieter. Prüfe, ob die Nutzungsbedingungen den automatischen Abruf von Daten erlauben.",
+    "Cofnij oznaczenie": "Markierung aufheben",
+    "Czeka na potwierdzenie": "Bestätigung ausstehend",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "Der Paketdienst muss die Abholung noch bestätigen. Du kannst die Markierung aufheben.",
+    "ORLEN Paczka w App Store": "ORLEN Paczka im App Store",
+    "Odbiór w aplikacji ORLEN Paczka": "Abholung mit ORLEN Paczka",
+    "Odebrano · czeka na potwierdzenie": "Abgeholt · Bestätigung ausstehend",
+    "Oznacz jako odebraną": "Als abgeholt markieren",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Wähle an der Paketstation dieses Paket in der App ORLEN Paczka aus und tippe auf „Aus der Ferne öffnen“. Die App benötigt Zugriff auf deinen Standort."
   },
   "plurals": {
     "accounts": {

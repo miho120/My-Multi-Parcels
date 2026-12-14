@@ -200,6 +200,8 @@ Ciemny
 Oscuro
 Co jest na liście
 Qué hay en la lista
+Cofnij oznaczenie
+Deshacer marca
 Czas na ekranie
 Tiempo en pantalla
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Pendiente de recogida en la delegación
 Czeka na pierwsze sprawdzenie
 Pendiente de la primera comprobación
+Czeka na potwierdzenie
+Pendiente de confirmación
 Czeka od %@
 Esperando desde %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,8 @@ Czeka w: %@
 Te espera en: %@
 Czekam na świeży odczyt pozycji…
 Esperando una lectura reciente de la posición…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+El transportista aún debe confirmar la recogida. Puedes deshacer la marca.
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL no ha abierto el compartimento%@. Usa el código de recogida en la pantalla de la taquilla.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -778,6 +784,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Más adelante podrás elegir qué se te notifica y para qué números.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka no ha aceptado la solicitud de código SMS: comprueba el número de teléfono
+ORLEN Paczka w App Store
+ORLEN Paczka en el App Store
 Obiektyw z USA
 Objetivo de EE. UU.
 Oceń aplikację
@@ -826,6 +834,8 @@ Odbiór
 Recogida
 Odbiór od nadawcy
 Recogida al remitente
+Odbiór w aplikacji ORLEN Paczka
+Recogida con ORLEN Paczka
 Odbiór własny w oddziale
 Recogida en la delegación
 Odblokuj
@@ -854,6 +864,8 @@ Odebrana w punkcie
 Recogido en el punto
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Recogido. El paquete pasa al historial y ya no estorba en la lista.
+Odebrano · czeka na potwierdzenie
+Recogido · pendiente de confirmación
 Odległość od miejsca
 Distancia desde el lugar
 Odległość od punktu
@@ -922,6 +934,8 @@ Otwórz ustawienia systemu
 Abrir los ajustes del sistema
 Otwórz w Multi Parcels: %@
 Abrir en Multi Parcels: %@
+Oznacz jako odebraną
+Marcar como recogido
 Oznacz wszystkie jako przeczytane
 Marcar todos como leídos
 Paczka
@@ -1166,6 +1180,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 El transportista considera que estás demasiado lejos de la taquilla. Acércate e inténtalo de nuevo.
 Przewoźników połączysz w zakładce Konta
 Puedes conectar transportistas en la pestaña Cuentas
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Cuando estés junto a la taquilla, selecciona este paquete en la app ORLEN Paczka y toca «Abrir a distancia». Se necesita acceso a tu ubicación.
 Przy wejściu do pasażu
 En la entrada de la galería
 Przybliż mapę

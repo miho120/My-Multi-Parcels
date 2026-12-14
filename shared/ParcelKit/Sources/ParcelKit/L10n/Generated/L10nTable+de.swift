@@ -200,6 +200,8 @@ Ciemny
 Dunkel
 Co jest na liście
 Was die Liste zeigt
+Cofnij oznaczenie
+Markierung aufheben
 Czas na ekranie
 Bildschirmzeit
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Wartet im Depot auf Abholung
 Czeka na pierwsze sprawdzenie
 Wartet auf erste Aktualisierung
+Czeka na potwierdzenie
+Bestätigung ausstehend
 Czeka od %@
 Wartet seit %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,8 @@ Czeka w: %@
 Wartet in: %@
 Czekam na świeży odczyt pozycji…
 Warten auf aktuellen Standort …
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Der Paketdienst muss die Abholung noch bestätigen. Du kannst die Markierung aufheben.
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL hat das Fach nicht geöffnet%@. Gib den Abholcode am Automaten ein.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -778,6 +784,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Worüber und für welche Nummern du benachrichtigt wirst, stellst du später ein.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka hat die SMS-Code-Anfrage abgelehnt - prüfe die Telefonnummer
+ORLEN Paczka w App Store
+ORLEN Paczka im App Store
 Obiektyw z USA
 Objektiv aus den USA
 Oceń aplikację
@@ -826,6 +834,8 @@ Odbiór
 Abholung
 Odbiór od nadawcy
 Abholung beim Absender
+Odbiór w aplikacji ORLEN Paczka
+Abholung mit ORLEN Paczka
 Odbiór własny w oddziale
 Selbstabholung im Depot
 Odblokuj
@@ -854,6 +864,8 @@ Odebrana w punkcie
 Im Abholpunkt abgeholt
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Abgeholt. Das Paket wandert in den Verlauf, und die Liste bleibt aufgeräumt.
+Odebrano · czeka na potwierdzenie
+Abgeholt · Bestätigung ausstehend
 Odległość od miejsca
 Entfernung vom Ort
 Odległość od punktu
@@ -922,6 +934,8 @@ Otwórz ustawienia systemu
 Systemeinstellungen öffnen
 Otwórz w Multi Parcels: %@
 In Multi Parcels öffnen: %@
+Oznacz jako odebraną
+Als abgeholt markieren
 Oznacz wszystkie jako przeczytane
 Alle als gelesen markieren
 Paczka
@@ -1166,6 +1180,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 Laut Paketdienst bist du zu weit vom Automaten entfernt. Geh näher heran und versuche es erneut.
 Przewoźników połączysz w zakładce Konta
 Paketdienste verbindest du im Tab „Konten“
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Wähle an der Paketstation dieses Paket in der App ORLEN Paczka aus und tippe auf „Aus der Ferne öffnen“. Die App benötigt Zugriff auf deinen Standort.
 Przy wejściu do pasażu
 Am Eingang der Passage
 Przybliż mapę

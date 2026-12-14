@@ -212,6 +212,10 @@ public struct ParcelDetailModel: Sendable, Equatable {
     public var notificationsEffective: Bool
     /// Skrytkę z tą paczką da się otworzyć poleceniem z aplikacji (InPost, DHL BOX) — ekran pokazuje wtedy przycisk.
     public var canOpenRemotely: Bool = false
+    /// Dla tego automatu ORLEN Paczki można przejść do aplikacji przewoźnika.
+    public var orlenLocker: Bool = false
+    public var isPickupPending: Bool = false
+    public var canMarkPickedUp: Bool = false
 }
 
 public enum DetailBuilder {
@@ -226,15 +230,16 @@ public enum DetailBuilder {
                                          formatter: formatter, sharedOrigin: sharedOrigin).row
 
         let outgoing = parcel.isOutgoing
+        let point = row.isPickupPending ? nil : parcel.pickupPoint
         var deadlineText: String?
-        if parcel.status == .readyForPickup, let deadline = parcel.pickupDeadline {
+        if !row.isPickupPending, parcel.status == .readyForPickup, let deadline = parcel.pickupDeadline {
             deadlineText = "\(formatter.relativeDayAndTime(deadline, now: now)) (\(formatter.remaining(until: deadline, now: now)))"
         }
 
         var summary = row.timeText
         var summaryCaption: String?
         var summaryValue = row.timeText
-        if parcel.status == .readyForPickup, let name = parcel.pickupPoint?.name?.nilIfBlank {
+        if parcel.status == .readyForPickup, let name = point?.name?.nilIfBlank {
             summary = [name, row.timeText].compactMap { $0 }.joined(separator: " · ")
         } else if let eta = row.eta {
             let prefix = eta.isEstimated ? L("Szacowana dostawa") : L("Planowana dostawa")
@@ -308,7 +313,7 @@ public enum DetailBuilder {
 
         // Paczka nadawana ma kod tylko do chwili nadania; kod odbioru odbiorcy nie jest dla nadawcy.
         let showCode = outgoing ? parcel.status == .created
-                                : (parcel.status == .readyForPickup || parcel.status == .outForDelivery)
+                                : !row.isPickupPending && (parcel.status == .readyForPickup || parcel.status == .outForDelivery)
         return ParcelDetailModel(
             id: tracked.id,
             carrier: parcel.carrier,
@@ -326,7 +331,7 @@ public enum DetailBuilder {
             pickupCode: showCode ? parcel.pickupCode?.nilIfBlank : nil,
             qrPayload: showCode ? parcel.qrCode?.nilIfBlank : nil,
             codeLabel: outgoing ? L("Kod nadania") : L("Kod odbioru"),
-            pickupPoint: parcel.pickupPoint,
+            pickupPoint: point,
             deadlineText: deadlineText,
             countdown: row.countdown,
             facts: facts,
@@ -337,7 +342,10 @@ public enum DetailBuilder {
             isManual: tracked.isManual && tracked.accountIDs.isEmpty,
             needsCarrierSite: tracked.isManual && tracked.accountIDs.isEmpty && !canAutoTrack,
             notifications: override?.notifications ?? .inherit,
-            notificationsEffective: NotificationPolicy.isEnabled(override: override, profiles: profiles, settings: settings)
+            notificationsEffective: NotificationPolicy.isEnabled(override: override, profiles: profiles, settings: settings),
+            orlenLocker: tracked.canUseOrlenApp,
+            isPickupPending: row.isPickupPending,
+            canMarkPickedUp: row.canMarkPickedUp
         )
     }
 

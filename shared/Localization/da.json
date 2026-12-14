@@ -1049,7 +1049,15 @@
     "Regulamin dostawcy": "Udbyderens brugsvilkår",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Jeg bekræfter, at jeg kender udbyderens brugsvilkår og har ret til at bruge denne konto. Jeg ønsker at knytte kontoen til Multi Parcels.",
     "Przejdź do logowania": "Gå til login",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels er uafhængig af udbyderen. Tjek, om brugsvilkårene tillader, at data hentes automatisk."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels er uafhængig af udbyderen. Tjek, om brugsvilkårene tillader, at data hentes automatisk.",
+    "Cofnij oznaczenie": "Fjern markering",
+    "Czeka na potwierdzenie": "Afventer bekræftelse",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "Vi venter på, at transportøren bekræfter afhentningen. Du kan fjerne markeringen.",
+    "ORLEN Paczka w App Store": "ORLEN Paczka i App Store",
+    "Odbiór w aplikacji ORLEN Paczka": "Afhentning med ORLEN Paczka",
+    "Odebrano · czeka na potwierdzenie": "Afhentet · afventer bekræftelse",
+    "Oznacz jako odebraną": "Markér som afhentet",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Når du står ved pakkeboksen, skal du vælge denne pakke i appen ORLEN Paczka og trykke på »Åbn på afstand«. Appen skal have adgang til din placering."
   },
   "plurals": {
     "accounts": {

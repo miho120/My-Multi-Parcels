@@ -1049,7 +1049,15 @@
     "Regulamin dostawcy": "Paslaugų teikėjo naudojimo sąlygos",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Patvirtinu, kad žinau paslaugų teikėjo naudojimo sąlygas ir turiu teisę naudotis šia paskyra. Noriu ją susieti su „Multi Parcels“.",
     "Przejdź do logowania": "Pereiti prie prisijungimo",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "„Multi Parcels“ veikia nepriklausomai nuo paslaugų teikėjo. Patikrinkite, ar pagal naudojimo sąlygas leidžiama automatiškai gauti duomenis."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "„Multi Parcels“ veikia nepriklausomai nuo paslaugų teikėjo. Patikrinkite, ar pagal naudojimo sąlygas leidžiama automatiškai gauti duomenis.",
+    "Cofnij oznaczenie": "Atšaukti žymėjimą",
+    "Czeka na potwierdzenie": "Laukiama patvirtinimo",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "Laukiame, kol vežėjas patvirtins siuntos atsiėmimą. Žymėjimą galite atšaukti.",
+    "ORLEN Paczka w App Store": "„ORLEN Paczka“ parduotuvėje „App Store“",
+    "Odbiór w aplikacji ORLEN Paczka": "Atsiėmimas per „ORLEN Paczka“",
+    "Odebrano · czeka na potwierdzenie": "Atsiimta · laukiama patvirtinimo",
+    "Oznacz jako odebraną": "Pažymėti kaip atsiimtą",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Prie paštomato programėlėje „ORLEN Paczka“ pasirinkite šią siuntą ir palieskite „Atidaryti nuotoliniu būdu“. Reikia suteikti prieigą prie vietovės duomenų."
   },
   "plurals": {
     "accounts": {

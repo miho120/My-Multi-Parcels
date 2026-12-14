@@ -113,6 +113,7 @@ public enum NotificationPlanner {
             if change.parcel.isOutgoing, !settings.notifySentParcels { continue }
             let override = overrides[change.parcelID]
             let record = tracked[change.parcelID] ?? TrackedParcel(parcel: change.parcel, accountIDs: change.accountIDs, firstSeenAt: now)
+            if record.isPickupPending { continue }
             let profiles = resolver.profiles(for: record)
             if !profiles.isEmpty, !profiles.contains(where: \.isEnabled) { continue }
             guard NotificationPolicy.isEnabled(override: override, profiles: profiles, settings: settings) else { continue }
@@ -201,8 +202,7 @@ public enum NotificationPlanner {
         var result: [LocalNotification] = []
         for tracked in parcels {
             let parcel = tracked.parcel
-            guard !tracked.isFinished, !parcel.isOutgoing, parcel.status == .readyForPickup,
-                  let deadline = parcel.pickupDeadline else { continue }
+            guard tracked.isWaitingForPickup, let deadline = parcel.pickupDeadline else { continue }
             let fireDate = deadline.addingTimeInterval(-Double(settings.pickupReminderHours) * 3600)
             guard fireDate > now else { continue }
             let override = overrides[tracked.id]
@@ -255,8 +255,7 @@ public enum NotificationPlanner {
                                       calendar: Calendar = .current) -> [LocalNotification] {
         guard settings.nearPickupReminderEnabled || settings.homeReminderEnabled else { return [] }
         let waiting = parcels.filter { tracked in
-            let parcel = tracked.parcel
-            guard !tracked.isFinished, !parcel.isOutgoing, parcel.status == .readyForPickup else { return false }
+            guard tracked.isWaitingForPickup else { return false }
             let profiles = resolver.profiles(for: tracked)
             if !profiles.isEmpty, !profiles.contains(where: \.isEnabled) { return false }
             return NotificationPolicy.isEnabled(override: overrides[tracked.id], profiles: profiles, settings: settings)

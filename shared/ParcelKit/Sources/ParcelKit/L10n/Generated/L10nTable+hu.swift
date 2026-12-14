@@ -200,6 +200,8 @@ Ciemny
 Sötét
 Co jest na liście
 Mi szerepel a listán
+Cofnij oznaczenie
+Jelölés visszavonása
 Czas na ekranie
 Képernyőidő
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Átvételre vár a depóban
 Czeka na pierwsze sprawdzenie
 Az első ellenőrzésre vár
+Czeka na potwierdzenie
+Megerősítésre vár
 Czeka od %@
 Átvételre vár %@ óta
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,8 @@ Czeka w: %@
 Itt vár: %@
 Czekam na świeży odczyt pozycji…
 Várakozás friss helyadatra…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Várjuk, hogy a futárcég megerősítse az átvételt. A jelölést visszavonhatja.
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 A DHL nem nyitotta ki a rekeszt%@. Használja az átvételi kódot az automata képernyőjén.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -778,6 +784,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Később beállíthatja, miről és mely számoknál kér értesítést.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 Az ORLEN Paczka nem fogadta el az SMS-kód kérését - ellenőrizze a telefonszámot
+ORLEN Paczka w App Store
+ORLEN Paczka az App Store-ban
 Obiektyw z USA
 Objektív az USA-ból
 Oceń aplikację
@@ -826,6 +834,8 @@ Odbiór
 Átvétel
 Odbiór od nadawcy
 Felvétel a feladótól
+Odbiór w aplikacji ORLEN Paczka
+Átvétel az ORLEN Paczka alkalmazással
 Odbiór własny w oddziale
 Személyes átvétel a depóban
 Odblokuj
@@ -854,6 +864,8 @@ Odebrana w punkcie
 Átvéve az átvételi ponton
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Átvéve. A csomag az előzményekbe kerül, és nem foglalja a helyet a listán.
+Odebrano · czeka na potwierdzenie
+Átvéve · megerősítésre vár
 Odległość od miejsca
 Távolság a helytől
 Odległość od punktu
@@ -922,6 +934,8 @@ Otwórz ustawienia systemu
 Rendszerbeállítások megnyitása
 Otwórz w Multi Parcels: %@
 Megnyitás a Multi Parcels appban: %@
+Oznacz jako odebraną
+Megjelölés átvettként
 Oznacz wszystkie jako przeczytane
 Összes megjelölése olvasottként
 Paczka
@@ -1166,6 +1180,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 A futárcég szerint túl messze van az automatától. Menjen közelebb, és próbálja újra.
 Przewoźników połączysz w zakładce Konta
 Futárcéget a Fiókok lapon társíthat
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+A csomagautomatánál válassza ki ezt a csomagot az ORLEN Paczka alkalmazásban, majd koppintson a „Távoli nyitás” gombra. Ehhez engedélyeznie kell a helyadatokhoz való hozzáférést.
 Przy wejściu do pasażu
 Az üzletsor bejáratánál
 Przybliż mapę

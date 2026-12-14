@@ -200,6 +200,8 @@ Ciemny
 Escuro
 Co jest na liście
 O que aparece na lista
+Cofnij oznaczenie
+Anular marcação
 Czas na ekranie
 Tempo no ecrã
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Aguarda recolha na delegação
 Czeka na pierwsze sprawdzenie
 A aguardar a primeira verificação
+Czeka na potwierdzenie
+A aguardar confirmação
 Czeka od %@
 À espera desde %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,8 @@ Czeka w: %@
 À espera em: %@
 Czekam na świeży odczyt pozycji…
 A aguardar uma nova leitura da posição…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+A transportadora ainda tem de confirmar a recolha. Pode anular a marcação.
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 A DHL não abriu o compartimento%@. Use o código de recolha no ecrã do cacifo.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -778,6 +784,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Mais tarde pode escolher sobre o que quer ser notificado e para que números.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 A ORLEN Paczka não aceitou o pedido de código SMS - verifique o número de telefone
+ORLEN Paczka w App Store
+ORLEN Paczka na App Store
 Obiektyw z USA
 Objetiva dos EUA
 Oceń aplikację
@@ -826,6 +834,8 @@ Odbiór
 Recolha
 Odbiór od nadawcy
 Recolha junto do remetente
+Odbiór w aplikacji ORLEN Paczka
+Recolha com ORLEN Paczka
 Odbiór własny w oddziale
 Recolha na delegação
 Odblokuj
@@ -854,6 +864,8 @@ Odebrana w punkcie
 Recolhida no ponto
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Recolhida. A encomenda passa para o histórico e deixa de ocupar espaço na lista.
+Odebrano · czeka na potwierdzenie
+Recolhida · a aguardar confirmação
 Odległość od miejsca
 Distância ao local
 Odległość od punktu
@@ -922,6 +934,8 @@ Otwórz ustawienia systemu
 Abrir definições do sistema
 Otwórz w Multi Parcels: %@
 Abrir no Multi Parcels: %@
+Oznacz jako odebraną
+Marcar como recolhida
 Oznacz wszystkie jako przeczytane
 Marcar tudo como lido
 Paczka
@@ -1166,6 +1180,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 A transportadora considera que está demasiado longe do cacifo. Aproxime-se e tente novamente.
 Przewoźników połączysz w zakładce Konta
 Pode ligar transportadoras no separador Contas
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Junto ao cacifo, selecione esta encomenda na aplicação ORLEN Paczka e toque em «Abrir à distância». É necessário permitir o acesso à localização.
 Przy wejściu do pasażu
 À entrada da galeria comercial
 Przybliż mapę

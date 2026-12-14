@@ -1049,7 +1049,15 @@
     "Regulamin dostawcy": "Умови користування сервісом постачальника",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Підтверджую, що знаю умови користування сервісом постачальника та маю право використовувати цей акаунт. Хочу підключити його до Multi Parcels.",
     "Przejdź do logowania": "Перейти до входу",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels працює незалежно від постачальника послуг. Перевірте, чи дозволяють умови користування автоматично отримувати дані."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels працює незалежно від постачальника послуг. Перевірте, чи дозволяють умови користування автоматично отримувати дані.",
+    "Cofnij oznaczenie": "Скасувати позначку",
+    "Czeka na potwierdzenie": "Очікуємо підтвердження",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "Чекаємо, поки перевізник підтвердить отримання посилки. Ви можете скасувати позначку.",
+    "ORLEN Paczka w App Store": "ORLEN Paczka в App Store",
+    "Odbiór w aplikacji ORLEN Paczka": "Отримання через ORLEN Paczka",
+    "Odebrano · czeka na potwierdzenie": "Отримано · очікуємо підтвердження",
+    "Oznacz jako odebraną": "Позначити як отриману",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Біля поштомата виберіть цю посилку в застосунку ORLEN Paczka й торкніться «Відкрити дистанційно». Потрібен доступ до геопозиції."
   },
   "plurals": {
     "accounts": {

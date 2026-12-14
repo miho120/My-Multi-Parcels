@@ -1049,7 +1049,15 @@
     "Regulamin dostawcy": "A szolgáltató felhasználási feltételei",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Megerősítem, hogy ismerem a szolgáltató felhasználási feltételeit, és jogosult vagyok a fiók használatára. Szeretném összekapcsolni ezt a fiókot a Multi Parcels alkalmazással.",
     "Przejdź do logowania": "Tovább a bejelentkezéshez",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "A Multi Parcels a szolgáltatótól függetlenül működik. Ellenőrizze, hogy a felhasználási feltételek engedélyezik-e az adatok automatikus lekérését."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "A Multi Parcels a szolgáltatótól függetlenül működik. Ellenőrizze, hogy a felhasználási feltételek engedélyezik-e az adatok automatikus lekérését.",
+    "Cofnij oznaczenie": "Jelölés visszavonása",
+    "Czeka na potwierdzenie": "Megerősítésre vár",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "Várjuk, hogy a futárcég megerősítse az átvételt. A jelölést visszavonhatja.",
+    "ORLEN Paczka w App Store": "ORLEN Paczka az App Store-ban",
+    "Odbiór w aplikacji ORLEN Paczka": "Átvétel az ORLEN Paczka alkalmazással",
+    "Odebrano · czeka na potwierdzenie": "Átvéve · megerősítésre vár",
+    "Oznacz jako odebraną": "Megjelölés átvettként",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "A csomagautomatánál válassza ki ezt a csomagot az ORLEN Paczka alkalmazásban, majd koppintson a „Távoli nyitás” gombra. Ehhez engedélyeznie kell a helyadatokhoz való hozzáférést."
   },
   "plurals": {
     "accounts": {

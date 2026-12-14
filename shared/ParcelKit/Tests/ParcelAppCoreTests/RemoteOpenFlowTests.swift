@@ -523,6 +523,21 @@ private struct FlowHarness {
         #expect(store.makeRemoteOpenFlow(for: "inpost:unknown") == nil)
     }
 
+    @Test func markingWhileWaitingForLocationBlocksAnAlreadyPresentedFlow() async throws {
+        let parcel = readyParcel()
+        let opener = FakeOpener(.inpost, parcels: [parcel])
+        let harness = Harness(providers: [opener])
+        let store = harness.makeStore()
+        try harness.addAccount(store, carrier: .inpost)
+        await store.refresh(reason: .manual)
+        let flow = try #require(store.makeRemoteOpenFlow(for: parcel.id))
+        store.setPickedUp(parcel.id, pickedUp: true)
+        await flow.open(fix: DeviceFix(location: locker, accuracy: 3, date: testNow))
+        #expect(flow.phase == .failed(RemoteOpenError.notAvailable("").description))
+        #expect(opener.steps.isEmpty)
+        #expect(store.makeRemoteOpenFlow(for: parcel.id) == nil)
+    }
+
     @Test func parcelWithoutConsentHasNoButton() async throws {
         let opener = FakeOpener(.inpost, parcels: [readyParcel(consent: nil)])
         let harness = Harness(providers: [opener])

@@ -8,6 +8,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -72,6 +73,33 @@ class ParcelUiTest {
         ui.onNodeWithTag("fullCode").assertIsDisplayed()
         ui.onAllNodesWithContentDescription("4 8 2 9 1 3").onLast().assertExists()
         ui.onAllNodesWithContentDescription(t("Kod QR", "QR code")).onLast().assertExists()
+    }
+
+    @Test fun markOrlenPickupFromLongPressAndUndoInDetails() {
+        val id = vm.snapshot.objects("parcels").first { it.optBoolean("orlenLocker") }.getString("id")
+        val mark = t("Oznacz jako odebraną", "Mark as collected")
+        val undo = t("Cofnij oznaczenie", "Undo collection")
+        val status = t("Odebrano · czeka na potwierdzenie", "Collected · awaiting confirmation")
+        fun waitForMark(pending: Boolean) = ui.waitUntil(15_000) {
+            !vm.busy && vm.snapshot.objects("parcels").any { it.optString("id") == id && it.optBoolean("isPickupPending") == pending }
+        }
+        ui.onNodeWithTag("parcelList").performScrollToNode(hasTestTag("parcel-$id"))
+        ui.onNodeWithTag("parcel-$id").performSemanticsAction(SemanticsActions.OnLongClick)
+        ui.awaitNode(hasText(mark) and isEnabled())
+        ui.onNodeWithText(mark).performClick()
+        waitForMark(true)
+        ui.onNodeWithTag("parcelList").performScrollToNode(hasTestTag("parcel-$id"))
+        ui.onNodeWithTag("parcel-$id").assertContentDescriptionContains(status, substring = true).performClick()
+        ui.awaitNode(hasText(undo) and isEnabled())
+        ui.onNodeWithTag("pickupCode").assertDoesNotExist()
+        ui.onNodeWithTag("orlenApp").assertDoesNotExist()
+        ui.onNodeWithTag("shareParcel").assertDoesNotExist()
+        ui.onNodeWithText(undo).performScrollTo().assertIsDisplayed().performClick()
+        waitForMark(false)
+        ui.awaitTag("pickupCode")
+        ui.onNodeWithTag("shareParcel").assertIsDisplayed()
+        ui.onNodeWithText(mark).assertHasClickAction().assertIsEnabled()
+        ui.onNodeWithTag("orlenApp").performScrollTo().assertIsDisplayed().assertHasClickAction()
     }
 
     @Test fun outgoingToSendFilterShowsOnlyParcelsReadyForDropOff() {

@@ -2,6 +2,28 @@ import SwiftUI
 import ParcelKit
 import ParcelAppCore
 
+/// Wspólna akcja listy i szczegółów. Dotyk jest sygnalizowany na ekranie nadrzędnym,
+/// bo oznaczenie może natychmiast przenieść paczkę poza bieżący filtr.
+struct PickupMarkButton: View {
+    @Environment(AppStore.self) private var store
+    @Environment(\.motionEnabled) private var motionEnabled
+    let parcelID: String
+    let pending: Bool
+    @Binding var changeCount: Int
+
+    var body: some View {
+        Button {
+            withMotion(motionEnabled) {
+                store.setPickedUp(parcelID, pickedUp: !pending)
+            }
+            changeCount += 1
+        } label: {
+            Label(pending ? L("Cofnij oznaczenie") : L("Oznacz jako odebraną"),
+                  systemImage: pending ? "arrow.uturn.backward" : "checkmark.circle")
+        }
+    }
+}
+
 /// Ekran główny: lista paczek ze skórkami przewoźników, filtrami, sortowaniem i grupowaniem.
 struct ParcelListScreen: View {
     @Environment(AppStore.self) private var store
@@ -13,6 +35,7 @@ struct ParcelListScreen: View {
     @State private var searchText: String = ""
     @State private var renameTarget: ParcelRowModel?
     @State private var shareTarget: ShareTarget?
+    @State private var pickupChangeCount = 0
     @State private var refresher = PullRefreshModel()
     @State private var columns: NavigationSplitViewVisibility = .all
 
@@ -48,6 +71,7 @@ struct ParcelListScreen: View {
                 }
             }
         }
+        .selectionHaptics(trigger: pickupChangeCount)
         .modifier(ReviewAfterDelivery(isBusy: renameTarget != nil || shareTarget != nil || !searchText.isEmpty))
         .sheet(isPresented: $router.showsAddParcel) {
             AddParcelSheet()
@@ -189,12 +213,16 @@ struct ParcelListScreen: View {
         }
         .swipeActions(edge: .leading, allowsFullSwipe: false) {
             if !voiceOver {
+                if row.canMarkPickedUp || row.isPickupPending {
+                    PickupMarkButton(parcelID: row.id, pending: row.isPickupPending, changeCount: $pickupChangeCount)
+                        .tint(DS.accentFill)
+                }
                 Button {
                     renameTarget = row
                 } label: {
                     Label(L("Nazwa"), systemImage: "pencil")
                 }
-                .tint(DS.accentFill)
+                .tint(row.canMarkPickedUp || row.isPickupPending ? DS.text3 : DS.accentFill)
             }
         }
         .contextMenu {
@@ -204,10 +232,15 @@ struct ParcelListScreen: View {
 
     @ViewBuilder
     private func rowMenu(_ row: ParcelRowModel) -> some View {
-        Button {
-            shareTarget = ShareTarget(id: row.id)
-        } label: {
-            Label(L("Udostępnij paczkę"), systemImage: "square.and.arrow.up")
+        if row.canMarkPickedUp || row.isPickupPending {
+            PickupMarkButton(parcelID: row.id, pending: row.isPickupPending, changeCount: $pickupChangeCount)
+        }
+        if !row.isPickupPending {
+            Button {
+                shareTarget = ShareTarget(id: row.id)
+            } label: {
+                Label(L("Udostępnij paczkę"), systemImage: "square.and.arrow.up")
+            }
         }
         Button {
             renameTarget = row
@@ -224,7 +257,7 @@ struct ParcelListScreen: View {
         } label: {
             Label(L("Kopiuj numer przesyłki"), systemImage: "doc.on.doc")
         }
-        if let code = row.pickupCode {
+        if !row.isPickupPending, let code = row.pickupCode {
             Button {
                 AppClipboard.copy(code)
             } label: {

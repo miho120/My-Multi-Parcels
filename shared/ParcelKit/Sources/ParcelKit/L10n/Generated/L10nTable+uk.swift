@@ -200,6 +200,8 @@ Ciemny
 Темна
 Co jest na liście
 Що є у списку
+Cofnij oznaczenie
+Скасувати позначку
 Czas na ekranie
 Час на екрані
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Чекає на отримання у відділенні
 Czeka na pierwsze sprawdzenie
 Чекає на першу перевірку
+Czeka na potwierdzenie
+Очікуємо підтвердження
 Czeka od %@
 Чекає від %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,8 @@ Czeka w: %@
 Чекає в пункті: %@
 Czekam na świeży odczyt pozycji…
 Очікуємо свіжі дані геолокації…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Чекаємо, поки перевізник підтвердить отримання посилки. Ви можете скасувати позначку.
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL не відкрив комірку%@. Введіть код отримання на екрані поштомата.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -778,6 +784,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Про що й для яких номерів сповіщати, можна налаштувати пізніше.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka не прийняв запит на SMS-код, перевірте номер телефону
+ORLEN Paczka w App Store
+ORLEN Paczka в App Store
 Obiektyw z USA
 Обʼєктив зі США
 Oceń aplikację
@@ -826,6 +834,8 @@ Odbiór
 Отримання
 Odbiór od nadawcy
 Забір у відправника
+Odbiór w aplikacji ORLEN Paczka
+Отримання через ORLEN Paczka
 Odbiór własny w oddziale
 Самовивіз із відділення
 Odblokuj
@@ -854,6 +864,8 @@ Odebrana w punkcie
 Отримана в пункті
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Отримана. Посилка переходить до історії й не захаращує список.
+Odebrano · czeka na potwierdzenie
+Отримано · очікуємо підтвердження
 Odległość od miejsca
 Відстань від місця
 Odległość od punktu
@@ -922,6 +934,8 @@ Otwórz ustawienia systemu
 Відкрити Параметри системи
 Otwórz w Multi Parcels: %@
 Відкрити в Multi Parcels: %@
+Oznacz jako odebraną
+Позначити як отриману
 Oznacz wszystkie jako przeczytane
 Позначити всі як прочитані
 Paczka
@@ -1166,6 +1180,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 Перевізник вважає, що ви надто далеко від поштомата. Підійдіть ближче і спробуйте ще раз.
 Przewoźników połączysz w zakładce Konta
 Перевізників можна підключити на вкладці «Акаунти»
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Біля поштомата виберіть цю посилку в застосунку ORLEN Paczka й торкніться «Відкрити дистанційно». Потрібен доступ до геопозиції.
 Przy wejściu do pasażu
 Біля входу до пасажу
 Przybliż mapę

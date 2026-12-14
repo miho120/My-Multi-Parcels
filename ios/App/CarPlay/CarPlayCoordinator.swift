@@ -205,7 +205,17 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
 
     private func renderDetail() {
         guard let template = detailTemplate, let id = detailID else { return }
-        if let message {
+        // Odbiór można oznaczyć na telefonie, gdy karta w samochodzie jest już otwarta.
+        // Przerywamy oczekiwanie na GPS, ale nie obsługę drzwiczek po wysłaniu polecenia.
+        if store.tracked(id)?.isPickupPending == true, flow == nil || flow?.phase == .ready {
+            flow = nil
+            message = nil
+            if !isPresenting, interface.modal is CPAlertTemplate {
+                interface.dismissModal()
+            }
+            template.items = [CPInformationItem(title: nil, detail: L("Odebrano · czeka na potwierdzenie"))]
+            template.actions = []
+        } else if let message {
             template.items = [CPInformationItem(title: nil, detail: message)]
             template.actions = [backButton(L("Wróć"))]
         } else if let flow {
@@ -299,7 +309,7 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
 
     private func confirmOpening(_ detail: CarPlayDetail) {
         // Naraz może być pokazane jedno okno; drugie (szybkie podwójne naciśnięcie) skończyłoby się wyjątkiem.
-        guard !isPresenting, interface.modal == nil else { return }
+        guard !isPresenting, interface.modal == nil, store.tracked(detail.id)?.isPickupPending != true else { return }
         let id: String = detail.id
         let open = CPAlertAction(title: CarPlayModel.openTitle, style: .default) { [weak self] _ in
             self?.closeConfirmation(thenOpen: id)
@@ -333,7 +343,7 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
     }
 
     private func startOpening(_ id: String) {
-        guard detailID == id, flow == nil else { return }
+        guard detailID == id, flow == nil, store.tracked(id)?.isPickupPending != true else { return }
         // Te same warunki co w telefonie: odblokowana aplikacja i paczka, którą przewoźnik pozwala tak odebrać.
         guard !session.lock.isLocked, store.canOpenRemotely(id), let created = store.makeRemoteOpenFlow(for: id) else {
             message = L("Tej skrytki nie da się teraz otworzyć z aplikacji. Użyj kodu odbioru na ekranie automatu.")
@@ -386,18 +396,19 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
     }
 
     private func actions(for flow: RemoteOpenFlow) -> [CPTextButton] {
+        let canReopen = flow.canReopen && store.tracked(flow.parcelID)?.isPickupPending != true
         switch flow.phase {
         case .ready, .sending, .waitingForDoor, .checkingClosed:
             return []
         case .open:
             var buttons: [CPTextButton] = [closedButton(L("Skrytka zamknięta"))]
-            if flow.canReopen {
+            if canReopen {
                 buttons.append(reopenButton())
             }
             return buttons
         case .notClosed:
             var buttons: [CPTextButton] = [closedButton(L("Sprawdź ponownie"))]
-            if flow.canReopen {
+            if canReopen {
                 buttons.append(reopenButton())
             }
             return buttons
@@ -424,7 +435,7 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
             guard let coordinator = self, let current = coordinator.flow else { return }
             Task { @MainActor in
                 let fix: DeviceFix? = await coordinator.location.currentFix(accuracy: RemoteOpenPolicy.maxAccuracy, timeout: 12)
-                guard coordinator.flow === current else { return }
+                guard coordinator.flow === current, coordinator.store.tracked(current.parcelID)?.isPickupPending != true else { return }
                 await current.reopen(fix: fix)
             }
         }

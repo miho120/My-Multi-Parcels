@@ -1049,7 +1049,15 @@
     "Regulamin dostawcy": "Provider’s terms",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "I confirm I have read the provider’s terms and am entitled to use this account. I want to connect it to Multi Parcels.",
     "Przejdź do logowania": "Continue to sign in",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels operates independently of the provider. Check whether the provider’s terms allow automated access to parcel data."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels operates independently of the provider. Check whether the provider’s terms allow automated access to parcel data.",
+    "Cofnij oznaczenie": "Undo collection",
+    "Czeka na potwierdzenie": "Awaiting confirmation",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "Waiting for the carrier to confirm collection. You can undo this mark.",
+    "ORLEN Paczka w App Store": "ORLEN Paczka on the App Store",
+    "Odbiór w aplikacji ORLEN Paczka": "Collect with ORLEN Paczka",
+    "Odebrano · czeka na potwierdzenie": "Collected · awaiting confirmation",
+    "Oznacz jako odebraną": "Mark as collected",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "At the locker, select this parcel in ORLEN Paczka and tap “Open remotely”. Location access is required."
   },
   "plurals": {
     "accounts": {

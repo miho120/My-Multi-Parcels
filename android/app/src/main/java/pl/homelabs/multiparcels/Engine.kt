@@ -36,14 +36,14 @@ fun JSONObject.strings(key: String): List<String> {
     return (0 until items.length()).map { items.optString(it) }
 }
 
-/** Only parcels from enabled profiles are eligible for display outside the app. */
+/** Widgets and Android Auto only show incoming parcels that still need attention. */
 internal fun JSONObject.visibleIncoming(): List<JSONObject> {
     if (optBoolean("demo")) return emptyList()
     val profiles = objects("profiles").filter { it.optBoolean("canUse") && it.optBoolean("isEnabled") }
         .map { it.optString("id") }.toSet()
     return objects("parcels").filter { parcel ->
         val owner = parcel.optString("profileID")
-        parcel.optString("direction") == "incoming" && !parcel.optBoolean("hidden", true) &&
+        parcel.optString("direction") == "incoming" && !parcel.optBoolean("hidden", true) && !parcel.optBoolean("isPickupPending") &&
             (owner.isBlank() || owner in profiles || parcel.objects("tags").any { it.optString("id") in profiles })
     }
 }
@@ -94,7 +94,7 @@ class ParcelApplication : Application() {
     val data = MutableStateFlow(JSONObject())
     private var initialized = false
     private var unsavedState: String? = null
-    private val alerts by lazy { Alerts(this) }
+    internal val alerts by lazy { Alerts(this) }
 
     override fun onCreate() {
         super.onCreate()

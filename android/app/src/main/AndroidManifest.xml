@@ -12,6 +12,9 @@
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <uses-feature android:name="android.hardware.camera.any" android:required="false"/>
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+    <queries>
+        <package android:name="pl.orlen.paczka"/>
+    </queries>
     <application android:name=".ParcelApplication" android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher" android:theme="@style/ParcelTheme"
         android:usesCleartextTraffic="false" android:allowBackup="false" android:fullBackupContent="false"

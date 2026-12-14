@@ -138,15 +138,18 @@ struct Snapshot {
         var object: Object = [
             "id": record.id, "carrier": row.carrier.rawValue, "carrierName": row.carrier.displayName,
             "title": row.title, "number": row.trackingNumber, "status": row.status.rawValue,
-            "statusText": HistoryText.rowLabel(record.parcel, fallback: row.statusText), "direction": row.direction.rawValue, "stage": row.stage,
+            "statusText": row.isPickupPending ? row.statusText : HistoryText.rowLabel(record.parcel, fallback: row.statusText),
+            "isPickupPending": row.isPickupPending, "canMarkPickedUp": row.canMarkPickedUp,
+            "direction": row.direction.rawValue, "stage": row.stage,
             "manual": detail.isManual, "hidden": detail.isHidden, "unread": row.isUnread,
             "urgent": row.isUrgent, "notifications": detail.notifications.rawValue,
             "tags": row.tags.map { ["id": $0.id, "name": $0.name, "colorHex": $0.colorHex] },
             "codeLabel": detail.codeLabel, "canOpen": detail.canOpenRemotely,
+            "orlenLocker": detail.orlenLocker,
             "needsCarrierSite": detail.needsCarrierSite,
             "facts": detail.facts.map { ["label": $0.label, "value": $0.value] },
             "timeline": zip(detail.timeline, record.parcel.events).map { history($0, event: $1, carrier: row.carrier) },
-            "route": (detail.route?.stops ?? []).map(stop),
+            "route": row.isPickupPending ? [] : (detail.route?.stops ?? []).map(stop),
         ]
         object["profileID"] = store.manualParcel(record.id)?.profileID ?? row.tags.first?.id
         if row.direction == .incoming { object["recipient"] = row.recipient }
@@ -164,7 +167,7 @@ struct Snapshot {
         object["lat"] = detail.pickupPoint?.location?.latitude
         object["lon"] = detail.pickupPoint?.location?.longitude
         object["hint"] = detail.pickupPoint?.hint
-        if store.settings.showMap, !store.isDemo {
+        if !row.isPickupPending, store.settings.showMap, !store.isDemo {
             let pending = RouteBuilder.placesToLocate(for: record.parcel, places: store.placeBook, now: store.deps.now())
             let queries = pending.filter(\.isCityQuery).map(\.query)
             if !queries.isEmpty { object["routeQueries"] = queries }

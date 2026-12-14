@@ -1049,7 +1049,15 @@
     "Regulamin dostawcy": "Pakalpojuma sniedzēja lietošanas noteikumi",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Apliecinu, ka pārzinu pakalpojuma sniedzēja lietošanas noteikumus un man ir tiesības izmantot šo kontu. Vēlos to piesaistīt lietotnei Multi Parcels.",
     "Przejdź do logowania": "Pāriet uz pierakstīšanos",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels darbojas neatkarīgi no pakalpojuma sniedzēja. Pārbaudiet, vai lietošanas noteikumi atļauj automātisku datu iegūšanu."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels darbojas neatkarīgi no pakalpojuma sniedzēja. Pārbaudiet, vai lietošanas noteikumi atļauj automātisku datu iegūšanu.",
+    "Cofnij oznaczenie": "Atcelt atzīmi",
+    "Czeka na potwierdzenie": "Gaida apstiprinājumu",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "Gaidām, kad pārvadātājs apstiprinās pakas saņemšanu. Atzīmi varat atcelt.",
+    "ORLEN Paczka w App Store": "ORLEN Paczka veikalā App Store",
+    "Odbiór w aplikacji ORLEN Paczka": "Saņemšana lietotnē ORLEN Paczka",
+    "Odebrano · czeka na potwierdzenie": "Saņemta · gaida apstiprinājumu",
+    "Oznacz jako odebraną": "Atzīmēt kā saņemtu",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Pie pakomāta lietotnē ORLEN Paczka izvēlieties šo paku un pieskarieties pogai “Atvērt attālināti”. Nepieciešama piekļuve atrašanās vietas datiem."
   },
   "plurals": {
     "accounts": {

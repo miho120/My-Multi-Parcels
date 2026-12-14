@@ -1049,7 +1049,15 @@
     "Regulamin dostawcy": "Condições de utilização do prestador de serviços",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Confirmo que conheço as condições de utilização do prestador de serviços e que tenho o direito de utilizar esta conta. Quero associá-la ao Multi Parcels.",
     "Przejdź do logowania": "Avançar para o início de sessão",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "O Multi Parcels funciona de forma independente do prestador de serviços. Verifique se as condições de utilização permitem a obtenção automática de dados."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "O Multi Parcels funciona de forma independente do prestador de serviços. Verifique se as condições de utilização permitem a obtenção automática de dados.",
+    "Cofnij oznaczenie": "Anular marcação",
+    "Czeka na potwierdzenie": "A aguardar confirmação",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "A transportadora ainda tem de confirmar a recolha. Pode anular a marcação.",
+    "ORLEN Paczka w App Store": "ORLEN Paczka na App Store",
+    "Odbiór w aplikacji ORLEN Paczka": "Recolha com ORLEN Paczka",
+    "Odebrano · czeka na potwierdzenie": "Recolhida · a aguardar confirmação",
+    "Oznacz jako odebraną": "Marcar como recolhida",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Junto ao cacifo, selecione esta encomenda na aplicação ORLEN Paczka e toque em «Abrir à distância». É necessário permitir o acesso à localização."
   },
   "plurals": {
     "accounts": {

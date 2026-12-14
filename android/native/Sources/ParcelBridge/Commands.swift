@@ -73,6 +73,11 @@ extension AndroidSession {
         case "assign": store.assignManualParcel(id, toProfile: store.profile(args.string("profileID"))?.id)
         case "rename": store.rename(id, to: name)
         case "hide": store.setHidden(id, args.bool("hidden"))
+        case "pickedUp":
+            guard let pickedUp = args["pickedUp"] as? Bool else { throw BridgeError.invalid }
+            // A stale sheet must never hide an active locker before the door is closed.
+            if let locker, locker.parcelID == id, locker.blocksDismissal || locker.phase == .notClosed { break }
+            store.setPickedUp(id, pickedUp: pickedUp)
         case "parcelNotifications":
             guard let mode = NotificationMode(rawValue: args.string("notifications")) else { throw BridgeError.invalid }
             store.setParcelNotifications(id, mode)

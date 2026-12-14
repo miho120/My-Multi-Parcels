@@ -200,6 +200,8 @@ Ciemny
 Tumma
 Co jest na liście
 Mitä listalla näkyy
+Cofnij oznaczenie
+Poista merkintä
 Czas na ekranie
 Ruutuaika
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Odottaa noutoa terminaalissa
 Czeka na pierwsze sprawdzenie
 Odottaa ensimmäistä tarkistusta
+Czeka na potwierdzenie
+Odottaa vahvistusta
 Czeka od %@
 Odottaa noutoa, saapui %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,8 @@ Czeka w: %@
 Odottaa noutoa: %@
 Czekam na świeży odczyt pozycji…
 Odotetaan tuoretta sijaintilukemaa…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Odotamme kuljetusyhtiön vahvistusta noudosta. Voit poistaa merkinnän.
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL ei avannut lokeroa%@. Käytä noutokoodia automaatin näytöllä.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -778,6 +784,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Voit valita myöhemmin, mistä ja minkä numeroiden osalta saat ilmoituksia.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka ei hyväksynyt SMS-koodin pyyntöä - tarkista puhelinnumero
+ORLEN Paczka w App Store
+ORLEN Paczka – App Store
 Obiektyw z USA
 Objektiivi USA:sta
 Oceń aplikację
@@ -826,6 +834,8 @@ Odbiór
 Nouto
 Odbiór od nadawcy
 Nouto lähettäjältä
+Odbiór w aplikacji ORLEN Paczka
+Nouto ORLEN Paczka -sovelluksella
 Odbiór własny w oddziale
 Nouto terminaalista
 Odblokuj
@@ -854,6 +864,8 @@ Odebrana w punkcie
 Noudettu noutopisteestä
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Noudettu. Paketti siirtyy historiaan eikä jää listalle turhaan.
+Odebrano · czeka na potwierdzenie
+Noudettu · odottaa vahvistusta
 Odległość od miejsca
 Etäisyys paikasta
 Odległość od punktu
@@ -922,6 +934,8 @@ Otwórz ustawienia systemu
 Avaa järjestelmän asetukset
 Otwórz w Multi Parcels: %@
 Avaa Multi Parcels -sovelluksessa: %@
+Oznacz jako odebraną
+Merkitse noudetuksi
 Oznacz wszystkie jako przeczytane
 Merkitse kaikki luetuiksi
 Paczka
@@ -1166,6 +1180,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 Kuljetusyhtiön mukaan olet liian kaukana automaatista. Mene lähemmäs ja yritä uudelleen.
 Przewoźników połączysz w zakładce Konta
 Kuljetusyhtiöt voit yhdistää Tilit-välilehdellä
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Valitse pakettiautomaatilla tämä paketti ORLEN Paczka -sovelluksessa ja napauta ”Avaa etänä”. Sovellus tarvitsee pääsyn sijaintitietoihisi.
 Przy wejściu do pasażu
 Kauppakeskuksen sisäänkäynnillä
 Przybliż mapę

@@ -1049,7 +1049,15 @@
     "Regulamin dostawcy": "Όροι χρήσης του παρόχου",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Επιβεβαιώνω ότι γνωρίζω τους όρους χρήσης του παρόχου και έχω δικαίωμα να χρησιμοποιώ αυτόν τον λογαριασμό. Θέλω να τον συνδέσω με το Multi Parcels.",
     "Przejdź do logowania": "Μετάβαση στη σύνδεση",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Το Multi Parcels λειτουργεί ανεξάρτητα από τον πάροχο. Ελέγξτε αν οι όροι χρήσης επιτρέπουν την αυτόματη άντληση δεδομένων."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Το Multi Parcels λειτουργεί ανεξάρτητα από τον πάροχο. Ελέγξτε αν οι όροι χρήσης επιτρέπουν την αυτόματη άντληση δεδομένων.",
+    "Cofnij oznaczenie": "Αναίρεση σήμανσης",
+    "Czeka na potwierdzenie": "Εκκρεμεί επιβεβαίωση",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "Περιμένουμε να επιβεβαιώσει ο μεταφορέας την παραλαβή. Μπορείτε να αναιρέσετε τη σήμανση.",
+    "ORLEN Paczka w App Store": "ORLEN Paczka στο App Store",
+    "Odbiór w aplikacji ORLEN Paczka": "Παραλαβή με το ORLEN Paczka",
+    "Odebrano · czeka na potwierdzenie": "Παραλήφθηκε · εκκρεμεί επιβεβαίωση",
+    "Oznacz jako odebraną": "Σήμανση ως παραληφθέν",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Όταν φτάσετε στο locker, επιλέξτε αυτό το δέμα στην εφαρμογή ORLEN Paczka και πατήστε «Άνοιγμα εξ αποστάσεως». Απαιτείται πρόσβαση στην τοποθεσία σας."
   },
   "plurals": {
     "accounts": {

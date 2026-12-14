@@ -323,7 +323,7 @@ public final class AppStore {
         let settings = self.settings
         let now = deps.now()
         return parcels.filter { tracked in
-            guard tracked.accountIDs.contains(accountID), !tracked.isFinished else { return false }
+            guard tracked.accountIDs.contains(accountID), !tracked.isFinished, !tracked.isPickupPending else { return false }
             if settings.countHiddenInNumbers {
                 return true
             }
@@ -547,6 +547,18 @@ public final class AppStore {
         updateOverride(id) { $0.isHidden = hidden }
     }
 
+    /// Oznaczenie na tym urządzeniu. Przewoźnik potwierdzi odbiór przy synchronizacji.
+    public func setPickedUp(_ id: String, pickedUp: Bool) {
+        guard let index = parcels.firstIndex(where: { $0.id == id }),
+              pickedUp ? parcels[index].canMarkPickedUp : parcels[index].isPickupPending else { return }
+        let now = deps.now()
+        parcels[index].markedPickedUpAt = pickedUp ? now : nil
+        parcels[index].seenAt = now
+        saveParcels()
+        rebuild()
+        Task { await self.updateRemindersAndBadge() }
+    }
+
     public func setParcelNotifications(_ id: String, _ mode: NotificationMode) {
         updateOverride(id) { $0.notifications = mode }
     }
@@ -640,7 +652,7 @@ public final class AppStore {
 
     /// Stan paczki do przekazania innej osobie (AirDrop, komunikator, SMS, kod QR).
     public func sharedParcel(_ id: String, options: ParcelShareOptions = ParcelShareOptions()) -> SharedParcel? {
-        guard let record = tracked(id) else { return nil }
+        guard let record = tracked(id), !record.isPickupPending else { return nil }
         let parcel = record.parcel
         let name = overridesByID[id]?.customName?.nilIfBlank ?? parcel.carrierTitle?.nilIfBlank
         // Numer telefonu, do którego paczka jest przypisana u udostępniającego; cudzego numeru nie przekazujemy dalej.
@@ -668,9 +680,11 @@ public final class AppStore {
         let snapshot = shared.makeParcel()
         let result: SharedImportResult
         if let index = parcels.firstIndex(where: { $0.id == id }) {
-            parcels[index].parcel = ParcelMerger.applyingShared(snapshot, to: parcels[index].parcel)
+            let previous = parcels[index].parcel
+            parcels[index].parcel = ParcelMerger.applyingShared(snapshot, to: previous)
             parcels[index].isManual = true
             parcels[index].goneAt = nil
+            parcels[index].reconcilePickupMark(previous: previous)
             parcels[index].changedAt = now
             result = .updated(id)
         } else {

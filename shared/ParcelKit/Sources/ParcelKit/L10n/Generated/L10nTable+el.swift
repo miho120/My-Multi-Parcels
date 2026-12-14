@@ -200,6 +200,8 @@ Ciemny
 Σκούρο
 Co jest na liście
 Τι εμφανίζεται στη λίστα
+Cofnij oznaczenie
+Αναίρεση σήμανσης
 Czas na ekranie
 Χρόνος στην οθόνη
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Περιμένει παραλαβή στο κατάστημα
 Czeka na pierwsze sprawdzenie
 Αναμονή για τον πρώτο έλεγχο
+Czeka na potwierdzenie
+Εκκρεμεί επιβεβαίωση
 Czeka od %@
 Περιμένει από %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,8 @@ Czeka w: %@
 Περιμένει σε: %@
 Czekam na świeży odczyt pozycji…
 Αναμονή για νέα μέτρηση θέσης…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Περιμένουμε να επιβεβαιώσει ο μεταφορέας την παραλαβή. Μπορείτε να αναιρέσετε τη σήμανση.
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 Η DHL δεν άνοιξε τη θυρίδα%@. Χρησιμοποιήστε τον κωδικό παραλαβής στην οθόνη του locker.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -778,6 +784,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Αργότερα ορίζετε για τι και για ποιους αριθμούς θα λαμβάνετε γνωστοποιήσεις.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 Η ORLEN Paczka δεν δέχτηκε το αίτημα για κωδικό SMS - ελέγξτε τον αριθμό τηλεφώνου
+ORLEN Paczka w App Store
+ORLEN Paczka στο App Store
 Obiektyw z USA
 Φακός από ΗΠΑ
 Oceń aplikację
@@ -826,6 +834,8 @@ Odbiór
 Παραλαβή
 Odbiór od nadawcy
 Παραλαβή από τον αποστολέα
+Odbiór w aplikacji ORLEN Paczka
+Παραλαβή με το ORLEN Paczka
 Odbiór własny w oddziale
 Παραλαβή από το κατάστημα
 Odblokuj
@@ -854,6 +864,8 @@ Odebrana w punkcie
 Παραλήφθηκε από το σημείο
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Παραλήφθηκε. Το δέμα περνά στο ιστορικό και δεν γεμίζει τη λίστα.
+Odebrano · czeka na potwierdzenie
+Παραλήφθηκε · εκκρεμεί επιβεβαίωση
 Odległość od miejsca
 Απόσταση από την τοποθεσία
 Odległość od punktu
@@ -922,6 +934,8 @@ Otwórz ustawienia systemu
 Άνοιγμα ρυθμίσεων συστήματος
 Otwórz w Multi Parcels: %@
 Άνοιγμα στο Multi Parcels: %@
+Oznacz jako odebraną
+Σήμανση ως παραληφθέν
 Oznacz wszystkie jako przeczytane
 Σήμανση όλων ως αναγνωσμένων
 Paczka
@@ -1166,6 +1180,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 Ο μεταφορέας θεωρεί ότι είστε πολύ μακριά από το locker. Πλησιάστε και δοκιμάστε ξανά.
 Przewoźników połączysz w zakładce Konta
 Συνδέστε μεταφορείς από την καρτέλα Λογαριασμοί
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Όταν φτάσετε στο locker, επιλέξτε αυτό το δέμα στην εφαρμογή ORLEN Paczka και πατήστε «Άνοιγμα εξ αποστάσεως». Απαιτείται πρόσβαση στην τοποθεσία σας.
 Przy wejściu do pasażu
 Στην είσοδο της στοάς
 Przybliż mapę
