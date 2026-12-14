@@ -68,6 +68,17 @@ jobs:
           sudo chmod 666 /dev/kvm
           image="system-images;android-$API;google_apis;x86_64"
           sdkmanager "emulator" "$image"
+          # API 36 reserves at least 7.2 GiB for userdata regardless of the
+          # configured AVD size. This ephemeral job only runs prebuilt APKs.
+          if [[ "$RUNNER_ENVIRONMENT" == github-hosted && $(df -Pm "$HOME" | awk 'NR == 2 {print $4}') -lt 8500 ]]; then
+            for ndk in "$ANDROID_HOME"/ndk/*; do
+              if [[ -d "$ndk" && ${ndk##*/} =~ ^[0-9]+(\.[0-9]+)+$ ]]; then
+                sdkmanager --uninstall "ndk;${ndk##*/}"
+                break
+              fi
+            done
+            df -h "$HOME"
+          fi
           export ANDROID_USER_HOME="$HOME/.android"
           export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
           export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
