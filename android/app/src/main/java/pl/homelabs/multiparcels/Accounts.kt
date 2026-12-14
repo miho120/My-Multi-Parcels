@@ -205,7 +205,7 @@ private fun ProfileCard(
                     else t("Dodaj przewoźnika", "Add carrier")
                 TextButton(onClick = connect,
                     modifier = Modifier.padding(horizontal = 8.dp).fillMaxWidth().heightIn(min = 52.dp)
-                        .testTag("connectCarrier"),
+                        .testTag("connectCarrier-$id"),
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp)
                 ) {
                     Icon(Icons.Rounded.Add, null, Modifier.width(36.dp))

@@ -53,7 +53,7 @@ class AccountTest {
                 vm.tab = 1
             }
         }
-        ui.waitUntil(20_000) { vm.demo && vm.tab == 1 }
+        ui.waitUntil(20_000) { vm.demo && vm.tab == 1 && !vm.onboarding && !vm.busy }
         ui.waitForIdle()
     }
 
@@ -80,14 +80,24 @@ class AccountTest {
         assertTrue(vm.demo)
     }
 
+    private fun openPrivateCarrierPicker() {
+        val id = ui.runOnIdle {
+            vm.snapshot.objects("profiles").single { it.optString("phone") == "600100200" }.getString("id")
+        }
+        val button = "connectCarrier-$id"
+        ui.onNodeWithTag("profiles").performScrollToNode(hasTestTag(button))
+        ui.onNodeWithTag(button).performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
+        ui.awaitTag("connect-dhl")
+    }
+
     @Test fun carrierHelpExplainsRegistrationAndLeavesThePickerOpen() {
-        ui.onNodeWithTag("profiles").performScrollToIndex(1)
-        ui.onAllNodesWithTag("connectCarrier").onFirst().performClick()
+        openPrivateCarrierPicker()
         ui.onNodeWithText(t("Jak połączyć konto?", "How do I connect an account?")).performScrollTo().performClick()
         val registration = t(
             "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.",
             "No account yet? Create one in the carrier’s app or on their website. You may need to verify your phone number the first time you sign in."
         )
+        ui.awaitNode(hasText(registration), unmerged = true)
         ui.onNodeWithText(registration, useUnmergedTree = true).assertExists()
         ui.onNodeWithText(t("Gotowe", "Done")).performClick()
         ui.onNodeWithText(registration, useUnmergedTree = true).assertDoesNotExist()
@@ -96,13 +106,13 @@ class AccountTest {
     }
 
     @Test fun choosingAnSmsCarrierInDemoDoesNotOfferToSendRealMessages() {
-        ui.onNodeWithTag("profiles").performScrollToIndex(1)
-        ui.onAllNodesWithTag("connectCarrier").onFirst().performClick()
+        openPrivateCarrierPicker()
         // The first demo number is already connected to DPD but not to DHL.
         ui.onNodeWithTag("connect-dpd").assertDoesNotExist()
         ui.onNodeWithTag("connect-dhl").performScrollTo().performClick()
-        ui.onNodeWithText(t("Tryb demonstracyjny — brak połączeń sieciowych", "Demo mode. No network connections."))
-            .assertIsDisplayed()
+        val demo = t("Tryb demonstracyjny — brak połączeń sieciowych", "Demo mode. No network connections.")
+        ui.awaitNode(hasText(demo))
+        ui.onNodeWithText(demo).assertIsDisplayed()
         ui.onNodeWithText(t("Wyślij kod SMS", "Send SMS code")).assertDoesNotExist()
         ui.onNodeWithTag("smsCode").assertDoesNotExist()
     }

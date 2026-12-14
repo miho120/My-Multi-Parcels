@@ -117,7 +117,10 @@ class CarrierGridTest {
                 }
             }
         }
+        ui.awaitTag("carrier-orlen")
         ui.onNodeWithTag("carrier-orlen").performScrollTo().assertIsSelected()
-        ui.onNodeWithTag("carrier-other").performScrollTo().assertIsDisplayed().performClick().assertIsSelected()
+        ui.onNodeWithTag("carrier-other").performScrollTo().assertIsDisplayed().performClick()
+        ui.awaitNode(hasTestTag("carrier-other") and isSelected())
+        ui.onNodeWithTag("carrier-other").assertIsSelected()
     }
 }
