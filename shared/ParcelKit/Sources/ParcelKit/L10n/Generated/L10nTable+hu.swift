@@ -284,6 +284,8 @@ Dodaj swój numer telefonu
 Adja hozzá a telefonszámát
 Dodana ręcznie
 Kézzel hozzáadva
+Dokończ konfigurację konta na mojdhl.pl dla tego numeru, a potem wróć do aplikacji i ponownie poproś o kod SMS.
+Fejezze be az ehhez a számhoz tartozó fiók beállítását a mojdhl.pl oldalon. Ezután térjen vissza az alkalmazásba, és kérjen újra SMS-kódot.
 Dokumenty od księgowej
 Iratok a könyvelőtől
 Dom
@@ -676,6 +678,8 @@ Nie udało się sprawdzić drzwiczek: %@
 Nem sikerült ellenőrizni az ajtót: %@
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Nem sikerült meghatározni a helyzetet. Próbálja újra ablakhoz közelebb, vagy írja be a címet.
+Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
+Nem sikerült bejelentkezni a DHL-fiókba. Ellenőrizze a telefonszámát a mojdhl.pl oldalon, és próbálja újra később.
 Nie udało się zapisać pliku: %@
 Nem sikerült menteni a fájlt: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.

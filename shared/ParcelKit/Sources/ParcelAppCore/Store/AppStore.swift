@@ -161,6 +161,9 @@ public final class AppStore {
     }
 
     @ObservationIgnored public let deps: AppDependencies
+    // „Sprawdź teraz” i pełna synchronizacja tworzą osobne konteksty. Rotującego
+    // tokenu DPD nie można użyć jednocześnie w obu dla tego samego konta.
+    @ObservationIgnored private var dpdChecksInProgress = Set<String>()
     @ObservationIgnored private var manualAttempts: [String: Date]
     @ObservationIgnored private var manualBaselines: Set<String>
     /// Paczki ręczne czekające na sprawdzenie przez stronę przewoźnika (poza zwykłym odświeżaniem).
@@ -846,7 +849,8 @@ public final class AppStore {
     // MARK: Odświeżanie
 
     func isDue(_ account: CarrierAccount, reason: RefreshReason, now: Date) -> Bool {
-        guard canUseAccount(account), account.isEnabled, account.state == .active else { return false }
+        guard canUseAccount(account), account.isEnabled, account.state == .active,
+              !dpdChecksInProgress.contains(account.id) else { return false }
         let state = syncStates[account.id] ?? AccountSyncState()
         if let next = state.nextAllowedAt, next > now, reason != .manual { return false }
         guard let last = state.lastAttemptAt else { return true }
@@ -910,6 +914,9 @@ public final class AppStore {
             return summary
         }
         isRefreshing = true
+        let dpdIDs = dueAccounts.filter { $0.carrier == .dpd }.map(\.id)
+        dpdChecksInProgress.formUnion(dpdIDs)
+        defer { dpdChecksInProgress.subtract(dpdIDs) }
         for account in dueAccounts {
             var state = syncStates[account.id] ?? AccountSyncState()
             state.lastAttemptAt = now
@@ -925,10 +932,22 @@ public final class AppStore {
     @discardableResult
     public func refreshAccount(_ id: String) async -> RefreshSummary {
         guard let account = account(id), canUseAccount(account), !isDemo else { return RefreshSummary() }
+        if account.carrier == .dpd, !dpdChecksInProgress.insert(id).inserted {
+            var skipped = RefreshSummary()
+            skipped.skipped = true
+            return skipped
+        }
+        defer { if account.carrier == .dpd { dpdChecksInProgress.remove(id) } }
         var state = syncStates[id] ?? AccountSyncState()
         state.lastAttemptAt = deps.now()
         syncStates[id] = state
         let outcome = await deps.engine.fetch(account)
+        // Udany odczyt z wcześniej zablokowanego konta potwierdza ważność lokalnej
+        // sesji. Nie zmieniaj ustawień konta ani znaczników synchronizacji z iCloud.
+        if account.carrier == .dpd, account.state == .needsLogin, outcome.isSuccess,
+           let index = config.accounts.items.firstIndex(where: { $0.id == id && $0.state == .needsLogin }) {
+            config.accounts.items[index].state = .active
+        }
         let now = deps.now()
         return await apply(RefreshReport(accounts: [outcome], manual: [], startedAt: now, finishedAt: now))
     }

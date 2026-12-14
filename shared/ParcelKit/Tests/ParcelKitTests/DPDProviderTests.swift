@@ -189,6 +189,31 @@ import Testing
         #expect(await context.secrets.value.refreshToken == "refresh-2")
     }
 
+    @Test(arguments: [400, 401, 403, 503])
+    func ambiguousRefreshFailureKeepsTheSessionAndRedactsTheBody(status: Int) async throws {
+        let transport = FakeTransport()
+        transport.on("POST", Self.tokenPath, status: status, body: #"{"error":"temporarily_unavailable","message":"private"}"#)
+        let context = makeContext(transport, secrets: Self.secrets(expiresIn: 10))
+        let failure = await #expect(throws: HTTPError.self) {
+            try await provider.fetchParcels(context)
+        }
+        #expect(failure?.statusCode == status)
+        #expect(failure?.description.contains("private") == false)
+        #expect(await context.secrets.value.refreshToken == "refresh-1")
+        #expect(transport.requests.count == 1)
+    }
+
+    @Test func revokedRefreshTokenStillRequiresLogin() async throws {
+        let transport = FakeTransport()
+        transport.on("POST", Self.tokenPath, status: 401, body: #"{"error":"invalid_token"}"#)
+        let context = makeContext(transport, secrets: Self.secrets(expiresIn: 10))
+        let failure = await #expect(throws: CarrierError.self) {
+            try await provider.fetchParcels(context)
+        }
+        #expect(failure?.requiresLogin == true)
+        #expect(transport.requests.count == 1)
+    }
+
     @Test func rejectedRefreshOrPersistentUnauthorizedNeedsLogin() async throws {
         let rejected = FakeTransport()
         rejected.on("POST", Self.tokenPath, status: 400, body: #"{"error":"invalid_grant"}"#)

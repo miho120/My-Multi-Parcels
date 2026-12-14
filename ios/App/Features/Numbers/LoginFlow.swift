@@ -73,6 +73,13 @@ struct SMSLoginView: View {
                         .accessibilityLabel(Text(L("Błąd: \(errorText)")))
                         .accessibilityFocused($readerFocus, equals: .failure)
                         .task(id: errorText) { readerFocus = .failure }
+                    if target.carrier == .dhl, let url = URL(string: "https://mojdhl.pl/") {
+                        Link(destination: url) {
+                            Label(L("Otwórz stronę przewoźnika"), systemImage: "arrow.up.right")
+                        }
+                        .buttonStyle(DSButtonStyle(kind: .secondary))
+                        .accessibilityValue(Text(verbatim: "mojdhl.pl"))
+                    }
                 }
                 Text(L("Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu."))
                     .font(DSFont.secondary)

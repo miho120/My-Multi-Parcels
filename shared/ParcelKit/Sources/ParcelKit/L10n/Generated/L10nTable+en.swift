@@ -284,6 +284,8 @@ Dodaj swój numer telefonu
 Add your phone number
 Dodana ręcznie
 Added manually
+Dokończ konfigurację konta na mojdhl.pl dla tego numeru, a potem wróć do aplikacji i ponownie poproś o kod SMS.
+Finish setting up your account for this number on mojdhl.pl. Then return to the app and request another SMS code.
 Dokumenty od księgowej
 Documents from the accountant
 Dom
@@ -676,6 +678,8 @@ Nie udało się sprawdzić drzwiczek: %@
 Couldn’t check the door: %@
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Couldn’t determine your position. Try again closer to a window or enter an address.
+Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
+Couldn’t log in to DHL. Check your phone number on mojdhl.pl and try again later.
 Nie udało się zapisać pliku: %@
 Couldn’t save the file: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.

@@ -284,6 +284,8 @@ Dodaj swój numer telefonu
 Adăugați numărul dvs. de telefon
 Dodana ręcznie
 Adăugat manual
+Dokończ konfigurację konta na mojdhl.pl dla tego numeru, a potem wróć do aplikacji i ponownie poproś o kod SMS.
+Finalizați configurarea contului pentru acest număr pe mojdhl.pl. Apoi reveniți în aplicație și solicitați din nou codul prin SMS.
 Dokumenty od księgowej
 Documente de la contabilă
 Dom
@@ -676,6 +678,8 @@ Nie udało się sprawdzić drzwiczek: %@
 Ușița nu a putut fi verificată: %@
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Poziția nu a putut fi determinată. Încercați din nou mai aproape de o fereastră sau introduceți adresa.
+Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
+Autentificarea în contul DHL a eșuat. Verificați numărul de telefon pe mojdhl.pl și încercați din nou mai târziu.
 Nie udało się zapisać pliku: %@
 Fișierul nu a putut fi salvat: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.

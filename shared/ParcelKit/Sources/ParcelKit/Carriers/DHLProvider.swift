@@ -2,7 +2,7 @@ import Foundation
 
 /// Konto DHL przez API strony mojdhl.pl (Załącznik A3).
 ///
-/// Logowanie numerem telefonu i kodem SMS. Każde wywołanie `auth/generate-code` i `auth/validate-code`
+/// Logowanie numerem telefonu i kodem SMS. Każdy etap (sprawdzenie konta, wysłanie i weryfikacja kodu)
 /// wymaga świeżego, jednorazowego rozwiązania proof-of-work Altcha. Sesja opiera się na tokenie JWT
 /// oraz ciasteczkach: słoik sesji HTTP jest per konto, a jego zawartość trafia do `secrets.cookies`,
 /// żeby przetrwać ponowne uruchomienie aplikacji.
@@ -36,11 +36,36 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
 
     // MARK: Logowanie
 
+    private static var loginUnavailable: String {
+        L("Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.")
+    }
+
+    /// Mój DHL przed wysłaniem SMS-a sprawdza konto. Wymagane zgody użytkownik wyraża wyłącznie w DHL.
+    private func verifyAccount(_ phone: String, _ context: ProviderContext) async throws {
+        let body: JSONValue = [
+            "phoneNumber": .string(phone),
+            "prefix": .string(Self.phonePrefix),
+            "captcha-payload": .string(try await solveCaptcha(context)),
+        ]
+        let response = try await context.http.send(try Self.request("POST", "auth/validate-account", body: body))
+        guard response.isSuccess else {
+            throw Self.authFailure(response, fallback: Self.loginUnavailable)
+        }
+        guard case .bool(let accepted) = response.jsonOrNull["basicRegulationAccepted"] else {
+            throw CarrierError.loginRejected(Self.loginUnavailable)
+        }
+        guard accepted else {
+            throw CarrierError.loginRejected(L("Dokończ konfigurację konta na mojdhl.pl dla tego numeru, a potem wróć do aplikacji i ponownie poproś o kod SMS."))
+        }
+    }
+
     public func requestCode(_ context: ProviderContext) async throws {
         let phone = try Self.phoneNumber(context)
         // Nowe logowanie zaczyna od pustego słoika: ciasteczka wygasłej sesji mogłyby je tylko zepsuć.
         await context.http.clearCookies()
         _ = await deviceID(context)
+        try await verifyAccount(phone, context)
+        try Task.checkCancellation()
         let captcha = try await solveCaptcha(context)
         let body: JSONValue = [
             "phoneNumber": .string(phone),
@@ -48,6 +73,7 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
             "isMobileDevice": false,
             "captcha-payload": .string(captcha),
         ]
+        try Task.checkCancellation()
         let response = try await context.http.send(try Self.request("POST", "auth/generate-code", body: body))
         await persistCookies(context)
         guard response.isSuccess else {
@@ -82,7 +108,9 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
     /// Pobiera świeże wyzwanie Altcha i zwraca gotowy `captcha-payload`. Wyzwanie jest jednorazowe.
     private func solveCaptcha(_ context: ProviderContext) async throws -> String {
         let response = try await context.http.send(try Self.request("GET", "auth/captcha/challenge"))
-        try Self.requireSuccess(response)
+        guard response.isSuccess else {
+            throw Self.authFailure(response, fallback: Self.loginUnavailable)
+        }
         guard let challenge = AltchaSolver.Challenge(json: response.jsonOrNull) else {
             throw CarrierError.unexpectedResponse(L("brak wyzwania Altcha w odpowiedzi DHL"))
         }
@@ -562,15 +590,15 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
         try response.requireSuccess()
     }
 
-    /// Błąd kroku logowania: odmowa (400/401/403/422) z komunikatem serwera, limit żądań albo błąd HTTP.
-    private static func authFailure(_ response: HTTPResponse, fallback: String) -> Error {
+    /// 404 może wystąpić na różnych etapach logowania. Nie oznacza jednoznacznie braku konta.
+    private static func authFailure(_ response: HTTPResponse, fallback: String) -> CarrierError {
         switch response.status {
         case 429:
             return CarrierError.rateLimited
         case 400, 401, 403, 422:
             return CarrierError.loginRejected(serverMessage(response) ?? fallback)
         default:
-            return HTTPError.status(response.status, prefix: Redactor.text(String(response.text.prefix(200))))
+            return CarrierError.loginRejected(loginUnavailable)
         }
     }
 

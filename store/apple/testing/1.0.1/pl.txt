@@ -1,0 +1,7 @@
+Sprawdź odświeżanie paczek DPD. Jeśli masz dwa numery na jednym urządzeniu, sprawdź po kilku dniach, czy oba konta nadal pobierają paczki.
+
+Jeśli przy jednym numerze widać komunikat o wygasłej sesji, otwórz Konta, stuknij DPD przy tym numerze i wybierz „Sprawdź teraz”. Jeśli pobieranie się powiedzie, komunikat powinien zniknąć, a konto powinno znów odświeżać się automatycznie. Jeśli DPD unieważniło sesję, zaloguj się ponownie.
+
+Przy dodawaniu konta DHL poproś o kod SMS. Jeśli aplikacja poprosi o dokończenie konfiguracji, otwórz stronę Mój DHL, zweryfikuj ten sam numer, a potem wróć do aplikacji i ponów próbę.
+
+W zgłoszeniu podaj godzinę i treść błędu. Pomiń numery telefonu i paczek, kody SMS i kody odbioru.

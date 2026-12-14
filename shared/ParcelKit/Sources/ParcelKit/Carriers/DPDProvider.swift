@@ -201,13 +201,21 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
                 ("grant_type", "refresh_token"),
                 ("client_id", Self.clientID),
             ]))
-            if [400, 401, 403].contains(response.status) {
-                throw CarrierError.needsLogin(Self.sessionExpired)
-            }
             if response.status == 429 {
                 throw CarrierError.rateLimited
             }
-            let tokens = try response.requireSuccess().json()
+            guard response.isSuccess else {
+                // Kod HTTP sam w sobie nie potwierdza odwołania sesji. Np. 403 z bramy
+                // ma podlegać zwykłemu ponowieniu, bez wyłączania konta i bez SMS-a.
+                if [400, 401, 403].contains(response.status),
+                   let code = response.jsonOrNull["error"].text,
+                   code == "invalid_grant" || code == "invalid_token" {
+                    throw CarrierError.needsLogin(Self.sessionExpired)
+                }
+                // Odpowiedź SSO może zawierać dane sesji. Do dziennika wystarczy status.
+                throw HTTPError.status(response.status, prefix: "DPD")
+            }
+            guard let tokens = try? response.json() else { throw HTTPError.invalidResponse }
             try await OAuthSupport.storeTokens(tokens, in: context, defaultLifetime: Self.tokenLifetime)
         }
     }

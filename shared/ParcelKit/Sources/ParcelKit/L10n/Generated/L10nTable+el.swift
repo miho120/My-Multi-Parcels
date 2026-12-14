@@ -284,6 +284,8 @@ Dodaj swój numer telefonu
 Προσθέστε τον αριθμό τηλεφώνου σας
 Dodana ręcznie
 Προστέθηκε χειροκίνητα
+Dokończ konfigurację konta na mojdhl.pl dla tego numeru, a potem wróć do aplikacji i ponownie poproś o kod SMS.
+Ολοκληρώστε τη ρύθμιση του λογαριασμού για αυτόν τον αριθμό στο mojdhl.pl. Έπειτα επιστρέψτε στην εφαρμογή και ζητήστε ξανά κωδικό μέσω SMS.
 Dokumenty od księgowej
 Έγγραφα από τη λογίστρια
 Dom
@@ -676,6 +678,8 @@ Nie udało się sprawdzić drzwiczek: %@
 Δεν ήταν δυνατό να ελεγχθεί το πορτάκι: %@
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Δεν ήταν δυνατός ο προσδιορισμός της θέσης. Δοκιμάστε ξανά πιο κοντά σε παράθυρο ή εισαγάγετε διεύθυνση.
+Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
+Η σύνδεση στη DHL απέτυχε. Ελέγξτε τον αριθμό τηλεφώνου σας στο mojdhl.pl και δοκιμάστε ξανά αργότερα.
 Nie udało się zapisać pliku: %@
 Δεν ήταν δυνατή η αποθήκευση του αρχείου: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
