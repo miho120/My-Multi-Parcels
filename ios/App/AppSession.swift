@@ -72,6 +72,7 @@ final class AppSession {
         guard resolved != language else { return }
         L10n.use(resolved)
         language = resolved
+        if !store.isDemo { AppEnvironment.shared.poster.registerCategories() }
         store.languageDidChange()
     }
 

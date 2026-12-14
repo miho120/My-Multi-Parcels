@@ -12,6 +12,8 @@ import ParcelAppCore
 final class SystemNotificationPoster: NotificationPoster, @unchecked Sendable {
     /// Kategoria powiadomień dopuszczonych na ekran samochodu.
     static let carCategory = "pickup.car"
+    private static let courierCategory = "delivery.courier"
+    static let courierAction = "delivery.courier.call"
     private static let authorizationOptions: UNAuthorizationOptions = [.alert, .sound, .badge, .carPlay]
 
     private let lock = NSLock()
@@ -43,11 +45,16 @@ final class SystemNotificationPoster: NotificationPoster, @unchecked Sendable {
         return granted ?? false
     }
 
-    /// Rejestruje kategorie powiadomień. Wywoływane raz, przy starcie aplikacji.
+    /// Tytuł akcji system zapamiętuje przy rejestracji, więc aktualizujemy go też po zmianie języka.
     func registerCategories() {
         let car = UNNotificationCategory(identifier: Self.carCategory, actions: [], intentIdentifiers: [],
                                          options: [.allowInCarPlay])
-        UNUserNotificationCenter.current().setNotificationCategories([car])
+        let call = UNNotificationAction(identifier: Self.courierAction, title: L("Zadzwoń do kuriera"),
+                                        options: [.foreground, .authenticationRequired],
+                                        icon: UNNotificationActionIcon(systemImageName: "phone.fill"))
+        let courier = UNNotificationCategory(identifier: Self.courierCategory, actions: [call],
+                                             intentIdentifiers: [], options: [])
+        UNUserNotificationCenter.current().setNotificationCategories([car, courier])
     }
 
     /// Stan przełącznika CarPlay w ustawieniach powiadomień aplikacji (`.notSupported`, gdy system go nie oferuje).
@@ -162,9 +169,10 @@ final class SystemNotificationPoster: NotificationPoster, @unchecked Sendable {
         return content
     }
 
-    /// Kategoria powiadomienia: dopuszczona w CarPlay albo żadna (pusty identyfikator, jak w systemie).
+    /// Akcja telefonu jest dostępna tylko na urządzeniu. Powiadomienie zawiera wyłącznie identyfikator paczki.
     private static func category(for notification: LocalNotification) -> String {
-        notification.showsInCar ? carCategory : ""
+        if notification.offersCourierCall, notification.parcelID != nil { return courierCategory }
+        return notification.showsInCar ? carCategory : ""
     }
 
     /// `true`, jeśli identyfikator nie był jeszcze użyty (i właśnie został zapamiętany).

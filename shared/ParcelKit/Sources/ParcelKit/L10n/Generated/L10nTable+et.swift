@@ -560,8 +560,6 @@ Kurier w drodze do punktu
 Kuller on teel väljastuspunkti
 Kurier wyjechał. O takich zmianach dostajesz powiadomienie.
 Kuller asus teele. Selliste muutuste kohta saad märguande.
-Kurier: %@
-Kuller: %@
 Licz ukryte paczki
 Loenda ka peidetud pakke
 Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.
@@ -772,6 +770,8 @@ Numer
 Number
 Numer dodasz w zakładce Konta
 Numbri saad lisada vahelehel „Kontod“
+Numer kuriera jest już niedostępny.
+Kulleri telefoninumber pole enam saadaval.
 Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
 Saatja number on selle paki silt sinu loendis. Vahelehele „Kontod“ seda ei lisata. Olekut värskendatakse, kui vedaja lubab jälgimisnumbri järgi jälgida.
 Numer przesyłki
@@ -1736,6 +1736,10 @@ Zacznij pisać adres i wybierz go z podpowiedzi.
 Hakka aadressi kirjutama ja vali see soovituste seast.
 Zaczynamy
 Alustame
+Zadzwonić do kuriera?
+Kas helistada kullerile?
+Zadzwoń do kuriera
+Helista kullerile
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
 Seadistus on imporditud. Logi vahelehel „Kontod“ uuesti vedajate kontodele sisse.
 Zakończone

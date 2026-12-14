@@ -560,8 +560,6 @@ Kurier w drodze do punktu
 Kurir na putu do mjesta preuzimanja
 Kurier wyjechał. O takich zmianach dostajesz powiadomienie.
 Kurir je krenuo. O takvim promjenama dobivate obavijest.
-Kurier: %@
-Kurir: %@
 Licz ukryte paczki
 Broji skrivene pakete
 Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.
@@ -772,6 +770,8 @@ Numer
 Broj
 Numer dodasz w zakładce Konta
 Broj možete dodati na kartici Računi
+Numer kuriera jest już niedostępny.
+Broj kurira više nije dostupan.
 Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
 Broj pošiljatelja bit će oznaka ovog paketa na vašem popisu. Neće se dodati na karticu Računi. Status će se osvježavati ako prijevoznik dopušta praćenje po broju pošiljke.
 Numer przesyłki
@@ -1736,6 +1736,10 @@ Zacznij pisać adres i wybierz go z podpowiedzi.
 Počnite upisivati adresu i odaberite je među prijedlozima.
 Zaczynamy
 Krenimo
+Zadzwonić do kuriera?
+Nazvati kurira?
+Zadzwoń do kuriera
+Nazovi kurira
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
 Konfiguracija je uvezena. Ponovno se prijavite kod prijevoznika na kartici Računi.
 Zakończone

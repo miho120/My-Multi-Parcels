@@ -424,6 +424,11 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
         }
         parcel.pickupPoint = pickupPoint(json["lockerInfo"]) ?? pickupPoint(json["dhlPointInfo"])
         parcel.destinationPlace = parcel.pickupPoint?.city ?? json.at("courierDeliveryShipmentInfo.city").text
+        if parcel.isHomeDelivery, status == .outForDelivery || parcel.isMissedDeliveryAttempt {
+            parcel.courierPhone = json.first("courierDeliveryShipmentInfo.courierPhoneNumber",
+                                             "courierDeliveryShipmentInfo.courierPhone",
+                                             "courier.phoneNumber", "courierPhoneNumber").text
+        }
 
         // DHL zwraca PIN od chwili rejestracji przesyłki; ma sens dopiero, gdy paczkę da się odebrać.
         // Dla paczki nadanej to kod odbiorcy — nadawcy go nie pokazujemy.

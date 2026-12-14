@@ -22,27 +22,53 @@ internal fun Context.backgroundLocation() = has(ACCESS_FINE_LOCATION) &&
     (Build.VERSION.SDK_INT < 29 || has(ACCESS_BACKGROUND_LOCATION))
 private const val SYNC = "parcel-background-sync"
 private const val CHANNEL = "parcel-updates"
+private const val MISSED_CHANNEL = "missed-deliveries"
+internal const val COURIER_ACTION = "pl.homelabs.multiparcels.COURIER"
 private const val REGION_TAG = "pickup-region"
 
-private fun Context.openParcel(id: String): PendingIntent = PendingIntent.getActivity(this, id.hashCode(),
+internal fun Context.openParcel(id: String, courier: Boolean = false): PendingIntent = PendingIntent.getActivity(this, id.hashCode(),
     Intent(this, MainActivity::class.java).apply {
+        if (courier) {
+            action = COURIER_ACTION
+            // PendingIntent ignores extras when matching. A hashCode collision must not swap parcels.
+            addCategory("$COURIER_ACTION.${digest(id)}")
+        }
         if (id.isNotBlank()) putExtra("parcelID", id)
         flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
     }, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+
+internal fun Context.parcelNotification(alert: JSONObject, channel: String): Notification {
+    val id = alert.optString("parcelID")
+    val body = listOf(alert.optString("subtitle"), alert.optString("body")).filter(String::isNotBlank).joinToString("\n")
+    val builder = NotificationCompat.Builder(this, channel)
+        .setSmallIcon(R.drawable.parcel)
+        .setContentTitle(alert.optString("title")).setContentText(body)
+        .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+        .setContentIntent(openParcel(id))
+        .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+        .setCategory(NotificationCompat.CATEGORY_STATUS)
+        .setAutoCancel(true)
+    if (id.isNotBlank() && alert.optBoolean("offersCourierCall")) {
+        builder.addAction(NotificationCompat.Action.Builder(android.R.drawable.ic_menu_call,
+            t("Zadzwoń do kuriera", "Call courier"), openParcel(id, courier = true))
+            .setAuthenticationRequired(true).build())
+    }
+    return builder.build()
+}
 
 private fun Context.deliver(alert: JSONObject) {
     val manager = getSystemService(NotificationManager::class.java)
     if (!manager.areNotificationsEnabled()) return
     manager.createNotificationChannel(NotificationChannel(CHANNEL, t("Paczki", "Parcels"), NotificationManager.IMPORTANCE_DEFAULT))
-    val body = listOf(alert.optString("subtitle"), alert.optString("body")).filter(String::isNotBlank).joinToString("\n")
-    val notice = NotificationCompat.Builder(this, CHANNEL)
-        .setSmallIcon(R.drawable.parcel)
-        .setContentTitle(alert.optString("title")).setContentText(body)
-        .setStyle(NotificationCompat.BigTextStyle().bigText(body))
-        .setContentIntent(openParcel(alert.optString("parcelID")))
-        .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
-        .setCategory(NotificationCompat.CATEGORY_STATUS)
-        .setAutoCancel(true).build()
+    // Never upgrade muted parcel notifications. Android controls whether a banner actually appears.
+    val normal = manager.getNotificationChannel(CHANNEL) ?: return
+    val channel = if (alert.optBoolean("isMissedDeliveryAttempt") &&
+        normal.importance >= NotificationManager.IMPORTANCE_DEFAULT && normal.sound != null) {
+        manager.createNotificationChannel(NotificationChannel(MISSED_CHANNEL,
+            t("Nieudana próba doręczenia", "Delivery attempt failed"), NotificationManager.IMPORTANCE_HIGH))
+        MISSED_CHANNEL
+    } else CHANNEL
+    val notice = parcelNotification(alert, channel)
     if (Build.VERSION.SDK_INT < 33 || has(POST_NOTIFICATIONS)) {
         // A region can refer to several parcels. Keep tracking numbers out of system tags.
         val tag = if (alert.has("lat")) REGION_TAG else alert.optString("parcelID").takeIf { it.isNotBlank() }?.let(::digest)

@@ -246,7 +246,6 @@
     "Kurier pod drzwi": "Kurir do vrata",
     "Kurier w drodze do punktu": "Kurir na putu do mjesta preuzimanja",
     "Kurier wyjechał. O takich zmianach dostajesz powiadomienie.": "Kurir je krenuo. O takvim promjenama dobivate obavijest.",
-    "Kurier: %@": "Kurir: %@",
     "Licz ukryte paczki": "Broji skrivene pakete",
     "Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.": "Iskorišten je dopušteni broj daljinskih otvaranja ovog pretinca. Upotrijebite kôd za preuzimanje na zaslonu paketomata.",
     "Lista paczek": "Popis paketa",
@@ -1069,7 +1068,10 @@
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Na paketomatu odaberite „Preuzmi paket” i pokažite QR kôd čitaču.",
     "Usuń zapisany kod QR?": "Ukloniti spremljeni QR kôd?",
     "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR kôd uklonit će se iz podataka o ovom paketu. Fotografija će ostati nepromijenjena.",
-    "Co nowego": "Što je novo"
+    "Co nowego": "Što je novo",
+    "Zadzwoń do kuriera": "Nazovi kurira",
+    "Zadzwonić do kuriera?": "Nazvati kurira?",
+    "Numer kuriera jest już niedostępny.": "Broj kurira više nije dostupan."
   },
   "plurals": {
     "accounts": {

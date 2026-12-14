@@ -560,8 +560,6 @@ Kurier w drodze do punktu
 Куриерът пътува към пункта
 Kurier wyjechał. O takich zmianach dostajesz powiadomienie.
 Куриерът тръгна. За такива промени получавате известие.
-Kurier: %@
-Куриер: %@
 Licz ukryte paczki
 Отчитай и скритите пратки
 Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.
@@ -772,6 +770,8 @@ Numer
 Номер
 Numer dodasz w zakładce Konta
 Номер се добавя в раздела „Акаунти“
+Numer kuriera jest już niedostępny.
+Номерът на куриера вече не е достъпен.
 Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
 Номерът на изпращача ще бъде етикет на тази пратка във вашия списък. Той няма да се добави в раздела „Акаунти“. Статусът ще се обновява, ако превозвачът позволява проследяване по номер на пратка.
 Numer przesyłki
@@ -1736,6 +1736,10 @@ Zacznij pisać adres i wybierz go z podpowiedzi.
 Започнете да въвеждате адреса и го изберете от предложенията.
 Zaczynamy
 Да започваме
+Zadzwonić do kuriera?
+Да се обадя ли на куриера?
+Zadzwoń do kuriera
+Обади се на куриера
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
 Конфигурацията е импортирана. Влезте отново в акаунтите при превозвачите в раздела „Акаунти“.
 Zakończone

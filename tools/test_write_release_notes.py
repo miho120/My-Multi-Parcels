@@ -17,6 +17,13 @@ PL = ["Przypomnimy Ci o odbiorze paczki.", "Zeskanuj kod z etykiety."]
 
 
 class WriterTests(unittest.TestCase):
+    def test_generated_filler_after_a_sentence_triggers_retry(self):
+        with patch.object(writer, "local_chat", side_effect=[
+            {"pl": ["Zeskanuj kod. Ułatwia szybkie dodawanie paczek."]}, {"pl": [PL[1]]}
+        ]) as request:
+            self.assertEqual(writer.ask("local", "", {}, ["pl"]), {"pl": [PL[1]]})
+            self.assertEqual(request.call_count, 2)
+
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)

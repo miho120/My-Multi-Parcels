@@ -560,8 +560,6 @@ Kurier w drodze do punktu
 Estafeta a caminho do ponto
 Kurier wyjechał. O takich zmianach dostajesz powiadomienie.
 O estafeta saiu para entrega. Recebe uma notificação sobre alterações como esta.
-Kurier: %@
-Estafeta: %@
 Licz ukryte paczki
 Contar encomendas ocultas
 Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.
@@ -772,6 +770,8 @@ Numer
 Número
 Numer dodasz w zakładce Konta
 Pode adicionar um número no separador Contas
+Numer kuriera jest już niedostępny.
+O número do estafeta já não está disponível.
 Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
 O número de quem a partilhou será a etiqueta desta encomenda na sua lista. Não é adicionado ao separador Contas. O estado será atualizado se a transportadora permitir o seguimento por número.
 Numer przesyłki
@@ -1736,6 +1736,10 @@ Zacznij pisać adres i wybierz go z podpowiedzi.
 Comece a escrever a morada e escolha-a nas sugestões.
 Zaczynamy
 Começar
+Zadzwonić do kuriera?
+Ligar ao estafeta?
+Zadzwoń do kuriera
+Ligar ao estafeta
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
 Configuração importada. Inicie sessão novamente nas transportadoras, no separador Contas.
 Zakończone

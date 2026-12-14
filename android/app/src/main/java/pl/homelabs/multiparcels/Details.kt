@@ -78,6 +78,14 @@ internal fun ParcelDetails(vm: ParcelViewModel, parcel: JSONObject, close: () ->
     }
     val context = LocalContext.current
     val page = parcel.optString("url")
+    val courier = if (vm.demo || pending) null else parcel.dialNumber()
+    if (vm.courierRequestID == id) {
+        if (courier != null) CourierCallPrompt(vm, id, courier, parcel.optString("title"))
+        else LaunchedEffect(id) {
+            vm.courierRequestID = null
+            vm.message(t("Numer kuriera jest już niedostępny.", "The courier’s number is no longer available."))
+        }
+    }
     Column(Modifier.widthIn(max = 680.dp).fillMaxSize()) {
         Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = 6.dp),
             verticalAlignment = Alignment.CenterVertically) {
@@ -93,6 +101,14 @@ internal fun ParcelDetails(vm: ParcelViewModel, parcel: JSONObject, close: () ->
         }
         LazyColumn(Modifier.fillMaxWidth(), contentPadding = PaddingValues(start = 18.dp, end = 18.dp, bottom = 40.dp)) {
             item("info") { DetailHeading(parcel) }
+            if (courier != null) item("courier") {
+                Button(onClick = { vm.courierRequestID = id },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("callCourier")) {
+                    Icon(Icons.Default.Phone, null, Modifier.size(20.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(t("Zadzwoń do kuriera", "Call courier"))
+                }
+            }
             item("pickupAction") { PickupAction(vm, parcel) }
             if (!pending) item("summary") {
                 if (code.isNotBlank() || qr.isNotBlank() || parcel.has("point") || parcel.has("address") ||

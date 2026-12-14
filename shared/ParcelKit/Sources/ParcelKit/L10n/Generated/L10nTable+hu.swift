@@ -560,8 +560,6 @@ Kurier w drodze do punktu
 A futár úton az átvételi ponthoz
 Kurier wyjechał. O takich zmianach dostajesz powiadomienie.
 A futár elindult. Az ilyen változásokról értesítést kap.
-Kurier: %@
-Futár: %@
 Licz ukryte paczki
 Rejtett csomagok számolása
 Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.
@@ -772,6 +770,8 @@ Numer
 Szám
 Numer dodasz w zakładce Konta
 Számot a Fiókok lapon adhat hozzá
+Numer kuriera jest już niedostępny.
+A futár telefonszáma már nem érhető el.
 Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
 A megosztó száma lesz a csomag címkéje az Ön listáján. A Fiókok lapra nem kerül be. Az állapot akkor frissül, ha a futárcég engedi a csomagszám alapján történő követést.
 Numer przesyłki
@@ -1736,6 +1736,10 @@ Zacznij pisać adres i wybierz go z podpowiedzi.
 Kezdje el beírni a címet, majd válassza ki a javaslatok közül.
 Zaczynamy
 Kezdjük
+Zadzwonić do kuriera?
+Felhívja a futárt?
+Zadzwoń do kuriera
+Futár hívása
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
 A konfiguráció importálva. Jelentkezzen be újra a futárcégeknél a Fiókok lapon.
 Zakończone

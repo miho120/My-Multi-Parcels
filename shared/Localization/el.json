@@ -246,7 +246,6 @@
     "Kurier pod drzwi": "Παράδοση κατ’ οίκον",
     "Kurier w drodze do punktu": "Διανομέας καθ’ οδόν προς το σημείο",
     "Kurier wyjechał. O takich zmianach dostajesz powiadomienie.": "Ο διανομέας ξεκίνησε. Για τέτοιες αλλαγές λαμβάνετε γνωστοποίηση.",
-    "Kurier: %@": "Διανομέας: %@",
     "Licz ukryte paczki": "Καταμέτρηση κρυφών δεμάτων",
     "Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.": "Το όριο ανοιγμάτων εξ αποστάσεως για αυτήν τη θυρίδα εξαντλήθηκε. Χρησιμοποιήστε τον κωδικό παραλαβής στην οθόνη του locker.",
     "Lista paczek": "Λίστα δεμάτων",
@@ -1069,7 +1068,10 @@
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Στο locker, επιλέξτε «Παραλαβή δέματος» και δείξτε τον κωδικό QR στον σαρωτή.",
     "Usuń zapisany kod QR?": "Να αφαιρεθεί ο αποθηκευμένος κωδικός QR;",
     "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "Ο κωδικός QR θα αφαιρεθεί από αυτό το δέμα. Η φωτογραφία σας θα παραμείνει αμετάβλητη.",
-    "Co nowego": "Τι νέο υπάρχει"
+    "Co nowego": "Τι νέο υπάρχει",
+    "Zadzwoń do kuriera": "Κλήση στον διανομέα",
+    "Zadzwonić do kuriera?": "Να γίνει κλήση στον διανομέα;",
+    "Numer kuriera jest już niedostępny.": "Ο αριθμός του διανομέα δεν είναι πλέον διαθέσιμος."
   },
   "plurals": {
     "accounts": {

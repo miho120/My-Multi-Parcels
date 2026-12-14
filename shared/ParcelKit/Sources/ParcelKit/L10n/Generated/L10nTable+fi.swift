@@ -560,8 +560,6 @@ Kurier w drodze do punktu
 Kuljettaja vie noutopisteeseen
 Kurier wyjechał. O takich zmianach dostajesz powiadomienie.
 Kuljettaja on lähtenyt liikkeelle. Tällaisista muutoksista saat ilmoituksen.
-Kurier: %@
-Kuljettaja: %@
 Licz ukryte paczki
 Laske kätketyt paketit
 Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.
@@ -772,6 +770,8 @@ Numer
 Numero
 Numer dodasz w zakładce Konta
 Numeron voit lisätä Tilit-välilehdellä
+Numer kuriera jest już niedostępny.
+Kuljettajan numero ei ole enää saatavilla.
 Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
 Jakajan numero näkyy listallasi tämän paketin tunnisteena. Sitä ei lisätä Tilit-välilehdelle. Tila päivittyy, jos kuljetusyhtiö sallii seurannan koodilla.
 Numer przesyłki
@@ -1736,6 +1736,10 @@ Zacznij pisać adres i wybierz go z podpowiedzi.
 Ala kirjoittaa osoitetta ja valitse se ehdotuksista.
 Zaczynamy
 Aloitetaan
+Zadzwonić do kuriera?
+Soitetaanko kuljettajalle?
+Zadzwoń do kuriera
+Soita kuljettajalle
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
 Määritykset tuotu. Kirjaudu kuljetusyhtiöiden tileille uudelleen Tilit-välilehdellä.
 Zakończone

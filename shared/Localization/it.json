@@ -246,7 +246,6 @@
     "Kurier pod drzwi": "Consegna a domicilio",
     "Kurier w drodze do punktu": "Autista in viaggio verso il punto",
     "Kurier wyjechał. O takich zmianach dostajesz powiadomienie.": "L’autista è partito. Per cambi come questo ricevi una notifica.",
-    "Kurier: %@": "Autista: %@",
     "Licz ukryte paczki": "Conta i pacchi nascosti",
     "Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.": "Il limite di aperture da remoto di questo scomparto è stato raggiunto. Usa il codice di ritiro sullo schermo del locker.",
     "Lista paczek": "Elenco pacchi",
@@ -1069,7 +1068,10 @@
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Sul locker seleziona “Ritira pacco” e mostra il codice QR al lettore.",
     "Usuń zapisany kod QR?": "Rimuovere il codice QR salvato?",
     "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "Il codice QR verrà rimosso da questo pacco. La foto rimarrà invariata.",
-    "Co nowego": "Novità"
+    "Co nowego": "Novità",
+    "Zadzwoń do kuriera": "Chiama l’autista",
+    "Zadzwonić do kuriera?": "Chiamare l’autista?",
+    "Numer kuriera jest już niedostępny.": "Il numero dell’autista non è più disponibile."
   },
   "plurals": {
     "accounts": {

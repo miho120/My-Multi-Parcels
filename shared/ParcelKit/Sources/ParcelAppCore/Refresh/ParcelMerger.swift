@@ -89,6 +89,15 @@ public enum ParcelMerger {
                 let old = tracked.parcel
                 // Ta sama paczka z dwóch źródeł w jednym przebiegu: zostaje bogatszy / nowszy zapis.
                 var merged = touched.contains(id) ? richer(old, fresh) : carryingForward(fresh, from: old)
+                // Some carriers remove the phone as soon as they record a missed delivery.
+                // Keep it for the same round only. A new dispatch must supply its own driver.
+                if let accountID, tracked.accountIDs.contains(accountID), merged.isMissedDeliveryAttempt,
+                   fresh.courierPhone?.nilIfBlank == nil, merged.courierPhone?.nilIfBlank == nil,
+                   fresh.courierName?.nilIfBlank == nil || fresh.courierName == old.courierName,
+                   tracked.courierDialNumber(at: now) != nil {
+                    merged.courierPhone = old.courierPhone
+                    merged.courierName = old.courierName
+                }
                 // Numer widoczny teraz na innym koncie nie dziedziczy adresata z poprzedniego odczytu.
                 if let accountID, !tracked.accountIDs.contains(accountID), !touched.contains(id) {
                     merged.recipient = fresh.recipient
@@ -348,8 +357,15 @@ public enum ParcelMerger {
         result.pickupDeadline = primary.pickupDeadline ?? secondary.pickupDeadline
         result.etaFrom = primary.etaFrom ?? secondary.etaFrom
         result.etaTo = primary.etaTo ?? secondary.etaTo
-        result.courierName = primary.courierName?.nilIfBlank ?? secondary.courierName
-        result.courierPhone = primary.courierPhone?.nilIfBlank ?? secondary.courierPhone
+        if a.direction != b.direction {
+            let incoming = a.isOutgoing ? b : a
+            result.courierName = incoming.courierName
+            result.courierPhone = incoming.courierPhone
+        } else if primary.courierPhone?.nilIfBlank == nil, primary.status == secondary.status,
+                  primary.courierName == nil || primary.courierName == secondary.courierName {
+            result.courierName = secondary.courierName
+            result.courierPhone = secondary.courierPhone
+        }
         return result
     }
 

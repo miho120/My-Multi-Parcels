@@ -246,7 +246,6 @@
     "Kurier pod drzwi": "Entrega a domicilio",
     "Kurier w drodze do punktu": "Repartidor de camino al punto",
     "Kurier wyjechał. O takich zmianach dostajesz powiadomienie.": "El repartidor ha salido. Recibes una notificación de cambios como este.",
-    "Kurier: %@": "Repartidor: %@",
     "Licz ukryte paczki": "Contar paquetes ocultos",
     "Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.": "Se ha alcanzado el límite de aperturas a distancia de este compartimento. Usa el código de recogida en la pantalla de la taquilla.",
     "Lista paczek": "Lista de paquetes",
@@ -1069,7 +1068,10 @@
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "En la taquilla, selecciona «Recoger paquete» y muestra el código QR al lector.",
     "Usuń zapisany kod QR?": "¿Eliminar el código QR guardado?",
     "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "Se eliminará el código QR de este paquete. La foto no se modificará.",
-    "Co nowego": "Novedades"
+    "Co nowego": "Novedades",
+    "Zadzwoń do kuriera": "Llamar al repartidor",
+    "Zadzwonić do kuriera?": "¿Llamar al repartidor?",
+    "Numer kuriera jest już niedostępny.": "El número del repartidor ya no está disponible."
   },
   "plurals": {
     "accounts": {

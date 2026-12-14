@@ -246,7 +246,6 @@
     "Kurier pod drzwi": "Thuisbezorging",
     "Kurier w drodze do punktu": "Bezorger onderweg naar afhaalpunt",
     "Kurier wyjechał. O takich zmianach dostajesz powiadomienie.": "De bezorger is vertrokken. Bij zulke wijzigingen krijg je een melding.",
-    "Kurier: %@": "Bezorger: %@",
     "Licz ukryte paczki": "Tel verborgen pakketten mee",
     "Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.": "De limiet voor op afstand openen van dit kluisje is bereikt. Gebruik de afhaalcode op het scherm van de automaat.",
     "Lista paczek": "Pakkettenlijst",
@@ -1069,7 +1068,10 @@
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Kies op de pakketautomaat ‘Pakket afhalen’ en houd de QR-code voor de scanner.",
     "Usuń zapisany kod QR?": "Bewaarde QR-code verwijderen?",
     "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "De QR-code wordt bij dit pakket verwijderd. Je foto blijft ongewijzigd.",
-    "Co nowego": "Wat is er nieuw?"
+    "Co nowego": "Wat is er nieuw?",
+    "Zadzwoń do kuriera": "Bezorger bellen",
+    "Zadzwonić do kuriera?": "De bezorger bellen?",
+    "Numer kuriera jest już niedostępny.": "Het nummer van de bezorger is niet meer beschikbaar."
   },
   "plurals": {
     "accounts": {

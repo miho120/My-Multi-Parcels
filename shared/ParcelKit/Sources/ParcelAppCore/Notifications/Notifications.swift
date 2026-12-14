@@ -40,6 +40,9 @@ public struct LocalNotification: Sendable, Equatable, Identifiable {
     /// Dotyczy odbioru paczki, więc ma sens także na ekranie samochodu (CarPlay). Pozostałe powiadomienia
     /// zostają w telefonie: Apple pozwala pokazywać w aucie tylko to, co przydaje się w czasie jazdy.
     public var showsInCar: Bool
+    /// The notification only carries the parcel identifier. Resolve the current number after unlocking.
+    public var offersCourierCall: Bool = false
+    public var isMissedDeliveryAttempt: Bool = false
 
     public init(id: String, kind: Kind, title: String, subtitle: String? = nil, body: String, parcelID: String? = nil,
                 fireDate: Date? = nil, region: NotificationRegion? = nil, isTimeSensitive: Bool = false,
@@ -81,11 +84,17 @@ public enum NotificationPolicy {
             guard notifyNew else { return false }
             // Paczka dodana już jako doręczona (np. stare konto) nie jest nowością.
             return !change.parcel.status.isTerminal
-        case .statusChanged(let from, _):
+        case .statusChanged(let from, let rawFrom):
             switch level {
             case .all:
                 return true
             case .important:
+                if from == .exception, change.parcel.isMissedDeliveryAttempt {
+                    var previous = change.parcel
+                    previous.rawStatus = rawFrom
+                    previous.statusText = nil
+                    return !previous.isMissedDeliveryAttempt
+                }
                 guard from != change.parcel.status else { return false }
                 switch change.parcel.status {
                 case .outForDelivery, .readyForPickup, .delivered, .exception, .returned: return true
@@ -117,8 +126,20 @@ public enum NotificationPlanner {
             let profiles = resolver.profiles(for: record)
             if !profiles.isEmpty, !profiles.contains(where: \.isEnabled) { continue }
             guard NotificationPolicy.isEnabled(override: override, profiles: profiles, settings: settings) else { continue }
-            result.append(statusNotification(change, override: override, profiles: profiles, settings: settings,
-                                             carShowsCodes: carShowsCodes, now: now, formatter: formatter))
+            let call = record.courierDialNumber(at: now) != nil && record.parcel.status == change.parcel.status
+            var notice = statusNotification(change, override: override, profiles: profiles, settings: settings,
+                                            carShowsCodes: carShowsCodes, now: now, formatter: formatter)
+            notice.isMissedDeliveryAttempt = change.parcel.isMissedDeliveryAttempt
+            notice.offersCourierCall = call && (change.parcel.status == .outForDelivery || notice.isMissedDeliveryAttempt)
+            if notice.offersCourierCall && notice.isMissedDeliveryAttempt {
+                notice.body += "\n" + L("Zadzwonić do kuriera?")
+            }
+            // Repeated attempts on separate days can have the very same carrier status code.
+            if notice.isMissedDeliveryAttempt || notice.offersCourierCall {
+                let day = calendar.startOfDay(for: change.parcel.statusChangedAt ?? now)
+                notice.id += "." + String(Int(day.timeIntervalSince1970))
+            }
+            result.append(notice)
         }
         return result
     }
@@ -162,11 +183,10 @@ public enum NotificationPlanner {
             } else {
                 lines.append(L("Kurier jest w drodze do Ciebie"))
             }
-            if let courier = parcel.courierPhone?.nilIfBlank {
-                lines.append(L("Kurier: \(courier)"))
-            }
         default:
-            if statusText != parcel.status.label {
+            if parcel.isMissedDeliveryAttempt {
+                if case .added = change.kind { lines.append(L("Nieudana próba doręczenia")) }
+            } else if statusText != parcel.status.label {
                 lines.append(statusText)
             } else if case .added = change.kind {
                 lines.append(statusText)
@@ -385,6 +405,7 @@ public enum NotificationPlanner {
 
     /// Nazwa statusu w tytule powiadomienia; dla paczki nadanej z punktu widzenia nadawcy.
     static func statusLabel(_ parcel: Parcel) -> String {
+        if parcel.isMissedDeliveryAttempt { return L("Nieudana próba doręczenia") }
         guard parcel.isOutgoing else { return parcel.status.label }
         switch parcel.status {
         case .readyForPickup: return L("Czeka na odbiorcę")

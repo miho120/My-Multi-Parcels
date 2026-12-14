@@ -560,8 +560,6 @@ Kurier w drodze do punktu
 Repartidor de camino al punto
 Kurier wyjechał. O takich zmianach dostajesz powiadomienie.
 El repartidor ha salido. Recibes una notificación de cambios como este.
-Kurier: %@
-Repartidor: %@
 Licz ukryte paczki
 Contar paquetes ocultos
 Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.
@@ -772,6 +770,8 @@ Numer
 Número
 Numer dodasz w zakładce Konta
 Puedes añadir un número en la pestaña Cuentas
+Numer kuriera jest już niedostępny.
+El número del repartidor ya no está disponible.
 Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
 El número de quien lo comparte será la etiqueta de este paquete en tu lista. No se añadirá a la pestaña Cuentas. El estado se actualizará si el transportista permite el seguimiento por número.
 Numer przesyłki
@@ -1736,6 +1736,10 @@ Zacznij pisać adres i wybierz go z podpowiedzi.
 Empieza a escribir la dirección y elígela entre las sugerencias.
 Zaczynamy
 Empezar
+Zadzwonić do kuriera?
+¿Llamar al repartidor?
+Zadzwoń do kuriera
+Llamar al repartidor
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
 Configuración importada. Vuelve a iniciar sesión en los transportistas en la pestaña Cuentas.
 Zakończone

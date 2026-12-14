@@ -560,8 +560,6 @@ Kurier w drodze do punktu
 Διανομέας καθ’ οδόν προς το σημείο
 Kurier wyjechał. O takich zmianach dostajesz powiadomienie.
 Ο διανομέας ξεκίνησε. Για τέτοιες αλλαγές λαμβάνετε γνωστοποίηση.
-Kurier: %@
-Διανομέας: %@
 Licz ukryte paczki
 Καταμέτρηση κρυφών δεμάτων
 Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.
@@ -772,6 +770,8 @@ Numer
 Αριθμός
 Numer dodasz w zakładce Konta
 Προσθέστε αριθμό από την καρτέλα Λογαριασμοί
+Numer kuriera jest już niedostępny.
+Ο αριθμός του διανομέα δεν είναι πλέον διαθέσιμος.
 Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
 Ο αριθμός του αποστολέα θα είναι η ετικέτα αυτού του δέματος στη λίστα σας. Δεν θα προστεθεί στην καρτέλα Λογαριασμοί. Η κατάσταση θα ανανεώνεται αν ο μεταφορέας επιτρέπει παρακολούθηση με αριθμό αποστολής.
 Numer przesyłki
@@ -1736,6 +1736,10 @@ Zacznij pisać adres i wybierz go z podpowiedzi.
 Αρχίστε να πληκτρολογείτε τη διεύθυνση και επιλέξτε την από τις προτάσεις.
 Zaczynamy
 Ας ξεκινήσουμε
+Zadzwonić do kuriera?
+Να γίνει κλήση στον διανομέα;
+Zadzwoń do kuriera
+Κλήση στον διανομέα
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
 Η διαμόρφωση εισήχθη. Συνδεθείτε ξανά στους μεταφορείς από την καρτέλα Λογαριασμοί.
 Zakończone

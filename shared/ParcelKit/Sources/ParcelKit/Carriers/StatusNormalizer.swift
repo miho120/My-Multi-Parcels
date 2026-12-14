@@ -77,7 +77,7 @@ public enum StatusNormalizer {
         }
 
         // --- polski ---
-        if has("niedorecz", "nieudan", "odmow", "problem", "uszkodz", "zagin", "opozn", "brak mozliwosci") {
+        if missedDelivery(raw) || has("niedorecz", "nieudan", "odmow", "problem", "uszkodz", "zagin", "opozn", "brak mozliwosci") {
             return .exception
         }
         if has("zwrot", "odesl", "zwroc") { return .returned }

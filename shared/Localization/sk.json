@@ -246,7 +246,6 @@
     "Kurier pod drzwi": "Kuriér na adresu",
     "Kurier w drodze do punktu": "Kuriér na ceste na výdajné miesto",
     "Kurier wyjechał. O takich zmianach dostajesz powiadomienie.": "Kuriér vyrazil. O takýchto zmenách dostanete hlásenie.",
-    "Kurier: %@": "Kuriér: %@",
     "Licz ukryte paczki": "Počítať skryté zásielky",
     "Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.": "Limit otvorení tejto schránky na diaľku je vyčerpaný. Použite výdajný kód na obrazovke balíkomatu.",
     "Lista paczek": "Zoznam zásielok",
@@ -1069,7 +1068,10 @@
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Na výdajnom boxe vyberte možnosť „Vyzdvihnúť zásielku“ a priložte QR kód k čítačke.",
     "Usuń zapisany kod QR?": "Odstrániť uložený QR kód?",
     "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR kód sa z tejto zásielky odstráni. Fotka zostane bez zmeny.",
-    "Co nowego": "Čo je nové"
+    "Co nowego": "Čo je nové",
+    "Zadzwoń do kuriera": "Zavolať kuriérovi",
+    "Zadzwonić do kuriera?": "Zavolať kuriérovi?",
+    "Numer kuriera jest już niedostępny.": "Číslo kuriéra už nie je k dispozícii."
   },
   "plurals": {
     "accounts": {

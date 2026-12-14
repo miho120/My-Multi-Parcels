@@ -246,7 +246,6 @@
     "Kurier pod drzwi": "Levering til døren",
     "Kurier w drodze do punktu": "Bud på vej til afhentningssted",
     "Kurier wyjechał. O takich zmianach dostajesz powiadomienie.": "Buddet er kørt ud. Den slags ændringer får du en notifikation om.",
-    "Kurier: %@": "Bud: %@",
     "Licz ukryte paczki": "Tæl skjulte pakker med",
     "Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.": "Grænsen for fjernåbninger af dette rum er nået. Brug afhentningskoden på pakkeboksens skærm.",
     "Lista paczek": "Pakkeliste",
@@ -1069,7 +1068,10 @@
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Vælg »Hent pakke« på pakkeboksen, og hold QR-koden foran scanneren.",
     "Usuń zapisany kod QR?": "Fjern den gemte QR-kode?",
     "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR-koden fjernes fra denne pakke. Dit billede ændres ikke.",
-    "Co nowego": "Nyheder"
+    "Co nowego": "Nyheder",
+    "Zadzwoń do kuriera": "Ring til buddet",
+    "Zadzwonić do kuriera?": "Vil du ringe til buddet?",
+    "Numer kuriera jest już niedostępny.": "Buddets nummer er ikke længere tilgængeligt."
   },
   "plurals": {
     "accounts": {

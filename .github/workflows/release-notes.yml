@@ -26,6 +26,7 @@ on:
     paths:
       - '.github/workflows/release-notes.yml'
       - 'ci/releases/draft.sh'
+      - 'tools/write_release_notes.py'
 
 permissions:
   contents: read

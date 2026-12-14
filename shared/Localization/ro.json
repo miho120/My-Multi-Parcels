@@ -246,7 +246,6 @@
     "Kurier pod drzwi": "Curier la ușă",
     "Kurier w drodze do punktu": "Curier în drum spre punct",
     "Kurier wyjechał. O takich zmianach dostajesz powiadomienie.": "Curierul a pornit spre dvs. Despre astfel de schimbări primiți o notificare.",
-    "Kurier: %@": "Curier: %@",
     "Licz ukryte paczki": "Numărați coletele ascunse",
     "Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.": "Limita de deschideri de la distanță pentru acest compartiment a fost atinsă. Folosiți codul de ridicare pe ecranul lockerului.",
     "Lista paczek": "Lista de colete",
@@ -1069,7 +1068,10 @@
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "La locker, selectați „Ridică coletul” și prezentați codul QR în fața scanerului.",
     "Usuń zapisany kod QR?": "Eliminați codul QR salvat?",
     "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "Codul QR va fi eliminat din detaliile acestui colet. Fotografia va rămâne neschimbată.",
-    "Co nowego": "Noutăți"
+    "Co nowego": "Noutăți",
+    "Zadzwoń do kuriera": "Sunați curierul",
+    "Zadzwonić do kuriera?": "Doriți să sunați curierul?",
+    "Numer kuriera jest już niedostępny.": "Numărul curierului nu mai este disponibil."
   },
   "plurals": {
     "accounts": {

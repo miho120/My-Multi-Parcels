@@ -39,6 +39,8 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
     /// Nazwę adresata musi wtedy ponownie potwierdzić jedno z pozostałych kont.
     mutating func detachAccount(_ accountID: String) {
         importedPickupQR = nil
+        parcel.courierPhone = nil
+        parcel.courierName = nil
         accountIDs.removeAll { $0 == accountID }
         misses[accountID] = nil
         if !parcel.isOutgoing {

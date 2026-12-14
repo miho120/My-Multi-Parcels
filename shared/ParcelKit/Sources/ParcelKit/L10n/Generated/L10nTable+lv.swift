@@ -560,8 +560,6 @@ Kurier w drodze do punktu
 Kurjers ceļā uz punktu
 Kurier wyjechał. O takich zmianach dostajesz powiadomienie.
 Kurjers ir izbraucis. Par šādām izmaiņām saņemat paziņojumu.
-Kurier: %@
-Kurjers: %@
 Licz ukryte paczki
 Skaitīt paslēptās pakas
 Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.
@@ -772,6 +770,8 @@ Numer
 Numurs
 Numer dodasz w zakładce Konta
 Numuru var pievienot cilnē Konti
+Numer kuriera jest już niedostępny.
+Kurjera tālruņa numurs vairs nav pieejams.
 Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
 Sūtītāja numurs būs šīs pakas atzīme jūsu sarakstā. Tas netiks pievienots cilnei Konti. Statuss tiks atsvaidzināts, ja pārvadātājs ļauj izsekot pēc sūtījuma numura.
 Numer przesyłki
@@ -1736,6 +1736,10 @@ Zacznij pisać adres i wybierz go z podpowiedzi.
 Sāciet rakstīt adresi un izvēlieties to no ieteikumiem.
 Zaczynamy
 Sākam
+Zadzwonić do kuriera?
+Vai zvanīt kurjeram?
+Zadzwoń do kuriera
+Zvanīt kurjeram
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
 Konfigurācija importēta. Vēlreiz pierakstieties pie pārvadātājiem cilnē Konti.
 Zakończone

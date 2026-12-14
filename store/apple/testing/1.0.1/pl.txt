@@ -1,3 +1,5 @@
+Jeśli czekasz na kuriera i przewoźnik podał jego numer, sprawdź „Zadzwoń do kuriera” w szczegółach paczki i w rozwiniętym powiadomieniu. Możesz anulować połączenie. Po doręczeniu sprawdź, czy przycisk zniknął.
+
 Po aktualizacji aplikacji z ukończonym samouczkiem wejdź na listę paczek. „Co nowego” powinno pojawić się tylko raz. W ustawieniach otwórz pełną historię. Po świeżej instalacji oraz w kolejnej kompilacji tej samej wersji sprawdź, czy nowości pozostają zamknięte.
 
 W trybie demonstracyjnym znajdź paczkę z Vinted w automacie ORLEN. Wybierz „Oznacz jako odebraną” i sprawdź, czy liczba paczek do odbioru zmalała. Odszukaj ją w sekcji „Czeka na potwierdzenie”, cofnij oznaczenie i sprawdź, czy kod pojawił się ponownie. Przy własnej paczce sprawdź też, czy po aktualizacji u przewoźnika znika status tymczasowy.

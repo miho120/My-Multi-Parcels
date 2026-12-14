@@ -280,6 +280,10 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
             parcel.deliveryMethod = .locker
         } else if json["shipmentType"].text?.lowercased() == "courier" {
             parcel.deliveryMethod = .door
+            if status == .outForDelivery || parcel.isMissedDeliveryAttempt {
+                parcel.courierPhone = json.first("courier.phoneNumber.value", "courier.phoneNumber",
+                                                 "courierPhoneNumber", "courierPhone").text
+            }
         }
 
         parcel.events = events(from: json)

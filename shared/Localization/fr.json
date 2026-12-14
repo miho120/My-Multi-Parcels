@@ -246,7 +246,6 @@
     "Kurier pod drzwi": "Livraison à domicile",
     "Kurier w drodze do punktu": "Livreur en route vers le point",
     "Kurier wyjechał. O takich zmianach dostajesz powiadomienie.": "Le livreur est parti. Vous recevez une notification pour ce type de changement.",
-    "Kurier: %@": "Livreur : %@",
     "Licz ukryte paczki": "Compter les colis masqués",
     "Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.": "La limite d’ouvertures à distance de ce casier est atteinte. Utilisez le code de retrait sur l’écran de la consigne.",
     "Lista paczek": "Liste des colis",
@@ -1069,7 +1068,10 @@
     "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Sur la consigne, choisissez « Retirer un colis » et présentez le code QR au lecteur.",
     "Usuń zapisany kod QR?": "Supprimer le code QR enregistré ?",
     "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "Le code QR sera supprimé de la fiche de ce colis. Votre photo restera intacte.",
-    "Co nowego": "Nouveautés"
+    "Co nowego": "Nouveautés",
+    "Zadzwoń do kuriera": "Appeler le livreur",
+    "Zadzwonić do kuriera?": "Appeler le livreur ?",
+    "Numer kuriera jest już niedostępny.": "Le numéro du livreur n’est plus disponible."
   },
   "plurals": {
     "accounts": {

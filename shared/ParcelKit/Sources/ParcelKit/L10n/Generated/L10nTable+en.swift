@@ -560,8 +560,6 @@ Kurier w drodze do punktu
 Courier on the way to pickup point
 Kurier wyjechał. O takich zmianach dostajesz powiadomienie.
 The courier has set off. You get a notification about changes like this.
-Kurier: %@
-Courier: %@
 Licz ukryte paczki
 Count hidden parcels
 Limit zdalnych otwarć tej skrytki został wyczerpany. Użyj kodu odbioru na ekranie automatu.
@@ -772,6 +770,8 @@ Numer
 Number
 Numer dodasz w zakładce Konta
 Add a number later in the Accounts tab
+Numer kuriera jest już niedostępny.
+The courier’s number is no longer available.
 Numer nadawcy będzie etykietą tej paczki na Twojej liście. Nie trafi do zakładki Konta. Status będzie odświeżany, jeśli przewoźnik pozwala śledzić po numerze przesyłki.
 The sender’s number will be this parcel’s tag in your list. It won’t be added to the Accounts tab. The status will be refreshed if the carrier allows tracking by number.
 Numer przesyłki
@@ -1736,6 +1736,10 @@ Zacznij pisać adres i wybierz go z podpowiedzi.
 Start typing the address and pick it from the suggestions.
 Zaczynamy
 Get started
+Zadzwonić do kuriera?
+Call the courier?
+Zadzwoń do kuriera
+Call courier
 Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.
 Configuration imported. Log in to your carriers again in the Accounts tab.
 Zakończone
