@@ -14,6 +14,10 @@ on:
         type: choice
         options: [upload, check, crashes]
         default: upload
+      use_macos_26:
+        description: 'Użyj zapasowego Xcode 26 na macOS 26, gdy kolejka Xcode 27 jest niedostępna'
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -53,13 +57,13 @@ jobs:
           SIGNING_STORE: write
 
   upload:
-    name: Archiwum i wysyłka (Xcode 27)
+    name: Archiwum i wysyłka (Xcode ${{ inputs.use_macos_26 && '26' || '27' }})
     needs: preflight
     outputs:
       build: ${{ steps.archive.outputs.build }}
       version: ${{ steps.archive.outputs.version }}
     if: github.event_name != 'workflow_dispatch' || (inputs.mode != 'check' && inputs.mode != 'crashes')
-    runs-on: xcode-27
+    runs-on: ${{ inputs.use_macos_26 && 'macos-26-intel' || 'xcode-27' }}
     timeout-minutes: 30
     # Na poziomie zadania: zwykłe commity (pominięte przebiegi) nie wchodzą w kolejkę i niczego nie anulują.
     concurrency:

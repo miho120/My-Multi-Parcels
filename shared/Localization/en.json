@@ -1026,7 +1026,24 @@
     "Oddal mapę": "Zoom out on map",
     "Skopiowano": "Copied",
     "Kopiuj": "Copy",
-    "Maksymalna jasność": "Maximum brightness"
+    "Maksymalna jasność": "Maximum brightness",
+    "Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.": "Camera unavailable. Enter the tracking number manually.",
+    "Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.": "You can complete and submit the claim on the carrier’s website. The app won’t share any parcel details.",
+    "Jak połączyć konto?": "How do I connect an account?",
+    "Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.": "If the carrier provides a recipient, you’ll see their name in the list and parcel details. You can also search by first or last name.",
+    "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.": "No account yet? Create one in the carrier’s app or on their website. You may need to verify your phone number the first time you sign in.",
+    "Nie można otworzyć strony.": "Can’t open this page.",
+    "Pierwsze logowanie?": "Signing in for the first time?",
+    "Pokazuj odbiorcę paczki": "Show parcel recipient",
+    "Skanuj kod kreskowy": "Scan barcode",
+    "Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.": "Check that the account is active and linked to the same phone number. Then try again.",
+    "Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.": "This barcode doesn’t contain a tracking number. Scan another barcode.",
+    "Umieść kod kreskowy z etykiety w ramce.": "Place the barcode on the shipping label inside the frame.",
+    "Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.": "Come back here and sign in with an SMS code or password. Your parcels will appear automatically.",
+    "Wybierz przewoźnika dla tego numeru.": "Choose a carrier for this number.",
+    "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Allow camera access in Settings or enter the tracking number manually.",
+    "Zgłoś reklamację": "File a claim",
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Don’t have an account? Sign up in the app or on the website, then come back here and sign in."
   },
   "plurals": {
     "accounts": {
@@ -1076,6 +1093,7 @@
     "NSLocationAlwaysAndWhenInUseUsageDescription": "“Always” lets Multi Parcels use your location in the background for reminders near a pickup point or a saved place. iOS monitors the areas. This permission is optional.",
     "NSLocationWhenInUseUsageDescription": "Multi Parcels uses your location to check that you’re at the parcel locker before opening a compartment, save a place on the map and set parcel pickup reminders.",
     "Odśwież paczki": "Refresh parcels",
-    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Checks parcel statuses with all carriers and sends notifications about changes."
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Checks parcel statuses with all carriers and sends notifications about changes.",
+    "NSCameraUsageDescription": "Multi Parcels uses the camera to scan the barcode on a shipping label. Images stay on your device."
   }
 }

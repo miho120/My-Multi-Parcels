@@ -103,6 +103,7 @@ extension AndroidSession {
         }
         guard let flow = locker else { throw failure }
         var result: Object = [:]
+        result["claimFormURL"] = flow.claimFormURL?.absoluteString
         result["canReopen"] = flow.canReopen && (flow.phase == .open || flow.phase == .notClosed)
         result["position"] = flow.compartment?.positionText
         result["name"] = flow.compartment?.name

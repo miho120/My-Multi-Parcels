@@ -76,6 +76,8 @@ Anulowano przekierowanie
 Átirányítás törölve
 Anuluj
 Mégsem
+Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.
+A kamera nem érhető el. Írja be kézzel a csomagszámot.
 Aplikacja
 App
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
@@ -356,6 +358,8 @@ Filtry
 Szűrők
 Firma
 Céges
+Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
+A reklamációs űrlapot a futárcég weboldalán töltheti ki és küldheti el. Az alkalmazás nem továbbítja a csomag adatait.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 A GLS elutasította a bejelentkezést (%@) - próbálja újra
 Gdy aplikacja jest otwarta
@@ -420,6 +424,8 @@ Jak dla numeru
 Mint a számnál
 Jak dodać
 Hozzáadás módja
+Jak połączyć konto?
+Hogyan kapcsolhatom össze a fiókomat?
 Jak to działa
 Hogyan működik
 Jak w ustawieniach
@@ -432,6 +438,8 @@ Jesteś %@ od automatu. Zdalne otwieranie działa do %@.
 Az automata %@ távolságra van. A távoli nyitás %@ távolságon belül működik.
 Jesteś przy automacie (%@).
 Az automatánál áll (%@).
+Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.
+Ha a futárcég megadja a címzett adatait, azok a listában és a csomag részleteinél is megjelennek. A címzett keresztneve vagy vezetékneve alapján is kereshet csomagot.
 Jutro
 Holnap
 Język
@@ -650,10 +658,16 @@ Nie
 Nem
 Nie dodawaj
 Nem adom hozzá
+Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.
+Még nincs fiókja? Regisztráljon az alkalmazásban vagy a weboldalon, majd térjen vissza ide, és jelentkezzen be.
+Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.
+Még nincs fiókja? Hozzon létre egyet a futárcég alkalmazásában vagy weboldalán. Az első bejelentkezéskor szükség lehet a telefonszám megerősítésére.
 Nie masz teraz żadnej paczki w drodze.
 Jelenleg egyetlen csomagja sincs úton.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Jelenleg nincs kimenő csomagja. A fiókjaiból feladott csomagok maguktól megjelennek itt.
+Nie można otworzyć strony.
+Az oldal nem nyitható meg.
 Nie teraz
 Most nem
 Nie udało się odczytać pliku konfiguracji
@@ -966,6 +980,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 A futárcégeknél lévő fiókjaiból a csomagok maguktól megjelennek. Itt olyan csomagot adhat hozzá, amely egyik fiókjában sem szerepel. Beillesztheti a más által megosztott csomag üzenetét is.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 A csomagot megoszthatja mással, átvételi kóddal vagy anélkül
+Pierwsze logowanie?
+Most jelentkezik be először?
 Plakietka i liczniki paczek
 Jelvény és csomagszámlálók
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
@@ -1010,6 +1026,8 @@ Podłącz iPhone’a do samochodu z CarPlay.
 Csatlakoztassa az iPhone-t egy CarPlay-kompatibilis autóhoz.
 Pokazuj na liście
 Megjelenítés a listán
+Pokazuj odbiorcę paczki
+A csomag címzettjének megjelenítése
 Pokaż
 Megjelenítés
 Pokaż kod
@@ -1232,6 +1250,8 @@ Sesja odbioru wygasła. Spróbuj ponownie.
 Az átvételi munkamenet lejárt. Próbálja újra.
 Sesja wygasła — zaloguj się ponownie
 A munkamenet lejárt - jelentkezzen be újra
+Skanuj kod kreskowy
+Vonalkód beolvasása
 Sklep fotograficzny
 Fotóbolt
 Sklep sportowy
@@ -1280,6 +1300,8 @@ Sprawdź połączenia
 Kapcsolatok ellenőrzése
 Sprawdź teraz
 Ellenőrzés most
+Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
+Ellenőrizze, hogy a fiók aktív-e, és ugyanaz a telefonszám tartozik-e hozzá. Ezután próbálja újra.
 Sprzedawca pakuje zamówienie
 Az eladó csomagolja a rendelést
 Sprzedawca: %@
@@ -1360,6 +1382,8 @@ Telefon kuriera
 A futár telefonszáma
 Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu.
 Ez az automata nem támogatja a távoli nyitást. Használja az átvételi kódot az automata képernyőjén.
+Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
+Ez a kód nem tartalmaz csomagszámot. Olvasson be egy másik kódot.
 Ten numer jest już dodany
 Ez a szám már hozzá van adva
 Ten plik nie zawiera konfiguracji Multi Parcels.
@@ -1450,6 +1474,8 @@ Ulica i numer, miasto
 Utca, házszám, település
 Umieszczona w automacie Paczkomat (odbiorczym)
 Elhelyezve a Paczkomat automatában (átvételre)
+Umieść kod kreskowy z etykiety w ramce.
+Igazítsa a címkén lévő vonalkódot a keretbe.
 Upłynął termin odbioru
 Lejárt az átvételi határidő
 Upłynął termin odbioru paczki magazynowanej
@@ -1558,6 +1584,8 @@ Wróć
 Vissza
 Wróć do listy
 Vissza a listához
+Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.
+Térjen vissza ide, és jelentkezzen be SMS-kóddal vagy jelszóval. A csomagjai automatikusan megjelennek.
 Wstecz
 Vissza
 Wstrzymaj sprawdzanie
@@ -1572,6 +1600,8 @@ Wybierz Multi Parcels i rozmiar.
 Válassza ki a Multi Parcels appot és a méretet.
 Wybierz paczkę
 Válassz csomagot
+Wybierz przewoźnika dla tego numeru.
+Válasszon futárcéget ehhez a telefonszámhoz.
 Wybrane miejsce
 Kiválasztott hely
 Wyczyść
@@ -1720,12 +1750,16 @@ Zeskanuj aparatem drugiego telefonu
 Olvassa be a másik telefon kamerájával
 Zezwalaj zawsze
 Engedélyezés mindig
+Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.
+Engedélyezze a kamera használatát a beállításokban, vagy írja be kézzel a csomagszámot.
 Zezwól na dostęp do lokalizacji
 Helyhozzáférés engedélyezése
 Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie.
 Engedélyezze a helyhozzáférést: a rekesz csak akkor nyitható, ha az automatánál áll.
 Zezwól na powiadomienia
 Értesítések engedélyezése
+Zgłoś reklamację
+Reklamáció benyújtása
 Zmiana %@
 Változás: %@
 Zmiana działa od razu — także w powiadomieniach i widżecie. Statusy opisane przez przewoźnika słowami spoza słownika aplikacji zostają w oryginale.

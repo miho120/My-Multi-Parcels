@@ -249,6 +249,7 @@ public enum ListOrganizer {
         let now = input.now
         let customName = override?.customName?.nilIfBlank
         let outgoing = parcel.isOutgoing
+        let showRecipient = outgoing || (input.settings.showRecipient && !tracked.accountIDs.isEmpty)
         let title = customName ?? parcel.carrierTitle?.nilIfBlank ?? parcel.counterparty
             ?? (outgoing ? L("Przesyłka \(parcel.carrier.displayName)") : L("Paczka \(parcel.carrier.displayName)"))
         var subtitleParts: [String] = []
@@ -352,7 +353,7 @@ public enum ListOrganizer {
             title: title,
             subtitle: subtitleParts.joined(separator: " · "),
             sender: parcel.sender?.nilIfBlank,
-            recipient: parcel.recipient?.nilIfBlank,
+            recipient: showRecipient ? parcel.recipient?.nilIfBlank : nil,
             trackingNumber: parcel.trackingNumber,
             status: parcel.status,
             statusText: statusText,
@@ -375,7 +376,7 @@ public enum ListOrganizer {
             shortTimeText: shortTimeText
         )
 
-        let searchParts: [String?] = [title, parcel.sender, parcel.recipient, parcel.trackingNumber, parcel.carrier.displayName,
+        let searchParts: [String?] = [title, parcel.sender, row.recipient, parcel.trackingNumber, parcel.carrier.displayName,
                                       parcel.pickupPoint?.name, parcel.pickupPoint?.city, statusText, parcel.carrierTitle]
             + tags.map { Optional($0.name) }
         let search = StatusNormalizer.fold(searchParts.compactMap { $0 }.joined(separator: " "))

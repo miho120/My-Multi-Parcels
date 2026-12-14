@@ -64,6 +64,7 @@
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Zgoda „Zawsze” pozwala Multi Parcels korzystać z lokalizacji w tle przy przypomnieniach w pobliżu punktu odbioru lub zapisanego miejsca. Okolic pilnuje iOS. Zgoda jest opcjonalna.",
     "NSLocationWhenInUseUsageDescription": "Multi Parcels używa lokalizacji, żeby sprawdzić, czy jesteś przy automacie przed otwarciem skrytki, zapisać miejsce na mapie i ustawić przypomnienia o odbiorze paczek.",
     "Odśwież paczki": "Odśwież paczki",
-    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach."
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.",
+    "NSCameraUsageDescription": "Multi Parcels używa aparatu do skanowania kodu kreskowego z etykiety przesyłki. Obraz pozostaje na urządzeniu."
   }
 }

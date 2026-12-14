@@ -257,7 +257,7 @@ public struct OrlenProvider: SMSLoginProvider {
         parcel.rawStatus = code ?? label
         parcel.statusText = label ?? StatusNormalizer.displayText(raw: code, carrier: .orlen, status: status)
         parcel.sender = text(json, "sender.name", "sendercompany")
-        parcel.recipient = text(json, "receiver.name", "receivercompany")
+        parcel.recipient = json.recipientName("receiver", "receivercompany")
         parcel.recipientPhone = json.at("receiver.phone").text.map(PhoneNumber.normalize)?.nilIfBlank
         parcel.etaFrom = json["proposedDeliveryDate"].date
         parcel.archivedByCarrier = json["archiveshipment"].bool ?? false

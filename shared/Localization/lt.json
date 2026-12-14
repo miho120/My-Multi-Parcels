@@ -1026,7 +1026,24 @@
     "Oddal mapę": "Atitolinti žemėlapį",
     "Skopiowano": "Nukopijuota",
     "Kopiuj": "Kopijuoti",
-    "Maksymalna jasność": "Didžiausias ryškumas"
+    "Maksymalna jasność": "Didžiausias ryškumas",
+    "Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.": "Kamera nepasiekiama. Įveskite siuntos numerį rankiniu būdu.",
+    "Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.": "Pretenzijos formą užpildysite ir išsiųsite vežėjo svetainėje. Programėlė neperduos siuntos duomenų.",
+    "Jak połączyć konto?": "Kaip susieti paskyrą?",
+    "Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.": "Jei vežėjas pateiks gavėjo duomenis, juos matysite sąraše ir siuntos informacijoje. Siuntos taip pat galite ieškoti pagal gavėjo vardą arba pavardę.",
+    "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.": "Neturite paskyros? Susikurkite ją vežėjo programėlėje arba svetainėje. Pirmą kartą prisijungiant gali reikėti patvirtinti telefono numerį.",
+    "Nie można otworzyć strony.": "Nepavyko atidaryti puslapio.",
+    "Pierwsze logowanie?": "Jungiatės pirmą kartą?",
+    "Pokazuj odbiorcę paczki": "Rodyti siuntos gavėją",
+    "Skanuj kod kreskowy": "Nuskaityti brūkšninį kodą",
+    "Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.": "Patikrinkite, ar paskyra aktyvi ir ar su ja susietas tas pats telefono numeris. Tada bandykite dar kartą.",
+    "Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.": "Šiame kode nėra siuntos numerio. Nuskaitykite kitą kodą.",
+    "Umieść kod kreskowy z etykiety w ramce.": "Nukreipkite kamerą taip, kad etiketės brūkšninis kodas būtų rėmelyje.",
+    "Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.": "Grįžkite čia ir prisijunkite SMS kodu arba slaptažodžiu. Siuntos bus rodomos automatiškai.",
+    "Wybierz przewoźnika dla tego numeru.": "Pasirinkite vežėją, kurį norite susieti su šiuo telefono numeriu.",
+    "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Nustatymuose suteikite prieigą prie kameros arba įveskite siuntos numerį rankiniu būdu.",
+    "Zgłoś reklamację": "Pateikti pretenziją",
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Neturite paskyros? Užsiregistruokite programėlėje arba svetainėje. Tada grįžkite čia ir prisijunkite."
   },
   "plurals": {
     "accounts": {
@@ -1086,6 +1103,7 @@
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Leidimas „Visada“ leidžia „Multi Parcels“ naudoti buvimo vietą fone ir siųsti priminimus netoli atsiėmimo punkto arba įrašytos vietos. Šias zonas stebi „iOS“. Leidimas neprivalomas.",
     "NSLocationWhenInUseUsageDescription": "„Multi Parcels“ naudoja vietą, kad prieš atidarydama skyrelį patikrintų, ar esate prie paštomato, įrašytų vietą žemėlapyje ir nustatytų siuntų atsiėmimo priminimus.",
     "Odśwież paczki": "Atnaujinti siuntas",
-    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Patikrina siuntų būsenas pas visus vežėjus ir siunčia pranešimus apie pokyčius."
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Patikrina siuntų būsenas pas visus vežėjus ir siunčia pranešimus apie pokyčius.",
+    "NSCameraUsageDescription": "„Multi Parcels“ naudoja kamerą siuntos etiketės brūkšniniam kodui nuskaityti. Vaizdas lieka įrenginyje."
   }
 }

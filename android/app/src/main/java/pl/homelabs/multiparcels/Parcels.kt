@@ -382,10 +382,13 @@ private fun ParcelRow(parcel: JSONObject, isCurrent: Boolean, view: () -> Unit, 
     }
     val unread = parcel.optBoolean("unread")
     val title = parcel.optString("title")
+    val recipient = parcel.optString("recipient")
+    val recipientLine = if (recipient.isNotBlank()) t("Odbiorca", "Recipient") + " · " + recipient else null
     val summary = buildList {
         if (unread) add(t("Nowa zmiana", "New update"))
         if (parcel.optBoolean("hidden")) add(t("Ukryta", "Hidden"))
         add(title)
+        recipientLine?.let { add(it) }
         if (carrierName(carrier) != title) add(carrierName(carrier))
         addAll(parcel.objects("tags").map { it.optString("name") })
         add(subtitle)
@@ -413,6 +416,9 @@ private fun ParcelRow(parcel: JSONObject, isCurrent: Boolean, view: () -> Unit, 
                     fontWeight = if (unread) FontWeight.Bold else FontWeight.Medium)
                 if (parcel.optBoolean("hidden")) Icon(Icons.Default.VisibilityOff, null, Modifier.size(16.dp))
                 ParcelTags(parcel)
+            }
+            if (recipientLine != null) {
+                Text(recipientLine, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 StatusGlyph(parcel)

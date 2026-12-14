@@ -236,7 +236,7 @@ public struct PocztexProvider: WebLoginProvider {
         parcel.statusText = text(json, "state", "status.name", "status.label", "statusName", "statusText", "statusLabel")
             ?? StatusNormalizer.displayText(raw: candidates.first, carrier: .pocztex, status: status)
         parcel.sender = json["senderName"].text
-        parcel.recipient = json["recipientName"].text
+        parcel.recipient = json.recipientName("recipientName", "recipient")
         if isOutgoing(json) {
             parcel.direction = .outgoing
         }

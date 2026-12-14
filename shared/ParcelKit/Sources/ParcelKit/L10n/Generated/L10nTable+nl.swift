@@ -76,6 +76,8 @@ Anulowano przekierowanie
 Omleiding geannuleerd
 Anuluj
 Annuleer
+Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.
+De camera is niet beschikbaar. Voer het trackingnummer handmatig in.
 Aplikacja
 App
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
@@ -356,6 +358,8 @@ Filtry
 Filters
 Firma
 Werk
+Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
+Je vult het claimformulier in en verstuurt het op de website van de vervoerder. De app deelt geen pakketgegevens.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS heeft het inloggen geweigerd (%@) - probeer het opnieuw
 Gdy aplikacja jest otwarta
@@ -420,6 +424,8 @@ Jak dla numeru
 Zoals bij nummer
 Jak dodać
 Widget toevoegen
+Jak połączyć konto?
+Hoe koppel ik mijn account?
 Jak to działa
 Zo werkt het
 Jak w ustawieniach
@@ -432,6 +438,8 @@ Jesteś %@ od automatu. Zdalne otwieranie działa do %@.
 Je bent %@ van de automaat. Op afstand openen werkt binnen %@.
 Jesteś przy automacie (%@).
 Je staat bij de automaat (%@).
+Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.
+Als de vervoerder de gegevens van de ontvanger doorgeeft, zie je die in de lijst en bij de pakketdetails. Je kunt het pakket ook zoeken op de voor- of achternaam van de ontvanger.
 Jutro
 Morgen
 Język
@@ -650,10 +658,16 @@ Nie
 Nee
 Nie dodawaj
 Voeg niet toe
+Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.
+Nog geen account? Maak er een aan in de app of op de website. Kom daarna hier terug en log in.
+Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.
+Nog geen account? Maak er een aan in de app of op de website van de vervoerder. Bij de eerste keer inloggen moet je mogelijk je telefoonnummer bevestigen.
 Nie masz teraz żadnej paczki w drodze.
 Je hebt nu geen pakketten onderweg.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Je hebt nu geen verzonden pakketten. Pakketten die je via je accounts verzendt, verschijnen hier vanzelf.
+Nie można otworzyć strony.
+Kan de pagina niet openen.
 Nie teraz
 Niet nu
 Nie udało się odczytać pliku konfiguracji
@@ -966,6 +980,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Pakketten uit je accounts bij vervoerders verschijnen vanzelf. Hier voeg je een pakket toe dat in geen van je accounts staat. Je kunt ook een bericht plakken met een pakket dat iemand met je heeft gedeeld.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Je kunt een pakket met iemand delen, met of zonder afhaalcode
+Pierwsze logowanie?
+Log je voor het eerst in?
 Plakietka i liczniki paczek
 Badge en pakkettellers
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
@@ -1010,6 +1026,8 @@ Podłącz iPhone’a do samochodu z CarPlay.
 Sluit je iPhone aan op een auto met CarPlay.
 Pokazuj na liście
 Toon in lijst
+Pokazuj odbiorcę paczki
+Ontvanger van het pakket tonen
 Pokaż
 Toon
 Pokaż kod
@@ -1232,6 +1250,8 @@ Sesja odbioru wygasła. Spróbuj ponownie.
 De afhaalsessie is verlopen. Probeer het opnieuw.
 Sesja wygasła — zaloguj się ponownie
 Sessie verlopen - log opnieuw in
+Skanuj kod kreskowy
+Barcode scannen
 Sklep fotograficzny
 Fotowinkel
 Sklep sportowy
@@ -1280,6 +1300,8 @@ Sprawdź połączenia
 Controleer verbindingen
 Sprawdź teraz
 Controleer nu
+Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
+Controleer of je account actief is en aan hetzelfde telefoonnummer is gekoppeld. Probeer het daarna opnieuw.
 Sprzedawca pakuje zamówienie
 Verkoper pakt de bestelling in
 Sprzedawca: %@
@@ -1360,6 +1382,8 @@ Telefon kuriera
 Telefoon bezorger
 Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu.
 Deze automaat ondersteunt op afstand openen niet. Gebruik de afhaalcode op het scherm van de automaat.
+Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
+Deze code bevat geen trackingnummer. Scan een andere code.
 Ten numer jest już dodany
 Dit nummer is al toegevoegd
 Ten plik nie zawiera konfiguracji Multi Parcels.
@@ -1450,6 +1474,8 @@ Ulica i numer, miasto
 Straat en huisnummer, plaats
 Umieszczona w automacie Paczkomat (odbiorczym)
 In Paczkomat-automaat geplaatst (om af te halen)
+Umieść kod kreskowy z etykiety w ramce.
+Zorg dat de barcode op het verzendlabel binnen het kader valt.
 Upłynął termin odbioru
 Afhaaltermijn verlopen
 Upłynął termin odbioru paczki magazynowanej
@@ -1558,6 +1584,8 @@ Wróć
 Terug
 Wróć do listy
 Terug naar lijst
+Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.
+Kom hier terug en log in met een sms-code of wachtwoord. Je pakketten verschijnen automatisch.
 Wstecz
 Terug
 Wstrzymaj sprawdzanie
@@ -1572,6 +1600,8 @@ Wybierz Multi Parcels i rozmiar.
 Kies Multi Parcels en een formaat.
 Wybierz paczkę
 Kies een pakket
+Wybierz przewoźnika dla tego numeru.
+Kies een vervoerder voor dit telefoonnummer.
 Wybrane miejsce
 Gekozen plek
 Wyczyść
@@ -1720,12 +1750,16 @@ Zeskanuj aparatem drugiego telefonu
 Scan met de camera van de andere telefoon
 Zezwalaj zawsze
 Sta altijd toe
+Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.
+Geef in de instellingen toegang tot de camera of voer het trackingnummer handmatig in.
 Zezwól na dostęp do lokalizacji
 Geef toegang tot locatie
 Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie.
 Geef toegang tot je locatie: het kluisje kan alleen open als je bij de automaat staat.
 Zezwól na powiadomienia
 Sta meldingen toe
+Zgłoś reklamację
+Claim indienen
 Zmiana %@
 Gewijzigd %@
 Zmiana działa od razu — także w powiadomieniach i widżecie. Statusy opisane przez przewoźnika słowami spoza słownika aplikacji zostają w oryginale.

@@ -76,6 +76,8 @@ Anulowano przekierowanie
 Redirecionamento cancelado
 Anuluj
 Cancelar
+Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.
+A câmara não está disponível. Introduza o número de seguimento manualmente.
 Aplikacja
 Aplicação
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
@@ -356,6 +358,8 @@ Filtry
 Filtros
 Firma
 Trabalho
+Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
+Pode preencher e enviar o formulário de reclamação no site da transportadora. A aplicação não partilhará os dados da encomenda.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 A GLS rejeitou o início de sessão (%@) - tente novamente
 Gdy aplikacja jest otwarta
@@ -420,6 +424,8 @@ Jak dla numeru
 Igual ao número
 Jak dodać
 Como adicionar
+Jak połączyć konto?
+Como associar a minha conta?
 Jak to działa
 Como funciona
 Jak w ustawieniach
@@ -432,6 +438,8 @@ Jesteś %@ od automatu. Zdalne otwieranie działa do %@.
 Está a %@ do cacifo. A abertura remota funciona até %@.
 Jesteś przy automacie (%@).
 Está junto ao cacifo (%@).
+Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.
+Se a transportadora fornecer os dados do destinatário, poderá vê-los na lista e nos detalhes da encomenda. Também pode procurar a encomenda pelo nome próprio ou apelido do destinatário.
 Jutro
 Amanhã
 Język
@@ -650,10 +658,16 @@ Nie
 Não
 Nie dodawaj
 Não adicionar
+Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.
+Não tem conta? Registe-se na aplicação ou no site. Depois, volte aqui e inicie sessão.
+Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.
+Não tem conta? Crie uma na aplicação ou no site da transportadora. Ao iniciar sessão pela primeira vez, poderá ter de confirmar o número de telefone.
 Nie masz teraz żadnej paczki w drodze.
 De momento, não tem nenhuma encomenda em trânsito.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 De momento, não tem nenhuma encomenda enviada. As encomendas enviadas a partir das suas contas aparecem aqui sozinhas.
+Nie można otworzyć strony.
+Não foi possível abrir a página.
 Nie teraz
 Agora não
 Nie udało się odczytać pliku konfiguracji
@@ -966,6 +980,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 As encomendas das contas das transportadoras aparecem sozinhas. Aqui pode adicionar uma que não esteja em nenhuma das suas contas. Também pode colar uma mensagem com uma encomenda partilhada por outra pessoa.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Pode partilhar uma encomenda com alguém, com ou sem o código de recolha
+Pierwsze logowanie?
+É a primeira vez que inicia sessão?
 Plakietka i liczniki paczek
 Emblema e contadores de encomendas
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
@@ -1010,6 +1026,8 @@ Podłącz iPhone’a do samochodu z CarPlay.
 Ligue o iPhone a um carro com CarPlay.
 Pokazuj na liście
 Mostrar na lista
+Pokazuj odbiorcę paczki
+Mostrar o destinatário da encomenda
 Pokaż
 Mostrar
 Pokaż kod
@@ -1232,6 +1250,8 @@ Sesja odbioru wygasła. Spróbuj ponownie.
 A sessão de recolha expirou. Tente novamente.
 Sesja wygasła — zaloguj się ponownie
 Sessão expirada - inicie sessão novamente
+Skanuj kod kreskowy
+Ler código de barras
 Sklep fotograficzny
 Loja de fotografia
 Sklep sportowy
@@ -1280,6 +1300,8 @@ Sprawdź połączenia
 Verificar ligações
 Sprawdź teraz
 Verificar agora
+Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
+Verifique se a conta está ativa e associada ao mesmo número de telefone. Depois, tente novamente.
 Sprzedawca pakuje zamówienie
 O vendedor está a embalar o pedido
 Sprzedawca: %@
@@ -1360,6 +1382,8 @@ Telefon kuriera
 Telefone do estafeta
 Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu.
 Este cacifo não suporta a abertura remota. Use o código de recolha no ecrã do cacifo.
+Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
+Este código não contém um número de seguimento. Leia outro código.
 Ten numer jest już dodany
 Este número já foi adicionado
 Ten plik nie zawiera konfiguracji Multi Parcels.
@@ -1450,6 +1474,8 @@ Ulica i numer, miasto
 Rua e número, cidade
 Umieszczona w automacie Paczkomat (odbiorczym)
 Colocada no cacifo Paczkomat (de recolha)
+Umieść kod kreskowy z etykiety w ramce.
+Coloque o código de barras da etiqueta dentro da moldura.
 Upłynął termin odbioru
 Prazo de recolha expirado
 Upłynął termin odbioru paczki magazynowanej
@@ -1558,6 +1584,8 @@ Wróć
 Voltar
 Wróć do listy
 Voltar à lista
+Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.
+Volte aqui e inicie sessão com um código SMS ou com a palavra-passe. As suas encomendas aparecerão automaticamente.
 Wstecz
 Anterior
 Wstrzymaj sprawdzanie
@@ -1572,6 +1600,8 @@ Wybierz Multi Parcels i rozmiar.
 Escolha o Multi Parcels e o tamanho.
 Wybierz paczkę
 Selecione uma encomenda
+Wybierz przewoźnika dla tego numeru.
+Escolha uma transportadora para este número de telefone.
 Wybrane miejsce
 Local escolhido
 Wyczyść
@@ -1720,12 +1750,16 @@ Zeskanuj aparatem drugiego telefonu
 Leia com a câmara do outro telemóvel
 Zezwalaj zawsze
 Permitir sempre
+Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.
+Permita o acesso à câmara nas definições ou introduza o número de seguimento manualmente.
 Zezwól na dostęp do lokalizacji
 Permitir acesso à localização
 Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie.
 Permita o acesso à localização: o compartimento só pode ser aberto quando estiver junto ao cacifo.
 Zezwól na powiadomienia
 Permitir notificações
+Zgłoś reklamację
+Apresentar uma reclamação
 Zmiana %@
 Atualizada %@
 Zmiana działa od razu — także w powiadomieniach i widżecie. Statusy opisane przez przewoźnika słowami spoza słownika aplikacji zostają w oryginale.

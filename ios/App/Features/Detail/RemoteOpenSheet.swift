@@ -15,6 +15,8 @@ struct RemoteOpenSheet: View {
     let flow: RemoteOpenFlow
 
     @State private var showsConfirmation: Bool = false
+    @State private var showsClaimConfirmation = false
+    @State private var claimPageUnavailable = false
     @State private var successCount: Int = 0
 
     var body: some View {
@@ -337,7 +339,39 @@ struct RemoteOpenSheet: View {
                 Text(L("Zamknij"))
             }
             .buttonStyle(DSButtonStyle(kind: .primary, height: 50))
+            if let url = flow.claimFormURL {
+                claimLink(url)
+            }
         }
+    }
+
+    private func claimLink(_ url: URL) -> some View {
+        VStack(spacing: 4) {
+            Button {
+                showsClaimConfirmation = true
+            } label: {
+                Label(L("Zgłoś reklamację"), systemImage: "arrow.up.right.square")
+                    .font(DSFont.secondary)
+                    .foregroundStyle(DS.accent)
+                    .padding(.horizontal, 8)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityValue(Text(verbatim: flow.carrier.displayName))
+            .alert(L("Zgłoś reklamację"), isPresented: $showsClaimConfirmation) {
+                Button(L("Anuluj"), role: .cancel) {}
+                Button(L("Otwórz stronę przewoźnika")) {
+                    openURL(url) { opened in claimPageUnavailable = !opened }
+                }
+            } message: {
+                Text(verbatim: flow.carrier.displayName + "\n" + L("Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki."))
+            }
+            if claimPageUnavailable {
+                statusRow(icon: "exclamationmark.triangle", tint: DS.red, text: L("Nie można otworzyć strony."))
+            }
+        }
+        .frame(maxWidth: .infinity)
     }
 
     private func failedContent(_ message: String) -> some View {

@@ -76,6 +76,8 @@ Anulowano przekierowanie
 Přesměrování zrušeno
 Anuluj
 Zrušit
+Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.
+Fotoaparát není k dispozici. Zadejte číslo zásilky ručně.
 Aplikacja
 Aplikace
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
@@ -356,6 +358,8 @@ Filtry
 Filtry
 Firma
 Pracovní
+Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
+Reklamační formulář vyplníte a odešlete na webu dopravce. Aplikace nepředá žádné údaje o zásilce.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS přihlášení odmítl (%@), zkuste to znovu
 Gdy aplikacja jest otwarta
@@ -420,6 +424,8 @@ Jak dla numeru
 Podle čísla
 Jak dodać
 Jak přidat
+Jak połączyć konto?
+Jak propojit účet?
 Jak to działa
 Jak to funguje
 Jak w ustawieniach
@@ -432,6 +438,8 @@ Jesteś %@ od automatu. Zdalne otwieranie działa do %@.
 Jste %@ od boxu. Otevření na dálku funguje do %@.
 Jesteś przy automacie (%@).
 Jste u boxu (%@).
+Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.
+Pokud dopravce uvede údaje o příjemci, uvidíte je v seznamu a v podrobnostech zásilky. Zásilku můžete vyhledat také podle jména nebo příjmení příjemce.
 Jutro
 Zítra
 Język
@@ -650,10 +658,16 @@ Nie
 Ne
 Nie dodawaj
 Nepřidávat
+Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.
+Nemáte účet? Zaregistrujte se v aplikaci nebo na webu. Pak se vraťte sem a přihlaste se.
+Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.
+Nemáte účet? Vytvořte si ho v aplikaci nebo na webu dopravce. Při prvním přihlášení může být potřeba ověřit telefonní číslo.
 Nie masz teraz żadnej paczki w drodze.
 Teď nemáte žádnou zásilku na cestě.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Teď nemáte žádnou odeslanou zásilku. Zásilky podané z vašich účtů se tu objeví samy.
+Nie można otworzyć strony.
+Stránku se nepodařilo otevřít.
 Nie teraz
 Teď ne
 Nie udało się odczytać pliku konfiguracji
@@ -966,6 +980,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Zásilky z účtů u dopravců se objevují samy. Tady přidáte zásilku, která není na žádném z vašich účtů. Můžete také vložit zprávu se zásilkou, kterou s vámi sdílel někdo jiný.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Zásilku můžete s někým sdílet, s výdejním kódem i bez něj
+Pierwsze logowanie?
+Přihlašujete se poprvé?
 Plakietka i liczniki paczek
 Odznak a počitadla zásilek
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
@@ -1010,6 +1026,8 @@ Podłącz iPhone’a do samochodu z CarPlay.
 Připojte iPhone k autu s CarPlay.
 Pokazuj na liście
 Zobrazovat v seznamu
+Pokazuj odbiorcę paczki
+Zobrazovat příjemce zásilky
 Pokaż
 Zobrazit
 Pokaż kod
@@ -1232,6 +1250,8 @@ Sesja odbioru wygasła. Spróbuj ponownie.
 Relace vyzvednutí vypršela. Zkuste to znovu.
 Sesja wygasła — zaloguj się ponownie
 Relace vypršela, přihlaste se znovu
+Skanuj kod kreskowy
+Naskenovat čárový kód
 Sklep fotograficzny
 Fotoprodejna
 Sklep sportowy
@@ -1280,6 +1300,8 @@ Sprawdź połączenia
 Zkontrolovat připojení
 Sprawdź teraz
 Zkontrolovat teď
+Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
+Zkontrolujte, jestli je účet aktivní a je s ním propojené stejné telefonní číslo. Pak to zkuste znovu.
 Sprzedawca pakuje zamówienie
 Prodejce balí objednávku
 Sprzedawca: %@
@@ -1360,6 +1382,8 @@ Telefon kuriera
 Telefon kurýra
 Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu.
 Tento box nepodporuje otevření na dálku. Použijte výdejní kód na displeji boxu.
+Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
+Tento kód neobsahuje číslo zásilky. Naskenujte jiný kód.
 Ten numer jest już dodany
 Toto číslo už je přidané
 Ten plik nie zawiera konfiguracji Multi Parcels.
@@ -1450,6 +1474,8 @@ Ulica i numer, miasto
 Ulice a číslo, město
 Umieszczona w automacie Paczkomat (odbiorczym)
 Uložena v boxu Paczkomat (výdejním)
+Umieść kod kreskowy z etykiety w ramce.
+Umístěte čárový kód ze štítku do rámečku.
 Upłynął termin odbioru
 Termín vyzvednutí uplynul
 Upłynął termin odbioru paczki magazynowanej
@@ -1558,6 +1584,8 @@ Wróć
 Zpět
 Wróć do listy
 Zpět na seznam
+Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.
+Vraťte se sem a přihlaste se pomocí SMS kódu nebo hesla. Zásilky se zobrazí automaticky.
 Wstecz
 Zpět
 Wstrzymaj sprawdzanie
@@ -1572,6 +1600,8 @@ Wybierz Multi Parcels i rozmiar.
 Vyberte Multi Parcels a velikost.
 Wybierz paczkę
 Vyberte zásilku
+Wybierz przewoźnika dla tego numeru.
+Vyberte dopravce pro toto telefonní číslo.
 Wybrane miejsce
 Vybrané místo
 Wyczyść
@@ -1720,12 +1750,16 @@ Zeskanuj aparatem drugiego telefonu
 Naskenujte fotoaparátem druhého telefonu
 Zezwalaj zawsze
 Povolit vždy
+Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.
+Povolte v nastavení přístup k fotoaparátu nebo zadejte číslo zásilky ručně.
 Zezwól na dostęp do lokalizacji
 Povolit přístup k poloze
 Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie.
 Povolte přístup k poloze. Schránku lze otevřít, jen když stojíte u boxu.
 Zezwól na powiadomienia
 Povolit oznámení
+Zgłoś reklamację
+Podat reklamaci
 Zmiana %@
 Změna %@
 Zmiana działa od razu — także w powiadomieniach i widżecie. Statusy opisane przez przewoźnika słowami spoza słownika aplikacji zostają w oryginale.

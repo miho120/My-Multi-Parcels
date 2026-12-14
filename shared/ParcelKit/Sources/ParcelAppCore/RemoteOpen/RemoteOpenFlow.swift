@@ -177,6 +177,17 @@ public final class RemoteOpenFlow {
         isBusy || phase == .open
     }
 
+    /// Dopiero po potwierdzonym zamknięciu można przejść do formularza poza aplikacją.
+    /// Stałe adresy nie zawierają numeru paczki ani danych sesji odbioru.
+    public var claimFormURL: URL? {
+        guard phase == .finished else { return nil }
+        switch carrier {
+        case .inpost: return URL(string: "https://inpost.pl/reklamacje/przesylka-nadana-do-paczkomatu")
+        case .dhl: return URL(string: "https://dhl24.com.pl/DHL2/reklamacje/nowa.html")
+        default: return nil
+        }
+    }
+
     public func proximity(of fix: DeviceFix?) -> ProximityVerdict {
         RemoteOpenPolicy.proximity(fix: fix, target: target, now: now())
     }

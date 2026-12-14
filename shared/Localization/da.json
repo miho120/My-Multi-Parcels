@@ -1026,7 +1026,24 @@
     "Oddal mapę": "Zoom ud på kortet",
     "Skopiowano": "Kopieret",
     "Kopiuj": "Kopier",
-    "Maksymalna jasność": "Maksimal lysstyrke"
+    "Maksymalna jasność": "Maksimal lysstyrke",
+    "Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.": "Kameraet er ikke tilgængeligt. Indtast pakkenummeret manuelt.",
+    "Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.": "Du udfylder og sender reklamationen på transportørens hjemmeside. Appen deler ingen oplysninger om pakken.",
+    "Jak połączyć konto?": "Hvordan tilknytter jeg min konto?",
+    "Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.": "Hvis transportøren oplyser modtagerens navn, vises det på listen og i pakkens detaljer. Du kan også søge efter pakken på modtagerens for- eller efternavn.",
+    "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.": "Har du ingen konto? Opret en i transportørens app eller på transportørens hjemmeside. Første gang du logger ind, skal du måske bekræfte dit telefonnummer.",
+    "Nie można otworzyć strony.": "Kunne ikke åbne siden.",
+    "Pierwsze logowanie?": "Logger du ind for første gang?",
+    "Pokazuj odbiorcę paczki": "Vis pakkens modtager",
+    "Skanuj kod kreskowy": "Scan stregkode",
+    "Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.": "Tjek, at kontoen er aktiv og knyttet til det samme telefonnummer. Prøv derefter igen.",
+    "Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.": "Denne kode indeholder ikke et pakkenummer. Scan en anden kode.",
+    "Umieść kod kreskowy z etykiety w ramce.": "Placér stregkoden på pakkelabelen inden for rammen.",
+    "Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.": "Vend tilbage hertil, og log ind med en SMS-kode eller adgangskode. Dine pakker vises automatisk.",
+    "Wybierz przewoźnika dla tego numeru.": "Vælg en transportør til dette telefonnummer.",
+    "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Giv adgang til kameraet i indstillingerne, eller indtast pakkenummeret manuelt.",
+    "Zgłoś reklamację": "Indsend en reklamation",
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Har du ingen konto? Opret en i appen eller på hjemmesiden. Vend derefter tilbage hertil, og log ind."
   },
   "plurals": {
     "accounts": {
@@ -1076,6 +1093,7 @@
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Med tilladelsen ”Altid” kan Multi Parcels bruge din lokalitet i baggrunden til påmindelser i nærheden af et afhentningssted eller et gemt sted. iOS overvåger områderne. Tilladelsen er valgfri.",
     "NSLocationWhenInUseUsageDescription": "Multi Parcels bruger din lokalitet til at tjekke, om du står ved pakkeboksen, før et rum åbnes, til at gemme et sted på kortet og til at indstille påmindelser om at hente pakker.",
     "Odśwież paczki": "Opdater pakker",
-    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Tjekker pakkernes status hos alle transportører og sender notifikationer om ændringer."
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Tjekker pakkernes status hos alle transportører og sender notifikationer om ændringer.",
+    "NSCameraUsageDescription": "Multi Parcels bruger kameraet til at scanne stregkoden på pakkelabelen. Billedet bliver på enheden."
   }
 }

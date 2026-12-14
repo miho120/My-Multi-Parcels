@@ -453,6 +453,8 @@ public struct GLSProvider: WebLoginProvider {
         parcel.pickupCode = json["pin"].text
         parcel.courierPhone = json["courierPhoneNumber"].text
         parcel.sender = text(json, "sender.shipmentName", "senderName", "sender")
+        parcel.recipient = json.recipientName("receiver.shipmentName", "receiver", "receiverName",
+                                              "recipient.shipmentName", "recipient", "recipientName")
 
         switch json["deliveryMethod"].text?.uppercased() {
         case "PUDO": parcel.deliveryMethod = .pickupPoint

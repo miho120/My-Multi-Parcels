@@ -47,6 +47,8 @@
 	</array>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<false/>
+	<key>NSCameraUsageDescription</key>
+	<string>Multi Parcels używa aparatu do skanowania kodu kreskowego z etykiety przesyłki. Obraz pozostaje na urządzeniu.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Multi Parcels używa Face ID, żeby aplikację z kodami odbioru paczek mogła otworzyć tylko uprawniona osoba.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>

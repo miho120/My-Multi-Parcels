@@ -71,6 +71,24 @@ struct BridgeTests {
         #expect(!back.bool("demo") && !back.bool("pro") && back.rows("parcels").isEmpty)
     }
 
+    @Test func incomingRecipientsStayOutOfRowsAndFactsUntilEnabled() async throws {
+        let client = Client()
+        try await client.send("init")
+        let initial = try await client.send("demo")
+        func inPost(_ snapshot: Object) throws -> Object {
+            try #require(snapshot.rows("parcels").first { $0.string("number") == "620012345678901234567890" })
+        }
+        let hidden = try inPost(initial)
+        #expect(hidden["recipient"] == nil)
+        #expect(!hidden.rows("facts").contains { $0.string("value") == "Anna Nowak" })
+        let visible = try inPost(await client.send("settings", ["showRecipient": true]))
+        #expect(visible.string("recipient") == "Anna Nowak")
+        #expect(visible.rows("facts").contains { $0.string("value") == "Anna Nowak" })
+        let off = try inPost(await client.send("settings", ["showRecipient": false]))
+        #expect(off["recipient"] == nil)
+        #expect(!off.rows("facts").contains { $0.string("value") == "Anna Nowak" })
+    }
+
     @Test func manualParcelsAndListOrganization() async throws {
         let client = Client()
         try await client.send("init")
@@ -461,6 +479,7 @@ extension BridgeTests {
             await flow.open(fix: DeviceFix(location: target, accuracy: 3, date: Date()))
             let opened = try await client.send("lockerStatus", args)
             #expect(opened.object("locker").string("phase") == "open" && opened.object("locker").bool("canReopen"))
+            #expect(opened.object("locker")["claimFormURL"] == nil)
             try await client.send("leaveLocker", args, expectsError: true)
             try await client.send("reopenLocker", args, expectsError: true)
             try await client.send("reopenLocker", ["id": id, "confirmed": true, "lat": 52.22, "lon": 21.01,
@@ -468,6 +487,7 @@ extension BridgeTests {
             let checked = try await client.send("closeLocker", args)
             #expect(checked.object("locker").string("phase") == (closed ? "finished" : "notClosed"))
             #expect(checked.object("locker").bool("canReopen") == !closed)
+            #expect(checked.object("locker").string("claimFormURL") == (closed ? "https://inpost.pl/reklamacje/przesylka-nadana-do-paczkomatu" : ""))
             try await client.send("leaveLocker", ["id": "wrong"], expectsError: true)
             let status = try await client.send("lockerStatus", args)
             #expect(status.string("activeLockerID") == (closed ? "" : id))

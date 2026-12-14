@@ -76,6 +76,8 @@ Anulowano przekierowanie
 Η ανακατεύθυνση ακυρώθηκε
 Anuluj
 Ακύρωση
+Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.
+Η κάμερα δεν είναι διαθέσιμη. Εισαγάγετε τον αριθμό αποστολής χειροκίνητα.
 Aplikacja
 Εφαρμογή
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
@@ -356,6 +358,8 @@ Filtry
 Φίλτρα
 Firma
 Εργασία
+Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
+Θα συμπληρώσετε και θα υποβάλετε τη φόρμα παραπόνων στον ιστότοπο του μεταφορέα. Η εφαρμογή δεν θα κοινοποιήσει στοιχεία του δέματος.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 Η GLS απέρριψε τη σύνδεση (%@) - δοκιμάστε ξανά
 Gdy aplikacja jest otwarta
@@ -420,6 +424,8 @@ Jak dla numeru
 Όπως για τον αριθμό
 Jak dodać
 Τρόπος προσθήκης
+Jak połączyć konto?
+Πώς συνδέω τον λογαριασμό μου;
 Jak to działa
 Πώς λειτουργεί
 Jak w ustawieniach
@@ -432,6 +438,8 @@ Jesteś %@ od automatu. Zdalne otwieranie działa do %@.
 Απέχετε %@ από το locker. Το άνοιγμα εξ αποστάσεως λειτουργεί μόνο έως %@ από αυτό.
 Jesteś przy automacie (%@).
 Βρίσκεστε στο locker (%@).
+Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.
+Αν ο μεταφορέας παρέχει στοιχεία παραλήπτη, θα τα δείτε στη λίστα και στις λεπτομέρειες του δέματος. Μπορείτε επίσης να αναζητήσετε το δέμα με το όνομα ή το επώνυμο του παραλήπτη.
 Jutro
 Αύριο
 Język
@@ -650,10 +658,16 @@ Nie
 Όχι
 Nie dodawaj
 Να μην προστεθεί
+Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.
+Δεν έχετε λογαριασμό; Κάντε εγγραφή στην εφαρμογή ή στον ιστότοπο. Έπειτα επιστρέψτε εδώ και συνδεθείτε.
+Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.
+Δεν έχετε λογαριασμό; Δημιουργήστε έναν στην εφαρμογή ή στον ιστότοπο του μεταφορέα. Στην πρώτη σύνδεση ίσως χρειαστεί να επιβεβαιώσετε τον αριθμό τηλεφώνου σας.
 Nie masz teraz żadnej paczki w drodze.
 Δεν έχετε κανένα δέμα καθ’ οδόν αυτήν τη στιγμή.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Δεν έχετε κανένα απεσταλμένο δέμα αυτήν τη στιγμή. Τα δέματα που στέλνετε από τους λογαριασμούς σας θα εμφανίζονται εδώ μόνα τους.
+Nie można otworzyć strony.
+Αδυναμία ανοίγματος της σελίδας.
 Nie teraz
 Όχι τώρα
 Nie udało się odczytać pliku konfiguracji
@@ -966,6 +980,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Τα δέματα από τους λογαριασμούς μεταφορέων εμφανίζονται μόνα τους. Εδώ προσθέτετε ένα δέμα που δεν υπάρχει σε κανέναν λογαριασμό σας. Μπορείτε επίσης να επικολλήσετε ένα μήνυμα με δέμα που μοιράστηκε μαζί σας κάποιος άλλος.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Μπορείτε να μοιραστείτε ένα δέμα με κάποιον, με ή χωρίς τον κωδικό παραλαβής
+Pierwsze logowanie?
+Πρώτη σύνδεση;
 Plakietka i liczniki paczek
 Ταμπέλα και μετρητές δεμάτων
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
@@ -1010,6 +1026,8 @@ Podłącz iPhone’a do samochodu z CarPlay.
 Συνδέστε το iPhone σε αυτοκίνητο με CarPlay.
 Pokazuj na liście
 Εμφάνιση στη λίστα
+Pokazuj odbiorcę paczki
+Εμφάνιση παραλήπτη δέματος
 Pokaż
 Εμφάνιση
 Pokaż kod
@@ -1232,6 +1250,8 @@ Sesja odbioru wygasła. Spróbuj ponownie.
 Η συνεδρία παραλαβής έληξε. Δοκιμάστε ξανά.
 Sesja wygasła — zaloguj się ponownie
 Η συνεδρία έληξε - συνδεθείτε ξανά
+Skanuj kod kreskowy
+Σάρωση γραμμωτού κώδικα
 Sklep fotograficzny
 Κατάστημα φωτογραφικών
 Sklep sportowy
@@ -1280,6 +1300,8 @@ Sprawdź połączenia
 Έλεγχος συνδέσεων
 Sprawdź teraz
 Έλεγχος τώρα
+Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
+Βεβαιωθείτε ότι ο λογαριασμός είναι ενεργός και συνδεδεμένος με τον ίδιο αριθμό τηλεφώνου. Έπειτα δοκιμάστε ξανά.
 Sprzedawca pakuje zamówienie
 Ο πωλητής συσκευάζει την παραγγελία
 Sprzedawca: %@
@@ -1360,6 +1382,8 @@ Telefon kuriera
 Τηλέφωνο διανομέα
 Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu.
 Αυτό το locker δεν υποστηρίζει άνοιγμα εξ αποστάσεως. Χρησιμοποιήστε τον κωδικό παραλαβής στην οθόνη του.
+Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
+Ο κώδικας δεν περιέχει αριθμό αποστολής. Σαρώστε έναν άλλο κώδικα.
 Ten numer jest już dodany
 Αυτός ο αριθμός έχει ήδη προστεθεί
 Ten plik nie zawiera konfiguracji Multi Parcels.
@@ -1450,6 +1474,8 @@ Ulica i numer, miasto
 Οδός και αριθμός, πόλη
 Umieszczona w automacie Paczkomat (odbiorczym)
 Τοποθετήθηκε στο locker Paczkomat (παραλαβής)
+Umieść kod kreskowy z etykiety w ramce.
+Τοποθετήστε τον γραμμωτό κώδικα της ετικέτας μέσα στο πλαίσιο.
 Upłynął termin odbioru
 Η προθεσμία παραλαβής έληξε
 Upłynął termin odbioru paczki magazynowanej
@@ -1558,6 +1584,8 @@ Wróć
 Πίσω
 Wróć do listy
 Πίσω στη λίστα
+Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.
+Επιστρέψτε εδώ και συνδεθείτε με κωδικό SMS ή με το συνθηματικό σας. Τα δέματά σας θα εμφανιστούν αυτόματα.
 Wstecz
 Πίσω
 Wstrzymaj sprawdzanie
@@ -1572,6 +1600,8 @@ Wybierz Multi Parcels i rozmiar.
 Επιλέξτε Multi Parcels και μέγεθος.
 Wybierz paczkę
 Επιλέξτε δέμα
+Wybierz przewoźnika dla tego numeru.
+Επιλέξτε μεταφορέα για αυτόν τον αριθμό τηλεφώνου.
 Wybrane miejsce
 Επιλεγμένη τοποθεσία
 Wyczyść
@@ -1720,12 +1750,16 @@ Zeskanuj aparatem drugiego telefonu
 Σαρώστε με την κάμερα του άλλου τηλεφώνου
 Zezwalaj zawsze
 Να επιτρέπεται πάντα
+Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.
+Επιτρέψτε την πρόσβαση στην κάμερα από τις ρυθμίσεις ή εισαγάγετε τον αριθμό αποστολής χειροκίνητα.
 Zezwól na dostęp do lokalizacji
 Επιτρέψτε την πρόσβαση στην τοποθεσία
 Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie.
 Επιτρέψτε την πρόσβαση στην τοποθεσία: η θυρίδα μπορεί να ανοίξει μόνο όταν βρίσκεστε στο locker.
 Zezwól na powiadomienia
 Επιτρέψτε τις γνωστοποιήσεις
+Zgłoś reklamację
+Υποβολή παραπόνου
 Zmiana %@
 Αλλαγή %@
 Zmiana działa od razu — także w powiadomieniach i widżecie. Statusy opisane przez przewoźnika słowami spoza słownika aplikacji zostają w oryginale.

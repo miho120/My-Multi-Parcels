@@ -1026,7 +1026,24 @@
     "Oddal mapę": "Alejar el mapa",
     "Skopiowano": "Copiado",
     "Kopiuj": "Copiar",
-    "Maksymalna jasność": "Brillo máximo"
+    "Maksymalna jasność": "Brillo máximo",
+    "Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.": "La cámara no está disponible. Escribe el número de seguimiento a mano.",
+    "Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.": "Rellenarás y enviarás el formulario de reclamación en la web del transportista. La app no compartirá los datos del paquete.",
+    "Jak połączyć konto?": "¿Cómo vinculo mi cuenta?",
+    "Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.": "Si el transportista facilita los datos del destinatario, los verás en la lista y en los detalles del paquete. También puedes buscar el paquete por el nombre o los apellidos del destinatario.",
+    "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.": "¿No tienes cuenta? Crea una en la app o en la web del transportista. Es posible que tengas que confirmar tu número de teléfono la primera vez que inicies sesión.",
+    "Nie można otworzyć strony.": "No se ha podido abrir la página.",
+    "Pierwsze logowanie?": "¿Es la primera vez que inicias sesión?",
+    "Pokazuj odbiorcę paczki": "Mostrar el destinatario del paquete",
+    "Skanuj kod kreskowy": "Escanear código de barras",
+    "Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.": "Comprueba que tu cuenta esté activa y vinculada al mismo número de teléfono. Luego inténtalo de nuevo.",
+    "Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.": "Este código no contiene un número de seguimiento. Escanea otro código.",
+    "Umieść kod kreskowy z etykiety w ramce.": "Coloca el código de barras de la etiqueta dentro del recuadro.",
+    "Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.": "Vuelve aquí e inicia sesión con un código SMS o tu contraseña. Tus paquetes aparecerán automáticamente.",
+    "Wybierz przewoźnika dla tego numeru.": "Elige un transportista para este número de teléfono.",
+    "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Permite el acceso a la cámara en los ajustes o escribe el número de seguimiento a mano.",
+    "Zgłoś reklamację": "Presentar una reclamación",
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "¿No tienes cuenta? Regístrate en la app o en la web. Luego vuelve aquí e inicia sesión."
   },
   "plurals": {
     "accounts": {
@@ -1076,6 +1093,7 @@
     "NSLocationAlwaysAndWhenInUseUsageDescription": "El permiso “Siempre” permite a Multi Parcels usar tu ubicación en segundo plano para enviarte recordatorios cerca de un punto de recogida o de un lugar guardado. iOS supervisa estas zonas. Este permiso es opcional.",
     "NSLocationWhenInUseUsageDescription": "Multi Parcels usa tu ubicación para comprobar que estás junto a la taquilla antes de abrir un compartimento, guardar un lugar en el mapa y configurar recordatorios de recogida de paquetes.",
     "Odśwież paczki": "Actualizar paquetes",
-    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Comprueba el estado de los paquetes en todos los transportistas y envía notificaciones de los cambios."
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Comprueba el estado de los paquetes en todos los transportistas y envía notificaciones de los cambios.",
+    "NSCameraUsageDescription": "Multi Parcels usa la cámara para escanear el código de barras de la etiqueta del paquete. La imagen se queda en tu dispositivo."
   }
 }

@@ -76,6 +76,8 @@ Anulowano przekierowanie
 Redirection annulée
 Anuluj
 Annuler
+Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.
+L’appareil photo est indisponible. Saisissez le numéro de suivi manuellement.
 Aplikacja
 App
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
@@ -356,6 +358,8 @@ Filtry
 Filtres
 Firma
 Travail
+Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
+Vous remplirez et enverrez le formulaire de réclamation sur le site du transporteur. L’app ne transmettra aucune donnée sur le colis.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS a refusé la connexion (%@) : réessayez
 Gdy aplikacja jest otwarta
@@ -420,6 +424,8 @@ Jak dla numeru
 Selon le numéro
 Jak dodać
 Comment l’ajouter
+Jak połączyć konto?
+Comment associer mon compte ?
 Jak to działa
 Comment ça marche
 Jak w ustawieniach
@@ -432,6 +438,8 @@ Jesteś %@ od automatu. Zdalne otwieranie działa do %@.
 Vous êtes à %@ de la consigne. L’ouverture à distance fonctionne jusqu’à %@.
 Jesteś przy automacie (%@).
 Vous êtes devant la consigne (%@).
+Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.
+Si le transporteur indique le nom du destinataire, il apparaît dans la liste et les détails du colis. Vous pouvez aussi rechercher le colis par nom ou prénom du destinataire.
 Jutro
 Demain
 Język
@@ -650,10 +658,16 @@ Nie
 Non
 Nie dodawaj
 Ne pas ajouter
+Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.
+Pas encore de compte ? Inscrivez-vous dans l’app ou sur le site, puis revenez ici pour vous connecter.
+Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.
+Pas encore de compte ? Créez-en un dans l’app ou sur le site du transporteur. Lors de la première connexion, vous devrez peut-être confirmer votre numéro de téléphone.
 Nie masz teraz żadnej paczki w drodze.
 Vous n’avez aucun colis en route pour le moment.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Vous n’avez aucun colis envoyé pour le moment. Les colis expédiés depuis vos comptes apparaîtront ici automatiquement.
+Nie można otworzyć strony.
+Impossible d’ouvrir la page.
 Nie teraz
 Pas maintenant
 Nie udało się odczytać pliku konfiguracji
@@ -966,6 +980,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Les colis de vos comptes transporteurs apparaissent automatiquement. Ajoutez ici un colis absent de vos comptes. Vous pouvez aussi coller le message d’un colis partagé par quelqu’un d’autre.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Vous pouvez partager un colis, avec ou sans code de retrait
+Pierwsze logowanie?
+Première connexion ?
 Plakietka i liczniki paczek
 Pastille et compteurs de colis
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
@@ -1010,6 +1026,8 @@ Podłącz iPhone’a do samochodu z CarPlay.
 Connectez l’iPhone à une voiture compatible CarPlay.
 Pokazuj na liście
 Afficher dans la liste
+Pokazuj odbiorcę paczki
+Afficher le destinataire du colis
 Pokaż
 Afficher
 Pokaż kod
@@ -1232,6 +1250,8 @@ Sesja odbioru wygasła. Spróbuj ponownie.
 La session de retrait a expiré. Réessayez.
 Sesja wygasła — zaloguj się ponownie
 Session expirée : reconnectez-vous
+Skanuj kod kreskowy
+Scanner le code-barres
 Sklep fotograficzny
 Magasin photo
 Sklep sportowy
@@ -1280,6 +1300,8 @@ Sprawdź połączenia
 Tester les connexions
 Sprawdź teraz
 Vérifier maintenant
+Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
+Vérifiez que votre compte est actif et associé au même numéro de téléphone. Puis réessayez.
 Sprzedawca pakuje zamówienie
 Le vendeur prépare la commande
 Sprzedawca: %@
@@ -1360,6 +1382,8 @@ Telefon kuriera
 Téléphone du livreur
 Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu.
 Cette consigne ne prend pas en charge l’ouverture à distance. Utilisez le code de retrait sur son écran.
+Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
+Ce code ne contient pas de numéro de suivi. Scannez un autre code.
 Ten numer jest już dodany
 Ce numéro a déjà été ajouté
 Ten plik nie zawiera konfiguracji Multi Parcels.
@@ -1450,6 +1474,8 @@ Ulica i numer, miasto
 Numéro et rue, ville
 Umieszczona w automacie Paczkomat (odbiorczym)
 Déposé en consigne Paczkomat (de retrait)
+Umieść kod kreskowy z etykiety w ramce.
+Placez le code-barres de l’étiquette dans le cadre.
 Upłynął termin odbioru
 Délai de retrait expiré
 Upłynął termin odbioru paczki magazynowanej
@@ -1558,6 +1584,8 @@ Wróć
 Retour
 Wróć do listy
 Retour à la liste
+Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.
+Revenez ici et connectez-vous avec un code SMS ou votre mot de passe. Vos colis apparaîtront automatiquement.
 Wstecz
 Retour
 Wstrzymaj sprawdzanie
@@ -1572,6 +1600,8 @@ Wybierz Multi Parcels i rozmiar.
 Choisissez Multi Parcels et une taille.
 Wybierz paczkę
 Sélectionnez un colis
+Wybierz przewoźnika dla tego numeru.
+Choisissez un transporteur pour ce numéro de téléphone.
 Wybrane miejsce
 Lieu choisi
 Wyczyść
@@ -1720,12 +1750,16 @@ Zeskanuj aparatem drugiego telefonu
 Scannez-le avec l’autre téléphone
 Zezwalaj zawsze
 Toujours autoriser
+Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.
+Autorisez l’accès à l’appareil photo dans les réglages ou saisissez le numéro de suivi manuellement.
 Zezwól na dostęp do lokalizacji
 Autoriser l’accès à la position
 Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie.
 Autorisez l’accès à votre position : le casier ne peut s’ouvrir que si vous êtes devant la consigne.
 Zezwól na powiadomienia
 Autoriser les notifications
+Zgłoś reklamację
+Déposer une réclamation
 Zmiana %@
 Mis à jour %@
 Zmiana działa od razu — także w powiadomieniach i widżecie. Statusy opisane przez przewoźnika słowami spoza słownika aplikacji zostają w oryginale.

@@ -19,6 +19,7 @@ struct ParcelRow: View {
                     carrierIcon
                     VStack(alignment: .leading, spacing: 3) {
                         titleLine
+                        recipientLine
                         statusLine
                         countdown
                     }
@@ -39,6 +40,7 @@ struct ParcelRow: View {
     // VoiceOver nie powinien odczytywać kodów odbioru ani telefonów nadawców przy przeglądaniu listy.
     private var spokenDetails: String {
         var parts = [row.carrier.displayName]
+        if let recipientText { parts.append(recipientText) }
         if row.isUnread { parts.append(L("Nowa zmiana")) }
         if row.isHidden { parts.append(L("Ukryta")) }
         if row.isManual { parts.append(L("Dodana ręcznie")) }
@@ -49,6 +51,21 @@ struct ParcelRow: View {
             parts.append(row.direction == .outgoing ? L("Kod nadania") : L("Kod odbioru"))
         }
         return parts.joined(separator: ", ")
+    }
+
+    private var recipientText: String? {
+        guard row.direction == .incoming, let name = row.recipient else { return nil }
+        return L("Odbiorca") + " · " + name
+    }
+
+    @ViewBuilder private var recipientLine: some View {
+        if let recipientText {
+            Text(verbatim: recipientText)
+                .font(DSFont.secondary)
+                .foregroundStyle(DS.text2)
+                .fixedSize(horizontal: false, vertical: true)
+                .privacySensitive()
+        }
     }
 
     private var carrierIcon: some View {
@@ -76,6 +93,7 @@ struct ParcelRow: View {
             }
             if row.isManual { Label(L("Dodana ręcznie"), systemImage: "number") }
             if row.isHidden { Label(L("Ukryta"), systemImage: "eye.slash") }
+            recipientLine
             ForEach(row.tags) { tag in
                 HStack(spacing: 6) {
                     Circle().fill(tag.color).frame(width: 8, height: 8)

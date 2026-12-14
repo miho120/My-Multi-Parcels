@@ -1026,7 +1026,24 @@
     "Oddal mapę": "Віддалити карту",
     "Skopiowano": "Скопійовано",
     "Kopiuj": "Копіювати",
-    "Maksymalna jasność": "Максимальна яскравість"
+    "Maksymalna jasność": "Максимальна яскравість",
+    "Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.": "Камера недоступна. Введіть трек-номер вручну.",
+    "Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.": "Ви заповните й надішлете форму претензії на сайті перевізника. Застосунок не передаватиме дані посилки.",
+    "Jak połączyć konto?": "Як підключити обліковий запис?",
+    "Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.": "Якщо перевізник надасть дані отримувача, ви побачите їх у списку й у відомостях про посилку. Посилку також можна знайти за ім’ям або прізвищем отримувача.",
+    "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.": "Немає облікового запису? Створіть його в застосунку або на сайті перевізника. Під час першого входу може знадобитися підтвердження номера телефону.",
+    "Nie można otworzyć strony.": "Не вдалося відкрити сторінку.",
+    "Pierwsze logowanie?": "Входите вперше?",
+    "Pokazuj odbiorcę paczki": "Показувати отримувача посилки",
+    "Skanuj kod kreskowy": "Сканувати штрихкод",
+    "Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.": "Перевірте, чи обліковий запис активний і чи прив’язаний до нього той самий номер телефону. Потім спробуйте ще раз.",
+    "Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.": "Цей код не містить трек-номера. Відскануйте інший код.",
+    "Umieść kod kreskowy z etykiety w ramce.": "Розташуйте штрихкод з етикетки в межах рамки.",
+    "Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.": "Поверніться сюди й увійдіть за допомогою SMS-коду або пароля. Посилки з’являться автоматично.",
+    "Wybierz przewoźnika dla tego numeru.": "Виберіть перевізника для цього номера телефону.",
+    "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Дозвольте доступ до камери в параметрах або введіть трек-номер вручну.",
+    "Zgłoś reklamację": "Подати претензію",
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Немає облікового запису? Зареєструйтеся в застосунку або на сайті. Потім поверніться сюди й увійдіть."
   },
   "plurals": {
     "accounts": {
@@ -1086,6 +1103,7 @@
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Дозвіл «Завжди» дає Multi Parcels змогу використовувати геопозицію у фоновому режимі для нагадувань поблизу пункту видачі або збереженого місця. За цими зонами стежить iOS. Цей дозвіл необов’язковий.",
     "NSLocationWhenInUseUsageDescription": "Multi Parcels використовує геопозицію, щоб перевірити, чи ви біля поштомата, перш ніж відкрити комірку, зберегти місце на карті й налаштувати нагадування про отримання посилок.",
     "Odśwież paczki": "Оновити посилки",
-    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Перевіряє статуси посилок у всіх перевізників і надсилає сповіщення про зміни."
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Перевіряє статуси посилок у всіх перевізників і надсилає сповіщення про зміни.",
+    "NSCameraUsageDescription": "Multi Parcels використовує камеру для сканування штрихкоду з етикетки посилки. Зображення залишається на пристрої."
   }
 }

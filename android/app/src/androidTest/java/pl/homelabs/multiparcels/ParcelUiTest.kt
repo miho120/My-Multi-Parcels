@@ -49,6 +49,7 @@ class ParcelUiTest {
 
     @Test fun detectsNumberAndRespectsManualOverrideOnOuterTile() {
         ui.onNodeWithTag("addParcel").performClick()
+        ui.onNodeWithTag("scanLabel", useUnmergedTree = true).assertHasClickAction().assertIsDisplayed()
         ui.onNodeWithTag("confirmAdd").assertIsNotEnabled()
         ui.onNodeWithTag("trackingNumber").performTextInput("0000777888999D")
         ui.onNodeWithTag("trackingNumber").performImeAction()
@@ -116,7 +117,10 @@ class CarrierGridTest {
                 }
             }
         }
+        ui.awaitTag("carrier-orlen")
         ui.onNodeWithTag("carrier-orlen").performScrollTo().assertIsSelected()
-        ui.onNodeWithTag("carrier-other").performScrollTo().assertIsDisplayed().performClick().assertIsSelected()
+        ui.onNodeWithTag("carrier-other").performScrollTo().assertIsDisplayed().performClick()
+        ui.awaitNode(hasTestTag("carrier-other") and isSelected())
+        ui.onNodeWithTag("carrier-other").assertIsSelected()
     }
 }

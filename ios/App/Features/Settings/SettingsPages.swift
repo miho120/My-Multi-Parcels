@@ -426,6 +426,14 @@ struct ListSettingsPage: View {
             .dsFormRow()
 
             Section {
+                Toggle(L("Pokazuj odbiorcę paczki"), isOn: store.binding(\.showRecipient))
+            } footer: {
+                Text(L("Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku."))
+                    .dsFooterText()
+            }
+            .dsFormRow()
+
+            Section {
                 Toggle(L("Szacuj termin dostawy"), isOn: store.binding(\.showEstimates))
                 Toggle(L("Etykieta z terminem dostawy"), isOn: store.binding(\.showETALabel))
             } header: {

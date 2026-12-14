@@ -1026,7 +1026,24 @@
     "Oddal mapę": "Térkép kicsinyítése",
     "Skopiowano": "Másolva",
     "Kopiuj": "Másolás",
-    "Maksymalna jasność": "Maximális fényerő"
+    "Maksymalna jasność": "Maximális fényerő",
+    "Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.": "A kamera nem érhető el. Írja be kézzel a csomagszámot.",
+    "Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.": "A reklamációs űrlapot a futárcég weboldalán töltheti ki és küldheti el. Az alkalmazás nem továbbítja a csomag adatait.",
+    "Jak połączyć konto?": "Hogyan kapcsolhatom össze a fiókomat?",
+    "Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.": "Ha a futárcég megadja a címzett adatait, azok a listában és a csomag részleteinél is megjelennek. A címzett keresztneve vagy vezetékneve alapján is kereshet csomagot.",
+    "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.": "Még nincs fiókja? Hozzon létre egyet a futárcég alkalmazásában vagy weboldalán. Az első bejelentkezéskor szükség lehet a telefonszám megerősítésére.",
+    "Nie można otworzyć strony.": "Az oldal nem nyitható meg.",
+    "Pierwsze logowanie?": "Most jelentkezik be először?",
+    "Pokazuj odbiorcę paczki": "A csomag címzettjének megjelenítése",
+    "Skanuj kod kreskowy": "Vonalkód beolvasása",
+    "Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.": "Ellenőrizze, hogy a fiók aktív-e, és ugyanaz a telefonszám tartozik-e hozzá. Ezután próbálja újra.",
+    "Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.": "Ez a kód nem tartalmaz csomagszámot. Olvasson be egy másik kódot.",
+    "Umieść kod kreskowy z etykiety w ramce.": "Igazítsa a címkén lévő vonalkódot a keretbe.",
+    "Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.": "Térjen vissza ide, és jelentkezzen be SMS-kóddal vagy jelszóval. A csomagjai automatikusan megjelennek.",
+    "Wybierz przewoźnika dla tego numeru.": "Válasszon futárcéget ehhez a telefonszámhoz.",
+    "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Engedélyezze a kamera használatát a beállításokban, vagy írja be kézzel a csomagszámot.",
+    "Zgłoś reklamację": "Reklamáció benyújtása",
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Még nincs fiókja? Regisztráljon az alkalmazásban vagy a weboldalon, majd térjen vissza ide, és jelentkezzen be."
   },
   "plurals": {
     "accounts": {
@@ -1076,6 +1093,7 @@
     "NSLocationAlwaysAndWhenInUseUsageDescription": "A „Mindig” engedéllyel a Multi Parcels a háttérben is használhatja a helyzetét, hogy egy átvételi pont vagy mentett hely közelében emlékeztesse. A területeket az iOS figyeli. Az engedély megadása nem kötelező.",
     "NSLocationWhenInUseUsageDescription": "A Multi Parcels a helyzete alapján ellenőrzi a rekesz nyitása előtt, hogy Ön az automatánál áll-e. A helyzetét arra is használja, hogy helyet mentsen a térképen és csomagátvételi emlékeztetőket állítson be.",
     "Odśwież paczki": "Csomagok frissítése",
-    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Ellenőrzi a csomagok állapotát az összes futárcégnél, és értesítést küld a változásokról."
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Ellenőrzi a csomagok állapotát az összes futárcégnél, és értesítést küld a változásokról.",
+    "NSCameraUsageDescription": "A Multi Parcels a kamerával olvassa be a csomagcímkén lévő vonalkódot. A kép a készüléken marad."
   }
 }

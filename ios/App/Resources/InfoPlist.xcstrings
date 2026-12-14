@@ -144,6 +144,149 @@
         }
       }
     },
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels използва камерата за сканиране на баркода от етикета на пратката. Изображението остава на устройството."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels používá fotoaparát ke skenování čárového kódu na štítku zásilky. Snímek zůstane v zařízení."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels bruger kameraet til at scanne stregkoden på pakkelabelen. Billedet bliver på enheden."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels verwendet die Kamera, um den Barcode auf dem Versandetikett zu scannen. Das Bild bleibt auf deinem Gerät."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Multi Parcels χρησιμοποιεί την κάμερα για να σαρώσει τον γραμμωτό κώδικα στην ετικέτα του δέματος. Η εικόνα παραμένει στη συσκευή σας."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels uses the camera to scan the barcode on a shipping label. Images stay on your device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels usa la cámara para escanear el código de barras de la etiqueta del paquete. La imagen se queda en tu dispositivo."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels kasutab kaamerat pakisildi vöötkoodi skannimiseks. Pilt jääb sinu seadmesse."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels käyttää kameraa paketin osoitetarran viivakoodin skannaamiseen. Kuva säilyy vain laitteellasi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels utilise l’appareil photo pour scanner le code-barres sur l’étiquette du colis. L’image reste sur votre appareil."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels koristi kameru za skeniranje crtičnog koda s naljepnice na paketu. Slika ostaje na uređaju."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Multi Parcels a kamerával olvassa be a csomagcímkén lévő vonalkódot. A kép a készüléken marad."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels usa la fotocamera per scansionare il codice a barre sull’etichetta del pacco. L’immagine rimane sul dispositivo."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Multi Parcels“ naudoja kamerą siuntos etiketės brūkšniniam kodui nuskaityti. Vaizdas lieka įrenginyje."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels izmanto kameru, lai skenētu svītrkodu uz sūtījuma etiķetes. Attēls paliek ierīcē."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels gebruikt de camera om de barcode op het verzendlabel te scannen. Het beeld blijft op je apparaat."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels używa aparatu do skanowania kodu kreskowego z etykiety przesyłki. Obraz pozostaje na urządzeniu."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Multi Parcels utiliza a câmara para ler o código de barras da etiqueta da encomenda. A imagem fica no dispositivo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels folosește camera pentru a scana codul de bare de pe eticheta coletului. Imaginea rămâne pe dispozitiv."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels používa fotoaparát na skenovanie čiarového kódu zo štítka zásielky. Snímka zostáva v zariadení."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels s kamero optično prebere črtno kodo na nalepki paketa. Slika ostane v napravi."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels använder kameran för att skanna streckkoden på paketets etikett. Bilden stannar på enheten."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi Parcels використовує камеру для сканування штрихкоду з етикетки посилки. Зображення залишається на пристрої."
+          }
+        }
+      }
+    },
     "NSFaceIDUsageDescription": {
       "extractionState": "manual",
       "localizations": {

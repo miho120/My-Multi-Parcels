@@ -76,6 +76,8 @@ Anulowano przekierowanie
 Peradresavimas atšauktas
 Anuluj
 Atšaukti
+Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.
+Kamera nepasiekiama. Įveskite siuntos numerį rankiniu būdu.
 Aplikacja
 Programa
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
@@ -356,6 +358,8 @@ Filtry
 Filtrai
 Firma
 Darbas
+Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
+Pretenzijos formą užpildysite ir išsiųsite vežėjo svetainėje. Programėlė neperduos siuntos duomenų.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 „GLS“ atmetė prisijungimą (%@), bandykite dar kartą
 Gdy aplikacja jest otwarta
@@ -420,6 +424,8 @@ Jak dla numeru
 Kaip numeriui
 Jak dodać
 Kaip pridėti
+Jak połączyć konto?
+Kaip susieti paskyrą?
 Jak to działa
 Kaip tai veikia
 Jak w ustawieniach
@@ -432,6 +438,8 @@ Jesteś %@ od automatu. Zdalne otwieranie działa do %@.
 Esate %@ nuo paštomato. Nuotolinis atidarymas veikia iki %@.
 Jesteś przy automacie (%@).
 Esate prie paštomato (%@).
+Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.
+Jei vežėjas pateiks gavėjo duomenis, juos matysite sąraše ir siuntos informacijoje. Siuntos taip pat galite ieškoti pagal gavėjo vardą arba pavardę.
 Jutro
 Rytoj
 Język
@@ -650,10 +658,16 @@ Nie
 Ne
 Nie dodawaj
 Nepridėti
+Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.
+Neturite paskyros? Užsiregistruokite programėlėje arba svetainėje. Tada grįžkite čia ir prisijunkite.
+Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.
+Neturite paskyros? Susikurkite ją vežėjo programėlėje arba svetainėje. Pirmą kartą prisijungiant gali reikėti patvirtinti telefono numerį.
 Nie masz teraz żadnej paczki w drodze.
 Šiuo metu neturite nė vienos siuntos pakeliui.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Šiuo metu neturite nė vienos išsiųstos siuntos. Iš jūsų paskyrų išsiųstos siuntos čia atsiras pačios.
+Nie można otworzyć strony.
+Nepavyko atidaryti puslapio.
 Nie teraz
 Ne dabar
 Nie udało się odczytać pliku konfiguracji
@@ -966,6 +980,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Siuntos iš vežėjų paskyrų atsiranda pačios. Čia pridėsite siuntą, kurios nėra nė vienoje jūsų paskyroje. Taip pat galite įklijuoti žinutę su siunta, kurią bendrino kitas žmogus.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Siuntą galite bendrinti su kitu žmogumi: su atsiėmimo kodu arba be jo
+Pierwsze logowanie?
+Jungiatės pirmą kartą?
 Plakietka i liczniki paczek
 Ženklelis ir siuntų skaitikliai
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
@@ -1010,6 +1026,8 @@ Podłącz iPhone’a do samochodu z CarPlay.
 Prijunkite „iPhone“ prie automobilio su „CarPlay“.
 Pokazuj na liście
 Rodyti sąraše
+Pokazuj odbiorcę paczki
+Rodyti siuntos gavėją
 Pokaż
 Rodyti
 Pokaż kod
@@ -1232,6 +1250,8 @@ Sesja odbioru wygasła. Spróbuj ponownie.
 Atsiėmimo seansas baigėsi. Bandykite dar kartą.
 Sesja wygasła — zaloguj się ponownie
 Seansas baigėsi, prisijunkite iš naujo
+Skanuj kod kreskowy
+Nuskaityti brūkšninį kodą
 Sklep fotograficzny
 Fototechnikos parduotuvė
 Sklep sportowy
@@ -1280,6 +1300,8 @@ Sprawdź połączenia
 Tikrinti ryšius
 Sprawdź teraz
 Tikrinti dabar
+Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
+Patikrinkite, ar paskyra aktyvi ir ar su ja susietas tas pats telefono numeris. Tada bandykite dar kartą.
 Sprzedawca pakuje zamówienie
 Pardavėjas pakuoja užsakymą
 Sprzedawca: %@
@@ -1360,6 +1382,8 @@ Telefon kuriera
 Kurjerio telefonas
 Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu.
 Šis paštomatas nepalaiko nuotolinio atidarymo. Įveskite atsiėmimo kodą paštomato ekrane.
+Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
+Šiame kode nėra siuntos numerio. Nuskaitykite kitą kodą.
 Ten numer jest już dodany
 Šis numeris jau pridėtas
 Ten plik nie zawiera konfiguracji Multi Parcels.
@@ -1450,6 +1474,8 @@ Ulica i numer, miasto
 Gatvė ir namo numeris, miestas
 Umieszczona w automacie Paczkomat (odbiorczym)
 Įdėta į paštomatą „Paczkomat“ (atsiėmimo)
+Umieść kod kreskowy z etykiety w ramce.
+Nukreipkite kamerą taip, kad etiketės brūkšninis kodas būtų rėmelyje.
 Upłynął termin odbioru
 Atsiėmimo terminas baigėsi
 Upłynął termin odbioru paczki magazynowanej
@@ -1558,6 +1584,8 @@ Wróć
 Atgal
 Wróć do listy
 Grįžti į sąrašą
+Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.
+Grįžkite čia ir prisijunkite SMS kodu arba slaptažodžiu. Siuntos bus rodomos automatiškai.
 Wstecz
 Atgal
 Wstrzymaj sprawdzanie
@@ -1572,6 +1600,8 @@ Wybierz Multi Parcels i rozmiar.
 Pasirinkite „Multi Parcels“ ir dydį.
 Wybierz paczkę
 Pasirinkite siuntą
+Wybierz przewoźnika dla tego numeru.
+Pasirinkite vežėją, kurį norite susieti su šiuo telefono numeriu.
 Wybrane miejsce
 Pasirinkta vieta
 Wyczyść
@@ -1720,12 +1750,16 @@ Zeskanuj aparatem drugiego telefonu
 Nuskaitykite kito telefono kamera
 Zezwalaj zawsze
 Leisti visada
+Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.
+Nustatymuose suteikite prieigą prie kameros arba įveskite siuntos numerį rankiniu būdu.
 Zezwól na dostęp do lokalizacji
 Leisti naudoti vietą
 Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie.
 Leiskite naudoti vietą: skyrelį galima atidaryti tik stovint prie paštomato.
 Zezwól na powiadomienia
 Leisti pranešimus
+Zgłoś reklamację
+Pateikti pretenziją
 Zmiana %@
 Pasikeitė %@
 Zmiana działa od razu — także w powiadomieniach i widżecie. Statusy opisane przez przewoźnika słowami spoza słownika aplikacji zostają w oryginale.

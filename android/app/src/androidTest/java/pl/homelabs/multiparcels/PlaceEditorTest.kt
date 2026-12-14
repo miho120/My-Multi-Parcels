@@ -41,6 +41,7 @@ class PlaceEditorTest {
                 }
             }
         }
+        compose.awaitTag("placeName")
     }
 
     private fun searchAddress() {

@@ -514,6 +514,7 @@ struct FactsList: View {
                 } else {
                     Text(fact.value)
                         .font(Font.subheadline.weight(.medium))
+                        .privacySensitive(fact.id == "recipient")
                 }
             }
             .foregroundStyle(DS.text)

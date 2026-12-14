@@ -16,6 +16,10 @@ on:
       mode:
         description: 'build, shots (build + zrzuty ekranu) albo device (Release na urządzenie)'
         default: build
+      use_macos_26:
+        description: 'Użyj zapasowego Xcode 26 na macOS 26, gdy kolejka Xcode 27 jest niedostępna'
+        type: boolean
+        default: false
   push:
     branches: [main, 'claude/**']
 
@@ -24,13 +28,14 @@ permissions:
 
 jobs:
   app:
-    name: Aplikacja (Xcode 27)
+    name: Aplikacja (Xcode ${{ inputs.use_macos_26 && '26' || '27' }})
     if: >-
       github.event_name == 'workflow_dispatch' ||
       contains(github.event.head_commit.message, '[ios]') ||
       contains(github.event.head_commit.message, '[ios-device]') ||
       contains(github.event.head_commit.message, '[ios-shots')
-    runs-on: xcode-27
+    # Zrzuty wymagają symulatora arm64. Do kompilacji możemy też użyć osobnej puli Intel.
+    runs-on: ${{ inputs.use_macos_26 && (inputs.mode == 'shots' && 'macos-26' || 'macos-26-intel') || 'xcode-27' }}
     timeout-minutes: ${{ contains(github.event.head_commit.message, '[ios-ax]') && 38 || 20 }}
     # Na poziomie zadania: pominięte przebiegi (zwykłe commity) nie anulują trwającego builda.
     concurrency:

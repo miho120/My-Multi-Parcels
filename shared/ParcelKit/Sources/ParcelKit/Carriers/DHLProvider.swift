@@ -411,7 +411,7 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
         parcel.rawStatus = selection.raw
         parcel.statusText = StatusNormalizer.displayText(raw: selection.raw, carrier: .dhl, status: status)
         parcel.sender = json["sender"].text ?? json.at("sender.name").text
-        parcel.recipient = json["receiver"].text ?? json.at("receiver.name").text
+        parcel.recipient = json.recipientName("receiver", "receiverName")
         parcel.carrierTitle = json["customTitle"].text
         if outgoing {
             parcel.direction = .outgoing

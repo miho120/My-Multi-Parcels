@@ -248,7 +248,6 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
     static func sentParcel(from json: JSONValue) -> Parcel? {
         guard var parcel = parcel(from: json) else { return nil }
         parcel.direction = .outgoing
-        parcel.recipient = text(json, "receiver.name", "recipient.name", "delivery.receiver.name")
         parcel.pickupCode = nil
         parcel.qrCode = nil
         return parcel
@@ -265,6 +264,7 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
         parcel.rawStatus = rawStatus
         parcel.statusText = StatusNormalizer.displayText(raw: rawStatus, carrier: .dpd, status: status)
         parcel.sender = json.at("sender.name").text
+        parcel.recipient = json.recipientName("receiver", "recipient", "delivery.receiver", "receiver_name")
         parcel.pickupCode = text(json, "pick_up_pin", "delivery.pick_up_pin")
         parcel.courierName = json.at("delivery.courier_name").text
         parcel.courierPhone = json.at("delivery.courier_phone").text

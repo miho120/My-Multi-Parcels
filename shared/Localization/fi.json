@@ -1026,7 +1026,24 @@
     "Oddal mapę": "Loitonna karttaa",
     "Skopiowano": "Kopioitu",
     "Kopiuj": "Kopioi",
-    "Maksymalna jasność": "Enimmäiskirkkaus"
+    "Maksymalna jasność": "Enimmäiskirkkaus",
+    "Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.": "Kamera ei ole käytettävissä. Syötä seurantakoodi käsin.",
+    "Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.": "Voit täyttää ja lähettää reklamaatiolomakkeen kuljetusyhtiön verkkosivustolla. Sovellus ei välitä paketin tietoja.",
+    "Jak połączyć konto?": "Miten yhdistän tilini?",
+    "Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.": "Jos kuljetusyhtiö ilmoittaa vastaanottajan tiedot, näet ne luettelossa ja paketin tiedoissa. Voit myös etsiä pakettia vastaanottajan etu- tai sukunimellä.",
+    "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.": "Eikö sinulla ole tiliä? Luo tili kuljetusyhtiön sovelluksessa tai verkkosivustolla. Kun kirjaudut sisään ensimmäistä kertaa, saatat joutua vahvistamaan puhelinnumerosi.",
+    "Nie można otworzyć strony.": "Sivua ei voitu avata.",
+    "Pierwsze logowanie?": "Kirjaudutko sisään ensimmäistä kertaa?",
+    "Pokazuj odbiorcę paczki": "Näytä paketin vastaanottaja",
+    "Skanuj kod kreskowy": "Skannaa viivakoodi",
+    "Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.": "Tarkista, että tili on aktiivinen ja siihen on liitetty sama puhelinnumero. Yritä sitten uudelleen.",
+    "Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.": "Tämä koodi ei sisällä seurantakoodia. Skannaa toinen koodi.",
+    "Umieść kod kreskowy z etykiety w ramce.": "Kohdista paketin osoitetarran viivakoodi kehyksen sisään.",
+    "Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.": "Palaa tänne ja kirjaudu sisään SMS-koodilla tai salasanalla. Pakettisi tulevat näkyviin automaattisesti.",
+    "Wybierz przewoźnika dla tego numeru.": "Valitse kuljetusyhtiö tälle puhelinnumerolle.",
+    "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Salli kameran käyttö asetuksissa tai syötä seurantakoodi käsin.",
+    "Zgłoś reklamację": "Tee reklamaatio",
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Eikö sinulla ole tiliä? Rekisteröidy sovelluksessa tai verkkosivustolla. Palaa sitten tänne ja kirjaudu sisään."
   },
   "plurals": {
     "accounts": {
@@ -1076,6 +1093,7 @@
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Lupa ”Aina” antaa Multi Parcelsin käyttää sijaintiasi taustalla muistutuksiin noutopisteen tai tallennetun paikan lähellä. iOS valvoo näitä alueita. Lupa on valinnainen.",
     "NSLocationWhenInUseUsageDescription": "Multi Parcels tarkistaa sijaintisi avulla, oletko pakettiautomaatilla ennen lokeron avaamista. Sijaintia käytetään myös paikan tallentamiseen kartalle ja pakettien noutomuistutusten asettamiseen.",
     "Odśwież paczki": "Päivitä paketit",
-    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Tarkistaa pakettien tilat kaikilta kuljetusyhtiöiltä ja lähettää ilmoitukset muutoksista."
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Tarkistaa pakettien tilat kaikilta kuljetusyhtiöiltä ja lähettää ilmoitukset muutoksista.",
+    "NSCameraUsageDescription": "Multi Parcels käyttää kameraa paketin osoitetarran viivakoodin skannaamiseen. Kuva säilyy vain laitteellasi."
   }
 }

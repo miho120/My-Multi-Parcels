@@ -1026,7 +1026,24 @@
     "Oddal mapę": "Depărtați harta",
     "Skopiowano": "Copiat",
     "Kopiuj": "Copiați",
-    "Maksymalna jasność": "Luminozitate maximă"
+    "Maksymalna jasność": "Luminozitate maximă",
+    "Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.": "Camera nu este disponibilă. Introduceți manual numărul de urmărire.",
+    "Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.": "Veți completa și trimite formularul de reclamație pe site-ul transportatorului. Aplicația nu va transmite datele coletului.",
+    "Jak połączyć konto?": "Cum îmi conectez contul?",
+    "Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.": "Dacă transportatorul furnizează datele destinatarului, le veți vedea în listă și în detaliile coletului. Puteți căuta coletul și după prenumele sau numele de familie al destinatarului.",
+    "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.": "Nu aveți cont? Creați unul în aplicația sau pe site-ul transportatorului. La prima autentificare poate fi necesar să confirmați numărul de telefon.",
+    "Nie można otworzyć strony.": "Pagina nu poate fi deschisă.",
+    "Pierwsze logowanie?": "Vă autentificați pentru prima dată?",
+    "Pokazuj odbiorcę paczki": "Afișați destinatarul coletului",
+    "Skanuj kod kreskowy": "Scanați codul de bare",
+    "Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.": "Verificați dacă aveți contul activ și asociat cu același număr de telefon. Apoi încercați din nou.",
+    "Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.": "Acest cod nu conține un număr de urmărire. Scanați alt cod.",
+    "Umieść kod kreskowy z etykiety w ramce.": "Încadrați codul de bare de pe etichetă în chenar.",
+    "Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.": "Reveniți aici și autentificați-vă cu un cod SMS sau cu parola. Coletele vor apărea automat.",
+    "Wybierz przewoźnika dla tego numeru.": "Alegeți transportatorul pentru acest număr de telefon.",
+    "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Permiteți accesul la cameră din configurări sau introduceți manual numărul de urmărire.",
+    "Zgłoś reklamację": "Depuneți o reclamație",
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Nu aveți cont? Înregistrați-vă în aplicație sau pe site. Apoi reveniți aici și autentificați-vă."
   },
   "plurals": {
     "accounts": {
@@ -1086,6 +1103,7 @@
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Permisiunea „Întotdeauna” permite aplicației Multi Parcels să utilizeze localizarea în fundal pentru reamintiri în apropierea unui punct de ridicare sau a unui loc salvat. iOS monitorizează zonele. Permisiunea este opțională.",
     "NSLocationWhenInUseUsageDescription": "Multi Parcels folosește localizarea pentru a verifica dacă sunteți lângă locker înainte de a deschide un compartiment, pentru a salva un loc pe hartă și pentru a configura reamintiri privind ridicarea coletelor.",
     "Odśwież paczki": "Reîmprospătați coletele",
-    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Verifică statusul coletelor la toți transportatorii și trimite notificări despre schimbări."
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Verifică statusul coletelor la toți transportatorii și trimite notificări despre schimbări.",
+    "NSCameraUsageDescription": "Multi Parcels folosește camera pentru a scana codul de bare de pe eticheta coletului. Imaginea rămâne pe dispozitiv."
   }
 }

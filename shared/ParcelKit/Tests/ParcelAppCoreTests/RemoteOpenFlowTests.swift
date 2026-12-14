@@ -213,6 +213,32 @@ private struct FlowHarness {
 
 @MainActor
 @Suite struct RemoteOpenFlowTests {
+    @Test func claimFormsAreStaticAndAvailableOnlyAfterConfirmedClosure() async {
+        let forms: [(Carrier, String)] = [
+            (.inpost, "https://inpost.pl/reklamacje/przesylka-nadana-do-paczkomatu"),
+            (.dhl, "https://dhl24.com.pl/DHL2/reklamacje/nowa.html"),
+        ]
+        for (carrier, url) in forms {
+            let opener = FakeOpener(carrier)
+            let opening = RemoteOpening(carrier: carrier, shipmentNumber: "P1", sessionID: "private", door: .open)
+            opener.script(open: [.success(opening)], closed: [.success(false), .success(true)])
+            let endpoint = RemoteOpenEndpoint(accountID: "a1", provider: opener, context: FlowHarness().context())
+            let flow = RemoteOpenFlow(parcelID: "parcel", carrier: carrier, shipmentNumber: "P1", target: locker,
+                                      pointName: nil, endpoints: [endpoint])
+            #expect(flow.claimFormURL == nil)
+            await flow.open(fix: DeviceFix(location: locker, accuracy: 3, date: Date()))
+            #expect(flow.phase == .open)
+            #expect(flow.claimFormURL == nil)
+            await flow.confirmClosed()
+            #expect(flow.phase == .notClosed)
+            #expect(flow.claimFormURL == nil)
+            await flow.confirmClosed()
+            #expect(flow.phase == .finished)
+            #expect(flow.claimFormURL?.absoluteString == url)
+            #expect(opener.steps == ["open", "closed", "closed"])
+        }
+    }
+
     @Test func opensWaitsForTheDoorAndFinishesWhenTheUserConfirms() async {
         let harness = FlowHarness()
         harness.opener.script(open: [.success(harness.opening())],
@@ -253,6 +279,7 @@ private struct FlowHarness {
         await flow.watcherFinished()
 
         #expect(flow.phase == .finished)
+        #expect(flow.claimFormURL?.host == "inpost.pl")
         #expect(harness.finished.count == 1)
         #expect(harness.opener.steps == ["open", "door:open", "door:closed", "door:closed", "closed"])
     }

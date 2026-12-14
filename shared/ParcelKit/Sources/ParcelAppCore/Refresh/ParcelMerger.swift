@@ -89,6 +89,11 @@ public enum ParcelMerger {
                 let old = tracked.parcel
                 // Ta sama paczka z dwóch źródeł w jednym przebiegu: zostaje bogatszy / nowszy zapis.
                 var merged = touched.contains(id) ? richer(old, fresh) : carryingForward(fresh, from: old)
+                // Numer widoczny teraz na innym koncie nie dziedziczy adresata z poprzedniego odczytu.
+                if let accountID, !tracked.accountIDs.contains(accountID), !touched.contains(id) {
+                    merged.recipient = fresh.recipient
+                    merged.recipientPhone = fresh.recipientPhone
+                }
                 // Paczka z udostępnienia bez własnego konta: publiczne śledzenie nie zna kodu odbioru
                 // i bywa spóźnione względem tego, co przekazała druga osoba.
                 if isShared, accountID == nil, tracked.accountIDs.isEmpty {
@@ -145,8 +150,7 @@ public enum ParcelMerger {
                 if tracked.parcel.isOutgoing, !fetch.includesSent { continue }
                 let count = (tracked.misses[fetch.accountID] ?? 0) + 1
                 if count >= missesBeforeGone {
-                    tracked.accountIDs.removeAll { $0 == fetch.accountID }
-                    tracked.misses[fetch.accountID] = nil
+                    tracked.detachAccount(fetch.accountID)
                     if tracked.accountIDs.isEmpty, !tracked.isManual, tracked.goneAt == nil {
                         tracked.goneAt = now
                     }
@@ -200,8 +204,7 @@ public enum ParcelMerger {
             // Jedna lista zamówień to komplet — wpis, którego już w niej nie ma, nie czeka na drugie potwierdzenie.
             for id in order {
                 guard var tracked = byID[id], tracked.accountIDs.contains(fetch.accountID), !present.contains(id) else { continue }
-                tracked.accountIDs.removeAll { $0 == fetch.accountID }
-                tracked.misses[fetch.accountID] = nil
+                tracked.detachAccount(fetch.accountID)
                 if tracked.accountIDs.isEmpty, !tracked.isManual {
                     if takenOver.contains(id) || !tracked.parcel.status.isTerminal {
                         // Zamówienie dostało numer przesyłki albo przejął je przewoźnik — stary wpis byłby duplikatem.
@@ -259,9 +262,9 @@ public enum ParcelMerger {
     static func carryingForward(_ fresh: Parcel, from old: Parcel) -> Parcel {
         var result = fresh
         result.sender = fresh.sender?.nilIfBlank ?? old.sender
-        result.recipient = fresh.recipient?.nilIfBlank ?? old.recipient
+        result.recipient = fresh.recipient?.nilIfBlank ?? (fresh.direction == old.direction ? old.recipient : nil)
         result.carrierTitle = fresh.carrierTitle?.nilIfBlank ?? old.carrierTitle
-        result.recipientPhone = fresh.recipientPhone?.nilIfBlank ?? old.recipientPhone
+        result.recipientPhone = fresh.recipientPhone?.nilIfBlank ?? (fresh.direction == old.direction ? old.recipientPhone : nil)
         result.shippedAt = fresh.shippedAt ?? old.shippedAt
         result.originPlace = fresh.originPlace?.nilIfBlank ?? old.originPlace
         result.destinationPlace = fresh.destinationPlace?.nilIfBlank ?? old.destinationPlace
@@ -327,6 +330,11 @@ public enum ParcelMerger {
         var result = carryingForward(primary, from: secondary)
         // Paczka widoczna i jako odbierana, i jako nadana (wysłana na własny drugi numer) jest przede wszystkim do odebrania.
         result.direction = a.isOutgoing && b.isOutgoing ? .outgoing : .incoming
+        if a.direction != b.direction {
+            let incoming = a.isOutgoing ? b : a
+            result.recipient = incoming.recipient
+            result.recipientPhone = incoming.recipientPhone
+        }
         result.pickupCode = primary.pickupCode?.nilIfBlank ?? secondary.pickupCode
         result.qrCode = primary.qrCode?.nilIfBlank ?? secondary.qrCode
         // Wystarczy, że jedno z kont może otworzyć skrytkę — przy otwieraniu aplikacja i tak pyta konta po kolei.

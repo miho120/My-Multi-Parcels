@@ -145,6 +145,7 @@ struct Snapshot {
             "route": (detail.route?.stops ?? []).map(stop),
         ]
         object["profileID"] = store.manualParcel(record.id)?.profileID ?? row.tags.first?.id
+        if row.direction == .incoming { object["recipient"] = row.recipient }
         object["timeText"] = row.timeText
         object["etaLabel"] = row.etaLabel
         object["deadline"] = row.countdown?.deadline.millis

@@ -79,6 +79,7 @@ public enum DemoData {
 
         // 1. InPost — czeka w paczkomacie.
         var p1 = Parcel(carrier: .inpost, trackingNumber: "620012345678901234567890", status: .readyForPickup)
+        p1.recipient = "Anna Nowak"
         p1.rawStatus = "READY_TO_PICKUP"
         p1.sender = "Allegro"
         p1.recipientPhone = "600100200"
@@ -103,6 +104,7 @@ public enum DemoData {
 
         // 2. ORLEN Paczka — termin odbioru kończy się dziś.
         var p2 = Parcel(carrier: .orlen, trackingNumber: "0025012345678", status: .readyForPickup)
+        p2.recipient = "Michał Kowalski"
         p2.rawStatus = "DEPOSITED"
         p2.sender = "Vinted"
         p2.deliveryMethod = .locker
