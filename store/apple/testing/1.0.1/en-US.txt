@@ -2,4 +2,6 @@ Check that your DPD parcels refresh. If you have two phone numbers on one device
 
 If one number shows an expired session, open Accounts, tap DPD under that number and choose “Check now”. If the check succeeds, the message should disappear and automatic updates should resume. If DPD has revoked the session, sign in again.
 
-In your feedback, include the time and the error message from the sync log. Leave out phone numbers, tracking numbers, SMS codes and pickup codes.
+When adding a DHL account, request an SMS code. If prompted to finish setup, open the Mój DHL website, verify the same number, then return to the app and try again.
+
+In your feedback, include the time and the error message. Leave out phone numbers, tracking numbers, SMS codes and pickup codes.

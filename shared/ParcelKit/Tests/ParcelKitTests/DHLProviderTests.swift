@@ -60,6 +60,7 @@ private func date(_ text: String) -> Date? {
         let transport = FakeTransport()
         let issuer = ChallengeIssuer()
         issuer.install(on: transport)
+        transport.on("POST", "auth/validate-account", body: #"{"basicRegulationAccepted":true}"#)
         transport.on("POST", "auth/generate-code", body: "{}", headers: HTTPHeaders([("Set-Cookie", "sid=abc; Path=/; HttpOnly")]))
         // Ciasteczka wygasłej sesji nie mogą trafić do nowego logowania.
         let context = makeContext(transport, login: "+48 600 100 200",
@@ -67,14 +68,20 @@ private func date(_ text: String) -> Date? {
 
         try await provider.requestCode(context)
 
-        #expect(transport.requests.map(endpoint) == ["auth/captcha/challenge", "auth/generate-code"])
+        #expect(transport.requests.map(endpoint) == [
+            "auth/captcha/challenge", "auth/validate-account", "auth/captcha/challenge", "auth/generate-code",
+        ])
+        let account = try #require(transport.requests(containing: "auth/validate-account").first)
+        #expect(account.bodyJSON["phoneNumber"].string == "600100200")
+        #expect(account.bodyJSON["prefix"].string == "48")
+        #expect(account.bodyJSON.object?.count == 3)
         let post = try #require(transport.requests.last)
         #expect(post.bodyJSON["phoneNumber"].string == "600100200")
         #expect(post.bodyJSON["prefix"].string == "48")
         #expect(post.bodyJSON["isMobileDevice"] == .bool(false))
         #expect(post.bodyJSON.object?.count == 4)
 
-        let issued = try #require(issuer.all.first)
+        let issued = try #require(issuer.all.last)
         let captcha = decodeCaptcha(post)
         #expect(captcha["algorithm"].string == "SHA-256")
         #expect(captcha["challenge"].string == issued.challenge)
@@ -102,6 +109,8 @@ private func date(_ text: String) -> Date? {
         let issuer = ChallengeIssuer()
         issuer.install(on: transport)
         let token = makeJWT(["exp": 1_800_003_600])
+        transport.on("POST", "auth/validate-account", body: #"{"basicRegulationAccepted":true}"#,
+                     headers: HTTPHeaders([("Set-Cookie", "sid=checked; Path=/")]))
         transport.on("POST", "auth/generate-code", body: "{}", headers: HTTPHeaders([("Set-Cookie", "sid=abc; Path=/")]))
         transport.on("POST", "auth/validate-code",
                      body: #"{"token":{"token":"\#(token)","refresh":"r-1","expires":"2027-01-15T09:00:00Z"}}"#,
@@ -113,14 +122,18 @@ private func date(_ text: String) -> Date? {
         try await provider.confirmCode(" 123456 ", context)
 
         #expect(transport.requests.map(endpoint) == [
+            "auth/captcha/challenge", "auth/validate-account",
             "auth/captcha/challenge", "auth/generate-code", "auth/captcha/challenge", "auth/validate-code",
         ])
+        let account = try #require(transport.requests(containing: "auth/validate-account").first)
         let generate = try #require(transport.requests(containing: "auth/generate-code").first)
         let validate = try #require(transport.requests(containing: "auth/validate-code").first)
-        #expect(issuer.all.count == 2)
-        #expect(decodeCaptcha(generate)["challenge"].string == issuer.all[0].challenge)
-        #expect(decodeCaptcha(validate)["challenge"].string == issuer.all[1].challenge)
-        #expect(decodeCaptcha(validate)["number"].int == issuer.all[1].number)
+        #expect(generate.headers["Cookie"] == "sid=checked")
+        try #require(issuer.all.count == 3)
+        #expect(decodeCaptcha(account)["challenge"].string == issuer.all[0].challenge)
+        #expect(decodeCaptcha(generate)["challenge"].string == issuer.all[1].challenge)
+        #expect(decodeCaptcha(validate)["challenge"].string == issuer.all[2].challenge)
+        #expect(decodeCaptcha(validate)["number"].int == issuer.all[2].number)
         #expect(decodeCaptcha(generate)["challenge"] != decodeCaptcha(validate)["challenge"])
 
         let body = validate.bodyJSON
@@ -173,6 +186,60 @@ private func date(_ text: String) -> Date? {
         #expect(DHLProvider.renewAfter(issuedAt: issued, expiry: issued.addingTimeInterval(1800)) == issued.addingTimeInterval(1440))
         #expect(DHLProvider.renewAfter(issuedAt: issued, expiry: issued) == nil)
         #expect(DHLProvider.renewAfter(issuedAt: issued, expiry: issued.addingTimeInterval(-60)) == nil)
+    }
+
+    @Test func accountSetupIsLeftToTheUserWithoutRequestingAnSMS() async throws {
+        let transport = FakeTransport()
+        ChallengeIssuer().install(on: transport)
+        transport.on("POST", "auth/validate-account", body: #"{"basicRegulationAccepted":false}"#)
+        let context = makeContext(transport, usesCookies: true)
+        let setup = L("Dokończ konfigurację konta na mojdhl.pl dla tego numeru, a potem wróć do aplikacji i ponownie poproś o kod SMS.")
+        await #expect(throws: CarrierError.loginRejected(setup)) {
+            try await provider.requestCode(context)
+        }
+        #expect(transport.requests.map(endpoint) == ["auth/captcha/challenge", "auth/validate-account"])
+    }
+
+    @Test func accountCheckMustSucceedBeforeRequestingAnSMS() async throws {
+        for status in [200, 429, 503] {
+            let transport = FakeTransport()
+            ChallengeIssuer().install(on: transport)
+            transport.on("POST", "auth/validate-account", status: status, body: "{}")
+            let context = makeContext(transport, usesCookies: true)
+            let message = L("Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.")
+            let expected: CarrierError = status == 429 ? .rateLimited : .loginRejected(message)
+            await #expect(throws: expected) {
+                try await provider.requestCode(context)
+            }
+            #expect(transport.requests(containing: "generate-code").isEmpty)
+        }
+    }
+
+    @Test func loginNotFoundNeverExposesServerExceptionOrRetriesTheSMS() async throws {
+        let body = #"{"code":404,"message":"Sequence contains no elements"}"#
+        let message = L("Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.")
+        for step in ["auth/captcha/challenge", "auth/validate-account", "auth/generate-code", "auth/validate-code"] {
+            let transport = FakeTransport()
+            if step == "auth/captcha/challenge" {
+                transport.on("GET", step, status: 404, body: body)
+            } else {
+                ChallengeIssuer().install(on: transport)
+                if step == "auth/generate-code" {
+                    transport.on("POST", "auth/validate-account", body: #"{"basicRegulationAccepted":true}"#)
+                }
+                transport.on("POST", step, status: 404, body: body)
+            }
+            let context = makeContext(transport, usesCookies: true)
+            await #expect(throws: CarrierError.loginRejected(message)) {
+                if step == "auth/validate-code" {
+                    try await provider.confirmCode("123456", context)
+                } else {
+                    try await provider.requestCode(context)
+                }
+            }
+            #expect(transport.requests(containing: step).count == 1)
+            #expect(transport.requests(containing: "generate-code").count == (step == "auth/generate-code" ? 1 : 0))
+        }
     }
 
     @Test func wrongCodeIsRejectedWithServerMessage() async throws {

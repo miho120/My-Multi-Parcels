@@ -284,6 +284,8 @@ Dodaj swój numer telefonu
 Lisa oma telefoninumber
 Dodana ręcznie
 Lisatud käsitsi
+Dokończ konfigurację konta na mojdhl.pl dla tego numeru, a potem wróć do aplikacji i ponownie poproś o kod SMS.
+Lõpeta selle numbriga konto seadistamine lehel mojdhl.pl. Seejärel naase rakendusse ja küsi uuesti SMS-koodi.
 Dokumenty od księgowej
 Dokumendid raamatupidajalt
 Dom
@@ -676,6 +678,8 @@ Nie udało się sprawdzić drzwiczek: %@
 Ust ei õnnestunud kontrollida: %@
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Asukohta ei õnnestunud tuvastada. Proovi uuesti aknale lähemal või sisesta aadress.
+Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
+DHL-i sisselogimine ebaõnnestus. Kontrolli oma telefoninumbrit lehel mojdhl.pl ja proovi hiljem uuesti.
 Nie udało się zapisać pliku: %@
 Faili ei õnnestunud salvestada: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.

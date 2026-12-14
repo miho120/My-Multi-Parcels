@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
@@ -193,7 +194,20 @@ private fun SmsLogin(
             }
         }
         if (working) LinearProgressIndicator(Modifier.fillMaxWidth())
-        error?.let { AccountError(it) }
+        error?.let { message ->
+            AccountError(message)
+            if (carrier == "dhl") {
+                val context = LocalContext.current
+                var openFailed by remember(message) { mutableStateOf(false) }
+                OutlinedButton(
+                    onClick = { openFailed = !openUri(context, "https://mojdhl.pl/") },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                ) {
+                    Text(t("Otwórz stronę przewoźnika", "Open carrier’s website"))
+                }
+                if (openFailed) AccountError(t("Nie można otworzyć strony.", "Can’t open this page."))
+            }
+        }
         Button(onClick = { if (hasCode) confirm() else request() },
             enabled = !working && (!hasCode || code.length >= 4),
             modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {

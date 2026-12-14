@@ -133,6 +133,10 @@ Instrukcje publikacji i przygotowania grafik znajdziesz w przewodnikach dla [App
 | UPS | — | — | tak — strona UPS; klucz API jako zapas |
 | Allegro *(eksperymentalnie)* | zamówienia i ich przesyłki | strona Allegro (login + hasło) | — |
 
+Przy dodawaniu konta DHL aplikacja sprawdza, czy można już wysłać kod SMS. Jeśli DHL wymaga dokończenia
+konfiguracji, wybierz „Otwórz stronę przewoźnika”, zweryfikuj ten sam numer na [mojdhl.pl](https://mojdhl.pl/),
+a potem wróć do aplikacji i ponownie wybierz „Wyślij kod SMS”.
+
 Sesje kont odnawiają się same. DHL wydaje krótko żyjący token, więc aplikacja odświeża go tak jak strona
 mojdhl.pl: z wyprzedzeniem (po 80 % czasu życia), a po wygaśnięciu przez `auth/refresh` i awaryjnie `auth/recover`.
 Ponowne logowanie kodem SMS jest potrzebne dopiero wtedy, gdy serwer odmówi obu.

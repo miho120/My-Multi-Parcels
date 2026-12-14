@@ -284,6 +284,8 @@ Dodaj swój numer telefonu
 Pridėkite savo telefono numerį
 Dodana ręcznie
 Pridėta rankiniu būdu
+Dokończ konfigurację konta na mojdhl.pl dla tego numeru, a potem wróć do aplikacji i ponownie poproś o kod SMS.
+Svetainėje mojdhl.pl baikite nustatyti su šiuo numeriu susietą paskyrą. Tada grįžkite į programėlę ir dar kartą paprašykite SMS kodo.
 Dokumenty od księgowej
 Dokumentai iš buhalterės
 Dom
@@ -676,6 +678,8 @@ Nie udało się sprawdzić drzwiczek: %@
 Nepavyko patikrinti durelių: %@
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Nepavyko nustatyti buvimo vietos. Bandykite dar kartą arčiau lango arba įveskite adresą.
+Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
+Nepavyko prisijungti prie DHL. Patikrinkite savo telefono numerį svetainėje mojdhl.pl ir vėliau bandykite dar kartą.
 Nie udało się zapisać pliku: %@
 Nepavyko įrašyti failo: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.

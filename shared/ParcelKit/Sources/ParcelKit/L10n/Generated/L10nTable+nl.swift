@@ -284,6 +284,8 @@ Dodaj swój numer telefonu
 Voeg je telefoonnummer toe
 Dodana ręcznie
 Handmatig toegevoegd
+Dokończ konfigurację konta na mojdhl.pl dla tego numeru, a potem wróć do aplikacji i ponownie poproś o kod SMS.
+Rond de configuratie van je account voor dit nummer af op mojdhl.pl. Ga daarna terug naar de app en vraag opnieuw een sms-code aan.
 Dokumenty od księgowej
 Documenten van de boekhouder
 Dom
@@ -676,6 +678,8 @@ Nie udało się sprawdzić drzwiczek: %@
 Kan het deurtje niet controleren: %@
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Kan je positie niet bepalen. Probeer het opnieuw dichter bij een raam of voer een adres in.
+Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
+Inloggen bij DHL is mislukt. Controleer je telefoonnummer op mojdhl.pl en probeer het later opnieuw.
 Nie udało się zapisać pliku: %@
 Kan het bestand niet bewaren: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
