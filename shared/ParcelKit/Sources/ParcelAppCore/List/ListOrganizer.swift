@@ -46,8 +46,11 @@ public struct ParcelRowModel: Identifiable, Hashable, Sendable {
     /// Odbiorca paczki nadanej przez użytkownika.
     public var recipient: String?
     public var trackingNumber: String
+    /// Rzeczywisty status przewoźnika. Przy ręcznym odbiorze widok używa `statusText`.
     public var status: ParcelStatus
     public var statusText: String
+    public var isPickupPending: Bool = false
+    public var canMarkPickedUp: Bool = false
     /// Etap 0…3 na pasku postępu.
     public var stage: Int
     public var timeText: String?
@@ -148,6 +151,8 @@ public struct ListInput: Sendable {
 public enum ListOrganizer {
     /// Najdłuższy opis statusu od przewoźnika, który mieści się na etykiecie w jednej linii.
     static let statusTextLimit = 30
+    /// Dotychczasowe identyfikatory sekcji są zapisane w preferencjach użytkownika.
+    private static let pendingPickupRank = 8
 
     public static func organize(_ input: ListInput) -> ListSnapshot {
         let resolver = ProfileResolver(profiles: input.profiles, accounts: input.accounts, manual: input.manual)
@@ -219,7 +224,7 @@ public enum ListOrganizer {
         if override?.isHidden == true {
             return true
         }
-        return settings.hideDeadLabels && ETAEstimator.isDeadLabel(tracked.parcel, now: now)
+        return !tracked.isPickupPending && settings.hideDeadLabels && ETAEstimator.isDeadLabel(tracked.parcel, now: now)
     }
 
     /// Liczba paczek do odbioru widocznych dla użytkownika — na plakietkę ikony.
@@ -259,9 +264,10 @@ public enum ListOrganizer {
         // Identyfikator zamówienia nic użytkownikowi nie mówi — numer pojawi się po nadaniu.
         subtitleParts.append(parcel.isOrderPlaceholder ? L("zamówienie") : shortNumber(parcel.trackingNumber))
         let finished = tracked.isFinished
+        let pending = tracked.isPickupPending
 
         var eta: ETAEstimate?
-        if !finished {
+        if !finished && !pending {
             eta = ETAEstimator.estimate(for: parcel, now: now, calendar: input.calendar)
             if let found = eta, found.isEstimated, !input.settings.showEstimates {
                 eta = nil
@@ -270,10 +276,13 @@ public enum ListOrganizer {
 
         var timeText: String?
         var timeKind = RowTimeKind.info
-        var urgent = parcel.status == .exception
+        var urgent = !pending && parcel.status == .exception
         var countdown: PickupCountdown?
         var shortTimeText: String?
-        if tracked.goneAt != nil, !parcel.status.isTerminal {
+        if pending {
+            // Wystarczy opis ręcznego odbioru, bez nieaktualnego terminu przewoźnika.
+            timeKind = .finished
+        } else if tracked.goneAt != nil, !parcel.status.isTerminal {
             timeText = L("Usunięta u przewoźnika")
             timeKind = .finished
         } else {
@@ -334,12 +343,15 @@ public enum ListOrganizer {
         // krótka nazwa znormalizowanego statusu, a pełny opis jest na osi czasu.
         var statusText = LT(parcel.statusText?.nilIfBlank
             ?? StatusNormalizer.displayText(raw: parcel.rawStatus, carrier: parcel.carrier, status: parcel.status))
-        if statusText.count > ListOrganizer.statusTextLimit {
+        if pending {
+            statusText = L("Odebrano · czeka na potwierdzenie")
+        } else if statusText.count > ListOrganizer.statusTextLimit {
             statusText = parcel.status.label
         }
         // Kod na liście: dla paczki odbieranej — gdy czeka w punkcie; dla nadawanej — dopóki nie została nadana.
         let codeStatus: ParcelStatus = outgoing ? .created : .readyForPickup
-        let code = parcel.status == codeStatus ? parcel.pickupCode?.nilIfBlank : nil
+        let code = !pending && parcel.status == codeStatus ? parcel.pickupCode?.nilIfBlank : nil
+        let point = pending ? nil : parcel.pickupPoint
         // Etykieta z terminem stoi tam, gdzie kod, więc nie pokazuje się razem z nim. `timeText` zostaje bez zmian —
         // korzystają z niego widżet i szczegóły paczki, a wiersz listy sam pomija termin powtórzony w etykiecie.
         var etaLabel: String?
@@ -357,6 +369,8 @@ public enum ListOrganizer {
             trackingNumber: parcel.trackingNumber,
             status: parcel.status,
             statusText: statusText,
+            isPickupPending: pending,
+            canMarkPickedUp: tracked.canMarkPickedUp,
             stage: parcel.status.stage,
             timeText: timeText,
             timeKind: timeKind,
@@ -364,15 +378,15 @@ public enum ListOrganizer {
             tags: tags,
             pickupCode: code,
             etaLabel: etaLabel,
-            pickupPointName: parcel.pickupPoint?.name?.nilIfBlank,
+            pickupPointName: point?.name?.nilIfBlank,
             isHidden: hidden,
             isManual: tracked.isManual && tracked.accountIDs.isEmpty,
             isUnread: tracked.isUnread,
             hasCustomName: customName != nil,
             eta: eta,
             countdown: countdown,
-            pickupStreet: parcel.pickupPoint?.street?.nilIfBlank,
-            pickupCity: parcel.pickupPoint?.city?.nilIfBlank,
+            pickupStreet: point?.street?.nilIfBlank,
+            pickupCity: point?.city?.nilIfBlank,
             shortTimeText: shortTimeText
         )
 
@@ -381,13 +395,19 @@ public enum ListOrganizer {
             + tags.map { Optional($0.name) }
         let search = StatusNormalizer.fold(searchParts.compactMap { $0 }.joined(separator: " "))
 
-        let rank = finished && !parcel.status.isTerminal ? 7 : statusRank(parcel.status, direction: parcel.direction)
+        let rank: Int
         let primaryDate: Date?
-        switch parcel.status {
-        case .readyForPickup where outgoing: primaryDate = parcel.storedAt ?? parcel.statusChangedAt
-        case .readyForPickup: primaryDate = parcel.pickupDeadline ?? parcel.storedAt
-        case .delivered, .returned, .cancelled: primaryDate = tracked.finishedAt
-        default: primaryDate = eta?.from
+        if pending {
+            rank = pendingPickupRank
+            primaryDate = tracked.markedPickedUpAt
+        } else {
+            rank = finished && !parcel.status.isTerminal ? 7 : statusRank(parcel.status, direction: parcel.direction)
+            switch parcel.status {
+            case .readyForPickup where outgoing: primaryDate = parcel.storedAt ?? parcel.statusChangedAt
+            case .readyForPickup: primaryDate = parcel.pickupDeadline ?? parcel.storedAt
+            case .delivered, .returned, .cancelled: primaryDate = tracked.finishedAt
+            default: primaryDate = eta?.from
+            }
         }
         let bucket = dateBucket(tracked: tracked, eta: eta, now: now, formatter: formatter)
         return Item(row: row, tracked: tracked, profileIDs: profiles.map(\.id), searchText: search, rank: rank,
@@ -430,6 +450,10 @@ public enum ListOrganizer {
 
     static func matches(_ item: Item, scope: StatusScope, input: ListInput) -> Bool {
         let tracked = item.tracked
+        // Ręczne oznaczenie można cofnąć w widoku głównym i w historii, także po ukryciu doręczonych.
+        if item.row.isPickupPending {
+            return scope == .active || scope == .finished || scope == .all
+        }
         switch scope {
         case .all:
             return true
@@ -507,7 +531,7 @@ public enum ListOrganizer {
     // MARK: Grupowanie
 
     enum DateBucket: Int, CaseIterable {
-        case pickup, today, tomorrow, soon, later, noDate, finished
+        case pickup, today, tomorrow, soon, later, noDate, pendingPickup = 7, finished = 6
 
         func title(for direction: ParcelDirection) -> String {
             switch self {
@@ -517,6 +541,7 @@ public enum ListOrganizer {
             case .soon: return L("Najbliższe dni")
             case .later: return L("Później")
             case .noDate: return L("Bez terminu")
+            case .pendingPickup: return L("Czeka na potwierdzenie")
             case .finished: return L("Zakończone")
             }
         }
@@ -529,12 +554,14 @@ public enum ListOrganizer {
             case .soon: return "calendar"
             case .later: return "calendar.badge.clock"
             case .noDate: return "questionmark.circle"
+            case .pendingPickup: return "clock"
             case .finished: return "checkmark.circle"
             }
         }
     }
 
     static func dateBucket(tracked: TrackedParcel, eta: ETAEstimate?, now: Date, formatter: DayFormatter) -> DateBucket {
+        if tracked.isPickupPending { return .pendingPickup }
         if tracked.isFinished { return .finished }
         if tracked.parcel.status == (tracked.parcel.isOutgoing ? .created : .readyForPickup) { return .pickup }
         guard let eta else { return .noDate }
@@ -556,6 +583,7 @@ public enum ListOrganizer {
                                 : (L("Czeka na nadanie"), ParcelStatus.created.symbol)
         case 5: return (L("Status nieznany"), ParcelStatus.unknown.symbol)
         case 6: return (L("Doręczone"), ParcelStatus.delivered.symbol)
+        case pendingPickupRank: return (L("Czeka na potwierdzenie"), "clock")
         default: return (L("Zwroty i anulowane"), ParcelStatus.returned.symbol)
         }
     }
@@ -609,7 +637,7 @@ public enum ListOrganizer {
                                symbol: bucket.symbol(for: direction), members)
             }
         case .status:
-            return (0...7).compactMap { rank in
+            return [0, 1, 2, 3, 4, 5, pendingPickupRank, 6, 7].compactMap { rank in
                 let members = items.filter { $0.rank == rank }
                 guard !members.isEmpty else { return nil }
                 let info = statusSectionTitle(rank: rank, direction: input.prefs.direction)

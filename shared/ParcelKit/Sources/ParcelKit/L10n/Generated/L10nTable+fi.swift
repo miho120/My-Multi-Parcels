@@ -200,6 +200,8 @@ Ciemny
 Tumma
 Co jest na liście
 Mitä listalla näkyy
+Cofnij oznaczenie
+Poista merkintä
 Czas na ekranie
 Ruutuaika
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Odottaa noutoa terminaalissa
 Czeka na pierwsze sprawdzenie
 Odottaa ensimmäistä tarkistusta
+Czeka na potwierdzenie
+Odottaa vahvistusta
 Czeka od %@
 Odottaa noutoa, saapui %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,10 @@ Czeka w: %@
 Odottaa noutoa: %@
 Czekam na świeży odczyt pozycji…
 Odotetaan tuoretta sijaintilukemaa…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Odotamme kuljetusyhtiön vahvistusta noudosta. Voit poistaa merkinnän.
+Czy to kod odbioru tej paczki?
+Onko noutokoodi oikealle paketille?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL ei avannut lokeroa%@. Käytä noutokoodia automaatin näytöllä.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -266,6 +274,8 @@ Dodaj
 Lisää
 Dodaj do moich paczek
 Lisää paketteihini
+Dodaj kod QR ze zdjęcia
+Lisää QR-koodi kuvasta
 Dodaj miejsce
 Lisää paikka
 Dodaj numer
@@ -476,6 +486,8 @@ Kod QR
 QR-koodi
 Kod QR z udostępnianą paczką
 Jaettavan paketin QR-koodi
+Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.
+QR-koodi poistetaan paketin tiedoista. Kuvasi säilyy ennallaan.
 Kod nadania
 Lähetyskoodi
 Kod odbioru
@@ -604,6 +616,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels käyttää kuljetusyhtiöiden epävirallisia API-rajapintoja, samoja kuin niiden omat sovellukset. Jos jokin lakkaa toimimasta, katso synkronointilokia.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels kokoaa usean puhelinnumeron ja monen kuljetusyhtiön paketit yhdelle listalle. Mukana ovat noutokoodit, määräajat ja ilmoitukset.
+Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
+Valitse pakettiautomaatilla ”Nouda paketti” ja näytä QR-koodi lukijalle.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
 Lukitulla näytöllä: pidä näyttöä painettuna, valitse ”Muokkaa” ja lisää Multi Parcels -widgetti.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
@@ -672,8 +686,12 @@ Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią si
 Sinulla ei ole nyt yhtään lähetettyä pakettia. Tileiltäsi lähetetyt paketit ilmestyvät tänne itsestään.
 Nie można otworzyć strony.
 Sivua ei voitu avata.
+Nie można zapisać kodu dla tej paczki.
+Tälle paketille ei voi tallentaa koodia.
 Nie teraz
 Ei nyt
+Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.
+Koodia ei voitu lukea. Valitse tarkka kuva, jossa on vain yksi QR-koodi.
 Nie udało się odczytać pliku konfiguracji
 Määritystiedostoa ei voitu lukea
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
@@ -778,6 +796,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Voit valita myöhemmin, mistä ja minkä numeroiden osalta saat ilmoituksia.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka ei hyväksynyt SMS-koodin pyyntöä - tarkista puhelinnumero
+ORLEN Paczka w App Store
+ORLEN Paczka – App Store
 Obiektyw z USA
 Objektiivi USA:sta
 Oceń aplikację
@@ -826,6 +846,8 @@ Odbiór
 Nouto
 Odbiór od nadawcy
 Nouto lähettäjältä
+Odbiór w aplikacji ORLEN Paczka
+Nouto ORLEN Paczka -sovelluksella
 Odbiór własny w oddziale
 Nouto terminaalista
 Odblokuj
@@ -854,6 +876,8 @@ Odebrana w punkcie
 Noudettu noutopisteestä
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Noudettu. Paketti siirtyy historiaan eikä jää listalle turhaan.
+Odebrano · czeka na potwierdzenie
+Noudettu · odottaa vahvistusta
 Odległość od miejsca
 Etäisyys paikasta
 Odległość od punktu
@@ -922,6 +946,8 @@ Otwórz ustawienia systemu
 Avaa järjestelmän asetukset
 Otwórz w Multi Parcels: %@
 Avaa Multi Parcels -sovelluksessa: %@
+Oznacz jako odebraną
+Merkitse noudetuksi
 Oznacz wszystkie jako przeczytane
 Merkitse kaikki luetuiksi
 Paczka
@@ -1166,6 +1192,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 Kuljetusyhtiön mukaan olet liian kaukana automaatista. Mene lähemmäs ja yritä uudelleen.
 Przewoźników połączysz w zakładce Konta
 Kuljetusyhtiöt voit yhdistää Tilit-välilehdellä
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Valitse pakettiautomaatilla tämä paketti ORLEN Paczka -sovelluksessa ja napauta ”Avaa etänä”. Sovellus tarvitsee pääsyn sijaintitietoihisi.
 Przy wejściu do pasażu
 Kauppakeskuksen sisäänkäynnillä
 Przybliż mapę
@@ -1304,6 +1332,8 @@ Sprawdzanie wstrzymane
 Tarkistus keskeytetty
 Sprawdzono %@
 Tarkistettu %@
+Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.
+Tarkista seurantakoodi. Multi Parcels ei voi varmistaa koodin oikeellisuutta. Laitteelle tallennetaan vain QR-koodi.
 Sprawdź ponownie
 Tarkista uudelleen
 Sprawdź połączenia
@@ -1508,6 +1538,8 @@ Usunąć paczkę z listy?
 Poistetaanko paketti listalta?
 Usunąć wszystkie dane aplikacji?
 Poistetaanko kaikki sovelluksen tiedot?
+Usuń kod QR
+Poista QR-koodi
 Usuń numer
 Poista numero
 Usuń numery, konta i paczki
@@ -1518,6 +1550,8 @@ Usuń wszystkie dane
 Poista kaikki tiedot
 Usuń zapisane miejsce
 Poista tallennettu paikka
+Usuń zapisany kod QR?
+Poistetaanko tallennettu QR-koodi?
 Utworzona
 Luotu
 Użyj bieżącej lokalizacji
@@ -1614,6 +1648,8 @@ Wybierz paczkę
 Valitse paketti
 Wybierz przewoźnika dla tego numeru.
 Valitse kuljetusyhtiö tälle puhelinnumerolle.
+Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
+Valitse kuvakaappaus, jossa näkyy ORLEN Paczka -viestissä tai -sovelluksessa oleva noutokoodi.
 Wybrane miejsce
 Valittu paikka
 Wyczyść
@@ -1746,6 +1782,8 @@ Zapisz
 Tallenna
 Zapisz klucze
 Tallenna avaimet
+Zapisz kod QR
+Tallenna QR-koodi
 Zareklamowana w automacie Paczkomat
 Reklamoitu Paczkomat-automaatilla
 Zarządzaj subskrypcją

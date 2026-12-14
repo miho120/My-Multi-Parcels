@@ -90,23 +90,25 @@ internal fun ShareParcel(vm: ParcelViewModel, parcel: JSONObject, onClose: () ->
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val scope = rememberCoroutineScope()
     val id = parcel.optString("id")
-    var includeCode by remember { mutableStateOf(false) }
+    val importedQR = parcel.optBoolean("hasImportedPickupQR")
+    var includeCode by remember(id, importedQR) { mutableStateOf(false) }
     var includePhone by remember { mutableStateOf(false) }
     var canSharePhone by remember { mutableStateOf(false) }
     var canShareCode by remember { mutableStateOf(false) }
     var canShareQR by remember { mutableStateOf(false) }
     var qr by remember { mutableStateOf("") }
     fun allowed() = !vm.locked && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
-    LaunchedEffect(id) {
+    LaunchedEffect(id, importedQR) {
         withContext(Dispatchers.IO) { clearStaleShares(context) }
         vm.send("share", "id" to id, "includesPhone" to false, "includesPickupCode" to false) {
             canSharePhone = it.optBoolean("hasPhone")
-            canShareCode = it.optBoolean("hasCode")
-            canShareQR = it.optBoolean("hasQR")
+            // A locally imported QR is never a share option. A separate carrier PIN is still opt-in.
+            canShareCode = it.optBoolean("hasCode") && (!importedQR || parcel.optString("code").isNotBlank())
+            canShareQR = it.optBoolean("hasQR") && !importedQR
         }
     }
     fun share(mode: String) {
-        vm.send("share", "id" to id, "includesPhone" to includePhone, "includesPickupCode" to includeCode) { result ->
+        vm.send("share", "id" to id, "includesPhone" to includePhone, "includesPickupCode" to (canShareCode && includeCode)) { result ->
             scope.launch {
                 if (!allowed()) return@launch
                 try {

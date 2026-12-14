@@ -200,6 +200,8 @@ Ciemny
 Σκούρο
 Co jest na liście
 Τι εμφανίζεται στη λίστα
+Cofnij oznaczenie
+Αναίρεση σήμανσης
 Czas na ekranie
 Χρόνος στην οθόνη
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Περιμένει παραλαβή στο κατάστημα
 Czeka na pierwsze sprawdzenie
 Αναμονή για τον πρώτο έλεγχο
+Czeka na potwierdzenie
+Εκκρεμεί επιβεβαίωση
 Czeka od %@
 Περιμένει από %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,10 @@ Czeka w: %@
 Περιμένει σε: %@
 Czekam na świeży odczyt pozycji…
 Αναμονή για νέα μέτρηση θέσης…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Περιμένουμε να επιβεβαιώσει ο μεταφορέας την παραλαβή. Μπορείτε να αναιρέσετε τη σήμανση.
+Czy to kod odbioru tej paczki?
+Είναι αυτός ο κωδικός παραλαβής για το συγκεκριμένο δέμα;
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 Η DHL δεν άνοιξε τη θυρίδα%@. Χρησιμοποιήστε τον κωδικό παραλαβής στην οθόνη του locker.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -266,6 +274,8 @@ Dodaj
 Προσθήκη
 Dodaj do moich paczek
 Προσθήκη στα δέματά μου
+Dodaj kod QR ze zdjęcia
+Προσθήκη κωδικού QR από φωτογραφία
 Dodaj miejsce
 Προσθήκη τοποθεσίας
 Dodaj numer
@@ -476,6 +486,8 @@ Kod QR
 Κωδικός QR
 Kod QR z udostępnianą paczką
 Κωδικός QR με το κοινόχρηστο δέμα
+Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.
+Ο κωδικός QR θα αφαιρεθεί από αυτό το δέμα. Η φωτογραφία σας θα παραμείνει αμετάβλητη.
 Kod nadania
 Κωδικός κατάθεσης
 Kod odbioru
@@ -604,6 +616,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Το Multi Parcels χρησιμοποιεί ανεπίσημα API των μεταφορέων, τα ίδια που χρησιμοποιούν οι εφαρμογές τους. Αν κάτι σταματήσει να λειτουργεί, ρίξτε μια ματιά στην καταγραφή συγχρονισμού.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Το Multi Parcels συγκεντρώνει δέματα από πολλούς αριθμούς τηλεφώνου και πολλούς μεταφορείς σε μία λίστα, με κωδικούς παραλαβής, προθεσμίες και γνωστοποιήσεις.
+Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
+Στο locker, επιλέξτε «Παραλαβή δέματος» και δείξτε τον κωδικό QR στον σαρωτή.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
 Στην οθόνη κλειδώματος: αγγίξτε παρατεταμένα την οθόνη, αγγίξτε «Προσαρμογή» και προσθέστε το γουίτζετ Multi Parcels.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
@@ -672,8 +686,12 @@ Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią si
 Δεν έχετε κανένα απεσταλμένο δέμα αυτήν τη στιγμή. Τα δέματα που στέλνετε από τους λογαριασμούς σας θα εμφανίζονται εδώ μόνα τους.
 Nie można otworzyć strony.
 Αδυναμία ανοίγματος της σελίδας.
+Nie można zapisać kodu dla tej paczki.
+Δεν είναι δυνατή η αποθήκευση κωδικού για αυτό το δέμα.
 Nie teraz
 Όχι τώρα
+Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.
+Δεν ήταν δυνατή η ανάγνωση του κωδικού. Επιλέξτε μια καθαρή φωτογραφία με έναν μόνο κωδικό QR.
 Nie udało się odczytać pliku konfiguracji
 Δεν ήταν δυνατή η ανάγνωση του αρχείου διαμόρφωσης
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
@@ -778,6 +796,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Αργότερα ορίζετε για τι και για ποιους αριθμούς θα λαμβάνετε γνωστοποιήσεις.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 Η ORLEN Paczka δεν δέχτηκε το αίτημα για κωδικό SMS - ελέγξτε τον αριθμό τηλεφώνου
+ORLEN Paczka w App Store
+ORLEN Paczka στο App Store
 Obiektyw z USA
 Φακός από ΗΠΑ
 Oceń aplikację
@@ -826,6 +846,8 @@ Odbiór
 Παραλαβή
 Odbiór od nadawcy
 Παραλαβή από τον αποστολέα
+Odbiór w aplikacji ORLEN Paczka
+Παραλαβή με το ORLEN Paczka
 Odbiór własny w oddziale
 Παραλαβή από το κατάστημα
 Odblokuj
@@ -854,6 +876,8 @@ Odebrana w punkcie
 Παραλήφθηκε από το σημείο
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Παραλήφθηκε. Το δέμα περνά στο ιστορικό και δεν γεμίζει τη λίστα.
+Odebrano · czeka na potwierdzenie
+Παραλήφθηκε · εκκρεμεί επιβεβαίωση
 Odległość od miejsca
 Απόσταση από την τοποθεσία
 Odległość od punktu
@@ -922,6 +946,8 @@ Otwórz ustawienia systemu
 Άνοιγμα ρυθμίσεων συστήματος
 Otwórz w Multi Parcels: %@
 Άνοιγμα στο Multi Parcels: %@
+Oznacz jako odebraną
+Σήμανση ως παραληφθέν
 Oznacz wszystkie jako przeczytane
 Σήμανση όλων ως αναγνωσμένων
 Paczka
@@ -1166,6 +1192,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 Ο μεταφορέας θεωρεί ότι είστε πολύ μακριά από το locker. Πλησιάστε και δοκιμάστε ξανά.
 Przewoźników połączysz w zakładce Konta
 Συνδέστε μεταφορείς από την καρτέλα Λογαριασμοί
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Όταν φτάσετε στο locker, επιλέξτε αυτό το δέμα στην εφαρμογή ORLEN Paczka και πατήστε «Άνοιγμα εξ αποστάσεως». Απαιτείται πρόσβαση στην τοποθεσία σας.
 Przy wejściu do pasażu
 Στην είσοδο της στοάς
 Przybliż mapę
@@ -1304,6 +1332,8 @@ Sprawdzanie wstrzymane
 Έλεγχος σε παύση
 Sprawdzono %@
 Ελέγχθηκαν %@
+Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.
+Ελέγξτε τον αριθμό αποστολής. Το Multi Parcels δεν μπορεί να επαληθεύσει τον κωδικό. Στη συσκευή θα αποθηκευτεί μόνο ο κωδικός QR.
 Sprawdź ponownie
 Έλεγχος ξανά
 Sprawdź połączenia
@@ -1508,6 +1538,8 @@ Usunąć paczkę z listy?
 Αφαίρεση δέματος από τη λίστα;
 Usunąć wszystkie dane aplikacji?
 Διαγραφή όλων των δεδομένων της εφαρμογής;
+Usuń kod QR
+Αφαίρεση κωδικού QR
 Usuń numer
 Διαγραφή αριθμού
 Usuń numery, konta i paczki
@@ -1518,6 +1550,8 @@ Usuń wszystkie dane
 Διαγραφή όλων των δεδομένων
 Usuń zapisane miejsce
 Διαγραφή αποθηκευμένης τοποθεσίας
+Usuń zapisany kod QR?
+Να αφαιρεθεί ο αποθηκευμένος κωδικός QR;
 Utworzona
 Δημιουργήθηκε
 Użyj bieżącej lokalizacji
@@ -1614,6 +1648,8 @@ Wybierz paczkę
 Επιλέξτε δέμα
 Wybierz przewoźnika dla tego numeru.
 Επιλέξτε μεταφορέα για αυτόν τον αριθμό τηλεφώνου.
+Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
+Επιλέξτε ένα στιγμιότυπο οθόνης με τον κωδικό παραλαβής από το μήνυμα ή την εφαρμογή ORLEN Paczka.
 Wybrane miejsce
 Επιλεγμένη τοποθεσία
 Wyczyść
@@ -1746,6 +1782,8 @@ Zapisz
 Αποθήκευση
 Zapisz klucze
 Αποθήκευση κλειδιών
+Zapisz kod QR
+Αποθήκευση κωδικού QR
 Zareklamowana w automacie Paczkomat
 Υποβλήθηκε παράπονο στο locker Paczkomat
 Zarządzaj subskrypcją

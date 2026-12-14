@@ -200,6 +200,8 @@ Ciemny
 Mörkt
 Co jest na liście
 Vad som visas i listan
+Cofnij oznaczenie
+Ta bort markeringen
 Czas na ekranie
 Skärmtid
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Väntar på uthämtning på depån
 Czeka na pierwsze sprawdzenie
 Väntar på första uppdateringen
+Czeka na potwierdzenie
+Väntar på bekräftelse
 Czeka od %@
 Väntar sedan %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,10 @@ Czeka w: %@
 Väntar här: %@
 Czekam na świeży odczyt pozycji…
 Väntar på en färsk position…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Vi väntar på att transportören ska bekräfta hämtningen. Du kan ta bort markeringen.
+Czy to kod odbioru tej paczki?
+Är det här hämtkoden för paketet?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL öppnade inte luckan%@. Använd hämtkoden på paketautomatens skärm.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -266,6 +274,8 @@ Dodaj
 Lägg till
 Dodaj do moich paczek
 Lägg till bland mina paket
+Dodaj kod QR ze zdjęcia
+Lägg till QR-kod från en bild
 Dodaj miejsce
 Lägg till plats
 Dodaj numer
@@ -476,6 +486,8 @@ Kod QR
 QR-kod
 Kod QR z udostępnianą paczką
 QR-kod för det delade paketet
+Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.
+QR-koden tas bort från det här paketet. Din bild ändras inte.
 Kod nadania
 Inlämningskod
 Kod odbioru
@@ -604,6 +616,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels använder transportörernas inofficiella API:er, samma som deras egna appar använder. Om något slutar fungera kan du titta i synkloggen.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels samlar paket från flera telefonnummer och många transportörer i en enda lista, med hämtkoder, datum och notiser.
+Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
+Välj ”Hämta paket” på paketboxen och håll QR-koden framför läsaren.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
 På låsskärmen: håll på skärmen, tryck på ”Anpassa” och lägg till widgeten Multi Parcels.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
@@ -672,8 +686,12 @@ Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią si
 Du har inga skickade paket just nu. Paket som skickas från dina konton dyker upp här av sig själva.
 Nie można otworzyć strony.
 Det gick inte att öppna sidan.
+Nie można zapisać kodu dla tej paczki.
+Det går inte att spara en kod för det här paketet.
 Nie teraz
 Inte nu
+Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.
+Det gick inte att läsa koden. Välj en tydlig bild med bara en QR-kod.
 Nie udało się odczytać pliku konfiguracji
 Det gick inte att läsa konfigurationsfilen
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
@@ -778,6 +796,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Vad du vill få notiser om, och för vilka nummer, ställer du in senare.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka godtog inte begäran om SMS-kod - kontrollera telefonnumret
+ORLEN Paczka w App Store
+ORLEN Paczka på App Store
 Obiektyw z USA
 Objektiv från USA
 Oceń aplikację
@@ -826,6 +846,8 @@ Odbiór
 Uthämtning
 Odbiór od nadawcy
 Upphämtning hos avsändaren
+Odbiór w aplikacji ORLEN Paczka
+Hämta med ORLEN Paczka
 Odbiór własny w oddziale
 Egen uthämtning på depån
 Odblokuj
@@ -854,6 +876,8 @@ Odebrana w punkcie
 Hämtat på utlämningsstället
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Hämtat. Paketet flyttas till historiken och skräpar inte ner listan.
+Odebrano · czeka na potwierdzenie
+Hämtat · väntar på bekräftelse
 Odległość od miejsca
 Avstånd från platsen
 Odległość od punktu
@@ -922,6 +946,8 @@ Otwórz ustawienia systemu
 Öppna systeminställningarna
 Otwórz w Multi Parcels: %@
 Öppna i Multi Parcels: %@
+Oznacz jako odebraną
+Markera som hämtat
 Oznacz wszystkie jako przeczytane
 Markera alla som lästa
 Paczka
@@ -1166,6 +1192,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 Transportören anser att du är för långt från paketautomaten. Gå närmare och försök igen.
 Przewoźników połączysz w zakładce Konta
 Transportörer ansluter du under fliken Konton
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Välj det här paketet i appen ORLEN Paczka när du står vid paketboxen och tryck på ”Öppna på distans”. Appen behöver tillgång till din plats.
 Przy wejściu do pasażu
 Vid ingången till gallerian
 Przybliż mapę
@@ -1304,6 +1332,8 @@ Sprawdzanie wstrzymane
 Uppdatering pausad
 Sprawdzono %@
 Uppdaterades %@
+Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.
+Kontrollera spårningsnumret. Multi Parcels kan inte verifiera koden. Bara QR-koden sparas på den här enheten.
 Sprawdź ponownie
 Kontrollera igen
 Sprawdź połączenia
@@ -1508,6 +1538,8 @@ Usunąć paczkę z listy?
 Ta bort paketet från listan?
 Usunąć wszystkie dane aplikacji?
 Radera alla data i appen?
+Usuń kod QR
+Ta bort QR-kod
 Usuń numer
 Ta bort nummer
 Usuń numery, konta i paczki
@@ -1518,6 +1550,8 @@ Usuń wszystkie dane
 Radera alla data
 Usuń zapisane miejsce
 Ta bort sparad plats
+Usuń zapisany kod QR?
+Ta bort den sparade QR-koden?
 Utworzona
 Skapat
 Użyj bieżącej lokalizacji
@@ -1614,6 +1648,8 @@ Wybierz paczkę
 Välj ett paket
 Wybierz przewoźnika dla tego numeru.
 Välj transportör för det här telefonnumret.
+Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
+Välj en skärmavbild där hämtkoden syns i ett meddelande från ORLEN Paczka eller i appen.
 Wybrane miejsce
 Vald plats
 Wyczyść
@@ -1746,6 +1782,8 @@ Zapisz
 Spara
 Zapisz klucze
 Spara nycklar
+Zapisz kod QR
+Spara QR-kod
 Zareklamowana w automacie Paczkomat
 Reklamerat i en Paczkomat
 Zarządzaj subskrypcją

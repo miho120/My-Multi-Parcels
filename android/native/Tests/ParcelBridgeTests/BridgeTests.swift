@@ -144,6 +144,55 @@ struct BridgeTests {
         try await client.send("importParcel", ["text": "not a parcel"], expectsError: true)
     }
 
+    @Test func orlenPhotoQRIsNeverIncludedInShares() async throws {
+        let client = Client()
+        try await client.send("init")
+        let demo = try await client.send("demo")
+        let id = try #require(demo.rows("parcels").first { $0.bool("orlenLocker") }).string("id")
+        let other = try #require(demo.rows("parcels").first { $0.string("carrier") == "inpost" })
+        let qr = "  QR-from-photo  "
+        try await client.send("orlenPickupQR", ["id": other.string("id"), "payload": qr], expectsError: true)
+        let imported = try await client.send("orlenPickupQR", ["id": id, "payload": qr])
+        #expect(imported.string("resultID") == id)
+        let row = try #require(imported.rows("parcels").first { $0.string("id") == id })
+        #expect(row.bool("hasImportedPickupQR") && row.string("qr") == qr)
+        for includePhone in [false, true] {
+            let response = try await client.send("share", ["id": id, "includesPickupCode": true, "includesPhone": includePhone])
+            #expect(!response.bool("hasQR"))
+            #expect(!response.string("file").contains("QR-from-photo"))
+            #expect(!response.string("text").contains("QR-from-photo"))
+        }
+        let removed = try await client.send("orlenPickupQR", ["id": id])
+        let result = try #require(removed.rows("parcels").first { $0.string("id") == id })
+        #expect(!result.bool("hasImportedPickupQR") && result["qr"] == nil)
+        #expect(result.string("code") == row.string("code"))
+    }
+
+    @Test func manualPickupKeepsTheCarrierStatusAndDisablesCollectionUntilUndo() async throws {
+        let client = Client()
+        try await client.send("init")
+        let demo = try await client.send("demo")
+        let pickup = try #require(demo.rows("parcels").first { $0.string("qr").hasPrefix("P|") })
+        let id = pickup.string("id")
+        #expect(pickup.bool("canMarkPickedUp") && !pickup.bool("isPickupPending"))
+        let marked = try await client.send("pickedUp", ["id": id, "pickedUp": true])
+        let row = try #require(marked.rows("parcels").first { $0.string("id") == id })
+        #expect(row.bool("isPickupPending") && !row.bool("canMarkPickedUp"))
+        #expect(row.string("status") == pickup.string("status"))
+        #expect(row.string("statusText") == "Odebrano · czeka na potwierdzenie")
+        #expect(!row.bool("canOpen") && !row.bool("orlenLocker") && !row.bool("urgent"))
+        #expect(row.rows("route").isEmpty && !row.rows("timeline").isEmpty)
+        for field in ["qr", "code", "point", "lat", "deadline", "deadlineText", "timeText", "summary", "fraction"] {
+            #expect(row[field] == nil)
+        }
+        let blocked = try await client.send("share", ["id": id, "includesPickupCode": true], expectsError: true)
+        #expect(blocked["file"] == nil && blocked["link"] == nil && blocked["text"] == nil)
+        let restored = try await client.send("pickedUp", ["id": id, "pickedUp": false])
+        let original = try #require(restored.rows("parcels").first { $0.string("id") == id })
+        #expect(!original.bool("isPickupPending") && original.bool("canMarkPickedUp"))
+        #expect(original.string("code") == pickup.string("code") && original.string("qr") == pickup.string("qr"))
+    }
+
     @Test func placesAndDeadlinePlansTrackProAndNotificationChanges() async throws {
         let client = Client()
         try await client.send("init")
@@ -163,6 +212,13 @@ struct BridgeTests {
         let file = String(decoding: try ParcelShareCodec.encode(delivery), as: UTF8.self)
         let plans = try await client.send("importParcel", ["text": file])
         #expect(plans.rows("regions").count == 3 && plans.rows("reminders").count == 1)
+        let collected = try await client.send("pickedUp", ["id": delivery.id, "pickedUp": true])
+        #expect(collected.rows("regions").isEmpty && collected.rows("reminders").isEmpty)
+        let reloaded = try await client.send("init", ["state": collected.string("state")])
+        #expect(reloaded.rows("parcels").first?.bool("isPickupPending") == true)
+        #expect(reloaded.rows("regions").isEmpty && reloaded.rows("reminders").isEmpty)
+        let undone = try await client.send("pickedUp", ["id": delivery.id, "pickedUp": false])
+        #expect(undone.rows("regions").count == 3 && undone.rows("reminders").count == 1)
         client.pro = false
         let limited = try await client.send("snapshot")
         #expect(limited.rows("regions").count == 2 && limited.rows("places").count == 2)
@@ -366,6 +422,10 @@ extension BridgeTests {
         #expect(wrong.rows("due").isEmpty)
         let right = try await client.send("due", matching)
         #expect(right.rows("due").count == 1)
+        try await client.send("pickedUp", ["id": parcel.id, "pickedUp": true])
+        let collected = try await client.send("due", matching)
+        #expect(collected.rows("due").isEmpty)
+        try await client.send("pickedUp", ["id": parcel.id, "pickedUp": false])
         try await client.send("parcelNotifications", ["id": parcel.id, "notifications": "off"])
         let muted = try await client.send("due", matching)
         #expect(muted.rows("due").isEmpty)

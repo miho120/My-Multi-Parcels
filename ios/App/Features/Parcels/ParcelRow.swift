@@ -20,8 +20,12 @@ struct ParcelRow: View {
                     VStack(alignment: .leading, spacing: 3) {
                         titleLine
                         recipientLine
-                        statusLine
-                        countdown
+                        if row.isPickupPending {
+                            pendingStatus
+                        } else {
+                            statusLine
+                            countdown
+                        }
                     }
                 }
             }
@@ -44,6 +48,10 @@ struct ParcelRow: View {
         if row.isUnread { parts.append(L("Nowa zmiana")) }
         if row.isHidden { parts.append(L("Ukryta")) }
         if row.isManual { parts.append(L("Dodana ręcznie")) }
+        if row.isPickupPending {
+            parts.append(row.statusText)
+            return parts.joined(separator: ", ")
+        }
         if !timeSaysItAll || row.timeText == nil { parts.append(row.status.label) }
         if let time = inlineTime { parts.append(time) }
         if let eta = row.etaLabel { parts.append(L("Dostawa: \(eta)")) }
@@ -82,6 +90,13 @@ struct ParcelRow: View {
         }
     }
 
+    private var pendingStatus: some View {
+        Label(row.statusText, systemImage: "clock")
+            .font(DSFont.secondary)
+            .foregroundStyle(DS.text2)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
     /// Kod i czas wykorzystują całą szerokość nawet w wąskiej kolumnie iPada.
     private var expandedRow: some View {
         VStack(alignment: .leading, spacing: 7) {
@@ -100,7 +115,9 @@ struct ParcelRow: View {
                     Text(tag.name).privacySensitive()
                 }
             }
-            if !timeSaysItAll || row.timeText == nil {
+            if row.isPickupPending {
+                pendingStatus
+            } else if !timeSaysItAll || row.timeText == nil {
                 HStack(spacing: 6) {
                     if row.isUrgent && inlineTime == nil {
                         Image(systemName: "exclamationmark.triangle.fill")

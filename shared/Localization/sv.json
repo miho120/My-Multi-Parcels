@@ -1049,7 +1049,26 @@
     "Regulamin dostawcy": "Leverantörens användarvillkor",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Jag bekräftar att jag har tagit del av leverantörens användarvillkor och har rätt att använda det här kontot. Jag vill koppla det till Multi Parcels.",
     "Przejdź do logowania": "Gå till inloggningen",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels är oberoende av leverantören. Kontrollera om användarvillkoren tillåter att uppgifter hämtas automatiskt."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels är oberoende av leverantören. Kontrollera om användarvillkoren tillåter att uppgifter hämtas automatiskt.",
+    "Cofnij oznaczenie": "Ta bort markeringen",
+    "Czeka na potwierdzenie": "Väntar på bekräftelse",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "Vi väntar på att transportören ska bekräfta hämtningen. Du kan ta bort markeringen.",
+    "ORLEN Paczka w App Store": "ORLEN Paczka på App Store",
+    "Odbiór w aplikacji ORLEN Paczka": "Hämta med ORLEN Paczka",
+    "Odebrano · czeka na potwierdzenie": "Hämtat · väntar på bekräftelse",
+    "Oznacz jako odebraną": "Markera som hämtat",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Välj det här paketet i appen ORLEN Paczka när du står vid paketboxen och tryck på ”Öppna på distans”. Appen behöver tillgång till din plats.",
+    "Dodaj kod QR ze zdjęcia": "Lägg till QR-kod från en bild",
+    "Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.": "Välj en skärmavbild där hämtkoden syns i ett meddelande från ORLEN Paczka eller i appen.",
+    "Czy to kod odbioru tej paczki?": "Är det här hämtkoden för paketet?",
+    "Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.": "Kontrollera spårningsnumret. Multi Parcels kan inte verifiera koden. Bara QR-koden sparas på den här enheten.",
+    "Zapisz kod QR": "Spara QR-kod",
+    "Usuń kod QR": "Ta bort QR-kod",
+    "Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.": "Det gick inte att läsa koden. Välj en tydlig bild med bara en QR-kod.",
+    "Nie można zapisać kodu dla tej paczki.": "Det går inte att spara en kod för det här paketet.",
+    "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Välj ”Hämta paket” på paketboxen och håll QR-koden framför läsaren.",
+    "Usuń zapisany kod QR?": "Ta bort den sparade QR-koden?",
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR-koden tas bort från det här paketet. Din bild ändras inte."
   },
   "plurals": {
     "accounts": {

@@ -200,6 +200,8 @@ Ciemny
 Tume
 Co jest na liście
 Mis on loendis
+Cofnij oznaczenie
+Võta märge tagasi
 Czas na ekranie
 Ekraaniaeg
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Ootab kättesaamist terminalis
 Czeka na pierwsze sprawdzenie
 Ootab esimest kontrolli
+Czeka na potwierdzenie
+Ootab kinnitust
 Czeka od %@
 Ootab alates %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,10 @@ Czeka w: %@
 Ootab kohas: %@
 Czekam na świeży odczyt pozycji…
 Ootan värsket asukohanäitu…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Ootame vedajalt kinnitust, et pakk on kätte saadud. Saate märke tagasi võtta.
+Czy to kod odbioru tej paczki?
+Kas see on selle paki uksekood?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL ei avanud kappi%@. Sisesta uksekood pakiautomaadi ekraanil.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -266,6 +274,8 @@ Dodaj
 Lisa
 Dodaj do moich paczek
 Lisa minu pakkide hulka
+Dodaj kod QR ze zdjęcia
+Lisa QR-kood fotolt
 Dodaj miejsce
 Lisa koht
 Dodaj numer
@@ -476,6 +486,8 @@ Kod QR
 QR-kood
 Kod QR z udostępnianą paczką
 Jagatava paki QR-kood
+Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.
+QR-kood eemaldatakse selle paki andmetest. Foto jääb muutmata.
 Kod nadania
 Saatmiskood
 Kod odbioru
@@ -604,6 +616,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels kasutab vedajate mitteametlikke API-sid - samu, mida kasutavad nende endi rakendused. Kui miski lakkab töötamast, vaata sünkroonimislogi.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels koondab mitme telefoninumbri ja paljude vedajate pakid ühte loendisse koos uksekoodide, tähtaegade ja märguannetega.
+Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
+Valige pakiautomaadi ekraanil „Võtan paki välja“ ja näidake QR-koodi skannerile.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
 Lukustuskuval: puuduta ja hoia ekraani, vali „Kohanda“ ja lisa Multi Parcelsi vidin.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
@@ -672,8 +686,12 @@ Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią si
 Sul pole praegu ühtegi saadetud pakki. Sinu kontodelt saadetud pakid ilmuvad siia ise.
 Nie można otworzyć strony.
 Lehte ei saanud avada.
+Nie można zapisać kodu dla tej paczki.
+Selle paki jaoks ei saa koodi salvestada.
 Nie teraz
 Mitte praegu
+Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.
+Koodi ei õnnestunud lugeda. Valige selge foto, millel on ainult üks QR-kood.
 Nie udało się odczytać pliku konfiguracji
 Seadistusfaili ei õnnestunud lugeda
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
@@ -778,6 +796,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Mille kohta ja milliste numbrite puhul märguandeid saata, saad seadistada hiljem.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka ei võtnud SMS-koodi taotlust vastu - kontrolli telefoninumbrit
+ORLEN Paczka w App Store
+ORLEN Paczka App Store’is
 Obiektyw z USA
 Objektiiv USA-st
 Oceń aplikację
@@ -826,6 +846,8 @@ Odbiór
 Kättesaamine
 Odbiór od nadawcy
 Vastuvõtt saatjalt
+Odbiór w aplikacji ORLEN Paczka
+Paki kättesaamine rakendusega ORLEN Paczka
 Odbiór własny w oddziale
 Ise järeletulemine terminalis
 Odblokuj
@@ -854,6 +876,8 @@ Odebrana w punkcie
 Kätte saadud väljastuspunktist
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Kätte saadud. Pakk liigub ajalukku ega risusta loendit.
+Odebrano · czeka na potwierdzenie
+Kätte saadud · ootab kinnitust
 Odległość od miejsca
 Kaugus kohast
 Odległość od punktu
@@ -922,6 +946,8 @@ Otwórz ustawienia systemu
 Ava süsteemi seaded
 Otwórz w Multi Parcels: %@
 Ava rakenduses Multi Parcels: %@
+Oznacz jako odebraną
+Märgi kättesaaduks
 Oznacz wszystkie jako przeczytane
 Märgi kõik loetuks
 Paczka
@@ -1166,6 +1192,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 Vedaja hinnangul oled pakiautomaadist liiga kaugel. Mine lähemale ja proovi uuesti.
 Przewoźników połączysz w zakładce Konta
 Vedajad saad ühendada vahelehel „Kontod“
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Valige pakiautomaadi juures rakenduses ORLEN Paczka see pakk ja puudutage nuppu „Ava kaugelt“. Rakendus vajab juurdepääsu teie asukohale.
 Przy wejściu do pasażu
 Kaubakeskuse sissepääsu juures
 Przybliż mapę
@@ -1304,6 +1332,8 @@ Sprawdzanie wstrzymane
 Kontrollimine peatatud
 Sprawdzono %@
 Kontrollitud %@
+Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.
+Kontrollige jälgimisnumbrit. Multi Parcels ei saa koodi õigsust kinnitada. Seadmesse salvestatakse ainult QR-kood.
 Sprawdź ponownie
 Kontrolli uuesti
 Sprawdź połączenia
@@ -1508,6 +1538,8 @@ Usunąć paczkę z listy?
 Kas eemaldada pakk loendist?
 Usunąć wszystkie dane aplikacji?
 Kas kustutada kõik rakenduse andmed?
+Usuń kod QR
+Eemalda QR-kood
 Usuń numer
 Eemalda number
 Usuń numery, konta i paczki
@@ -1518,6 +1550,8 @@ Usuń wszystkie dane
 Kustuta kõik andmed
 Usuń zapisane miejsce
 Kustuta salvestatud koht
+Usuń zapisany kod QR?
+Kas eemaldada salvestatud QR-kood?
 Utworzona
 Loodud
 Użyj bieżącej lokalizacji
@@ -1614,6 +1648,8 @@ Wybierz paczkę
 Vali pakk
 Wybierz przewoźnika dla tego numeru.
 Vali sellele telefoninumbrile vedaja.
+Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
+Valige kuvatõmmis, millel on ORLEN Paczka sõnumis või rakenduses kuvatud uksekood.
 Wybrane miejsce
 Valitud koht
 Wyczyść
@@ -1746,6 +1782,8 @@ Zapisz
 Salvesta
 Zapisz klucze
 Salvesta võtmed
+Zapisz kod QR
+Salvesta QR-kood
 Zareklamowana w automacie Paczkomat
 Kaebus esitatud pakiautomaadis Paczkomat
 Zarządzaj subskrypcją

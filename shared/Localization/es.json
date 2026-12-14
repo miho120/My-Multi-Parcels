@@ -1049,7 +1049,26 @@
     "Regulamin dostawcy": "Condiciones de uso del proveedor",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Confirmo que conozco las condiciones de uso del proveedor y tengo derecho a usar esta cuenta. Quiero vincularla a Multi Parcels.",
     "Przejdź do logowania": "Ir al inicio de sesión",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels funciona de forma independiente del proveedor. Comprueba si las condiciones de uso permiten obtener datos de forma automática."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels funciona de forma independiente del proveedor. Comprueba si las condiciones de uso permiten obtener datos de forma automática.",
+    "Cofnij oznaczenie": "Deshacer marca",
+    "Czeka na potwierdzenie": "Pendiente de confirmación",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "El transportista aún debe confirmar la recogida. Puedes deshacer la marca.",
+    "ORLEN Paczka w App Store": "ORLEN Paczka en el App Store",
+    "Odbiór w aplikacji ORLEN Paczka": "Recogida con ORLEN Paczka",
+    "Odebrano · czeka na potwierdzenie": "Recogido · pendiente de confirmación",
+    "Oznacz jako odebraną": "Marcar como recogido",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Cuando estés junto a la taquilla, selecciona este paquete en la app ORLEN Paczka y toca «Abrir a distancia». Se necesita acceso a tu ubicación.",
+    "Dodaj kod QR ze zdjęcia": "Añadir código QR desde una foto",
+    "Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.": "Elige una captura de pantalla del código de recogida que aparece en el mensaje o en la app de ORLEN Paczka.",
+    "Czy to kod odbioru tej paczki?": "¿Es este el código de recogida de este paquete?",
+    "Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.": "Comprueba el número de seguimiento. Multi Parcels no puede verificar el código. Solo se guardará el código QR en este dispositivo.",
+    "Zapisz kod QR": "Guardar código QR",
+    "Usuń kod QR": "Eliminar código QR",
+    "Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.": "No se ha podido leer el código. Elige una foto nítida con un solo código QR.",
+    "Nie można zapisać kodu dla tej paczki.": "No se puede guardar un código para este paquete.",
+    "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "En la taquilla, selecciona «Recoger paquete» y muestra el código QR al lector.",
+    "Usuń zapisany kod QR?": "¿Eliminar el código QR guardado?",
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "Se eliminará el código QR de este paquete. La foto no se modificará."
   },
   "plurals": {
     "accounts": {

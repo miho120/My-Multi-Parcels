@@ -200,6 +200,8 @@ Ciemny
 Tumšs
 Co jest na liście
 Kas ir sarakstā
+Cofnij oznaczenie
+Atcelt atzīmi
 Czas na ekranie
 Ekrāna laiks
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Gaida saņemšanu terminālī
 Czeka na pierwsze sprawdzenie
 Gaida pirmo pārbaudi
+Czeka na potwierdzenie
+Gaida apstiprinājumu
 Czeka od %@
 Gaida kopš %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,10 @@ Czeka w: %@
 Gaida šeit: %@
 Czekam na świeży odczyt pozycji…
 Gaida jaunu pozīcijas nolasījumu…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Gaidām, kad pārvadātājs apstiprinās pakas saņemšanu. Atzīmi varat atcelt.
+Czy to kod odbioru tej paczki?
+Vai šis ir šīs pakas saņemšanas kods?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL neatvēra nodalījumu%@. Izmantojiet saņemšanas kodu pakomāta ekrānā.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -266,6 +274,8 @@ Dodaj
 Pievienot
 Dodaj do moich paczek
 Pievienot manām pakām
+Dodaj kod QR ze zdjęcia
+Pievienot QR kodu no fotoattēla
 Dodaj miejsce
 Pievienot vietu
 Dodaj numer
@@ -476,6 +486,8 @@ Kod QR
 QR kods
 Kod QR z udostępnianą paczką
 QR kods ar kopīgojamo paku
+Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.
+QR kods tiks noņemts no šīs pakas datiem. Fotoattēls paliks nemainīts.
 Kod nadania
 Nosūtīšanas kods
 Kod odbioru
@@ -604,6 +616,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels izmanto pārvadātāju neoficiālās API: tās pašas, ko lieto pārvadātāju lietotnes. Ja kaut kas pārstāj darboties, ieskatieties sinhronizācijas žurnālā.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels apkopo pakas no vairākiem tālruņa numuriem un daudziem pārvadātājiem vienā sarakstā: ar saņemšanas kodiem, termiņiem un paziņojumiem.
+Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
+Pakomāta ekrānā izvēlieties “Saņemt paku” un parādiet QR kodu skenerim.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
 Bloķēšanas ekrānā: pieskarieties ekrānam un turiet, izvēlieties „Pielāgot” un pievienojiet Multi Parcels logrīku.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
@@ -672,8 +686,12 @@ Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią si
 Pašlaik jums nav nevienas nosūtītas pakas. No jūsu kontiem nosūtītās pakas šeit parādīsies pašas.
 Nie można otworzyć strony.
 Neizdevās atvērt lapu.
+Nie można zapisać kodu dla tej paczki.
+Šai pakai nevar saglabāt kodu.
 Nie teraz
 Ne tagad
+Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.
+Neizdevās nolasīt kodu. Izvēlieties skaidru fotoattēlu, kurā redzams tikai viens QR kods.
 Nie udało się odczytać pliku konfiguracji
 Neizdevās nolasīt konfigurācijas failu
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
@@ -778,6 +796,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Par ko un kuriem numuriem paziņot, varēsiet iestatīt vēlāk.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka nepieņēma SMS koda pieprasījumu - pārbaudiet tālruņa numuru
+ORLEN Paczka w App Store
+ORLEN Paczka veikalā App Store
 Obiektyw z USA
 Objektīvs no ASV
 Oceń aplikację
@@ -826,6 +846,8 @@ Odbiór
 Saņemšana
 Odbiór od nadawcy
 Paņemšana no sūtītāja
+Odbiór w aplikacji ORLEN Paczka
+Saņemšana lietotnē ORLEN Paczka
 Odbiór własny w oddziale
 Saņemšana terminālī
 Odblokuj
@@ -854,6 +876,8 @@ Odebrana w punkcie
 Saņemta punktā
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Saņemta. Paka pāriet uz vēsturi un nepiesārņo sarakstu.
+Odebrano · czeka na potwierdzenie
+Saņemta · gaida apstiprinājumu
 Odległość od miejsca
 Attālums no vietas
 Odległość od punktu
@@ -922,6 +946,8 @@ Otwórz ustawienia systemu
 Atvērt sistēmas iestatījumus
 Otwórz w Multi Parcels: %@
 Atvērt lietotnē Multi Parcels: %@
+Oznacz jako odebraną
+Atzīmēt kā saņemtu
 Oznacz wszystkie jako przeczytane
 Atzīmēt visas kā lasītas
 Paczka
@@ -1166,6 +1192,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 Pārvadātājs uzskata, ka esat pārāk tālu no pakomāta. Pieejiet tuvāk un mēģiniet vēlreiz.
 Przewoźników połączysz w zakładce Konta
 Pārvadātājus var pieslēgt cilnē Konti
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Pie pakomāta lietotnē ORLEN Paczka izvēlieties šo paku un pieskarieties pogai “Atvērt attālināti”. Nepieciešama piekļuve atrašanās vietas datiem.
 Przy wejściu do pasażu
 Pie ieejas pasāžā
 Przybliż mapę
@@ -1304,6 +1332,8 @@ Sprawdzanie wstrzymane
 Pārbaude apturēta
 Sprawdzono %@
 Pārbaudīts %@
+Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.
+Pārbaudiet sūtījuma numuru. Multi Parcels nevar pārbaudīt koda pareizību. Ierīcē tiks saglabāts tikai QR kods.
 Sprawdź ponownie
 Pārbaudīt vēlreiz
 Sprawdź połączenia
@@ -1508,6 +1538,8 @@ Usunąć paczkę z listy?
 Vai noņemt paku no saraksta?
 Usunąć wszystkie dane aplikacji?
 Vai dzēst visus lietotnes datus?
+Usuń kod QR
+Noņemt QR kodu
 Usuń numer
 Noņemt numuru
 Usuń numery, konta i paczki
@@ -1518,6 +1550,8 @@ Usuń wszystkie dane
 Dzēst visus datus
 Usuń zapisane miejsce
 Dzēst saglabāto vietu
+Usuń zapisany kod QR?
+Noņemt saglabāto QR kodu?
 Utworzona
 Izveidota
 Użyj bieżącej lokalizacji
@@ -1614,6 +1648,8 @@ Wybierz paczkę
 Izvēlieties paku
 Wybierz przewoźnika dla tego numeru.
 Izvēlieties pārvadātāju šim tālruņa numuram.
+Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
+Izvēlieties ekrānuzņēmumu ar saņemšanas kodu no ORLEN Paczka ziņojuma vai lietotnes.
 Wybrane miejsce
 Izvēlētā vieta
 Wyczyść
@@ -1746,6 +1782,8 @@ Zapisz
 Saglabāt
 Zapisz klucze
 Saglabāt atslēgas
+Zapisz kod QR
+Saglabāt QR kodu
 Zareklamowana w automacie Paczkomat
 Reklamācija pieteikta Paczkomat pakomātā
 Zarządzaj subskrypcją

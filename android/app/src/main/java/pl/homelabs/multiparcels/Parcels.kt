@@ -370,11 +370,12 @@ private fun ParcelRow(parcel: JSONObject, isCurrent: Boolean, view: () -> Unit, 
     val colors = MaterialTheme.colorScheme
     val carrier = parcel.optString("carrier")
     val status = parcel.optString("status")
-    val next = parcel.optString("timeText")
+    val pending = parcel.optBoolean("isPickupPending")
+    val next = if (pending) "" else parcel.optString("timeText")
     val info = parcel.optString("statusText")
-    val eta = parcel.optString("etaLabel")
+    val eta = if (pending) "" else parcel.optString("etaLabel")
     val canShowCode = if (parcel.optString("direction") == "outgoing") status == "created" else status == "readyForPickup"
-    val code = if (canShowCode) parcel.optString("code") else ""
+    val code = if (!pending && canShowCode) parcel.optString("code") else ""
     val subtitle = when {
         next.isBlank() || eta.isNotBlank() || info == next -> info
         status in setOf("outForDelivery", "inTransit", "exception") -> "$info · $next"
@@ -442,7 +443,7 @@ private fun ParcelRow(parcel: JSONObject, isCurrent: Boolean, view: () -> Unit, 
                     Text(eta, style = MaterialTheme.typography.labelMedium)
                 }
             }
-            Countdown(parcel)
+            if (!pending) Countdown(parcel)
         }
     }
 }
@@ -456,6 +457,10 @@ private fun CodeLabel(code: String) {
 
 @Composable
 internal fun StatusGlyph(parcel: JSONObject) {
+    if (parcel.optBoolean("isPickupPending")) {
+        Icon(Icons.Default.Schedule, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
+        return
+    }
     val status = parcel.optString("status")
     val sent = parcel.optString("direction") == "outgoing"
     val colors = MaterialTheme.colorScheme

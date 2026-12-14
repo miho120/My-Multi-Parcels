@@ -200,6 +200,8 @@ Ciemny
 Dunkel
 Co jest na liście
 Was die Liste zeigt
+Cofnij oznaczenie
+Markierung aufheben
 Czas na ekranie
 Bildschirmzeit
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Wartet im Depot auf Abholung
 Czeka na pierwsze sprawdzenie
 Wartet auf erste Aktualisierung
+Czeka na potwierdzenie
+Bestätigung ausstehend
 Czeka od %@
 Wartet seit %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,10 @@ Czeka w: %@
 Wartet in: %@
 Czekam na świeży odczyt pozycji…
 Warten auf aktuellen Standort …
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Der Paketdienst muss die Abholung noch bestätigen. Du kannst die Markierung aufheben.
+Czy to kod odbioru tej paczki?
+Ist das der Abholcode für dieses Paket?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL hat das Fach nicht geöffnet%@. Gib den Abholcode am Automaten ein.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -266,6 +274,8 @@ Dodaj
 Hinzufügen
 Dodaj do moich paczek
 Zu meinen Paketen hinzufügen
+Dodaj kod QR ze zdjęcia
+QR-Code aus Foto hinzufügen
 Dodaj miejsce
 Ort hinzufügen
 Dodaj numer
@@ -476,6 +486,8 @@ Kod QR
 QR-Code
 Kod QR z udostępnianą paczką
 QR-Code mit dem geteilten Paket
+Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.
+Der QR-Code wird von diesem Paket entfernt. Dein Foto bleibt unverändert.
 Kod nadania
 Versandcode
 Kod odbioru
@@ -604,6 +616,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels nutzt inoffizielle APIs der Paketdienste, dieselben, die auch deren Apps verwenden. Wenn etwas nicht mehr funktioniert, schau ins Sync-Protokoll.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels sammelt Pakete von mehreren Telefonnummern und vielen Paketdiensten in einer Liste, mit Abholcodes, Terminen und Mitteilungen.
+Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
+Wähle an der Paketstation „Paket abholen“ und halte den QR-Code vor den Scanner.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
 Auf dem Sperrbildschirm: Halte den Bildschirm gedrückt, tippe auf „Anpassen“ und füge das Widget von Multi Parcels hinzu.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
@@ -672,8 +686,12 @@ Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią si
 Du hast gerade kein ausgehendes Paket. Pakete, die du über deine Konten versendest, erscheinen hier automatisch.
 Nie można otworzyć strony.
 Die Seite konnte nicht geöffnet werden.
+Nie można zapisać kodu dla tej paczki.
+Für dieses Paket kann kein Code gespeichert werden.
 Nie teraz
 Jetzt nicht
+Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.
+Der Code konnte nicht gelesen werden. Wähle ein scharfes Foto mit nur einem QR-Code.
 Nie udało się odczytać pliku konfiguracji
 Die Konfigurationsdatei konnte nicht gelesen werden
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
@@ -778,6 +796,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Worüber und für welche Nummern du benachrichtigt wirst, stellst du später ein.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka hat die SMS-Code-Anfrage abgelehnt - prüfe die Telefonnummer
+ORLEN Paczka w App Store
+ORLEN Paczka im App Store
 Obiektyw z USA
 Objektiv aus den USA
 Oceń aplikację
@@ -826,6 +846,8 @@ Odbiór
 Abholung
 Odbiór od nadawcy
 Abholung beim Absender
+Odbiór w aplikacji ORLEN Paczka
+Abholung mit ORLEN Paczka
 Odbiór własny w oddziale
 Selbstabholung im Depot
 Odblokuj
@@ -854,6 +876,8 @@ Odebrana w punkcie
 Im Abholpunkt abgeholt
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Abgeholt. Das Paket wandert in den Verlauf, und die Liste bleibt aufgeräumt.
+Odebrano · czeka na potwierdzenie
+Abgeholt · Bestätigung ausstehend
 Odległość od miejsca
 Entfernung vom Ort
 Odległość od punktu
@@ -922,6 +946,8 @@ Otwórz ustawienia systemu
 Systemeinstellungen öffnen
 Otwórz w Multi Parcels: %@
 In Multi Parcels öffnen: %@
+Oznacz jako odebraną
+Als abgeholt markieren
 Oznacz wszystkie jako przeczytane
 Alle als gelesen markieren
 Paczka
@@ -1166,6 +1192,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 Laut Paketdienst bist du zu weit vom Automaten entfernt. Geh näher heran und versuche es erneut.
 Przewoźników połączysz w zakładce Konta
 Paketdienste verbindest du im Tab „Konten“
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Wähle an der Paketstation dieses Paket in der App ORLEN Paczka aus und tippe auf „Aus der Ferne öffnen“. Die App benötigt Zugriff auf deinen Standort.
 Przy wejściu do pasażu
 Am Eingang der Passage
 Przybliż mapę
@@ -1304,6 +1332,8 @@ Sprawdzanie wstrzymane
 Aktualisierung pausiert
 Sprawdzono %@
 Aktualisiert %@
+Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.
+Prüfe die Sendungsnummer. Multi Parcels kann den Code nicht überprüfen. Auf diesem Gerät wird nur der QR-Code gespeichert.
 Sprawdź ponownie
 Erneut prüfen
 Sprawdź połączenia
@@ -1508,6 +1538,8 @@ Usunąć paczkę z listy?
 Paket aus der Liste entfernen?
 Usunąć wszystkie dane aplikacji?
 Alle Daten der App löschen?
+Usuń kod QR
+QR-Code entfernen
 Usuń numer
 Nummer löschen
 Usuń numery, konta i paczki
@@ -1518,6 +1550,8 @@ Usuń wszystkie dane
 Alle Daten löschen
 Usuń zapisane miejsce
 Gespeicherten Ort löschen
+Usuń zapisany kod QR?
+Gespeicherten QR-Code entfernen?
 Utworzona
 Erstellt
 Użyj bieżącej lokalizacji
@@ -1614,6 +1648,8 @@ Wybierz paczkę
 Paket auswählen
 Wybierz przewoźnika dla tego numeru.
 Wähle den Paketdienst für diese Telefonnummer aus.
+Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
+Wähle einen Screenshot mit dem Abholcode aus der Nachricht von ORLEN Paczka oder aus der App.
 Wybrane miejsce
 Gewählter Ort
 Wyczyść
@@ -1746,6 +1782,8 @@ Zapisz
 Speichern
 Zapisz klucze
 Schlüssel speichern
+Zapisz kod QR
+QR-Code speichern
 Zareklamowana w automacie Paczkomat
 Am Paczkomat reklamiert
 Zarządzaj subskrypcją

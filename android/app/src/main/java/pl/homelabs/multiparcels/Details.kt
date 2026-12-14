@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.SystemClock
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -24,6 +25,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -33,8 +35,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontFamily
@@ -53,10 +58,11 @@ import org.json.JSONObject
 
 @Composable
 internal fun ParcelDetails(vm: ParcelViewModel, parcel: JSONObject, close: () -> Unit) {
+    val pending = parcel.optBoolean("isPickupPending")
     var actions by rememberSaveable { mutableStateOf(false) }
-    var sharing by rememberSaveable { mutableStateOf(false) }
-    var fullCode by rememberSaveable { mutableStateOf(false) }
-    var locker by rememberSaveable { mutableStateOf(false) }
+    var sharing by rememberSaveable(pending) { mutableStateOf(false) }
+    var fullCode by rememberSaveable(pending) { mutableStateOf(false) }
+    var locker by rememberSaveable(pending) { mutableStateOf(false) }
     val id = parcel.optString("id")
     val carrier = parcel.optString("carrier")
     val qr = parcel.optString("qr")
@@ -77,7 +83,7 @@ internal fun ParcelDetails(vm: ParcelViewModel, parcel: JSONObject, close: () ->
             verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = close) { Icon(Icons.AutoMirrored.Filled.ArrowBack, t("Wróć do listy", "Back to list")) }
             Text(t("Szczegóły", "Details"), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-            IconButton(onClick = { sharing = true }, modifier = Modifier.testTag("shareParcel")) {
+            if (!pending) IconButton(onClick = { sharing = true }, modifier = Modifier.testTag("shareParcel")) {
                 Icon(Icons.Default.Share, t("Udostępnij paczkę", "Share parcel"))
             }
             IconButton(onClick = { if (manual) vm.send("refreshParcel", "id" to id) else vm.send("refresh") }, enabled = !vm.busy) {
@@ -87,8 +93,10 @@ internal fun ParcelDetails(vm: ParcelViewModel, parcel: JSONObject, close: () ->
         }
         LazyColumn(Modifier.fillMaxWidth(), contentPadding = PaddingValues(start = 18.dp, end = 18.dp, bottom = 40.dp)) {
             item("info") { DetailHeading(parcel) }
-            item("summary") {
-                if (code.isNotBlank() || qr.isNotBlank() || parcel.has("point") || parcel.has("address") || parcel.has("lat")) {
+            item("pickupAction") { PickupAction(vm, parcel) }
+            if (!pending) item("summary") {
+                if (code.isNotBlank() || qr.isNotBlank() || parcel.has("point") || parcel.has("address") ||
+                    parcel.has("lat") || parcel.optBoolean("orlenLocker")) {
                     PickupCard(parcel, vm, onExpand = { fullCode = true }, onOpen = { locker = true })
                 } else parcel.optString("summary").takeIf { it.isNotBlank() }?.let {
                     Surface(color = color.surfaceContainer, shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
@@ -156,6 +164,7 @@ internal fun ParcelDetails(vm: ParcelViewModel, parcel: JSONObject, close: () ->
         }
     }
     if (actions) ParcelActions(vm, parcel) { actions = false }
+    if (pending) return
     if (sharing) ShareParcel(vm, parcel) { sharing = false }
     if (fullCode && (qr.isNotBlank() || code.isNotBlank())) {
         CodeScreen(qr, code, header, carrier, vm.boostBrightness) { fullCode = false }
@@ -195,15 +204,68 @@ private fun DetailHeading(parcel: JSONObject) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             StatusGlyph(parcel)
-            Text(parcel.optString("statusText"), style = MaterialTheme.typography.titleSmall)
+            Text(parcel.optString("statusText"), Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                style = MaterialTheme.typography.titleSmall)
         }
         ParcelTags(parcel)
+    }
+    if (parcel.optBoolean("isPickupPending")) {
+        Spacer(Modifier.height(14.dp))
+        return
     }
     val stage = parcel.optInt("stage")
     Row(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 18.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         repeat(4) {
             Box(Modifier.weight(1f).height(5.dp)
                 .background(if (it <= stage) color.primary else color.surfaceContainerHighest, CircleShape))
+        }
+    }
+}
+
+@Composable
+private fun PickupAction(
+    vm: ParcelViewModel, parcel: JSONObject, closeMenu: (() -> Unit)? = null,
+    haptics: HapticFeedback = LocalHapticFeedback.current
+) {
+    val pending = parcel.optBoolean("isPickupPending")
+    if (!pending && !parcel.optBoolean("canMarkPickedUp")) return
+    val id = parcel.getString("id")
+    if (vm.snapshot.optString("activeLockerID") == id) return
+    val label = if (pending) t("Cofnij oznaczenie", "Undo collection") else t("Oznacz jako odebraną", "Mark as collected")
+    val icon = if (pending) Icons.AutoMirrored.Filled.Undo else Icons.Default.CheckCircle
+    val change: () -> Unit = {
+        vm.send("pickedUp", "id" to id, "pickedUp" to !pending) { result ->
+            val updated = result.objects("parcels").firstOrNull { it.optString("id") == id }
+            if (updated != null && updated.optBoolean("isPickupPending") != pending) {
+                if (vm.settings.optBoolean("hapticsEnabled", true)) haptics.performHapticFeedback(
+                    if (Build.VERSION.SDK_INT >= 30) HapticFeedbackType.Confirm else HapticFeedbackType.LongPress
+                )
+                if (closeMenu != null && !pending) vm.message(updated.getString("statusText"))
+            }
+        }
+        closeMenu?.invoke()
+    }
+    if (closeMenu != null) {
+        ParcelAction(icon, label, enabled = !vm.busy, onClick = change)
+        return
+    }
+    if (pending) {
+        Surface(color = MaterialTheme.colorScheme.surfaceContainer, shape = RoundedCornerShape(18.dp)) {
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(t("Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.",
+                    "Waiting for the carrier to confirm collection. You can undo this mark."))
+                FilledTonalButton(onClick = change, enabled = !vm.busy, modifier = Modifier.fillMaxWidth()) {
+                    Icon(icon, null, Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(label)
+                }
+            }
+        }
+    } else {
+        OutlinedButton(onClick = change, enabled = !vm.busy, modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
+            Icon(icon, null, Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(label)
         }
     }
 }
@@ -221,7 +283,7 @@ private fun PickupCard(parcel: JSONObject, vm: ParcelViewModel, onExpand: () -> 
             if (code.isNotBlank() || payload.isNotBlank()) {
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
                     val scale = LocalDensity.current.fontScale
-                    val large = maxWidth < (groupedCode(code).length * 20 * scale + 126).dp || scale > 1.16f
+                    val large = code.isBlank() || maxWidth < (groupedCode(code).length * 20 * scale + 126).dp || scale > 1.16f
                     val digits: @Composable (Modifier) -> Unit = { mod ->
                         Column(mod) {
                             Text(parcel.optString("codeLabel"), color = colors.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
@@ -256,6 +318,7 @@ private fun PickupCard(parcel: JSONObject, vm: ParcelViewModel, onExpand: () -> 
                     Text(t("Pokaż kod", "Show code"))
                 }
             }
+            if (parcel.optBoolean("orlenLocker")) OrlenQRAction(vm, parcel)
             val time = parcel.optString("deadlineText").ifEmpty { parcel.optString("timeText") }
             if (time.isNotBlank()) Column(Modifier.fillMaxWidth()) {
                 if (parcel.has("deadlineText")) {
@@ -287,6 +350,7 @@ private fun PickupCard(parcel: JSONObject, vm: ParcelViewModel, onExpand: () -> 
                 Spacer(Modifier.width(8.dp))
                 Text(t("Otwórz skrytkę", "Open compartment"))
             }
+            if (parcel.optBoolean("orlenLocker")) OrlenPickup()
         }
     }
 }
@@ -365,11 +429,14 @@ private fun navigate(context: Context, point: JSONObject, vm: ParcelViewModel) {
 internal fun ParcelActions(vm: ParcelViewModel, parcel: JSONObject, close: () -> Unit) {
     val id = parcel.optString("id")
     val title = parcel.optString("title")
-    var edit by rememberSaveable(id) { mutableStateOf("menu") }
+    val pending = parcel.optBoolean("isPickupPending")
+    var edit by rememberSaveable(id, pending) { mutableStateOf("menu") }
     var name by rememberSaveable(id) { mutableStateOf(title) }
     val context = LocalContext.current
+    // The host view still exists when confirmation arrives after the sheet has closed.
+    val haptics = LocalHapticFeedback.current
     when (edit) {
-        "share" -> ShareParcel(vm, parcel, close)
+        "share" -> if (!pending) ShareParcel(vm, parcel, close) else LaunchedEffect(id) { close() }
         "rename" -> AlertDialog(
             onDismissRequest = close,
             title = { Text(t("Zmień nazwę", "Rename")) },
@@ -408,7 +475,8 @@ internal fun ParcelActions(vm: ParcelViewModel, parcel: JSONObject, close: () ->
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 8.dp, vertical = 12.dp)) {
                 Text(title, Modifier.padding(horizontal = 16.dp, vertical = 8.dp).semantics { heading() },
                     style = MaterialTheme.typography.titleLarge)
-                ParcelAction(Icons.Default.Share, t("Udostępnij paczkę", "Share parcel")) { edit = "share" }
+                PickupAction(vm, parcel, close, haptics)
+                if (!pending) ParcelAction(Icons.Default.Share, t("Udostępnij paczkę", "Share parcel")) { edit = "share" }
                 ParcelAction(Icons.Default.Edit, t("Zmień nazwę", "Rename")) { edit = "rename" }
                 ParcelAction(if (hidden) Icons.Default.Visibility else Icons.Default.VisibilityOff,
                     if (hidden) t("Pokaż na liście", "Show in list") else t("Ukryj paczkę", "Hide parcel")) {
@@ -419,13 +487,13 @@ internal fun ParcelActions(vm: ParcelViewModel, parcel: JSONObject, close: () ->
                     copyParcelValue(context, parcel.optString("number"))
                     close()
                 }
-                if (parcel.has("code")) ParcelAction(Icons.Default.Key,
+                if (!pending && parcel.has("code")) ParcelAction(Icons.Default.Key,
                     if (parcel.optString("direction") == "outgoing") t("Kopiuj kod nadania", "Copy drop-off code")
                     else t("Kopiuj kod odbioru", "Copy pickup code")) {
                     copyParcelValue(context, parcel.optString("code"))
                     close()
                 }
-                ParcelAction(Icons.Default.Tag, t("Wyślij sam numer przesyłki", "Share just the tracking number")) {
+                if (!pending) ParcelAction(Icons.Default.Tag, t("Wyślij sam numer przesyłki", "Share just the tracking number")) {
                     shareParcelText(context, parcel.optString("number"))
                     close()
                 }
@@ -442,13 +510,15 @@ internal fun ParcelActions(vm: ParcelViewModel, parcel: JSONObject, close: () ->
 
 @Composable
 private fun ParcelAction(
-    icon: ImageVector, label: String, color: Color = MaterialTheme.colorScheme.onSurface, onClick: () -> Unit
+    icon: ImageVector, label: String, color: Color = MaterialTheme.colorScheme.onSurface,
+    enabled: Boolean = true, onClick: () -> Unit
 ) {
-    Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(onClick = onClick)
+    val tint = if (enabled) color else color.copy(alpha = 0.38f)
+    Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(enabled = enabled, role = Role.Button, onClick = onClick)
         .padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        Icon(icon, null, tint = color)
-        Text(label, color = color)
+        Icon(icon, null, tint = tint)
+        Text(label, color = tint)
     }
 }
 

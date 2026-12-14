@@ -1049,7 +1049,26 @@
     "Regulamin dostawcy": "Teenusepakkuja kasutustingimused",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Kinnitan, et olen tutvunud teenusepakkuja kasutustingimustega ja mul on õigus seda kontot kasutada. Soovin konto siduda rakendusega Multi Parcels.",
     "Przejdź do logowania": "Jätka sisselogimisega",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels tegutseb teenusepakkujast sõltumatult. Kontrolli, kas kasutustingimused lubavad andmeid automaatselt hankida."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels tegutseb teenusepakkujast sõltumatult. Kontrolli, kas kasutustingimused lubavad andmeid automaatselt hankida.",
+    "Cofnij oznaczenie": "Võta märge tagasi",
+    "Czeka na potwierdzenie": "Ootab kinnitust",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "Ootame vedajalt kinnitust, et pakk on kätte saadud. Saate märke tagasi võtta.",
+    "ORLEN Paczka w App Store": "ORLEN Paczka App Store’is",
+    "Odbiór w aplikacji ORLEN Paczka": "Paki kättesaamine rakendusega ORLEN Paczka",
+    "Odebrano · czeka na potwierdzenie": "Kätte saadud · ootab kinnitust",
+    "Oznacz jako odebraną": "Märgi kättesaaduks",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Valige pakiautomaadi juures rakenduses ORLEN Paczka see pakk ja puudutage nuppu „Ava kaugelt“. Rakendus vajab juurdepääsu teie asukohale.",
+    "Dodaj kod QR ze zdjęcia": "Lisa QR-kood fotolt",
+    "Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.": "Valige kuvatõmmis, millel on ORLEN Paczka sõnumis või rakenduses kuvatud uksekood.",
+    "Czy to kod odbioru tej paczki?": "Kas see on selle paki uksekood?",
+    "Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.": "Kontrollige jälgimisnumbrit. Multi Parcels ei saa koodi õigsust kinnitada. Seadmesse salvestatakse ainult QR-kood.",
+    "Zapisz kod QR": "Salvesta QR-kood",
+    "Usuń kod QR": "Eemalda QR-kood",
+    "Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.": "Koodi ei õnnestunud lugeda. Valige selge foto, millel on ainult üks QR-kood.",
+    "Nie można zapisać kodu dla tej paczki.": "Selle paki jaoks ei saa koodi salvestada.",
+    "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Valige pakiautomaadi ekraanil „Võtan paki välja“ ja näidake QR-koodi skannerile.",
+    "Usuń zapisany kod QR?": "Kas eemaldada salvestatud QR-kood?",
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR-kood eemaldatakse selle paki andmetest. Foto jääb muutmata."
   },
   "plurals": {
     "accounts": {

@@ -42,6 +42,25 @@ class PickupPointsTest {
         assertTrue(pickupPoints(data.put("demo", true), 100L).isEmpty())
     }
 
+    @Test fun manualCollectionImmediatelyRemovesWidgetAutoAndStaleReminders() {
+        val item = parcel().put("id", "sample")
+        val reminder = JSONObject().put("parcelID", "sample")
+        val group = JSONObject().put("lat", 54.35).put("id", "place-reminder.near.first")
+        val data = JSONObject().put("parcels", JSONArray().put(item)).put("regions", JSONArray().put(group))
+        assertTrue(data.allowsReminder(reminder))
+        assertTrue(data.allowsReminder(group))
+        assertEquals(1, pickupPoints(data).size)
+        item.put("isPickupPending", true)
+        data.put("regions", JSONArray().put(JSONObject().put("lat", 54.35).put("id", "place-reminder.near.updated")))
+        assertTrue(data.visibleIncoming().isEmpty())
+        assertTrue(pickupPoints(data).isEmpty())
+        assertFalse(data.allowsReminder(reminder))
+        assertFalse(data.allowsReminder(group))
+        item.put("isPickupPending", false)
+        assertTrue(data.allowsReminder(reminder))
+        assertEquals(1, pickupPoints(data).size)
+    }
+
     @Test fun addressFallbackEncodesUserData() {
         val source = parcel().put("address", "Łódź 1&2").put("lon", 400.0)
         val data = JSONObject().put("parcels", JSONArray().put(source))

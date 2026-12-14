@@ -200,6 +200,8 @@ Ciemny
 Întunecată
 Co jest na liście
 Ce apare în listă
+Cofnij oznaczenie
+Anulează marcarea
 Czas na ekranie
 Timp pe ecran
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Așteaptă ridicarea la depozit
 Czeka na pierwsze sprawdzenie
 Așteaptă prima verificare
+Czeka na potwierdzenie
+În așteptarea confirmării
 Czeka od %@
 Așteaptă de %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,10 @@ Czeka w: %@
 Așteaptă la: %@
 Czekam na świeży odczyt pozycji…
 Se așteaptă o citire nouă a poziției…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Așteptăm ca transportatorul să confirme ridicarea coletului. Puteți anula marcarea.
+Czy to kod odbioru tej paczki?
+Acesta este codul de ridicare pentru acest colet?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL nu a deschis compartimentul%@. Folosiți codul de ridicare pe ecranul lockerului.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -266,6 +274,8 @@ Dodaj
 Adăugați
 Dodaj do moich paczek
 Adăugați la coletele mele
+Dodaj kod QR ze zdjęcia
+Adăugați codul QR dintr-o fotografie
 Dodaj miejsce
 Adăugați un loc
 Dodaj numer
@@ -476,6 +486,8 @@ Kod QR
 Cod QR
 Kod QR z udostępnianą paczką
 Cod QR cu coletul partajat
+Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.
+Codul QR va fi eliminat din detaliile acestui colet. Fotografia va rămâne neschimbată.
 Kod nadania
 Cod de expediere
 Kod odbioru
@@ -604,6 +616,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels folosește API-urile neoficiale ale transportatorilor, aceleași pe care le folosesc aplicațiile lor. Dacă ceva nu mai funcționează, consultați jurnalul de sincronizare.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels adună într-o singură listă coletele de pe mai multe numere de telefon și de la mai mulți transportatori, cu coduri de ridicare, termene și notificări.
+Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
+La locker, selectați „Ridică coletul” și prezentați codul QR în fața scanerului.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
 Pe ecranul de blocare: țineți apăsat pe ecran, apăsați „Personalizați” și adăugați widgetul Multi Parcels.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
@@ -672,8 +686,12 @@ Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią si
 Nu aveți acum niciun colet trimis. Coletele expediate din conturile dvs. apar aici singure.
 Nie można otworzyć strony.
 Pagina nu poate fi deschisă.
+Nie można zapisać kodu dla tej paczki.
+Nu se poate salva un cod pentru acest colet.
 Nie teraz
 Nu acum
+Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.
+Codul nu a putut fi citit. Alegeți o fotografie clară cu un singur cod QR.
 Nie udało się odczytać pliku konfiguracji
 Fișierul de configurație nu a putut fi citit
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
@@ -778,6 +796,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Mai târziu alegeți despre ce și pentru care numere primiți notificări.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka nu a acceptat cererea de cod SMS - verificați numărul de telefon
+ORLEN Paczka w App Store
+ORLEN Paczka în App Store
 Obiektyw z USA
 Obiectiv din SUA
 Oceń aplikację
@@ -826,6 +846,8 @@ Odbiór
 Ridicare
 Odbiór od nadawcy
 Preluare de la expeditor
+Odbiór w aplikacji ORLEN Paczka
+Ridicare cu ORLEN Paczka
 Odbiór własny w oddziale
 Ridicare personală de la depozit
 Odblokuj
@@ -854,6 +876,8 @@ Odebrana w punkcie
 Ridicat de la punct
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Ridicat. Coletul trece în istoric și nu mai aglomerează lista.
+Odebrano · czeka na potwierdzenie
+Ridicat · în așteptarea confirmării
 Odległość od miejsca
 Distanța față de loc
 Odległość od punktu
@@ -922,6 +946,8 @@ Otwórz ustawienia systemu
 Deschideți configurările sistemului
 Otwórz w Multi Parcels: %@
 Deschideți în Multi Parcels: %@
+Oznacz jako odebraną
+Marchează ca ridicat
 Oznacz wszystkie jako przeczytane
 Marcați toate ca citite
 Paczka
@@ -1166,6 +1192,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 Transportatorul consideră că sunteți prea departe de locker. Apropiați-vă și încercați din nou.
 Przewoźników połączysz w zakładce Konta
 Transportatorii îi conectați în fila Conturi
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+La locker, selectați acest colet în aplicația ORLEN Paczka și atingeți „Deschide de la distanță”. Este necesar accesul la locație.
 Przy wejściu do pasażu
 La intrarea în pasajul comercial
 Przybliż mapę
@@ -1304,6 +1332,8 @@ Sprawdzanie wstrzymane
 Verificare suspendată
 Sprawdzono %@
 Verificat %@
+Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.
+Verificați numărul de urmărire. Multi Parcels nu poate verifica validitatea codului. Pe dispozitiv se va salva doar codul QR.
 Sprawdź ponownie
 Verificați din nou
 Sprawdź połączenia
@@ -1508,6 +1538,8 @@ Usunąć paczkę z listy?
 Eliminați coletul din listă?
 Usunąć wszystkie dane aplikacji?
 Ștergeți toate datele aplicației?
+Usuń kod QR
+Eliminați codul QR
 Usuń numer
 Eliminați numărul
 Usuń numery, konta i paczki
@@ -1518,6 +1550,8 @@ Usuń wszystkie dane
 Ștergeți toate datele
 Usuń zapisane miejsce
 Ștergeți locul salvat
+Usuń zapisany kod QR?
+Eliminați codul QR salvat?
 Utworzona
 Creat
 Użyj bieżącej lokalizacji
@@ -1614,6 +1648,8 @@ Wybierz paczkę
 Alegeți un colet
 Wybierz przewoźnika dla tego numeru.
 Alegeți transportatorul pentru acest număr de telefon.
+Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
+Alegeți o captură de ecran cu codul de ridicare din mesajul sau aplicația ORLEN Paczka.
 Wybrane miejsce
 Loc ales
 Wyczyść
@@ -1746,6 +1782,8 @@ Zapisz
 Salvați
 Zapisz klucze
 Salvați cheile
+Zapisz kod QR
+Salvați codul QR
 Zareklamowana w automacie Paczkomat
 Reclamație depusă la lockerul Paczkomat
 Zarządzaj subskrypcją

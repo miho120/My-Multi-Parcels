@@ -1049,7 +1049,26 @@
     "Regulamin dostawcy": "Όροι χρήσης του παρόχου",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Επιβεβαιώνω ότι γνωρίζω τους όρους χρήσης του παρόχου και έχω δικαίωμα να χρησιμοποιώ αυτόν τον λογαριασμό. Θέλω να τον συνδέσω με το Multi Parcels.",
     "Przejdź do logowania": "Μετάβαση στη σύνδεση",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Το Multi Parcels λειτουργεί ανεξάρτητα από τον πάροχο. Ελέγξτε αν οι όροι χρήσης επιτρέπουν την αυτόματη άντληση δεδομένων."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Το Multi Parcels λειτουργεί ανεξάρτητα από τον πάροχο. Ελέγξτε αν οι όροι χρήσης επιτρέπουν την αυτόματη άντληση δεδομένων.",
+    "Cofnij oznaczenie": "Αναίρεση σήμανσης",
+    "Czeka na potwierdzenie": "Εκκρεμεί επιβεβαίωση",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "Περιμένουμε να επιβεβαιώσει ο μεταφορέας την παραλαβή. Μπορείτε να αναιρέσετε τη σήμανση.",
+    "ORLEN Paczka w App Store": "ORLEN Paczka στο App Store",
+    "Odbiór w aplikacji ORLEN Paczka": "Παραλαβή με το ORLEN Paczka",
+    "Odebrano · czeka na potwierdzenie": "Παραλήφθηκε · εκκρεμεί επιβεβαίωση",
+    "Oznacz jako odebraną": "Σήμανση ως παραληφθέν",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Όταν φτάσετε στο locker, επιλέξτε αυτό το δέμα στην εφαρμογή ORLEN Paczka και πατήστε «Άνοιγμα εξ αποστάσεως». Απαιτείται πρόσβαση στην τοποθεσία σας.",
+    "Dodaj kod QR ze zdjęcia": "Προσθήκη κωδικού QR από φωτογραφία",
+    "Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.": "Επιλέξτε ένα στιγμιότυπο οθόνης με τον κωδικό παραλαβής από το μήνυμα ή την εφαρμογή ORLEN Paczka.",
+    "Czy to kod odbioru tej paczki?": "Είναι αυτός ο κωδικός παραλαβής για το συγκεκριμένο δέμα;",
+    "Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.": "Ελέγξτε τον αριθμό αποστολής. Το Multi Parcels δεν μπορεί να επαληθεύσει τον κωδικό. Στη συσκευή θα αποθηκευτεί μόνο ο κωδικός QR.",
+    "Zapisz kod QR": "Αποθήκευση κωδικού QR",
+    "Usuń kod QR": "Αφαίρεση κωδικού QR",
+    "Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.": "Δεν ήταν δυνατή η ανάγνωση του κωδικού. Επιλέξτε μια καθαρή φωτογραφία με έναν μόνο κωδικό QR.",
+    "Nie można zapisać kodu dla tej paczki.": "Δεν είναι δυνατή η αποθήκευση κωδικού για αυτό το δέμα.",
+    "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Στο locker, επιλέξτε «Παραλαβή δέματος» και δείξτε τον κωδικό QR στον σαρωτή.",
+    "Usuń zapisany kod QR?": "Να αφαιρεθεί ο αποθηκευμένος κωδικός QR;",
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "Ο κωδικός QR θα αφαιρεθεί από αυτό το δέμα. Η φωτογραφία σας θα παραμείνει αμετάβλητη."
   },
   "plurals": {
     "accounts": {

@@ -1049,7 +1049,26 @@
     "Regulamin dostawcy": "Gebruiksvoorwaarden van de aanbieder",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Ik bevestig dat ik de gebruiksvoorwaarden van de aanbieder ken en dit account mag gebruiken. Ik wil het koppelen aan Multi Parcels.",
     "Przejdź do logowania": "Verder naar inloggen",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels werkt onafhankelijk van de aanbieder. Controleer of de gebruiksvoorwaarden het automatisch ophalen van gegevens toestaan."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels werkt onafhankelijk van de aanbieder. Controleer of de gebruiksvoorwaarden het automatisch ophalen van gegevens toestaan.",
+    "Cofnij oznaczenie": "Markering verwijderen",
+    "Czeka na potwierdzenie": "Wacht op bevestiging",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "De vervoerder moet de afhaling nog bevestigen. Je kunt de markering verwijderen.",
+    "ORLEN Paczka w App Store": "ORLEN Paczka in de App Store",
+    "Odbiór w aplikacji ORLEN Paczka": "Afhalen met ORLEN Paczka",
+    "Odebrano · czeka na potwierdzenie": "Afgehaald · wacht op bevestiging",
+    "Oznacz jako odebraną": "Markeer als afgehaald",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Selecteer bij de pakketautomaat dit pakket in de app ORLEN Paczka en tik op ‘Op afstand openen’. De app heeft toegang tot je locatie nodig.",
+    "Dodaj kod QR ze zdjęcia": "Voeg QR-code toe vanuit een foto",
+    "Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.": "Kies een schermafbeelding van de afhaalcode uit het bericht van ORLEN Paczka of uit de app.",
+    "Czy to kod odbioru tej paczki?": "Is dit de afhaalcode voor dit pakket?",
+    "Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.": "Controleer het trackingnummer. Multi Parcels kan de code niet verifiëren. Alleen de QR-code wordt op dit apparaat bewaard.",
+    "Zapisz kod QR": "Bewaar QR-code",
+    "Usuń kod QR": "Verwijder QR-code",
+    "Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.": "De code kon niet worden gelezen. Kies een scherpe foto met maar één QR-code.",
+    "Nie można zapisać kodu dla tej paczki.": "Er kan geen code voor dit pakket worden bewaard.",
+    "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Kies op de pakketautomaat ‘Pakket afhalen’ en houd de QR-code voor de scanner.",
+    "Usuń zapisany kod QR?": "Bewaarde QR-code verwijderen?",
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "De QR-code wordt bij dit pakket verwijderd. Je foto blijft ongewijzigd."
   },
   "plurals": {
     "accounts": {

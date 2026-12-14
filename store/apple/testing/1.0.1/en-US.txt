@@ -1,3 +1,7 @@
+In demo mode, find the Vinted parcel at an ORLEN locker. Choose “Mark as collected” and check that the pickup count drops. Find it in “Awaiting confirmation”, undo the mark and check that the pickup code returns. With a real delivery, check that the temporary label clears once the carrier confirms collection.
+
+For the ORLEN parcel in demo mode, choose “Add QR code from photo”. Use a sample QR code without personal data. Check that you can cancel, confirm the parcel number, save, enlarge and remove the code. The PIN should remain. Check the App Store link too. Remote opening takes place in the ORLEN Paczka app.
+
 Try adding a carrier account. Make sure the confirmation starts off and the link opens the right provider’s terms. Checking the box alone should not start sign-in. Cancel and reopen the screen to check that the confirmation is off again. Signing back into an existing account should skip this step.
 
 Open Accounts and check the instructions for connecting a carrier. Make sure the GLS sign-in form fits on the screen, including with larger text. If you have two DPD numbers, check that both accounts still refresh after a few days.

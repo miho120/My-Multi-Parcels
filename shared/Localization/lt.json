@@ -1049,7 +1049,26 @@
     "Regulamin dostawcy": "Paslaugų teikėjo naudojimo sąlygos",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Patvirtinu, kad žinau paslaugų teikėjo naudojimo sąlygas ir turiu teisę naudotis šia paskyra. Noriu ją susieti su „Multi Parcels“.",
     "Przejdź do logowania": "Pereiti prie prisijungimo",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "„Multi Parcels“ veikia nepriklausomai nuo paslaugų teikėjo. Patikrinkite, ar pagal naudojimo sąlygas leidžiama automatiškai gauti duomenis."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "„Multi Parcels“ veikia nepriklausomai nuo paslaugų teikėjo. Patikrinkite, ar pagal naudojimo sąlygas leidžiama automatiškai gauti duomenis.",
+    "Cofnij oznaczenie": "Atšaukti žymėjimą",
+    "Czeka na potwierdzenie": "Laukiama patvirtinimo",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "Laukiame, kol vežėjas patvirtins siuntos atsiėmimą. Žymėjimą galite atšaukti.",
+    "ORLEN Paczka w App Store": "„ORLEN Paczka“ parduotuvėje „App Store“",
+    "Odbiór w aplikacji ORLEN Paczka": "Atsiėmimas per „ORLEN Paczka“",
+    "Odebrano · czeka na potwierdzenie": "Atsiimta · laukiama patvirtinimo",
+    "Oznacz jako odebraną": "Pažymėti kaip atsiimtą",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Prie paštomato programėlėje „ORLEN Paczka“ pasirinkite šią siuntą ir palieskite „Atidaryti nuotoliniu būdu“. Reikia suteikti prieigą prie vietovės duomenų.",
+    "Dodaj kod QR ze zdjęcia": "Pridėti QR kodą iš nuotraukos",
+    "Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.": "Pasirinkite ekrano kopiją su atsiėmimo kodu iš „ORLEN Paczka“ žinutės arba programėlės.",
+    "Czy to kod odbioru tej paczki?": "Ar tai šios siuntos atsiėmimo kodas?",
+    "Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.": "Patikrinkite siuntos numerį. „Multi Parcels“ negali patikrinti, ar kodas teisingas. Įrenginyje bus įrašytas tik QR kodas.",
+    "Zapisz kod QR": "Įrašyti QR kodą",
+    "Usuń kod QR": "Pašalinti QR kodą",
+    "Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.": "Nepavyko nuskaityti kodo. Pasirinkite ryškią nuotrauką, kurioje matomas tik vienas QR kodas.",
+    "Nie można zapisać kodu dla tej paczki.": "Nepavyksta įrašyti šios siuntos kodo.",
+    "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Paštomato ekrane pasirinkite „Atsiimti siuntą“ ir parodykite QR kodą skaitytuvui.",
+    "Usuń zapisany kod QR?": "Pašalinti įrašytą QR kodą?",
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR kodas bus pašalintas iš šios siuntos duomenų. Nuotrauka liks nepakeista."
   },
   "plurals": {
     "accounts": {

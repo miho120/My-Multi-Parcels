@@ -200,6 +200,8 @@ Ciemny
 Sötét
 Co jest na liście
 Mi szerepel a listán
+Cofnij oznaczenie
+Jelölés visszavonása
 Czas na ekranie
 Képernyőidő
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Átvételre vár a depóban
 Czeka na pierwsze sprawdzenie
 Az első ellenőrzésre vár
+Czeka na potwierdzenie
+Megerősítésre vár
 Czeka od %@
 Átvételre vár %@ óta
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,10 @@ Czeka w: %@
 Itt vár: %@
 Czekam na świeży odczyt pozycji…
 Várakozás friss helyadatra…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Várjuk, hogy a futárcég megerősítse az átvételt. A jelölést visszavonhatja.
+Czy to kod odbioru tej paczki?
+Ez a csomaghoz tartozó átvételi kód?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 A DHL nem nyitotta ki a rekeszt%@. Használja az átvételi kódot az automata képernyőjén.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -266,6 +274,8 @@ Dodaj
 Hozzáadás
 Dodaj do moich paczek
 Hozzáadás a csomagjaimhoz
+Dodaj kod QR ze zdjęcia
+QR-kód hozzáadása fotóról
 Dodaj miejsce
 Hely hozzáadása
 Dodaj numer
@@ -476,6 +486,8 @@ Kod QR
 QR-kód
 Kod QR z udostępnianą paczką
 A megosztott csomag QR-kódja
+Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.
+A QR-kódot eltávolítjuk a csomag adatai közül. A fotó változatlan marad.
 Kod nadania
 Feladási kód
 Kod odbioru
@@ -604,6 +616,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 A Multi Parcels a futárcégek nem hivatalos API-jait használja, ugyanazokat, amelyeket a saját appjaik. Ha valami nem működik, nézze meg a szinkronizálási naplót.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 A Multi Parcels egyetlen listába gyűjti a több telefonszámra és sok futárcégtől érkező csomagokat, átvételi kódokkal, határidőkkel és értesítésekkel.
+Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
+A csomagautomatán válassza a „Csomag átvétele” lehetőséget, majd mutassa a QR-kódot az olvasónak.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
 A zárolási képernyőn: tartsa megérintve a képernyőt, koppintson a „Testreszabás” gombra, és adja hozzá a Multi Parcels widgetet.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
@@ -672,8 +686,12 @@ Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią si
 Jelenleg nincs kimenő csomagja. A fiókjaiból feladott csomagok maguktól megjelennek itt.
 Nie można otworzyć strony.
 Az oldal nem nyitható meg.
+Nie można zapisać kodu dla tej paczki.
+Ehhez a csomaghoz nem lehet kódot menteni.
 Nie teraz
 Most nem
+Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.
+Nem sikerült beolvasni a kódot. Válasszon éles fotót, amelyen csak egy QR-kód látható.
 Nie udało się odczytać pliku konfiguracji
 Nem sikerült beolvasni a konfigurációs fájlt
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
@@ -778,6 +796,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Később beállíthatja, miről és mely számoknál kér értesítést.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 Az ORLEN Paczka nem fogadta el az SMS-kód kérését - ellenőrizze a telefonszámot
+ORLEN Paczka w App Store
+ORLEN Paczka az App Store-ban
 Obiektyw z USA
 Objektív az USA-ból
 Oceń aplikację
@@ -826,6 +846,8 @@ Odbiór
 Átvétel
 Odbiór od nadawcy
 Felvétel a feladótól
+Odbiór w aplikacji ORLEN Paczka
+Átvétel az ORLEN Paczka alkalmazással
 Odbiór własny w oddziale
 Személyes átvétel a depóban
 Odblokuj
@@ -854,6 +876,8 @@ Odebrana w punkcie
 Átvéve az átvételi ponton
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Átvéve. A csomag az előzményekbe kerül, és nem foglalja a helyet a listán.
+Odebrano · czeka na potwierdzenie
+Átvéve · megerősítésre vár
 Odległość od miejsca
 Távolság a helytől
 Odległość od punktu
@@ -922,6 +946,8 @@ Otwórz ustawienia systemu
 Rendszerbeállítások megnyitása
 Otwórz w Multi Parcels: %@
 Megnyitás a Multi Parcels appban: %@
+Oznacz jako odebraną
+Megjelölés átvettként
 Oznacz wszystkie jako przeczytane
 Összes megjelölése olvasottként
 Paczka
@@ -1166,6 +1192,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 A futárcég szerint túl messze van az automatától. Menjen közelebb, és próbálja újra.
 Przewoźników połączysz w zakładce Konta
 Futárcéget a Fiókok lapon társíthat
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+A csomagautomatánál válassza ki ezt a csomagot az ORLEN Paczka alkalmazásban, majd koppintson a „Távoli nyitás” gombra. Ehhez engedélyeznie kell a helyadatokhoz való hozzáférést.
 Przy wejściu do pasażu
 Az üzletsor bejáratánál
 Przybliż mapę
@@ -1304,6 +1332,8 @@ Sprawdzanie wstrzymane
 Ellenőrzés szüneteltetve
 Sprawdzono %@
 Ellenőrizve: %@
+Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.
+Ellenőrizze a csomagszámot. A Multi Parcels nem tudja ellenőrizni a kód érvényességét. Csak a QR-kódot mentjük az eszközre.
 Sprawdź ponownie
 Ellenőrzés újra
 Sprawdź połączenia
@@ -1508,6 +1538,8 @@ Usunąć paczkę z listy?
 Eltávolítja a csomagot a listáról?
 Usunąć wszystkie dane aplikacji?
 Törli az app összes adatát?
+Usuń kod QR
+QR-kód eltávolítása
 Usuń numer
 Szám eltávolítása
 Usuń numery, konta i paczki
@@ -1518,6 +1550,8 @@ Usuń wszystkie dane
 Összes adat törlése
 Usuń zapisane miejsce
 Mentett hely törlése
+Usuń zapisany kod QR?
+Eltávolítja a mentett QR-kódot?
 Utworzona
 Létrehozva
 Użyj bieżącej lokalizacji
@@ -1614,6 +1648,8 @@ Wybierz paczkę
 Válassz csomagot
 Wybierz przewoźnika dla tego numeru.
 Válasszon futárcéget ehhez a telefonszámhoz.
+Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
+Válasszon egy képernyőképet az ORLEN Paczka üzenetében vagy alkalmazásában látható átvételi kódról.
 Wybrane miejsce
 Kiválasztott hely
 Wyczyść
@@ -1746,6 +1782,8 @@ Zapisz
 Mentés
 Zapisz klucze
 Kulcsok mentése
+Zapisz kod QR
+QR-kód mentése
 Zareklamowana w automacie Paczkomat
 Reklamáció bejelentve a Paczkomat automatánál
 Zarządzaj subskrypcją

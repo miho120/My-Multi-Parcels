@@ -352,6 +352,18 @@ Alternatywa bez minut GitHuba: **Xcode Cloud** (25 godzin miesięcznie w cenie k
 sekretów). Konfiguruje się go w Xcode (menu *Integrate → Create Workflow*): akcja *Archive* z dystrybucją
 *TestFlight (Internal Testing Only)*.
 
+## Ręczne oznaczenie odbioru
+
+Jeśli paczka jest już w Twoich rękach, a na liście nadal widnieje jako czekająca, wybierz **Oznacz jako odebraną**.
+Możesz to zrobić z listy albo w szczegółach paczki. Opcja jest dostępna dla przesyłek czekających na odbiór
+oraz wydanych do doręczenia pod adres. W trybie demonstracyjnym można ją sprawdzić na paczce ORLEN z Vinted.
+
+Paczka otrzyma etykietę **Odebrano · czeka na potwierdzenie**. Zniknie z filtra „Do odbioru”, przypomnień,
+licznika, widżetów i listy w samochodzie. Oznaczenie jest lokalne na tym urządzeniu. Aplikacja nadal sprawdza
+przesyłkę i nie wysyła potwierdzenia do przewoźnika. Do czasu rozstrzygnięcia możesz użyć **Cofnij oznaczenie**.
+Po potwierdzeniu doręczenia pojawi się status od przewoźnika. Zwrot, anulowanie lub problem również zastąpią
+tymczasową etykietę, żeby zachować widoczność informacji wymagających uwagi.
+
 ## Zdalne otwieranie skrytki
 
 Przy paczce gotowej do odbioru w szczegółach pojawia się przycisk **Otwórz skrytkę zdalnie** — jeśli przewoźnik
@@ -363,9 +375,28 @@ pozwala na taki odbiór tej paczki i aplikacja zna położenie automatu.
 | DHL BOX | tak | jak wyżej; DHL sam sprawdza odległość i pozwala na 3 otwarcia |
 | DPD Pickup (automaty) | nie | skrytkę otwiera się przez Bluetooth z aplikacji DPD |
 | Allegro One Box | nie | jak wyżej — Bluetooth z aplikacji Allegro |
-| ORLEN Paczka | nie | brak publicznie opisanego polecenia |
+| ORLEN Paczka | w aplikacji przewoźnika | z Multi Parcels można też odebrać przesyłkę, pokazując czytnikowi jej oryginalny kod QR |
 
 Dla sieci bez zdalnego otwierania aplikacja jak dotąd pokazuje kod odbioru i kod QR.
+
+### ORLEN Paczka bez wpisywania cyfr
+
+1. Zapisz na telefonie obraz lub zrzut ekranu z jednym **kodem QR odbioru** z wiadomości lub aplikacji ORLEN Paczka.
+2. W Multi Parcels otwórz przesyłkę czekającą w automacie ORLEN, wybierz **Dodaj kod QR ze zdjęcia** i wskaż obraz.
+3. Porównaj numer przesyłki z wiadomością i potwierdź zapis. Aplikacja nie potrafi sama zweryfikować, do której paczki należy kod.
+4. Na automacie wybierz **Odbierz paczkę** i przyłóż powiększony QR do czytnika, zgodnie z [instrukcją ORLEN](https://www.orlenpaczka.pl/automaty-paczkowe/).
+
+Multi Parcels odczytuje QR na urządzeniu. W danych paczki zapisuje tylko odczytaną treść. Nie zapisuje zdjęcia, nie tworzy
+kodu z PIN-u ani nie otwiera odnośników zawartych w QR. Kod z obrazu nie trafia do widżetów, udostępniania paczki ani eksportu
+konfiguracji. Możesz go usunąć ze szczegółów paczki. Zdjęcie źródłowe pozostaje w Twojej galerii. Jeśli QR jest nieczytelny,
+użyj kodu odbioru lub aplikacji ORLEN.
+
+Na Androidzie skrót otwiera zainstalowaną aplikację ORLEN Paczka lub jej kartę
+w Google Play. Na iOS przejdź do karty w App Store i stuknij „Otwórz”. Przy automacie wybierz w ORLEN Paczce
+właściwą przesyłkę i „Otwórz zdalnie” zgodnie z [instrukcją ORLEN](https://www.orlenpaczka.pl/faq/).
+Skrót nie przekazuje numeru paczki, kodu, sesji ani lokalizacji. Powrót nie zmienia statusu odbioru.
+[Publiczne API](https://www.orlenpaczka.pl/integracja-z-orlen-paczka/) nie opisuje bezpośredniego otwierania.
+O warunki integracji partnerskiej można zapytać przez [formularz ORLEN](https://www.orlenpaczka.pl/formularz-integracje/).
 
 Zabezpieczenia:
 

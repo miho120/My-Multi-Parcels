@@ -200,6 +200,8 @@ Ciemny
 Temni
 Co jest na liście
 Kaj je na seznamu
+Cofnij oznaczenie
+Razveljavi oznako
 Czas na ekranie
 Čas pred zaslonom
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 Čaka na prevzem v depoju
 Czeka na pierwsze sprawdzenie
 Čaka na prvo preverjanje
+Czeka na potwierdzenie
+Čaka na potrditev
 Czeka od %@
 Čaka od %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,10 @@ Czeka w: %@
 Čaka v: %@
 Czekam na świeży odczyt pozycji…
 Čakanje na svež odčitek položaja …
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Čakamo, da prevoznik potrdi prevzem. Oznako lahko razveljavite.
+Czy to kod odbioru tej paczki?
+Je to koda za prevzem tega paketa?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL ni odprl predala%@. Uporabite kodo za prevzem na zaslonu paketomata.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -266,6 +274,8 @@ Dodaj
 Dodaj
 Dodaj do moich paczek
 Dodaj med moje pakete
+Dodaj kod QR ze zdjęcia
+Dodaj kodo QR s fotografije
 Dodaj miejsce
 Dodaj lokacijo
 Dodaj numer
@@ -476,6 +486,8 @@ Kod QR
 Koda QR
 Kod QR z udostępnianą paczką
 Koda QR z deljenim paketom
+Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.
+Koda QR bo odstranjena iz podatkov o tem paketu. Fotografija bo ostala nespremenjena.
 Kod nadania
 Koda za oddajo
 Kod odbioru
@@ -604,6 +616,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels uporablja neuradne API-je prevoznikov, enake kot njihove aplikacije. Če kaj preneha delovati, poglejte v dnevnik sinhronizacije.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels zbere pakete z več telefonskih številk in od številnih prevoznikov na enem seznamu, s kodami za prevzem, roki in obvestili.
+Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
+Na paketomatu izberite »Prevzemi paket« in pokažite kodo QR čitalniku.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
 Na zaklenjenem zaslonu: pridržite zaslon, tapnite »Prilagodi« in dodajte pripomoček Multi Parcels.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
@@ -672,8 +686,12 @@ Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią si
 Trenutno nimate nobenega poslanega paketa. Paketi, poslani z vaših računov, se tu prikažejo sami.
 Nie można otworzyć strony.
 Strani ni mogoče odpreti.
+Nie można zapisać kodu dla tej paczki.
+Kode za ta paket ni mogoče shraniti.
 Nie teraz
 Ne zdaj
+Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.
+Kode ni bilo mogoče prebrati. Izberite jasno fotografijo z eno samo kodo QR.
 Nie udało się odczytać pliku konfiguracji
 Datoteke s konfiguracijo ni bilo mogoče prebrati
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
@@ -778,6 +796,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 O čem in za katere številke želite obvestila, nastavite pozneje.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka ni sprejel zahteve za kodo SMS, preverite telefonsko številko
+ORLEN Paczka w App Store
+ORLEN Paczka v trgovini App Store
 Obiektyw z USA
 Objektiv iz ZDA
 Oceń aplikację
@@ -826,6 +846,8 @@ Odbiór
 Prevzem
 Odbiór od nadawcy
 Prevzem pri pošiljatelju
+Odbiór w aplikacji ORLEN Paczka
+Prevzem z aplikacijo ORLEN Paczka
 Odbiór własny w oddziale
 Osebni prevzem v depoju
 Odblokuj
@@ -854,6 +876,8 @@ Odebrana w punkcie
 Prevzeto na točki
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Prevzeto. Paket se premakne v zgodovino in ne zaseda prostora na seznamu.
+Odebrano · czeka na potwierdzenie
+Prevzeto · čaka na potrditev
 Odległość od miejsca
 Oddaljenost od lokacije
 Odległość od punktu
@@ -922,6 +946,8 @@ Otwórz ustawienia systemu
 Odpri sistemske nastavitve
 Otwórz w Multi Parcels: %@
 Odprite v Multi Parcels: %@
+Oznacz jako odebraną
+Označi kot prevzeto
 Oznacz wszystkie jako przeczytane
 Označi vse kot prebrano
 Paczka
@@ -1166,6 +1192,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 Prevoznik je presodil, da ste predaleč od paketomata. Stopite bližje in poskusite znova.
 Przewoźników połączysz w zakładce Konta
 Prevoznike povežete v zavihku Računi
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Pri paketomatu v aplikaciji ORLEN Paczka izberite ta paket in tapnite »Odpri na daljavo«. Potreben je dostop do lokacije.
 Przy wejściu do pasażu
 Pri vhodu v pasažo
 Przybliż mapę
@@ -1304,6 +1332,8 @@ Sprawdzanie wstrzymane
 Preverjanje zaustavljeno
 Sprawdzono %@
 Preverjeno %@
+Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.
+Preverite sledilno številko. Multi Parcels ne more preveriti veljavnosti kode. V napravo bomo shranili samo kodo QR.
 Sprawdź ponownie
 Preveri znova
 Sprawdź połączenia
@@ -1508,6 +1538,8 @@ Usunąć paczkę z listy?
 Želite odstraniti paket s seznama?
 Usunąć wszystkie dane aplikacji?
 Želite izbrisati vse podatke aplikacije?
+Usuń kod QR
+Odstrani kodo QR
 Usuń numer
 Odstrani številko
 Usuń numery, konta i paczki
@@ -1518,6 +1550,8 @@ Usuń wszystkie dane
 Izbriši vse podatke
 Usuń zapisane miejsce
 Izbriši shranjeno lokacijo
+Usuń zapisany kod QR?
+Želite odstraniti shranjeno kodo QR?
 Utworzona
 Ustvarjeno
 Użyj bieżącej lokalizacji
@@ -1614,6 +1648,8 @@ Wybierz paczkę
 Izberite paket
 Wybierz przewoźnika dla tego numeru.
 Izberite prevoznika za to telefonsko številko.
+Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
+Izberite posnetek zaslona s kodo za prevzem iz sporočila ali aplikacije ORLEN Paczka.
 Wybrane miejsce
 Izbrana lokacija
 Wyczyść
@@ -1746,6 +1782,8 @@ Zapisz
 Shrani
 Zapisz klucze
 Shrani ključe
+Zapisz kod QR
+Shrani kodo QR
 Zareklamowana w automacie Paczkomat
 Reklamirano v paketomatu Paczkomat
 Zarządzaj subskrypcją

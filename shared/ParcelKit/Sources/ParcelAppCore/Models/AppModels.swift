@@ -19,6 +19,10 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
     public var changedAt: Date?
     /// Kiedy użytkownik ostatnio otworzył szczegóły.
     public var seenAt: Date?
+    /// Lokalne oznaczenie odbioru. Status w `parcel` nadal pochodzi od przewoźnika.
+    public var markedPickedUpAt: Date?
+    /// Kod z obrazu wybranego na tym urządzeniu, poza danymi otrzymanymi od przewoźnika.
+    var importedPickupQR: String?
 
     public var id: String { parcel.id }
 
@@ -34,6 +38,7 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
     /// Po odłączeniu konta wpis może zostać na liście z innego źródła.
     /// Nazwę adresata musi wtedy ponownie potwierdzić jedno z pozostałych kont.
     mutating func detachAccount(_ accountID: String) {
+        importedPickupQR = nil
         accountIDs.removeAll { $0 == accountID }
         misses[accountID] = nil
         if !parcel.isOutgoing {
@@ -47,6 +52,43 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
         parcel.status.isTerminal || parcel.archivedByCarrier || goneAt != nil
     }
 
+    public var canMarkPickedUp: Bool {
+        guard !isFinished, !parcel.isOutgoing, markedPickedUpAt == nil else { return false }
+        switch parcel.status {
+        case .readyForPickup: return true
+        case .outForDelivery:
+            return parcel.deliveryMethod == .door || (parcel.deliveryMethod == nil && parcel.pickupPoint == nil)
+        default: return false
+        }
+    }
+
+    public var isPickupPending: Bool {
+        markedPickedUpAt != nil && !isFinished && !parcel.isOutgoing && !parcel.status.isProblem
+    }
+
+    var isWaitingForPickup: Bool {
+        parcel.status == .readyForPickup && canMarkPickedUp
+    }
+
+    /// Opóźniony odczyt może pokazać wcześniejszy etap przesyłki. Oznaczenie znika dopiero po
+    /// rozstrzygnięciu przez przewoźnika albo przy ponownym wykorzystaniu numeru.
+    mutating func reconcileLocalPickup(previous: Parcel) {
+        if importedPickupQR != nil {
+            let changedCode = previous.pickupCode != nil && previous.pickupCode != parcel.pickupCode
+            let changedLocker = previous.pickupPoint?.name != nil && previous.pickupPoint?.name != parcel.pickupPoint?.name
+            if isFinished || parcel.isOutgoing || parcel.status != .readyForPickup || parcel.deliveryMethod != .locker
+                || parcel.qrCode?.nilIfBlank != nil || changedCode || changedLocker {
+                importedPickupQR = nil
+            }
+        }
+        guard let markedPickedUpAt else { return }
+        let newShipment = parcel.shippedAt != previous.shippedAt && (parcel.shippedAt ?? .distantPast) > markedPickedUpAt
+        let newLabel = parcel.status == .created && (parcel.statusChangedAt ?? .distantPast) > markedPickedUpAt
+        if !isPickupPending || newShipment || newLabel {
+            self.markedPickedUpAt = nil
+        }
+    }
+
     /// Data zakończenia — do chowania starych paczek z listy aktywnych.
     public var finishedAt: Date? {
         guard isFinished else { return nil }
@@ -55,7 +97,7 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
 
     /// Zmiana, której użytkownik jeszcze nie widział.
     public var isUnread: Bool {
-        guard let changedAt else { return false }
+        guard !isPickupPending, let changedAt else { return false }
         guard let seenAt else { return true }
         return changedAt > seenAt
     }

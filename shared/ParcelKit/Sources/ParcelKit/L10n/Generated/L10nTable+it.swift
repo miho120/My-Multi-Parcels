@@ -200,6 +200,8 @@ Ciemny
 Scuro
 Co jest na liście
 Cosa c’è nell’elenco
+Cofnij oznaczenie
+Annulla modifica
 Czas na ekranie
 Tempo sullo schermo
 Czas żądania (p95)
@@ -220,6 +222,8 @@ Czeka na odbiór w oddziale
 In attesa di ritiro in filiale
 Czeka na pierwsze sprawdzenie
 In attesa del primo controllo
+Czeka na potwierdzenie
+In attesa di conferma
 Czeka od %@
 In attesa da %@
 Czeka w automacie. Kod odbioru masz od razu na liście, a termin odbioru pod ręką.
@@ -230,6 +234,10 @@ Czeka w: %@
 In attesa presso: %@
 Czekam na świeży odczyt pozycji…
 Attendo una posizione aggiornata…
+Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
+Il corriere deve ancora confermare il ritiro. Puoi annullare la modifica.
+Czy to kod odbioru tej paczki?
+È questo il codice di ritiro del pacco?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL non ha aperto lo scomparto%@. Usa il codice di ritiro sullo schermo del locker.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -266,6 +274,8 @@ Dodaj
 Aggiungi
 Dodaj do moich paczek
 Aggiungi ai miei pacchi
+Dodaj kod QR ze zdjęcia
+Aggiungi codice QR da una foto
 Dodaj miejsce
 Aggiungi luogo
 Dodaj numer
@@ -476,6 +486,8 @@ Kod QR
 Codice QR
 Kod QR z udostępnianą paczką
 Codice QR del pacco condiviso
+Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.
+Il codice QR verrà rimosso da questo pacco. La foto rimarrà invariata.
 Kod nadania
 Codice di spedizione
 Kod odbioru
@@ -604,6 +616,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels usa le API non ufficiali dei corrieri, le stesse usate dalle loro app. Se qualcosa smette di funzionare, dai un’occhiata al registro di sincronizzazione.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels riunisce in un unico elenco i pacchi di più numeri di telefono e di tanti corrieri, con codici di ritiro, scadenze e notifiche.
+Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
+Sul locker seleziona “Ritira pacco” e mostra il codice QR al lettore.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
 Sulla schermata di blocco: tieni premuto lo schermo, tocca “Personalizza” e aggiungi il widget Multi Parcels.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
@@ -672,8 +686,12 @@ Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią si
 Al momento non hai pacchi spediti. I pacchi spediti dai tuoi account compariranno qui da soli.
 Nie można otworzyć strony.
 Impossibile aprire la pagina.
+Nie można zapisać kodu dla tej paczki.
+Impossibile salvare un codice per questo pacco.
 Nie teraz
 Non ora
+Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.
+Impossibile leggere il codice. Scegli una foto nitida con un solo codice QR.
 Nie udało się odczytać pliku konfiguracji
 Impossibile leggere il file di configurazione
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
@@ -778,6 +796,8 @@ O czym i dla których numerów powiadamiać, ustawisz później.
 Più tardi potrai scegliere di cosa ricevere notifiche e per quali numeri.
 ORLEN Paczka nie przyjął prośby o kod SMS — sprawdź numer telefonu
 ORLEN Paczka non ha accettato la richiesta del codice SMS - controlla il numero di telefono
+ORLEN Paczka w App Store
+ORLEN Paczka sull’App Store
 Obiektyw z USA
 Obiettivo dagli USA
 Oceń aplikację
@@ -826,6 +846,8 @@ Odbiór
 Ritiro
 Odbiór od nadawcy
 Ritiro presso il mittente
+Odbiór w aplikacji ORLEN Paczka
+Ritiro con ORLEN Paczka
 Odbiór własny w oddziale
 Ritiro in filiale
 Odblokuj
@@ -854,6 +876,8 @@ Odebrana w punkcie
 Ritirato al punto
 Odebrana. Paczka przechodzi do historii i nie zaśmieca listy.
 Ritirato. Il pacco passa nella cronologia e non ingombra l’elenco.
+Odebrano · czeka na potwierdzenie
+Ritirato · in attesa di conferma
 Odległość od miejsca
 Distanza dal luogo
 Odległość od punktu
@@ -922,6 +946,8 @@ Otwórz ustawienia systemu
 Apri impostazioni di sistema
 Otwórz w Multi Parcels: %@
 Apri in Multi Parcels: %@
+Oznacz jako odebraną
+Segna come ritirato
 Oznacz wszystkie jako przeczytane
 Segna tutti come letti
 Paczka
@@ -1166,6 +1192,8 @@ Przewoźnik uznał, że jesteś za daleko od automatu. Podejdź bliżej i sprób
 Secondo il corriere sei troppo distante dal locker. Avvicinati e riprova.
 Przewoźników połączysz w zakładce Konta
 Puoi collegare i corrieri nella scheda Account
+Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.
+Quando sei davanti al locker, seleziona questo pacco nell’app ORLEN Paczka e tocca “Apri a distanza”. È necessario l’accesso alla posizione.
 Przy wejściu do pasażu
 All’ingresso della galleria
 Przybliż mapę
@@ -1304,6 +1332,8 @@ Sprawdzanie wstrzymane
 Controllo sospeso
 Sprawdzono %@
 Controllato %@
+Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.
+Controlla il numero di tracciamento. Multi Parcels non può verificare il codice. Su questo dispositivo verrà salvato solo il codice QR.
 Sprawdź ponownie
 Controlla di nuovo
 Sprawdź połączenia
@@ -1508,6 +1538,8 @@ Usunąć paczkę z listy?
 Rimuovere il pacco dall’elenco?
 Usunąć wszystkie dane aplikacji?
 Eliminare tutti i dati dell’app?
+Usuń kod QR
+Rimuovi codice QR
 Usuń numer
 Rimuovi numero
 Usuń numery, konta i paczki
@@ -1518,6 +1550,8 @@ Usuń wszystkie dane
 Elimina tutti i dati
 Usuń zapisane miejsce
 Elimina luogo salvato
+Usuń zapisany kod QR?
+Rimuovere il codice QR salvato?
 Utworzona
 Creato
 Użyj bieżącej lokalizacji
@@ -1614,6 +1648,8 @@ Wybierz paczkę
 Seleziona un pacco
 Wybierz przewoźnika dla tego numeru.
 Scegli il corriere per questo numero di telefono.
+Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
+Scegli uno screenshot del codice di ritiro presente nel messaggio o nell’app ORLEN Paczka.
 Wybrane miejsce
 Luogo scelto
 Wyczyść
@@ -1746,6 +1782,8 @@ Zapisz
 Salva
 Zapisz klucze
 Salva chiavi
+Zapisz kod QR
+Salva codice QR
 Zareklamowana w automacie Paczkomat
 Reclamo presentato al locker Paczkomat
 Zarządzaj subskrypcją

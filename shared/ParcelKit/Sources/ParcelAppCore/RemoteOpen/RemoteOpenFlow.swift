@@ -67,8 +67,7 @@ public enum RemoteOpenPolicy {
     /// na odbiór, z automatem o znanych współrzędnych i zgodą przewoźnika na odbiór zdalny.
     public static func target(of tracked: TrackedParcel) -> GeoPoint? {
         let parcel = tracked.parcel
-        guard supports(parcel.carrier), !tracked.accountIDs.isEmpty, !tracked.isFinished, !parcel.isOutgoing,
-              parcel.status == .readyForPickup, parcel.canOpenRemotely == true,
+        guard supports(parcel.carrier), !tracked.accountIDs.isEmpty, tracked.isWaitingForPickup, parcel.canOpenRemotely == true,
               let location = parcel.pickupPoint?.location, location.isValid else { return nil }
         return location
     }
@@ -140,6 +139,7 @@ public final class RemoteOpenFlow {
     @ObservationIgnored private let endpoints: [RemoteOpenEndpoint]
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private let sleep: @Sendable (TimeInterval) async -> Void
+    @ObservationIgnored private let canStartOpening: @ParcelStoreActor @Sendable (String) -> Bool
     @ObservationIgnored private let onFinished: @ParcelStoreActor @Sendable () async -> Void
     @ObservationIgnored private var endpoint: RemoteOpenEndpoint?
     @ObservationIgnored private var opening: RemoteOpening?
@@ -151,6 +151,7 @@ public final class RemoteOpenFlow {
     public init(parcelID: String, carrier: Carrier, shipmentNumber: String, target: GeoPoint, pointName: String?,
                 endpoints: [RemoteOpenEndpoint], now: @escaping @Sendable () -> Date = { Date() },
                 sleep: @escaping @Sendable (TimeInterval) async -> Void = RemoteOpenFlow.realSleep,
+                canStartOpening: @escaping @ParcelStoreActor @Sendable (String) -> Bool = { _ in true },
                 onFinished: @escaping @ParcelStoreActor @Sendable () async -> Void = {}) {
         self.parcelID = parcelID
         self.carrier = carrier
@@ -160,6 +161,7 @@ public final class RemoteOpenFlow {
         self.endpoints = endpoints
         self.now = now
         self.sleep = sleep
+        self.canStartOpening = canStartOpening
         self.onFinished = onFinished
     }
 
@@ -206,6 +208,8 @@ public final class RemoteOpenFlow {
         note = nil
         var failure: Error = RemoteOpenError.notAvailable("")
         for (index, candidate) in endpoints.enumerated() {
+            // Podczas ustalania pozycji lub próby z innego konta użytkownik mógł już oznaczyć odbiór.
+            guard canStartOpening(candidate.accountID) else { continue }
             do {
                 let result = try await candidate.provider.openCompartment(number: shipmentNumber, fix: fix, candidate.context)
                 await adopt(result, from: candidate)
@@ -439,6 +443,11 @@ extension AppStore {
             pointName: record.parcel.pickupPoint?.name?.nilIfBlank,
             endpoints: endpoints,
             now: deps.now,
+            canStartOpening: { [weak self, number = record.parcel.trackingNumber] accountID in
+                guard let self, let current = self.tracked(id), current.parcel.trackingNumber == number,
+                      RemoteOpenPolicy.target(of: current) == target else { return false }
+                return self.remoteOpenAccounts(for: current).contains { $0.id == accountID }
+            },
             onFinished: { [weak self] in
                 // Po odbiorze paczka powinna od razu zmienić status na liście.
                 _ = await self?.refresh(reason: .manual)

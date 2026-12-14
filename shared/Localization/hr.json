@@ -1049,7 +1049,26 @@
     "Regulamin dostawcy": "Uvjeti korištenja pružatelja usluge",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Potvrđujem da poznajem uvjete korištenja pružatelja usluge i da imam pravo koristiti ovaj račun. Želim ga povezati s aplikacijom Multi Parcels.",
     "Przejdź do logowania": "Nastavi na prijavu",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels radi neovisno o pružatelju usluge. Provjerite dopuštaju li uvjeti korištenja automatsko preuzimanje podataka."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels radi neovisno o pružatelju usluge. Provjerite dopuštaju li uvjeti korištenja automatsko preuzimanje podataka.",
+    "Cofnij oznaczenie": "Poništi oznaku",
+    "Czeka na potwierdzenie": "Čeka potvrdu",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "Čekamo da prijevoznik potvrdi preuzimanje. Oznaku možete poništiti.",
+    "ORLEN Paczka w App Store": "ORLEN Paczka u App Storeu",
+    "Odbiór w aplikacji ORLEN Paczka": "Preuzimanje uz ORLEN Paczka",
+    "Odebrano · czeka na potwierdzenie": "Preuzet · čeka potvrdu",
+    "Oznacz jako odebraną": "Označi kao preuzet",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Kod paketomata odaberite ovaj paket u aplikaciji ORLEN Paczka i dodirnite „Otvori na daljinu”. Potreban je pristup lokaciji.",
+    "Dodaj kod QR ze zdjęcia": "Dodaj QR kôd s fotografije",
+    "Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.": "Odaberite snimku zaslona s kodom za preuzimanje iz poruke ili aplikacije ORLEN Paczka.",
+    "Czy to kod odbioru tej paczki?": "Je li ovo kôd za preuzimanje ovog paketa?",
+    "Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.": "Provjerite broj pošiljke. Multi Parcels ne može potvrditi ispravnost koda. Na uređaj će se spremiti samo QR kôd.",
+    "Zapisz kod QR": "Spremi QR kôd",
+    "Usuń kod QR": "Ukloni QR kôd",
+    "Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.": "Kôd nije moguće očitati. Odaberite jasnu fotografiju sa samo jednim QR kodom.",
+    "Nie można zapisać kodu dla tej paczki.": "Nije moguće spremiti kôd za ovaj paket.",
+    "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Na paketomatu odaberite „Preuzmi paket” i pokažite QR kôd čitaču.",
+    "Usuń zapisany kod QR?": "Ukloniti spremljeni QR kôd?",
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR kôd uklonit će se iz podataka o ovom paketu. Fotografija će ostati nepromijenjena."
   },
   "plurals": {
     "accounts": {

@@ -22,6 +22,7 @@ internal fun Context.backgroundLocation() = has(ACCESS_FINE_LOCATION) &&
     (Build.VERSION.SDK_INT < 29 || has(ACCESS_BACKGROUND_LOCATION))
 private const val SYNC = "parcel-background-sync"
 private const val CHANNEL = "parcel-updates"
+private const val REGION_TAG = "pickup-region"
 
 private fun Context.openParcel(id: String): PendingIntent = PendingIntent.getActivity(this, id.hashCode(),
     Intent(this, MainActivity::class.java).apply {
@@ -42,7 +43,11 @@ private fun Context.deliver(alert: JSONObject) {
         .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
         .setCategory(NotificationCompat.CATEGORY_STATUS)
         .setAutoCancel(true).build()
-    if (Build.VERSION.SDK_INT < 33 || has(POST_NOTIFICATIONS)) manager.notify(alert.optString("id").hashCode(), notice)
+    if (Build.VERSION.SDK_INT < 33 || has(POST_NOTIFICATIONS)) {
+        // A region can refer to several parcels. Keep tracking numbers out of system tags.
+        val tag = if (alert.has("lat")) REGION_TAG else alert.optString("parcelID").takeIf { it.isNotBlank() }?.let(::digest)
+        manager.notify(tag, alert.optString("id").hashCode(), notice)
+    }
 }
 
 internal fun Context.sendTestNotification() = deliver(JSONObject()
@@ -59,12 +64,19 @@ internal fun JSONObject.fenceID(): String {
     return digest(listOf(kind, getDouble("lat"), getDouble("lon"), getDouble("radius")).joinToString("|"))
 }
 
+internal fun JSONObject.allowsReminder(alert: JSONObject): Boolean {
+    if (optBoolean("demo")) return false
+    if (alert.has("lat")) return objects("regions").any { it.getString("id") == alert.getString("id") }
+    return objects("parcels").any { it.optString("id") == alert.optString("parcelID") && !it.optBoolean("isPickupPending") }
+}
+
 internal class Alerts(private val app: ParcelApplication) {
     private val work = WorkManager.getInstance(app)
     private val prefs = app.prefs
     private var lastWidget: String? = null
 
     fun apply(snapshot: JSONObject, op: String) {
+        if (op == "pickedUp") dismissCollected(snapshot)
         snapshot.objects("notifications").forEach { app.deliver(it) }
         if (op in setOf("search", "detect", "seen", "toggleSection", "share", "previewParcel", "lockerStatus")) return
         val s = snapshot.getJSONObject("settings")
@@ -98,6 +110,25 @@ internal class Alerts(private val app: ParcelApplication) {
         if (lastWidget != widget || op == "snapshot") {
             lastWidget = widget
             updateWidgets(app, snapshot)
+        }
+    }
+
+    // A worker can finish its native query just before a user marks the parcel.
+    // Serialize the last check and post with removal of already delivered alerts.
+    @Synchronized
+    fun postReminder(alert: JSONObject) {
+        if (app.data.value.allowsReminder(alert)) app.deliver(alert)
+    }
+
+    @Synchronized
+    private fun dismissCollected(snapshot: JSONObject) {
+        val collected = snapshot.objects("parcels").filter { it.optBoolean("isPickupPending") }
+            .map { digest(it.getString("id")) }.toSet()
+        val regions = snapshot.objects("regions").map { it.getString("id").hashCode() }.toSet()
+        val manager = app.getSystemService(NotificationManager::class.java)
+        for (notice in manager.activeNotifications) {
+            val tag = notice.tag ?: continue
+            if (tag in collected || (tag == REGION_TAG && notice.id !in regions)) manager.cancel(tag, notice.id)
         }
     }
 
@@ -142,11 +173,11 @@ class ParcelWorker(context: Context, params: WorkerParameters) : CoroutineWorker
                 ids != null -> {
                     val data = app.execute("snapshot")
                     if (app.backgroundLocation() && !data.optBoolean("demo")) data.objects("regions")
-                        .distinctBy { it.fenceID() }.filter { it.fenceID() in ids }.forEach { app.deliver(it) }
+                        .distinctBy { it.fenceID() }.filter { it.fenceID() in ids }.forEach(app.alerts::postReminder)
                 }
                 id != null -> {
                     val data = app.execute("due", "date" to inputData.getLong("date", 0L))
-                    data.objects("due").firstOrNull { it.optString("id") == id }?.let { app.deliver(it) }
+                    data.objects("due").firstOrNull { it.optString("id") == id }?.let(app.alerts::postReminder)
                 }
                 inputData.getBoolean("restore", false) -> app.execute("snapshot")
                 else -> {

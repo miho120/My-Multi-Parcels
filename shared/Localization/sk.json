@@ -1049,7 +1049,26 @@
     "Regulamin dostawcy": "Podmienky používania služieb poskytovateľa",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Potvrdzujem, že poznám podmienky poskytovateľa a mám právo používať tento účet. Chcem ho prepojiť s aplikáciou Multi Parcels.",
     "Przejdź do logowania": "Prejsť na prihlásenie",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels funguje nezávisle od poskytovateľa. Overte si, či podmienky umožňujú automatické načítavanie údajov."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels funguje nezávisle od poskytovateľa. Overte si, či podmienky umožňujú automatické načítavanie údajov.",
+    "Cofnij oznaczenie": "Zrušiť označenie",
+    "Czeka na potwierdzenie": "Čaká na potvrdenie",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "Čakáme, kým dopravca potvrdí vyzdvihnutie. Označenie môžete zrušiť.",
+    "ORLEN Paczka w App Store": "ORLEN Paczka v App Store",
+    "Odbiór w aplikacji ORLEN Paczka": "Vyzdvihnutie cez ORLEN Paczka",
+    "Odebrano · czeka na potwierdzenie": "Vyzdvihnutá · čaká na potvrdenie",
+    "Oznacz jako odebraną": "Označiť ako vyzdvihnutú",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Pri výdajnom boxe vyberte túto zásielku v aplikácii ORLEN Paczka a klepnite na „Otvoriť na diaľku“. Aplikácia potrebuje prístup k vašej polohe.",
+    "Dodaj kod QR ze zdjęcia": "Pridať QR kód z fotky",
+    "Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.": "Vyberte snímku obrazovky s výdajným kódom zo správy alebo aplikácie ORLEN Paczka.",
+    "Czy to kod odbioru tej paczki?": "Je to výdajný kód k tejto zásielke?",
+    "Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.": "Skontrolujte číslo zásielky. Multi Parcels nedokáže kód overiť. Do tohto zariadenia sa uloží iba QR kód.",
+    "Zapisz kod QR": "Uložiť QR kód",
+    "Usuń kod QR": "Odstrániť QR kód",
+    "Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.": "Kód sa nepodarilo načítať. Vyberte ostrú fotku s jediným QR kódom.",
+    "Nie można zapisać kodu dla tej paczki.": "K tejto zásielke sa nedá uložiť kód.",
+    "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Na výdajnom boxe vyberte možnosť „Vyzdvihnúť zásielku“ a priložte QR kód k čítačke.",
+    "Usuń zapisany kod QR?": "Odstrániť uložený QR kód?",
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR kód sa z tejto zásielky odstráni. Fotka zostane bez zmeny."
   },
   "plurals": {
     "accounts": {

@@ -1049,7 +1049,26 @@
     "Regulamin dostawcy": "Condițiile de utilizare ale furnizorului",
     "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Confirm că am luat cunoștință de condițiile de utilizare ale furnizorului și că am dreptul să folosesc acest cont. Doresc să îl conectez la Multi Parcels.",
     "Przejdź do logowania": "Continuați la autentificare",
-    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels funcționează independent de furnizor. Verificați dacă condițiile de utilizare permit preluarea automată a datelor."
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels funcționează independent de furnizor. Verificați dacă condițiile de utilizare permit preluarea automată a datelor.",
+    "Cofnij oznaczenie": "Anulează marcarea",
+    "Czeka na potwierdzenie": "În așteptarea confirmării",
+    "Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.": "Așteptăm ca transportatorul să confirme ridicarea coletului. Puteți anula marcarea.",
+    "ORLEN Paczka w App Store": "ORLEN Paczka în App Store",
+    "Odbiór w aplikacji ORLEN Paczka": "Ridicare cu ORLEN Paczka",
+    "Odebrano · czeka na potwierdzenie": "Ridicat · în așteptarea confirmării",
+    "Oznacz jako odebraną": "Marchează ca ridicat",
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "La locker, selectați acest colet în aplicația ORLEN Paczka și atingeți „Deschide de la distanță”. Este necesar accesul la locație.",
+    "Dodaj kod QR ze zdjęcia": "Adăugați codul QR dintr-o fotografie",
+    "Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.": "Alegeți o captură de ecran cu codul de ridicare din mesajul sau aplicația ORLEN Paczka.",
+    "Czy to kod odbioru tej paczki?": "Acesta este codul de ridicare pentru acest colet?",
+    "Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.": "Verificați numărul de urmărire. Multi Parcels nu poate verifica validitatea codului. Pe dispozitiv se va salva doar codul QR.",
+    "Zapisz kod QR": "Salvați codul QR",
+    "Usuń kod QR": "Eliminați codul QR",
+    "Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.": "Codul nu a putut fi citit. Alegeți o fotografie clară cu un singur cod QR.",
+    "Nie można zapisać kodu dla tej paczki.": "Nu se poate salva un cod pentru acest colet.",
+    "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "La locker, selectați „Ridică coletul” și prezentați codul QR în fața scanerului.",
+    "Usuń zapisany kod QR?": "Eliminați codul QR salvat?",
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "Codul QR va fi eliminat din detaliile acestui colet. Fotografia va rămâne neschimbată."
   },
   "plurals": {
     "accounts": {

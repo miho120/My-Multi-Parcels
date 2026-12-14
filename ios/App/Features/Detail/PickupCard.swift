@@ -99,6 +99,7 @@ struct PickupCard: View {
     @State private var showsNavigationChoice: Bool = false
     @State private var openFlow: RemoteOpenFlow?
     @State private var showsOpenUnavailable: Bool = false
+    @State private var orlenLinkFailed = false
     @State private var copyCount: Int = 0
     @State private var showsCopied: Bool = false
 
@@ -106,10 +107,20 @@ struct PickupCard: View {
         detail.direction == .outgoing
     }
 
+    private var hasCode: Bool {
+        detail.pickupCode != nil || detail.qrPayload != nil
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            if let code = detail.pickupCode {
-                codeRow(code)
+            if hasCode {
+                codeRow
+            }
+            if detail.orlenLocker, detail.qrPayload != nil {
+                Text(L("Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi."))
+                    .font(DSFont.secondary)
+                    .foregroundStyle(DS.text2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             if let point = detail.pickupPoint {
                 pointRow(point)
@@ -117,7 +128,7 @@ struct PickupCard: View {
             if let deadline = detail.deadlineText {
                 deadlineRow(deadline)
             }
-            if detail.pickupCode != nil || pickupDestination != nil {
+            if hasCode || pickupDestination != nil {
                 buttons
                     .confirmationDialog(L("Nawiguj w aplikacji"), isPresented: $showsNavigationChoice, titleVisibility: .visible) {
                         ForEach(navigationApps) { app in
@@ -130,6 +141,13 @@ struct PickupCard: View {
             }
             if detail.canOpenRemotely {
                 remoteOpenButton
+            }
+            if (detail.orlenLocker && detail.qrPayload == nil) || detail.hasImportedPickupQR {
+                OrlenQRControls(detail: detail)
+                    .id(detail.id)
+            }
+            if detail.orlenLocker {
+                orlenPickup
             }
         }
         .padding(16)
@@ -157,27 +175,62 @@ struct PickupCard: View {
         }
     }
 
-    private func codeRow(_ code: String) -> some View {
+    private var orlenPickup: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Divider()
+            if detail.qrPayload == nil {
+                Text(L("Odbiór w aplikacji ORLEN Paczka"))
+                    .font(DSFont.label)
+                    .foregroundStyle(DS.text)
+                    .accessibilityAddTraits(.isHeader)
+                Text(L("Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji."))
+                    .font(DSFont.secondary)
+                    .foregroundStyle(DS.text2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let page = URL(string: "https://apps.apple.com/pl/app/orlen-paczka/id1581130767") {
+                Button {
+                    openURL(page) { opened in orlenLinkFailed = !opened }
+                } label: {
+                    Label(L("ORLEN Paczka w App Store"), systemImage: "arrow.up.right.square")
+                        .font(DSFont.body)
+                        .frame(minHeight: 44)
+                }
+                .accessibilityAddTraits(.isLink)
+                .accessibilityIdentifier("orlenApp")
+            }
+            if orlenLinkFailed {
+                Label(L("Nie można otworzyć strony."), systemImage: "exclamationmark.triangle")
+                    .font(DSFont.secondary)
+            }
+        }
+    }
+
+    private var codeRow: some View {
         let layout = typeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14))
             : AnyLayout(HStackLayout(alignment: .top, spacing: 14))
         return layout {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(detail.codeLabel)
-                    .font(DSFont.label)
-                    .foregroundStyle(DS.text3)
-                    .accessibilityAddTraits(.isHeader)
-                ParcelCode(code: code)
+            if let code = detail.pickupCode {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(detail.codeLabel)
+                        .font(DSFont.label)
+                        .foregroundStyle(DS.text3)
+                        .accessibilityAddTraits(.isHeader)
+                    ParcelCode(code: code)
+                }
+                if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
             }
-            if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
             if let payload = detail.qrPayload {
+                let size: CGFloat = detail.pickupCode == nil ? 160 : 96
                 Button {
                     showsFullCode = true
                 } label: {
                     QRCodeView(payload: payload)
-                        .frame(width: 96, height: 96)
+                        .frame(width: size, height: size)
                 }
                 .buttonStyle(.plain)
+                .frame(maxWidth: detail.pickupCode == nil ? .infinity : nil)
                 .accessibilityLabel(Text(L("Pokaż kod QR na pełnym ekranie")))
             }
         }
@@ -269,7 +322,7 @@ struct PickupCard: View {
     private func buttonRow(showsIcons: Bool, stacked: Bool = false) -> some View {
         let layout = stacked ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
         return layout {
-            if detail.pickupCode != nil {
+            if hasCode {
                 Button {
                     showsFullCode = true
                 } label: {
@@ -431,7 +484,7 @@ struct FullCodeScreen: View {
                     .frame(maxWidth: .infinity)
                     .multilineTextAlignment(.center)
                 }
-            } else if verticalSizeClass == .compact {
+            } else if verticalSizeClass == .compact, detail.pickupCode != nil {
                 // Niski ekran (telefon w poziomie): kod QR i kod cyfrowy obok siebie, żeby oba były duże.
                 HStack(spacing: 32) {
                     qrCode

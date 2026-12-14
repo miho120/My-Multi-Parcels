@@ -70,7 +70,7 @@ public enum CarPlayModel {
     public static var openTitle: String { L("Otwórz skrytkę") }
     public static var refreshTitle: String { L("Odśwież") }
 
-    /// Na ekranie samochodu jest to samo co na liście „Aktywne” w telefonie i w tych samych sekcjach: najpierw
+    /// Na ekranie samochodu są paczki z listy „Aktywne” poza ręcznie oznaczonymi jako odebrane. Najpierw
     /// paczki, po które można podjechać (pilne na górze), potem wymagające uwagi, w doręczeniu, w drodze i reszta.
     /// Ekran auta mieści mało wierszy i sekcji (limity podaje system): nadmiarowe wiersze odpadają od końca, czyli
     /// od najmniej pilnych, a nadmiarowe sekcje łączą się w jedną — nic, co się mieści, nie znika bez śladu.
@@ -82,7 +82,8 @@ public enum CarPlayModel {
         var remaining = max(0, maxRows)
         var result: [CarPlaySection] = []
         for section in sections where remaining > 0 {
-            let ordered = section.rows.filter(\.isUrgent) + section.rows.filter { !$0.isUrgent }
+            let visible = section.rows.filter { !$0.isPickupPending }
+            let ordered = visible.filter(\.isUrgent) + visible.filter { !$0.isUrgent }
             let rows = ordered.prefix(remaining).map {
                 row($0, showsNumbers: showsNumbers, hasCarrierIcon: iconCarriers.contains($0.carrier), showsCity: showsCity)
             }
@@ -245,7 +246,7 @@ extension AppStore {
     }
 
     public func carPlayDetail(for id: String, isLocked: Bool) -> CarPlayDetail? {
-        guard let model = detail(for: id) else { return nil }
+        guard let model = detail(for: id), !model.isPickupPending else { return nil }
         return CarPlayModel.detail(model, showsCodes: device.carPlayShowsCodes, isLocked: isLocked,
                                    showsNumbers: carPlayShowsNumbers)
     }

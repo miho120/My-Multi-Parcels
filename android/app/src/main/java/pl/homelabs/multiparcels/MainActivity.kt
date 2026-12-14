@@ -175,6 +175,7 @@ class MainActivity : FragmentActivity() {
 private fun AppContent(vm: ParcelViewModel, unlock: () -> Unit) {
     ConfigDocuments(vm)
     SyncPicker(vm)
+    OrlenPhotoPicker(vm)
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(Unit) { for (notice in vm.notices) snackbar.showSnackbar(notice) }
     val screen = vm.tab
