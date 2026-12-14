@@ -36,6 +36,26 @@ BAD_NOTE = re.compile(
     r"^(?:[-–•*#]|\d+[.)]\s)|[;:—*%#_]|\b(?:TODO|TBD|placeholder|lorem ipsum|"
     r"coming soon|wkrótce|rewolucyjn\w*|game.chang\w*)\b", re.I)
 
+# Ikonę proponujemy raz na podstawie tekstu polskiego. Przy przeglądzie PR
+# można ją zmienić w JSON dla wszystkich języków jednocześnie.
+ICON_RULES = {
+    "scan": r"\b(?:ze)?skan|\bqr\b|kod\w* kreskow",
+    "courier": r"\bkurier|\b(?:za)?dzwon",
+    "recipient": r"\b(?:odbiorc|adresat)|dla kogo",
+    "sync": r"\b(?:synchroniz|zsynchroniz|odswiez|pobierani)",
+    "account": r"\b(?:kont(?:o|a|em|u|ach|ami)?\b|integracj|logowan|zalog)",
+    "pickup": r"\b(?:odebran|odbierz|skrytk)|oznaczeni\w* odbioru",
+    "reminder": r"\b(?:przypom|powiadom|alert)",
+    "map": r"\b(?:map[ayioe]|tras[ayie]|lokalizacj|nawig)",
+    "parcel": r"\b(?:pacz|przesyl|sledz)",
+}
+
+
+def suggest_icon(item):
+    normalized = unicodedata.normalize("NFKD", item.casefold().replace("ł", "l"))
+    text = "".join(c for c in normalized if not unicodedata.combining(c))
+    return next((icon for icon, pattern in ICON_RULES.items() if re.search(pattern, text)), "improvement")
+
 
 def clean_changes(text):
     """Ogranicz kontekst modelu do krótkich, pojedynczych opisów funkcji."""
@@ -70,6 +90,15 @@ def validate_items(notes, languages, count=None):
                 raise ValueError("Niedozwolony tekst lub długość punktu.")
         if len(set(map(str.casefold, values))) != len(values):
             raise ValueError("Powtórzone punkty.")
+
+
+def validate_content(entry):
+    notes = entry["notes"]
+    validate_items(notes, LANGUAGES)
+    icons = entry["icons"]
+    if (not isinstance(icons, list) or any(len(values) != len(icons) for values in notes.values())
+            or any(not isinstance(icon, str) or icon not in ICON_RULES and icon != "improvement" for icon in icons)):
+        raise ValueError("Każdy punkt w każdym języku musi mieć jedną obsługiwaną ikonę.")
 
 
 def unique(pairs):
@@ -179,14 +208,13 @@ def main(argv=None):
             entry = json.loads(args.draft.read_text(encoding="utf-8"), object_pairs_hook=unique)
         else:
             changes = clean_changes(args.changes.read_text(encoding="utf-8"))
-            entry = {"version": args.version, "platforms": platforms, "notes": generate(args.model, changes, platforms)}
-        if (not isinstance(entry, dict) or set(entry) != {"version", "platforms", "notes"}
+            notes = generate(args.model, changes, platforms)
+            entry = {"version": args.version, "platforms": platforms,
+                     "icons": [suggest_icon(item) for item in notes["pl"]], "notes": notes}
+        if (not isinstance(entry, dict) or set(entry) != {"version", "platforms", "icons", "notes"}
                 or entry["version"] != args.version or entry["platforms"] != platforms):
             raise ValueError("Sprawdź wersję i platformy wpisu.")
-        notes = entry["notes"]
-        validate_items(notes, LANGUAGES)
-        if any(len(values) != len(notes["pl"]) for values in notes.values()):
-            raise ValueError("Liczba punktów różni się między językami.")
+        validate_content(entry)
         with args.output.open("x", encoding="utf-8") as output:
             json.dump(entry, output, ensure_ascii=False, indent=2)
             output.write("\n")

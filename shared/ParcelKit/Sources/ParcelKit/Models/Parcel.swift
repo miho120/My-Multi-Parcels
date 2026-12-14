@@ -190,6 +190,8 @@ public struct Parcel: Codable, Hashable, Sendable, Identifiable {
     public var events: [TrackingEvent]
     public var archivedByCarrier: Bool
     public var manageURL: URL?
+    /// Lokalny skrót wpisu z listy przewoźnika po pobraniu szczegółów zakończonej paczki.
+    public var terminalListDigest: String?
 
     public init(carrier: Carrier, trackingNumber: String, status: ParcelStatus = .unknown) {
         self.id = Parcel.makeID(carrier: carrier, number: trackingNumber)

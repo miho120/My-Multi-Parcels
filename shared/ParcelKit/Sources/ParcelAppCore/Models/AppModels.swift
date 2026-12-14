@@ -462,6 +462,8 @@ public struct AccountSyncState: Codable, Equatable, Sendable {
     /// Paczki nadane były już raz pobrane (osobna linia bazowa: konta sprzed tej funkcji mają już `hasBaseline`).
     public var hasSentBaseline: Bool = false
     public var parcelCount: Int = 0
+    var incomingCheckpoint: SyncCheckpoint?
+    var outgoingCheckpoint: SyncCheckpoint?
 
     public init() {}
 
@@ -475,6 +477,8 @@ public struct AccountSyncState: Codable, Equatable, Sendable {
         hasBaseline = c.value(.hasBaseline, default: false)
         hasSentBaseline = c.value(.hasSentBaseline, default: false)
         parcelCount = c.value(.parcelCount, default: 0)
+        incomingCheckpoint = c.value(.incomingCheckpoint, default: nil)
+        outgoingCheckpoint = c.value(.outgoingCheckpoint, default: nil)
     }
 }
 

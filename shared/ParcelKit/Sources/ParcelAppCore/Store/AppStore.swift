@@ -110,6 +110,8 @@ public final class AppStore {
     public private(set) var syncStates: [String: AccountSyncState]
     public private(set) var log: [SyncLogEntry]
     public private(set) var isRefreshing = false
+    public private(set) var refreshProgress: RefreshProgress?
+    @ObservationIgnored public var onRefreshProgress: (@ParcelStoreActor @Sendable (RefreshProgress?) -> Void)?
     public private(set) var lastRefreshAt: Date?
     public private(set) var searchText = ""
     public private(set) var apiKeys: APIKeys
@@ -161,9 +163,7 @@ public final class AppStore {
     }
 
     @ObservationIgnored public let deps: AppDependencies
-    // „Sprawdź teraz” i pełna synchronizacja tworzą osobne konteksty. Rotującego
-    // tokenu DPD nie można użyć jednocześnie w obu dla tego samego konta.
-    @ObservationIgnored private var dpdChecksInProgress = Set<String>()
+    @ObservationIgnored private var activity = RefreshActivity()
     @ObservationIgnored private var manualAttempts: [String: Date]
     @ObservationIgnored private var manualBaselines: Set<String>
     /// Paczki ręczne czekające na sprawdzenie przez stronę przewoźnika (poza zwykłym odświeżaniem).
@@ -219,7 +219,6 @@ public final class AppStore {
             state = decoded
         }
         config = state.config
-        syncStates = state.syncStates
         manualAttempts = state.manualAttempts
         manualBaselines = state.manualBaselines
         lastRefreshAt = state.lastRefreshAt
@@ -227,7 +226,13 @@ public final class AppStore {
             parcels = decoded
         } else {
             parcels = []
+            // A cursor is only valid with the parcel file it describes.
+            for id in state.syncStates.keys {
+                state.syncStates[id]?.incomingCheckpoint = nil
+                state.syncStates[id]?.outgoingCheckpoint = nil
+            }
         }
+        syncStates = state.syncStates
         if let data = deps.files.read(Self.logFile), let decoded = try? AppJSON.decode([SyncLogEntry].self, from: data) {
             log = decoded
         } else {
@@ -498,6 +503,8 @@ public final class AppStore {
         state.failureCount = 0
         state.nextAllowedAt = nil
         state.lastAttemptAt = nil
+        state.incomingCheckpoint = nil
+        state.outgoingCheckpoint = nil
         syncStates[account.id] = state
         let saved = account
         mutate { config, now in config.accounts.upsert(saved, at: now) }
@@ -891,9 +898,43 @@ public final class AppStore {
 
     // MARK: Odświeżanie
 
+    private func publishProgress() {
+        let progress = activity.progress
+        guard progress != refreshProgress else { return }
+        refreshProgress = progress
+        onRefreshProgress?(progress)
+    }
+
+    private func endRefresh(_ work: [RefreshWork]) {
+        activity.end(work)
+        publishProgress()
+    }
+
+    /// Pulling the list checks for changes. The separate single-account action
+    /// always starts from scratch, as does the first successful check after 24 h.
+    private func refreshPlan(for account: CarrierAccount, now: Date) -> AccountRefreshPlan {
+        guard let state = syncStates[account.id], state.hasBaseline else { return AccountRefreshPlan() }
+        var plan = AccountRefreshPlan()
+        if let checkpoint = state.incomingCheckpoint, checkpoint.usable(at: now) {
+            plan.incoming = checkpoint
+        }
+        if state.hasSentBaseline, let checkpoint = state.outgoingCheckpoint, checkpoint.usable(at: now) {
+            plan.outgoing = checkpoint
+        }
+        if account.carrier != .inpost {
+            for record in parcels where record.accountIDs == [account.id] && !record.isManual &&
+                record.parcel.status.isTerminal && record.parcel.terminalListDigest != nil {
+                if (record.parcel.isOutgoing ? plan.outgoing : plan.incoming) != nil {
+                    plan.previous[record.id] = record.parcel
+                }
+            }
+        }
+        return plan
+    }
+
     func isDue(_ account: CarrierAccount, reason: RefreshReason, now: Date) -> Bool {
         guard canUseAccount(account), account.isEnabled, account.state == .active,
-              !dpdChecksInProgress.contains(account.id) else { return false }
+              !activity.contains(.account(account.id)) else { return false }
         let state = syncStates[account.id] ?? AccountSyncState()
         if let next = state.nextAllowedAt, next > now, reason != .manual { return false }
         guard let last = state.lastAttemptAt else { return true }
@@ -912,7 +953,7 @@ public final class AppStore {
     func dueManualParcels(reason: RefreshReason, now: Date) -> [ManualParcel] {
         let interval: TimeInterval = reason == .manual ? 10 : 15 * 60
         return config.manual.items.filter { manual in
-            guard deps.engine.canTrack(manual, keys: apiKeys) else { return false }
+            guard !activity.contains(.manual(manual.id)), deps.engine.canTrack(manual, keys: apiKeys) else { return false }
             if let record = tracked(manual.id), record.parcel.status.isTerminal { return false }
             // Paczkę widoczną na koncie przewoźnika odświeża konto.
             if let record = tracked(manual.id), !record.accountIDs.isEmpty { return false }
@@ -957,30 +998,41 @@ public final class AppStore {
             return summary
         }
         isRefreshing = true
-        let dpdIDs = dueAccounts.filter { $0.carrier == .dpd }.map(\.id)
-        dpdChecksInProgress.formUnion(dpdIDs)
-        defer { dpdChecksInProgress.subtract(dpdIDs) }
+        let work = dueAccounts.map { RefreshWork.account($0.id) } + dueManual.map { RefreshWork.manual($0.id) }
+        activity.begin(work)
+        publishProgress()
+        defer { endRefresh(work); isRefreshing = false }
+        var plans: [String: AccountRefreshPlan] = [:]
         for account in dueAccounts {
+            plans[account.id] = refreshPlan(for: account, now: now)
             var state = syncStates[account.id] ?? AccountSyncState()
             state.lastAttemptAt = now
             syncStates[account.id] = state
         }
-        let report = await deps.engine.refresh(accounts: dueAccounts, manual: dueManual, keys: apiKeys)
+        let report = await deps.engine.refresh(accounts: dueAccounts, manual: dueManual, keys: apiKeys, plans: plans) { [weak self] task in
+            await self?.completeRefreshTask(task)
+        }
         summary = await apply(report)
-        isRefreshing = false
         return summary
+    }
+
+    private func completeRefreshTask(_ task: RefreshWork) {
+        activity.completed(task)
+        publishProgress()
     }
 
     /// Odświeża jedno konto od razu (po zalogowaniu).
     @discardableResult
     public func refreshAccount(_ id: String) async -> RefreshSummary {
         guard let account = account(id), canUseAccount(account), !isDemo else { return RefreshSummary() }
-        if account.carrier == .dpd, !dpdChecksInProgress.insert(id).inserted {
+        if activity.contains(.account(id)) {
             var skipped = RefreshSummary()
             skipped.skipped = true
             return skipped
         }
-        defer { if account.carrier == .dpd { dpdChecksInProgress.remove(id) } }
+        activity.begin([.account(id)])
+        publishProgress()
+        defer { endRefresh([.account(id)]) }
         var state = syncStates[id] ?? AccountSyncState()
         state.lastAttemptAt = deps.now()
         syncStates[id] = state
@@ -999,6 +1051,14 @@ public final class AppStore {
     @discardableResult
     public func refreshManualParcel(_ id: String) async -> RefreshSummary {
         guard let manual = manualParcel(id), !isDemo, deps.engine.canTrack(manual, keys: apiKeys) else { return RefreshSummary() }
+        guard !activity.contains(.manual(id)) else {
+            var skipped = RefreshSummary()
+            skipped.skipped = true
+            return skipped
+        }
+        activity.begin([.manual(id)])
+        publishProgress()
+        defer { endRefresh([.manual(id)]) }
         manualAttempts[id] = deps.now()
         let outcome = await deps.engine.track(manual, keys: apiKeys)
         let now = deps.now()
@@ -1022,9 +1082,11 @@ public final class AppStore {
         if let browserCurrentID {
             known.insert(browserCurrentID)
         }
-        for item in items where known.insert(item.id).inserted {
+        for item in items where known.insert(item.id).inserted && !activity.contains(.manual(item.id)) {
             browserQueue.append(item)
+            activity.begin([.manual(item.id)])
         }
+        publishProgress()
         guard browserTask == nil, !browserQueue.isEmpty else { return }
         browserTask = Task { [weak self] in
             await self?.runBrowserTracking()
@@ -1034,6 +1096,7 @@ public final class AppStore {
     private func runBrowserTracking() async {
         while !browserQueue.isEmpty {
             let queued = browserQueue.removeFirst()
+            defer { endRefresh([.manual(queued.id)]) }
             // Paczka mogła w międzyczasie zniknąć z listy albo dostać inny numer.
             guard let manual = manualParcel(queued.id) else { continue }
             browserCurrentID = manual.id
@@ -1058,6 +1121,13 @@ public final class AppStore {
         var fetches: [AccountFetch] = []
         var relogin: [CarrierAccount] = []
         var entries: [SyncLogEntry] = []
+        var partialEntry: [String: Int] = [:]
+
+        func counts(_ total: Int, sent: Int) -> String {
+            var message = Phrases.parcels(total - sent)
+            if sent > 0 { message += " · " + L("wysłane: \(sent)") }
+            return message
+        }
 
         for outcome in report.accounts {
             // Użytkownik mógł usunąć konto w trakcie pobierania paczek.
@@ -1068,22 +1138,24 @@ public final class AppStore {
             if let parcels = outcome.parcels {
                 fetches.append(AccountFetch(accountID: outcome.accountID, carrier: outcome.carrier, parcels: parcels,
                                             isBaseline: !state.hasBaseline, includesSent: outcome.includesSent,
-                                            isSentBaseline: !state.hasSentBaseline))
+                                            isSentBaseline: !state.hasSentBaseline,
+                                            incomingIsPartial: outcome.incomingIsPartial, sentIsPartial: outcome.sentIsPartial))
                 state.lastSuccessAt = now
                 state.lastError = nil
                 state.failureCount = 0
                 state.nextAllowedAt = nil
                 state.hasBaseline = true
+                state.incomingCheckpoint = outcome.incomingCheckpoint
                 if outcome.includesSent {
                     state.hasSentBaseline = true
+                    state.outgoingCheckpoint = outcome.outgoingCheckpoint
                 }
                 state.parcelCount = parcels.count
                 let sentCount = parcels.reduce(0) { $0 + ($1.isOutgoing ? 1 : 0) }
-                var message = Phrases.parcels(parcels.count - sentCount)
-                if sentCount > 0 {
-                    message += " · " + L("wysłane: \(sentCount)")
+                if outcome.incomingIsPartial || outcome.sentIsPartial || !outcome.includesSent {
+                    partialEntry[outcome.accountID] = entries.count
                 }
-                entries.append(SyncLogEntry(date: now, carrier: outcome.carrier, title: title, message: message,
+                entries.append(SyncLogEntry(date: now, carrier: outcome.carrier, title: title, message: counts(parcels.count, sent: sentCount),
                                             durationMs: outcome.durationMs))
                 if let sentError = outcome.sentErrorMessage {
                     entries.append(SyncLogEntry(date: now, carrier: outcome.carrier, title: title,
@@ -1129,6 +1201,12 @@ public final class AppStore {
         let merged = ParcelMerger.merge(existing: parcels, accounts: fetches, manual: manualFetches, now: now)
         let manualIDs = Set(config.manual.items.map(\.id))
         parcels = ParcelMerger.prune(merged.parcels, historyDays: settings.historyDays, manualIDs: manualIDs, now: now)
+        for (id, index) in partialEntry {
+            // A delta can legitimately be empty while the account still has many parcels.
+            let records = parcels.filter { $0.accountIDs.contains(id) }
+            syncStates[id]?.parcelCount = records.count
+            entries[index].message = counts(records.count, sent: records.filter { $0.parcel.isOutgoing }.count)
+        }
         reindex()
         summary.changes = merged.changes.count
         lastRefreshAt = now
@@ -1145,7 +1223,13 @@ public final class AppStore {
             appendLog(entry, save: false)
         }
         saveLog()
-        saveParcels()
+        if !saveParcels() {
+            // A failed write must never advance a persisted cursor past data lost on restart.
+            for id in syncStates.keys {
+                syncStates[id]?.incomingCheckpoint = nil
+                syncStates[id]?.outgoingCheckpoint = nil
+            }
+        }
         saveState()
         rebuild()
 
@@ -1426,11 +1510,13 @@ public final class AppStore {
         }
     }
 
-    private func saveParcels() {
-        guard !isDemo else { return }
-        if let data = try? AppJSON.encode(parcels) {
-            try? deps.files.write(Self.parcelsFile, data)
-        }
+    @discardableResult
+    private func saveParcels() -> Bool {
+        guard !isDemo else { return true }
+        do {
+            try deps.files.write(Self.parcelsFile, AppJSON.encode(parcels))
+            return true
+        } catch { return false }
     }
 
     private func saveDevice() {

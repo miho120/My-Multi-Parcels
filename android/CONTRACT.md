@@ -16,6 +16,15 @@ encrypts it with Android Keystore and writes it atomically under `noBackupFilesD
 before exposing the snapshot. Never log bridge messages. Use `export` for the
 separate configuration file compatible with iOS.
 
+## Live refresh progress
+
+While the parcel list, account list or carrier onboarding step is visible, Android
+can read `NativeBridge.refreshProgress()` on a separate worker. It returns a tiny
+UTF-8 object with `total`, `completed` and `accounts` (active account IDs), or
+`{}` when idle. One unit is an integration or a manually tracked parcel. This
+read uses an in-memory copy and does not send a request or consume alerts. It
+remains available between WebView handoffs. Do not store or log its contents.
+
 ## Snapshot
 
 Optional fields are marked with `?`. Arrays are marked with `[]`.

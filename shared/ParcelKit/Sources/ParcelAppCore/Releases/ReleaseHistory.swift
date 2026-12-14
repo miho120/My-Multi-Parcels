@@ -4,10 +4,16 @@ public enum ReleasePlatform: String, Sendable {
     case ios, android
 }
 
+/// Wspólny temat punktu. Każda platforma wyświetla własny symbol systemowy.
+public enum ReleaseIcon: String, Sendable, Hashable {
+    case parcel, scan, recipient, courier, pickup, reminder, sync, account, map, improvement
+}
+
 public struct AppRelease: Identifiable, Hashable, Sendable {
     public var id: String { version }
     public let version: String
     public let items: [String]
+    public let icons: [ReleaseIcon]
 }
 
 public struct ReleasePlan: Equatable, Sendable {
@@ -22,6 +28,7 @@ public struct ReleasePlan: Equatable, Sendable {
 struct CatalogRelease: Sendable {
     let version: String
     let platforms: [ReleasePlatform]
+    let icons: [ReleaseIcon]
     let notes: [String: [String]]
 }
 
@@ -63,7 +70,7 @@ public enum ReleaseHistory {
             guard entry.platforms.contains(platform), let number = MarketingVersion(entry.version),
                   number <= current, let notes = entry.notes[language.rawValue] ?? entry.notes["en"],
                   !notes.isEmpty else { return nil }
-            return (number, AppRelease(version: entry.version, items: notes))
+            return (number, AppRelease(version: entry.version, items: notes, icons: entry.icons))
         }.sorted { $0.0 > $1.0 }
         let all = history.map { $0.1 }
         // Przed 1.0.1 nie zapisywaliśmy wersji. Samo przywrócenie paczek z chmury

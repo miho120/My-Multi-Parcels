@@ -22,7 +22,7 @@ class CatalogTests(unittest.TestCase):
 
     def draft(self, version, platforms):
         file = self.root / "draft.json"
-        content = dict(version=version, platforms=platforms,
+        content = dict(version=version, platforms=platforms, icons=["parcel"],
                        notes={lang: ['Otwórz "Paczki".'] for lang in history.LANGUAGES})
         file.write_text(json.dumps(content))
         return file
@@ -46,6 +46,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual([entry["version"] for entry in entries], ["1.10", "1.2", "1.2", "1.0"])
         source = (self.root / history.OUTPUT).read_text()
         self.assertIn(r'\"Paczki\"', source)
+        self.assertIn("icons: [.parcel]", source)
         self.assertEqual(source, history.render(entries))
         self.assertFalse(history.plan(entries, history.installed_versions(self.root)))
 
@@ -60,6 +61,16 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             history.install(self.root, draft)
         self.assertEqual(history.installed_versions(self.root)["android"], "1.0")
+
+    def test_rejects_unknown_or_misaligned_icons_before_rendering_swift(self):
+        draft = self.draft("1.1", ["ios"])
+        entry = json.loads(draft.read_text())
+        for icons in [None, [], "parcel", ["unknown"], ["scan", "recipient"], [{}], ["scan], notes: []"]]:
+            with self.subTest(icons=icons), self.assertRaises(ValueError):
+                history.validate(dict(entry, icons=icons))
+        entry["notes"]["en"].append("Second item")
+        with self.assertRaises(ValueError):
+            history.validate(entry)
 
 
 if __name__ == "__main__":

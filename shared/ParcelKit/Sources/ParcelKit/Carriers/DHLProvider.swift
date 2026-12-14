@@ -351,34 +351,32 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
         }
 
         // Lista nie zawiera punktu odbioru ani kodu — bez szczegółów karta paczki byłaby prawie pusta.
-        let results = await Concurrency.map(shipments, limit: Self.detailConcurrency) { item -> Result<JSONValue, CarrierError> in
-            do {
-                return .success(try await self.withDetails(item, tab: tab, context))
-            } catch let error as CarrierError where error.requiresLogin {
-                return .failure(error)
-            } catch {
-                // Nieudany szczegół nie psuje całości — zostaje wpis z listy.
-                return .success(item)
-            }
-        }
-        try Task.checkCancellation()
-        await persistCookies(context)
-
         let now = context.now()
         let outgoing = tab == Self.sentTab
-        return try results.compactMap { Self.parcel(from: try $0.get(), now: now, outgoing: outgoing) }
+        do {
+            let parcels = try await context.fetchingDetails(shipments, limit: Self.detailConcurrency, parse: {
+                Self.parcel(from: $0, now: now, outgoing: outgoing)
+            }) { item in
+                try await self.withDetails(item, tab: tab, context)
+            }
+            await persistCookies(context)
+            return parcels
+        } catch {
+            if !Task.isCancelled { await persistCookies(context) }
+            throw error
+        }
     }
 
     /// Szczegóły przesyłki nałożone na wpis z listy. Punkt końcowy przyjmuje tylko POST (GET → 405).
-    private func withDetails(_ item: JSONValue, tab: String, _ context: ProviderContext) async throws -> JSONValue {
-        guard let number = item["shipmentNumber"].text else { return item }
+    private func withDetails(_ item: JSONValue, tab: String, _ context: ProviderContext) async throws -> JSONValue? {
+        guard let number = item["shipmentNumber"].text else { return nil }
         // Strona dopisuje zakładkę także dla odbieranych; tam zostaje sprawdzony adres bez parametru.
         let suffix = tab == Self.incomingTab ? "" : "?tab=\(tab)"
         let response = try await authorized(context) { token in
             try Self.request("POST", "user/shipment/v2/details/\(FormEncoding.escape(number))\(suffix)", body: [:], token: token)
         }
-        guard response.isSuccess else { return item }
-        guard let detail = Self.detailObject(in: response.jsonOrNull, number: number) else { return item }
+        guard response.isSuccess, let detail = Self.detailObject(in: response.jsonOrNull, number: number),
+              detail.object?.isEmpty == false else { return nil }
         return item.merging(detail)
     }
 

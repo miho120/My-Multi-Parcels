@@ -7,7 +7,7 @@ import Testing
                       platform: ReleasePlatform = .ios, language: AppLanguage = .pl) -> ReleasePlan {
         let data = ["2.0", "1.0", "1.10", "1.9.1", "1.9"].map { version in
             CatalogRelease(version: version, platforms: version == "1.9.1" ? [.ios] : [.ios, .android],
-                           notes: ["pl": ["PL"], "en": ["EN"]])
+                           icons: [.improvement], notes: ["pl": ["PL"], "en": ["EN"]])
         }
         return ReleaseHistory.plan(currentVersion: current, lastSeenVersion: previous, wasOnboarded: didOnboard,
                                    platform: platform, language: language, catalog: data)
@@ -27,6 +27,7 @@ import Testing
         #expect(ios.versionToRemember == "1.10")
         #expect(plan("1.10", "1.9", platform: .android).updates.map(\.version) == ["1.10"])
         #expect(plan("1.10", "1.9", language: .uk).updates.first?.items == ["EN"])
+        #expect(plan("1.10", "1.9", language: .uk).updates.first?.icons == [.improvement])
     }
 
     @Test func repeatedBuildAndDowngradeNeverShowOrResetHistory() {
@@ -48,6 +49,9 @@ import Testing
                 #expect(history.all.map(\.version) == ["1.0.1", "1.0"])
                 #expect(history.updates.map(\.version) == ["1.0.1"])
                 #expect(history.updates.first?.items.count == 4)
+                #expect(history.updates.first?.icons == [.pickup, .scan, .recipient, .courier])
+                #expect(history.all.last?.icons == [.account, .reminder])
+                #expect(history.all.allSatisfy { $0.items.count == $0.icons.count })
             }
         }
     }

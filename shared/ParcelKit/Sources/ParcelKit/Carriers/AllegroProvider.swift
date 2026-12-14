@@ -115,36 +115,76 @@ public struct AllegroProvider: CookieLoginProvider {
         ], cookie: cookie, context)
         try Self.requireSuccess(response)
         let json = try response.json()
-        guard json.object != nil else {
+        // Brak listy nie potwierdza usunięcia zamówień z konta.
+        guard case .array(let groups) = json["orderGroups"], groups.allSatisfy({ group in
+            guard case .array(let items) = group["myorders"] else { return false }
+            return items.allSatisfy { $0["id"].text?.nilIfBlank != nil }
+        }) else {
             throw CarrierError.unexpectedResponse(L("lista zamówień Allegro ma nieznany kształt"))
         }
         let now = context.now()
         let orders = Self.orders(from: json).filter { !Self.isStale($0, now: now) }
-
-        let results = await Concurrency.map(orders, limit: Self.detailConcurrency) { order -> Result<Order, CarrierError> in
-            guard Self.needsDetails(order, now: now) else { return .success(order) }
-            do {
-                let details = try await self.get("/myorder-api/myorders/\(FormEncoding.escape(order.id))", version: 3,
-                                                 cookie: cookie, context)
-                guard details.isSuccess else { return .success(order) }
-                return .success(Self.merging(order, details: details.jsonOrNull))
-            } catch let error as CarrierError where error.requiresLogin {
-                return .failure(error)
-            } catch {
-                // Nieudany szczegół nie psuje całości — zostaje wpis z listy.
-                return .success(order)
+        // Różne grupy mogą zawierać ten sam identyfikator zamówienia z różnymi listami paczek.
+        // Pobieramy szczegóły raz na identyfikator, ale zachowujemy wszystkie przesyłki z listy.
+        let groupsByID = Dictionary(grouping: orders, by: \.id)
+        var verified: [String: [Parcel]] = [:]
+        var requested = Set<String>()
+        let ids = orders.compactMap { order -> String? in
+            guard Self.needsDetails(order, now: now), requested.insert(order.id).inserted else { return nil }
+            if groupsByID[order.id]?.count == 1, let digest = order.splitDigest {
+                let matches = order.waybills.compactMap { bill in
+                    context.previousParcels[Parcel.makeID(carrier: Self.carrier(for: bill), number: bill.number)]
+                }
+                if matches.count == order.waybills.count, matches.allSatisfy({
+                    $0.status == .delivered && !$0.isOutgoing && !$0.archivedByCarrier && $0.terminalListDigest == digest
+                }) {
+                    verified[order.id] = matches
+                    return nil
+                }
             }
+            return order.id
         }
+        let details = try await fetchDetails(ids, cookie: cookie, context)
         try Task.checkCancellation()
 
         var seen = Set<String>()
         var parcels: [Parcel] = []
-        for result in results {
-            for parcel in Self.parcels(from: try result.get()) where seen.insert(parcel.id).inserted {
+        for order in orders {
+            let merged = details[order.id].map { Self.merging(order, details: $0) } ?? order
+            let shipments = verified[order.id] ?? Self.parcels(from: merged)
+            for parcel in shipments where seen.insert(parcel.id).inserted {
                 parcels.append(parcel)
             }
         }
         return parcels
+    }
+
+    /// Odmowa dostępu albo limit żądań zatrzymuje kolejkę. Następną próbę zaplanuje aplikacja.
+    private func fetchDetails(_ ids: [String], cookie: String, _ context: ProviderContext) async throws -> [String: JSONValue] {
+        try await withThrowingTaskGroup(of: (String, JSONValue).self) { group in
+            var results: [String: JSONValue] = [:]
+            for (index, id) in ids.enumerated() {
+                if index >= Self.detailConcurrency, let (key, value) = try await group.next() {
+                    results[key] = value
+                }
+                try Task.checkCancellation()
+                group.addTask {
+                    do {
+                        let response = try await self.get("/myorder-api/myorders/\(FormEncoding.escape(id))", version: 3,
+                                                          cookie: cookie, context)
+                        if response.status == 429 { throw CarrierError.rateLimited }
+                        return (id, response.isSuccess ? response.jsonOrNull : .null)
+                    } catch let error as CarrierError where error.requiresLogin || error == .rateLimited {
+                        throw error
+                    } catch {
+                        // Awaria pojedynczego szczegółu nie pozbawia użytkownika wpisu z listy.
+                        return (id, .null)
+                    }
+                }
+            }
+            for try await (key, value) in group { results[key] = value }
+            return results
+        }
     }
 
     // MARK: Model pośredni
@@ -176,6 +216,7 @@ public struct AllegroProvider: CookieLoginProvider {
         var recipient: String?
         var recipientPhone: String?
         var destinationCity: String?
+        var splitDigest: String?
 
         var isCancelled: Bool { status == "ORDER_CANCELLED" }
 
@@ -222,6 +263,8 @@ public struct AllegroProvider: CookieLoginProvider {
                                                 postalCode: point.at("address.code").text, city: point.at("address.city").text)
                     pickupPoint = candidate.isEmpty ? nil : candidate
                 }
+                let split = status?.uppercased() == "DELIVERED" && waybills.count >= 2 &&
+                    waybills.count == delivery.at("waybillsData.waybills").array.count
                 result.append(Order(
                     id: id,
                     status: status?.uppercased(),
@@ -233,7 +276,8 @@ public struct AllegroProvider: CookieLoginProvider {
                     deliveryName: delivery["name"].text,
                     pickupPoint: pickupPoint,
                     waybills: waybills,
-                    recipient: delivery["address"].recipientNameParts
+                    recipient: delivery["address"].recipientNameParts,
+                    splitDigest: split ? Hex.encode(SHA256.hash(item.serialized())) : nil
                 ))
             }
         }
@@ -264,6 +308,7 @@ public struct AllegroProvider: CookieLoginProvider {
         merged.destinationCity = address["city"].text?.nilIfBlank
 
         let timelines = item["timelines"].array.filter { $0.object != nil }
+        if item["timelines"].array.count != order.waybills.count { merged.splitDigest = nil }
         guard let first = timelines.first else { return merged }
         merged.estimate = estimate(first)
 
@@ -330,11 +375,14 @@ public struct AllegroProvider: CookieLoginProvider {
             return [parcel]
         }
         let single = order.waybills.count == 1
+        // Sam status zamówienia bywa mylący. Potwierdzenie musi pochodzić z osi czasu każdego numeru.
+        let digest = order.waybills.allSatisfy { $0.status == "DELIVERED" } ? order.splitDigest : nil
         return order.waybills.enumerated().map { index, waybill in
             let raw = order.isCancelled ? order.status : (waybill.status ?? order.status)
             let carrier = Self.carrier(for: waybill)
             var parcel = Parcel(carrier: carrier, trackingNumber: waybill.number, status: normalize(raw))
             fill(&parcel, order: order, waybill: waybill)
+            parcel.terminalListDigest = digest
             if !single, let title = parcel.carrierTitle {
                 parcel.carrierTitle = L("\(title) (paczka \(index + 1) z \(order.waybills.count))")
             }

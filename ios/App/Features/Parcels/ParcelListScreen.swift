@@ -30,6 +30,7 @@ struct ParcelListScreen: View {
     @Environment(AppRouter.self) private var router
     @Environment(\.motionEnabled) private var motionEnabled
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Namespace private var zoomNamespace
     @State private var searchText: String = ""
@@ -128,6 +129,8 @@ struct ParcelListScreen: View {
     // MARK: Lista
 
     private var hasFilters: Bool { !store.parcels.isEmpty || !store.profiles.isEmpty }
+    private var showsRefresh: Bool { refresher.isRefreshing || store.isRefreshing || store.refreshProgress != nil }
+    private var pinRefresh: Bool { !typeSize.isAccessibilitySize && verticalSizeClass != .compact }
 
     private func listContent(isWide: Bool) -> some View {
         List {
@@ -136,7 +139,7 @@ struct ParcelListScreen: View {
                 FilterChipsBar()
                     .dsListRow()
             }
-            if refresher.isRefreshing {
+            if showsRefresh && !pinRefresh {
                 PullRefreshRow()
                     .dsListRow()
             }
@@ -144,7 +147,7 @@ struct ParcelListScreen: View {
                 LoginNeededBanner()
                     .dsListRow()
             }
-            if store.snapshot.isEmpty {
+            if store.snapshot.isEmpty && !showsRefresh {
                 EmptyParcelsView()
                     .dsListRow()
             }
@@ -183,6 +186,9 @@ struct ParcelListScreen: View {
                 // Przy pierwszym uruchomieniu (bez paczek i numerów) filtry nie mają czego filtrować.
                 if hasFilters && !typeSize.isAccessibilitySize {
                     FilterChipsBar()
+                }
+                if showsRefresh && pinRefresh {
+                    PullRefreshRow()
                 }
             }
             .frame(maxWidth: .infinity)
@@ -315,18 +321,19 @@ struct ParcelListScreen: View {
         }
         // Dotknięcie stopki sprawdza paczki od razu — także jako czynność VoiceOver,
         // bo własny gest nie ma systemowego odpowiednika dla czytnika ekranu.
-        Button {
-            refresher.start(animated: motionEnabled) {
-                await refreshNow()
+        if !showsRefresh {
+            Button {
+                refresher.start(animated: motionEnabled) {
+                    await refreshNow()
+                }
+            } label: {
+                RefreshStatusLine()
+                    .contentShape(Rectangle())
             }
-        } label: {
-            RefreshStatusLine()
-                .contentShape(Rectangle())
+            .buttonStyle(.plain)
+            .accessibilityInputLabels([Text(L("Odśwież"))])
+            .accessibilityHint(Text(L("Sprawdza paczki teraz")))
         }
-        .buttonStyle(.plain)
-        .accessibilityInputLabels([Text(L("Odśwież"))])
-        .accessibilityHint(Text(L("Sprawdza paczki teraz")))
-        .disabled(refresher.isRefreshing || store.isRefreshing)
     }
 
     // MARK: Pasek narzędzi
@@ -428,11 +435,7 @@ struct RefreshStatusLine: View {
 
     var body: some View {
         HStack(spacing: 6) {
-            if store.isRefreshing {
-                ProgressView()
-                    .controlSize(.small)
-                Text(L("Sprawdzam paczki…"))
-            } else if let date = store.lastRefreshAt {
+            if let date = store.lastRefreshAt {
                 TimelineView(.periodic(from: Date(), by: 30)) { context in
                     Text(L("Sprawdzono \(DayFormatter().ago(date, now: context.date))"))
                 }

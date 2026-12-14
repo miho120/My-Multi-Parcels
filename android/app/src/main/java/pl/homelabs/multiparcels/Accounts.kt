@@ -43,6 +43,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
 import androidx.core.graphics.toColorInt
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.json.JSONObject
 
 private val profileColors = listOf(
@@ -66,6 +67,7 @@ internal fun JSONObject.formattedPhone() = optString("phone").chunked(3).joinToS
 
 @Composable
 fun AccountsScreen(vm: ParcelViewModel) {
+    val progress by vm.app.refreshProgress.collectAsStateWithLifecycle(initialValue = null)
     val profiles = vm.snapshot.objects("profiles")
     val accounts = vm.snapshot.objects("accounts").groupBy { it.optString("profileID") }
     val needsPro = !vm.snapshot.optBoolean("canAddProfile", profiles.isEmpty())
@@ -132,7 +134,7 @@ fun AccountsScreen(vm: ParcelViewModel) {
                 val integrations = accounts[id].orEmpty()
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
                     ProfileCard(
-                        vm, profile, integrations,
+                        vm, profile, integrations, progress?.activeAccounts.orEmpty(),
                         edit = { editor = id }, connect = {
                             if (profile.optBoolean("canAddIntegration")) connecting = id else vm.pro()
                         }
@@ -165,6 +167,7 @@ fun AccountsScreen(vm: ParcelViewModel) {
 @Composable
 private fun ProfileCard(
     vm: ParcelViewModel, profile: JSONObject, integrations: List<JSONObject>,
+    activeAccounts: Set<String>,
     edit: () -> Unit, connect: () -> Unit
 ) {
     val id = profile.getString("id")
@@ -198,7 +201,7 @@ private fun ProfileCard(
                 }, modifier = Modifier.semantics { contentDescription = switchLabel })
             }
             integrations.forEach { account ->
-                IntegrationRow(vm, profile, account)
+                IntegrationRow(vm, profile, account, account.getString("id") in activeAccounts)
             }
             if (availableCarriers(integrations).isNotEmpty()) {
                 val title = if (integrations.isEmpty()) t("Zaloguj do przewoźnika", "Log in to carrier")
@@ -236,7 +239,7 @@ private fun AccountProLabel() {
 }
 
 @Composable
-private fun IntegrationRow(vm: ParcelViewModel, profile: JSONObject, account: JSONObject) {
+private fun IntegrationRow(vm: ParcelViewModel, profile: JSONObject, account: JSONObject, checking: Boolean) {
     val id = account.getString("id")
     val carrier = account.getString("carrier")
     val name = carrierName(carrier)
@@ -246,7 +249,7 @@ private fun IntegrationRow(vm: ParcelViewModel, profile: JSONObject, account: JS
     val needsLogin = account.optString("state") == "needsLogin"
     val error = account.optString("lastError")
     val large = LocalDensity.current.fontScale >= 1.4f
-    val status = account.optString("statusText")
+    val status = if (checking) t("Sprawdzam paczki…", "Checking parcels…") else account.optString("statusText")
     var login by remember(id) { mutableStateOf(false) }
     var menu by remember(id) { mutableStateOf(false) }
     var deleting by remember(id) { mutableStateOf(false) }
@@ -265,14 +268,18 @@ private fun IntegrationRow(vm: ParcelViewModel, profile: JSONObject, account: JS
                 Column(Modifier.weight(1f)) {
                     Text(name, style = MaterialTheme.typography.titleMedium)
                     Text(status, style = MaterialTheme.typography.bodySmall, color =
-                        if (allowed && enabled && (needsLogin || error.isNotBlank())) colors.error
+                        if (checking) colors.primary
+                        else if (allowed && enabled && (needsLogin || error.isNotBlank())) colors.error
                         else colors.onSurfaceVariant)
                 }
+                if (checking) CircularProgressIndicator(
+                    modifier = Modifier.size(18.dp).clearAndSetSemantics {}, strokeWidth = 2.dp
+                )
                 Box {
                     Icon(Icons.Rounded.MoreVert, null, tint = colors.onSurfaceVariant)
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         if (allowed) {
-                            DropdownMenuItem(text = { Text(t("Sprawdź teraz", "Check now")) },
+                            DropdownMenuItem(text = { Text(t("Sprawdź teraz", "Check now")) }, enabled = !checking,
                                 onClick = { menu = false; vm.send("refreshAccount", "id" to id) })
                             DropdownMenuItem(text = { Text(t("Zaloguj ponownie", "Log in again")) },
                                 onClick = { menu = false; login = true })
@@ -295,11 +302,11 @@ private fun IntegrationRow(vm: ParcelViewModel, profile: JSONObject, account: JS
             if (!allowed) {
                 TextButton(onClick = { vm.pro() }, modifier = Modifier.heightIn(min = 48.dp)
                     .semantics { contentDescription = "Pro · $name · $profileName" }) { AccountProLabel() }
-            } else if (needsLogin && !large) {
+            } else if (!checking && needsLogin && !large) {
                 LoginButton(name, profileName) { login = true }
             }
         }
-        if (needsLogin && allowed && large) LoginButton(name, profileName) { login = true }
+        if (!checking && needsLogin && allowed && large) LoginButton(name, profileName) { login = true }
     }
     if (login) CarrierLogin(vm, profile, carrier, id) { login = false }
     if (deleting) AccountRemovalDialog(t("Wyloguj i usuń konto", "Log out and remove account"),

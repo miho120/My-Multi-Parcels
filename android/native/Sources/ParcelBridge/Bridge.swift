@@ -16,6 +16,35 @@ public func parcelRequest(_ input: UnsafePointer<CChar>) -> UnsafeMutablePointer
     return strdup(reply.wait())
 }
 
+/// This read bypasses both the request gate and the Swift actor. It never starts
+/// a sync, rebuilds a snapshot, drains notifications or reads the encrypted vault.
+@_cdecl("parcel_refresh_progress")
+public func parcelRefreshProgress() -> UnsafeMutablePointer<CChar>? {
+    strdup(AndroidRefreshProgress.shared.read())
+}
+
+/// Serialize only when the engine reports a change. A reader gets just counts
+/// and opaque account IDs, never phone numbers, parcel contents or credentials.
+final class AndroidRefreshProgress: @unchecked Sendable {
+    static let shared = AndroidRefreshProgress()
+    private let lock = NSLock()
+    private var value = "{}"
+
+    func update(_ progress: RefreshProgress?) {
+        var json = "{}"
+        if let progress, progress.totalCount > 0 {
+            let fields: Object = ["total": progress.totalCount, "completed": progress.completedCount,
+                                  "accounts": progress.activeAccountIDs.sorted()]
+            if let bytes = try? JSONSerialization.data(withJSONObject: fields) {
+                json = String(decoding: bytes, as: UTF8.self)
+            }
+        }
+        lock.withLock { value = json }
+    }
+
+    func read() -> String { lock.withLock { value } }
+}
+
 private final class Reply: @unchecked Sendable {
     private let semaphore = DispatchSemaphore(value: 0)
     private var value = ""
@@ -54,16 +83,38 @@ enum BridgeError: Error {
 /// separate. AppStore.demo() uses its own in-memory stores and offline transport.
 @ParcelStoreActor
 final class AndroidSession {
-    static let shared = AndroidSession()
+    static let shared = AndroidSession(progress: .shared)
 
     private let transport: HTTPTransport
-    private var live: AndroidStore?
-
-    init(transport: HTTPTransport = AndroidHTTPS()) {
-        self.transport = transport
+    let progress: AndroidRefreshProgress
+    private var live: AndroidStore? {
+        didSet {
+            oldValue?.store.onRefreshProgress = nil
+            bindProgress()
+        }
     }
 
-    private var demo: AppStore?
+    init(transport: HTTPTransport = AndroidHTTPS(), progress: AndroidRefreshProgress = AndroidRefreshProgress()) {
+        self.transport = transport
+        self.progress = progress
+    }
+
+    private var demo: AppStore? {
+        didSet {
+            oldValue?.onRefreshProgress = nil
+            bindProgress()
+        }
+    }
+
+    // A WebView handoff can span several requests. Keep the observer for the
+    // session, detaching it on erase, replacement or transition to demo.
+    private func bindProgress() {
+        live?.store.onRefreshProgress = nil
+        let store = demo ?? live?.store
+        progress.update(store?.refreshProgress)
+        store?.onRefreshProgress = { [progress] in progress.update($0) }
+    }
+
     var pending: (id: String, login: PendingLogin)?
     var locker: RemoteOpenFlow?
     var demoBrightness = false

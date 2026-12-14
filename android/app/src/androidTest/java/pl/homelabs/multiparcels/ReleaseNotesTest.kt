@@ -22,12 +22,21 @@ class ReleaseNotesTest {
     private val prefs = InstrumentationRegistry.getInstrumentation().targetContext
         .getSharedPreferences("release-tests", 0)
     private val marker = "lastSeenMarketingVersion"
-    private val latest = Release("1.2", listOf("New feature", "Another change"))
+    private val latest = Release("1.2", listOf("New feature", "Another change"), listOf("scan", "courier"))
     private val skipped = Release("1.1", listOf("Previous feature"))
     private val first = Release("1.0", listOf("Original release"))
     private val plan = ReleaseCatalog(language, listOf(latest, skipped, first), listOf(latest, skipped), latest.version)
 
     @Before @After fun reset() { prefs.edit().clear().apply() }
+
+    @Test fun releaseIconsUseSystemSymbolsAndHandleMissingOrUnknownKeys() {
+        val names = listOf("parcel", "scan", "recipient", "courier", "pickup", "reminder",
+            "sync", "account", "map", "improvement")
+        val release = Release("1.0", names, names)
+        assertEquals(names.size, names.indices.map { release.icon(it).name }.toSet().size)
+        assertEquals(release.icon(9), first.icon(0))
+        assertEquals(first.icon(0), first.copy(icons = listOf("unknown")).icon(0))
+    }
 
     @Test fun onlyUpdatesAreShownAndMarkedAfterBecomingVisible() {
         prefs.edit().putBoolean("onboarded", true).putString(marker, "1.0").apply()

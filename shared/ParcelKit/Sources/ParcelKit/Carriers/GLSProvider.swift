@@ -390,23 +390,13 @@ public struct GLSProvider: WebLoginProvider {
             guard Self.hasMorePages(json, page: page, itemCount: pageItems.count) else { break }
         }
 
-        let results = await Concurrency.map(items, limit: Self.detailConcurrency) { item -> Result<JSONValue, CarrierError> in
-            do {
-                return .success(try await self.withDetails(item, context))
-            } catch let error as CarrierError where error.requiresLogin {
-                return .failure(error)
-            } catch {
-                // Nieudany szczegół nie psuje całości — zostaje wpis z listy.
-                return .success(item)
-            }
+        let results = try await context.fetchingDetails(items, limit: Self.detailConcurrency, parse: {
+            Self.parcel(from: $0)
+        }) { item in
+            try await self.withDetails(item, context)
         }
-        try Task.checkCancellation()
-
         var seen = Set<String>()
-        return try results.compactMap { result -> Parcel? in
-            guard let parcel = Self.parcel(from: try result.get()), seen.insert(parcel.id).inserted else { return nil }
-            return parcel
-        }
+        return results.filter { seen.insert($0.id).inserted }
     }
 
     /// Jedna strona zwykle wystarcza; kolejne tylko wtedy, gdy odpowiedź wprost mówi, że są.
@@ -422,11 +412,13 @@ public struct GLSProvider: WebLoginProvider {
     }
 
     /// Szczegóły przesyłki (`trackingShipment` i pola obok niego) nałożone na wpis z listy.
-    private func withDetails(_ item: JSONValue, _ context: ProviderContext) async throws -> JSONValue {
-        guard let uid = item["trackingUid"].text else { return item }
+    private func withDetails(_ item: JSONValue, _ context: ProviderContext) async throws -> JSONValue? {
+        guard let uid = item["trackingUid"].text else { return nil }
         let response = try await call("GET", "\(Self.trackingShipmentURL)/details/\(FormEncoding.escape(uid))?archive=false", context)
-        guard response.isSuccess else { return item }
-        return Self.merge(item: item, detail: response.jsonOrNull)
+        guard response.isSuccess else { return nil }
+        let detail = response.jsonOrNull
+        guard detail.object?.isEmpty == false else { return nil }
+        return Self.merge(item: item, detail: detail)
     }
 
     static func merge(item: JSONValue, detail: JSONValue) -> JSONValue {

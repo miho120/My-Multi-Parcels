@@ -242,6 +242,86 @@ private func stubOrders(_ transport: FakeTransport) {
         #expect(parcels.first { $0.id == "allegro:AD00ZX9KQ1" }?.status == .delivered)
     }
 
+    @Test func repeatedOrderIDFetchesDetailsOncePerSyncAndKeepsAllWaybills() async throws {
+        let transport = FakeTransport()
+        transport.on("GET", ordersPath, body: """
+        {"orderGroups":[
+          {"myorders":[{"id":"o1","delivery":{"status":"SENT","waybillsData":{"waybills":[{"waybillId":"BOX1"}]}}}]},
+          {"myorders":[{"id":"o1","delivery":{"status":"SENT","waybillsData":{"waybills":[{"waybillId":"BOX2"}]}}}]}
+        ]}
+        """)
+        transport.on("GET", "/myorders/o1", body: """
+        {"myorders":[{"id":"o1","timelines":[{"waybillId":"BOX3","status":"IN_TRANSIT"}]}]}
+        """)
+        let context = makeContext(transport, secrets: secrets(), now: now)
+        for round in 1...2 {
+            let parcels = try await provider.fetchParcels(context)
+            #expect(parcels.map(\.trackingNumber).sorted() == ["BOX1", "BOX2", "BOX3"])
+            #expect(transport.requests(containing: "/myorders/o1").count == round)
+        }
+    }
+
+    @Test func splitCacheRequiresIdenticalOrderAndEveryWaybillConfirmed() async throws {
+        let transport = FakeTransport()
+        let list = """
+        {"orderGroups":[{"myorders":[{"id":"o1","orderDate":"2027-01-10T12:00:00Z",
+          "delivery":{"status":"DELIVERED","waybillsData":{"waybills":[{"waybillId":"BOX1"},{"waybillId":"BOX2"}]}}}]}]}
+        """
+        let delivered = """
+        {"myorders":[{"id":"o1","timelines":[{"waybillId":"BOX1","status":"DELIVERED"},
+                                              {"waybillId":"BOX2","status":"DELIVERED"}]}]}
+        """
+        transport.on("GET", ordersPath, body: list)
+        transport.on("GET", "/myorders/o1", body: delivered)
+        func fetch(with parcels: [Parcel] = []) async throws -> [Parcel] {
+            let context = ProviderContext(http: HTTPSession(transport: transport), secrets: SecretsBox(secrets()),
+                login: "konto", previousParcels: Dictionary(uniqueKeysWithValues: parcels.map { ($0.id, $0) }), now: { now })
+            return try await provider.fetchParcels(context)
+        }
+        let first = try await fetch()
+        #expect(first.count == 2)
+        let second = try await fetch(with: first)
+        #expect(first == second)
+        #expect(transport.requests(containing: "/myorders/o1").count == 1)
+
+        _ = try await fetch(with: Array(first.prefix(1)))
+        _ = try await fetch()
+        #expect(transport.requests(containing: "/myorders/o1").count == 3)
+        transport.on("GET", ordersPath, body: list.replacingOccurrences(of: "o1", with: "o2"))
+        transport.on("GET", "/myorders/o2", body: """
+        {"myorders":[{"id":"o2","timelines":[{"waybillId":"BOX1","status":"DELIVERED"},
+          {"waybillId":"BOX2","status":"DELIVERED"},{"waybillId":"BOX3","status":"IN_TRANSIT"}]}]}
+        """)
+        let changed = try await fetch(with: first)
+        #expect(changed.last?.status == .inTransit)
+        let rechecked = try await fetch(with: changed)
+        #expect(rechecked.count == 3)
+        #expect(transport.requests(containing: "/myorders/o2").count == 2)
+    }
+
+    @Test func rateLimitOnDetailsStopsFurtherBatches() async {
+        let transport = FakeTransport()
+        let rows = (1...15).map { #"{"id":"o\#($0)","delivery":{"status":"SENT"}}"# }.joined(separator: ",")
+        transport.on("GET", ordersPath, body: #"{"orderGroups":[{"myorders":[\#(rows)]}]}"#)
+        transport.on("GET", "/myorders/o", status: 429, body: "{}")
+        await #expect(throws: CarrierError.rateLimited) {
+            try await provider.fetchParcels(makeContext(transport, secrets: secrets(), now: now))
+        }
+        let count = transport.requests(containing: "/myorders/o").count
+        #expect(count > 0 && count <= AllegroProvider.detailConcurrency)
+    }
+
+    @Test func missingOrdersAreNotAnEmptyAccount() async throws {
+        let transport = FakeTransport()
+        let context = makeContext(transport, secrets: secrets(), now: now)
+        for malformed in ["{}", #"{"orderGroups":[{}]}"#, #"{"orderGroups":[{"myorders":[{}]}]}"#] {
+            transport.on("GET", ordersPath, body: malformed)
+            await #expect(throws: CarrierError.self) { try await provider.fetchParcels(context) }
+        }
+        transport.on("GET", ordersPath, body: #"{"orderGroups":[]}"#)
+        #expect(try await provider.fetchParcels(context).isEmpty)
+    }
+
     @Test func expiredSessionNeedsLogin() async {
         let transport = FakeTransport()
         transport.on("GET", ordersPath, status: 401, body: "{}")

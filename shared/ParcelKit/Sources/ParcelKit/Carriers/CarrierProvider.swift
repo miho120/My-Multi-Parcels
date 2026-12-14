@@ -83,12 +83,16 @@ public struct ProviderContext: Sendable {
     public let now: @Sendable () -> Date
     /// 9-cyfrowy numer telefonu konta (albo e-mail dla Pocztex).
     public let login: String
+    /// Only records previously returned by this account. Empty on a full sync.
+    public let previousParcels: [String: Parcel]
 
-    public init(http: HTTPSession, secrets: SecretsBox, login: String, random: RandomSource = SystemRandomSource(),
+    public init(http: HTTPSession, secrets: SecretsBox, login: String, previousParcels: [String: Parcel] = [:],
+                random: RandomSource = SystemRandomSource(),
                 now: @escaping @Sendable () -> Date = { Date() }) {
         self.http = http
         self.secrets = secrets
         self.login = login
+        self.previousParcels = previousParcels
         self.random = random
         self.now = now
     }

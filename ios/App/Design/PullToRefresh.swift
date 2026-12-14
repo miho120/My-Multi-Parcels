@@ -1,5 +1,6 @@
 import SwiftUI
 import ParcelKit
+import ParcelAppCore
 
 // Własne „pociągnij, aby odświeżyć” dla listy paczek.
 //
@@ -147,13 +148,75 @@ private struct PullRefreshRing: View {
     }
 }
 
-/// Wiersz na górze listy widoczny w czasie odświeżania.
-struct PullRefreshRow: View {
+/// Tekst obok znaku pozostaje czytelny również przy ograniczonym ruchu.
+struct ParcelRefreshIndicator: View {
+    @Environment(\.motionEnabled) private var motionEnabled
+
     var body: some View {
-        ProgressView()
-            .frame(maxWidth: .infinity)
-            .padding(.top, 14)
-            .padding(.bottom, 6)
-            .accessibilityLabel(Text(L("Sprawdzam paczki")))
+        Group {
+            if motionEnabled {
+                ProgressView()
+                    .controlSize(.small)
+                    .tint(DS.accent)
+            } else {
+                Image(systemName: "arrow.triangle.2.circlepath")
+                    .font(DSFont.secondaryStrong)
+                    .foregroundStyle(DS.accent)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// Sprawdzanie kont i paczek dodanych ręcznie, także bez gestu odświeżania.
+struct PullRefreshRow: View {
+    @Environment(AppStore.self) private var store
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Dwa numery u tego samego przewoźnika mają osobne wskaźniki w zakładce Konta.
+    /// Na liście paczek nie ujawniamy numerów ani aliasów.
+    private var carriers: String {
+        guard let progress = store.refreshProgress else { return "" }
+        let names = store.accounts.filter { progress.activeAccountIDs.contains($0.id) }.map { $0.carrier.displayName }
+        return Set(names).sorted().joined(separator: ", ")
+    }
+
+    var body: some View {
+        let names = carriers
+        let progress = store.refreshProgress
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(spacing: 10))
+        layout {
+            HStack(spacing: 10) {
+                ParcelRefreshIndicator()
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(L("Sprawdzam paczki…"))
+                        .font(DSFont.secondaryStrong)
+                        .foregroundStyle(DS.text)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityLabel(Text(L("Sprawdzam paczki")))
+                    if !names.isEmpty {
+                        Text(verbatim: names)
+                            .font(DSFont.meta)
+                            .foregroundStyle(DS.text2)
+                            .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if let progress, progress.totalCount > 1 {
+                Text(verbatim: "\(progress.completedCount) / \(progress.totalCount)")
+                    .font(DSFont.secondaryStrong.monospacedDigit())
+                    .foregroundStyle(DS.accent)
+                    .fixedSize(horizontal: !typeSize.isAccessibilitySize, vertical: true)
+                    .accessibilityLabel(Text((Double(progress.completedCount) / Double(progress.totalCount)).formatted(.percent)))
+            }
+        }
+        .padding(.horizontal, DS.margin)
+        .padding(.vertical, 6)
+        .background(DS.bg)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("parcelSyncProgress")
     }
 }

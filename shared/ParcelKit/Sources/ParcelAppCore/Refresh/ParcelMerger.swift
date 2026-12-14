@@ -14,15 +14,21 @@ public struct AccountFetch: Sendable {
     public var includesSent: Bool
     /// Paczki nadane po raz pierwszy pobrane z tego konta: są linią bazową niezależnie od `isBaseline`.
     public var isSentBaseline: Bool
+    /// Absence from a list of changes is not evidence that a parcel disappeared.
+    public var incomingIsPartial: Bool
+    public var sentIsPartial: Bool
 
     public init(accountID: String, carrier: Carrier, parcels: [Parcel]?, isBaseline: Bool = false,
-                includesSent: Bool = true, isSentBaseline: Bool = false) {
+                includesSent: Bool = true, isSentBaseline: Bool = false,
+                incomingIsPartial: Bool = false, sentIsPartial: Bool = false) {
         self.accountID = accountID
         self.carrier = carrier
         self.parcels = parcels
         self.isBaseline = isBaseline
         self.includesSent = includesSent
         self.isSentBaseline = isSentBaseline
+        self.incomingIsPartial = incomingIsPartial
+        self.sentIsPartial = sentIsPartial
     }
 }
 
@@ -147,16 +153,27 @@ public enum ParcelMerger {
         for fetch in accounts where !fetch.carrier.isMarketplace {
             guard let parcels = fetch.parcels else { continue }
             var present = Set<String>()
-            for parcel in parcels {
+            for var parcel in parcels {
+                let wasSent = parcel.isOutgoing
+                // A sender-side change alone must not replace the recipient's PIN on a
+                // shipment sent to another number of the same user.
+                if parcel.isOutgoing, let known = byID[parcel.id], !known.parcel.isOutgoing, !known.isFinished,
+                   !touched.contains(parcel.id), accounts.contains(where: {
+                       $0.incomingIsPartial && known.accountIDs.contains($0.accountID)
+                   }) {
+                    parcel = richer(known.parcel, parcel)
+                    parcel.pickupCode = known.parcel.pickupCode
+                    parcel.qrCode = known.parcel.qrCode
+                }
                 present.insert(parcel.id)
                 apply(parcel, accountID: fetch.accountID,
-                      isBaseline: fetch.isBaseline || (parcel.isOutgoing && fetch.isSentBaseline))
+                      isBaseline: fetch.isBaseline || (wasSent && fetch.isSentBaseline))
             }
             // Paczki, których konto już nie zwraca.
             for id in order {
                 guard var tracked = byID[id], tracked.accountIDs.contains(fetch.accountID), !present.contains(id) else { continue }
                 // Lista nadanych nie doszła — o paczkach nadanych nic nowego nie wiemy.
-                if tracked.parcel.isOutgoing, !fetch.includesSent { continue }
+                if tracked.parcel.isOutgoing ? (!fetch.includesSent || fetch.sentIsPartial) : fetch.incomingIsPartial { continue }
                 let count = (tracked.misses[fetch.accountID] ?? 0) + 1
                 if count >= missesBeforeGone {
                     tracked.detachAccount(fetch.accountID)

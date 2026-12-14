@@ -461,6 +461,16 @@ Logowań nie dało się przetestować automatycznie (wymagają Twoich kodów SMS
 integracji i pokryte testami na nagranych odpowiedziach; gdyby któreś nie zadziałało, przyczynę pokaże dziennik
 synchronizacji.
 
+## Sprawdzanie paczek
+
+Na liście paczek widać, ile źródeł odpowiedziało, a w zakładce Konta widać trwające sprawdzanie każdej integracji. Jedno źródło to jedno konto przewoźnika albo osobno śledzona paczka. W trakcie odświeżania nadal można czytać poprzednią listę.
+
+InPost po pierwszym odczycie przekazuje zmiany od ostatniej zakończonej strony. Aplikacja zapisuje znaczniki lokalnie, oddzielnie dla każdego konta oraz dla przesyłek odbieranych i nadanych. Brak paczki w odpowiedzi przyrostowej nie usuwa jej z listy. Gdy brakuje znacznika lub przewoźnik go odrzuci, aplikacja wraca do pełnego pobrania.
+
+DPD, DHL, GLS, ORLEN Paczka, Pocztex i Allegro nadal przekazują listy. Aplikacja oszczędza zapytania o szczegóły zakończonych przesyłek, jeśli może potwierdzić zgodność wpisu z poprzednim odczytem z tego samego konta. Dla aktywnych dostaw nadal sprawdza m.in. zmiany kodu i kontaktu do kuriera.
+
+Pełne sprawdzenie następuje przy najbliższym odświeżeniu po 24 godzinach od poprzedniego pełnego odczytu. Możesz też uruchomić je od razu dla konkretnej integracji w zakładce Konta. Pociągnięcie listy paczek sprawdza zmiany z zachowaniem tych samych oszczędności.
+
 ## Powiadomienia bez serwera — ograniczenia
 
 Aplikacja nie ma backendu, więc nie dostaje prawdziwych powiadomień push. Zmiany wykrywa, gdy:

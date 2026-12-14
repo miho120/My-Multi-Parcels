@@ -1,5 +1,15 @@
 import Foundation
 
+/// Wynik jednego kierunku synchronizacji. Znacznik może przesunąć wyłącznie ostatnia strona serwera.
+public struct InPostPageResult: Sendable {
+    public let parcels: [Parcel]
+    public let updatedUntil: String?
+    /// Tylko kompletny odczyt od początku pozwala ocenić, czy paczka zniknęła z konta.
+    public let isFull: Bool
+    /// Osobna lista odbieranych oraz osobny indeks dla każdej wersji listy nadanych.
+    public let endpoint: String
+}
+
 /// Paczki z konta InPost Mobile.
 ///
 /// Logowanie odbywa się na stronie InPost (OAuth 2 + PKCE): aplikacja otwiera adres z `makeWebLogin`,
@@ -85,47 +95,116 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
     // MARK: Paczki
 
     public func fetchParcels(_ context: ProviderContext) async throws -> [Parcel] {
-        try await refreshIfNeeded(context)
-        return try await fetchPages(Self.parcelsURL, context).compactMap(Self.parcel(from:))
+        try await fetchList(context, outgoing: false, allowPartial: true).parcels
     }
 
     public func fetchSentParcels(_ context: ProviderContext) async throws -> [Parcel] {
+        try await fetchList(context, outgoing: true, allowPartial: true).parcels
+    }
+
+    /// Brak znacznika lub zmiana wersji listy wymaga pobrania jej od początku. Niedokończonego odczytu
+    /// nie można zapisać jako nowej podstawy synchronizacji ani uznać za pustą listę paczek.
+    public func fetchChanges(_ context: ProviderContext, outgoing: Bool, updatedAfter: String?,
+                             endpoint: String?) async throws -> InPostPageResult {
+        try await fetchList(context, outgoing: outgoing, updatedAfter: updatedAfter, endpoint: endpoint, allowPartial: false)
+    }
+
+    private func fetchList(_ context: ProviderContext, outgoing: Bool, updatedAfter: String? = nil,
+                           endpoint: String? = nil, allowPartial: Bool) async throws -> InPostPageResult {
         try await refreshIfNeeded(context)
+        var sources = outgoing
+            ? Self.sentURLs.enumerated().map { (String($0.offset), $0.element) }
+            : [("incoming", Self.parcelsURL)]
+        // Pamiętamy działającą wersję, żeby nie powtarzać nieudanego zapytania przy każdym odświeżeniu.
+        if let preferred = sources.firstIndex(where: { $0.0 == endpoint }) {
+            sources.swapAt(0, preferred)
+        }
         var failure: Error = CarrierError.unexpectedResponse(L("brak listy paczek nadanych"))
-        for address in Self.sentURLs {
+        for (source, address) in sources {
+            let cursor = source == endpoint ? Self.cursor(updatedAfter) : nil
             do {
-                return try await fetchPages(address, context).compactMap(Self.sentParcel(from:))
-            } catch let error as HTTPError where error.statusCode == 404 {
+                let result = try await fetchPages(address, context, updatedAfter: cursor, allowPartial: allowPartial)
+                let parcels = result.items.compactMap(outgoing ? Self.sentParcel(from:) : Self.parcel(from:))
+                return InPostPageResult(parcels: parcels, updatedUntil: result.updatedUntil,
+                                        isFull: result.isFull, endpoint: source)
+            } catch let error as HTTPError where outgoing && error.statusCode == 404 {
                 failure = error
             }
         }
         throw failure
     }
 
+    private static func cursor(_ raw: String?) -> String? {
+        guard let value = raw?.nilIfBlank, value.utf8.count <= 256,
+              value.rangeOfCharacter(from: .controlCharacters) == nil else { return nil }
+        return value
+    }
+
     /// Wszystkie strony listy paczek spod `base`, bez powtórzeń, w kolejności od przewoźnika.
-    private func fetchPages(_ base: String, _ context: ProviderContext) async throws -> [JSONValue] {
+    private func fetchPages(_ base: String, _ context: ProviderContext, updatedAfter: String?, allowPartial: Bool)
+        async throws -> (items: [JSONValue], updatedUntil: String?, isFull: Bool) {
         var order: [String] = []
         var latest: [String: JSONValue] = [:]
-        var cursor: String?
-        for _ in 0..<Self.maxPages {
-            var address = base
-            if let cursor {
-                address += "?updatedAfter=" + FormEncoding.escape(cursor)
+        var cursor = updatedAfter
+        var seen = Set<String>()
+        var full = cursor == nil
+        var complete = false
+        for index in 0..<Self.maxPages {
+            try Task.checkCancellation()
+            if let cursor { seen.insert(cursor) }
+            let address = base + (cursor.map { "?updatedAfter=" + FormEncoding.escape($0) } ?? "")
+            let response: HTTPResponse
+            do {
+                response = try await authorizedGET(address, context)
+            } catch HTTPError.status(let code, _) where index == 0 && cursor != nil && [400, 410, 422].contains(code) {
+                // Nieaktualny zapisany znacznik. Tylko jedna ponowna próba, bez parametru.
+                try Task.checkCancellation()
+                response = try await authorizedGET(base, context)
+                full = true
+                seen.removeAll()
             }
-            let page = try await authorizedGET(address, context).json()
+            let page = try response.json()
+            if !allowPartial {
+                let list = page.object == nil ? page : page["parcels"]
+                guard case .array = list, response.status != 206,
+                      page.object?["more"] == nil || page["more"].bool != nil else { throw HTTPError.invalidResponse }
+            }
             let items = page.list(under: ["parcels"])
             for item in items {
-                guard let number = item["shipmentNumber"].text else { continue }
+                let shipment = item["shipmentNumber"]
+                guard let number = shipment.text, !Parcel.normalizeNumber(number).isEmpty else {
+                    if allowPartial { continue }
+                    throw HTTPError.invalidResponse
+                }
+                if !allowPartial {
+                    switch shipment {
+                    case .string, .int: break
+                    default: throw HTTPError.invalidResponse
+                    }
+                }
                 // Kolejne strony niosą paczki zmienione później — wygrywa ostatnia wersja.
                 if latest.updateValue(item, forKey: number) == nil {
                     order.append(number)
                 }
             }
-            guard page["more"].bool == true, !items.isEmpty,
-                  let next = page["updatedUntil"].text, next != cursor else { break }
-            cursor = next
+            switch page["updatedUntil"] {
+            case .string, .int: cursor = Self.cursor(page["updatedUntil"].text)
+            default: cursor = nil
+            }
+            if !allowPartial, !page["updatedUntil"].isNull, cursor == nil { throw HTTPError.invalidResponse }
+            if page["more"].bool != true {
+                complete = true
+                break
+            }
+            guard !items.isEmpty, let cursor, !seen.contains(cursor) else { break }
         }
-        return order.compactMap { latest[$0] }
+        // Stare wywołania zwracają tylko znalezione paczki. Synchronizacja wymaga ostatniej strony.
+        guard complete || allowPartial else { throw HTTPError.invalidResponse }
+        try Task.checkCancellation()
+        // Brak zmian czasem nie niesie nowego znacznika. Stary pozostaje wtedy poprawny, co pozwala
+        // uniknąć naprzemiennego pobierania pustej odpowiedzi i pełnej historii.
+        if !full, order.isEmpty, cursor == nil { cursor = updatedAfter }
+        return (order.compactMap { latest[$0] }, complete ? cursor : nil, full && complete)
     }
 
     /// GET z tokenem konta; po 401 jedno odświeżenie tokenu i jedna ponowna próba.
@@ -542,7 +621,7 @@ extension InPostProvider: RemoteOpenProvider {
         } catch let error as HTTPError where error.statusCode == 404 || error.statusCode == 405 {
             // Starsze wydania API nie mają adresu pojedynczej paczki.
         }
-        let items = try await fetchPages(Self.parcelsURL, context)
+        let items = try await fetchPages(Self.parcelsURL, context, updatedAfter: nil, allowPartial: true).items
         guard let item = items.first(where: { $0["shipmentNumber"].text.map(Parcel.normalizeNumber) == wanted }) else {
             throw RemoteOpenError.notAvailable(L("InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek."))
         }

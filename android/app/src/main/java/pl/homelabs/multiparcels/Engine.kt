@@ -24,6 +24,7 @@ import javax.crypto.spec.GCMParameterSpec
 internal object NativeBridge {
     init { System.loadLibrary("parcel_jni") }
     external fun request(data: ByteArray): ByteArray
+    external fun refreshProgress(): ByteArray
 }
 
 fun JSONObject.objects(key: String): List<JSONObject> {
@@ -92,6 +93,8 @@ class ParcelApplication : Application() {
     private val vault by lazy { PrivateState(File(noBackupFilesDir, "parcels.v1")) }
     private val gate = Mutex()
     val data = MutableStateFlow(JSONObject())
+    private val refreshMonitor = RefreshMonitor()
+    internal val refreshProgress = refreshMonitor.progress
     private var initialized = false
     private var unsavedState: String? = null
     internal val alerts by lazy { Alerts(this) }
@@ -133,7 +136,14 @@ class ParcelApplication : Application() {
                     return@withLock restored
                 }
             }
-            val result = request(op, args)
+            // Background workers and the UI share this gate. Expose only calls
+            // that may refresh a parcel, never login, search or a settings edit.
+            refreshMonitor.begin(op)
+            val result = try {
+                request(op, args)
+            } finally {
+                refreshMonitor.finish(data.value.has("webCapture"))
+            }
             if (!result.optBoolean("demo")) alerts.apply(result, op)
             if (op == "refresh" && !result.optBoolean("demo")) scheduleConfigSync()
             result

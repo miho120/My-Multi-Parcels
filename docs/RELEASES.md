@@ -15,7 +15,9 @@ Zmiana `MARKETING_VERSION` lub `versionName` na `main` bez wpisu też uruchamia 
 
 Model Qwen działa przez Ollama na maszynie GitHub Actions z wyłączonym dostępem do usług modelu w chmurze. Nie wymaga klucza do API. Obowiązują zwykłe limity minut Actions. Zadanie z modelem ma dostęp tylko do odczytu repozytorium. Osobne zadanie sprawdza wynik i tworzy gałąź. Opcja `preview` sprawdza model na przykładowych zmianach i pozostawia plik w artefaktach.
 
-Źródło treści w 23 językach znajduje się w [shared/Releases](../shared/Releases). Testy lokalne uruchom z katalogu głównego repozytorium.
+Źródło treści w 23 językach znajduje się w [shared/Releases](../shared/Releases). Lista `icons` przypisuje po jednym symbolu do kolejnych punktów we wszystkich tłumaczeniach. Generator dobiera je na podstawie polskiego tekstu. Możesz zmienić je w PR. Aplikacje wybiorą odpowiadające im ikony SF Symbols i Material.
+
+Testy lokalne uruchom z katalogu głównego repozytorium.
 
 ```sh
 python3 tools/release_history.py check

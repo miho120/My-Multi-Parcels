@@ -44,6 +44,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.toColorInt
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 import org.json.JSONArray
 import org.json.JSONObject
@@ -96,6 +97,7 @@ fun ParcelsScreen(vm: ParcelViewModel, wide: Boolean) {
 @Composable
 private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, state: LazyListState) {
     val data = vm.snapshot
+    val progress by vm.app.refreshProgress.collectAsStateWithLifecycle(initialValue = null)
     val prefs = data.optJSONObject("prefs") ?: JSONObject()
     val sections = data.objects("sections")
     val direction = prefs.optString("direction", "incoming")
@@ -113,7 +115,7 @@ private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, st
     var contextID by remember { mutableStateOf<String?>(null) }
 
     fun refresh() {
-        if (vm.busy) return
+        if (vm.busy || progress != null) return
         refreshing = true
         vm.send("refresh")
     }
@@ -178,12 +180,13 @@ private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, st
                             Icon(Icons.Default.Tune, t("Sortowanie i filtry", "Sorting and filters"))
                         }
                     }
-                    IconButton(onClick = ::refresh, enabled = !vm.busy, modifier = Modifier.testTag("loadParcels")) {
+                    IconButton(onClick = ::refresh, enabled = !vm.busy && progress == null, modifier = Modifier.testTag("loadParcels")) {
                         Icon(Icons.Default.Refresh, t("Odśwież", "Refresh"))
                     }
                 }
             }
-            PullToRefreshBox(isRefreshing = refreshing && vm.busy, onRefresh = ::refresh, modifier = Modifier.weight(1f)) {
+            progress?.let { RefreshBanner(it, data.objects("accounts")) }
+            PullToRefreshBox(isRefreshing = refreshing && vm.busy && progress == null, onRefresh = ::refresh, modifier = Modifier.weight(1f)) {
                 LazyColumn(Modifier.fillMaxSize().testTag("parcelList"), state = state, contentPadding = PaddingValues(bottom = 105.dp)) {
                     item("directions") {
                         DirectionTabs(direction, counts = data.optJSONObject("directionCounts")) {
@@ -206,7 +209,7 @@ private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, st
                             }
                         }
                     }
-                    if (sections.isEmpty()) item("empty") {
+                    if (sections.isEmpty() && progress == null) item("empty") {
                         val start = parcels.isEmpty() && data.objects("accounts").isEmpty() && query.isEmpty()
                         Column(Modifier.fillMaxWidth().padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                             if (start) {

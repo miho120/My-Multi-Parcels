@@ -245,7 +245,8 @@ struct NumbersScreen: View {
     private func accountRow(_ account: CarrierAccount, profile: PhoneProfile) -> some View {
         let state: AccountSyncState = store.syncState(account.id)
         let name = account.carrier.displayName
-        let status = statusText(account, state)
+        let checking = store.refreshProgress?.activeAccountIDs.contains(account.id) == true
+        let status = checking ? L("Sprawdzam paczki…") : statusText(account, state)
         return rowLayout {
             // Menu dostępne także dotknięciem i komendą głosową. Nie wymaga przytrzymania wiersza.
             Menu {
@@ -260,10 +261,13 @@ struct NumbersScreen: View {
                         Text(name)
                             .font(DSFont.rowTitle)
                             .foregroundStyle(account.isEnabled ? DS.text : DS.text2)
-                        Text(status)
-                            .font(DSFont.secondary)
-                            .foregroundStyle(statusColor(account, state))
-                            .lineLimit(largeText ? nil : 2)
+                        HStack(spacing: 5) {
+                            if checking { ParcelRefreshIndicator() }
+                            Text(status)
+                                .font(DSFont.secondary)
+                                .foregroundStyle(checking ? DS.accent : statusColor(account, state))
+                                .lineLimit(largeText ? nil : 2)
+                        }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     Image(systemName: "ellipsis")
@@ -342,6 +346,7 @@ struct NumbersScreen: View {
         } label: {
             Label(L("Sprawdź teraz"), systemImage: "arrow.clockwise")
         }
+        .disabled(store.refreshProgress?.activeAccountIDs.contains(account.id) == true)
         Button {
             loginTarget = LoginTarget(carrier: account.carrier, profile: profile, existingAccountID: account.id)
         } label: {
