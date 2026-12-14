@@ -4,6 +4,8 @@ import ParcelKit
 /// One unit is one account (both directions) or one independently tracked parcel.
 public struct RefreshProgress: Equatable, Sendable {
     public let activeAccountIDs: Set<String>
+    /// Completed requests can still be waiting for the other accounts before the merge.
+    public let reservedAccountIDs: Set<String>
     public let totalCount: Int
     public let completedCount: Int
 }
@@ -39,11 +41,14 @@ struct RefreshActivity {
 
     var progress: RefreshProgress? {
         guard total > 0 else { return nil }
-        let accounts = active.compactMap { work -> String? in
-            if case .account(let id) = work { return id }
-            return nil
+        func accounts(_ work: Set<RefreshWork>) -> Set<String> {
+            Set(work.compactMap {
+                if case .account(let id) = $0 { return id }
+                return nil
+            })
         }
-        return RefreshProgress(activeAccountIDs: Set(accounts), totalCount: total, completedCount: total - active.count)
+        return RefreshProgress(activeAccountIDs: accounts(active), reservedAccountIDs: accounts(reserved),
+                               totalCount: total, completedCount: total - active.count)
     }
 }
 
@@ -53,9 +58,16 @@ struct SyncCheckpoint: Codable, Equatable, Sendable {
     var language: String
     var updatedUntil: String?
     var endpoint: String?
+    /// Smallest history window retained since the last full list. Zero means unlimited.
+    var historyDays: Int = 0
 
-    func usable(at now: Date) -> Bool {
-        language == L10n.language.rawValue && (0..<86_400).contains(now.timeIntervalSince(lastFullAt))
+    mutating func retainHistory(days: Int) {
+        if days > 0 && (historyDays == 0 || days < historyDays) { historyDays = days }
+    }
+
+    func usable(at now: Date, days: Int) -> Bool {
+        (historyDays == 0 || (days > 0 && days <= historyDays)) &&
+            language == L10n.language.rawValue && (0..<86_400).contains(now.timeIntervalSince(lastFullAt))
     }
 }
 

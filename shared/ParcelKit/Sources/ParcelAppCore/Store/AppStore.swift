@@ -164,6 +164,8 @@ public final class AppStore {
 
     @ObservationIgnored public let deps: AppDependencies
     @ObservationIgnored private var activity = RefreshActivity()
+    @ObservationIgnored private var replacedSessions = Set<String>()
+    @ObservationIgnored private var afterLogin = [String: CheckedContinuation<Void, Never>]()
     @ObservationIgnored private var manualAttempts: [String: Date]
     @ObservationIgnored private var manualBaselines: Set<String>
     /// Paczki ręczne czekające na sprawdzenie przez stronę przewoźnika (poza zwykłym odświeżaniem).
@@ -444,7 +446,7 @@ public final class AppStore {
     public func deleteProfile(_ id: String) {
         let removedAccounts = config.accounts.items.filter { $0.profileID == id }
         for account in removedAccounts {
-            deps.secrets.removeSecrets(for: account.id)
+            deps.engine.removeSession(account.id)
             syncStates[account.id] = nil
         }
         let removedIDs = Set(removedAccounts.map(\.id))
@@ -506,6 +508,7 @@ public final class AppStore {
         state.incomingCheckpoint = nil
         state.outgoingCheckpoint = nil
         syncStates[account.id] = state
+        if activity.contains(.account(account.id)) { replacedSessions.insert(account.id) }
         let saved = account
         mutate { config, now in config.accounts.upsert(saved, at: now) }
         appendLog(SyncLogEntry(date: deps.now(), carrier: saved.carrier, title: accountTitle(saved), message: L("Zalogowano")))
@@ -520,7 +523,7 @@ public final class AppStore {
 
     /// Usuwa konto, jego sesję i paczki, które pochodziły wyłącznie z niego.
     public func removeAccount(_ id: String) {
-        deps.secrets.removeSecrets(for: id)
+        deps.engine.removeSession(id)
         syncStates[id] = nil
         detach(accountIDs: [id])
         mutate { config, now in config.accounts.remove(id: id, at: now) }
@@ -907,6 +910,10 @@ public final class AppStore {
 
     private func endRefresh(_ work: [RefreshWork]) {
         activity.end(work)
+        for case .account(let id) in work {
+            replacedSessions.remove(id)
+            afterLogin.removeValue(forKey: id)?.resume()
+        }
         publishProgress()
     }
 
@@ -915,10 +922,10 @@ public final class AppStore {
     private func refreshPlan(for account: CarrierAccount, now: Date) -> AccountRefreshPlan {
         guard let state = syncStates[account.id], state.hasBaseline else { return AccountRefreshPlan() }
         var plan = AccountRefreshPlan()
-        if let checkpoint = state.incomingCheckpoint, checkpoint.usable(at: now) {
+        if let checkpoint = state.incomingCheckpoint, checkpoint.usable(at: now, days: settings.historyDays) {
             plan.incoming = checkpoint
         }
-        if state.hasSentBaseline, let checkpoint = state.outgoingCheckpoint, checkpoint.usable(at: now) {
+        if state.hasSentBaseline, let checkpoint = state.outgoingCheckpoint, checkpoint.usable(at: now, days: settings.historyDays) {
             plan.outgoing = checkpoint
         }
         if account.carrier != .inpost {
@@ -1024,6 +1031,10 @@ public final class AppStore {
     /// Odświeża jedno konto od razu (po zalogowaniu).
     @discardableResult
     public func refreshAccount(_ id: String) async -> RefreshSummary {
+        // Let the previous batch release this account, then use the new session exactly once.
+        if replacedSessions.contains(id), afterLogin[id] == nil {
+            await withCheckedContinuation { afterLogin[id] = $0 }
+        }
         guard let account = account(id), canUseAccount(account), !isDemo else { return RefreshSummary() }
         if activity.contains(.account(id)) {
             var skipped = RefreshSummary()
@@ -1039,7 +1050,7 @@ public final class AppStore {
         let outcome = await deps.engine.fetch(account)
         // Udany odczyt z wcześniej zablokowanego konta potwierdza ważność lokalnej
         // sesji. Nie zmieniaj ustawień konta ani znaczników synchronizacji z iCloud.
-        if account.carrier == .dpd, account.state == .needsLogin, outcome.isSuccess,
+        if !replacedSessions.contains(id), account.carrier == .dpd, account.state == .needsLogin, outcome.isSuccess,
            let index = config.accounts.items.firstIndex(where: { $0.id == id && $0.state == .needsLogin }) {
             config.accounts.items[index].state = .active
         }
@@ -1131,7 +1142,8 @@ public final class AppStore {
 
         for outcome in report.accounts {
             // Użytkownik mógł usunąć konto w trakcie pobierania paczek.
-            guard let account = account(outcome.accountID), account.carrier == outcome.carrier else { continue }
+            guard !replacedSessions.contains(outcome.accountID),
+                  let account = account(outcome.accountID), account.carrier == outcome.carrier else { continue }
             summary.accountsChecked += 1
             var state = syncStates[outcome.accountID] ?? AccountSyncState()
             let title = accountTitle(account)
@@ -1201,16 +1213,28 @@ public final class AppStore {
         let merged = ParcelMerger.merge(existing: parcels, accounts: fetches, manual: manualFetches, now: now)
         let manualIDs = Set(config.manual.items.map(\.id))
         parcels = ParcelMerger.prune(merged.parcels, historyDays: settings.historyDays, manualIDs: manualIDs, now: now)
+        // Pruning also affects accounts that were not due in this batch.
+        for id in syncStates.keys {
+            syncStates[id]?.incomingCheckpoint?.retainHistory(days: settings.historyDays)
+            syncStates[id]?.outgoingCheckpoint?.retainHistory(days: settings.historyDays)
+        }
         for (id, index) in partialEntry {
             // A delta can legitimately be empty while the account still has many parcels.
             let records = parcels.filter { $0.accountIDs.contains(id) }
             syncStates[id]?.parcelCount = records.count
-            entries[index].message = counts(records.count, sent: records.filter { $0.parcel.isOutgoing }.count)
+            entries[index].message = counts(records.count, sent: records.filter { $0.isOutgoing(for: id) }.count)
         }
         reindex()
         summary.changes = merged.changes.count
         lastRefreshAt = now
 
+        // mutate() below also persists state. Always write the data before its cursors.
+        if !saveParcels() {
+            for id in syncStates.keys {
+                syncStates[id]?.incomingCheckpoint = nil
+                syncStates[id]?.outgoingCheckpoint = nil
+            }
+        }
         if !relogin.isEmpty {
             mutate { config, stamp in
                 for var account in relogin {
@@ -1223,13 +1247,6 @@ public final class AppStore {
             appendLog(entry, save: false)
         }
         saveLog()
-        if !saveParcels() {
-            // A failed write must never advance a persisted cursor past data lost on restart.
-            for id in syncStates.keys {
-                syncStates[id]?.incomingCheckpoint = nil
-                syncStates[id]?.outgoingCheckpoint = nil
-            }
-        }
         saveState()
         rebuild()
 
@@ -1379,7 +1396,7 @@ public final class AppStore {
     /// Usuwa wszystkie dane aplikacji z tego urządzenia (i z iCloud, jeśli synchronizacja jest włączona).
     public func eraseAll() {
         for account in config.accounts.items {
-            deps.secrets.removeSecrets(for: account.id)
+            deps.engine.removeSession(account.id)
         }
         deps.secrets.save(APIKeys())
         apiKeys = APIKeys()

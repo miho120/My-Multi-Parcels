@@ -31,7 +31,135 @@ private actor InPostRefreshFixture: HTTPTransport {
     }
 }
 
+private final class InterruptedSave: FileStore, @unchecked Sendable {
+    let disk = MemoryFileStore()
+    private let lock = NSLock()
+    private var interrupted = false
+
+    func read(_ name: String) -> Data? { disk.read(name) }
+    func remove(_ name: String) { disk.remove(name) }
+    func write(_ name: String, _ data: Data) throws {
+        try lock.withLock {
+            if name == "parcels.json" { interrupted = true }
+            if interrupted { throw CocoaError(.fileWriteOutOfSpace) }
+            try disk.write(name, data)
+        }
+    }
+}
+
 @Suite @MainActor struct IncrementalRefreshTests {
+    private final class WaitingProvider: FakeProvider, SMSLoginProvider, @unchecked Sendable {
+        let started = Gate()
+        let finish = Gate()
+
+        func requestCode(_ context: ProviderContext) async throws {}
+        func confirmCode(_ code: String, _ context: ProviderContext) async throws {
+            await context.secrets.update { $0.accessToken = "new" }
+        }
+
+        override func fetchParcels(_ context: ProviderContext) async throws -> [Parcel] {
+            let parcels = try await super.fetchParcels(context)
+            if calls == 1 {
+                await started.open()
+                await finish.wait()
+                await context.secrets.update { $0.accessToken = "old" }
+            }
+            return parcels
+        }
+    }
+
+    @Test func postLoginRefreshWaitsForOldRequestWithoutRestoringItsTokens() async throws {
+        let provider = WaitingProvider(.dpd, parcels: [makeParcel(.dpd, "101", .inTransit)])
+        let harness = Harness(providers: [provider])
+        let store = harness.makeStore()
+        let account = try harness.addAccount(store, carrier: .dpd)
+        let old = Task { await store.refresh(reason: .background) }
+        await provider.started.wait()
+        let engine = store.deps.engine
+        let login = try engine.beginLogin(carrier: .dpd, profileID: account.profileID, login: account.login,
+                                          existingAccountID: account.id)
+        try await engine.confirmCode("1234", login)
+        try store.completeLogin(login)
+        provider.set([makeParcel(.dpd, "202", .inTransit)])
+        let fresh = Task { await store.refreshAccount(account.id) }
+        await Task.yield()
+        await provider.finish.open()
+        #expect(await old.value.accountsChecked == 0)
+        #expect(await fresh.value.accountsChecked == 1)
+        #expect(store.parcels.map(\.id) == ["dpd:202"])
+        #expect(harness.secrets.secrets(for: account.id)?.accessToken == "new")
+        #expect(store.refreshProgress == nil)
+    }
+
+    @Test func historyExpansionStartsAtTheBeginningIncludingAfterRestart() async throws {
+        let harness = Harness()
+        var deps = harness.deps
+        let http = InPostRefreshFixture()
+        deps.engine.providerFor = { _ in InPostProvider() }
+        deps.engine.transport = http
+        var store = AppStore(deps: deps, hasPro: true)
+        let account = try harness.addAccount(store, carrier: .inpost)
+        harness.secrets.save(AccountSecrets(accessToken: "test", expiresAt: .distantFuture), for: account.id)
+        store.updateSettings { $0.historyDays = 7 }
+        await store.refresh(reason: .manual)
+        store = AppStore(deps: deps, hasPro: true)
+        for days in [7, 90, 90, 0] {
+            store.updateSettings { $0.historyDays = days }
+            harness.clock.advance(130)
+            await store.refresh(reason: .background)
+        }
+        #expect(await http.queries == [nil, nil, "updatedAfter=incoming1", "updatedAfter=sent2", nil, nil,
+                                       "updatedAfter=incoming5", "updatedAfter=sent6", nil, nil])
+    }
+
+    @Test func reloginOfAnotherAccountCannotCommitCursorsBeforeParcels() async throws {
+        let failed = FakeProvider(.gls)
+        failed.fail(CarrierError.needsLogin("GLS"))
+        let harness = Harness(providers: [failed])
+        var deps = harness.deps
+        let http = InPostRefreshFixture()
+        let files = InterruptedSave()
+        deps.files = files
+        deps.engine.providerFor = {
+            if $0 == .gls { return failed }
+            return InPostProvider()
+        }
+        deps.engine.transport = http
+        let store = AppStore(deps: deps, hasPro: true)
+        let account = try harness.addAccount(store, carrier: .inpost)
+        try harness.addAccount(store, carrier: .gls)
+        harness.secrets.save(AccountSecrets(accessToken: "test", expiresAt: .distantFuture), for: account.id)
+        try files.disk.write("parcels.json", Data("[]".utf8))
+        await store.refresh(reason: .manual)
+        #expect(store.parcels.count == 2)
+        let restored = AppStore(deps: deps, hasPro: true)
+        #expect(restored.syncState(account.id).incomingCheckpoint == nil)
+        #expect(restored.syncState(account.id).outgoingCheckpoint == nil)
+    }
+
+    @Test func oldLoginErrorIsIgnoredAfterSuccessfulReloginDuringRefresh() async throws {
+        let provider = FakeProvider(.gls)
+        provider.fail(CarrierError.needsLogin("GLS"))
+        let harness = Harness(providers: [provider])
+        let store = harness.makeStore()
+        let account = try harness.addAccount(store, carrier: .gls)
+        let login = try store.deps.engine.beginLogin(carrier: .gls, profileID: account.profileID,
+                                                      login: account.login, existingAccountID: account.id)
+        store.onRefreshProgress = { [weak store] progress in
+            guard let store, progress?.completedCount == 1 else { return }
+            #expect(progress?.reservedAccountIDs == [account.id])
+            #expect((try? store.completeLogin(login)) != nil)
+        }
+        let result = await store.refresh(reason: .manual)
+        store.onRefreshProgress = nil
+        #expect(result.failures == 0)
+        #expect(store.account(account.id)?.state == .active)
+        #expect(store.syncState(account.id).lastError == nil)
+        provider.set([makeParcel(.gls, "123", .inTransit)])
+        await store.refreshAccount(account.id)
+        #expect(store.parcels.count == 1)
+    }
+
     @Test func resumeAfterRestartAndReconcileDaily() async throws {
         let harness = Harness()
         var deps = harness.deps

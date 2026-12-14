@@ -41,9 +41,29 @@ public struct RefreshReport: Sendable {
     public var finishedAt: Date
 }
 
+/// An old request can still rotate credentials while the user completes a new login.
+/// Retain only the revision of each login, never its credentials.
+private final class LoginRevisions: @unchecked Sendable {
+    private let lock = NSLock()
+    private var values = [String: Int]()
+
+    func current(_ id: String) -> Int { lock.withLock { values[id] ?? 0 } }
+
+    func write(_ id: String, revision: Int? = nil, _ action: () -> Void) {
+        lock.withLock {
+            if let revision {
+                guard revision == values[id] ?? 0 else { return }
+            } else {
+                values[id, default: 0] += 1
+            }
+            action()
+        }
+    }
+}
+
 /// Wykonuje pracę sieciową: odpytuje konta przewoźników i śledzi paczki ręczne.
-/// Nie trzyma stanu — dostaje konta do odpytania i zwraca wyniki do zastosowania w `AppStore`.
 public struct RefreshEngine: Sendable {
+    private let revisions = LoginRevisions()
     public var transport: HTTPTransport
     public var secretStore: SecretStore
     public var providerFor: @Sendable (Carrier) -> CarrierProvider?
@@ -93,10 +113,12 @@ public struct RefreshEngine: Sendable {
     public func makeContext(accountID: String, carrier: Carrier, login: String, persist: Bool = true,
                             previousParcels: [String: Parcel] = [:]) -> ProviderContext {
         let store = secretStore
+        let revisions = self.revisions
+        let revision = revisions.current(accountID)
         let initial = store.secrets(for: accountID) ?? AccountSecrets()
         let box = SecretsBox(initial) { secrets in
             if persist {
-                store.save(secrets, for: accountID)
+                revisions.write(accountID, revision: revision) { store.save(secrets, for: accountID) }
             }
         }
         // DHL działa na ciasteczkach sesji strony; pozostałe API są czysto tokenowe.
@@ -157,7 +179,8 @@ public struct RefreshEngine: Sendable {
         func checkpoint(_ page: InPostPageResult?, previous: SyncCheckpoint?) -> SyncCheckpoint {
             let full = page?.isFull ?? plan.previous.isEmpty
             return SyncCheckpoint(lastFullAt: full ? started : (previous?.lastFullAt ?? started),
-                                  language: language, updatedUntil: page?.updatedUntil, endpoint: page?.endpoint)
+                                  language: language, updatedUntil: page?.updatedUntil, endpoint: page?.endpoint,
+                                  historyDays: full ? 0 : (previous?.historyDays ?? 0))
         }
         do {
             let (parcels, incoming) = try await Self.withTimeout(accountTimeout) { () -> ([Parcel], InPostPageResult?) in
@@ -404,6 +427,10 @@ extension RefreshEngine {
 
     private func persist(_ pending: PendingLogin) async {
         let secrets = await pending.context.secrets.value
-        secretStore.save(secrets, for: pending.accountID)
+        revisions.write(pending.accountID) { secretStore.save(secrets, for: pending.accountID) }
+    }
+
+    func removeSession(_ id: String) {
+        revisions.write(id) { secretStore.removeSecrets(for: id) }
     }
 }

@@ -88,13 +88,20 @@ public enum ParcelMerger {
         }
         var changes: [String: ParcelChange] = [:]
         var touched = Set<String>()
+        let incomingUpdates = Set(accounts.lazy.filter { !$0.carrier.isMarketplace }
+            .flatMap { ($0.parcels ?? []).lazy.filter { !$0.isOutgoing }.map(\.id) })
 
-        func apply(_ fresh: Parcel, accountID: String?, isBaseline: Bool, isShared: Bool = false) {
+        func apply(_ fresh: Parcel, accountID: String?, isBaseline: Bool, isShared: Bool = false,
+                   role: TrackedParcel.AccountRole = .incoming) {
             let id = fresh.id
             if var tracked = byID[id] {
                 let old = tracked.parcel
+                // Odbiorca może nie mieć zmian, nie brać udziału w tym przebiegu albo mieć błąd.
+                // Gdy nadeszły również jego dane, pierwszeństwo ma aktualny odczyt, niezależnie od kolejności kont.
+                let keepReceiver = fresh.isOutgoing && !old.isOutgoing && accountID != nil && !incomingUpdates.contains(id)
+                    && (role.receives || tracked.accountIDs.contains { $0 != accountID && !tracked.isOutgoing(for: $0) })
                 // Ta sama paczka z dwóch źródeł w jednym przebiegu: zostaje bogatszy / nowszy zapis.
-                var merged = touched.contains(id) ? richer(old, fresh) : carryingForward(fresh, from: old)
+                var merged = touched.contains(id) || keepReceiver ? richer(old, fresh) : carryingForward(fresh, from: old)
                 // Some carriers remove the phone as soon as they record a missed delivery.
                 // Keep it for the same round only. A new dispatch must supply its own driver.
                 if let accountID, tracked.accountIDs.contains(accountID), merged.isMissedDeliveryAttempt,
@@ -105,7 +112,7 @@ public enum ParcelMerger {
                     merged.courierName = old.courierName
                 }
                 // Numer widoczny teraz na innym koncie nie dziedziczy adresata z poprzedniego odczytu.
-                if let accountID, !tracked.accountIDs.contains(accountID), !touched.contains(id) {
+                if let accountID, !tracked.accountIDs.contains(accountID), !touched.contains(id), !keepReceiver {
                     merged.recipient = fresh.recipient
                     merged.recipientPhone = fresh.recipientPhone
                 }
@@ -114,18 +121,14 @@ public enum ParcelMerger {
                 if isShared, accountID == nil, tracked.accountIDs.isEmpty {
                     merged = keepingShared(merged, from: old)
                 }
-                tracked.parcel = merged
                 tracked.lastSeenAt = now
                 tracked.goneAt = nil
                 if let accountID {
-                    if !tracked.accountIDs.contains(accountID) {
-                        tracked.accountIDs.append(accountID)
-                        tracked.accountIDs.sort()
-                    }
-                    tracked.misses[accountID] = nil
+                    tracked.recordAccount(accountID, role: role)
                 } else {
                     tracked.isManual = true
                 }
+                tracked.parcel = merged
                 if isStatusChange(from: old, to: merged) {
                     tracked.changedAt = now
                     if !isBaseline, changes[id] == nil {
@@ -152,28 +155,25 @@ public enum ParcelMerger {
 
         for fetch in accounts where !fetch.carrier.isMarketplace {
             guard let parcels = fetch.parcels else { continue }
-            var present = Set<String>()
-            for var parcel in parcels {
-                let wasSent = parcel.isOutgoing
-                // A sender-side change alone must not replace the recipient's PIN on a
-                // shipment sent to another number of the same user.
-                if parcel.isOutgoing, let known = byID[parcel.id], !known.parcel.isOutgoing, !known.isFinished,
-                   !touched.contains(parcel.id), accounts.contains(where: {
-                       $0.incomingIsPartial && known.accountIDs.contains($0.accountID)
-                   }) {
-                    parcel = richer(known.parcel, parcel)
-                    parcel.pickupCode = known.parcel.pickupCode
-                    parcel.qrCode = known.parcel.qrCode
-                }
-                present.insert(parcel.id)
+            let incoming = Set(parcels.lazy.filter { !$0.isOutgoing }.map(\.id))
+            let sent = Set(parcels.lazy.filter(\.isOutgoing).map(\.id))
+            let incompleteSent = !fetch.includesSent || fetch.sentIsPartial
+            for parcel in parcels {
+                let previous = byID[parcel.id]?.role(for: fetch.accountID)
+                let receives = incoming.contains(parcel.id) || (fetch.incomingIsPartial && previous?.receives == true)
+                let sends = sent.contains(parcel.id) || (incompleteSent && previous?.sends == true)
                 apply(parcel, accountID: fetch.accountID,
-                      isBaseline: fetch.isBaseline || (wasSent && fetch.isSentBaseline))
+                      isBaseline: fetch.isBaseline || (parcel.isOutgoing && fetch.isSentBaseline),
+                      role: receives ? (sends ? .both : .incoming) : .outgoing)
             }
             // Paczki, których konto już nie zwraca.
             for id in order {
-                guard var tracked = byID[id], tracked.accountIDs.contains(fetch.accountID), !present.contains(id) else { continue }
-                // Lista nadanych nie doszła — o paczkach nadanych nic nowego nie wiemy.
-                if tracked.parcel.isOutgoing ? (!fetch.includesSent || fetch.sentIsPartial) : fetch.incomingIsPartial { continue }
+                guard var tracked = byID[id], tracked.accountIDs.contains(fetch.accountID),
+                      !incoming.contains(id), !sent.contains(id) else { continue }
+                // Dla obu ról i starych wspólnych wpisów potrzebujemy obu pełnych list.
+                let role = tracked.role(for: fetch.accountID)
+                if fetch.incomingIsPartial && role != .outgoing { continue }
+                if incompleteSent && role != .incoming { continue }
                 let count = (tracked.misses[fetch.accountID] ?? 0) + 1
                 if count >= missesBeforeGone {
                     tracked.detachAccount(fetch.accountID)
@@ -255,7 +255,12 @@ public enum ParcelMerger {
             byID[old.id]?.reconcileLocalPickup(previous: old.parcel)
         }
         let parcels = order.compactMap { byID[$0] }
-        let ordered = order.compactMap { changes[$0] }
+        let ordered = order.compactMap { id -> ParcelChange? in
+            guard var change = changes[id], let final = byID[id] else { return nil }
+            change.parcel = final.parcel
+            change.accountIDs = final.accountIDs
+            return change
+        }
         return MergeResult(parcels: parcels, changes: ordered)
     }
 
@@ -364,25 +369,29 @@ public enum ParcelMerger {
             let incoming = a.isOutgoing ? b : a
             result.recipient = incoming.recipient
             result.recipientPhone = incoming.recipientPhone
-        }
-        result.pickupCode = primary.pickupCode?.nilIfBlank ?? secondary.pickupCode
-        result.qrCode = primary.qrCode?.nilIfBlank ?? secondary.qrCode
-        // Wystarczy, że jedno z kont może otworzyć skrytkę — przy otwieraniu aplikacja i tak pyta konta po kolei.
-        if primary.canOpenRemotely == true || secondary.canOpenRemotely == true {
-            result.canOpenRemotely = true
-        }
-        result.pickupDeadline = primary.pickupDeadline ?? secondary.pickupDeadline
-        result.etaFrom = primary.etaFrom ?? secondary.etaFrom
-        result.etaTo = primary.etaTo ?? secondary.etaTo
-        if a.direction != b.direction {
-            let incoming = a.isOutgoing ? b : a
+            result.pickupCode = incoming.pickupCode
+            result.qrCode = incoming.qrCode
+            result.canOpenRemotely = incoming.canOpenRemotely
+            result.pickupDeadline = incoming.pickupDeadline
+            result.manageURL = incoming.manageURL
             result.courierName = incoming.courierName
             result.courierPhone = incoming.courierPhone
-        } else if primary.courierPhone?.nilIfBlank == nil, primary.status == secondary.status,
-                  primary.courierName == nil || primary.courierName == secondary.courierName {
-            result.courierName = secondary.courierName
-            result.courierPhone = secondary.courierPhone
+        } else {
+            result.pickupCode = primary.pickupCode?.nilIfBlank ?? secondary.pickupCode
+            result.qrCode = primary.qrCode?.nilIfBlank ?? secondary.qrCode
+            // Wystarczy, że jedno z kont może otworzyć skrytkę — przy otwieraniu aplikacja i tak pyta konta po kolei.
+            if primary.canOpenRemotely == true || secondary.canOpenRemotely == true {
+                result.canOpenRemotely = true
+            }
+            result.pickupDeadline = primary.pickupDeadline ?? secondary.pickupDeadline
+            if primary.courierPhone?.nilIfBlank == nil, primary.status == secondary.status,
+               primary.courierName == nil || primary.courierName == secondary.courierName {
+                result.courierName = secondary.courierName
+                result.courierPhone = secondary.courierPhone
+            }
         }
+        result.etaFrom = primary.etaFrom ?? secondary.etaFrom
+        result.etaTo = primary.etaTo ?? secondary.etaTo
         return result
     }
 

@@ -346,12 +346,13 @@ struct NumbersScreen: View {
         } label: {
             Label(L("Sprawdź teraz"), systemImage: "arrow.clockwise")
         }
-        .disabled(store.refreshProgress?.activeAccountIDs.contains(account.id) == true)
+        .disabled(store.refreshProgress?.reservedAccountIDs.contains(account.id) == true)
         Button {
             loginTarget = LoginTarget(carrier: account.carrier, profile: profile, existingAccountID: account.id)
         } label: {
             Label(L("Zaloguj ponownie"), systemImage: "person.badge.key")
         }
+        .disabled(store.refreshProgress?.reservedAccountIDs.contains(account.id) == true)
         Button {
             store.setAccountEnabled(account.id, !account.isEnabled)
         } label: {
