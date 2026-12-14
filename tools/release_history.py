@@ -7,9 +7,9 @@ import subprocess
 import sys
 
 if __package__:
-    from .write_release_notes import LANGUAGES, PART, clean_changes, unique, validate_items
+    from .write_release_notes import LANGUAGES, PART, clean_changes, unique, validate_content
 else:
-    from write_release_notes import LANGUAGES, PART, clean_changes, unique, validate_items
+    from write_release_notes import LANGUAGES, PART, clean_changes, unique, validate_content
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = Path("shared/Releases")
@@ -27,15 +27,13 @@ def number(version):
 
 
 def validate(entry):
-    if not isinstance(entry, dict) or set(entry) != {"version", "platforms", "notes"}:
+    if not isinstance(entry, dict) or set(entry) != {"version", "platforms", "icons", "notes"}:
         raise ValueError("Incorrect release fields.")
     number(entry["version"])
     platforms = entry["platforms"]
     if not isinstance(platforms, list) or not platforms or any(p not in PROJECTS for p in platforms) or len(set(platforms)) != len(platforms):
         raise ValueError("Choose iOS, Android or both once.")
-    validate_items(entry["notes"], LANGUAGES)
-    if len({len(values) for values in entry["notes"].values()}) != 1:
-        raise ValueError("All translations must include the same number of items.")
+    validate_content(entry)
 
 
 def read(path):
@@ -68,7 +66,8 @@ def render(entries):
     for entry in entries:
         version = quote(entry["version"])
         platforms = ", ".join("." + p for p in entry["platforms"])
-        lines.append(f"        CatalogRelease(version: {version}, platforms: [{platforms}], notes: [")
+        icons = ", ".join("." + icon for icon in entry["icons"])
+        lines.append(f"        CatalogRelease(version: {version}, platforms: [{platforms}], icons: [{icons}], notes: [")
         for code, items in sorted(entry["notes"].items()):
             lines.append(f"            {quote(code)}: [")
             lines.extend("                " + quote(item) + "," for item in items)

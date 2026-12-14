@@ -9,15 +9,17 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.NewReleases
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
@@ -33,7 +35,21 @@ import kotlinx.coroutines.delay
 
 private const val LAST_VERSION = "lastSeenMarketingVersion"
 
-internal data class Release(val version: String, val items: List<String>)
+internal data class Release(val version: String, val items: List<String>, val icons: List<String> = emptyList())
+
+internal fun Release.icon(index: Int): ImageVector = when (icons.getOrNull(index)) {
+    "parcel" -> Icons.Rounded.Inventory2
+    "scan" -> Icons.Rounded.QrCodeScanner
+    "recipient" -> Icons.Rounded.Badge
+    "courier" -> Icons.Rounded.Phone
+    "pickup" -> Icons.Rounded.CheckCircle
+    "reminder" -> Icons.Rounded.Notifications
+    "sync" -> Icons.Rounded.Sync
+    "account" -> Icons.Rounded.AccountCircle
+    "map" -> Icons.Rounded.Map
+    else -> Icons.Rounded.Tune
+}
+
 internal data class ReleaseCatalog(
     val locale: String, val all: List<Release>, val updates: List<Release>, val versionToRemember: String?
 )
@@ -75,7 +91,9 @@ internal class ReleaseNotesState(
                 load(vm)
                 return@send
             }
-            fun entries(key: String) = response.objects(key).map { Release(it.getString("version"), it.strings("items")) }
+            fun entries(key: String) = response.objects(key).map {
+                Release(it.getString("version"), it.strings("items"), it.strings("icons"))
+            }
             accept(ReleaseCatalog(locale, entries("allReleases"), entries("releaseUpdates"),
                 response.opt("versionToRemember") as? String))
         }
@@ -180,11 +198,20 @@ private fun ReleaseList(releases: List<Release>, onDisplayed: () -> Unit) {
                 Modifier.semantics { heading() }.testTag("release-" + release.version),
                 style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary)
-            release.items.forEach { item ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("•", Modifier.alignByBaseline().clearAndSetSemantics {}, color = MaterialTheme.colorScheme.primary,
-                        style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
-                    Text(item, Modifier.weight(1f).alignByBaseline(), style = MaterialTheme.typography.bodyLarge)
+            release.items.forEachIndexed { position, item ->
+                val icon: @Composable () -> Unit = {
+                    Icon(release.icon(position), contentDescription = null,
+                        modifier = Modifier.size(34.dp).background(MaterialTheme.colorScheme.primary.copy(alpha = .11f),
+                            RoundedCornerShape(10.dp)).padding(7.dp), tint = MaterialTheme.colorScheme.primary)
+                }
+                if (LocalDensity.current.fontScale >= 1.5f) {
+                    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        icon()
+                        Text(item, style = MaterialTheme.typography.bodyLarge)
+                    }
+                } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    icon()
+                    Text(item, Modifier.weight(1f).padding(top = 4.dp), style = MaterialTheme.typography.bodyLarge)
                 }
             }
         }

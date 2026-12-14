@@ -6,6 +6,15 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
     public var parcel: Parcel
     /// Konta przewoźników, które zwracają tę paczkę.
     public var accountIDs: [String]
+    /// Ten sam numer przesyłki może być widoczny z obu stron, nawet na jednym koncie.
+    enum AccountRole: String, Codable, Hashable, Sendable {
+        case incoming, outgoing, both
+
+        var receives: Bool { self != .outgoing }
+        var sends: Bool { self != .incoming }
+    }
+    /// Tylko dla wspólnych przesyłek. Starszy zapis nie rozróżniał ról poszczególnych kont.
+    private var accountRoles: [String: AccountRole]?
     /// Czy paczka została dodana ręcznie po numerze.
     public var isManual: Bool
     public var firstSeenAt: Date
@@ -35,17 +44,69 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
         self.misses = [:]
     }
 
+    func role(for accountID: String) -> AccountRole? {
+        guard accountIDs.contains(accountID) else { return nil }
+        if let role = accountRoles?[accountID] { return role }
+        if accountRoles == nil, parcel.isOutgoing { return .outgoing }
+        // Przy kilku numerach nie wiadomo jeszcze, który był odbiorcą. Poczekaj na odczyt.
+        guard accountIDs.count == 1 else { return nil }
+        return parcel.isOutgoing ? .outgoing : .incoming
+    }
+
+    func isOutgoing(for accountID: String) -> Bool {
+        role(for: accountID) == .outgoing
+    }
+
+    mutating func recordAccount(_ accountID: String, role: AccountRole) {
+        if !accountIDs.contains(accountID) {
+            if accountIDs.count == 1, let first = accountIDs.first, accountRoles?[first] == nil {
+                accountRoles = [first: parcel.isOutgoing ? .outgoing : .incoming]
+            }
+            accountIDs.append(accountID)
+            accountIDs.sort()
+        }
+        if accountIDs.count > 1 || role == .both {
+            if accountRoles == nil {
+                accountRoles = [:]
+                if parcel.isOutgoing {
+                    for id in accountIDs { accountRoles?[id] = .outgoing }
+                }
+            }
+            accountRoles?[accountID] = role
+        } else {
+            accountRoles = nil
+        }
+        misses[accountID] = nil
+    }
+
     /// Po odłączeniu konta wpis może zostać na liście z innego źródła.
     /// Nazwę adresata musi wtedy ponownie potwierdzić jedno z pozostałych kont.
     mutating func detachAccount(_ accountID: String) {
+        let removed = role(for: accountID)
+        accountRoles?[accountID] = nil
+        accountIDs.removeAll { $0 == accountID }
+        misses[accountID] = nil
+        if removed == .outgoing, !parcel.isOutgoing { return }
         importedPickupQR = nil
         parcel.courierPhone = nil
         parcel.courierName = nil
-        accountIDs.removeAll { $0 == accountID }
-        misses[accountID] = nil
         if !parcel.isOutgoing {
             parcel.recipient = nil
             if isManual || !accountIDs.isEmpty { parcel.recipientPhone = nil }
+            if !accountIDs.isEmpty, !accountIDs.contains(where: { accountRoles?[$0]?.receives == true }) {
+                // Kod odbioru nie jest kodem nadania. Po utracie odbiorcy usuń też
+                // uprawnienie do otwierania i linki dostępne z jego konta.
+                parcel.pickupCode = nil
+                parcel.qrCode = nil
+                parcel.canOpenRemotely = nil
+                parcel.pickupDeadline = nil
+                parcel.manageURL = nil
+                parcel.terminalListDigest = nil
+                markedPickedUpAt = nil
+                if accountIDs.allSatisfy({ accountRoles?[$0] == .outgoing }) {
+                    parcel.direction = .outgoing
+                }
+            }
         }
     }
 
@@ -462,6 +523,8 @@ public struct AccountSyncState: Codable, Equatable, Sendable {
     /// Paczki nadane były już raz pobrane (osobna linia bazowa: konta sprzed tej funkcji mają już `hasBaseline`).
     public var hasSentBaseline: Bool = false
     public var parcelCount: Int = 0
+    var incomingCheckpoint: SyncCheckpoint?
+    var outgoingCheckpoint: SyncCheckpoint?
 
     public init() {}
 
@@ -475,6 +538,8 @@ public struct AccountSyncState: Codable, Equatable, Sendable {
         hasBaseline = c.value(.hasBaseline, default: false)
         hasSentBaseline = c.value(.hasSentBaseline, default: false)
         parcelCount = c.value(.parcelCount, default: 0)
+        incomingCheckpoint = c.value(.incomingCheckpoint, default: nil)
+        outgoingCheckpoint = c.value(.outgoingCheckpoint, default: nil)
     }
 }
 

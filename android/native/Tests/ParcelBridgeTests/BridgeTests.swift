@@ -8,7 +8,13 @@ import Testing
 /// No device credentials, live carrier accounts or network access are required.
 @ParcelStoreActor
 private final class Client {
-    let session = AndroidSession(transport: CarrierFixture())
+    let fixture: CarrierFixture
+    let session: AndroidSession
+    init() {
+        let progress = AndroidRefreshProgress()
+        fixture = CarrierFixture(progress: progress)
+        session = AndroidSession(transport: fixture, progress: progress)
+    }
     var pro = false
     var language = "pl"
 
@@ -51,6 +57,10 @@ struct BridgeTests {
         #expect(again["versionToRemember"] == nil)
         #expect(again.rows("releaseUpdates").isEmpty)
         let notes = try #require(again.rows("allReleases").first?["items"] as? [String])
+        let icons = try #require(again.rows("allReleases").first?["icons"] as? [String])
+        #expect(icons.count == notes.count)
+        #expect(icons.contains("courier"))
+        #expect(migrated.rows("releaseUpdates").first?["icons"] as? [String] == icons)
         #expect(notes.contains { $0.contains("ORLEN") })
         #expect(notes != first.rows("allReleases").first?["items"] as? [String])
     }
@@ -253,14 +263,22 @@ struct BridgeTests {
         try await client.send("init")
         let item = try await client.send("addParcel", ["carrier": "ups", "number": "1Z999AA10123456784"])
         let pending = try await client.send("refreshParcel", ["id": item.string("resultID")])
+        let progress = client.session.progress
+        let running = try #require(JSONSerialization.jsonObject(with: Data(progress.read().utf8)) as? Object)
+        #expect(running["total"] as? Int == 1)
+        #expect(running["completed"] as? Int == 0)
+        #expect(running["accounts"] as? [String] == [])
+        #expect(!progress.read().contains("1Z999AA10123456784"))
         let capture = pending.object("webCapture")
         let id = try #require(capture["id"] as? String)
         #expect(capture.string("pageURL").hasPrefix("https://www.ups.com/"))
         let stale = try await client.send("webResult", ["id": "stale", "unavailable": true])
         #expect(stale.object("webCapture").string("id") == id)
+        #expect(progress.read() != "{}")
         let response = #"{"trackDetails":[{"packageStatus":"Delivered","packageStatusType":"D"}]}"#
         let done = try await client.send("webResult", ["id": id, "status": 200, "body": response])
         #expect(done["webCapture"] == nil)
+        #expect(progress.read() == "{}")
         #expect(done.rows("parcels").first?.string("status") == "delivered")
     }
 
@@ -338,6 +356,13 @@ struct BridgeTests {
         let id = login.string("accountID")
         #expect(id != attempt && !id.isEmpty)
         let fetched = try await client.send("refreshAccount", ["id": id])
+        let duringRequest = await client.fixture.progressOnRequest
+        let running = try #require(JSONSerialization.jsonObject(with: Data(duringRequest.utf8)) as? Object)
+        #expect(Set(running.keys) == ["accounts", "total", "completed"])
+        #expect(running["accounts"] as? [String] == [id])
+        #expect(running["total"] as? Int == 1)
+        #expect(running["completed"] as? Int == 0)
+        #expect(client.session.progress.read() == "{}")
         #expect(fetched.rows("parcels").first?.string("status") == "outForDelivery")
         #expect(fetched.rows("parcels").first?.string("courierDialNumber") == "+48600100200")
         #expect(fetched.rows("notifications").isEmpty)
@@ -410,6 +435,12 @@ struct BridgeTests {
 /// A fake transport exercises the normal DPD flow without sending an SMS.
 private actor CarrierFixture: HTTPTransport {
     private var received = 0
+    private let progress: AndroidRefreshProgress?
+    private(set) var progressOnRequest = ""
+
+    init(progress: AndroidRefreshProgress? = nil) {
+        self.progress = progress
+    }
 
     func send(_ request: HTTPRequest) async throws -> HTTPResponse {
         let path = request.url.path
@@ -424,6 +455,7 @@ private actor CarrierFixture: HTTPTransport {
                 return HTTPResponse(status: 200, url: request.url, body: Data("[]".utf8))
             }
             received += 1
+            progressOnRequest = progress?.read() ?? ""
             let status = received == 1 ? "HANDED_OVER_FOR_DELIVERY" : received == 2 ? "UNSUCCESSFUL_DELIVERY" : "DELIVERED"
             text = #"[{"waybill":"0123456789123D","status":"\#(status)","delivery":{"courier_phone":"600100200"}}]"#
         case "/mdupackageservices/api/v1/packages/0123456789123D": text = "{}"

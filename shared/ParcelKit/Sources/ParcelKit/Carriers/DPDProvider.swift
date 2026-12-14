@@ -90,7 +90,7 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
     // MARK: Paczki
 
     public func fetchParcels(_ context: ProviderContext) async throws -> [Parcel] {
-        try await fetchPackages(userContext: Self.receiverContext, context).compactMap(Self.parcel(from:))
+        try await fetchPackages(userContext: Self.receiverContext, context)
     }
 
     /// Paczki nadane z konta: ta sama lista w kontekście nadawcy.
@@ -98,21 +98,21 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
     /// Aplikacja DPD ma zakładkę „Wysłane”; wartość `SENDER` jest odpowiednikiem znanego `RECEIVER`
     /// i nie została potwierdzona na żywym koncie — dlatego to zapytanie jest tylko dodatkiem.
     public func fetchSentParcels(_ context: ProviderContext) async throws -> [Parcel] {
-        try await fetchPackages(userContext: Self.senderContext, context).compactMap(Self.sentParcel(from:))
+        try await fetchPackages(userContext: Self.senderContext, context)
     }
 
     static let receiverContext = "RECEIVER"
     static let senderContext = "SENDER"
 
-    private func fetchPackages(userContext: String, _ context: ProviderContext) async throws -> [JSONValue] {
+    private func fetchPackages(userContext: String, _ context: ProviderContext) async throws -> [Parcel] {
         try await refreshIfNeeded(context)
         let (response, token) = try await fetchList(userContext: userContext, context)
         let items = try response.json().list(under: ["packages", "parcelList", "shipments"])
-        let detailed = await Concurrency.map(items, limit: Self.detailConcurrency) { item in
+        return try await context.fetchingDetails(items, limit: Self.detailConcurrency, parse: { json in
+            userContext == Self.senderContext ? Self.sentParcel(from: json) : Self.parcel(from: json)
+        }) { item in
             await self.mergingDetail(into: item, token: token, context)
         }
-        try Task.checkCancellation()
-        return detailed
     }
 
     /// Lista paczek odbiorcy; po 401 jedno odświeżenie tokenu i jedna ponowna próba.
@@ -140,12 +140,13 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
     }
 
     /// Nakłada szczegóły paczki na pozycję z listy; nieudane pobranie szczegółów zostawia samą pozycję.
-    private func mergingDetail(into item: JSONValue, token: String, _ context: ProviderContext) async -> JSONValue {
+    private func mergingDetail(into item: JSONValue, token: String, _ context: ProviderContext) async -> JSONValue? {
         guard let waybill = item["waybill"].text,
               let url = URL(string: "\(Self.packagesURL)/\(FormEncoding.escape(waybill))"),
               let response = try? await context.http.send(.get(url, headers: Self.parcelHeaders(token: token))),
               response.isSuccess,
-              let detail = Self.detailObject(in: response.jsonOrNull, waybill: waybill) else { return item }
+              let detail = Self.detailObject(in: response.jsonOrNull, waybill: waybill),
+              detail.object?.isEmpty == false else { return nil }
         return item.merging(detail)
     }
 

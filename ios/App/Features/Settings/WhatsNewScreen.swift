@@ -2,8 +2,26 @@ import SwiftUI
 import ParcelKit
 import ParcelAppCore
 
+private extension ReleaseIcon {
+    var releaseSymbol: String {
+        switch self {
+        case .parcel: "shippingbox"
+        case .scan: "barcode.viewfinder"
+        case .recipient: "person.text.rectangle"
+        case .courier: "phone.arrow.up.right"
+        case .pickup: "checkmark.circle"
+        case .reminder: "bell"
+        case .sync: "arrow.triangle.2.circlepath"
+        case .account: "person.crop.circle"
+        case .map: "map"
+        case .improvement: "slider.horizontal.3"
+        }
+    }
+}
+
 /// W ustawieniach widać wszystkie wydania, po aktualizacji tylko pominięte.
 struct WhatsNewScreen: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let releases: [AppRelease]
 
     var body: some View {
@@ -11,17 +29,7 @@ struct WhatsNewScreen: View {
             ForEach(releases) { release in
                 Section {
                     ForEach(release.items.indices, id: \.self) { index in
-                        HStack(alignment: .firstTextBaseline, spacing: 10) {
-                            Text(verbatim: "•")
-                                .font(.body.bold())
-                                .foregroundStyle(DS.accent)
-                                .accessibilityHidden(true)
-                            Text(verbatim: release.items[index])
-                                .font(.body)
-                                .foregroundStyle(DS.text)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        .padding(.vertical, 4)
+                        releaseRow(release, at: index)
                     }
                 } header: {
                     HStack(spacing: 8) {
@@ -43,6 +51,29 @@ struct WhatsNewScreen: View {
         .navigationTitle(L("Co nowego"))
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("whatsNew")
+    }
+
+    private func releaseRow(_ release: AppRelease, at index: Int) -> some View {
+        let icon = release.icons.indices.contains(index) ? release.icons[index] : .improvement
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 12))
+        return layout {
+            Image(systemName: icon.releaseSymbol)
+                .font(.system(size: 16, weight: .medium))
+                .foregroundStyle(DS.accent)
+                .frame(width: 32, height: 32)
+                .background {
+                    RoundedRectangle(cornerRadius: 9, style: .continuous)
+                        .fill(DS.accent.opacity(0.11))
+                }
+                .accessibilityHidden(true)
+            Text(verbatim: release.items[index])
+                .font(.body)
+                .foregroundStyle(DS.text)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.vertical, 4)
     }
 }
 

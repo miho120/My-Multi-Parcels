@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 internal fun notificationPermission(vm: ParcelViewModel): () -> Unit {
@@ -98,6 +99,8 @@ internal fun Onboarding(vm: ParcelViewModel) {
                                 modifier = Modifier.testTag("startDemo")) { vm.finishOnboarding(true) }
                         }
                         1 -> {
+                            val progress by vm.app.refreshProgress.collectAsStateWithLifecycle(initialValue = null)
+                            progress?.let { RefreshBanner(it, vm.snapshot.objects("accounts")) }
                             Entry(profile?.optString("displayName") ?: t("Dodaj numer", "Add phone number"),
                                 icon = Icons.Default.PersonAdd) {
                                 if (vm.snapshot.optBoolean("canAddProfile")) edit = true else if (profile != null) connect = true

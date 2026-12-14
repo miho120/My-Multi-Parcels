@@ -56,6 +56,7 @@ class WriterTests(unittest.TestCase):
         entry = json.loads(self.output.read_text(encoding="utf-8"))
         self.assertEqual(entry["version"], "1.0.2")
         self.assertEqual(entry["platforms"], ["ios", "android"])
+        self.assertEqual(entry["icons"], ["reminder", "scan"])
         languages = {file.stem for file in (Path(writer.__file__).resolve().parents[1] / "shared/Localization").glob("*.json")}
         self.assertEqual(entry["notes"]["pl"], PL)
         self.assertEqual(set(entry["notes"]), languages)
@@ -134,8 +135,26 @@ class WriterTests(unittest.TestCase):
             with self.subTest(items=items), self.assertRaises(ValueError):
                 writer.validate_items({"pl": items}, ["pl"])
 
+    def test_icon_suggestions_follow_the_polish_topic(self):
+        cases = {
+            "Śledź przesyłki.": "parcel",
+            "Zeskanuj etykietę.": "scan",
+            "Włącz dane odbiorcy paczki.": "recipient",
+            "ZADZWOŃ do kuriera z powiadomienia.": "courier",
+            "Oznacz paczkę jako odebraną i wycisz przypomnienia.": "pickup",
+            "Włącz przypomnienia o odbiorze.": "reminder",
+            "Sprawdź postęp odświeżania kont.": "sync",
+            "Połącz konta przewoźników.": "account",
+            "Znajdź paczkę na mapie.": "map",
+            "Włącz tryb ciemny.": "improvement",
+        }
+        for text, icon in cases.items():
+            with self.subTest(text=text):
+                self.assertEqual(writer.suggest_icon(text), icon)
+
     def test_prepared_draft_checks_metadata_and_never_needs_ollama(self):
-        draft = {"version": "1.0.2", "platforms": ["ios"], "notes": {code: [f"{code} item"] for code in writer.LANGUAGES}}
+        draft = {"version": "1.0.2", "platforms": ["ios"], "icons": ["sync"],
+                 "notes": {code: [f"{code} item"] for code in writer.LANGUAGES}}
         self.source.write_text(json.dumps(draft), encoding="utf-8")
         self.assertEqual(self.generate(source="--draft"), 1)
         self.assertEqual(self.generate(version="1.0", platforms="ios", source="--draft"), 1)

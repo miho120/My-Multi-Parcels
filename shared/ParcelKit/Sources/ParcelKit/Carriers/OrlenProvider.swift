@@ -112,11 +112,11 @@ public struct OrlenProvider: SMSLoginProvider {
         let items = try response.requireSuccess().json()
             .deepList(under: ["data", "shipments", "items"])
 
-        let detailed = await Concurrency.map(items, limit: Self.detailConcurrency) { item in
+        return try await context.fetchingDetails(items, limit: Self.detailConcurrency, parse: {
+            Self.parcel(from: $0, accountPhone: phone)
+        }) { item in
             await self.mergingDetail(into: item, shipmentsPath: shipmentsPath, context)
         }
-        try Task.checkCancellation()
-        return detailed.compactMap { Self.parcel(from: $0, accountPhone: phone) }
     }
 
     /// Paczka jedzie do tego numeru (albo nie wiadomo do kogo — wtedy też traktujemy ją jak odbieraną).
@@ -128,13 +128,13 @@ public struct OrlenProvider: SMSLoginProvider {
     /// Dociąga historię paczki: lista zostawia `events` puste, ma je dopiero odpowiedź szczegółów.
     /// Paczek z archiwum nie odpytujemy, a nieudane pobranie zostawia pozycję z listy.
     private func mergingDetail(into item: JSONValue, shipmentsPath: String,
-                               _ context: ProviderContext) async -> JSONValue {
+                               _ context: ProviderContext) async -> JSONValue? {
         guard item["archiveshipment"].bool != true,
               let id = item["id"].int,
               let response = try? await send("GET", "\(shipmentsPath)/\(id)", context),
               response.isSuccess,
               let detail = Self.shipmentObject(in: response.jsonOrNull),
-              detail["barcode"].text == item["barcode"].text else { return item }
+              detail["barcode"].text == item["barcode"].text else { return nil }
         return item.merging(detail)
     }
 

@@ -14,6 +14,10 @@ public struct AccountOutcome: Sendable {
     public var includesSent: Bool = true
     /// Dlaczego nie udało się pobrać paczek nadanych — do dziennika; konto mimo to jest zsynchronizowane.
     public var sentErrorMessage: String?
+    var incomingCheckpoint: SyncCheckpoint?
+    var outgoingCheckpoint: SyncCheckpoint?
+    var incomingIsPartial = false
+    var sentIsPartial = false
 
     public var isSuccess: Bool { parcels != nil }
 }
@@ -37,9 +41,29 @@ public struct RefreshReport: Sendable {
     public var finishedAt: Date
 }
 
+/// An old request can still rotate credentials while the user completes a new login.
+/// Retain only the revision of each login, never its credentials.
+private final class LoginRevisions: @unchecked Sendable {
+    private let lock = NSLock()
+    private var values = [String: Int]()
+
+    func current(_ id: String) -> Int { lock.withLock { values[id] ?? 0 } }
+
+    func write(_ id: String, revision: Int? = nil, _ action: () -> Void) {
+        lock.withLock {
+            if let revision {
+                guard revision == values[id] ?? 0 else { return }
+            } else {
+                values[id, default: 0] += 1
+            }
+            action()
+        }
+    }
+}
+
 /// Wykonuje pracę sieciową: odpytuje konta przewoźników i śledzi paczki ręczne.
-/// Nie trzyma stanu — dostaje konta do odpytania i zwraca wyniki do zastosowania w `AppStore`.
 public struct RefreshEngine: Sendable {
+    private let revisions = LoginRevisions()
     public var transport: HTTPTransport
     public var secretStore: SecretStore
     public var providerFor: @Sendable (Carrier) -> CarrierProvider?
@@ -86,35 +110,46 @@ public struct RefreshEngine: Sendable {
     }
 
     /// Sesja HTTP i sekrety jednego konta. Zmiany sekretów (rotacja tokenów) trafiają od razu do magazynu.
-    public func makeContext(accountID: String, carrier: Carrier, login: String, persist: Bool = true) -> ProviderContext {
+    public func makeContext(accountID: String, carrier: Carrier, login: String, persist: Bool = true,
+                            previousParcels: [String: Parcel] = [:]) -> ProviderContext {
         let store = secretStore
+        let revisions = self.revisions
+        let revision = revisions.current(accountID)
         let initial = store.secrets(for: accountID) ?? AccountSecrets()
         let box = SecretsBox(initial) { secrets in
             if persist {
-                store.save(secrets, for: accountID)
+                revisions.write(accountID, revision: revision) { store.save(secrets, for: accountID) }
             }
         }
         // DHL działa na ciasteczkach sesji strony; pozostałe API są czysto tokenowe.
         let session = HTTPSession(transport: transport, usesCookies: carrier == .dhl, recorder: recorder, clock: now)
-        return ProviderContext(http: session, secrets: box, login: login, random: random, now: now)
+        return ProviderContext(http: session, secrets: box, login: login, previousParcels: previousParcels, random: random, now: now)
     }
 
     public func refresh(accounts: [CarrierAccount], manual: [ManualParcel], keys: APIKeys) async -> RefreshReport {
+        await refresh(accounts: accounts, manual: manual, keys: keys, plans: [:], completed: { _ in })
+    }
+
+    func refresh(accounts: [CarrierAccount], manual: [ManualParcel], keys: APIKeys,
+                 plans: [String: AccountRefreshPlan],
+                 completed: @escaping @Sendable (RefreshWork) async -> Void) async -> RefreshReport {
         let started = now()
-        async let accountResults = fetchAccounts(accounts)
-        async let manualResults = fetchManual(manual, keys: keys)
+        async let accountResults = fetchAccounts(accounts, plans: plans, completed: completed)
+        async let manualResults = fetchManual(manual, keys: keys, completed: completed)
         let report = RefreshReport(accounts: await accountResults, manual: await manualResults, startedAt: started, finishedAt: now())
         return report
     }
 
-    func fetchAccounts(_ accounts: [CarrierAccount]) async -> [AccountOutcome] {
+    func fetchAccounts(_ accounts: [CarrierAccount], plans: [String: AccountRefreshPlan],
+                       completed: @escaping @Sendable (RefreshWork) async -> Void) async -> [AccountOutcome] {
         await withTaskGroup(of: AccountOutcome.self) { group in
             for account in accounts {
-                group.addTask { await fetch(account) }
+                group.addTask { await fetch(account, plan: plans[account.id] ?? AccountRefreshPlan()) }
             }
             var results: [AccountOutcome] = []
             for await outcome in group {
                 results.append(outcome)
+                await completed(.account(outcome.accountID))
             }
             // Kolejność jak na wejściu — dziennik i testy są wtedy przewidywalne.
             return accounts.compactMap { account in results.first { $0.accountID == account.id } }
@@ -122,7 +157,12 @@ public struct RefreshEngine: Sendable {
     }
 
     public func fetch(_ account: CarrierAccount) async -> AccountOutcome {
+        await fetch(account, plan: AccountRefreshPlan())
+    }
+
+    func fetch(_ account: CarrierAccount, plan: AccountRefreshPlan) async -> AccountOutcome {
         let started = now()
+        let language = L10n.language.rawValue
         func outcome(parcels: [Parcel]? = nil, error: String? = nil, needsLogin: Bool = false, rateLimited: Bool = false) -> AccountOutcome {
             AccountOutcome(accountID: account.id, carrier: account.carrier, parcels: parcels, errorMessage: error,
                            needsLogin: needsLogin, rateLimited: rateLimited,
@@ -134,31 +174,55 @@ public struct RefreshEngine: Sendable {
         guard let stored = secretStore.secrets(for: account.id), !stored.isEmpty else {
             return outcome(error: L("Brak zapisanej sesji — zaloguj się ponownie"), needsLogin: true)
         }
-        let context = makeContext(accountID: account.id, carrier: account.carrier, login: account.login)
+        let context = makeContext(accountID: account.id, carrier: account.carrier, login: account.login,
+                                  previousParcels: plan.previous)
+        func checkpoint(_ page: InPostPageResult?, previous: SyncCheckpoint?) -> SyncCheckpoint {
+            let full = page?.isFull ?? plan.previous.isEmpty
+            return SyncCheckpoint(lastFullAt: full ? started : (previous?.lastFullAt ?? started),
+                                  language: language, updatedUntil: page?.updatedUntil, endpoint: page?.endpoint,
+                                  historyDays: full ? 0 : (previous?.historyDays ?? 0))
+        }
         do {
-            let parcels = try await Self.withTimeout(accountTimeout) {
-                try await provider.fetchParcels(context)
+            let (parcels, incoming) = try await Self.withTimeout(accountTimeout) { () -> ([Parcel], InPostPageResult?) in
+                if let inpost = provider as? InPostProvider {
+                    let page = try await inpost.fetchChanges(context, outgoing: false, updatedAfter: plan.incoming?.updatedUntil,
+                                                            endpoint: plan.incoming?.endpoint)
+                    return (page.parcels, page)
+                }
+                return (try await provider.fetchParcels(context), nil)
             }
+            var result = outcome(parcels: parcels)
+            result.incomingCheckpoint = checkpoint(incoming, previous: plan.incoming)
+            result.incomingIsPartial = incoming?.isFull == false
             guard let sender = provider as? SentParcelsProvider else {
-                return outcome(parcels: parcels)
+                // Some carriers return both directions in a single list.
+                result.outgoingCheckpoint = result.incomingCheckpoint
+                return result
             }
             // Paczki nadane to dodatek: ich błąd nie może zabrać z listy paczek odbieranych.
             do {
-                let sent = try await Self.withTimeout(min(accountTimeout, sentTimeout)) {
-                    try await sender.fetchSentParcels(context)
+                let (sent, outgoing) = try await Self.withTimeout(min(accountTimeout, sentTimeout)) { () -> ([Parcel], InPostPageResult?) in
+                    if let inpost = sender as? InPostProvider {
+                        let page = try await inpost.fetchChanges(context, outgoing: true, updatedAfter: plan.outgoing?.updatedUntil,
+                                                                endpoint: plan.outgoing?.endpoint)
+                        return (page.parcels, page)
+                    }
+                    return (try await sender.fetchSentParcels(context), nil)
                 }
                 let marked = sent.map { parcel -> Parcel in
                     var copy = parcel
                     copy.direction = .outgoing
                     return copy
                 }
-                return outcome(parcels: parcels + marked)
+                result.parcels = parcels + marked
+                result.outgoingCheckpoint = checkpoint(outgoing, previous: plan.outgoing)
+                result.sentIsPartial = outgoing?.isFull == false
             } catch {
-                var result = outcome(parcels: parcels)
                 result.includesSent = false
                 result.sentErrorMessage = error is TimeoutError ? L("Przekroczono czas oczekiwania") : error.userMessage
-                return result
             }
+            result.durationMs = Int(now().timeIntervalSince(started) * 1000)
+            return result
         } catch let error as CarrierError {
             switch error {
             case .needsLogin: return outcome(error: error.description, needsLogin: true)
@@ -175,7 +239,8 @@ public struct RefreshEngine: Sendable {
         }
     }
 
-    func fetchManual(_ manual: [ManualParcel], keys: APIKeys) async -> [ManualOutcome] {
+    func fetchManual(_ manual: [ManualParcel], keys: APIKeys,
+                     completed: @escaping @Sendable (RefreshWork) async -> Void) async -> [ManualOutcome] {
         guard !manual.isEmpty else { return [] }
         let session = HTTPSession(transport: transport, recorder: recorder, clock: now)
         return await withTaskGroup(of: ManualOutcome.self) { group in
@@ -194,6 +259,7 @@ public struct RefreshEngine: Sendable {
             while let outcome = await group.next() {
                 results.append(outcome)
                 _ = addNext(&group)
+                await completed(.manual(outcome.manual.id))
             }
             return manual.compactMap { item in results.first { $0.manual.id == item.id } }
         }
@@ -361,6 +427,10 @@ extension RefreshEngine {
 
     private func persist(_ pending: PendingLogin) async {
         let secrets = await pending.context.secrets.value
-        secretStore.save(secrets, for: pending.accountID)
+        revisions.write(pending.accountID) { secretStore.save(secrets, for: pending.accountID) }
+    }
+
+    func removeSession(_ id: String) {
+        revisions.write(id) { secretStore.removeSecrets(for: id) }
     }
 }

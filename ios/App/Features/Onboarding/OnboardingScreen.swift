@@ -595,12 +595,14 @@ struct OnboardingScreen: View {
 
     private var carriers: some View {
         let profile: PhoneProfile? = store.hasPro ? store.profiles.last : store.profiles.first
-        let connected: Set<Carrier> = Set(store.accounts.filter { $0.profileID == profile?.id }.map { $0.carrier })
+        let connected = store.accounts.filter { $0.profileID == profile?.id }
         return VStack(alignment: .leading, spacing: 22) {
             heading(L("Połącz przewoźników"))
             CarrierConnectionSteps()
             VStack(spacing: 0) {
                 ForEach(Array(Carrier.accountCarriers.enumerated()), id: \.element) { index, carrier in
+                    let account = connected.first { $0.carrier == carrier }
+                    let checking = account.map { store.refreshProgress?.activeAccountIDs.contains($0.id) == true } ?? false
                     if index > 0 {
                         Hairline()
                             .padding(.leading, 60)
@@ -613,14 +615,14 @@ struct OnboardingScreen: View {
                             Text(carrier.displayName)
                                 .font(DSFont.rowTitle)
                                 .foregroundStyle(DS.text)
-                            Text(carrier.loginHint)
+                            Text(checking ? L("Sprawdzam paczki…") : carrier.loginHint)
                                 .font(DSFont.secondary)
-                                .foregroundStyle(DS.text2)
+                                .foregroundStyle(checking ? DS.accent : DS.text2)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         .accessibilityElement(children: .combine)
                         if !largeText { Spacer(minLength: 8) }
-                        if connected.contains(carrier) {
+                        if account != nil {
                             Image(systemName: "checkmark.circle.fill")
                                 .font(Font.title3)
                                 .foregroundStyle(DS.green)

@@ -185,35 +185,22 @@ public struct PocztexProvider: WebLoginProvider {
         let items = json.list(under: ["packages", "items", "tracking", "data", "content"])
             .filter { $0.object != nil }
 
-        let results = await Concurrency.map(items, limit: Self.detailConcurrency) { item -> Result<JSONValue, CarrierError> in
-            do {
-                return .success(try await self.withDetails(item, context))
-            } catch let error as CarrierError where error.requiresLogin {
-                return .failure(error)
-            } catch {
-                // Nieudany szczegół nie psuje całości — zostaje wpis z listy.
-                return .success(item)
-            }
+        let results = try await context.fetchingDetails(items, limit: Self.detailConcurrency, parse: {
+            Self.parcel(from: $0)
+        }) { item in
+            try await self.withDetails(item, context)
         }
-        try Task.checkCancellation()
-
         var seen = Set<String>()
-        return try results.compactMap { result -> Parcel? in
-            let merged = try result.get()
-            guard let parcel = Self.parcel(from: merged), seen.insert(parcel.id).inserted else {
-                return nil
-            }
-            return parcel
-        }
+        return results.filter { seen.insert($0.id).inserted }
     }
 
     /// Szczegóły nałożone na wpis z listy. Paczek zarchiwizowanych nie dopytujemy — zostaje sam znacznik archiwum.
-    private func withDetails(_ item: JSONValue, _ context: ProviderContext) async throws -> JSONValue {
-        guard item["archived"].bool != true, let id = Self.text(item, "id", "trackingId", "trackingID") else { return item }
+    private func withDetails(_ item: JSONValue, _ context: ProviderContext) async throws -> JSONValue? {
+        guard item["archived"].bool != true, let id = Self.text(item, "id", "trackingId", "trackingID") else { return nil }
         let response = try await get("/tracking/\(FormEncoding.escape(id))/details", context)
-        guard response.isSuccess else { return item }
+        guard response.isSuccess else { return nil }
         let detail = response.jsonOrNull
-        return detail.object == nil ? item : item.merging(detail)
+        return detail.object?.isEmpty == false ? item.merging(detail) : nil
     }
 
     /// Paczka nadana z tego konta (a nie do niego adresowana) — tylko gdy pole `direction` mówi to wprost.
