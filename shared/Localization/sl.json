@@ -1026,7 +1026,24 @@
     "Oddal mapę": "Oddalji zemljevid",
     "Skopiowano": "Kopirano",
     "Kopiuj": "Kopiraj",
-    "Maksymalna jasność": "Največja svetlost"
+    "Maksymalna jasność": "Največja svetlost",
+    "Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.": "Kamera ni na voljo. Ročno vnesite sledilno številko.",
+    "Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.": "Obrazec za reklamacijo boste izpolnili in poslali na spletnem mestu prevoznika. Aplikacija ne bo posredovala podatkov o paketu.",
+    "Jak połączyć konto?": "Kako povežem račun?",
+    "Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.": "Če prevoznik navede podatke o prejemniku, jih boste videli na seznamu in v podrobnostih paketa. Paket lahko poiščete tudi po imenu ali priimku prejemnika.",
+    "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.": "Še nimate računa? Ustvarite ga v aplikaciji ali na spletnem mestu prevoznika. Ob prvi prijavi boste morda morali potrditi telefonsko številko.",
+    "Nie można otworzyć strony.": "Strani ni mogoče odpreti.",
+    "Pierwsze logowanie?": "Se prijavljate prvič?",
+    "Pokazuj odbiorcę paczki": "Prikaži prejemnika paketa",
+    "Skanuj kod kreskowy": "Optično preberi črtno kodo",
+    "Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.": "Preverite, ali je račun aktiven in povezan z isto telefonsko številko. Nato poskusite znova.",
+    "Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.": "Ta koda ne vsebuje sledilne številke. Optično preberite drugo kodo.",
+    "Umieść kod kreskowy z etykiety w ramce.": "Črtno kodo z nalepke poravnajte znotraj okvirja.",
+    "Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.": "Vrnite se sem in se prijavite s kodo SMS ali geslom. Paketi se bodo prikazali samodejno.",
+    "Wybierz przewoźnika dla tego numeru.": "Izberite prevoznika za to telefonsko številko.",
+    "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "V nastavitvah dovolite dostop do kamere ali ročno vnesite sledilno številko.",
+    "Zgłoś reklamację": "Vloži reklamacijo",
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Še nimate računa? Registrirajte se v aplikaciji ali na spletnem mestu. Nato se vrnite sem in se prijavite."
   },
   "plurals": {
     "accounts": {
@@ -1096,6 +1113,7 @@
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Dovoljenje »Vedno« aplikaciji Multi Parcels omogoča uporabo lokacije v ozadju za opomnike v bližini prevzemne točke ali shranjene lokacije. Območja spremlja iOS. Dovoljenje ni obvezno.",
     "NSLocationWhenInUseUsageDescription": "Multi Parcels uporablja lokacijo za preverjanje, ali ste pri paketomatu pred odpiranjem predala, shranjevanje lokacije na zemljevidu in nastavitev opomnikov za prevzem paketov.",
     "Odśwież paczki": "Osveži pakete",
-    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Preveri statuse paketov pri vseh prevoznikih in pošlje obvestila o spremembah."
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Preveri statuse paketov pri vseh prevoznikih in pošlje obvestila o spremembah.",
+    "NSCameraUsageDescription": "Multi Parcels s kamero optično prebere črtno kodo na nalepki paketa. Slika ostane v napravi."
   }
 }

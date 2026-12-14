@@ -76,6 +76,8 @@ Anulowano przekierowanie
 Пренасочването е отменено
 Anuluj
 Отказ
+Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.
+Камерата не е достъпна. Въведете номера на пратката ръчно.
 Aplikacja
 Приложение
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
@@ -356,6 +358,8 @@ Filtry
 Филтри
 Firma
 Служебен
+Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
+Попълнете и изпратете формуляра за рекламация на сайта на превозвача. Приложението няма да предаде данни за пратката.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS отказа входа (%@) - опитайте отново
 Gdy aplikacja jest otwarta
@@ -420,6 +424,8 @@ Jak dla numeru
 Както за номера
 Jak dodać
 Как се добавя
+Jak połączyć konto?
+Как да свържа профила си?
 Jak to działa
 Как работи
 Jak w ustawieniach
@@ -432,6 +438,8 @@ Jesteś %@ od automatu. Zdalne otwieranie działa do %@.
 Намирате се на %@ от автомата. Дистанционното отваряне работи на разстояние до %@.
 Jesteś przy automacie (%@).
 Намирате се до автомата (%@).
+Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.
+Ако превозвачът предостави данни за получателя, ще ги видите в списъка и в подробностите за пратката. Можете да търсите пратката и по име или фамилия на получателя.
 Jutro
 Утре
 Język
@@ -650,10 +658,16 @@ Nie
 Не
 Nie dodawaj
 Не добавяй
+Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.
+Нямате профил? Регистрирайте се в приложението или на сайта, след което се върнете тук и влезте в профила си.
+Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.
+Нямате профил? Създайте го в приложението или на сайта на превозвача. При първото влизане може да се наложи да потвърдите телефонния си номер.
 Nie masz teraz żadnej paczki w drodze.
 В момента нямате пратки на път.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 В момента нямате изпратени пратки. Пратките, изпратени от вашите акаунти, ще се появят тук сами.
+Nie można otworzyć strony.
+Страницата не може да се отвори.
 Nie teraz
 Не сега
 Nie udało się odczytać pliku konfiguracji
@@ -966,6 +980,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Пратките от акаунтите при превозвачите се появяват сами. Тук можете да добавите пратка, която не е в нито един от вашите акаунти. Можете и да поставите съобщение с пратка, споделена от друг човек.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Можете да споделите пратка с някого - със или без кода за получаване
+Pierwsze logowanie?
+Влизате за първи път?
 Plakietka i liczniki paczek
 Значка и броячи на пратки
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
@@ -1010,6 +1026,8 @@ Podłącz iPhone’a do samochodu z CarPlay.
 Свържете iPhone с автомобил с CarPlay.
 Pokazuj na liście
 Показвай в списъка
+Pokazuj odbiorcę paczki
+Показвай получателя на пратката
 Pokaż
 Покажи
 Pokaż kod
@@ -1232,6 +1250,8 @@ Sesja odbioru wygasła. Spróbuj ponownie.
 Сесията за получаване изтече. Опитайте отново.
 Sesja wygasła — zaloguj się ponownie
 Сесията изтече - влезте отново
+Skanuj kod kreskowy
+Сканирай баркод
 Sklep fotograficzny
 Фотомагазин
 Sklep sportowy
@@ -1280,6 +1300,8 @@ Sprawdź połączenia
 Провери връзките
 Sprawdź teraz
 Провери сега
+Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
+Проверете дали профилът е активен и свързан със същия телефонен номер. След това опитайте отново.
 Sprzedawca pakuje zamówienie
 Продавачът опакова поръчката
 Sprzedawca: %@
@@ -1360,6 +1382,8 @@ Telefon kuriera
 Телефон на куриера
 Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu.
 Този автомат не поддържа дистанционно отваряне. Използвайте кода за получаване на екрана на автомата.
+Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
+Този код не съдържа номер на пратка. Сканирайте друг код.
 Ten numer jest już dodany
 Този номер вече е добавен
 Ten plik nie zawiera konfiguracji Multi Parcels.
@@ -1450,6 +1474,8 @@ Ulica i numer, miasto
 Улица и номер, град
 Umieszczona w automacie Paczkomat (odbiorczym)
 Поставена в автомат Paczkomat (за получаване)
+Umieść kod kreskowy z etykiety w ramce.
+Поставете баркода от етикета в рамката.
 Upłynął termin odbioru
 Изтекъл срок за получаване
 Upłynął termin odbioru paczki magazynowanej
@@ -1558,6 +1584,8 @@ Wróć
 Назад
 Wróć do listy
 Назад към списъка
+Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.
+Върнете се тук и влезте със SMS код или парола. Пратките ви ще се появят автоматично.
 Wstecz
 Назад
 Wstrzymaj sprawdzanie
@@ -1572,6 +1600,8 @@ Wybierz Multi Parcels i rozmiar.
 Изберете Multi Parcels и размер.
 Wybierz paczkę
 Изберете пратка
+Wybierz przewoźnika dla tego numeru.
+Изберете превозвач за този телефонен номер.
 Wybrane miejsce
 Избрано място
 Wyczyść
@@ -1720,12 +1750,16 @@ Zeskanuj aparatem drugiego telefonu
 Сканирайте с камерата на другия телефон
 Zezwalaj zawsze
 Винаги позволявай
+Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.
+Разрешете достъпа до камерата от настройките или въведете номера на пратката ръчно.
 Zezwól na dostęp do lokalizacji
 Позволи местоположението
 Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie.
 Позволете достъп до местоположението: клетката може да се отвори само когато сте до автомата.
 Zezwól na powiadomienia
 Позволи известията
+Zgłoś reklamację
+Подай рекламация
 Zmiana %@
 Промяна %@
 Zmiana działa od razu — także w powiadomieniach i widżecie. Statusy opisane przez przewoźnika słowami spoza słownika aplikacji zostają w oryginale.

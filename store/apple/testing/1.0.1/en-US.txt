@@ -1,7 +1,9 @@
-Check that your DPD parcels refresh. If you have two phone numbers on one device, check after a few days that both accounts still update.
+Open Accounts and check the instructions for connecting a carrier. Make sure the GLS sign-in form fits on the screen, including with larger text. If you have two DPD numbers, check that both accounts still refresh after a few days.
 
-If one number shows an expired session, open Accounts, tap DPD under that number and choose “Check now”. If the check succeeds, the message should disappear and automatic updates should resume. If DPD has revoked the session, sign in again.
+Under Settings → Parcel list, turn on “Show parcel recipient”. Check the list, parcel details and search by last name. You can try this in demo mode.
 
-When adding a DHL account, request an SMS code. If prompted to finish setup, open the Mój DHL website, verify the same number, then return to the app and try again.
+Choose Add parcel and scan the barcode on a shipping label. Check the haptic feedback, the scanned number and whether you can edit it before adding the parcel.
 
-In your feedback, include the time and the error message. Leave out phone numbers, tracking numbers, SMS codes and pickup codes.
+After collecting a parcel using remote opening with InPost or DHL, check that you can cancel the link to the claim form once the door is closed. No need to file a claim.
+
+Leave out personal details, tracking numbers and all codes when reporting issues.

@@ -1026,7 +1026,24 @@
     "Oddal mapę": "Oddálit mapu",
     "Skopiowano": "Zkopírováno",
     "Kopiuj": "Kopírovat",
-    "Maksymalna jasność": "Maximální jas"
+    "Maksymalna jasność": "Maximální jas",
+    "Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.": "Fotoaparát není k dispozici. Zadejte číslo zásilky ručně.",
+    "Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.": "Reklamační formulář vyplníte a odešlete na webu dopravce. Aplikace nepředá žádné údaje o zásilce.",
+    "Jak połączyć konto?": "Jak propojit účet?",
+    "Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.": "Pokud dopravce uvede údaje o příjemci, uvidíte je v seznamu a v podrobnostech zásilky. Zásilku můžete vyhledat také podle jména nebo příjmení příjemce.",
+    "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.": "Nemáte účet? Vytvořte si ho v aplikaci nebo na webu dopravce. Při prvním přihlášení může být potřeba ověřit telefonní číslo.",
+    "Nie można otworzyć strony.": "Stránku se nepodařilo otevřít.",
+    "Pierwsze logowanie?": "Přihlašujete se poprvé?",
+    "Pokazuj odbiorcę paczki": "Zobrazovat příjemce zásilky",
+    "Skanuj kod kreskowy": "Naskenovat čárový kód",
+    "Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.": "Zkontrolujte, jestli je účet aktivní a je s ním propojené stejné telefonní číslo. Pak to zkuste znovu.",
+    "Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.": "Tento kód neobsahuje číslo zásilky. Naskenujte jiný kód.",
+    "Umieść kod kreskowy z etykiety w ramce.": "Umístěte čárový kód ze štítku do rámečku.",
+    "Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.": "Vraťte se sem a přihlaste se pomocí SMS kódu nebo hesla. Zásilky se zobrazí automaticky.",
+    "Wybierz przewoźnika dla tego numeru.": "Vyberte dopravce pro toto telefonní číslo.",
+    "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Povolte v nastavení přístup k fotoaparátu nebo zadejte číslo zásilky ručně.",
+    "Zgłoś reklamację": "Podat reklamaci",
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Nemáte účet? Zaregistrujte se v aplikaci nebo na webu. Pak se vraťte sem a přihlaste se."
   },
   "plurals": {
     "accounts": {
@@ -1086,6 +1103,7 @@
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Oprávnění „Vždy“ umožňuje Multi Parcels používat polohu na pozadí pro připomenutí v blízkosti výdejního nebo uloženého místa. Oblasti sleduje iOS. Toto oprávnění je volitelné.",
     "NSLocationWhenInUseUsageDescription": "Multi Parcels používá polohu k ověření, že jste před otevřením schránky u boxu, k uložení místa na mapě a k nastavení připomenutí vyzvednutí zásilek.",
     "Odśwież paczki": "Aktualizovat zásilky",
-    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Zkontroluje stavy zásilek u všech dopravců a pošle oznámení o změnách."
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Zkontroluje stavy zásilek u všech dopravců a pošle oznámení o změnách.",
+    "NSCameraUsageDescription": "Multi Parcels používá fotoaparát ke skenování čárového kódu na štítku zásilky. Snímek zůstane v zařízení."
   }
 }

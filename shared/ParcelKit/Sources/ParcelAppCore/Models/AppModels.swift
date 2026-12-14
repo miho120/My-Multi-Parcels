@@ -31,6 +31,17 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
         self.misses = [:]
     }
 
+    /// Po odłączeniu konta wpis może zostać na liście z innego źródła.
+    /// Nazwę adresata musi wtedy ponownie potwierdzić jedno z pozostałych kont.
+    mutating func detachAccount(_ accountID: String) {
+        accountIDs.removeAll { $0 == accountID }
+        misses[accountID] = nil
+        if !parcel.isOutgoing {
+            parcel.recipient = nil
+            if isManual || !accountIDs.isEmpty { parcel.recipientPhone = nil }
+        }
+    }
+
     /// Paczka zakończona: doręczona, zwrócona, anulowana, zarchiwizowana albo usunięta u przewoźnika.
     public var isFinished: Bool {
         parcel.status.isTerminal || parcel.archivedByCarrier || goneAt != nil
@@ -155,6 +166,8 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var showEstimates: Bool = true
     /// Termin dostawy na liście paczek jako osobna etykieta po prawej stronie wiersza (zamiast tekstu w linii statusu).
     public var showETALabel: Bool = true
+    /// Odbiorcy z połączonych kont są widoczni i wyszukiwalni po włączeniu tej opcji.
+    public var showRecipient: Bool = false
     /// Powiadamiaj także o paczkach nadanych przez użytkownika.
     public var notifySentParcels: Bool = true
     public var iCloudSyncEnabled: Bool = true
@@ -205,6 +218,7 @@ public struct AppSettings: Codable, Equatable, Sendable {
         showMap = c.value(.showMap, default: d.showMap)
         showEstimates = c.value(.showEstimates, default: d.showEstimates)
         showETALabel = c.value(.showETALabel, default: d.showETALabel)
+        showRecipient = c.value(.showRecipient, default: d.showRecipient)
         notifySentParcels = c.value(.notifySentParcels, default: d.notifySentParcels)
         iCloudSyncEnabled = c.value(.iCloudSyncEnabled, default: d.iCloudSyncEnabled)
         testFlightReminder = c.value(.testFlightReminder, default: d.testFlightReminder)

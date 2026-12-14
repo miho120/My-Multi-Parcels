@@ -1026,7 +1026,24 @@
     "Oddal mapę": "Karte verkleinern",
     "Skopiowano": "Kopiert",
     "Kopiuj": "Kopieren",
-    "Maksymalna jasność": "Maximale Helligkeit"
+    "Maksymalna jasność": "Maximale Helligkeit",
+    "Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.": "Die Kamera ist nicht verfügbar. Gib die Sendungsnummer manuell ein.",
+    "Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.": "Du füllst das Reklamationsformular auf der Website des Paketdienstes aus und sendest es dort ab. Die App übermittelt keine Paketdaten.",
+    "Jak połączyć konto?": "Wie verknüpfe ich mein Konto?",
+    "Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.": "Wenn der Paketdienst Empfängerdaten angibt, siehst du sie in der Liste und in den Paketdetails. Du kannst auch nach dem Vor- oder Nachnamen des Empfängers suchen.",
+    "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.": "Noch kein Konto? Erstelle eines in der App oder auf der Website des Paketdienstes. Bei der ersten Anmeldung musst du eventuell deine Telefonnummer bestätigen.",
+    "Nie można otworzyć strony.": "Die Seite konnte nicht geöffnet werden.",
+    "Pierwsze logowanie?": "Erste Anmeldung?",
+    "Pokazuj odbiorcę paczki": "Paketempfänger anzeigen",
+    "Skanuj kod kreskowy": "Barcode scannen",
+    "Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.": "Prüfe, ob dein Konto aktiv und mit derselben Telefonnummer verknüpft ist. Versuche es dann erneut.",
+    "Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.": "Dieser Code enthält keine Sendungsnummer. Scanne einen anderen Code.",
+    "Umieść kod kreskowy z etykiety w ramce.": "Richte die Kamera so aus, dass der Barcode auf dem Versandetikett im Rahmen liegt.",
+    "Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.": "Kehre hierher zurück und melde dich mit SMS-Code oder Passwort an. Deine Pakete erscheinen automatisch.",
+    "Wybierz przewoźnika dla tego numeru.": "Wähle den Paketdienst für diese Telefonnummer aus.",
+    "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Erlaube den Kamerazugriff in den Einstellungen oder gib die Sendungsnummer manuell ein.",
+    "Zgłoś reklamację": "Reklamation einreichen",
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Noch kein Konto? Registriere dich in der App oder auf der Website. Kehre dann hierher zurück und melde dich an."
   },
   "plurals": {
     "accounts": {
@@ -1076,6 +1093,7 @@
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Mit „Immer“ kann Multi Parcels deinen Standort im Hintergrund für Erinnerungen in der Nähe von Abholpunkten oder gespeicherten Orten verwenden. iOS überwacht die Bereiche. Diese Erlaubnis ist optional.",
     "NSLocationWhenInUseUsageDescription": "Multi Parcels prüft anhand deines Standorts vor dem Öffnen eines Fachs, ob du am Automaten bist. Außerdem dient der Standort dazu, einen Ort auf der Karte zu speichern und Abholerinnerungen einzurichten.",
     "Odśwież paczki": "Pakete aktualisieren",
-    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Ruft den Status der Pakete bei allen Paketdiensten ab und sendet Mitteilungen über Änderungen."
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Ruft den Status der Pakete bei allen Paketdiensten ab und sendet Mitteilungen über Änderungen.",
+    "NSCameraUsageDescription": "Multi Parcels verwendet die Kamera, um den Barcode auf dem Versandetikett zu scannen. Das Bild bleibt auf deinem Gerät."
   }
 }

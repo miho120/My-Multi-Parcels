@@ -76,6 +76,8 @@ Anulowano przekierowanie
 Redirecționare anulată
 Anuluj
 Anulați
+Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.
+Camera nu este disponibilă. Introduceți manual numărul de urmărire.
 Aplikacja
 Aplicație
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
@@ -356,6 +358,8 @@ Filtry
 Filtre
 Firma
 Serviciu
+Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
+Veți completa și trimite formularul de reclamație pe site-ul transportatorului. Aplicația nu va transmite datele coletului.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS a respins autentificarea (%@) - încercați din nou
 Gdy aplikacja jest otwarta
@@ -420,6 +424,8 @@ Jak dla numeru
 Ca pentru număr
 Jak dodać
 Cum se adaugă
+Jak połączyć konto?
+Cum îmi conectez contul?
 Jak to działa
 Cum funcționează
 Jak w ustawieniach
@@ -432,6 +438,8 @@ Jesteś %@ od automatu. Zdalne otwieranie działa do %@.
 Sunteți la %@ de locker. Deschiderea de la distanță funcționează până la %@.
 Jesteś przy automacie (%@).
 Sunteți lângă locker (%@).
+Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.
+Dacă transportatorul furnizează datele destinatarului, le veți vedea în listă și în detaliile coletului. Puteți căuta coletul și după prenumele sau numele de familie al destinatarului.
 Jutro
 Mâine
 Język
@@ -650,10 +658,16 @@ Nie
 Nu
 Nie dodawaj
 Nu adăugați
+Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.
+Nu aveți cont? Înregistrați-vă în aplicație sau pe site. Apoi reveniți aici și autentificați-vă.
+Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.
+Nu aveți cont? Creați unul în aplicația sau pe site-ul transportatorului. La prima autentificare poate fi necesar să confirmați numărul de telefon.
 Nie masz teraz żadnej paczki w drodze.
 Nu aveți acum niciun colet pe drum.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Nu aveți acum niciun colet trimis. Coletele expediate din conturile dvs. apar aici singure.
+Nie można otworzyć strony.
+Pagina nu poate fi deschisă.
 Nie teraz
 Nu acum
 Nie udało się odczytać pliku konfiguracji
@@ -966,6 +980,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Coletele din conturile de transportator apar singure. Aici adăugați un colet care nu este în niciunul dintre conturile dvs. Puteți și să lipiți mesajul cu un colet partajat de altcineva.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Puteți partaja un colet cu cineva, cu sau fără codul de ridicare
+Pierwsze logowanie?
+Vă autentificați pentru prima dată?
 Plakietka i liczniki paczek
 Insignă și contoare de colete
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
@@ -1010,6 +1026,8 @@ Podłącz iPhone’a do samochodu z CarPlay.
 Conectați iPhone-ul la o mașină cu CarPlay.
 Pokazuj na liście
 Afișați în listă
+Pokazuj odbiorcę paczki
+Afișați destinatarul coletului
 Pokaż
 Afișați
 Pokaż kod
@@ -1232,6 +1250,8 @@ Sesja odbioru wygasła. Spróbuj ponownie.
 Sesiunea de ridicare a expirat. Încercați din nou.
 Sesja wygasła — zaloguj się ponownie
 Sesiune expirată - autentificați-vă din nou
+Skanuj kod kreskowy
+Scanați codul de bare
 Sklep fotograficzny
 Magazin foto
 Sklep sportowy
@@ -1280,6 +1300,8 @@ Sprawdź połączenia
 Verificați conexiunile
 Sprawdź teraz
 Verificați acum
+Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
+Verificați dacă aveți contul activ și asociat cu același număr de telefon. Apoi încercați din nou.
 Sprzedawca pakuje zamówienie
 Vânzătorul ambalează comanda
 Sprzedawca: %@
@@ -1360,6 +1382,8 @@ Telefon kuriera
 Telefonul curierului
 Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu.
 Acest locker nu acceptă deschiderea de la distanță. Folosiți codul de ridicare pe ecranul lui.
+Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
+Acest cod nu conține un număr de urmărire. Scanați alt cod.
 Ten numer jest już dodany
 Acest număr este deja adăugat
 Ten plik nie zawiera konfiguracji Multi Parcels.
@@ -1450,6 +1474,8 @@ Ulica i numer, miasto
 Stradă și număr, oraș
 Umieszczona w automacie Paczkomat (odbiorczym)
 Plasat în lockerul Paczkomat (de ridicare)
+Umieść kod kreskowy z etykiety w ramce.
+Încadrați codul de bare de pe etichetă în chenar.
 Upłynął termin odbioru
 Termenul de ridicare a expirat
 Upłynął termin odbioru paczki magazynowanej
@@ -1558,6 +1584,8 @@ Wróć
 Înapoi
 Wróć do listy
 Înapoi la listă
+Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.
+Reveniți aici și autentificați-vă cu un cod SMS sau cu parola. Coletele vor apărea automat.
 Wstecz
 Înapoi
 Wstrzymaj sprawdzanie
@@ -1572,6 +1600,8 @@ Wybierz Multi Parcels i rozmiar.
 Alegeți Multi Parcels și dimensiunea.
 Wybierz paczkę
 Alegeți un colet
+Wybierz przewoźnika dla tego numeru.
+Alegeți transportatorul pentru acest număr de telefon.
 Wybrane miejsce
 Loc ales
 Wyczyść
@@ -1720,12 +1750,16 @@ Zeskanuj aparatem drugiego telefonu
 Scanați cu camera celuilalt telefon
 Zezwalaj zawsze
 Permiteți întotdeauna
+Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.
+Permiteți accesul la cameră din configurări sau introduceți manual numărul de urmărire.
 Zezwól na dostęp do lokalizacji
 Permiteți accesul la localizare
 Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie.
 Permiteți accesul la localizare: compartimentul poate fi deschis doar când sunteți lângă locker.
 Zezwól na powiadomienia
 Permiteți notificările
+Zgłoś reklamację
+Depuneți o reclamație
 Zmiana %@
 Actualizat %@
 Zmiana działa od razu — także w powiadomieniach i widżecie. Statusy opisane przez przewoźnika słowami spoza słownika aplikacji zostają w oryginale.

@@ -19,7 +19,11 @@ struct AddParcelSheet: View {
     @State private var profileID: String = ""
     @State private var direction: ParcelDirection = .incoming
     @State private var errorText: String?
+    @State private var showingScanner = false
+    @State private var scanCount = 0
+    @State private var initialized = false
     @FocusState private var numberFocused: Bool
+    @AccessibilityFocusState private var numberReaderFocused: Bool
 
     private var expanded: Bool { typeSize >= .xxLarge }
 
@@ -79,6 +83,8 @@ struct AddParcelSheet: View {
                 }
             }
             .onAppear {
+                guard !initialized else { return }
+                initialized = true
                 // Dodawanie z listy „Wysłane” domyślnie dodaje paczkę wysłaną.
                 direction = store.listPrefs.direction
                 if router.demoPresentation == "add-filled" {
@@ -95,6 +101,17 @@ struct AddParcelSheet: View {
             }
         }
         .presentationDetents([.large])
+        .successHaptics(trigger: scanCount)
+        .sheet(isPresented: $showingScanner, onDismiss: { numberReaderFocused = true }) {
+            ParcelBarcodeScanner { value in
+                guard showingScanner else { return }
+                // Tylko wypełniamy pole. Użytkownik może poprawić numer i wybrać przewoźnika.
+                number = value
+                errorText = nil
+                scanCount += 1
+                showingScanner = false
+            }
+        }
         .onChange(of: number) { _, value in
             errorText = nil
             openSharedParcel(in: value)
@@ -141,7 +158,7 @@ struct AddParcelSheet: View {
     private var numberSection: some View {
         Section {
             entryLayout {
-                TextField(L("Numer przesyłki"), text: $number, axis: expanded ? .vertical : .horizontal)
+                TextField(L("Numer przesyłki"), text: $number, axis: .vertical)
                     .font(.body.monospaced())
                     .textInputAutocapitalization(.characters)
                     .autocorrectionDisabled()
@@ -150,16 +167,28 @@ struct AddParcelSheet: View {
                     .lineLimit(1...4)
                     .privacySensitive()
                     .accessibilityLabel(Text(L("Numer przesyłki")))
-                PasteButton(payloadType: String.self) { values in
-                    let pasted: String = values.first ?? ""
-                    DispatchQueue.main.async {
-                        number = pasted.trimmingCharacters(in: .whitespacesAndNewlines)
+                    .accessibilityFocused($numberReaderFocused)
+                HStack(spacing: 6) {
+                    Button {
+                        numberFocused = false
+                        showingScanner = true
+                    } label: {
+                        Label(L("Skanuj kod kreskowy"), systemImage: "barcode.viewfinder")
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
                     }
+                    .buttonStyle(.plain)
+                    PasteButton(payloadType: String.self) { values in
+                        let pasted: String = values.first ?? ""
+                        DispatchQueue.main.async {
+                            number = pasted.trimmingCharacters(in: .whitespacesAndNewlines)
+                        }
+                    }
+                    .buttonBorderShape(.capsule)
+                    .tint(DS.accentFill)
+                    .frame(minWidth: 44, minHeight: 44)
                 }
                 .labelStyle(.iconOnly)
-                .buttonBorderShape(.capsule)
-                .tint(DS.accentFill)
-                .frame(minWidth: 44, minHeight: 44)
             }
             .dsFormRow()
         } header: {

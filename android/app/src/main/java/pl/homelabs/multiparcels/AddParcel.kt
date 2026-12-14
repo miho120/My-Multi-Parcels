@@ -51,8 +51,8 @@ fun AddParcelDialog(vm: ParcelViewModel, onClose: () -> Unit) {
     var candidates by remember { mutableStateOf(emptyList<String>()) }
     val carrier = picked ?: candidates.firstOrNull()
     val profiles = vm.snapshot.objects("profiles").filter { it.optBoolean("canUse", true) }
-    val cleaned = number.filterNot { it.isWhitespace() || it in "-‐‑‒–—−" }
-    val valid = cleaned.length in 6..40 && cleaned.all { it in '0'..'9' || it in 'A'..'Z' || it in 'a'..'z' }
+    val cleaned = number.filterNot { it.isWhitespace() || it in TRACKING_DASHES }
+    val valid = validTrackingNumber(cleaned)
     LaunchedEffect(number) {
         error = null
         candidates = emptyList()
@@ -103,6 +103,19 @@ fun AddParcelDialog(vm: ParcelViewModel, onClose: () -> Unit) {
                         }
                     },
                     label = { Text(t("Numer przesyłki", "Tracking number")) },
+                    trailingIcon = {
+                        ScanLabelButton(
+                            haptics = vm.settings.optBoolean("hapticsEnabled", true),
+                            onError = { error = it },
+                            onNumber = { scanned ->
+                                error = null
+                                if (number != scanned) {
+                                    candidates = emptyList()
+                                    number = scanned
+                                }
+                            }
+                        )
+                    },
                     textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
                     modifier = Modifier.fillMaxWidth().testTag("trackingNumber"), singleLine = true,
                     isError = cleaned.isNotBlank() && !valid && cleaned.length >= 6,

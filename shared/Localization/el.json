@@ -1026,7 +1026,24 @@
     "Oddal mapę": "Σμίκρυνση χάρτη",
     "Skopiowano": "Αντιγράφηκε",
     "Kopiuj": "Αντιγραφή",
-    "Maksymalna jasność": "Μέγιστη φωτεινότητα"
+    "Maksymalna jasność": "Μέγιστη φωτεινότητα",
+    "Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.": "Η κάμερα δεν είναι διαθέσιμη. Εισαγάγετε τον αριθμό αποστολής χειροκίνητα.",
+    "Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.": "Θα συμπληρώσετε και θα υποβάλετε τη φόρμα παραπόνων στον ιστότοπο του μεταφορέα. Η εφαρμογή δεν θα κοινοποιήσει στοιχεία του δέματος.",
+    "Jak połączyć konto?": "Πώς συνδέω τον λογαριασμό μου;",
+    "Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.": "Αν ο μεταφορέας παρέχει στοιχεία παραλήπτη, θα τα δείτε στη λίστα και στις λεπτομέρειες του δέματος. Μπορείτε επίσης να αναζητήσετε το δέμα με το όνομα ή το επώνυμο του παραλήπτη.",
+    "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.": "Δεν έχετε λογαριασμό; Δημιουργήστε έναν στην εφαρμογή ή στον ιστότοπο του μεταφορέα. Στην πρώτη σύνδεση ίσως χρειαστεί να επιβεβαιώσετε τον αριθμό τηλεφώνου σας.",
+    "Nie można otworzyć strony.": "Αδυναμία ανοίγματος της σελίδας.",
+    "Pierwsze logowanie?": "Πρώτη σύνδεση;",
+    "Pokazuj odbiorcę paczki": "Εμφάνιση παραλήπτη δέματος",
+    "Skanuj kod kreskowy": "Σάρωση γραμμωτού κώδικα",
+    "Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.": "Βεβαιωθείτε ότι ο λογαριασμός είναι ενεργός και συνδεδεμένος με τον ίδιο αριθμό τηλεφώνου. Έπειτα δοκιμάστε ξανά.",
+    "Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.": "Ο κώδικας δεν περιέχει αριθμό αποστολής. Σαρώστε έναν άλλο κώδικα.",
+    "Umieść kod kreskowy z etykiety w ramce.": "Τοποθετήστε τον γραμμωτό κώδικα της ετικέτας μέσα στο πλαίσιο.",
+    "Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.": "Επιστρέψτε εδώ και συνδεθείτε με κωδικό SMS ή με το συνθηματικό σας. Τα δέματά σας θα εμφανιστούν αυτόματα.",
+    "Wybierz przewoźnika dla tego numeru.": "Επιλέξτε μεταφορέα για αυτόν τον αριθμό τηλεφώνου.",
+    "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Επιτρέψτε την πρόσβαση στην κάμερα από τις ρυθμίσεις ή εισαγάγετε τον αριθμό αποστολής χειροκίνητα.",
+    "Zgłoś reklamację": "Υποβολή παραπόνου",
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Δεν έχετε λογαριασμό; Κάντε εγγραφή στην εφαρμογή ή στον ιστότοπο. Έπειτα επιστρέψτε εδώ και συνδεθείτε."
   },
   "plurals": {
     "accounts": {
@@ -1076,6 +1093,7 @@
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Με την άδεια «Πάντα», το Multi Parcels μπορεί να χρησιμοποιεί την τοποθεσία σας στο παρασκήνιο για υπενθυμίσεις κοντά σε σημείο παραλαβής ή αποθηκευμένη τοποθεσία. Το iOS παρακολουθεί τις περιοχές. Η άδεια είναι προαιρετική.",
     "NSLocationWhenInUseUsageDescription": "Το Multi Parcels χρησιμοποιεί την τοποθεσία σας για να ελέγχει αν βρίσκεστε μπροστά στο locker πριν ανοίξει μια θυρίδα, να αποθηκεύει μια τοποθεσία στον χάρτη και να ορίζει υπενθυμίσεις παραλαβής δεμάτων.",
     "Odśwież paczki": "Ανανέωση δεμάτων",
-    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Ελέγχει την κατάσταση των δεμάτων σε όλους τους μεταφορείς και στέλνει γνωστοποιήσεις για τις αλλαγές."
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Ελέγχει την κατάσταση των δεμάτων σε όλους τους μεταφορείς και στέλνει γνωστοποιήσεις για τις αλλαγές.",
+    "NSCameraUsageDescription": "Το Multi Parcels χρησιμοποιεί την κάμερα για να σαρώσει τον γραμμωτό κώδικα στην ετικέτα του δέματος. Η εικόνα παραμένει στη συσκευή σας."
   }
 }

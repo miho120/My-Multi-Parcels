@@ -49,6 +49,7 @@ struct NumbersScreen: View {
     @State private var paywall: ProFeature?
     @State private var editorTarget: ProfileEditorTarget?
     @State private var loginTarget: LoginTarget?
+    @State private var showsConnectionHelp = false
 
     var body: some View {
         NavigationStack {
@@ -99,6 +100,9 @@ struct NumbersScreen: View {
             }
             .sheet(item: $loginTarget) { target in
                 LoginFlowSheet(target: target)
+            }
+            .sheet(isPresented: $showsConnectionHelp) {
+                CarrierConnectionHelp()
             }
             .animation(motionEnabled ? Animation.snappy : nil, value: store.accounts)
             .onChange(of: router.demoPresentation, initial: true) { _, name in
@@ -417,6 +421,12 @@ struct NumbersScreen: View {
                             }
                         }
                     }
+                }
+                Divider()
+                Button {
+                    showsConnectionHelp = true
+                } label: {
+                    Label(L("Jak połączyć konto?"), systemImage: "questionmark.circle")
                 }
             } label: {
                 HStack(spacing: 12) {

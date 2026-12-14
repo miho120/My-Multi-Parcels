@@ -1026,7 +1026,24 @@
     "Oddal mapę": "Zoom uit op de kaart",
     "Skopiowano": "Gekopieerd",
     "Kopiuj": "Kopieer",
-    "Maksymalna jasność": "Maximale helderheid"
+    "Maksymalna jasność": "Maximale helderheid",
+    "Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.": "De camera is niet beschikbaar. Voer het trackingnummer handmatig in.",
+    "Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.": "Je vult het claimformulier in en verstuurt het op de website van de vervoerder. De app deelt geen pakketgegevens.",
+    "Jak połączyć konto?": "Hoe koppel ik mijn account?",
+    "Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.": "Als de vervoerder de gegevens van de ontvanger doorgeeft, zie je die in de lijst en bij de pakketdetails. Je kunt het pakket ook zoeken op de voor- of achternaam van de ontvanger.",
+    "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.": "Nog geen account? Maak er een aan in de app of op de website van de vervoerder. Bij de eerste keer inloggen moet je mogelijk je telefoonnummer bevestigen.",
+    "Nie można otworzyć strony.": "Kan de pagina niet openen.",
+    "Pierwsze logowanie?": "Log je voor het eerst in?",
+    "Pokazuj odbiorcę paczki": "Ontvanger van het pakket tonen",
+    "Skanuj kod kreskowy": "Barcode scannen",
+    "Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.": "Controleer of je account actief is en aan hetzelfde telefoonnummer is gekoppeld. Probeer het daarna opnieuw.",
+    "Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.": "Deze code bevat geen trackingnummer. Scan een andere code.",
+    "Umieść kod kreskowy z etykiety w ramce.": "Zorg dat de barcode op het verzendlabel binnen het kader valt.",
+    "Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.": "Kom hier terug en log in met een sms-code of wachtwoord. Je pakketten verschijnen automatisch.",
+    "Wybierz przewoźnika dla tego numeru.": "Kies een vervoerder voor dit telefoonnummer.",
+    "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Geef in de instellingen toegang tot de camera of voer het trackingnummer handmatig in.",
+    "Zgłoś reklamację": "Claim indienen",
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Nog geen account? Maak er een aan in de app of op de website. Kom daarna hier terug en log in."
   },
   "plurals": {
     "accounts": {
@@ -1076,6 +1093,7 @@
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Met ‘Altijd’ kan Multi Parcels je locatie op de achtergrond gebruiken voor herinneringen in de buurt van een afhaalpunt of een bewaarde plek. iOS bewaakt deze gebieden. Deze toestemming is optioneel.",
     "NSLocationWhenInUseUsageDescription": "Multi Parcels gebruikt je locatie om te controleren of je bij de pakketautomaat staat voordat een kluisje opent, een plek op de kaart te bewaren en herinneringen voor het ophalen van pakketten in te stellen.",
     "Odśwież paczki": "Ververs pakketten",
-    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Controleert de status van je pakketten bij alle vervoerders en stuurt meldingen over wijzigingen."
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Controleert de status van je pakketten bij alle vervoerders en stuurt meldingen over wijzigingen.",
+    "NSCameraUsageDescription": "Multi Parcels gebruikt de camera om de barcode op het verzendlabel te scannen. Het beeld blijft op je apparaat."
   }
 }

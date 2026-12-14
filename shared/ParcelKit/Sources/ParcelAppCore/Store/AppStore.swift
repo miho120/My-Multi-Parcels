@@ -517,8 +517,7 @@ public final class AppStore {
         parcels = parcels.compactMap { tracked in
             guard tracked.accountIDs.contains(where: accountIDs.contains) else { return tracked }
             var copy = tracked
-            copy.accountIDs.removeAll(where: accountIDs.contains)
-            for id in accountIDs { copy.misses[id] = nil }
+            for id in tracked.accountIDs where accountIDs.contains(id) { copy.detachAccount(id) }
             if copy.accountIDs.isEmpty, !copy.isManual { return nil }
             return copy
         }
@@ -1017,10 +1016,11 @@ public final class AppStore {
         var entries: [SyncLogEntry] = []
 
         for outcome in report.accounts {
+            // Użytkownik mógł usunąć konto w trakcie pobierania paczek.
+            guard let account = account(outcome.accountID), account.carrier == outcome.carrier else { continue }
             summary.accountsChecked += 1
             var state = syncStates[outcome.accountID] ?? AccountSyncState()
-            let account = account(outcome.accountID)
-            let title = account.map(accountTitle) ?? outcome.carrier.displayName
+            let title = accountTitle(account)
             if let parcels = outcome.parcels {
                 fetches.append(AccountFetch(accountID: outcome.accountID, carrier: outcome.carrier, parcels: parcels,
                                             isBaseline: !state.hasBaseline, includesSent: outcome.includesSent,
@@ -1052,7 +1052,7 @@ public final class AppStore {
                 let step = min(state.failureCount - 1, 6)
                 let backoff: Double = outcome.rateLimited ? min(3600, 300 * pow(2, Double(step))) : min(900, 30 * pow(2, Double(step)))
                 state.nextAllowedAt = now.addingTimeInterval(backoff)
-                if outcome.needsLogin, let account, account.state != .needsLogin {
+                if outcome.needsLogin, account.state != .needsLogin {
                     relogin.append(account)
                 }
                 entries.append(SyncLogEntry(date: now, carrier: outcome.carrier, title: title,
@@ -1192,7 +1192,7 @@ public final class AppStore {
         let manualIDs = Set(config.manual.items.map(\.id))
         parcels = parcels.compactMap { tracked in
             var copy = tracked
-            copy.accountIDs.removeAll { !accountIDs.contains($0) }
+            for id in tracked.accountIDs where !accountIDs.contains(id) { copy.detachAccount(id) }
             if copy.isManual, !manualIDs.contains(copy.id) {
                 copy.isManual = false
             }

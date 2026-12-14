@@ -183,6 +183,7 @@ private func stubOrders(_ transport: FakeTransport) {
         #expect(parcel.qrCode == "P|600100200|445566")
         #expect(parcel.carrierTitle == "Lampka biurkowa LED (+2)")
         #expect(parcel.sender == "dom_i_ogrod")
+        #expect(parcel.recipient == "Jan Kowalski")
         #expect(parcel.recipientPhone == "600100200")
         #expect(parcel.deliveryMethod == .locker)
         #expect(parcel.pickupPoint?.name == "WAW123M")

@@ -7,20 +7,26 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.HelpOutline
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import org.json.JSONObject
@@ -38,10 +44,97 @@ private fun loginHint(carrier: String) = when (carrier) {
     else -> t("Numer telefonu i kod SMS", "Phone number and SMS code")
 }
 
+private fun registrationTip() = t(
+    "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.",
+    "No account yet? Create one in the carrier’s app or on their website. You may need to verify your phone number the first time you sign in."
+)
+
+private fun registrationWithoutPhone() = t(
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.",
+    "No account yet? Sign up in the app or on the website, then come back here and sign in."
+)
+
+private fun usesLoginWithoutPhone(carrier: String?) = carrier == "pocztex" || carrier == "allegro"
+
+private fun retryTip() = t(
+    "Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.",
+    "Check that your account is active and linked to the same phone number. Then try again."
+)
+
+// Do not display an HTTP response body returned via the native bridge.
+private fun loginMessage(message: String): String =
+    if (message.contains("HTTP ")) t("Nieprawidłowa odpowiedź serwera", "Invalid server response") else message
+
+@Composable
+internal fun CarrierConnectionSteps(loginHint: String? = null, carrier: String? = null, needsNumber: Boolean = false) {
+    val steps = if (usesLoginWithoutPhone(carrier) && loginHint != null) {
+        listOf(loginHint, registrationWithoutPhone())
+    } else listOf(
+        loginHint ?: if (needsNumber)
+            t("Dodaj swój numer, a potem zaloguj się u przewoźnika. Możesz też dodawać paczki ręcznie.",
+                "Add your number and sign in with a carrier, or track individual parcels by number.")
+        else t("Wybierz przewoźnika dla tego numeru.", "Choose a carrier for this number."),
+        registrationTip(),
+        t("Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.",
+            "Come back here and sign in with an SMS code or password. Your parcels will appear automatically.")
+    )
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        steps.forEachIndexed { index, text ->
+            Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
+                horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.secondaryContainer) {
+                    Text((index + 1).toString(), Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                        style = MaterialTheme.typography.labelLarge)
+                }
+                Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    }
+}
+
+@Composable
+private fun CarrierSetupLink(carrier: String) {
+    // User-initiated external link. Never pass a phone number or session data.
+    val page = when (carrier) {
+        "inpost" -> "https://inpost.pl/aplikacja-mobilna"
+        "dpd" -> "https://www.dpd.com/pl/pl/moje-dpd/dpd-mobile/"
+        "dhl" -> "https://mojdhl.pl/"
+        "orlen" -> "https://www.orlenpaczka.pl/aplikacja/"
+        "gls" -> "https://gls-group.com/PL/pl/blog/aplikacja-myGLS/"
+        "pocztex" -> "https://www.pocztex.pl/"
+        "allegro" -> "https://allegro.pl/rejestracja"
+        else -> return
+    }
+    val context = LocalContext.current
+    var openFailed by remember(page) { mutableStateOf(false) }
+    OutlinedButton(onClick = { openFailed = !openUri(context, page) },
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+        Text(if (carrier == "allegro") carrierName(carrier)
+            else t("Otwórz stronę przewoźnika", "Open carrier’s website"))
+    }
+    if (openFailed) AccountError(t("Nie można otworzyć strony.", "Can’t open this page."))
+}
+
+@Composable
+private fun CarrierConnectionHelp(carrier: String? = null, hint: String? = null, close: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = close,
+        title = { Text(t("Jak połączyć konto?", "How do I connect an account?")) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                CarrierConnectionSteps(loginHint = hint, carrier = carrier)
+                if (carrier != null) CarrierSetupLink(carrier)
+            }
+        },
+        confirmButton = { TextButton(close) { Text(t("Gotowe", "Done")) } }
+    )
+}
+
 @Composable
 fun CarrierPicker(vm: ParcelViewModel, profile: JSONObject, onDismiss: () -> Unit) {
     val existing = vm.snapshot.objects("accounts").filter { it.optString("profileID") == profile.getString("id") }
     var selected by remember { mutableStateOf<String?>(null) }
+    var showsHelp by rememberSaveable { mutableStateOf(false) }
     val carrier = selected
     if (carrier != null) {
         CarrierLogin(vm, profile, carrier, null, onDismiss)
@@ -52,6 +145,11 @@ fun CarrierPicker(vm: ParcelViewModel, profile: JSONObject, onDismiss: () -> Uni
             Text(profile.optString("displayName"),
                 Modifier.padding(horizontal = 20.dp, vertical = 6.dp).semantics { heading() },
                 style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            TextButton({ showsHelp = true }, Modifier.padding(horizontal = 8.dp).heightIn(min = 48.dp)) {
+                Icon(Icons.Rounded.HelpOutline, null)
+                Spacer(Modifier.width(8.dp))
+                Text(t("Jak połączyć konto?", "How do I connect an account?"))
+            }
             availableCarriers(existing).forEach { id ->
                 val title = if (id == "allegro") t("%s (eksperymentalnie)", "%s (experimental)")
                     .replace("%s", carrierName(id)) else carrierName(id)
@@ -64,6 +162,7 @@ fun CarrierPicker(vm: ParcelViewModel, profile: JSONObject, onDismiss: () -> Uni
                 )
             }
         }
+        if (showsHelp) CarrierConnectionHelp { showsHelp = false }
     }
 }
 
@@ -114,10 +213,18 @@ internal fun CarrierLogin(
             failure != null -> Column(
                 Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                AccountError(failure.orEmpty())
+                AccountError(loginMessage(failure.orEmpty()))
+                if (usesLoginWithoutPhone(carrier)) {
+                    Text(loginHint(carrier), style = MaterialTheme.typography.bodyMedium)
+                    Text(registrationWithoutPhone(), style = MaterialTheme.typography.bodyMedium)
+                } else {
+                    Text(retryTip(), style = MaterialTheme.typography.bodyMedium)
+                    Text(registrationTip(), style = MaterialTheme.typography.bodyMedium)
+                }
                 Button(onClick = { pending = null; failure = null; attempt++ }) {
                     Text(t("Spróbuj ponownie", "Try again"))
                 }
+                CarrierSetupLink(carrier)
             }
             current == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
@@ -177,7 +284,10 @@ private fun SmsLogin(
                 PhoneLabel(profile, prominent = true)
             }
         }
-        if (hasCode) {
+        if (!hasCode) {
+            Text(registrationTip(), style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else {
             OutlinedTextField(code, { value -> code = value.filter { it in '0'..'9' }.take(12); error = null },
                 label = { Text(t("Kod z SMS-a", "Code from SMS")) }, singleLine = true,
                 textStyle = MaterialTheme.typography.headlineSmall.copy(fontFamily = FontFamily.Monospace),
@@ -195,17 +305,9 @@ private fun SmsLogin(
         }
         if (working) LinearProgressIndicator(Modifier.fillMaxWidth())
         error?.let { message ->
-            AccountError(message)
-            if (carrier == "dhl") {
-                val context = LocalContext.current
-                var openFailed by remember(message) { mutableStateOf(false) }
-                OutlinedButton(
-                    onClick = { openFailed = !openUri(context, "https://mojdhl.pl/") },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                ) {
-                    Text(t("Otwórz stronę przewoźnika", "Open carrier’s website"))
-                }
-                if (openFailed) AccountError(t("Nie można otworzyć strony.", "Can’t open this page."))
+            AccountError(loginMessage(message))
+            if (!hasCode && carrier != "dhl") {
+                Text(retryTip(), style = MaterialTheme.typography.bodyMedium)
             }
         }
         Button(onClick = { if (hasCode) confirm() else request() },
@@ -220,6 +322,7 @@ private fun SmsLogin(
                     .replace("%s", remaining.toString()))
             }
         }
+        if (!hasCode || error != null) CarrierSetupLink(carrier)
     }
 }
 
@@ -232,7 +335,8 @@ private fun BrowserLogin(
     var checking by remember { mutableStateOf(false) }
     var finishing by remember { mutableStateOf(false) }
     var loading by remember { mutableStateOf(true) }
-    val hint = if (carrier == "allegro")
+    var showsHelp by rememberSaveable { mutableStateOf(false) }
+    val hint = if (usesLoginWithoutPhone(carrier))
         t("%s. To oryginalna strona %s — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.",
             "%s. This is the official %s page. We do not read your password. This window closes after login.")
             .replaceFirst("%s", loginHint(carrier)).replaceFirst("%s", carrierName(carrier))
@@ -252,18 +356,31 @@ private fun BrowserLogin(
             else onError(t("Logowanie odrzucone", "Login rejected"))
         }
     }
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        val hintHeight = maxHeight / 3
-        Column {
-            Text(hint, Modifier.heightIn(max = hintHeight).verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 10.dp), style = MaterialTheme.typography.bodyMedium)
-            if (loading || finishing) LinearProgressIndicator(Modifier.fillMaxWidth())
-            if (finishing) {
-                Text(t("Kończę logowanie…", "Finishing login…"),
-                    modifier = Modifier.padding(18.dp).semantics { liveRegion = LiveRegionMode.Polite })
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Rounded.Lock, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
+            Spacer(Modifier.width(8.dp))
+            if (usesLoginWithoutPhone(carrier)) {
+                Text(loginHint(carrier), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall,
+                    maxLines = 2, overflow = TextOverflow.Ellipsis)
             } else {
-                LoginBrowser(request, carrier, onError, onLoading = { loading = it }, onLogin = ::finish)
+                Text(profile.formattedPhone(), style = MaterialTheme.typography.labelLarge)
+                Spacer(Modifier.weight(1f))
+            }
+            val label = t("Pierwsze logowanie?", "First time signing in?")
+            if (LocalDensity.current.fontScale > 1.2f) {
+                IconButton({ showsHelp = true }) { Icon(Icons.Rounded.HelpOutline, label) }
+            } else {
+                TextButton({ showsHelp = true }) { Text(label) }
             }
         }
+        if (loading || finishing) LinearProgressIndicator(Modifier.fillMaxWidth())
+        if (finishing) {
+            Text(t("Kończę logowanie…", "Finishing login…"),
+                modifier = Modifier.padding(18.dp).semantics { liveRegion = LiveRegionMode.Polite })
+        } else {
+            LoginBrowser(request, carrier, onError, onLoading = { loading = it }, onLogin = ::finish)
+        }
+        if (showsHelp) CarrierConnectionHelp(carrier, hint) { showsHelp = false }
     }
 }

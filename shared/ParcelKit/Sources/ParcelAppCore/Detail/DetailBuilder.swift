@@ -252,9 +252,7 @@ public enum DetailBuilder {
             guard let value = value?.nilIfBlank else { return }
             facts.append(DetailFact(id: id, label: label, value: value, symbol: symbol, isCopyable: copyable))
         }
-        if outgoing {
-            fact("recipient", L("Odbiorca"), parcel.recipient, "person.crop.circle")
-        }
+        fact("recipient", L("Odbiorca"), row.recipient, "person.crop.circle")
         fact("sender", L("Nadawca"), parcel.sender, "person.crop.circle")
         fact("direction", L("Kierunek"), outgoing ? L("Nadana przez Ciebie") : nil, "arrow.up.right")
         fact("number", parcel.isOrderPlaceholder ? L("Numer zamówienia") : L("Numer przesyłki"), parcel.trackingNumber, "number",

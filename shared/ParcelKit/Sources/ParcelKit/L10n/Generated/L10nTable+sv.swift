@@ -76,6 +76,8 @@ Anulowano przekierowanie
 Omdirigeringen annullerad
 Anuluj
 Avbryt
+Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.
+Kameran är inte tillgänglig. Ange spårningsnumret manuellt.
 Aplikacja
 Appen
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
@@ -356,6 +358,8 @@ Filtry
 Filter
 Firma
 Jobb
+Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
+Du fyller i och skickar reklamationen på transportörens webbplats. Appen delar inga uppgifter om paketet.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS avvisade inloggningen (%@) - försök igen
 Gdy aplikacja jest otwarta
@@ -420,6 +424,8 @@ Jak dla numeru
 Som för numret
 Jak dodać
 Så lägger du till
+Jak połączyć konto?
+Hur kopplar jag mitt konto?
 Jak to działa
 Så fungerar det
 Jak w ustawieniach
@@ -432,6 +438,8 @@ Jesteś %@ od automatu. Zdalne otwieranie działa do %@.
 Du är %@ från paketautomaten. Fjärröppning fungerar inom %@.
 Jesteś przy automacie (%@).
 Du är vid paketautomaten (%@).
+Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.
+Om transportören anger mottagarens uppgifter visas de i listan och i paketets detaljer. Du kan också söka efter paketet med mottagarens för- eller efternamn.
 Jutro
 I morgon
 Język
@@ -650,10 +658,16 @@ Nie
 Nej
 Nie dodawaj
 Lägg inte till
+Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.
+Saknar du konto? Registrera dig i appen eller på webbplatsen. Kom sedan tillbaka hit och logga in.
+Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.
+Saknar du konto? Skapa ett i transportörens app eller på deras webbplats. Första gången du loggar in kan du behöva bekräfta ditt telefonnummer.
 Nie masz teraz żadnej paczki w drodze.
 Du har inga paket på väg just nu.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Du har inga skickade paket just nu. Paket som skickas från dina konton dyker upp här av sig själva.
+Nie można otworzyć strony.
+Det gick inte att öppna sidan.
 Nie teraz
 Inte nu
 Nie udało się odczytać pliku konfiguracji
@@ -966,6 +980,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Paket från dina transportörskonton dyker upp av sig själva. Här lägger du till ett paket som inte finns på något av dina konton. Du kan också klistra in ett meddelande med ett paket som någon har delat med dig.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Du kan dela ett paket med någon, med eller utan hämtkod
+Pierwsze logowanie?
+Loggar du in för första gången?
 Plakietka i liczniki paczek
 Bricka och paketräknare
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
@@ -1010,6 +1026,8 @@ Podłącz iPhone’a do samochodu z CarPlay.
 Anslut din iPhone till en bil med CarPlay.
 Pokazuj na liście
 Visa i listan
+Pokazuj odbiorcę paczki
+Visa paketets mottagare
 Pokaż
 Visa
 Pokaż kod
@@ -1232,6 +1250,8 @@ Sesja odbioru wygasła. Spróbuj ponownie.
 Uthämtningssessionen har gått ut. Försök igen.
 Sesja wygasła — zaloguj się ponownie
 Sessionen har gått ut - logga in igen
+Skanuj kod kreskowy
+Skanna streckkod
 Sklep fotograficzny
 Fotobutik
 Sklep sportowy
@@ -1280,6 +1300,8 @@ Sprawdź połączenia
 Testa anslutningar
 Sprawdź teraz
 Uppdatera nu
+Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
+Kontrollera att kontot är aktivt och kopplat till samma telefonnummer. Försök sedan igen.
 Sprzedawca pakuje zamówienie
 Säljaren packar beställningen
 Sprzedawca: %@
@@ -1360,6 +1382,8 @@ Telefon kuriera
 Budets telefon
 Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu.
 Den här paketautomaten har inte stöd för fjärröppning. Använd hämtkoden på automatens skärm.
+Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
+Den här koden innehåller inget spårningsnummer. Skanna en annan kod.
 Ten numer jest już dodany
 Numret är redan tillagt
 Ten plik nie zawiera konfiguracji Multi Parcels.
@@ -1450,6 +1474,8 @@ Ulica i numer, miasto
 Gata och nummer, ort
 Umieszczona w automacie Paczkomat (odbiorczym)
 Inlagt i Paczkomat (för uthämtning)
+Umieść kod kreskowy z etykiety w ramce.
+Placera streckkoden på etiketten inom ramen.
 Upłynął termin odbioru
 Hämttiden har gått ut
 Upłynął termin odbioru paczki magazynowanej
@@ -1558,6 +1584,8 @@ Wróć
 Tillbaka
 Wróć do listy
 Till listan
+Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.
+Kom tillbaka hit och logga in med SMS-kod eller lösenord. Dina paket visas automatiskt.
 Wstecz
 Tillbaka
 Wstrzymaj sprawdzanie
@@ -1572,6 +1600,8 @@ Wybierz Multi Parcels i rozmiar.
 Välj Multi Parcels och en storlek.
 Wybierz paczkę
 Välj ett paket
+Wybierz przewoźnika dla tego numeru.
+Välj transportör för det här telefonnumret.
 Wybrane miejsce
 Vald plats
 Wyczyść
@@ -1720,12 +1750,16 @@ Zeskanuj aparatem drugiego telefonu
 Skanna med kameran på den andra telefonen
 Zezwalaj zawsze
 Tillåt alltid
+Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.
+Ge appen åtkomst till kameran i inställningarna eller ange spårningsnumret manuellt.
 Zezwól na dostęp do lokalizacji
 Tillåt platsåtkomst
 Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie.
 Tillåt platsåtkomst. Luckan kan bara öppnas när du står vid paketautomaten.
 Zezwól na powiadomienia
 Tillåt notiser
+Zgłoś reklamację
+Gör en reklamation
 Zmiana %@
 Ändrades %@
 Zmiana działa od razu — także w powiadomieniach i widżecie. Statusy opisane przez przewoźnika słowami spoza słownika aplikacji zostają w oryginale.

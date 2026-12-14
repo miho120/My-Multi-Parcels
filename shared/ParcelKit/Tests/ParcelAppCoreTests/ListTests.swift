@@ -87,6 +87,47 @@ import ParcelKit
                   accounts: accounts, prefs: prefs, searchText: search, now: testNow, calendar: testCalendar)
     }
 
+    @Test func recipientsOnOnePhoneAreOptionalAndSearchable() throws {
+        var data = input()
+        var first = makeParcel(.inpost, "111", .readyForPickup, sender: "Sklep")
+        first.recipient = "Barbara Dąbrowska"
+        var second = makeParcel(.dpd, "222", .inTransit, sender: "Sklep")
+        second.recipient = "Adam Nowak"
+        data.accounts[1].profileID = "p1"
+        data.accounts[1].login = privateProfile.phone
+        data.parcels = [track(first, accounts: ["a1"]), track(second, accounts: ["a2"])]
+        func detail(_ data: ListInput) -> String? {
+            DetailBuilder.make(tracked: data.parcels[0], override: nil, profiles: [privateProfile], settings: data.settings,
+                               canAutoTrack: true, now: testNow, calendar: testCalendar).facts.first { $0.id == "recipient" }?.value
+        }
+
+        data.settings = try JSONDecoder().decode(AppSettings.self, from: Data("{}".utf8))
+        #expect(!data.settings.showRecipient)
+        #expect(ListOrganizer.organize(data).rows.allSatisfy { $0.recipient == nil })
+        #expect(detail(data) == nil)
+        data.searchText = "dabrowska"
+        #expect(ListOrganizer.organize(data).rows.isEmpty)
+        data.settings.showRecipient = true
+        data.settings = try JSONDecoder().decode(AppSettings.self, from: JSONEncoder().encode(data.settings))
+        #expect(ListOrganizer.organize(data).rows.map(\.trackingNumber) == ["111"])
+        #expect(detail(data) == "Barbara Dąbrowska")
+        data.searchText = "adam"
+        #expect(ListOrganizer.organize(data).rows.map(\.recipient) == ["Adam Nowak"])
+        data.settings.showRecipient = false
+        #expect(ListOrganizer.organize(data).rows.isEmpty)
+        #expect(detail(data) == nil)
+    }
+
+    @Test func recipientNeedsCarrierDataAndAnAttachedAccount() {
+        var data = input()
+        data.settings.showRecipient = true
+        var manual = makeParcel(.dhl, "777", .inTransit)
+        manual.recipient = "Old name"
+        data.parcels = [track(manual, accounts: []), track(makeParcel(.inpost, "778", .readyForPickup), accounts: ["a1"])]
+        #expect(ListOrganizer.organize(data).rows.count == 2)
+        #expect(ListOrganizer.organize(data).rows.allSatisfy { $0.recipient == nil })
+    }
+
     @Test func defaultOrderPutsActionableFirst() {
         // Domyślnie lista jest pogrupowana według statusu — każda z pięciu paczek jest tu na innym etapie.
         let snapshot = ListOrganizer.organize(input())

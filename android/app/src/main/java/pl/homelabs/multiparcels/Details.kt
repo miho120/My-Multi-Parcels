@@ -463,6 +463,7 @@ private fun LockerDialog(vm: ParcelViewModel, parcel: JSONObject, close: () -> U
     val id = parcel.optString("id")
     var phase by rememberSaveable(id) { mutableStateOf("ready") }
     var canReopen by rememberSaveable(id) { mutableStateOf(false) }
+    var claimFormURL by rememberSaveable(id) { mutableStateOf("") }
     var note by rememberSaveable(id) { mutableStateOf("") }
     var denied by remember { mutableStateOf(false) }
     var locating by remember { mutableStateOf(false) }
@@ -483,6 +484,7 @@ private fun LockerDialog(vm: ParcelViewModel, parcel: JSONObject, close: () -> U
         val locker = result.optJSONObject("locker") ?: return
         phase = locker.optString("phase")
         canReopen = locker.optBoolean("canReopen")
+        claimFormURL = locker.optString("claimFormURL")
         note = listOf("position", "name", "message").map { locker.optString(it) }
             .filter { it.isNotBlank() }.joinToString("\n")
     }
@@ -564,6 +566,13 @@ private fun LockerDialog(vm: ParcelViewModel, parcel: JSONObject, close: () -> U
                 if (denied) TextButton(onClick = {
                     context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri()))
                 }) { Text(t("Otwórz ustawienia systemu", "Open system settings")) }
+                if (finished && claimFormURL.isNotBlank()) {
+                    key(id) {
+                        ClaimFormLink(carrierName(parcel.optString("carrier"))) {
+                            runCatching { openUri(context, claimFormURL) }.getOrDefault(false)
+                        }
+                    }
+                }
             }
         },
         confirmButton = {
@@ -584,6 +593,39 @@ private fun LockerDialog(vm: ParcelViewModel, parcel: JSONObject, close: () -> U
                 TextButton(enabled = !busy, onClick = {
                     if (pending) vm.send("leaveLocker", "id" to id) { close() } else close()
                 }) { Text(t("Anuluj", "Cancel")) }
+        }
+    )
+}
+
+@Composable
+internal fun ClaimFormLink(carrier: String, openForm: () -> Boolean) {
+    var confirming by remember(carrier) { mutableStateOf(false) }
+    var openFailed by remember(carrier) { mutableStateOf(false) }
+    val title = t("Zgłoś reklamację", "File a claim")
+    TextButton(onClick = { confirming = true }, modifier = Modifier.heightIn(min = 48.dp)) {
+        Icon(Icons.AutoMirrored.Filled.OpenInNew, null, Modifier.size(16.dp))
+        Spacer(Modifier.width(6.dp))
+        Text(title, style = MaterialTheme.typography.labelMedium)
+    }
+    if (openFailed) Text(t("Nie można otworzyć strony.", "Can’t open this page."),
+        color = MaterialTheme.colorScheme.error)
+    if (confirming) AlertDialog(
+        onDismissRequest = { confirming = false },
+        title = { Text(title) },
+        text = {
+            Text(carrier + "\n" + t(
+                "Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.",
+                "You can complete and submit the claim on the carrier’s website. The app won’t share any parcel details."
+            ), Modifier.verticalScroll(rememberScrollState()))
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                confirming = false
+                openFailed = !openForm()
+            }) { Text(t("Otwórz stronę przewoźnika", "Open carrier’s website")) }
+        },
+        dismissButton = {
+            TextButton(onClick = { confirming = false }) { Text(t("Anuluj", "Cancel")) }
         }
     )
 }

@@ -1026,7 +1026,24 @@
     "Oddal mapę": "Dézoomer sur la carte",
     "Skopiowano": "Copié",
     "Kopiuj": "Copier",
-    "Maksymalna jasność": "Luminosité maximale"
+    "Maksymalna jasność": "Luminosité maximale",
+    "Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.": "L’appareil photo est indisponible. Saisissez le numéro de suivi manuellement.",
+    "Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.": "Vous remplirez et enverrez le formulaire de réclamation sur le site du transporteur. L’app ne transmettra aucune donnée sur le colis.",
+    "Jak połączyć konto?": "Comment associer mon compte ?",
+    "Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.": "Si le transporteur indique le nom du destinataire, il apparaît dans la liste et les détails du colis. Vous pouvez aussi rechercher le colis par nom ou prénom du destinataire.",
+    "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.": "Pas encore de compte ? Créez-en un dans l’app ou sur le site du transporteur. Lors de la première connexion, vous devrez peut-être confirmer votre numéro de téléphone.",
+    "Nie można otworzyć strony.": "Impossible d’ouvrir la page.",
+    "Pierwsze logowanie?": "Première connexion ?",
+    "Pokazuj odbiorcę paczki": "Afficher le destinataire du colis",
+    "Skanuj kod kreskowy": "Scanner le code-barres",
+    "Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.": "Vérifiez que votre compte est actif et associé au même numéro de téléphone. Puis réessayez.",
+    "Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.": "Ce code ne contient pas de numéro de suivi. Scannez un autre code.",
+    "Umieść kod kreskowy z etykiety w ramce.": "Placez le code-barres de l’étiquette dans le cadre.",
+    "Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.": "Revenez ici et connectez-vous avec un code SMS ou votre mot de passe. Vos colis apparaîtront automatiquement.",
+    "Wybierz przewoźnika dla tego numeru.": "Choisissez un transporteur pour ce numéro de téléphone.",
+    "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Autorisez l’accès à l’appareil photo dans les réglages ou saisissez le numéro de suivi manuellement.",
+    "Zgłoś reklamację": "Déposer une réclamation",
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Pas encore de compte ? Inscrivez-vous dans l’app ou sur le site, puis revenez ici pour vous connecter."
   },
   "plurals": {
     "accounts": {
@@ -1076,6 +1093,7 @@
     "NSLocationAlwaysAndWhenInUseUsageDescription": "L’autorisation « Toujours » permet à Multi Parcels d’utiliser votre position en arrière-plan pour les rappels près d’un point de retrait ou d’un lieu enregistré. iOS surveille ces zones. Cette autorisation est facultative.",
     "NSLocationWhenInUseUsageDescription": "Multi Parcels utilise votre position pour vérifier que vous êtes devant la consigne avant d’ouvrir un casier, enregistrer un lieu sur la carte et configurer des rappels de retrait de colis.",
     "Odśwież paczki": "Actualiser les colis",
-    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Vérifie le statut des colis auprès de tous les transporteurs et envoie des notifications en cas de changement."
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Vérifie le statut des colis auprès de tous les transporteurs et envoie des notifications en cas de changement.",
+    "NSCameraUsageDescription": "Multi Parcels utilise l’appareil photo pour scanner le code-barres sur l’étiquette du colis. L’image reste sur votre appareil."
   }
 }

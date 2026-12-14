@@ -3,6 +3,22 @@ import Testing
 @testable import ParcelKit
 
 @Suite struct CarrierDetectorTests {
+    @Test func scannedLabelsKeepTheTrackingNumberAndLeadingZeros() {
+        #expect(CarrierDetector.scannedNumber("  1z 999-aa1‒0123 4567 84") == "1Z999AA10123456784")
+        #expect(CarrierDetector.scannedNumber("0000 1234 5678 9u") == "0000123456789U")
+        #expect(CarrierDetector.scannedNumber("520000017153010012345678") == "520000017153010012345678")
+        #expect(CarrierDetector.scannedNumber("zz-1234") == "ZZ1234")
+        #expect(CarrierDetector.scannedNumber(String(repeating: "1", count: 40)) != nil)
+    }
+
+    @Test func scannerRejectsLinksControlCharactersAndInvalidLengths() {
+        for input in ["", "12345", "ABCDEF", "０１２３４５", "ß123456", "123\n456", "123\u{001D}456",
+                      "https://example.com/123456", "mymultiparcels://share/123456",
+                      String(repeating: "9", count: 41), String(repeating: "-", count: 155) + "123456"] {
+            #expect(CarrierDetector.scannedNumber(input) == nil)
+        }
+    }
+
     @Test func cleanTrimsRemovesSeparatorsAndUppercases() {
         #expect(CarrierDetector.clean("  1z 999-aa1 0123 4567 84\n") == "1Z999AA10123456784")
         #expect(CarrierDetector.clean("rr 123 456 789 pl") == "RR123456789PL")

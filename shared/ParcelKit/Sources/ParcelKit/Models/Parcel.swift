@@ -157,7 +157,7 @@ public struct Parcel: Codable, Hashable, Sendable, Identifiable {
     /// Opis statusu od przewoźnika (jeśli jest) — po polsku.
     public var statusText: String?
     public var sender: String?
-    /// Odbiorca — znany dla paczek nadanych przez użytkownika.
+    /// Odbiorca podany w przesyłce, jeśli przewoźnik lub sklep udostępnia jego nazwę.
     public var recipient: String?
     public var recipientPhone: String?
     /// `true` dla paczki nadanej przez użytkownika. Brak pola oznacza paczkę do użytkownika,

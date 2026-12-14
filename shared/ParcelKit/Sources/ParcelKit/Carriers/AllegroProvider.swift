@@ -173,6 +173,7 @@ public struct AllegroProvider: CookieLoginProvider {
         var pickupPoint: PickupPoint?
         var waybills: [Waybill]
         var estimate: String?
+        var recipient: String?
         var recipientPhone: String?
         var destinationCity: String?
 
@@ -231,7 +232,8 @@ public struct AllegroProvider: CookieLoginProvider {
                     titles: item["offers"].array.compactMap { $0["title"].text?.nilIfBlank },
                     deliveryName: delivery["name"].text,
                     pickupPoint: pickupPoint,
-                    waybills: waybills
+                    waybills: waybills,
+                    recipient: delivery["address"].recipientNameParts
                 ))
             }
         }
@@ -257,6 +259,7 @@ public struct AllegroProvider: CookieLoginProvider {
         guard let item = details["myorders"].array.first(where: { $0["id"].text == order.id }) else { return order }
         var merged = order
         let address = item.at("delivery.address")
+        merged.recipient = address.recipientNameParts ?? order.recipient
         merged.recipientPhone = address["phoneNumber"].text.flatMap(localPhone)
         merged.destinationCity = address["city"].text?.nilIfBlank
 
@@ -346,6 +349,7 @@ public struct AllegroProvider: CookieLoginProvider {
         parcel.statusText = label?.nilIfBlank ?? StatusNormalizer.sourceLabel(for: parcel.status)
         parcel.sender = order.seller
         parcel.carrierTitle = title(order.titles)
+        parcel.recipient = order.recipient
         parcel.recipientPhone = order.recipientPhone
         parcel.statusChangedAt = order.statusDate
         parcel.pickupCode = waybill?.pickupCode

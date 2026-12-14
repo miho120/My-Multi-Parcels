@@ -61,6 +61,7 @@ DEFAULT_CATEGORIES = ["one", "other"]
 # Klucze „system”, które trafiają do InfoPlist.xcstrings aplikacji / widżetu; pozostałe — do Localizable.
 INFO_PLIST_KEYS = {
     "CFBundleDisplayName",
+    "NSCameraUsageDescription",
     "NSLocationWhenInUseUsageDescription",
     "NSLocationAlwaysAndWhenInUseUsageDescription",
     "NSFaceIDUsageDescription",

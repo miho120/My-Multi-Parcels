@@ -76,6 +76,8 @@ Anulowano przekierowanie
 Reindirizzamento annullato
 Anuluj
 Annulla
+Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.
+La fotocamera non è disponibile. Inserisci il numero di tracciamento manualmente.
 Aplikacja
 App
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
@@ -356,6 +358,8 @@ Filtry
 Filtri
 Firma
 Lavoro
+Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
+Compilerai e invierai il modulo di reclamo sul sito del corriere. L’app non trasmetterà i dati del pacco.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS ha rifiutato l’accesso (%@) - riprova
 Gdy aplikacja jest otwarta
@@ -420,6 +424,8 @@ Jak dla numeru
 Come per il numero
 Jak dodać
 Come aggiungerlo
+Jak połączyć konto?
+Come collego il mio account?
 Jak to działa
 Come funziona
 Jak w ustawieniach
@@ -432,6 +438,8 @@ Jesteś %@ od automatu. Zdalne otwieranie działa do %@.
 Sei a %@ dal locker. L’apertura da remoto funziona entro %@.
 Jesteś przy automacie (%@).
 Sei davanti al locker (%@).
+Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.
+Se il corriere fornisce i dati del destinatario, li vedrai nell’elenco e nei dettagli del pacco. Puoi anche cercare il pacco per nome o cognome del destinatario.
 Jutro
 Domani
 Język
@@ -650,10 +658,16 @@ Nie
 No
 Nie dodawaj
 Non aggiungere
+Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.
+Non hai un account? Registrati nell’app o sul sito, poi torna qui e accedi.
+Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.
+Non hai un account? Creane uno nell’app o sul sito del corriere. Al primo accesso potresti dover confermare il numero di telefono.
 Nie masz teraz żadnej paczki w drodze.
 Al momento non hai pacchi in transito.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Al momento non hai pacchi spediti. I pacchi spediti dai tuoi account compariranno qui da soli.
+Nie można otworzyć strony.
+Impossibile aprire la pagina.
 Nie teraz
 Non ora
 Nie udało się odczytać pliku konfiguracji
@@ -966,6 +980,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 I pacchi degli account dei corrieri compaiono da soli. Qui aggiungi una spedizione che non è in nessuno dei tuoi account. Puoi anche incollare il messaggio di un pacco condiviso da un’altra persona.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Puoi condividere un pacco con qualcuno, con o senza codice di ritiro
+Pierwsze logowanie?
+Primo accesso?
 Plakietka i liczniki paczek
 Badge e contatori dei pacchi
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
@@ -1010,6 +1026,8 @@ Podłącz iPhone’a do samochodu z CarPlay.
 Collega l’iPhone a un’auto con CarPlay.
 Pokazuj na liście
 Mostra nell’elenco
+Pokazuj odbiorcę paczki
+Mostra il destinatario del pacco
 Pokaż
 Mostra
 Pokaż kod
@@ -1232,6 +1250,8 @@ Sesja odbioru wygasła. Spróbuj ponownie.
 La sessione di ritiro è scaduta. Riprova.
 Sesja wygasła — zaloguj się ponownie
 Sessione scaduta - accedi di nuovo
+Skanuj kod kreskowy
+Scansiona il codice a barre
 Sklep fotograficzny
 Negozio di fotografia
 Sklep sportowy
@@ -1280,6 +1300,8 @@ Sprawdź połączenia
 Controlla connessioni
 Sprawdź teraz
 Controlla ora
+Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
+Verifica che il tuo account sia attivo e associato allo stesso numero di telefono. Poi riprova.
 Sprzedawca pakuje zamówienie
 Il venditore sta preparando l’ordine
 Sprzedawca: %@
@@ -1360,6 +1382,8 @@ Telefon kuriera
 Telefono dell’autista
 Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu.
 Questo locker non supporta l’apertura da remoto. Usa il codice di ritiro sullo schermo del locker.
+Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
+Questo codice non contiene un numero di tracciamento. Scansiona un altro codice.
 Ten numer jest już dodany
 Questo numero è già stato aggiunto
 Ten plik nie zawiera konfiguracji Multi Parcels.
@@ -1450,6 +1474,8 @@ Ulica i numer, miasto
 Via e numero, città
 Umieszczona w automacie Paczkomat (odbiorczym)
 Inserito nel locker Paczkomat (di ritiro)
+Umieść kod kreskowy z etykiety w ramce.
+Inquadra il codice a barre dell’etichetta nel riquadro.
 Upłynął termin odbioru
 Termine di ritiro scaduto
 Upłynął termin odbioru paczki magazynowanej
@@ -1558,6 +1584,8 @@ Wróć
 Indietro
 Wróć do listy
 Torna all’elenco
+Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.
+Torna qui e accedi con un codice SMS o con la password. I tuoi pacchi appariranno automaticamente.
 Wstecz
 Indietro
 Wstrzymaj sprawdzanie
@@ -1572,6 +1600,8 @@ Wybierz Multi Parcels i rozmiar.
 Scegli Multi Parcels e la dimensione.
 Wybierz paczkę
 Seleziona un pacco
+Wybierz przewoźnika dla tego numeru.
+Scegli il corriere per questo numero di telefono.
 Wybrane miejsce
 Luogo scelto
 Wyczyść
@@ -1720,12 +1750,16 @@ Zeskanuj aparatem drugiego telefonu
 Inquadralo con la fotocamera dell’altro telefono
 Zezwalaj zawsze
 Consenti sempre
+Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.
+Consenti l’accesso alla fotocamera nelle impostazioni o inserisci il numero di tracciamento manualmente.
 Zezwól na dostęp do lokalizacji
 Consenti l’accesso alla posizione
 Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie.
 Consenti l’accesso alla posizione: lo scomparto si può aprire solo quando sei davanti al locker.
 Zezwól na powiadomienia
 Consenti le notifiche
+Zgłoś reklamację
+Presenta un reclamo
 Zmiana %@
 Aggiornato %@
 Zmiana działa od razu — także w powiadomieniach i widżecie. Statusy opisane przez przewoźnika słowami spoza słownika aplikacji zostają w oryginale.

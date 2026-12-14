@@ -80,11 +80,10 @@ internal fun Onboarding(vm: ParcelViewModel) {
                     else -> t("Przypomnienia o miejscu", "Location reminders")
                 }, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(vertical = 20.dp).semantics { heading() })
-                Text(when (step) {
+                if (step == 1) CarrierConnectionSteps(needsNumber = profile == null)
+                else Text(when (step) {
                     0 -> t("Sprawdzaj, co jest w drodze i do kiedy odebrać paczkę. Kod odbioru masz zawsze pod ręką.",
                         "See what’s on the way, when to collect it and find your pickup code in an instant.")
-                    1 -> t("Dodaj swój numer, a potem zaloguj się u przewoźnika. Możesz też dodawać paczki ręcznie.",
-                        "Add your number and sign in with a carrier, or track individual parcels by number.")
                     2 -> t("Dostaniesz powiadomienie, gdy paczka dotrze do punktu, zmieni status lub zbliży się termin odbioru.",
                         "Get notified when a parcel arrives, its status changes or your pickup deadline approaches.")
                     else -> t("Telefon może przypomnieć o paczce, kiedy zbliżysz się do punktu odbioru, domu lub pracy.",

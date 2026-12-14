@@ -2,6 +2,127 @@ import SwiftUI
 import ParcelKit
 import ParcelAppCore
 
+// Link otwieramy dopiero po dotknięciu. Nie przekazujemy numeru ani danych sesji.
+private struct CarrierSetupLink: View {
+    let carrier: Carrier
+
+    private var page: URL? {
+        switch carrier {
+        case .inpost: return URL(string: "https://inpost.pl/aplikacja-mobilna")
+        case .dpd: return URL(string: "https://www.dpd.com/pl/pl/moje-dpd/dpd-mobile/")
+        case .dhl: return URL(string: "https://mojdhl.pl/")
+        case .orlen: return URL(string: "https://www.orlenpaczka.pl/aplikacja/")
+        case .gls: return URL(string: "https://gls-group.com/PL/pl/blog/aplikacja-myGLS/")
+        case .pocztex: return URL(string: "https://www.pocztex.pl/")
+        case .allegro: return URL(string: "https://allegro.pl/rejestracja")
+        case .ups, .fedex, .other: return nil
+        }
+    }
+
+    var body: some View {
+        if let page {
+            Link(destination: page) {
+                Label(carrier.isMarketplace ? carrier.displayName : L("Otwórz stronę przewoźnika"),
+                      systemImage: "arrow.up.right")
+            }
+            .buttonStyle(DSButtonStyle(kind: .secondary))
+            .accessibilityValue(Text(verbatim: page.host() ?? ""))
+        }
+    }
+}
+
+private var registrationTip: String {
+    L("Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.")
+}
+
+private var registrationWithoutPhone: String {
+    L("Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.")
+}
+
+private extension Carrier {
+    var usesLoginWithoutPhone: Bool { self == .pocztex || isMarketplace }
+}
+
+private var retryTip: String {
+    L("Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.")
+}
+
+private extension Error {
+    var loginMessage: String {
+        // Strona błędu lub JSON z serwera nie są instrukcją dla użytkownika.
+        if let http = self as? HTTPError, http.statusCode != nil {
+            return L("Nieprawidłowa odpowiedź serwera")
+        }
+        return userMessage
+    }
+}
+
+/// Wspólna instrukcja dla onboardingu, zakładki Konta i wybranego przewoźnika.
+struct CarrierConnectionSteps: View {
+    var loginHint: String?
+    var carrier: Carrier?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            step(1, loginHint ?? L("Wybierz przewoźnika dla tego numeru."))
+            if carrier?.usesLoginWithoutPhone == true {
+                step(2, registrationWithoutPhone)
+            } else {
+                step(2, registrationTip)
+                step(3, loginHint == nil
+                     ? L("Zaloguj się tak jak w aplikacji przewoźnika: kodem SMS albo hasłem. Paczki pojawią się same, bez wpisywania numerów przesyłek.")
+                     : L("Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie."))
+            }
+        }
+    }
+
+    private func step(_ number: Int, _ text: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Text(String(number))
+                .font(DSFont.secondaryStrong)
+                .foregroundStyle(DS.text)
+                .padding(.horizontal, 7)
+                .padding(.vertical, 2)
+                .background(DS.text.opacity(0.08), in: Capsule())
+            Text(text)
+                .font(DSFont.secondary)
+                .foregroundStyle(DS.text2)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+struct CarrierConnectionHelp: View {
+    @Environment(\.dismiss) private var dismiss
+    var carrier: Carrier?
+    var hint: String?
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    CarrierConnectionSteps(loginHint: hint, carrier: carrier)
+                    if let carrier {
+                        CarrierSetupLink(carrier: carrier)
+                    }
+                }
+                .padding(DS.margin)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .dsScreenBackground()
+            .navigationTitle(L("Jak połączyć konto?"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L("Gotowe")) { dismiss() }
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+    }
+}
+
 /// Arkusz logowania do przewoźnika: formularz SMS albo strona logowania w przeglądarce.
 struct LoginFlowSheet: View {
     @Environment(\.dismiss) private var dismiss
@@ -63,6 +184,10 @@ struct SMSLoginView: View {
                 if codeWasSent {
                     codeBlock
                 } else {
+                    Text(registrationTip)
+                        .font(DSFont.secondary)
+                        .foregroundStyle(DS.text2)
+                        .fixedSize(horizontal: false, vertical: true)
                     sendBlock
                 }
                 if let errorText {
@@ -73,13 +198,15 @@ struct SMSLoginView: View {
                         .accessibilityLabel(Text(L("Błąd: \(errorText)")))
                         .accessibilityFocused($readerFocus, equals: .failure)
                         .task(id: errorText) { readerFocus = .failure }
-                    if target.carrier == .dhl, let url = URL(string: "https://mojdhl.pl/") {
-                        Link(destination: url) {
-                            Label(L("Otwórz stronę przewoźnika"), systemImage: "arrow.up.right")
-                        }
-                        .buttonStyle(DSButtonStyle(kind: .secondary))
-                        .accessibilityValue(Text(verbatim: "mojdhl.pl"))
+                    if !codeWasSent && target.carrier != .dhl {
+                        Text(retryTip)
+                            .font(DSFont.secondary)
+                            .foregroundStyle(DS.text2)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
+                }
+                if !codeWasSent || errorText != nil {
+                    CarrierSetupLink(carrier: target.carrier)
                 }
                 Text(L("Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu."))
                     .font(DSFont.secondary)
@@ -123,6 +250,7 @@ struct SMSLoginView: View {
                 Text(number)
                     .font(.title2.weight(.semibold).monospaced())
                     .foregroundStyle(DS.text)
+                    .privacySensitive()
                     .speechSpellsOutCharacters(true)
             }
             .accessibilityElement(children: .combine)
@@ -223,7 +351,7 @@ struct SMSLoginView: View {
             codeFocused = true
             readerFocus = .code
         } catch {
-            errorText = error.userMessage
+            errorText = error.loginMessage
         }
     }
 
@@ -244,7 +372,7 @@ struct SMSLoginView: View {
             }
             dismiss()
         } catch {
-            errorText = error.userMessage
+            errorText = error.loginMessage
         }
     }
 }
@@ -261,26 +389,23 @@ struct WebLoginView: View {
     @State private var isLoadingPage: Bool = true
     @State private var isFinishing: Bool = false
     @State private var errorText: String?
+    @State private var showsHelp = false
     /// Sprawdzanie ciasteczka sesji w toku (logowanie sesją strony).
     @State private var isCheckingSession: Bool = false
     @State private var lastSessionCheck: Date = Date.distantPast
     @AccessibilityFocusState private var errorFocused: Bool
 
     var body: some View {
-        GeometryReader { proxy in
-            VStack(spacing: 0) {
-                // Przy dużym tekście lub po wysunięciu klawiatury opis przewija się osobno.
-                // Nie odtwarzamy WKWebView przy zmianie rozmiaru okna w trakcie logowania.
-                ViewThatFits(in: .vertical) {
-                    hint
-                    ScrollView { hint }
-                }
-                .frame(maxHeight: proxy.size.height / 3)
-                Hairline()
-                browser
-            }
+        VStack(spacing: 0) {
+            // Pasek zajmuje tylko wysokość treści. Szczegóły otwieramy bez odtwarzania WKWebView.
+            hint
+            Hairline()
+            browser.frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .dsScreenBackground()
+        .sheet(isPresented: $showsHelp) {
+            CarrierConnectionHelp(carrier: target.carrier, hint: hintText)
+        }
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button(L("Anuluj")) {
@@ -308,24 +433,44 @@ struct WebLoginView: View {
     }
 
     private var hint: some View {
-        HStack(alignment: .top, spacing: 10) {
+        HStack(spacing: 8) {
             Image(systemName: "lock")
                 .font(DSFont.secondaryStrong)
                 .foregroundStyle(DS.green)
-                .padding(.top, 1)
                 .accessibilityHidden(true)
-            Text(hintText)
-                .font(DSFont.secondary)
-                .foregroundStyle(DS.text2)
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
+            if target.carrier.usesLoginWithoutPhone {
+                Text(target.carrier.loginHint)
+                    .font(DSFont.secondary)
+                    .lineLimit(2)
+            } else {
+                Text(PhoneNumber.formatted(target.profile.phone))
+                    .font(DSFont.secondaryStrong.monospacedDigit())
+                    .privacySensitive()
+                    .accessibilityLabel(Text(L("Numer telefonu")))
+                    .accessibilityValue(Text(PhoneNumber.formatted(target.profile.phone)).speechSpellsOutCharacters())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.65)
+            }
+            Spacer(minLength: 4)
+            Button { showsHelp = true } label: {
+                ViewThatFits(in: .horizontal) {
+                    Label(L("Pierwsze logowanie?"), systemImage: "questionmark.circle")
+                        .fixedSize()
+                    Image(systemName: "questionmark.circle")
+                }
+                .font(DSFont.secondaryStrong)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .accessibilityLabel(Text(L("Pierwsze logowanie?")))
+            .accessibilityHint(Text(hintText))
         }
         .padding(.horizontal, DS.margin)
-        .padding(.vertical, 10)
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     private var hintText: String {
-        if target.carrier.isMarketplace {
+        if target.carrier.usesLoginWithoutPhone {
             return L("\(target.carrier.loginHint). To oryginalna strona \(target.carrier.displayName) — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.")
         }
         return L("\(target.carrier.loginHint). Numer: \(PhoneNumber.formatted(target.profile.phone)). To oryginalna strona przewoźnika — hasło nie trafia do aplikacji.")
@@ -340,11 +485,19 @@ struct WebLoginView: View {
                     .task(id: errorText) { errorFocused = true }
             } description: {
                 Text(errorText)
+                if target.carrier.usesLoginWithoutPhone {
+                    Text(target.carrier.loginHint)
+                    Text(registrationWithoutPhone)
+                } else {
+                    Text(retryTip)
+                    Text(registrationTip)
+                }
             } actions: {
                 Button(L("Spróbuj ponownie")) {
                     restart()
                 }
                 .buttonStyle(DSButtonStyle(kind: .primary, expands: false))
+                CarrierSetupLink(carrier: target.carrier)
             }
         } else if isFinishing {
             VStack(spacing: 12) {
@@ -402,7 +555,7 @@ struct WebLoginView: View {
             attempt += 1
         } catch {
             pending = nil
-            errorText = error.userMessage
+            errorText = error.loginMessage
         }
     }
 
@@ -425,7 +578,7 @@ struct WebLoginView: View {
                 }
                 dismiss()
             } catch {
-                errorText = error.userMessage
+                errorText = error.loginMessage
             }
         }
     }
@@ -445,7 +598,7 @@ struct WebLoginView: View {
                 dismiss()
             } catch {
                 isFinishing = false
-                errorText = error.userMessage
+                errorText = error.loginMessage
             }
         }
     }

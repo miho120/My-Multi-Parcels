@@ -15,6 +15,20 @@ public enum CarrierDetector {
         return result.uppercased()
     }
 
+    /// Kod z etykiety jest tylko propozycją numeru do sprawdzenia w formularzu.
+    /// Nigdy nie traktuj zawartości kodu jako adresu URL, wiadomości ani udostępnionej paczki.
+    public static func scannedNumber(_ payload: String) -> String? {
+        guard payload.unicodeScalars.count <= 160 else { return nil }
+        var result = ""
+        for character in payload {
+            if character == " " || "-‐‑‒–—−".contains(character) { continue }
+            guard character.isASCII, character.isLetter || character.isNumber else { return nil }
+            result.append(character)
+        }
+        guard (6...40).contains(result.count), result.contains(where: isDigit) else { return nil }
+        return result.uppercased()
+    }
+
     /// Przewoźnicy pasujący do numeru, od najbardziej prawdopodobnego. Pusta lista — numer nie przypomina żadnego formatu.
     public static func candidates(for input: String) -> [Carrier] {
         let chars = Array(clean(input))

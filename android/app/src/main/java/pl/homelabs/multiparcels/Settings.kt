@@ -254,6 +254,11 @@ private fun PreferencePage(vm: ParcelViewModel, page: String) {
                 amount("keepDeliveredMinutes", t("Doręczone na liście aktywnych", "Keep delivered in active"),
                     listOf(0,10,30,60,180,360,720,1440,2880,4320,10080,20160,-1), "min")
                 toggle("hideDeadLabels", t("Ukrywaj nieaktywne etykiety", "Hide inactive labels"))
+                toggle("showRecipient", t("Pokazuj odbiorcę paczki", "Show parcel recipient"))
+                Text(t("Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.",
+                    "If the carrier provides a recipient, you’ll see their name in the list and parcel details. You can also search by first or last name."),
+                    Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
                 toggle("showEstimates", t("Szacowany termin dostawy", "Estimated delivery"))
                 toggle("showETALabel", t("Etykieta z terminem dostawy", "Delivery date label"))
                 toggle("showMap", t("Mapa trasy", "Route map"))

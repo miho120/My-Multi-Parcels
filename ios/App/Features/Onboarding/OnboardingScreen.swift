@@ -325,7 +325,7 @@ struct OnboardingScreen: View {
         }
     }
 
-    private func heading(_ title: String, _ text: String) -> some View {
+    private func heading(_ title: String, _ text: String? = nil) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title)
                 .font(Font.title.weight(.bold))
@@ -338,10 +338,12 @@ struct OnboardingScreen: View {
                     guard !Task.isCancelled else { return }
                     focusedStep = flow.step
                 }
-            Text(text)
-                .font(DSFont.rowTitle)
-                .foregroundStyle(DS.text2)
-                .fixedSize(horizontal: false, vertical: true)
+            if let text {
+                Text(text)
+                    .font(DSFont.rowTitle)
+                    .foregroundStyle(DS.text2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -595,8 +597,8 @@ struct OnboardingScreen: View {
         let profile: PhoneProfile? = store.hasPro ? store.profiles.last : store.profiles.first
         let connected: Set<Carrier> = Set(store.accounts.filter { $0.profileID == profile?.id }.map { $0.carrier })
         return VStack(alignment: .leading, spacing: 22) {
-            heading(L("Połącz przewoźników"),
-                    L("Zaloguj się tak jak w aplikacji przewoźnika: kodem SMS albo hasłem. Paczki pojawią się same, bez wpisywania numerów przesyłek."))
+            heading(L("Połącz przewoźników"))
+            CarrierConnectionSteps()
             VStack(spacing: 0) {
                 ForEach(Array(Carrier.accountCarriers.enumerated()), id: \.element) { index, carrier in
                     if index > 0 {

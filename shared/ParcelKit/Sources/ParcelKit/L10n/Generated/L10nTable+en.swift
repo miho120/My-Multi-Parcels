@@ -76,6 +76,8 @@ Anulowano przekierowanie
 Redirection cancelled
 Anuluj
 Cancel
+Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.
+Camera unavailable. Enter the tracking number manually.
 Aplikacja
 App
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
@@ -356,6 +358,8 @@ Filtry
 Filters
 Firma
 Work
+Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
+You can complete and submit the claim on the carrier’s website. The app won’t share any parcel details.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS rejected the login (%@) - try again
 Gdy aplikacja jest otwarta
@@ -420,6 +424,8 @@ Jak dla numeru
 Same as number
 Jak dodać
 How to add
+Jak połączyć konto?
+How do I connect an account?
 Jak to działa
 How it works
 Jak w ustawieniach
@@ -432,6 +438,8 @@ Jesteś %@ od automatu. Zdalne otwieranie działa do %@.
 You’re %@ from the parcel locker. Remote opening works within %@.
 Jesteś przy automacie (%@).
 You’re at the parcel locker (%@).
+Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.
+If the carrier provides a recipient, you’ll see their name in the list and parcel details. You can also search by first or last name.
 Jutro
 Tomorrow
 Język
@@ -650,10 +658,16 @@ Nie
 No
 Nie dodawaj
 Don’t add
+Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.
+Don’t have an account? Sign up in the app or on the website, then come back here and sign in.
+Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.
+No account yet? Create one in the carrier’s app or on their website. You may need to verify your phone number the first time you sign in.
 Nie masz teraz żadnej paczki w drodze.
 You have no parcels on the way right now.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 You have no sent parcels right now. Parcels sent from your accounts will appear here automatically.
+Nie można otworzyć strony.
+Can’t open this page.
 Nie teraz
 Not now
 Nie udało się odczytać pliku konfiguracji
@@ -966,6 +980,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Parcels from your carrier accounts appear automatically. Here you can add one that isn’t in any of your accounts. You can also paste a message with a parcel someone has shared with you.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 You can share a parcel with someone, with or without the pickup code
+Pierwsze logowanie?
+Signing in for the first time?
 Plakietka i liczniki paczek
 Badge and parcel counts
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
@@ -1010,6 +1026,8 @@ Podłącz iPhone’a do samochodu z CarPlay.
 Connect your iPhone to a car with CarPlay.
 Pokazuj na liście
 Show in list
+Pokazuj odbiorcę paczki
+Show parcel recipient
 Pokaż
 Show
 Pokaż kod
@@ -1232,6 +1250,8 @@ Sesja odbioru wygasła. Spróbuj ponownie.
 The pickup session has expired. Try again.
 Sesja wygasła — zaloguj się ponownie
 Session expired - log in again
+Skanuj kod kreskowy
+Scan barcode
 Sklep fotograficzny
 Camera shop
 Sklep sportowy
@@ -1280,6 +1300,8 @@ Sprawdź połączenia
 Check connections
 Sprawdź teraz
 Check now
+Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
+Check that the account is active and linked to the same phone number. Then try again.
 Sprzedawca pakuje zamówienie
 Seller is packing the order
 Sprzedawca: %@
@@ -1360,6 +1382,8 @@ Telefon kuriera
 Courier’s phone
 Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu.
 This parcel locker doesn’t support remote opening. Use the pickup code on its screen.
+Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
+This barcode doesn’t contain a tracking number. Scan another barcode.
 Ten numer jest już dodany
 This number has already been added
 Ten plik nie zawiera konfiguracji Multi Parcels.
@@ -1450,6 +1474,8 @@ Ulica i numer, miasto
 Street and number, city
 Umieszczona w automacie Paczkomat (odbiorczym)
 Placed in the Paczkomat locker (for pickup)
+Umieść kod kreskowy z etykiety w ramce.
+Place the barcode on the shipping label inside the frame.
 Upłynął termin odbioru
 Pickup deadline passed
 Upłynął termin odbioru paczki magazynowanej
@@ -1558,6 +1584,8 @@ Wróć
 Back
 Wróć do listy
 Back to list
+Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.
+Come back here and sign in with an SMS code or password. Your parcels will appear automatically.
 Wstecz
 Back
 Wstrzymaj sprawdzanie
@@ -1572,6 +1600,8 @@ Wybierz Multi Parcels i rozmiar.
 Choose Multi Parcels and a size.
 Wybierz paczkę
 Select a parcel
+Wybierz przewoźnika dla tego numeru.
+Choose a carrier for this number.
 Wybrane miejsce
 Selected place
 Wyczyść
@@ -1720,12 +1750,16 @@ Zeskanuj aparatem drugiego telefonu
 Scan with the other phone’s camera
 Zezwalaj zawsze
 Always allow
+Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.
+Allow camera access in Settings or enter the tracking number manually.
 Zezwól na dostęp do lokalizacji
 Allow location access
 Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie.
 Allow location access: the compartment can only be opened when you’re standing at the parcel locker.
 Zezwól na powiadomienia
 Allow notifications
+Zgłoś reklamację
+File a claim
 Zmiana %@
 Updated %@
 Zmiana działa od razu — także w powiadomieniach i widżecie. Statusy opisane przez przewoźnika słowami spoza słownika aplikacji zostają w oryginale.

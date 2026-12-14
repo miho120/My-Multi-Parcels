@@ -1026,7 +1026,24 @@
     "Oddal mapę": "Suumi kaarti kaugemale",
     "Skopiowano": "Kopeeritud",
     "Kopiuj": "Kopeeri",
-    "Maksymalna jasność": "Maksimaalne heledus"
+    "Maksymalna jasność": "Maksimaalne heledus",
+    "Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.": "Kaamera pole saadaval. Sisesta jälgimisnumber käsitsi.",
+    "Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.": "Vormi saad täita ja saata vedaja veebilehel. Rakendus ei edasta paki andmeid.",
+    "Jak połączyć konto?": "Kuidas kontot siduda?",
+    "Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.": "Kui vedaja edastab saaja andmed, näed neid loendis ja paki üksikasjades. Pakki saad otsida ka saaja ees- või perekonnanime järgi.",
+    "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.": "Sul pole kontot? Loo see vedaja rakenduses või veebilehel. Esimesel sisselogimisel võib olla vaja telefoninumber kinnitada.",
+    "Nie można otworzyć strony.": "Lehte ei saanud avada.",
+    "Pierwsze logowanie?": "Logid sisse esimest korda?",
+    "Pokazuj odbiorcę paczki": "Näita paki saajat",
+    "Skanuj kod kreskowy": "Skanni vöötkood",
+    "Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.": "Kontrolli, kas konto on aktiivne ja sellega on seotud sama telefoninumber. Seejärel proovi uuesti.",
+    "Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.": "See kood ei sisalda jälgimisnumbrit. Skanni mõni teine kood.",
+    "Umieść kod kreskowy z etykiety w ramce.": "Paiguta pakisildil olev vöötkood raami sisse.",
+    "Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.": "Tule siia tagasi ja logi sisse SMS-koodi või parooliga. Sinu pakid ilmuvad automaatselt.",
+    "Wybierz przewoźnika dla tego numeru.": "Vali sellele telefoninumbrile vedaja.",
+    "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Luba seadetes juurdepääs kaamerale või sisesta jälgimisnumber käsitsi.",
+    "Zgłoś reklamację": "Esita pretensioon",
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Sul pole kontot? Registreeru rakenduses või veebilehel. Seejärel tule siia tagasi ja logi sisse."
   },
   "plurals": {
     "accounts": {
@@ -1076,6 +1093,7 @@
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Loaga „Alati“ saab Multi Parcels kasutada asukohta taustal, et saata meeldetuletusi väljastuspunkti või salvestatud koha lähedal. Piirkondi jälgib iOS. Luba pole kohustuslik.",
     "NSLocationWhenInUseUsageDescription": "Multi Parcels kasutab asukohta selleks, et enne kapi avamist kontrollida, kas oled pakiautomaadi juures, salvestada koht kaardil ja määrata pakkide kättesaamise meeldetuletusi.",
     "Odśwież paczki": "Värskenda pakke",
-    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Kontrollib pakkide olekuid kõigi vedajate juures ja saadab muutuste kohta märguandeid."
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Kontrollib pakkide olekuid kõigi vedajate juures ja saadab muutuste kohta märguandeid.",
+    "NSCameraUsageDescription": "Multi Parcels kasutab kaamerat pakisildi vöötkoodi skannimiseks. Pilt jääb sinu seadmesse."
   }
 }

@@ -56,7 +56,8 @@ final class RecordingWidgetPublisher: WidgetPublisher, @unchecked Sendable {
     }
 
     @Test func keepsOnlyActiveListWithoutSecrets() {
-        let ready = readyParcel()
+        var ready = readyParcel()
+        ready.parcel.recipient = "Anna Nowak"
         let transit = track(makeParcel(.dpd, "1234567890123A", .inTransit, changed: warsaw(2026, 12, 7, 12)), accounts: ["a2"])
         let old = track(makeParcel(.inpost, "600000000000000000000002", .delivered, changed: warsaw(2026, 11, 20)), accounts: ["a1"])
         let hidden = track(makeParcel(.dpd, "1234567890124A", .inTransit, changed: warsaw(2026, 12, 7, 12)), accounts: ["a2"])
@@ -85,6 +86,7 @@ final class RecordingWidgetPublisher: WidgetPublisher, @unchecked Sendable {
         let json = String(decoding: (try? AppJSON.encode(data)) ?? Data(), as: UTF8.self)
         #expect(!json.contains("847291"))
         #expect(!json.contains("500600700"))
+        #expect(!json.contains("Anna Nowak"))
     }
 
     @Test func ignoresListFiltersAndUnrelatedSettings() {

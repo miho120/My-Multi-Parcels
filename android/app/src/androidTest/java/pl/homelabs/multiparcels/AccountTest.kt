@@ -80,6 +80,21 @@ class AccountTest {
         assertTrue(vm.demo)
     }
 
+    @Test fun carrierHelpExplainsRegistrationAndLeavesThePickerOpen() {
+        ui.onNodeWithTag("profiles").performScrollToIndex(1)
+        ui.onAllNodesWithTag("connectCarrier").onFirst().performClick()
+        ui.onNodeWithText(t("Jak połączyć konto?", "How do I connect an account?")).performScrollTo().performClick()
+        val registration = t(
+            "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.",
+            "No account yet? Create one in the carrier’s app or on their website. You may need to verify your phone number the first time you sign in."
+        )
+        ui.onNodeWithText(registration, useUnmergedTree = true).assertExists()
+        ui.onNodeWithText(t("Gotowe", "Done")).performClick()
+        ui.onNodeWithText(registration, useUnmergedTree = true).assertDoesNotExist()
+        ui.onNodeWithTag("connect-dhl").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithTag("smsCode").assertDoesNotExist()
+    }
+
     @Test fun choosingAnSmsCarrierInDemoDoesNotOfferToSendRealMessages() {
         ui.onNodeWithTag("profiles").performScrollToIndex(1)
         ui.onAllNodesWithTag("connectCarrier").onFirst().performClick()

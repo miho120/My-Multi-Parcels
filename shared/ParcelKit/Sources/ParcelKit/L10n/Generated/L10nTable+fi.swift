@@ -76,6 +76,8 @@ Anulowano przekierowanie
 Uudelleenohjaus peruttu
 Anuluj
 Kumoa
+Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.
+Kamera ei ole käytettävissä. Syötä seurantakoodi käsin.
 Aplikacja
 Sovellus
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
@@ -356,6 +358,8 @@ Filtry
 Suodattimet
 Firma
 Työ
+Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
+Voit täyttää ja lähettää reklamaatiolomakkeen kuljetusyhtiön verkkosivustolla. Sovellus ei välitä paketin tietoja.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS hylkäsi kirjautumisen (%@) - yritä uudelleen
 Gdy aplikacja jest otwarta
@@ -420,6 +424,8 @@ Jak dla numeru
 Numeron mukaan
 Jak dodać
 Näin lisäät
+Jak połączyć konto?
+Miten yhdistän tilini?
 Jak to działa
 Näin se toimii
 Jak w ustawieniach
@@ -432,6 +438,8 @@ Jesteś %@ od automatu. Zdalne otwieranie działa do %@.
 Etäisyys automaattiin on %@. Etäavaus toimii, kun etäisyys on enintään %@.
 Jesteś przy automacie (%@).
 Olet automaatin luona (%@).
+Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.
+Jos kuljetusyhtiö ilmoittaa vastaanottajan tiedot, näet ne luettelossa ja paketin tiedoissa. Voit myös etsiä pakettia vastaanottajan etu- tai sukunimellä.
 Jutro
 Huomenna
 Język
@@ -650,10 +658,16 @@ Nie
 Ei
 Nie dodawaj
 Älä lisää
+Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.
+Eikö sinulla ole tiliä? Rekisteröidy sovelluksessa tai verkkosivustolla. Palaa sitten tänne ja kirjaudu sisään.
+Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.
+Eikö sinulla ole tiliä? Luo tili kuljetusyhtiön sovelluksessa tai verkkosivustolla. Kun kirjaudut sisään ensimmäistä kertaa, saatat joutua vahvistamaan puhelinnumerosi.
 Nie masz teraz żadnej paczki w drodze.
 Sinulla ei ole nyt yhtään pakettia matkalla.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Sinulla ei ole nyt yhtään lähetettyä pakettia. Tileiltäsi lähetetyt paketit ilmestyvät tänne itsestään.
+Nie można otworzyć strony.
+Sivua ei voitu avata.
 Nie teraz
 Ei nyt
 Nie udało się odczytać pliku konfiguracji
@@ -966,6 +980,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Kuljetusyhtiöiden tileillä olevat paketit ilmestyvät itsestään. Tässä voit lisätä paketin, jota ei ole millään tililläsi. Voit myös liittää viestin, jolla joku on jakanut sinulle paketin.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Voit jakaa paketin toiselle noutokoodin kanssa tai ilman
+Pierwsze logowanie?
+Kirjaudutko sisään ensimmäistä kertaa?
 Plakietka i liczniki paczek
 Merkki ja pakettimäärät
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
@@ -1010,6 +1026,8 @@ Podłącz iPhone’a do samochodu z CarPlay.
 Yhdistä iPhone autoon, jossa on CarPlay.
 Pokazuj na liście
 Näytä listalla
+Pokazuj odbiorcę paczki
+Näytä paketin vastaanottaja
 Pokaż
 Näytä
 Pokaż kod
@@ -1232,6 +1250,8 @@ Sesja odbioru wygasła. Spróbuj ponownie.
 Noutoistunto on vanhentunut. Yritä uudelleen.
 Sesja wygasła — zaloguj się ponownie
 Istunto vanhentunut - kirjaudu uudelleen
+Skanuj kod kreskowy
+Skannaa viivakoodi
 Sklep fotograficzny
 Kameraliike
 Sklep sportowy
@@ -1280,6 +1300,8 @@ Sprawdź połączenia
 Tarkista yhteydet
 Sprawdź teraz
 Tarkista nyt
+Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
+Tarkista, että tili on aktiivinen ja siihen on liitetty sama puhelinnumero. Yritä sitten uudelleen.
 Sprzedawca pakuje zamówienie
 Myyjä pakkaa tilausta
 Sprzedawca: %@
@@ -1360,6 +1382,8 @@ Telefon kuriera
 Kuljettajan puhelin
 Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu.
 Tämä automaatti ei tue etäavausta. Käytä noutokoodia automaatin näytöllä.
+Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
+Tämä koodi ei sisällä seurantakoodia. Skannaa toinen koodi.
 Ten numer jest już dodany
 Tämä numero on jo lisätty
 Ten plik nie zawiera konfiguracji Multi Parcels.
@@ -1450,6 +1474,8 @@ Ulica i numer, miasto
 Katuosoite, kaupunki
 Umieszczona w automacie Paczkomat (odbiorczym)
 Viety Paczkomat-noutoautomaattiin
+Umieść kod kreskowy z etykiety w ramce.
+Kohdista paketin osoitetarran viivakoodi kehyksen sisään.
 Upłynął termin odbioru
 Noutoaika päättynyt
 Upłynął termin odbioru paczki magazynowanej
@@ -1558,6 +1584,8 @@ Wróć
 Takaisin
 Wróć do listy
 Takaisin listaan
+Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.
+Palaa tänne ja kirjaudu sisään SMS-koodilla tai salasanalla. Pakettisi tulevat näkyviin automaattisesti.
 Wstecz
 Takaisin
 Wstrzymaj sprawdzanie
@@ -1572,6 +1600,8 @@ Wybierz Multi Parcels i rozmiar.
 Valitse Multi Parcels ja koko.
 Wybierz paczkę
 Valitse paketti
+Wybierz przewoźnika dla tego numeru.
+Valitse kuljetusyhtiö tälle puhelinnumerolle.
 Wybrane miejsce
 Valittu paikka
 Wyczyść
@@ -1720,12 +1750,16 @@ Zeskanuj aparatem drugiego telefonu
 Skannaa toisen puhelimen kameralla
 Zezwalaj zawsze
 Salli aina
+Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.
+Salli kameran käyttö asetuksissa tai syötä seurantakoodi käsin.
 Zezwól na dostęp do lokalizacji
 Salli sijainnin käyttö
 Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie.
 Salli sijainnin käyttö: lokeron voi avata vain, kun olet automaatin luona.
 Zezwól na powiadomienia
 Salli ilmoitukset
+Zgłoś reklamację
+Tee reklamaatio
 Zmiana %@
 Muutos %@
 Zmiana działa od razu — także w powiadomieniach i widżecie. Statusy opisane przez przewoźnika słowami spoza słownika aplikacji zostają w oryginale.

@@ -76,6 +76,8 @@ Anulowano przekierowanie
 Ümbersuunamine tühistatud
 Anuluj
 Tühista
+Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.
+Kaamera pole saadaval. Sisesta jälgimisnumber käsitsi.
 Aplikacja
 Rakendus
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
@@ -356,6 +358,8 @@ Filtry
 Filtrid
 Firma
 Töö
+Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
+Vormi saad täita ja saata vedaja veebilehel. Rakendus ei edasta paki andmeid.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS lükkas sisselogimise tagasi (%@) - proovi uuesti
 Gdy aplikacja jest otwarta
@@ -420,6 +424,8 @@ Jak dla numeru
 Nagu numbril
 Jak dodać
 Kuidas lisada
+Jak połączyć konto?
+Kuidas kontot siduda?
 Jak to działa
 Kuidas see töötab
 Jak w ustawieniach
@@ -432,6 +438,8 @@ Jesteś %@ od automatu. Zdalne otwieranie działa do %@.
 Oled pakiautomaadist %@ kaugusel. Kaugavamine töötab kuni %@ kauguselt.
 Jesteś przy automacie (%@).
 Oled pakiautomaadi juures (%@).
+Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.
+Kui vedaja edastab saaja andmed, näed neid loendis ja paki üksikasjades. Pakki saad otsida ka saaja ees- või perekonnanime järgi.
 Jutro
 Homme
 Język
@@ -650,10 +658,16 @@ Nie
 Ei
 Nie dodawaj
 Ära lisa
+Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.
+Sul pole kontot? Registreeru rakenduses või veebilehel. Seejärel tule siia tagasi ja logi sisse.
+Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.
+Sul pole kontot? Loo see vedaja rakenduses või veebilehel. Esimesel sisselogimisel võib olla vaja telefoninumber kinnitada.
 Nie masz teraz żadnej paczki w drodze.
 Sul pole praegu ühtegi pakki teel.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Sul pole praegu ühtegi saadetud pakki. Sinu kontodelt saadetud pakid ilmuvad siia ise.
+Nie można otworzyć strony.
+Lehte ei saanud avada.
 Nie teraz
 Mitte praegu
 Nie udało się odczytać pliku konfiguracji
@@ -966,6 +980,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Vedajate kontode pakid ilmuvad ise. Siin saad lisada paki, mida pole ühelgi sinu kontol. Võid ka kleepida sõnumi pakiga, mida keegi teine sinuga jagas.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Pakki saad kellegagi jagada - uksekoodiga või ilma
+Pierwsze logowanie?
+Logid sisse esimest korda?
 Plakietka i liczniki paczek
 Märk ja pakiloendurid
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
@@ -1010,6 +1026,8 @@ Podłącz iPhone’a do samochodu z CarPlay.
 Ühenda iPhone autoga, millel on CarPlay.
 Pokazuj na liście
 Kuva loendis
+Pokazuj odbiorcę paczki
+Näita paki saajat
 Pokaż
 Kuva
 Pokaż kod
@@ -1232,6 +1250,8 @@ Sesja odbioru wygasła. Spróbuj ponownie.
 Kättesaamisseanss aegus. Proovi uuesti.
 Sesja wygasła — zaloguj się ponownie
 Seanss aegus - logi uuesti sisse
+Skanuj kod kreskowy
+Skanni vöötkood
 Sklep fotograficzny
 Fotopood
 Sklep sportowy
@@ -1280,6 +1300,8 @@ Sprawdź połączenia
 Kontrolli ühendusi
 Sprawdź teraz
 Kontrolli kohe
+Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
+Kontrolli, kas konto on aktiivne ja sellega on seotud sama telefoninumber. Seejärel proovi uuesti.
 Sprzedawca pakuje zamówienie
 Müüja pakib tellimust
 Sprzedawca: %@
@@ -1360,6 +1382,8 @@ Telefon kuriera
 Kulleri telefon
 Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu.
 See pakiautomaat ei toeta kaugavamist. Sisesta uksekood pakiautomaadi ekraanil.
+Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
+See kood ei sisalda jälgimisnumbrit. Skanni mõni teine kood.
 Ten numer jest już dodany
 See number on juba lisatud
 Ten plik nie zawiera konfiguracji Multi Parcels.
@@ -1450,6 +1474,8 @@ Ulica i numer, miasto
 Tänav ja majanumber, linn
 Umieszczona w automacie Paczkomat (odbiorczym)
 Paigutatud pakiautomaati Paczkomat (kättesaamiseks)
+Umieść kod kreskowy z etykiety w ramce.
+Paiguta pakisildil olev vöötkood raami sisse.
 Upłynął termin odbioru
 Hoiuaeg on läbi
 Upłynął termin odbioru paczki magazynowanej
@@ -1558,6 +1584,8 @@ Wróć
 Tagasi
 Wróć do listy
 Tagasi loendisse
+Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.
+Tule siia tagasi ja logi sisse SMS-koodi või parooliga. Sinu pakid ilmuvad automaatselt.
 Wstecz
 Tagasi
 Wstrzymaj sprawdzanie
@@ -1572,6 +1600,8 @@ Wybierz Multi Parcels i rozmiar.
 Vali Multi Parcels ja suurus.
 Wybierz paczkę
 Vali pakk
+Wybierz przewoźnika dla tego numeru.
+Vali sellele telefoninumbrile vedaja.
 Wybrane miejsce
 Valitud koht
 Wyczyść
@@ -1720,12 +1750,16 @@ Zeskanuj aparatem drugiego telefonu
 Skanni teise telefoni kaameraga
 Zezwalaj zawsze
 Luba alati
+Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.
+Luba seadetes juurdepääs kaamerale või sisesta jälgimisnumber käsitsi.
 Zezwól na dostęp do lokalizacji
 Luba juurdepääs asukohale
 Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie.
 Luba juurdepääs asukohale: kappi saab avada ainult siis, kui seisad pakiautomaadi juures.
 Zezwól na powiadomienia
 Luba märguanded
+Zgłoś reklamację
+Esita pretensioon
 Zmiana %@
 Muutus %@
 Zmiana działa od razu — także w powiadomieniach i widżecie. Statusy opisane przez przewoźnika słowami spoza słownika aplikacji zostają w oryginale.

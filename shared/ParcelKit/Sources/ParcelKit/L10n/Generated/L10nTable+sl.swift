@@ -76,6 +76,8 @@ Anulowano przekierowanie
 Preusmeritev preklicana
 Anuluj
 Prekliči
+Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.
+Kamera ni na voljo. Ročno vnesite sledilno številko.
 Aplikacja
 Aplikacija
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
@@ -356,6 +358,8 @@ Filtry
 Filtri
 Firma
 Služba
+Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
+Obrazec za reklamacijo boste izpolnili in poslali na spletnem mestu prevoznika. Aplikacija ne bo posredovala podatkov o paketu.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS je zavrnil prijavo (%@), poskusite znova
 Gdy aplikacja jest otwarta
@@ -420,6 +424,8 @@ Jak dla numeru
 Kot za številko
 Jak dodać
 Kako dodati
+Jak połączyć konto?
+Kako povežem račun?
 Jak to działa
 Kako deluje
 Jak w ustawieniach
@@ -432,6 +438,8 @@ Jesteś %@ od automatu. Zdalne otwieranie działa do %@.
 Od paketomata ste oddaljeni %@. Odpiranje na daljavo deluje do %@.
 Jesteś przy automacie (%@).
 Ste pri paketomatu (%@).
+Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.
+Če prevoznik navede podatke o prejemniku, jih boste videli na seznamu in v podrobnostih paketa. Paket lahko poiščete tudi po imenu ali priimku prejemnika.
 Jutro
 Jutri
 Język
@@ -650,10 +658,16 @@ Nie
 Ne
 Nie dodawaj
 Ne dodaj
+Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.
+Še nimate računa? Registrirajte se v aplikaciji ali na spletnem mestu. Nato se vrnite sem in se prijavite.
+Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.
+Še nimate računa? Ustvarite ga v aplikaciji ali na spletnem mestu prevoznika. Ob prvi prijavi boste morda morali potrditi telefonsko številko.
 Nie masz teraz żadnej paczki w drodze.
 Trenutno nimate nobenega paketa na poti.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Trenutno nimate nobenega poslanega paketa. Paketi, poslani z vaših računov, se tu prikažejo sami.
+Nie można otworzyć strony.
+Strani ni mogoče odpreti.
 Nie teraz
 Ne zdaj
 Nie udało się odczytać pliku konfiguracji
@@ -966,6 +980,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Paketi iz računov pri prevoznikih se prikažejo sami. Tu dodate pošiljko, ki je ni v nobenem od vaših računov. Prilepite lahko tudi sporočilo s paketom, ki ga je z vami delil nekdo drug.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Paket lahko z nekom delite, s kodo za prevzem ali brez nje
+Pierwsze logowanie?
+Se prijavljate prvič?
 Plakietka i liczniki paczek
 Značka in števci paketov
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
@@ -1010,6 +1026,8 @@ Podłącz iPhone’a do samochodu z CarPlay.
 Povežite iPhone z avtomobilom, ki podpira CarPlay.
 Pokazuj na liście
 Prikaži na seznamu
+Pokazuj odbiorcę paczki
+Prikaži prejemnika paketa
 Pokaż
 Prikaži
 Pokaż kod
@@ -1232,6 +1250,8 @@ Sesja odbioru wygasła. Spróbuj ponownie.
 Seja prevzema je potekla. Poskusite znova.
 Sesja wygasła — zaloguj się ponownie
 Seja je potekla, prijavite se znova
+Skanuj kod kreskowy
+Optično preberi črtno kodo
 Sklep fotograficzny
 Fototrgovina
 Sklep sportowy
@@ -1280,6 +1300,8 @@ Sprawdź połączenia
 Preveri povezave
 Sprawdź teraz
 Preveri zdaj
+Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
+Preverite, ali je račun aktiven in povezan z isto telefonsko številko. Nato poskusite znova.
 Sprzedawca pakuje zamówienie
 Prodajalec pakira naročilo
 Sprzedawca: %@
@@ -1360,6 +1382,8 @@ Telefon kuriera
 Telefon kurirja
 Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu.
 Ta paketomat ne podpira odpiranja na daljavo. Uporabite kodo za prevzem na zaslonu paketomata.
+Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
+Ta koda ne vsebuje sledilne številke. Optično preberite drugo kodo.
 Ten numer jest już dodany
 Ta številka je že dodana
 Ten plik nie zawiera konfiguracji Multi Parcels.
@@ -1450,6 +1474,8 @@ Ulica i numer, miasto
 Ulica in hišna številka, kraj
 Umieszczona w automacie Paczkomat (odbiorczym)
 Vloženo v paketomat Paczkomat (za prevzem)
+Umieść kod kreskowy z etykiety w ramce.
+Črtno kodo z nalepke poravnajte znotraj okvirja.
 Upłynął termin odbioru
 Rok za prevzem je potekel
 Upłynął termin odbioru paczki magazynowanej
@@ -1558,6 +1584,8 @@ Wróć
 Nazaj
 Wróć do listy
 Nazaj na seznam
+Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.
+Vrnite se sem in se prijavite s kodo SMS ali geslom. Paketi se bodo prikazali samodejno.
 Wstecz
 Nazaj
 Wstrzymaj sprawdzanie
@@ -1572,6 +1600,8 @@ Wybierz Multi Parcels i rozmiar.
 Izberite Multi Parcels in velikost.
 Wybierz paczkę
 Izberite paket
+Wybierz przewoźnika dla tego numeru.
+Izberite prevoznika za to telefonsko številko.
 Wybrane miejsce
 Izbrana lokacija
 Wyczyść
@@ -1720,12 +1750,16 @@ Zeskanuj aparatem drugiego telefonu
 Skenirajte s kamero drugega telefona
 Zezwalaj zawsze
 Vedno dovoli
+Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.
+V nastavitvah dovolite dostop do kamere ali ročno vnesite sledilno številko.
 Zezwól na dostęp do lokalizacji
 Dovoli dostop do lokacije
 Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie.
 Dovolite dostop do lokacije: predal je mogoče odpreti samo, ko stojite pri paketomatu.
 Zezwól na powiadomienia
 Dovoli obvestila
+Zgłoś reklamację
+Vloži reklamacijo
 Zmiana %@
 Sprememba %@
 Zmiana działa od razu — także w powiadomieniach i widżecie. Statusy opisane przez przewoźnika słowami spoza słownika aplikacji zostają w oryginale.

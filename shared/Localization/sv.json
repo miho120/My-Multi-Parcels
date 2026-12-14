@@ -1026,7 +1026,24 @@
     "Oddal mapę": "Zooma ut på kartan",
     "Skopiowano": "Kopierat",
     "Kopiuj": "Kopiera",
-    "Maksymalna jasność": "Maximal ljusstyrka"
+    "Maksymalna jasność": "Maximal ljusstyrka",
+    "Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.": "Kameran är inte tillgänglig. Ange spårningsnumret manuellt.",
+    "Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.": "Du fyller i och skickar reklamationen på transportörens webbplats. Appen delar inga uppgifter om paketet.",
+    "Jak połączyć konto?": "Hur kopplar jag mitt konto?",
+    "Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.": "Om transportören anger mottagarens uppgifter visas de i listan och i paketets detaljer. Du kan också söka efter paketet med mottagarens för- eller efternamn.",
+    "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.": "Saknar du konto? Skapa ett i transportörens app eller på deras webbplats. Första gången du loggar in kan du behöva bekräfta ditt telefonnummer.",
+    "Nie można otworzyć strony.": "Det gick inte att öppna sidan.",
+    "Pierwsze logowanie?": "Loggar du in för första gången?",
+    "Pokazuj odbiorcę paczki": "Visa paketets mottagare",
+    "Skanuj kod kreskowy": "Skanna streckkod",
+    "Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.": "Kontrollera att kontot är aktivt och kopplat till samma telefonnummer. Försök sedan igen.",
+    "Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.": "Den här koden innehåller inget spårningsnummer. Skanna en annan kod.",
+    "Umieść kod kreskowy z etykiety w ramce.": "Placera streckkoden på etiketten inom ramen.",
+    "Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.": "Kom tillbaka hit och logga in med SMS-kod eller lösenord. Dina paket visas automatiskt.",
+    "Wybierz przewoźnika dla tego numeru.": "Välj transportör för det här telefonnumret.",
+    "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Ge appen åtkomst till kameran i inställningarna eller ange spårningsnumret manuellt.",
+    "Zgłoś reklamację": "Gör en reklamation",
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Saknar du konto? Registrera dig i appen eller på webbplatsen. Kom sedan tillbaka hit och logga in."
   },
   "plurals": {
     "accounts": {
@@ -1076,6 +1093,7 @@
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Med ”Alltid” kan Multi Parcels använda din plats i bakgrunden för påminnelser nära ett utlämningsställe eller en sparad plats. iOS övervakar områdena. Behörigheten är valfri.",
     "NSLocationWhenInUseUsageDescription": "Multi Parcels använder din plats för att se om du står vid paketautomaten innan en lucka öppnas, spara en plats på kartan och ställa in påminnelser om att hämta paket.",
     "Odśwież paczki": "Uppdatera paket",
-    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Kontrollerar paketens status hos alla transportörer och skickar notiser om ändringar."
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Kontrollerar paketens status hos alla transportörer och skickar notiser om ändringar.",
+    "NSCameraUsageDescription": "Multi Parcels använder kameran för att skanna streckkoden på paketets etikett. Bilden stannar på enheten."
   }
 }

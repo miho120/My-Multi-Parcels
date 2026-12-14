@@ -76,6 +76,8 @@ Anulowano przekierowanie
 Pāradresācija atcelta
 Anuluj
 Atcelt
+Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.
+Kamera nav pieejama. Ievadiet sūtījuma numuru manuāli.
 Aplikacja
 Lietotne
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
@@ -356,6 +358,8 @@ Filtry
 Filtri
 Firma
 Darbs
+Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
+Pretenzijas veidlapu varat aizpildīt un nosūtīt pārvadātāja vietnē. Lietotne nenodos sūtījuma datus.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS noraidīja pierakstīšanos (%@) - mēģiniet vēlreiz
 Gdy aplikacja jest otwarta
@@ -420,6 +424,8 @@ Jak dla numeru
 Kā numuram
 Jak dodać
 Kā pievienot
+Jak połączyć konto?
+Kā piesaistīt kontu?
 Jak to działa
 Kā tas darbojas
 Jak w ustawieniach
@@ -432,6 +438,8 @@ Jesteś %@ od automatu. Zdalne otwieranie działa do %@.
 Esat %@ no pakomāta. Attālinātā atvēršana darbojas līdz %@ attālumā.
 Jesteś przy automacie (%@).
 Esat pie pakomāta (%@).
+Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.
+Ja pārvadātājs norāda saņēmēja datus, tie būs redzami sarakstā un pakas informācijā. Paku varat meklēt arī pēc saņēmēja vārda vai uzvārda.
 Jutro
 Rīt
 Język
@@ -650,10 +658,16 @@ Nie
 Nē
 Nie dodawaj
 Nepievienot
+Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.
+Nav konta? Reģistrējieties lietotnē vai vietnē. Pēc tam atgriezieties šeit un pierakstieties.
+Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.
+Nav konta? Izveidojiet to pārvadātāja lietotnē vai vietnē. Pirmo reizi pierakstoties, iespējams, būs jāapstiprina tālruņa numurs.
 Nie masz teraz żadnej paczki w drodze.
 Pašlaik jums nav nevienas pakas ceļā.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Pašlaik jums nav nevienas nosūtītas pakas. No jūsu kontiem nosūtītās pakas šeit parādīsies pašas.
+Nie można otworzyć strony.
+Neizdevās atvērt lapu.
 Nie teraz
 Ne tagad
 Nie udało się odczytać pliku konfiguracji
@@ -966,6 +980,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Pakas no pārvadātāju kontiem parādās pašas. Šeit varat pievienot sūtījumu, kura nav nevienā jūsu kontā. Varat arī ielīmēt ziņu ar paku, ko kopīgojis kāds cits.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Paku varat ar kādu kopīgot: ar saņemšanas kodu vai bez tā
+Pierwsze logowanie?
+Pierakstāties pirmo reizi?
 Plakietka i liczniki paczek
 Emblēma un paku skaitītāji
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
@@ -1010,6 +1026,8 @@ Podłącz iPhone’a do samochodu z CarPlay.
 Savienojiet iPhone ar automašīnu, kurā ir CarPlay.
 Pokazuj na liście
 Rādīt sarakstā
+Pokazuj odbiorcę paczki
+Rādīt pakas saņēmēju
 Pokaż
 Rādīt
 Pokaż kod
@@ -1232,6 +1250,8 @@ Sesja odbioru wygasła. Spróbuj ponownie.
 Saņemšanas sesija ir beigusies. Mēģiniet vēlreiz.
 Sesja wygasła — zaloguj się ponownie
 Sesija beigusies - pierakstieties vēlreiz
+Skanuj kod kreskowy
+Skenēt svītrkodu
 Sklep fotograficzny
 Foto veikals
 Sklep sportowy
@@ -1280,6 +1300,8 @@ Sprawdź połączenia
 Pārbaudīt savienojumus
 Sprawdź teraz
 Pārbaudīt tagad
+Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
+Pārbaudiet, vai konts ir aktīvs un tam ir piesaistīts tas pats tālruņa numurs. Pēc tam mēģiniet vēlreiz.
 Sprzedawca pakuje zamówienie
 Pārdevējs iepako pasūtījumu
 Sprzedawca: %@
@@ -1360,6 +1382,8 @@ Telefon kuriera
 Kurjera tālrunis
 Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu.
 Šis pakomāts neatbalsta attālināto atvēršanu. Izmantojiet saņemšanas kodu pakomāta ekrānā.
+Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
+Šajā kodā nav sūtījuma numura. Skenējiet citu kodu.
 Ten numer jest już dodany
 Šis numurs jau ir pievienots
 Ten plik nie zawiera konfiguracji Multi Parcels.
@@ -1450,6 +1474,8 @@ Ulica i numer, miasto
 Iela un numurs, pilsēta
 Umieszczona w automacie Paczkomat (odbiorczym)
 Ievietota Paczkomat pakomātā (saņemšanai)
+Umieść kod kreskowy z etykiety w ramce.
+Ievietojiet etiķetes svītrkodu rāmī.
 Upłynął termin odbioru
 Saņemšanas termiņš beidzies
 Upłynął termin odbioru paczki magazynowanej
@@ -1558,6 +1584,8 @@ Wróć
 Atpakaļ
 Wróć do listy
 Atpakaļ uz sarakstu
+Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.
+Atgriezieties šeit un pierakstieties ar SMS kodu vai paroli. Pakas tiks parādītas automātiski.
 Wstecz
 Atpakaļ
 Wstrzymaj sprawdzanie
@@ -1572,6 +1600,8 @@ Wybierz Multi Parcels i rozmiar.
 Izvēlieties Multi Parcels un izmēru.
 Wybierz paczkę
 Izvēlieties paku
+Wybierz przewoźnika dla tego numeru.
+Izvēlieties pārvadātāju šim tālruņa numuram.
 Wybrane miejsce
 Izvēlētā vieta
 Wyczyść
@@ -1720,12 +1750,16 @@ Zeskanuj aparatem drugiego telefonu
 Noskenējiet ar otra tālruņa kameru
 Zezwalaj zawsze
 Atļaut vienmēr
+Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.
+Iestatījumos atļaujiet piekļuvi kamerai vai ievadiet sūtījuma numuru manuāli.
 Zezwól na dostęp do lokalizacji
 Atļaut piekļuvi atrašanās vietai
 Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie.
 Atļaujiet piekļuvi atrašanās vietai: nodalījumu var atvērt tikai tad, kad stāvat pie pakomāta.
 Zezwól na powiadomienia
 Atļaut paziņojumus
+Zgłoś reklamację
+Iesniegt pretenziju
 Zmiana %@
 Izmaiņas %@
 Zmiana działa od razu — także w powiadomieniach i widżecie. Statusy opisane przez przewoźnika słowami spoza słownika aplikacji zostają w oryginale.

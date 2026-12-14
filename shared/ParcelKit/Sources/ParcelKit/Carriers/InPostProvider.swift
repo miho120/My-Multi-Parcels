@@ -257,6 +257,7 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
         parcel.rawStatus = rawStatus
         parcel.statusText = StatusNormalizer.displayText(raw: rawStatus, carrier: .inpost, status: status)
         parcel.sender = json.at("sender.name").text
+        parcel.recipient = json.recipientName("receiver", "receiverName")
         parcel.recipientPhone = json.at("receiver.phoneNumber.value").text.map(PhoneNumber.normalize)?.nilIfBlank
         parcel.pickupCode = json["openCode"].text
         parcel.qrCode = json["qrCode"].text
@@ -286,11 +287,10 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
         return parcel
     }
 
-    /// Paczka nadana z konta: te same pola co odbierana, plus odbiorca i kod nadania.
+    /// Paczka nadana z konta: te same pola co odbierana, plus kod nadania.
     static func sentParcel(from json: JSONValue) -> Parcel? {
         guard var parcel = parcel(from: json) else { return nil }
         parcel.direction = .outgoing
-        parcel.recipient = json.at("receiver.name").text
         // W starszej wersji listy numer odbiorcy jest napisem, w nowszej obiektem `{prefix, value}`.
         let phone = json.at("receiver.phoneNumber.value").text ?? json.at("receiver.phoneNumber").text
         parcel.recipientPhone = phone.map(PhoneNumber.normalize)?.nilIfBlank

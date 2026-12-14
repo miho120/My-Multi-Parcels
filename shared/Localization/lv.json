@@ -1026,7 +1026,24 @@
     "Oddal mapę": "Attālināt karti",
     "Skopiowano": "Nokopēts",
     "Kopiuj": "Kopēt",
-    "Maksymalna jasność": "Maksimālais spilgtums"
+    "Maksymalna jasność": "Maksimālais spilgtums",
+    "Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.": "Kamera nav pieejama. Ievadiet sūtījuma numuru manuāli.",
+    "Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.": "Pretenzijas veidlapu varat aizpildīt un nosūtīt pārvadātāja vietnē. Lietotne nenodos sūtījuma datus.",
+    "Jak połączyć konto?": "Kā piesaistīt kontu?",
+    "Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.": "Ja pārvadātājs norāda saņēmēja datus, tie būs redzami sarakstā un pakas informācijā. Paku varat meklēt arī pēc saņēmēja vārda vai uzvārda.",
+    "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.": "Nav konta? Izveidojiet to pārvadātāja lietotnē vai vietnē. Pirmo reizi pierakstoties, iespējams, būs jāapstiprina tālruņa numurs.",
+    "Nie można otworzyć strony.": "Neizdevās atvērt lapu.",
+    "Pierwsze logowanie?": "Pierakstāties pirmo reizi?",
+    "Pokazuj odbiorcę paczki": "Rādīt pakas saņēmēju",
+    "Skanuj kod kreskowy": "Skenēt svītrkodu",
+    "Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.": "Pārbaudiet, vai konts ir aktīvs un tam ir piesaistīts tas pats tālruņa numurs. Pēc tam mēģiniet vēlreiz.",
+    "Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.": "Šajā kodā nav sūtījuma numura. Skenējiet citu kodu.",
+    "Umieść kod kreskowy z etykiety w ramce.": "Ievietojiet etiķetes svītrkodu rāmī.",
+    "Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.": "Atgriezieties šeit un pierakstieties ar SMS kodu vai paroli. Pakas tiks parādītas automātiski.",
+    "Wybierz przewoźnika dla tego numeru.": "Izvēlieties pārvadātāju šim tālruņa numuram.",
+    "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Iestatījumos atļaujiet piekļuvi kamerai vai ievadiet sūtījuma numuru manuāli.",
+    "Zgłoś reklamację": "Iesniegt pretenziju",
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Nav konta? Reģistrējieties lietotnē vai vietnē. Pēc tam atgriezieties šeit un pierakstieties."
   },
   "plurals": {
     "accounts": {
@@ -1086,6 +1103,7 @@
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Atļauja „Vienmēr” ļauj Multi Parcels izmantot atrašanās vietu fonā, lai nosūtītu atgādinājumus saņemšanas punkta vai saglabātas vietas tuvumā. Šīs zonas pārrauga iOS. Atļauja nav obligāta.",
     "NSLocationWhenInUseUsageDescription": "Multi Parcels izmanto atrašanās vietu, lai pirms nodalījuma atvēršanas pārbaudītu, vai esat pie pakomāta, saglabātu vietu kartē un iestatītu atgādinājumus par paku saņemšanu.",
     "Odśwież paczki": "Atsvaidzināt pakas",
-    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Pārbauda paku statusus pie visiem pārvadātājiem un nosūta paziņojumus par izmaiņām."
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Pārbauda paku statusus pie visiem pārvadātājiem un nosūta paziņojumus par izmaiņām.",
+    "NSCameraUsageDescription": "Multi Parcels izmanto kameru, lai skenētu svītrkodu uz sūtījuma etiķetes. Attēls paliek ierīcē."
   }
 }

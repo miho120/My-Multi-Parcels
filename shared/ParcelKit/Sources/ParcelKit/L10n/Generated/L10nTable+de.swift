@@ -76,6 +76,8 @@ Anulowano przekierowanie
 Umleitung storniert
 Anuluj
 Abbrechen
+Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.
+Die Kamera ist nicht verfügbar. Gib die Sendungsnummer manuell ein.
 Aplikacja
 App
 Aplikacja Multi Parcels na ekranie CarPlay pokazuje Twoje paczki, prowadzi do punktu odbioru i otwiera skrytkę.
@@ -356,6 +358,8 @@ Filtry
 Filter
 Firma
 Arbeit
+Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
+Du füllst das Reklamationsformular auf der Website des Paketdienstes aus und sendest es dort ab. Die App übermittelt keine Paketdaten.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS hat die Anmeldung abgelehnt (%@) - versuche es erneut
 Gdy aplikacja jest otwarta
@@ -420,6 +424,8 @@ Jak dla numeru
 Wie bei der Nummer
 Jak dodać
 So fügst du es hinzu
+Jak połączyć konto?
+Wie verknüpfe ich mein Konto?
 Jak to działa
 So funktioniert es
 Jak w ustawieniach
@@ -432,6 +438,8 @@ Jesteś %@ od automatu. Zdalne otwieranie działa do %@.
 Du bist %@ vom Automaten entfernt. Die Fernöffnung funktioniert bis %@.
 Jesteś przy automacie (%@).
 Du bist am Automaten (%@).
+Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.
+Wenn der Paketdienst Empfängerdaten angibt, siehst du sie in der Liste und in den Paketdetails. Du kannst auch nach dem Vor- oder Nachnamen des Empfängers suchen.
 Jutro
 Morgen
 Język
@@ -650,10 +658,16 @@ Nie
 Nein
 Nie dodawaj
 Nicht hinzufügen
+Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.
+Noch kein Konto? Registriere dich in der App oder auf der Website. Kehre dann hierher zurück und melde dich an.
+Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.
+Noch kein Konto? Erstelle eines in der App oder auf der Website des Paketdienstes. Bei der ersten Anmeldung musst du eventuell deine Telefonnummer bestätigen.
 Nie masz teraz żadnej paczki w drodze.
 Du hast gerade kein Paket unterwegs.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Du hast gerade kein ausgehendes Paket. Pakete, die du über deine Konten versendest, erscheinen hier automatisch.
+Nie można otworzyć strony.
+Die Seite konnte nicht geöffnet werden.
 Nie teraz
 Jetzt nicht
 Nie udało się odczytać pliku konfiguracji
@@ -966,6 +980,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Pakete aus deinen Paketdienst-Konten erscheinen automatisch. Hier fügst du eine Sendung hinzu, die in keinem deiner Konten ist. Du kannst auch eine Nachricht mit einem Paket einfügen, das jemand mit dir geteilt hat.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Pakete kannst du mit anderen teilen, mit oder ohne Abholcode
+Pierwsze logowanie?
+Erste Anmeldung?
 Plakietka i liczniki paczek
 Kennzeichen und Paketzähler
 Plakietka na dolnym pasku pokazuje, ile kont wymaga ponownego logowania. Liczniki paczek przy kontach pomijają paczki ukryte — schowane przez Ciebie i martwe etykiety — dopóki nie włączysz ich liczenia.
@@ -1010,6 +1026,8 @@ Podłącz iPhone’a do samochodu z CarPlay.
 Verbinde dein iPhone mit einem Auto mit CarPlay.
 Pokazuj na liście
 In Liste anzeigen
+Pokazuj odbiorcę paczki
+Paketempfänger anzeigen
 Pokaż
 Einblenden
 Pokaż kod
@@ -1232,6 +1250,8 @@ Sesja odbioru wygasła. Spróbuj ponownie.
 Die Abholsitzung ist abgelaufen. Versuche es erneut.
 Sesja wygasła — zaloguj się ponownie
 Sitzung abgelaufen - melde dich erneut an
+Skanuj kod kreskowy
+Barcode scannen
 Sklep fotograficzny
 Fotogeschäft
 Sklep sportowy
@@ -1280,6 +1300,8 @@ Sprawdź połączenia
 Verbindungen prüfen
 Sprawdź teraz
 Jetzt aktualisieren
+Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
+Prüfe, ob dein Konto aktiv und mit derselben Telefonnummer verknüpft ist. Versuche es dann erneut.
 Sprzedawca pakuje zamówienie
 Verkäufer verpackt die Bestellung
 Sprzedawca: %@
@@ -1360,6 +1382,8 @@ Telefon kuriera
 Telefon des Kuriers
 Ten automat nie obsługuje zdalnego otwierania. Użyj kodu odbioru na ekranie automatu.
 Dieser Automat unterstützt keine Fernöffnung. Gib den Abholcode am Automaten ein.
+Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
+Dieser Code enthält keine Sendungsnummer. Scanne einen anderen Code.
 Ten numer jest już dodany
 Diese Nummer ist schon hinzugefügt
 Ten plik nie zawiera konfiguracji Multi Parcels.
@@ -1450,6 +1474,8 @@ Ulica i numer, miasto
 Straße und Hausnummer, Ort
 Umieszczona w automacie Paczkomat (odbiorczym)
 Im Paczkomat eingelegt (zur Abholung)
+Umieść kod kreskowy z etykiety w ramce.
+Richte die Kamera so aus, dass der Barcode auf dem Versandetikett im Rahmen liegt.
 Upłynął termin odbioru
 Abholfrist abgelaufen
 Upłynął termin odbioru paczki magazynowanej
@@ -1558,6 +1584,8 @@ Wróć
 Zurück
 Wróć do listy
 Zurück zur Liste
+Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.
+Kehre hierher zurück und melde dich mit SMS-Code oder Passwort an. Deine Pakete erscheinen automatisch.
 Wstecz
 Zurück
 Wstrzymaj sprawdzanie
@@ -1572,6 +1600,8 @@ Wybierz Multi Parcels i rozmiar.
 Wähle Multi Parcels und eine Größe.
 Wybierz paczkę
 Paket auswählen
+Wybierz przewoźnika dla tego numeru.
+Wähle den Paketdienst für diese Telefonnummer aus.
 Wybrane miejsce
 Gewählter Ort
 Wyczyść
@@ -1720,12 +1750,16 @@ Zeskanuj aparatem drugiego telefonu
 Mit der Kamera des anderen Geräts scannen
 Zezwalaj zawsze
 Immer erlauben
+Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.
+Erlaube den Kamerazugriff in den Einstellungen oder gib die Sendungsnummer manuell ein.
 Zezwól na dostęp do lokalizacji
 Standortzugriff erlauben
 Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie.
 Erlaube den Standortzugriff: Das Fach lässt sich nur öffnen, wenn du am Automaten stehst.
 Zezwól na powiadomienia
 Mitteilungen erlauben
+Zgłoś reklamację
+Reklamation einreichen
 Zmiana %@
 Geändert %@
 Zmiana działa od razu — także w powiadomieniach i widżecie. Statusy opisane przez przewoźnika słowami spoza słownika aplikacji zostają w oryginale.

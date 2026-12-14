@@ -1026,7 +1026,24 @@
     "Oddal mapę": "Отдалечи картата",
     "Skopiowano": "Копирано",
     "Kopiuj": "Копирай",
-    "Maksymalna jasność": "Максимална яркост"
+    "Maksymalna jasność": "Максимална яркост",
+    "Aparat jest niedostępny. Wpisz numer przesyłki ręcznie.": "Камерата не е достъпна. Въведете номера на пратката ръчно.",
+    "Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.": "Попълнете и изпратете формуляра за рекламация на сайта на превозвача. Приложението няма да предаде данни за пратката.",
+    "Jak połączyć konto?": "Как да свържа профила си?",
+    "Jeśli przewoźnik poda dane odbiorcy, zobaczysz je na liście i w szczegółach paczki. Możesz też wyszukać paczkę po imieniu lub nazwisku.": "Ако превозвачът предостави данни за получателя, ще ги видите в списъка и в подробностите за пратката. Можете да търсите пратката и по име или фамилия на получателя.",
+    "Nie masz konta? Załóż je w aplikacji lub na stronie przewoźnika. Przy pierwszym logowaniu może być potrzebne potwierdzenie numeru.": "Нямате профил? Създайте го в приложението или на сайта на превозвача. При първото влизане може да се наложи да потвърдите телефонния си номер.",
+    "Nie można otworzyć strony.": "Страницата не може да се отвори.",
+    "Pierwsze logowanie?": "Влизате за първи път?",
+    "Pokazuj odbiorcę paczki": "Показвай получателя на пратката",
+    "Skanuj kod kreskowy": "Сканирай баркод",
+    "Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.": "Проверете дали профилът е активен и свързан със същия телефонен номер. След това опитайте отново.",
+    "Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.": "Този код не съдържа номер на пратка. Сканирайте друг код.",
+    "Umieść kod kreskowy z etykiety w ramce.": "Поставете баркода от етикета в рамката.",
+    "Wróć tutaj i zaloguj się kodem SMS lub hasłem. Paczki pojawią się automatycznie.": "Върнете се тук и влезте със SMS код или парола. Пратките ви ще се появят автоматично.",
+    "Wybierz przewoźnika dla tego numeru.": "Изберете превозвач за този телефонен номер.",
+    "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Разрешете достъпа до камерата от настройките или въведете номера на пратката ръчно.",
+    "Zgłoś reklamację": "Подай рекламация",
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Нямате профил? Регистрирайте се в приложението или на сайта, след което се върнете тук и влезте в профила си."
   },
   "plurals": {
     "accounts": {
@@ -1076,6 +1093,7 @@
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Разрешението „Винаги“ позволява на Multi Parcels да използва местоположението във фонов режим за напомняния близо до пункт за получаване или запазено място. iOS следи тези зони. Разрешението е по избор.",
     "NSLocationWhenInUseUsageDescription": "Multi Parcels използва местоположението, за да провери дали сте до автомата, преди да отвори клетка, да запази място на картата и да зададе напомняния за получаване на пратки.",
     "Odśwież paczki": "Обнови пратките",
-    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Проверява статусите на пратките при всички превозвачи и изпраща известия за промените."
+    "Sprawdza statusy paczek u wszystkich przewoźników i wysyła powiadomienia o zmianach.": "Проверява статусите на пратките при всички превозвачи и изпраща известия за промените.",
+    "NSCameraUsageDescription": "Multi Parcels използва камерата за сканиране на баркода от етикета на пратката. Изображението остава на устройството."
   }
 }

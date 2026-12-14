@@ -56,6 +56,12 @@ i przypomina o paczkach przy punktach odbioru oraz w pierwszym zapisanym miejscu
   numer można jednym dotknięciem wyłączyć z listy. Przy każdym koncie przewoźnika licznik paczek w drodze
   (bez ukrytych, chyba że włączysz ich liczenie); plakietkę zakładki — liczbę kont wymagających ponownego
   logowania — da się wyłączyć w *Ustawienia → Zakładka Konta*.
+- **Odbiorca** jest opcjonalny. Włącz *Ustawienia → Lista paczek → Pokazuj odbiorcę paczki*,
+  aby zobaczyć imię lub nazwę na liście i w szczegółach oraz wyszukać paczki danej osoby.
+  Informacja pochodzi z połączonego konta, jeśli dostawca ją udostępnia.
+- **Skanowanie etykiet** działa w formularzu dodawania paczki. Stuknij ikonę kodu kreskowego
+  przy numerze przesyłki i skieruj aparat na wybrany kod. Sprawdź odczyt i przewoźnika przed zapisaniem.
+  Obraz jest przetwarzany na urządzeniu. Numer można też wpisać ręcznie.
 - **Filtry, sortowanie, grupowanie**: zakres (aktywne / do odbioru / w drodze / historia), przewoźnik, numer;
   sortowanie po oczekiwanej dostawie (domyślnie), dacie nadania, ostatniej zmianie, przewoźniku, nazwie;
   grupowanie po numerze, przewoźniku, terminie albo statusie. Wszystko zapamiętywane między uruchomieniami.
@@ -70,6 +76,8 @@ i przypomina o paczkach przy punktach odbioru oraz w pierwszym zapisanym miejscu
   Mapa trasy obejmuje też miejscowości spoza Polski zapisane w historii przesyłki („Koeln, Germany”).
 - **Zdalne otwieranie skrytki** (InPost Paczkomat, DHL BOX): przycisk w szczegółach paczki gotowej do odbioru.
   Działa dopiero wtedy, gdy stoisz przy automacie, i zawsze po potwierdzeniu. Szczegóły niżej.
+  Po zamknięciu skrytki możesz wybrać „Zgłoś reklamację”. Potwierdzenie otwiera formularz przewoźnika.
+  Samodzielnie wybierasz, co przekazać i czy wysłać zgłoszenie.
 - **Powiadomienia** o każdej zmianie statusu, z ustawieniami na trzech poziomach: ogólne → numer → paczka.
   Do tego przypomnienie o kończącym się terminie odbioru i plakietka z liczbą paczek do odbioru.
 - **Przypomnienia o miejscu** — przy punkcie odbioru i we własnych miejscach, np. w domu lub w pracy.
@@ -132,6 +140,9 @@ Instrukcje publikacji i przygotowania grafik znajdziesz w przewodnikach dla [App
 | FedEx | — | — | tak — krajowe wprost, międzynarodowe przez stronę FedEx; klucz API jako zapas |
 | UPS | — | — | tak — strona UPS; klucz API jako zapas |
 | Allegro *(eksperymentalnie)* | zamówienia i ich przesyłki | strona Allegro (login + hasło) | — |
+
+Przy pierwszym logowaniu może być potrzebna rejestracja i weryfikacja w aplikacji lub na stronie dostawcy.
+Podczas konfiguracji i w zakładce Konta wybierz „Jak połączyć konto?”, aby sprawdzić kolejne kroki.
 
 Przy dodawaniu konta DHL aplikacja sprawdza, czy można już wysłać kod SMS. Jeśli DHL wymaga dokończenia
 konfiguracji, wybierz „Otwórz stronę przewoźnika”, zweryfikuj ten sam numer na [mojdhl.pl](https://mojdhl.pl/),
