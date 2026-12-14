@@ -102,6 +102,34 @@ class ParcelUiTest {
         ui.onNodeWithTag("orlenApp").performScrollTo().assertIsDisplayed().assertHasClickAction()
     }
 
+    @Test fun orlenQRRequiresConfirmationAndCanBeRemoved() {
+        val id = vm.snapshot.objects("parcels").first { it.optBoolean("orlenLocker") }.getString("id")
+        val code = "  003210p-Łódź  "
+        fun parcel() = vm.snapshot.objects("parcels").first { it.optString("id") == id }
+        ui.onNodeWithTag("parcelList").performScrollToNode(hasTestTag("parcel-$id"))
+        ui.onNodeWithTag("parcel-$id").performClick()
+        ui.awaitTag("orlenImportQR")
+        ui.onNodeWithTag("orlenImportQR").performScrollTo().assertHasClickAction().assertIsDisplayed()
+        ui.onNodeWithTag("orlenApp").performScrollTo().assertHasClickAction()
+        // Simulate a decoded image without opening the real photo library.
+        ui.runOnIdle {
+            vm.orlenPhoto = OrlenPhotoRequest(id, demo = true).apply { launched = true; payload = code }
+        }
+        ui.awaitTag("orlenConfirmQR")
+        assertFalse(parcel().has("qr"))
+        ui.onNodeWithText(code).assertDoesNotExist()
+        ui.onNodeWithTag("orlenSaveQR").performClick()
+        ui.waitUntil(15_000) { !vm.busy && parcel().optBoolean("hasImportedPickupQR") }
+        assertEquals(code, parcel().getString("qr"))
+        ui.onNodeWithTag("orlenImportQR").assertDoesNotExist()
+        ui.onNodeWithTag("orlenRemoveQR").performScrollTo().performClick()
+        ui.awaitTag("orlenConfirmQR")
+        assertEquals(code, parcel().getString("qr"))
+        ui.onNodeWithTag("orlenSaveQR").performClick()
+        ui.waitUntil(15_000) { !vm.busy && !parcel().has("qr") }
+        ui.awaitTag("orlenImportQR")
+    }
+
     @Test fun outgoingToSendFilterShowsOnlyParcelsReadyForDropOff() {
         ui.onNodeWithTag("direction-outgoing").performClick()
         ui.waitUntil(15_000) { vm.settings.length() > 0 && vm.snapshot.optJSONObject("prefs")?.optString("direction") == "outgoing" }
@@ -127,6 +155,25 @@ class ParcelUiTest {
             assertNull(vm.payload)
             assertEquals(count, vm.snapshot.objects("parcels").size)
         }
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
+class OrlenQRScreenTest {
+    @get:Rule val ui = createComposeRule()
+
+    @Test fun fullScreenQRWorksWithoutAPinAndDoesNotSpeakThePayload() {
+        val text = "  ORLEN-0000112233  "
+        ui.setContent {
+            ParcelTheme(dark = true) {
+                CodeScreen(text, "", t("Kod odbioru", "Pickup code"), "orlen", false) {}
+            }
+        }
+        ui.awaitTag("fullCode")
+        ui.onNodeWithContentDescription(t("Kod QR", "QR code")).assertIsDisplayed()
+        ui.onNodeWithContentDescription(text).assertDoesNotExist()
+        ui.onNodeWithText(text).assertDoesNotExist()
+        ui.onNodeWithText(t("Kopiuj kod", "Copy code")).assertDoesNotExist()
     }
 }
 

@@ -236,6 +236,8 @@ Czekam na świeży odczyt pozycji…
 Wachten op een nieuwe positiebepaling…
 Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 De vervoerder moet de afhaling nog bevestigen. Je kunt de markering verwijderen.
+Czy to kod odbioru tej paczki?
+Is dit de afhaalcode voor dit pakket?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL heeft het kluisje niet geopend%@. Gebruik de afhaalcode op het scherm van de automaat.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -272,6 +274,8 @@ Dodaj
 Voeg toe
 Dodaj do moich paczek
 Voeg toe aan mijn pakketten
+Dodaj kod QR ze zdjęcia
+Voeg QR-code toe vanuit een foto
 Dodaj miejsce
 Voeg plek toe
 Dodaj numer
@@ -482,6 +486,8 @@ Kod QR
 QR-code
 Kod QR z udostępnianą paczką
 QR-code met het gedeelde pakket
+Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.
+De QR-code wordt bij dit pakket verwijderd. Je foto blijft ongewijzigd.
 Kod nadania
 Verzendcode
 Kod odbioru
@@ -610,6 +616,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels gebruikt de onofficiële API’s van vervoerders, dezelfde die hun eigen apps gebruiken. Werkt er iets niet meer, kijk dan in het synchronisatielogboek.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels verzamelt pakketten van meerdere telefoonnummers en veel vervoerders in één lijst, met afhaalcodes, termijnen en meldingen.
+Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
+Kies op de pakketautomaat ‘Pakket afhalen’ en houd de QR-code voor de scanner.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
 Op het toegangsscherm: houd je vinger op het scherm, tik op ‘Pas aan’ en voeg de widget van Multi Parcels toe.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
@@ -678,8 +686,12 @@ Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią si
 Je hebt nu geen verzonden pakketten. Pakketten die je via je accounts verzendt, verschijnen hier vanzelf.
 Nie można otworzyć strony.
 Kan de pagina niet openen.
+Nie można zapisać kodu dla tej paczki.
+Er kan geen code voor dit pakket worden bewaard.
 Nie teraz
 Niet nu
+Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.
+De code kon niet worden gelezen. Kies een scherpe foto met maar één QR-code.
 Nie udało się odczytać pliku konfiguracji
 Kan het configuratiebestand niet lezen
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
@@ -1320,6 +1332,8 @@ Sprawdzanie wstrzymane
 Controle gepauzeerd
 Sprawdzono %@
 Gecontroleerd: %@
+Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.
+Controleer het trackingnummer. Multi Parcels kan de code niet verifiëren. Alleen de QR-code wordt op dit apparaat bewaard.
 Sprawdź ponownie
 Controleer opnieuw
 Sprawdź połączenia
@@ -1524,6 +1538,8 @@ Usunąć paczkę z listy?
 Pakket uit de lijst verwijderen?
 Usunąć wszystkie dane aplikacji?
 Alle appgegevens verwijderen?
+Usuń kod QR
+Verwijder QR-code
 Usuń numer
 Verwijder nummer
 Usuń numery, konta i paczki
@@ -1534,6 +1550,8 @@ Usuń wszystkie dane
 Verwijder alle gegevens
 Usuń zapisane miejsce
 Verwijder bewaarde plek
+Usuń zapisany kod QR?
+Bewaarde QR-code verwijderen?
 Utworzona
 Aangemaakt
 Użyj bieżącej lokalizacji
@@ -1630,6 +1648,8 @@ Wybierz paczkę
 Kies een pakket
 Wybierz przewoźnika dla tego numeru.
 Kies een vervoerder voor dit telefoonnummer.
+Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
+Kies een schermafbeelding van de afhaalcode uit het bericht van ORLEN Paczka of uit de app.
 Wybrane miejsce
 Gekozen plek
 Wyczyść
@@ -1762,6 +1782,8 @@ Zapisz
 Bewaar
 Zapisz klucze
 Bewaar sleutels
+Zapisz kod QR
+Bewaar QR-code
 Zareklamowana w automacie Paczkomat
 Klacht ingediend bij Paczkomat-automaat
 Zarządzaj subskrypcją

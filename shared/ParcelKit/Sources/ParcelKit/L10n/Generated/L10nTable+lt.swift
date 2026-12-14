@@ -236,6 +236,8 @@ Czekam na świeży odczyt pozycji…
 Laukiama naujų buvimo vietos duomenų…
 Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 Laukiame, kol vežėjas patvirtins siuntos atsiėmimą. Žymėjimą galite atšaukti.
+Czy to kod odbioru tej paczki?
+Ar tai šios siuntos atsiėmimo kodas?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 „DHL“ neatidarė skyrelio%@. Įveskite atsiėmimo kodą paštomato ekrane.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -272,6 +274,8 @@ Dodaj
 Pridėti
 Dodaj do moich paczek
 Pridėti prie mano siuntų
+Dodaj kod QR ze zdjęcia
+Pridėti QR kodą iš nuotraukos
 Dodaj miejsce
 Pridėti vietą
 Dodaj numer
@@ -482,6 +486,8 @@ Kod QR
 QR kodas
 Kod QR z udostępnianą paczką
 QR kodas su bendrinama siunta
+Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.
+QR kodas bus pašalintas iš šios siuntos duomenų. Nuotrauka liks nepakeista.
 Kod nadania
 Išsiuntimo kodas
 Kod odbioru
@@ -610,6 +616,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 „Multi Parcels“ naudoja neoficialias vežėjų API sąsajas, tas pačias, kurias naudoja jų programos. Jei kas nors nustos veikti, pažiūrėkite į sinchronizavimo žurnalą.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 „Multi Parcels“ surenka kelių telefono numerių ir daugelio vežėjų siuntas į vieną sąrašą su atsiėmimo kodais, terminais ir pranešimais.
+Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
+Paštomato ekrane pasirinkite „Atsiimti siuntą“ ir parodykite QR kodą skaitytuvui.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
 Užrakintame ekrane: palieskite ir palaikykite ekraną, bakstelėkite „Tinkinti“ ir pridėkite „Multi Parcels“ valdiklį.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
@@ -678,8 +686,12 @@ Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią si
 Šiuo metu neturite nė vienos išsiųstos siuntos. Iš jūsų paskyrų išsiųstos siuntos čia atsiras pačios.
 Nie można otworzyć strony.
 Nepavyko atidaryti puslapio.
+Nie można zapisać kodu dla tej paczki.
+Nepavyksta įrašyti šios siuntos kodo.
 Nie teraz
 Ne dabar
+Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.
+Nepavyko nuskaityti kodo. Pasirinkite ryškią nuotrauką, kurioje matomas tik vienas QR kodas.
 Nie udało się odczytać pliku konfiguracji
 Nepavyko nuskaityti konfigūracijos failo
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
@@ -1320,6 +1332,8 @@ Sprawdzanie wstrzymane
 Tikrinimas pristabdytas
 Sprawdzono %@
 Patikrinta %@
+Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.
+Patikrinkite siuntos numerį. „Multi Parcels“ negali patikrinti, ar kodas teisingas. Įrenginyje bus įrašytas tik QR kodas.
 Sprawdź ponownie
 Tikrinti dar kartą
 Sprawdź połączenia
@@ -1524,6 +1538,8 @@ Usunąć paczkę z listy?
 Pašalinti siuntą iš sąrašo?
 Usunąć wszystkie dane aplikacji?
 Ištrinti visus programos duomenis?
+Usuń kod QR
+Pašalinti QR kodą
 Usuń numer
 Pašalinti numerį
 Usuń numery, konta i paczki
@@ -1534,6 +1550,8 @@ Usuń wszystkie dane
 Ištrinti visus duomenis
 Usuń zapisane miejsce
 Ištrinti įrašytą vietą
+Usuń zapisany kod QR?
+Pašalinti įrašytą QR kodą?
 Utworzona
 Sukurta
 Użyj bieżącej lokalizacji
@@ -1630,6 +1648,8 @@ Wybierz paczkę
 Pasirinkite siuntą
 Wybierz przewoźnika dla tego numeru.
 Pasirinkite vežėją, kurį norite susieti su šiuo telefono numeriu.
+Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
+Pasirinkite ekrano kopiją su atsiėmimo kodu iš „ORLEN Paczka“ žinutės arba programėlės.
 Wybrane miejsce
 Pasirinkta vieta
 Wyczyść
@@ -1762,6 +1782,8 @@ Zapisz
 Įrašyti
 Zapisz klucze
 Įrašyti raktus
+Zapisz kod QR
+Įrašyti QR kodą
 Zareklamowana w automacie Paczkomat
 Pretenzija pateikta paštomate „Paczkomat“
 Zarządzaj subskrypcją

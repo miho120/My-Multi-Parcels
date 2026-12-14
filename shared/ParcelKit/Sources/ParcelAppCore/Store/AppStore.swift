@@ -547,6 +547,23 @@ public final class AppStore {
         updateOverride(id) { $0.isHidden = hidden }
     }
 
+    /// Tylko treść QR od użytkownika. Nie wnioskujemy formatu z PIN-u i nie wykonujemy treści kodu.
+    @discardableResult
+    public func setOrlenPickupQR(_ id: String, payload: String?) -> Bool {
+        guard let index = parcels.firstIndex(where: { $0.id == id }), parcels[index].canUseOrlenApp else {
+            return false
+        }
+        if let payload {
+            guard parcels[index].parcel.qrCode?.nilIfBlank == nil,
+                  parcels[index].importedPickupQR == nil,
+                  payload.utf8.count <= 1024, payload.nilIfBlank != nil, !payload.utf8.contains(0),
+                  !parcels.contains(where: { $0.importedPickupQR == payload }) else { return false }
+        }
+        parcels[index].importedPickupQR = payload
+        saveParcels()
+        return true
+    }
+
     /// Oznaczenie na tym urządzeniu. Przewoźnik potwierdzi odbiór przy synchronizacji.
     public func setPickedUp(_ id: String, pickedUp: Bool) {
         guard let index = parcels.firstIndex(where: { $0.id == id }),
@@ -684,7 +701,7 @@ public final class AppStore {
             parcels[index].parcel = ParcelMerger.applyingShared(snapshot, to: previous)
             parcels[index].isManual = true
             parcels[index].goneAt = nil
-            parcels[index].reconcilePickupMark(previous: previous)
+            parcels[index].reconcileLocalPickup(previous: previous)
             parcels[index].changedAt = now
             result = .updated(id)
         } else {

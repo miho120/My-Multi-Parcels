@@ -21,6 +21,8 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
     public var seenAt: Date?
     /// Lokalne oznaczenie odbioru. Status w `parcel` nadal pochodzi od przewoźnika.
     public var markedPickedUpAt: Date?
+    /// Kod z obrazu wybranego na tym urządzeniu, poza danymi otrzymanymi od przewoźnika.
+    var importedPickupQR: String?
 
     public var id: String { parcel.id }
 
@@ -36,6 +38,7 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
     /// Po odłączeniu konta wpis może zostać na liście z innego źródła.
     /// Nazwę adresata musi wtedy ponownie potwierdzić jedno z pozostałych kont.
     mutating func detachAccount(_ accountID: String) {
+        importedPickupQR = nil
         accountIDs.removeAll { $0 == accountID }
         misses[accountID] = nil
         if !parcel.isOutgoing {
@@ -69,7 +72,15 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
 
     /// Opóźniony odczyt może pokazać wcześniejszy etap przesyłki. Oznaczenie znika dopiero po
     /// rozstrzygnięciu przez przewoźnika albo przy ponownym wykorzystaniu numeru.
-    mutating func reconcilePickupMark(previous: Parcel) {
+    mutating func reconcileLocalPickup(previous: Parcel) {
+        if importedPickupQR != nil {
+            let changedCode = previous.pickupCode != nil && previous.pickupCode != parcel.pickupCode
+            let changedLocker = previous.pickupPoint?.name != nil && previous.pickupPoint?.name != parcel.pickupPoint?.name
+            if isFinished || parcel.isOutgoing || parcel.status != .readyForPickup || parcel.deliveryMethod != .locker
+                || parcel.qrCode?.nilIfBlank != nil || changedCode || changedLocker {
+                importedPickupQR = nil
+            }
+        }
         guard let markedPickedUpAt else { return }
         let newShipment = parcel.shippedAt != previous.shippedAt && (parcel.shippedAt ?? .distantPast) > markedPickedUpAt
         let newLabel = parcel.status == .created && (parcel.statusChangedAt ?? .distantPast) > markedPickedUpAt

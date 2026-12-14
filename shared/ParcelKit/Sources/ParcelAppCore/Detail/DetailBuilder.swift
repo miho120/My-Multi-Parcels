@@ -214,6 +214,7 @@ public struct ParcelDetailModel: Sendable, Equatable {
     public var canOpenRemotely: Bool = false
     /// Dla tego automatu ORLEN Paczki można przejść do aplikacji przewoźnika.
     public var orlenLocker: Bool = false
+    public var hasImportedPickupQR: Bool = false
     public var isPickupPending: Bool = false
     public var canMarkPickedUp: Bool = false
 }
@@ -314,6 +315,7 @@ public enum DetailBuilder {
         // Paczka nadawana ma kod tylko do chwili nadania; kod odbioru odbiorcy nie jest dla nadawcy.
         let showCode = outgoing ? parcel.status == .created
                                 : !row.isPickupPending && (parcel.status == .readyForPickup || parcel.status == .outForDelivery)
+        let imported = tracked.canUseOrlenApp && parcel.qrCode?.nilIfBlank == nil ? tracked.importedPickupQR : nil
         return ParcelDetailModel(
             id: tracked.id,
             carrier: parcel.carrier,
@@ -329,7 +331,7 @@ public enum DetailBuilder {
             isUrgent: row.isUrgent,
             tags: row.tags,
             pickupCode: showCode ? parcel.pickupCode?.nilIfBlank : nil,
-            qrPayload: showCode ? parcel.qrCode?.nilIfBlank : nil,
+            qrPayload: showCode ? (imported ?? parcel.qrCode?.nilIfBlank) : nil,
             codeLabel: outgoing ? L("Kod nadania") : L("Kod odbioru"),
             pickupPoint: point,
             deadlineText: deadlineText,
@@ -344,6 +346,7 @@ public enum DetailBuilder {
             notifications: override?.notifications ?? .inherit,
             notificationsEffective: NotificationPolicy.isEnabled(override: override, profiles: profiles, settings: settings),
             orlenLocker: tracked.canUseOrlenApp,
+            hasImportedPickupQR: imported != nil,
             isPickupPending: row.isPickupPending,
             canMarkPickedUp: row.canMarkPickedUp
         )

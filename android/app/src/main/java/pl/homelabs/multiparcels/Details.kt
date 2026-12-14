@@ -283,7 +283,7 @@ private fun PickupCard(parcel: JSONObject, vm: ParcelViewModel, onExpand: () -> 
             if (code.isNotBlank() || payload.isNotBlank()) {
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
                     val scale = LocalDensity.current.fontScale
-                    val large = maxWidth < (groupedCode(code).length * 20 * scale + 126).dp || scale > 1.16f
+                    val large = code.isBlank() || maxWidth < (groupedCode(code).length * 20 * scale + 126).dp || scale > 1.16f
                     val digits: @Composable (Modifier) -> Unit = { mod ->
                         Column(mod) {
                             Text(parcel.optString("codeLabel"), color = colors.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
@@ -318,6 +318,7 @@ private fun PickupCard(parcel: JSONObject, vm: ParcelViewModel, onExpand: () -> 
                     Text(t("Pokaż kod", "Show code"))
                 }
             }
+            if (parcel.optBoolean("orlenLocker")) OrlenQRAction(vm, parcel)
             val time = parcel.optString("deadlineText").ifEmpty { parcel.optString("timeText") }
             if (time.isNotBlank()) Column(Modifier.fillMaxWidth()) {
                 if (parcel.has("deadlineText")) {

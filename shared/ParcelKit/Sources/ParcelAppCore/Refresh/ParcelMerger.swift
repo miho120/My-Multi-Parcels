@@ -225,8 +225,8 @@ public enum ParcelMerger {
         }
 
         // Dopiero po połączeniu wszystkich źródeł znamy ostateczny stan tej przesyłki.
-        for old in existing where old.markedPickedUpAt != nil {
-            byID[old.id]?.reconcilePickupMark(previous: old.parcel)
+        for old in existing where old.markedPickedUpAt != nil || old.importedPickupQR != nil {
+            byID[old.id]?.reconcileLocalPickup(previous: old.parcel)
         }
         let parcels = order.compactMap { byID[$0] }
         let ordered = order.compactMap { changes[$0] }

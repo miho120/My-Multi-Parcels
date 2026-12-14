@@ -1057,7 +1057,18 @@
     "Odbiór w aplikacji ORLEN Paczka": "Nouto ORLEN Paczka -sovelluksella",
     "Odebrano · czeka na potwierdzenie": "Noudettu · odottaa vahvistusta",
     "Oznacz jako odebraną": "Merkitse noudetuksi",
-    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Valitse pakettiautomaatilla tämä paketti ORLEN Paczka -sovelluksessa ja napauta ”Avaa etänä”. Sovellus tarvitsee pääsyn sijaintitietoihisi."
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Valitse pakettiautomaatilla tämä paketti ORLEN Paczka -sovelluksessa ja napauta ”Avaa etänä”. Sovellus tarvitsee pääsyn sijaintitietoihisi.",
+    "Dodaj kod QR ze zdjęcia": "Lisää QR-koodi kuvasta",
+    "Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.": "Valitse kuvakaappaus, jossa näkyy ORLEN Paczka -viestissä tai -sovelluksessa oleva noutokoodi.",
+    "Czy to kod odbioru tej paczki?": "Onko noutokoodi oikealle paketille?",
+    "Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.": "Tarkista seurantakoodi. Multi Parcels ei voi varmistaa koodin oikeellisuutta. Laitteelle tallennetaan vain QR-koodi.",
+    "Zapisz kod QR": "Tallenna QR-koodi",
+    "Usuń kod QR": "Poista QR-koodi",
+    "Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.": "Koodia ei voitu lukea. Valitse tarkka kuva, jossa on vain yksi QR-koodi.",
+    "Nie można zapisać kodu dla tej paczki.": "Tälle paketille ei voi tallentaa koodia.",
+    "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Valitse pakettiautomaatilla ”Nouda paketti” ja näytä QR-koodi lukijalle.",
+    "Usuń zapisany kod QR?": "Poistetaanko tallennettu QR-koodi?",
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR-koodi poistetaan paketin tiedoista. Kuvasi säilyy ennallaan."
   },
   "plurals": {
     "accounts": {

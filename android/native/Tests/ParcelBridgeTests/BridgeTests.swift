@@ -144,6 +144,30 @@ struct BridgeTests {
         try await client.send("importParcel", ["text": "not a parcel"], expectsError: true)
     }
 
+    @Test func orlenPhotoQRIsNeverIncludedInShares() async throws {
+        let client = Client()
+        try await client.send("init")
+        let demo = try await client.send("demo")
+        let id = try #require(demo.rows("parcels").first { $0.bool("orlenLocker") }).string("id")
+        let other = try #require(demo.rows("parcels").first { $0.string("carrier") == "inpost" })
+        let qr = "  QR-from-photo  "
+        try await client.send("orlenPickupQR", ["id": other.string("id"), "payload": qr], expectsError: true)
+        let imported = try await client.send("orlenPickupQR", ["id": id, "payload": qr])
+        #expect(imported.string("resultID") == id)
+        let row = try #require(imported.rows("parcels").first { $0.string("id") == id })
+        #expect(row.bool("hasImportedPickupQR") && row.string("qr") == qr)
+        for includePhone in [false, true] {
+            let response = try await client.send("share", ["id": id, "includesPickupCode": true, "includesPhone": includePhone])
+            #expect(!response.bool("hasQR"))
+            #expect(!response.string("file").contains("QR-from-photo"))
+            #expect(!response.string("text").contains("QR-from-photo"))
+        }
+        let removed = try await client.send("orlenPickupQR", ["id": id])
+        let result = try #require(removed.rows("parcels").first { $0.string("id") == id })
+        #expect(!result.bool("hasImportedPickupQR") && result["qr"] == nil)
+        #expect(result.string("code") == row.string("code"))
+    }
+
     @Test func manualPickupKeepsTheCarrierStatusAndDisablesCollectionUntilUndo() async throws {
         let client = Client()
         try await client.send("init")

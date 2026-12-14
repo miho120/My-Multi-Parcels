@@ -236,6 +236,8 @@ Czekam na świeży odczyt pozycji…
 Waiting for a fresh position reading…
 Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 Waiting for the carrier to confirm collection. You can undo this mark.
+Czy to kod odbioru tej paczki?
+Is this the collection code for this parcel?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL didn’t open the compartment%@. Use the pickup code on the parcel locker screen.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -272,6 +274,8 @@ Dodaj
 Add
 Dodaj do moich paczek
 Add to my parcels
+Dodaj kod QR ze zdjęcia
+Add QR code from photo
 Dodaj miejsce
 Add place
 Dodaj numer
@@ -482,6 +486,8 @@ Kod QR
 QR code
 Kod QR z udostępnianą paczką
 QR code for the shared parcel
+Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.
+The QR code will be removed from this parcel. Your photo will stay unchanged.
 Kod nadania
 Drop-off code
 Kod odbioru
@@ -610,6 +616,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels uses carriers’ unofficial APIs, the same ones their own apps use. If something stops working, take a look at the sync log.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels brings parcels from several phone numbers and many carriers together in one list, with pickup codes, deadlines and notifications.
+Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
+On the locker, choose “Collect parcel” and show the QR code to the scanner.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
 On the Lock Screen: touch and hold the screen, tap “Customise” and add the Multi Parcels widget.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
@@ -678,8 +686,12 @@ Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią si
 You have no sent parcels right now. Parcels sent from your accounts will appear here automatically.
 Nie można otworzyć strony.
 Can’t open this page.
+Nie można zapisać kodu dla tej paczki.
+Can’t save a code for this parcel.
 Nie teraz
 Not now
+Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.
+Couldn’t read the code. Choose a clear photo with just one QR code.
 Nie udało się odczytać pliku konfiguracji
 Couldn’t read the configuration file
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
@@ -1320,6 +1332,8 @@ Sprawdzanie wstrzymane
 Checking paused
 Sprawdzono %@
 Checked %@
+Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.
+Check the tracking number. Multi Parcels can’t verify the code. Only the QR code will be saved on this device.
 Sprawdź ponownie
 Check again
 Sprawdź połączenia
@@ -1524,6 +1538,8 @@ Usunąć paczkę z listy?
 Remove parcel from the list?
 Usunąć wszystkie dane aplikacji?
 Delete all app data?
+Usuń kod QR
+Remove QR code
 Usuń numer
 Remove number
 Usuń numery, konta i paczki
@@ -1534,6 +1550,8 @@ Usuń wszystkie dane
 Delete all data
 Usuń zapisane miejsce
 Delete saved place
+Usuń zapisany kod QR?
+Remove the saved QR code?
 Utworzona
 Created
 Użyj bieżącej lokalizacji
@@ -1630,6 +1648,8 @@ Wybierz paczkę
 Select a parcel
 Wybierz przewoźnika dla tego numeru.
 Choose a carrier for this number.
+Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
+Choose a screenshot of the collection code from the ORLEN Paczka message or app.
 Wybrane miejsce
 Selected place
 Wyczyść
@@ -1762,6 +1782,8 @@ Zapisz
 Save
 Zapisz klucze
 Save keys
+Zapisz kod QR
+Save QR code
 Zareklamowana w automacie Paczkomat
 Complaint filed at a Paczkomat locker
 Zarządzaj subskrypcją

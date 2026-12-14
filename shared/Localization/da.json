@@ -1057,7 +1057,18 @@
     "Odbiór w aplikacji ORLEN Paczka": "Afhentning med ORLEN Paczka",
     "Odebrano · czeka na potwierdzenie": "Afhentet · afventer bekræftelse",
     "Oznacz jako odebraną": "Markér som afhentet",
-    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Når du står ved pakkeboksen, skal du vælge denne pakke i appen ORLEN Paczka og trykke på »Åbn på afstand«. Appen skal have adgang til din placering."
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Når du står ved pakkeboksen, skal du vælge denne pakke i appen ORLEN Paczka og trykke på »Åbn på afstand«. Appen skal have adgang til din placering.",
+    "Dodaj kod QR ze zdjęcia": "Tilføj QR-kode fra et billede",
+    "Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.": "Vælg et skærmbillede, der viser afhentningskoden i beskeden fra ORLEN Paczka eller i appen.",
+    "Czy to kod odbioru tej paczki?": "Er det afhentningskoden til denne pakke?",
+    "Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.": "Tjek pakkenummeret. Multi Parcels kan ikke bekræfte koden. Kun QR-koden gemmes på denne enhed.",
+    "Zapisz kod QR": "Gem QR-kode",
+    "Usuń kod QR": "Fjern QR-kode",
+    "Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.": "Koden kunne ikke læses. Vælg et tydeligt billede med kun én QR-kode.",
+    "Nie można zapisać kodu dla tej paczki.": "Der kan ikke gemmes en kode til denne pakke.",
+    "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Vælg »Hent pakke« på pakkeboksen, og hold QR-koden foran scanneren.",
+    "Usuń zapisany kod QR?": "Fjern den gemte QR-kode?",
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR-koden fjernes fra denne pakke. Dit billede ændres ikke."
   },
   "plurals": {
     "accounts": {

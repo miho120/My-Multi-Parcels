@@ -236,6 +236,8 @@ Czekam na świeży odczyt pozycji…
 En attente d’une position à jour…
 Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 Le transporteur doit encore confirmer le retrait. Vous pouvez annuler le marquage.
+Czy to kod odbioru tej paczki?
+Est-ce le code de retrait de ce colis ?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL n’a pas ouvert le casier%@. Utilisez le code de retrait sur l’écran de la consigne.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -272,6 +274,8 @@ Dodaj
 Ajouter
 Dodaj do moich paczek
 Ajouter à mes colis
+Dodaj kod QR ze zdjęcia
+Ajouter un code QR à partir d’une photo
 Dodaj miejsce
 Ajouter un lieu
 Dodaj numer
@@ -482,6 +486,8 @@ Kod QR
 Code QR
 Kod QR z udostępnianą paczką
 Code QR du colis partagé
+Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.
+Le code QR sera supprimé de la fiche de ce colis. Votre photo restera intacte.
 Kod nadania
 Code de dépôt
 Kod odbioru
@@ -610,6 +616,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels utilise les API non officielles des transporteurs, les mêmes que leurs propres apps. Si quelque chose ne fonctionne plus, consultez le journal de synchronisation.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels réunit dans une seule liste les colis de plusieurs numéros de téléphone et de nombreux transporteurs, avec codes de retrait, échéances et notifications.
+Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
+Sur la consigne, choisissez « Retirer un colis » et présentez le code QR au lecteur.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
 Sur l’écran verrouillé : touchez l’écran de façon prolongée, puis « Personnaliser », et ajoutez le widget Multi Parcels.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
@@ -678,8 +686,12 @@ Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią si
 Vous n’avez aucun colis envoyé pour le moment. Les colis expédiés depuis vos comptes apparaîtront ici automatiquement.
 Nie można otworzyć strony.
 Impossible d’ouvrir la page.
+Nie można zapisać kodu dla tej paczki.
+Impossible d’enregistrer un code pour ce colis.
 Nie teraz
 Pas maintenant
+Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.
+Impossible de lire le code. Choisissez une photo nette contenant un seul code QR.
 Nie udało się odczytać pliku konfiguracji
 Impossible de lire le fichier de configuration
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
@@ -1320,6 +1332,8 @@ Sprawdzanie wstrzymane
 Vérification suspendue
 Sprawdzono %@
 Vérifié %@
+Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.
+Vérifiez le numéro de suivi. Multi Parcels ne peut pas vérifier le code. Seul le code QR sera enregistré sur cet appareil.
 Sprawdź ponownie
 Vérifier à nouveau
 Sprawdź połączenia
@@ -1524,6 +1538,8 @@ Usunąć paczkę z listy?
 Supprimer le colis de la liste ?
 Usunąć wszystkie dane aplikacji?
 Supprimer toutes les données de l’app ?
+Usuń kod QR
+Supprimer le code QR
 Usuń numer
 Supprimer le numéro
 Usuń numery, konta i paczki
@@ -1534,6 +1550,8 @@ Usuń wszystkie dane
 Supprimer toutes les données
 Usuń zapisane miejsce
 Supprimer le lieu enregistré
+Usuń zapisany kod QR?
+Supprimer le code QR enregistré ?
 Utworzona
 Créé
 Użyj bieżącej lokalizacji
@@ -1630,6 +1648,8 @@ Wybierz paczkę
 Sélectionnez un colis
 Wybierz przewoźnika dla tego numeru.
 Choisissez un transporteur pour ce numéro de téléphone.
+Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
+Sélectionnez une capture d’écran du code de retrait figurant dans le message ou l’app ORLEN Paczka.
 Wybrane miejsce
 Lieu choisi
 Wyczyść
@@ -1762,6 +1782,8 @@ Zapisz
 Enregistrer
 Zapisz klucze
 Enregistrer les clés
+Zapisz kod QR
+Enregistrer le code QR
 Zareklamowana w automacie Paczkomat
 Réclamation déposée à la consigne Paczkomat
 Zarządzaj subskrypcją

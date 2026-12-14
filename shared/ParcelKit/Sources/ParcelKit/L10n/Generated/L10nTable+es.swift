@@ -236,6 +236,8 @@ Czekam na świeży odczyt pozycji…
 Esperando una lectura reciente de la posición…
 Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 El transportista aún debe confirmar la recogida. Puedes deshacer la marca.
+Czy to kod odbioru tej paczki?
+¿Es este el código de recogida de este paquete?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL no ha abierto el compartimento%@. Usa el código de recogida en la pantalla de la taquilla.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -272,6 +274,8 @@ Dodaj
 Añadir
 Dodaj do moich paczek
 Añadir a mis paquetes
+Dodaj kod QR ze zdjęcia
+Añadir código QR desde una foto
 Dodaj miejsce
 Añadir lugar
 Dodaj numer
@@ -482,6 +486,8 @@ Kod QR
 Código QR
 Kod QR z udostępnianą paczką
 Código QR del paquete compartido
+Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.
+Se eliminará el código QR de este paquete. La foto no se modificará.
 Kod nadania
 Código de envío
 Kod odbioru
@@ -610,6 +616,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels usa las API no oficiales de los transportistas, las mismas que utilizan sus apps. Si algo deja de funcionar, echa un vistazo al registro de sincronización.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels reúne en una sola lista los paquetes de varios números de teléfono y de muchos transportistas, con códigos de recogida, plazos y notificaciones.
+Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
+En la taquilla, selecciona «Recoger paquete» y muestra el código QR al lector.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
 En la pantalla de bloqueo: mantén pulsada la pantalla, toca “Personalizar” y añade el widget de Multi Parcels.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
@@ -678,8 +686,12 @@ Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią si
 Ahora mismo no tienes ningún paquete enviado. Los que envíes desde tus cuentas aparecerán aquí solos.
 Nie można otworzyć strony.
 No se ha podido abrir la página.
+Nie można zapisać kodu dla tej paczki.
+No se puede guardar un código para este paquete.
 Nie teraz
 Ahora no
+Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.
+No se ha podido leer el código. Elige una foto nítida con un solo código QR.
 Nie udało się odczytać pliku konfiguracji
 No se ha podido leer el archivo de configuración
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
@@ -1320,6 +1332,8 @@ Sprawdzanie wstrzymane
 Comprobación en pausa
 Sprawdzono %@
 Comprobado %@
+Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.
+Comprueba el número de seguimiento. Multi Parcels no puede verificar el código. Solo se guardará el código QR en este dispositivo.
 Sprawdź ponownie
 Volver a comprobar
 Sprawdź połączenia
@@ -1524,6 +1538,8 @@ Usunąć paczkę z listy?
 ¿Eliminar el paquete de la lista?
 Usunąć wszystkie dane aplikacji?
 ¿Eliminar todos los datos de la app?
+Usuń kod QR
+Eliminar código QR
 Usuń numer
 Eliminar número
 Usuń numery, konta i paczki
@@ -1534,6 +1550,8 @@ Usuń wszystkie dane
 Eliminar todos los datos
 Usuń zapisane miejsce
 Eliminar lugar guardado
+Usuń zapisany kod QR?
+¿Eliminar el código QR guardado?
 Utworzona
 Creado
 Użyj bieżącej lokalizacji
@@ -1630,6 +1648,8 @@ Wybierz paczkę
 Selecciona un paquete
 Wybierz przewoźnika dla tego numeru.
 Elige un transportista para este número de teléfono.
+Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
+Elige una captura de pantalla del código de recogida que aparece en el mensaje o en la app de ORLEN Paczka.
 Wybrane miejsce
 Lugar elegido
 Wyczyść
@@ -1762,6 +1782,8 @@ Zapisz
 Guardar
 Zapisz klucze
 Guardar claves
+Zapisz kod QR
+Guardar código QR
 Zareklamowana w automacie Paczkomat
 Reclamación presentada en una taquilla Paczkomat
 Zarządzaj subskrypcją

@@ -1057,7 +1057,18 @@
     "Odbiór w aplikacji ORLEN Paczka": "Recolha com ORLEN Paczka",
     "Odebrano · czeka na potwierdzenie": "Recolhida · a aguardar confirmação",
     "Oznacz jako odebraną": "Marcar como recolhida",
-    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Junto ao cacifo, selecione esta encomenda na aplicação ORLEN Paczka e toque em «Abrir à distância». É necessário permitir o acesso à localização."
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Junto ao cacifo, selecione esta encomenda na aplicação ORLEN Paczka e toque em «Abrir à distância». É necessário permitir o acesso à localização.",
+    "Dodaj kod QR ze zdjęcia": "Adicionar código QR a partir de uma fotografia",
+    "Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.": "Escolha uma captura de ecrã do código de recolha que aparece na mensagem ou na aplicação ORLEN Paczka.",
+    "Czy to kod odbioru tej paczki?": "Este é o código de recolha desta encomenda?",
+    "Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.": "Verifique o número de seguimento. O Multi Parcels não consegue verificar o código. Só será guardado o código QR neste dispositivo.",
+    "Zapisz kod QR": "Guardar código QR",
+    "Usuń kod QR": "Remover código QR",
+    "Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.": "Não foi possível ler o código. Escolha uma fotografia nítida com um único código QR.",
+    "Nie można zapisać kodu dla tej paczki.": "Não é possível guardar um código para esta encomenda.",
+    "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "No cacifo, selecione «Recolher encomenda» e apresente o código QR ao leitor.",
+    "Usuń zapisany kod QR?": "Remover o código QR guardado?",
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "O código QR será removido desta encomenda. A fotografia permanecerá inalterada."
   },
   "plurals": {
     "accounts": {

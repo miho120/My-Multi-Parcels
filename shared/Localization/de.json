@@ -1057,7 +1057,18 @@
     "Odbiór w aplikacji ORLEN Paczka": "Abholung mit ORLEN Paczka",
     "Odebrano · czeka na potwierdzenie": "Abgeholt · Bestätigung ausstehend",
     "Oznacz jako odebraną": "Als abgeholt markieren",
-    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Wähle an der Paketstation dieses Paket in der App ORLEN Paczka aus und tippe auf „Aus der Ferne öffnen“. Die App benötigt Zugriff auf deinen Standort."
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Wähle an der Paketstation dieses Paket in der App ORLEN Paczka aus und tippe auf „Aus der Ferne öffnen“. Die App benötigt Zugriff auf deinen Standort.",
+    "Dodaj kod QR ze zdjęcia": "QR-Code aus Foto hinzufügen",
+    "Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.": "Wähle einen Screenshot mit dem Abholcode aus der Nachricht von ORLEN Paczka oder aus der App.",
+    "Czy to kod odbioru tej paczki?": "Ist das der Abholcode für dieses Paket?",
+    "Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.": "Prüfe die Sendungsnummer. Multi Parcels kann den Code nicht überprüfen. Auf diesem Gerät wird nur der QR-Code gespeichert.",
+    "Zapisz kod QR": "QR-Code speichern",
+    "Usuń kod QR": "QR-Code entfernen",
+    "Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.": "Der Code konnte nicht gelesen werden. Wähle ein scharfes Foto mit nur einem QR-Code.",
+    "Nie można zapisać kodu dla tej paczki.": "Für dieses Paket kann kein Code gespeichert werden.",
+    "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Wähle an der Paketstation „Paket abholen“ und halte den QR-Code vor den Scanner.",
+    "Usuń zapisany kod QR?": "Gespeicherten QR-Code entfernen?",
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "Der QR-Code wird von diesem Paket entfernt. Dein Foto bleibt unverändert."
   },
   "plurals": {
     "accounts": {

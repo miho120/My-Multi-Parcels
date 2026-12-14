@@ -1057,7 +1057,18 @@
     "Odbiór w aplikacji ORLEN Paczka": "Átvétel az ORLEN Paczka alkalmazással",
     "Odebrano · czeka na potwierdzenie": "Átvéve · megerősítésre vár",
     "Oznacz jako odebraną": "Megjelölés átvettként",
-    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "A csomagautomatánál válassza ki ezt a csomagot az ORLEN Paczka alkalmazásban, majd koppintson a „Távoli nyitás” gombra. Ehhez engedélyeznie kell a helyadatokhoz való hozzáférést."
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "A csomagautomatánál válassza ki ezt a csomagot az ORLEN Paczka alkalmazásban, majd koppintson a „Távoli nyitás” gombra. Ehhez engedélyeznie kell a helyadatokhoz való hozzáférést.",
+    "Dodaj kod QR ze zdjęcia": "QR-kód hozzáadása fotóról",
+    "Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.": "Válasszon egy képernyőképet az ORLEN Paczka üzenetében vagy alkalmazásában látható átvételi kódról.",
+    "Czy to kod odbioru tej paczki?": "Ez a csomaghoz tartozó átvételi kód?",
+    "Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.": "Ellenőrizze a csomagszámot. A Multi Parcels nem tudja ellenőrizni a kód érvényességét. Csak a QR-kódot mentjük az eszközre.",
+    "Zapisz kod QR": "QR-kód mentése",
+    "Usuń kod QR": "QR-kód eltávolítása",
+    "Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.": "Nem sikerült beolvasni a kódot. Válasszon éles fotót, amelyen csak egy QR-kód látható.",
+    "Nie można zapisać kodu dla tej paczki.": "Ehhez a csomaghoz nem lehet kódot menteni.",
+    "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "A csomagautomatán válassza a „Csomag átvétele” lehetőséget, majd mutassa a QR-kódot az olvasónak.",
+    "Usuń zapisany kod QR?": "Eltávolítja a mentett QR-kódot?",
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "A QR-kódot eltávolítjuk a csomag adatai közül. A fotó változatlan marad."
   },
   "plurals": {
     "accounts": {

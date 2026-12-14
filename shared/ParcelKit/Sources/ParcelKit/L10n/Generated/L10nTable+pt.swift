@@ -236,6 +236,8 @@ Czekam na świeży odczyt pozycji…
 A aguardar uma nova leitura da posição…
 Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 A transportadora ainda tem de confirmar a recolha. Pode anular a marcação.
+Czy to kod odbioru tej paczki?
+Este é o código de recolha desta encomenda?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 A DHL não abriu o compartimento%@. Use o código de recolha no ecrã do cacifo.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -272,6 +274,8 @@ Dodaj
 Adicionar
 Dodaj do moich paczek
 Adicionar às minhas encomendas
+Dodaj kod QR ze zdjęcia
+Adicionar código QR a partir de uma fotografia
 Dodaj miejsce
 Adicionar local
 Dodaj numer
@@ -482,6 +486,8 @@ Kod QR
 Código QR
 Kod QR z udostępnianą paczką
 Código QR da encomenda partilhada
+Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.
+O código QR será removido desta encomenda. A fotografia permanecerá inalterada.
 Kod nadania
 Código de envio
 Kod odbioru
@@ -610,6 +616,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 O Multi Parcels usa as API não oficiais das transportadoras, as mesmas que as aplicações delas usam. Se algo deixar de funcionar, consulte o registo de sincronização.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 O Multi Parcels junta numa única lista as encomendas de vários números de telefone e de muitas transportadoras, com códigos de recolha, prazos e notificações.
+Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
+No cacifo, selecione «Recolher encomenda» e apresente o código QR ao leitor.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
 No ecrã bloqueado: toque e mantenha o dedo no ecrã, toque em “Personalizar” e adicione o widget Multi Parcels.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
@@ -678,8 +686,12 @@ Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią si
 De momento, não tem nenhuma encomenda enviada. As encomendas enviadas a partir das suas contas aparecem aqui sozinhas.
 Nie można otworzyć strony.
 Não foi possível abrir a página.
+Nie można zapisać kodu dla tej paczki.
+Não é possível guardar um código para esta encomenda.
 Nie teraz
 Agora não
+Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.
+Não foi possível ler o código. Escolha uma fotografia nítida com um único código QR.
 Nie udało się odczytać pliku konfiguracji
 Não foi possível ler o ficheiro de configuração
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
@@ -1320,6 +1332,8 @@ Sprawdzanie wstrzymane
 Verificação suspensa
 Sprawdzono %@
 Verificado %@
+Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.
+Verifique o número de seguimento. O Multi Parcels não consegue verificar o código. Só será guardado o código QR neste dispositivo.
 Sprawdź ponownie
 Verificar novamente
 Sprawdź połączenia
@@ -1524,6 +1538,8 @@ Usunąć paczkę z listy?
 Remover a encomenda da lista?
 Usunąć wszystkie dane aplikacji?
 Apagar todos os dados da aplicação?
+Usuń kod QR
+Remover código QR
 Usuń numer
 Remover número
 Usuń numery, konta i paczki
@@ -1534,6 +1550,8 @@ Usuń wszystkie dane
 Apagar todos os dados
 Usuń zapisane miejsce
 Apagar local guardado
+Usuń zapisany kod QR?
+Remover o código QR guardado?
 Utworzona
 Criada
 Użyj bieżącej lokalizacji
@@ -1630,6 +1648,8 @@ Wybierz paczkę
 Selecione uma encomenda
 Wybierz przewoźnika dla tego numeru.
 Escolha uma transportadora para este número de telefone.
+Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
+Escolha uma captura de ecrã do código de recolha que aparece na mensagem ou na aplicação ORLEN Paczka.
 Wybrane miejsce
 Local escolhido
 Wyczyść
@@ -1762,6 +1782,8 @@ Zapisz
 Guardar
 Zapisz klucze
 Guardar chaves
+Zapisz kod QR
+Guardar código QR
 Zareklamowana w automacie Paczkomat
 Reclamação apresentada no cacifo Paczkomat
 Zarządzaj subskrypcją

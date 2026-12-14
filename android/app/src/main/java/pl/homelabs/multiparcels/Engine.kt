@@ -149,6 +149,7 @@ class ParcelViewModel(val app: ParcelApplication) : AndroidViewModel(app) {
     var syncRequest by mutableStateOf<String?>(null)
     var fileRequest by mutableStateOf<String?>(null)
     var pendingDocument by mutableStateOf<Pair<String, android.net.Uri>?>(null)
+    internal var orlenPhoto by mutableStateOf<OrlenPhotoRequest?>(null)
     var showAdd by mutableStateOf(false)
     var showPro by mutableStateOf(false)
     var onboarding by mutableStateOf(!app.prefs.getBoolean("onboarded", false))

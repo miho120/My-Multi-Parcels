@@ -73,6 +73,12 @@ extension AndroidSession {
         case "assign": store.assignManualParcel(id, toProfile: store.profile(args.string("profileID"))?.id)
         case "rename": store.rename(id, to: name)
         case "hide": store.setHidden(id, args.bool("hidden"))
+        case "orlenPickupQR":
+            guard args["payload"] == nil || args["payload"] is String,
+                  store.setOrlenPickupQR(id, payload: args["payload"] as? String) else {
+                throw BridgeError.invalid
+            }
+            output["resultID"] = id
         case "pickedUp":
             guard let pickedUp = args["pickedUp"] as? Bool else { throw BridgeError.invalid }
             // A stale sheet must never hide an active locker before the door is closed.
@@ -90,14 +96,15 @@ extension AndroidSession {
             // Never disclose expired codes, recipient credentials for a sent
             // parcel, or a phone embedded in a carrier QR (e.g. InPost).
             let incoming = detail.direction == .incoming
-            let canSendCode = incoming && (detail.pickupCode != nil || (detail.qrPayload != nil && shared.phone != nil))
+            let shareableQR = detail.hasImportedPickupQR ? nil : detail.qrPayload
+            let canSendCode = incoming && (detail.pickupCode != nil || (shareableQR != nil && shared.phone != nil))
             output["hasCode"] = canSendCode
-            output["hasQR"] = incoming && detail.qrPayload != nil && shared.phone != nil
+            output["hasQR"] = incoming && shareableQR != nil && shared.phone != nil
             output["hasPhone"] = shared.phone != nil
             if !args.bool("includesPhone") { shared.phone = nil }
             let sendCode = canSendCode && args.bool("includesPickupCode")
             shared.pickupCode = sendCode ? detail.pickupCode : nil
-            shared.qrCode = sendCode && shared.phone != nil ? detail.qrPayload : nil
+            shared.qrCode = sendCode && shared.phone != nil ? shareableQR : nil
             output["link"] = ParcelShareCodec.link(for: shared)?.absoluteString
             output["file"] = String(decoding: try ParcelShareCodec.encode(shared), as: UTF8.self)
             output["fileName"] = ParcelShareCodec.fileName(for: shared)

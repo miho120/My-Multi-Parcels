@@ -146,6 +146,7 @@ struct Snapshot {
             "tags": row.tags.map { ["id": $0.id, "name": $0.name, "colorHex": $0.colorHex] },
             "codeLabel": detail.codeLabel, "canOpen": detail.canOpenRemotely,
             "orlenLocker": detail.orlenLocker,
+            "hasImportedPickupQR": detail.hasImportedPickupQR,
             "needsCarrierSite": detail.needsCarrierSite,
             "facts": detail.facts.map { ["label": $0.label, "value": $0.value] },
             "timeline": zip(detail.timeline, record.parcel.events).map { history($0, event: $1, carrier: row.carrier) },

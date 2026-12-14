@@ -236,6 +236,8 @@ Czekam na świeży odczyt pozycji…
 Venter på en ny positionsmåling…
 Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 Vi venter på, at transportøren bekræfter afhentningen. Du kan fjerne markeringen.
+Czy to kod odbioru tej paczki?
+Er det afhentningskoden til denne pakke?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL åbnede ikke rummet%@. Brug afhentningskoden på pakkeboksens skærm.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -272,6 +274,8 @@ Dodaj
 Tilføj
 Dodaj do moich paczek
 Føj til mine pakker
+Dodaj kod QR ze zdjęcia
+Tilføj QR-kode fra et billede
 Dodaj miejsce
 Tilføj sted
 Dodaj numer
@@ -482,6 +486,8 @@ Kod QR
 QR-kode
 Kod QR z udostępnianą paczką
 QR-kode med den delte pakke
+Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.
+QR-koden fjernes fra denne pakke. Dit billede ændres ikke.
 Kod nadania
 Indleveringskode
 Kod odbioru
@@ -610,6 +616,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels bruger transportørernes uofficielle API’er, de samme som deres egne apps bruger. Hvis noget holder op med at virke, så kig i synkroniseringsloggen.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels samler pakker fra flere telefonnumre og mange transportører på én liste med afhentningskoder, frister og notifikationer.
+Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
+Vælg »Hent pakke« på pakkeboksen, og hold QR-koden foran scanneren.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
 På den låste skærm: Hold en finger på skærmen, tryk på ”Tilpas”, og tilføj Multi Parcels-widgetten.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
@@ -678,8 +686,12 @@ Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią si
 Du har ingen sendte pakker lige nu. Pakker, du sender fra dine konti, dukker op her af sig selv.
 Nie można otworzyć strony.
 Kunne ikke åbne siden.
+Nie można zapisać kodu dla tej paczki.
+Der kan ikke gemmes en kode til denne pakke.
 Nie teraz
 Ikke nu
+Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.
+Koden kunne ikke læses. Vælg et tydeligt billede med kun én QR-kode.
 Nie udało się odczytać pliku konfiguracji
 Konfigurationsfilen kunne ikke læses
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
@@ -1320,6 +1332,8 @@ Sprawdzanie wstrzymane
 Tjek sat på pause
 Sprawdzono %@
 Tjekket %@
+Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.
+Tjek pakkenummeret. Multi Parcels kan ikke bekræfte koden. Kun QR-koden gemmes på denne enhed.
 Sprawdź ponownie
 Tjek igen
 Sprawdź połączenia
@@ -1524,6 +1538,8 @@ Usunąć paczkę z listy?
 Vil du fjerne pakken fra listen?
 Usunąć wszystkie dane aplikacji?
 Vil du slette alle appens data?
+Usuń kod QR
+Fjern QR-kode
 Usuń numer
 Fjern nummer
 Usuń numery, konta i paczki
@@ -1534,6 +1550,8 @@ Usuń wszystkie dane
 Slet alle data
 Usuń zapisane miejsce
 Slet gemt sted
+Usuń zapisany kod QR?
+Fjern den gemte QR-kode?
 Utworzona
 Oprettet
 Użyj bieżącej lokalizacji
@@ -1630,6 +1648,8 @@ Wybierz paczkę
 Vælg en pakke
 Wybierz przewoźnika dla tego numeru.
 Vælg en transportør til dette telefonnummer.
+Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
+Vælg et skærmbillede, der viser afhentningskoden i beskeden fra ORLEN Paczka eller i appen.
 Wybrane miejsce
 Valgt sted
 Wyczyść
@@ -1762,6 +1782,8 @@ Zapisz
 Gem
 Zapisz klucze
 Gem nøgler
+Zapisz kod QR
+Gem QR-kode
 Zareklamowana w automacie Paczkomat
 Reklamation oprettet ved Paczkomat
 Zarządzaj subskrypcją

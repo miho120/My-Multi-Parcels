@@ -1057,7 +1057,18 @@
     "Odbiór w aplikacji ORLEN Paczka": "Collect with ORLEN Paczka",
     "Odebrano · czeka na potwierdzenie": "Collected · awaiting confirmation",
     "Oznacz jako odebraną": "Mark as collected",
-    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "At the locker, select this parcel in ORLEN Paczka and tap “Open remotely”. Location access is required."
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "At the locker, select this parcel in ORLEN Paczka and tap “Open remotely”. Location access is required.",
+    "Dodaj kod QR ze zdjęcia": "Add QR code from photo",
+    "Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.": "Choose a screenshot of the collection code from the ORLEN Paczka message or app.",
+    "Czy to kod odbioru tej paczki?": "Is this the collection code for this parcel?",
+    "Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.": "Check the tracking number. Multi Parcels can’t verify the code. Only the QR code will be saved on this device.",
+    "Zapisz kod QR": "Save QR code",
+    "Usuń kod QR": "Remove QR code",
+    "Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.": "Couldn’t read the code. Choose a clear photo with just one QR code.",
+    "Nie można zapisać kodu dla tej paczki.": "Can’t save a code for this parcel.",
+    "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "On the locker, choose “Collect parcel” and show the QR code to the scanner.",
+    "Usuń zapisany kod QR?": "Remove the saved QR code?",
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "The QR code will be removed from this parcel. Your photo will stay unchanged."
   },
   "plurals": {
     "accounts": {

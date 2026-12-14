@@ -1057,7 +1057,18 @@
     "Odbiór w aplikacji ORLEN Paczka": "Получаване с ORLEN Paczka",
     "Odebrano · czeka na potwierdzenie": "Получена · чака потвърждение",
     "Oznacz jako odebraną": "Отбележи като получена",
-    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Пред автомата изберете тази пратка в приложението ORLEN Paczka и докоснете „Отвори дистанционно“. Необходим е достъп до местоположението."
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Пред автомата изберете тази пратка в приложението ORLEN Paczka и докоснете „Отвори дистанционно“. Необходим е достъп до местоположението.",
+    "Dodaj kod QR ze zdjęcia": "Добави QR код от снимка",
+    "Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.": "Изберете екранна снимка с кода за получаване от съобщението или приложението ORLEN Paczka.",
+    "Czy to kod odbioru tej paczki?": "Това ли е кодът за получаване на тази пратка?",
+    "Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.": "Проверете номера на пратката. Multi Parcels не може да провери кода. На това устройство ще се запази само QR кодът.",
+    "Zapisz kod QR": "Запази QR кода",
+    "Usuń kod QR": "Премахни QR кода",
+    "Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.": "Кодът не може да бъде прочетен. Изберете ясна снимка само с един QR код.",
+    "Nie można zapisać kodu dla tej paczki.": "Кодът не може да бъде запазен за тази пратка.",
+    "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "На автомата изберете „Получаване на пратка“ и покажете QR кода на скенера.",
+    "Usuń zapisany kod QR?": "Да се премахне ли запазеният QR код?",
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR кодът ще бъде премахнат от тази пратка. Снимката ще остане непроменена."
   },
   "plurals": {
     "accounts": {

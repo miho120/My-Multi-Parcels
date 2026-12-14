@@ -236,6 +236,8 @@ Czekam na świeży odczyt pozycji…
 Čakám na aktuálny údaj o polohe…
 Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 Čakáme, kým dopravca potvrdí vyzdvihnutie. Označenie môžete zrušiť.
+Czy to kod odbioru tej paczki?
+Je to výdajný kód k tejto zásielke?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL schránku neotvoril%@. Použite výdajný kód na obrazovke balíkomatu.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -272,6 +274,8 @@ Dodaj
 Pridať
 Dodaj do moich paczek
 Pridať medzi moje zásielky
+Dodaj kod QR ze zdjęcia
+Pridať QR kód z fotky
 Dodaj miejsce
 Pridať miesto
 Dodaj numer
@@ -482,6 +486,8 @@ Kod QR
 QR kód
 Kod QR z udostępnianą paczką
 QR kód so zdieľanou zásielkou
+Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.
+QR kód sa z tejto zásielky odstráni. Fotka zostane bez zmeny.
 Kod nadania
 Podací kód
 Kod odbioru
@@ -610,6 +616,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels využíva neoficiálne API dopravcov - tie isté, ktoré používajú ich aplikácie. Keď niečo prestane fungovať, pozrite sa do denníka synchronizácie.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels spája zásielky z viacerých telefónnych čísel a od rôznych dopravcov do jedného zoznamu - s výdajnými kódmi, termínmi a hláseniami.
+Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
+Na výdajnom boxe vyberte možnosť „Vyzdvihnúť zásielku“ a priložte QR kód k čítačke.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
 Na zamknutej ploche: podržte prst na obrazovke, klepnite na „Prispôsobiť“ a pridajte widget Multi Parcels.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
@@ -678,8 +686,12 @@ Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią si
 Momentálne nemáte žiadnu odoslanú zásielku. Zásielky podané z vašich účtov sa tu zobrazia samy.
 Nie można otworzyć strony.
 Stránku sa nepodarilo otvoriť.
+Nie można zapisać kodu dla tej paczki.
+K tejto zásielke sa nedá uložiť kód.
 Nie teraz
 Teraz nie
+Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.
+Kód sa nepodarilo načítať. Vyberte ostrú fotku s jediným QR kódom.
 Nie udało się odczytać pliku konfiguracji
 Súbor s konfiguráciou sa nepodarilo načítať
 Nie udało się odczytać udostępnionej paczki — poproś o ponowne wysłanie.
@@ -1320,6 +1332,8 @@ Sprawdzanie wstrzymane
 Kontrola pozastavená
 Sprawdzono %@
 Skontrolované %@
+Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.
+Skontrolujte číslo zásielky. Multi Parcels nedokáže kód overiť. Do tohto zariadenia sa uloží iba QR kód.
 Sprawdź ponownie
 Skontrolovať znova
 Sprawdź połączenia
@@ -1524,6 +1538,8 @@ Usunąć paczkę z listy?
 Odstrániť zásielku zo zoznamu?
 Usunąć wszystkie dane aplikacji?
 Vymazať všetky údaje aplikácie?
+Usuń kod QR
+Odstrániť QR kód
 Usuń numer
 Odstrániť číslo
 Usuń numery, konta i paczki
@@ -1534,6 +1550,8 @@ Usuń wszystkie dane
 Vymazať všetky údaje
 Usuń zapisane miejsce
 Vymazať uložené miesto
+Usuń zapisany kod QR?
+Odstrániť uložený QR kód?
 Utworzona
 Vytvorená
 Użyj bieżącej lokalizacji
@@ -1630,6 +1648,8 @@ Wybierz paczkę
 Vyberte zásielku
 Wybierz przewoźnika dla tego numeru.
 Vyberte dopravcu pre toto telefónne číslo.
+Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
+Vyberte snímku obrazovky s výdajným kódom zo správy alebo aplikácie ORLEN Paczka.
 Wybrane miejsce
 Vybrané miesto
 Wyczyść
@@ -1762,6 +1782,8 @@ Zapisz
 Uložiť
 Zapisz klucze
 Uložiť kľúče
+Zapisz kod QR
+Uložiť QR kód
 Zareklamowana w automacie Paczkomat
 Reklamovaná v balíkomate Paczkomat
 Zarządzaj subskrypcją

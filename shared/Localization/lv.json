@@ -1057,7 +1057,18 @@
     "Odbiór w aplikacji ORLEN Paczka": "Saņemšana lietotnē ORLEN Paczka",
     "Odebrano · czeka na potwierdzenie": "Saņemta · gaida apstiprinājumu",
     "Oznacz jako odebraną": "Atzīmēt kā saņemtu",
-    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Pie pakomāta lietotnē ORLEN Paczka izvēlieties šo paku un pieskarieties pogai “Atvērt attālināti”. Nepieciešama piekļuve atrašanās vietas datiem."
+    "Przy automacie wybierz tę przesyłkę w aplikacji ORLEN Paczka i stuknij „Otwórz zdalnie”. Potrzebny jest dostęp do lokalizacji.": "Pie pakomāta lietotnē ORLEN Paczka izvēlieties šo paku un pieskarieties pogai “Atvērt attālināti”. Nepieciešama piekļuve atrašanās vietas datiem.",
+    "Dodaj kod QR ze zdjęcia": "Pievienot QR kodu no fotoattēla",
+    "Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.": "Izvēlieties ekrānuzņēmumu ar saņemšanas kodu no ORLEN Paczka ziņojuma vai lietotnes.",
+    "Czy to kod odbioru tej paczki?": "Vai šis ir šīs pakas saņemšanas kods?",
+    "Sprawdź numer przesyłki. Multi Parcels nie może zweryfikować kodu. Na urządzeniu zapiszemy tylko kod QR.": "Pārbaudiet sūtījuma numuru. Multi Parcels nevar pārbaudīt koda pareizību. Ierīcē tiks saglabāts tikai QR kods.",
+    "Zapisz kod QR": "Saglabāt QR kodu",
+    "Usuń kod QR": "Noņemt QR kodu",
+    "Nie udało się odczytać kodu. Wybierz wyraźne zdjęcie z jednym kodem QR.": "Neizdevās nolasīt kodu. Izvēlieties skaidru fotoattēlu, kurā redzams tikai viens QR kods.",
+    "Nie można zapisać kodu dla tej paczki.": "Šai pakai nevar saglabāt kodu.",
+    "Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.": "Pakomāta ekrānā izvēlieties “Saņemt paku” un parādiet QR kodu skenerim.",
+    "Usuń zapisany kod QR?": "Noņemt saglabāto QR kodu?",
+    "Kod QR zniknie z tej paczki. Zdjęcie pozostanie bez zmian.": "QR kods tiks noņemts no šīs pakas datiem. Fotoattēls paliks nemainīts."
   },
   "plurals": {
     "accounts": {
