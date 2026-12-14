@@ -596,6 +596,10 @@ Motyw
 Teema
 Możliwe opóźnienie doręczenia
 Toimitus voi viivästyä
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+Multi Parcels hakee lähetystiedot tältä tililtä. Voit katkaista yhteyden tiliin milloin tahansa Tilit-välilehdellä.
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+Multi Parcels toimii palveluntarjoajasta riippumatta. Tarkista, sallivatko käyttöehdot tietojen automaattisen haun.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 Multi Parcels käyttää kuljetusyhtiöiden epävirallisia API-rajapintoja, samoja kuin niiden omat sovellukset. Jos jokin lakkaa toimimasta, katso synkronointilokia.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Ohita
 Postęp: %@
 Edistyminen: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Vahvistan, että olen tutustunut palveluntarjoajan käyttöehtoihin ja että minulla on oikeus käyttää tätä tiliä. Haluan yhdistää tilin Multi Parcelsiin.
 Powiadamiaj o
 Mistä ilmoitetaan
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Reittiohjeet
 Prywatny
 Oma
+Przejdź do logowania
+Siirry kirjautumaan
 Przejdź do paczek
 Siirry paketteihin
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Myöhemmin
 Raport dzienny
 Päiväraportti
+Regulamin dostawcy
+Palveluntarjoajan käyttöehdot
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Loput voit määrittää milloin haluat. Tämä on jo valmiina:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 Matkalla
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 Ilmaisversiossa ensimmäinen paikka on käytössä. Muut paikat säilyvät tallessa.
+Warunki korzystania
+Käyttöehdot
 Warunki użytkowania
 Käyttöehdot
 Wersja

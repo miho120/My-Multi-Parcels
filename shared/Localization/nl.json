@@ -1043,7 +1043,13 @@
     "Wybierz przewoźnika dla tego numeru.": "Kies een vervoerder voor dit telefoonnummer.",
     "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Geef in de instellingen toegang tot de camera of voer het trackingnummer handmatig in.",
     "Zgłoś reklamację": "Claim indienen",
-    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Nog geen account? Maak er een aan in de app of op de website. Kom daarna hier terug en log in."
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Nog geen account? Maak er een aan in de app of op de website. Kom daarna hier terug en log in.",
+    "Warunki korzystania": "Gebruiksvoorwaarden",
+    "Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.": "Multi Parcels haalt verzendgegevens op uit dit account. Je kunt het account op elk moment ontkoppelen op het tabblad Accounts.",
+    "Regulamin dostawcy": "Gebruiksvoorwaarden van de aanbieder",
+    "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Ik bevestig dat ik de gebruiksvoorwaarden van de aanbieder ken en dit account mag gebruiken. Ik wil het koppelen aan Multi Parcels.",
+    "Przejdź do logowania": "Verder naar inloggen",
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels werkt onafhankelijk van de aanbieder. Controleer of de gebruiksvoorwaarden het automatisch ophalen van gegevens toestaan."
   },
   "plurals": {
     "accounts": {

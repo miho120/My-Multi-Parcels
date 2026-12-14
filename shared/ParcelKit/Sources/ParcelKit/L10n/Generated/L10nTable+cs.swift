@@ -596,6 +596,10 @@ Motyw
 Motiv
 Możliwe opóźnienie doręczenia
 Možné zpoždění doručení
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+Multi Parcels bude z tohoto účtu načítat údaje o zásilkách. Účet můžete kdykoli odpojit na kartě Účty.
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+Multi Parcels funguje nezávisle na poskytovateli. Ověřte si, zda podmínky umožňují automatické načítání údajů.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 Multi Parcels využívá neoficiální API dopravců, stejná, jaká používají jejich aplikace. Když něco přestane fungovat, podívejte se do protokolu synchronizace.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Přeskočit
 Postęp: %@
 Průběh: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Potvrzuji, že znám podmínky poskytovatele a mám právo tento účet používat. Chci ho propojit s aplikací Multi Parcels.
 Powiadamiaj o
 Oznamovat
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Navigovat k místu
 Prywatny
 Soukromé
+Przejdź do logowania
+Přejít k přihlášení
 Przejdź do paczek
 Přejít k zásilkám
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Později
 Raport dzienny
 Denní přehled
+Regulamin dostawcy
+Podmínky používání služeb poskytovatele
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Zbytek nastavíte, kdykoli budete chtít. Tohle už máte:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 Na trase
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 V bezplatné verzi funguje první místo. Ostatní místa zůstanou uložená.
+Warunki korzystania
+Podmínky používání
 Warunki użytkowania
 Podmínky použití
 Wersja

@@ -1043,7 +1043,13 @@
     "Wybierz przewoźnika dla tego numeru.": "Válasszon futárcéget ehhez a telefonszámhoz.",
     "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Engedélyezze a kamera használatát a beállításokban, vagy írja be kézzel a csomagszámot.",
     "Zgłoś reklamację": "Reklamáció benyújtása",
-    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Még nincs fiókja? Regisztráljon az alkalmazásban vagy a weboldalon, majd térjen vissza ide, és jelentkezzen be."
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Még nincs fiókja? Regisztráljon az alkalmazásban vagy a weboldalon, majd térjen vissza ide, és jelentkezzen be.",
+    "Warunki korzystania": "Felhasználási feltételek",
+    "Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.": "A Multi Parcels ebből a fiókból fogja lekérni a csomagok adatait. A fiók összekapcsolását bármikor megszüntetheti a Fiókok lapon.",
+    "Regulamin dostawcy": "A szolgáltató felhasználási feltételei",
+    "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Megerősítem, hogy ismerem a szolgáltató felhasználási feltételeit, és jogosult vagyok a fiók használatára. Szeretném összekapcsolni ezt a fiókot a Multi Parcels alkalmazással.",
+    "Przejdź do logowania": "Tovább a bejelentkezéshez",
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "A Multi Parcels a szolgáltatótól függetlenül működik. Ellenőrizze, hogy a felhasználási feltételek engedélyezik-e az adatok automatikus lekérését."
   },
   "plurals": {
     "accounts": {

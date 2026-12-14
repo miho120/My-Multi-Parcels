@@ -596,6 +596,10 @@ Motyw
 Erscheinungsbild
 Możliwe opóźnienie doręczenia
 Mögliche Zustellverzögerung
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+Multi Parcels ruft Sendungsdaten aus diesem Konto ab. Du kannst die Verknüpfung jederzeit im Tab „Konten“ aufheben.
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+Multi Parcels ist unabhängig vom Anbieter. Prüfe, ob die Nutzungsbedingungen den automatischen Abruf von Daten erlauben.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 Multi Parcels nutzt inoffizielle APIs der Paketdienste, dieselben, die auch deren Apps verwenden. Wenn etwas nicht mehr funktioniert, schau ins Sync-Protokoll.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Überspringen
 Postęp: %@
 Fortschritt: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Ich bestätige, dass ich die Nutzungsbedingungen des Anbieters kenne und dieses Konto nutzen darf. Ich möchte es mit Multi Parcels verknüpfen.
 Powiadamiaj o
 Mitteilungen für
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Route zum Abholpunkt
 Prywatny
 Privat
+Przejdź do logowania
+Weiter zur Anmeldung
 Przejdź do paczek
 Zu den Paketen
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Später
 Raport dzienny
 Tagesbericht
+Regulamin dostawcy
+Nutzungsbedingungen des Anbieters
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Den Rest stellst du ein, wann du willst. Das hast du schon:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 Unterwegs
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 In der kostenlosen Version ist der erste Ort aktiv. Alle weiteren Orte bleiben gespeichert.
+Warunki korzystania
+Nutzungsbedingungen
 Warunki użytkowania
 Nutzungsbedingungen
 Wersja

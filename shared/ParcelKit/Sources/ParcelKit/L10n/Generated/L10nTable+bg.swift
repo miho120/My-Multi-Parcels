@@ -596,6 +596,10 @@ Motyw
 Режим
 Możliwe opóźnienie doręczenia
 Възможно е забавяне на доставката
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+Multi Parcels ще извлича данни за пратките от този акаунт. Можете да прекъснете връзката с него по всяко време от раздел „Акаунти“.
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+Multi Parcels работи независимо от доставчика. Проверете дали условията за ползване позволяват автоматично извличане на данни.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 Multi Parcels използва неофициалните API на превозвачите - същите, които използват техните приложения. Ако нещо спре да работи, погледнете дневника на синхронизацията.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Пропусни
 Postęp: %@
 Напредък: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Потвърждавам, че познавам условията за ползване на доставчика и имам право да използвам този акаунт. Искам да го свържа с Multi Parcels.
 Powiadamiaj o
 Известявай за
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Навигирай до пункта
 Prywatny
 Личен
+Przejdź do logowania
+Към входа
 Przejdź do paczek
 Към пратките
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 По-късно
 Raport dzienny
 Дневен отчет
+Regulamin dostawcy
+Условия за ползване на доставчика
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Останалото можете да настроите, когато пожелаете. Ето какво вече имате:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 Пътува
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 В безплатната версия е активно първото място. Останалите остават запазени.
+Warunki korzystania
+Условия за ползване
 Warunki użytkowania
 Условия за ползване
 Wersja

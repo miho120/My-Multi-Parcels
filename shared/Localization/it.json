@@ -1043,7 +1043,13 @@
     "Wybierz przewoźnika dla tego numeru.": "Scegli il corriere per questo numero di telefono.",
     "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Consenti l’accesso alla fotocamera nelle impostazioni o inserisci il numero di tracciamento manualmente.",
     "Zgłoś reklamację": "Presenta un reclamo",
-    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Non hai un account? Registrati nell’app o sul sito, poi torna qui e accedi."
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Non hai un account? Registrati nell’app o sul sito, poi torna qui e accedi.",
+    "Warunki korzystania": "Condizioni d’uso",
+    "Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.": "Multi Parcels recupererà i dati delle spedizioni da questo account. Puoi scollegarlo in qualsiasi momento dalla scheda Account.",
+    "Regulamin dostawcy": "Condizioni d’uso del fornitore",
+    "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Confermo di conoscere le condizioni d’uso del fornitore e di avere il diritto di usare questo account. Desidero collegarlo a Multi Parcels.",
+    "Przejdź do logowania": "Vai all’accesso",
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels opera in modo indipendente dal fornitore. Verifica se le condizioni d’uso consentono il recupero automatico dei dati."
   },
   "plurals": {
     "accounts": {

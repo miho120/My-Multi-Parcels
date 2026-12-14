@@ -596,6 +596,10 @@ Motyw
 Тема
 Możliwe opóźnienie doręczenia
 Можлива затримка доставки
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+Multi Parcels отримуватиме дані про відправлення з цього акаунта. Ви можете будь-коли від’єднати його на вкладці «Акаунти».
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+Multi Parcels працює незалежно від постачальника послуг. Перевірте, чи дозволяють умови користування автоматично отримувати дані.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 Multi Parcels користується неофіційними API перевізників, тими самими, якими користуються їхні застосунки. Якщо щось перестане працювати, загляньте в журнал синхронізації.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Пропустити
 Postęp: %@
 Етап: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Підтверджую, що знаю умови користування сервісом постачальника та маю право використовувати цей акаунт. Хочу підключити його до Multi Parcels.
 Powiadamiaj o
 Про що сповіщати
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Маршрут до пункту
 Prywatny
 Особистий
+Przejdź do logowania
+Перейти до входу
 Przejdź do paczek
 Перейти до посилок
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Пізніше
 Raport dzienny
 Щоденний звіт
+Regulamin dostawcy
+Умови користування сервісом постачальника
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Решту можна налаштувати будь-коли. Ось що у вас уже є:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 На маршруті
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 У безплатній версії працює перше місце. Решта місць залишаються збереженими.
+Warunki korzystania
+Умови користування
 Warunki użytkowania
 Умови використання
 Wersja

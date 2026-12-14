@@ -596,6 +596,10 @@ Motyw
 Theme
 Możliwe opóźnienie doręczenia
 Delivery may be delayed
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+Multi Parcels will retrieve parcel details from this account. You can disconnect it at any time in the Accounts tab.
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+Multi Parcels operates independently of the provider. Check whether the provider’s terms allow automated access to parcel data.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 Multi Parcels uses carriers’ unofficial APIs, the same ones their own apps use. If something stops working, take a look at the sync log.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Skip
 Postęp: %@
 Progress: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+I confirm I have read the provider’s terms and am entitled to use this account. I want to connect it to Multi Parcels.
 Powiadamiaj o
 Notify about
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Get directions
 Prywatny
 Personal
+Przejdź do logowania
+Continue to sign in
 Przejdź do paczek
 Go to parcels
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Later
 Raport dzienny
 Daily report
+Regulamin dostawcy
+Provider’s terms
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 You can set up the rest whenever you like. Here’s what you already have:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 In transit
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 The free plan uses the first place. Your other places stay saved.
+Warunki korzystania
+Terms of use
 Warunki użytkowania
 Terms of use
 Wersja

@@ -596,6 +596,10 @@ Motyw
 Tema
 Możliwe opóźnienie doręczenia
 Leveringen kan blive forsinket
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+Multi Parcels henter oplysninger om forsendelser fra denne konto. Du kan til enhver tid fjerne tilknytningen under fanen Konti.
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+Multi Parcels er uafhængig af udbyderen. Tjek, om brugsvilkårene tillader, at data hentes automatisk.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 Multi Parcels bruger transportørernes uofficielle API’er, de samme som deres egne apps bruger. Hvis noget holder op med at virke, så kig i synkroniseringsloggen.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Spring over
 Postęp: %@
 Fremskridt: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Jeg bekræfter, at jeg kender udbyderens brugsvilkår og har ret til at bruge denne konto. Jeg ønsker at knytte kontoen til Multi Parcels.
 Powiadamiaj o
 Giv besked om
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Vis vej til stedet
 Prywatny
 Privat
+Przejdź do logowania
+Gå til login
 Przejdź do paczek
 Gå til pakker
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Senere
 Raport dzienny
 Daglig rapport
+Regulamin dostawcy
+Udbyderens brugsvilkår
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Resten kan du indstille, når du vil. Her er, hvad du allerede har:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 Undervejs
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 I gratisversionen er det første sted aktivt. De øvrige steder forbliver gemt.
+Warunki korzystania
+Brugsvilkår
 Warunki użytkowania
 Brugsvilkår
 Wersja

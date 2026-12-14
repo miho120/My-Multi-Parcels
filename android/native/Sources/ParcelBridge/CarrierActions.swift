@@ -22,7 +22,8 @@ extension AndroidSession {
                 throw StoreError.proRequired
             }
             let login = try engine.beginLogin(carrier: carrier, profileID: profile.id, login: profile.phone,
-                                               existingAccountID: existing?.id)
+                                               existingAccountID: existing?.id,
+                                               confirmedNoticeVersion: args["confirmedNoticeVersion"] as? Int)
             // Account IDs are reused for reauthentication. The old dialog must
             // never finish or cancel a newer attempt on the same account.
             let attempt = UUID().uuidString

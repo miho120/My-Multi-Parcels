@@ -596,6 +596,10 @@ Motyw
 Temă
 Możliwe opóźnienie doręczenia
 Posibilă întârziere a livrării
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+Multi Parcels va prelua datele despre colete din acest cont. Puteți deconecta contul oricând din fila „Conturi”.
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+Multi Parcels funcționează independent de furnizor. Verificați dacă condițiile de utilizare permit preluarea automată a datelor.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 Multi Parcels folosește API-urile neoficiale ale transportatorilor, aceleași pe care le folosesc aplicațiile lor. Dacă ceva nu mai funcționează, consultați jurnalul de sincronizare.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Omiteți
 Postęp: %@
 Progres: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Confirm că am luat cunoștință de condițiile de utilizare ale furnizorului și că am dreptul să folosesc acest cont. Doresc să îl conectez la Multi Parcels.
 Powiadamiaj o
 Notificați-mă despre
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Navigați la punct
 Prywatny
 Personal
+Przejdź do logowania
+Continuați la autentificare
 Przejdź do paczek
 Mergeți la colete
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Mai târziu
 Raport dzienny
 Raport zilnic
+Regulamin dostawcy
+Condițiile de utilizare ale furnizorului
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Restul îl configurați când doriți. Iată ce aveți deja:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 Pe traseu
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 În versiunea gratuită este activ primul loc. Celelalte rămân salvate.
+Warunki korzystania
+Condiții de utilizare
 Warunki użytkowania
 Condiții de utilizare
 Wersja

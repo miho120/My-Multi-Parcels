@@ -4,10 +4,12 @@ import android.os.SystemClock
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.rounded.HelpOutline
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.*
@@ -101,7 +103,7 @@ private fun CarrierSetupLink(carrier: String) {
         "dhl" -> "https://mojdhl.pl/"
         "orlen" -> "https://www.orlenpaczka.pl/aplikacja/"
         "gls" -> "https://gls-group.com/PL/pl/blog/aplikacja-myGLS/"
-        "pocztex" -> "https://www.pocztex.pl/"
+        "pocztex" -> "https://aplikacja.pocztex.pl/"
         "allegro" -> "https://allegro.pl/rejestracja"
         else -> return
     }
@@ -133,7 +135,7 @@ private fun CarrierConnectionHelp(carrier: String? = null, hint: String? = null,
 @Composable
 fun CarrierPicker(vm: ParcelViewModel, profile: JSONObject, onDismiss: () -> Unit) {
     val existing = vm.snapshot.objects("accounts").filter { it.optString("profileID") == profile.getString("id") }
-    var selected by remember { mutableStateOf<String?>(null) }
+    var selected by rememberSaveable(profile.getString("id")) { mutableStateOf<String?>(null) }
     var showsHelp by rememberSaveable { mutableStateOf(false) }
     val carrier = selected
     if (carrier != null) {
@@ -170,7 +172,104 @@ fun CarrierPicker(vm: ParcelViewModel, profile: JSONObject, onDismiss: () -> Uni
 internal fun CarrierLogin(
     vm: ParcelViewModel, profile: JSONObject, carrier: String, accountID: String?, onDismiss: () -> Unit
 ) {
-    val demo = vm.snapshot.optBoolean("demo")
+    if (vm.snapshot.optBoolean("demo")) {
+        AccountDialog(carrierName(carrier), onDismiss) {
+            Text(t("Tryb demonstracyjny — brak połączeń sieciowych", "Demo mode. No network connections."),
+                Modifier.padding(24.dp))
+        }
+        return
+    }
+    val context = LocalContext.current
+    val version = vm.snapshot.optInt("connectionNoticeVersion")
+    val terms = vm.snapshot.optJSONObject("carrierTerms")?.optString(carrier).orEmpty()
+    CarrierConnectionGate(
+        profile, carrier, accountID, version, terms, onDismiss, openTerms = { openUri(context, it) }
+    ) { confirmedVersion ->
+        CarrierLoginSession(vm, profile, carrier, accountID, confirmedVersion, onDismiss)
+    }
+}
+
+// The login session (including its DisposableEffect and any browser) only exists after
+// a deliberate opt-in for this profile, carrier and notice. Reading the terms is separate.
+@Composable
+internal fun CarrierConnectionGate(
+    profile: JSONObject, carrier: String, accountID: String?, version: Int, terms: String,
+    onDismiss: () -> Unit, openTerms: (String) -> Boolean, login: @Composable (Int?) -> Unit
+) {
+    key(profile.getString("id"), profile.optString("phone"), carrier, accountID, version, terms) {
+        var confirmed by remember { mutableStateOf<Int?>(null) }
+        if (!accountID.isNullOrBlank() || confirmed != null) {
+            login(confirmed)
+        } else {
+            CarrierConnectionDialog(profile, carrier, terms, version > 0 && terms.startsWith("https://"), onDismiss, openTerms) {
+                confirmed = version
+            }
+        }
+    }
+}
+
+@Composable
+private fun CarrierConnectionDialog(
+    profile: JSONObject, carrier: String, terms: String, available: Boolean,
+    onDismiss: () -> Unit, openTerms: (String) -> Boolean, onConfirm: () -> Unit
+) {
+    var checked by rememberSaveable { mutableStateOf(false) }
+    var openFailed by remember { mutableStateOf(false) }
+    AccountDialog(t("Warunki korzystania", "Terms of use"), onDismiss) {
+        Column(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                CarrierIcon(carrier, size = 48.dp)
+                Column(Modifier.weight(1f)) {
+                    Text(carrierName(carrier), style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.semantics { heading() })
+                    Text(profile.optString("displayName"), style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            Text(t("Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.",
+                "Multi Parcels will retrieve parcel details from this account. You can disconnect it at any time in the Accounts tab."))
+            Text(t("Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.", "Multi Parcels operates independently of the provider. Check whether the provider’s terms allow automated access to parcel data."),
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            OutlinedButton(
+                onClick = { openFailed = !openTerms(terms) }, enabled = available,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("carrierTerms")
+            ) {
+                Icon(Icons.AutoMirrored.Filled.OpenInNew, null, Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(t("Regulamin dostawcy", "Provider’s terms"))
+            }
+            if (!available || openFailed) AccountError(t("Nie można otworzyć strony.", "Can’t open this page."))
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("carrierConfirmation")
+                    .toggleable(value = checked, enabled = available, role = Role.Checkbox, onValueChange = { checked = it })
+                    .padding(vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Checkbox(checked = checked, onCheckedChange = null, enabled = available)
+                Text(t("Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.",
+                    "I confirm I have read the provider’s terms and am entitled to use this account. I want to connect it to Multi Parcels."))
+            }
+            Button(
+                onClick = { if (checked && available) onConfirm() },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("confirmConnection"),
+                enabled = checked && available
+            ) {
+                Text(t("Przejdź do logowania", "Continue to sign in"))
+            }
+            TextButton(onDismiss, Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("cancelConnection")) {
+                Text(t("Anuluj", "Cancel"))
+            }
+        }
+    }
+}
+
+@Composable
+private fun CarrierLoginSession(
+    vm: ParcelViewModel, profile: JSONObject, carrier: String, accountID: String?, confirmedVersion: Int?, onDismiss: () -> Unit
+) {
     val profileID = profile.getString("id")
     var attempt by remember { mutableIntStateOf(0) }
     var pending by remember { mutableStateOf<JSONObject?>(null) }
@@ -185,15 +284,14 @@ internal fun CarrierLogin(
         fun cancel() {
             token?.let { vm.send("loginCancel", "id" to it) }
         }
-        if (!demo) {
-            vm.send("loginBegin", "profileID" to profileID, "carrier" to carrier, "accountID" to accountID,
-                failed = { if (active) failure = it }) {
-                val login = it.optJSONObject("login")
-                token = login?.optString("id")
-                if (!active) cancel()
-                else if (token.isNullOrBlank()) failure = loginFailure
-                else pending = login
-            }
+        val confirmation = if (confirmedVersion == null) emptyArray() else arrayOf("confirmedNoticeVersion" to confirmedVersion)
+        vm.send("loginBegin", "profileID" to profileID, "carrier" to carrier, "accountID" to accountID,
+            *confirmation, failed = { if (active) failure = it }) {
+            val login = it.optJSONObject("login")
+            token = login?.optString("id")
+            if (!active) cancel()
+            else if (token.isNullOrBlank()) failure = loginFailure
+            else pending = login
         }
         onDispose {
             active = false
@@ -208,8 +306,6 @@ internal fun CarrierLogin(
     val current = pending
     AccountDialog(carrierName(carrier), onDismiss) {
         when {
-            demo -> Text(t("Tryb demonstracyjny — brak połączeń sieciowych", "Demo mode. No network connections."),
-                Modifier.padding(24.dp))
             failure != null -> Column(
                 Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)) {

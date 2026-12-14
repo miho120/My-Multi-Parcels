@@ -596,6 +596,10 @@ Motyw
 Motīvs
 Możliwe opóźnienie doręczenia
 Piegāde var kavēties
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+Multi Parcels iegūs datus par sūtījumiem no šī konta. Konta piesaisti varat jebkurā brīdī atcelt cilnē “Konti”.
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+Multi Parcels darbojas neatkarīgi no pakalpojuma sniedzēja. Pārbaudiet, vai lietošanas noteikumi atļauj automātisku datu iegūšanu.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 Multi Parcels izmanto pārvadātāju neoficiālās API: tās pašas, ko lieto pārvadātāju lietotnes. Ja kaut kas pārstāj darboties, ieskatieties sinhronizācijas žurnālā.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Izlaist
 Postęp: %@
 Norise: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Apliecinu, ka pārzinu pakalpojuma sniedzēja lietošanas noteikumus un man ir tiesības izmantot šo kontu. Vēlos to piesaistīt lietotnei Multi Parcels.
 Powiadamiaj o
 Paziņot par
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Navigēt uz punktu
 Prywatny
 Privātais
+Przejdź do logowania
+Pāriet uz pierakstīšanos
 Przejdź do paczek
 Pāriet uz pakām
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Vēlāk
 Raport dzienny
 Dienas pārskats
+Regulamin dostawcy
+Pakalpojuma sniedzēja lietošanas noteikumi
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Pārējo iestatīsiet, kad vēlēsieties. Lūk, kas jums jau ir:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 Maršrutā
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 Bezmaksas versijā ir aktīva pirmā vieta. Pārējās vietas paliek saglabātas.
+Warunki korzystania
+Lietošanas noteikumi
 Warunki użytkowania
 Lietošanas noteikumi
 Wersja

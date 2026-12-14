@@ -1043,7 +1043,13 @@
     "Wybierz przewoźnika dla tego numeru.": "Izvēlieties pārvadātāju šim tālruņa numuram.",
     "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Iestatījumos atļaujiet piekļuvi kamerai vai ievadiet sūtījuma numuru manuāli.",
     "Zgłoś reklamację": "Iesniegt pretenziju",
-    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Nav konta? Reģistrējieties lietotnē vai vietnē. Pēc tam atgriezieties šeit un pierakstieties."
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Nav konta? Reģistrējieties lietotnē vai vietnē. Pēc tam atgriezieties šeit un pierakstieties.",
+    "Warunki korzystania": "Lietošanas noteikumi",
+    "Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.": "Multi Parcels iegūs datus par sūtījumiem no šī konta. Konta piesaisti varat jebkurā brīdī atcelt cilnē “Konti”.",
+    "Regulamin dostawcy": "Pakalpojuma sniedzēja lietošanas noteikumi",
+    "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Apliecinu, ka pārzinu pakalpojuma sniedzēja lietošanas noteikumus un man ir tiesības izmantot šo kontu. Vēlos to piesaistīt lietotnei Multi Parcels.",
+    "Przejdź do logowania": "Pāriet uz pierakstīšanos",
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels darbojas neatkarīgi no pakalpojuma sniedzēja. Pārbaudiet, vai lietošanas noteikumi atļauj automātisku datu iegūšanu."
   },
   "plurals": {
     "accounts": {

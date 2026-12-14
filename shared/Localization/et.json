@@ -1043,7 +1043,13 @@
     "Wybierz przewoźnika dla tego numeru.": "Vali sellele telefoninumbrile vedaja.",
     "Zezwól na dostęp do aparatu w ustawieniach lub wpisz numer przesyłki ręcznie.": "Luba seadetes juurdepääs kaamerale või sisesta jälgimisnumber käsitsi.",
     "Zgłoś reklamację": "Esita pretensioon",
-    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Sul pole kontot? Registreeru rakenduses või veebilehel. Seejärel tule siia tagasi ja logi sisse."
+    "Nie masz konta? Zarejestruj się w aplikacji lub na stronie, a potem wróć tutaj i się zaloguj.": "Sul pole kontot? Registreeru rakenduses või veebilehel. Seejärel tule siia tagasi ja logi sisse.",
+    "Warunki korzystania": "Kasutustingimused",
+    "Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.": "Multi Parcels hangib sellelt kontolt saadetiste andmeid. Saad konto sidumise igal ajal tühistada vahekaardil „Kontod“.",
+    "Regulamin dostawcy": "Teenusepakkuja kasutustingimused",
+    "Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.": "Kinnitan, et olen tutvunud teenusepakkuja kasutustingimustega ja mul on õigus seda kontot kasutada. Soovin konto siduda rakendusega Multi Parcels.",
+    "Przejdź do logowania": "Jätka sisselogimisega",
+    "Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.": "Multi Parcels tegutseb teenusepakkujast sõltumatult. Kontrolli, kas kasutustingimused lubavad andmeid automaatselt hankida."
   },
   "plurals": {
     "accounts": {

@@ -246,7 +246,14 @@ struct BridgeTests {
         try await client.send("init")
         let profile = try await client.send("addProfile", ["phone": "500500500"])
         let profileID = profile.string("resultID")
-        let begin = try await client.send("loginBegin", ["profileID": profileID, "carrier": "dpd"])
+        #expect(profile["connectionNoticeVersion"] as? Int == CarrierConnectionNotice.version)
+        #expect(profile.object("carrierTerms").count == Carrier.accountCarriers.count)
+        for carrier in Carrier.accountCarriers {
+            let denied = try await client.send("loginBegin", ["profileID": profileID, "carrier": carrier.rawValue], expectsError: true)
+            #expect(denied["login"] == nil)
+        }
+        let begin = try await client.send("loginBegin", ["profileID": profileID, "carrier": "dpd",
+            "confirmedNoticeVersion": CarrierConnectionNotice.version])
         let attempt = begin.object("login").string("id")
         try await client.send("loginSMS", ["id": attempt])
         let login = try await client.send("loginConfirm", ["id": attempt, "code": "123456"])
@@ -274,7 +281,8 @@ struct BridgeTests {
         let profile = try await client.send("addProfile", ["phone": "600700800"])
         let profileID = profile.string("resultID")
         for carrier in ["inpost", "pocztex", "gls", "allegro"] {
-            let result = try await client.send("loginBegin", ["carrier": carrier, "profileID": profileID])
+            let result = try await client.send("loginBegin", ["carrier": carrier, "profileID": profileID,
+                "confirmedNoticeVersion": CarrierConnectionNotice.version])
             let request = result.object("login")
             #expect(request.string("startURL").hasPrefix("https://"))
             #expect(!request.string(carrier == "allegro" ? "cookieName" : "callbackPrefix").isEmpty)
@@ -408,7 +416,8 @@ extension BridgeTests {
         let imported = try await client.send("import", ["config": json])
         #expect(imported.rows("profiles").first?.bool("canAddIntegration") == false)
         #expect(imported.rows("accounts").allSatisfy { $0.string("state") == "needsLogin" })
-        let request: Object = ["profileID": profile.id, "carrier": "gls"]
+        let request: Object = ["profileID": profile.id, "carrier": "gls",
+                               "confirmedNoticeVersion": CarrierConnectionNotice.version]
         let denied = try await client.send("loginBegin", request, expectsError: true)
         #expect(denied.bool("paywall") && denied["login"] == nil)
         client.pro = true

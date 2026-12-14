@@ -596,6 +596,10 @@ Motyw
 Tema
 Możliwe opóźnienie doręczenia
 Pristatymas gali vėluoti
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+„Multi Parcels“ gaus siuntų duomenis iš šios paskyros. Paskyrą galite bet kada atsieti skirtuke „Paskyros“.
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+„Multi Parcels“ veikia nepriklausomai nuo paslaugų teikėjo. Patikrinkite, ar pagal naudojimo sąlygas leidžiama automatiškai gauti duomenis.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 „Multi Parcels“ naudoja neoficialias vežėjų API sąsajas, tas pačias, kurias naudoja jų programos. Jei kas nors nustos veikti, pažiūrėkite į sinchronizavimo žurnalą.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Praleisti
 Postęp: %@
 Eiga: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Patvirtinu, kad žinau paslaugų teikėjo naudojimo sąlygas ir turiu teisę naudotis šia paskyra. Noriu ją susieti su „Multi Parcels“.
 Powiadamiaj o
 Pranešti apie
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Naviguoti į punktą
 Prywatny
 Asmeninis
+Przejdź do logowania
+Pereiti prie prisijungimo
 Przejdź do paczek
 Eiti į siuntas
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Vėliau
 Raport dzienny
 Dienos ataskaita
+Regulamin dostawcy
+Paslaugų teikėjo naudojimo sąlygos
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Visa kita nustatysite, kada panorėsite. Štai ką jau turite:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 Kelyje
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 Nemokamoje versijoje veikia pirmoji vieta. Kitos lieka įrašytos.
+Warunki korzystania
+Naudojimo sąlygos
 Warunki użytkowania
 Naudojimo sąlygos
 Wersja

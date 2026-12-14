@@ -596,6 +596,10 @@ Motyw
 Motív
 Możliwe opóźnienie doręczenia
 Možné oneskorenie doručenia
+Multi Parcels będzie pobierać dane przesyłek z tego konta. W każdej chwili możesz odłączyć konto w zakładce Konta.
+Multi Parcels bude z tohto účtu načítavať údaje o zásielkach. Účet môžete kedykoľvek odpojiť na karte Účty.
+Multi Parcels działa niezależnie od dostawcy. Sprawdź, czy regulamin pozwala na automatyczne pobieranie danych.
+Multi Parcels funguje nezávisle od poskytovateľa. Overte si, či podmienky umožňujú automatické načítavanie údajov.
 Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, których używają ich aplikacje. Gdy coś przestanie działać, zajrzyj do dziennika synchronizacji.
 Multi Parcels využíva neoficiálne API dopravcov - tie isté, ktoré používajú ich aplikácie. Keď niečo prestane fungovať, pozrite sa do denníka synchronizácie.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
@@ -1056,6 +1060,8 @@ Pomiń
 Preskočiť
 Postęp: %@
 Priebeh: %@
+Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
+Potvrdzujem, že poznám podmienky poskytovateľa a mám právo používať tento účet. Chcem ho prepojiť s aplikáciou Multi Parcels.
 Powiadamiaj o
 Upozorňovať na
 Powiadomienia
@@ -1104,6 +1110,8 @@ Prowadź do punktu
 Navigovať na miesto
 Prywatny
 Súkromné
+Przejdź do logowania
+Prejsť na prihlásenie
 Przejdź do paczek
 Prejsť na zásielky
 Przekazana kurierowi
@@ -1220,6 +1228,8 @@ Później
 Neskôr
 Raport dzienny
 Denný prehľad
+Regulamin dostawcy
+Podmienky používania služieb poskytovateľa
 Resztę ustawisz, kiedy zechcesz. Oto, co już masz:
 Zvyšok nastavíte, keď budete chcieť. Toto už máte:
 Rodzina
@@ -1554,6 +1564,8 @@ W trasie
 Na trase
 W wersji bezpłatnej działa pierwsze miejsce. Pozostałe pozostają zapisane.
 V bezplatnej verzii funguje prvé miesto. Ostatné miesta zostanú uložené.
+Warunki korzystania
+Podmienky používania
 Warunki użytkowania
 Podmienky používania
 Wersja
