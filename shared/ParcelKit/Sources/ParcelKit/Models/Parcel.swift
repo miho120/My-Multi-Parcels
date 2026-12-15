@@ -180,6 +180,8 @@ public struct Parcel: Codable, Hashable, Sendable, Identifiable {
     public var statusChangedAt: Date?
     public var etaFrom: Date?
     public var etaTo: Date?
+    /// Brak informacji o krajach nadania i doręczenia nie oznacza przesyłki krajowej.
+    public var isInternational: Bool?
     public var storedAt: Date?
     public var pickupDeadline: Date?
     public var deliveredAt: Date?

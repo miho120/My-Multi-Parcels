@@ -716,6 +716,8 @@ Nie udało się przygotować pliku.
 Súbor sa nepodarilo pripraviť.
 Nie udało się sprawdzić drzwiczek: %@
 Dvierka sa nepodarilo skontrolovať: %@
+Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
+Polohu sa nepodarilo zistiť. Skúste to znova alebo použite výdajný kód.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Polohu sa nepodarilo zistiť. Skúste to znova bližšie pri okne alebo zadajte adresu.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
@@ -1548,6 +1550,8 @@ Usunąć paczkę z listy?
 Odstrániť zásielku zo zoznamu?
 Usunąć wszystkie dane aplikacji?
 Vymazať všetky údaje aplikácie?
+Usuń dane z SMS-a
+Odstrániť údaje z SMS
 Usuń kod QR
 Odstrániť QR kód
 Usuń numer
@@ -1628,6 +1632,10 @@ Więcej niż 3 integracje
 Viac ako 3 integrácie
 Więcej numerów, integracji i zapisanych miejsc
 Viac čísel, integrácií a uložených miest
+Wklej SMS z Pocztexu
+Vložiť SMS od Pocztexu
+Wklej cały SMS z kodem odbioru tej paczki.
+Vložte celú SMS s výdajným kódom pre túto zásielku.
 Wpisz kod z SMS-a
 Zadajte kód z SMS
 Wpisz numer przesyłki
@@ -1682,6 +1690,8 @@ Wyjmij paczkę i zamknij drzwiczki.
 Vyberte zásielku a zatvorte dvierka.
 Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
 Vyberte zásielku a zatvorte dvierka. Aplikácia sama zistí, že schránka je zatvorená.
+Wyjmij wszystkie paczki i zamknij drzwiczki.
+Vyberte všetky zásielky a zatvorte dvierka.
 Wyloguj
 Odhlásiť sa
 Wyloguj i usuń konto
@@ -1728,6 +1738,8 @@ Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw p
 Vlastný názov nahradí meno odosielateľa v zozname a v hláseniach. Ak chcete obnoviť predvolený, nechajte pole prázdne.
 Włącz blokadę Multi Parcels
 Zapnúť zámok Multi Parcels
+Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
+V nastaveniach iPhonu zapnite pre Multi Parcels možnosť „Presná poloha“.
 Włącz powiadomienia
 Zapnúť hlásenia
 Włącz przypomnienia

@@ -716,6 +716,8 @@ Nie udało się przygotować pliku.
 Datoteke ni bilo mogoče pripraviti.
 Nie udało się sprawdzić drzwiczek: %@
 Vratc ni bilo mogoče preveriti: %@
+Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
+Vaše lokacije ni bilo mogoče določiti. Poskusite znova ali uporabite kodo za prevzem.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Položaja ni bilo mogoče določiti. Poskusite znova bližje oknu ali vnesite naslov.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
@@ -1548,6 +1550,8 @@ Usunąć paczkę z listy?
 Želite odstraniti paket s seznama?
 Usunąć wszystkie dane aplikacji?
 Želite izbrisati vse podatke aplikacije?
+Usuń dane z SMS-a
+Odstrani podatke iz SMS-a
 Usuń kod QR
 Odstrani kodo QR
 Usuń numer
@@ -1628,6 +1632,10 @@ Więcej niż 3 integracje
 Več kot 3 integracije
 Więcej numerów, integracji i zapisanych miejsc
 Več številk, integracij in shranjenih lokacij
+Wklej SMS z Pocztexu
+Prilepi SMS ponudnika Pocztex
+Wklej cały SMS z kodem odbioru tej paczki.
+Prilepite celoten SMS s kodo za prevzem tega paketa.
 Wpisz kod z SMS-a
 Vnesite kodo iz SMS-a
 Wpisz numer przesyłki
@@ -1682,6 +1690,8 @@ Wyjmij paczkę i zamknij drzwiczki.
 Vzemite paket in zaprite vratca.
 Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
 Vzemite paket in zaprite vratca. Aplikacija bo sama zaznala, da je predal zaprt.
+Wyjmij wszystkie paczki i zamknij drzwiczki.
+Vzemite vse pakete in zaprite vratca.
 Wyloguj
 Odjava
 Wyloguj i usuń konto
@@ -1728,6 +1738,8 @@ Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw p
 Lastno ime nadomesti ime pošiljatelja na seznamu in v obvestilih. Pustite prazno, če želite vrniti privzeto ime.
 Włącz blokadę Multi Parcels
 Vklopite zaklep Multi Parcels
+Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
+V nastavitvah iPhona za Multi Parcels vklopite možnost »Natančna lokacija«.
 Włącz powiadomienia
 Vklopi obvestila
 Włącz przypomnienia

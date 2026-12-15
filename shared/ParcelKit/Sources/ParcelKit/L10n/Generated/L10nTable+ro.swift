@@ -716,6 +716,8 @@ Nie udało się przygotować pliku.
 Fișierul nu a putut fi pregătit.
 Nie udało się sprawdzić drzwiczek: %@
 Ușița nu a putut fi verificată: %@
+Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
+Nu s-a putut determina poziția dvs. Încercați din nou sau folosiți codul de ridicare.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Poziția nu a putut fi determinată. Încercați din nou mai aproape de o fereastră sau introduceți adresa.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
@@ -1548,6 +1550,8 @@ Usunąć paczkę z listy?
 Eliminați coletul din listă?
 Usunąć wszystkie dane aplikacji?
 Ștergeți toate datele aplicației?
+Usuń dane z SMS-a
+Eliminați datele din SMS
 Usuń kod QR
 Eliminați codul QR
 Usuń numer
@@ -1628,6 +1632,10 @@ Więcej niż 3 integracje
 Peste 3 integrări
 Więcej numerów, integracji i zapisanych miejsc
 Mai multe numere, integrări și locuri salvate
+Wklej SMS z Pocztexu
+Lipiți SMS-ul de la Pocztex
+Wklej cały SMS z kodem odbioru tej paczki.
+Lipiți întregul SMS cu codul de ridicare pentru acest colet.
 Wpisz kod z SMS-a
 Introduceți codul din SMS
 Wpisz numer przesyłki
@@ -1682,6 +1690,8 @@ Wyjmij paczkę i zamknij drzwiczki.
 Scoateți coletul și închideți ușița.
 Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
 Scoateți coletul și închideți ușița. Aplicația va observa singură închiderea compartimentului.
+Wyjmij wszystkie paczki i zamknij drzwiczki.
+Scoateți toate coletele și închideți ușița.
 Wyloguj
 Deconectare
 Wyloguj i usuń konto
@@ -1728,6 +1738,8 @@ Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw p
 Numele propriu înlocuiește numele expeditorului în listă și în notificări. Lăsați câmpul gol pentru a reveni la cel implicit.
 Włącz blokadę Multi Parcels
 Activați blocarea Multi Parcels
+Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
+În configurările iPhone, activați „Localizare exactă” pentru Multi Parcels.
 Włącz powiadomienia
 Activați notificările
 Włącz przypomnienia

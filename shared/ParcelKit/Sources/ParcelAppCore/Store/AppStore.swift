@@ -574,6 +574,27 @@ public final class AppStore {
         return true
     }
 
+    @discardableResult
+    public func setPocztexPickupSMS(_ id: String, message: String?) -> Bool {
+        guard let index = parcels.firstIndex(where: { $0.id == id }) else { return false }
+        let tracked = parcels[index]
+        if let message {
+            guard tracked.canImportPocztexSMS,
+                  let sms = PocztexPickupMessage.parse(message, for: tracked.parcel.trackingNumber, now: deps.now()),
+                  tracked.parcel.pickupCode?.nilIfBlank.map({ $0 == sms.code }) ?? true else { return false }
+            parcels[index].importedPocztexPickup = sms
+        } else {
+            guard tracked.importedPocztexPickup != nil else { return false }
+            parcels[index].importedPocztexPickup = nil
+        }
+        guard saveParcels() else {
+            parcels[index] = tracked
+            return false
+        }
+        rebuild()
+        return true
+    }
+
     /// Oznaczenie na tym urządzeniu. Przewoźnik potwierdzi odbiór przy synchronizacji.
     public func setPickedUp(_ id: String, pickedUp: Bool) {
         guard let index = parcels.firstIndex(where: { $0.id == id }),
@@ -1499,6 +1520,14 @@ public final class AppStore {
     /// Przelicza listę do wyświetlenia. Wywoływane po każdej zmianie danych oraz co minutę przez widok
     /// (żeby „dziś / jutro” i odliczanie terminów były aktualne).
     public func rebuild() {
+        var expired = false
+        for index in parcels.indices {
+            if let sms = parcels[index].importedPocztexPickup, sms.expiresAt <= deps.now() {
+                parcels[index].importedPocztexPickup = nil
+                expired = true
+            }
+        }
+        if expired { saveParcels() }
         let input = listInput()
         let fresh = ListOrganizer.organize(input)
         if fresh != snapshot {

@@ -308,6 +308,7 @@ private enum WebFixtures {
         #expect(parcel.rawStatus == "I")
         #expect(parcel.originPlace == "KOELN")
         #expect(parcel.destinationPlace == "KRAKOW")
+        #expect(parcel.isInternational == true)
         // Termin „11/12/2026” to 11 grudnia: kolejność dnia i miesiąca wynika z dat GMT zdarzeń.
         #expect(parcel.etaFrom == instant("2026-12-11T00:00:00+01:00"))
         #expect(parcel.deliveredAt == nil)
@@ -322,6 +323,55 @@ private enum WebFixtures {
         #expect(parcel.events.first?.date == instant("2026-12-09T05:12:00Z"))
         #expect(parcel.events.first?.place == "Strykow, Poland")
         #expect(parcel.shippedAt == instant("2026-12-08T22:40:00Z"))
+    }
+
+    @Test func readsInternationalScheduleWithoutFullDate() throws {
+        let response = try json(#"""
+        {"trackedDateTime":"15/12/2026 10:00","trackDetails":[{
+          "packageStatusType":"I","scheduledDeliveryDate":"",
+          "scheduledDeliveryDateDetail":{"monthCMSKey":"cms.stapp.dec","dayNum":"18"},
+          "packageStatusTime":"08:30 - 12:30",
+          "shipFromAddress":{"country":"IT"},"shipToAddress":{"country":"PL"}
+        }]}
+        """#)
+        let parcel = try #require(try UPSWebNumberTracker.parcel(from: response, number: "DEMO"))
+        #expect(parcel.isInternational == true)
+        #expect(parcel.etaFrom == instant("2026-12-18T08:30:00+01:00"))
+        #expect(parcel.etaTo == instant("2026-12-18T12:30:00+01:00"))
+    }
+
+    @Test func readsUSWindowInDestinationTimeAndRollsOverYear() throws {
+        let response = try json(#"""
+        {"trackDetails":[{
+          "packageStatusType":"I",
+          "shipmentProgressActivities":[{"gmtDate":"20261230","activityScan":"Departed"}],
+          "scheduledDeliveryDateDetail":{"monthCMSKey":"cms.stapp.jan","dayNum":4},
+          "scheduledDeliveryTime":"9:15 A.M. – 1:15 P.M.",
+          "shipmentGMTInfo":{"shipFromGMTOffset":"+01:00","shipToGMTOffset":"-05:00"}
+        }]}
+        """#)
+        let parcel = try #require(try UPSWebNumberTracker.parcel(from: response, number: "DEMO"))
+        #expect(parcel.isInternational == nil)
+        #expect(parcel.etaFrom == instant("2027-01-04T14:15:00Z"))
+        #expect(parcel.etaTo == instant("2027-01-04T18:15:00Z"))
+    }
+
+    @Test func invalidWindowKeepsOnlyDateAndIgnoresInvalidCMSDate() throws {
+        let response = try json(#"""
+        {"trackDetails":[{
+          "packageStatusType":"I","scheduledDeliveryDate":"2026-07-14","packageStatusTime":"15:00 - 10:00",
+          "shipFromAddress":{"country":"PL"},"shipToAddress":{"country":"PL"}
+        }]}
+        """#)
+        let parcel = try #require(try UPSWebNumberTracker.parcel(from: response, number: "DEMO"))
+        #expect(parcel.isInternational == false)
+        #expect(parcel.etaFrom == instant("2026-07-14T00:00:00+02:00"))
+        #expect(parcel.etaTo == nil)
+        let invalid = try json(#"""
+        {"trackDetails":[{"packageStatusType":"I","scheduledDeliveryDateDetail":{"monthCMSKey":"cms.stapp.feb","dayNum":31}}]}
+        """#)
+        let undated = try #require(try UPSWebNumberTracker.parcel(from: invalid, number: "DEMO"))
+        #expect(undated.etaFrom == nil)
     }
 
     @Test func newestTransitScanConfirmsCustomsClearanceDespiteExceptionType() throws {

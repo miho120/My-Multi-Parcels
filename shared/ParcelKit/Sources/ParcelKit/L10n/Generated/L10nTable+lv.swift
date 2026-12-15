@@ -716,6 +716,8 @@ Nie udało się przygotować pliku.
 Neizdevās sagatavot failu.
 Nie udało się sprawdzić drzwiczek: %@
 Neizdevās pārbaudīt durtiņas: %@
+Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
+Neizdevās noteikt jūsu atrašanās vietu. Mēģiniet vēlreiz vai izmantojiet saņemšanas kodu.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Neizdevās noteikt pozīciju. Mēģiniet vēlreiz tuvāk logam vai ievadiet adresi.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
@@ -1548,6 +1550,8 @@ Usunąć paczkę z listy?
 Vai noņemt paku no saraksta?
 Usunąć wszystkie dane aplikacji?
 Vai dzēst visus lietotnes datus?
+Usuń dane z SMS-a
+Noņemt SMS datus
 Usuń kod QR
 Noņemt QR kodu
 Usuń numer
@@ -1628,6 +1632,10 @@ Więcej niż 3 integracje
 Vairāk nekā 3 integrācijas
 Więcej numerów, integracji i zapisanych miejsc
 Vairāk numuru, integrāciju un saglabātu vietu
+Wklej SMS z Pocztexu
+Ielīmēt Pocztex SMS
+Wklej cały SMS z kodem odbioru tej paczki.
+Ielīmējiet visu SMS ar šīs pakas saņemšanas kodu.
 Wpisz kod z SMS-a
 Ievadiet kodu no SMS
 Wpisz numer przesyłki
@@ -1682,6 +1690,8 @@ Wyjmij paczkę i zamknij drzwiczki.
 Izņemiet paku un aizveriet durtiņas.
 Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
 Izņemiet paku un aizveriet durtiņas. Lietotne pati pamanīs, ka nodalījums ir aizvērts.
+Wyjmij wszystkie paczki i zamknij drzwiczki.
+Izņemiet visas pakas un aizveriet durtiņas.
 Wyloguj
 Izrakstīties
 Wyloguj i usuń konto
@@ -1728,6 +1738,8 @@ Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw p
 Savs nosaukums sarakstā un paziņojumos aizstāj sūtītāja nosaukumu. Atstājiet lauku tukšu, lai atgrieztu noklusējumu.
 Włącz blokadę Multi Parcels
 Ieslēgt Multi Parcels bloķēšanu
+Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
+iPhone iestatījumos lietotnei Multi Parcels ieslēdziet opciju „Precīza atrašanās vieta”.
 Włącz powiadomienia
 Ieslēgt paziņojumus
 Włącz przypomnienia

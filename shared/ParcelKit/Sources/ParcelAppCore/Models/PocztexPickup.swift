@@ -1,0 +1,78 @@
+import Foundation
+import ParcelKit
+
+/// Dane z jednej wiadomości wklejonej przez odbiorcę. Nie zapisujemy treści SMS-a.
+struct PocztexPickupMessage: Codable, Hashable, Sendable {
+    let code: String
+    let point: PickupPoint
+    let expiresAt: Date
+
+    static func parse(_ message: String, for number: String, now: Date) -> Self? {
+        guard message.utf8.count <= 4096 else { return nil }
+        let words = message.split(whereSeparator: \.isWhitespace).map(String.init)
+        let folded = words.map(StatusNormalizer.fold)
+        // „Przesylka PX… czeka w … do RRRR-MM-DD Kod Odbioru: 012345”.
+        // Nie łącz numeru z pierwszej wiadomości z kodem z kolejnej.
+        let end = words.count
+        guard end >= 10, folded.first == "przesylka",
+              !folded.dropFirst().contains("przesylka"),
+              words[1].uppercased() == Parcel.normalizeNumber(number),
+              folded[2] == "czeka", folded[3] == "w", folded[end - 5] == "do",
+              folded[end - 3] == "kod", ["odbioru:", "odbioru"].contains(folded[end - 2]) else { return nil }
+        let code = words[end - 1].trimmingCharacters(in: CharacterSet(charactersIn: "."))
+        guard code.utf8.count == 6, code.utf8.allSatisfy({ (48...57).contains($0) }) else { return nil }
+        let date = words[end - 4].trimmingCharacters(in: CharacterSet(charactersIn: ".,"))
+        let parts = date.split(separator: "-", omittingEmptySubsequences: false)
+        let calendar = TolerantDate.warsawCalendar
+        guard parts.map(\.count) == [4, 2, 2], let year = Int(parts[0]), let month = Int(parts[1]),
+              let day = Int(parts[2]) else { return nil }
+        let components = DateComponents(year: year, month: month, day: day)
+        guard components.isValidDate(in: calendar), let start = calendar.date(from: components),
+              let expiry = calendar.date(byAdding: .day, value: 1, to: start), now < expiry else { return nil }
+
+        let address = words[4..<(end - 5)]
+        let line = address.joined(separator: " ")
+        guard line.count <= 180, line.contains(where: \.isLetter),
+              !line.contains(":"), !line.contains("@"), !folded[4..<(end - 5)].contains("kod") else { return nil }
+        let point: PickupPoint
+        if let street = address.firstIndex(where: { ["ul.", "ul", "al.", "al"].contains($0.lowercased()) }) {
+            point = PickupPoint(name: address[..<street].joined(separator: " ").nilIfBlank,
+                                street: address[street...].joined(separator: " "))
+        } else {
+            point = PickupPoint(street: line)
+        }
+        return Self(code: code, point: point, expiresAt: expiry)
+    }
+}
+
+extension TrackedParcel {
+    var canImportPocztexSMS: Bool {
+        parcel.carrier == .pocztex && isWaitingForPickup && importedPocztexPickup == nil
+            && (parcel.pickupCode?.nilIfBlank == nil || parcel.pickupPoint?.street?.nilIfBlank == nil)
+    }
+
+    var pocztexDisplayParcel: Parcel {
+        var result = parcel
+        // W starszych zapisach identyfikator punktu trafiał do nazwy i nawigacji.
+        if let name = result.pickupPoint?.name?.nilIfBlank, name.allSatisfy(\.isNumber) {
+            result.pickupPoint?.name = nil
+            if result.pickupPoint?.isEmpty == true { result.pickupPoint = nil }
+        }
+        guard isWaitingForPickup else {
+            result.pickupCode = nil
+            return result
+        }
+        guard let sms = importedPocztexPickup else { return result }
+        result.pickupCode = result.pickupCode?.nilIfBlank ?? sms.code
+        var point = result.pickupPoint ?? PickupPoint()
+        point.name = point.name?.nilIfBlank ?? sms.point.name
+        if point.street?.nilIfBlank == nil {
+            point.street = sms.point.street
+            // SMS zawiera już miejscowość w jednej linii z ulicą.
+            point.city = nil
+            point.postalCode = nil
+        }
+        result.pickupPoint = point
+        return result
+    }
+}

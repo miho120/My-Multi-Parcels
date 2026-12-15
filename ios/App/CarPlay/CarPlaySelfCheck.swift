@@ -93,6 +93,7 @@ enum CarPlaySelfCheck {
         save()
         checkManifest()
         checkConfiguration()
+        checkLocationPolicy()
         checkScreen(environment)
         lines.append("KONIEC")
         save()
@@ -140,6 +141,25 @@ enum CarPlaySelfCheck {
         let disconnect: Selector = NSSelectorFromString("templateApplicationScene:didDisconnectInterfaceController:")
         note(CarPlaySceneDelegate.instancesRespond(to: connect), "delegat przyjmuje połączenie ekranu samochodu")
         note(CarPlaySceneDelegate.instancesRespond(to: disconnect), "delegat przyjmuje rozłączenie ekranu samochodu")
+    }
+
+    /// Same decyzje ekranu, bez GPS, pytania o zgodę i wywołań przewoźnika.
+    private static func checkLocationPolicy() {
+        let blocked: [LocationService.Access] = [.undetermined, .denied, .restricted]
+        note(blocked.allSatisfy { CarPlayCoordinator.locationBlock(access: $0, precise: true, locked: false) != nil },
+             "lokalizacja: brak zgody kończy próbę bez czekania na telefon")
+        note(CarPlayCoordinator.locationBlock(access: .allowed, precise: false, locked: false) != nil &&
+             CarPlayCoordinator.locationBlock(access: .allowed, precise: true, locked: true) != nil &&
+             CarPlayCoordinator.locationBlock(access: .allowed, precise: true, locked: false) == nil,
+             "lokalizacja: wymagana dokładna lokalizacja i odblokowana aplikacja")
+        let unavailable = CarPlayCoordinator.locationFailure(for: .noFix)
+        note(unavailable != nil && unavailable != ProximityVerdict.noFix.message &&
+             unavailable == CarPlayCoordinator.locationFailure(for: .stale) && unavailable != ProximityVerdict.stale.message,
+             "lokalizacja: koniec oczekiwania na brakujący lub nieaktualny odczyt")
+        note(CarPlayCoordinator.locationFailure(for: .tooFar(distance: 200)) != nil &&
+             CarPlayCoordinator.locationFailure(for: .inaccurate(accuracy: 150)) != nil &&
+             CarPlayCoordinator.locationFailure(for: .near(distance: 10)) == nil,
+             "lokalizacja: wymagana wystarczająca dokładność i bliskość automatu")
     }
 
     /// Cały ekran na atrapie: start, lista, karta każdej paczki i okno potwierdzenia otwarcia skrytki.

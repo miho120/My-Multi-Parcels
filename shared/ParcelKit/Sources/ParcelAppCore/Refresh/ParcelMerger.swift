@@ -256,6 +256,7 @@ public enum ParcelMerger {
 
         // Dopiero po połączeniu wszystkich źródeł znamy ostateczny stan tej przesyłki.
         for old in existing where old.markedPickedUpAt != nil || old.importedPickupQR != nil
+            || old.importedPocztexPickup != nil
             || old.parcel.status == .exception || (touched.contains(old.id) && byID[old.id]?.parcel.status == .exception) {
             byID[old.id]?.reconcileLocalMarks(previous: old.parcel)
             guard old.isProblemResolved, refreshedProblems.contains(old.id), let final = byID[old.id],
@@ -314,6 +315,7 @@ public enum ParcelMerger {
         result.recipientPhone = fresh.recipientPhone?.nilIfBlank ?? (fresh.direction == old.direction ? old.recipientPhone : nil)
         result.shippedAt = fresh.shippedAt ?? old.shippedAt
         result.originPlace = fresh.originPlace?.nilIfBlank ?? old.originPlace
+        result.isInternational = fresh.isInternational ?? old.isInternational
         result.destinationPlace = fresh.destinationPlace?.nilIfBlank ?? old.destinationPlace
         result.sizeLabel = fresh.sizeLabel?.nilIfBlank ?? old.sizeLabel
         result.deliveryMethod = fresh.deliveryMethod ?? old.deliveryMethod
@@ -402,8 +404,11 @@ public enum ParcelMerger {
                 result.courierPhone = secondary.courierPhone
             }
         }
-        result.etaFrom = primary.etaFrom ?? secondary.etaFrom
-        result.etaTo = primary.etaTo ?? secondary.etaTo
+        // Początek i koniec okna muszą pochodzić z tej samej prognozy.
+        if primary.etaFrom == nil {
+            result.etaFrom = secondary.etaFrom
+            result.etaTo = secondary.etaTo
+        }
         return result
     }
 

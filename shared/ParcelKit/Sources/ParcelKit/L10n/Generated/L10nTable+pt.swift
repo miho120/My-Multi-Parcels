@@ -716,6 +716,8 @@ Nie udało się przygotować pliku.
 Não foi possível preparar o ficheiro.
 Nie udało się sprawdzić drzwiczek: %@
 Não foi possível verificar a porta: %@
+Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
+Não foi possível determinar a sua localização. Tente novamente ou use o código de recolha.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Não foi possível determinar a posição. Tente novamente mais perto de uma janela ou introduza a morada.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
@@ -1548,6 +1550,8 @@ Usunąć paczkę z listy?
 Remover a encomenda da lista?
 Usunąć wszystkie dane aplikacji?
 Apagar todos os dados da aplicação?
+Usuń dane z SMS-a
+Remover dados do SMS
 Usuń kod QR
 Remover código QR
 Usuń numer
@@ -1628,6 +1632,10 @@ Więcej niż 3 integracje
 Mais de 3 integrações
 Więcej numerów, integracji i zapisanych miejsc
 Mais números, integrações e locais guardados
+Wklej SMS z Pocztexu
+Colar SMS da Pocztex
+Wklej cały SMS z kodem odbioru tej paczki.
+Cole o SMS completo com o código de recolha desta encomenda.
 Wpisz kod z SMS-a
 Introduza o código do SMS
 Wpisz numer przesyłki
@@ -1682,6 +1690,8 @@ Wyjmij paczkę i zamknij drzwiczki.
 Retire a encomenda e feche a porta.
 Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
 Retire a encomenda e feche a porta. A aplicação deteta sozinha que o compartimento está fechado.
+Wyjmij wszystkie paczki i zamknij drzwiczki.
+Retire todas as encomendas e feche a porta.
 Wyloguj
 Terminar sessão
 Wyloguj i usuń konto
@@ -1728,6 +1738,8 @@ Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw p
 O nome personalizado substitui o nome do remetente na lista e nas notificações. Deixe em branco para voltar ao predefinido.
 Włącz blokadę Multi Parcels
 Ativar o bloqueio do Multi Parcels
+Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
+Ative “Localização exata” para o Multi Parcels nas definições do iPhone.
 Włącz powiadomienia
 Ativar notificações
 Włącz przypomnienia

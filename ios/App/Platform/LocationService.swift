@@ -8,6 +8,7 @@ import ParcelKit
 private final class LocationDelegate: NSObject, CLLocationManagerDelegate {
     var onAuthorization: ((CLAuthorizationStatus, Bool) -> Void)?
     var onFix: ((DeviceFix) -> Void)?
+    var onUnavailable: (() -> Void)?
 
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         let status: CLAuthorizationStatus = manager.authorizationStatus
@@ -16,17 +17,22 @@ private final class LocationDelegate: NSObject, CLLocationManagerDelegate {
     }
 
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        guard let last = locations.last, last.horizontalAccuracy >= 0 else { return }
-        let reading = DeviceFix(
+        guard let last = locations.last, let reading = Self.reading(last) else { return }
+        onFix?(reading)
+    }
+
+    static func reading(_ last: CLLocation) -> DeviceFix? {
+        guard last.horizontalAccuracy >= 0, CLLocationCoordinate2DIsValid(last.coordinate) else { return nil }
+        return DeviceFix(
             location: GeoPoint(latitude: last.coordinate.latitude, longitude: last.coordinate.longitude),
             accuracy: last.horizontalAccuracy,
             date: last.timestamp
         )
-        onFix?(reading)
     }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
-        // Chwilowy brak odczytu: system próbuje dalej, a ekran pokazuje „ustalam pozycję”.
+        // Brak sygnału bywa chwilowy. Przy odmowie dostępu nie będzie kolejnego odczytu.
+        if (error as? CLError)?.code != .locationUnknown { onUnavailable?() }
     }
 }
 
@@ -66,6 +72,7 @@ final class LocationService {
     @ObservationIgnored private let manager: CLLocationManager = CLLocationManager()
     @ObservationIgnored private let delegate: LocationDelegate = LocationDelegate()
     @ObservationIgnored private var clients: Int = 0
+    @ObservationIgnored private var failures = 0
     private static let askedAlwaysKey = "location.askedAlways"
 
     init() {
@@ -86,6 +93,11 @@ final class LocationService {
             guard let service = self else { return }
             Task { @MainActor in
                 service.accept(reading)
+            }
+        }
+        delegate.onUnavailable = { [weak self] in
+            Task { @MainActor in
+                self?.failures += 1
             }
         }
         manager.delegate = delegate
@@ -142,41 +154,38 @@ final class LocationService {
 
     /// Jednorazowy odczyt pozycji: czeka najwyżej `timeout` sekund na odczyt nie gorszy niż `accuracy` metrów.
     /// Zwraca najlepszy odczyt, jaki zdążył przyjść, albo `nil`.
-    func currentFix(accuracy wanted: Double = 100, timeout: TimeInterval = 12) async -> DeviceFix? {
+    func currentFix(accuracy wanted: Double = 100, timeout: TimeInterval = 12,
+                    forCarPlay: Bool = false) async -> DeviceFix? {
+        // Ekran CarPlay nie obsłuży pytania o zgodę na telefonie. Nie wywołuj go nawet po raz pierwszy.
+        guard !Task.isCancelled, !forCarPlay || (access == .allowed && isPrecise) else { return nil }
+        let initialFailures = failures
         start()
         defer { stop() }
-        // Czas na odpowiedź w systemowym pytaniu o zgodę nie wlicza się do czekania na odczyt.
-        let asked = Date()
-        while access == .undetermined, Date().timeIntervalSince(asked) < 90 {
-            try? await Task.sleep(for: .milliseconds(300))
-            if Task.isCancelled {
-                return nil
+        let clock = ContinuousClock()
+        if !forCarPlay {
+            let consentDeadline = clock.now + .seconds(90)
+            while access == .undetermined && clock.now < consentDeadline {
+                try? await Task.sleep(for: .milliseconds(300))
+                if Task.isCancelled { return nil }
             }
         }
-        let started = Date()
+        let deadline = clock.now + .seconds(timeout)
+        let earliest = Date().addingTimeInterval(-5)
+        // Po zatrzymaniu odczytów nasz bufor jest pusty. Core Location może mieć świeży
+        // pomiar, np. z trwającej nawigacji. Sprawdzamy go tak samo jak pomiary z delegata.
+        var cached = forCarPlay ? manager.location.flatMap(LocationDelegate.reading) : nil
         var best: DeviceFix?
-        while Date().timeIntervalSince(started) < timeout {
-            if access == .denied || access == .restricted {
-                return nil
+        while clock.now < deadline {
+            guard !Task.isCancelled, access == .allowed else { return nil }
+            if forCarPlay && (!isPrecise || failures != initialFailures) { return nil }
+            if let reading = fix ?? cached, reading.date >= earliest, reading.date <= Date() {
+                if reading.accuracy <= wanted { return reading }
+                if reading.accuracy < (best?.accuracy ?? .infinity) { best = reading }
             }
-            if let reading = fix, reading.date >= started.addingTimeInterval(-5) {
-                if let known = best {
-                    if reading.accuracy < known.accuracy {
-                        best = reading
-                    }
-                } else {
-                    best = reading
-                }
-                if reading.accuracy <= wanted {
-                    return reading
-                }
-            }
-            try? await Task.sleep(for: .milliseconds(300))
-            if Task.isCancelled {
-                return best
-            }
+            cached = nil
+            try? await clock.sleep(until: min(deadline, clock.now + .milliseconds(250)))
         }
-        return best
+        return Task.isCancelled ? nil : best
     }
 
     private static func access(for status: CLAuthorizationStatus) -> Access {

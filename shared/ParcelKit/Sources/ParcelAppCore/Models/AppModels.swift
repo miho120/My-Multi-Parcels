@@ -40,6 +40,7 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
     private var stageBeforeProblem: ActiveStage?
     /// Kod z obrazu wybranego na tym urządzeniu, poza danymi otrzymanymi od przewoźnika.
     var importedPickupQR: String?
+    var importedPocztexPickup: PocztexPickupMessage?
 
     public var id: String { parcel.id }
 
@@ -96,6 +97,7 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
         misses[accountID] = nil
         if removed == .outgoing, !parcel.isOutgoing { return }
         importedPickupQR = nil
+        importedPocztexPickup = nil
         parcel.courierPhone = nil
         parcel.courierName = nil
         if !parcel.isOutgoing {
@@ -182,8 +184,8 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
     /// Tylko do wyświetlania i udostępniania. Synchronizacja, uprawnienia do odbioru
     /// i cofnięcie rozwiązania nadal opierają się na oryginalnym odczycie.
     public var displayParcel: Parcel {
-        guard isProblemResolved else { return parcel }
-        var result = parcel
+        var result = parcel.carrier == .pocztex ? pocztexDisplayParcel : parcel
+        guard isProblemResolved else { return result }
         let stage = lastActiveStage
         result.status = stage?.status ?? .unknown
         result.statusChangedAt = stage?.date
@@ -229,6 +231,15 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
         }
         if let resolvedProblemAt, !isProblemResolved || hasNewProblem(since: previous, resolvedAt: resolvedProblemAt) {
             self.resolvedProblemAt = nil
+        }
+        if let sms = importedPocztexPickup {
+            let changedPoint = previous.pickupPoint != nil && previous.pickupPoint != parcel.pickupPoint
+            let changedCode = parcel.pickupCode.map { $0 != sms.code } ?? false
+            let newShipment = previous.shippedAt != nil && previous.shippedAt != parcel.shippedAt
+            if isFinished || parcel.isOutgoing || parcel.status != .readyForPickup || changedPoint
+                || changedCode || newShipment || lastSeenAt >= sms.expiresAt {
+                importedPocztexPickup = nil
+            }
         }
         if importedPickupQR != nil {
             let changedCode = previous.pickupCode != nil && previous.pickupCode != parcel.pickupCode

@@ -716,6 +716,8 @@ Nie udało się przygotować pliku.
 Die Datei konnte nicht erstellt werden.
 Nie udało się sprawdzić drzwiczek: %@
 Die Tür konnte nicht geprüft werden: %@
+Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
+Dein Standort konnte nicht bestimmt werden. Versuche es erneut oder nutze den Abholcode.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Der Standort konnte nicht bestimmt werden. Versuche es näher am Fenster erneut oder gib die Adresse ein.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
@@ -1548,6 +1550,8 @@ Usunąć paczkę z listy?
 Paket aus der Liste entfernen?
 Usunąć wszystkie dane aplikacji?
 Alle Daten der App löschen?
+Usuń dane z SMS-a
+SMS-Daten entfernen
 Usuń kod QR
 QR-Code entfernen
 Usuń numer
@@ -1628,6 +1632,10 @@ Więcej niż 3 integracje
 Mehr als 3 Integrationen
 Więcej numerów, integracji i zapisanych miejsc
 Mehr Nummern, Integrationen und gespeicherte Orte
+Wklej SMS z Pocztexu
+SMS von Pocztex einfügen
+Wklej cały SMS z kodem odbioru tej paczki.
+Füge die vollständige SMS mit dem Abholcode für dieses Paket ein.
 Wpisz kod z SMS-a
 Gib den Code aus der SMS ein
 Wpisz numer przesyłki
@@ -1682,6 +1690,8 @@ Wyjmij paczkę i zamknij drzwiczki.
 Nimm das Paket heraus und schließe die Tür.
 Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
 Nimm das Paket heraus und schließe die Tür. Die App merkt selbst, wenn das Fach geschlossen ist.
+Wyjmij wszystkie paczki i zamknij drzwiczki.
+Nimm alle Pakete heraus und schließe die Tür.
 Wyloguj
 Abmelden
 Wyloguj i usuń konto
@@ -1728,6 +1738,8 @@ Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw p
 Ein eigener Name ersetzt den Absendernamen in der Liste und in Mitteilungen. Lass das Feld leer, um zum Standardnamen zurückzukehren.
 Włącz blokadę Multi Parcels
 Sperre für Multi Parcels aktivieren
+Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
+Aktiviere in den iPhone-Einstellungen „Genauer Standort“ für Multi Parcels.
 Włącz powiadomienia
 Mitteilungen aktivieren
 Włącz przypomnienia

@@ -151,6 +151,8 @@ struct Snapshot {
             "codeLabel": detail.codeLabel, "canOpen": detail.canOpenRemotely,
             "orlenLocker": detail.orlenLocker,
             "hasImportedPickupQR": detail.hasImportedPickupQR,
+            "canImportPocztexSMS": detail.canImportPocztexSMS,
+            "hasImportedPocztexSMS": detail.hasImportedPocztexSMS,
             "needsCarrierSite": detail.needsCarrierSite,
             "facts": detail.facts.map { ["label": $0.label, "value": $0.value] },
             "timeline": zip(detail.timeline, record.parcel.events).map { history($0, event: $1, carrier: row.carrier) },

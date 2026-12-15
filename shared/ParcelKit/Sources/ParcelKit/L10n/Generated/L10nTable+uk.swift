@@ -716,6 +716,8 @@ Nie udało się przygotować pliku.
 Не вдалося підготувати файл.
 Nie udało się sprawdzić drzwiczek: %@
 Не вдалося перевірити дверцята: %@
+Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
+Не вдалося визначити ваше місцеперебування. Спробуйте ще раз або скористайтеся кодом отримання.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Не вдалося визначити місцеперебування. Спробуйте ще раз ближче до вікна або введіть адресу.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
@@ -1548,6 +1550,8 @@ Usunąć paczkę z listy?
 Видалити посилку зі списку?
 Usunąć wszystkie dane aplikacji?
 Видалити всі дані застосунку?
+Usuń dane z SMS-a
+Видалити дані з SMS
 Usuń kod QR
 Видалити QR-код
 Usuń numer
@@ -1628,6 +1632,10 @@ Więcej niż 3 integracje
 Понад 3 інтеграції
 Więcej numerów, integracji i zapisanych miejsc
 Більше номерів, інтеграцій і збережених місць
+Wklej SMS z Pocztexu
+Вставити SMS від Pocztex
+Wklej cały SMS z kodem odbioru tej paczki.
+Вставте повний текст SMS із кодом отримання цієї посилки.
 Wpisz kod z SMS-a
 Введіть код із SMS
 Wpisz numer przesyłki
@@ -1682,6 +1690,8 @@ Wyjmij paczkę i zamknij drzwiczki.
 Заберіть посилку й зачиніть дверцята.
 Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
 Заберіть посилку й зачиніть дверцята. Застосунок сам помітить, що комірку зачинено.
+Wyjmij wszystkie paczki i zamknij drzwiczki.
+Заберіть усі посилки й зачиніть дверцята.
 Wyloguj
 Вийти
 Wyloguj i usuń konto
@@ -1728,6 +1738,8 @@ Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw p
 Власна назва замінює назву відправника у списку та сповіщеннях. Залиште поле порожнім, щоб повернути стандартну.
 Włącz blokadę Multi Parcels
 Увімкнути блокування Multi Parcels
+Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
+У параметрах iPhone увімкніть «Точна локація» для Multi Parcels.
 Włącz powiadomienia
 Увімкнути сповіщення
 Włącz przypomnienia

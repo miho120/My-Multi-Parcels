@@ -716,6 +716,8 @@ Nie udało się przygotować pliku.
 Filen kunne ikke forberedes.
 Nie udało się sprawdzić drzwiczek: %@
 Lågen kunne ikke tjekkes: %@
+Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
+Din position kunne ikke bestemmes. Prøv igen, eller brug afhentningskoden.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Din position kunne ikke bestemmes. Prøv igen tættere på et vindue, eller indtast en adresse.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
@@ -1548,6 +1550,8 @@ Usunąć paczkę z listy?
 Vil du fjerne pakken fra listen?
 Usunąć wszystkie dane aplikacji?
 Vil du slette alle appens data?
+Usuń dane z SMS-a
+Fjern oplysninger fra SMS
 Usuń kod QR
 Fjern QR-kode
 Usuń numer
@@ -1628,6 +1632,10 @@ Więcej niż 3 integracje
 Flere end 3 integrationer
 Więcej numerów, integracji i zapisanych miejsc
 Flere numre, integrationer og gemte steder
+Wklej SMS z Pocztexu
+Indsæt SMS fra Pocztex
+Wklej cały SMS z kodem odbioru tej paczki.
+Indsæt hele SMS’en med afhentningskoden til denne pakke.
 Wpisz kod z SMS-a
 Indtast SMS-koden
 Wpisz numer przesyłki
@@ -1682,6 +1690,8 @@ Wyjmij paczkę i zamknij drzwiczki.
 Tag pakken ud, og luk lågen.
 Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
 Tag pakken ud, og luk lågen. Appen registrerer selv, at rummet er lukket.
+Wyjmij wszystkie paczki i zamknij drzwiczki.
+Tag alle pakkerne ud, og luk lågen.
 Wyloguj
 Log ud
 Wyloguj i usuń konto
@@ -1728,6 +1738,8 @@ Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw p
 Dit eget navn erstatter afsenderens navn på listen og i notifikationer. Lad feltet være tomt for at gå tilbage til standardnavnet.
 Włącz blokadę Multi Parcels
 Slå låsen i Multi Parcels til
+Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
+Slå ”Præcis lokalitet” til for Multi Parcels i indstillingerne på din iPhone.
 Włącz powiadomienia
 Slå notifikationer til
 Włącz przypomnienia

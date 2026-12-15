@@ -716,6 +716,8 @@ Nie udało się przygotować pliku.
 Impossible de préparer le fichier.
 Nie udało się sprawdzić drzwiczek: %@
 Impossible de vérifier la porte : %@
+Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
+Impossible de déterminer votre position. Réessayez ou utilisez le code de retrait.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Impossible de déterminer la position. Réessayez plus près d’une fenêtre ou saisissez l’adresse.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
@@ -1548,6 +1550,8 @@ Usunąć paczkę z listy?
 Supprimer le colis de la liste ?
 Usunąć wszystkie dane aplikacji?
 Supprimer toutes les données de l’app ?
+Usuń dane z SMS-a
+Supprimer les données du SMS
 Usuń kod QR
 Supprimer le code QR
 Usuń numer
@@ -1628,6 +1632,10 @@ Więcej niż 3 integracje
 Plus de 3 intégrations
 Więcej numerów, integracji i zapisanych miejsc
 Plus de numéros, d’intégrations et de lieux enregistrés
+Wklej SMS z Pocztexu
+Coller le SMS de Pocztex
+Wklej cały SMS z kodem odbioru tej paczki.
+Collez l’intégralité du SMS contenant le code de retrait de ce colis.
 Wpisz kod z SMS-a
 Saisissez le code SMS
 Wpisz numer przesyłki
@@ -1682,6 +1690,8 @@ Wyjmij paczkę i zamknij drzwiczki.
 Retirez le colis et refermez la porte.
 Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
 Retirez le colis et refermez la porte. L’app détectera automatiquement que le casier est fermé.
+Wyjmij wszystkie paczki i zamknij drzwiczki.
+Retirez tous les colis et refermez la porte.
 Wyloguj
 Déconnexion
 Wyloguj i usuń konto
@@ -1728,6 +1738,8 @@ Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw p
 Votre nom personnalisé remplace celui de l’expéditeur dans la liste et les notifications. Laissez vide pour revenir au nom par défaut.
 Włącz blokadę Multi Parcels
 Activer le verrouillage de Multi Parcels
+Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
+Dans les réglages de l’iPhone, activez « Position exacte » pour Multi Parcels.
 Włącz powiadomienia
 Activer les notifications
 Włącz przypomnienia

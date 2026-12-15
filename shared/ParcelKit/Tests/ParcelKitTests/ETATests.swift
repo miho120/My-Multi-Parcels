@@ -56,6 +56,26 @@ private func warsaw(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ mi
 }
 
 @Suite struct ETAEstimatorTests {
+    @Test func upsIntakeAbroadIsNotAnEstimateForDomesticTransit() {
+        let now = warsaw(2026, 12, 15, 9)
+        var parcel = Parcel(carrier: .ups, trackingNumber: "123", status: .inTransit)
+        parcel.shippedAt = warsaw(2026, 12, 11)
+        #expect(ETAEstimator.estimate(for: parcel, now: now) == nil)
+        parcel.isInternational = true
+        parcel.etaFrom = warsaw(2026, 12, 14)
+        #expect(ETAEstimator.estimate(for: parcel, now: now) == nil)
+        parcel.isInternational = false
+        #expect(ETAEstimator.estimate(for: parcel, now: now)?.source == .estimated)
+        parcel.isInternational = true
+        parcel.status = .outForDelivery
+        #expect(ETAEstimator.estimate(for: parcel, now: now)?.from == warsaw(2026, 12, 15))
+        parcel.status = .inTransit
+        parcel.etaFrom = warsaw(2026, 12, 18, 8, 30)
+        parcel.etaTo = warsaw(2026, 12, 18, 12, 30)
+        #expect(ETAEstimator.estimate(for: parcel, now: now) == ETAEstimate(
+            from: warsaw(2026, 12, 18, 8, 30), to: parcel.etaTo, source: .carrier, hasTime: true))
+    }
+
     private func parcel(_ carrier: Carrier, _ status: ParcelStatus) -> Parcel {
         Parcel(carrier: carrier, trackingNumber: "123", status: status)
     }

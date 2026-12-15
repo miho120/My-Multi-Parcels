@@ -716,6 +716,8 @@ Nie udało się przygotować pliku.
 Δεν ήταν δυνατή η προετοιμασία του αρχείου.
 Nie udało się sprawdzić drzwiczek: %@
 Δεν ήταν δυνατό να ελεγχθεί το πορτάκι: %@
+Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
+Δεν ήταν δυνατός ο εντοπισμός της θέσης σας. Δοκιμάστε ξανά ή χρησιμοποιήστε τον κωδικό παραλαβής.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Δεν ήταν δυνατός ο προσδιορισμός της θέσης. Δοκιμάστε ξανά πιο κοντά σε παράθυρο ή εισαγάγετε διεύθυνση.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
@@ -1548,6 +1550,8 @@ Usunąć paczkę z listy?
 Αφαίρεση δέματος από τη λίστα;
 Usunąć wszystkie dane aplikacji?
 Διαγραφή όλων των δεδομένων της εφαρμογής;
+Usuń dane z SMS-a
+Αφαίρεση στοιχείων SMS
 Usuń kod QR
 Αφαίρεση κωδικού QR
 Usuń numer
@@ -1628,6 +1632,10 @@ Więcej niż 3 integracje
 Πάνω από 3 διασυνδέσεις
 Więcej numerów, integracji i zapisanych miejsc
 Περισσότεροι αριθμοί, διασυνδέσεις και αποθηκευμένες τοποθεσίες
+Wklej SMS z Pocztexu
+Επικόλληση SMS από Pocztex
+Wklej cały SMS z kodem odbioru tej paczki.
+Επικολλήστε ολόκληρο το SMS με τον κωδικό παραλαβής για αυτό το δέμα.
 Wpisz kod z SMS-a
 Εισαγάγετε τον κωδικό SMS
 Wpisz numer przesyłki
@@ -1682,6 +1690,8 @@ Wyjmij paczkę i zamknij drzwiczki.
 Πάρτε το δέμα και κλείστε το πορτάκι.
 Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
 Πάρτε το δέμα και κλείστε το πορτάκι. Η εφαρμογή θα καταλάβει μόνη της ότι η θυρίδα έκλεισε.
+Wyjmij wszystkie paczki i zamknij drzwiczki.
+Πάρτε όλα τα δέματα και κλείστε το πορτάκι.
 Wyloguj
 Αποσύνδεση
 Wyloguj i usuń konto
@@ -1728,6 +1738,8 @@ Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw p
 Το δικό σας όνομα αντικαθιστά το όνομα του αποστολέα στη λίστα και στις γνωστοποιήσεις. Αφήστε το κενό για να επιστρέψετε στο προεπιλεγμένο.
 Włącz blokadę Multi Parcels
 Ενεργοποίηση κλειδώματος του Multi Parcels
+Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
+Στις ρυθμίσεις του iPhone, ενεργοποιήστε την επιλογή «Ακριβής τοποθεσία» για το Multi Parcels.
 Włącz powiadomienia
 Ενεργοποίηση γνωστοποιήσεων
 Włącz przypomnienia

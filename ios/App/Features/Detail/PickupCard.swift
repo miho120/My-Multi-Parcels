@@ -85,6 +85,50 @@ struct QRCodeView: View {
     }
 }
 
+private struct PocztexSMSControls: View {
+    @Environment(AppStore.self) private var store
+    let detail: ParcelDetailModel
+    @State private var invalidMessage = false
+
+    var body: some View {
+        if detail.hasImportedPocztexSMS {
+            Button {
+                store.setPocztexPickupSMS(detail.id, message: nil)
+            } label: {
+                Label(L("Usuń dane z SMS-a"), systemImage: "trash")
+                    .frame(minHeight: 44)
+            }
+            .font(DSFont.secondary)
+        } else {
+            VStack(alignment: .leading, spacing: 4) {
+                HStack {
+                    Text(L("Wklej SMS z Pocztexu"))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityHidden(true)
+                    Spacer()
+                    PasteButton(payloadType: String.self) { values in
+                        let message = values.count == 1 ? values[0] : ""
+                        DispatchQueue.main.async {
+                            invalidMessage = !store.setPocztexPickupSMS(detail.id, message: message)
+                        }
+                    }
+                    .labelStyle(.iconOnly)
+                    .buttonBorderShape(.capsule)
+                    .tint(DS.accentFill)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .accessibilityLabel(Text(L("Wklej SMS z Pocztexu")))
+                }
+                if invalidMessage {
+                    Text(L("Wklej cały SMS z kodem odbioru tej paczki."))
+                        .font(DSFont.secondary)
+                        .foregroundStyle(DS.text2)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+    }
+}
+
 /// Odbiór albo nadanie: kod, QR, punkt, termin i nawigacja — na jednej wyniesionej powierzchni.
 struct PickupCard: View {
     @Environment(AppStore.self) private var store
@@ -149,6 +193,10 @@ struct PickupCard: View {
             }
             if detail.orlenLocker {
                 orlenPickup
+            }
+            if detail.canImportPocztexSMS || detail.hasImportedPocztexSMS {
+                PocztexSMSControls(detail: detail)
+                    .id(detail.id)
             }
             if detail.canMarkPickedUp {
                 VStack(alignment: .leading, spacing: 4) {

@@ -200,6 +200,42 @@ struct BridgeTests {
         #expect(result.string("code") == row.string("code"))
     }
 
+    @Test func pocztexSMSRequiresTheRightParcelAndExplicitRemoval() async throws {
+        let client = Client()
+        try await client.send("init")
+        let parcel = SharedParcel(carrier: .pocztex, number: "PX0000000001", status: .readyForPickup,
+                                  pickupPoint: PickupPoint(name: "123456"), sharedAt: Date())
+        let file = String(decoding: try ParcelShareCodec.encode(parcel), as: UTF8.self)
+        let added = try await client.send("importParcel", ["text": file])
+        let initial = try #require(added.rows("parcels").first)
+        #expect(initial.bool("canImportPocztexSMS") && !initial.bool("hasImportedPocztexSMS"))
+        #expect(initial["code"] == nil && initial["point"] == nil)
+
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withFullDate]
+        let date = formatter.string(from: Date().addingTimeInterval(3 * 86400))
+        let sms = "Przesylka \(parcel.number) czeka w Sklep Test ul. Przykładowa 1 Miasto do \(date) Kod Odbioru: 001234"
+        let wrong = sms.replacingOccurrences(of: parcel.number, with: "PX0000000002")
+        let rejected = try await client.send("pocztexPickupSMS", ["id": parcel.id, "message": wrong], expectsError: true)
+        #expect(rejected.rows("parcels").first?["code"] == nil)
+        let imported = try await client.send("pocztexPickupSMS", ["id": parcel.id, "message": sms])
+        #expect(imported.string("resultID") == parcel.id)
+        let row = try #require(imported.rows("parcels").first)
+        #expect(!row.bool("canImportPocztexSMS") && row.bool("hasImportedPocztexSMS"))
+        #expect(row.string("code") == "001234" && row.string("point") == "Sklep Test")
+        #expect(row.string("address") == "ul. Przykładowa 1 Miasto")
+
+        let restored = Client()
+        try await restored.send("init", ["state": imported.string("state")])
+        try await restored.send("pocztexPickupSMS", ["id": parcel.id, "remove": true, "message": sms], expectsError: true)
+        let missing = try await restored.send("pocztexPickupSMS", ["id": parcel.id], expectsError: true)
+        #expect(missing.rows("parcels").first?.string("code") == "001234")
+        let removed = try await restored.send("pocztexPickupSMS", ["id": parcel.id, "remove": true])
+        let result = try #require(removed.rows("parcels").first)
+        #expect(result.bool("canImportPocztexSMS") && !result.bool("hasImportedPocztexSMS"))
+        #expect(result["code"] == nil && result["point"] == nil && result["address"] == nil)
+    }
+
     @Test func manualPickupKeepsTheCarrierStatusAndDisablesCollectionUntilUndo() async throws {
         let client = Client()
         try await client.send("init")

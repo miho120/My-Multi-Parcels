@@ -716,6 +716,8 @@ Nie udało się przygotować pliku.
 Datoteku nije moguće pripremiti.
 Nie udało się sprawdzić drzwiczek: %@
 Vratašca nije moguće provjeriti: %@
+Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
+Nije moguće odrediti vašu lokaciju. Pokušajte ponovno ili upotrijebite kôd za preuzimanje.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Položaj nije moguće odrediti. Pokušajte ponovno bliže prozoru ili unesite adresu.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
@@ -1548,6 +1550,8 @@ Usunąć paczkę z listy?
 Ukloniti paket s popisa?
 Usunąć wszystkie dane aplikacji?
 Obrisati sve podatke aplikacije?
+Usuń dane z SMS-a
+Ukloni podatke iz SMS-a
 Usuń kod QR
 Ukloni QR kôd
 Usuń numer
@@ -1628,6 +1632,10 @@ Więcej niż 3 integracje
 Više od 3 integracije
 Więcej numerów, integracji i zapisanych miejsc
 Više brojeva, integracija i spremljenih mjesta
+Wklej SMS z Pocztexu
+Zalijepi SMS od Pocztexa
+Wklej cały SMS z kodem odbioru tej paczki.
+Zalijepite cijeli SMS s kodom za preuzimanje ovog paketa.
 Wpisz kod z SMS-a
 Unesite kôd iz SMS-a
 Wpisz numer przesyłki
@@ -1682,6 +1690,8 @@ Wyjmij paczkę i zamknij drzwiczki.
 Izvadite paket i zatvorite vratašca.
 Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
 Izvadite paket i zatvorite vratašca. Aplikacija će sama primijetiti da je pretinac zatvoren.
+Wyjmij wszystkie paczki i zamknij drzwiczki.
+Izvadite sve pakete i zatvorite vratašca.
 Wyloguj
 Odjavi se
 Wyloguj i usuń konto
@@ -1728,6 +1738,8 @@ Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw p
 Vlastiti naziv zamjenjuje naziv pošiljatelja na popisu i u obavijestima. Ostavite prazno za povratak na zadani.
 Włącz blokadę Multi Parcels
 Uključite zaključavanje za Multi Parcels
+Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
+U postavkama iPhonea uključite opciju „Točna lokacija” za Multi Parcels.
 Włącz powiadomienia
 Uključi obavijesti
 Włącz przypomnienia

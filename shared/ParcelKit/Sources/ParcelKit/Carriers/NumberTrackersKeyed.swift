@@ -102,9 +102,36 @@ public struct DHLUnifiedNumberTracker: NumberTracker {
 
 // MARK: - UPS
 
-/// UPS potrafi zwrócić typ X także po zakończeniu odprawy. Sprawdzamy całe komunikaty,
-/// bo zdanie o opóźnieniu też może zawierać słowa „w drodze”.
+/// Wspólne reguły dla oficjalnego API i strony UPS.
 enum UPSTracking {
+    /// „20260414” → rok, miesiąc, dzień. Calendar bez walidacji przesuwa 31 lutego na marzec.
+    static func compactDay(_ text: String?) -> (year: Int, month: Int, day: Int)? {
+        let digits = Array((text ?? "").filter { $0.isASCII && $0.isNumber })
+        guard digits.count == 8,
+              let year = Int(String(digits[0..<4])), let month = Int(String(digits[4..<6])), let day = Int(String(digits[6..<8])),
+              year >= 2000, DateComponents(year: year, month: month, day: day).isValidDate(in: TolerantDate.warsawCalendar)
+        else { return nil }
+        return (year, month, day)
+    }
+
+    /// UPS podaje kraje w adresach, a niekoniecznie przy skanach (np. paczka jeszcze nie opuściła kraju).
+    static func applyRoute(from origin: JSONValue, to destination: JSONValue, parcel: inout Parcel) {
+        func country(_ address: JSONValue) -> String? {
+            let value = address["countryCode"].text ?? address.at("address.countryCode").text
+                ?? address["country"].text ?? address.at("address.country").text
+            guard let code = value?.uppercased(), code.count == 2,
+                  Locale.Region.isoRegions.contains(where: { $0.identifier == code }) else { return nil }
+            return code
+        }
+        parcel.originPlace = origin["city"].text ?? origin.at("address.city").text
+        parcel.destinationPlace = destination["city"].text ?? destination.at("address.city").text
+        if let from = country(origin), let to = country(destination) {
+            parcel.isInternational = from != to
+        }
+    }
+
+    /// UPS potrafi zwrócić typ X także po zakończeniu odprawy. Sprawdzamy całe komunikaty,
+    /// bo zdanie o opóźnieniu też może zawierać słowa „w drodze”.
     static func confirmsTransit(_ text: String?) -> Bool {
         guard let text = text?.nilIfBlank else { return false }
         switch StatusNormalizer.fold(text).trimmingCharacters(in: CharacterSet(charactersIn: ".")) {
@@ -230,33 +257,46 @@ public struct UPSNumberTracker: NumberTracker {
             ?? TrackerSupport.currentEvent(of: parcel.events).flatMap { typeByEvent[$0] }
             ?? current["code"].text
 
-        // `deliveryDate[]`: typ DEL to faktyczne doręczenie, pozostałe (SDD, RDD…) to termin planowany.
-        let deliveryTime = package["deliveryTime"]
-        let timeIsActual = deliveryTime["type"].text?.uppercased() == "DEL"
-        for entry in package["deliveryDate"].array {
-            guard let day = entry["date"].string?.nilIfBlank else { continue }
-            if entry["type"].text?.uppercased() == "DEL" {
-                parcel.deliveredAt = TolerantDate.parseCompact(day, time: timeIsActual ? deliveryTime["endTime"].string : nil)
-            } else if parcel.etaFrom == nil {
-                let start = timeIsActual ? nil : deliveryTime["startTime"].string?.nilIfBlank
-                let end = timeIsActual ? nil : deliveryTime["endTime"].string?.nilIfBlank
-                parcel.etaFrom = TolerantDate.parseCompact(day, time: start)
-                if let end {
-                    parcel.etaTo = TolerantDate.parseCompact(day, time: end)
-                }
-            }
-        }
-
-        for address in package["packageAddress"].array {
-            let city = address.at("address.city").text
-            switch address["type"].text?.uppercased() {
-            case "ORIGIN": parcel.originPlace = city
-            case "DESTINATION": parcel.destinationPlace = city
-            default: break
-            }
-        }
+        applySchedule(package, to: &parcel)
+        let addresses = package["packageAddress"].array
+        let origin = addresses.first { $0["type"].text?.uppercased() == "ORIGIN" } ?? .null
+        let destination = addresses.first { $0["type"].text?.uppercased() == "DESTINATION" } ?? .null
+        UPSTracking.applyRoute(from: origin, to: destination, parcel: &parcel)
         parcel.finalize()
         return parcel
+    }
+
+    private static func applySchedule(_ package: JSONValue, to parcel: inout Parcel) {
+        let dates = package["deliveryDate"].array
+        func deliveryDate(_ type: String) -> String? {
+            dates.first { entry in
+                entry["type"].text?.uppercased() == type && UPSTracking.compactDay(entry["date"].text) != nil
+            }?["date"].text
+        }
+        let deliveryTime = package["deliveryTime"]
+        let type = deliveryTime["type"].text?.uppercased()
+        func time(_ key: String) -> String? {
+            guard let value = deliveryTime[key].text, [4, 6].contains(value.count), value.allSatisfy(\.isNumber),
+                  let hour = Int(value.prefix(2)), let minute = Int(value.dropFirst(2).prefix(2)),
+                  let second = value.count == 6 ? Int(value.suffix(2)) : 0,
+                  hour < 24, minute < 60, second < 60 else { return nil }
+            return value
+        }
+        if let day = deliveryDate("DEL") {
+            parcel.deliveredAt = TolerantDate.parseCompact(day, time: type == "DEL" ? time("endTime") : nil)
+            return
+        }
+        // Po zmianie planu RDD zastępuje SDD niezależnie od kolejności w odpowiedzi.
+        guard !parcel.status.isTerminal, parcel.status != .readyForPickup,
+              let day = deliveryDate("RDD") ?? deliveryDate("SDD") else { return }
+        // EOD oznacza tylko dzień. Nie twórz przedziału od północy do podanej godziny.
+        parcel.etaFrom = TolerantDate.parseCompact(day, time: type == "CMT" ? time("endTime") : nil)
+        if type != "DEL", type != "EOD", type != "CMT", let start = time("startTime"), let end = time("endTime"),
+           let from = TolerantDate.parseCompact(day, time: start),
+           let to = TolerantDate.parseCompact(day, time: end), from < to {
+            parcel.etaFrom = from
+            parcel.etaTo = to
+        }
     }
 }
 

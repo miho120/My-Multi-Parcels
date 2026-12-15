@@ -780,6 +780,7 @@ private let noKeys = APIKeys()
         #expect(parcel.statusText == "Wydano do doręczenia")
         #expect(parcel.originPlace == "KOELN")
         #expect(parcel.destinationPlace == "KRAKOW")
+        #expect(parcel.isInternational == true)
         // Planowany termin (SDD) z oknem godzinowym.
         #expect(parcel.etaFrom == instant("2026-11-21T09:00:00Z"))
         #expect(parcel.etaTo == instant("2026-11-21T13:00:00Z"))
@@ -808,6 +809,33 @@ private let noKeys = APIKeys()
         #expect(parcel.etaTo == nil)
         #expect(parcel.events.map(\.status) == [.delivered, .exception])
         #expect(parcel.originPlace == nil)
+    }
+
+    @Test func rescheduledDateOverridesEarlierScheduleAndUsesSummerTime() throws {
+        let json = try JSONValue.parse(#"""
+        {"trackResponse":{"shipment":[{"package":[{
+          "currentStatus":{"type":"I"},
+          "deliveryDate":[{"type":"SDD","date":"20260713"},{"type":"RDD","date":"20260715"}],
+          "deliveryTime":{"type":"EDW","startTime":"083000","endTime":"123000"}
+        }]}]}}
+        """#)
+        let parcel = try #require(UPSNumberTracker.parcel(from: json, number: "DEMO"))
+        #expect(parcel.isInternational == nil)
+        #expect(parcel.etaFrom == instant("2026-07-15T08:30:00+02:00"))
+        #expect(parcel.etaTo == instant("2026-07-15T12:30:00+02:00"))
+    }
+
+    @Test func endOfDayDoesNotStartDeliveryWindowAtMidnight() throws {
+        let json = try JSONValue.parse(#"""
+        {"trackResponse":{"shipment":[{"package":[{
+          "currentStatus":{"type":"I"},
+          "deliveryDate":[{"type":"RDD","date":"20260231"},{"type":"SDD","date":"20260227"}],
+          "deliveryTime":{"type":"EOD","endTime":"235900"}
+        }]}]}}
+        """#)
+        let parcel = try #require(UPSNumberTracker.parcel(from: json, number: "DEMO"))
+        #expect(parcel.etaFrom == instant("2026-02-27T00:00:00+01:00"))
+        #expect(parcel.etaTo == nil)
     }
 
     @Test func explicitCustomsClearanceCorrectsGenericExceptionInAPI() throws {

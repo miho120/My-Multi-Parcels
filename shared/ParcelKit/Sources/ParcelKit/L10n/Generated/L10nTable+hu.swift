@@ -716,6 +716,8 @@ Nie udało się przygotować pliku.
 Nem sikerült előkészíteni a fájlt.
 Nie udało się sprawdzić drzwiczek: %@
 Nem sikerült ellenőrizni az ajtót: %@
+Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
+Nem sikerült meghatározni a helyzetét. Próbálja újra, vagy használja az átvételi kódot.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Nem sikerült meghatározni a helyzetet. Próbálja újra ablakhoz közelebb, vagy írja be a címet.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
@@ -1548,6 +1550,8 @@ Usunąć paczkę z listy?
 Eltávolítja a csomagot a listáról?
 Usunąć wszystkie dane aplikacji?
 Törli az app összes adatát?
+Usuń dane z SMS-a
+SMS-adatok eltávolítása
 Usuń kod QR
 QR-kód eltávolítása
 Usuń numer
@@ -1628,6 +1632,10 @@ Więcej niż 3 integracje
 Több mint 3 integráció
 Więcej numerów, integracji i zapisanych miejsc
 Több telefonszám, integráció és mentett hely
+Wklej SMS z Pocztexu
+Pocztex-SMS beillesztése
+Wklej cały SMS z kodem odbioru tej paczki.
+Illessze be a csomag átvételi kódját tartalmazó teljes SMS-t.
 Wpisz kod z SMS-a
 Írja be az SMS-kódot
 Wpisz numer przesyłki
@@ -1682,6 +1690,8 @@ Wyjmij paczkę i zamknij drzwiczki.
 Vegye ki a csomagot, és csukja be az ajtót.
 Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
 Vegye ki a csomagot, és csukja be az ajtót. Az app magától észleli, hogy a rekesz zárva van.
+Wyjmij wszystkie paczki i zamknij drzwiczki.
+Vegye ki az összes csomagot, és csukja be az ajtót.
 Wyloguj
 Kijelentkezés
 Wyloguj i usuń konto
@@ -1728,6 +1738,8 @@ Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw p
 A saját név a feladó neve helyett jelenik meg a listán és az értesítésekben. Hagyja üresen, ha vissza szeretne térni az alapértelmezetthez.
 Włącz blokadę Multi Parcels
 A Multi Parcels appzárának bekapcsolása
+Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
+Az iPhone beállításaiban kapcsolja be a „Pontos helyzet” funkciót a Multi Parcels apphoz.
 Włącz powiadomienia
 Értesítések bekapcsolása
 Włącz przypomnienia

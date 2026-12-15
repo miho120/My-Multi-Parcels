@@ -215,6 +215,8 @@ public struct ParcelDetailModel: Sendable, Equatable {
     /// Dla tego automatu ORLEN Paczki można przejść do aplikacji przewoźnika.
     public var orlenLocker: Bool = false
     public var hasImportedPickupQR: Bool = false
+    public var canImportPocztexSMS: Bool = false
+    public var hasImportedPocztexSMS: Bool = false
     public var isPickupPending: Bool = false
     public var canMarkPickedUp: Bool = false
     public var canResolveProblem: Bool = false
@@ -246,10 +248,8 @@ public enum DetailBuilder {
             summary = [name, row.timeText].compactMap { $0 }.joined(separator: " · ")
         } else if let eta = row.eta {
             let prefix = eta.isEstimated ? L("Szacowana dostawa") : L("Planowana dostawa")
-            var text = formatter.etaText(ETAEstimate(from: eta.from, to: eta.to, source: .carrier, hasTime: eta.hasTime), now: now)
-            if formatter.dayOffset(of: eta.from, from: now) > 2 || formatter.dayOffset(of: eta.from, from: now) < -1 {
-                text = formatter.fullDate(eta.from)
-            }
+            let text = formatter.etaText(ETAEstimate(from: eta.from, to: eta.to, source: .carrier, hasTime: eta.hasTime),
+                                         now: now, fullDateWhenDistant: true)
             summary = "\(prefix): \(text)"
             summaryCaption = prefix
             summaryValue = text
@@ -352,6 +352,8 @@ public enum DetailBuilder {
             notificationsEffective: NotificationPolicy.isEnabled(override: override, profiles: profiles, settings: settings),
             orlenLocker: tracked.canUseOrlenApp,
             hasImportedPickupQR: imported != nil,
+            canImportPocztexSMS: tracked.canImportPocztexSMS,
+            hasImportedPocztexSMS: tracked.isWaitingForPickup && tracked.importedPocztexPickup != nil,
             isPickupPending: row.isPickupPending,
             canMarkPickedUp: row.canMarkPickedUp,
             canResolveProblem: row.canResolveProblem,

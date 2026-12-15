@@ -200,20 +200,47 @@ public struct PocztexProvider: WebLoginProvider {
         let response = try await get("/tracking/\(FormEncoding.escape(id))/details", context)
         guard response.isSuccess else { return nil }
         let detail = response.jsonOrNull
-        return detail.object?.isEmpty == false ? item.merging(detail) : nil
+        guard detail.object?.isEmpty == false else { return nil }
+        if let listed = Self.trackingNumber(item), let detailed = Self.trackingNumber(detail),
+           Parcel.normalizeNumber(listed) != Parcel.normalizeNumber(detailed) { return nil }
+
+        var merged = item.merging(detail).object ?? [:]
+        // Sam kod stanu w szczegółach musi zastąpić poprzedni opis z listy. Po odbiorze
+        // spóźniona odpowiedź o oczekiwaniu nie może ponownie pokazać PIN-u.
+        let before = Self.normalize(Self.statusCandidates(item))
+        let after = Self.normalize(Self.statusCandidates(detail))
+        if after != .unknown, after != before {
+            let source = before.isTerminal ? item : detail
+            for key in ["status", "state", "stateCode", "statusName", "statusText", "statusLabel", "statusDescription", "statusCode"] {
+                merged[key] = source.object?[key]
+            }
+        }
+        if Self.isOutgoing(item) { merged["direction"] = item["direction"] }
+        // Na liście bywa nazwa lub adres, a w szczegółach tylko identyfikator punktu.
+        for key in ["pickupLocation", "pickupPoint"] where Self.pointID(detail[key]) == Self.pointID(item[key]) {
+            if item[key].object != nil, detail[key].object != nil {
+                merged[key] = item[key].merging(detail[key])
+            } else if Self.pointID(detail[key]) != nil, item[key].object != nil {
+                merged[key] = item[key]
+            }
+        }
+        return .object(merged)
     }
 
     /// Paczka nadana z tego konta (a nie do niego adresowana) — tylko gdy pole `direction` mówi to wprost.
     static func isOutgoing(_ json: JSONValue) -> Bool {
         guard let direction = json["direction"].text?.uppercased() else { return false }
-        return ["OUT", "SENT", "NADAN"].contains { direction.contains($0) }
+        return ["OUT", "SENT", "SENDER", "NADAN", "WYSŁAN", "WYSLAN"].contains { direction.contains($0) }
     }
 
     // MARK: Mapowanie
 
+    private static func trackingNumber(_ json: JSONValue) -> String? {
+        text(json, "trackingId", "trackingID", "trackingNumber", "trackingNo", "parcelNumber", "consignmentNumber", "shipmentNumber", "number")
+    }
+
     static func parcel(from json: JSONValue) -> Parcel? {
-        guard let number = text(json, "trackingId", "trackingNumber", "trackingNo", "parcelNumber", "consignmentNumber",
-                                "shipmentNumber", "number", "id") else { return nil }
+        guard let number = trackingNumber(json) ?? json["id"].text else { return nil }
         let candidates = statusCandidates(json)
         let status = normalize(candidates)
 
@@ -230,10 +257,16 @@ public struct PocztexProvider: WebLoginProvider {
         parcel.statusChangedAt = json["stateDate"].date
         parcel.archivedByCarrier = json["archived"].bool == true
 
-        if let point = pickupPoint(json["pickupLocation"]) {
+        if status == .readyForPickup, !parcel.isOutgoing, !parcel.archivedByCarrier {
+            parcel.pickupCode = pickupCode(json)
+        }
+        if let point = pickupPoint(json) {
             parcel.pickupPoint = point
             parcel.deliveryMethod = .pickupPoint
             parcel.destinationPlace = point.city
+        } else if pointID(json["pickupLocation"]) != nil || pointID(json["pickupPoint"]) != nil {
+            // Samo ID określa sposób dostawy, ale nie wystarczy do nawigacji.
+            parcel.deliveryMethod = .pickupPoint
         }
         // `pickupDate` przy paczce czekającej na odbiór to termin odbioru — o ile jest późniejszy niż awizo.
         if status == .readyForPickup, let pickupDate = json["pickupDate"].date,
@@ -278,17 +311,56 @@ public struct PocztexProvider: WebLoginProvider {
         return TrackingEvent(date: entry["date"].date, code: code, title: title, status: status == .unknown ? nil : status)
     }
 
-    /// `pickupLocation` bywa samym napisem albo obiektem `{name, address, street, city}`.
-    static func pickupPoint(_ value: JSONValue) -> PickupPoint? {
-        if value.object == nil {
-            return value.text.map { PickupPoint(name: $0) }
+    /// Odczytujemy wyłącznie jawne pola kodu odbioru z konta. Sześciocyfrowy
+    /// identyfikator punktu może wyglądać tak samo jak PIN.
+    private static func pickupCode(_ json: JSONValue) -> String? {
+        for key in ["pickupCode", "pickupCode.code", "pickupPin", "pickUpCode", "pickup.pin", "pickup.code",
+                    "pickupLocation.pickupCode", "pickupLocation.pickupPin", "pickupPoint.pickupCode", "pickupPoint.pickupPin", "pin"] {
+            if let value = json.at(key).text, value.utf8.count == 6, value.utf8.allSatisfy({ (48...57).contains($0) }) {
+                return value
+            }
         }
-        let point = PickupPoint(
-            name: value["name"].text,
-            street: text(value, "street", "address", "address.street"),
-            postalCode: text(value, "postalCode", "postCode", "zipCode", "address.postalCode"),
-            city: text(value, "city", "address.city")
-        )
+        return nil
+    }
+
+    private static func pointID(_ value: JSONValue) -> String? {
+        if let id = text(value, "id", "code") { return id }
+        guard let number = value.text ?? value["name"].text, number.allSatisfy(\.isNumber) else { return nil }
+        return number
+    }
+
+    /// `pickupLocation` może być identyfikatorem, napisem lub obiektem z adresem.
+    private static func pickupPoint(_ json: JSONValue) -> PickupPoint? {
+        func readable(_ value: JSONValue) -> String? {
+            guard case .string(let label) = value, label.contains(where: \.isLetter) else { return nil }
+            return label.nilIfBlank
+        }
+        let locations = [json["pickupLocation"], json["pickupPoint"]]
+        let names = locations.flatMap { [$0["name"], $0] } + [json["pickupLocationName"], json["pickupPointName"]]
+        var point = PickupPoint(name: names.compactMap(readable).first)
+        let extraAddresses = [json["pickupAddress"], json["pickupLocationAddress"], json["pickupPointAddress"]]
+        let addresses = locations.flatMap { [$0, $0["address"]] } + extraAddresses
+        for address in addresses {
+            if point.street == nil, var street = readable(address["street"]) {
+                if let number = text(address, "houseNumber", "buildingNumber", "streetNumber"), !street.hasSuffix(" " + number) {
+                    street += " " + number
+                }
+                point.street = street
+            }
+            point.postalCode = point.postalCode ?? text(address, "postalCode", "postCode", "zipCode")
+            point.city = point.city ?? readable(address["city"])
+            if point.location == nil, let latitude = address.first("latitude", "location.latitude").double,
+               let longitude = address.first("longitude", "location.longitude").double {
+                let coordinate = GeoPoint(latitude: latitude, longitude: longitude)
+                if coordinate.isValid { point.location = coordinate }
+            }
+        }
+        if point.street == nil {
+            let lines = locations.map { $0["address"] } + extraAddresses + [json["pickupStreet"]]
+            point.street = lines.compactMap(readable).first
+        }
+        point.city = point.city ?? readable(json["pickupCity"])
+        point.postalCode = point.postalCode ?? json["pickupPostalCode"].text
         return point.isEmpty ? nil : point
     }
 

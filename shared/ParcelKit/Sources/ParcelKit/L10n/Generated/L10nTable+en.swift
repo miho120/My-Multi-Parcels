@@ -716,6 +716,8 @@ Nie udało się przygotować pliku.
 Couldn’t prepare the file.
 Nie udało się sprawdzić drzwiczek: %@
 Couldn’t check the door: %@
+Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
+Couldn’t get your location. Try again or use the pickup code.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Couldn’t determine your position. Try again closer to a window or enter an address.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
@@ -1548,6 +1550,8 @@ Usunąć paczkę z listy?
 Remove parcel from the list?
 Usunąć wszystkie dane aplikacji?
 Delete all app data?
+Usuń dane z SMS-a
+Remove SMS details
 Usuń kod QR
 Remove QR code
 Usuń numer
@@ -1628,6 +1632,10 @@ Więcej niż 3 integracje
 More than 3 integrations
 Więcej numerów, integracji i zapisanych miejsc
 More phone numbers, integrations and saved places
+Wklej SMS z Pocztexu
+Paste Pocztex SMS
+Wklej cały SMS z kodem odbioru tej paczki.
+Paste the full SMS with the pickup code for this parcel.
 Wpisz kod z SMS-a
 Enter the SMS code
 Wpisz numer przesyłki
@@ -1682,6 +1690,8 @@ Wyjmij paczkę i zamknij drzwiczki.
 Take out your parcel and close the door.
 Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
 Take out your parcel and close the door. The app will notice when the compartment is closed.
+Wyjmij wszystkie paczki i zamknij drzwiczki.
+Take all parcels and close the door.
 Wyloguj
 Log out
 Wyloguj i usuń konto
@@ -1728,6 +1738,8 @@ Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw p
 Your own name replaces the sender’s name in the list and in notifications. Leave it empty to go back to the default.
 Włącz blokadę Multi Parcels
 Turn on the Multi Parcels lock
+Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
+Turn on Precise Location for Multi Parcels in iPhone settings.
 Włącz powiadomienia
 Turn on notifications
 Włącz przypomnienia

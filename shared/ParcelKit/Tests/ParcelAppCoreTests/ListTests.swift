@@ -87,6 +87,23 @@ import ParcelKit
                   accounts: accounts, prefs: prefs, searchText: search, now: testNow, calendar: testCalendar)
     }
 
+    @Test func internationalUPSWindowAppearsInListAndFullDeliveryDate() throws {
+        var parcel = makeParcel(.ups, "DEMO", .inTransit)
+        parcel.isInternational = true
+        parcel.etaFrom = warsaw(2026, 12, 11, 8, 30)
+        parcel.etaTo = warsaw(2026, 12, 11, 12, 30)
+        let tracked = track(parcel, manual: true)
+        var data = ListInput(parcels: [tracked], now: testNow, calendar: testCalendar)
+        data.settings.showETALabel = true
+        let row = try #require(ListOrganizer.organize(data).rows.first)
+        #expect(row.etaLabel == "Pt., 11 gru 08:30–12:30")
+        #expect(row.timeText == row.etaLabel)
+        let detail = DetailBuilder.make(tracked: tracked, override: nil, profiles: [], settings: data.settings,
+                                        canAutoTrack: true, now: testNow, calendar: testCalendar)
+        #expect(detail.summaryCaption == "Planowana dostawa")
+        #expect(detail.summaryValue == "piątek, 11 grudnia 2026 08:30–12:30")
+    }
+
     @Test func recipientsOnOnePhoneAreOptionalAndSearchable() throws {
         var data = input()
         var first = makeParcel(.inpost, "111", .readyForPickup, sender: "Sklep")

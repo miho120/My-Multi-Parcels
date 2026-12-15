@@ -83,6 +83,15 @@ extension AndroidSession {
         case "assign": store.assignManualParcel(id, toProfile: store.profile(args.string("profileID"))?.id)
         case "rename": store.rename(id, to: name)
         case "hide": store.setHidden(id, args.bool("hidden"))
+        case "pocztexPickupSMS":
+            let remove = args.bool("remove")
+            let message = args["message"] as? String
+            guard remove ? args["message"] == nil : (message != nil && args["remove"] == nil),
+                  store.setPocztexPickupSMS(id, message: message) else {
+                output["error"] = L("Wklej cały SMS z kodem odbioru tej paczki.")
+                break
+            }
+            output["resultID"] = id
         case "orlenPickupQR":
             guard args["payload"] == nil || args["payload"] is String,
                   store.setOrlenPickupQR(id, payload: args["payload"] as? String) else {

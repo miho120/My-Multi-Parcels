@@ -4,6 +4,7 @@
 package pl.homelabs.multiparcels
 
 import android.Manifest
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -112,7 +113,7 @@ internal fun ParcelDetails(vm: ParcelViewModel, parcel: JSONObject, close: () ->
             if (pending) item("pickupPending") { ParcelMarkAction(vm, parcel, ParcelMark.Collection) }
             if (!pending) item("summary") {
                 val hasPickupCard = code.isNotBlank() || qr.isNotBlank() || parcel.has("point") || parcel.has("address") ||
-                    parcel.has("lat") || parcel.optBoolean("orlenLocker")
+                    parcel.has("lat") || parcel.optBoolean("orlenLocker") || parcel.hasPocztexSMSAction
                 if (hasPickupCard) {
                     PickupCard(parcel, vm, onExpand = { fullCode = true }, onOpen = { locker = true })
                 } else parcel.optString("summary").takeIf { it.isNotBlank() }?.let {
@@ -301,6 +302,42 @@ private fun ParcelMarkAction(
     } else button()
 }
 
+private val JSONObject.hasPocztexSMSAction: Boolean
+    get() = optBoolean("canImportPocztexSMS") || optBoolean("hasImportedPocztexSMS")
+
+// Read plain text only on a deliberate paste. Never resolve a clipboard URI or keep the SMS in UI state.
+private fun Context.pastedMessage(): String? = try {
+    val clip = getSystemService(ClipboardManager::class.java)?.primaryClip
+    clip?.takeIf { it.itemCount == 1 }?.getItemAt(0)?.text?.toString()
+} catch (_: SecurityException) {
+    null
+}
+
+@Composable
+internal fun PocztexSMSAction(
+    imported: Boolean, enabled: Boolean, readMessage: () -> String?,
+    onPaste: (String) -> Unit, onError: (String) -> Unit, onRemove: () -> Unit
+) {
+    if (imported) {
+        TextButton(onClick = onRemove, enabled = enabled, modifier = Modifier.testTag("pocztexRemoveSMS")) {
+            Icon(Icons.Default.DeleteOutline, null, Modifier.size(18.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(t("Usuń dane z SMS-a", "Remove SMS details"))
+        }
+    } else {
+        FilledTonalButton(onClick = {
+            val text = readMessage()
+            if (text.isNullOrBlank()) {
+                onError(t("Wklej cały SMS z kodem odbioru tej paczki.", "Paste the full SMS with the pickup code for this parcel."))
+            } else onPaste(text)
+        }, enabled = enabled, modifier = Modifier.fillMaxWidth().testTag("pocztexPasteSMS")) {
+            Icon(Icons.Default.ContentPaste, null, Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(t("Wklej SMS z Pocztexu", "Paste Pocztex SMS"))
+        }
+    }
+}
+
 @Composable
 private fun PickupCard(parcel: JSONObject, vm: ParcelViewModel, onExpand: () -> Unit, onOpen: () -> Unit) {
     val code = parcel.optString("code")
@@ -352,6 +389,16 @@ private fun PickupCard(parcel: JSONObject, vm: ParcelViewModel, onExpand: () -> 
                 }
             }
             if (parcel.optBoolean("orlenLocker")) OrlenQRAction(vm, parcel)
+            if (parcel.hasPocztexSMSAction) {
+                val id = parcel.getString("id")
+                PocztexSMSAction(
+                    imported = parcel.optBoolean("hasImportedPocztexSMS"), enabled = !vm.busy,
+                    readMessage = { context.pastedMessage() },
+                    onPaste = { vm.send("pocztexPickupSMS", "id" to id, "message" to it) },
+                    onError = vm::message,
+                    onRemove = { vm.send("pocztexPickupSMS", "id" to id, "remove" to true) }
+                )
+            }
             val time = parcel.optString("deadlineText").ifEmpty { parcel.optString("timeText") }
             if (time.isNotBlank()) Column(Modifier.fillMaxWidth()) {
                 if (parcel.has("deadlineText")) {

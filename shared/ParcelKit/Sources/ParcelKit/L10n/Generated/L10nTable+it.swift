@@ -716,6 +716,8 @@ Nie udało się przygotować pliku.
 Impossibile preparare il file.
 Nie udało się sprawdzić drzwiczek: %@
 Impossibile controllare lo sportello: %@
+Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
+Impossibile determinare la tua posizione. Riprova o usa il codice di ritiro.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Impossibile determinare la posizione. Riprova più vicino a una finestra oppure inserisci l’indirizzo.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
@@ -1548,6 +1550,8 @@ Usunąć paczkę z listy?
 Rimuovere il pacco dall’elenco?
 Usunąć wszystkie dane aplikacji?
 Eliminare tutti i dati dell’app?
+Usuń dane z SMS-a
+Rimuovi dati dell’SMS
 Usuń kod QR
 Rimuovi codice QR
 Usuń numer
@@ -1628,6 +1632,10 @@ Więcej niż 3 integracje
 Più di 3 integrazioni
 Więcej numerów, integracji i zapisanych miejsc
 Più numeri, integrazioni e luoghi salvati
+Wklej SMS z Pocztexu
+Incolla SMS di Pocztex
+Wklej cały SMS z kodem odbioru tej paczki.
+Incolla tutto l’SMS con il codice di ritiro di questo pacco.
 Wpisz kod z SMS-a
 Inserisci il codice SMS
 Wpisz numer przesyłki
@@ -1682,6 +1690,8 @@ Wyjmij paczkę i zamknij drzwiczki.
 Prendi il pacco e chiudi lo sportello.
 Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
 Prendi il pacco e chiudi lo sportello. L’app si accorgerà da sola che lo scomparto è chiuso.
+Wyjmij wszystkie paczki i zamknij drzwiczki.
+Prendi tutti i pacchi e chiudi lo sportello.
 Wyloguj
 Esci
 Wyloguj i usuń konto
@@ -1728,6 +1738,8 @@ Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw p
 Un nome personalizzato sostituisce quello del mittente nell’elenco e nelle notifiche. Lascia vuoto per tornare a quello predefinito.
 Włącz blokadę Multi Parcels
 Attiva il blocco di Multi Parcels
+Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
+Attiva “Posizione esatta” per Multi Parcels nelle impostazioni di iPhone.
 Włącz powiadomienia
 Attiva le notifiche
 Włącz przypomnienia
