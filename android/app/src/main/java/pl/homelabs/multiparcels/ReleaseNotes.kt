@@ -201,7 +201,8 @@ private fun ReleaseList(releases: List<Release>, onDisplayed: () -> Unit) {
             release.items.forEachIndexed { position, item ->
                 val icon: @Composable () -> Unit = {
                     Icon(release.icon(position), contentDescription = null,
-                        modifier = Modifier.size(34.dp).background(MaterialTheme.colorScheme.primary.copy(alpha = .11f),
+                        modifier = Modifier.testTag("releaseIcon-${release.version}-$position")
+                            .size(34.dp).background(MaterialTheme.colorScheme.primary.copy(alpha = .11f),
                             RoundedCornerShape(10.dp)).padding(7.dp), tint = MaterialTheme.colorScheme.primary)
                 }
                 if (LocalDensity.current.fontScale >= 1.5f) {
@@ -209,9 +210,10 @@ private fun ReleaseList(releases: List<Release>, onDisplayed: () -> Unit) {
                         icon()
                         Text(item, style = MaterialTheme.typography.bodyLarge)
                     }
-                } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
                     icon()
-                    Text(item, Modifier.weight(1f).padding(top = 4.dp), style = MaterialTheme.typography.bodyLarge)
+                    Text(item, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                 }
             }
         }

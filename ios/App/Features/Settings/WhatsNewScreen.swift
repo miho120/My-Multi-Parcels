@@ -23,6 +23,8 @@ private extension ReleaseIcon {
 struct WhatsNewScreen: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     let releases: [AppRelease]
+    private static let iconSize: CGFloat = 32
+    private static let columnSpacing: CGFloat = 12
 
     var body: some View {
         Form {
@@ -32,9 +34,10 @@ struct WhatsNewScreen: View {
                         releaseRow(release, at: index)
                     }
                 } header: {
-                    HStack(spacing: 8) {
+                    HStack(spacing: Self.columnSpacing) {
                         Image(systemName: release.id == releases.first?.id ? "sparkles" : "clock")
                             .foregroundStyle(DS.accent)
+                            .frame(minWidth: Self.iconSize)
                             .accessibilityHidden(true)
                         Text(L("Wersja") + " " + release.version)
                             .foregroundStyle(DS.text)
@@ -57,12 +60,12 @@ struct WhatsNewScreen: View {
         let icon = release.icons.indices.contains(index) ? release.icons[index] : .improvement
         let layout = typeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 12))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: Self.columnSpacing))
         return layout {
             Image(systemName: icon.releaseSymbol)
                 .font(.system(size: 16, weight: .medium))
                 .foregroundStyle(DS.accent)
-                .frame(width: 32, height: 32)
+                .frame(width: Self.iconSize, height: Self.iconSize)
                 .background {
                     RoundedRectangle(cornerRadius: 9, style: .continuous)
                         .fill(DS.accent.opacity(0.11))
