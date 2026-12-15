@@ -237,12 +237,20 @@ def publish(call, mode, texts, assets=None, bundle=None, *, allow_review=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("check", "draft", "listing", "internal", "catalog", "prices", "status", "safety"))
+    parser.add_argument("mode", choices=("check", "draft", "listing", "internal", "tracks", "promote-draft", "promote",
+                                         "catalog", "prices", "status", "safety"))
+    parser.add_argument("--target-track", help="Exact existing test track ID for promote-draft or promote")
+    parser.add_argument("--source-version", help="Android versionName from the signed bundle's source revision")
     parser.add_argument("--safety-sha256", help="SHA-256 of the reviewed Data safety CSV")
     parser.add_argument("--assets", type=Path)
     parser.add_argument("--bundle-dir", type=Path)
     parser.add_argument("--allow-review", action="store_true", help="Allow Google to review this listing or draft automatically")
     args = parser.parse_args()
+    if args.mode in {"promote", "promote-draft"}:
+        if not args.target_track or not args.source_version:
+            parser.error(f"{args.mode} requires --target-track and --source-version")
+    elif args.target_track is not None or args.source_version is not None:
+        parser.error("--target-track and --source-version apply only to promote-draft and promote")
     if (args.mode == "safety") != (args.safety_sha256 is not None):
         parser.error("Use --safety-sha256 with safety only")
     if args.allow_review and args.mode not in {"draft", "listing"}:
@@ -254,7 +262,7 @@ def main():
             raise ValueError(f"Missing Android page content in {page}")
     if args.mode in {"draft", "listing", "status"} and not args.assets:
         parser.error("--assets required")
-    if args.mode in {"draft", "internal", "status"} and not args.bundle_dir:
+    if args.mode in {"draft", "internal", "status", "tracks", "promote-draft", "promote"} and not args.bundle_dir:
         parser.error("--bundle-dir required")
     if args.assets:
         validate_assets(args.assets)
@@ -268,6 +276,10 @@ def main():
         from data_safety import submit
 
         submit(api, args.safety_sha256)
+    elif args.mode in {"tracks", "promote-draft", "promote"}:
+        from tracks import inspect_or_promote
+
+        inspect_or_promote(api, bundle, args.target_track, args.source_version, draft=args.mode == "promote-draft")
     elif args.mode == "status":
         from catalog import inspect_catalog
         from status import inspect_store
