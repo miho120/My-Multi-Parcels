@@ -233,8 +233,10 @@ def version_for_update(api, app, number):
                {"READY_FOR_DISTRIBUTION", "REPLACED_WITH_NEW_VERSION"}]
     if pending:
         attrs = pending[0]["attributes"]
+        # Po wycofaniu zgłoszenia przez wydawcę Apple pozwala podmienić build w tej samej wersji.
+        editable_states = {"PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "DEVELOPER_REJECTED"}
         if (len(pending) != 1 or attrs["versionString"] != number or
-                attrs["appVersionState"] not in {"PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW"}):
+                attrs["appVersionState"] not in editable_states):
             raise StoreError("W App Store jest inne lub nieedytowalne wydanie. Zachowano je bez zmian.")
         return pending[0], live[0]
     version = api.create("appStoreVersions", {"platform": "IOS", "versionString": number,
