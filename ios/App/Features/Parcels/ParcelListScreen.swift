@@ -52,7 +52,6 @@ struct ParcelListScreen: View {
     @Environment(AppRouter.self) private var router
     @Environment(\.motionEnabled) private var motionEnabled
     @Environment(\.dynamicTypeSize) private var typeSize
-    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Namespace private var zoomNamespace
     @State private var searchText: String = ""
@@ -151,26 +150,32 @@ struct ParcelListScreen: View {
     // MARK: Lista
 
     private var hasFilters: Bool { !store.parcels.isEmpty || !store.profiles.isEmpty }
-    private var showsRefresh: Bool { refresher.isRefreshing || store.isRefreshing || store.refreshProgress != nil }
-    private var pinRefresh: Bool { !typeSize.isAccessibilitySize && verticalSizeClass != .compact }
+    private var showsRefresh: Bool {
+        refresher.isRefreshing || store.isRefreshing || store.refreshProgress != nil
+            || (store.isDemo && router.demoPresentation == "list-sync")
+    }
+
+    private var inlineFilters: Bool { hasFilters && typeSize.isAccessibilitySize }
 
     private func listContent(isWide: Bool) -> some View {
         List {
             // W dużym tekście nagłówek przewija się z listą. W poziomie mieści się wtedy cała paczka.
-            if hasFilters && typeSize.isAccessibilitySize {
-                FilterChipsBar()
-                    .dsListRow()
-            }
-            if showsRefresh && !pinRefresh {
-                PullRefreshRow()
-                    .dsListRow()
+            if inlineFilters {
+                VStack(spacing: 0) {
+                    FilterChipsBar()
+                    ParcelRefreshLine(isRefreshing: showsRefresh)
+                }
+                .dsListRow()
             }
             if !store.accountsNeedingLogin.isEmpty {
                 LoginNeededBanner()
                     .dsListRow()
             }
-            if store.snapshot.isEmpty && !showsRefresh {
+            if store.snapshot.isEmpty {
                 EmptyParcelsView()
+                    .opacity(showsRefresh ? 0 : 1)
+                    .allowsHitTesting(!showsRefresh)
+                    .accessibilityHidden(showsRefresh)
                     .dsListRow()
             }
             // Nagłówki grup to zwykłe wiersze: odstępy ustala projekt, a nie systemowy styl sekcji.
@@ -206,11 +211,11 @@ struct ParcelListScreen: View {
         .safeAreaInset(edge: .top, spacing: 0) {
             VStack(spacing: 0) {
                 // Przy pierwszym uruchomieniu (bez paczek i numerów) filtry nie mają czego filtrować.
-                if hasFilters && !typeSize.isAccessibilitySize {
-                    FilterChipsBar()
-                }
-                if showsRefresh && pinRefresh {
-                    PullRefreshRow()
+                if !inlineFilters {
+                    if hasFilters {
+                        FilterChipsBar()
+                    }
+                    ParcelRefreshLine(isRefreshing: showsRefresh)
                 }
             }
             .frame(maxWidth: .infinity)
@@ -343,19 +348,18 @@ struct ParcelListScreen: View {
         }
         // Dotknięcie stopki sprawdza paczki od razu — także jako czynność VoiceOver,
         // bo własny gest nie ma systemowego odpowiednika dla czytnika ekranu.
-        if !showsRefresh {
-            Button {
-                refresher.start(animated: motionEnabled) {
-                    await refreshNow()
-                }
-            } label: {
-                RefreshStatusLine()
-                    .contentShape(Rectangle())
+        Button {
+            refresher.start(animated: motionEnabled) {
+                await refreshNow()
             }
-            .buttonStyle(.plain)
-            .accessibilityInputLabels([Text(L("Odśwież"))])
-            .accessibilityHint(Text(L("Sprawdza paczki teraz")))
+        } label: {
+            RefreshStatusLine()
+                .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .disabled(showsRefresh)
+        .accessibilityInputLabels([Text(L("Odśwież"))])
+        .accessibilityHint(Text(L("Sprawdza paczki teraz")))
     }
 
     // MARK: Pasek narzędzi

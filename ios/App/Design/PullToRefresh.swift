@@ -7,7 +7,7 @@ import ParcelAppCore
 // Systemowy wskaźnik (`refreshable`) rysuje pasek nawigacji — przy tytule w trybie `inlineLarge`
 // i polu wyszukiwania wypada on dokładnie na tym polu. Tutaj wskaźnik należy do ekranu:
 // podczas ciągnięcia widać pierścień w odstępie między filtrami a pierwszym wierszem,
-// a w czasie odświeżania — wiersz z kółkiem postępu na górze listy.
+// a w czasie odświeżania cienką linię pod filtrami.
 
 /// Wymiary gestu.
 enum PullRefreshMetrics {
@@ -15,7 +15,7 @@ enum PullRefreshMetrics {
     static let threshold: CGFloat = 84
     /// Dalej położenie nie jest już śledzone — wskaźnik i tak jest pełny.
     static let trackedLimit: CGFloat = 120
-    /// Wiersz postępu nie znika szybciej, żeby krótkie odświeżenie nie mignęło.
+    /// Linia nie znika szybciej, żeby krótkie odświeżenie nie mignęło.
     static let minimumVisible: Duration = .milliseconds(700)
 }
 
@@ -107,7 +107,7 @@ private struct PullToRefresh: ViewModifier {
 }
 
 extension View {
-    /// Odświeżanie po odciągnięciu listy w dół; wskaźniki: `pullRefreshProgress` i `PullRefreshRow`.
+    /// Odświeżanie po odciągnięciu listy w dół; wskaźniki: `pullRefreshProgress` i `ParcelRefreshLine`.
     func pullToRefresh(_ model: PullRefreshModel, action: @escaping () async -> Void) -> some View {
         modifier(PullToRefresh(model: model, action: action))
     }
@@ -168,55 +168,61 @@ struct ParcelRefreshIndicator: View {
     }
 }
 
-/// Sprawdzanie kont i paczek dodanych ręcznie, także bez gestu odświeżania.
-struct PullRefreshRow: View {
+/// Stała wysokość również po zakończeniu synchronizacji. Animuje się tylko fragment linii.
+struct ParcelRefreshLine: View {
     @Environment(AppStore.self) private var store
-    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.motionEnabled) private var motionEnabled
+    @Environment(\.scenePhase) private var scenePhase
+    let isRefreshing: Bool
 
-    /// Dwa numery u tego samego przewoźnika mają osobne wskaźniki w zakładce Konta.
-    /// Na liście paczek nie ujawniamy numerów ani aliasów.
-    private var carriers: String {
+    /// VoiceOver nadal podaje postęp i nazwy przewoźników bez numerów ani aliasów.
+    private var progressDescription: String {
         guard let progress = store.refreshProgress else { return "" }
         let names = store.accounts.filter { progress.activeAccountIDs.contains($0.id) }.map { $0.carrier.displayName }
-        return Set(names).sorted().joined(separator: ", ")
+        var values = Set(names).sorted()
+        if progress.totalCount > 1 {
+            let fraction = Double(progress.completedCount) / Double(progress.totalCount)
+            values.insert(fraction.formatted(.percent), at: 0)
+        }
+        return values.joined(separator: ", ")
     }
 
     var body: some View {
-        let names = carriers
-        let progress = store.refreshProgress
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
-            : AnyLayout(HStackLayout(spacing: 10))
-        layout {
-            HStack(spacing: 10) {
-                ParcelRefreshIndicator()
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(L("Sprawdzam paczki…"))
-                        .font(DSFont.secondaryStrong)
-                        .foregroundStyle(DS.text)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityLabel(Text(L("Sprawdzam paczki")))
-                    if !names.isEmpty {
-                        Text(verbatim: names)
-                            .font(DSFont.meta)
-                            .foregroundStyle(DS.text2)
-                            .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+        Color.clear
+            .frame(height: 4)
+            .overlay {
+                if isRefreshing {
+                    GeometryReader { proxy in
+                        let width = proxy.size.width * 0.32
+                        let travel = proxy.size.width - width
+                        let edge = DS.accent.opacity(0.08)
+                        let segment = Capsule()
+                            .fill(LinearGradient(colors: [edge, DS.accent, edge], startPoint: .leading, endPoint: .trailing))
+                            .frame(width: width)
+                        ZStack(alignment: .leading) {
+                            Capsule().fill(DS.accent.opacity(0.10))
+                            if motionEnabled && scenePhase == .active {
+                                segment.phaseAnimator([false, true]) { line, right in
+                                    line.offset(x: right ? travel : 0)
+                                } animation: { _ in
+                                    .easeInOut(duration: 1.3)
+                                }
+                            } else {
+                                segment.offset(x: travel / 2)
+                            }
+                        }
                     }
+                    .frame(height: 2)
+                    .transition(.opacity)
                 }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            if let progress, progress.totalCount > 1 {
-                Text(verbatim: "\(progress.completedCount) / \(progress.totalCount)")
-                    .font(DSFont.secondaryStrong.monospacedDigit())
-                    .foregroundStyle(DS.accent)
-                    .fixedSize(horizontal: !typeSize.isAccessibilitySize, vertical: true)
-                    .accessibilityLabel(Text((Double(progress.completedCount) / Double(progress.totalCount)).formatted(.percent)))
-            }
-        }
-        .padding(.horizontal, DS.margin)
-        .padding(.vertical, 6)
-        .background(DS.bg)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("parcelSyncProgress")
+            .animation(motionEnabled ? .easeInOut(duration: 0.16) : nil, value: isRefreshing)
+            .padding(.horizontal, DS.margin)
+            .allowsHitTesting(false)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(L("Sprawdzam paczki")))
+            .accessibilityValue(Text(verbatim: progressDescription))
+            .accessibilityIdentifier("parcelSyncProgress")
+            .accessibilityHidden(!isRefreshing)
     }
 }

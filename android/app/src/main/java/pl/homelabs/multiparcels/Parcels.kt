@@ -185,7 +185,6 @@ private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, st
                     }
                 }
             }
-            progress?.let { RefreshBanner(it, data.objects("accounts")) }
             PullToRefreshBox(isRefreshing = refreshing && vm.busy && progress == null, onRefresh = ::refresh, modifier = Modifier.weight(1f)) {
                 LazyColumn(Modifier.fillMaxSize().testTag("parcelList"), state = state, contentPadding = PaddingValues(bottom = 105.dp)) {
                     item("directions") {
@@ -195,6 +194,9 @@ private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, st
                         }
                     }
                     item("scope") { ScopeChips(vm, direction, scope) }
+                    stickyHeader(key = "refresh") {
+                        ParcelRefreshLine(progress, data.objects("accounts"))
+                    }
                     if (logins.isNotEmpty()) item("login") {
                         val names = logins.joinToString(", ")
                         val note = if (logins.size == 1) t("%s wymaga ponownego logowania", "%s needs you to log in again")
