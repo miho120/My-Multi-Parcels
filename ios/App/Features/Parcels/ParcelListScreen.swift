@@ -225,8 +225,8 @@ struct ParcelListScreen: View {
         }
         .dsScreenBackground()
         // Zakładki, filtry i linia należą do tej samej krawędzi przewijania co pasek nawigacji.
-        // System rozmywa listę pod całym nagłówkiem, również na wysokości linii.
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        // Jednolite rozmycie do dolnej krawędzi. Gradient odsłania tekst wierszy za filtrami.
+        .scrollEdgeEffectStyle(.hard, for: .top)
         .safeAreaBar(edge: .top, spacing: 0) {
             VStack(spacing: 0) {
                 if hasFilters && !inlineFilters {

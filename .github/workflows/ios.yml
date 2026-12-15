@@ -36,7 +36,7 @@ jobs:
       contains(github.event.head_commit.message, '[ios-shots')
     # Zrzuty wymagają symulatora arm64. Do kompilacji możemy też użyć osobnej puli Intel.
     runs-on: ${{ inputs.use_macos_26 && (inputs.mode == 'shots' && 'macos-26' || 'macos-26-intel') || 'xcode-27' }}
-    timeout-minutes: ${{ contains(github.event.head_commit.message, '[ios-ax]') && 38 || 20 }}
+    timeout-minutes: ${{ (contains(github.event.head_commit.message, '[ios-ax]') || contains(github.event.head_commit.message, '[ios-on:')) && 38 || 20 }}
     # Na poziomie zadania: pominięte przebiegi (zwykłe commity) nie anulują trwającego builda.
     concurrency:
       group: ios-${{ github.ref }}
@@ -60,6 +60,10 @@ jobs:
           TARGETS="$(printf '%s' "$COMMIT_MESSAGE" | sed -n 's/.*\[ios-on:\([a-z, -]*\)\].*/\1/p' | head -n 1 | tr ',' ' ')"
           if [ -n "$TARGETS" ]; then
             export SHOT_TARGETS="$TARGETS"
+            # Drugi symulator wymaga osobnego startu i instalacji aplikacji.
+            if [[ "$TARGETS" == *" "* ]]; then
+              export SHOTS_DEADLINE=2070 TARGET_LIMIT=950
+            fi
           fi
           LOOK="$(printf '%s' "$COMMIT_MESSAGE" | sed -n 's/.*\[ios-look:\([a-z ]*\)\].*/\1/p' | head -n 1)"
           if [ -n "$LOOK" ]; then
