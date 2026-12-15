@@ -166,6 +166,19 @@ Nie zmienia grup testerów, nie wysyła zaproszeń ani nie zgłasza kompilacji d
 3. Workflow przygotuje szkic tej aktualizacji z ręcznym wydaniem, opisami zmian, danymi App Review i wskazaną kompilacją. Zachowa istniejące galerie, opisy aplikacji, ceny i subskrypcje. Jeśli Apple potrzebuje więcej czasu na przetworzenie pliku, uruchom **App Store Connect (szkic)** w zakresie `update` z numerami wersji i kompilacji z poprzedniego kroku.
 4. W App Store Connect sprawdź szkic i wybierz **Submit for Review**. Gdy Apple zatwierdzi wersję z ręcznym wydaniem, udostępnij ją przyciskiem **Release This Version**.
 
+### Kraje dystrybucji
+
+W GitHub Actions wybierz **App Store · kraje dystrybucji** na gałęzi `main`.
+Dostępność dotyczy również aktualnie wydanej aplikacji. Zmiana rynków nie wysyła szkicu do recenzji.
+
+- `check` odczytuje ceny pobrania i subskrypcji, dostępność obu planów Pro, dwutygodniowe okresy próbne i statusy poszczególnych sklepów.
+- `apply` rozszerza istniejące plany Pro i uzupełnia brakujące oferty próbne. Po sprawdzeniu cenników włącza pobieranie we wszystkich aktualnych sklepach Apple. Ponowienie uzupełnia brakujące wpisy.
+
+Zachowujemy lokalne ceny Apple i polski harmonogram promocji. Każdy uprawniony użytkownik może skorzystać z jednej próby w grupie Pro.
+Stan `AVAILABLE` oznacza dostępność publiczną. Inne statusy mogą oznaczać przetwarzanie zmiany lub wymóg dodatkowych dokumentów w danym kraju.
+Gdy Apple doda kolejne terytorium, ponów kontrolę i uzupełnij jego dostępność oraz okres próbny.
+Kraj w ustawieniach aplikacji określa obsługiwanych przewoźników i pozostaje niezależny od kraju konta Apple.
+
 ### Pełna konfiguracja
 
 Po zmianach aplikacji iOS na `main` workflow TestFlight automatycznie wysyła kompilację do testów
