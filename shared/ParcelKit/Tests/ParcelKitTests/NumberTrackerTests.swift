@@ -810,6 +810,20 @@ private let noKeys = APIKeys()
         #expect(parcel.originPlace == nil)
     }
 
+    @Test func explicitCustomsClearanceCorrectsGenericExceptionInAPI() throws {
+        let json = try JSONValue.parse(#"""
+        {"trackResponse":{"shipment":[{"package":[{
+          "currentStatus":{"type":"X","description":"Exception"},
+          "activity":[{"status":{"type":"X","description":"Przesyłka przeszła odpraw&#281; celną."}}]
+        }]}]}}
+        """#)
+        let parcel = try #require(UPSNumberTracker.parcel(from: json, number: "DEMO"))
+        #expect(parcel.status == .inTransit)
+        #expect(parcel.statusText == "Przesyłka przeszła odprawę celną.")
+        #expect(parcel.events.first?.status == .inTransit)
+        #expect(parcel.rawStatus == "X")
+    }
+
     @Test func statusFallsBackToDescriptionWhenTypeIsUnknown() throws {
         let json = try JSONValue.parse(#"""
         {"trackResponse":{"shipment":[{"package":[{"activity":[

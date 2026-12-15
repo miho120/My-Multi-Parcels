@@ -19,6 +19,7 @@ final class DemoDirector {
     var session: AppSession?
     private var generation: Int = 0
     private var isListening: Bool = false
+    private var resolvedDemoID: String?
 
     init(store: AppStore, router: AppRouter) {
         self.store = store
@@ -79,6 +80,10 @@ final class DemoDirector {
     // MARK: Ekrany
 
     private func reset() {
+        if let resolvedDemoID {
+            store.setProblemResolved(resolvedDemoID, resolved: false)
+            self.resolvedDemoID = nil
+        }
         router.demoPresentation = nil
         router.demoAnchor = nil
         router.showsAddParcel = false
@@ -142,6 +147,12 @@ final class DemoDirector {
             router.demoAnchor = "pickup"
         case "detail-problem":
             open(incoming.first { $0.canResolveProblem })
+        case "detail-resolved", "share-resolved":
+            guard store.isDemo, let item = incoming.first(where: { $0.canResolveProblem }) else { return }
+            resolvedDemoID = item.id
+            store.setProblemResolved(item.id, resolved: true)
+            open(item)
+            if screen == "share-resolved" { await present("share") }
         case "detail-timeline":
             open(readyParcel)
             router.demoAnchor = "timeline"
@@ -305,7 +316,7 @@ enum DemoScreens {
     static let all: [String] = [
         "list", "list-sync", "list-sent", "list-hidden", "list-grouped", "list-numbers", "list-finished", "list-allegro",
         "detail", "detail-sent", "detail-order", "detail-timeline", "detail-transit", "detail-map", "detail-actions", "code",
-        "detail-pickup", "detail-problem", "numbers", "number-edit", "login-sms",
+        "detail-pickup", "detail-problem", "detail-resolved", "share-resolved", "numbers", "number-edit", "login-sms",
         "paywall", "settings", "settings-notifications", "settings-places", "settings-home", "settings-home-search",
         "settings-home-typing", "settings-home-picked", "settings-home-picked-quiet", "settings-home-cancelled",
         "settings-list", "settings-refresh",

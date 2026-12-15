@@ -5,6 +5,83 @@ import ParcelKit
 
 @MainActor
 @Suite struct ProblemResolutionTests {
+    @Test func resolutionUsesTheLatestActiveStageEvenOnExistingUPSPackages() throws {
+        var parcel = makeParcel(.ups, "100", .exception, raw: "X")
+        parcel.statusText = "Przesyłka przeszła odprawę celną"
+        parcel.events = [
+            TrackingEvent(date: testNow, title: "Twoja paczka jest w drodze."),
+            TrackingEvent(title: "Kontrola", status: .exception),
+            TrackingEvent(title: "Próba doręczenia", status: .outForDelivery),
+        ]
+        var record = track(parcel, manual: true)
+        record.resolvedProblemAt = testNow
+        let input = ListInput(parcels: [record], now: testNow, calendar: testCalendar)
+        let list = ListOrganizer.organize(input)
+        let row = try #require(list.rows.first)
+        #expect(row.status == .inTransit && row.statusText == "W drodze" && row.stage == 1)
+        #expect(list.sections.first?.title == "W drodze")
+        #expect(record.displayParcel.rawStatus == nil && record.displayParcel.statusText == nil)
+        #expect(record.parcel == parcel && record.displayParcel.events == parcel.events)
+        #expect(CarPlayModel.row(row).status == .inTransit)
+        let widget = WidgetContent.make(data: WidgetData.make(from: input), now: testNow, calendar: testCalendar)
+        #expect(widget.rows.first?.status == .inTransit)
+        // Po kolejnym odczycie przewoźnik przysyła wyłącznie wyjątek.
+        record.parcel.events = [TrackingEvent(title: "Kontrola", status: .exception)]
+        record.reconcileLocalMarks(previous: parcel)
+        #expect(record.displayParcel.status == .inTransit)
+        record.resolvedProblemAt = nil
+        #expect(record.displayParcel.status == .exception)
+    }
+
+    @Test func aProblemAloneIsNotEvidenceThatTheParcelShipped() {
+        var parcel = makeParcel(.dpd, "123", .exception)
+        parcel.events = [TrackingEvent(date: testNow, title: "Błąd", status: .exception)]
+        parcel.finalize()
+        var record = track(parcel)
+        record.resolvedProblemAt = testNow
+        #expect(record.displayParcel.status == .unknown)
+        #expect(record.displayParcel.statusChangedAt == nil)
+    }
+
+    @Test func anAccountWithoutHistoryRemembersTheLastStatusAcrossRefreshAndRestart() async throws {
+        let original = makeParcel(.dpd, "999", .outForDelivery, changed: testNow)
+        let provider = FakeProvider(.dpd, parcels: [original])
+        let harness = Harness(providers: [provider])
+        let store = harness.makeStore()
+        let account = try harness.addAccount(store, carrier: .dpd)
+        await store.refreshAccount(account.id)
+        let failure = makeParcel(.dpd, "999", .exception, raw: "FAIL")
+        provider.set([failure])
+        await store.refreshAccount(account.id)
+        await store.refreshAccount(account.id)
+        let reopened = harness.makeStore()
+        reopened.setProblemResolved(original.id, resolved: true)
+        let detail = try #require(reopened.detail(for: original.id))
+        #expect(detail.status == .outForDelivery && detail.stage == 2 && detail.statusText == "W doręczeniu")
+        #expect(detail.isProblemResolved && !detail.canMarkPickedUp)
+        #expect(reopened.tracked(original.id)?.parcel.status == .exception)
+        reopened.setProblemResolved(original.id, resolved: false)
+        #expect(reopened.detail(for: original.id)?.status == .exception)
+    }
+
+    @Test func restoredStageMatchesFiltersButDoesNotReenablePickupActions() throws {
+        var parcel = makeParcel(.inpost, "122", .exception)
+        parcel.pickupCode = "000000"
+        parcel.events = [
+            TrackingEvent(title: "Problem", status: .exception),
+            TrackingEvent(title: "Gotowa do odbioru", status: .readyForPickup),
+            TrackingEvent(title: "Transport", status: .inTransit),
+        ]
+        var record = track(parcel)
+        record.resolvedProblemAt = testNow
+        var input = ListInput(parcels: [record], now: testNow, calendar: testCalendar)
+        input.prefs.scope = .toPickup
+        let row = try #require(ListOrganizer.organize(input).rows.first)
+        #expect(row.status == .readyForPickup && row.pickupCode == nil && !row.canMarkPickedUp)
+        input.prefs.scope = .onTheWay
+        #expect(ListOrganizer.organize(input).rows.isEmpty)
+    }
+
     @Test func onlyAnActiveExceptionCanBeResolved() {
         for status in ParcelStatus.allCases {
             var item = track(makeParcel(.dpd, "111", status))

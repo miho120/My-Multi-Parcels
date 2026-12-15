@@ -9,7 +9,6 @@ struct StageTrack: View {
     let status: ParcelStatus
     var direction: ParcelDirection = .incoming
     var showsLabels: Bool = true
-    var isProblemResolved = false
 
     @State private var revealed: Bool = false
 
@@ -33,11 +32,10 @@ struct StageTrack: View {
     }
 
     private var tint: Color {
-        status.isProblem && !isProblemResolved ? DS.red : DS.text
+        status.isProblem ? DS.red : DS.text
     }
 
     private var currentLabel: String {
-        if isProblemResolved { return L("Problem rozwiązany") }
         if status.isProblem || current < 0 { return status.label }
         return labels[current]
     }

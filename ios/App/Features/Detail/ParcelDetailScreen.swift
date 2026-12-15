@@ -240,7 +240,7 @@ struct ParcelDetailScreen: View {
                 PickupCard(detail: detail, markChangeCount: $markChangeCount)
                     .id("pickup")
             }
-            StageTrack(status: detail.status, direction: detail.direction, isProblemResolved: detail.isProblemResolved)
+            StageTrack(status: detail.status, direction: detail.direction)
         }
     }
 

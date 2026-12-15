@@ -255,7 +255,8 @@ public enum ParcelMerger {
         }
 
         // Dopiero po połączeniu wszystkich źródeł znamy ostateczny stan tej przesyłki.
-        for old in existing where old.markedPickedUpAt != nil || old.importedPickupQR != nil || old.resolvedProblemAt != nil {
+        for old in existing where old.markedPickedUpAt != nil || old.importedPickupQR != nil
+            || old.parcel.status == .exception || (touched.contains(old.id) && byID[old.id]?.parcel.status == .exception) {
             byID[old.id]?.reconcileLocalMarks(previous: old.parcel)
             guard old.isProblemResolved, refreshedProblems.contains(old.id), let final = byID[old.id],
                   final.canResolveProblem else { continue }

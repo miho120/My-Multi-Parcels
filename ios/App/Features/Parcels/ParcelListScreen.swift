@@ -451,7 +451,7 @@ struct ParcelSectionHeader: View {
     /// Status reprezentujący grupę „po statusie” (identyfikator sekcji to `status:<ranga>`).
     private var sectionStatus: ParcelStatus? {
         guard section.id.hasPrefix("status:"), let row = section.rows.first,
-              !row.isProblemResolved, !row.isPickupPending else { return nil }
+              !row.isPickupPending else { return nil }
         return row.status
     }
 }

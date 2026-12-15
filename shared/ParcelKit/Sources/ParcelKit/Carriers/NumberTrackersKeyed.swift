@@ -102,6 +102,38 @@ public struct DHLUnifiedNumberTracker: NumberTracker {
 
 // MARK: - UPS
 
+/// UPS potrafi zwrócić typ X także po zakończeniu odprawy. Sprawdzamy całe komunikaty,
+/// bo zdanie o opóźnieniu też może zawierać słowa „w drodze”.
+enum UPSTracking {
+    static func confirmsTransit(_ text: String?) -> Bool {
+        guard let text = text?.nilIfBlank else { return false }
+        switch StatusNormalizer.fold(text).trimmingCharacters(in: CharacterSet(charactersIn: ".")) {
+        case "przesylka przeszla odprawe celna", "paczka przeszla odprawe celna",
+             "twoja paczka jest w drodze", "twoja przesylka jest w drodze", "w drodze",
+             "your package has cleared customs", "your package is on the way", "on the way":
+            return true
+        default:
+            return false
+        }
+    }
+
+    static func applyHistory(_ events: [TrackingEvent], to parcel: inout Parcel) {
+        let summary = parcel.statusText
+        TrackerSupport.applyHistory(events, to: &parcel)
+        guard parcel.status == .exception || parcel.status == .unknown else { return }
+        let confirmed = confirmsTransit(summary)
+        guard confirmed || ["", "x", "exception", "wyjatek"].contains(StatusNormalizer.fold(summary ?? "")) else { return }
+        // Etap w historii bywa odziedziczony. Sam etap albo starszy skan nie kasuje nowego problemu.
+        let latest = parcel.events.first
+        guard confirmsTransit(latest?.title ?? summary) else {
+            if confirmed && latest?.status == .exception { parcel.statusText = latest?.title }
+            return
+        }
+        parcel.status = .inTransit
+        parcel.statusText = latest?.title ?? summary
+    }
+}
+
 /// UPS — oficjalne Tracking API (OAuth 2 client credentials → `/api/track/v1/details/{numer}`).
 ///
 /// Token jest pobierany przy każdym wywołaniu: paczek UPS dodanych ręcznie jest mało, a brak pamięci podręcznej
@@ -169,15 +201,17 @@ public struct UPSNumberTracker: NumberTracker {
         var typeByEvent: [TrackingEvent: String] = [:]
         let events = package["activity"].array.compactMap { item -> TrackingEvent? in
             let type = item.at("status.type").text
-            let description = item.at("status.description").text
+            let description = item.at("status.description").text.map(MarkupEntities.decode)
             guard let title = description ?? type else { return nil }
+            var status = TrackerSupport.tableStatus(type, carrier: .ups) ?? TrackerSupport.describedStatus(description)
+            if (status == nil || status == .exception) && UPSTracking.confirmsTransit(title) { status = .inTransit }
             let event = TrackingEvent(
                 date: item["date"].string.flatMap { TolerantDate.parseCompact($0, time: item["time"].string) },
                 code: item.at("status.code").text ?? type,
                 title: title,
                 place: TrackerSupport.place(city: item.at("location.address.city").text,
                                             countryCode: item.at("location.address.countryCode").text),
-                status: TrackerSupport.tableStatus(type, carrier: .ups) ?? TrackerSupport.describedStatus(description)
+                status: status
             )
             if let type { typeByEvent[event] = type }
             return event
@@ -186,11 +220,11 @@ public struct UPSNumberTracker: NumberTracker {
         guard !events.isEmpty || current.object != nil else { return nil }
 
         var parcel = Parcel(carrier: .ups, trackingNumber: number)
-        parcel.statusText = current["description"].text
+        parcel.statusText = current["description"].text.map(MarkupEntities.decode)
         parcel.status = TrackerSupport.tableStatus(current["type"].text, carrier: .ups) ?? .unknown
-        TrackerSupport.applyHistory(events, to: &parcel)
+        UPSTracking.applyHistory(events, to: &parcel)
         if parcel.status == .unknown {
-            parcel.status = TrackerSupport.describedStatus(current["description"].text) ?? .unknown
+            parcel.status = TrackerSupport.describedStatus(parcel.statusText) ?? .unknown
         }
         parcel.rawStatus = current["type"].text
             ?? TrackerSupport.currentEvent(of: parcel.events).flatMap { typeByEvent[$0] }

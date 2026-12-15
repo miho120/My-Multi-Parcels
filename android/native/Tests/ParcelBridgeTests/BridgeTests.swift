@@ -236,7 +236,7 @@ struct BridgeTests {
         let marked = try await client.send("problemResolved", ["id": id, "resolved": true])
         let row = try #require(marked.rows("parcels").first { $0.string("id") == id })
         #expect(row.bool("isProblemResolved") && !row.bool("canResolveProblem"))
-        #expect(row.string("status") == "exception" && row.string("statusText") == "Problem rozwiązany")
+        #expect(row.string("status") == "outForDelivery" && row.string("statusText") == "W doręczeniu")
         #expect(!row.bool("urgent") && !row.bool("unread") && !row.bool("isPickupPending"))
         #expect(!row.rows("timeline").isEmpty)
         #expect(row.rows("timeline").map { $0.string("title") } == original.rows("timeline").map { $0.string("title") })

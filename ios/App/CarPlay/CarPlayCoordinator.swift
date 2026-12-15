@@ -166,7 +166,6 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
         if let icon = CarrierIcon.image(for: row.carrier) {
             return icon
         }
-        if row.isProblemResolved { return UIImage(systemName: "checkmark.circle") }
         switch row.status {
         case .readyForPickup: return UIImage(systemName: "shippingbox.fill")
         case .outForDelivery: return UIImage(systemName: "box.truck.fill")

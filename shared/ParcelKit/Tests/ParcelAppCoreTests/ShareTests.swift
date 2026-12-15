@@ -207,6 +207,36 @@ import ParcelKit
         #expect(store.sharedParcel("nie-ma") == nil)
     }
 
+    @Test func resolvedProblemSharesRestoredStatusInPreviewFileTextAndQR() async throws {
+        var parcel = makeParcel(.ups, "1Z999AA10123456784", .exception, raw: "EXCEPTION", changed: testNow)
+        parcel.statusText = "Brak dokumentu"
+        parcel.events = [
+            TrackingEvent(date: testNow, code: "EXCEPTION", title: "Brak dokumentu", status: .exception),
+            TrackingEvent(date: testNow.addingTimeInterval(-3600), code: "TRANSIT", title: "W drodze", status: .inTransit)
+        ]
+        let harness = Harness(trackers: [FakeTracker(.ups, parcel: parcel)])
+        let store = harness.makeStore()
+        let id = try store.addManualParcel(carrier: .ups, number: parcel.trackingNumber)
+        await store.refreshManualParcel(id)
+        store.setProblemResolved(id, resolved: true)
+
+        let shared = try #require(store.sharedParcel(id))
+        #expect(shared.status == .inTransit)
+        #expect(shared.statusText == StatusNormalizer.sourceLabel(for: .inTransit))
+        let file = try ParcelShareCodec.encode(shared)
+        #expect(try ParcelShareCodec.decode(file, now: testNow) == shared)
+        let text = ParcelShareCodec.text(for: shared, now: testNow)
+        #expect(text.contains(StatusNormalizer.label(for: .inTransit)))
+        #expect(!text.contains("Brak dokumentu"))
+        let link = try #require(ParcelShareCodec.link(in: text))
+        #expect(link == ParcelShareCodec.link(for: shared))
+        #expect(try ParcelShareCodec.decode(link: link, now: testNow) == shared)
+
+        store.setProblemResolved(id, resolved: false)
+        #expect(store.sharedParcel(id)?.status == .exception)
+        #expect(store.sharedParcel(id)?.statusText == parcel.statusText)
+    }
+
     @Test func importShowsSharersNumberOnListButNotInNumbers() async throws {
         let sender = Harness(providers: [FakeProvider(.inpost, parcels: [readyParcel()])])
         let senderStore = sender.makeStore()

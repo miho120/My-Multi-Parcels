@@ -324,6 +324,41 @@ private enum WebFixtures {
         #expect(parcel.shippedAt == instant("2026-12-08T22:40:00Z"))
     }
 
+    @Test func newestTransitScanConfirmsCustomsClearanceDespiteExceptionType() throws {
+        let response = try json(#"""
+        {"trackDetails":[{"packageStatusType":"X","packageStatus":"Przesyłka przeszła odprawę celną",
+          "shipmentProgressActivities":[
+            {"gmtDate":"20260203","gmtTime":"10:10:00","activityScan":"Paczka jest op&#243;źniona w transporcie."},
+            {"gmtDate":"20260203","gmtTime":"10:20:00","activityScan":"Twoja paczka jest w drodze."}
+          ]}]}
+        """#)
+        let parcel = try #require(try UPSWebNumberTracker.parcel(from: response, number: "DEMO"))
+        #expect(parcel.status == .inTransit)
+        #expect(parcel.statusText == "Twoja paczka jest w drodze.")
+        #expect(parcel.rawStatus == "X")
+        #expect(parcel.events.map(\.status) == [.inTransit, .exception])
+        #expect(parcel.events.last?.title == "Paczka jest opóźniona w transporcie.")
+    }
+
+    @Test func newDelayOrSpecificAlertTakesPrecedenceOverTransitScan() throws {
+        let delayed = try json(#"""
+        {"trackDetails":[{"packageStatusType":"X","packageStatus":"Przesyłka przeszła odprawę celną",
+          "shipmentProgressActivities":[
+            {"gmtDate":"20260204","activityScan":"Paczka jest w drodze, ale wystąpiło opóźnienie."},
+            {"gmtDate":"20260203","activityScan":"Twoja paczka jest w drodze."}
+          ]}]}
+        """#)
+        let parcel = try #require(try UPSWebNumberTracker.parcel(from: delayed, number: "DEMO"))
+        #expect(parcel.status == .exception)
+        #expect(parcel.statusText == "Paczka jest w drodze, ale wystąpiło opóźnienie.")
+
+        let waiting = try json(#"""
+        {"trackDetails":[{"packageStatusType":"X","packageStatus":"Wymagany kontakt z odbiorcą",
+          "shipmentProgressActivities":[{"activityScan":"Twoja paczka jest w drodze."}]}]}
+        """#)
+        #expect(try UPSWebNumberTracker.parcel(from: waiting, number: "DEMO")?.status == .exception)
+    }
+
     @Test func readsAnAmericanPage() throws {
         let parcel = try #require(try UPSWebNumberTracker.parcel(from: json(WebFixtures.upsDelivered), number: "1Z999AA10123456784"))
         #expect(parcel.status == .delivered)

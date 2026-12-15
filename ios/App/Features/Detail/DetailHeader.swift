@@ -114,8 +114,7 @@ struct DetailHeader: View {
                         .foregroundStyle(DS.text2)
                         .accessibilityHidden(true)
                 } else {
-                    StatusRing(status: detail.status, direction: detail.direction, size: 15,
-                               isProblemResolved: detail.isProblemResolved)
+                    StatusRing(status: detail.status, direction: detail.direction, size: 15)
                 }
                 Text(detail.statusText)
             }

@@ -386,7 +386,7 @@ private fun ParcelRow(parcel: JSONObject, isCurrent: Boolean, view: () -> Unit, 
     val canShowCode = if (parcel.optString("direction") == "outgoing") status == "created" else status == "readyForPickup"
     val code = if (!pending && canShowCode) parcel.optString("code") else ""
     val subtitle = when {
-        parcel.optBoolean("isProblemResolved") || next.isBlank() || eta.isNotBlank() || info == next -> info
+        next.isBlank() || eta.isNotBlank() || info == next -> info
         status in setOf("outForDelivery", "inTransit", "exception") -> "$info · $next"
         else -> next
     }
@@ -466,10 +466,6 @@ private fun CodeLabel(code: String) {
 
 @Composable
 internal fun StatusGlyph(parcel: JSONObject) {
-    if (parcel.optBoolean("isProblemResolved")) {
-        Icon(Icons.Default.CheckCircleOutline, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
-        return
-    }
     if (parcel.optBoolean("isPickupPending")) {
         Icon(Icons.Default.Schedule, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
         return
