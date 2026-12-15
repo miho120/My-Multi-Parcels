@@ -2,15 +2,15 @@ name: TestFlight
 
 # Zmiany aplikacji na main trafiają automatycznie do wewnętrznego TestFlight.
 # [testflight] pozwala wymusić wysyłkę także bez zmian w aplikacji.
-# Tylko jawnie wybrany tryb sklepu przygotowuje szkic. Wydawca wysyła go do recenzji ręcznie.
+# [store-archive] buduje wariant sklepowy bez modyfikacji zgłoszenia. Wysyłka do recenzji wymaga osobnego kroku.
 # Konfiguracja (klucz API App Store Connect, sekrety): README → „TestFlight z CI”.
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'upload — TestFlight, store — aktualizacja App Store do ręcznego wysłania, check — test wstępny, crashes — zapisy awarii'
+        description: 'upload — TestFlight, archive — build sklepowy bez zmiany zgłoszenia, store — szkic, check — test wstępny, crashes — zapisy awarii'
         type: choice
-        options: [upload, store, check, crashes]
+        options: [upload, archive, store, check, crashes]
         default: upload
       use_macos_26:
         description: 'Użyj zapasowego Xcode 26 na macOS 26, gdy kolejka Xcode 27 jest niedostępna'
@@ -47,7 +47,7 @@ jobs:
     # (klucz prywatny zaszyfrowany hasłem z sekretu ASC_KEY_P8). Stąd prawo zapisu — tylko tutaj.
     name: Test wstępny
     needs: plan
-    if: contains(fromJSON('["check","testing","update","all","refresh"]'), needs.plan.outputs.mode)
+    if: contains(fromJSON('["check","testing","archive","update","all","refresh"]'), needs.plan.outputs.mode)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -77,7 +77,7 @@ jobs:
     outputs:
       build: ${{ steps.archive.outputs.build }}
       version: ${{ steps.archive.outputs.version }}
-    if: contains(fromJSON('["testing","update","all","refresh"]'), needs.plan.outputs.mode)
+    if: contains(fromJSON('["testing","archive","update","all","refresh"]'), needs.plan.outputs.mode)
     runs-on: ${{ inputs.use_macos_26 && 'macos-26-intel' || 'xcode-27' }}
     timeout-minutes: 30
     # Trwająca wysyłka kończy się również po kolejnym pushu.
@@ -97,7 +97,7 @@ jobs:
           APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
           APP_GROUP_ID: ${{ vars.APP_GROUP_ID }}
           SIGNING_STORE: read
-          STORE_BUILD: ${{ contains(fromJSON('["update","all","refresh"]'), needs.plan.outputs.mode) }}
+          STORE_BUILD: ${{ contains(fromJSON('["archive","update","all","refresh"]'), needs.plan.outputs.mode) }}
       # Pełne logi Xcode i wysyłki (w logu zadania widać tylko końcówki); gdy zawiodła dopiero wysyłka — także .ipa.
       - name: Logi nieudanego przebiegu
         if: failure()
@@ -139,7 +139,7 @@ jobs:
     if: github.ref == 'refs/heads/main' && needs.plan.outputs.mode != ''
     uses: ./.github/workflows/distribution.yml
     with:
-      scope: ${{ needs.plan.outputs.mode }}
+      scope: ${{ needs.plan.outputs.mode == 'archive' && 'testing' || needs.plan.outputs.mode }}
       version: ${{ needs.upload.outputs.version }}
       build: ${{ needs.upload.outputs.build }}
     secrets: inherit

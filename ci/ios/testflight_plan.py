@@ -18,11 +18,15 @@ def plan(event, payload):
         mode = payload["inputs"]["mode"]
         if mode == "store" and main:
             return "update"
+        if mode == "archive" and main:
+            return "archive"
         return {"upload": "testing", "check": "check"}.get(mode, "skip")
     if event != "push" or not main or payload.get("deleted"):
         return "skip"
 
     message = (payload.get("head_commit") or {}).get("message", "").lower()
+    if "[store-archive]" in message:
+        return "archive"
     if "[testflight]" in message:
         # Zachowaj istniejący skrót do przygotowania szkicu wyłącznie przy obu znacznikach.
         if "[distribution]" in message:

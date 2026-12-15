@@ -167,6 +167,23 @@ class ParcelUiTest {
         ui.awaitTag("orlenImportQR")
     }
 
+    @Test fun parcelHeaderStaysAboveListWhileScrolling() {
+        fun bounds(tag: String) = ui.onNodeWithTag(tag).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        val header = bounds("parcelHeader")
+        val list = bounds("parcelList")
+        assertTrue(header.bottom <= list.top)
+        val pinned = with(ui.density) { (list.bottom - header.top).toDp() >= 400.dp && fontScale < 1.4f }
+        val tabs = bounds("direction-incoming")
+        if (pinned) {
+            assertTrue(tabs.bottom <= header.bottom)
+            ui.onNodeWithTag("scope-active").assert(hasAnyAncestor(hasTestTag("parcelHeader")))
+        }
+        ui.onNodeWithTag("parcelList").performScrollToIndex(2)
+        assertEquals(header, bounds("parcelHeader"))
+        assertEquals(list, bounds("parcelList"))
+        if (pinned) assertEquals(tabs, bounds("direction-incoming"))
+    }
+
     @Test fun outgoingToSendFilterShowsOnlyParcelsReadyForDropOff() {
         ui.onNodeWithTag("direction-outgoing").performClick()
         ui.waitUntil(15_000) { vm.settings.length() > 0 && vm.snapshot.optJSONObject("prefs")?.optString("direction") == "outgoing" }

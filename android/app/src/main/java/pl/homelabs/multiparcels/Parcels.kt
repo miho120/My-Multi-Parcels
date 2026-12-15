@@ -8,6 +8,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.rememberScrollState
@@ -20,7 +21,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.pullToRefresh
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -142,60 +144,78 @@ private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, st
         query = ""
     }
     BackHandler(enabled = searching && vm.selected == null, onBack = ::clearSearch)
-    Box(Modifier.fillMaxSize()) {
+    val pullState = rememberPullToRefreshState()
+    val dragging by state.interactionSource.collectIsDraggedAsState()
+    val active = progress != null || (refreshing && vm.busy)
+    val controls: @Composable () -> Unit = {
+        DirectionTabs(direction, counts = data.optJSONObject("directionCounts")) {
+            if (it != direction) vm.selected = null
+            vm.send("prefs", "direction" to it)
+        }
+        ScopeChips(vm, direction, scope)
+    }
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        // Leave room for parcels in landscape, under the keyboard and at large font sizes.
+        val inlineFilters = maxHeight < 400.dp || LocalDensity.current.fontScale >= 1.4f
+        val scrolled by remember(state) { derivedStateOf { state.canScrollBackward } }
+        val colors = MaterialTheme.colorScheme
         Column(Modifier.fillMaxSize()) {
-            if (searching) {
-                val focus = remember { FocusRequester() }
-                val manager = LocalFocusManager.current
-                OutlinedTextField(
-                    value = query, onValueChange = { query = it.take(160) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().padding(10.dp).focusRequester(focus).testTag("parcelQuery"),
-                    placeholder = { Text(t("Szukaj paczki, nadawcy, numeru", "Search parcels, senders, numbers")) },
-                    shape = CircleShape,
-                    leadingIcon = {
-                        IconButton(onClick = ::clearSearch) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, t("Wróć", "Back"))
+            // One Material surface for the title, tabs and chips. Scrolling never moves the refresh slot.
+            Column(Modifier.fillMaxWidth().background(if (scrolled) colors.surfaceContainerLow else colors.surface)
+                .testTag("parcelHeader")) {
+                if (searching) {
+                    val focus = remember { FocusRequester() }
+                    val manager = LocalFocusManager.current
+                    OutlinedTextField(
+                        value = query, onValueChange = { query = it.take(160) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().padding(10.dp).focusRequester(focus).testTag("parcelQuery"),
+                        placeholder = { Text(t("Szukaj paczki, nadawcy, numeru", "Search parcels, senders, numbers")) },
+                        shape = CircleShape,
+                        leadingIcon = {
+                            IconButton(onClick = ::clearSearch) {
+                                Icon(Icons.AutoMirrored.Filled.ArrowBack, t("Wróć", "Back"))
+                            }
+                        },
+                        trailingIcon = {
+                            if (query.isNotEmpty()) IconButton(onClick = { query = "" }) {
+                                Icon(Icons.Filled.Close, t("Wyczyść", "Clear"))
+                            }
+                        },
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        keyboardActions = KeyboardActions(onSearch = { manager.clearFocus() })
+                    )
+                    LaunchedEffect(Unit) { focus.requestFocus() }
+                } else {
+                    Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(start = 18.dp, end = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Text(t("Paczki", "Parcels"), Modifier.weight(1f).semantics { heading() },
+                            style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                        IconButton(onClick = { searching = true }, modifier = Modifier.testTag("searchParcels")) {
+                            Icon(Icons.Default.Search, t("Szukaj paczki, nadawcy, numeru", "Search parcels, senders, numbers"))
                         }
-                    },
-                    trailingIcon = {
-                        if (query.isNotEmpty()) IconButton(onClick = { query = "" }) {
-                            Icon(Icons.Filled.Close, t("Wyczyść", "Clear"))
+                        IconButton(onClick = { filterSheet = true }, modifier = Modifier.testTag("filterParcels")) {
+                            BadgedBox(badge = { if (filters) Badge() }) {
+                                Icon(Icons.Default.Tune, t("Sortowanie i filtry", "Sorting and filters"))
+                            }
                         }
-                    },
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    keyboardActions = KeyboardActions(onSearch = { manager.clearFocus() })
-                )
-                LaunchedEffect(Unit) { focus.requestFocus() }
-            } else {
-                Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(start = 18.dp, end = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    Text(t("Paczki", "Parcels"), Modifier.weight(1f).semantics { heading() },
-                        style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                    IconButton(onClick = { searching = true }, modifier = Modifier.testTag("searchParcels")) {
-                        Icon(Icons.Default.Search, t("Szukaj paczki, nadawcy, numeru", "Search parcels, senders, numbers"))
-                    }
-                    IconButton(onClick = { filterSheet = true }, modifier = Modifier.testTag("filterParcels")) {
-                        BadgedBox(badge = { if (filters) Badge() }) {
-                            Icon(Icons.Default.Tune, t("Sortowanie i filtry", "Sorting and filters"))
+                        IconButton(onClick = ::refresh, enabled = !vm.busy && progress == null, modifier = Modifier.testTag("loadParcels")) {
+                            Icon(Icons.Default.Refresh, t("Odśwież", "Refresh"))
                         }
-                    }
-                    IconButton(onClick = ::refresh, enabled = !vm.busy && progress == null, modifier = Modifier.testTag("loadParcels")) {
-                        Icon(Icons.Default.Refresh, t("Odśwież", "Refresh"))
                     }
                 }
+                if (!inlineFilters) controls()
+                ParcelRefreshLine(progress, data.objects("accounts"), requested = active) {
+                    if (dragging) pullState.distanceFraction else 0f
+                }
             }
-            PullToRefreshBox(isRefreshing = refreshing && vm.busy && progress == null, onRefresh = ::refresh, modifier = Modifier.weight(1f)) {
+            // Use the gesture without the overlaid spinner. Only the line responds to a pull.
+            Box(Modifier.weight(1f).pullToRefresh(
+                isRefreshing = active, state = pullState, enabled = !vm.busy && !active, onRefresh = ::refresh
+            )) {
                 LazyColumn(Modifier.fillMaxSize().testTag("parcelList"), state = state, contentPadding = PaddingValues(bottom = 105.dp)) {
-                    item("directions") {
-                        DirectionTabs(direction, counts = data.optJSONObject("directionCounts")) {
-                            if (it != direction) vm.selected = null
-                            vm.send("prefs", "direction" to it)
-                        }
-                    }
-                    item("scope") { ScopeChips(vm, direction, scope) }
-                    stickyHeader(key = "refresh") {
-                        ParcelRefreshLine(progress, data.objects("accounts"))
+                    if (inlineFilters) item("filters") {
+                        Column { controls() }
                     }
                     if (logins.isNotEmpty()) item("login") {
                         val names = logins.joinToString(", ")
@@ -303,7 +323,7 @@ internal fun DirectionTabs(
     current: String, counts: JSONObject? = null, select: (String) -> Unit
 ) {
     val directions = listOf("incoming", "outgoing")
-    PrimaryTabRow(selectedTabIndex = if (current == "outgoing") 1 else 0) {
+    PrimaryTabRow(selectedTabIndex = if (current == "outgoing") 1 else 0, containerColor = Color.Transparent) {
         directions.forEach { key ->
             val incoming = key == "incoming"
             val label = when {
