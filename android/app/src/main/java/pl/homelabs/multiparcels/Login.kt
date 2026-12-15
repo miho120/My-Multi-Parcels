@@ -9,9 +9,13 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.rounded.HelpOutline
+import androidx.compose.material.icons.automirrored.rounded.HelpOutline
 import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Work
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -148,7 +152,7 @@ fun CarrierPicker(vm: ParcelViewModel, profile: JSONObject, onDismiss: () -> Uni
                 Modifier.padding(horizontal = 20.dp, vertical = 6.dp).semantics { heading() },
                 style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
             TextButton({ showsHelp = true }, Modifier.padding(horizontal = 8.dp).heightIn(min = 48.dp)) {
-                Icon(Icons.Rounded.HelpOutline, null)
+                Icon(Icons.AutoMirrored.Rounded.HelpOutline, null)
                 Spacer(Modifier.width(8.dp))
                 Text(t("Jak połączyć konto?", "How do I connect an account?"))
             }
@@ -185,7 +189,50 @@ internal fun CarrierLogin(
     CarrierConnectionGate(
         profile, carrier, accountID, version, terms, onDismiss, openTerms = { openUri(context, it) }
     ) { confirmedVersion ->
-        CarrierLoginSession(vm, profile, carrier, accountID, confirmedVersion, onDismiss)
+        if (carrier == "allegro") {
+            AllegroLoginChoice(onDismiss) { business, restart ->
+                CarrierLoginSession(vm, profile, carrier, accountID, confirmedVersion, onDismiss, business, restart)
+            }
+        } else {
+            CarrierLoginSession(vm, profile, carrier, accountID, confirmedVersion, onDismiss)
+        }
+    }
+}
+
+// Returning to the picker disposes the pending login and its private browser profile.
+@Composable
+internal fun AllegroLoginChoice(onDismiss: () -> Unit, login: @Composable (Boolean, () -> Unit) -> Unit) {
+    var choice by remember { mutableStateOf<Boolean?>(null) }
+    val business = choice
+    if (business != null) {
+        login(business) { choice = null }
+        return
+    }
+    AccountDialog("Allegro", onDismiss) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(t("Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.",
+                "Choose which Allegro purchases to track on this account."),
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            listOf(false, true).forEach { company ->
+                OutlinedButton(
+                    onClick = { choice = company },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp)
+                        .testTag(if (company) "allegroBusiness" else "allegroPersonal"),
+                    shape = MaterialTheme.shapes.large,
+                    contentPadding = PaddingValues(16.dp)
+                ) {
+                    Icon(if (company) Icons.Rounded.Work else Icons.Rounded.Person, null)
+                    Spacer(Modifier.width(14.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(if (company) "Allegro Business" else "Allegro", style = MaterialTheme.typography.titleMedium)
+                        Text(if (company) t("Na firmę", "Business") else t("Prywatnie", "Personal"),
+                            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null)
+                }
+            }
+        }
     }
 }
 
@@ -268,7 +315,8 @@ private fun CarrierConnectionDialog(
 
 @Composable
 private fun CarrierLoginSession(
-    vm: ParcelViewModel, profile: JSONObject, carrier: String, accountID: String?, confirmedVersion: Int?, onDismiss: () -> Unit
+    vm: ParcelViewModel, profile: JSONObject, carrier: String, accountID: String?, confirmedVersion: Int?, onDismiss: () -> Unit,
+    allegroBusiness: Boolean = false, onRestart: (() -> Unit)? = null
 ) {
     val profileID = profile.getString("id")
     var attempt by remember { mutableIntStateOf(0) }
@@ -304,7 +352,7 @@ private fun CarrierLoginSession(
         vm.send("refreshAccount", "id" to account)
     }
     val current = pending
-    AccountDialog(carrierName(carrier), onDismiss) {
+    AccountDialog(if (allegroBusiness) "Allegro Business" else carrierName(carrier), onDismiss) {
         when {
             failure != null -> Column(
                 Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
@@ -317,8 +365,14 @@ private fun CarrierLoginSession(
                     Text(retryTip(), style = MaterialTheme.typography.bodyMedium)
                     Text(registrationTip(), style = MaterialTheme.typography.bodyMedium)
                 }
-                Button(onClick = { pending = null; failure = null; attempt++ }) {
-                    Text(t("Spróbuj ponownie", "Try again"))
+                Button(onClick = {
+                    if (onRestart != null) onRestart() else {
+                        pending = null
+                        failure = null
+                        attempt++
+                    }
+                }) {
+                    Text(if (onRestart != null) t("Od nowa", "Start over") else t("Spróbuj ponownie", "Try again"))
                 }
                 CarrierSetupLink(carrier)
             }
@@ -327,7 +381,8 @@ private fun CarrierLoginSession(
             }
             carrier in listOf("dpd", "dhl", "orlen") ->
                 SmsLogin(vm, carrier, profile, current.getString("id"), connected)
-            else -> BrowserLogin(vm, carrier, profile, current, onError = { failure = it }, connected)
+            else -> BrowserLogin(vm, carrier, profile, current, allegroBusiness, onRestart,
+                onError = { failure = it }, onConnected = connected)
         }
     }
 }
@@ -425,6 +480,7 @@ private fun SmsLogin(
 @Composable
 private fun BrowserLogin(
     vm: ParcelViewModel, carrier: String, profile: JSONObject, request: JSONObject,
+    allegroBusiness: Boolean, onRestart: (() -> Unit)?,
     onError: (String) -> Unit, onConnected: (String) -> Unit
 ) {
     val id = request.getString("id")
@@ -432,6 +488,8 @@ private fun BrowserLogin(
     var finishing by remember { mutableStateOf(false) }
     var loading by remember { mutableStateOf(true) }
     var showsHelp by rememberSaveable { mutableStateOf(false) }
+    val instruction = if (allegroBusiness) t("Zaloguj się i wybierz „Na firmę” w menu Allegro.",
+        "Sign in and select “Business” in the Allegro menu.") else loginHint(carrier)
     val hint = if (usesLoginWithoutPhone(carrier))
         t("%s. To oryginalna strona %s — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.",
             "%s. This is the official %s page. We do not read your password. This window closes after login.")
@@ -444,8 +502,9 @@ private fun BrowserLogin(
         if (checking || finishing) return
         checking = true
         finishing = !cookie
+        val view = if (cookie && carrier == "allegro") arrayOf("allegroBusiness" to allegroBusiness) else emptyArray()
         vm.send(if (cookie) "loginCookie" else "loginWeb", "id" to id,
-            (if (cookie) "cookie" else "url") to value, failed = onError) {
+            (if (cookie) "cookie" else "url") to value, *view, failed = onError) {
             val account = it.optString("accountID")
             if (account.isNotEmpty()) onConnected(account)
             else if (cookie) checking = false // A session cookie also exists before sign-in.
@@ -457,17 +516,22 @@ private fun BrowserLogin(
             Icon(Icons.Rounded.Lock, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.width(8.dp))
             if (usesLoginWithoutPhone(carrier)) {
-                Text(loginHint(carrier), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall,
-                    maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(instruction, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall,
+                    maxLines = if (allegroBusiness) 3 else 2, overflow = TextOverflow.Ellipsis)
             } else {
                 Text(profile.formattedPhone(), style = MaterialTheme.typography.labelLarge)
                 Spacer(Modifier.weight(1f))
             }
             val label = t("Pierwsze logowanie?", "First time signing in?")
-            if (LocalDensity.current.fontScale > 1.2f) {
-                IconButton({ showsHelp = true }) { Icon(Icons.Rounded.HelpOutline, label) }
+            if (onRestart != null || LocalDensity.current.fontScale > 1.2f) {
+                IconButton({ showsHelp = true }) { Icon(Icons.AutoMirrored.Rounded.HelpOutline, label) }
             } else {
                 TextButton({ showsHelp = true }) { Text(label) }
+            }
+            if (onRestart != null) {
+                IconButton(onClick = onRestart, enabled = !checking && !finishing) {
+                    Icon(Icons.Rounded.Refresh, t("Od nowa", "Start over"))
+                }
             }
         }
         if (loading || finishing) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -475,8 +539,10 @@ private fun BrowserLogin(
             Text(t("Kończę logowanie…", "Finishing login…"),
                 modifier = Modifier.padding(18.dp).semantics { liveRegion = LiveRegionMode.Polite })
         } else {
-            LoginBrowser(request, carrier, onError, onLoading = { loading = it }, onLogin = ::finish)
+            LoginBrowser(request, carrier, allegroBusiness, onError, onLoading = { loading = it }, onLogin = ::finish)
         }
-        if (showsHelp) CarrierConnectionHelp(carrier, hint) { showsHelp = false }
+        if (showsHelp) CarrierConnectionHelp(carrier, if (allegroBusiness) "$instruction $hint" else hint) {
+            showsHelp = false
+        }
     }
 }

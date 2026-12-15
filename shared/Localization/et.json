@@ -1071,7 +1071,11 @@
     "Co nowego": "Mis on uut",
     "Zadzwoń do kuriera": "Helista kullerile",
     "Zadzwonić do kuriera?": "Kas helistada kullerile?",
-    "Numer kuriera jest już niedostępny.": "Kulleri telefoninumber pole enam saadaval."
+    "Numer kuriera jest już niedostępny.": "Kulleri telefoninumber pole enam saadaval.",
+    "Prywatnie": "Isiklikud",
+    "Na firmę": "Ettevõttele",
+    "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Vali, milliseid Allegro oste soovid sellel kontol jälgida.",
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Logi sisse ja vali Allegro menüüst „Ettevõttele“."
   },
   "plurals": {
     "accounts": {

@@ -622,6 +622,8 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 A zárolási képernyőn: tartsa megérintve a képernyőt, koppintson a „Testreszabás” gombra, és adja hozzá a Multi Parcels widgetet.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 A CarPlay widgetképernyőjén adja hozzá a „Csomagok” widgetet: az átvehető és az úton lévő csomagokat mutatja.
+Na firmę
+Céges
 Na południe o %@
 %@ délre
 Na północ o %@
@@ -1136,6 +1138,8 @@ Problem z przesyłką
 Probléma a csomaggal
 Prowadź do punktu
 Útvonal a ponthoz
+Prywatnie
+Magáncélú
 Prywatny
 Magán
 Przejdź do logowania
@@ -1652,6 +1656,8 @@ Wybierz przewoźnika dla tego numeru.
 Válasszon futárcéget ehhez a telefonszámhoz.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
 Válasszon egy képernyőképet az ORLEN Paczka üzenetében vagy alkalmazásában látható átvételi kódról.
+Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.
+Válaszd ki, melyik Allegro-vásárlásaidat szeretnéd követni ezzel a fiókkal.
 Wybrane miejsce
 Kiválasztott hely
 Wyczyść
@@ -1766,6 +1772,8 @@ Zaloguj się do ORLEN Paczka kodem SMS
 Jelentkezzen be az ORLEN Paczka-fiókjába SMS-kóddal
 Zaloguj się do Pocztex ponownie
 Jelentkezzen be újra a Pocztex-fiókjába
+Zaloguj się i wybierz „Na firmę” w menu Allegro.
+Jelentkezz be, és válaszd a „Céges” lehetőséget az Allegro menüjében.
 Zaloguj się ponownie
 Jelentkezzen be újra
 Zaloguj się tak jak w aplikacji przewoźnika: kodem SMS albo hasłem. Paczki pojawią się same, bez wpisywania numerów przesyłek.

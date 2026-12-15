@@ -622,6 +622,8 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 Sulla schermata di blocco: tieni premuto lo schermo, tocca “Personalizza” e aggiungi il widget Multi Parcels.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 Nella schermata dei widget di CarPlay aggiungi il widget “Pacchi”: mostra i pacchi da ritirare e in transito.
+Na firmę
+Aziendali
 Na południe o %@
 Sposta di %@ verso sud
 Na północ o %@
@@ -1136,6 +1138,8 @@ Problem z przesyłką
 Problema con la spedizione
 Prowadź do punktu
 Vai al punto
+Prywatnie
+Personali
 Prywatny
 Personale
 Przejdź do logowania
@@ -1652,6 +1656,8 @@ Wybierz przewoźnika dla tego numeru.
 Scegli il corriere per questo numero di telefono.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
 Scegli uno screenshot del codice di ritiro presente nel messaggio o nell’app ORLEN Paczka.
+Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.
+Scegli quali acquisti su Allegro monitorare con questo account.
 Wybrane miejsce
 Luogo scelto
 Wyczyść
@@ -1766,6 +1772,8 @@ Zaloguj się do ORLEN Paczka kodem SMS
 Accedi a ORLEN Paczka con il codice SMS
 Zaloguj się do Pocztex ponownie
 Accedi di nuovo a Pocztex
+Zaloguj się i wybierz „Na firmę” w menu Allegro.
+Accedi e seleziona «Aziendali» nel menu di Allegro.
 Zaloguj się ponownie
 Accedi di nuovo
 Zaloguj się tak jak w aplikacji przewoźnika: kodem SMS albo hasłem. Paczki pojawią się same, bez wpisywania numerów przesyłek.

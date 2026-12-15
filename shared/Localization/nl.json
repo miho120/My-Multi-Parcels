@@ -1071,7 +1071,11 @@
     "Co nowego": "Wat is er nieuw?",
     "Zadzwoń do kuriera": "Bezorger bellen",
     "Zadzwonić do kuriera?": "De bezorger bellen?",
-    "Numer kuriera jest już niedostępny.": "Het nummer van de bezorger is niet meer beschikbaar."
+    "Numer kuriera jest już niedostępny.": "Het nummer van de bezorger is niet meer beschikbaar.",
+    "Prywatnie": "Privé",
+    "Na firmę": "Zakelijk",
+    "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Kies welke Allegro-aankopen je met dit account wilt volgen.",
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Log in en kies ‘Zakelijk’ in het Allegro-menu."
   },
   "plurals": {
     "accounts": {

@@ -1071,7 +1071,11 @@
     "Co nowego": "Novosti",
     "Zadzwoń do kuriera": "Pokliči kurirja",
     "Zadzwonić do kuriera?": "Želite poklicati kurirja?",
-    "Numer kuriera jest już niedostępny.": "Številka kurirja ni več na voljo."
+    "Numer kuriera jest już niedostępny.": "Številka kurirja ni več na voljo.",
+    "Prywatnie": "Zasebno",
+    "Na firmę": "Za podjetje",
+    "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Izberi, katerim nakupom na Allegru želiš slediti s tem računom.",
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Prijavi se in v meniju Allegro izberi »Za podjetje«."
   },
   "plurals": {
     "accounts": {

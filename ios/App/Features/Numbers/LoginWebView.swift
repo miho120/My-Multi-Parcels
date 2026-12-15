@@ -5,7 +5,7 @@ import ParcelKit
 /// Strona logowania przewoźnika w `WKWebView`. Każde konto ma własny magazyn danych strony,
 /// więc dwa numery u tego samego przewoźnika nie mieszają sesji.
 /// Nawigacja do adresu zwrotnego (`callbackPrefix`) kończy logowanie — strona pod tym adresem nie jest ładowana.
-/// Dla serwisów logowanych sesją strony (`sessionCookie`) po każdym załadowaniu strony zgłaszane jest ciasteczko sesji.
+/// Dla logowania sesją strony zgłaszamy ciasteczko dopiero na stronie wybranego widoku zakupów.
 struct LoginWebView: UIViewRepresentable {
     let startURL: URL
     var callbackPrefix: String?
@@ -16,7 +16,8 @@ struct LoginWebView: UIViewRepresentable {
     let onLoading: (Bool) -> Void
 
     func makeCoordinator() -> Coordinator {
-        Coordinator(callbackPrefix: callbackPrefix, sessionCookie: sessionCookie, onCallback: onCallback,
+        Coordinator(callbackPrefix: callbackPrefix, sessionCookie: sessionCookie, sessionHost: startURL.host()?.lowercased(),
+                    onCallback: onCallback,
                     onSessionCookie: onSessionCookie, onLoading: onLoading)
     }
 
@@ -38,15 +39,18 @@ struct LoginWebView: UIViewRepresentable {
     final class Coordinator: NSObject, WKNavigationDelegate {
         private let callbackPrefix: String?
         private let sessionCookie: CookieLoginRequest?
+        private let sessionHost: String?
         private let onCallback: (URL) -> Void
         private let onSessionCookie: (String) -> Void
         private let onLoading: (Bool) -> Void
         private var didFinishLogin: Bool = false
+        private var pageID = 0
 
-        init(callbackPrefix: String?, sessionCookie: CookieLoginRequest?, onCallback: @escaping (URL) -> Void,
+        init(callbackPrefix: String?, sessionCookie: CookieLoginRequest?, sessionHost: String?, onCallback: @escaping (URL) -> Void,
              onSessionCookie: @escaping (String) -> Void, onLoading: @escaping (Bool) -> Void) {
             self.callbackPrefix = callbackPrefix
             self.sessionCookie = sessionCookie
+            self.sessionHost = sessionHost
             self.onCallback = onCallback
             self.onSessionCookie = onSessionCookie
             self.onLoading = onLoading
@@ -69,6 +73,7 @@ struct LoginWebView: UIViewRepresentable {
         }
 
         func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+            pageID += 1
             onLoading(true)
         }
 
@@ -77,14 +82,25 @@ struct LoginWebView: UIViewRepresentable {
             reportSessionCookie(of: webView)
         }
 
-        /// Ciasteczko sesji istnieje także przed zalogowaniem — czy sesja jest już zalogowana, rozstrzyga odbiorca.
+        /// Podczas logowania firmowego Allegro może najpierw przekierować na stronę prywatną.
+        /// Czekamy na powrót na wybrany host. Samo wspólne ciasteczko nie potwierdza widoku zakupów.
+        private func matchesSessionPage(_ url: URL, domain: String) -> Bool {
+            guard url.scheme?.lowercased() == "https", url.user == nil, url.password == nil,
+                  url.port == nil || url.port == 443, let host = url.host()?.lowercased(),
+                  let sessionHost, sessionHost == domain || sessionHost.hasSuffix("." + domain) else { return false }
+            return host == sessionHost || (sessionHost == domain && host == "www." + domain)
+        }
+
         private func reportSessionCookie(of webView: WKWebView) {
-            guard let sessionCookie else { return }
-            webView.configuration.websiteDataStore.httpCookieStore.getAllCookies { [weak self] cookies in
+            guard let sessionCookie, let page = webView.url,
+                  matchesSessionPage(page, domain: sessionCookie.cookieDomain) else { return }
+            let currentPage = pageID
+            webView.configuration.websiteDataStore.httpCookieStore.getAllCookies { [weak self, weak webView] cookies in
                 let match: HTTPCookie? = cookies.first { sessionCookie.matches(name: $0.name, domain: $0.domain) }
                 guard let value = match?.value, !value.isEmpty else { return }
                 Task { @MainActor in
-                    self?.onSessionCookie(value)
+                    guard let self, self.pageID == currentPage, webView?.url == page else { return }
+                    self.onSessionCookie(value)
                 }
             }
         }

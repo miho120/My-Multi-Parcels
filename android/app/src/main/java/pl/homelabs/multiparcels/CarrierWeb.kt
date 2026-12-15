@@ -41,6 +41,10 @@ private fun Uri.isSite(domain: String): Boolean {
         (server == domain || server.endsWith(".$domain"))
 }
 
+// Signing in on allegro.pl can succeed before the buyer returns to the selected business view.
+internal fun Uri.isAllegroBusinessPage() =
+    isSite("allegro.pl") && host.equals("business.allegro.pl", ignoreCase = true)
+
 private fun webAvailable() = runCatching { WebView.getCurrentWebViewPackage() != null }.getOrDefault(false)
 
 @SuppressLint("SetJavaScriptEnabled")
@@ -140,12 +144,15 @@ private class LoginSession(context: Context) {
 internal fun LoginBrowser(
     request: JSONObject,
     carrier: String,
+    allegroBusiness: Boolean,
     onFailure: (String) -> Unit,
     onLoading: (Boolean) -> Unit,
     onLogin: (String, Boolean) -> Unit
 ) {
     val id = request.getString("id")
-    val start = remember(id) { request.optString("startURL").toUri() }
+    val start = remember(id, allegroBusiness) {
+        request.optString(if (allegroBusiness) "businessURL" else "startURL").toUri()
+    }
     val domain = when (carrier) {
         "inpost" -> "inpost-group.com"
         "gls" -> "gls-group.net"
@@ -156,7 +163,8 @@ internal fun LoginBrowser(
     val error = t("Logowanie nie powiodło się", "Login failed")
     val context = LocalContext.current
     val session = remember(id) {
-        if (!webAvailable() || domain.isEmpty() || !start.isSite(domain)) null
+        if (!webAvailable() || domain.isEmpty() || !start.isSite(domain) ||
+            (allegroBusiness && !start.isAllegroBusinessPage())) null
         else runCatching { LoginSession(context) }.getOrNull()
     }
     if (session == null) {
@@ -178,6 +186,9 @@ internal fun LoginBrowser(
             if (session.rendererGone || session.destroyed) return@LaunchedEffect
             val page = session.view.url?.toUri() ?: return@LaunchedEffect
             if (!page.isSite(domain)) return@LaunchedEffect
+            if (allegroBusiness) {
+                if (!page.isAllegroBusinessPage()) return@LaunchedEffect
+            } else if (page.host?.lowercase() !in setOf(domain, "www.$domain")) return@LaunchedEffect
             val value = session.cookies.getCookie("https://$domain/")?.split(';')
                 ?.firstOrNull { it.substringBefore('=').trim() == cookieName }
                 ?.substringAfter('=', "")?.trim()

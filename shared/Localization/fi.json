@@ -1071,7 +1071,11 @@
     "Co nowego": "Uutta",
     "Zadzwoń do kuriera": "Soita kuljettajalle",
     "Zadzwonić do kuriera?": "Soitetaanko kuljettajalle?",
-    "Numer kuriera jest już niedostępny.": "Kuljettajan numero ei ole enää saatavilla."
+    "Numer kuriera jest już niedostępny.": "Kuljettajan numero ei ole enää saatavilla.",
+    "Prywatnie": "Omat ostokset",
+    "Na firmę": "Yritysostokset",
+    "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Valitse, mitä Allegro-ostoksia haluat seurata tällä tilillä.",
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Kirjaudu sisään ja valitse Allegro-valikosta ”Yritysostokset”."
   },
   "plurals": {
     "accounts": {

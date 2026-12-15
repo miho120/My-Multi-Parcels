@@ -622,6 +622,8 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 Na zamčené obrazovce: podržte obrazovku, zvolte „Přizpůsobit“ a přidejte widget Multi Parcels.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 Na obrazovce widgetů CarPlay přidejte widget „Zásilky“. Zobrazuje zásilky k vyzvednutí a na cestě.
+Na firmę
+Na firmu
 Na południe o %@
 O %@ na jih
 Na północ o %@
@@ -1136,6 +1138,8 @@ Problem z przesyłką
 Problém se zásilkou
 Prowadź do punktu
 Navigovat k místu
+Prywatnie
+Soukromě
 Prywatny
 Soukromé
 Przejdź do logowania
@@ -1652,6 +1656,8 @@ Wybierz przewoźnika dla tego numeru.
 Vyberte dopravce pro toto telefonní číslo.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
 Vyberte snímek obrazovky s výdejním kódem ze zprávy nebo aplikace ORLEN Paczka.
+Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.
+Vyber, které nákupy z Allegra chceš na tomto účtu sledovat.
 Wybrane miejsce
 Vybrané místo
 Wyczyść
@@ -1766,6 +1772,8 @@ Zaloguj się do ORLEN Paczka kodem SMS
 Přihlaste se k ORLEN Paczka SMS kódem
 Zaloguj się do Pocztex ponownie
 Přihlaste se k Pocztex znovu
+Zaloguj się i wybierz „Na firmę” w menu Allegro.
+Přihlas se a v nabídce Allegra vyber „Na firmu“.
 Zaloguj się ponownie
 Přihlaste se znovu
 Zaloguj się tak jak w aplikacji przewoźnika: kodem SMS albo hasłem. Paczki pojawią się same, bez wpisywania numerów przesyłek.
