@@ -204,6 +204,8 @@ Co nowego
 Какво ново
 Cofnij oznaczenie
 Отмени отбелязването
+Cofnij rozwiązanie
+Отмени отбелязването
 Czas na ekranie
 Време пред екрана
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Свързано
 Prezent dla Oli
 Подарък за Ели
+Problem rozwiązany
+Проблемът е решен
 Problem z doręczeniem
 Проблем с доставката
 Problem z przesyłką

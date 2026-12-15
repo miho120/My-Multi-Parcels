@@ -58,6 +58,7 @@ public struct ParcelChange: Sendable, Equatable {
     public var kind: Kind
     public var parcel: Parcel
     public var accountIDs: [String]
+    var isNewProblemAfterResolution = false
 
     public init(kind: Kind, parcel: Parcel, accountIDs: [String]) {
         self.kind = kind
@@ -87,6 +88,7 @@ public enum ParcelMerger {
             byID[tracked.id] = tracked
         }
         var changes: [String: ParcelChange] = [:]
+        var refreshedProblems = Set<String>()
         var touched = Set<String>()
         let incomingUpdates = Set(accounts.lazy.filter { !$0.carrier.isMarketplace }
             .flatMap { ($0.parcels ?? []).lazy.filter { !$0.isOutgoing }.map(\.id) })
@@ -129,6 +131,7 @@ public enum ParcelMerger {
                     tracked.isManual = true
                 }
                 tracked.parcel = merged
+                if !isBaseline, tracked.resolvedProblemAt != nil { refreshedProblems.insert(id) }
                 if isStatusChange(from: old, to: merged) {
                     tracked.changedAt = now
                     if !isBaseline, changes[id] == nil {
@@ -252,8 +255,15 @@ public enum ParcelMerger {
         }
 
         // Dopiero po połączeniu wszystkich źródeł znamy ostateczny stan tej przesyłki.
-        for old in existing where old.markedPickedUpAt != nil || old.importedPickupQR != nil {
-            byID[old.id]?.reconcileLocalPickup(previous: old.parcel)
+        for old in existing where old.markedPickedUpAt != nil || old.importedPickupQR != nil || old.resolvedProblemAt != nil {
+            byID[old.id]?.reconcileLocalMarks(previous: old.parcel)
+            guard old.isProblemResolved, refreshedProblems.contains(old.id), let final = byID[old.id],
+                  final.canResolveProblem else { continue }
+            byID[old.id]?.changedAt = now
+            var change = ParcelChange(kind: .statusChanged(from: old.parcel.status, rawFrom: old.parcel.rawStatus),
+                                      parcel: final.parcel, accountIDs: final.accountIDs)
+            change.isNewProblemAfterResolution = true
+            changes[old.id] = change
         }
         let parcels = order.compactMap { byID[$0] }
         let ordered = order.compactMap { id -> ParcelChange? in

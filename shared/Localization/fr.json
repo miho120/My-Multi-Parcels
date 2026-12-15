@@ -1075,7 +1075,9 @@
     "Prywatnie": "Particulier",
     "Na firmę": "Professionnel",
     "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Choisissez les achats Allegro à suivre sur ce compte.",
-    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Connectez-vous et sélectionnez « Professionnel » dans le menu Allegro."
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Connectez-vous et sélectionnez « Professionnel » dans le menu Allegro.",
+    "Problem rozwiązany": "Problème résolu",
+    "Cofnij rozwiązanie": "Annuler la résolution"
   },
   "plurals": {
     "accounts": {

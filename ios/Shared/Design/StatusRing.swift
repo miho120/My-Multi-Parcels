@@ -65,9 +65,13 @@ struct StatusRing: View {
     let status: ParcelStatus
     var direction: ParcelDirection = .incoming
     var size: CGFloat = 15
+    var isProblemResolved = false
 
     var body: some View {
-        let look: StatusLook = StatusLook.make(status, direction: direction)
+        // Zarys odróżnia własne oznaczenie od potwierdzonego doręczenia.
+        let look = isProblemResolved
+            ? StatusLook(color: DS.accent, ink: DS.accent, glyph: .outline("checkmark"))
+            : StatusLook.make(status, direction: direction)
         return ZStack {
             shape(look)
         }

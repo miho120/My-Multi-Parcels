@@ -8,6 +8,7 @@ struct DetailHeader: View {
     @Environment(\.motionEnabled) private var motionEnabled
     @Environment(\.redactionReasons) private var redaction
     let detail: ParcelDetailModel
+    @Binding var markChangeCount: Int
 
     private struct ChipItem: Identifiable {
         let id: String
@@ -57,7 +58,14 @@ struct DetailHeader: View {
                     .foregroundStyle(DS.text)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            chips
+            VStack(alignment: .leading, spacing: 4) {
+                chips
+                if detail.canResolveProblem || detail.isProblemResolved {
+                    ParcelMarkButton(parcelID: detail.id, mark: .problem(resolved: detail.isProblemResolved), changeCount: $markChangeCount)
+                        .buttonStyle(InlineParcelMarkStyle())
+                        .accessibilityIdentifier("toggleProblemResolved")
+                }
+            }
             // Termin z karty odbioru albo z karty dostawy nie jest tu powtarzany.
             if detail.summaryCaption == nil, detail.deadlineText == nil, let value = detail.summaryValue {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
@@ -106,7 +114,8 @@ struct DetailHeader: View {
                         .foregroundStyle(DS.text2)
                         .accessibilityHidden(true)
                 } else {
-                    StatusRing(status: detail.status, direction: detail.direction, size: 15)
+                    StatusRing(status: detail.status, direction: detail.direction, size: 15,
+                               isProblemResolved: detail.isProblemResolved)
                 }
                 Text(detail.statusText)
             }

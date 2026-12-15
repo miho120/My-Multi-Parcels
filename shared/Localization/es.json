@@ -1075,7 +1075,9 @@
     "Prywatnie": "Personales",
     "Na firmę": "De empresa",
     "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Elige qué compras de Allegro quieres seguir en esta cuenta.",
-    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Inicia sesión y selecciona «De empresa» en el menú de Allegro."
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Inicia sesión y selecciona «De empresa» en el menú de Allegro.",
+    "Problem rozwiązany": "Problema resuelto",
+    "Cofnij rozwiązanie": "Marcar como pendiente"
   },
   "plurals": {
     "accounts": {

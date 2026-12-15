@@ -204,6 +204,8 @@ Co nowego
 Kas naujo
 Cofnij oznaczenie
 Atšaukti žymėjimą
+Cofnij rozwiązanie
+Atšaukti žymėjimą
 Czas na ekranie
 Laikas ekrane
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Prijungta
 Prezent dla Oli
 Dovana Ievai
+Problem rozwiązany
+Problema išspręsta
 Problem z doręczeniem
 Pristatymo problema
 Problem z przesyłką

@@ -204,6 +204,8 @@ Co nowego
 Novidades
 Cofnij oznaczenie
 Anular marcação
+Cofnij rozwiązanie
+Anular resolução
 Czas na ekranie
 Tempo no ecrã
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Ligada
 Prezent dla Oli
 Prenda para a Inês
+Problem rozwiązany
+Problema resolvido
 Problem z doręczeniem
 Problema na entrega
 Problem z przesyłką

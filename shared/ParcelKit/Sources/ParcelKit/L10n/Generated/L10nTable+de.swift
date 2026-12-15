@@ -204,6 +204,8 @@ Co nowego
 Neuigkeiten
 Cofnij oznaczenie
 Markierung aufheben
+Cofnij rozwiązanie
+Als ungelöst markieren
 Czas na ekranie
 Bildschirmzeit
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Verbunden
 Prezent dla Oli
 Geschenk für Lena
+Problem rozwiązany
+Problem gelöst
 Problem z doręczeniem
 Zustellproblem
 Problem z przesyłką

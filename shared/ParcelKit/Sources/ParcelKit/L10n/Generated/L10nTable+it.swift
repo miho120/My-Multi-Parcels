@@ -204,6 +204,8 @@ Co nowego
 Novità
 Cofnij oznaczenie
 Annulla modifica
+Cofnij rozwiązanie
+Segna come non risolto
 Czas na ekranie
 Tempo sullo schermo
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Collegato
 Prezent dla Oli
 Regalo per Giulia
+Problem rozwiązany
+Problema risolto
 Problem z doręczeniem
 Problema di consegna
 Problem z przesyłką

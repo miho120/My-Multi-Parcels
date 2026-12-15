@@ -1075,7 +1075,9 @@
     "Prywatnie": "Omat ostokset",
     "Na firmę": "Yritysostokset",
     "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Valitse, mitä Allegro-ostoksia haluat seurata tällä tilillä.",
-    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Kirjaudu sisään ja valitse Allegro-valikosta ”Yritysostokset”."
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Kirjaudu sisään ja valitse Allegro-valikosta ”Yritysostokset”.",
+    "Problem rozwiązany": "Ongelma ratkaistu",
+    "Cofnij rozwiązanie": "Kumoa merkintä"
   },
   "plurals": {
     "accounts": {

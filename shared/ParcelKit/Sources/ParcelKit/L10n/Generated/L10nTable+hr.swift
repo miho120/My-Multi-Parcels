@@ -204,6 +204,8 @@ Co nowego
 Što je novo
 Cofnij oznaczenie
 Poništi oznaku
+Cofnij rozwiązanie
+Poništi oznaku
 Czas na ekranie
 Vrijeme na zaslonu
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Povezano
 Prezent dla Oli
 Poklon za Maju
+Problem rozwiązany
+Problem riješen
 Problem z doręczeniem
 Problem s dostavom
 Problem z przesyłką

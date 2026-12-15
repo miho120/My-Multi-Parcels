@@ -204,6 +204,8 @@ Co nowego
 Novedades
 Cofnij oznaczenie
 Deshacer marca
+Cofnij rozwiązanie
+Marcar como pendiente
 Czas na ekranie
 Tiempo en pantalla
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Conectado
 Prezent dla Oli
 Regalo para Olivia
+Problem rozwiązany
+Problema resuelto
 Problem z doręczeniem
 Problema con la entrega
 Problem z przesyłką

@@ -42,6 +42,19 @@ class RuntimeTest {
         assertTrue(context.parcelNotification(alert.put("parcelID", ""), "test").actions.isNullOrEmpty())
     }
 
+    @Test fun resolvingAnIssueCancelsQueuedRemindersForThatParcelOnly() {
+        val first = JSONObject().put("id", "first")
+        val second = JSONObject().put("id", "second")
+        val snapshot = JSONObject().put("parcels", org.json.JSONArray().put(first).put(second))
+        val alert = JSONObject().put("parcelID", "first")
+        assertTrue(snapshot.allowsReminder(alert))
+        first.put("isProblemResolved", true)
+        assertFalse(snapshot.allowsReminder(alert))
+        assertTrue(snapshot.allowsReminder(JSONObject().put("parcelID", "second")))
+        first.put("isProblemResolved", false)
+        assertTrue(snapshot.allowsReminder(alert))
+    }
+
     @Test fun dialerUsesOnlyConfirmedCurrentPhoneAndNeverStartsACall() {
         val number = "+48600100200"
         val row = JSONObject().put("id", "dpd:1").put("courierDialNumber", number)

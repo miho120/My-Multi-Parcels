@@ -204,6 +204,8 @@ Co nowego
 Що нового
 Cofnij oznaczenie
 Скасувати позначку
+Cofnij rozwiązanie
+Скасувати позначку
 Czas na ekranie
 Час на екрані
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Підключено
 Prezent dla Oli
 Подарунок для Олі
+Problem rozwiązany
+Проблему вирішено
 Problem z doręczeniem
 Проблема з доставкою
 Problem z przesyłką

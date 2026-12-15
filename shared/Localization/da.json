@@ -1075,7 +1075,9 @@
     "Prywatnie": "Privat",
     "Na firmę": "Erhverv",
     "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Vælg, hvilke køb fra Allegro du vil følge på denne konto.",
-    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Log ind, og vælg »Erhverv« i Allegro-menuen."
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Log ind, og vælg »Erhverv« i Allegro-menuen.",
+    "Problem rozwiązany": "Problem løst",
+    "Cofnij rozwiązanie": "Fortryd markering"
   },
   "plurals": {
     "accounts": {

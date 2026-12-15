@@ -1075,7 +1075,9 @@
     "Prywatnie": "Zasebno",
     "Na firmę": "Za podjetje",
     "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Izberi, katerim nakupom na Allegru želiš slediti s tem računom.",
-    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Prijavi se in v meniju Allegro izberi »Za podjetje«."
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Prijavi se in v meniju Allegro izberi »Za podjetje«.",
+    "Problem rozwiązany": "Težava rešena",
+    "Cofnij rozwiązanie": "Razveljavi oznako"
   },
   "plurals": {
     "accounts": {

@@ -10,6 +10,7 @@ public struct CarPlayRow: Hashable, Sendable, Identifiable {
     public var detail: String
     public var status: ParcelStatus
     public var isUrgent: Bool
+    public var isProblemResolved: Bool = false
     /// Czyja to paczka: nazwa numeru (albo numerów), do którego należy, lub osoba, która ją udostępniła.
     /// Puste, gdy użytkownik ma jeden numer — wtedy nie ma czego rozróżniać.
     public var owner: String?
@@ -140,7 +141,7 @@ public enum CarPlayModel {
             parts.append(time)
         }
         return CarPlayRow(id: row.id, carrier: row.carrier, title: row.title, detail: parts.joined(separator: " · "),
-                          status: row.status, isUrgent: row.isUrgent, owner: ownerName)
+                          status: row.status, isUrgent: row.isUrgent, isProblemResolved: row.isProblemResolved, owner: ownerName)
     }
 
     /// Adres punktu w wierszu listy: sama ulica z numerem, bo punkty jednej osoby są zwykle w jednym mieście.

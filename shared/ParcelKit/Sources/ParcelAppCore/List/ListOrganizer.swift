@@ -51,6 +51,8 @@ public struct ParcelRowModel: Identifiable, Hashable, Sendable {
     public var statusText: String
     public var isPickupPending: Bool = false
     public var canMarkPickedUp: Bool = false
+    public var canResolveProblem: Bool = false
+    public var isProblemResolved: Bool = false
     /// Etap 0…3 na pasku postępu.
     public var stage: Int
     public var timeText: String?
@@ -153,6 +155,7 @@ public enum ListOrganizer {
     static let statusTextLimit = 30
     /// Dotychczasowe identyfikatory sekcji są zapisane w preferencjach użytkownika.
     private static let pendingPickupRank = 8
+    private static let resolvedProblemRank = 9
 
     public static func organize(_ input: ListInput) -> ListSnapshot {
         let resolver = ProfileResolver(profiles: input.profiles, accounts: input.accounts, manual: input.manual)
@@ -265,9 +268,10 @@ public enum ListOrganizer {
         subtitleParts.append(parcel.isOrderPlaceholder ? L("zamówienie") : shortNumber(parcel.trackingNumber))
         let finished = tracked.isFinished
         let pending = tracked.isPickupPending
+        let resolved = tracked.isProblemResolved
 
         var eta: ETAEstimate?
-        if !finished && !pending {
+        if !finished && !pending && !resolved {
             eta = ETAEstimator.estimate(for: parcel, now: now, calendar: input.calendar)
             if let found = eta, found.isEstimated, !input.settings.showEstimates {
                 eta = nil
@@ -276,12 +280,12 @@ public enum ListOrganizer {
 
         var timeText: String?
         var timeKind = RowTimeKind.info
-        var urgent = !pending && parcel.status == .exception
+        var urgent = tracked.canResolveProblem
         var countdown: PickupCountdown?
         var shortTimeText: String?
-        if pending {
-            // Wystarczy opis ręcznego odbioru, bez nieaktualnego terminu przewoźnika.
-            timeKind = .finished
+        if pending || resolved {
+            // Wystarczy lokalny opis, bez nieaktualnego komunikatu przewoźnika.
+            timeKind = pending ? .finished : .info
         } else if tracked.goneAt != nil, !parcel.status.isTerminal {
             timeText = L("Usunięta u przewoźnika")
             timeKind = .finished
@@ -345,6 +349,8 @@ public enum ListOrganizer {
             ?? StatusNormalizer.displayText(raw: parcel.rawStatus, carrier: parcel.carrier, status: parcel.status))
         if pending {
             statusText = L("Odebrano · czeka na potwierdzenie")
+        } else if resolved {
+            statusText = L("Problem rozwiązany")
         } else if statusText.count > ListOrganizer.statusTextLimit {
             statusText = parcel.status.label
         }
@@ -371,6 +377,8 @@ public enum ListOrganizer {
             statusText: statusText,
             isPickupPending: pending,
             canMarkPickedUp: tracked.canMarkPickedUp,
+            canResolveProblem: tracked.canResolveProblem,
+            isProblemResolved: resolved,
             stage: parcel.status.stage,
             timeText: timeText,
             timeKind: timeKind,
@@ -400,6 +408,9 @@ public enum ListOrganizer {
         if pending {
             rank = pendingPickupRank
             primaryDate = tracked.markedPickedUpAt
+        } else if resolved {
+            rank = resolvedProblemRank
+            primaryDate = tracked.resolvedProblemAt
         } else {
             rank = finished && !parcel.status.isTerminal ? 7 : statusRank(parcel.status, direction: parcel.direction)
             switch parcel.status {
@@ -584,6 +595,7 @@ public enum ListOrganizer {
         case 5: return (L("Status nieznany"), ParcelStatus.unknown.symbol)
         case 6: return (L("Doręczone"), ParcelStatus.delivered.symbol)
         case pendingPickupRank: return (L("Czeka na potwierdzenie"), "clock")
+        case resolvedProblemRank: return (L("Problem rozwiązany"), "checkmark.circle")
         default: return (L("Zwroty i anulowane"), ParcelStatus.returned.symbol)
         }
     }
@@ -637,7 +649,7 @@ public enum ListOrganizer {
                                symbol: bucket.symbol(for: direction), members)
             }
         case .status:
-            return [0, 1, 2, 3, 4, 5, pendingPickupRank, 6, 7].compactMap { rank in
+            return [0, 1, 2, 3, 4, 5, resolvedProblemRank, pendingPickupRank, 6, 7].compactMap { rank in
                 let members = items.filter { $0.rank == rank }
                 guard !members.isEmpty else { return nil }
                 let info = statusSectionTitle(rank: rank, direction: input.prefs.direction)

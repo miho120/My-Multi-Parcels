@@ -140,8 +140,10 @@ struct Snapshot {
         var object: Object = [
             "id": record.id, "carrier": row.carrier.rawValue, "carrierName": row.carrier.displayName,
             "title": row.title, "number": row.trackingNumber, "status": row.status.rawValue,
-            "statusText": row.isPickupPending ? row.statusText : HistoryText.rowLabel(record.parcel, fallback: row.statusText),
+            "statusText": row.isPickupPending || row.isProblemResolved
+                ? row.statusText : HistoryText.rowLabel(record.parcel, fallback: row.statusText),
             "isPickupPending": row.isPickupPending, "canMarkPickedUp": row.canMarkPickedUp,
+            "isProblemResolved": row.isProblemResolved, "canResolveProblem": row.canResolveProblem,
             "direction": row.direction.rawValue, "stage": row.stage,
             "manual": detail.isManual, "hidden": detail.isHidden, "unread": row.isUnread,
             "urgent": row.isUrgent, "notifications": detail.notifications.rawValue,

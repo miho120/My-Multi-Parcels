@@ -204,6 +204,8 @@ Co nowego
 Nyheter
 Cofnij oznaczenie
 Ta bort markeringen
+Cofnij rozwiązanie
+Ångra markering
 Czas na ekranie
 Skärmtid
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Ansluten
 Prezent dla Oli
 Present till Ella
+Problem rozwiązany
+Problemet är löst
 Problem z doręczeniem
 Leveransproblem
 Problem z przesyłką

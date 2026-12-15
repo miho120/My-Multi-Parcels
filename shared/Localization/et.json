@@ -1075,7 +1075,9 @@
     "Prywatnie": "Isiklikud",
     "Na firmę": "Ettevõttele",
     "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Vali, milliseid Allegro oste soovid sellel kontol jälgida.",
-    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Logi sisse ja vali Allegro menüüst „Ettevõttele“."
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Logi sisse ja vali Allegro menüüst „Ettevõttele“.",
+    "Problem rozwiązany": "Probleem lahendatud",
+    "Cofnij rozwiązanie": "Võta märge tagasi"
   },
   "plurals": {
     "accounts": {
