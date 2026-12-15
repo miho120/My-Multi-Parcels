@@ -2,10 +2,14 @@ package pl.homelabs.multiparcels
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.Density
@@ -69,5 +73,32 @@ class RefreshProgressTest {
         ui.onNodeWithText("1/2", useUnmergedTree = true).assertIsDisplayed()
         ui.onNodeWithText("GLS", substring = true, useUnmergedTree = true).assertIsDisplayed()
         ui.onNodeWithText("DPD", substring = true, useUnmergedTree = true).assertDoesNotExist()
+    }
+
+    @Test fun parcelRefreshAnnouncesProgressWithoutMovingTheFirstRow() {
+        val accounts = listOf(JSONObject().put("id", "a").put("carrier", "gls"))
+        val progress = mutableStateOf<RefreshProgress?>(null)
+        ui.setContent {
+            MaterialTheme {
+                CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale = 1.8f)) {
+                    LazyColumn(Modifier.width(304.dp)) {
+                        item { Text("Filters") }
+                        stickyHeader(key = "refresh") { ParcelRefreshLine(progress.value, accounts) }
+                        item { Text("Parcel", Modifier.testTag("firstParcel")) }
+                    }
+                }
+            }
+        }
+        fun firstRowTop() = ui.onNodeWithTag("firstParcel").fetchSemanticsNode().boundsInRoot.top
+        val initial = firstRowTop()
+        ui.onNodeWithTag("refreshProgress").assertDoesNotExist()
+        ui.runOnIdle { progress.value = RefreshProgress(1, 2, setOf("a")) }
+        ui.onNodeWithTag("refreshProgress").assertIsDisplayed().assertHeightIsEqualTo(4.dp)
+            .assert(hasContentDescription("GLS", substring = true) and hasStateDescription("1/2"))
+        ui.onNodeWithText("GLS", substring = true).assertDoesNotExist()
+        assertEquals(initial, firstRowTop(), 0f)
+        ui.runOnIdle { progress.value = null }
+        ui.onNodeWithTag("refreshProgress").assertDoesNotExist()
+        assertEquals(initial, firstRowTop(), 0f)
     }
 }
