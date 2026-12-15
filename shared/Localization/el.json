@@ -1071,7 +1071,11 @@
     "Co nowego": "Τι νέο υπάρχει",
     "Zadzwoń do kuriera": "Κλήση στον διανομέα",
     "Zadzwonić do kuriera?": "Να γίνει κλήση στον διανομέα;",
-    "Numer kuriera jest już niedostępny.": "Ο αριθμός του διανομέα δεν είναι πλέον διαθέσιμος."
+    "Numer kuriera jest już niedostępny.": "Ο αριθμός του διανομέα δεν είναι πλέον διαθέσιμος.",
+    "Prywatnie": "Προσωπικές",
+    "Na firmę": "Εταιρικές",
+    "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Επίλεξε ποιες αγορές από το Allegro θέλεις να παρακολουθείς σε αυτόν τον λογαριασμό.",
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Συνδέσου και επίλεξε «Εταιρικές» στο μενού του Allegro."
   },
   "plurals": {
     "accounts": {

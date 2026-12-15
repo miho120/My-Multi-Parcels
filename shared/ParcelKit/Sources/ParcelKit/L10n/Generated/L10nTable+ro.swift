@@ -622,6 +622,8 @@ Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parc
 Pe ecranul de blocare: țineți apăsat pe ecran, apăsați „Personalizați” și adăugați widgetul Multi Parcels.
 Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do odbioru i w drodze.
 Pe ecranul de widgeturi CarPlay, adăugați widgetul „Colete”. Acesta afișează coletele de ridicat și pe cele în tranzit.
+Na firmę
+Pe firmă
 Na południe o %@
 %@ spre sud
 Na północ o %@
@@ -1136,6 +1138,8 @@ Problem z przesyłką
 Problemă cu coletul
 Prowadź do punktu
 Navigați la punct
+Prywatnie
+Personale
 Prywatny
 Personal
 Przejdź do logowania
@@ -1652,6 +1656,8 @@ Wybierz przewoźnika dla tego numeru.
 Alegeți transportatorul pentru acest număr de telefon.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
 Alegeți o captură de ecran cu codul de ridicare din mesajul sau aplicația ORLEN Paczka.
+Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.
+Alege ce cumpărături de pe Allegro vrei să urmărești în acest cont.
 Wybrane miejsce
 Loc ales
 Wyczyść
@@ -1766,6 +1772,8 @@ Zaloguj się do ORLEN Paczka kodem SMS
 Autentificați-vă la ORLEN Paczka cu un cod SMS
 Zaloguj się do Pocztex ponownie
 Autentificați-vă din nou la Pocztex
+Zaloguj się i wybierz „Na firmę” w menu Allegro.
+Conectează-te și alege „Pe firmă” din meniul Allegro.
 Zaloguj się ponownie
 Autentificați-vă din nou
 Zaloguj się tak jak w aplikacji przewoźnika: kodem SMS albo hasłem. Paczki pojawią się same, bez wpisywania numerów przesyłek.

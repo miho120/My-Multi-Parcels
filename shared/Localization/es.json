@@ -1071,7 +1071,11 @@
     "Co nowego": "Novedades",
     "Zadzwoń do kuriera": "Llamar al repartidor",
     "Zadzwonić do kuriera?": "¿Llamar al repartidor?",
-    "Numer kuriera jest już niedostępny.": "El número del repartidor ya no está disponible."
+    "Numer kuriera jest już niedostępny.": "El número del repartidor ya no está disponible.",
+    "Prywatnie": "Personales",
+    "Na firmę": "De empresa",
+    "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Elige qué compras de Allegro quieres seguir en esta cuenta.",
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Inicia sesión y selecciona «De empresa» en el menú de Allegro."
   },
   "plurals": {
     "accounts": {

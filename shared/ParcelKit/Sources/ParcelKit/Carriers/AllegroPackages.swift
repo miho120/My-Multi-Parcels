@@ -22,7 +22,8 @@ extension AllegroProvider {
         }
         try Task.checkCancellation()
         let url = URL(string: "https://edge.allegro.pl/packages")!
-        let headers = Self.headers(cookie: cookie, accept: "application/vnd.allegro.internal.v1+json")
+        let business = await context.secrets.value.isAllegroBusiness
+        let headers = Self.headers(cookie: cookie, accept: "application/vnd.allegro.internal.v1+json", business: business)
         let response = try await context.http.send(.get(url, headers: headers, timeout: 10), redirects: .none)
         try Task.checkCancellation()
         if response.status == 429 || Self.isBotChallenge(response) { throw CarrierError.rateLimited }
@@ -36,8 +37,11 @@ extension AllegroProvider {
         guard case .array(let rows) = payload["packages"] else { throw unexpected("missing") }
         var seen = Set<String>()
         let parcels = rows.compactMap { row -> Parcel? in
-            guard let parcel = Self.activeParcel(row, previous: context.previousParcels),
+            guard var parcel = Self.activeParcel(row, previous: context.previousParcels),
                   seen.insert(parcel.id).inserted else { return nil }
+            if business, parcel.carrier == .allegro {
+                parcel.manageURL = Self.businessPage.appendingPathComponent("moje-allegro/zakupy/kupione")
+            }
             return parcel
         }
         if parcels.isEmpty {

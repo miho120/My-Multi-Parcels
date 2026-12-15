@@ -1071,7 +1071,11 @@
     "Co nowego": "Novidades",
     "Zadzwoń do kuriera": "Ligar ao estafeta",
     "Zadzwonić do kuriera?": "Ligar ao estafeta?",
-    "Numer kuriera jest już niedostępny.": "O número do estafeta já não está disponível."
+    "Numer kuriera jest już niedostępny.": "O número do estafeta já não está disponível.",
+    "Prywatnie": "Pessoais",
+    "Na firmę": "Empresariais",
+    "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Escolhe as compras da Allegro que queres acompanhar nesta conta.",
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Inicia sessão e escolhe «Empresariais» no menu da Allegro."
   },
   "plurals": {
     "accounts": {

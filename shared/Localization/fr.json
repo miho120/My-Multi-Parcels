@@ -1071,7 +1071,11 @@
     "Co nowego": "Nouveautés",
     "Zadzwoń do kuriera": "Appeler le livreur",
     "Zadzwonić do kuriera?": "Appeler le livreur ?",
-    "Numer kuriera jest już niedostępny.": "Le numéro du livreur n’est plus disponible."
+    "Numer kuriera jest już niedostępny.": "Le numéro du livreur n’est plus disponible.",
+    "Prywatnie": "Particulier",
+    "Na firmę": "Professionnel",
+    "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Choisissez les achats Allegro à suivre sur ce compte.",
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Connectez-vous et sélectionnez « Professionnel » dans le menu Allegro."
   },
   "plurals": {
     "accounts": {

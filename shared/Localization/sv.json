@@ -1071,7 +1071,11 @@
     "Co nowego": "Nyheter",
     "Zadzwoń do kuriera": "Ring budet",
     "Zadzwonić do kuriera?": "Ringa budet?",
-    "Numer kuriera jest już niedostępny.": "Budets nummer är inte längre tillgängligt."
+    "Numer kuriera jest już niedostępny.": "Budets nummer är inte längre tillgängligt.",
+    "Prywatnie": "Privat",
+    "Na firmę": "Företag",
+    "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Välj vilka köp från Allegro du vill spåra med det här kontot.",
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Logga in och välj ”Företag” i Allegros meny."
   },
   "plurals": {
     "accounts": {

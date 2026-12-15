@@ -420,11 +420,17 @@ extension RefreshEngine {
 
     /// Sprawdza ciasteczko sesji odczytane z przeglądarki. Zwraca nazwę konta, gdy użytkownik jest już zalogowany
     /// (sesja jest wtedy zapisana), albo `nil`, gdy logowanie jeszcze trwa.
-    public func completeCookieLogin(_ pending: PendingLogin, cookie: String) async throws -> String? {
+    public func completeCookieLogin(_ pending: PendingLogin, cookie: String, allegroBusiness: Bool = false) async throws -> String? {
         guard let provider = providerFor(pending.carrier) as? CookieLoginProvider else {
             throw CarrierError.unsupported(L("Ten serwis nie loguje się sesją strony"))
         }
+        try Task.checkCancellation()
+        if pending.carrier == .allegro {
+            // Kontekst próby jest lokalny aż do potwierdzenia tożsamości przez Allegro.
+            await pending.context.secrets.update { $0.isAllegroBusiness = allegroBusiness }
+        }
         guard let identity = try await provider.completeCookieLogin(cookie: cookie, pending.context) else { return nil }
+        try Task.checkCancellation()
         await persist(pending)
         return identity
     }

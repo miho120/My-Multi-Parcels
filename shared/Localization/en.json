@@ -1071,7 +1071,11 @@
     "Co nowego": "What’s new",
     "Zadzwoń do kuriera": "Call courier",
     "Zadzwonić do kuriera?": "Call the courier?",
-    "Numer kuriera jest już niedostępny.": "The courier’s number is no longer available."
+    "Numer kuriera jest już niedostępny.": "The courier’s number is no longer available.",
+    "Prywatnie": "Personal",
+    "Na firmę": "Business",
+    "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Choose which Allegro purchases to track on this account.",
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Sign in and select “Business” in the Allegro menu."
   },
   "plurals": {
     "accounts": {

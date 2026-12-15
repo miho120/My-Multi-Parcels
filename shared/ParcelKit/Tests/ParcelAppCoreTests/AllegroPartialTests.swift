@@ -9,6 +9,7 @@ struct AllegroPartialTests {
         private var pages: [String: String] = [:]
         private var packages: String?
         private(set) var packageRequests: [HTTPRequest] = []
+        private(set) var orderRequests: [HTTPRequest] = []
 
         func setPages(first: String, second: String, packages: String? = nil) {
             pages = ["QXLSESSID=first": first, "QXLSESSID=second": second]
@@ -16,6 +17,11 @@ struct AllegroPartialTests {
         }
 
         func send(_ request: HTTPRequest) async throws -> HTTPResponse {
+            if request.url.path == "/users" {
+                let valid = request.headers["Cookie"] != "QXLSESSID=guest"
+                let body = #"{"accounts":{"allegro":{"login":"account"}}}"#
+                return HTTPResponse(status: valid ? 200 : 401, url: request.url, body: Data(body.utf8))
+            }
             if request.url.path == "/packages" {
                 packageRequests.append(request)
                 guard let packages else { throw HTTPError.invalidResponse }
@@ -25,6 +31,7 @@ struct AllegroPartialTests {
                 throw HTTPError.invalidResponse
             }
             let path = "/myorder-api/myorders"
+            orderRequests.append(request)
             let body: String
             if request.url.path == path {
                 body = page
@@ -35,6 +42,43 @@ struct AllegroPartialTests {
             }
             return HTTPResponse(status: 200, url: request.url, body: Data(body.utf8))
         }
+    }
+
+    @Test func businessSelectionIsLocalToOneVerifiedLoginAndAppliesToAllItsRequests() async throws {
+        let server = Server()
+        let (harness, store, a, b) = try makeAccounts(server)
+        let engine = store.deps.engine
+        let login = try engine.beginLogin(carrier: .allegro, profileID: a.profileID, login: a.login, existingAccountID: a.id)
+        let guest = try await engine.completeCookieLogin(login, cookie: "guest", allegroBusiness: true)
+        #expect(guest == nil)
+        #expect(harness.secrets.secrets(for: a.id)?.isAllegroBusiness == false)
+        let result = try await engine.completeCookieLogin(login, cookie: "first", allegroBusiness: true)
+        #expect(result == "account")
+        #expect(harness.secrets.secrets(for: a.id)?.isAllegroBusiness == true)
+        #expect(harness.secrets.secrets(for: b.id)?.isAllegroBusiness == false)
+
+        await server.setPages(first: #"{"orderGroups":[{"myorders":[{"id":"FIRM"}]}]}"#, second: #"{"orderGroups":[]}"#)
+        let report = await store.refresh(reason: .manual)
+        #expect(report.failures == 0)
+        #expect(store.tracked("allegro:order-FIRM")?.parcel.manageURL?.host == "business.allegro.pl")
+        let requests = await server.orderRequests
+        let firm = requests.filter { $0.headers["Cookie"] == "QXLSESSID=first" }
+        #expect(firm.count == 2)
+        #expect(firm.allSatisfy { $0.headers["Referer"] == "https://business.allegro.pl/" })
+        let personal = try #require(requests.first { $0.headers["Cookie"] == "QXLSESSID=second" })
+        #expect(personal.headers["Referer"] == "https://allegro.pl/")
+        #expect(personal.headers["Origin"] == nil)
+
+        harness.clock.advance(180)
+        await server.setPages(first: #"{"viewMode":"REGISTERED","total":1}"#, second: #"{"orderGroups":[]}"#,
+                              packages: #"{"packages":[{"delivery":{"waybill":"AD123","carrierId":"ALLEGRO"}}]}"#)
+        _ = await store.refresh(reason: .manual)
+        let package = try #require(await server.packageRequests.first)
+        #expect(package.headers["Origin"] == "https://business.allegro.pl")
+        #expect(store.tracked("allegro:AD123")?.parcel.manageURL?.host == "business.allegro.pl")
+        let again = try engine.beginLogin(carrier: .allegro, profileID: a.profileID, login: a.login, existingAccountID: a.id)
+        _ = try await engine.completeCookieLogin(again, cookie: "first")
+        #expect(harness.secrets.secrets(for: a.id)?.isAllegroBusiness == false)
     }
 
     private func makeAccounts(_ server: Server) throws -> (Harness, AppStore, CarrierAccount, CarrierAccount) {

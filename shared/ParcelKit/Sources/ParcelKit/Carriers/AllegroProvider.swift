@@ -1,5 +1,13 @@
 import Foundation
 
+extension AccountSecrets {
+    /// Widok wybrany przy łączeniu tego konta. Starsze sesje pozostają w widoku prywatnym.
+    public var isAllegroBusiness: Bool {
+        get { extra["allegroBusiness"] == "1" }
+        set { extra["allegroBusiness"] = newValue ? "1" : nil }
+    }
+}
+
 /// Allegro — zamówienia kupującego (eksperymentalnie).
 ///
 /// Allegro nie ma publicznego API dla kupujących, więc — tak jak integracja Home Assistant
@@ -14,6 +22,7 @@ public struct AllegroProvider: CookieLoginProvider {
 
     static let apiBase = "https://api.allegro.pl"
     static let loginPage = "https://allegro.pl/logowanie"
+    public static let businessPage = URL(string: "https://business.allegro.pl/")!
     static let ordersPage = "https://allegro.pl/moje-allegro/zakupy/kupione"
     static let cookieName = "QXLSESSID"
     static let ordersLimit = 25
@@ -36,13 +45,16 @@ public struct AllegroProvider: CookieLoginProvider {
     public func completeCookieLogin(cookie: String, _ context: ProviderContext) async throws -> String? {
         let value = Self.cleanCookie(cookie)
         guard !value.isEmpty else { return nil }
-        let response = try await context.http.send(try Self.request("/users", version: 2, cookie: value))
+        let business = await context.secrets.value.isAllegroBusiness
+        let response = try await context.http.send(try Self.request("/users", version: 2, cookie: value, business: business))
         // Ciasteczko istnieje także przed zalogowaniem — wtedy API odpowiada 401.
         if response.status == 401 || response.status == 403 {
             return nil
         }
         try Self.requireSuccess(response)
-        let login = response.jsonOrNull.at("accounts.allegro.login").text
+        let profile = response.jsonOrNull.at("accounts.allegro")
+        guard profile.object != nil else { return nil }
+        let login = profile["login"].text
         await context.secrets.update { secrets in
             secrets.cookies = [Self.cookieName: value]
         }
@@ -65,19 +77,22 @@ public struct AllegroProvider: CookieLoginProvider {
 
     // MARK: Żądania
 
-    static func request(_ path: String, version: Int, query: [(String, String)] = [], cookie: String) throws -> HTTPRequest {
+    static func request(_ path: String, version: Int, query: [(String, String)] = [], cookie: String,
+                        business: Bool = false) throws -> HTTPRequest {
         guard let url = FormEncoding.url(apiBase + path, query: query) else {
             throw CarrierError.unexpectedResponse(L("niepoprawny adres Allegro"))
         }
-        return .get(url, headers: headers(cookie: cookie, accept: "application/vnd.allegro.public.v\(version)+json"))
+        return .get(url, headers: headers(cookie: cookie, accept: "application/vnd.allegro.public.v\(version)+json",
+                                          business: business))
     }
 
-    static func headers(cookie: String, accept: String) -> HTTPHeaders {
+    static func headers(cookie: String, accept: String, business: Bool) -> HTTPHeaders {
         var headers = HTTPHeaders()
         headers.add("Cookie", "\(cookieName)=\(cookie)")
         headers.add("Accept", accept)
         headers.add("Accept-Language", "pl-PL")
-        headers.add("Referer", "https://allegro.pl/")
+        headers.add("Referer", business ? businessPage.absoluteString : "https://allegro.pl/")
+        if business { headers.add("Origin", "https://business.allegro.pl") }
         headers.add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
         return headers
     }
@@ -98,7 +113,9 @@ public struct AllegroProvider: CookieLoginProvider {
 
     private func get(_ path: String, version: Int, query: [(String, String)] = [], cookie: String,
                      _ context: ProviderContext) async throws -> HTTPResponse {
-        let response = try await context.http.send(try Self.request(path, version: version, query: query, cookie: cookie))
+        let business = await context.secrets.value.isAllegroBusiness
+        let response = try await context.http.send(try Self.request(path, version: version, query: query,
+                                                                   cookie: cookie, business: business))
         if Self.isBotChallenge(response) {
             throw CarrierError.rateLimited
         }
@@ -119,7 +136,8 @@ public struct AllegroProvider: CookieLoginProvider {
     }
 
     public func fetchOrderPage(_ context: ProviderContext) async throws -> (parcels: [Parcel], isPartial: Bool) {
-        guard let cookie = await context.secrets.value.cookies[Self.cookieName]?.nilIfBlank else {
+        let secrets = await context.secrets.value
+        guard let cookie = secrets.cookies[Self.cookieName]?.nilIfBlank else {
             throw CarrierError.needsLogin(L("Zaloguj się do Allegro ponownie"))
         }
         let response = try await get("/myorder-api/myorders", version: 3, query: [
@@ -165,7 +183,10 @@ public struct AllegroProvider: CookieLoginProvider {
         for order in orders {
             let merged = details[order.id].map { Self.merging(order, details: $0) } ?? order
             let shipments = verified[order.id] ?? Self.parcels(from: merged)
-            for parcel in shipments where seen.insert(parcel.id).inserted {
+            for var parcel in shipments where seen.insert(parcel.id).inserted {
+                if secrets.isAllegroBusiness, parcel.manageURL?.absoluteString == Self.ordersPage {
+                    parcel.manageURL = Self.businessPage.appendingPathComponent("moje-allegro/zakupy/kupione")
+                }
                 parcels.append(parcel)
             }
         }

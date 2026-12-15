@@ -1,8 +1,14 @@
 package pl.homelabs.multiparcels
 
 import android.net.Uri
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.After
 import org.junit.Assert.*
@@ -13,6 +19,16 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class CarrierRedirectTest {
+    @Test fun businessSignInWaitsForTheExactHttpsSite() {
+        assertTrue(Uri.parse("https://business.allegro.pl/").isAllegroBusinessPage())
+        assertTrue(Uri.parse("https://business.allegro.pl:443/moje-allegro/zakupy").isAllegroBusinessPage())
+        for (page in listOf(
+            "https://allegro.pl/", "https://allegro.pl/login?next=https://business.allegro.pl/",
+            "https://login.business.allegro.pl/", "https://business.allegro.pl.invalid/",
+            "https://user@business.allegro.pl/", "http://business.allegro.pl/", "https://business.allegro.pl:8443/"
+        )) assertFalse(Uri.parse(page).isAllegroBusinessPage())
+    }
+
     private fun login(target: String) = CarrierRedirect(
         Uri.Builder().scheme("https").authority("login.example.org").path("authorize")
             .appendQueryParameter("redirect_uri", target)
@@ -36,6 +52,35 @@ class CarrierRedirectTest {
         val https = login("https://account.inpost-group.com/callback")
         assertFalse(https.isAuthorized(Uri.parse("https://account.inpost-group.com.invalid/callback?state=attempt-1")))
         assertFalse(https.isAuthorized(Uri.parse("http://account.inpost-group.com/callback?state=attempt-1")))
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
+class AllegroLoginChoiceTest {
+    @get:Rule val ui = createComposeRule()
+
+    @Test fun choosingAViewPrecedesTheSessionAndStartOverRestoresBothChoices() {
+        ui.setContent {
+            MaterialTheme {
+                AllegroLoginChoice(onDismiss = {}) { business, restart ->
+                    Button(onClick = restart, modifier = Modifier.testTag("loginSession")) {
+                        Text(if (business) "company" else "personal")
+                    }
+                }
+            }
+        }
+        ui.awaitTag("allegroBusiness")
+        ui.onNodeWithTag("loginSession").assertDoesNotExist()
+        ui.onNodeWithTag("allegroBusiness").assertTextContains("Allegro Business")
+            .assertTextContains(t("Na firmę", "Business")).performScrollTo().assertIsDisplayed().performClick()
+        ui.awaitTag("loginSession")
+        ui.onNodeWithTag("loginSession").assertTextEquals("company").performClick()
+        ui.awaitTag("allegroPersonal")
+        ui.onNodeWithTag("allegroBusiness").assertHasClickAction()
+        ui.onNodeWithTag("allegroPersonal").assertTextContains("Allegro")
+            .assertTextContains(t("Prywatnie", "Personal")).performScrollTo().assertIsDisplayed().performClick()
+        ui.awaitTag("loginSession")
+        ui.onNodeWithTag("loginSession").assertTextEquals("personal")
     }
 }
 

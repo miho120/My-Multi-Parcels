@@ -1071,7 +1071,11 @@
     "Co nowego": "Novità",
     "Zadzwoń do kuriera": "Chiama l’autista",
     "Zadzwonić do kuriera?": "Chiamare l’autista?",
-    "Numer kuriera jest już niedostępny.": "Il numero dell’autista non è più disponibile."
+    "Numer kuriera jest już niedostępny.": "Il numero dell’autista non è più disponibile.",
+    "Prywatnie": "Personali",
+    "Na firmę": "Aziendali",
+    "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Scegli quali acquisti su Allegro monitorare con questo account.",
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Accedi e seleziona «Aziendali» nel menu di Allegro."
   },
   "plurals": {
     "accounts": {

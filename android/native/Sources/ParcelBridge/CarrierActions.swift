@@ -33,6 +33,7 @@ extension AndroidSession {
             request["callbackPrefix"] = login.webRequest?.callbackPrefix
             request["cookieName"] = login.cookieRequest?.cookieName
             request["cookieDomain"] = login.cookieRequest?.cookieDomain
+            if login.carrier == .allegro { request["businessURL"] = AllegroProvider.businessPage.absoluteString }
             return ["login": request]
         }
 
@@ -51,7 +52,8 @@ extension AndroidSession {
             }
             _ = try await engine.completeWebLogin(login, callbackURL: callback)
         case "loginCookie":
-            guard let identity = try await engine.completeCookieLogin(login, cookie: args.string("cookie")) else {
+            guard let identity = try await engine.completeCookieLogin(login, cookie: args.string("cookie"),
+                                                                      allegroBusiness: args.bool("allegroBusiness")) else {
                 return [:]
             }
             name = identity

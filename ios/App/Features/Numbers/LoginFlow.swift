@@ -500,22 +500,31 @@ private struct WebLoginView: View {
     let confirmedNoticeVersion: Int?
 
     @State private var pending: PendingLogin?
+    @State private var allegroBusiness: Bool?
     @State private var attempt: Int = 0
     @State private var isLoadingPage: Bool = true
     @State private var isFinishing: Bool = false
     @State private var errorText: String?
     @State private var showsHelp = false
     /// Sprawdzanie ciasteczka sesji w toku (logowanie sesją strony).
-    @State private var isCheckingSession: Bool = false
+    @State private var sessionCheck: Task<Void, Never>?
     @State private var lastSessionCheck: Date = Date.distantPast
     @AccessibilityFocusState private var errorFocused: Bool
 
+    private var needsAllegroChoice: Bool {
+        target.carrier == .allegro && allegroBusiness == nil
+    }
+
     var body: some View {
         VStack(spacing: 0) {
-            // Pasek zajmuje tylko wysokość treści. Szczegóły otwieramy bez odtwarzania WKWebView.
-            hint
-            Hairline()
-            browser.frame(maxWidth: .infinity, maxHeight: .infinity)
+            if needsAllegroChoice {
+                allegroChoice
+            } else {
+                // Pasek zajmuje tylko wysokość treści. Szczegóły otwieramy bez odtwarzania WKWebView.
+                hint
+                Hairline()
+                browser.frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
         }
         .dsScreenBackground()
         .sheet(isPresented: $showsHelp) {
@@ -524,27 +533,82 @@ private struct WebLoginView: View {
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button(L("Anuluj")) {
+                    if target.carrier == .allegro {
+                        sessionCheck?.cancel()
+                        pending = nil
+                    }
                     dismiss()
                 }
             }
-            ToolbarItem(placement: .topBarTrailing) {
-                if errorText == nil && (isLoadingPage || isFinishing) {
-                    ProgressView()
-                        .accessibilityLabel(Text(isFinishing ? L("Kończę logowanie…") : target.carrier.displayName))
-                } else {
-                    Button {
-                        restart()
-                    } label: {
-                        Label(L("Od nowa"), systemImage: "arrow.clockwise")
+            if !needsAllegroChoice {
+                ToolbarItem(placement: .topBarTrailing) {
+                    if errorText == nil && (isLoadingPage || isFinishing) {
+                        ProgressView()
+                            .accessibilityLabel(Text(isFinishing ? L("Kończę logowanie…") : target.carrier.displayName))
+                    } else {
+                        Button {
+                            restart()
+                        } label: {
+                            Label(L("Od nowa"), systemImage: "arrow.clockwise")
+                        }
                     }
                 }
             }
         }
         .onAppear {
-            if pending == nil {
+            if pending == nil && !needsAllegroChoice {
                 restart()
             }
         }
+    }
+
+    private var allegroChoice: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                Text(L("Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie."))
+                    .font(DSFont.body)
+                    .foregroundStyle(DS.text2)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.bottom, 4)
+                allegroOption(business: false)
+                allegroOption(business: true)
+            }
+            .padding(DS.margin)
+            .frame(maxWidth: DSLayout.readableWidth)
+            .frame(maxWidth: .infinity)
+        }
+    }
+
+    private func allegroOption(business: Bool) -> some View {
+        let brand = business ? "Allegro Business" : "Allegro"
+        let subtitle = business ? L("Na firmę") : L("Prywatnie")
+        return Button {
+            restart(allegroBusiness: business)
+        } label: {
+            HStack(spacing: 14) {
+                Image(systemName: business ? "briefcase.fill" : "person.fill")
+                    .font(DSFont.heading)
+                    .foregroundStyle(DS.accent)
+                    .frame(minWidth: 36, minHeight: 36)
+                    .background(DS.accent.opacity(0.10), in: RoundedRectangle(cornerRadius: DS.chipRadius))
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(verbatim: brand).font(DSFont.heading)
+                    Text(subtitle).font(DSFont.secondary).foregroundStyle(DS.text2)
+                }
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Image(systemName: "chevron.forward")
+                    .font(DSFont.secondaryStrong)
+                    .foregroundStyle(DS.text3)
+            }
+        }
+        .buttonStyle(DSButtonStyle(kind: .secondary, height: 74))
+        .accessibilityLabel(Text(verbatim: "\(brand), \(subtitle)"))
+        .accessibilityIdentifier(business ? "allegroBusiness" : "allegroPrivate")
+    }
+
+    private var businessHint: String {
+        L("Zaloguj się i wybierz „Na firmę” w menu Allegro.")
     }
 
     private var hint: some View {
@@ -553,7 +617,11 @@ private struct WebLoginView: View {
                 .font(DSFont.secondaryStrong)
                 .foregroundStyle(DS.green)
                 .accessibilityHidden(true)
-            if target.carrier.usesLoginWithoutPhone {
+            if allegroBusiness == true {
+                Text(businessHint)
+                    .font(DSFont.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else if target.carrier.usesLoginWithoutPhone {
                 Text(target.carrier.loginHint)
                     .font(DSFont.secondary)
                     .lineLimit(2)
@@ -568,10 +636,16 @@ private struct WebLoginView: View {
             }
             Spacer(minLength: 4)
             Button { showsHelp = true } label: {
-                ViewThatFits(in: .horizontal) {
-                    Label(L("Pierwsze logowanie?"), systemImage: "questionmark.circle")
-                        .fixedSize()
-                    Image(systemName: "questionmark.circle")
+                Group {
+                    if allegroBusiness == true {
+                        Image(systemName: "questionmark.circle")
+                    } else {
+                        ViewThatFits(in: .horizontal) {
+                            Label(L("Pierwsze logowanie?"), systemImage: "questionmark.circle")
+                                .fixedSize()
+                            Image(systemName: "questionmark.circle")
+                        }
+                    }
                 }
                 .font(DSFont.secondaryStrong)
                 .frame(minWidth: 44, minHeight: 44)
@@ -585,6 +659,7 @@ private struct WebLoginView: View {
     }
 
     private var hintText: String {
+        if allegroBusiness == true { return businessHint }
         if target.carrier.usesLoginWithoutPhone {
             return L("\(target.carrier.loginHint). To oryginalna strona \(target.carrier.displayName) — hasło nie trafia do aplikacji. Po zalogowaniu okno zamknie się samo.")
         }
@@ -637,15 +712,17 @@ private struct WebLoginView: View {
                 }
             )
             .id(attempt)
-        } else if let pending, let request = pending.cookieRequest {
+        } else if let pending, let request = pending.cookieRequest, let business = allegroBusiness {
             LoginWebView(
-                startURL: request.startURL,
+                startURL: business ? AllegroProvider.businessPage : request.startURL,
                 sessionCookie: request,
                 storeIdentifier: UUID(uuidString: pending.accountID) ?? UUID(),
                 onSessionCookie: { cookie in
-                    checkSession(pending, cookie: cookie)
+                    checkSession(pending, cookie: cookie, business: business)
                 },
                 onLoading: { loading in
+                    guard self.pending === pending else { return }
+                    if loading { sessionCheck?.cancel() }
                     isLoadingPage = loading
                 }
             )
@@ -656,10 +733,15 @@ private struct WebLoginView: View {
         }
     }
 
-    private func restart() {
+    private func restart(allegroBusiness business: Bool? = nil) {
+        sessionCheck?.cancel()
+        lastSessionCheck = .distantPast
+        pending = nil
+        allegroBusiness = business
         errorText = nil
         isFinishing = false
         isLoadingPage = true
+        guard target.carrier != .allegro || business != nil else { return }
         do {
             pending = try store.deps.engine.beginLogin(
                 carrier: target.carrier,
@@ -675,16 +757,18 @@ private struct WebLoginView: View {
         }
     }
 
-    /// Po każdej załadowanej stronie: czy sesja jest już zalogowana. Najwyżej jedno sprawdzenie naraz i co 2 sekundy.
-    private func checkSession(_ login: PendingLogin, cookie: String) {
-        let now = Date()
-        guard !isFinishing, !isCheckingSession, now.timeIntervalSince(lastSessionCheck) >= 2 else { return }
-        isCheckingSession = true
-        lastSessionCheck = now
-        Task {
-            defer { isCheckingSession = false }
+    /// Przy szybkich przekierowaniach sprawdzamy ostatnią stronę, najwyżej raz na 2 sekundy.
+    private func checkSession(_ login: PendingLogin, cookie: String, business: Bool) {
+        guard pending === login, !isFinishing else { return }
+        sessionCheck?.cancel()
+        sessionCheck = Task {
             do {
-                guard let name = try await store.deps.engine.completeCookieLogin(login, cookie: cookie) else { return }
+                let delay = 2 - Date().timeIntervalSince(lastSessionCheck)
+                if delay > 0 { try await Task.sleep(for: .seconds(delay)) }
+                guard !Task.isCancelled, pending === login else { return }
+                lastSessionCheck = Date()
+                guard let name = try await store.deps.engine.completeCookieLogin(login, cookie: cookie, allegroBusiness: business),
+                      !Task.isCancelled, pending === login else { return }
                 isFinishing = true
                 let account: CarrierAccount = try store.completeLogin(login, loginName: name)
                 AppEnvironment.shared.askForNotificationsIfNeeded()
@@ -694,6 +778,7 @@ private struct WebLoginView: View {
                 }
                 dismiss()
             } catch {
+                guard !Task.isCancelled, pending === login else { return }
                 errorText = error.loginMessage
             }
         }
