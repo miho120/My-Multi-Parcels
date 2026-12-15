@@ -89,14 +89,23 @@ class ReleaseTests(unittest.TestCase):
         self.api.create.assert_called_once_with("appStoreVersions", {
             "platform": "IOS", "versionString": "1.0.1", "releaseType": "MANUAL"}, app=APP)
         self.api.create.reset_mock()
+        for state in ("PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "DEVELOPER_REJECTED"):
+            new["attributes"]["appVersionState"] = state
+            with self.subTest(state=state):
+                self.api.list.return_value = [new, live]
+                self.assertEqual(r.version_for_update(self.api, APP, "1.0.1"), (new, live))
+                for number in ("1.0", "1.0.0", "0.9", "1.1"):
+                    with self.assertRaises(StoreError):
+                        r.version_for_update(self.api, APP, number)
+                self.api.list.return_value = [new, live, {**new, "id": "5"}]
+                with self.assertRaises(StoreError):
+                    r.version_for_update(self.api, APP, "1.0.1")
         self.api.list.return_value = [new, live]
-        self.assertEqual(r.version_for_update(self.api, APP, "1.0.1"), (new, live))
-        for number in ("1.0", "1.0.0", "0.9", "1.1"):
-            with self.assertRaises(StoreError):
-                r.version_for_update(self.api, APP, number)
-        new["attributes"]["appVersionState"] = "IN_REVIEW"
-        with self.assertRaises(StoreError):
-            r.version_for_update(self.api, APP, "1.0.1")
+        for state in ("WAITING_FOR_REVIEW", "IN_REVIEW", "REJECTED", "METADATA_REJECTED",
+                      "INVALID_BINARY", "PENDING_DEVELOPER_RELEASE"):
+            new["attributes"]["appVersionState"] = state
+            with self.subTest(state=state), self.assertRaises(StoreError):
+                r.version_for_update(self.api, APP, "1.0.1")
         self.api.create.assert_not_called()
         self.api.patch.assert_not_called()
 

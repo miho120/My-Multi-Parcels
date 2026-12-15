@@ -44,8 +44,8 @@ def check_app(api, app):
     root = f"/v1/apps/{app['id']}"
     for version in api.list(root + "/appStoreVersions", {"filter[platform]": "IOS"}):
         attrs = version["attributes"]
-        print("iOS", attrs["versionString"], attrs["appVersionState"])
-        if attrs["appVersionState"] in {"PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW"}:
+        print("iOS", attrs["versionString"], attrs["appVersionState"], "releaseType", attrs.get("releaseType"))
+        if attrs["appVersionState"] in {"PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "DEVELOPER_REJECTED"}:
             review = api.request("GET", f"/v1/appStoreVersions/{version['id']}/appStoreReviewDetail",
                                  params={"fields[appStoreReviewDetails]": "notes"}, optional=True)
             notes = ((review or {}).get("data") or {}).get("attributes", {}).get("notes")
