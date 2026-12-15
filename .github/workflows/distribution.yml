@@ -31,7 +31,8 @@ permissions:
   actions: read
 
 concurrency:
-  group: prepare-app-store
+  # Weryfikacja TestFlight nie może zastąpić oczekującej ręcznej aktualizacji sklepu.
+  group: ${{ inputs.scope == 'testing' && format('testflight-verify-{0}', inputs.build) || 'prepare-app-store' }}
   cancel-in-progress: false
 
 jobs:
@@ -182,13 +183,13 @@ jobs:
       always() && !cancelled() && github.ref == 'refs/heads/main' &&
       (inputs.scope == 'testing' || needs.review.result == 'success')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - name: Dostępność builda i instrukcje dla testerów
-        run: python3 ci/ios/beta.py --version "$VERSION" --build "$BUILD"
+        run: python3 ci/ios/beta.py --version "$VERSION" --build "$BUILD" --wait
         env:
           VERSION: ${{ inputs.version }}
           BUILD: ${{ inputs.build }}

@@ -5,6 +5,7 @@ import argparse
 import os
 from pathlib import Path
 import sys
+import time
 
 import asc
 from store_api import StoreAPI, StoreError
@@ -12,18 +13,32 @@ from store_api import StoreAPI, StoreError
 INSTRUCTIONS = Path(asc.ROOT) / "store" / "apple" / "testing"
 
 
-def prepare(api, version, number, report):
+def find_build(api, app, version, number, report, wait):
+    filters = {"filter[app]": app["id"], "filter[version]": number,
+               "filter[preReleaseVersion.version]": version, "filter[preReleaseVersion.platform]": "IOS"}
+    # Po udanym eksporcie przez Xcode build może jeszcze nie być widoczny w API Apple.
+    for attempt in range(60 if wait else 1):
+        builds = api.list("/v1/builds", filters)
+        if len(builds) > 1:
+            raise StoreError("Niejednoznaczny numer kompilacji iOS.")
+        if builds:
+            attrs = builds[0]["attributes"]
+            if attrs["version"] != number or attrs["expired"] or attrs["processingState"] not in ("PROCESSING", "VALID"):
+                raise StoreError("Nieprawidłowa lub wygasła kompilacja iOS.")
+            if attrs["processingState"] == "VALID":
+                return builds[0]
+        if wait and attempt < 59:
+            if attempt % 4 == 0:
+                report.info(f"Czekam na przetworzenie kompilacji {number} w TestFlight.")
+            time.sleep(30)
+    raise StoreError(f"Apple nie potwierdziło jeszcze gotowości kompilacji {number}. Ponów tylko weryfikację TestFlight.")
+
+
+def prepare(api, version, number, report, wait=False):
     app = api.app(os.environ.get("APP_BUNDLE_ID") or asc.DEFAULT_BUNDLE_ID)
     if not app["attributes"].get("contentRightsDeclaration"):
         report.warning("Apple nie ma jeszcze deklaracji praw do treści. Sprawdź ją w informacjach o aplikacji.")
-    builds = api.list("/v1/builds", {"filter[app]": app["id"], "filter[version]": number,
-                                     "filter[preReleaseVersion.version]": version,
-                                     "filter[preReleaseVersion.platform]": "IOS"})
-    if len(builds) != 1 or builds[0]["attributes"]["version"] != number:
-        raise StoreError("Nie znaleziono jednej pasującej kompilacji iOS.")
-    build = builds[0]
-    if build["attributes"]["processingState"] != "VALID" or build["attributes"]["expired"]:
-        raise StoreError("Build nie jest gotowy lub wygasł.")
+    build = find_build(api, app, version, number, report, wait)
     path = "/v1/builds/" + build["id"]
     details = api.request("GET", path + "/buildBetaDetail", params={"fields[buildBetaDetails]": "internalBuildState"})
     state = details["data"]["attributes"]["internalBuildState"]
@@ -62,9 +77,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", required=True)
     parser.add_argument("--build", required=True)
+    parser.add_argument("--wait", action="store_true")
     args = parser.parse_args()
     try:
-        prepare(StoreAPI.from_env(), args.version, args.build, asc.Report())
+        prepare(StoreAPI.from_env(), args.version, args.build, asc.Report(), wait=args.wait)
     except (OSError, ValueError, StoreError) as error:
         asc.Report().error(str(error))
         sys.exit(1)

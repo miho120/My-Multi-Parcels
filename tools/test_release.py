@@ -2,13 +2,16 @@
 import io
 import os
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ci" / "ios"))
 import beta
 import release as r
+import testflight_plan
 from store_api import StoreError
 
 APP = {"type": "apps", "id": "1"}
@@ -21,6 +24,53 @@ PRICE = {"type": "appPricePoints", "id": "free", "attributes": {"customerPrice":
 SCHEDULE = {"data": {"type": "appPriceSchedules", "id": "schedule"}}
 LOCAL = {"attributes": {"available": True},
          "relationships": {"territory": {"data": r.TERRITORY}, "appPricePoint": {"data": PRICE}}}
+
+
+class TestFlightPlanTests(unittest.TestCase):
+    main = {"ref": "refs/heads/main", "head_commit": {"message": "Zwykły merge"}}
+
+    def test_push_uses_all_commits_and_only_build_inputs(self):
+        with tempfile.TemporaryDirectory() as repo:
+            def git(*args):
+                return subprocess.check_output(["git", "-C", repo, *args], text=True).strip()
+
+            def commit(path):
+                file = Path(repo, path)
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.touch()
+                git("add", path)
+                git("-c", "user.name=CI", "-c", "user.email=ci@example.org", "commit", "-qm", "test")
+                return git("rev-parse", "HEAD")
+
+            git("init", "-q")
+            before = commit("README.md")
+            android = commit("android/app/build.gradle.kts")
+            tests = commit("shared/ParcelKit/Tests/Tests.swift")
+            widget = commit("ios/Widget/Widget.swift")
+            docs = commit("docs/App.md")
+            core = commit("shared/ParcelKit/Sources/Example.swift")
+            previous = os.getcwd()
+            try:
+                os.chdir(repo)
+                for start, end, expected in [(before, android, "skip"), (android, tests, "skip"),
+                                             (tests, docs, "testing"), (widget, docs, "skip"), (docs, core, "testing")]:
+                    event = dict(self.main, before=start, after=end)
+                    self.assertEqual(testflight_plan.plan("push", event), expected)
+                event = dict(self.main, before=before, after=core, head_commit={"message": "[distribution]"})
+                self.assertEqual(testflight_plan.plan("push", event), "testing")
+            finally:
+                os.chdir(previous)
+
+    def test_manual_modes_and_explicit_drafts(self):
+        for mode, expected in [("store", "update"), ("upload", "testing"), ("check", "check"), ("crashes", "skip")]:
+            event = dict(self.main, inputs={"mode": mode})
+            self.assertEqual(testflight_plan.plan("workflow_dispatch", event), expected)
+        for message, expected in [("[testflight]", "testing"), ("[testflight] [distribution]", "all"),
+                                  ("[testflight] [distribution] [refresh]", "refresh")]:
+            event = dict(self.main, head_commit={"message": message})
+            self.assertEqual(testflight_plan.plan("push", event), expected)
+            self.assertEqual(testflight_plan.plan("push", dict(event, ref="refs/heads/feature")), "skip")
+            self.assertEqual(testflight_plan.plan("pull_request", event), "skip")
 
 
 class ReleaseTests(unittest.TestCase):
@@ -109,6 +159,26 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn("IN_BETA_TESTING", self.output.getvalue())
         self.api.patch.assert_not_called()
         self.assertEqual(self.api.request.call_args.args, ("GET", "/v1/builds/3/buildBetaDetail"))
+
+    @patch("beta.time.sleep")
+    def test_beta_waits_for_exact_internal_build_without_attaching_to_store(self, sleep):
+        ready = {**BUILD, "attributes": {**BUILD["attributes"], "buildAudienceType": "INTERNAL_ONLY"}}
+        processing = {**BUILD, "attributes": {**BUILD["attributes"], "processingState": "PROCESSING"}}
+        self.api.list.side_effect = [[], [processing], [ready]]
+        result = beta.find_build(self.api, APP, "1.0", "123", self.report, wait=True)
+        self.assertEqual(result, ready)
+        self.assertEqual(sleep.call_count, 2)
+        self.api.patch.assert_not_called()
+        self.api.create.assert_not_called()
+
+    @patch("beta.time.sleep")
+    def test_beta_does_not_retry_rejected_or_ambiguous_builds(self, sleep):
+        rejected = {**BUILD, "attributes": {**BUILD["attributes"], "processingState": "INVALID"}}
+        for result in ([rejected], [BUILD, BUILD]):
+            self.api.list.return_value = result
+            with self.assertRaises(StoreError):
+                beta.find_build(self.api, APP, "1.0", "123", self.report, wait=True)
+        sleep.assert_not_called()
 
     def test_beta_refuses_other_or_expired_build(self):
         self.api.app.return_value = {**APP, "attributes": {}}
