@@ -1,0 +1,68 @@
+name: App Store (wymiana wydania)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'check — tylko sprawdź, replace-and-submit — wymień zgłoszenie i wydaj wszystkim po akceptacji Apple'
+        type: choice
+        options: [check, replace-and-submit]
+        default: check
+        required: true
+      version:
+        description: Wersja iOS
+        required: true
+        type: string
+      build:
+        description: Gotowy numer kompilacji sklepowej w TestFlight
+        required: true
+        type: string
+      previous_build:
+        description: Numer zastępowanej kompilacji tej samej wersji
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prepare-app-store
+  cancel-in-progress: false
+
+jobs:
+  ship:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Sprawdź mechanizm wydawania i lokalizacje
+        run: |
+          python3 tools/test_release.py
+          python3 tools/test_submit.py
+          python3 tools/test_replace.py
+          python3 tools/release_history.py check --platforms ios
+          python3 tools/store.py check
+          python3 tools/store.py export
+      - name: Sprawdź lub wymień zgłoszenie w App Store Connect
+        env:
+          MODE: ${{ inputs.mode }}
+          VERSION: ${{ inputs.version }}
+          BUILD: ${{ inputs.build }}
+          PREVIOUS_BUILD: ${{ inputs.previous_build }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
+          APP_COPYRIGHT: ${{ vars.APP_COPYRIGHT }}
+          REVIEW_FIRST_NAME: ${{ secrets.REVIEW_FIRST_NAME }}
+          REVIEW_LAST_NAME: ${{ secrets.REVIEW_LAST_NAME }}
+          REVIEW_PHONE: ${{ secrets.REVIEW_PHONE }}
+        run: |
+          options=()
+          if [[ "$MODE" == replace-and-submit ]]; then
+            options+=(--apply)
+          fi
+          python3 ci/ios/replace.py --version "$VERSION" --build "$BUILD" --previous-build "$PREVIOUS_BUILD" "${options[@]}"
