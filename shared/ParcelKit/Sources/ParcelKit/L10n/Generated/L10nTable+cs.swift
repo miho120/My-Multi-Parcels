@@ -626,6 +626,8 @@ Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do 
 Na obrazovce widgetů CarPlay přidejte widget „Zásilky“. Zobrazuje zásilky k vyzvednutí a na cestě.
 Na firmę
 Na firmu
+Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.
+Na iPhonu zapněte polohové služby a povolte aplikaci Multi Parcels přístup při používání.
 Na południe o %@
 O %@ na jih
 Na północ o %@
@@ -938,6 +940,8 @@ Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Otevřít schránku v %@? Udělejte to, až budete stát u boxu.
 Otworzyć skrytkę w automacie %@?
 Otevřít schránku v boxu %@?
+Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.
+Otevřete na iPhonu Multi Parcels a povolte přístup k poloze.
 Otwórz aplikację
 Otevřete aplikaci
 Otwórz ponownie

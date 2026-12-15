@@ -626,6 +626,8 @@ Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do 
 Nella schermata dei widget di CarPlay aggiungi il widget “Pacchi”: mostra i pacchi da ritirare e in transito.
 Na firmę
 Aziendali
+Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.
+Attiva la localizzazione su iPhone e consenti a Multi Parcels di accedervi mentre usi l’app.
 Na południe o %@
 Sposta di %@ verso sud
 Na północ o %@
@@ -938,6 +940,8 @@ Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Aprire lo scomparto presso %@? Fallo solo quando sei davanti al locker.
 Otworzyć skrytkę w automacie %@?
 Aprire lo scomparto nel locker %@?
+Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.
+Apri Multi Parcels su iPhone e consenti l’accesso alla posizione.
 Otwórz aplikację
 Apri l’app
 Otwórz ponownie

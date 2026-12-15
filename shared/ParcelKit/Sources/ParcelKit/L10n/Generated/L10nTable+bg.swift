@@ -626,6 +626,8 @@ Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do 
 На екрана с изпълними модули в CarPlay добавете модула „Пратки“ - той показва пратките за получаване и на път.
 Na firmę
 Фирмени
+Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.
+На iPhone включете услугите за местоположение и разрешете достъп на Multi Parcels при използване на приложението.
 Na południe o %@
 С %@ на юг
 Na północ o %@
@@ -938,6 +940,8 @@ Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Да се отвори ли клетката в %@? Направете го едва когато сте до автомата.
 Otworzyć skrytkę w automacie %@?
 Да се отвори ли клетката в автомат %@?
+Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.
+Отворете Multi Parcels на iPhone и разрешете достъп до местоположението.
 Otwórz aplikację
 Отвори приложението
 Otwórz ponownie

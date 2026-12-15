@@ -626,6 +626,8 @@ Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do 
 Sur l’écran des widgets CarPlay, ajoutez le widget « Colis » : il affiche les colis à retirer et en transit.
 Na firmę
 Professionnel
+Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.
+Sur l’iPhone, activez le service de localisation et autorisez Multi Parcels à y accéder lorsque vous utilisez l’app.
 Na południe o %@
 Déplacer de %@ vers le sud
 Na północ o %@
@@ -938,6 +940,8 @@ Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Ouvrir le casier de la consigne %@ ? Ne le faites qu’une fois sur place.
 Otworzyć skrytkę w automacie %@?
 Ouvrir le casier de la consigne %@ ?
+Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.
+Ouvrez Multi Parcels sur l’iPhone et autorisez l’accès à votre position.
 Otwórz aplikację
 Ouvrez l’app
 Otwórz ponownie

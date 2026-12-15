@@ -148,6 +148,10 @@ enum CarPlaySelfCheck {
         let blocked: [LocationService.Access] = [.undetermined, .denied, .restricted]
         note(blocked.allSatisfy { CarPlayCoordinator.locationBlock(access: $0, precise: true, locked: false) != nil },
              "lokalizacja: brak zgody kończy próbę bez czekania na telefon")
+        let denied = CarPlayCoordinator.locationBlock(access: .denied, precise: false, locked: false)
+        note(denied != CarPlayCoordinator.locationBlock(access: .allowed, precise: false, locked: false) &&
+             denied != CarPlayCoordinator.locationBlock(access: .undetermined, precise: false, locked: false),
+             "lokalizacja: odmowa dostępu ma osobną wskazówkę")
         note(CarPlayCoordinator.locationBlock(access: .allowed, precise: false, locked: false) != nil &&
              CarPlayCoordinator.locationBlock(access: .allowed, precise: true, locked: true) != nil &&
              CarPlayCoordinator.locationBlock(access: .allowed, precise: true, locked: false) == nil,

@@ -626,6 +626,8 @@ Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do 
 A CarPlay widgetképernyőjén adja hozzá a „Csomagok” widgetet: az átvehető és az úton lévő csomagokat mutatja.
 Na firmę
 Céges
+Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.
+Kapcsolja be a Helymeghatározást az iPhone-on, és engedélyezze a hozzáférést a Multi Parcels számára az app használata közben.
 Na południe o %@
 %@ délre
 Na północ o %@
@@ -938,6 +940,8 @@ Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Kinyitja a rekeszt itt: %@? Csak akkor tegye, ha már az automatánál áll.
 Otworzyć skrytkę w automacie %@?
 Kinyitja a rekeszt itt: %@?
+Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.
+Nyissa meg a Multi Parcels appot az iPhone-on, és engedélyezze a helyzetéhez való hozzáférést.
 Otwórz aplikację
 Nyissa meg az appot
 Otwórz ponownie

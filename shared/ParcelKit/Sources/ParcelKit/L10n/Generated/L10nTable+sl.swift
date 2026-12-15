@@ -626,6 +626,8 @@ Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do 
 Na zaslonu pripomočkov v CarPlayu dodajte pripomoček »Paketi«. Prikazuje pakete za prevzem in na poti.
 Na firmę
 Za podjetje
+Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.
+V iPhonu vklopite lokacijske storitve in aplikaciji Multi Parcels dovolite dostop med uporabo.
 Na południe o %@
 Za %@ proti jugu
 Na północ o %@
@@ -938,6 +940,8 @@ Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Želite odpreti predal na lokaciji %@? To storite šele, ko stojite pri paketomatu.
 Otworzyć skrytkę w automacie %@?
 Želite odpreti predal v paketomatu %@?
+Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.
+V iPhonu odprite Multi Parcels in dovolite dostop do lokacije.
 Otwórz aplikację
 Odprite aplikacijo
 Otwórz ponownie

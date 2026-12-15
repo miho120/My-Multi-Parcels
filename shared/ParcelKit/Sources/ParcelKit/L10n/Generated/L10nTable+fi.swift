@@ -626,6 +626,8 @@ Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do 
 Lisää CarPlayn widgettinäyttöön widgetti ”Paketit”. Se näyttää noudettavissa ja matkalla olevat paketit.
 Na firmę
 Yritysostokset
+Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.
+Ota iPhonen sijaintipalvelut käyttöön ja salli Multi Parcelsin käyttää sijaintia sovelluksen käytön aikana.
 Na południe o %@
 %@ etelään
 Na północ o %@
@@ -938,6 +940,8 @@ Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Avataanko lokero automaatissa %@? Tee tämä vasta, kun olet automaatin luona.
 Otworzyć skrytkę w automacie %@?
 Avataanko lokero automaatissa %@?
+Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.
+Avaa Multi Parcels iPhonessa ja salli sijainnin käyttö.
 Otwórz aplikację
 Avaa sovellus
 Otwórz ponownie

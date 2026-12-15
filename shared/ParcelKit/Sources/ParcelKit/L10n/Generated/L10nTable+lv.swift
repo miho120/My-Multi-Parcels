@@ -626,6 +626,8 @@ Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do 
 CarPlay logrīku ekrānā pievienojiet logrīku „Pakas”. Tas rāda saņemamās pakas un pakas ceļā.
 Na firmę
 Uzņēmuma
+Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.
+Ieslēdziet iPhone atrašanās vietas pakalpojumus un atļaujiet piekļuvi Multi Parcels lietotnes izmantošanas laikā.
 Na południe o %@
 Par %@ uz dienvidiem
 Na północ o %@
@@ -938,6 +940,8 @@ Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Vai atvērt nodalījumu pakomātā %@? Dariet to tikai tad, kad stāvat pie pakomāta.
 Otworzyć skrytkę w automacie %@?
 Vai atvērt nodalījumu pakomātā %@?
+Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.
+Atveriet Multi Parcels savā iPhone un atļaujiet piekļuvi atrašanās vietai.
 Otwórz aplikację
 Atveriet lietotni
 Otwórz ponownie

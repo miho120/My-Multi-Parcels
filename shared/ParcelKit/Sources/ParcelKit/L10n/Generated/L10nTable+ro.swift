@@ -626,6 +626,8 @@ Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do 
 Pe ecranul de widgeturi CarPlay, adăugați widgetul „Colete”. Acesta afișează coletele de ridicat și pe cele în tranzit.
 Na firmę
 Pe firmă
+Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.
+Activați serviciile de localizare pe iPhone și permiteți accesul Multi Parcels în timpul utilizării aplicației.
 Na południe o %@
 %@ spre sud
 Na północ o %@
@@ -938,6 +940,8 @@ Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Deschideți compartimentul din %@? Faceți asta doar când sunteți lângă locker.
 Otworzyć skrytkę w automacie %@?
 Deschideți compartimentul din lockerul %@?
+Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.
+Deschideți Multi Parcels pe iPhone și permiteți accesul la localizare.
 Otwórz aplikację
 Deschideți aplicația
 Otwórz ponownie

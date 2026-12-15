@@ -626,6 +626,8 @@ Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do 
 Lisa CarPlay vidinate kuval vidin „Pakid“ - see näitab ootel ja teel olevaid pakke.
 Na firmę
 Ettevõttele
+Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.
+Lülita iPhone’is asukohateenused sisse ja luba rakendusel Multi Parcels kasutamise ajal asukohale juurde pääseda.
 Na południe o %@
 %@ lõuna poole
 Na północ o %@
@@ -938,6 +940,8 @@ Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Kas avada kapp pakiautomaadis %@? Tee seda alles siis, kui seisad pakiautomaadi juures.
 Otworzyć skrytkę w automacie %@?
 Kas avada kapp pakiautomaadis %@?
+Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.
+Ava iPhone’is Multi Parcels ja luba juurdepääs asukohale.
 Otwórz aplikację
 Ava rakendus
 Otwórz ponownie

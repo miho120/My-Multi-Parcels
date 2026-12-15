@@ -391,16 +391,17 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
 
     static func locationBlock(access: LocationService.Access, precise: Bool, locked: Bool) -> String? {
         if locked { return L("Aplikacja jest zablokowana") }
-        if access == .undetermined {
-            return L("Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gdy stoisz przy automacie.")
-        }
-        if access == .restricted {
+        switch access {
+        case .undetermined:
+            return L("Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.")
+        case .denied:
+            // iOS zwraca ten sam status po wyłączeniu usługi dla całego telefonu i dla samej aplikacji.
+            return L("Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.")
+        case .restricted:
             return L("Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.")
+        case .allowed:
+            return precise ? nil : L("Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.")
         }
-        guard access == .allowed, precise else {
-            return L("Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.")
-        }
-        return nil
     }
 
     private var locationBlock: String? {
@@ -434,8 +435,9 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
                 self.cancelPendingOpening()
                 return
             }
-            if let reason = self.locationBlock ?? Self.locationFailure(for: current.proximity(of: fix)) {
-                self.locationFailed(reason, for: current)
+            let verdict = current.proximity(of: fix)
+            if let reason = self.locationBlock ?? Self.locationFailure(for: verdict) {
+                self.locationFailed(reason, for: current, verdict: verdict)
                 self.observe()
                 return
             }
@@ -449,7 +451,23 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
         observe()
     }
 
-    private func locationFailed(_ reason: String, for current: RemoteOpenFlow) {
+    private func locationFailed(_ reason: String, for current: RemoteOpenFlow, verdict: ProximityVerdict? = nil) {
+        // W dzienniku tylko przyczyna, bez współrzędnych, odległości, punktu lub numeru przesyłki.
+        let cause: String
+        if session.lock.isLocked { cause = "blokada aplikacji" }
+        else if location.access == .denied { cause = "brak dostępu" }
+        else if location.access == .undetermined { cause = "brak decyzji o dostępie" }
+        else if location.access == .restricted { cause = "ograniczenia systemowe" }
+        else if !location.isPrecise { cause = "wyłączona dokładna lokalizacja" }
+        else {
+            switch verdict {
+            case .tooFar: cause = "poza zasięgiem"
+            case .inaccurate: cause = "niedokładny pomiar"
+            case .stale: cause = "nieaktualny pomiar"
+            default: cause = "brak pomiaru"
+            }
+        }
+        CrashRecorder.markCarPlay("lokalizacja: \(cause)")
         cancelLocationCheck()
         if current.phase == .ready {
             flow = nil

@@ -626,6 +626,8 @@ Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do 
 Füge auf dem Widget-Bildschirm von CarPlay das Widget „Pakete“ hinzu. Es zeigt abholbereite Pakete und Pakete unterwegs.
 Na firmę
 Geschäftlich
+Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.
+Aktiviere die Ortungsdienste auf dem iPhone und erlaube Multi Parcels den Zugriff beim Verwenden der App.
 Na południe o %@
 Um %@ nach Süden
 Na północ o %@
@@ -938,6 +940,8 @@ Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Fach bei %@ öffnen? Tu das erst, wenn du am Automaten stehst.
 Otworzyć skrytkę w automacie %@?
 Fach im Automaten %@ öffnen?
+Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.
+Öffne Multi Parcels auf dem iPhone und erlaube den Standortzugriff.
 Otwórz aplikację
 App öffnen
 Otwórz ponownie

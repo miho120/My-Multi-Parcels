@@ -626,6 +626,8 @@ Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do 
 Tilføj widgetten ”Pakker” på CarPlays widgetskærm. Den viser pakker til afhentning og på vej.
 Na firmę
 Erhverv
+Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.
+Slå Lokalitetstjenester til på din iPhone, og giv Multi Parcels adgang, mens du bruger appen.
 Na południe o %@
 %@ mod syd
 Na północ o %@
@@ -938,6 +940,8 @@ Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Vil du åbne rummet i %@? Gør det først, når du står ved pakkeboksen.
 Otworzyć skrytkę w automacie %@?
 Vil du åbne rummet i pakkeboksen %@?
+Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.
+Åbn Multi Parcels på din iPhone, og giv adgang til din lokalitet.
 Otwórz aplikację
 Åbn appen
 Otwórz ponownie

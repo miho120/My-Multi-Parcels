@@ -626,6 +626,8 @@ Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do 
 „CarPlay“ valdiklių ekrane pridėkite valdiklį „Siuntos“. Jis rodo siuntas, kurios laukia atsiėmimo arba yra pakeliui.
 Na firmę
 Įmonės
+Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.
+„iPhone“ įjunkite vietos nustatymo paslaugas ir leiskite „Multi Parcels“ pasiekti vietos duomenis naudojant programą.
 Na południe o %@
 %@ į pietus
 Na północ o %@
@@ -938,6 +940,8 @@ Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Atidaryti skyrelį paštomate %@? Darykite tai tik stovėdami prie paštomato.
 Otworzyć skrytkę w automacie %@?
 Atidaryti skyrelį paštomate %@?
+Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.
+„iPhone“ atidarykite „Multi Parcels“ ir leiskite pasiekti vietos duomenis.
 Otwórz aplikację
 Atidarykite programą
 Otwórz ponownie

@@ -626,6 +626,8 @@ Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do 
 Στην οθόνη γουίτζετ του CarPlay προσθέστε το γουίτζετ «Δέματα»: δείχνει τα δέματα προς παραλαβή και καθ’ οδόν.
 Na firmę
 Εταιρικές
+Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.
+Στο iPhone, ενεργοποιήστε τις Υπηρεσίες τοποθεσίας και επιτρέψτε την πρόσβαση στο Multi Parcels κατά τη χρήση της εφαρμογής.
 Na południe o %@
 %@ προς τα νότια
 Na północ o %@
@@ -938,6 +940,8 @@ Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Άνοιγμα θυρίδας στο %@; Κάντε το μόνο όταν βρίσκεστε μπροστά στο locker.
 Otworzyć skrytkę w automacie %@?
 Άνοιγμα θυρίδας στο locker %@;
+Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.
+Ανοίξτε το Multi Parcels στο iPhone και επιτρέψτε την πρόσβαση στην τοποθεσία.
 Otwórz aplikację
 Ανοίξτε την εφαρμογή
 Otwórz ponownie
