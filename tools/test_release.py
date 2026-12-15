@@ -160,10 +160,14 @@ class TestFlightPlanTests(unittest.TestCase):
                 os.chdir(previous)
 
     def test_manual_modes_and_explicit_drafts(self):
-        for mode, expected in [("store", "update"), ("upload", "testing"), ("check", "check"), ("crashes", "skip")]:
+        for mode, expected in [("store", "update"), ("archive", "archive"), ("upload", "testing"),
+                               ("check", "check"), ("crashes", "skip")]:
             event = dict(self.main, inputs={"mode": mode})
             self.assertEqual(testflight_plan.plan("workflow_dispatch", event), expected)
+            if mode in ("store", "archive"):
+                self.assertEqual(testflight_plan.plan("workflow_dispatch", dict(event, ref="refs/heads/topic")), "skip")
         for message, expected in [("[testflight]", "testing"), ("[testflight] [distribution]", "all"),
+                                  ("[store-archive]", "archive"), ("[store-archive] [testflight] [distribution]", "archive"),
                                   ("[testflight] [distribution] [refresh]", "refresh")]:
             event = dict(self.main, head_commit={"message": message})
             self.assertEqual(testflight_plan.plan("push", event), expected)

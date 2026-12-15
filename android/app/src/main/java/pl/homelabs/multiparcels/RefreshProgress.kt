@@ -1,26 +1,16 @@
 package pl.homelabs.multiparcels
 
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.MotionDurationScale
-import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -79,41 +69,39 @@ private fun RefreshProgress.label(accounts: List<JSONObject>): String {
 }
 
 @Composable
-internal fun ParcelRefreshLine(progress: RefreshProgress?, accounts: List<JSONObject>) {
-    // Keep the list at the same offset and stop the frame clock as soon as the refresh ends.
-    val slot = Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(4.dp)
-    if (progress == null) {
-        Spacer(slot)
-        return
-    }
-
-    val label = progress.label(accounts)
+internal fun ParcelRefreshLine(
+    progress: RefreshProgress?,
+    accounts: List<JSONObject>,
+    requested: Boolean = false,
+    pullFraction: () -> Float = { 0f }
+) {
+    val active = requested || progress != null
+    val count = progress?.takeIf { it.total > 1 }
+    val fraction = count?.let { it.completed.toFloat() / it.total }
     val accent = MaterialTheme.colorScheme.primary
-    val scale = rememberCoroutineScope().coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f
-    val position = if (scale > 0f) {
-        rememberInfiniteTransition(label = "Parcel refresh").animateFloat(
-            initialValue = 0f, targetValue = 1f,
-            animationSpec = infiniteRepeatable(tween(1300, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-            label = "Sweep"
-        )
-    } else null
+    val slot = Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(4.dp)
+    val line = if (active) {
+        val label = progress?.label(accounts) ?: t("Sprawdzam paczki…", "Checking parcels…")
+        slot.testTag("refreshProgress").semantics {
+            liveRegion = LiveRegionMode.Polite
+            contentDescription = label
+            progressBarRangeInfo = fraction?.let { ProgressBarRangeInfo(it, 0f..1f) }
+                ?: ProgressBarRangeInfo.Indeterminate
+            if (count != null) stateDescription = "${count.completed}/${count.total}"
+        }
+    } else slot
 
-    Spacer(slot.testTag("refreshProgress").semantics {
-        liveRegion = LiveRegionMode.Polite
-        contentDescription = label
-        progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
-        if (progress.total > 1) stateDescription = "${progress.completed}/${progress.total}"
-    }.drawWithCache {
-        val stroke = 2.dp.toPx()
-        val length = size.width * 0.32f
-        val edge = accent.copy(alpha = 0.08f)
-        val brush = Brush.horizontalGradient(listOf(edge, accent, edge), endX = length)
-        onDrawBehind {
-            drawLine(accent.copy(alpha = 0.10f), Offset(0f, center.y), Offset(size.width, center.y), stroke, StrokeCap.Round)
-            // Read animation state only when drawing, without recomposing the list on each frame.
-            translate(left = (size.width - length) * (position?.value ?: 0.5f)) {
-                drawLine(brush, Offset(0f, center.y), Offset(length, center.y), stroke, StrokeCap.Round)
-            }
+    // The slot never changes height. A single check has no intermediate steps, so its line stays still.
+    Spacer(line.drawBehind {
+        val fill = if (active) fraction else pullFraction().coerceIn(0f, 1f)
+        if (!active && fill == 0f) return@drawBehind
+        val stroke = 1.dp.toPx()
+        val track = if (fill == null) 0.32f else 0.15f
+        drawLine(accent.copy(alpha = track), Offset(0f, center.y), Offset(size.width, center.y), stroke)
+        if (fill != null && fill > 0f) {
+            val start = if (layoutDirection == LayoutDirection.Rtl) size.width else 0f
+            val end = start + (size.width - 2 * start) * fill
+            drawLine(accent.copy(alpha = 0.48f), Offset(start, center.y), Offset(end, center.y), stroke)
         }
     })
 }

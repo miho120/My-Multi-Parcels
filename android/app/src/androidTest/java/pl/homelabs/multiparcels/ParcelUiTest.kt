@@ -98,8 +98,14 @@ class ParcelUiTest {
         ui.awaitNode(hasText(mark) and isEnabled())
         ui.onNodeWithText(mark).performClick()
         waitForMark(true)
+        // The parcel moves to another section. Its new position can be behind the
+        // confirmation snackbar, which sits above the bottom of the list.
+        ui.waitForIdle()
+        ui.waitUntil(15_000) { ui.onAllNodesWithText(status).fetchSemanticsNodes().isEmpty() }
         ui.onNodeWithTag("parcelList").performScrollToNode(hasTestTag("parcel-$id"))
-        ui.onNodeWithTag("parcel-$id").assertContentDescriptionContains(status, substring = true).performClick()
+        ui.onNodeWithTag("parcel-$id").performScrollTo().assertIsDisplayed()
+            .assertContentDescriptionContains(status, substring = true).performClick()
+        ui.waitUntil(15_000) { vm.selected == id }
         ui.awaitNode(hasText(undo) and isEnabled())
         ui.onNodeWithTag("pickupCode").assertDoesNotExist()
         ui.onNodeWithTag("orlenApp").assertDoesNotExist()
@@ -165,6 +171,23 @@ class ParcelUiTest {
         ui.onNodeWithTag("orlenSaveQR").performClick()
         ui.waitUntil(15_000) { !vm.busy && !parcel().has("qr") }
         ui.awaitTag("orlenImportQR")
+    }
+
+    @Test fun parcelHeaderStaysAboveListWhileScrolling() {
+        fun bounds(tag: String) = ui.onNodeWithTag(tag).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        val header = bounds("parcelHeader")
+        val list = bounds("parcelList")
+        assertTrue(header.bottom <= list.top)
+        val pinned = with(ui.density) { (list.bottom - header.top).toDp() >= 400.dp && fontScale < 1.4f }
+        val tabs = bounds("direction-incoming")
+        if (pinned) {
+            assertTrue(tabs.bottom <= header.bottom)
+            ui.onNodeWithTag("scope-active").assert(hasAnyAncestor(hasTestTag("parcelHeader")))
+        }
+        ui.onNodeWithTag("parcelList").performScrollToIndex(2)
+        assertEquals(header, bounds("parcelHeader"))
+        assertEquals(list, bounds("parcelList"))
+        if (pinned) assertEquals(tabs, bounds("direction-incoming"))
     }
 
     @Test fun outgoingToSendFilterShowsOnlyParcelsReadyForDropOff() {

@@ -105,6 +105,9 @@ final class DemoDirector {
         switch screen {
         case "list-sync":
             router.demoPresentation = screen
+        case "list-scrolled", "list-sync-scrolled":
+            if screen == "list-sync-scrolled" { router.demoPresentation = "list-sync" }
+            router.demoAnchor = "parcelFooter"
         case "list-grouped":
             store.updateListPrefs { prefs in
                 prefs.grouping = .carrier
@@ -314,7 +317,8 @@ final class DemoDirector {
 /// Nazwy ekranów demo i nasłuch powiadomień Darwin, którymi skrypt CI przełącza ekrany.
 enum DemoScreens {
     static let all: [String] = [
-        "list", "list-sync", "list-sent", "list-hidden", "list-grouped", "list-numbers", "list-finished", "list-allegro",
+        "list", "list-sync", "list-scrolled", "list-sync-scrolled",
+        "list-sent", "list-hidden", "list-grouped", "list-numbers", "list-finished", "list-allegro",
         "detail", "detail-sent", "detail-order", "detail-timeline", "detail-transit", "detail-map", "detail-actions", "code",
         "detail-pickup", "detail-problem", "detail-resolved", "share-resolved", "numbers", "number-edit", "login-sms",
         "paywall", "settings", "settings-notifications", "settings-places", "settings-home", "settings-home-search",

@@ -1,6 +1,8 @@
 package pl.homelabs.multiparcels
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
@@ -10,6 +12,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.Density
@@ -78,27 +82,42 @@ class RefreshProgressTest {
     @Test fun parcelRefreshAnnouncesProgressWithoutMovingTheFirstRow() {
         val accounts = listOf(JSONObject().put("id", "a").put("carrier", "gls"))
         val progress = mutableStateOf<RefreshProgress?>(null)
+        val requested = mutableStateOf(false)
         ui.setContent {
             MaterialTheme {
                 CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale = 1.8f)) {
-                    LazyColumn(Modifier.width(304.dp)) {
-                        item { Text("Filters") }
-                        stickyHeader(key = "refresh") { ParcelRefreshLine(progress.value, accounts) }
-                        item { Text("Parcel", Modifier.testTag("firstParcel")) }
+                    Column(Modifier.width(304.dp)) {
+                        Text("Filters")
+                        ParcelRefreshLine(progress.value, accounts, requested.value)
+                        LazyColumn(Modifier.height(128.dp).testTag("rows")) {
+                            items(24) { Text("Parcel", Modifier.testTag("parcel-$it")) }
+                        }
                     }
                 }
             }
         }
-        fun firstRowTop() = ui.onNodeWithTag("firstParcel").fetchSemanticsNode().boundsInRoot.top
-        val initial = firstRowTop()
+        fun top(tag: String) = ui.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot.top
+        val initial = top("parcel-0")
         ui.onNodeWithTag("refreshProgress").assertDoesNotExist()
+        ui.runOnIdle { requested.value = true }
+        ui.onNodeWithTag("refreshProgress").assert(SemanticsMatcher.expectValue(
+            SemanticsProperties.ProgressBarRangeInfo, ProgressBarRangeInfo.Indeterminate))
+        assertEquals(initial, top("parcel-0"), 0f)
+        val lineTop = top("refreshProgress")
         ui.runOnIdle { progress.value = RefreshProgress(1, 2, setOf("a")) }
         ui.onNodeWithTag("refreshProgress").assertIsDisplayed().assertHeightIsEqualTo(4.dp)
             .assert(hasContentDescription("GLS", substring = true) and hasStateDescription("1/2"))
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.ProgressBarRangeInfo, ProgressBarRangeInfo(0.5f, 0f..1f)))
         ui.onNodeWithText("GLS", substring = true).assertDoesNotExist()
-        assertEquals(initial, firstRowTop(), 0f)
-        ui.runOnIdle { progress.value = null }
+        assertEquals(initial, top("parcel-0"), 0f)
+        ui.onNodeWithTag("rows").performScrollToIndex(8)
+        assertEquals(lineTop, top("refreshProgress"), 0f)
+        val scrolled = top("parcel-8")
+        ui.runOnIdle {
+            progress.value = null
+            requested.value = false
+        }
         ui.onNodeWithTag("refreshProgress").assertDoesNotExist()
-        assertEquals(initial, firstRowTop(), 0f)
+        assertEquals(scrolled, top("parcel-8"), 0f)
     }
 }

@@ -6,8 +6,7 @@ import ParcelAppCore
 //
 // Systemowy wskaźnik (`refreshable`) rysuje pasek nawigacji — przy tytule w trybie `inlineLarge`
 // i polu wyszukiwania wypada on dokładnie na tym polu. Tutaj wskaźnik należy do ekranu:
-// podczas ciągnięcia widać pierścień w odstępie między filtrami a pierwszym wierszem,
-// a w czasie odświeżania cienką linię pod filtrami.
+// jedna nieruchoma linia pokazuje gest i wynik synchronizacji pod filtrami.
 
 /// Wymiary gestu.
 enum PullRefreshMetrics {
@@ -36,19 +35,19 @@ final class PullRefreshModel {
     /// Jedno pociągnięcie zaczyna jedno odświeżenie; kolejne dopiero po powrocie na górę.
     @ObservationIgnored private var armed: Bool = true
 
-    /// Pierścień widać tylko podczas ciągnięcia palcem i przed rozpoczęciem odświeżania.
+    /// Pomijamy odbicie po zakończeniu przewijania.
     var showsProgress: Bool {
         !isRefreshing && (isDragging || !phaseReported)
     }
 
-    func scrolled(pull newPull: CGFloat, animated: Bool, action: @escaping () async -> Void) {
+    func scrolled(pull newPull: CGFloat, action: @escaping () async -> Void) {
         pull = newPull
         if newPull < 2 {
             armed = true
         }
         guard armed, newPull >= PullRefreshMetrics.threshold, isDragging || !phaseReported else { return }
         armed = false
-        start(animated: animated, action: action)
+        start(action: action)
     }
 
     func phaseChanged(to phase: ScrollPhase) {
@@ -60,12 +59,10 @@ final class PullRefreshModel {
     }
 
     /// Zaczyna odświeżanie (także spoza gestu, np. z czynności dostępności).
-    func start(animated: Bool, action: @escaping () async -> Void) {
+    func start(action: @escaping () async -> Void) {
         guard !isRefreshing else { return }
         startCount += 1
-        withMotion(animated) {
-            isRefreshing = true
-        }
+        isRefreshing = true
         Task {
             let clock = ContinuousClock()
             let started = clock.now
@@ -74,15 +71,12 @@ final class PullRefreshModel {
             if remaining > .zero {
                 try? await Task.sleep(for: remaining)
             }
-            withMotion(animated) {
-                self.isRefreshing = false
-            }
+            self.isRefreshing = false
         }
     }
 }
 
 private struct PullToRefresh: ViewModifier {
-    @Environment(\.motionEnabled) private var motionEnabled
     @Environment(\.hapticsEnabled) private var hapticsEnabled
     let model: PullRefreshModel
     let action: () async -> Void
@@ -95,7 +89,7 @@ private struct PullToRefresh: ViewModifier {
                 let distance: CGFloat = -(geometry.contentOffset.y + geometry.contentInsets.top)
                 return min(max(0, distance.rounded()), PullRefreshMetrics.trackedLimit)
             } action: { _, distance in
-                model.scrolled(pull: distance, animated: motionEnabled, action: action)
+                model.scrolled(pull: distance, action: action)
             }
             .onScrollPhaseChange { _, phase in
                 model.phaseChanged(to: phase)
@@ -107,44 +101,9 @@ private struct PullToRefresh: ViewModifier {
 }
 
 extension View {
-    /// Odświeżanie po odciągnięciu listy w dół; wskaźniki: `pullRefreshProgress` i `ParcelRefreshLine`.
+    /// Odświeżanie po odciągnięciu listy w dół.
     func pullToRefresh(_ model: PullRefreshModel, action: @escaping () async -> Void) -> some View {
         modifier(PullToRefresh(model: model, action: action))
-    }
-
-    /// Dowiesza pierścień postępu tuż pod tym widokiem (nagłówkiem przypiętym nad listą).
-    func pullRefreshProgress(_ model: PullRefreshModel) -> some View {
-        overlay(alignment: .bottom) {
-            PullRefreshRing(model: model)
-                .alignmentGuide(VerticalAlignment.bottom) { dimensions in
-                    dimensions[VerticalAlignment.top]
-                }
-                .allowsHitTesting(false)
-        }
-    }
-}
-
-/// Pierścień wypełniający się w miarę ciągnięcia; trzyma się środka odstępu nad pierwszym wierszem.
-private struct PullRefreshRing: View {
-    private static let size: CGFloat = 20
-    let model: PullRefreshModel
-
-    var body: some View {
-        let pull: CGFloat = model.pull
-        let progress: CGFloat = min(1, pull / PullRefreshMetrics.threshold)
-        let fade: CGFloat = min(1, max(0, (pull - Self.size - 6) / 22))
-        ZStack {
-            Circle()
-                .stroke(DS.line, lineWidth: 2)
-            Circle()
-                .trim(from: 0, to: progress)
-                .stroke(DS.text3, style: StrokeStyle(lineWidth: 2, lineCap: .round))
-                .rotationEffect(.degrees(-90))
-        }
-        .frame(width: Self.size, height: Self.size)
-        .opacity(model.showsProgress ? Double(fade) : 0)
-        .offset(y: max(4, (pull - Self.size) / 2))
-        .accessibilityHidden(true)
     }
 }
 
@@ -168,11 +127,11 @@ struct ParcelRefreshIndicator: View {
     }
 }
 
-/// Stała wysokość również po zakończeniu synchronizacji. Animuje się tylko fragment linii.
+/// Linia zawsze zajmuje to samo miejsce. Zmienia wypełnienie tylko w odpowiedzi na gest lub zakończenie zadania.
 struct ParcelRefreshLine: View {
     @Environment(AppStore.self) private var store
-    @Environment(\.motionEnabled) private var motionEnabled
-    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.colorSchemeContrast) private var contrast
+    let model: PullRefreshModel
     let isRefreshing: Bool
 
     /// VoiceOver nadal podaje postęp i nazwy przewoźników bez numerów ani aliasów.
@@ -188,36 +147,29 @@ struct ParcelRefreshLine: View {
     }
 
     var body: some View {
-        Color.clear
-            .frame(height: 4)
+        // Nie rysuj animacji w pętli. Dla jednego zadania lub przed pierwszym wynikiem
+        // zostaje spokojna kreska bez sugerowania fikcyjnego postępu.
+        let progress = store.refreshProgress
+        let total = progress?.totalCount ?? 0
+        let completed = progress?.completedCount ?? 0
+        let measured = isRefreshing && total > 1
+        let pull = !isRefreshing && model.showsProgress ? max(0, model.pull - 10) : 0
+        let drag = min(1, pull / (PullRefreshMetrics.threshold - 10))
+        let fraction = measured ? min(1, CGFloat(completed) / CGFloat(total)) : drag
+        let strong = contrast == .increased
+        Rectangle()
+            .fill(DS.accent.opacity(isRefreshing ? (strong ? 0.6 : 0.22) : 0))
             .overlay {
-                if isRefreshing {
-                    GeometryReader { proxy in
-                        let width = proxy.size.width * 0.32
-                        let travel = proxy.size.width - width
-                        let edge = DS.accent.opacity(0.08)
-                        let segment = Capsule()
-                            .fill(LinearGradient(colors: [edge, DS.accent, edge], startPoint: .leading, endPoint: .trailing))
-                            .frame(width: width)
-                        ZStack(alignment: .leading) {
-                            Capsule().fill(DS.accent.opacity(0.10))
-                            if motionEnabled && scenePhase == .active {
-                                segment.phaseAnimator([false, true]) { line, right in
-                                    line.offset(x: right ? travel : 0)
-                                } animation: { _ in
-                                    .easeInOut(duration: 1.3)
-                                }
-                            } else {
-                                segment.offset(x: travel / 2)
-                            }
-                        }
-                    }
-                    .frame(height: 2)
-                    .transition(.opacity)
+                if fraction > 0 {
+                    Rectangle()
+                        .fill(DS.accent.opacity(strong ? 1 : 0.46))
+                        .scaleEffect(x: fraction, y: 1, anchor: .leading)
                 }
             }
-            .animation(motionEnabled ? .easeInOut(duration: 0.16) : nil, value: isRefreshing)
+            .frame(height: strong ? 2 : 1)
+            .frame(height: 4)
             .padding(.horizontal, DS.margin)
+            .transaction { $0.animation = nil }
             .allowsHitTesting(false)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(L("Sprawdzam paczki")))
