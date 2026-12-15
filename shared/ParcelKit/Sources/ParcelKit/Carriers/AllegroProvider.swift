@@ -107,6 +107,10 @@ public struct AllegroProvider: CookieLoginProvider {
     // MARK: Paczki
 
     public func fetchParcels(_ context: ProviderContext) async throws -> [Parcel] {
+        try await fetchOrderPage(context).parcels
+    }
+
+    public func fetchOrderPage(_ context: ProviderContext) async throws -> (parcels: [Parcel], isPartial: Bool) {
         guard let cookie = await context.secrets.value.cookies[Self.cookieName]?.nilIfBlank else {
             throw CarrierError.needsLogin(L("Zaloguj się do Allegro ponownie"))
         }
@@ -114,16 +118,9 @@ public struct AllegroProvider: CookieLoginProvider {
             ("filter", "all"), ("limit", String(Self.ordersLimit)), ("offset", "0"), ("sort", "orderdate"), ("order", "DESC"),
         ], cookie: cookie, context)
         try Self.requireSuccess(response)
-        let json = try response.json()
-        // Brak listy nie potwierdza usunięcia zamówień z konta.
-        guard case .array(let groups) = json["orderGroups"], groups.allSatisfy({ group in
-            guard case .array(let items) = group["myorders"] else { return false }
-            return items.allSatisfy { $0["id"].text?.nilIfBlank != nil }
-        }) else {
-            throw CarrierError.unexpectedResponse(L("lista zamówień Allegro ma nieznany kształt"))
-        }
+        let page = try Self.orders(from: response.json())
         let now = context.now()
-        let orders = Self.orders(from: json).filter { !Self.isStale($0, now: now) }
+        let orders = page.orders.filter { !Self.isStale($0, now: now) }
         // Różne grupy mogą zawierać ten sam identyfikator zamówienia z różnymi listami paczek.
         // Pobieramy szczegóły raz na identyfikator, ale zachowujemy wszystkie przesyłki z listy.
         let groupsByID = Dictionary(grouping: orders, by: \.id)
@@ -156,7 +153,7 @@ public struct AllegroProvider: CookieLoginProvider {
                 parcels.append(parcel)
             }
         }
-        return parcels
+        return (parcels, page.isPartial)
     }
 
     /// Odmowa dostępu albo limit żądań zatrzymuje kolejkę. Następną próbę zaplanuje aplikacja.
@@ -234,11 +231,40 @@ public struct AllegroProvider: CookieLoginProvider {
 
     /// Spłaszcza odpowiedź `myorders`: grupa to jeden koszyk, a każde zamówienie w niej ma własnego sprzedawcę,
     /// dostawę i status.
-    static func orders(from payload: JSONValue) -> [Order] {
+    static func orders(from payload: JSONValue) throws -> (orders: [Order], isPartial: Bool) {
         var result: [Order] = []
-        for group in payload["orderGroups"].array {
-            for item in group["myorders"].array {
-                guard let id = item["id"].text, item["hiddenInMyOrders"].bool != true else { continue }
+        var groups: [JSONValue] = []
+        var invalidLists = 0, invalidGroups = 0, invalidItems = 0
+        // Rozpoznajemy tylko listy zamówień, nigdy dowolne obiekty z polem id.
+        // Osobne sekcje profili mogą zawierać pustą listę obok wypełnionej.
+        var sections = ["private", "business"].compactMap { payload.object?[$0] }
+        if sections.isEmpty || payload.object?["orderGroups"] != nil || !payload.first("myorders", "myOrders").isNull {
+            sections.append(payload)
+        }
+        for section in sections {
+            let flat = section.first("myorders", "myOrders")
+            if !flat.isNull { groups.append(section) }
+            if case .array(let entries) = section["orderGroups"] {
+                groups.append(contentsOf: entries)
+            } else if flat.isNull || section.object?["orderGroups"] != nil {
+                invalidLists += 1
+            }
+        }
+        for group in groups {
+            guard case .array(let items) = group.first("myorders", "myOrders", "orders") else {
+                invalidGroups += 1
+                continue
+            }
+            for item in items {
+                if item["hiddenInMyOrders"].bool == true { continue }
+                let id: String
+                switch item["id"] {
+                case .string(let value) where value.nilIfBlank != nil: id = value.trimmingCharacters(in: .whitespacesAndNewlines)
+                case .int(let value): id = String(value)
+                default:
+                    invalidItems += 1
+                    continue
+                }
                 let delivery = item["delivery"]
                 var waybills: [Waybill] = []
                 for entry in delivery.at("waybillsData.waybills").array {
@@ -281,7 +307,13 @@ public struct AllegroProvider: CookieLoginProvider {
                 ))
             }
         }
-        return result
+        let isPartial = invalidLists + invalidGroups + invalidItems > 0
+        if isPartial && result.isEmpty {
+            // Tylko liczniki. Nazwy pól spoza schematu i wartości mogą zawierać dane użytkownika.
+            let counts = " [lists=\(invalidLists), groups=\(invalidGroups), items=\(invalidItems)]"
+            throw CarrierError.unexpectedResponse(L("lista zamówień Allegro ma nieznany kształt") + counts)
+        }
+        return (result, isPartial)
     }
 
     /// Zakończone dawno temu zamówienie nie wraca na listę przy każdym odświeżeniu.
@@ -300,7 +332,7 @@ public struct AllegroProvider: CookieLoginProvider {
 
     /// Nakłada odpowiedź szczegółów zamówienia: osobny status i opis każdej paczki, punkt odbioru, odbiorca.
     static func merging(_ order: Order, details: JSONValue) -> Order {
-        guard let item = details["myorders"].array.first(where: { $0["id"].text == order.id }) else { return order }
+        guard let item = details.first("myorders", "myOrders").array.first(where: { $0["id"].text == order.id }) else { return order }
         var merged = order
         let address = item.at("delivery.address")
         merged.recipient = address.recipientNameParts ?? order.recipient

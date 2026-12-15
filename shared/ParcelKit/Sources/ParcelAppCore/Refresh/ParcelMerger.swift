@@ -227,9 +227,10 @@ public enum ParcelMerger {
                 present.insert(parcel.id)
                 apply(parcel, accountID: fetch.accountID, isBaseline: fetch.isBaseline)
             }
-            // Jedna lista zamówień to komplet — wpis, którego już w niej nie ma, nie czeka na drugie potwierdzenie.
+            // Brak na niepełnej liście niczego nie potwierdza. Wyjątkiem jest przejęcie przez przewoźnika.
             for id in order {
                 guard var tracked = byID[id], tracked.accountIDs.contains(fetch.accountID), !present.contains(id) else { continue }
+                if fetch.incomingIsPartial && !takenOver.contains(id) { continue }
                 tracked.detachAccount(fetch.accountID)
                 if tracked.accountIDs.isEmpty, !tracked.isManual {
                     if takenOver.contains(id) || !tracked.parcel.status.isTerminal {

@@ -191,7 +191,7 @@ public actor HTTPSession {
 
 /// Usuwa dane wrażliwe z tekstów trafiających do dziennika diagnostycznego.
 public enum Redactor {
-    /// Adres bez wartości parametrów zapytania i z zamaskowanymi długimi ciągami cyfr w ścieżce.
+    /// Adres bez wartości parametrów zapytania, identyfikatorów urządzeń i długich ciągów cyfr.
     public static func url(_ url: URL) -> String {
         let absolute = url.absoluteString
         let base: String
@@ -204,14 +204,18 @@ public enum Redactor {
         } else {
             base = absolute
         }
-        return maskDigitRuns(base, minLength: 9)
+        return maskDigitRuns(maskIdentifiers(base), minLength: 9)
     }
 
     /// Maskuje tokeny, kody i długie ciągi cyfr w dowolnym tekście.
     public static func text(_ text: String) -> String {
-        var result = maskDigitRuns(text, minLength: 6)
-        result = maskJWTs(result)
-        return result
+        maskDigitRuns(maskIdentifiers(maskJWTs(text)), minLength: 6)
+    }
+
+    /// ORLEN umieszcza w ścieżce 32-znakowy identyfikator urządzenia. Ukryj go w całości,
+    /// zanim częściowe maskowanie cyfr rozdzieli go na krótsze fragmenty.
+    public static func maskIdentifiers(_ text: String) -> String {
+        text.replacingOccurrences(of: #"[0-9A-Fa-f]{32,}"#, with: "‹id›", options: .regularExpression)
     }
 
     static func maskDigitRuns(_ text: String, minLength: Int) -> String {

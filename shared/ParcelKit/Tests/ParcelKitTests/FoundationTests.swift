@@ -224,6 +224,18 @@ import Testing
         #expect(!masked.contains("eyJ"))
         #expect(masked.contains("•••456"))
     }
+
+    @Test func deviceIDsAreRemovedBeforeMaskingNumbersAndOnReportExport() throws {
+        let device = "aBcd0123456789012345ABCDEFfedcba"
+        let url = try #require(URL(string: "https://x.example/customers/600100200/\(device)/shipments/123456789?key=private"))
+        #expect(Redactor.url(url) == "https://x.example/customers/•••200/‹id›/shipments/•••789?key=…")
+        #expect(Redactor.text("device=\(device) pin 123456") == "device=‹id› pin •••456")
+
+        let report = "Build 1234567890\nGET 200 /customers/•••200/\(device)/shipments\nid=\(String(repeating: "a", count: 32))"
+        let safe = Redactor.maskIdentifiers(report)
+        #expect(safe == "Build 1234567890\nGET 200 /customers/•••200/‹id›/shipments\nid=‹id›")
+        #expect(Redactor.maskIdentifiers(safe) == safe)
+    }
 }
 
 @Suite struct ModelTests {

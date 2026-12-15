@@ -183,17 +183,21 @@ public struct RefreshEngine: Sendable {
                                   historyDays: full ? 0 : (previous?.historyDays ?? 0))
         }
         do {
-            let (parcels, incoming) = try await Self.withTimeout(accountTimeout) { () -> ([Parcel], InPostPageResult?) in
+            let (parcels, incoming, isPartial) = try await Self.withTimeout(accountTimeout) { () -> ([Parcel], InPostPageResult?, Bool) in
                 if let inpost = provider as? InPostProvider {
                     let page = try await inpost.fetchChanges(context, outgoing: false, updatedAfter: plan.incoming?.updatedUntil,
                                                             endpoint: plan.incoming?.endpoint)
-                    return (page.parcels, page)
+                    return (page.parcels, page, !page.isFull)
                 }
-                return (try await provider.fetchParcels(context), nil)
+                if let allegro = provider as? AllegroProvider {
+                    let page = try await allegro.fetchOrderPage(context)
+                    return (page.parcels, nil, page.isPartial)
+                }
+                return (try await provider.fetchParcels(context), nil, false)
             }
             var result = outcome(parcels: parcels)
             result.incomingCheckpoint = checkpoint(incoming, previous: plan.incoming)
-            result.incomingIsPartial = incoming?.isFull == false
+            result.incomingIsPartial = isPartial
             guard let sender = provider as? SentParcelsProvider else {
                 // Some carriers return both directions in a single list.
                 result.outgoingCheckpoint = result.incomingCheckpoint

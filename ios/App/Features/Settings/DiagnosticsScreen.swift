@@ -461,6 +461,7 @@ struct DiagnosticsScreen: View {
             let note: String = entry.note.map { " — \($0)" } ?? ""
             lines.append("\(entry.method) \(entry.status.map { String($0) } ?? "-") \(entry.durationMs)ms \(entry.url)\(note)")
         }
-        return lines.joined(separator: "\n")
+        // Dziennik synchronizacji może zawierać komunikaty zapisane przez starsze wersje.
+        return Redactor.maskIdentifiers(lines.joined(separator: "\n"))
     }
 }
