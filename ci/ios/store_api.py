@@ -98,11 +98,15 @@ class StoreAPI:
             raise StoreError(asc.failure(f"{method} {path.split('?')[0]}", status, response), status)
         return response
 
-    def list(self, path, params=None):
-        items = []
+    def pages(self, path, params=None):
+        """Każda strona zawiera własne zasoby powiązane w included."""
+        visited = set()
         while path:
+            if path in visited:
+                raise StoreError("Powtarzający się odsyłacz w odpowiedzi App Store Connect.")
+            visited.add(path)
             page = self.request("GET", path, params=params)
-            items.extend(page["data"])
+            yield page
             link = (page.get("links") or {}).get("next")
             if not link:
                 break
@@ -110,7 +114,9 @@ class StoreAPI:
             if url.netloc and url.netloc != urllib.parse.urlsplit(asc.API).netloc:
                 raise StoreError("Odrzucono odsyłacz poza App Store Connect.")
             path, params = url.path + "?" + url.query, None
-        return items
+
+    def list(self, path, params=None):
+        return [item for page in self.pages(path, params) for item in page["data"]]
 
     def app(self, bundle_id):
         apps = self.list("/v1/apps", {"filter[bundleId]": bundle_id})

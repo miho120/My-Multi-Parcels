@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Konfiguracja Pro i szkic do recenzji, bez dostępu do konta Apple."""
 
+from copy import deepcopy
 from pathlib import Path
 import sys
 import unittest
@@ -13,6 +14,7 @@ from store_api import StoreAPI, StoreError  # noqa: E402
 
 APP = {"type": "apps", "id": "app"}
 PNG = b"abc123"
+USA = {"type": "territories", "id": "USA"}
 
 
 class FakeApple:
@@ -23,6 +25,7 @@ class FakeApple:
         self.posts = []
         self.deleted = []
         self.matrices = []
+        self.expanded = []
         self.prices = ["4.99", "5.99", "29.99"]
 
     def request(self, method, path, params=None, body=None):
@@ -54,6 +57,16 @@ class FakeApple:
                 item["relationships"] = {k: v for k, v in relations.items() if k != "reviewSubmission"}
             self.items.setdefault(pro.path(owner) + "/" + name, []).append(item)
             return 201, {"data": item}
+        if path.startswith("/v1/subscriptionPlanAvailabilities/"):
+            item = next(i for values in self.items.values() for i in values
+                        if pro.path(i) == path.removesuffix("/availableTerritories"))
+            if method == "PATCH":
+                self.expanded.append(body["data"])
+                item["attributes"].update(body["data"]["attributes"])
+                item["relationships"].update(body["data"]["relationships"])
+                return 200, {"data": item}
+            if method == "GET" and path.endswith("/availableTerritories"):
+                return 200, {"data": item["relationships"]["availableTerritories"]["data"]}
         if method in ("PATCH", "DELETE") and path.startswith("/v1/subscriptionAppStoreReviewScreenshots/"):
             screens = next(s for k, s in self.items.items()
                            if k.endswith("/appStoreReviewScreenshot") and s and pro.path(s[0]) == path)
@@ -86,7 +99,7 @@ class FakeApple:
         if path.startswith("/v1/subscriptions/") and path.count("/") == 3:
             data = next(i for values in self.items.values() for i in values if pro.path(i) == path)
         if path == "/v1/territories":
-            data = [pro.TERRITORY, {"type": "territories", "id": "USA"}]
+            data = [pro.TERRITORY, USA]
         if path.endswith("/equalizations"):
             data = [{"type": "subscriptionPricePoints", "id": "usa-" + path.split("/")[-2],
                      "relationships": {"territory": {"data": {"type": "territories", "id": "USA"}}}}]
@@ -172,8 +185,8 @@ class SubscriptionTests(unittest.TestCase):
 
     def test_update_price_copy_and_screenshots_once(self):
         self.configure()
-        for item in self.created("subscriptions"):
-            item["attributes"].update(state="READY_TO_SUBMIT", reviewNote="Manual\n" + pro.PREVIOUS_REVIEW_NOTE)
+        for item, suffix in zip(self.created("subscriptions"), ["", " " + pro.PRICE_NOTE]):
+            item["attributes"].update(state="READY_TO_SUBMIT", reviewNote="Manual\n" + pro.PREVIOUS_REVIEW_NOTE + suffix)
         for loc in self.created("subscriptionLocalizations"):
             loc["attributes"]["description"] = ("Więcej numerów telefonu i integracji"
                                                 if loc["attributes"]["locale"] == "pl"
@@ -188,6 +201,8 @@ class SubscriptionTests(unittest.TestCase):
         self.assertEqual(len(self.created("subscriptionIntroductoryOffers")), 2)
         for sub in self.created("subscriptions"):
             self.assertEqual(sub["attributes"]["reviewNote"], "Manual\n" + pro.REVIEW_NOTE)
+        self.assertNotIn("intended storefront is Poland", pro.REVIEW_NOTE)
+        self.assertEqual(pro.REVIEW_NOTE.count(pro.PRICE_NOTE), 1)
         self.assertIn("January 31, 2027", pro.REVIEW_NOTE)
         self.assertIn("PLN 9.99 and PLN 59.99", pro.REVIEW_NOTE)
         self.assertIn("one named place", pro.REVIEW_NOTE)
@@ -197,6 +212,93 @@ class SubscriptionTests(unittest.TestCase):
             expected = ("Więcej numerów, integracji i miejsc" if loc["attributes"]["locale"] == "pl"
                         else "More numbers, connections and saved places")
             self.assertEqual(loc["attributes"]["description"], expected)
+
+    def approved(self):
+        self.configure()
+        self.client.prices += ["9.99", "59.99"]
+        products = next(items for key, items in self.client.items.items() if key.endswith("/subscriptions"))
+        for sub, amount in zip(products, ["9.99", "59.99"]):
+            sub["attributes"].update(state="APPROVED", reviewNote="Manual")
+            rows = self.client.items[pro.path(sub) + "/prices"]
+            rows[0]["attributes"]["preserved"] = True
+            regular = deepcopy(rows[0])
+            regular["attributes"].update(preserved=False, startDate="2027-02-01")
+            regular["relationships"]["subscriptionPricePoint"]["data"]["id"] = "tier" + amount
+            rows.append(regular)
+            plans = self.client.items[pro.path(sub) + "/planAvailabilities"]
+            plans.append({"type": "subscriptionPlanAvailabilities", "id": "other-" + sub["id"],
+                          "attributes": {"planType": "MONTHLY"}})
+        return products
+
+    def test_worldwide_preserves_prices_notes_and_polish_offers(self):
+        products = self.approved()
+        snapshots = deepcopy([products, self.client.matrices, self.created("subscriptionIntroductoryOffers")])
+        territories = [pro.TERRITORY, USA]
+        self.assertEqual(pro.worldwide(self.api, APP, territories),
+                         {sub["attributes"]["productId"]: {"POL"} for sub in products})
+        self.assertEqual(self.client.expanded, [])
+        self.assertEqual(len(self.created("subscriptionIntroductoryOffers")), 2)
+        for _ in range(2):
+            self.assertEqual(pro.worldwide(self.api, APP, territories, apply=True),
+                             {sub["attributes"]["productId"]: {"POL", "USA"} for sub in products})
+        self.assertEqual(len(self.client.expanded), 2)
+        offers = self.created("subscriptionIntroductoryOffers")
+        self.assertEqual(len(offers), 4)
+        self.assertEqual(snapshots, [products, self.client.matrices, offers[:2]])
+        for change, offer in zip(self.client.expanded, offers[2:]):
+            self.assertEqual(change["attributes"], {"availableInNewTerritories": True})
+            self.assertEqual(change["relationships"]["availableTerritories"]["data"], territories)
+            self.assertEqual(offer["attributes"], {**pro.OFFER, "targetSubscriptionPlanType": "UPFRONT"})
+            self.assertEqual(offer["relationships"]["territory"]["data"], USA)
+        # Apple skraca zagnieżdżoną listę do pierwszych 50 krajów.
+        with patch.object(pro, "_available_territories", return_value={"POL", "USA"}):
+            self.created("subscriptionPlanAvailabilities")[0]["relationships"]["availableTerritories"]["data"] = [USA]
+            pro.availability(self.api, products[0])
+        self.assertEqual(len(self.client.expanded), 2)
+
+    def test_worldwide_checks_both_plans_before_change(self):
+        products = self.approved()
+        conflicting = self.created("subscriptionIntroductoryOffers")[1]
+        conflicting["attributes"]["duration"] = "THREE_DAYS"
+        with self.assertRaisesRegex(StoreError, "ofertę"):
+            pro.worldwide(self.api, APP, [pro.TERRITORY, USA], apply=True)
+        conflicting["attributes"]["duration"] = "TWO_WEEKS"
+        self.client.items[pro.path(products[1]) + "/prices"][0]["attributes"]["preserved"] = False
+        with self.assertRaises(StoreError):
+            pro.worldwide(self.api, APP, [pro.TERRITORY, USA], apply=True)
+        self.assertEqual(self.client.expanded, [])
+        self.assertEqual(len(self.created("subscriptionIntroductoryOffers")), 2)
+
+    def test_worldwide_recovers_lost_response_and_checks_saved_offers(self):
+        self.approved()
+        create = self.api.create
+        update = self.api.patch
+
+        def delayed(*args, **kwargs):
+            update(*args, **kwargs)
+            raise StoreError("Timeout", 504)
+
+        def partial(kind, *args, **kwargs):
+            if kwargs["subscription"]["attributes"]["subscriptionPeriod"] == "ONE_MONTH":
+                create(kind, *args, **kwargs)
+                raise StoreError("Timeout", 0)
+            return {}
+
+        with patch.object(self.api, "create", side_effect=partial), patch.object(self.api, "patch", side_effect=delayed), \
+                patch.object(pro.time, "sleep"):
+            with self.assertRaisesRegex(StoreError, "brak próby.*USA"):
+                pro.worldwide(self.api, APP, [pro.TERRITORY, USA], apply=True)
+        self.assertEqual(len(self.client.expanded), 2)
+        self.assertEqual(len(self.created("subscriptionIntroductoryOffers")), 3)
+        pro.worldwide(self.api, APP, [pro.TERRITORY, USA], apply=True)
+        self.assertEqual(len(self.created("subscriptionIntroductoryOffers")), 4)
+
+    def test_worldwide_explicit_date_only_when_required(self):
+        sub = self.approved()[0]
+        with patch.object(self.api, "create", side_effect=[StoreError("Missing startDate", 422), {}]) as create:
+            pro._add_trial(self.api, sub, "USA")
+        self.assertNotIn("startDate", create.call_args_list[0].args[1])
+        self.assertRegex(create.call_args_list[1].args[1]["startDate"], r"^\d{4}-\d{2}-\d{2}$")
 
     def test_preserve_manual_edits(self):
         self.configure()

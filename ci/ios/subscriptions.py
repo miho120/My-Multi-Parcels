@@ -45,7 +45,7 @@ PREVIOUS_REVIEW_NOTE = (
     "this group. No carrier credentials or location access are required to open the paywall or restore "
     "purchases. The intended storefront is Poland."
 )
-REVIEW_NOTE = PREVIOUS_REVIEW_NOTE + " " + PRICE_NOTE
+REVIEW_NOTE = PREVIOUS_REVIEW_NOTE.removesuffix(" The intended storefront is Poland.") + " " + PRICE_NOTE
 
 
 def catalog():
@@ -98,7 +98,9 @@ def resolve(api, app, group, create):
             raise StoreError(f"Brak produktu lub niezgodny okres bądź poziom subskrypcji {product}.")
         note = sub["attributes"].get("reviewNote") or ""
         if create and REVIEW_NOTE not in note and (not note or PREVIOUS_REVIEW_NOTE in note):
-            api.patch(sub, {"reviewNote": note.replace(PREVIOUS_REVIEW_NOTE, REVIEW_NOTE) or REVIEW_NOTE})
+            previous = PREVIOUS_REVIEW_NOTE + " " + PRICE_NOTE
+            api.patch(sub, {"reviewNote": note.replace(previous if previous in note else PREVIOUS_REVIEW_NOTE,
+                                                       REVIEW_NOTE) or REVIEW_NOTE})
         subscriptions.append(sub)
     return owner, subscriptions
 
@@ -188,11 +190,14 @@ def availability(api, sub):
         api.create("subscriptionPlanAvailabilities", {"planType": "UPFRONT", "availableInNewTerritories": False},
                    subscription=sub, availableTerritories=[TERRITORY])
         return
-    territories = upfront["relationships"]["availableTerritories"]["data"]
-    if not territories:
-        api.patch(upfront, {"availableInNewTerritories": False}, availableTerritories=[TERRITORY])
-    elif territories != [TERRITORY] or upfront["attributes"].get("availableInNewTerritories"):
-        raise StoreError("Istniejąca dostępność Pro wykracza poza Polskę. Pozostawiono ją bez zmian.")
+    if TERRITORY not in upfront["relationships"]["availableTerritories"]["data"]:
+        # Zagnieżdżona relacja zawiera najwyżej 50 terytoriów. Nigdy nie zawężaj
+        # dostępności planu przy ponownej konfiguracji jego metadanych.
+        countries = _available_territories(api, upfront)
+        if not countries:
+            api.patch(upfront, availableTerritories=[TERRITORY])
+        elif TERRITORY["id"] not in countries:
+            raise StoreError("Istniejąca dostępność Pro nie zawiera Polski. Pozostawiono ją bez zmian.")
 
 
 def trial(api, sub):
@@ -207,6 +212,138 @@ def trial(api, sub):
             return
         raise StoreError("Istnieje inna aktywna lub zaplanowana oferta. Pozostawiono ją bez zmian.")
     api.create("subscriptionIntroductoryOffers", {**OFFER, "startDate": today}, subscription=sub, territory=TERRITORY)
+
+
+def _available_territories(api, plan):
+    rows = api.list(path(plan) + "/availableTerritories", {"limit": 200})
+    return {row["id"] for row in rows}
+
+
+def _upfront(api, sub):
+    plans = api.list(path(sub) + "/planAvailabilities")
+    upfront = [p for p in plans if p["attributes"]["planType"] == "UPFRONT"]
+    if len(upfront) != 1 or upfront[0]["type"] != "subscriptionPlanAvailabilities":
+        raise StoreError(f"{sub['attributes']['productId']} wymaga jednego planu UPFRONT.")
+    return upfront[0]
+
+
+def _trials(api, sub):
+    offers = api.list(path(sub) + "/introductoryOffers", {"include": "territory", "limit": 200})
+    # Apple stosuje datę lokalną sklepu. O północy nie zamieniaj kończącej się
+    # oferty w innym kraju na nową, jeśli tam może jeszcze obowiązywać.
+    now = datetime.datetime.now(datetime.timezone.utc)
+    earliest = (now - datetime.timedelta(hours=12)).date().isoformat()
+    latest = (now + datetime.timedelta(hours=14)).date().isoformat()
+    active = set()
+    for offer in offers:
+        attrs = offer["attributes"]
+        if attrs.get("targetSubscriptionPlanType") not in {None, "UPFRONT"}:
+            continue
+        if attrs.get("endDate") and attrs["endDate"] < earliest:
+            continue
+        code = offer["relationships"]["territory"]["data"]["id"]
+        if (code in active or attrs.get("endDate") or (attrs.get("startDate") or "") > latest
+                or not all(attrs.get(k) == v for k, v in OFFER.items())):
+            raise StoreError(f"{sub['attributes']['productId']} {code} ma inną ofertę. Pozostawiono ją bez zmian.")
+        active.add(code)
+    return active
+
+
+def _add_trial(api, sub, code):
+    # Pozostaw wybór daty rozpoczęcia Apple. Wspólna
+    # data z Warszawy może być już wczoraj lub dopiero jutro w innym kraju.
+    attrs = {**OFFER, "targetSubscriptionPlanType": "UPFRONT"}
+    for attempt in range(3):
+        try:
+            api.create("subscriptionIntroductoryOffers", attrs, subscription=sub,
+                       territory={"type": "territories", "id": code})
+            return
+        except StoreError as exc:
+            # Po utracie odpowiedzi najpierw sprawdź, czy oferta już powstała.
+            transient = exc.status in {0, 429} or (exc.status or 0) >= 500
+            if transient or exc.status == 409:
+                time.sleep(2 ** (attempt + 1))
+                if code in _trials(api, sub):
+                    return
+            if (exc.status in {400, 409, 422} and attempt == 0
+                    and "startdate" in str(exc).lower().replace(" ", "")):
+                attrs = {**attrs, "startDate": datetime.datetime.now(datetime.timezone.utc).date().isoformat()}
+                continue
+            if not transient or attempt == 2:
+                raise StoreError(f"{sub['attributes']['productId']} {code} – {exc}", exc.status) from exc
+
+
+def _expand_plan(api, sub, plan, countries):
+    refs = [{"type": "territories", "id": code} for code in sorted(countries)]
+    for attempt in range(3):
+        try:
+            api.patch(plan, {"availableInNewTerritories": True}, availableTerritories=refs)
+            return
+        except StoreError as exc:
+            if exc.status not in {0, 429} and (exc.status or 0) < 500:
+                raise
+            time.sleep(2 ** (attempt + 1))
+            fresh = _upfront(api, sub)
+            available = _available_territories(api, fresh)
+            if fresh["id"] != plan["id"] or available - countries:
+                raise StoreError("Plan Pro lub lista terytoriów zmieniły się podczas aktualizacji.") from exc
+            if available == countries and fresh["attributes"].get("availableInNewTerritories") is True:
+                return
+            if attempt == 2:
+                raise
+
+
+def worldwide(api, app, territories, *, apply=False):
+    """Rozszerz sprzedaż bez zmiany cen ani warunków odnowień. Zwróć rynki z okresem próbnym."""
+    countries = {row if isinstance(row, str) else row["id"] for row in territories}
+    if TERRITORY["id"] not in countries:
+        raise StoreError("Brak Polski w wykazie terytoriów Apple.")
+    _, subs = resolve(api, app, catalog(), create=False)
+    pending = []
+    result = {}
+    # Najpierw oba cenniki wraz z zachowaniem polskiej promocji przy odnowieniu.
+    # Apple ma już osobną cenę dla każdego sklepu. Nie nadpisuj żadnej z nich.
+    for sub in subs:
+        product = sub["attributes"]["productId"]
+        verify_configured_prices(api, sub)
+        plan = _upfront(api, sub)
+        available = _available_territories(api, plan)
+        future = plan["attributes"].get("availableInNewTerritories") is True
+        trials = _trials(api, sub)
+        if available - countries:
+            raise StoreError(f"{product} ma dodatkowe terytoria {sorted(available - countries)}. Zachowano je.")
+        print(f"{product} – potwierdzono ceny. Dostępność {len(available)}/{len(countries)}, "
+              f"nowe rynki {future}, próba 14 dni {len(trials & countries)}/{len(countries)}.", flush=True)
+        pending.append((sub, plan, available != countries or not future, sorted(countries - trials)))
+        result[product] = available & trials
+    if not apply:
+        return result
+
+    for sub, plan, expand, missing in pending:
+        product = sub["attributes"]["productId"]
+        if expand:
+            _expand_plan(api, sub, plan, countries)
+        for count, code in enumerate(missing, 1):
+            _add_trial(api, sub, code)
+            if count % 25 == 0 or count == len(missing):
+                print(f"{product} – dodano 14-dniowe okresy próbne w {count}/{len(missing)} sklepach.", flush=True)
+        for attempt in range(6):
+            if attempt:
+                time.sleep(4)
+            saved = _upfront(api, sub)
+            available = _available_territories(api, saved)
+            trials = _trials(api, sub)
+            if (saved["id"] == plan["id"] and saved["attributes"].get("availableInNewTerritories") is True
+                    and available == countries and countries <= trials):
+                break
+        else:
+            raise StoreError(f"{product} – Apple nie potwierdziło pełnej dostępności z nowymi krajami. "
+                             f"Brak sprzedaży {sorted(countries - available)}, brak próby {sorted(countries - trials)}.")
+        verify_configured_prices(api, sub)
+        result[product] = available & trials
+        print(f"{product} – potwierdzono {len(available)} sklepów, przyszłe terytoria, "
+              "14-dniową próbę, ceny i zachowanie promocji w Polsce.", flush=True)
+    return result
 
 
 def review_image(api, sub, content):
@@ -316,7 +453,7 @@ def apply(api, app, group, screenshot, *, verify_pricing=False):
             plan_metadata(api, app, sub, plan, screenshot)
             availability(api, sub)
             state = api.request("GET", path(sub))["data"]["attributes"]["state"]
-            print(f"{plan['productID']} - {state}. Sprzedaż tylko w Polsce.", flush=True)
+            print(f"{plan['productID']} - {state}.", flush=True)
             if state == "MISSING_METADATA":
                 raise StoreError("Apple nadal sygnalizuje niepełne dane produktu.")
         except StoreError as error:

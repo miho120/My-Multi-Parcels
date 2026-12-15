@@ -2,7 +2,9 @@
 """Uzupełnij edytowalną wersję iOS bez publikacji. Poczekaj na konkretny build TestFlight."""
 
 import argparse
-from decimal import Decimal
+from collections import defaultdict
+from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
 import os
 from pathlib import Path
 import re
@@ -144,29 +146,134 @@ def free_download(api, app):
     print("Potwierdzono cenę pobrania w Polsce 0 PLN.", flush=True)
 
 
-def availability(api, app):
+def verify_free_download(api, app, territories):
+    """Sprawdź też ceny automatycznie przeliczone przez Apple. Nie zmieniaj cennika."""
+    schedule = related(api, app, "appPriceSchedule")
+    if not schedule:
+        raise StoreError("Brak cennika pobrania aplikacji.")
+    today = datetime.now(timezone.utc).date().isoformat()
+    current = set()
+    params = {"include": "territory,appPricePoint", "limit": 200}
+    for kind in ("manualPrices", "automaticPrices"):
+        for page in api.pages(path(schedule) + "/" + kind, params):
+            points = {p["id"]: p for p in page.get("included", []) if p["type"] == "appPricePoints"}
+            for price in page["data"]:
+                dates = price.get("attributes") or {}
+                if dates.get("endDate") and dates["endDate"] < today:
+                    continue
+                links = price["relationships"]
+                code = links["territory"]["data"]["id"]
+                point = points.get(links["appPricePoint"]["data"]["id"])
+                try:
+                    amount = Decimal(point["attributes"]["customerPrice"])
+                except (KeyError, TypeError, InvalidOperation) as exc:
+                    raise StoreError(f"Apple nie podało ceny pobrania w {code}.") from exc
+                if amount != 0:
+                    raise StoreError(f"Płatne pobranie aplikacji w {code}. Zachowano cennik.")
+                if not dates.get("startDate") or dates["startDate"] <= today:
+                    current.add(code)
+    if missing := territories.keys() - current:
+        raise StoreError(f"Brak aktualnych cen pobrania dla {sorted(missing)}.")
+    print(f"Potwierdzono bezpłatne pobieranie w {len(territories)} sklepach.", flush=True)
+
+
+def setup_download(api, app):
+    """Pierwsze wydanie. Brak potwierdzenia darmowej ceny zatrzymuje udostępnianie."""
+    free_download(api, app)
+    territories = {row["id"]: row for row in api.list("/v1/territories", {"limit": 200})}
+    verify_free_download(api, app, territories)
+    availability(api, app, apply=True)
+
+
+def _markets(api, app):
     record = related(api, app, "appAvailabilityV2")
-    if record:
-        markets = api.list(f"/v2/appAvailabilities/{record['id']}/territoryAvailabilities",
-                           {"include": "territory", "limit": 200})
-        active = [m for m in markets if m["attributes"]["available"]]
-        if len(active) != 1 or active[0]["relationships"]["territory"]["data"]["id"] != TERRITORY["id"]:
-            raise StoreError("Istniejąca dostępność nie odpowiada jednemu rynkowi w Polsce. Zachowano ustawienia.")
-        print("Potwierdzono dostępność aplikacji w Polsce.", flush=True)
-        return
-    # Przy pierwszym zapisie Apple wymaga jawnego stanu każdego terytorium.
-    territories = api.list("/v1/territories", {"limit": 200})
-    if not any(t["id"] == TERRITORY["id"] for t in territories):
-        raise StoreError("Brak Polski w wykazie terytoriów Apple.")
+    if not record:
+        return None, {}
+    rows = api.list(f"/v2/appAvailabilities/{record['id']}/territoryAvailabilities",
+                    {"include": "territory", "limit": 200})
+    markets = {m["relationships"]["territory"]["data"]["id"]: m for m in rows}
+    if len(markets) != len(rows):
+        raise StoreError("Apple zwróciło kilka ustawień dostępności dla tego samego rynku.")
+    return record, markets
+
+
+def _create_availability(api, app, territories):
+    # POST v2 tworzy tylko pierwszy zapis. Tylko wtedy Apple pozwala ustawić nowe terytoria.
     entries = []
     for territory in territories:
-        attrs = {"available": territory["id"] == TERRITORY["id"], "preOrderEnabled": False}
+        attrs = {"available": True, "preOrderEnabled": False}
         entry = resource("territoryAvailabilities", attrs, {"territory": territory})
         entry["id"] = "${" + territory["id"] + "}"
         entries.append(entry)
-    data = resource("appAvailabilities", {"availableInNewTerritories": False},
+    data = resource("appAvailabilities", {"availableInNewTerritories": True},
                     {"app": app, "territoryAvailabilities": entries})
     api.request("POST", "/v2/appAvailabilities", body={"data": data, "included": entries})
+
+
+def _report_markets(record, markets, expected):
+    active = set()
+    statuses = defaultdict(list)
+    for code, row in markets.items():
+        attrs = row["attributes"]
+        if attrs["available"]:
+            active.add(code)
+        for status in attrs.get("contentStatuses") or []:
+            statuses[status].append(code)
+    print(f"Pobieranie włączone w {len(active & expected)}/{len(expected)} sklepach.", flush=True)
+    if record and not record["attributes"]["availableInNewTerritories"]:
+        print("Nowe rynki nie są włączane automatycznie. Apple udostępnia zmianę tej opcji w App Store Connect.")
+    for status, codes in sorted(statuses.items()):
+        # Włączenie terytorium nie oznacza jeszcze dostępności dla użytkowników.
+        details = "" if status == "AVAILABLE" else " — " + ", ".join(sorted(codes))
+        print(f"App Store {status} ({len(codes)}){details}", flush=True)
+    if missing := expected - markets.keys():
+        print(f"Brak ustawień terytoriów w Apple — {sorted(missing)}", flush=True)
+    return active
+
+
+def availability(api, app, *, apply=False):
+    """Włącz pobieranie na wszystkich aktualnych rynkach, bez edycji zgłoszeń i deklaracji."""
+    territories = api.list("/v1/territories", {"limit": 200})
+    expected = {t["id"] for t in territories}
+    if TERRITORY["id"] not in expected or len(expected) != len(territories):
+        raise StoreError("Nieprawidłowy wykaz terytoriów Apple.")
+    record, markets = _markets(api, app)
+    if not apply:
+        return _report_markets(record, markets, expected)
+    pending = {code for code, row in markets.items() if code in expected and not row["attributes"]["available"]}
+    # Na istniejącym koncie jedyną operacją aktualizacji jest PATCH v1 dla pojedynczego rynku.
+    # Odczytujemy ponownie po każdej partii i ponawiamy tylko niepotwierdzone błędy przejściowe.
+    create = not record
+    for attempt in range(3):
+        if expected <= {code for code, row in markets.items() if row["attributes"]["available"]}:
+            break
+        if create:
+            try:
+                _create_availability(api, app, territories)
+                create = False
+            except StoreError as exc:
+                if exc.status not in (0, 409) and (exc.status or 0) < 500:
+                    raise
+                print(f"Apple nie potwierdziło utworzenia ustawień dostępności — {exc}", flush=True)
+                create = exc.status != 409
+        retry = set()
+        for code in sorted(pending):
+            try:
+                api.patch(markets[code], {"available": True})
+            except StoreError as exc:
+                if exc.status == 0 or (exc.status or 0) >= 500:
+                    retry.add(code)
+                elif exc.status not in (409, 422):
+                    raise
+                print(f"Apple nie potwierdziło włączenia {code} — {exc}", flush=True)
+        time.sleep(2 ** attempt)
+        record, markets = _markets(api, app)
+        create = create and not record
+        pending = {code for code in retry if code in markets and not markets[code]["attributes"]["available"]}
+    active = _report_markets(record, markets, expected)
+    if missing := expected - active:
+        raise StoreError(f"Nie potwierdzono włączenia pobierania w {sorted(missing)}.")
+    return active
 
 
 def attach(api, app, version, number, report):
@@ -308,7 +415,7 @@ def prepare(api, args, report):
         copyright_text = os.getenv("APP_COPYRIGHT") or "2026 Home Labs"
         steps.append(("Prawa autorskie", lambda: api.patch(version, {"copyright": copyright_text})))
     if not update:
-        steps.extend([("Pobranie", lambda: free_download(api, app)), ("Rynek", lambda: availability(api, app))])
+        steps.append(("Pobranie i dostępność", lambda: setup_download(api, app)))
     steps.append(("Build", lambda: attach(api, app, version, args.build, report)))
     for title, action in steps:
         try:

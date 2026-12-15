@@ -1,4 +1,5 @@
 """Przypisywanie builda i przygotowanie wersji bez wysyłania do recenzji."""
+from contextlib import redirect_stdout
 import io
 import os
 from pathlib import Path
@@ -12,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ci" / "ios"))
 import beta
 import release as r
 import testflight_plan
-from store_api import StoreError
+from store_api import StoreAPI, StoreError, resource
 
 APP = {"type": "apps", "id": "1"}
 VERSION = {"type": "appStoreVersions", "id": "2", "attributes": {"versionString": "1.0"}}
@@ -24,6 +25,103 @@ PRICE = {"type": "appPricePoints", "id": "free", "attributes": {"customerPrice":
 SCHEDULE = {"data": {"type": "appPriceSchedules", "id": "schedule"}}
 LOCAL = {"attributes": {"available": True},
          "relationships": {"territory": {"data": r.TERRITORY}, "appPricePoint": {"data": PRICE}}}
+MARKETS = {code: {"type": "territories", "id": code} for code in ("POL", "USA", "CHN")}
+EXISTING = {"type": "appAvailabilities", "id": "app-setting", "attributes": {"availableInNewTerritories": False}}
+
+
+def market(code, active=True, statuses=None):
+    row = resource("territoryAvailabilities", {"available": active, "contentStatuses": statuses or []},
+                   {"territory": MARKETS[code]})
+    return {**row, "id": "row-" + code}
+
+
+def download_price(code, price="0.00", **dates):
+    point = {**PRICE, "id": "free-" + code, "attributes": {"customerPrice": price}}
+    row = resource("appPrices", dates, {"appPricePoint": point, "territory": MARKETS[code]})
+    return {"data": [row], "included": [MARKETS[code], point]}
+
+
+class DownloadTests(unittest.TestCase):
+    def setUp(self):
+        self.client = Mock()
+        self.api = StoreAPI(self.client)
+        self.log = io.StringIO()
+        for guard in (patch.object(r.time, "sleep"), redirect_stdout(self.log)):
+            guard.__enter__()
+            self.addCleanup(guard.__exit__, None, None, None)
+
+    def replies(self, *rows):
+        self.client.request.side_effect = [(200, {"data": list(MARKETS.values())}), *rows]
+
+    def writes(self):
+        return [(call.args, call.kwargs["body"]) for call in self.client.request.call_args_list
+                if call.args[0] != "GET"]
+
+    def test_free_download_checks_automatic_prices_across_pages_without_mutation(self):
+        page = download_price("USA", "0")
+        page["links"] = {"next": "/v1/appPriceSchedules/schedule/automaticPrices?cursor=2"}
+        self.client.request.side_effect = [(200, SCHEDULE), (200, download_price("POL")),
+                                           (200, page), (200, download_price("CHN"))]
+        r.verify_free_download(self.api, APP, MARKETS)
+        self.assertEqual(self.writes(), [])
+
+    def test_free_download_rejects_nonzero_unverifiable_and_expired_prices(self):
+        for entry in [download_price("USA", "0.99"), download_price("USA", endDate="2001-02-03"),
+                      download_price("USA", startDate="2999-01-01"), {**download_price("USA"), "included": []}]:
+            self.client.request.side_effect = [(200, SCHEDULE), (200, download_price("POL")), (200, entry)]
+            with self.assertRaisesRegex(StoreError, "USA"):
+                r.verify_free_download(self.api, APP, MARKETS)
+        self.assertEqual(self.writes(), [])
+
+    def test_audit_shows_storefront_restrictions_and_missing_settings(self):
+        rows = [market("POL", statuses=["AVAILABLE"]), market("CHN", statuses=["ICP_NUMBER_MISSING"])]
+        self.replies((200, {"data": EXISTING}), (200, {"data": rows}))
+        self.assertEqual(r.availability(self.api, APP), {"POL", "CHN"})
+        self.assertIn("ICP_NUMBER_MISSING (1) — CHN", self.log.getvalue())
+        self.assertIn("['USA']", self.log.getvalue())
+        self.assertEqual(self.writes(), [])
+
+    def test_setup_stops_before_enabling_territories_on_unverified_prices(self):
+        self.replies((200, SCHEDULE), (200, download_price("POL")), (200, download_price("USA", "1.99")))
+        with patch.object(r, "free_download"), self.assertRaisesRegex(StoreError, "USA"):
+            r.setup_download(self.api, APP)
+        self.assertEqual(self.writes(), [])
+
+    def test_setup_includes_all_markets_and_new_territories(self):
+        self.replies((404, {}), (201, {}), (200, {"data": EXISTING}),
+                     (200, {"data": [market(code) for code in MARKETS]}))
+        self.assertEqual(r.availability(self.api, APP, apply=True), MARKETS.keys())
+        (method, body), = self.writes()
+        self.assertEqual(method, ("POST", "/v2/appAvailabilities"))
+        self.assertTrue(body["data"]["attributes"]["availableInNewTerritories"])
+        self.assertEqual(len(body["included"]), len(MARKETS))
+        for row in body["included"]:
+            self.assertEqual(row["attributes"], {"available": True, "preOrderEnabled": False})
+
+    def test_verify_before_retrying_only_inactive_territories(self):
+        def settings(*inactive):
+            return (200, {"data": EXISTING}), (200, {"data": [market(c, c not in inactive) for c in MARKETS]})
+
+        self.replies(*settings("USA", "CHN"), (502, {}), (0, {}), *settings("USA"),
+                     (200, {"data": market("USA")}), *settings())
+        self.assertEqual(r.availability(self.api, APP, apply=True), MARKETS.keys())
+        writes = self.writes()
+        self.assertEqual([m for m, _ in writes],
+                         [("PATCH", "/v1/territoryAvailabilities/row-" + c) for c in ("CHN", "USA", "USA")])
+        for _, body in writes:
+            self.assertEqual(body["data"]["attributes"], {"available": True})
+            self.assertNotIn("relationships", body["data"])
+        self.replies(*settings())
+        r.availability(self.api, APP, apply=True)
+        self.assertEqual(self.writes(), writes)
+
+    def test_missing_confirmation_does_not_repeat_successful_writes(self):
+        rows = [market("POL"), market("USA"), market("CHN", False)]
+        old = [(200, {"data": EXISTING}), (200, {"data": rows})]
+        self.replies(*old, (200, {"data": market("CHN")}), *(old * 3))
+        with self.assertRaisesRegex(StoreError, "CHN"):
+            r.availability(self.api, APP, apply=True)
+        self.assertEqual(len(self.writes()), 1)
 
 
 class TestFlightPlanTests(unittest.TestCase):
@@ -258,9 +356,9 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(len(self.report.errors), 3)
 
     def test_existing_availability_and_price_are_preserved(self):
-        self.api.request.side_effect = [{"data": {"id": "1"}}, SCHEDULE]
-        self.api.list.side_effect = [[LOCAL], [PRICE], [], [LOCAL]]
-        r.availability(self.api, APP)
+        self.api.request.side_effect = [{"data": EXISTING}, SCHEDULE]
+        self.api.list.side_effect = [[r.TERRITORY], [LOCAL], [PRICE], [], [LOCAL]]
+        r.availability(self.api, APP, apply=True)
         r.free_download(self.api, APP)
         self.assertEqual([c.args[0] for c in self.api.request.call_args_list], ["GET", "GET"])
 
@@ -280,14 +378,6 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(StoreError, "inny cennik"):
             r.free_download(self.api, APP)
         self.api.request.assert_called_once()
-
-    def test_only_poland_available_on_first_setup(self):
-        self.api.request.return_value = None
-        self.api.list.return_value = [{"type": "territories", "id": code} for code in ("POL", "MDG", "USA")]
-        r.availability(self.api, APP)
-        body = self.api.request.call_args.kwargs["body"]
-        self.assertEqual(len(body["included"]), 3)
-        self.assertEqual([v["attributes"]["available"] for v in body["included"]], [True, False, False])
 
     def test_internal_build_cannot_ship(self):
         self.api.list.return_value = [{**BUILD, "attributes": {**BUILD["attributes"], "buildAudienceType": "INTERNAL_ONLY"}}]

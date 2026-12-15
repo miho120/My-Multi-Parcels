@@ -1,0 +1,42 @@
+name: App Store · kraje dystrybucji
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: 'check sprawdza aktualny stan, apply otwiera pobieranie i oba plany Pro na wszystkich rynkach Apple'
+        options: [check, apply]
+        required: true
+        default: check
+
+permissions:
+  contents: read
+concurrency:
+  group: prepare-app-store
+  cancel-in-progress: false
+
+jobs:
+  markets:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Testy ustawień App Store
+        run: python3 -m unittest tools.test_markets tools.test_release tools.test_subscriptions tools.test_promotion
+      - name: Dostępność aplikacji, planów Pro i okresu próbnego
+        env:
+          MODE: ${{ inputs.mode }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
+        run: |
+          case "$MODE" in
+            check) python3 -u ci/ios/markets.py ;;
+            apply) python3 -u ci/ios/markets.py --apply ;;
+            *) exit 2 ;;
+          esac
