@@ -1,6 +1,6 @@
 # Multi Parcels w Google Play
 
-Aplikacja ma stały identyfikator **`pl.homelabs.multiparcels`**. Automatyzacja obsługuje kartę sklepu w 23 językach, polskie i angielskie galerie telefonu i tabletów 7″ i 10″, abonament Pro oraz ścieżkę **Internal testing**. Dostęp do produkcji pozostaje u właściciela. Klucze, hasła i JSON konta usługi nie są potrzebne w rozmowie.
+Aplikacja ma stały identyfikator **`pl.homelabs.multiparcels`**. Automatyzacja obsługuje kartę sklepu w 23 językach, polskie i angielskie galerie telefonu i tabletów 7″ i 10″, abonament Pro, testy wewnętrzne i ręczną promocję do innych testów. Dostęp do produkcji pozostaje u właściciela. Klucze, hasła i JSON konta usługi nie są potrzebne w rozmowie.
 
 ## Pierwsze uruchomienie
 
@@ -49,6 +49,9 @@ W [Actions → Google Play · testy i karta aplikacji](https://github.com/miho12
 | `listing` | tak | Aktualizuje e-mail, stronę pomocy i teksty w 23 językach, a także ikonę, grafikę i galerie PL/EN. |
 | `draft` | tak | Jak `listing`, dodatkowo tworzy szkic wersji w testach wewnętrznych z podpisanym AAB i opisem zmian. Rozpoznaje już wgrany AAB po SHA-256. |
 | `internal` | tak | Udostępnia pakiet grupie wewnętrznej. Zachowuje kartę sklepu. |
+| `tracks` | tak | Wyświetla identyfikatory ścieżek, stany wydań i numery wersji. Potwierdza zgodność aktywnego pakietu wewnętrznego z wybranym AAB, po czym usuwa sesję odczytu. |
+| `promote-draft` | tak | Przygotowuje na ścieżce `target_track` szkic do ręcznego wysłania w konsoli. Zachowuje aktywne wydanie i nie wysyła zmian do weryfikacji. |
+| `promote` | tak | Udostępnia ten sam pakiet na istniejącej ścieżce testowej podanej w polu `target_track`. Wymaga ręcznego uruchomienia. |
 | `catalog` | nie | Tworzy i aktywuje plany oraz okresy próbne Pro dla Polski i dodaje brakujące tłumaczenia Pro. Zachowuje istniejące opisy. Ta operacja działa bezpośrednio na katalogu, niezależnie od szkicu wydania. |
 | `safety` | nie | Tylko na ręczne żądanie z sumą SHA-256 sprawdzonego CSV. Zastępuje deklarację „Bezpieczeństwo danych” bez tworzenia wydania. Zobacz [procedurę i zakres uprawnień](DECLARATIONS.md#data-safety). |
 | `prices` | nie | Sprawdza datę promocji i ceny. Po promocji aktualizuje ceny nowych subskrypcji. |
@@ -64,7 +67,17 @@ Najpierw wybierz `listing` dla ręcznie wgranej wersji i `catalog` dla Pro. Uzup
 
 Dopisek `[play-check]` w tytule lub treści commita na `main` pozwala jednorazowo zbudować i sprawdzić AAB przed wysłaniem do Google. Zachowuje artefakty do późniejszego ręcznego uruchomienia i pozostawia konfigurację kolejnych wydań bez zmian.
 
-Tryby `listing` i `draft` zarządzają całymi galeriami PL/EN i polami tekstowymi wszystkich 23 tłumaczeń. Przy zmianach wykonanych w konsoli zapisz je również w repozytorium przed uruchomieniem. Automatyzacja aktualizuje wyłącznie ścieżkę wydań `internal`. Karta sklepu jest wspólna dla ścieżek.
+Tryby `listing` i `draft` zarządzają całymi galeriami PL/EN i polami tekstowymi wszystkich 23 tłumaczeń. Przy zmianach wykonanych w konsoli zapisz je również w repozytorium przed uruchomieniem. Automatyczne wydania aktualizują wyłącznie ścieżkę `internal`. Karta sklepu jest wspólna dla ścieżek.
+
+### Promocja z testów wewnętrznych
+
+1. Wybierz `tracks` i podaj `run_id` udanego przebiegu Android z gałęzi `main`. Sprawdź identyfikator docelowej ścieżki oraz numer pakietu potwierdzonego przez SHA-256.
+2. W Play Console sprawdź kraje, testerów oraz **Przegląd publikowania**. API nie pokazuje wszystkich oczekujących zmian z konsoli. Skrypt zatrzyma się przy kolidującym szkicu, wstrzymanym lub etapowym wydaniu i przy trwającej weryfikacji.
+3. Użyj tego samego `run_id`. Wpisz dokładny identyfikator w `target_track`. Standardowo `alpha` oznacza testy zamknięte, a `beta` otwarte. Możesz wskazać istniejącą niestandardową ścieżkę zamkniętą dla telefonów. Pole `allow_review` pozostaw odznaczone.
+4. Wybierz `promote-draft`, aby samodzielnie wysłać wydanie później w Play Console. Ponowienie tego samego szkicu zachowa jego treść. Jeśli Google wymaga automatycznej weryfikacji, zapis zostanie przerwany. Tryb `promote` służy wyłącznie do bezpośredniego udostępnienia pakietu testerom i może rozpocząć weryfikację Google.
+5. Sprawdź w logu ponowny odczyt wybranej ścieżki i w Play Console stan wydania. Sam zapis wydania może poprzedzać dostępność dla testerów.
+
+Promocja używa numeru wersji z kodu źródłowego wybranego AAB i opisów zmian z `shared/Releases/<wersja>.json`. Zachowuje listy testerów, wydanie wewnętrzne, kartę sklepu i produkty Pro. Skrypt nie tworzy ścieżek, nie wgrywa kolejnego pakietu i nie udostępnia wersji produkcyjnej.
 
 ### Błąd 400 przy zapisie karty
 

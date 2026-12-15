@@ -4,12 +4,16 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'draft = AAB i karta, listing = sama karta, internal = wydaj testerom, catalog = skonfiguruj Pro, prices = sprawdź zmianę cen, status = porównaj z Google Play, safety = zapisz Bezpieczeństwo danych'
+        description: 'draft = AAB i karta, listing = karta, internal = testy wewnętrzne, tracks = sprawdź ścieżki, promote-draft = szkic testów, promote = wydaj testerom, catalog = Pro, prices = ceny, status = porównaj, safety = zapisz Bezpieczeństwo danych'
         type: choice
-        options: [draft, listing, internal, catalog, prices, status, safety]
+        options: [draft, listing, internal, tracks, promote-draft, promote, catalog, prices, status, safety]
         default: draft
       run_id:
         description: 'Numer uruchomienia android.yml z main (ostatni człon URL). Pomijamy dla catalog, prices i safety.'
+        type: string
+        required: false
+      target_track:
+        description: 'Tylko promote-draft i promote. Identyfikator z tracks. alpha = test zamknięty, beta = otwarty. Google może skierować wydanie promote do weryfikacji.'
         type: string
         required: false
       safety_sha256:
@@ -44,6 +48,7 @@ jobs:
     env:
       MODE: ${{ github.event_name == 'schedule' && 'prices' || inputs.mode || (vars.GOOGLE_PLAY_AUTO_TEST == 'true' && 'internal') || 'draft' }}
       SOURCE_RUN: ${{ inputs.run_id || github.run_id }}
+      TARGET_TRACK: ${{ inputs.target_track }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -58,13 +63,25 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" | jq -e \
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN")
+          jq -e \
             --arg id "$SOURCE_RUN" --arg caller "$GITHUB_RUN_ID" --arg sha "$GITHUB_SHA" --arg repo "$GITHUB_REPOSITORY" '
              .head_branch == "main" and .head_repository.full_name == $repo and
              .path == ".github/workflows/android.yml" and (.event == "push" or .event == "workflow_dispatch") and
-             ((($id == $caller) and (.head_sha == $sha)) or .conclusion == "success")' >/dev/null
+             ((($id == $caller) and (.head_sha == $sha)) or .conclusion == "success")' <<<"$run" >/dev/null
+          if [[ "$MODE" == promote || "$MODE" == promote-draft || "$MODE" == tracks ]]; then
+            [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$SOURCE_RUN" != "$GITHUB_RUN_ID" ]]
+          fi
+          if [[ "$MODE" == promote || "$MODE" == promote-draft ]]; then
+            [[ -n "$TARGET_TRACK" ]]
+            sha=$(jq -r .head_sha <<<"$run")
+            version=$(gh api "repos/$GITHUB_REPOSITORY/contents/android/app/build.gradle.kts?ref=$sha" \
+              -H 'Accept: application/vnd.github.raw+json' | sed -nE 's/^[[:space:]]*versionName = "([0-9.]+)"$/\1/p')
+            [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]]
+            echo "SOURCE_VERSION=$version" >> "$GITHUB_ENV"
+          fi
       - name: Podpisany pakiet
-        if: env.MODE == 'draft' || env.MODE == 'internal' || env.MODE == 'status'
+        if: env.MODE == 'draft' || env.MODE == 'internal' || env.MODE == 'status' || env.MODE == 'tracks' || env.MODE == 'promote' || env.MODE == 'promote-draft'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: android-release
@@ -107,8 +124,11 @@ jobs:
             draft|listing|status) options+=(--assets "$RUNNER_TEMP/screens") ;;
           esac
           case "$MODE" in
-            draft|internal|status) options+=(--bundle-dir "$RUNNER_TEMP/release") ;;
+            draft|internal|status|tracks|promote|promote-draft) options+=(--bundle-dir "$RUNNER_TEMP/release") ;;
           esac
+          if [[ "$MODE" == promote || "$MODE" == promote-draft ]]; then
+            options+=(--target-track="$TARGET_TRACK" --source-version="$SOURCE_VERSION")
+          fi
           if [[ "$ALLOW_REVIEW" == true ]]; then
             options+=(--allow-review)
           fi
