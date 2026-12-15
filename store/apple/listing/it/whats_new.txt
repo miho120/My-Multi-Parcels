@@ -1,2 +1,4 @@
-- Nelle impostazioni, segna un luogo sulla mappa, come casa o lavoro, e dagli un nome. All’arrivo ricevi un promemoria se ci sono pacchi da ritirare.
-- Gratis hai un numero di telefono, fino a tre account dei corrieri, promemoria ai punti di ritiro e un luogo salvato. Pro aggiunge numeri, account e luoghi con nomi personalizzati.
+- Segna un pacco come ritirato per interrompere i promemoria prima che il corriere aggiorni lo stato.
+- Scansiona il codice a barre sull’etichetta per aggiungere un pacco. Importa il codice QR per il ritiro ORLEN da uno screenshot.
+- Attiva “Mostra il destinatario del pacco” nelle impostazioni dell’elenco pacchi per vedere a chi è destinata ogni spedizione.
+- Se il corriere fornisce il numero, puoi chiamare l’autista direttamente dalla notifica.

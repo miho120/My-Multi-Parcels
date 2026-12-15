@@ -1,2 +1,4 @@
-- W ustawieniach zaznacz na mapie miejsce, na przykład dom lub pracę, i nadaj mu nazwę. Gdy znajdziesz się w pobliżu, dostaniesz przypomnienie o paczkach czekających na odbiór.
-- W bezpłatnej wersji możesz dodać jeden numer telefonu, połączyć do trzech kont przewoźników i włączyć przypomnienia przy punktach odbioru oraz w jednym zapisanym miejscu. Z Pro dodasz kolejne numery, integracje i miejsca z własnymi nazwami.
+- Oznacz paczkę jako odebraną i wycisz przypomnienia, zanim przewoźnik zmieni status.
+- Zeskanuj kod kreskowy z etykiety, żeby dodać paczkę. Kod QR odbioru ORLEN dodasz ze zrzutu ekranu.
+- W ustawieniach listy włącz dane odbiorcy, żeby zobaczyć, dla kogo jest paczka.
+- Jeśli przewoźnik poda numer, zadzwonisz do kuriera prosto z powiadomienia.

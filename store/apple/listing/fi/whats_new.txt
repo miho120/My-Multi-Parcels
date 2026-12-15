@@ -1,2 +1,4 @@
-- Merkitse asetuksissa kartalle paikka, kuten koti tai työpaikka, ja nimeä se. Saat saapuessasi muistutuksen noutoa odottavista paketeista.
-- Maksutta saat yhden puhelinnumeron, enintään kolme kuljetustiliä, noutopistemuistutukset ja yhden tallennetun paikan. Pro tarjoaa lisää numeroita, tilejä ja nimettyjä paikkoja.
+- Merkitse paketti noudetuksi, niin muistutukset loppuvat jo ennen kuin kuljetusyhtiö päivittää paketin tilan.
+- Lisää paketti skannaamalla lähetystarran viivakoodi. Voit lisätä ORLENin noutoon tarvittavan QR-koodin kuvakaappauksesta.
+- Ota pakettilistan asetuksissa käyttöön ”Näytä paketin vastaanottaja”, niin näet, kenelle kukin paketti on osoitettu.
+- Jos kuljetusyhtiö antaa puhelinnumeron, voit soittaa kuljettajalle suoraan ilmoituksesta.

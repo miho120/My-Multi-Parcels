@@ -1,2 +1,4 @@
-- Iestatījumos atzīmējiet vietu kartē, piemēram, mājas vai darbu, un nosauciet to. Ja ir saņemamas pakas, ierodoties saņemsiet atgādinājumu.
-- Bez maksas pieejams viens tālruņa numurs, līdz trim pārvadātāju kontiem, atgādinājumi pie saņemšanas punktiem un viena saglabāta vieta. Pro piedāvā papildu numurus, kontus un vietas ar pašu izvēlētiem nosaukumiem.
+- Atzīmējiet paku kā saņemtu, lai apturētu atgādinājumus, pirms pārvadātājs atjaunina tās statusu.
+- Lai pievienotu paku, skenējiet svītrkodu uz etiķetes. ORLEN pakas saņemšanas QR kodu varat pievienot no ekrānuzņēmuma.
+- Paku saraksta iestatījumos ieslēdziet saņēmēja rādīšanu, lai redzētu, kam paredzēta katra paka.
+- Ja pārvadātājs norāda tālruņa numuru, varat zvanīt kurjeram tieši no paziņojuma.

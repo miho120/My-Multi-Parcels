@@ -1,2 +1,4 @@
-- V nastavení označte na mapě místo, třeba domov nebo práci, a pojmenujte ho. Při příchodu vám aplikace připomene zásilky připravené k vyzvednutí.
-- Zdarma získáte jedno telefonní číslo, až tři účty u dopravců, připomínky u výdejních míst a jedno uložené místo. Pro přidává další čísla, účty a pojmenovaná místa.
+- Označte zásilku jako vyzvednutou a ztište připomínky ještě předtím, než dopravce aktualizuje její stav.
+- Zásilku přidáte naskenováním čárového kódu na štítku. QR kód pro vyzvednutí u ORLEN načtete ze snímku obrazovky.
+- V nastavení seznamu zásilek zapněte „Zobrazovat příjemce zásilky“ a uvidíte, komu je zásilka určena.
+- Pokud dopravce poskytne číslo, můžete kurýrovi zavolat přímo z oznámení.

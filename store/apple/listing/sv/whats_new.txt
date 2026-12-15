@@ -1,2 +1,4 @@
-- Markera en plats på kartan i Inställningar, till exempel hemmet eller jobbet, och ge den ett namn. När du kommer fram får du en påminnelse om paket som väntar.
-- Gratisversionen omfattar ett telefonnummer, upp till tre transportörskonton, påminnelser vid ombud och en sparad plats. Pro ger fler nummer, konton och platser med egna namn.
+- Markera ett paket som hämtat för att slippa påminnelser innan transportören uppdaterar statusen.
+- Skanna streckkoden på etiketten för att lägga till ett paket. Lägg till QR-koden för hämtning hos ORLEN från en skärmavbild.
+- Aktivera ”Visa paketets mottagare” i paketlistans inställningar för att se vem paketet är till.
+- Om transportören anger numret kan du ringa budet direkt från notisen.

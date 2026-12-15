@@ -1,2 +1,4 @@
-- En Ajustes, marca un lugar en el mapa, como tu casa o trabajo, y ponle nombre. Cuando llegues, recibirás un aviso si hay paquetes por recoger.
-- Gratis tienes un número de teléfono, hasta tres cuentas de transportistas, avisos en puntos de recogida y un lugar guardado. Pro añade números, cuentas y lugares con nombre propio.
+- Marca un paquete como recogido para silenciar los recordatorios antes de que el transportista actualice su estado.
+- Escanea el código de barras de la etiqueta para añadir un paquete. Importa el QR de recogida de ORLEN desde una captura de pantalla.
+- Activa «Mostrar el destinatario del paquete» en los ajustes de la lista para saber a quién va dirigido cada envío.
+- Si el transportista facilita el número, puedes llamar al repartidor desde la notificación.

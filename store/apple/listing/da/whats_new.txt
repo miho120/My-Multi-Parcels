@@ -1,2 +1,4 @@
-- Markér et sted på kortet i Indstillinger, f.eks. hjem eller arbejde, og giv det et navn. Når du ankommer, får du en påmindelse om pakker, der venter.
-- Gratis får du ét telefonnummer, op til tre transportørkonti, påmindelser ved afhentningssteder og ét gemt sted. Pro giver flere numre, konti og steder med egne navne.
+- Markér en pakke som afhentet for at stoppe påmindelser, før transportøren opdaterer status.
+- Scan stregkoden på etiketten for at tilføje en pakke. Hent QR-koden til afhentning hos ORLEN fra et skærmbillede.
+- Slå »Vis pakkens modtager« til i pakkelistens indstillinger for at se, hvem pakken er til.
+- Hvis transportøren oplyser nummeret, kan du ringe til buddet direkte fra notifikationen.

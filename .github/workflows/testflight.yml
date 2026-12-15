@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'upload — wysyłka do TestFlight; check — sam test wstępny; crashes — zapisy awarii z TestFlight (oba: Linux, bez minut macOS)'
+        description: 'upload — TestFlight, store — aktualizacja App Store do ręcznego wysłania, check — test wstępny, crashes — zapisy awarii'
         type: choice
-        options: [upload, check, crashes]
+        options: [upload, store, check, crashes]
         default: upload
       use_macos_26:
         description: 'Użyj zapasowego Xcode 26 na macOS 26, gdy kolejka Xcode 27 jest niedostępna'
@@ -64,7 +64,7 @@ jobs:
     outputs:
       build: ${{ steps.archive.outputs.build }}
       version: ${{ steps.archive.outputs.version }}
-    if: github.event_name != 'workflow_dispatch' || (inputs.mode != 'check' && inputs.mode != 'crashes')
+    if: github.event_name != 'workflow_dispatch' || inputs.mode == 'upload' || (inputs.mode == 'store' && github.ref == 'refs/heads/main')
     runs-on: ${{ inputs.use_macos_26 && 'macos-26-intel' || 'xcode-27' }}
     timeout-minutes: 30
     # Na poziomie zadania: zwykłe commity (pominięte przebiegi) nie wchodzą w kolejkę i niczego nie anulują.
@@ -84,7 +84,7 @@ jobs:
           APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
           APP_GROUP_ID: ${{ vars.APP_GROUP_ID }}
           SIGNING_STORE: read
-          STORE_BUILD: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[distribution]') }}
+          STORE_BUILD: ${{ inputs.mode == 'store' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[distribution]')) }}
       # Pełne logi Xcode i wysyłki (w logu zadania widać tylko końcówki); gdy zawiodła dopiero wysyłka — także .ipa.
       - name: Logi nieudanego przebiegu
         if: failure()
@@ -123,10 +123,10 @@ jobs:
 
   distribution:
     needs: upload
-    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[distribution]')
+    if: inputs.mode == 'store' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[distribution]'))
     uses: ./.github/workflows/distribution.yml
     with:
-      scope: ${{ contains(github.event.head_commit.message, '[refresh]') && 'refresh' || 'all' }}
+      scope: ${{ inputs.mode == 'store' && 'update' || (contains(github.event.head_commit.message, '[refresh]') && 'refresh' || 'all') }}
       version: ${{ needs.upload.outputs.version }}
       build: ${{ needs.upload.outputs.build }}
     secrets: inherit

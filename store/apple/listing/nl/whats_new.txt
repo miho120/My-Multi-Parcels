@@ -1,2 +1,4 @@
-- Markeer in Instellingen een plek op de kaart, zoals thuis of werk, en geef die een naam. Bij aankomst krijg je een herinnering als er pakketten klaarliggen.
-- Gratis krijg je één telefoonnummer, tot drie vervoerderskoppelingen, herinneringen bij afhaalpunten en één opgeslagen plek. Pro biedt extra nummers, koppelingen en plekken met een eigen naam.
+- Markeer een pakket als afgehaald om herinneringen te stoppen voordat de vervoerder de status bijwerkt.
+- Scan de barcode op het etiket om een pakket toe te voegen. Voeg de QR-code voor het afhalen bij ORLEN toe vanuit een schermafbeelding.
+- Zet ‘Ontvanger van het pakket tonen’ aan in de instellingen van de pakkettenlijst om te zien voor wie elk pakket is.
+- Als de vervoerder het nummer doorgeeft, kun je de bezorger rechtstreeks vanuit de melding bellen.

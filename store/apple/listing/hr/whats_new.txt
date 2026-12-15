@@ -1,2 +1,4 @@
-- U postavkama označite mjesto na karti, poput doma ili posla, i dajte mu ime. Kad stignete, dobit ćete podsjetnik ako vas čekaju paketi za preuzimanje.
-- Besplatno dobivate jedan broj telefona, do tri računa dostavnih službi, podsjetnike kod mjesta preuzimanja i jedno spremljeno mjesto. Pro dodaje još brojeva, računa i mjesta s vlastitim imenima.
+- Označite paket kao preuzet da biste zaustavili podsjetnike i prije nego što prijevoznik ažurira status.
+- Skenirajte crtični kod na naljepnici da biste dodali paket. QR kod za preuzimanje paketa ORLEN dodajte sa snimke zaslona.
+- U postavkama popisa paketa uključite prikaz primatelja da biste vidjeli kome je paket namijenjen.
+- Ako prijevoznik navede broj, kurira možete nazvati izravno iz obavijesti.

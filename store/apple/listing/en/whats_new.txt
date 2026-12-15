@@ -1,2 +1,4 @@
-- In Settings, mark a place on the map, such as home or work, and give it a name. When you arrive, you’ll get a reminder if a parcel is waiting for pickup.
-- The free plan includes one phone number, up to three carrier connections, pickup point reminders and one saved place. Pro adds more numbers, connections and named places.
+- Mark a parcel as collected to stop reminders before the carrier updates its status.
+- Scan the barcode on a label to add a parcel. Import an ORLEN pickup QR code from a screenshot.
+- Turn on recipient names in parcel list settings to see who each parcel is for.
+- If the carrier provides a phone number, you can call the courier right from the notification.
