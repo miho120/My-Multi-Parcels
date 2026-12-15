@@ -6,6 +6,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -116,12 +117,18 @@ class AccountTest {
         ui.onNodeWithTag("phone").performTextReplacement("+48 700 000 111")
         ui.onNodeWithTag("alias").performTextInput("Android Demo")
         ui.onNodeWithTag("alias").performImeAction()
-        ui.onNodeWithTag("saveProfile").performScrollTo().assertIsEnabled().performClick()
+        ui.onNodeWithTag("phone").assertTextContains("+48 700 000 111")
+        ui.onNodeWithTag("alias").assertTextContains("Android Demo")
+        // The scrollable dialog moves as the IME closes. Activate its visible button
+        // through Compose so a stale screen coordinate cannot miss the save action.
+        ui.onNodeWithTag("saveProfile").performScrollTo().assertIsDisplayed().assertIsEnabled()
+            .performSemanticsAction(SemanticsActions.OnClick)
         ui.waitUntil(10_000) {
             vm.snapshot.objects("profiles").any {
                 it.optString("phone") == "700000111" && it.optString("alias") == "Android Demo"
             }
         }
+        ui.onNodeWithTag("saveProfile").assertDoesNotExist()
         assertTrue(vm.demo)
     }
 
