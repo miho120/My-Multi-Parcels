@@ -33,15 +33,31 @@ class PickupCarService : CarAppService() {
     }
 }
 
-// Do hosta przekazujemy tylko miejsca. Nie przenosimy nazw paczek, numerów ani kodów odbioru.
+// Identyfikatory zostają w telefonie. Host nie dostaje nazw paczek, numerów ani kodów odbioru.
 internal data class PickupPoint(val name: String, val address: String, val coordinates: Pair<Double, Double>?) {
     fun destination(): Uri = Uri.parse(coordinates?.let { "geo:${it.first},${it.second}" }
         ?: "geo:0,0?q=${Uri.encode(address).replace("%20", "+")}")
 }
 
-internal fun pickupPoints(data: JSONObject, now: Long = System.currentTimeMillis()): List<PickupPoint> {
+internal data class PickupStop(val point: PickupPoint, val lockers: List<CarLocker>)
+
+internal fun pickupPoints(data: JSONObject, now: Long = System.currentTimeMillis()) =
+    pickupStops(data, now).map { it.point }
+
+// W trybie demonstracyjnym nigdy nie odczytujemy przesyłek ani pozycji telefonu.
+internal fun carStops(data: JSONObject): List<PickupStop> {
+    if (!data.optBoolean("demo")) return pickupStops(data, System.currentTimeMillis())
+    val point = PickupPoint("DEMO", "Warszawa", 52.2319 to 21.0067)
+    return listOf(PickupStop(point, listOf(CarLocker("demo", "inpost", point, demo = true))))
+}
+
+private fun pickupStops(data: JSONObject, now: Long): List<PickupStop> {
+    val active = data.optString("activeLockerID")
     return data.visibleIncoming().asSequence()
-        .filter { it.optString("status") == "readyForPickup" && it.optLong("deadline", Long.MAX_VALUE) > now }
+        .filter {
+            (active.isNotEmpty() && it.optString("id") == active) ||
+                (it.optString("status") == "readyForPickup" && it.optLong("deadline", Long.MAX_VALUE) > now)
+        }
         .sortedBy { it.optLong("deadline", Long.MAX_VALUE) }
         .mapNotNull { item ->
             val lat = item.optDouble("lat")
@@ -52,10 +68,19 @@ internal fun pickupPoints(data: JSONObject, now: Long = System.currentTimeMillis
             val address = item.optString("address").trim()
             if (address.isEmpty() && coords == null) return@mapNotNull null
             val title = item.optString("point").trim().ifEmpty { t("Punkt odbioru", "Pickup point") }
-            PickupPoint(title, address, coords)
+            val point = PickupPoint(title, address, coords)
+            val id = item.optString("id")
+            val carrier = item.optString("carrier")
+            val locker = if (coords != null && id.isNotBlank() && carrier in setOf("inpost", "dhl") &&
+                (if (active.isEmpty()) item.optBoolean("canOpen") else active == id)) {
+                CarLocker(id, carrier, point, item.optLong("deadline").takeIf { it > 0 })
+            } else null
+            point to locker
         }
-        .distinctBy { it.coordinates?.toString() ?: it.address.lowercase() }
-        .toList()
+        .groupBy { (point, _) -> point.coordinates?.toString() ?: point.address.lowercase() }
+        .values.map { group ->
+            PickupStop(group.first().first, group.mapNotNull { it.second }.distinctBy { it.id })
+        }
 }
 
 internal fun SharedPreferences.canShowPoints(): Boolean = getBoolean("androidAuto", false) && !getBoolean("lock", false)
@@ -64,6 +89,7 @@ private class PickupScreen(
     context: CarContext,
     private val app: ParcelApplication,
     private val detail: PickupPoint? = null,
+    private val choosing: Boolean = false,
 ) : Screen(context) {
     private var failed = false
     private val prefs = app.prefs
@@ -80,7 +106,7 @@ private class PickupScreen(
                 prefs.registerOnSharedPreferenceChangeListener(privacyObserver)
                 try {
                     if (prefs.canShowPoints()) loadSnapshot()
-                    app.data.map { if (prefs.canShowPoints()) pickupPoints(it) else emptyList() }
+                    app.data.map { if (prefs.canShowPoints()) carStops(it) else emptyList() }
                         .distinctUntilChanged().collect { invalidate() }
                 } finally {
                     prefs.unregisterOnSharedPreferenceChangeListener(privacyObserver)
@@ -115,18 +141,27 @@ private class PickupScreen(
             if (failed) return message(t("Nie udało się odczytać punktów odbioru.", "Couldn’t load pickup points."))
             return map.setLoading(true).build()
         }
-        val points = pickupPoints(data)
+        val points = carStops(data)
         if (detail != null) {
-            if (detail !in points) return message(t("Punkt jest już niedostępny.", "This point is no longer available."))
-            return message(detail.address.ifBlank { detail.name }, detail.name, Action.Builder()
-                .setTitle(t("Nawiguj", "Directions")).setOnClickListener { navigate(detail) }.build())
+            val stop = points.find { it.point == detail } ?: return unavailable()
+            val lockers = stop.lockers
+            if (choosing) return if (lockers.isEmpty()) unavailable() else choose(stop)
+            val directions = Action.Builder().setTitle(t("Nawiguj", "Directions"))
+                .setOnClickListener { navigate(detail) }.build()
+            val collect = if (lockers.isEmpty()) null else parkedAction(t("Odbiór", "Pickup")) {
+                if (!available(stop)) return@parkedAction
+                if (lockers.size == 1) showLocker(stop, 0)
+                else screenManager.push(PickupScreen(carContext, app, detail, choosing = true))
+            }
+            return message(detail.address.ifBlank { detail.name }, detail.name, directions, collect)
         }
         val limit = carContext.getCarService(ConstraintManager::class.java)
             .getContentLimit(ConstraintManager.CONTENT_LIMIT_TYPE_PLACE_LIST)
         val items = ItemList.Builder().setNoItemsMessage(t("Brak punktów odbioru.", "No pickup points."))
-        points.take(limit).forEachIndexed { index, point ->
+        points.take(limit).forEachIndexed { index, stop ->
+            val point = stop.point
             val row = Row.Builder().setTitle(point.name).setBrowsable(true).setOnClickListener {
-                if (available(point)) screenManager.push(PickupScreen(carContext, app, point))
+                if (available(stop)) screenManager.push(PickupScreen(carContext, app, point))
             }
             if (point.address.isNotBlank()) row.addText(point.address)
             point.coordinates?.let { (lat, lon) ->
@@ -139,14 +174,35 @@ private class PickupScreen(
         return map.setItemList(items.build()).build()
     }
 
-    private fun available(point: PickupPoint): Boolean {
-        if (prefs.canShowPoints() && point in pickupPoints(app.data.value)) return true
+    @Suppress("DEPRECATION")
+    private fun choose(stop: PickupStop): Template {
+        val limit = carContext.getCarService(ConstraintManager::class.java)
+            .getContentLimit(ConstraintManager.CONTENT_LIMIT_TYPE_LIST)
+        val items = ItemList.Builder()
+        stop.lockers.take(limit).forEachIndexed { index, locker ->
+            val row = Row.Builder().setTitle(locker.label(index, stop.lockers.size)).setBrowsable(true)
+                .setOnClickListener(ParkedOnlyOnClickListener.create { showLocker(stop, index) })
+            locker.deadlineLabel()?.let { row.addText(it) }
+            items.addItem(row.build())
+        }
+        return ListTemplate.Builder().setTitle(t("Wybierz paczkę", "Select a parcel"))
+            .setHeaderAction(Action.BACK).setSingleList(items.build()).build()
+    }
+
+    private fun showLocker(stop: PickupStop, index: Int) {
+        if (!available(stop)) return
+        val locker = stop.lockers[index]
+        screenManager.push(CarLockerScreen(carContext, app, locker, locker.label(index, stop.lockers.size)))
+    }
+
+    private fun available(stop: PickupStop): Boolean {
+        if (lifecycle.currentState == Lifecycle.State.RESUMED && prefs.canShowPoints() && stop in carStops(app.data.value)) return true
         invalidate()
         return false
     }
 
     private fun navigate(point: PickupPoint) {
-        if (!available(point)) return
+        if (!prefs.canShowPoints() || carStops(app.data.value).none { it.point == point }) return
         try {
             carContext.startCarApp(Intent(CarContext.ACTION_NAVIGATE, point.destination()))
         } catch (_: RuntimeException) {
@@ -157,10 +213,12 @@ private class PickupScreen(
 
     // Header w MessageTemplate wymaga Car API 7. Obsługujemy także hosty z API 5 i 6.
     @Suppress("DEPRECATION")
-    private fun message(text: String, title: String = "Multi Parcels", action: Action? = null): Template {
+    private fun message(text: String, title: String = "Multi Parcels", vararg actions: Action?): Template {
         val template = MessageTemplate.Builder(text).setTitle(title)
             .setHeaderAction(if (detail == null) Action.APP_ICON else Action.BACK)
-        if (action != null) template.addAction(action)
+        actions.filterNotNull().forEach { template.addAction(it) }
         return template.build()
     }
+
+    private fun unavailable() = message(t("Punkt jest już niedostępny.", "This point is no longer available."))
 }
