@@ -98,8 +98,14 @@ class ParcelUiTest {
         ui.awaitNode(hasText(mark) and isEnabled())
         ui.onNodeWithText(mark).performClick()
         waitForMark(true)
+        // The parcel moves to another section. Its new position can be behind the
+        // confirmation snackbar, which sits above the bottom of the list.
+        ui.waitForIdle()
+        ui.waitUntil(15_000) { ui.onAllNodesWithText(status).fetchSemanticsNodes().isEmpty() }
         ui.onNodeWithTag("parcelList").performScrollToNode(hasTestTag("parcel-$id"))
-        ui.onNodeWithTag("parcel-$id").assertContentDescriptionContains(status, substring = true).performClick()
+        ui.onNodeWithTag("parcel-$id").performScrollTo().assertIsDisplayed()
+            .assertContentDescriptionContains(status, substring = true).performClick()
+        ui.waitUntil(15_000) { vm.selected == id }
         ui.awaitNode(hasText(undo) and isEnabled())
         ui.onNodeWithTag("pickupCode").assertDoesNotExist()
         ui.onNodeWithTag("orlenApp").assertDoesNotExist()
