@@ -19,6 +19,15 @@ public enum ProximityVerdict: Sendable, Equatable {
         return false
     }
 
+    /// Po zakończeniu pomiaru nie sugerujemy, że aplikacja nadal szuka sygnału.
+    public var finalMessage: String {
+        switch self {
+        case .noFix, .stale:
+            return L("Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.")
+        default: return message
+        }
+    }
+
     /// Komunikat dla użytkownika: co widzi aplikacja i czego potrzebuje, żeby odblokować przycisk.
     public var message: String {
         switch self {
@@ -136,6 +145,14 @@ public final class RemoteOpenFlow {
     public let target: GeoPoint
     public let pointName: String?
 
+    /// Dopiero po przyjęciu polecenia InPost potwierdza, które paczki dzielą skrytkę.
+    private var coveredParcelIDs: Set<String>
+    public var shipmentCount: Int { coveredParcelIDs.count }
+
+    public func covers(_ id: String) -> Bool {
+        coveredParcelIDs.contains(id)
+    }
+
     @ObservationIgnored private let endpoints: [RemoteOpenEndpoint]
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private let sleep: @Sendable (TimeInterval) async -> Void
@@ -154,6 +171,7 @@ public final class RemoteOpenFlow {
                 canStartOpening: @escaping @ParcelStoreActor @Sendable (String) -> Bool = { _ in true },
                 onFinished: @escaping @ParcelStoreActor @Sendable () async -> Void = {}) {
         self.parcelID = parcelID
+        self.coveredParcelIDs = [parcelID]
         self.carrier = carrier
         self.shipmentNumber = shipmentNumber
         self.target = target
@@ -199,18 +217,20 @@ public final class RemoteOpenFlow {
     /// Wysyła polecenie otwarcia. Wywoływać dopiero po wyraźnym potwierdzeniu użytkownika.
     public func open(fix: DeviceFix?) async {
         guard phase == .ready else { return }
-        let verdict = proximity(of: fix)
-        guard verdict.allowsOpening, let fix else {
-            phase = .failed(verdict.message)
-            return
-        }
-        phase = .sending
         note = nil
         var failure: Error = RemoteOpenError.notAvailable("")
         for (index, candidate) in endpoints.enumerated() {
             // Podczas ustalania pozycji lub próby z innego konta użytkownik mógł już oznaczyć odbiór.
             guard canStartOpening(candidate.accountID) else { continue }
+            // Odpowiedź poprzedniego konta mogła przyjść już po utracie ważności odczytu.
+            let verdict = proximity(of: fix)
+            guard verdict.allowsOpening, let fix else {
+                phase = .failed(verdict.finalMessage)
+                return
+            }
             do {
+                try Task.checkCancellation()
+                phase = .sending
                 let result = try await candidate.provider.openCompartment(number: shipmentNumber, fix: fix, candidate.context)
                 await adopt(result, from: candidate)
                 return
@@ -236,10 +256,10 @@ public final class RemoteOpenFlow {
 
     /// Otwiera tę samą skrytkę jeszcze raz (drzwiczki zatrzasnęły się albo nie odskoczyły).
     public func reopen(fix: DeviceFix?) async {
-        guard canReopen, phase == .open || phase == .notClosed, let endpoint, let opening else { return }
+        guard !Task.isCancelled, canReopen, phase == .open || phase == .notClosed, let endpoint, let opening else { return }
         let verdict = proximity(of: fix)
         guard verdict.allowsOpening, let fix else {
-            note = verdict.message
+            note = verdict.finalMessage
             return
         }
         watcher?.cancel()
@@ -266,6 +286,7 @@ public final class RemoteOpenFlow {
     public func reset() {
         guard case .failed = phase else { return }
         note = nil
+        coveredParcelIDs = [parcelID]
         phase = .ready
     }
 
@@ -285,6 +306,11 @@ public final class RemoteOpenFlow {
     private func adopt(_ result: RemoteOpening, from candidate: RemoteOpenEndpoint) async {
         endpoint = candidate
         opening = result
+        if carrier == .inpost, result.carrier == carrier {
+            for number in result.shipmentNumbers where !Parcel.normalizeNumber(number).isEmpty {
+                coveredParcelIDs.insert(Parcel.makeID(carrier: carrier, number: number))
+            }
+        }
         if let place = result.compartment {
             compartment = place
         }
@@ -294,13 +320,15 @@ public final class RemoteOpenFlow {
             enterOpen()
         default:
             phase = .waitingForDoor
-            await waitForDoor()
+            // Po przyjęciu polecenia anulowanie zadania ekranu nie może przerwać obserwacji drzwiczek.
+            let polling = Task { await self.waitForDoor() }
+            if await polling.value { enterOpen() }
         }
     }
 
     /// Czeka, aż automat otworzy skrytkę. Chwilowy brak sieci nie przerywa czekania — drzwiczki i tak mogą się otworzyć.
-    private func waitForDoor() async {
-        guard let endpoint, let opening else { return }
+    private func waitForDoor() async -> Bool {
+        guard let endpoint, let opening else { return false }
         let deadline = opening.openDeadline ?? now().addingTimeInterval(Self.fallbackOpenWait)
         while phase == .waitingForDoor {
             do {
@@ -311,14 +339,13 @@ public final class RemoteOpenFlow {
                 switch reading.state {
                 case .open, .closed:
                     // `closed` tak wcześnie oznacza tylko bardzo szybki odbiór.
-                    enterOpen()
-                    return
+                    return true
                 case .failed:
                     await giveUp(L("Automat nie otworzył skrytki. Spróbuj ponownie albo użyj kodu odbioru na ekranie automatu."))
-                    return
+                    return false
                 case .timedOut:
                     await giveUp(L("Automat nie zareagował na polecenie. Spróbuj ponownie albo użyj kodu odbioru na ekranie automatu."))
-                    return
+                    return false
                 case .pending, .unknown:
                     break
                 }
@@ -326,15 +353,16 @@ public final class RemoteOpenFlow {
                 // Błąd połączenia: próbujemy dalej, do końca okna.
             } catch {
                 await giveUp(Self.message(for: error))
-                return
+                return false
             }
             if now() >= deadline {
                 // swiftlint:disable:next line_length
                 await giveUp(L("Automat nie potwierdził otwarcia skrytki. Jeśli drzwiczki się otworzyły, wyjmij paczkę i je zamknij; jeśli nie — spróbuj ponownie albo użyj kodu odbioru."))
-                return
+                return false
             }
             await sleep(opening.pollInterval)
         }
+        return false
     }
 
     private func enterOpen() {

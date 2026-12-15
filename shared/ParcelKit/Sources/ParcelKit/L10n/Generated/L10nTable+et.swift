@@ -626,6 +626,8 @@ Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do 
 Lisa CarPlay vidinate kuval vidin „Pakid“ - see näitab ootel ja teel olevaid pakke.
 Na firmę
 Ettevõttele
+Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.
+Lülita iPhone’is asukohateenused sisse ja luba rakendusel Multi Parcels kasutamise ajal asukohale juurde pääseda.
 Na południe o %@
 %@ lõuna poole
 Na północ o %@
@@ -716,6 +718,8 @@ Nie udało się przygotować pliku.
 Faili ei õnnestunud ette valmistada.
 Nie udało się sprawdzić drzwiczek: %@
 Ust ei õnnestunud kontrollida: %@
+Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
+Asukohta ei õnnestunud tuvastada. Proovi uuesti või kasuta uksekoodi.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Asukohta ei õnnestunud tuvastada. Proovi uuesti aknale lähemal või sisesta aadress.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
@@ -936,6 +940,8 @@ Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Kas avada kapp pakiautomaadis %@? Tee seda alles siis, kui seisad pakiautomaadi juures.
 Otworzyć skrytkę w automacie %@?
 Kas avada kapp pakiautomaadis %@?
+Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.
+Ava iPhone’is Multi Parcels ja luba juurdepääs asukohale.
 Otwórz aplikację
 Ava rakendus
 Otwórz ponownie
@@ -1548,6 +1554,8 @@ Usunąć paczkę z listy?
 Kas eemaldada pakk loendist?
 Usunąć wszystkie dane aplikacji?
 Kas kustutada kõik rakenduse andmed?
+Usuń dane z SMS-a
+Eemalda SMS-i andmed
 Usuń kod QR
 Eemalda QR-kood
 Usuń numer
@@ -1628,6 +1636,10 @@ Więcej niż 3 integracje
 Rohkem kui 3 integratsiooni
 Więcej numerów, integracji i zapisanych miejsc
 Rohkem numbreid, integratsioone ja salvestatud kohti
+Wklej SMS z Pocztexu
+Kleebi Pocztexi SMS
+Wklej cały SMS z kodem odbioru tej paczki.
+Kleebi siia kogu SMS selle paki uksekoodiga.
 Wpisz kod z SMS-a
 Sisesta SMS-iga saadud kood
 Wpisz numer przesyłki
@@ -1682,6 +1694,8 @@ Wyjmij paczkę i zamknij drzwiczki.
 Võta pakk välja ja sulge uks.
 Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
 Võta pakk välja ja sulge uks. Rakendus märkab ise, et kapp on suletud.
+Wyjmij wszystkie paczki i zamknij drzwiczki.
+Võta kõik pakid välja ja sulge uks.
 Wyloguj
 Logi välja
 Wyloguj i usuń konto
@@ -1728,6 +1742,8 @@ Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw p
 Oma nimi asendab loendis ja märguannetes saatja nime. Vaikenime taastamiseks jäta väli tühjaks.
 Włącz blokadę Multi Parcels
 Lülita Multi Parcelsi lukk sisse
+Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
+Lülita iPhone’i seadetes rakenduse Multi Parcels jaoks sisse „Täpne asukoht“.
 Włącz powiadomienia
 Lülita märguanded sisse
 Włącz przypomnienia

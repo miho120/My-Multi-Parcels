@@ -196,6 +196,47 @@ class ParcelUiTest {
 }
 
 @RunWith(AndroidJUnit4::class)
+class PocztexSMSActionTest {
+    @get:Rule val ui = createComposeRule()
+
+    @Test fun onlyPasteReadsTheClipboardAndEmptyTextDoesNotChangeTheParcel() {
+        val imported = mutableStateOf(false)
+        val date = java.time.LocalDate.now().plusDays(3)
+        val message = "Przesylka PX0000000001 czeka w Sklep Test ul. Przykładowa 1 Miasto do $date Kod Odbioru: 001234"
+        var reads = 0
+        var pasted: String? = null
+        var error: String? = null
+        ui.setContent {
+            ParcelTheme(dark = true) {
+                PocztexSMSAction(
+                    imported = imported.value, enabled = true,
+                    readMessage = { if (++reads == 1) "   " else message },
+                    onPaste = { pasted = it; imported.value = true },
+                    onError = { error = it },
+                    onRemove = { imported.value = false }
+                )
+            }
+        }
+        val paste = ui.onNodeWithTag("pocztexPasteSMS")
+        paste.assertIsDisplayed()
+        ui.runOnIdle { assertEquals(0, reads) }
+        paste.performClick()
+        ui.runOnIdle {
+            assertNotNull(error)
+            assertNull(pasted)
+            assertFalse(imported.value)
+        }
+        paste.performClick()
+        ui.onNodeWithTag("pocztexPasteSMS").assertDoesNotExist()
+        ui.onNodeWithText(message).assertDoesNotExist()
+        ui.runOnIdle { assertEquals(message, pasted) }
+        ui.onNodeWithTag("pocztexRemoveSMS").assertIsDisplayed().performClick()
+        ui.onNodeWithTag("pocztexPasteSMS").assertIsDisplayed()
+        ui.runOnIdle { assertEquals(2, reads) }
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
 class OrlenQRScreenTest {
     @get:Rule val ui = createComposeRule()
 

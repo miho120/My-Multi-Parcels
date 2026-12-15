@@ -90,6 +90,7 @@ public struct WidgetData: Codable, Equatable, Sendable {
         copy.parcel.pickupCode = nil
         copy.parcel.qrCode = nil
         copy.importedPickupQR = nil
+        copy.importedPocztexPickup = nil
         if !copy.parcel.isOutgoing { copy.parcel.recipient = nil }
         copy.parcel.courierName = nil
         copy.parcel.courierPhone = nil

@@ -626,6 +626,8 @@ Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do 
 Lisää CarPlayn widgettinäyttöön widgetti ”Paketit”. Se näyttää noudettavissa ja matkalla olevat paketit.
 Na firmę
 Yritysostokset
+Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.
+Ota iPhonen sijaintipalvelut käyttöön ja salli Multi Parcelsin käyttää sijaintia sovelluksen käytön aikana.
 Na południe o %@
 %@ etelään
 Na północ o %@
@@ -716,6 +718,8 @@ Nie udało się przygotować pliku.
 Tiedoston valmistelu epäonnistui.
 Nie udało się sprawdzić drzwiczek: %@
 Luukun tilaa ei voitu tarkistaa: %@
+Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
+Sijaintia ei voitu määrittää. Yritä uudelleen tai käytä noutokoodia.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Sijaintia ei voitu määrittää. Yritä uudelleen lähempänä ikkunaa tai kirjoita osoite.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
@@ -936,6 +940,8 @@ Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Avataanko lokero automaatissa %@? Tee tämä vasta, kun olet automaatin luona.
 Otworzyć skrytkę w automacie %@?
 Avataanko lokero automaatissa %@?
+Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.
+Avaa Multi Parcels iPhonessa ja salli sijainnin käyttö.
 Otwórz aplikację
 Avaa sovellus
 Otwórz ponownie
@@ -1548,6 +1554,8 @@ Usunąć paczkę z listy?
 Poistetaanko paketti listalta?
 Usunąć wszystkie dane aplikacji?
 Poistetaanko kaikki sovelluksen tiedot?
+Usuń dane z SMS-a
+Poista SMS-viestin tiedot
 Usuń kod QR
 Poista QR-koodi
 Usuń numer
@@ -1628,6 +1636,10 @@ Więcej niż 3 integracje
 Yli 3 integraatiota
 Więcej numerów, integracji i zapisanych miejsc
 Lisää numeroita, integraatioita ja tallennettuja paikkoja
+Wklej SMS z Pocztexu
+Sijoita Pocztexin SMS-viesti
+Wklej cały SMS z kodem odbioru tej paczki.
+Sijoita koko SMS-viesti, jossa on tämän paketin noutokoodi.
 Wpisz kod z SMS-a
 Kirjoita SMS-koodi
 Wpisz numer przesyłki
@@ -1682,6 +1694,8 @@ Wyjmij paczkę i zamknij drzwiczki.
 Ota paketti ja sulje luukku.
 Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
 Ota paketti ja sulje luukku. Sovellus huomaa itse, kun lokero on suljettu.
+Wyjmij wszystkie paczki i zamknij drzwiczki.
+Ota kaikki paketit ja sulje luukku.
 Wyloguj
 Kirjaudu ulos
 Wyloguj i usuń konto
@@ -1728,6 +1742,8 @@ Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw p
 Oma nimi korvaa lähettäjän nimen listalla ja ilmoituksissa. Jätä tyhjäksi, jos haluat palata oletusnimeen.
 Włącz blokadę Multi Parcels
 Ota Multi Parcels -sovelluksen lukitus käyttöön
+Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
+Ota ”Tarkka sijainti” käyttöön Multi Parcels -sovellukselle iPhonen asetuksissa.
 Włącz powiadomienia
 Ota ilmoitukset käyttöön
 Włącz przypomnienia

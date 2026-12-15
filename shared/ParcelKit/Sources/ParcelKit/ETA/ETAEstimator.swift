@@ -66,6 +66,12 @@ public enum ETAEstimator {
             // Termin przewoźnika minął, a paczka nadal jest w drodze — szacujemy od dziś.
         }
 
+        // Dwa dni robocze od nadania mają sens dla krajowej usługi UPS. Zagraniczny
+        // skan w sortowni nie jest podstawą do obietnicy dostawy dziś lub jutro.
+        if parcel.carrier == .ups, parcel.isInternational != false, parcel.status != .outForDelivery {
+            return nil
+        }
+
         switch parcel.status {
         case .outForDelivery:
             return ETAEstimate(from: nextDeliveryDay(from: now, business: business, cutoffHour: 21), source: .estimated)

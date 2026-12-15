@@ -175,8 +175,9 @@ public struct DayFormatter: Sendable {
     }
 
     /// Opis terminu doręczenia: „dziś”, „dziś 12:00–15:00”, „szac. jutro”.
-    public func etaText(_ eta: ETAEstimate, now: Date) -> String {
-        var text = relativeDay(eta.from, now: now)
+    public func etaText(_ eta: ETAEstimate, now: Date, fullDateWhenDistant: Bool = false) -> String {
+        let isDistant = fullDateWhenDistant && !(-1...2).contains(dayOffset(of: eta.from, from: now))
+        var text = isDistant ? fullDate(eta.from) : relativeDay(eta.from, now: now)
         if eta.hasTime {
             if let to = eta.to, to > eta.from, dayOffset(of: to, from: eta.from) == 0 {
                 text += " \(timeWindow(from: eta.from, to: to))"

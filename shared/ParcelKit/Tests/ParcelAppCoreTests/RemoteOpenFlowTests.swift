@@ -10,9 +10,15 @@ private func north(_ meters: Double) -> GeoPoint {
     GeoPoint(latitude: locker.latitude + meters / 111_195, longitude: locker.longitude)
 }
 
+/// Anulujemy zadanie ekranu, nie zadanie wykonujące test.
+private let cancelFlowTask: @Sendable () -> Void = {
+    withUnsafeCurrentTask { task -> Void in task?.cancel() }
+}
+
 /// Dostawca z zaprogramowanym przebiegiem otwierania; zapamiętuje kolejność wywołań.
 private final class FakeOpener: FakeProvider, RemoteOpenProvider, @unchecked Sendable {
     private let scriptLock = NSLock()
+    private var onOpen: (@Sendable () -> Void)?
     private var openResults: [Result<RemoteOpening, Error>] = []
     private var reopenResults: [Result<RemoteOpening, Error>] = []
     private var doorResults: [Result<DoorReading, Error>] = []
@@ -33,8 +39,10 @@ private final class FakeOpener: FakeProvider, RemoteOpenProvider, @unchecked Sen
     }
 
     func script(open: [Result<RemoteOpening, Error>] = [], reopen: [Result<RemoteOpening, Error>] = [],
-                door: [Result<DoorReading, Error>] = [], closed: [Result<Bool, Error>] = []) {
+                door: [Result<DoorReading, Error>] = [], closed: [Result<Bool, Error>] = [],
+                onOpen: (@Sendable () -> Void)? = nil) {
         scriptLock.lock()
+        self.onOpen = onOpen
         openResults += open
         reopenResults += reopen
         doorResults += door
@@ -61,11 +69,14 @@ private final class FakeOpener: FakeProvider, RemoteOpenProvider, @unchecked Sen
     }
 
     func openCompartment(number: String, fix: DeviceFix, _ context: ProviderContext) async throws -> RemoteOpening {
-        try next("open", \.openResults, fix: fix)
+        let action = scriptLock.withLock { onOpen }
+        action?()
+        return try next("open", \.openResults, fix: fix)
     }
 
     func doorState(of opening: RemoteOpening, awaiting wanted: DoorState, _ context: ProviderContext) async throws -> DoorReading {
-        try next("door:\(wanted.rawValue)", \.doorResults)
+        try Task.checkCancellation()
+        return try next("door:\(wanted.rawValue)", \.doorResults)
     }
 
     func confirmClosed(_ opening: RemoteOpening, _ context: ProviderContext) async throws -> Bool {
@@ -254,6 +265,7 @@ private struct FlowHarness {
         #expect(flow.phase == .open)
         #expect(flow.blocksDismissal)
         #expect(flow.compartment?.name == "12B")
+        #expect(flow.shipmentCount == 1)
         #expect(flow.canReopen)
         #expect(harness.opener.sentFixes == [fix])
         #expect(Array(harness.opener.steps.prefix(3)) == ["open", "door:open", "door:open"])
@@ -337,10 +349,91 @@ private struct FlowHarness {
         #expect(refused.phase == .failed(RemoteOpenError.tooFar.description))
     }
 
+    @Test func secondAccountRequiresAFreshFixAfterFirstRefusal() async {
+        let harness = FlowHarness()
+        let clock = harness.clock
+        harness.opener.script(open: [.failure(RemoteOpenError.notAvailable(""))],
+                              onOpen: { clock.advance(RemoteOpenPolicy.maxFixAge + 1) })
+        let flow = harness.flow(twoAccounts: true)
+
+        await flow.open(fix: harness.fix())
+
+        #expect(flow.phase == .failed(ProximityVerdict.stale.finalMessage))
+        #expect(ProximityVerdict.stale.finalMessage != ProximityVerdict.stale.message)
+        #expect(harness.opener.steps == ["open"])
+        #expect(harness.second.steps.isEmpty)
+    }
+
+    @Test func cancellationBlocksTheFirstAndAnyFurtherCommands() async {
+        for cancelBeforeFirst in [true, false] {
+            let harness = FlowHarness()
+            harness.opener.script(open: [.failure(RemoteOpenError.notAvailable(""))], onOpen: cancelFlowTask)
+            let flow = harness.flow(twoAccounts: true)
+            let task = Task {
+                if cancelBeforeFirst { cancelFlowTask() }
+                await flow.open(fix: harness.fix())
+            }
+            await task.value
+
+            #expect(flow.phase == .failed(CancellationError().userMessage))
+            #expect(harness.opener.steps == (cancelBeforeFirst ? [] : ["open"]))
+            #expect(harness.second.steps.isEmpty)
+        }
+    }
+
+    @Test func acceptedMulticompartmentKeepsOneSessionAfterCallerCancellation() async {
+        let harness = FlowHarness()
+        var opening = harness.opening()
+        // Brakuje numeru wybranej paczki, a druga występuje w dwóch zapisach.
+        opening.shipmentNumbers = ["p-2", " P2 ", " ", "---"]
+        harness.opener.script(open: [.success(opening)],
+                              door: [.success(DoorReading(state: .open)), .success(DoorReading(state: .closed))],
+                              closed: [.success(true)], onOpen: cancelFlowTask)
+        let flow = harness.flow()
+        #expect(flow.shipmentCount == 1)
+        #expect(!flow.covers("inpost:P2"))
+
+        let task = Task {
+            await flow.open(fix: harness.fix())
+            await flow.watcherFinished()
+        }
+        await task.value
+
+        #expect(flow.phase == .finished)
+        #expect(flow.shipmentCount == 2)
+        #expect(flow.covers("inpost:P1"))
+        #expect(flow.covers("inpost:P2"))
+        #expect(!flow.covers("dhl:P2"))
+        #expect(!flow.covers("inpost:P3"))
+        #expect(harness.opener.steps == ["open", "door:open", "door:closed", "closed"])
+        #expect(harness.finished.count == 1)
+    }
+
+    @Test func cancelledReopenLeavesTheCurrentSessionIntact() async {
+        let harness = FlowHarness()
+        harness.opener.script(open: [.success(harness.opening(door: .open))], closed: [.success(false), .success(true)])
+        let flow = harness.flow()
+        await flow.open(fix: harness.fix())
+        await flow.confirmClosed()
+
+        let task = Task {
+            cancelFlowTask()
+            await flow.reopen(fix: harness.fix())
+        }
+        await task.value
+        #expect(flow.phase == .notClosed)
+        #expect(flow.canReopen)
+        await flow.confirmClosed()
+        #expect(flow.phase == .finished)
+        #expect(harness.opener.steps == ["open", "closed", "closed"])
+    }
+
     @Test func doorThatFailsToOpenReleasesTheSession() async {
         for state in [DoorState.failed, .timedOut] {
             let harness = FlowHarness()
-            harness.opener.script(open: [.success(harness.opening())], door: [.success(DoorReading(state: state))])
+            var opening = harness.opening()
+            opening.shipmentNumbers = ["P1", "P2"]
+            harness.opener.script(open: [.success(opening)], door: [.success(DoorReading(state: state))])
             let flow = harness.flow()
 
             await flow.open(fix: harness.fix())
@@ -351,6 +444,9 @@ private struct FlowHarness {
             }
             #expect(harness.opener.steps == ["open", "door:open", "abandon"])
             #expect(harness.finished.count == 0)
+            flow.reset()
+            #expect(flow.shipmentCount == 1)
+            #expect(!flow.covers("inpost:P2"))
         }
     }
 

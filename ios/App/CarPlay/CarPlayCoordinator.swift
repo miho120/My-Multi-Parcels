@@ -36,6 +36,9 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
     private var detailID: String?
     /// Trwające otwieranie skrytki na karcie paczki.
     private var flow: RemoteOpenFlow?
+    /// Anulujemy tylko oczekiwanie na pozycję. Po wysłaniu polecenia nadal pilnujemy drzwiczek.
+    private var locationTask: Task<Void, Never>?
+    private var reopenNote: String?
     /// Otwieranie, od którego kierowca odszedł w trakcie — trzymane, żeby dokończyło sprawdzanie zamknięcia.
     private var detachedFlow: RemoteOpenFlow?
     /// Komunikat zamiast karty paczki (np. „nie da się teraz otworzyć”).
@@ -205,9 +208,24 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
 
     private func renderDetail() {
         guard let template = detailTemplate, let id = detailID else { return }
+        // Po przyjęciu polecenia przez InPost znamy również pozostałe paczki z tej samej skrytki.
+        // Powrót przez dowolną z nich wznawia obsługę drzwiczek, bez drugiego polecenia.
+        if flow == nil, !session.lock.isLocked, let active = detachedFlow, active.covers(id),
+           active.blocksDismissal || active.phase == .notClosed {
+            flow = active
+            detachedFlow = nil
+        }
+        if locationTask != nil, let flow {
+            if let reason = locationBlock {
+                locationFailed(reason, for: flow)
+            } else if flow.phase != .ready && flow.phase != .open && flow.phase != .notClosed {
+                cancelLocationCheck()
+            }
+        }
         // Odbiór można oznaczyć na telefonie, gdy karta w samochodzie jest już otwarta.
         // Przerywamy oczekiwanie na GPS, ale nie obsługę drzwiczek po wysłaniu polecenia.
         if store.tracked(id)?.isPickupPending == true, flow == nil || flow?.phase == .ready {
+            cancelLocationCheck()
             flow = nil
             message = nil
             if !isPresenting, interface.modal is CPAlertTemplate {
@@ -217,7 +235,14 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
             template.actions = []
         } else if let message {
             template.items = [CPInformationItem(title: nil, detail: message)]
-            template.actions = [backButton(L("Wróć"))]
+            var buttons = [backButton(L("Wróć"))]
+            if locationBlock == nil, let detail = store.carPlayDetail(for: id, isLocked: session.lock.isLocked),
+               detail.canOpenRemotely {
+                buttons.append(CPTextButton(title: L("Spróbuj ponownie"), textStyle: .confirm) { [weak self] _ in
+                    self?.confirmOpening(detail)
+                })
+            }
+            template.actions = buttons
         } else if let flow {
             template.items = items(for: flow)
             template.actions = actions(for: flow)
@@ -243,7 +268,7 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
                 self?.navigate(to: destination)
             })
         }
-        if detail.canOpenRemotely {
+        if detail.canOpenRemotely, detachedFlow?.blocksDismissal != true {
             buttons.append(CPTextButton(title: CarPlayModel.openTitle, textStyle: .normal) { [weak self] _ in
                 self?.confirmOpening(detail)
             })
@@ -252,19 +277,24 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
     }
 
     private func backButton(_ title: String) -> CPTextButton {
-        CPTextButton(title: title, textStyle: .normal) { [weak self] _ in
-            self?.message = nil
-            self?.flow = nil
-            self?.renderDetail()
+        CPTextButton(title: title, textStyle: .normal) { [weak self, weak current = flow] _ in
+            guard let self, self.flow === current, current?.blocksDismissal != true else { return }
+            self.cancelLocationCheck()
+            self.message = nil
+            self.flow = nil
+            self.observe()
         }
     }
 
     /// Karta zniknęła ze stosu (kierowca wrócił do listy) albo samochód się rozłączył.
     private func leaveDetail() {
-        if let flow {
-            flow.leave()
-            // Skrytka może być jeszcze otwarta: obiekt zostaje, żeby dokończyć sprawdzanie zamknięcia.
-            detachedFlow = flow.blocksDismissal || flow.phase == .notClosed ? flow : nil
+        cancelLocationCheck()
+        // Skrytka może być jeszcze otwarta: obiekt zostaje, żeby dokończyć sprawdzanie zamknięcia.
+        if let flow, flow.blocksDismissal || flow.phase == .notClosed {
+            detachedFlow = flow
+            if flow.phase == .notClosed {
+                Task { await flow.confirmClosed() }
+            }
         }
         flow = nil
         message = nil
@@ -309,7 +339,9 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
 
     private func confirmOpening(_ detail: CarPlayDetail) {
         // Naraz może być pokazane jedno okno; drugie (szybkie podwójne naciśnięcie) skończyłoby się wyjątkiem.
-        guard !isPresenting, interface.modal == nil, store.tracked(detail.id)?.isPickupPending != true else { return }
+        guard isActive, detailID == detail.id, flow == nil, detachedFlow?.blocksDismissal != true,
+              !session.lock.isLocked, !isPresenting, interface.modal == nil,
+              store.tracked(detail.id)?.isPickupPending != true else { return }
         let id: String = detail.id
         let open = CPAlertAction(title: CarPlayModel.openTitle, style: .default) { [weak self] _ in
             self?.closeConfirmation(thenOpen: id)
@@ -343,21 +375,118 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
     }
 
     private func startOpening(_ id: String) {
-        guard detailID == id, flow == nil, store.tracked(id)?.isPickupPending != true else { return }
+        guard isActive, scene?.activationState != .background, detailID == id, flow == nil,
+              detachedFlow?.blocksDismissal != true,
+              store.tracked(id)?.isPickupPending != true else { return }
         // Te same warunki co w telefonie: odblokowana aplikacja i paczka, którą przewoźnik pozwala tak odebrać.
         guard !session.lock.isLocked, store.canOpenRemotely(id), let created = store.makeRemoteOpenFlow(for: id) else {
             message = L("Tej skrytki nie da się teraz otworzyć z aplikacji. Użyj kodu odbioru na ekranie automatu.")
-            renderDetail()
+            observe()
             return
         }
+        message = nil
         flow = created
-        observe()
-        Task { @MainActor in
-            // Prawdziwa, świeża pozycja telefonu; `RemoteOpenFlow.open` sam odmówi, gdy do automatu jest za daleko.
-            let fix: DeviceFix? = await location.currentFix(accuracy: RemoteOpenPolicy.maxAccuracy, timeout: 12)
-            guard flow === created else { return }
-            await created.open(fix: fix)
+        checkLocation(for: created)
+    }
+
+    static func locationBlock(access: LocationService.Access, precise: Bool, locked: Bool) -> String? {
+        if locked { return L("Aplikacja jest zablokowana") }
+        switch access {
+        case .undetermined:
+            return L("Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.")
+        case .denied:
+            // iOS zwraca ten sam status po wyłączeniu usługi dla całego telefonu i dla samej aplikacji.
+            return L("Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.")
+        case .restricted:
+            return L("Lokalizacja jest zablokowana przez ograniczenia tego urządzenia. Użyj kodu odbioru na ekranie automatu.")
+        case .allowed:
+            return precise ? nil : L("Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.")
         }
+    }
+
+    private var locationBlock: String? {
+        Self.locationBlock(access: location.access, precise: location.isPrecise, locked: session.lock.isLocked)
+    }
+
+    /// W odróżnieniu od ekranu telefonu CarPlay wykonuje jeden pomiar. Po jego zakończeniu
+    /// „ustalam pozycję” nie jest już prawdą i kierowca potrzebuje wskazówki, co może zrobić.
+    static func locationFailure(for verdict: ProximityVerdict) -> String? {
+        verdict.allowsOpening ? nil : verdict.finalMessage
+    }
+
+    private func checkLocation(for current: RemoteOpenFlow) {
+        guard isActive, scene?.activationState != .background, flow === current, locationTask == nil,
+              let id = detailID else { return }
+        let phase = current.phase
+        reopenNote = nil
+        if let reason = locationBlock {
+            locationFailed(reason, for: current)
+            observe()
+            return
+        }
+        locationTask = Task { @MainActor [weak self, location] in
+            let fix = await location.currentFix(accuracy: RemoteOpenPolicy.maxAccuracy, timeout: 12, forCarPlay: true)
+            guard !Task.isCancelled, let self, self.flow === current else { return }
+            self.locationTask = nil
+            guard self.isActive, self.scene?.activationState != .background, self.detailID == id,
+                  self.interface.stack.last === self.detailTemplate,
+                  current.phase == phase, self.store.tracked(id)?.isPickupPending != true,
+                  self.store.tracked(current.parcelID)?.isPickupPending != true else {
+                self.cancelPendingOpening()
+                return
+            }
+            let verdict = current.proximity(of: fix)
+            if let reason = self.locationBlock ?? Self.locationFailure(for: verdict) {
+                self.locationFailed(reason, for: current, verdict: verdict)
+                self.observe()
+                return
+            }
+            // Obie akcje ponownie sprawdzają odległość, dokładność i wiek pomiaru tuż przed wysłaniem.
+            if phase == .ready {
+                await current.open(fix: fix)
+            } else {
+                await current.reopen(fix: fix)
+            }
+        }
+        observe()
+    }
+
+    private func locationFailed(_ reason: String, for current: RemoteOpenFlow, verdict: ProximityVerdict? = nil) {
+        // W dzienniku tylko przyczyna, bez współrzędnych, odległości, punktu lub numeru przesyłki.
+        let cause: String
+        if session.lock.isLocked { cause = "blokada aplikacji" }
+        else if location.access == .denied { cause = "brak dostępu" }
+        else if location.access == .undetermined { cause = "brak decyzji o dostępie" }
+        else if location.access == .restricted { cause = "ograniczenia systemowe" }
+        else if !location.isPrecise { cause = "wyłączona dokładna lokalizacja" }
+        else {
+            switch verdict {
+            case .tooFar: cause = "poza zasięgiem"
+            case .inaccurate: cause = "niedokładny pomiar"
+            case .stale: cause = "nieaktualny pomiar"
+            default: cause = "brak pomiaru"
+            }
+        }
+        CrashRecorder.markCarPlay("lokalizacja: \(cause)")
+        cancelLocationCheck()
+        if current.phase == .ready {
+            flow = nil
+            message = reason
+        } else {
+            reopenNote = reason
+        }
+    }
+
+    private func cancelLocationCheck() {
+        locationTask?.cancel()
+        locationTask = nil
+        reopenNote = nil
+    }
+
+    func cancelPendingOpening() {
+        cancelLocationCheck()
+        if flow?.phase == .ready { flow = nil }
+        observe()
     }
 
     private func items(for flow: RemoteOpenFlow) -> [CPInformationItem] {
@@ -378,27 +507,39 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
             if let position = flow.compartment?.positionText {
                 add(L("Położenie"), position)
             }
-            add(nil, L("Wyjmij paczkę i zamknij drzwiczki."))
+            if flow.shipmentCount > 1 {
+                add(Phrases.parcels(flow.shipmentCount), L("Wyjmij wszystkie paczki i zamknij drzwiczki."))
+            } else {
+                add(nil, L("Wyjmij paczkę i zamknij drzwiczki."))
+            }
         case .checkingClosed:
             add(place, L("Sprawdzam, czy skrytka jest zamknięta…"))
         case .notClosed:
             add(L("Skrytka"), flow.compartment?.name)
             add(nil, L("Automat nadal widzi otwartą skrytkę. Dociśnij drzwiczki, aż się zatrzasną."))
         case .finished:
-            add(place, L("Gotowe — paczka odebrana, skrytka zamknięta."))
+            add(place, flow.closedMessage)
         case .failed(let reason):
             add(place, reason)
         }
-        if let note = flow.note {
+        if locationTask != nil && flow.phase != .ready {
+            add(nil, L("Sprawdzam, czy stoisz przy automacie…"))
+        } else if let note = reopenNote, flow.phase == .open || flow.phase == .notClosed {
+            add(nil, note)
+        } else if let note = flow.note {
             add(nil, note)
         }
         return items
     }
 
     private func actions(for flow: RemoteOpenFlow) -> [CPTextButton] {
-        let canReopen = flow.canReopen && store.tracked(flow.parcelID)?.isPickupPending != true
+        let canReopen = flow.canReopen && locationTask == nil && !session.lock.isLocked
+            && store.tracked(flow.parcelID)?.isPickupPending != true
+            && detailID.flatMap { store.tracked($0) }?.isPickupPending != true
         switch flow.phase {
-        case .ready, .sending, .waitingForDoor, .checkingClosed:
+        case .ready:
+            return [backButton(L("Anuluj"))]
+        case .sending, .waitingForDoor, .checkingClosed:
             return []
         case .open:
             var buttons: [CPTextButton] = [closedButton(L("Skrytka zamknięta"))]
@@ -422,8 +563,9 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
     }
 
     private func closedButton(_ title: String) -> CPTextButton {
-        CPTextButton(title: title, textStyle: .confirm) { [weak self] _ in
-            guard let current = self?.flow else { return }
+        CPTextButton(title: title, textStyle: .confirm) { [weak self, weak current = flow] _ in
+            guard let self, let current, self.flow === current else { return }
+            self.cancelLocationCheck()
             Task { @MainActor in
                 await current.confirmClosed()
             }
@@ -431,13 +573,10 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
     }
 
     private func reopenButton() -> CPTextButton {
-        CPTextButton(title: L("Otwórz ponownie"), textStyle: .normal) { [weak self] _ in
-            guard let coordinator = self, let current = coordinator.flow else { return }
-            Task { @MainActor in
-                let fix: DeviceFix? = await coordinator.location.currentFix(accuracy: RemoteOpenPolicy.maxAccuracy, timeout: 12)
-                guard coordinator.flow === current, coordinator.store.tracked(current.parcelID)?.isPickupPending != true else { return }
-                await current.reopen(fix: fix)
-            }
+        CPTextButton(title: L("Otwórz ponownie"), textStyle: .normal) { [weak self, weak current = flow] _ in
+            guard let self, let current, self.flow === current, current.canReopen,
+                  current.phase == .open || current.phase == .notClosed else { return }
+            self.checkLocation(for: current)
         }
     }
 }

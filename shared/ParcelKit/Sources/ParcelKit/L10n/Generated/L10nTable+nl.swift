@@ -626,6 +626,8 @@ Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do 
 Voeg op het widgetscherm van CarPlay de widget ‘Pakketten’ toe. Die toont af te halen pakketten en pakketten onderweg.
 Na firmę
 Zakelijk
+Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.
+Schakel locatievoorzieningen in op je iPhone en geef Multi Parcels toegang bij gebruik van de app.
 Na południe o %@
 %@ naar het zuiden
 Na północ o %@
@@ -716,6 +718,8 @@ Nie udało się przygotować pliku.
 Kan het bestand niet voorbereiden.
 Nie udało się sprawdzić drzwiczek: %@
 Kan het deurtje niet controleren: %@
+Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
+Je locatie kon niet worden bepaald. Probeer het opnieuw of gebruik de afhaalcode.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Kan je positie niet bepalen. Probeer het opnieuw dichter bij een raam of voer een adres in.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
@@ -936,6 +940,8 @@ Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Kluisje in %@ openen? Doe dit pas als je bij de automaat staat.
 Otworzyć skrytkę w automacie %@?
 Kluisje in automaat %@ openen?
+Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.
+Open Multi Parcels op je iPhone en geef toegang tot je locatie.
 Otwórz aplikację
 Open de app
 Otwórz ponownie
@@ -1548,6 +1554,8 @@ Usunąć paczkę z listy?
 Pakket uit de lijst verwijderen?
 Usunąć wszystkie dane aplikacji?
 Alle appgegevens verwijderen?
+Usuń dane z SMS-a
+SMS-gegevens verwijderen
 Usuń kod QR
 Verwijder QR-code
 Usuń numer
@@ -1628,6 +1636,10 @@ Więcej niż 3 integracje
 Meer dan 3 integraties
 Więcej numerów, integracji i zapisanych miejsc
 Meer nummers, integraties en bewaarde plekken
+Wklej SMS z Pocztexu
+SMS van Pocztex plakken
+Wklej cały SMS z kodem odbioru tej paczki.
+Plak de volledige SMS met de afhaalcode voor dit pakket.
 Wpisz kod z SMS-a
 Voer de sms-code in
 Wpisz numer przesyłki
@@ -1682,6 +1694,8 @@ Wyjmij paczkę i zamknij drzwiczki.
 Haal je pakket eruit en sluit het deurtje.
 Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
 Haal je pakket eruit en sluit het deurtje. De app merkt vanzelf dat het kluisje dicht is.
+Wyjmij wszystkie paczki i zamknij drzwiczki.
+Haal alle pakketten eruit en sluit het deurtje.
 Wyloguj
 Log uit
 Wyloguj i usuń konto
@@ -1728,6 +1742,8 @@ Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw p
 Een eigen naam vervangt de naam van de afzender in de lijst en in meldingen. Laat het veld leeg om terug te gaan naar de standaardnaam.
 Włącz blokadę Multi Parcels
 Schakel vergrendeling van Multi Parcels in
+Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
+Schakel in de instellingen van je iPhone ‘Exacte locatie’ in voor Multi Parcels.
 Włącz powiadomienia
 Schakel meldingen in
 Włącz przypomnienia

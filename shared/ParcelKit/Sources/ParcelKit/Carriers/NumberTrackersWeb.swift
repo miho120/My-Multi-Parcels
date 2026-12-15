@@ -197,13 +197,69 @@ public struct UPSWebNumberTracker: NumberTracker {
                 parcel.deliveredAt = localDate(detail["deliveredDate"].text, time: detail["deliveredTime"].text,
                                                offset: nil, dayFirst: dayFirst)
             }
-        } else {
-            parcel.etaFrom = localDate(detail["scheduledDeliveryDate"].text, time: nil, offset: nil, dayFirst: dayFirst)
+        } else if !parcel.status.isTerminal, parcel.status != .readyForPickup {
+            let reference = localDate(json["trackedDateTime"].text, time: nil, offset: nil, dayFirst: dayFirst)
+                ?? parcel.events.first?.date ?? Date()
+            applySchedule(detail, reference: reference, dayFirst: dayFirst, to: &parcel)
         }
-        parcel.originPlace = detail.at("shipFromAddress.city").text?.nilIfBlank
-        parcel.destinationPlace = detail.at("shipToAddress.city").text?.nilIfBlank
+        UPSTracking.applyRoute(from: detail["shipFromAddress"], to: detail["shipToAddress"], parcel: &parcel)
         parcel.finalize()
         return parcel
+    }
+
+    /// Nowsza wersja strony potrafi zwrócić tylko nazwę miesiąca i dzień bez roku.
+    /// Wybieramy rok najbliższy zapytaniu (w grudniu styczniowa dostawa jest w następnym roku).
+    private static func scheduledDay(_ detail: JSONValue, reference: Date, dayFirst: Bool) -> Date? {
+        let date = detail["scheduledDeliveryDate"].text
+        let parts = detail["scheduledDeliveryDateDetail"]
+        let months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+        guard let key = parts["monthCMSKey"].text?.lowercased().split(separator: ".").last,
+              let index = months.firstIndex(of: String(key)), let day = parts["dayNum"].int,
+              (1...31).contains(day) else { return localDate(date, time: nil, offset: nil, dayFirst: dayFirst) }
+        let calendar = TolerantDate.warsawCalendar
+        let month = index + 1
+        // Jednoznaczny miesiąc rozstrzyga też, czy „04/05” to 4 maja czy 5 kwietnia.
+        if let pair = leadingPair(date), (pair.first == month && pair.second == day) || (pair.first == day && pair.second == month) {
+            return localDate(date, time: nil, offset: nil, dayFirst: pair.first == day)
+        }
+        if let full = localDate(date, time: nil, offset: nil, dayFirst: dayFirst) { return full }
+        let delta = month - calendar.component(.month, from: reference)
+        let yearOffset = delta < -6 ? 1 : delta > 6 ? -1 : 0
+        let year = parts["year"].int ?? (calendar.component(.year, from: reference) + yearOffset)
+        let components = DateComponents(year: year, month: month, day: day)
+        guard (2000...9999).contains(year), components.isValidDate(in: calendar) else { return nil }
+        return calendar.date(from: components)
+    }
+
+    private static func applySchedule(_ detail: JSONValue, reference: Date, dayFirst: Bool, to parcel: inout Parcel) {
+        guard let day = scheduledDay(detail, reference: reference, dayFirst: dayFirst) else { return }
+        parcel.etaFrom = day
+        let offset = zoneOffset(detail.at("shipmentGMTInfo.shipToGMTOffset").text)
+        var calendar = TolerantDate.warsawCalendar
+        if let offset, let zone = TimeZone(secondsFromGMT: offset) { calendar.timeZone = zone }
+        func at(_ text: Substring) -> Date? {
+            guard let seconds = clock(String(text)) else { return nil }
+            var components = TolerantDate.warsawCalendar.dateComponents([.year, .month, .day], from: day)
+            components.hour = seconds / 3600
+            components.minute = seconds % 3600 / 60
+            components.second = seconds % 60
+            return calendar.date(from: components)
+        }
+        for field in ["packageStatusTime", "scheduledDeliveryTime"] {
+            guard let raw = detail[field].text else { continue }
+            // „08:30–12:30”, „Between 8:30 A.M. and 12:30 P.M.” i wersje lokalizowane.
+            let text = MarkupEntities.decode(raw).lowercased().replacingOccurrences(of: ".", with: "")
+                .replacingOccurrences(of: " am", with: "am").replacingOccurrences(of: " pm", with: "pm")
+            let range = text.split { !$0.isLetter && !$0.isNumber && $0 != ":" }.filter { $0.contains(":") }
+            guard let first = range.first, let from = at(first) else { continue }
+            if range.count == 2, let to = at(range[1]), from < to {
+                parcel.etaFrom = from
+                parcel.etaTo = to
+                return
+            } else if range.count == 1 {
+                parcel.etaFrom = from
+            }
+        }
     }
 
     /// Etap z nazwy kamienia milowego: klucza strony („cms.stapp.outForDelivery”) albo nazwy po angielsku / po polsku.
@@ -258,7 +314,7 @@ public struct UPSWebNumberTracker: NumberTracker {
 
     /// Czas zdarzenia: najpierw jednoznaczny zapis GMT, potem data i godzina w zapisie strony.
     static func date(of item: JSONValue, dayFirst: Bool) -> Date? {
-        if let day = compactDay(item["gmtDate"].text) {
+        if let day = UPSTracking.compactDay(item["gmtDate"].text) {
             let days = TolerantDate.daysFromCivil(year: day.year, month: day.month, day: day.day)
             return Date(timeIntervalSince1970: Double(days) * 86_400 + Double(clock(item["gmtTime"].text) ?? 0))
         }
@@ -271,7 +327,7 @@ public struct UPSWebNumberTracker: NumberTracker {
         // 1. Zdarzenie niesie też jednoznaczną datę GMT: pasuje do niej tylko jedna kolejność.
         for item in activities {
             guard let pair = leadingPair(item["date"].text), pair.first != pair.second,
-                  let gmt = compactDay(item["gmtDate"].text) else { continue }
+                  let gmt = UPSTracking.compactDay(item["gmtDate"].text) else { continue }
             let gmtDays = TolerantDate.daysFromCivil(year: gmt.year, month: gmt.month, day: gmt.day)
             func near(month: Int, day: Int) -> Bool {
                 guard (1...12).contains(month), (1...31).contains(day) else { return false }
@@ -300,15 +356,6 @@ public struct UPSWebNumberTracker: NumberTracker {
         return (first, second, year)
     }
 
-    /// „20260414” → rok, miesiąc, dzień.
-    static func compactDay(_ text: String?) -> (year: Int, month: Int, day: Int)? {
-        let digits = Array((text ?? "").filter { $0.isASCII && $0.isNumber })
-        guard digits.count == 8,
-              let year = Int(String(digits[0..<4])), let month = Int(String(digits[4..<6])), let day = Int(String(digits[6..<8])),
-              (1...12).contains(month), (1...31).contains(day) else { return nil }
-        return (year, month, day)
-    }
-
     /// „10:25 A.M.”, „22:15”, „14:25:00” → sekundy od północy.
     static func clock(_ text: String?) -> Int? {
         let parts = numbers(text)
@@ -327,7 +374,10 @@ public struct UPSWebNumberTracker: NumberTracker {
     /// Data w zapisie strony („04/14/2026”, „14.04.2026”, „2026-04-14”) z opcjonalną godziną i przesunięciem strefy.
     /// Bez przesunięcia czas jest traktowany jako polski.
     static func localDate(_ date: String?, time: String?, offset: String?, dayFirst: Bool) -> Date? {
-        let parts = numbers(date)
+        var parts = numbers(date)
+        if parts.count == 1, let compact = UPSTracking.compactDay(parts[0]) {
+            parts = [String(compact.year), String(compact.month), String(compact.day)]
+        }
         guard parts.count >= 3, let a = Int(parts[0]), let b = Int(parts[1]), let c = Int(parts[2]) else { return nil }
         var year = c, month = dayFirst ? b : a, day = dayFirst ? a : b
         if parts[0].count == 4 {
@@ -340,7 +390,8 @@ public struct UPSWebNumberTracker: NumberTracker {
             // Zapis sprzeczny z przyjętą kolejnością czytamy odwrotnie.
             swap(&month, &day)
         }
-        guard (1...12).contains(month), (1...31).contains(day), year >= 2000 else { return nil }
+        guard (1...12).contains(month), (1...31).contains(day), year >= 2000,
+              DateComponents(year: year, month: month, day: day).isValidDate(in: TolerantDate.warsawCalendar) else { return nil }
 
         let seconds = clock(time)
         if let seconds, let shift = zoneOffset(offset) {
@@ -365,6 +416,7 @@ public struct UPSWebNumberTracker: NumberTracker {
         let parts = numbers(text)
         guard let hours = parts.first.flatMap({ Int($0) }), hours <= 14 else { return nil }
         let minutes = parts.count >= 2 ? (Int(parts[1]) ?? 0) : 0
+        guard minutes < 60 else { return nil }
         let total = hours * 3600 + minutes * 60
         return sign == "-" ? -total : total
     }

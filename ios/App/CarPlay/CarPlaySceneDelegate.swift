@@ -16,6 +16,10 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
 
     private var coordinator: CarPlayCoordinator?
 
+    func sceneDidEnterBackground(_ scene: UIScene) {
+        coordinator?.cancelPendingOpening()
+    }
+
     /// Konfiguracja sceny samochodu: wpis z Info.plist, z klasą sceny i delegata ustawionymi także tutaj.
     static func sceneConfiguration(role: UISceneSession.Role) -> UISceneConfiguration {
         let configuration = UISceneConfiguration(name: configurationName, sessionRole: role)

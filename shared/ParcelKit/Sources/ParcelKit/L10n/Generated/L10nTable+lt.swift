@@ -626,6 +626,8 @@ Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do 
 „CarPlay“ valdiklių ekrane pridėkite valdiklį „Siuntos“. Jis rodo siuntas, kurios laukia atsiėmimo arba yra pakeliui.
 Na firmę
 Įmonės
+Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.
+„iPhone“ įjunkite vietos nustatymo paslaugas ir leiskite „Multi Parcels“ pasiekti vietos duomenis naudojant programą.
 Na południe o %@
 %@ į pietus
 Na północ o %@
@@ -716,6 +718,8 @@ Nie udało się przygotować pliku.
 Nepavyko paruošti failo.
 Nie udało się sprawdzić drzwiczek: %@
 Nepavyko patikrinti durelių: %@
+Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
+Nepavyko nustatyti jūsų buvimo vietos. Bandykite dar kartą arba naudokite atsiėmimo kodą.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Nepavyko nustatyti buvimo vietos. Bandykite dar kartą arčiau lango arba įveskite adresą.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
@@ -936,6 +940,8 @@ Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Atidaryti skyrelį paštomate %@? Darykite tai tik stovėdami prie paštomato.
 Otworzyć skrytkę w automacie %@?
 Atidaryti skyrelį paštomate %@?
+Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.
+„iPhone“ atidarykite „Multi Parcels“ ir leiskite pasiekti vietos duomenis.
 Otwórz aplikację
 Atidarykite programą
 Otwórz ponownie
@@ -1548,6 +1554,8 @@ Usunąć paczkę z listy?
 Pašalinti siuntą iš sąrašo?
 Usunąć wszystkie dane aplikacji?
 Ištrinti visus programos duomenis?
+Usuń dane z SMS-a
+Pašalinti SMS duomenis
 Usuń kod QR
 Pašalinti QR kodą
 Usuń numer
@@ -1628,6 +1636,10 @@ Więcej niż 3 integracje
 Daugiau nei 3 integracijos
 Więcej numerów, integracji i zapisanych miejsc
 Daugiau numerių, integracijų ir įrašytų vietų
+Wklej SMS z Pocztexu
+Įklijuoti „Pocztex“ SMS
+Wklej cały SMS z kodem odbioru tej paczki.
+Įklijuokite visą SMS žinutę su šios siuntos atsiėmimo kodu.
 Wpisz kod z SMS-a
 Įveskite kodą iš SMS
 Wpisz numer przesyłki
@@ -1682,6 +1694,8 @@ Wyjmij paczkę i zamknij drzwiczki.
 Išimkite siuntą ir uždarykite dureles.
 Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
 Išimkite siuntą ir uždarykite dureles. Programa pati pastebės, kad skyrelis uždarytas.
+Wyjmij wszystkie paczki i zamknij drzwiczki.
+Išimkite visas siuntas ir uždarykite dureles.
 Wyloguj
 Atsijungti
 Wyloguj i usuń konto
@@ -1728,6 +1742,8 @@ Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw p
 Savas pavadinimas sąraše ir pranešimuose pakeičia siuntėjo pavadinimą. Palikite lauką tuščią, kad grįžtų numatytasis.
 Włącz blokadę Multi Parcels
 Įjungti „Multi Parcels“ užraktą
+Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
+„iPhone“ nustatymuose įjunkite „Tiksli vieta“ programai „Multi Parcels“.
 Włącz powiadomienia
 Įjungti pranešimus
 Włącz przypomnienia

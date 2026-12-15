@@ -626,6 +626,8 @@ Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do 
 Lägg till widgeten ”Paket” på widgetskärmen i CarPlay. Den visar paket att hämta och paket på väg.
 Na firmę
 Företag
+Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.
+Slå på Platstjänster på din iPhone och ge Multi Parcels åtkomst när du använder appen.
 Na południe o %@
 %@ söderut
 Na północ o %@
@@ -716,6 +718,8 @@ Nie udało się przygotować pliku.
 Det gick inte att förbereda filen.
 Nie udało się sprawdzić drzwiczek: %@
 Det gick inte att kontrollera luckan: %@
+Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
+Det gick inte att fastställa din position. Försök igen eller använd hämtkoden.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Det gick inte att fastställa din position. Försök igen närmare ett fönster eller ange en adress.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
@@ -936,6 +940,8 @@ Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Öppna luckan i %@? Gör det först när du står vid paketautomaten.
 Otworzyć skrytkę w automacie %@?
 Öppna luckan i paketautomaten %@?
+Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.
+Öppna Multi Parcels på din iPhone och ge åtkomst till din plats.
 Otwórz aplikację
 Öppna appen
 Otwórz ponownie
@@ -1548,6 +1554,8 @@ Usunąć paczkę z listy?
 Ta bort paketet från listan?
 Usunąć wszystkie dane aplikacji?
 Radera alla data i appen?
+Usuń dane z SMS-a
+Ta bort uppgifter från SMS
 Usuń kod QR
 Ta bort QR-kod
 Usuń numer
@@ -1628,6 +1636,10 @@ Więcej niż 3 integracje
 Fler än 3 integrationer
 Więcej numerów, integracji i zapisanych miejsc
 Fler nummer, integrationer och sparade platser
+Wklej SMS z Pocztexu
+Klistra in SMS från Pocztex
+Wklej cały SMS z kodem odbioru tej paczki.
+Klistra in hela SMS:et med hämtkoden för det här paketet.
 Wpisz kod z SMS-a
 Ange koden från SMS:et
 Wpisz numer przesyłki
@@ -1682,6 +1694,8 @@ Wyjmij paczkę i zamknij drzwiczki.
 Ta ut paketet och stäng luckan.
 Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
 Ta ut paketet och stäng luckan. Appen märker själv när luckan är stängd.
+Wyjmij wszystkie paczki i zamknij drzwiczki.
+Ta ut alla paket och stäng luckan.
 Wyloguj
 Logga ut
 Wyloguj i usuń konto
@@ -1728,6 +1742,8 @@ Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw p
 Ditt eget namn ersätter avsändarens namn i listan och i notiser. Lämna tomt för att återgå till standardnamnet.
 Włącz blokadę Multi Parcels
 Slå på låset för Multi Parcels
+Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
+Slå på ”Exakt platsinfo” för Multi Parcels i inställningarna på din iPhone.
 Włącz powiadomienia
 Slå på notiser
 Włącz przypomnienia

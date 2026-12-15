@@ -3,6 +3,17 @@ import UIKit
 import ParcelKit
 import ParcelAppCore
 
+extension RemoteOpenFlow {
+    var openedTitle: String {
+        shipmentCount > 1 ? L("Skrytka otwarta") + " · " + Phrases.parcels(shipmentCount) : L("Skrytka otwarta")
+    }
+
+    var closedMessage: String {
+        shipmentCount > 1 ? L("Skrytka zamknięta") + " · " + Phrases.parcels(shipmentCount)
+            : L("Gotowe — paczka odebrana, skrytka zamknięta.")
+    }
+}
+
 /// Zdalne otwarcie skrytki: najpierw sprawdzenie, czy telefon jest przy automacie, potem wyraźne potwierdzenie,
 /// a po otwarciu — prowadzenie przez odbiór aż do zamkniętych drzwiczek.
 struct RemoteOpenSheet: View {
@@ -60,10 +71,11 @@ struct RemoteOpenSheet: View {
             let announcement: String
             switch phase {
             case .open:
-                let parts: [String?] = [L("Skrytka otwarta"), flow.compartment?.name, flow.compartment?.positionText]
+                let parts: [String?] = [flow.openedTitle, flow.compartment?.name, flow.compartment?.positionText,
+                                         flow.shipmentCount > 1 ? L("Wyjmij wszystkie paczki i zamknij drzwiczki.") : nil]
                 announcement = parts.compactMap { $0 }.joined(separator: ", ")
             case .notClosed: announcement = L("Automat nadal widzi otwartą skrytkę. Dociśnij drzwiczki, aż się zatrzasną.")
-            case .finished: announcement = L("Gotowe — paczka odebrana, skrytka zamknięta.")
+            case .finished: announcement = flow.closedMessage
             case .failed(let reason): announcement = reason
             default: return
             }
@@ -235,11 +247,12 @@ struct RemoteOpenSheet: View {
     private var openContent: some View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 8) {
-                Label(L("Skrytka otwarta"), systemImage: "lock.open.fill")
+                Label(flow.openedTitle, systemImage: "lock.open.fill")
                     .font(DSFont.label)
                     .foregroundStyle(DS.green)
                 compartmentText
-                Text(L("Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta."))
+                Text(flow.shipmentCount > 1 ? L("Wyjmij wszystkie paczki i zamknij drzwiczki.")
+                    : L("Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta."))
                     .font(DSFont.body)
                     .foregroundStyle(DS.text2)
                     .fixedSize(horizontal: false, vertical: true)
@@ -253,7 +266,8 @@ struct RemoteOpenSheet: View {
                     await flow.confirmClosed()
                 }
             } label: {
-                Label(L("Paczka wyjęta, skrytka zamknięta"), systemImage: "checkmark")
+                Label(flow.shipmentCount > 1 ? L("Skrytka zamknięta") : L("Paczka wyjęta, skrytka zamknięta"),
+                      systemImage: "checkmark")
             }
             .buttonStyle(DSButtonStyle(kind: .primary, height: 50))
             reopenButton
@@ -329,7 +343,7 @@ struct RemoteOpenSheet: View {
 
     private var finishedContent: some View {
         VStack(alignment: .leading, spacing: 16) {
-            statusRow(icon: "checkmark.circle.fill", tint: DS.green, text: L("Gotowe — paczka odebrana, skrytka zamknięta."))
+            statusRow(icon: "checkmark.circle.fill", tint: DS.green, text: flow.closedMessage)
                 .padding(16)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .dsCard()

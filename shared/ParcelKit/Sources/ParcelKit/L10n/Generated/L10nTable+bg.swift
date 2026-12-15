@@ -626,6 +626,8 @@ Na ekranie widżetów CarPlay dodaj widżet „Paczki” — pokazuje paczki do 
 На екрана с изпълними модули в CarPlay добавете модула „Пратки“ - той показва пратките за получаване и на път.
 Na firmę
 Фирмени
+Na iPhonie włącz usługi lokalizacji i zezwól Multi Parcels na dostęp podczas używania.
+На iPhone включете услугите за местоположение и разрешете достъп на Multi Parcels при използване на приложението.
 Na południe o %@
 С %@ на юг
 Na północ o %@
@@ -716,6 +718,8 @@ Nie udało się przygotować pliku.
 Файлът не можа да бъде подготвен.
 Nie udało się sprawdzić drzwiczek: %@
 Вратичката не можа да бъде проверена: %@
+Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
+Местоположението не можа да се определи. Опитайте отново или използвайте кода за получаване.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Местоположението не можа да се определи. Опитайте отново по-близо до прозорец или въведете адрес.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
@@ -936,6 +940,8 @@ Otworzyć skrytkę w %@? Zrób to dopiero, gdy stoisz przy automacie.
 Да се отвори ли клетката в %@? Направете го едва когато сте до автомата.
 Otworzyć skrytkę w automacie %@?
 Да се отвори ли клетката в автомат %@?
+Otwórz Multi Parcels na iPhonie i zezwól na lokalizację.
+Отворете Multi Parcels на iPhone и разрешете достъп до местоположението.
 Otwórz aplikację
 Отвори приложението
 Otwórz ponownie
@@ -1548,6 +1554,8 @@ Usunąć paczkę z listy?
 Да се премахне ли пратката от списъка?
 Usunąć wszystkie dane aplikacji?
 Да се изтрият ли всички данни на приложението?
+Usuń dane z SMS-a
+Премахни данните от SMS-а
 Usuń kod QR
 Премахни QR кода
 Usuń numer
@@ -1628,6 +1636,10 @@ Więcej niż 3 integracje
 Повече от 3 интеграции
 Więcej numerów, integracji i zapisanych miejsc
 Повече номера, интеграции и запазени места
+Wklej SMS z Pocztexu
+Постави SMS от Pocztex
+Wklej cały SMS z kodem odbioru tej paczki.
+Поставете целия SMS с кода за получаване на тази пратка.
 Wpisz kod z SMS-a
 Въведете кода от SMS-а
 Wpisz numer przesyłki
@@ -1682,6 +1694,8 @@ Wyjmij paczkę i zamknij drzwiczki.
 Извадете пратката и затворете вратичката.
 Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta.
 Извадете пратката и затворете вратичката. Приложението само ще отчете, че клетката е затворена.
+Wyjmij wszystkie paczki i zamknij drzwiczki.
+Извадете всички пратки и затворете вратичката.
 Wyloguj
 Изход
 Wyloguj i usuń konto
@@ -1728,6 +1742,8 @@ Własna nazwa zastępuje nazwę nadawcy na liście i w powiadomieniach. Zostaw p
 Зададеното от вас име замества името на подателя в списъка и в известията. Оставете полето празно, за да върнете името по подразбиране.
 Włącz blokadę Multi Parcels
 Включете заключването на Multi Parcels
+Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
+В настройките на iPhone включете „Точно местоположение“ за Multi Parcels.
 Włącz powiadomienia
 Включи известията
 Włącz przypomnienia

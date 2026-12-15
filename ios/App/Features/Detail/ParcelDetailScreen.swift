@@ -246,6 +246,7 @@ struct ParcelDetailScreen: View {
 
     private func hasPickupCard(_ detail: ParcelDetailModel) -> Bool {
         detail.pickupCode != nil || detail.qrPayload != nil || detail.pickupPoint != nil || detail.orlenLocker
+            || detail.canImportPocztexSMS || detail.hasImportedPocztexSMS
     }
 
     private struct CourierPrompt {
