@@ -266,6 +266,10 @@ private fun PreferencePage(vm: ParcelViewModel, page: String) {
                 if (BuildConfig.ANDROID_AUTO) {
                     var car by remember { mutableStateOf(vm.app.prefs.getBoolean("androidAuto", false)) }
                     SwitchLine("Android Auto", car) { car = it; vm.app.prefs.edit().putBoolean("androidAuto", it).apply() }
+                    Text(t("Po zaparkowaniu możesz otworzyć skrytkę InPost lub DHL do 100 m od automatu. Blokada aplikacji ukrywa punkty odbioru w samochodzie.",
+                        "When parked within 100 m of an InPost or DHL locker you can open a compartment. App lock hides pickup points in the car."),
+                        Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
                 }
                 amount("historyDays", t("Historia", "History"), listOf(30,90,180,365), t("dni", "days"))
                 Choice(t("Nawigacja", "Navigation"), vm.navPackage.orEmpty(),

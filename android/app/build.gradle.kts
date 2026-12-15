@@ -9,6 +9,11 @@ plugins {
 }
 
 val keyPath = System.getenv("ANDROID_UPLOAD_KEYSTORE")
+val androidAutoEnabled = when (System.getenv("ANDROID_AUTO")?.trim()?.lowercase()) {
+    null, "", "true" -> true
+    "false" -> false
+    else -> error("ANDROID_AUTO must be true or false")
+}
 val sharedAssets = tasks.register<Sync>("sharedAssets") {
     from("../../shared/Localization") {
         include("*.json")
@@ -47,7 +52,7 @@ android {
             logger.lifecycle("Google Play license key: absent (first build or local testing)")
         }
         buildConfigField("String", "PLAY_LICENSE_KEY", "\"$licenseKey\"")
-        buildConfigField("boolean", "ANDROID_AUTO", (System.getenv("ANDROID_AUTO") == "true").toString())
+        buildConfigField("boolean", "ANDROID_AUTO", androidAutoEnabled.toString())
     }
     signingConfigs {
         if (!keyPath.isNullOrBlank()) {
@@ -66,7 +71,7 @@ android {
         }
     }
     buildFeatures { compose = true; buildConfig = true }
-    if (System.getenv("ANDROID_AUTO") == "true") {
+    if (androidAutoEnabled) {
         sourceSets.getByName("debug").manifest.srcFile("src/auto/AndroidManifest.xml")
         sourceSets.getByName("release").manifest.srcFile("src/auto/AndroidManifest.xml")
     }

@@ -27,6 +27,10 @@ W **Policy and programs → App content → App access** wskaż, że część fu
 
 Jeśli Google poprosi o dostęp do funkcji wymagających logowania, podaj w prywatnym panelu dane dedykowanego konta testowego lub uzgodnioną z przewoźnikiem ścieżkę recenzji. Demonstracja nie loguje do zewnętrznych usług. Nie wpisuj prywatnego telefonu, jednorazowego SMS-a ani hasła do repozytorium.
 
+### Android Auto
+
+> On the phone, select Settings → About → Demo mode. Turn on Settings → Parcel list → Android Auto and leave App lock off. Connect to Android Auto and open Multi Parcels on the car display. Select the DEMO point in Warsaw. Directions launches navigation. While parked, select the pickup action, confirm opening the compartment, then confirm closure. Demo mode simulates both actions without GPS, a carrier account or a real locker.
+
 ## Cel korzystania z lokalizacji w tle
 
 Uprawnienie `ACCESS_BACKGROUND_LOCATION` służy wyłącznie do przypomnień o odbiorze. Zgodnie z [wymaganiami Google](https://support.google.com/googleplay/android-developer/answer/9799150) opisz jeden konkretny przypadek i dołącz link do nagrania z Androida.

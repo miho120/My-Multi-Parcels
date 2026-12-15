@@ -1,35 +1,25 @@
-# Punkty odbioru w Android Auto
+# Odbiór paczek w Android Auto
 
-Telefon przekazuje do Android Auto listę punktów, w których czekają paczki, w kolejności terminów odbioru.
-Kierowca wybiera punkt na liście przy mapie, a potem **Nawiguj**. Android Auto przekazuje współrzędne
-do nawigacji. Gdy przewoźnik podał tylko adres, nawigacja otrzymuje zapytanie o ten adres.
-Nie trzeba udzielać dodatkowej zgody na lokalizację.
+1. Na postoju włącz na telefonie **Ustawienia → Lista paczek → Android Auto**. Zgoda dotyczy tego telefonu. Włączona **Blokada aplikacji** ukrywa punkty i blokuje odbiór także w trakcie sesji.
+2. Połącz telefon z Android Auto i otwórz **Multi Parcels** na ekranie samochodu. Punkty są ułożone według terminów odbioru. Wybierz punkt i **Nawiguj**. Aplikacja przekazuje nawigacji współrzędne lub sam adres. Do wyświetlenia punktów nie potrzebuje lokalizacji telefonu.
+3. **Po zaparkowaniu przy automacie** wybierz **Odbiór**. Przy kilku paczkach odróżnisz je po przewoźniku, kolejności i terminie odbioru, jeśli jest znany. Sprawdź punkt i wybraną paczkę przed potwierdzeniem przyciskiem **Otwórz skrytkę**.
+4. Sprawdź położenie skrytki na ekranie, wyjmij paczkę, zamknij drzwiczki i potwierdź zamknięcie. Ponowne otwarcie wymaga osobnego potwierdzenia i jest dostępne, gdy pozwala na to przewoźnik.
 
-- Domyślna kompilacja telefonu i tabletu pomija rejestrację usługi i uprawnienie do szablonów mapy.
-  Aby przygotować wariant testowy telefonu z projekcją, po zbudowaniu biblioteki natywnej wykonaj
-  w katalogu `android` polecenie `ANDROID_AUTO=true ./gradlew :app:assembleDebug`.
-- Na telefonie włącz **Ustawienia → Lista paczek → Android Auto**. Ustawienie dotyczy tylko tego
-  urządzenia. Blokada aplikacji ma pierwszeństwo i ukrywa punkty również w aktywnej sesji auta.
-- Aplikacja używa szablonu mapy dostarczanego przez hosta oraz limitu elementów tego hosta.
-  Wymagany jest host z Car App API 5 lub nowszym. Android Automotive OS instalowany w samochodzie
-  pozostaje poza zakresem tego wariantu.
-- Na ekranie samochodu pomijamy kody, tytuły, numery, konta, paczki ukryte i wysyłane, nieaktywne
-  profile oraz dane demonstracyjne. W aucie nie ma zakupów, logowania ani otwierania skrytek.
-  Dane pochodzą z ostatniej aktualizacji aplikacji na telefonie.
+Skrytkę otworzysz zdalnie, jeśli InPost lub DHL udostępnia tę opcję dla Twojej paczki. Telefon musi mieć włączoną dokładną lokalizację i znajdować się do 100 m od automatu. Przy otwieraniu aplikacja przekazuje przewoźnikowi pozycję i numer przesyłki. Jeśli nie można potwierdzić lokalizacji, użyj kodu odbioru z telefonu.
 
-## Kontrola przed dystrybucją
+Na ekranie auta nie widać kodów, numerów przesyłek, nazw paczek ani danych kont. Lista korzysta z ostatniej synchronizacji telefonu. Pomija paczki ukryte, wysyłane, oznaczone jako odebrane i po terminie odbioru.
 
-1. Uruchom testy `PickupPointsTest` na Androidzie. Sprawdzają filtrowanie, deduplikację, prywatność
-   i format celu nawigacji. Do sprawdzenia szablonów potrzebny jest również
-   [Desktop Head Unit](https://developer.android.com/training/cars/testing/dhu) z telefonem.
-2. Przygotuj na telefonie paczki gotowe do odbioru pod dwoma adresami. Połącz DHU z telefonem.
-   Sprawdź najpierw brak zgody, potem zgodę, tryb dzienny i nocny, powrót z nawigacji
-   oraz ukrycie punktów po zmianie ustawień prywatności na zaparkowanym postoju.
-3. Porównaj znaczniki z adresem w telefonie. Sprawdź cel bez współrzędnych, brak nawigacji,
-   puste konto, zniknięcie punktu po odebraniu paczki i utratę połączenia z telefonem.
-4. Przed włączeniem wariantu w torze testowym sprawdź
-   [wymagania dla aplikacji POI](https://developer.android.com/training/cars/apps/poi),
-   [kryteria jakości](https://developer.android.com/docs/quality-guidelines/car-app-quality)
-   oraz [dystrybucję Android Auto](https://developer.android.com/training/cars/distribute).
-   W Play Console dodaj Android Auto jako format urządzenia i przeprowadź weryfikację Google.
-   Dopuszczenie tej funkcji do dystrybucji zależy od oceny Google.
+## Jak sprawdzić działanie
+
+- **Bez prawdziwej paczki** włącz **Ustawienia → O aplikacji → Tryb demonstracyjny** i Android Auto. W zaparkowanym aucie wybierz punkt **DEMO** w Warszawie. Otwarcie i zamknięcie są symulowane bez odczytu GPS i połączeń z przewoźnikiem.
+- **Testy automatyczne** obejmują `PickupPointsTest` i `CarLockerTest`. Uruchom je [zgodnie z instrukcją Androida](README.md#testy-i-wydanie). CI sprawdza też rejestrację usługi w APK i AAB.
+- W [emulatorze Desktop Head Unit](https://developer.android.com/training/cars/testing/dhu) sprawdź zgodę i blokadę, oba motywy, powrót z nawigacji, adres bez współrzędnych i kilka paczek w jednym punkcie. Poleceniem `restrict all` zasymuluj jazdę i sprawdź blokadę odbioru. Przywróć postój przez `restrict none`.
+- **Przy automacie** sprawdź odmowę dostępu do lokalizacji i odległość powyżej 100 m. Prawdziwe otwarcie testuj wyłącznie z własną paczką po zaparkowaniu przy właściwym automacie.
+
+## Kompilacja i Google Play
+
+Kompilacje debug i release domyślnie zawierają Android Auto. Aby je wyłączyć, ustaw `ANDROID_AUTO=false` w środowisku Gradle lub w zmiennych GitHub Actions i zbuduj nową wersję. Projekcja z telefonu wymaga Car App API 5 lub nowszego. Ekran samochodu wyświetla mapę i ogranicza liczbę pozycji. Pakiet nie obejmuje osobnej aplikacji Android Automotive OS.
+
+Udostępnij podpisany AAB na [ścieżce wewnętrznej](../store/google/README.md#5-uzupełnij-kartę-i-włącz-automatyzację). [Google Play](https://developer.android.com/training/cars/distribute?hl=pl) automatycznie dodaje Android Auto po aktywacji wydania z obsługą tej funkcji na dowolnej ścieżce. Sprawdź **Ustawienia zaawansowane → Formaty** w Play Console. Android Auto zniknie stamtąd po zastąpieniu wszystkich aktywnych pakietów, które deklarują jego obsługę.
+
+Google pomija weryfikację Android Auto w testach wewnętrznych. W testach zamkniętych wynik weryfikacji nie blokuje wydania. W testach otwartych i na produkcji wymagana jest akceptacja Google. Przed wysyłką sprawdź [wymagania dla punktów zainteresowania (POI)](https://developer.android.com/training/cars/apps/poi), [kryteria jakości](https://developer.android.com/docs/quality-guidelines/car-app-quality) i [instrukcję dla recenzenta](../store/google/DECLARATIONS.md#android-auto).

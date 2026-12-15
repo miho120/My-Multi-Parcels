@@ -38,7 +38,7 @@ Skrypt weryfikuje sumy SHA-256 pobieranych narzędzi. Biblioteki umieszcza w ign
 - Historia używa słownika statusów w języku aplikacji, także dla wcześniej zapisanych paczek. Dotknij wiersza ze strzałką, aby przeczytać oryginalny komunikat przewoźnika.
 - Pro jest subskrypcją Google Play. Uprawnienie jest odtwarzane na podstawie zakupów bieżącego konta Google. Zakupy z App Store pozostają przypisane do konta Apple. Aplikacja nie ma serwera do wiązania tożsamości Google z Apple.
 - Dziennik synchronizacji pomaga znaleźć problemy konkretnego konta. Po publikacji raporty awarii, zawieszeń i kondycji aplikacji są dostępne bez dodatkowego SDK w **Play Console → Android vitals**. Statystyki instalacji pochodzą z Play Console.
-- [Android Auto](ANDROID_AUTO.md) jest opcjonalnym wariantem obsługującym punkty odbioru i nawigację. Przed włączeniem dystrybucji tego wariantu zweryfikuj wymagania kategorii POI w Google.
+- [Android Auto](ANDROID_AUTO.md) jest domyślnie częścią aplikacji. Włącz **Ustawienia → Lista paczek → Android Auto**, aby zobaczyć punkty odbioru, uruchomić nawigację i na postoju otworzyć obsługiwaną skrytkę InPost lub DHL.
 
 ## Testy i wydanie
 

@@ -68,7 +68,7 @@ jobs:
       signed: ${{ steps.signing.outputs.signed }}
     env:
       PLAY_LICENSE_KEY: ${{ vars.PLAY_LICENSE_KEY || (github.ref == 'refs/heads/main' && secrets.PLAY_LICENSE_KEY) || '' }}
-      ANDROID_AUTO: ${{ vars.ANDROID_AUTO }}
+      ANDROID_AUTO: ${{ vars.ANDROID_AUTO || 'true' }}
       ANDROID_VERSION_CODE: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v5
@@ -97,6 +97,8 @@ jobs:
           cd android
           ./gradlew --max-workers=3 testDebugUnitTest assembleDebug assembleDebugAndroidTest
           python3 native/verify_apk.py app/build/outputs/apk/debug/app-debug.apk
+          python3 ../ci/android/verify_auto.py app/build/outputs/apk/debug/app-debug.apk \
+            app/build/intermediates/packaged_manifests/debug/processDebugManifestForPackage/AndroidManifest.xml
       - uses: actions/upload-artifact@v4
         with:
           name: android-test
@@ -124,6 +126,8 @@ jobs:
           fi
           cd android
           ./gradlew --max-workers=3 bundleRelease
+          python3 ../ci/android/verify_auto.py app/build/outputs/bundle/release/app-release.aab \
+            app/build/intermediates/bundle_manifest/release/processApplicationManifestReleaseForBundle/AndroidManifest.xml
           if [[ -n "${ANDROID_UPLOAD_KEYSTORE:-}" ]]; then
             jarsigner -verify app/build/outputs/bundle/release/app-release.aab | grep -F 'jar verified'
           fi
