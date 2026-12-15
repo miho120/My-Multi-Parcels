@@ -69,13 +69,17 @@ public struct AllegroProvider: CookieLoginProvider {
         guard let url = FormEncoding.url(apiBase + path, query: query) else {
             throw CarrierError.unexpectedResponse(L("niepoprawny adres Allegro"))
         }
+        return .get(url, headers: headers(cookie: cookie, accept: "application/vnd.allegro.public.v\(version)+json"))
+    }
+
+    static func headers(cookie: String, accept: String) -> HTTPHeaders {
         var headers = HTTPHeaders()
         headers.add("Cookie", "\(cookieName)=\(cookie)")
-        headers.add("Accept", "application/vnd.allegro.public.v\(version)+json")
+        headers.add("Accept", accept)
         headers.add("Accept-Language", "pl-PL")
         headers.add("Referer", "https://allegro.pl/")
         headers.add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
-        return .get(url, headers: headers)
+        return headers
     }
 
     private static func requireSuccess(_ response: HTTPResponse) throws {
@@ -110,6 +114,10 @@ public struct AllegroProvider: CookieLoginProvider {
         try await fetchOrderPage(context).parcels
     }
 
+    private struct MissingOrderList: Error {
+        let counts: String
+    }
+
     public func fetchOrderPage(_ context: ProviderContext) async throws -> (parcels: [Parcel], isPartial: Bool) {
         guard let cookie = await context.secrets.value.cookies[Self.cookieName]?.nilIfBlank else {
             throw CarrierError.needsLogin(L("Zaloguj się do Allegro ponownie"))
@@ -118,7 +126,15 @@ public struct AllegroProvider: CookieLoginProvider {
             ("filter", "all"), ("limit", String(Self.ordersLimit)), ("offset", "0"), ("sort", "orderdate"), ("order", "DESC"),
         ], cookie: cookie, context)
         try Self.requireSuccess(response)
-        let page = try Self.orders(from: response.json())
+        let payload = response.jsonOrNull
+        let page: (orders: [Order], isPartial: Bool)
+        do {
+            page = try Self.orders(from: payload)
+        } catch let missing as MissingOrderList {
+            // „Moje przesyłki” obejmują tylko aktywne paczki. Nie potwierdzają usunięcia zamówień.
+            let parcels = try await activePackages(context, cookie: cookie, orders: payload, counts: missing.counts)
+            return (parcels, true)
+        }
         let now = context.now()
         let orders = page.orders.filter { !Self.isStale($0, now: now) }
         // Różne grupy mogą zawierać ten sam identyfikator zamówienia z różnymi listami paczek.
@@ -231,17 +247,37 @@ public struct AllegroProvider: CookieLoginProvider {
 
     /// Spłaszcza odpowiedź `myorders`: grupa to jeden koszyk, a każde zamówienie w niej ma własnego sprzedawcę,
     /// dostawę i status.
-    static func orders(from payload: JSONValue) throws -> (orders: [Order], isPartial: Bool) {
+    private static func orders(from payload: JSONValue) throws -> (orders: [Order], isPartial: Bool) {
+        // Allegro może zwrócić widok gościa z HTTP 200, nawet z pustą tablicą zamówień.
+        if payload["viewMode"].text?.uppercased() == "ANONYMOUS" {
+            throw CarrierError.needsLogin(L("Sesja Allegro wygasła — zaloguj się ponownie"))
+        }
         var result: [Order] = []
         var groups: [JSONValue] = []
         var invalidLists = 0, invalidGroups = 0, invalidItems = 0
         // Rozpoznajemy tylko listy zamówień, nigdy dowolne obiekty z polem id.
         // Osobne sekcje profili mogą zawierać pustą listę obok wypełnionej.
         var sections = ["private", "business"].compactMap { payload.object?[$0] }
+        for key in ["data", "result"] {
+            let wrapper = payload[key]
+            if !wrapper.first("orderGroups", "myorders", "myOrders").isNull {
+                sections.append(wrapper)
+            }
+        }
+        if case .array(let rows) = payload["orders"] {
+            let purchases = rows.filter { $0["delivery"].object != nil || !$0["offers"].array.isEmpty }
+            if !purchases.isEmpty {
+                groups.append(.object(["myorders": .array(purchases)]))
+                invalidItems += rows.count - purchases.count
+            }
+        }
         if sections.isEmpty || payload.object?["orderGroups"] != nil || !payload.first("myorders", "myOrders").isNull {
             sections.append(payload)
         }
         for section in sections {
+            if section["viewMode"].text?.uppercased() == "ANONYMOUS" {
+                throw CarrierError.needsLogin(L("Sesja Allegro wygasła — zaloguj się ponownie"))
+            }
             let flat = section.first("myorders", "myOrders")
             if !flat.isNull { groups.append(section) }
             if case .array(let entries) = section["orderGroups"] {
@@ -307,10 +343,12 @@ public struct AllegroProvider: CookieLoginProvider {
                 ))
             }
         }
+        if groups.isEmpty, Self.orderTotal(payload) == .positive, invalidLists == 0 { invalidLists = 1 }
         let isPartial = invalidLists + invalidGroups + invalidItems > 0
         if isPartial && result.isEmpty {
             // Tylko liczniki. Nazwy pól spoza schematu i wartości mogą zawierać dane użytkownika.
             let counts = " [lists=\(invalidLists), groups=\(invalidGroups), items=\(invalidItems)]"
+            if invalidLists > 0 { throw MissingOrderList(counts: counts) }
             throw CarrierError.unexpectedResponse(L("lista zamówień Allegro ma nieznany kształt") + counts)
         }
         return (result, isPartial)
