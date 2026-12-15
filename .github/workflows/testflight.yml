@@ -1,10 +1,8 @@
 name: TestFlight
 
-# Archiwum, podpis i wysyłka do TestFlight. Runner macOS w prywatnym repozytorium zużywa minuty ×10
-# (jeden przebieg to ok. 5–8 minut), dlatego wysyłka startuje tylko:
-#  - ręcznie (Actions → TestFlight → Run workflow); tryb „check” kończy się na teście wstępnym (sam Linux),
-#    tryb „crashes” tylko czyta zapisy awarii przesłane z TestFlight (też sam Linux),
-#  - po pushu do main, gdy komunikat commita zawiera [testflight].
+# Zmiany aplikacji na main trafiają automatycznie do wewnętrznego TestFlight.
+# [testflight] pozwala wymusić wysyłkę także bez zmian w aplikacji.
+# Tylko jawnie wybrany tryb sklepu przygotowuje szkic. Wydawca wysyła go do recenzji ręcznie.
 # Konfiguracja (klucz API App Store Connect, sekrety): README → „TestFlight z CI”.
 on:
   workflow_dispatch:
@@ -26,15 +24,30 @@ permissions:
   actions: read
 
 jobs:
+  plan:
+    name: Wybór trybu TestFlight
+    if: github.event_name == 'push' || inputs.mode != 'crashes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # Porównujemy cały push, także gdy obejmuje kilka commitów.
+          fetch-depth: 0
+          persist-credentials: false
+      - id: plan
+        run: python3 ci/ios/testflight_plan.py >> "$GITHUB_OUTPUT"
+
   preflight:
     # Tani test przed runnerem macOS: sekrety, klucz, rekord aplikacji i próba generalna podpisu
     # (certyfikat + profile przez API Apple → kontrola uprawnień → usunięcie profili z próby).
     # Certyfikat dystrybucyjny jest trwały: to zadanie tworzy go raz i zapisuje w gałęzi ci-signing
     # (klucz prywatny zaszyfrowany hasłem z sekretu ASC_KEY_P8). Stąd prawo zapisu — tylko tutaj.
     name: Test wstępny
-    if: >-
-      (github.event_name == 'workflow_dispatch' && inputs.mode != 'crashes') ||
-      contains(github.event.head_commit.message, '[testflight]')
+    needs: plan
+    if: contains(fromJSON('["check","testing","update","all","refresh"]'), needs.plan.outputs.mode)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -60,14 +73,14 @@ jobs:
 
   upload:
     name: Archiwum i wysyłka (Xcode ${{ inputs.use_macos_26 && '26' || '27' }})
-    needs: preflight
+    needs: [plan, preflight]
     outputs:
       build: ${{ steps.archive.outputs.build }}
       version: ${{ steps.archive.outputs.version }}
-    if: github.event_name != 'workflow_dispatch' || inputs.mode == 'upload' || (inputs.mode == 'store' && github.ref == 'refs/heads/main')
+    if: contains(fromJSON('["testing","update","all","refresh"]'), needs.plan.outputs.mode)
     runs-on: ${{ inputs.use_macos_26 && 'macos-26-intel' || 'xcode-27' }}
     timeout-minutes: 30
-    # Na poziomie zadania: zwykłe commity (pominięte przebiegi) nie wchodzą w kolejkę i niczego nie anulują.
+    # Trwająca wysyłka kończy się również po kolejnym pushu.
     concurrency:
       group: testflight-upload
       cancel-in-progress: false
@@ -84,7 +97,7 @@ jobs:
           APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
           APP_GROUP_ID: ${{ vars.APP_GROUP_ID }}
           SIGNING_STORE: read
-          STORE_BUILD: ${{ inputs.mode == 'store' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[distribution]')) }}
+          STORE_BUILD: ${{ contains(fromJSON('["update","all","refresh"]'), needs.plan.outputs.mode) }}
       # Pełne logi Xcode i wysyłki (w logu zadania widać tylko końcówki); gdy zawiodła dopiero wysyłka — także .ipa.
       - name: Logi nieudanego przebiegu
         if: failure()
@@ -122,11 +135,11 @@ jobs:
           APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
 
   distribution:
-    needs: upload
-    if: inputs.mode == 'store' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[distribution]'))
+    needs: [plan, upload]
+    if: github.ref == 'refs/heads/main' && needs.plan.outputs.mode != ''
     uses: ./.github/workflows/distribution.yml
     with:
-      scope: ${{ inputs.mode == 'store' && 'update' || (contains(github.event.head_commit.message, '[refresh]') && 'refresh' || 'all') }}
+      scope: ${{ needs.plan.outputs.mode }}
       version: ${{ needs.upload.outputs.version }}
       build: ${{ needs.upload.outputs.build }}
     secrets: inherit

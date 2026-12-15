@@ -290,14 +290,16 @@ Wymagane płatne konto Apple Developer.
    | `APPLE_TEAM_ID` | Team ID z kroku 5 |
 
    Wartości wpisuj tylko tam — nie wklejaj ich do czatu, zgłoszeń ani commitów.
-7. **Wysyłka**: *Actions → TestFlight → Run workflow* (gałąź `main`) — działa też z aplikacji GitHub w telefonie.
-   Druga droga: commit na `main` z `[testflight]` w komunikacie. Po ok. 10 minutach build jest w App Store
-   Connect, po kolejnych 5–15 minutach przetwarzania — w TestFlight. Tryb `check` w *Run workflow* wykonuje
-   sam test wstępny: sprawdza konfigurację konta bez zużywania minut macOS i pokazuje ostatni wysłany build
-   razem ze stanem (przetwarzany / gotowy w TestFlight).
+7. **Wysyłka do TestFlight jest automatyczna** po zmianach na `main` w aplikacji iOS, widżecie,
+   źródłach pakietu ParcelKit, zasobach, tłumaczeniach lub historii wersji. Zmiany dotyczące wyłącznie
+   Androida, dokumentacji lub testów pakietu pomijają wysyłkę. Aby powtórzyć ją ręcznie, wybierz
+   *Actions → TestFlight → Run workflow → upload* albo użyj znacznika `[testflight]` w commicie na `main`.
+   Tryb `check` sprawdza konfigurację i stan ostatniej kompilacji bez uruchamiania macOS.
 8. **Testerzy**: App Store Connect → aplikacja → *TestFlight → Internal Testing → +* → utwórz grupę, dodaj siebie
    i włącz automatyczną dystrybucję. Na iPhonie zainstaluj TestFlight i przyjmij zaproszenie; kolejne buildy
-   pojawią się same.
+  pojawią się same. Po wysyłce CI czeka do 30 minut na przetworzenie konkretnego numeru przez Apple,
+  sprawdza stan testów i uzupełnia puste instrukcje. Jeśli Apple potrzebuje więcej czasu, ponów
+  wyłącznie *App Store Connect (szkic) → testing* z tym samym numerem wersji i kompilacji.
 
 Własny identyfikator aplikacji? Ustaw **zmienne** repozytorium (*Settings → Secrets and variables → Actions →
 Variables*): `APP_BUNDLE_ID` i `APP_GROUP_ID` (np. `pl.twojanazwa.MyMultiParcels`

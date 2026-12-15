@@ -168,9 +168,12 @@ Nie zmienia grup testerów, nie wysyła zaproszeń ani nie zgłasza kompilacji d
 
 ### Pełna konfiguracja
 
-Po scaleniu do `main` z oboma znacznikami `[testflight] [distribution]` workflow TestFlight przekazuje
-wersję i numer dokładnie tego archiwum do workflow **App Store Connect (szkic)**. Samo `[testflight]`
-wciąż służy wyłącznie testerom. Przy ponowieniu dla istniejącego builda wybierz w Actions workflow
+Po zmianach aplikacji iOS na `main` workflow TestFlight automatycznie wysyła kompilację do testów
+wewnętrznych. Zakres `testing` sprawdza jej dostępność i uzupełnia instrukcje dla testerów.
+Zgłoszenie do recenzji i wydanie produkcyjne pozostają ręczne.
+
+Oba znaczniki `[testflight] [distribution]` w commicie na `main` przygotowują również szkic w sklepie.
+Samo `[testflight]` wymusza testy nawet przy braku zmian w aplikacji. Przy ponowieniu dla istniejącego builda wybierz w Actions workflow
 szkicu, wersję, numer builda i zakres. `review` przypisuje build po uzyskaniu stanu VALID,
 `subscriptions` ustawia polskie plany, `listing` wysyła materiały, `draft` dodaje gotowe pozycje
 do szkicu, a `all` wykonuje całość. Dodatkowy znacznik `[refresh]` uruchamia zakres `refresh`,

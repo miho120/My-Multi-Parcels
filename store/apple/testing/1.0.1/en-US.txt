@@ -1,3 +1,5 @@
+In demo mode, open the Empik parcel with a failed delivery attempt. Tap “Issue resolved”. Check that the parcel leaves the group requiring attention and the carrier’s event stays in the history. Tap “Undo resolution” to bring back the warning.
+
 For a home delivery with a phone number supplied by the carrier, try “Call courier” in the parcel details and expanded notification. You can cancel before calling. Check that the button disappears after delivery.
 
 After updating an app where you finished onboarding, open the parcel list. “What’s new” should appear once. Reopen it in Settings to see all releases. On a clean install or a subsequent build of the same version, check that it stays closed.

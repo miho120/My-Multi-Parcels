@@ -1,3 +1,5 @@
+W trybie demonstracyjnym otwórz paczkę z Empiku z nieudaną próbą doręczenia. Wybierz „Problem rozwiązany”. Sprawdź, czy paczka znika z grupy „Wymaga uwagi”, a wpis przewoźnika pozostaje w historii. Wybierz „Cofnij rozwiązanie” i sprawdź, czy ostrzeżenie wróciło.
+
 Jeśli czekasz na kuriera i przewoźnik podał jego numer, sprawdź „Zadzwoń do kuriera” w szczegółach paczki i w rozwiniętym powiadomieniu. Możesz anulować połączenie. Po doręczeniu sprawdź, czy przycisk zniknął.
 
 Po aktualizacji aplikacji z ukończonym samouczkiem wejdź na listę paczek. „Co nowego” powinno pojawić się tylko raz. W ustawieniach otwórz pełną historię. Po świeżej instalacji oraz w kolejnej kompilacji tej samej wersji sprawdź, czy nowości pozostają zamknięte.
