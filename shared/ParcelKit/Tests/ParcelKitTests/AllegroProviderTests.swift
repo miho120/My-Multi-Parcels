@@ -311,15 +311,58 @@ private func stubOrders(_ transport: FakeTransport) {
         #expect(count > 0 && count <= AllegroProvider.detailConcurrency)
     }
 
+    @Test func emptyPrivateListDoesNotHideRecentBusinessOrder() async throws {
+        let transport = FakeTransport()
+        transport.on("GET", ordersPath, body: """
+        {"private":{"orderGroups":[]},"business":{"orderGroups":[{"myOrders":[
+          {"hiddenInMyOrders":true},{"id":"company","orderDate":"2027-01-13T08:00:00Z","delivery":{"status":"NEW"}}
+        ]}]}}
+        """)
+        transport.on("GET", "/myorders/company", body: """
+        {"myOrders":[{"id":"company","timelines":[{"waybillId":"BOX1","status":"IN_TRANSIT"}]}]}
+        """)
+        let page = try await provider.fetchOrderPage(makeContext(transport, secrets: secrets(), now: now))
+        #expect(!page.isPartial)
+        #expect(page.parcels.map(\.trackingNumber) == ["BOX1"])
+        #expect(page.parcels.first?.status == .inTransit)
+        #expect(transport.requests(containing: "/myorders/").count == 1)
+    }
+
+    @Test func skipsBrokenItemsWithoutDiscardingTheRestOfTheirGroup() async throws {
+        let transport = FakeTransport()
+        transport.on("GET", ordersPath, body: """
+        {"orderGroups":[{"myorders":[{"id":false},{"id":" "},{"id":"ok"},{}]},{"orders":[{"id":123}]}]}
+        """)
+        let page = try await provider.fetchOrderPage(makeContext(transport, secrets: secrets(), now: now))
+        #expect(page.isPartial)
+        #expect(page.parcels.map(\.id) == ["allegro:order-OK", "allegro:order-123"])
+        #expect(transport.requests(containing: "/myorders/").count == 2)
+    }
+
+    @Test func unreadablePageReportsCountsWithoutAccountDetails() async throws {
+        let transport = FakeTransport()
+        transport.on("GET", ordersPath, body: """
+        {"private":{"orderGroups":[]},"business":{"orderGroups":[{},{"myorders":[{"offer":"secret"}]}]}}
+        """)
+        let error = CarrierError.unexpectedResponse("lista zamówień Allegro ma nieznany kształt [lists=0, groups=1, items=1]")
+        await #expect(throws: error) {
+            try await provider.fetchParcels(makeContext(transport, secrets: secrets(), now: now))
+        }
+        #expect(transport.requests(containing: "/myorders/").isEmpty)
+    }
+
     @Test func missingOrdersAreNotAnEmptyAccount() async throws {
         let transport = FakeTransport()
         let context = makeContext(transport, secrets: secrets(), now: now)
-        for malformed in ["{}", #"{"orderGroups":[{}]}"#, #"{"orderGroups":[{"myorders":[{}]}]}"#] {
+        for malformed in ["{}", #"{"orderGroups":[{}]}"#, #"{"orderGroups":[{"myorders":[{}]}]}"#,
+                          #"{"private":{"orderGroups":[]},"business":null}"#] {
             transport.on("GET", ordersPath, body: malformed)
             await #expect(throws: CarrierError.self) { try await provider.fetchParcels(context) }
         }
         transport.on("GET", ordersPath, body: #"{"orderGroups":[]}"#)
         #expect(try await provider.fetchParcels(context).isEmpty)
+        transport.on("GET", ordersPath, body: #"{"orderGroups":[],"myorders":[{"id":"flat"}]}"#)
+        #expect(try await provider.fetchParcels(context).map(\.trackingNumber) == ["flat"])
     }
 
     @Test func expiredSessionNeedsLogin() async {
