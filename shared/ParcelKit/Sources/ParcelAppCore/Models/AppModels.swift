@@ -31,7 +31,13 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
     /// Lokalne oznaczenie odbioru. Status w `parcel` nadal pochodzi od przewoźnika.
     public var markedPickedUpAt: Date?
     /// Potwierdzenie bieżącego problemu na tym urządzeniu. Nie zmienia danych przewoźnika.
-    var resolvedProblemAt: Date?
+    var resolvedProblemAt: Date? {
+        didSet {
+            if isProblemResolved { stageBeforeProblem = lastActiveStage }
+        }
+    }
+    /// Ostatni znany etap, gdy przewoźnik przysyła sam status bez pełnej historii.
+    private var stageBeforeProblem: ActiveStage?
     /// Kod z obrazu wybranego na tym urządzeniu, poza danymi otrzymanymi od przewoźnika.
     var importedPickupQR: String?
 
@@ -139,6 +145,53 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
         !isFinished && parcel.status == .exception && resolvedProblemAt != nil
     }
 
+    private struct ActiveStage: Codable, Hashable, Sendable {
+        let status: ParcelStatus
+        let date: Date?
+
+        init?(_ status: ParcelStatus, at date: Date?) {
+            guard !status.isTerminal, status != .unknown, status != .exception else { return nil }
+            self.status = status
+            self.date = date
+        }
+    }
+
+    /// Zdarzenia są zapisane od najnowszego. Niektóre starsze wpisy mają tylko opis.
+    private var lastActiveStage: ActiveStage? {
+        for event in parcel.events {
+            var status = event.status ?? .unknown
+            if status == .unknown {
+                status = StatusNormalizer.normalize(event.code, carrier: parcel.carrier)
+                if status == .unknown { status = StatusNormalizer.generic(event.title) }
+            }
+            guard let stage = ActiveStage(status, at: event.date) else { continue }
+            if let saved = stageBeforeProblem, let date = saved.date, date > (event.date ?? .distantPast) {
+                return saved
+            }
+            return stage
+        }
+        if let stageBeforeProblem { return stageBeforeProblem }
+        // Sam wpis o problemie może wypełnić shippedAt przy parsowaniu historii.
+        // Nie wyprowadzamy z niego domniemanego nadania.
+        if let shipped = parcel.shippedAt, shipped < (parcel.statusChangedAt ?? .distantPast) {
+            return ActiveStage(.inTransit, at: shipped)
+        }
+        return nil
+    }
+
+    /// Tylko do wyświetlania i udostępniania. Synchronizacja, uprawnienia do odbioru
+    /// i cofnięcie rozwiązania nadal opierają się na oryginalnym odczycie.
+    public var displayParcel: Parcel {
+        guard isProblemResolved else { return parcel }
+        var result = parcel
+        let stage = lastActiveStage
+        result.status = stage?.status ?? .unknown
+        result.statusChangedAt = stage?.date
+        result.rawStatus = nil
+        result.statusText = nil
+        return result
+    }
+
     /// Kolejna próba doręczenia może mieć ten sam kod. Samo odświeżenie listy,
     /// brak szczegółów w skróconej odpowiedzi lub pobranie starszej historii nie wystarczą.
     private func hasNewProblem(since previous: Parcel, resolvedAt: Date) -> Bool {
@@ -165,6 +218,15 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
     /// Opóźniony odczyt może pokazać wcześniejszy etap przesyłki. Oznaczenie znika dopiero po
     /// rozstrzygnięciu przez przewoźnika albo przy ponownym wykorzystaniu numeru.
     mutating func reconcileLocalMarks(previous: Parcel) {
+        if parcel.status != .exception || isFinished {
+            stageBeforeProblem = nil
+        } else {
+            if let stage = ActiveStage(previous.status, at: previous.statusChangedAt) {
+                stageBeforeProblem = stage
+            }
+            // Kolejny odczyt może już zawierać tylko wpis o problemie.
+            stageBeforeProblem = lastActiveStage
+        }
         if let resolvedProblemAt, !isProblemResolved || hasNewProblem(since: previous, resolvedAt: resolvedProblemAt) {
             self.resolvedProblemAt = nil
         }

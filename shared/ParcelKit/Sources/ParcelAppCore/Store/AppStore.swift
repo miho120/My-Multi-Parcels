@@ -692,7 +692,7 @@ public final class AppStore {
     /// Stan paczki do przekazania innej osobie (AirDrop, komunikator, SMS, kod QR).
     public func sharedParcel(_ id: String, options: ParcelShareOptions = ParcelShareOptions()) -> SharedParcel? {
         guard let record = tracked(id), !record.isPickupPending else { return nil }
-        let parcel = record.parcel
+        let parcel = record.displayParcel
         let name = overridesByID[id]?.customName?.nilIfBlank ?? parcel.carrierTitle?.nilIfBlank
         // Numer telefonu, do którego paczka jest przypisana u udostępniającego; cudzego numeru nie przekazujemy dalej.
         let phone = options.includesPhone ? profiles(for: record).first?.phone : nil

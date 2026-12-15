@@ -117,6 +117,7 @@ class ParcelUiTest {
         val resolve = hasText(t("Problem rozwiązany", "Issue resolved")) and hasClickAction()
         val undo = hasText(t("Cofnij rozwiązanie", "Undo resolution")) and hasClickAction()
         fun parcel() = vm.snapshot.objects("parcels").first { it.optString("id") == id }
+        val original = parcel().getString("statusText")
         val history = parcel().objects("timeline").map { it.getString("title") }
         ui.onNodeWithTag("parcelList").performScrollToNode(hasTestTag("parcel-$id"))
         ui.onNodeWithTag("parcel-$id").performClick()
@@ -124,12 +125,18 @@ class ParcelUiTest {
         ui.onNode(resolve).performScrollTo().assertIsDisplayed().performClick()
         ui.waitUntil(15_000) { !vm.busy && parcel().optBoolean("isProblemResolved") }
         ui.awaitNode(undo and isEnabled())
-        assertEquals("exception", parcel().getString("status"))
+        assertEquals("outForDelivery", parcel().getString("status"))
+        assertEquals(2, parcel().getInt("stage"))
+        assertNotEquals(original, parcel().getString("statusText"))
+        assertNotEquals(t("Problem rozwiązany", "Issue resolved"), parcel().getString("statusText"))
+        ui.onNodeWithTag("detailStatus").assertTextEquals(parcel().getString("statusText"))
         assertFalse(parcel().optBoolean("isPickupPending"))
         assertEquals(history, parcel().objects("timeline").map { it.getString("title") })
         ui.onNode(undo).performScrollTo().assertIsDisplayed().performClick()
         ui.awaitNode(resolve and isEnabled())
         assertFalse(parcel().optBoolean("isProblemResolved"))
+        assertEquals("exception", parcel().getString("status"))
+        ui.onNodeWithTag("detailStatus").assertTextEquals(original)
     }
 
     @Test fun orlenQRRequiresConfirmationAndCanBeRemoved() {

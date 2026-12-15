@@ -48,7 +48,7 @@ struct ParcelRow: View {
         if row.isUnread { parts.append(L("Nowa zmiana")) }
         if row.isHidden { parts.append(L("Ukryta")) }
         if row.isManual { parts.append(L("Dodana ręcznie")) }
-        if row.isPickupPending || row.isProblemResolved {
+        if row.isPickupPending {
             parts.append(row.statusText)
             return parts.joined(separator: ", ")
         }
@@ -123,8 +123,7 @@ struct ParcelRow: View {
                         Image(systemName: "exclamationmark.triangle.fill")
                             .foregroundStyle(DS.red)
                     } else {
-                        StatusRing(status: row.status, direction: row.direction, size: 16,
-                                   isProblemResolved: row.isProblemResolved)
+                        StatusRing(status: row.status, direction: row.direction, size: 16)
                     }
                     Text(row.statusText)
                 }
@@ -218,8 +217,7 @@ struct ParcelRow: View {
                 Image(systemName: "exclamationmark.triangle.fill")
                     .foregroundStyle(DS.red)
             } else {
-                StatusRing(status: row.status, direction: row.direction, size: 15,
-                           isProblemResolved: row.isProblemResolved)
+                StatusRing(status: row.status, direction: row.direction, size: 15)
             }
             statusTexts
             Spacer(minLength: 6)

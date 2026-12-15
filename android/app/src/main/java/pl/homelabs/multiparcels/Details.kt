@@ -223,7 +223,7 @@ private fun DetailHeading(vm: ParcelViewModel, parcel: JSONObject) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             StatusGlyph(parcel)
-            Text(parcel.optString("statusText"), Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            Text(parcel.optString("statusText"), Modifier.testTag("detailStatus").semantics { liveRegion = LiveRegionMode.Polite },
                 style = MaterialTheme.typography.titleSmall)
         }
         ParcelTags(parcel)

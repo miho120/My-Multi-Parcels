@@ -145,11 +145,13 @@ public struct UPSWebNumberTracker: NumberTracker {
             if let own = milestoneStatus(milestone) {
                 stage = own
             }
-            guard let title = item["activityScan"].text?.nilIfBlank else { continue }
+            guard let title = item["activityScan"].text.map(MarkupEntities.decode)?.nilIfBlank else { continue }
             let code = item["actCode"].text?.nilIfBlank
             let described = textStatus(title)
             let status: ParcelStatus?
-            if let described, described == .exception || described == .returned || described == .readyForPickup {
+            if UPSTracking.confirmsTransit(title) {
+                status = .inTransit
+            } else if let described, described == .exception || described == .returned || described == .readyForPickup {
                 // Problem albo oczekiwanie w punkcie widać tylko w opisie — etap mówi wtedy „w drodze” albo „doręczono”.
                 status = described
             } else {
@@ -159,7 +161,7 @@ public struct UPSWebNumberTracker: NumberTracker {
                                         place: item["location"].text?.nilIfBlank, status: status))
         }
 
-        let statusText = detail["packageStatus"].text?.nilIfBlank
+        let statusText = detail["packageStatus"].text.map(MarkupEntities.decode)?.nilIfBlank
         let type = detail["packageStatusType"].text?.nilIfBlank
         guard !events.isEmpty || statusText != nil || type != nil else {
             // Nieznany numer: wpis z kodem błędu i bez danych. Wpis bez jednego i drugiego to zmieniony kształt.
@@ -188,7 +190,7 @@ public struct UPSWebNumberTracker: NumberTracker {
             status = .readyForPickup
         }
         parcel.status = status
-        TrackerSupport.applyHistory(events, to: &parcel)
+        UPSTracking.applyHistory(events, to: &parcel)
 
         if parcel.status == .delivered {
             if events.isEmpty {

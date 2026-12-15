@@ -225,7 +225,7 @@ public enum DetailBuilder {
     public static func make(tracked: TrackedParcel, override: ParcelOverride?, profiles: [PhoneProfile], settings: AppSettings,
                             canAutoTrack: Bool, now: Date, calendar: Calendar = .current,
                             sharedOrigin: SharedOrigin? = nil, places: PlaceBook = PlaceBook()) -> ParcelDetailModel {
-        let parcel = tracked.parcel
+        let parcel = tracked.displayParcel
         let formatter = DayFormatter(calendar: calendar)
         let input = ListInput(parcels: [], settings: settings, now: now, calendar: calendar)
         let hidden = override?.isHidden ?? false
@@ -317,8 +317,9 @@ public enum DetailBuilder {
         }
 
         // Paczka nadawana ma kod tylko do chwili nadania; kod odbioru odbiorcy nie jest dla nadawcy.
-        let showCode = outgoing ? parcel.status == .created
-                                : !row.isPickupPending && (parcel.status == .readyForPickup || parcel.status == .outForDelivery)
+        let carrierStatus = tracked.parcel.status
+        let showCode = outgoing ? carrierStatus == .created
+                                : !row.isPickupPending && (carrierStatus == .readyForPickup || carrierStatus == .outForDelivery)
         let imported = tracked.canUseOrlenApp && parcel.qrCode?.nilIfBlank == nil ? tracked.importedPickupQR : nil
         return ParcelDetailModel(
             id: tracked.id,
@@ -326,7 +327,7 @@ public enum DetailBuilder {
             direction: parcel.direction,
             title: row.title,
             hasCustomName: row.hasCustomName,
-            status: parcel.status,
+            status: row.status,
             statusText: row.statusText,
             stage: row.stage,
             summary: summary,
