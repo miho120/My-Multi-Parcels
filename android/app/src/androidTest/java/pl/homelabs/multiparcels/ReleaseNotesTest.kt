@@ -38,6 +38,28 @@ class ReleaseNotesTest {
         assertEquals(first.icon(0), first.copy(icons = listOf("unknown")).icon(0))
     }
 
+    @Test fun iconsAreCenteredBesideSingleAndMultilineNotes() {
+        prefs.edit().putBoolean("onboarded", true).putString(marker, "1.0").apply()
+        val release = latest.copy(items = listOf("Short", "First line\nSecond line\nThird line"))
+        val notes = ReleaseNotesState(prefs, release.version)
+        notes.accept(plan.copy(updates = listOf(release)))
+        ui.setContent {
+            MaterialTheme {
+                CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale = 1f)) {
+                    ReleaseHighlights(notes)
+                }
+            }
+        }
+        ui.awaitTag("releaseHighlights")
+        val icons = release.items.mapIndexed { position, item ->
+            val label = ui.onNodeWithText(item).performScrollTo().fetchSemanticsNode().boundsInRoot
+            val icon = ui.onNodeWithTag("releaseIcon-${release.version}-$position").fetchSemanticsNode().boundsInRoot
+            assertEquals(label.center.y, icon.center.y, 1f)
+            icon
+        }
+        assertEquals(icons[0].center.x, icons[1].center.x, 1f)
+    }
+
     @Test fun onlyUpdatesAreShownAndMarkedAfterBecomingVisible() {
         prefs.edit().putBoolean("onboarded", true).putString(marker, "1.0").apply()
         val notes = ReleaseNotesState(prefs, latest.version)

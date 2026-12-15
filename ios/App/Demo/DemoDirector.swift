@@ -303,7 +303,7 @@ enum DemoScreens {
         "settings-home-typing", "settings-home-picked", "settings-home-picked-quiet", "settings-home-cancelled",
         "settings-list", "settings-refresh",
         "settings-appearance", "settings-language", "settings-security", "settings-numbers", "settings-carplay",
-        "settings-data", "settings-about", "widgets", "api-keys", "diagnostics",
+        "settings-data", "settings-whats-new", "settings-about", "widgets", "api-keys", "diagnostics",
         "add", "add-filled", "add-sent",
         "share", "share-qr", "share-incoming", "list-shared", "lock",
         "onboarding", "onboarding-try", "onboarding-number", "onboarding-carriers", "onboarding-notifications",
