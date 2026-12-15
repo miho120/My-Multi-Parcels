@@ -159,6 +159,15 @@ Nie zmienia grup testerów, nie wysyła zaproszeń ani nie zgłasza kompilacji d
 
 ## Szkic do recenzji w App Store Connect
 
+### Aktualizacja opublikowanej aplikacji
+
+1. Uzupełnij `store/apple/listing/<język>/whats_new.txt` punktami z `shared/Releases/<wersja>.json`. Każdy punkt zaczyna się od `- `.
+2. Na gałęzi `main` uruchom **TestFlight** w trybie `store`. Archiwum będzie można przypisać do wersji w App Store. Zwykły tryb `upload` jest przeznaczony dla zespołu testów wewnętrznych.
+3. Workflow przygotuje szkic tej aktualizacji z ręcznym wydaniem, opisami zmian, danymi App Review i wskazaną kompilacją. Zachowa istniejące galerie, opisy aplikacji, ceny i subskrypcje. Jeśli Apple potrzebuje więcej czasu na przetworzenie pliku, uruchom **App Store Connect (szkic)** w zakresie `update` z numerami wersji i kompilacji z poprzedniego kroku.
+4. W App Store Connect sprawdź szkic i wybierz **Submit for Review**. Gdy Apple zatwierdzi wersję z ręcznym wydaniem, udostępnij ją przyciskiem **Release This Version**.
+
+### Pełna konfiguracja
+
 Po scaleniu do `main` z oboma znacznikami `[testflight] [distribution]` workflow TestFlight przekazuje
 wersję i numer dokładnie tego archiwum do workflow **App Store Connect (szkic)**. Samo `[testflight]`
 wciąż służy wyłącznie testerom. Przy ponowieniu dla istniejącego builda wybierz w Actions workflow

@@ -4,13 +4,18 @@
 import argparse
 from decimal import Decimal
 import os
+from pathlib import Path
+import re
 import sys
 import time
 
 import asc
-from listing import editable
-from store_api import StoreAPI, StoreError, resource
-from subscriptions import PRICE_NOTE, TERRITORY, path
+from listing import editable, EXPORT, metadata
+from store_api import StoreAPI, StoreError, ref, resource
+from subscriptions import PRICE_NOTE, TERRITORY, draft_items, path
+
+sys.path.insert(0, asc.ROOT)
+from tools import release_history, store
 
 PREVIOUS_NOTES = """Multi Parcels tracks parcels in Poland. No app account is required. Skip optional onboarding
 steps and use Parcels > + to track by number. Linking a carrier is optional and may require SMS.
@@ -40,11 +45,16 @@ def related(api, parent, name, params=None):
     return (response or {}).get("data")
 
 
-def review(api, app, version, report):
+def review(api, app, version, report, previous=None):
     detail = related(api, version, "appStoreReviewDetail")
     saved = detail["attributes"] if detail else {}
     beta = related(api, app, "betaAppReviewDetail", {"fields[betaAppReviewDetails]": ",".join(CONTACT)})
     fallback = beta["attributes"] if beta else {}
+    if previous and any(not (saved.get(k) or os.getenv(s) or fallback.get(k)) for k, s in CONTACT.items()):
+        prior = related(api, previous, "appStoreReviewDetail")
+        for key in CONTACT:
+            if prior and not fallback.get(key):
+                fallback[key] = prior["attributes"].get(key)
     attrs = {}
     if not saved.get("contactEmail"):
         attrs["contactEmail"] = "hello@home-labs.pl"
@@ -195,9 +205,100 @@ def attach(api, app, version, number, report):
     raise StoreError("Apple jeszcze nie potwierdziło przetworzenia builda " + number)
 
 
+def update_notes(number):
+    """Do not publish the previous release's notes by accident."""
+    root = Path(asc.ROOT)
+    if release_history.installed_versions(root)["ios"] != number:
+        raise StoreError("Wersja aktualizacji różni się od wersji projektu iOS.")
+    entry = release_history.read(root / "shared" / "Releases" / (number + ".json"))
+    if entry["version"] != number or "ios" not in entry["platforms"]:
+        raise StoreError("Brak historii zmian iOS dla wskazanej wersji.")
+    notes = {}
+    for language, locales in store.STORE_LOCALES.items():
+        expected = "\n".join("- " + item for item in entry["notes"][language])
+        if store.text_file(language, "whats_new.txt") != expected:
+            raise StoreError(f"Zaktualizuj opis zmian {language} przed wydaniem {number}.")
+        for locale in locales:
+            folder = EXPORT / "metadata" / locale
+            notes[locale] = metadata(folder, {"whatsNew": "release_notes"})["whatsNew"]
+    return notes
+
+
+def version_for_update(api, app, number):
+    versions = api.list(path(app) + "/appStoreVersions", {"filter[platform]": "IOS"})
+    live = [v for v in versions if v["attributes"]["appVersionState"] == "READY_FOR_DISTRIBUTION"]
+    if len(live) != 1 or release_history.number(number) <= release_history.number(live[0]["attributes"]["versionString"]):
+        raise StoreError("Wymagana jest aktualizacja nowsza od jednej publicznej wersji iOS.")
+    pending = [v for v in versions if v["attributes"]["appVersionState"] not in
+               {"READY_FOR_DISTRIBUTION", "REPLACED_WITH_NEW_VERSION"}]
+    if pending:
+        attrs = pending[0]["attributes"]
+        if (len(pending) != 1 or attrs["versionString"] != number or
+                attrs["appVersionState"] not in {"PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW"}):
+            raise StoreError("W App Store jest inne lub nieedytowalne wydanie. Zachowano je bez zmian.")
+        return pending[0], live[0]
+    version = api.create("appStoreVersions", {"platform": "IOS", "versionString": number,
+                         "releaseType": "MANUAL"}, app=app)
+    return version, live[0]
+
+
+def write_notes(api, version, previous, notes, report):
+    def locales(parent):
+        items = api.list(path(parent) + "/appStoreVersionLocalizations")
+        result = {item["attributes"]["locale"]: item for item in items}
+        if len(result) != len(items):
+            raise StoreError("Nie można jednoznacznie ustalić lokalizacji wydania.")
+        return result
+
+    before = locales(previous)
+    rows = locales(version)
+    if "pl" not in rows or not before.keys() <= rows.keys() <= notes.keys():
+        raise StoreError("Sprawdź lokalizacje odziedziczone z poprzedniego wydania.")
+    for locale, row in rows.items():
+        text = row["attributes"].get("whatsNew")
+        if text and text != notes[locale] and text != before.get(locale, {}).get("attributes", {}).get("whatsNew"):
+            raise StoreError(f"Zachowano ręczny opis zmian dla {locale}.")
+    for locale, row in rows.items():
+        if row["attributes"].get("whatsNew") != notes[locale]:
+            api.patch(row, {"whatsNew": notes[locale]})
+    saved = locales(version)
+    if saved.keys() != rows.keys() or any(v["attributes"].get("whatsNew") != notes[k] for k, v in saved.items()):
+        raise StoreError("Apple nie potwierdziło wszystkich opisów zmian.")
+    report.info(f"Potwierdzono opisy zmian w {len(saved)} lokalizacjach.")
+
+
+def prepare_update(api, app, number, build, report):
+    if not re.fullmatch(r"[0-9]+", build):
+        raise StoreError("Nieprawidłowy numer kompilacji.")
+    notes = update_notes(number)
+    version, previous = version_for_update(api, app, number)
+    report.info(f"iOS {number} - {version['attributes']['appVersionState']}")
+    attach(api, app, version, build, report)
+    write_notes(api, version, previous, notes, report)
+    review(api, app, version, report, previous)
+    if report.errors:
+        return 1
+    if not version["attributes"].get("copyright"):
+        copyright_text = os.getenv("APP_COPYRIGHT") or previous["attributes"].get("copyright") or "2026 Home Labs"
+        api.patch(version, {"copyright": copyright_text})
+    selected = related(api, version, "build")
+    if not selected or selected["attributes"]["version"] != build or selected["attributes"]["processingState"] != "VALID":
+        raise StoreError("Przypisana kompilacja zmieniła się przed przygotowaniem szkicu.")
+    submission = draft_items(api, app, [version])
+    items = api.list(path(submission) + "/items", {"include": "appStoreVersion"})
+    active = [item for item in items if item["attributes"]["state"] != "REMOVED"]
+    if (len(active) != 1 or active[0]["relationships"].get("appStoreVersion", {}).get("data") != ref(version)
+            or active[0]["attributes"]["state"] != "READY_FOR_REVIEW"):
+        raise StoreError("Nie potwierdzono pojedynczej wersji w szkicu App Review.")
+    report.notice(f"iOS {number} ({build}) - READY_FOR_REVIEW. Wersja pozostaje w szkicu.")
+    return 0
+
+
 def prepare(api, args, report):
     app = api.app(asc.identifiers(os.environ)[0])
     report.notice(f"https://appstoreconnect.apple.com/apps/{app['id']}/distribution/ios/version/inflight")
+    if args.update:
+        return prepare_update(api, app, args.version, args.build, report)
     info, version, update = editable(api, app, args.version)
     steps = [("Kategorie", lambda: categories(api, info)), ("Wiek", lambda: age_rating(api, info)),
              ("Recenzja", lambda: review(api, app, version, report))]
@@ -219,6 +320,7 @@ def prepare(api, args, report):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", required=True)
+    parser.add_argument("--update", action="store_true", help="Przygotuj tylko szkic aktualizacji istniejącej aplikacji.")
     parser.add_argument("--build", required=True)
     args = parser.parse_args()
     try:

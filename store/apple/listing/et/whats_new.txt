@@ -1,2 +1,4 @@
-- Märgi seadetes kaardile koht, näiteks kodu või töökoht, ja anna sellele nimi. Kohale jõudes saad meeldetuletuse, kui mõni pakk ootab väljavõtmist.
-- Tasuta saad ühe telefoninumbri, kuni kolm vedajakontot, meeldetuletused väljastuskohtade juures ja ühe salvestatud koha. Pro lisab numbreid, kontosid ja sinu valitud nimedega kohti.
+- Märkige pakk kättesaaduks, et peatada meeldetuletused juba enne seda, kui vedaja paki olekut uuendab.
+- Paki lisamiseks skannige sildil olev vöötkood. ORLENi paki kättesaamise QR-koodi saate lisada kuvatõmmiselt.
+- Lülitage pakkide loendi seadetes sisse saaja nime kuvamine, et näha, kellele pakk on mõeldud.
+- Kui vedaja annab telefoninumbri, saate kullerile helistada otse teavitusest.

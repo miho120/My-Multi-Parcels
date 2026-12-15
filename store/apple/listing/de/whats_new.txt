@@ -1,2 +1,4 @@
-- Markiere in den Einstellungen einen Ort wie dein Zuhause oder Büro auf der Karte und gib ihm einen Namen. Bei deiner Ankunft erinnert dich die App an Pakete, die zur Abholung bereitliegen.
-- Kostenlos sind eine Telefonnummer, bis zu drei Paketdienstkonten, Erinnerungen an Abholstellen und ein gespeicherter Ort. Pro bietet weitere Nummern, Konten und benannte Orte.
+- Markiere ein Paket als abgeholt, um Erinnerungen zu stoppen, bevor der Paketdienst den Status aktualisiert.
+- Scanne den Barcode auf dem Etikett, um ein Paket hinzuzufügen. Den QR-Code zur Abholung bei ORLEN kannst du aus einem Screenshot übernehmen.
+- Aktiviere in den Einstellungen der Paketliste „Paketempfänger anzeigen“, um zu sehen, für wen das Paket ist.
+- Wenn der Paketdienst die Nummer angibt, kannst du den Kurier direkt aus der Mitteilung anrufen.

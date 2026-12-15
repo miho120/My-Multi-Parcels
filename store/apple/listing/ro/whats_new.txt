@@ -1,2 +1,4 @@
-- În configurări, marcați un loc pe hartă, precum casa sau serviciul, și dați-i un nume. La sosire primiți un memento dacă aveți colete de ridicat.
-- Gratuit aveți un număr de telefon, până la trei conturi de curier, mementouri la punctele de ridicare și un loc salvat. Pro adaugă numere, conturi și locuri cu nume personalizate.
+- Marcați coletul ca ridicat pentru a opri mementourile înainte ca transportatorul să actualizeze starea coletului.
+- Scanați codul de bare de pe etichetă pentru a adăuga un colet. Adăugați codul QR de ridicare ORLEN dintr-o captură de ecran.
+- Activați afișarea destinatarului în setările listei de colete ca să vedeți pentru cine este fiecare colet.
+- Dacă transportatorul oferă numărul de telefon, puteți suna curierul direct din notificare.

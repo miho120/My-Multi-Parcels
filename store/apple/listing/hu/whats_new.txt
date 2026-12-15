@@ -1,2 +1,4 @@
-- A beállításokban jelöljön meg egy helyet a térképen, például otthonát vagy munkahelyét, és nevezze el. Érkezéskor emlékeztetőt kap, ha csomag vár átvételre.
-- Ingyenesen egy telefonszám, legfeljebb három futárfiók, átvételi pontokhoz kötött emlékeztetők és egy mentett hely érhető el. A Pro további számokat, fiókokat és saját névvel ellátott helyeket kínál.
+- Jelölje átvettként a csomagot, hogy az emlékeztetők már azelőtt leálljanak, hogy a futárcég frissítené az állapotot.
+- Csomag hozzáadásához olvassa be a címkén lévő vonalkódot. Az ORLEN átvételi QR-kódját képernyőképről is hozzáadhatja.
+- A csomaglista beállításaiban kapcsolja be a címzettek megjelenítését, hogy lássa, kinek érkezett a csomag.
+- Ha a futárcég megadja a telefonszámot, közvetlenül az értesítésből hívhatja a futárt.

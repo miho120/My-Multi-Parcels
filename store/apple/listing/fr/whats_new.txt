@@ -1,2 +1,4 @@
-- Dans les réglages, indiquez un lieu sur la carte, par exemple votre domicile ou votre bureau, et nommez-le. À votre arrivée, un rappel vous signale les colis à retirer.
-- La version gratuite inclut un numéro de téléphone, jusqu’à trois comptes transporteur, les rappels aux points de retrait et un lieu enregistré. Pro ajoute des numéros, des comptes et des lieux personnalisés.
+- Marquez un colis comme retiré pour arrêter les rappels avant que le transporteur ne mette son statut à jour.
+- Scannez le code-barres de l’étiquette pour ajouter un colis. Importez le code QR de retrait ORLEN depuis une capture d’écran.
+- Dans les réglages de la liste des colis, activez l’affichage du destinataire pour savoir à qui est destiné chaque colis.
+- Si le transporteur fournit le numéro, vous pouvez appeler le livreur depuis la notification.

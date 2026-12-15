@@ -29,6 +29,73 @@ class ReleaseTests(unittest.TestCase):
         self.output = io.StringIO()
         self.report = r.asc.Report(self.output)
 
+    def test_update_creates_only_a_manual_version_or_reuses_the_existing_one(self):
+        live = {**VERSION, "attributes": {"versionString": "1.0", "appVersionState": "READY_FOR_DISTRIBUTION"}}
+        new = {"type": "appStoreVersions", "id": "4", "attributes": {
+            "versionString": "1.0.1", "appVersionState": "PREPARE_FOR_SUBMISSION"}}
+        self.api.list.return_value = [live]
+        self.api.create.return_value = new
+        self.assertEqual(r.version_for_update(self.api, APP, "1.0.1"), (new, live))
+        self.api.create.assert_called_once_with("appStoreVersions", {
+            "platform": "IOS", "versionString": "1.0.1", "releaseType": "MANUAL"}, app=APP)
+        self.api.create.reset_mock()
+        self.api.list.return_value = [new, live]
+        self.assertEqual(r.version_for_update(self.api, APP, "1.0.1"), (new, live))
+        for number in ("1.0", "1.0.0", "0.9", "1.1"):
+            with self.assertRaises(StoreError):
+                r.version_for_update(self.api, APP, number)
+        new["attributes"]["appVersionState"] = "IN_REVIEW"
+        with self.assertRaises(StoreError):
+            r.version_for_update(self.api, APP, "1.0.1")
+        self.api.create.assert_not_called()
+        self.api.patch.assert_not_called()
+
+    def test_update_changes_only_whats_new_and_checks_the_readback(self):
+        def localized(text):
+            return {"type": "appStoreVersionLocalizations", "id": "5",
+                    "attributes": {"locale": "pl", "description": "Original", "whatsNew": text}}
+        existing, saved = localized("Old"), localized("New")
+        self.api.list.side_effect = [[existing], [existing], [saved]]
+        r.write_notes(self.api, VERSION, VERSION, {"pl": "New"}, self.report)
+        self.api.patch.assert_called_once_with(existing, {"whatsNew": "New"})
+        self.api.patch.reset_mock()
+        self.api.list.side_effect = [[existing], [localized("Manual")]]
+        with self.assertRaises(StoreError):
+            r.write_notes(self.api, VERSION, VERSION, {"pl": "New"}, self.report)
+        self.api.patch.assert_not_called()
+        self.api.list.side_effect = [[existing], [existing], [existing]]
+        with self.assertRaises(StoreError):
+            r.write_notes(self.api, VERSION, VERSION, {"pl": "New"}, self.report)
+
+    def test_update_never_attaches_an_internal_only_build(self):
+        self.api.list.return_value = [{**BUILD, "attributes": {
+            **BUILD["attributes"], "buildAudienceType": "INTERNAL_ONLY"}}]
+        with self.assertRaises(StoreError):
+            r.attach(self.api, APP, VERSION, "123", self.report)
+        self.api.patch.assert_not_called()
+        self.api.create.assert_not_called()
+
+    def test_update_drafts_only_the_checked_version_and_never_submits(self):
+        new = {**VERSION, "id": "7", "attributes": {"versionString": "1.0.1",
+                                                    "appVersionState": "PREPARE_FOR_SUBMISSION"}}
+        item = {"attributes": {"state": "READY_FOR_REVIEW"},
+                "relationships": {"appStoreVersion": {"data": r.ref(new)}}}
+        submission = {"type": "reviewSubmissions", "id": "6"}
+        self.api.request.return_value = {"data": BUILD}
+        self.api.list.side_effect = [[], [], [item]]
+        self.api.create.side_effect = [submission, item]
+        with (patch.object(r, "update_notes", return_value={"pl": "New"}),
+              patch.object(r, "version_for_update", return_value=(new, VERSION)),
+              patch.object(r, "attach"), patch.object(r, "write_notes"), patch.object(r, "review")):
+            self.assertEqual(r.prepare_update(self.api, APP, "1.0.1", "123", self.report), 0)
+        self.assertEqual(len(self.api.create.call_args_list), 2)
+        self.api.create.assert_called_with("reviewSubmissionItems", reviewSubmission=submission,
+                                           appStoreVersion=new)
+        self.api.patch.assert_called_once()
+        self.assertEqual(self.api.patch.call_args.args[0], new)
+        self.assertEqual(set(self.api.patch.call_args.args[1]), {"copyright"})
+        self.assertIn("READY_FOR_REVIEW", self.output.getvalue())
+
     def test_beta_preserves_notes_and_does_not_notify_or_invite(self):
         self.api.app.return_value = {**APP, "attributes": {}}
         self.api.request.return_value = {"data": {"attributes": {"internalBuildState": "IN_BETA_TESTING"}}}

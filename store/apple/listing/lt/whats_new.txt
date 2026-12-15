@@ -1,2 +1,4 @@
-- Nustatymuose pažymėkite vietą žemėlapyje, pavyzdžiui, namus ar darbą, ir ją pavadinkite. Jei jūsų laukia siunta, atvykę gausite priminimą.
-- Nemokamai galite naudoti vieną telefono numerį, iki trijų vežėjų paskyrų, priminimus prie atsiėmimo punktų ir vieną išsaugotą vietą. Pro suteikia daugiau numerių, paskyrų ir vietų su jūsų pasirinktais pavadinimais.
+- Pažymėkite siuntą kaip atsiimtą ir nebegausite priminimų, net jei vežėjas dar neatnaujino jos būsenos.
+- Siuntą pridėsite nuskaitę brūkšninį kodą etiketėje. „ORLEN“ siuntos atsiėmimo QR kodą galite pridėti iš ekrano kopijos.
+- Siuntų sąrašo nustatymuose įjunkite gavėjo rodymą, kad matytumėte, kam skirta siunta.
+- Jei vežėjas nurodo telefono numerį, kurjeriui galite paskambinti tiesiai iš pranešimo.

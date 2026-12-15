@@ -319,7 +319,7 @@ esac
 INTERNAL_ONLY=""
 case "$HELP" in
   *testFlightInternalTestingOnly*)
-    # Tylko wydanie z [distribution] może zostać przypisane do wersji w App Store.
+    # Tryb store i wydanie z [distribution] pozwalają przypisać archiwum do App Store.
     if [ "${STORE_BUILD:-false}" != true ]; then
       INTERNAL_ONLY="	<key>testFlightInternalTestingOnly</key>
 	<true/>"

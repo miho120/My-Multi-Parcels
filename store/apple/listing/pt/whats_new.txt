@@ -1,2 +1,4 @@
-- Nas definições, marque um local no mapa, como a sua casa ou o trabalho, e dê-lhe um nome. À chegada, recebe um lembrete se houver encomendas para recolher.
-- A versão gratuita inclui um número de telefone, até três contas de transportadoras, lembretes nos pontos de recolha e um local guardado. O Pro permite mais números, contas e locais com nomes próprios.
+- Marque uma encomenda como recolhida para silenciar os lembretes antes de a transportadora atualizar o estado.
+- Leia o código de barras da etiqueta para adicionar uma encomenda. Importe o código QR de recolha da ORLEN a partir de uma captura de ecrã.
+- Ative «Mostrar o destinatário da encomenda» nas definições da lista de encomendas para ver a quem se destina cada envio.
+- Se a transportadora indicar o número, pode ligar ao estafeta diretamente a partir da notificação.

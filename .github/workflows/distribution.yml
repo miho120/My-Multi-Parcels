@@ -23,7 +23,7 @@ on:
         type: string
       scope:
         type: choice
-        options: [all, refresh, listing, duo, subscriptions, review, draft, testing, names, texts, promo, assets]
+        options: [all, update, refresh, listing, duo, subscriptions, review, draft, testing, names, texts, promo, assets]
         default: all
 
 permissions:
@@ -126,14 +126,23 @@ jobs:
           APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
 
   review:
-    if: github.ref == 'refs/heads/main' && (!inputs.scope || inputs.scope == 'all' || inputs.scope == 'refresh' || inputs.scope == 'review')
+    if: github.ref == 'refs/heads/main' && (!inputs.scope || inputs.scope == 'all' || inputs.scope == 'refresh' || inputs.scope == 'review' || inputs.scope == 'update')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
       - name: Wersja, dane App Review i przypisanie builda po przetworzeniu
-        run: python3 ci/ios/release.py --version "$VERSION" --build "$BUILD"
+        run: |
+          options=()
+          if [[ "$SCOPE" == update ]]; then
+            python3 tools/release_history.py check --platforms ios
+            python3 tools/store.py check
+            python3 tools/store.py export
+            options+=(--update)
+          fi
+          python3 ci/ios/release.py --version "$VERSION" --build "$BUILD" "${options[@]}"
         env:
+          SCOPE: ${{ inputs.scope }}
           VERSION: ${{ inputs.version }}
           BUILD: ${{ inputs.build }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}

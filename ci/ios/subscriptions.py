@@ -347,6 +347,11 @@ def draft(api, app, group, version, build):
     owner, subs = resolve(api, app, group, create=False)
     targets = [current] + [review_version(api, item) for item in [owner] + subs]
     targets = [target for target in targets if target]
+    return draft_items(api, app, targets)
+
+
+def draft_items(api, app, targets):
+    """Add only the requested items. Never submit the review."""
     drafts = api.list(path(app) + "/reviewSubmissions", {"filter[platform]": "IOS", "filter[state]": "READY_FOR_REVIEW"})
     if len(drafts) > 1:
         raise StoreError("Znaleziono kilka szkiców zgłoszenia iOS.")
