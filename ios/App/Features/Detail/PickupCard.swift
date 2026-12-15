@@ -93,6 +93,7 @@ struct PickupCard: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.motionEnabled) private var motionEnabled
     let detail: ParcelDetailModel
+    @Binding var markChangeCount: Int
     @State private var showsFullCode: Bool = false
     /// Aplikacje do wyboru po naciśnięciu „Nawiguj” (gdy jest ich kilka i żadna nie jest ustawiona jako domyślna).
     @State private var navigationApps: [NavigationApp] = []
@@ -149,8 +150,18 @@ struct PickupCard: View {
             if detail.orlenLocker {
                 orlenPickup
             }
+            if detail.canMarkPickedUp {
+                VStack(alignment: .leading, spacing: 4) {
+                    Divider()
+                    ParcelMarkButton(parcelID: detail.id, mark: .pickup(pending: false), changeCount: $markChangeCount)
+                        .buttonStyle(InlineParcelMarkStyle())
+                        .accessibilityIdentifier("markParcelCollected")
+                }
+            }
         }
-        .padding(16)
+        .padding(.horizontal, 16)
+        .padding(.top, 16)
+        .padding(.bottom, detail.canMarkPickedUp ? 4 : 16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .dsCard()
         .fullScreenCover(isPresented: $showsFullCode) {

@@ -93,7 +93,9 @@ internal fun JSONObject.fenceID(): String {
 internal fun JSONObject.allowsReminder(alert: JSONObject): Boolean {
     if (optBoolean("demo")) return false
     if (alert.has("lat")) return objects("regions").any { it.getString("id") == alert.getString("id") }
-    return objects("parcels").any { it.optString("id") == alert.optString("parcelID") && !it.optBoolean("isPickupPending") }
+    return objects("parcels").any {
+        it.optString("id") == alert.optString("parcelID") && !it.optBoolean("isPickupPending") && !it.optBoolean("isProblemResolved")
+    }
 }
 
 internal class Alerts(private val app: ParcelApplication) {
@@ -102,7 +104,7 @@ internal class Alerts(private val app: ParcelApplication) {
     private var lastWidget: String? = null
 
     fun apply(snapshot: JSONObject, op: String) {
-        if (op == "pickedUp") dismissCollected(snapshot)
+        if (op == "pickedUp" || op == "problemResolved") dismissHandled(snapshot)
         snapshot.objects("notifications").forEach { app.deliver(it) }
         if (op in setOf("search", "detect", "seen", "toggleSection", "share", "previewParcel", "lockerStatus")) return
         val s = snapshot.getJSONObject("settings")
@@ -147,14 +149,14 @@ internal class Alerts(private val app: ParcelApplication) {
     }
 
     @Synchronized
-    private fun dismissCollected(snapshot: JSONObject) {
-        val collected = snapshot.objects("parcels").filter { it.optBoolean("isPickupPending") }
+    private fun dismissHandled(snapshot: JSONObject) {
+        val handled = snapshot.objects("parcels").filter { it.optBoolean("isPickupPending") || it.optBoolean("isProblemResolved") }
             .map { digest(it.getString("id")) }.toSet()
         val regions = snapshot.objects("regions").map { it.getString("id").hashCode() }.toSet()
         val manager = app.getSystemService(NotificationManager::class.java)
         for (notice in manager.activeNotifications) {
             val tag = notice.tag ?: continue
-            if (tag in collected || (tag == REGION_TAG && notice.id !in regions)) manager.cancel(tag, notice.id)
+            if (tag in handled || (tag == REGION_TAG && notice.id !in regions)) manager.cancel(tag, notice.id)
         }
     }
 

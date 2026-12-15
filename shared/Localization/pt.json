@@ -1075,7 +1075,9 @@
     "Prywatnie": "Pessoais",
     "Na firmę": "Empresariais",
     "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Escolhe as compras da Allegro que queres acompanhar nesta conta.",
-    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Inicia sessão e escolhe «Empresariais» no menu da Allegro."
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Inicia sessão e escolhe «Empresariais» no menu da Allegro.",
+    "Problem rozwiązany": "Problema resolvido",
+    "Cofnij rozwiązanie": "Anular resolução"
   },
   "plurals": {
     "accounts": {

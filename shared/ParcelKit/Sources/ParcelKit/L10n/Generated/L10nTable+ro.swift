@@ -204,6 +204,8 @@ Co nowego
 Noutăți
 Cofnij oznaczenie
 Anulează marcarea
+Cofnij rozwiązanie
+Anulează rezolvarea
 Czas na ekranie
 Timp pe ecran
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Conectat
 Prezent dla Oli
 Cadou pentru Ioana
+Problem rozwiązany
+Problemă rezolvată
 Problem z doręczeniem
 Problemă la livrare
 Problem z przesyłką

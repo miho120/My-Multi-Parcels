@@ -94,6 +94,9 @@ extension AndroidSession {
             // A stale sheet must never hide an active locker before the door is closed.
             if let locker, locker.parcelID == id, locker.blocksDismissal || locker.phase == .notClosed { break }
             store.setPickedUp(id, pickedUp: pickedUp)
+        case "problemResolved":
+            guard let resolved = args["resolved"] as? Bool else { throw BridgeError.invalid }
+            store.setProblemResolved(id, resolved: resolved)
         case "parcelNotifications":
             guard let mode = NotificationMode(rawValue: args.string("notifications")) else { throw BridgeError.invalid }
             store.setParcelNotifications(id, mode)

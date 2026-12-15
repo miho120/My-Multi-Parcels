@@ -1075,7 +1075,9 @@
     "Prywatnie": "Personale",
     "Na firmę": "Pe firmă",
     "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Alege ce cumpărături de pe Allegro vrei să urmărești în acest cont.",
-    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Conectează-te și alege „Pe firmă” din meniul Allegro."
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Conectează-te și alege „Pe firmă” din meniul Allegro.",
+    "Problem rozwiązany": "Problemă rezolvată",
+    "Cofnij rozwiązanie": "Anulează rezolvarea"
   },
   "plurals": {
     "accounts": {

@@ -204,6 +204,8 @@ Co nowego
 Újdonságok
 Cofnij oznaczenie
 Jelölés visszavonása
+Cofnij rozwiązanie
+Jelölés visszavonása
 Czas na ekranie
 Képernyőidő
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Társítva
 Prezent dla Oli
 Ajándék Zsófinak
+Problem rozwiązany
+Probléma megoldva
 Problem z doręczeniem
 Kézbesítési probléma
 Problem z przesyłką

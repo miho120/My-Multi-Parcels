@@ -1075,7 +1075,9 @@
     "Prywatnie": "Лични",
     "Na firmę": "Фирмени",
     "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Избери кои покупки от Allegro да следиш в този профил.",
-    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Влез и избери „Фирмени“ в менюто на Allegro."
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Влез и избери „Фирмени“ в менюто на Allegro.",
+    "Problem rozwiązany": "Проблемът е решен",
+    "Cofnij rozwiązanie": "Отмени отбелязването"
   },
   "plurals": {
     "accounts": {

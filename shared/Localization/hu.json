@@ -1075,7 +1075,9 @@
     "Prywatnie": "Magáncélú",
     "Na firmę": "Céges",
     "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Válaszd ki, melyik Allegro-vásárlásaidat szeretnéd követni ezzel a fiókkal.",
-    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Jelentkezz be, és válaszd a „Céges” lehetőséget az Allegro menüjében."
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Jelentkezz be, és válaszd a „Céges” lehetőséget az Allegro menüjében.",
+    "Problem rozwiązany": "Probléma megoldva",
+    "Cofnij rozwiązanie": "Jelölés visszavonása"
   },
   "plurals": {
     "accounts": {

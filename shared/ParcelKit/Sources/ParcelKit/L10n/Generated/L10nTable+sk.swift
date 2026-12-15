@@ -204,6 +204,8 @@ Co nowego
 Čo je nové
 Cofnij oznaczenie
 Zrušiť označenie
+Cofnij rozwiązanie
+Zrušiť označenie
 Czas na ekranie
 Čas na obrazovke
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Pripojené
 Prezent dla Oli
 Darček pre Zuzku
+Problem rozwiązany
+Problém vyriešený
 Problem z doręczeniem
 Problém s doručením
 Problem z przesyłką

@@ -586,6 +586,18 @@ public final class AppStore {
         Task { await self.updateRemindersAndBadge() }
     }
 
+    /// Wycisza tylko to zdarzenie. Przesyłka pozostaje aktywna i dalej się synchronizuje.
+    public func setProblemResolved(_ id: String, resolved: Bool) {
+        guard let index = parcels.firstIndex(where: { $0.id == id }),
+              resolved ? parcels[index].canResolveProblem : parcels[index].isProblemResolved else { return }
+        let now = deps.now()
+        parcels[index].resolvedProblemAt = resolved ? now : nil
+        parcels[index].seenAt = now
+        saveParcels()
+        rebuild()
+        Task { await self.updateRemindersAndBadge() }
+    }
+
     public func setParcelNotifications(_ id: String, _ mode: NotificationMode) {
         updateOverride(id) { $0.notifications = mode }
     }
@@ -711,7 +723,7 @@ public final class AppStore {
             parcels[index].parcel = ParcelMerger.applyingShared(snapshot, to: previous)
             parcels[index].isManual = true
             parcels[index].goneAt = nil
-            parcels[index].reconcileLocalPickup(previous: previous)
+            parcels[index].reconcileLocalMarks(previous: previous)
             parcels[index].changedAt = now
             result = .updated(id)
         } else {

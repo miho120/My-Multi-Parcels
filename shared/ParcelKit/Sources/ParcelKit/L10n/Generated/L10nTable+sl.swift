@@ -204,6 +204,8 @@ Co nowego
 Novosti
 Cofnij oznaczenie
 Razveljavi oznako
+Cofnij rozwiązanie
+Razveljavi oznako
 Czas na ekranie
 Čas pred zaslonom
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Povezano
 Prezent dla Oli
 Darilo za Majo
+Problem rozwiązany
+Težava rešena
 Problem z doręczeniem
 Težava pri dostavi
 Problem z przesyłką

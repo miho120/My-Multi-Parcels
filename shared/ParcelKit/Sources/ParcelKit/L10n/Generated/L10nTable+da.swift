@@ -204,6 +204,8 @@ Co nowego
 Nyheder
 Cofnij oznaczenie
 Fjern markering
+Cofnij rozwiązanie
+Fortryd markering
 Czas na ekranie
 Skærmtid
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Forbundet
 Prezent dla Oli
 Gave til Emma
+Problem rozwiązany
+Problem løst
 Problem z doręczeniem
 Problem med levering
 Problem z przesyłką

@@ -30,6 +30,8 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
     public var seenAt: Date?
     /// Lokalne oznaczenie odbioru. Status w `parcel` nadal pochodzi od przewoźnika.
     public var markedPickedUpAt: Date?
+    /// Potwierdzenie bieżącego problemu na tym urządzeniu. Nie zmienia danych przewoźnika.
+    var resolvedProblemAt: Date?
     /// Kod z obrazu wybranego na tym urządzeniu, poza danymi otrzymanymi od przewoźnika.
     var importedPickupQR: String?
 
@@ -129,13 +131,43 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
         markedPickedUpAt != nil && !isFinished && !parcel.isOutgoing && !parcel.status.isProblem
     }
 
+    public var canResolveProblem: Bool {
+        !isFinished && parcel.status == .exception && resolvedProblemAt == nil
+    }
+
+    public var isProblemResolved: Bool {
+        !isFinished && parcel.status == .exception && resolvedProblemAt != nil
+    }
+
+    /// Kolejna próba doręczenia może mieć ten sam kod. Samo odświeżenie listy,
+    /// brak szczegółów w skróconej odpowiedzi lub pobranie starszej historii nie wystarczą.
+    private func hasNewProblem(since previous: Parcel, resolvedAt: Date) -> Bool {
+        func changed(_ old: String?, _ new: String?) -> Bool {
+            guard let old = old?.nilIfBlank, let new = new?.nilIfBlank else { return false }
+            return old.caseInsensitiveCompare(new) != .orderedSame
+        }
+        let last = previous.events.first { $0.status == .exception }
+        let latest = parcel.events.first { $0.status == .exception }
+        if changed(previous.rawStatus, parcel.rawStatus) || changed(last?.code, latest?.code) { return true }
+        if let date = parcel.statusChangedAt, date > (previous.statusChangedAt ?? resolvedAt) { return true }
+        if let date = latest?.date, date > (last?.date ?? previous.statusChangedAt ?? resolvedAt) { return true }
+        if let shipped = parcel.shippedAt, shipped != previous.shippedAt && shipped > resolvedAt { return true }
+        if parcel.rawStatus == nil && latest?.code == nil {
+            return changed(previous.statusText, parcel.statusText) || changed(last?.title, latest?.title)
+        }
+        return false
+    }
+
     var isWaitingForPickup: Bool {
         parcel.status == .readyForPickup && canMarkPickedUp
     }
 
     /// Opóźniony odczyt może pokazać wcześniejszy etap przesyłki. Oznaczenie znika dopiero po
     /// rozstrzygnięciu przez przewoźnika albo przy ponownym wykorzystaniu numeru.
-    mutating func reconcileLocalPickup(previous: Parcel) {
+    mutating func reconcileLocalMarks(previous: Parcel) {
+        if let resolvedProblemAt, !isProblemResolved || hasNewProblem(since: previous, resolvedAt: resolvedProblemAt) {
+            self.resolvedProblemAt = nil
+        }
         if importedPickupQR != nil {
             let changedCode = previous.pickupCode != nil && previous.pickupCode != parcel.pickupCode
             let changedLocker = previous.pickupPoint?.name != nil && previous.pickupPoint?.name != parcel.pickupPoint?.name
@@ -160,7 +192,7 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
 
     /// Zmiana, której użytkownik jeszcze nie widział.
     public var isUnread: Bool {
-        guard !isPickupPending, let changedAt else { return false }
+        guard !isPickupPending, !isProblemResolved, let changedAt else { return false }
         guard let seenAt else { return true }
         return changedAt > seenAt
     }

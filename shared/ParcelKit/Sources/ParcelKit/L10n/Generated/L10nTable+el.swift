@@ -204,6 +204,8 @@ Co nowego
 Τι νέο υπάρχει
 Cofnij oznaczenie
 Αναίρεση σήμανσης
+Cofnij rozwiązanie
+Αναίρεση επίλυσης
 Czas na ekranie
 Χρόνος στην οθόνη
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Συνδέθηκε
 Prezent dla Oli
 Δώρο για τη Μαρία
+Problem rozwiązany
+Το πρόβλημα λύθηκε
 Problem z doręczeniem
 Πρόβλημα παράδοσης
 Problem z przesyłką

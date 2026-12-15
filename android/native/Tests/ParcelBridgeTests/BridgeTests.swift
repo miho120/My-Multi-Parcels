@@ -225,6 +225,27 @@ struct BridgeTests {
         #expect(original.string("code") == pickup.string("code") && original.string("qr") == pickup.string("qr"))
     }
 
+    @Test func resolveDeliveryProblemDoesNotReplaceTheCarrierStatusOrTrackingHistory() async throws {
+        let client = Client()
+        try await client.send("init")
+        let demo = try await client.send("demo")
+        let original = try #require(demo.rows("parcels").first { $0.string("status") == "exception" })
+        let id = original.string("id")
+        #expect(original.bool("canResolveProblem") && !original.bool("isProblemResolved"))
+        try await client.send("problemResolved", ["id": id], expectsError: true)
+        let marked = try await client.send("problemResolved", ["id": id, "resolved": true])
+        let row = try #require(marked.rows("parcels").first { $0.string("id") == id })
+        #expect(row.bool("isProblemResolved") && !row.bool("canResolveProblem"))
+        #expect(row.string("status") == "exception" && row.string("statusText") == "Problem rozwiązany")
+        #expect(!row.bool("urgent") && !row.bool("unread") && !row.bool("isPickupPending"))
+        #expect(!row.rows("timeline").isEmpty)
+        #expect(row.rows("timeline").map { $0.string("title") } == original.rows("timeline").map { $0.string("title") })
+        let undone = try await client.send("problemResolved", ["id": id, "resolved": false])
+        let parcel = try #require(undone.rows("parcels").first { $0.string("id") == id })
+        #expect(!parcel.bool("isProblemResolved") && parcel.bool("canResolveProblem"))
+        #expect(parcel.string("statusText") == original.string("statusText"))
+    }
+
     @Test func placesAndDeadlinePlansTrackProAndNotificationChanges() async throws {
         let client = Client()
         try await client.send("init")

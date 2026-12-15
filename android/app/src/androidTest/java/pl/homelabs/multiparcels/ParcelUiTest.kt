@@ -108,8 +108,28 @@ class ParcelUiTest {
         waitForMark(false)
         ui.awaitTag("pickupCode")
         ui.onNodeWithTag("shareParcel").assertIsDisplayed()
-        ui.onNodeWithText(mark).assertHasClickAction().assertIsEnabled()
+        ui.onNodeWithText(mark).performScrollTo().assertIsDisplayed().assertHasClickAction().assertIsEnabled()
         ui.onNodeWithTag("orlenApp").performScrollTo().assertIsDisplayed().assertHasClickAction()
+    }
+
+    @Test fun resolveDeliveryProblemInDetailsAndUndoWithoutCollecting() {
+        val id = vm.snapshot.objects("parcels").first { it.optString("status") == "exception" }.getString("id")
+        val resolve = hasText(t("Problem rozwiązany", "Issue resolved")) and hasClickAction()
+        val undo = hasText(t("Cofnij rozwiązanie", "Undo resolution")) and hasClickAction()
+        fun parcel() = vm.snapshot.objects("parcels").first { it.optString("id") == id }
+        val history = parcel().objects("timeline").map { it.getString("title") }
+        ui.onNodeWithTag("parcelList").performScrollToNode(hasTestTag("parcel-$id"))
+        ui.onNodeWithTag("parcel-$id").performClick()
+        ui.awaitNode(resolve and isEnabled())
+        ui.onNode(resolve).performScrollTo().assertIsDisplayed().performClick()
+        ui.waitUntil(15_000) { !vm.busy && parcel().optBoolean("isProblemResolved") }
+        ui.awaitNode(undo and isEnabled())
+        assertEquals("exception", parcel().getString("status"))
+        assertFalse(parcel().optBoolean("isPickupPending"))
+        assertEquals(history, parcel().objects("timeline").map { it.getString("title") })
+        ui.onNode(undo).performScrollTo().assertIsDisplayed().performClick()
+        ui.awaitNode(resolve and isEnabled())
+        assertFalse(parcel().optBoolean("isProblemResolved"))
     }
 
     @Test fun orlenQRRequiresConfirmationAndCanBeRemoved() {

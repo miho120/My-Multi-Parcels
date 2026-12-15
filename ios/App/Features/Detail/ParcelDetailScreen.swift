@@ -3,6 +3,25 @@ import UIKit
 import ParcelKit
 import ParcelAppCore
 
+/// Krótka akcja przy statusie lub w stopce karty. Zachowuje wygodny obszar dotyku
+/// również przy małej czcionce, a dłuższe tłumaczenia mogą zająć kilka wierszy.
+struct InlineParcelMarkStyle: ButtonStyle {
+    var grouped = false
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(grouped ? DSFont.body : DSFont.secondaryStrong)
+            .foregroundStyle(DS.accent)
+            .lineLimit(nil)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(minWidth: 44, maxWidth: grouped ? .infinity : nil, minHeight: grouped ? 48 : 44, alignment: .leading)
+            .padding(.horizontal, grouped ? 16 : 0)
+            .contentShape(Rectangle())
+            .opacity(configuration.isPressed ? 0.6 : 1)
+    }
+}
+
 /// Szczegóły paczki: identyfikator i właściwości, kod albo termin, postęp, trasa, historia, dane i akcje.
 struct ParcelDetailScreen: View {
     @Environment(AppStore.self) private var store
@@ -18,7 +37,7 @@ struct ParcelDetailScreen: View {
     @State private var showsRename: Bool = false
     @State private var showsRemoveConfirmation: Bool = false
     @State private var shareTarget: ShareTarget?
-    @State private var pickupChangeCount = 0
+    @State private var markChangeCount = 0
     @State private var courierPrompt: CourierPrompt?
     @State private var celebration: Int = 0
     /// Szerokość ekranu szczegółów: od niej zależy, czy karty stoją w jednej, czy w dwóch kolumnach.
@@ -126,7 +145,7 @@ struct ParcelDetailScreen: View {
             Button(L("Anuluj"), role: .cancel) {}
         }
         .successHaptics(trigger: celebration)
-        .selectionHaptics(trigger: pickupChangeCount)
+        .selectionHaptics(trigger: markChangeCount)
     }
 
     /// Uzupełnia trasę o miejsca, których nie zna wbudowana tabela. Wynik trafia do pamięci na urządzeniu,
@@ -172,7 +191,7 @@ struct ParcelDetailScreen: View {
     }
 
     private func header(_ detail: ParcelDetailModel) -> some View {
-        DetailHeader(detail: detail)
+        DetailHeader(detail: detail, markChangeCount: $markChangeCount)
             .overlay {
                 if motionEnabled {
                     ConfettiBurst(trigger: celebration)
@@ -189,7 +208,8 @@ struct ParcelDetailScreen: View {
                     .font(DSFont.body)
                     .foregroundStyle(DS.text)
                     .fixedSize(horizontal: false, vertical: true)
-                pickupMarkButton(detail)
+                ParcelMarkButton(parcelID: detail.id, mark: .pickup(pending: true), changeCount: $markChangeCount)
+                    .buttonStyle(InlineParcelMarkStyle())
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -216,20 +236,16 @@ struct ParcelDetailScreen: View {
                 .accessibilityIdentifier("callCourier")
                 .disabled(store.isDemo)
             }
-            if detail.pickupCode != nil || detail.pickupPoint != nil || detail.orlenLocker {
-                PickupCard(detail: detail)
+            if hasPickupCard(detail) {
+                PickupCard(detail: detail, markChangeCount: $markChangeCount)
                     .id("pickup")
             }
-            if detail.canMarkPickedUp {
-                pickupMarkButton(detail)
-            }
-            StageTrack(status: detail.status, direction: detail.direction)
+            StageTrack(status: detail.status, direction: detail.direction, isProblemResolved: detail.isProblemResolved)
         }
     }
 
-    private func pickupMarkButton(_ detail: ParcelDetailModel) -> some View {
-        PickupMarkButton(parcelID: detail.id, pending: detail.isPickupPending, changeCount: $pickupChangeCount)
-            .buttonStyle(DSButtonStyle(kind: .secondary))
+    private func hasPickupCard(_ detail: ParcelDetailModel) -> Bool {
+        detail.pickupCode != nil || detail.qrPayload != nil || detail.pickupPoint != nil || detail.orlenLocker
     }
 
     private struct CourierPrompt {
@@ -348,6 +364,14 @@ struct ParcelDetailScreen: View {
 
     private func actionsCard(_ detail: ParcelDetailModel) -> some View {
         VStack(spacing: 0) {
+            // Przesyłka kurierska do domu zwykle nie ma karty z punktem i kodem.
+            if detail.canMarkPickedUp && !hasPickupCard(detail) {
+                ParcelMarkButton(parcelID: detail.id, mark: .pickup(pending: false), changeCount: $markChangeCount)
+                    .labelStyle(DSRowLabelStyle())
+                    .buttonStyle(InlineParcelMarkStyle(grouped: true))
+                    .accessibilityIdentifier("markParcelCollected")
+                ActionDivider()
+            }
             if !detail.isPickupPending {
                 ActionRow(title: L("Udostępnij paczkę"), symbol: "square.and.arrow.up") {
                     shareTarget = ShareTarget(id: detail.id)
@@ -465,7 +489,10 @@ struct ParcelDetailScreen: View {
     private func detailMenu(_ detail: ParcelDetailModel) -> some View {
         Menu {
             if detail.canMarkPickedUp || detail.isPickupPending {
-                PickupMarkButton(parcelID: detail.id, pending: detail.isPickupPending, changeCount: $pickupChangeCount)
+                ParcelMarkButton(parcelID: detail.id, mark: .pickup(pending: detail.isPickupPending), changeCount: $markChangeCount)
+            }
+            if detail.canResolveProblem || detail.isProblemResolved {
+                ParcelMarkButton(parcelID: detail.id, mark: .problem(resolved: detail.isProblemResolved), changeCount: $markChangeCount)
             }
             if !detail.isPickupPending {
                 Button {

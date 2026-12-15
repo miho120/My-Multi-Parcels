@@ -187,7 +187,7 @@ struct WidgetParcelRow: View {
 
     private var detail: some View {
         HStack(spacing: 4) {
-            StatusRing(status: row.status, size: 11)
+            StatusRing(status: row.status, size: 11, isProblemResolved: row.isProblemResolved)
             Text(row.detailText)
                 .foregroundStyle(row.isUrgent ? DS.red : DS.text2)
         }

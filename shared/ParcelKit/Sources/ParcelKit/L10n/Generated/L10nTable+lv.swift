@@ -204,6 +204,8 @@ Co nowego
 Jaunumi
 Cofnij oznaczenie
 Atcelt atzīmi
+Cofnij rozwiązanie
+Atcelt atzīmi
 Czas na ekranie
 Ekrāna laiks
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Pieslēgts
 Prezent dla Oli
 Dāvana Elzai
+Problem rozwiązany
+Problēma atrisināta
 Problem z doręczeniem
 Piegādes problēma
 Problem z przesyłką

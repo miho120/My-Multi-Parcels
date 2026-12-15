@@ -217,6 +217,8 @@ public struct ParcelDetailModel: Sendable, Equatable {
     public var hasImportedPickupQR: Bool = false
     public var isPickupPending: Bool = false
     public var canMarkPickedUp: Bool = false
+    public var canResolveProblem: Bool = false
+    public var isProblemResolved: Bool = false
 }
 
 public enum DetailBuilder {
@@ -350,7 +352,9 @@ public enum DetailBuilder {
             orlenLocker: tracked.canUseOrlenApp,
             hasImportedPickupQR: imported != nil,
             isPickupPending: row.isPickupPending,
-            canMarkPickedUp: row.canMarkPickedUp
+            canMarkPickedUp: row.canMarkPickedUp,
+            canResolveProblem: row.canResolveProblem,
+            isProblemResolved: row.isProblemResolved
         )
     }
 

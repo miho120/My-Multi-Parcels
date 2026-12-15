@@ -204,6 +204,8 @@ Co nowego
 Nouveautés
 Cofnij oznaczenie
 Annuler le marquage
+Cofnij rozwiązanie
+Annuler la résolution
 Czas na ekranie
 Temps à l’écran
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Connecté
 Prezent dla Oli
 Cadeau pour Léa
+Problem rozwiązany
+Problème résolu
 Problem z doręczeniem
 Problème de livraison
 Problem z przesyłką

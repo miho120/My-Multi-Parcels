@@ -1075,7 +1075,9 @@
     "Prywatnie": "Súkromne",
     "Na firmę": "Na firmu",
     "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Vyber, ktoré nákupy z Allegra chceš na tomto účte sledovať.",
-    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Prihlás sa a v ponuke Allegra vyber „Na firmu“."
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Prihlás sa a v ponuke Allegra vyber „Na firmu“.",
+    "Problem rozwiązany": "Problém vyriešený",
+    "Cofnij rozwiązanie": "Zrušiť označenie"
   },
   "plurals": {
     "accounts": {

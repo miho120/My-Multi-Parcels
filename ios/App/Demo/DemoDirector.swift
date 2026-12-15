@@ -135,6 +135,11 @@ final class DemoDirector {
             open(store.parcels.first { $0.parcel.isOrderPlaceholder } ?? readyParcel)
         case "detail":
             open(readyParcel)
+        case "detail-pickup":
+            open(readyParcel)
+            router.demoAnchor = "pickup"
+        case "detail-problem":
+            open(incoming.first { $0.canResolveProblem })
         case "detail-timeline":
             open(readyParcel)
             router.demoAnchor = "timeline"
@@ -298,7 +303,7 @@ enum DemoScreens {
     static let all: [String] = [
         "list", "list-sent", "list-hidden", "list-grouped", "list-numbers", "list-finished", "list-allegro",
         "detail", "detail-sent", "detail-order", "detail-timeline", "detail-transit", "detail-map", "detail-actions", "code",
-        "numbers", "number-edit", "login-sms",
+        "detail-pickup", "detail-problem", "numbers", "number-edit", "login-sms",
         "paywall", "settings", "settings-notifications", "settings-places", "settings-home", "settings-home-search",
         "settings-home-typing", "settings-home-picked", "settings-home-picked-quiet", "settings-home-cancelled",
         "settings-list", "settings-refresh",

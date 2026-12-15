@@ -1075,7 +1075,9 @@
     "Prywatnie": "Privat",
     "Na firmę": "Geschäftlich",
     "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Wähle aus, welche Allegro-Einkäufe du mit diesem Konto verfolgen möchtest.",
-    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Melde dich an und wähle im Allegro-Menü „Geschäftlich“."
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Melde dich an und wähle im Allegro-Menü „Geschäftlich“.",
+    "Problem rozwiązany": "Problem gelöst",
+    "Cofnij rozwiązanie": "Als ungelöst markieren"
   },
   "plurals": {
     "accounts": {

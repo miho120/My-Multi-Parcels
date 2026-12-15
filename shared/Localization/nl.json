@@ -1075,7 +1075,9 @@
     "Prywatnie": "Privé",
     "Na firmę": "Zakelijk",
     "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Kies welke Allegro-aankopen je met dit account wilt volgen.",
-    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Log in en kies ‘Zakelijk’ in het Allegro-menu."
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Log in en kies ‘Zakelijk’ in het Allegro-menu.",
+    "Problem rozwiązany": "Probleem opgelost",
+    "Cofnij rozwiązanie": "Markeren als onopgelost"
   },
   "plurals": {
     "accounts": {

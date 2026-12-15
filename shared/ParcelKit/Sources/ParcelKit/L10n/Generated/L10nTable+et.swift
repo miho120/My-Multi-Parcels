@@ -204,6 +204,8 @@ Co nowego
 Mis on uut
 Cofnij oznaczenie
 Võta märge tagasi
+Cofnij rozwiązanie
+Võta märge tagasi
 Czas na ekranie
 Ekraaniaeg
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Ühendatud
 Prezent dla Oli
 Kingitus Liisale
+Problem rozwiązany
+Probleem lahendatud
 Problem z doręczeniem
 Tarneprobleem
 Problem z przesyłką

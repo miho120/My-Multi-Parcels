@@ -4,23 +4,45 @@ import ParcelAppCore
 
 /// Wspólna akcja listy i szczegółów. Dotyk jest sygnalizowany na ekranie nadrzędnym,
 /// bo oznaczenie może natychmiast przenieść paczkę poza bieżący filtr.
-struct PickupMarkButton: View {
+struct ParcelMarkButton: View {
+    enum Mark {
+        case pickup(pending: Bool)
+        case problem(resolved: Bool)
+    }
+
     @Environment(AppStore.self) private var store
     @Environment(\.motionEnabled) private var motionEnabled
     let parcelID: String
-    let pending: Bool
+    let mark: Mark
     @Binding var changeCount: Int
 
     var body: some View {
         Button {
             withMotion(motionEnabled) {
-                store.setPickedUp(parcelID, pickedUp: !pending)
+                switch mark {
+                case .pickup(let pending): store.setPickedUp(parcelID, pickedUp: !pending)
+                case .problem(let resolved): store.setProblemResolved(parcelID, resolved: !resolved)
+                }
             }
             changeCount += 1
         } label: {
-            Label(pending ? L("Cofnij oznaczenie") : L("Oznacz jako odebraną"),
-                  systemImage: pending ? "arrow.uturn.backward" : "checkmark.circle")
+            switch mark {
+            case .pickup(let pending):
+                Label(pending ? L("Cofnij oznaczenie") : L("Oznacz jako odebraną"),
+                      systemImage: pending ? "arrow.uturn.backward" : "checkmark.circle")
+            case .problem(let resolved):
+                Label(resolved ? L("Cofnij rozwiązanie") : L("Problem rozwiązany"),
+                      systemImage: resolved ? "arrow.uturn.backward" : "checkmark.circle")
+            }
         }
+    }
+}
+
+private extension ParcelRowModel {
+    var markAction: ParcelMarkButton.Mark? {
+        if canMarkPickedUp || isPickupPending { return .pickup(pending: isPickupPending) }
+        if canResolveProblem || isProblemResolved { return .problem(resolved: isProblemResolved) }
+        return nil
     }
 }
 
@@ -37,7 +59,7 @@ struct ParcelListScreen: View {
     @State private var isSearching = false
     @State private var renameTarget: ParcelRowModel?
     @State private var shareTarget: ShareTarget?
-    @State private var pickupChangeCount = 0
+    @State private var markChangeCount = 0
     @State private var refresher = PullRefreshModel()
     @State private var columns: NavigationSplitViewVisibility = .all
 
@@ -77,7 +99,7 @@ struct ParcelListScreen: View {
                 }
             }
         }
-        .selectionHaptics(trigger: pickupChangeCount)
+        .selectionHaptics(trigger: markChangeCount)
         .modifier(WhatsNewAfterUpdate(isBusy: isBusy))
         .modifier(ReviewAfterDelivery(isBusy: isBusy))
         .sheet(isPresented: $router.showsAddParcel) {
@@ -225,8 +247,8 @@ struct ParcelListScreen: View {
         }
         .swipeActions(edge: .leading, allowsFullSwipe: false) {
             if !voiceOver {
-                if row.canMarkPickedUp || row.isPickupPending {
-                    PickupMarkButton(parcelID: row.id, pending: row.isPickupPending, changeCount: $pickupChangeCount)
+                if let mark = row.markAction {
+                    ParcelMarkButton(parcelID: row.id, mark: mark, changeCount: $markChangeCount)
                         .tint(DS.accentFill)
                 }
                 Button {
@@ -234,7 +256,7 @@ struct ParcelListScreen: View {
                 } label: {
                     Label(L("Nazwa"), systemImage: "pencil")
                 }
-                .tint(row.canMarkPickedUp || row.isPickupPending ? DS.text3 : DS.accentFill)
+                .tint(row.markAction != nil ? DS.text3 : DS.accentFill)
             }
         }
         .contextMenu {
@@ -244,8 +266,8 @@ struct ParcelListScreen: View {
 
     @ViewBuilder
     private func rowMenu(_ row: ParcelRowModel) -> some View {
-        if row.canMarkPickedUp || row.isPickupPending {
-            PickupMarkButton(parcelID: row.id, pending: row.isPickupPending, changeCount: $pickupChangeCount)
+        if let mark = row.markAction {
+            ParcelMarkButton(parcelID: row.id, mark: mark, changeCount: $markChangeCount)
         }
         if !row.isPickupPending {
             Button {
@@ -424,8 +446,9 @@ struct ParcelSectionHeader: View {
 
     /// Status reprezentujący grupę „po statusie” (identyfikator sekcji to `status:<ranga>`).
     private var sectionStatus: ParcelStatus? {
-        guard section.id.hasPrefix("status:") else { return nil }
-        return section.rows.first?.status
+        guard section.id.hasPrefix("status:"), let row = section.rows.first,
+              !row.isProblemResolved, !row.isPickupPending else { return nil }
+        return row.status
     }
 }
 

@@ -1075,7 +1075,9 @@
     "Prywatnie": "Особисті",
     "Na firmę": "Для компанії",
     "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Вибери, які покупки на Allegro хочеш відстежувати в цьому обліковому записі.",
-    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Увійди й вибери «Для компанії» в меню Allegro."
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Увійди й вибери «Для компанії» в меню Allegro.",
+    "Problem rozwiązany": "Проблему вирішено",
+    "Cofnij rozwiązanie": "Скасувати позначку"
   },
   "plurals": {
     "accounts": {

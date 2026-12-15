@@ -204,6 +204,8 @@ Co nowego
 What’s new
 Cofnij oznaczenie
 Undo collection
+Cofnij rozwiązanie
+Undo resolution
 Czas na ekranie
 Time on screen
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Connected
 Prezent dla Oli
 Gift for Olivia
+Problem rozwiązany
+Issue resolved
 Problem z doręczeniem
 Delivery problem
 Problem z przesyłką

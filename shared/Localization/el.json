@@ -1075,7 +1075,9 @@
     "Prywatnie": "Προσωπικές",
     "Na firmę": "Εταιρικές",
     "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Επίλεξε ποιες αγορές από το Allegro θέλεις να παρακολουθείς σε αυτόν τον λογαριασμό.",
-    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Συνδέσου και επίλεξε «Εταιρικές» στο μενού του Allegro."
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Συνδέσου και επίλεξε «Εταιρικές» στο μενού του Allegro.",
+    "Problem rozwiązany": "Το πρόβλημα λύθηκε",
+    "Cofnij rozwiązanie": "Αναίρεση επίλυσης"
   },
   "plurals": {
     "accounts": {

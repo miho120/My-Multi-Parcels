@@ -1075,7 +1075,9 @@
     "Prywatnie": "Privat",
     "Na firmę": "Företag",
     "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Välj vilka köp från Allegro du vill spåra med det här kontot.",
-    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Logga in och välj ”Företag” i Allegros meny."
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Logga in och välj ”Företag” i Allegros meny.",
+    "Problem rozwiązany": "Problemet är löst",
+    "Cofnij rozwiązanie": "Ångra markering"
   },
   "plurals": {
     "accounts": {

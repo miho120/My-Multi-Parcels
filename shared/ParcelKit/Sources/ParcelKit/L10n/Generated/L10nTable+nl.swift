@@ -204,6 +204,8 @@ Co nowego
 Wat is er nieuw?
 Cofnij oznaczenie
 Markering verwijderen
+Cofnij rozwiązanie
+Markeren als onopgelost
 Czas na ekranie
 Schermtijd
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Gekoppeld
 Prezent dla Oli
 Cadeau voor Emma
+Problem rozwiązany
+Probleem opgelost
 Problem z doręczeniem
 Probleem met bezorging
 Problem z przesyłką

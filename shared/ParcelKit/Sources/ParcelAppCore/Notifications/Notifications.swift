@@ -89,6 +89,7 @@ public enum NotificationPolicy {
             case .all:
                 return true
             case .important:
+                if change.isNewProblemAfterResolution { return true }
                 if from == .exception, change.parcel.isMissedDeliveryAttempt {
                     var previous = change.parcel
                     previous.rawStatus = rawFrom
@@ -122,7 +123,7 @@ public enum NotificationPlanner {
             if change.parcel.isOutgoing, !settings.notifySentParcels { continue }
             let override = overrides[change.parcelID]
             let record = tracked[change.parcelID] ?? TrackedParcel(parcel: change.parcel, accountIDs: change.accountIDs, firstSeenAt: now)
-            if record.isPickupPending { continue }
+            if record.isPickupPending || record.isProblemResolved { continue }
             let profiles = resolver.profiles(for: record)
             if !profiles.isEmpty, !profiles.contains(where: \.isEnabled) { continue }
             guard NotificationPolicy.isEnabled(override: override, profiles: profiles, settings: settings) else { continue }

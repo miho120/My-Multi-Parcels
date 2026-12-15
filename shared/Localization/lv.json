@@ -1075,7 +1075,9 @@
     "Prywatnie": "Personīgie",
     "Na firmę": "Uzņēmuma",
     "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Izvēlies, kuriem Allegro pirkumiem vēlies sekot šajā kontā.",
-    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Pieraksties un Allegro izvēlnē atlasi “Uzņēmuma”."
+    "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Pieraksties un Allegro izvēlnē atlasi “Uzņēmuma”.",
+    "Problem rozwiązany": "Problēma atrisināta",
+    "Cofnij rozwiązanie": "Atcelt atzīmi"
   },
   "plurals": {
     "accounts": {

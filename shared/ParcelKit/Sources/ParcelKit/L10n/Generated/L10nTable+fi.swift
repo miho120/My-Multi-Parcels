@@ -204,6 +204,8 @@ Co nowego
 Uutta
 Cofnij oznaczenie
 Poista merkintä
+Cofnij rozwiązanie
+Kumoa merkintä
 Czas na ekranie
 Ruutuaika
 Czas żądania (p95)
@@ -1132,6 +1134,8 @@ Połączono
 Yhdistetty
 Prezent dla Oli
 Lahja Ainolle
+Problem rozwiązany
+Ongelma ratkaistu
 Problem z doręczeniem
 Toimitusongelma
 Problem z przesyłką

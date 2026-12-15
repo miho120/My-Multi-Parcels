@@ -131,12 +131,14 @@ public struct WidgetRow: Identifiable, Hashable, Sendable {
     public var timeText: String?
     /// Kończy się termin odbioru albo paczka ma problem.
     public var isUrgent: Bool
+    public var isProblemResolved: Bool
     /// Etykieta numeru telefonu (pierwsza, gdy paczka należy do kilku).
     public var tag: ProfileTag?
     public var pickupPointName: String?
 
     public init(id: String, carrier: Carrier, title: String, status: ParcelStatus, statusText: String, stage: Int,
-                timeText: String? = nil, isUrgent: Bool = false, tag: ProfileTag? = nil, pickupPointName: String? = nil) {
+                timeText: String? = nil, isUrgent: Bool = false, isProblemResolved: Bool = false,
+                tag: ProfileTag? = nil, pickupPointName: String? = nil) {
         self.id = id
         self.carrier = carrier
         self.title = title
@@ -145,6 +147,7 @@ public struct WidgetRow: Identifiable, Hashable, Sendable {
         self.stage = stage
         self.timeText = timeText
         self.isUrgent = isUrgent
+        self.isProblemResolved = isProblemResolved
         self.tag = tag
         self.pickupPointName = pickupPointName
     }
@@ -189,7 +192,8 @@ public struct WidgetContent: Hashable, Sendable {
         let snapshot = ListOrganizer.organize(data.listInput(now: now, calendar: calendar))
         let rows = snapshot.rows.filter { !$0.isPickupPending }.map { row in
             WidgetRow(id: row.id, carrier: row.carrier, title: row.title, status: row.status, statusText: row.statusText,
-                      stage: row.stage, timeText: row.timeText, isUrgent: row.isUrgent, tag: row.tags.first,
+                      stage: row.stage, timeText: row.timeText, isUrgent: row.isUrgent,
+                      isProblemResolved: row.isProblemResolved, tag: row.tags.first,
                       pickupPointName: row.pickupPointName)
         }
         let state: State
