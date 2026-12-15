@@ -305,6 +305,17 @@ Własny identyfikator aplikacji? Ustaw **zmienne** repozytorium (*Settings → S
 Variables*): `APP_BUNDLE_ID` i `APP_GROUP_ID` (np. `pl.twojanazwa.MyMultiParcels`
 i `group.pl.twojanazwa.MyMultiParcels`) — zawsze obie razem.
 
+### Wymiana kompilacji iOS w trakcie recenzji
+
+1. Wybierz *TestFlight → archive* na `main` lub dodaj `[store-archive]` do commita na `main`.
+   Powstanie kompilacja sklepowa w TestFlight. Obecne zgłoszenie pozostanie w kolejce.
+2. Po weryfikacji nowej kompilacji uruchom *App Store (wymiana wydania)* na `main`. Podaj wersję,
+   nowy numer kompilacji (`build`) i numer kompilacji w dotychczasowym zgłoszeniu (`previous_build`).
+   Domyślny tryb `check` tylko odczytuje stan w Apple.
+3. Tryb **replace-and-submit** wycofa wskazane zgłoszenie, przygotuje aktualizację tej samej wersji
+   i wyśle ją do oceny. Wycofanie może wydłużyć oczekiwanie. Po akceptacji Apple wyda aktualizację
+   wszystkim użytkownikom od razu, bez etapów. Zwykły push na `main` nie wysyła aplikacji do recenzji.
+
 ### Jak to działa
 
 - Zadanie **Test wstępny** (Linux, kilkanaście sekund) sprawdza komplet sekretów, poprawność klucza i to, czy
