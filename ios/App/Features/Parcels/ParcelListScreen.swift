@@ -53,6 +53,8 @@ struct ParcelListScreen: View {
     @Environment(\.motionEnabled) private var motionEnabled
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
     @Namespace private var zoomNamespace
     @State private var searchText: String = ""
     @State private var isSearching = false
@@ -157,15 +159,28 @@ struct ParcelListScreen: View {
 
     private var inlineFilters: Bool { hasFilters && typeSize.isAccessibilitySize }
 
+    @ViewBuilder
     private func listContent(isWide: Bool) -> some View {
+        if store.isDemo {
+            ScrollViewReader { proxy in
+                parcelList(isWide: isWide)
+                    .task(id: router.demoAnchor) {
+                        guard router.demoAnchor == "parcelFooter" else { return }
+                        try? await Task.sleep(for: .milliseconds(500))
+                        if !Task.isCancelled { proxy.scrollTo("parcelFooter", anchor: .bottom) }
+                    }
+            }
+        } else {
+            parcelList(isWide: isWide)
+        }
+    }
+
+    private func parcelList(isWide: Bool) -> some View {
         List {
             // W dużym tekście nagłówek przewija się z listą. W poziomie mieści się wtedy cała paczka.
             if inlineFilters {
-                VStack(spacing: 0) {
-                    FilterChipsBar()
-                    ParcelRefreshLine(isRefreshing: showsRefresh)
-                }
-                .dsListRow()
+                FilterChipsBar()
+                    .dsListRow()
             }
             if !store.accountsNeedingLogin.isEmpty {
                 LoginNeededBanner()
@@ -200,6 +215,7 @@ struct ParcelListScreen: View {
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
         .environment(\.defaultMinListRowHeight, 10)
+        .animation(motionEnabled ? Animation.snappy(duration: 0.35) : nil, value: store.snapshot)
         // Własny gest zamiast `refreshable`: systemowy wskaźnik rysuje pasek nawigacji
         // i przy tym układzie tytułu wypada on na polu wyszukiwania. Modyfikator stoi przed
         // nagłówkiem z filtrami, bo śledzi pierwszy przewijany widok w swoim poddrzewie —
@@ -208,20 +224,23 @@ struct ParcelListScreen: View {
             await refreshNow()
         }
         .dsScreenBackground()
-        .safeAreaInset(edge: .top, spacing: 0) {
+        // Zakładki, filtry i linia należą do tej samej krawędzi przewijania co pasek nawigacji.
+        // System rozmywa listę pod całym nagłówkiem, również na wysokości linii.
+        .scrollEdgeEffectStyle(.soft, for: .top)
+        .safeAreaBar(edge: .top, spacing: 0) {
             VStack(spacing: 0) {
-                // Przy pierwszym uruchomieniu (bez paczek i numerów) filtry nie mają czego filtrować.
-                if !inlineFilters {
-                    if hasFilters {
-                        FilterChipsBar()
-                    }
-                    ParcelRefreshLine(isRefreshing: showsRefresh)
+                if hasFilters && !inlineFilters {
+                    FilterChipsBar()
                 }
+                ParcelRefreshLine(model: refresher, isRefreshing: showsRefresh)
             }
             .frame(maxWidth: .infinity)
-            .pullRefreshProgress(refresher)
+            .background {
+                if reduceTransparency || contrast == .increased {
+                    DS.bg
+                }
+            }
         }
-        .animation(motionEnabled ? Animation.snappy(duration: 0.35) : nil, value: store.snapshot)
         .selectionHaptics(trigger: store.listPrefs)
     }
 
@@ -349,7 +368,7 @@ struct ParcelListScreen: View {
         // Dotknięcie stopki sprawdza paczki od razu — także jako czynność VoiceOver,
         // bo własny gest nie ma systemowego odpowiednika dla czytnika ekranu.
         Button {
-            refresher.start(animated: motionEnabled) {
+            refresher.start {
                 await refreshNow()
             }
         } label: {
@@ -360,6 +379,7 @@ struct ParcelListScreen: View {
         .disabled(showsRefresh)
         .accessibilityInputLabels([Text(L("Odśwież"))])
         .accessibilityHint(Text(L("Sprawdza paczki teraz")))
+        .id("parcelFooter")
     }
 
     // MARK: Pasek narzędzi

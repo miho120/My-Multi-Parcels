@@ -21,9 +21,6 @@ struct FilterChipsBar: View {
             }
             chips
         }
-        .background {
-            DS.bg
-        }
     }
 
     // MARK: Kierunek
