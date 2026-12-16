@@ -14,15 +14,36 @@ permissions:
 jobs:
   package:
     name: Pakiet (Swift ${{ matrix.swift }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        swift: ['6.2', '6.4']
-    container: swift:${{ matrix.swift }}
+        include:
+          - swift: '6.2'
+            version: '6.2.4'
+            sha256: '15608c4fa0364ef906014343d81639cf58169e8a40de2b2d3503c3f35a8bb66d'
+          - swift: '6.4'
+            version: '6.4.3'
+            sha256: '9456e95bcbf73849dde44c90e94c6e4f747f72b35f70891eb7ea8562a2aea202'
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Pobierz i sprawdź Swift z download.swift.org
+        env:
+          VERSION: ${{ matrix.version }}
+          SHA256: ${{ matrix.sha256 }}
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          base="https://download.swift.org/swift-$VERSION-release/ubuntu2404/swift-$VERSION-RELEASE"
+          curl --retry 3 -fsSL "$base/swift-$VERSION-RELEASE-ubuntu24.04.tar.gz" -o swift.tgz
+          echo "$SHA256  swift.tgz" | sha256sum --check
+          mkdir -p toolchain
+          tar xzf swift.tgz --strip-components=1 -C toolchain
+          "$PWD/toolchain/usr/bin/swift" --version
+          echo "$PWD/toolchain/usr/bin" >> "$GITHUB_PATH"
       - name: Build (ścisła współbieżność, ostrzeżenia jako błędy)
         working-directory: shared/ParcelKit
         run: swift build -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors
