@@ -57,13 +57,15 @@ public enum RouteBuilder {
         }
 
         let arrived = parcel.status == .delivered || parcel.status == .readyForPickup
-        // Ostatnie miejsce z historii pokrywające się z celem nie jest osobnym przystankiem.
+        // Gdy znaczniki się pokrywają, zachowujemy ostatni skan. Usunięcie go
+        // przed doręczeniem lub dotarciem do punktu cofa ciężarówkę o przystanek.
         if let target = destination, let last = visited.last,
            last.name == target.name || PlaceResolver.distanceKm(last.location, target.location) < 3 {
-            visited.removeLast()
-            if !arrived, visited.isEmpty {
-                // Paczka jest już w miejscowości docelowej, ale jeszcze nie u odbiorcy.
-                return single(target, role: .current)
+            if arrived {
+                visited.removeLast()
+            } else {
+                if visited.count == 1 { return single(last, role: .current) }
+                destination = nil
             }
         }
 

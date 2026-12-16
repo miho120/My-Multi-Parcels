@@ -28,6 +28,58 @@ import Testing
         PlaceResolver.qualified(text)!
     }
 
+    @Test func upsTruckFollowsTheLastScanIntoTheDestinationCity() throws {
+        var book = PlaceBook()
+        book.record(place("Wolka Kosowska, Poland"), name: "Wólka Kosowska",
+                    location: GeoPoint(latitude: 52.06, longitude: 20.85), at: testNow)
+        var parcel = makeParcel(.ups, "1Z999AA10123456784", .inTransit)
+        parcel.destinationPlace = "GDANSK"
+        parcel.events = [
+            TrackingEvent(date: warsaw(2026, 12, 16, 2), title: "Wyjechało z obiektu", place: "Wolka Kosowska, Poland"),
+            TrackingEvent(date: warsaw(2026, 12, 15, 23), title: "Dotarło do obiektu", place: "Wolka Kosowska, Poland"),
+            TrackingEvent(date: warsaw(2026, 12, 15, 21), title: "W drodze", place: "Warszawa, Poland"),
+        ]
+        let before = try #require(RouteBuilder.route(for: parcel, places: book))
+        #expect(before.current?.name == "Wólka Kosowska")
+        #expect(before.destination?.name == "Gdańsk")
+        #expect(before.remaining.count == 2)
+
+        parcel.status = .outForDelivery
+        parcel.events.insert(TrackingEvent(date: warsaw(2026, 12, 16, 7), title: "W doręczeniu",
+                                           place: "Gdansk, Poland", status: .outForDelivery), at: 0)
+        let route = try #require(RouteBuilder.route(for: parcel, places: book))
+        #expect(route.stops.map(\.name) == ["Warszawa", "Wólka Kosowska", "Gdańsk"])
+        #expect(route.stops.map(\.role) == [.origin, .waypoint, .current])
+        #expect(route.current?.location == before.destination?.location)
+        #expect(route.travelled == route.allPoints)
+        #expect(route.remaining.isEmpty)
+        #expect(route.progress < 1)
+
+        parcel.status = .delivered
+        let delivered = try #require(RouteBuilder.route(for: parcel, places: book))
+        #expect(delivered.current == nil)
+        #expect(delivered.destination?.name == "Gdańsk")
+        #expect(delivered.travelled == route.travelled)
+        #expect(delivered.progress == 1)
+    }
+
+    @Test func cityScanDoesNotPutTheTruckAtANearbyPickupPoint() throws {
+        var parcel = upsParcel()
+        parcel.status = .inTransit
+        parcel.events = [TrackingEvent(date: testNow, title: "W drodze", place: "Warszawa")]
+        let route = try #require(RouteBuilder.route(for: parcel))
+        #expect(route.stops.count == 1)
+        #expect(route.current?.name == "Warszawa")
+        #expect(route.current?.location == PlaceResolver.location(of: "Warszawa"))
+        #expect(route.progress < 1)
+
+        parcel.status = .readyForPickup
+        let arrived = try #require(RouteBuilder.route(for: parcel))
+        #expect(arrived.stops.count == 1)
+        #expect(arrived.destination?.location == accessPoint)
+        #expect(arrived.current == nil)
+    }
+
     @Test func withoutLookupOnlyThePolishPartIsDrawn() {
         let route = RouteBuilder.route(for: upsParcel())
         #expect(route?.stops.map(\.name) == ["Stryków", "UPS Access Point"])
