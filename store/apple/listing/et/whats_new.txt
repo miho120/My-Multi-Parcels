@@ -1,4 +1,4 @@
-- Märkige pakk kättesaaduks, et peatada meeldetuletused juba enne seda, kui vedaja paki olekut uuendab.
-- Paki lisamiseks skannige sildil olev vöötkood. ORLENi paki kättesaamise QR-koodi saate lisada kuvatõmmiselt.
-- Lülitage pakkide loendi seadetes sisse saaja nime kuvamine, et näha, kellele pakk on mõeldud.
+- Tarneaja hinnang arvestab paki üleandmise kellaaega, nädalavahetusi ja riigipühi.
+- Kerimisel peituvad filtrid, et näeksid rohkem pakke. UPSi kaart näitab viimast skannimist ka sihtlinnas.
+- Skanni sildil olev vöötkood, vaata, kellele pakk on mõeldud, ja märgi see kättesaaduks.
 - Kui vedaja annab telefoninumbri, saate kullerile helistada otse teavitusest.

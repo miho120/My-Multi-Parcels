@@ -1,4 +1,4 @@
-- Oznacz paczkę jako odebraną i wycisz przypomnienia, zanim przewoźnik zmieni status.
-- Zeskanuj kod kreskowy z etykiety, żeby dodać paczkę. Kod QR odbioru ORLEN dodasz ze zrzutu ekranu.
-- W ustawieniach listy włącz dane odbiorcy, żeby zobaczyć, dla kogo jest paczka.
+- Przy szacowaniu dostawy uwzględniamy godzinę nadania, weekendy i święta.
+- Filtry chowają się przy przewijaniu, więc widzisz więcej paczek. Mapa UPS pokazuje ostatni skan także w mieście dostawy.
+- Zeskanuj kod kreskowy z etykiety, sprawdź, dla kogo jest paczka, i oznacz ją jako odebraną.
 - Jeśli przewoźnik poda numer, zadzwonisz do kuriera prosto z powiadomienia.

@@ -161,7 +161,7 @@ Nie zmienia grup testerów, nie wysyła zaproszeń ani nie zgłasza kompilacji d
 
 ### Aktualizacja opublikowanej aplikacji
 
-1. Uzupełnij `store/apple/listing/<język>/whats_new.txt` punktami z `shared/Releases/<wersja>.json`. Każdy punkt zaczyna się od `- `.
+1. Zawsze zaktualizuj punkty w `shared/Releases/` przed wydaniem. Uruchom `python3 tools/release_history.py generate`, aby odświeżyć katalog aplikacji oraz pliki `store/apple/listing/<język>/whats_new.txt`. Sprawdź wynik przez `python3 tools/release_history.py check`.
 2. Na gałęzi `main` uruchom **TestFlight** w trybie `store`. Archiwum będzie można przypisać do wersji w App Store. Zwykły tryb `upload` jest przeznaczony dla zespołu testów wewnętrznych.
 3. Workflow przygotuje szkic tej aktualizacji z ręcznym wydaniem, opisami zmian, danymi App Review i wskazaną kompilacją. Zachowa istniejące galerie, opisy aplikacji, ceny i subskrypcje. Jeśli Apple potrzebuje więcej czasu na przetworzenie pliku, uruchom **App Store Connect (szkic)** w zakresie `update` z numerami wersji i kompilacji z poprzedniego kroku.
 4. W App Store Connect sprawdź szkic i wybierz **Submit for Review**. Gdy Apple zatwierdzi wersję z ręcznym wydaniem, udostępnij ją przyciskiem **Release This Version**.

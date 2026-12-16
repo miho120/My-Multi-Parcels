@@ -1,4 +1,4 @@
-- Markeer een pakket als afgehaald om herinneringen te stoppen voordat de vervoerder de status bijwerkt.
-- Scan de barcode op het etiket om een pakket toe te voegen. Voeg de QR-code voor het afhalen bij ORLEN toe vanuit een schermafbeelding.
-- Zet ‘Ontvanger van het pakket tonen’ aan in de instellingen van de pakkettenlijst om te zien voor wie elk pakket is.
+- De verwachte bezorgdatum houdt rekening met het tijdstip van afgifte, weekenden en feestdagen.
+- Tijdens het scrollen verdwijnen de filters zodat je meer pakketten ziet. De UPS-kaart toont de laatste scan ook in de plaats van bestemming.
+- Scan de streepjescode op het etiket, kijk voor wie het pakket is en markeer het als opgehaald.
 - Als de vervoerder het nummer doorgeeft, kun je de bezorger rechtstreeks vanuit de melding bellen.

@@ -5,148 +5,148 @@
     "android"
   ],
   "icons": [
-    "pickup",
+    "parcel",
+    "improvement",
     "scan",
-    "recipient",
     "courier"
   ],
   "notes": {
     "bg": [
-      "Отбележете пратката като получена, за да спрете напомнянията, преди превозвачът да промени статуса ѝ.",
-      "Сканирайте баркода на етикета, за да добавите пратка. От екранна снимка добавете QR кода за получаване на пратка от ORLEN.",
-      "В настройките на списъка с пратки включете показването на получателя, за да видите за кого е всяка пратка.",
+      "Прогнозата за доставка отчита часа на изпращане, почивните дни и празниците.",
+      "При превъртане филтрите се скриват, за да виждате повече пратки. Картата на UPS показва последното сканиране и в града на доставка.",
+      "Сканирайте баркода на етикета, вижте за кого е пратката и я отбележете като получена.",
       "Ако превозвачът предостави номер, можете да се обадите на куриера направо от известието."
     ],
     "cs": [
-      "Označte zásilku jako vyzvednutou a ztište připomínky ještě předtím, než dopravce aktualizuje její stav.",
-      "Zásilku přidáte naskenováním čárového kódu na štítku. QR kód pro vyzvednutí u ORLEN načtete ze snímku obrazovky.",
-      "V nastavení seznamu zásilek zapněte „Zobrazovat příjemce zásilky“ a uvidíte, komu je zásilka určena.",
+      "Odhad doručení zohledňuje čas podání, víkendy a svátky.",
+      "Při posouvání se filtry skryjí, takže vidíte víc zásilek. Na mapě UPS vidíte poslední sken i v cílovém městě.",
+      "Naskenujte čárový kód ze štítku, zjistěte, pro koho je zásilka, a označte ji jako vyzvednutou.",
       "Pokud dopravce poskytne číslo, můžete kurýrovi zavolat přímo z oznámení."
     ],
     "da": [
-      "Markér en pakke som afhentet for at stoppe påmindelser, før transportøren opdaterer status.",
-      "Scan stregkoden på etiketten for at tilføje en pakke. Hent QR-koden til afhentning hos ORLEN fra et skærmbillede.",
-      "Slå »Vis pakkens modtager« til i pakkelistens indstillinger for at se, hvem pakken er til.",
+      "Den forventede levering tager højde for indleveringstidspunkt, weekender og helligdage.",
+      "Filtrene skjules, når du ruller, så du kan se flere pakker. UPS-kortet viser også den seneste scanning i modtagerens by.",
+      "Scan stregkoden på etiketten, se, hvem pakken er til, og markér den som afhentet.",
       "Hvis transportøren oplyser nummeret, kan du ringe til buddet direkte fra notifikationen."
     ],
     "de": [
-      "Markiere ein Paket als abgeholt, um Erinnerungen zu stoppen, bevor der Paketdienst den Status aktualisiert.",
-      "Scanne den Barcode auf dem Etikett, um ein Paket hinzuzufügen. Den QR-Code zur Abholung bei ORLEN kannst du aus einem Screenshot übernehmen.",
-      "Aktiviere in den Einstellungen der Paketliste „Paketempfänger anzeigen“, um zu sehen, für wen das Paket ist.",
+      "Die Lieferprognose berücksichtigt jetzt die Abgabezeit, Wochenenden und Feiertage.",
+      "Beim Scrollen blenden sich die Filter aus, damit du mehr Pakete siehst. Die UPS-Karte zeigt den letzten Scan auch am Zielort.",
+      "Scanne den Barcode auf dem Etikett, sieh nach, für wen das Paket ist, und markiere es als abgeholt.",
       "Wenn der Paketdienst die Nummer angibt, kannst du den Kurier direkt aus der Mitteilung anrufen."
     ],
     "el": [
-      "Σημάνετε το δέμα ως παραληφθέν για να σταματήσουν οι υπενθυμίσεις πριν ενημερώσει ο μεταφορέας την κατάστασή του.",
-      "Σαρώστε τον γραμμωτό κώδικα της ετικέτας για να προσθέσετε ένα δέμα. Εισαγάγετε τον κωδικό QR παραλαβής της ORLEN από στιγμιότυπο οθόνης.",
-      "Ενεργοποιήστε την εμφάνιση παραλήπτη στις ρυθμίσεις της λίστας δεμάτων για να δείτε για ποιον είναι κάθε δέμα.",
+      "Η εκτίμηση παράδοσης λαμβάνει υπόψη την ώρα αποστολής, τα Σαββατοκύριακα και τις αργίες.",
+      "Τα φίλτρα κρύβονται κατά την κύλιση για να βλέπετε περισσότερα δέματα. Ο χάρτης της UPS δείχνει την τελευταία σάρωση και στην πόλη προορισμού.",
+      "Σαρώστε τον γραμμωτό κώδικα της ετικέτας, δείτε για ποιον είναι το δέμα και σημειώστε ότι το παραλάβατε.",
       "Αν ο μεταφορέας δώσει αριθμό τηλεφώνου, μπορείτε να καλέσετε τον διανομέα απευθείας από την ειδοποίηση."
     ],
     "en": [
-      "Mark a parcel as collected to stop reminders before the carrier updates its status.",
-      "Scan the barcode on a label to add a parcel. Import an ORLEN pickup QR code from a screenshot.",
-      "Turn on recipient names in parcel list settings to see who each parcel is for.",
+      "Delivery estimates now account for drop-off times, weekends and holidays.",
+      "Filters scroll out of the way so you can see more parcels. The UPS map shows the latest scan even in the destination city.",
+      "Scan the barcode on a label, check who the parcel is for and mark it as collected.",
       "If the carrier provides a phone number, you can call the courier right from the notification."
     ],
     "es": [
-      "Marca un paquete como recogido para silenciar los recordatorios antes de que el transportista actualice su estado.",
-      "Escanea el código de barras de la etiqueta para añadir un paquete. Importa el QR de recogida de ORLEN desde una captura de pantalla.",
-      "Activa «Mostrar el destinatario del paquete» en los ajustes de la lista para saber a quién va dirigido cada envío.",
+      "La fecha estimada de entrega tiene en cuenta la hora de envío, los fines de semana y los festivos.",
+      "Al desplazarte se ocultan los filtros para que veas más paquetes. El mapa de UPS muestra el último escaneo incluso en la ciudad de destino.",
+      "Escanea el código de barras de la etiqueta, comprueba para quién es el paquete y márcalo como recogido.",
       "Si el transportista facilita el número, puedes llamar al repartidor desde la notificación."
     ],
     "et": [
-      "Märkige pakk kättesaaduks, et peatada meeldetuletused juba enne seda, kui vedaja paki olekut uuendab.",
-      "Paki lisamiseks skannige sildil olev vöötkood. ORLENi paki kättesaamise QR-koodi saate lisada kuvatõmmiselt.",
-      "Lülitage pakkide loendi seadetes sisse saaja nime kuvamine, et näha, kellele pakk on mõeldud.",
+      "Tarneaja hinnang arvestab paki üleandmise kellaaega, nädalavahetusi ja riigipühi.",
+      "Kerimisel peituvad filtrid, et näeksid rohkem pakke. UPSi kaart näitab viimast skannimist ka sihtlinnas.",
+      "Skanni sildil olev vöötkood, vaata, kellele pakk on mõeldud, ja märgi see kättesaaduks.",
       "Kui vedaja annab telefoninumbri, saate kullerile helistada otse teavitusest."
     ],
     "fi": [
-      "Merkitse paketti noudetuksi, niin muistutukset loppuvat jo ennen kuin kuljetusyhtiö päivittää paketin tilan.",
-      "Lisää paketti skannaamalla lähetystarran viivakoodi. Voit lisätä ORLENin noutoon tarvittavan QR-koodin kuvakaappauksesta.",
-      "Ota pakettilistan asetuksissa käyttöön ”Näytä paketin vastaanottaja”, niin näet, kenelle kukin paketti on osoitettu.",
+      "Toimitusarviossa huomioidaan paketin jättöaika, viikonloput ja pyhäpäivät.",
+      "Suodattimet piiloutuvat vierittäessä, joten näet enemmän paketteja. UPS-kartta näyttää viimeisimmän skannauksen myös määränpäässä.",
+      "Skannaa osoitetarran viivakoodi, tarkista paketin vastaanottaja ja merkitse paketti noudetuksi.",
       "Jos kuljetusyhtiö antaa puhelinnumeron, voit soittaa kuljettajalle suoraan ilmoituksesta."
     ],
     "fr": [
-      "Marquez un colis comme retiré pour arrêter les rappels avant que le transporteur ne mette son statut à jour.",
-      "Scannez le code-barres de l’étiquette pour ajouter un colis. Importez le code QR de retrait ORLEN depuis une capture d’écran.",
-      "Dans les réglages de la liste des colis, activez l’affichage du destinataire pour savoir à qui est destiné chaque colis.",
+      "La date de livraison estimée tient compte de l’heure de dépôt, des week-ends et des jours fériés.",
+      "Les filtres se masquent quand vous faites défiler la liste pour voir plus de colis. La carte UPS affiche le dernier scan même à destination.",
+      "Scannez le code-barres de l’étiquette, vérifiez le destinataire du colis et marquez-le comme retiré.",
       "Si le transporteur fournit le numéro, vous pouvez appeler le livreur depuis la notification."
     ],
     "hr": [
-      "Označite paket kao preuzet da biste zaustavili podsjetnike i prije nego što prijevoznik ažurira status.",
-      "Skenirajte crtični kod na naljepnici da biste dodali paket. QR kod za preuzimanje paketa ORLEN dodajte sa snimke zaslona.",
-      "U postavkama popisa paketa uključite prikaz primatelja da biste vidjeli kome je paket namijenjen.",
+      "Procjena dostave uzima u obzir vrijeme predaje paketa, vikende i blagdane.",
+      "Pri pomicanju popisa filtri se skrivaju pa vidite više paketa. Karta UPS-a prikazuje zadnje skeniranje i u odredišnom gradu.",
+      "Skenirajte crtični kod s naljepnice, provjerite kome je paket namijenjen i označite ga kao preuzet.",
       "Ako prijevoznik navede broj, kurira možete nazvati izravno iz obavijesti."
     ],
     "hu": [
-      "Jelölje átvettként a csomagot, hogy az emlékeztetők már azelőtt leálljanak, hogy a futárcég frissítené az állapotot.",
-      "Csomag hozzáadásához olvassa be a címkén lévő vonalkódot. Az ORLEN átvételi QR-kódját képernyőképről is hozzáadhatja.",
-      "A csomaglista beállításaiban kapcsolja be a címzettek megjelenítését, hogy lássa, kinek érkezett a csomag.",
+      "A várható kézbesítésnél figyelembe vesszük a feladás időpontját, a hétvégéket és az ünnepnapokat.",
+      "Görgetéskor a szűrők eltűnnek, így több csomag látszik. A UPS térképe a célvárosban is mutatja a legutóbbi beolvasás helyét.",
+      "Olvassa be a címkén lévő vonalkódot, ellenőrizze a címzettet, majd jelölje átvettnek a csomagot.",
       "Ha a futárcég megadja a telefonszámot, közvetlenül az értesítésből hívhatja a futárt."
     ],
     "it": [
-      "Segna un pacco come ritirato per interrompere i promemoria prima che il corriere aggiorni lo stato.",
-      "Scansiona il codice a barre sull’etichetta per aggiungere un pacco. Importa il codice QR per il ritiro ORLEN da uno screenshot.",
-      "Attiva “Mostra il destinatario del pacco” nelle impostazioni dell’elenco pacchi per vedere a chi è destinata ogni spedizione.",
+      "La stima di consegna tiene conto dell’ora di spedizione, dei fine settimana e dei giorni festivi.",
+      "Mentre scorri, i filtri si nascondono per mostrarti più pacchi. La mappa UPS mostra l’ultima scansione anche nella città di destinazione.",
+      "Scansiona il codice a barre sull’etichetta, controlla il destinatario e segna il pacco come ritirato.",
       "Se il corriere fornisce il numero, puoi chiamare l’autista direttamente dalla notifica."
     ],
     "lt": [
-      "Pažymėkite siuntą kaip atsiimtą ir nebegausite priminimų, net jei vežėjas dar neatnaujino jos būsenos.",
-      "Siuntą pridėsite nuskaitę brūkšninį kodą etiketėje. „ORLEN“ siuntos atsiėmimo QR kodą galite pridėti iš ekrano kopijos.",
-      "Siuntų sąrašo nustatymuose įjunkite gavėjo rodymą, kad matytumėte, kam skirta siunta.",
+      "Numatant pristatymo datą atsižvelgiama į siuntos išsiuntimo laiką, savaitgalius ir šventines dienas.",
+      "Slenkant sąrašu filtrai pasislepia, tad matote daugiau siuntų. UPS žemėlapyje paskutinis nuskaitymas matomas ir paskirties mieste.",
+      "Nuskaitykite etiketės brūkšninį kodą, patikrinkite, kam skirta siunta, ir pažymėkite ją kaip atsiimtą.",
       "Jei vežėjas nurodo telefono numerį, kurjeriui galite paskambinti tiesiai iš pranešimo."
     ],
     "lv": [
-      "Atzīmējiet paku kā saņemtu, lai apturētu atgādinājumus, pirms pārvadātājs atjaunina tās statusu.",
-      "Lai pievienotu paku, skenējiet svītrkodu uz etiķetes. ORLEN pakas saņemšanas QR kodu varat pievienot no ekrānuzņēmuma.",
-      "Paku saraksta iestatījumos ieslēdziet saņēmēja rādīšanu, lai redzētu, kam paredzēta katra paka.",
+      "Piegādes prognozē ņemam vērā sūtījuma nodošanas laiku, nedēļas nogales un svētku dienas.",
+      "Ritinot sarakstu, filtri paslēpjas un redzams vairāk sūtījumu. UPS kartē pēdējā skenēšanas vieta redzama arī galamērķa pilsētā.",
+      "Noskenējiet svītrkodu uz etiķetes, pārbaudiet sūtījuma saņēmēju un atzīmējiet sūtījumu kā saņemtu.",
       "Ja pārvadātājs norāda tālruņa numuru, varat zvanīt kurjeram tieši no paziņojuma."
     ],
     "nl": [
-      "Markeer een pakket als afgehaald om herinneringen te stoppen voordat de vervoerder de status bijwerkt.",
-      "Scan de barcode op het etiket om een pakket toe te voegen. Voeg de QR-code voor het afhalen bij ORLEN toe vanuit een schermafbeelding.",
-      "Zet ‘Ontvanger van het pakket tonen’ aan in de instellingen van de pakkettenlijst om te zien voor wie elk pakket is.",
+      "De verwachte bezorgdatum houdt rekening met het tijdstip van afgifte, weekenden en feestdagen.",
+      "Tijdens het scrollen verdwijnen de filters zodat je meer pakketten ziet. De UPS-kaart toont de laatste scan ook in de plaats van bestemming.",
+      "Scan de streepjescode op het etiket, kijk voor wie het pakket is en markeer het als opgehaald.",
       "Als de vervoerder het nummer doorgeeft, kun je de bezorger rechtstreeks vanuit de melding bellen."
     ],
     "pl": [
-      "Oznacz paczkę jako odebraną i wycisz przypomnienia, zanim przewoźnik zmieni status.",
-      "Zeskanuj kod kreskowy z etykiety, żeby dodać paczkę. Kod QR odbioru ORLEN dodasz ze zrzutu ekranu.",
-      "W ustawieniach listy włącz dane odbiorcy, żeby zobaczyć, dla kogo jest paczka.",
+      "Przy szacowaniu dostawy uwzględniamy godzinę nadania, weekendy i święta.",
+      "Filtry chowają się przy przewijaniu, więc widzisz więcej paczek. Mapa UPS pokazuje ostatni skan także w mieście dostawy.",
+      "Zeskanuj kod kreskowy z etykiety, sprawdź, dla kogo jest paczka, i oznacz ją jako odebraną.",
       "Jeśli przewoźnik poda numer, zadzwonisz do kuriera prosto z powiadomienia."
     ],
     "pt": [
-      "Marque uma encomenda como recolhida para silenciar os lembretes antes de a transportadora atualizar o estado.",
-      "Leia o código de barras da etiqueta para adicionar uma encomenda. Importe o código QR de recolha da ORLEN a partir de uma captura de ecrã.",
-      "Ative «Mostrar o destinatário da encomenda» nas definições da lista de encomendas para ver a quem se destina cada envio.",
+      "A previsão de entrega tem em conta a hora de envio, os fins de semana e os feriados.",
+      "Ao percorrer a lista, os filtros ocultam-se e vê mais encomendas. O mapa da UPS mostra a última leitura mesmo na cidade de destino.",
+      "Leia o código de barras da etiqueta, confirme o destinatário e marque a encomenda como recolhida.",
       "Se a transportadora indicar o número, pode ligar ao estafeta diretamente a partir da notificação."
     ],
     "ro": [
-      "Marcați coletul ca ridicat pentru a opri mementourile înainte ca transportatorul să actualizeze starea coletului.",
-      "Scanați codul de bare de pe etichetă pentru a adăuga un colet. Adăugați codul QR de ridicare ORLEN dintr-o captură de ecran.",
-      "Activați afișarea destinatarului în setările listei de colete ca să vedeți pentru cine este fiecare colet.",
+      "Estimarea livrării ține cont de ora predării coletului, de weekenduri și de sărbătorile legale.",
+      "Când derulezi, filtrele se ascund și vezi mai multe colete. Harta UPS arată ultima scanare și în orașul de destinație.",
+      "Scanează codul de bare de pe etichetă, verifică destinatarul și marchează coletul ca ridicat.",
       "Dacă transportatorul oferă numărul de telefon, puteți suna curierul direct din notificare."
     ],
     "sk": [
-      "Označte zásielku ako vyzdvihnutú a stíšte pripomienky ešte skôr, ako dopravca aktualizuje jej stav.",
-      "Zásielku pridáte naskenovaním čiarového kódu na štítku. QR kód na vyzdvihnutie zásielky ORLEN načítate zo snímky obrazovky.",
-      "V nastaveniach zoznamu zásielok zapnite „Zobrazovať príjemcu zásielky“ a uvidíte, komu je zásielka určená.",
+      "Odhad doručenia zohľadňuje čas podania, víkendy a sviatky.",
+      "Pri posúvaní sa filtre skryjú, takže vidíte viac zásielok. Mapa UPS zobrazuje posledné skenovanie aj v cieľovom meste.",
+      "Naskenujte čiarový kód zo štítka, zistite, pre koho je zásielka, a označte ju ako vyzdvihnutú.",
       "Ak dopravca poskytne číslo, môžete kuriérovi zavolať priamo z upozornenia."
     ],
     "sl": [
-      "Označite paket kot prevzet, da ustavite opomnike, še preden prevoznik posodobi stanje paketa.",
-      "Za dodajanje paketa preberite črtno kodo na nalepki. Kodo QR za prevzem paketa ORLEN lahko dodate s posnetka zaslona.",
-      "V nastavitvah seznama paketov vklopite prikaz prejemnika, da boste videli, komu je paket namenjen.",
+      "Ocena dostave upošteva čas oddaje paketa, konce tedna in praznike.",
+      "Med pomikanjem po seznamu se filtri skrijejo, zato vidite več paketov. Zemljevid UPS prikazuje zadnje skeniranje tudi v ciljnem mestu.",
+      "Skenirajte črtno kodo na nalepki, preverite, komu je paket namenjen, in ga označite kot prevzetega.",
       "Če prevoznik navede številko, lahko kurirja pokličete neposredno iz obvestila."
     ],
     "sv": [
-      "Markera ett paket som hämtat för att slippa påminnelser innan transportören uppdaterar statusen.",
-      "Skanna streckkoden på etiketten för att lägga till ett paket. Lägg till QR-koden för hämtning hos ORLEN från en skärmavbild.",
-      "Aktivera ”Visa paketets mottagare” i paketlistans inställningar för att se vem paketet är till.",
+      "Beräknad leverans tar hänsyn till inlämningstid, helger och röda dagar.",
+      "Filtren döljs när du rullar så att du ser fler paket. UPS-kartan visar den senaste skanningen även på destinationsorten.",
+      "Skanna streckkoden på etiketten, se vem paketet är till och markera det som hämtat.",
       "Om transportören anger numret kan du ringa budet direkt från notisen."
     ],
     "uk": [
-      "Позначте посилку як отриману, щоб вимкнути нагадування ще до того, як перевізник оновить її статус.",
-      "Щоб додати посилку, відскануйте штрихкод на етикетці. QR-код для отримання посилки ORLEN можна додати зі знімка екрана.",
-      "У налаштуваннях списку посилок увімкніть показ отримувача, щоб бачити, кому адресовано кожну посилку.",
+      "Прогноз доставки враховує час відправлення, вихідні та святкові дні.",
+      "Під час прокручування фільтри ховаються, тож видно більше посилок. Карта UPS показує останнє сканування навіть у місті призначення.",
+      "Відскануйте штрихкод на етикетці, перевірте, кому адресована посилка, і позначте її як отриману.",
       "Якщо перевізник надасть номер, ви зможете зателефонувати курʼєру просто зі сповіщення."
     ]
   }

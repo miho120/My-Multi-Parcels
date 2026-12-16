@@ -173,31 +173,49 @@ class ParcelUiTest {
         ui.awaitTag("orlenImportQR")
     }
 
-    @Test fun parcelHeaderStaysAboveListWhileScrolling() {
+    @Test fun filtersScrollAwayAndReturnWhileParcelToolbarStaysStill() {
         fun bounds(tag: String) = ui.onNodeWithTag(tag).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
         val header = bounds("parcelHeader")
         val list = bounds("parcelList")
         assertTrue(header.bottom <= list.top)
-        val pinned = with(ui.density) { (list.bottom - header.top).toDp() >= 400.dp && fontScale < 1.4f }
         val tabs = bounds("direction-incoming")
-        if (pinned) {
-            assertTrue(tabs.bottom <= header.bottom)
-            ui.onNodeWithTag("scope-active").assert(hasAnyAncestor(hasTestTag("parcelHeader")))
-        }
+        val chips = bounds("scope-active")
+        assertTrue(list.top <= tabs.top && tabs.bottom <= chips.top)
         fun assertHeaderPosition() {
             assertEquals(header, bounds("parcelHeader"))
             assertEquals(list, bounds("parcelList"))
-            if (pinned) assertEquals(tabs, bounds("direction-incoming"))
+            ui.onNodeWithTag("filterParcels").assertIsDisplayed().assertHasClickAction()
         }
         val parcels = ui.onNodeWithTag("parcelList")
         parcels.performScrollToIndex(2)
         assertHeaderPosition()
+        ui.onNodeWithTag("direction-incoming").assertIsNotDisplayed()
+        ui.onNodeWithTag("scope-active").assertIsNotDisplayed()
         parcels.performScrollToIndex(0)
+        assertEquals(tabs, bounds("direction-incoming"))
+        assertEquals(chips, bounds("scope-active"))
         // Cross the last few pixels in both directions, including the first scrollable pixel.
         for (dy in listOf(1f, 8f, -8f, -1f)) {
             parcels.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, dy) }
             assertHeaderPosition()
         }
+    }
+
+    @Test fun filterSheetCanChangeDirectionAndStatusFromDownTheList() {
+        ui.onNodeWithTag("parcelList").performScrollToIndex(2)
+        ui.onNodeWithTag("filterParcels").performClick()
+        ui.awaitTag("parcelFilterSheet")
+        fun sheetTag(tag: String) = ui.onNode(hasTestTag(tag) and hasAnyAncestor(hasTestTag("parcelFilterSheet")))
+        sheetTag("direction-outgoing").performClick()
+        sheetTag("scope-toPickup").performScrollTo().performClick()
+        ui.onNodeWithTag("saveParcelFilters").assertIsDisplayed().performClick()
+        ui.waitUntil(15_000) {
+            val prefs = vm.snapshot.optJSONObject("prefs")
+            !vm.busy && prefs?.optString("direction") == "outgoing" && prefs.optString("scope") == "toPickup"
+        }
+        val inList = hasAnyAncestor(hasTestTag("parcelList"))
+        ui.onNode(hasTestTag("direction-outgoing") and inList).assertIsDisplayed().assertIsSelected()
+        ui.onNode(hasTestTag("scope-toPickup") and inList).assertIsDisplayed().assertIsSelected()
     }
 
     @Test fun outgoingToSendFilterShowsOnlyParcelsReadyForDropOff() {

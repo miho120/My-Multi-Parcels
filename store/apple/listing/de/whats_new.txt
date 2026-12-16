@@ -1,4 +1,4 @@
-- Markiere ein Paket als abgeholt, um Erinnerungen zu stoppen, bevor der Paketdienst den Status aktualisiert.
-- Scanne den Barcode auf dem Etikett, um ein Paket hinzuzufügen. Den QR-Code zur Abholung bei ORLEN kannst du aus einem Screenshot übernehmen.
-- Aktiviere in den Einstellungen der Paketliste „Paketempfänger anzeigen“, um zu sehen, für wen das Paket ist.
+- Die Lieferprognose berücksichtigt jetzt die Abgabezeit, Wochenenden und Feiertage.
+- Beim Scrollen blenden sich die Filter aus, damit du mehr Pakete siehst. Die UPS-Karte zeigt den letzten Scan auch am Zielort.
+- Scanne den Barcode auf dem Etikett, sieh nach, für wen das Paket ist, und markiere es als abgeholt.
 - Wenn der Paketdienst die Nummer angibt, kannst du den Kurier direkt aus der Mitteilung anrufen.

@@ -1,4 +1,4 @@
-- Merkitse paketti noudetuksi, niin muistutukset loppuvat jo ennen kuin kuljetusyhtiö päivittää paketin tilan.
-- Lisää paketti skannaamalla lähetystarran viivakoodi. Voit lisätä ORLENin noutoon tarvittavan QR-koodin kuvakaappauksesta.
-- Ota pakettilistan asetuksissa käyttöön ”Näytä paketin vastaanottaja”, niin näet, kenelle kukin paketti on osoitettu.
+- Toimitusarviossa huomioidaan paketin jättöaika, viikonloput ja pyhäpäivät.
+- Suodattimet piiloutuvat vierittäessä, joten näet enemmän paketteja. UPS-kartta näyttää viimeisimmän skannauksen myös määränpäässä.
+- Skannaa osoitetarran viivakoodi, tarkista paketin vastaanottaja ja merkitse paketti noudetuksi.
 - Jos kuljetusyhtiö antaa puhelinnumeron, voit soittaa kuljettajalle suoraan ilmoituksesta.

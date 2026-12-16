@@ -1,4 +1,4 @@
-- Marcați coletul ca ridicat pentru a opri mementourile înainte ca transportatorul să actualizeze starea coletului.
-- Scanați codul de bare de pe etichetă pentru a adăuga un colet. Adăugați codul QR de ridicare ORLEN dintr-o captură de ecran.
-- Activați afișarea destinatarului în setările listei de colete ca să vedeți pentru cine este fiecare colet.
+- Estimarea livrării ține cont de ora predării coletului, de weekenduri și de sărbătorile legale.
+- Când derulezi, filtrele se ascund și vezi mai multe colete. Harta UPS arată ultima scanare și în orașul de destinație.
+- Scanează codul de bare de pe etichetă, verifică destinatarul și marchează coletul ca ridicat.
 - Dacă transportatorul oferă numărul de telefon, puteți suna curierul direct din notificare.

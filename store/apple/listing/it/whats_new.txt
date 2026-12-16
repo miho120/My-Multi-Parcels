@@ -1,4 +1,4 @@
-- Segna un pacco come ritirato per interrompere i promemoria prima che il corriere aggiorni lo stato.
-- Scansiona il codice a barre sull’etichetta per aggiungere un pacco. Importa il codice QR per il ritiro ORLEN da uno screenshot.
-- Attiva “Mostra il destinatario del pacco” nelle impostazioni dell’elenco pacchi per vedere a chi è destinata ogni spedizione.
+- La stima di consegna tiene conto dell’ora di spedizione, dei fine settimana e dei giorni festivi.
+- Mentre scorri, i filtri si nascondono per mostrarti più pacchi. La mappa UPS mostra l’ultima scansione anche nella città di destinazione.
+- Scansiona il codice a barre sull’etichetta, controlla il destinatario e segna il pacco come ritirato.
 - Se il corriere fornisce il numero, puoi chiamare l’autista direttamente dalla notifica.

@@ -1,4 +1,4 @@
-- Označite paket kot prevzet, da ustavite opomnike, še preden prevoznik posodobi stanje paketa.
-- Za dodajanje paketa preberite črtno kodo na nalepki. Kodo QR za prevzem paketa ORLEN lahko dodate s posnetka zaslona.
-- V nastavitvah seznama paketov vklopite prikaz prejemnika, da boste videli, komu je paket namenjen.
+- Ocena dostave upošteva čas oddaje paketa, konce tedna in praznike.
+- Med pomikanjem po seznamu se filtri skrijejo, zato vidite več paketov. Zemljevid UPS prikazuje zadnje skeniranje tudi v ciljnem mestu.
+- Skenirajte črtno kodo na nalepki, preverite, komu je paket namenjen, in ga označite kot prevzetega.
 - Če prevoznik navede številko, lahko kurirja pokličete neposredno iz obvestila.

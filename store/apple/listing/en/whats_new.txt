@@ -1,4 +1,4 @@
-- Mark a parcel as collected to stop reminders before the carrier updates its status.
-- Scan the barcode on a label to add a parcel. Import an ORLEN pickup QR code from a screenshot.
-- Turn on recipient names in parcel list settings to see who each parcel is for.
+- Delivery estimates now account for drop-off times, weekends and holidays.
+- Filters scroll out of the way so you can see more parcels. The UPS map shows the latest scan even in the destination city.
+- Scan the barcode on a label, check who the parcel is for and mark it as collected.
 - If the carrier provides a phone number, you can call the courier right from the notification.

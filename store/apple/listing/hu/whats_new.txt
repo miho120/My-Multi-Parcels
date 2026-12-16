@@ -1,4 +1,4 @@
-- Jelölje átvettként a csomagot, hogy az emlékeztetők már azelőtt leálljanak, hogy a futárcég frissítené az állapotot.
-- Csomag hozzáadásához olvassa be a címkén lévő vonalkódot. Az ORLEN átvételi QR-kódját képernyőképről is hozzáadhatja.
-- A csomaglista beállításaiban kapcsolja be a címzettek megjelenítését, hogy lássa, kinek érkezett a csomag.
+- A várható kézbesítésnél figyelembe vesszük a feladás időpontját, a hétvégéket és az ünnepnapokat.
+- Görgetéskor a szűrők eltűnnek, így több csomag látszik. A UPS térképe a célvárosban is mutatja a legutóbbi beolvasás helyét.
+- Olvassa be a címkén lévő vonalkódot, ellenőrizze a címzettet, majd jelölje átvettnek a csomagot.
 - Ha a futárcég megadja a telefonszámot, közvetlenül az értesítésből hívhatja a futárt.

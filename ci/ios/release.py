@@ -5,6 +5,7 @@ import argparse
 from collections import defaultdict
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
+from hashlib import sha256
 import os
 from pathlib import Path
 import re
@@ -312,12 +313,42 @@ def attach(api, app, version, number, report):
     raise StoreError("Apple jeszcze nie potwierdziło przetworzenia builda " + number)
 
 
+# SHA-256 tekstów whatsNew wysłanych do szkicu z eksportu 30ea708054b52cc204502ba5273ae6003e8e627f.
+# CI pobiera tylko końcowy commit. Każdy skrót obowiązuje wyłącznie w swojej wersji i lokalizacji.
+DRAFT_NOTES_SHA256 = {
+    "1.0.1": {
+        "pl": "b03daf1cfc41a649d76b0535ace864e4a44586c2adf6d944e051b90115529873",
+        "en-GB": "e3b5e983d60dc0b9e6e33b4347782c6428af0d316daf5e7180ea1b55729125e1",
+        "en-US": "e3b5e983d60dc0b9e6e33b4347782c6428af0d316daf5e7180ea1b55729125e1",
+        "uk": "5c1ba46610a7efdb8067d948d60eb90543d09d4d0b32b55085b78547ff9ae1d3",
+        "cs": "33a91765a22bfb389c451252954bfd1bbb833dfc8e8b82711a0ad2b34fdef973",
+        "sk": "fd1ae87d11dffce016936fa92d309562fb2f2c7c1488ef27aade3d7bc6d1109d",
+        "de-DE": "39b686fd6bbd21ca51c135b7591eb819271faa3985b90fedf2fb7c4c77ed2048",
+        "fr-FR": "577e40486aea79555ce069988f5846c800549fdae832a16fabb707a88c687636",
+        "es-ES": "8ac83a3961ce9534b0022ab9e25c2cba206c1f29d2fdd493f85d1bd2660103ef",
+        "it": "e7addfa5dfe1b39d1543f8f0ef9bb1d25014155d18b3d203e83bd321d6756122",
+        "pt-PT": "6e3bf6e47f7056509e707a91667d2cebb6ff8c89b4cc905aaf473030ba6949b3",
+        "nl-NL": "26f6d0adbc55590448540effba19303fb2157b40056724bad43d02165a2a69e5",
+        "sv": "49427af269d2a870c29c6cf82042e2cc7d3a25429a26c0335479fcb486161459",
+        "da": "bb380880b78d5b78d73b106be2b5f8f67b2497b5632ba7b21531af732cce82ba",
+        "fi": "ccb5884861c93f9614ed0ac948dc9767847c7298818428ee757f5c7e539fd8d4",
+        "el": "535b2134485c0ab9c0666d5b6e124725dde4946ed6273c72aabe0087a4b2e20b",
+        "hu": "cfef5bdb91ef67dbe7b526af54ae744fac4a1adaab08494b21c33e1a78997cf3",
+        "ro": "9393b48adccd9e92f726404c2677208e7d549841ee79a5d5904dc8850559df67",
+        "hr": "e3f70ea20525ab9909b06038ce7cee23d53a982cf215a7c15bb98ecd15f9781f",
+        "sl-SI": "4255c74744e0bfbaf55c09d1f6f536629598321d8bc0d3bf49f19aafc2957e98"
+    }
+}
+
+
 def update_notes(number):
     """Do not publish the previous release's notes by accident."""
     root = Path(asc.ROOT)
     if release_history.installed_versions(root)["ios"] != number:
         raise StoreError("Wersja aktualizacji różni się od wersji projektu iOS.")
-    entry = release_history.read(root / "shared" / "Releases" / (number + ".json"))
+    directory = root / release_history.CATALOG
+    separate = directory / f"{number}-ios.json"
+    entry = release_history.read(separate if separate.is_file() else directory / f"{number}.json")
     if entry["version"] != number or "ios" not in entry["platforms"]:
         raise StoreError("Brak historii zmian iOS dla wskazanej wersji.")
     notes = {}
@@ -327,7 +358,14 @@ def update_notes(number):
             raise StoreError(f"Zaktualizuj opis zmian {language} przed wydaniem {number}.")
         for locale in locales:
             folder = EXPORT / "metadata" / locale
-            notes[locale] = metadata(folder, {"whatsNew": "release_notes"})["whatsNew"]
+            exported = metadata(folder, {"whatsNew": "release_notes"})["whatsNew"]
+            localized = expected
+            if locale == "en-US":
+                for british, american in store.AMERICAN.items():
+                    localized = localized.replace(british, american)
+            if exported != localized:
+                raise StoreError(f"Eksport opisu zmian dla {locale} nie odpowiada historii wydania {number}.")
+            notes[locale] = exported
     return notes
 
 
@@ -351,26 +389,39 @@ def version_for_update(api, app, number):
     return version, live[0]
 
 
-def write_notes(api, version, previous, notes, report):
-    def locales(parent):
-        items = api.list(path(parent) + "/appStoreVersionLocalizations")
-        result = {item["attributes"]["locale"]: item for item in items}
-        if len(result) != len(items):
-            raise StoreError("Nie można jednoznacznie ustalić lokalizacji wydania.")
-        return result
+def _note_rows(api, version):
+    items = api.list(path(version) + "/appStoreVersionLocalizations")
+    result = {item["attributes"]["locale"]: item for item in items}
+    if len(result) != len(items):
+        raise StoreError("Nie można jednoznacznie ustalić lokalizacji wydania.")
+    return result
 
-    before = locales(previous)
-    rows = locales(version)
+
+def check_notes(api, version, previous, notes):
+    """Sprawdź wszystkie teksty przed wycofaniem zgłoszenia i ponownie przed zapisem."""
+    before = _note_rows(api, previous)
+    rows = _note_rows(api, version)
     if "pl" not in rows or not before.keys() <= rows.keys() <= notes.keys():
         raise StoreError("Sprawdź lokalizacje odziedziczone z poprzedniego wydania.")
+    known = DRAFT_NOTES_SHA256.get(version["attributes"]["versionString"], {})
     for locale, row in rows.items():
+        if not notes[locale].strip():
+            raise StoreError(f"Brakuje opisu zmian dla {locale}.")
         text = row["attributes"].get("whatsNew")
-        if text and text != notes[locale] and text != before.get(locale, {}).get("attributes", {}).get("whatsNew"):
+        inherited = before.get(locale, {}).get("attributes", {}).get("whatsNew")
+        if text in (None, "", notes[locale], inherited):
+            continue
+        if not isinstance(text, str) or sha256(text.encode("utf-8")).hexdigest() != known.get(locale):
             raise StoreError(f"Zachowano ręczny opis zmian dla {locale}.")
+    return rows
+
+
+def write_notes(api, version, previous, notes, report):
+    rows = check_notes(api, version, previous, notes)
     for locale, row in rows.items():
         if row["attributes"].get("whatsNew") != notes[locale]:
             api.patch(row, {"whatsNew": notes[locale]})
-    saved = locales(version)
+    saved = _note_rows(api, version)
     if saved.keys() != rows.keys() or any(v["attributes"].get("whatsNew") != notes[k] for k, v in saved.items()):
         raise StoreError("Apple nie potwierdziło wszystkich opisów zmian.")
     report.info(f"Potwierdzono opisy zmian w {len(saved)} lokalizacjach.")

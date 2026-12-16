@@ -1,4 +1,4 @@
-- Markera ett paket som hämtat för att slippa påminnelser innan transportören uppdaterar statusen.
-- Skanna streckkoden på etiketten för att lägga till ett paket. Lägg till QR-koden för hämtning hos ORLEN från en skärmavbild.
-- Aktivera ”Visa paketets mottagare” i paketlistans inställningar för att se vem paketet är till.
+- Beräknad leverans tar hänsyn till inlämningstid, helger och röda dagar.
+- Filtren döljs när du rullar så att du ser fler paket. UPS-kartan visar den senaste skanningen även på destinationsorten.
+- Skanna streckkoden på etiketten, se vem paketet är till och markera det som hämtat.
 - Om transportören anger numret kan du ringa budet direkt från notisen.

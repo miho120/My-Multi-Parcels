@@ -1,10 +1,10 @@
 import XCTest
 import UIKit
 
-/// Krótkie przeciągnięcia w obu kierunkach przechodzą przez próg, przy którym
-/// system wcześniej odsłaniał tylko fragment pola wyszukiwania.
+/// Zakładki i filtry znikają razem z paczkami. Przy powolnym powrocie
+/// do początku listy wyszukiwarka powinna zostać na swoim miejscu.
 final class ParcelScrollTests: XCTestCase {
-    @MainActor func testHeaderStaysStillOnSlowReturn() {
+    @MainActor func testFiltersScrollWithParcelsAndSearchStaysStillOnSlowReturn() {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = ["-demo", "1", "-lang", "pl", "-screen", "list"]
@@ -13,28 +13,39 @@ final class ParcelScrollTests: XCTestCase {
 
         let elements = app.descendants(matching: .any)
         let tab = elements.matching(NSPredicate(format: "label == %@", "Odbierane")).firstMatch
+        let scope = elements.matching(NSPredicate(format: "label == %@", "Aktywne")).firstMatch
         let isPad = UIDevice.current.userInterfaceIdiom == .pad
         let row = elements.matching(NSPredicate(format: "label CONTAINS[c] %@", isPad ? "Zalando" : "Vinted")).firstMatch
         let search = app.searchFields.firstMatch
         // Powolny gest na wierszu paczki może otworzyć jego menu kontekstowe na iPadzie.
         let group = app.buttons.matching(NSPredicate(format: "label == %@", "Wymaga uwagi")).firstMatch
-        for item in [tab, row, search, group] {
+        for item in [tab, scope, row, search, group] {
             XCTAssertTrue(item.waitForExistence(timeout: 20))
             XCTAssertTrue(item.isHittable)
         }
-        let headerY = tab.frame.midY
+        let tabFrame = tab.frame
+        let scopeFrame = scope.frame
+        let filterHeight = scopeFrame.maxY - tabFrame.minY
         let searchY = search.frame.midY
         let rowY = row.frame.midY
         let origin = app.coordinate(withNormalizedOffset: .zero)
-        let distances = isPad ? [-1, 1] : [-104, 60, 32, 48]
+        // Po pierwszym geście nagłówek grupy może już leżeć pod paskiem nawigacji.
+        let start = origin.withOffset(CGVector(dx: group.frame.midX, dy: group.frame.midY))
+        let distances = isPad ? [-1, 1] : [-160, 66, 60, 32, 48]
         for (index, distance) in distances.enumerated() {
             if isPad {
                 // W pływającym pasku bocznym przytrzymanie przesuwa cały panel.
                 // Zwykły gest przewijania kierujemy do wiersza w środku listy.
-                if distance < 0 { row.swipeUp(velocity: .slow) }
-                else { row.swipeDown(velocity: .slow) }
+                for _ in 0..<2 {
+                    if distance < 0 {
+                        row.swipeUp(velocity: .slow)
+                        if rowY - row.frame.midY >= filterHeight { break }
+                    } else {
+                        row.swipeDown(velocity: .slow)
+                        if rowY - row.frame.midY <= 2 { break }
+                    }
+                }
             } else {
-                let start = origin.withOffset(CGVector(dx: group.frame.midX, dy: group.frame.midY))
                 let end = start.withOffset(CGVector(dx: 0, dy: CGFloat(distance)))
                 start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.3)
             }
@@ -42,12 +53,26 @@ final class ParcelScrollTests: XCTestCase {
             shot.name = "scroll-\(index)"
             shot.lifetime = .keepAlways
             add(shot)
-            print("SCROLL \(index) · search \(search.frame.midY) · tabs \(tab.frame.midY) · row \(row.frame.midY)")
+            let offset = rowY - row.frame.midY
+            print("SCROLL \(index) · search \(search.frame.midY) · offset \(offset)")
             XCTAssertTrue(search.isHittable)
             XCTAssertEqual(search.frame.midY, searchY, accuracy: 1)
-            XCTAssertEqual(tab.frame.midY, headerY, accuracy: 1)
-            if index == 0 { XCTAssertLessThan(row.frame.midY, rowY - 30) }
+            if index == 0 {
+                XCTAssertGreaterThanOrEqual(offset, filterHeight)
+                // List może usunąć niewidoczny wiersz z drzewa dostępności.
+                for control in [tab, scope] where control.exists {
+                    XCTAssertLessThanOrEqual(control.frame.maxY, tabFrame.minY + 1)
+                }
+            } else if offset > 2 && offset < scopeFrame.minY - tabFrame.minY {
+                // Gdy cały przycisk znów widać, ma wracać w tym samym tempie co paczki.
+                XCTAssertTrue(scope.isHittable)
+                XCTAssertEqual(scope.frame.midY, scopeFrame.midY - offset, accuracy: 2)
+            }
         }
+        XCTAssertTrue(tab.isHittable)
+        XCTAssertTrue(scope.isHittable)
+        XCTAssertEqual(tab.frame.midY, tabFrame.midY, accuracy: 2)
+        XCTAssertEqual(scope.frame.midY, scopeFrame.midY, accuracy: 2)
         XCTAssertEqual(row.frame.midY, rowY, accuracy: 2)
     }
 }

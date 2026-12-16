@@ -1,4 +1,4 @@
-- Marca un paquete como recogido para silenciar los recordatorios antes de que el transportista actualice su estado.
-- Escanea el código de barras de la etiqueta para añadir un paquete. Importa el QR de recogida de ORLEN desde una captura de pantalla.
-- Activa «Mostrar el destinatario del paquete» en los ajustes de la lista para saber a quién va dirigido cada envío.
+- La fecha estimada de entrega tiene en cuenta la hora de envío, los fines de semana y los festivos.
+- Al desplazarte se ocultan los filtros para que veas más paquetes. El mapa de UPS muestra el último escaneo incluso en la ciudad de destino.
+- Escanea el código de barras de la etiqueta, comprueba para quién es el paquete y márcalo como recogido.
 - Si el transportista facilita el número, puedes llamar al repartidor desde la notificación.

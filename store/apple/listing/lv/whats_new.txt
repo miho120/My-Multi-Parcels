@@ -1,4 +1,4 @@
-- Atzīmējiet paku kā saņemtu, lai apturētu atgādinājumus, pirms pārvadātājs atjaunina tās statusu.
-- Lai pievienotu paku, skenējiet svītrkodu uz etiķetes. ORLEN pakas saņemšanas QR kodu varat pievienot no ekrānuzņēmuma.
-- Paku saraksta iestatījumos ieslēdziet saņēmēja rādīšanu, lai redzētu, kam paredzēta katra paka.
+- Piegādes prognozē ņemam vērā sūtījuma nodošanas laiku, nedēļas nogales un svētku dienas.
+- Ritinot sarakstu, filtri paslēpjas un redzams vairāk sūtījumu. UPS kartē pēdējā skenēšanas vieta redzama arī galamērķa pilsētā.
+- Noskenējiet svītrkodu uz etiķetes, pārbaudiet sūtījuma saņēmēju un atzīmējiet sūtījumu kā saņemtu.
 - Ja pārvadātājs norāda tālruņa numuru, varat zvanīt kurjeram tieši no paziņojuma.
