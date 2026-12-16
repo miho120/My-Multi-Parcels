@@ -87,12 +87,11 @@ public struct WebCaptureProgress: Sendable {
         requests.append(entry)
     }
 
-    /// Strona dostała odpowiedź. Zwraca wynik, gdy to dane, na które czekamy; odpowiedź odmowna jest tylko
-    /// zapamiętywana — strona może jeszcze ponowić zapytanie.
+    /// Odpowiedź z danymi lub limitem żądań kończy czekanie. Po innym błędzie strona może ponowić zapytanie.
     public mutating func sawResponse(url: String, status: Int, body: String) -> WebCaptureResult? {
         guard url.contains(request.responseMarker) else { return nil }
         let result = WebCaptureResult(status: status, body: Data(body.utf8))
-        if (200..<300).contains(status) {
+        if (200..<300).contains(status) || status == 429 {
             return result
         }
         refusal = result
@@ -102,6 +101,9 @@ public struct WebCaptureProgress: Sendable {
     /// Wynik, gdy czekanie się skończyło: odmowa strony (z kodem i treścią do dziennika) albo opis tego, co strona
     /// zdążyła zrobić.
     public func resultAtDeadline() -> Result<WebCaptureResult, WebCaptureError> {
+        if pageStatus == 429 {
+            return .success(WebCaptureResult(status: 429, body: Data()))
+        }
         if let refusal, refusal.status != 0 {
             return .success(refusal)
         }
@@ -167,7 +169,7 @@ public struct TrackingDeferred: Error, Sendable, Equatable {
 /// Kilka dróg śledzenia tego samego numeru, próbowanych po kolei: wygrywa pierwsza, która zwróci paczkę.
 ///
 /// Kolejność to priorytet: najpierw drogi bez klucza, na końcu oficjalne API z kluczem użytkownika jako zapas.
-/// Błąd jednej drogi nie przerywa łańcucha; zgłaszany jest dopiero wtedy, gdy żadna nie dała paczki.
+/// Po wyczerpaniu limitu żądań kończymy sprawdzanie u tego przewoźnika. Inne źródło może pomóc przy zwykłej awarii.
 public struct FallbackNumberTracker: NumberTracker {
     public let carrier: Carrier
     let trackers: [any NumberTracker]
@@ -202,6 +204,10 @@ public struct FallbackNumberTracker: NumberTracker {
                 deferred = true
             } catch is CancellationError {
                 throw CancellationError()
+            } catch CarrierError.rateLimited {
+                throw CarrierError.rateLimited
+            } catch let error as HTTPError where error.statusCode == 429 {
+                throw CarrierError.rateLimited
             } catch {
                 failures.append(error)
             }

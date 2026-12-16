@@ -179,7 +179,7 @@ private func recomputedSignature(_ request: HTTPRequest) -> String {
         #expect(secrets.refreshToken == "api-refresh")
         // `exp` z JWT ma pierwszeństwo przed `expires_in`.
         #expect(secrets.expiresAt == Date(timeIntervalSince1970: 1_800_003_000))
-        // Nowe tokeny wymagają ponownej rejestracji sesji.
+        // Po pierwszym logowaniu urządzenie nie jest jeszcze zarejestrowane.
         #expect(secrets.extra["sessionRegistered"] == nil)
     }
 
@@ -269,7 +269,6 @@ private func recomputedSignature(_ request: HTTPRequest) -> String {
             (200, tokenBody(access: fresh, refresh: "refresh-2")),
         ])
         transport.on("GET", "/paged", body: #"{"items":[]}"#)
-        transport.on("POST", "/user/session", body: "{}")
         transport.add { request in isTokenRequest(request) ? script.next(for: request) : nil }
         var secrets = readySecrets(token: "expiring")
         secrets.expiresAt = now.addingTimeInterval(60)
@@ -290,16 +289,37 @@ private func recomputedSignature(_ request: HTTPRequest) -> String {
             "redirect_uri": redirectURI,
             "scope": apiScopes,
         ])
-        // Po odświeżeniu: ponowna rejestracja sesji, dopiero potem lista — obie z nowym tokenem.
-        #expect(transport.requests.map(\.url.absoluteString) == [tokenURL, tokenURL, tokenURL, sessionURL, pagedURL])
+        #expect(transport.requests.map(\.url.absoluteString) == [tokenURL, tokenURL, tokenURL, pagedURL])
         #expect(transport.requests[3].headers["Authorization"] == "Bearer \(fresh)")
-        #expect(transport.requests[4].headers["Authorization"] == "Bearer \(fresh)")
+        #expect(transport.requests[3].headers["SessionId"] == "sess-1")
 
         let stored = await context.secrets.value
         #expect(stored.accessToken == fresh)
         #expect(stored.refreshToken == "refresh-2")
         #expect(stored.expiresAt == Date(timeIntervalSince1970: 1_800_005_000))
+        #expect(stored.sessionID == "sess-1")
         #expect(stored.extra["sessionRegistered"] == "sess-1")
+    }
+
+    @Test func hourlyRefreshDoesNotCreateDeviceSessions() async throws {
+        let session = "11111111-2222-4333-8444-555555555555"
+        var stored = readySecrets(session: session)
+        for hour in 1...3 {
+            let transport = FakeTransport()
+            transport.on("POST", "/oauth2/v2.0/token",
+                         body: tokenBody(access: "access-\(hour)", refresh: "refresh-\(hour + 1)"))
+            transport.on("GET", "/paged", body: "[]")
+            let context = makeContext(transport, secrets: stored, now: now.addingTimeInterval(Double(hour) * 3600))
+            _ = try await GLSProvider(pause: { _ in }).fetchParcels(context)
+
+            #expect(transport.requests.map(\.url.absoluteString) == [tokenURL, pagedURL])
+            #expect(transport.requests.first?.formFields["refresh_token"] == "refresh-\(hour)")
+            #expect(transport.requests.last?.headers["Authorization"] == "Bearer access-\(hour)")
+            #expect(transport.requests.last?.headers["SessionId"] == session)
+            stored = await context.secrets.value
+            #expect(stored.sessionID == session)
+            #expect(stored.extra["sessionRegistered"] == session)
+        }
     }
 
     @Test func givesUpAfterThreeAttempts() async throws {
@@ -492,18 +512,15 @@ private func recomputedSignature(_ request: HTTPRequest) -> String {
         }
     }
 
-    @Test func lostSessionGetsNewIDAndOneRetry() async throws {
+    @Test func lostSessionReregistersSameIDAndRetriesOnce() async throws {
         let transport = FakeTransport()
-        transport.add { request in
-            guard request.method == "GET", request.url.absoluteString.contains("/paged") else { return nil }
-            let lost = request.headers["SessionId"] == "old-session"
-            return HTTPResponse(status: lost ? 500 : 200, url: request.url,
-                                body: Data((lost ? "404 page not found\n" : #"{"items":[{"shipmentNo":"123"}]}"#).utf8))
-        }
+        let session = "11111111-2222-4333-8444-555555555555"
+        let script = Script([(500, "404 page not found\n"), (200, #"{"items":[{"shipmentNo":"123"}]}"#)])
+        transport.add { request in request.url.absoluteString == pagedURL ? script.next(for: request) : nil }
         transport.on("POST", "/user/session", body: "{}")
         let context = ProviderContext(
             http: HTTPSession(transport: transport),
-            secrets: SecretsBox(readySecrets(session: "old-session")),
+            secrets: SecretsBox(readySecrets(session: session)),
             login: "600100200",
             random: CountingRandom(),
             now: { now }
@@ -514,20 +531,26 @@ private func recomputedSignature(_ request: HTTPRequest) -> String {
         #expect(parcels.map(\.trackingNumber) == ["123"])
         #expect(transport.requests.map(\.url.absoluteString) == [pagedURL, sessionURL, pagedURL])
         let stored = await context.secrets.value
-        let newSession = try #require(stored.sessionID)
-        #expect(newSession != "old-session")
-        #expect(newSession.count == 36)
-        #expect(newSession.filter { $0 == "-" }.count == 4)
-        #expect(stored.extra["sessionRegistered"] == newSession)
-        #expect(transport.requests[0].headers["SessionId"] == "old-session")
-        #expect(transport.requests[1].bodyJSON["sessionId"].string == newSession)
-        #expect(transport.requests[1].headers["SessionId"] == newSession)
-        #expect(transport.requests[2].headers["SessionId"] == newSession)
+        #expect(stored.sessionID == session)
+        #expect(stored.extra["sessionRegistered"] == session)
+        #expect(transport.requests.map(\.method) == ["GET", "POST", "GET"])
+        #expect(transport.requests[1].bodyJSON["sessionId"].string == session)
         for request in transport.requests {
+            #expect(request.headers["SessionId"] == session)
             #expect(request.headers["X-Signature"] == recomputedSignature(request))
         }
         // Każde żądanie ma własny nonce.
         #expect(Set(transport.requests.compactMap { $0.headers["X-Nonce"] }).count == 3)
+
+        // Po udanej naprawie także wymiana tokenu godzinę później musi zachować limit rejestracji.
+        let next = FakeTransport()
+        next.on("POST", "/oauth2/v2.0/token", body: tokenBody(access: "new-token"))
+        next.on("GET", "/paged", status: 500, body: "404 page not found")
+        let resumed = makeContext(next, secrets: stored, now: now.addingTimeInterval(3600))
+        let error = await #expect(throws: HTTPError.self) { try await provider.fetchParcels(resumed) }
+        #expect(error?.statusCode == 500)
+        #expect(next.requests.map(\.url.absoluteString) == [tokenURL, pagedURL])
+        #expect(next.requests.last?.headers["SessionId"] == session)
     }
 
     @Test func sessionLostTwiceFailsAfterSingleRetry() async throws {
@@ -544,6 +567,41 @@ private func recomputedSignature(_ request: HTTPRequest) -> String {
         #expect(transport.requests.map(\.url.absoluteString) == [pagedURL, sessionURL, pagedURL])
     }
 
+    @Test func recoveryCooldownSurvivesFreshContexts() async throws {
+        var stored = readySecrets()
+        stored.expiresAt = now.addingTimeInterval(8 * 3600)
+        for seconds in [0, 3600, 6 * 3600 - 1, 6 * 3600] {
+            let transport = FakeTransport()
+            transport.on("GET", "/paged", status: 500, body: "404 page not found")
+            transport.on("POST", "/user/session", body: "{}")
+            let context = makeContext(transport, secrets: stored, now: now.addingTimeInterval(Double(seconds)))
+            let error = await #expect(throws: HTTPError.self) {
+                try await GLSProvider(pause: { _ in }).fetchParcels(context)
+            }
+            #expect(error?.statusCode == 500)
+            let canRecover = seconds == 0 || seconds == 6 * 3600
+            let expected = canRecover ? [pagedURL, sessionURL, pagedURL] : [pagedURL]
+            #expect(transport.requests.map(\.url.absoluteString) == expected)
+            stored = await context.secrets.value
+            #expect(stored.sessionID == "sess-1")
+            #expect(stored.extra["sessionRegistered"] == "sess-1")
+        }
+    }
+
+    @Test func missingDetailsNeverTriggerSessionRecovery() async throws {
+        let transport = FakeTransport()
+        transport.on("GET", "/paged", body: #"[{"shipmentNo":"123","trackingUid":"a"},{"shipmentNo":"456","trackingUid":"b"}]"#)
+        transport.on("GET", "/details/", status: 500, body: "404 page not found")
+        let context = makeContext(transport, secrets: readySecrets(), now: now)
+
+        let parcels = try await provider.fetchParcels(context)
+
+        #expect(parcels.map(\.trackingNumber) == ["123", "456"])
+        #expect(transport.requests(containing: "/details/").count == 2)
+        #expect(transport.requests.map(\.method) == ["GET", "GET", "GET"])
+        #expect(await context.secrets.value == readySecrets())
+    }
+
     @Test func ordinaryServerErrorIsNotASessionLoss() async throws {
         let transport = FakeTransport()
         transport.on("GET", "/paged", status: 500, body: "Internal Server Error")
@@ -555,6 +613,7 @@ private func recomputedSignature(_ request: HTTPRequest) -> String {
 
         #expect(transport.requests.count == 1)
         #expect(GLSProvider.isSessionLost(HTTPResponse(status: 500, url: URL(fileURLWithPath: "/"), body: Data("404 page not found".utf8))))
+        #expect(!GLSProvider.isSessionLost(HTTPResponse(status: 500, url: URL(fileURLWithPath: "/"), body: Data("other: 404 page not found".utf8))))
         #expect(!GLSProvider.isSessionLost(HTTPResponse(status: 404, url: URL(fileURLWithPath: "/"), body: Data("404 page not found".utf8))))
     }
 
@@ -566,23 +625,24 @@ private func recomputedSignature(_ request: HTTPRequest) -> String {
             let authorized = request.headers["Authorization"] == "Bearer \(fresh)"
             return HTTPResponse(status: authorized ? 200 : 401, url: request.url, body: Data((authorized ? "[]" : "").utf8))
         }
-        transport.on("POST", "/user/session", body: "{}")
         transport.on("POST", "/oauth2/v2.0/token", body: tokenBody(access: fresh, refresh: "refresh-2"))
         let context = makeContext(transport, secrets: readySecrets(token: "revoked"), now: now)
 
         let parcels = try await provider.fetchParcels(context)
 
         #expect(parcels.isEmpty)
-        #expect(transport.requests.map(\.url.absoluteString) == [pagedURL, tokenURL, sessionURL, pagedURL])
+        #expect(transport.requests.map(\.url.absoluteString) == [pagedURL, tokenURL, pagedURL])
+        #expect(transport.requests(containing: "/paged").allSatisfy { $0.headers["SessionId"] == "sess-1" })
         let stored = await context.secrets.value
         #expect(stored.accessToken == fresh)
         #expect(stored.refreshToken == "refresh-2")
+        #expect(stored.sessionID == "sess-1")
+        #expect(stored.extra["sessionRegistered"] == "sess-1")
     }
 
     @Test func stillUnauthorizedAfterRefreshNeedsLogin() async throws {
         let transport = FakeTransport()
         transport.on("GET", "/paged", status: 401)
-        transport.on("POST", "/user/session", body: "{}")
         transport.on("POST", "/oauth2/v2.0/token", body: tokenBody(access: "fresh-but-useless"))
         let context = makeContext(transport, secrets: readySecrets(token: "revoked"), now: now)
 
@@ -591,6 +651,7 @@ private func recomputedSignature(_ request: HTTPRequest) -> String {
         }
 
         #expect(error?.requiresLogin == true)
+        #expect(transport.requests.map(\.url.absoluteString) == [pagedURL, tokenURL, pagedURL])
         #expect(transport.requests(containing: "/paged").count == 2)
         #expect(transport.requests.filter(isTokenRequest).count == 1)
     }

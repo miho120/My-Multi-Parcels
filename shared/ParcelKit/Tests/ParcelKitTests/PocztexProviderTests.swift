@@ -404,6 +404,21 @@ private func response(_ request: HTTPRequest, status: Int = 200, _ body: String 
         #expect(transport.requests.map(\.method) == ["GET", "POST", "GET"])
     }
 
+    @Test func unchangedAccessTokenDoesNotCauseAnotherRefresh() async {
+        let transport = FakeTransport()
+        transport.on("GET", listURL, status: 401)
+        transport.on("POST", tokenURL, body: tokenBody(access: "access-1"))
+        let context = makeContext(transport, secrets: validSecrets(), now: now)
+
+        let error = await #expect(throws: CarrierError.self) {
+            try await provider.fetchParcels(context)
+        }
+
+        #expect(error?.requiresLogin == true)
+        #expect(transport.requests.map(\.url.absoluteString) == [listURL, tokenURL, listURL])
+        #expect(await context.secrets.value.refreshToken == "refresh-2")
+    }
+
     @Test func parallelDetailsShareOneRefresh() async throws {
         let transport = FakeTransport()
         let list = #"[{"id":"1","trackingId":"PX1"},{"id":"2","trackingId":"PX2"},{"id":"3","trackingId":"PX3"},{"id":"4","trackingId":"PX4"}]"#
@@ -622,6 +637,22 @@ private func response(_ request: HTTPRequest, status: Int = 200, _ body: String 
         await #expect(throws: HTTPError.self) {
             try await provider.fetchParcels(garbledContext)
         }
+    }
+
+    @Test func rateLimitOnDetailsStopsFurtherBatches() async {
+        let transport = FakeTransport()
+        let items = (1...15).map { #"{"id":"\#($0)","trackingId":"PX\#($0)"}"# }.joined(separator: ",")
+        transport.on("GET", listURL, body: "[\(items)]")
+        transport.on("GET", "/details", status: 429)
+        let context = makeContext(transport, secrets: validSecrets(), now: now)
+
+        await #expect(throws: CarrierError.rateLimited) {
+            try await provider.fetchParcels(context)
+        }
+
+        let count = transport.requests(containing: "/details").count
+        #expect(count > 0 && count <= PocztexProvider.detailConcurrency)
+        #expect(transport.requests.filter(isTokenRequest).isEmpty)
     }
 
     @Test func sessionLostDuringDetailsNeedsLogin() async throws {

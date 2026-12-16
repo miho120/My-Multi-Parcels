@@ -1,4 +1,4 @@
 - Je ziet tot wanneer je pakket naar schatting bij het afhaalpunt ligt. De bezorgprognose houdt rekening met de afgiftetijd, weekenden en feestdagen.
-- In- en uitloggen bij GLS werkt beter. Tijdens het scrollen verdwijnen de filters. De UPS-kaart toont de laatste scan ook op de bestemming.
+- GLS heeft minder dubbele sessies. Uitloggen werkt weer. Scrollen verbergt de filters. De UPS-kaart toont de laatste scan ook op de bestemming.
 - Scan de streepjescode op het etiket, kijk voor wie het pakket is en markeer het als opgehaald.
 - Als de vervoerder het nummer doorgeeft, kun je de bezorger rechtstreeks vanuit de melding bellen.

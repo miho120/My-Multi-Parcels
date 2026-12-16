@@ -1,4 +1,4 @@
 - Vezi termenul estimat de ridicare de la punctul de colectare. Estimarea livrării ține cont de ora expedierii, de weekenduri și de sărbători.
-- Am îmbunătățit autentificarea și deconectarea la GLS. Filtrele se ascund la derulare. Harta UPS arată ultima scanare și în orașul de destinație.
+- Am corectat deconectarea de la GLS și creăm mai puține sesiuni. Filtrele se ascund la derulare. Harta UPS arată ultima scanare și în orașul de destinație.
 - Scanează codul de bare de pe etichetă, verifică destinatarul și marchează coletul ca ridicat.
 - Dacă transportatorul oferă numărul de telefon, poți suna curierul direct din notificare.

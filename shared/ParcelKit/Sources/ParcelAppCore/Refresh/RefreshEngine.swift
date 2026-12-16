@@ -61,9 +61,25 @@ private final class LoginRevisions: @unchecked Sendable {
     }
 }
 
+/// Publiczne śledzenie współdzieli limit między numerami tego samego przewoźnika.
+/// Obejmuje kolejkę stron, równoległe odczyty HTTP i odświeżanie z widoku paczki.
+private actor PublicTrackingLimits {
+    private var resumeAt: [Carrier: Date] = [:]
+
+    func isPaused(_ carrier: Carrier, now: Date) -> Bool {
+        guard let deadline = resumeAt[carrier] else { return false }
+        return now < deadline
+    }
+
+    func pause(_ carrier: Carrier, now: Date) {
+        resumeAt[carrier] = now.addingTimeInterval(300)
+    }
+}
+
 /// Wykonuje pracę sieciową: odpytuje konta przewoźników i śledzi paczki ręczne.
 public struct RefreshEngine: Sendable {
     private let revisions = LoginRevisions()
+    private let publicLimits = PublicTrackingLimits()
     public var transport: HTTPTransport
     public var secretStore: SecretStore
     public var providerFor: @Sendable (Carrier) -> CarrierProvider?
@@ -223,6 +239,7 @@ public struct RefreshEngine: Sendable {
                 result.sentIsPartial = outgoing?.isFull == false
             } catch {
                 result.includesSent = false
+                result.rateLimited = (error as? CarrierError) == .rateLimited || (error as? HTTPError)?.statusCode == 429
                 result.sentErrorMessage = error is TimeoutError ? L("Przekroczono czas oczekiwania") : error.userMessage
             }
             result.durationMs = Int(now().timeIntervalSince(started) * 1000)
@@ -273,6 +290,9 @@ public struct RefreshEngine: Sendable {
         guard let tracker = trackerFor(manual.carrier, manual.number, keys), tracker.isAvailable(keys: keys) else {
             return ManualOutcome(manual: manual, parcel: nil, errorMessage: nil, completed: false)
         }
+        if await publicLimits.isPaused(manual.carrier, now: now()) {
+            return ManualOutcome(manual: manual, parcel: nil, errorMessage: CarrierError.rateLimited.description, completed: false)
+        }
         let http = session ?? HTTPSession(transport: transport, recorder: recorder, clock: now)
         do {
             let parcel = try await Self.withTimeout(accountTimeout) {
@@ -295,6 +315,9 @@ public struct RefreshEngine: Sendable {
             return ManualOutcome(manual: manual, parcel: nil, errorMessage: L("Przekroczono czas oczekiwania na odpowiedź przewoźnika"),
                                  completed: false)
         } catch {
+            if (error as? CarrierError) == .rateLimited || (error as? HTTPError)?.statusCode == 429 {
+                await publicLimits.pause(manual.carrier, now: now())
+            }
             return ManualOutcome(manual: manual, parcel: nil, errorMessage: error.userMessage, completed: false)
         }
     }

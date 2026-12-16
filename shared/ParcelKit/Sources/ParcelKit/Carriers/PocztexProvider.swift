@@ -98,14 +98,13 @@ public struct PocztexProvider: WebLoginProvider {
         }
     }
 
-    /// Wymusza odświeżenie po HTTP 401, chyba że inne wywołanie już wymieniło ten token.
-    private func forceRefresh(_ context: ProviderContext, staleToken: String) async throws {
-        for _ in 0..<2 {
-            guard await context.secrets.value.accessToken == staleToken else { return }
-            try await context.secrets.singleFlight {
-                guard await context.secrets.value.accessToken == staleToken else { return }
-                try await self.refreshTokens(context)
-            }
+    /// Po 401 odświeżamy tylko raz. Równoległy odczyt mógł już odnowić ważność tego samego tokenu.
+    private func forceRefresh(_ context: ProviderContext, sent: AccountSecrets) async throws {
+        try await context.secrets.singleFlight {
+            let current = await context.secrets.value
+            guard current.accessToken == sent.accessToken, current.refreshToken == sent.refreshToken,
+                  current.expiresAt == sent.expiresAt else { return }
+            try await self.refreshTokens(context)
         }
     }
 
@@ -151,13 +150,14 @@ public struct PocztexProvider: WebLoginProvider {
     /// Wywołanie API; po HTTP 401 jedno odświeżenie tokenu i jedna ponowna próba.
     private func get(_ path: String, _ context: ProviderContext) async throws -> HTTPResponse {
         try await refreshIfNeeded(context)
-        guard let token = await context.secrets.value.accessToken?.nilIfBlank else {
+        let sent = await context.secrets.value
+        guard let token = sent.accessToken?.nilIfBlank else {
             throw CarrierError.needsLogin(L("Zaloguj się do Pocztex ponownie"))
         }
         let response = try await context.http.send(try Self.apiRequest(path, token: token))
         guard response.status == 401 else { return response }
 
-        try await forceRefresh(context, staleToken: token)
+        try await forceRefresh(context, sent: sent)
         guard let fresh = await context.secrets.value.accessToken?.nilIfBlank else {
             throw CarrierError.needsLogin(L("Sesja Pocztex wygasła — zaloguj się ponownie"))
         }
@@ -198,6 +198,7 @@ public struct PocztexProvider: WebLoginProvider {
     private func withDetails(_ item: JSONValue, _ context: ProviderContext) async throws -> JSONValue? {
         guard item["archived"].bool != true, let id = Self.text(item, "id", "trackingId", "trackingID") else { return nil }
         let response = try await get("/tracking/\(FormEncoding.escape(id))/details", context)
+        if response.status == 429 { throw CarrierError.rateLimited }
         guard response.isSuccess else { return nil }
         let detail = response.jsonOrNull
         guard detail.object?.isEmpty == false else { return nil }

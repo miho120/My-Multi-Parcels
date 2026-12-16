@@ -254,23 +254,27 @@ enum OAuthSupport {
 /// Ograniczona współbieżność dla pobierania szczegółów wielu paczek.
 enum Concurrency {
     static func map<Input: Sendable, Output: Sendable>(
-        _ inputs: [Input], limit: Int, _ transform: @escaping @Sendable (Input) async -> Output
-    ) async -> [Output] {
+        _ inputs: [Input], limit: Int, _ transform: @escaping @Sendable (Input) async throws -> Output
+    ) async throws -> [Output] {
         guard !inputs.isEmpty else { return [] }
-        return await withTaskGroup(of: (Int, Output).self) { group in
+        return try await withThrowingTaskGroup(of: (Int, Output).self) { group in
             var results = [Output?](repeating: nil, count: inputs.count)
             var next = 0
-            func addNext(_ group: inout TaskGroup<(Int, Output)>) {
+            func addNext(_ group: inout ThrowingTaskGroup<(Int, Output), Error>) {
                 guard next < inputs.count else { return }
                 let index = next
                 let input = inputs[index]
                 next += 1
-                group.addTask { (index, await transform(input)) }
+                group.addTask {
+                    try Task.checkCancellation()
+                    return (index, try await transform(input))
+                }
             }
             for _ in 0..<min(limit, inputs.count) {
                 addNext(&group)
             }
-            while let (index, output) = await group.next() {
+            while let (index, output) = try await group.next() {
+                try Task.checkCancellation()
                 results[index] = output
                 addNext(&group)
             }

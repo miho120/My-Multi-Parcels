@@ -13,139 +13,139 @@
   "notes": {
     "bg": [
       "Вижте докога се очаква пратката да е в пункта. Прогнозата за доставка отчита часа на изпращане, почивните дни и празниците.",
-      "Подобрихме входа и изхода от GLS. Филтрите се скриват при превъртане. Картата на UPS показва последното сканиране и в града на доставка.",
+      "Поправихме изхода от GLS и създаваме по-малко сесии. При превъртане филтрите се скриват. Картата на UPS показва последното сканиране и в града на доставка.",
       "Сканирайте баркода на етикета, вижте за кого е пратката и я отбележете като получена.",
       "Ако превозвачът предостави номер, можете да се обадите на куриера направо от известието."
     ],
     "cs": [
       "Uvidíte odhadovaný termín vyzvednutí ve výdejním místě. Odhad doručení zohledňuje čas podání, víkendy a svátky.",
-      "Vylepšili jsme přihlašování a odhlašování u GLS. Při posouvání se filtry skryjí. Mapa UPS ukazuje poslední sken i v cílovém městě.",
+      "Opravili jsme odhlášení z GLS a omezili počet nových relací. Při posouvání se filtry skryjí. Mapa UPS ukazuje poslední sken i v cílovém městě.",
       "Naskenujte čárový kód ze štítku, zjistěte, pro koho je zásilka, a označte ji jako vyzvednutou.",
       "Pokud dopravce poskytne číslo, můžete kurýrovi zavolat přímo z oznámení."
     ],
     "da": [
       "Se den forventede frist for afhentning i pakkeshoppen. Leveringsdatoen tager højde for indleveringstidspunkt, weekender og helligdage.",
-      "Vi har forbedret login og logout hos GLS. Filtrene skjules, når du ruller. UPS-kortet viser også den seneste scanning i modtagerens by.",
+      "Vi har rettet GLS-logout og opretter færre sessioner. Filtrene skjules, når du ruller. UPS-kortet viser også sidste scanning i modtagerens by.",
       "Scan stregkoden på etiketten, se, hvem pakken er til, og markér den som afhentet.",
       "Hvis transportøren oplyser nummeret, kan du ringe til buddet direkte fra notifikationen."
     ],
     "de": [
       "Du siehst die voraussichtliche Abholfrist im Paketshop. Die Lieferprognose berücksichtigt Abgabezeit, Wochenenden und Feiertage.",
-      "Wir haben die An- und Abmeldung bei GLS verbessert. Beim Scrollen blenden sich die Filter aus. Die UPS-Karte zeigt den letzten Scan auch am Zielort.",
+      "Wir haben die GLS-Abmeldung korrigiert und starten weniger Sitzungen. Beim Scrollen verschwinden Filter. Die UPS-Karte zeigt den letzten Scan auch am Ziel.",
       "Scanne den Barcode auf dem Etikett, sieh nach, für wen das Paket ist, und markiere es als abgeholt.",
       "Wenn der Paketdienst die Nummer angibt, kannst du den Kurier direkt aus der Mitteilung anrufen."
     ],
     "el": [
       "Δείτε την εκτιμώμενη προθεσμία παραλαβής στο σημείο. Η εκτίμηση παράδοσης συνυπολογίζει την ώρα αποστολής, τα Σαββατοκύριακα και τις αργίες.",
-      "Βελτιώσαμε τη σύνδεση και την αποσύνδεση στην GLS. Τα φίλτρα κρύβονται στην κύλιση. Βλέπετε και την τελευταία σάρωση UPS στον χάρτη.",
+      "Διορθώσαμε την αποσύνδεση από GLS. Οι νέες συνεδρίες μειώθηκαν. Τα φίλτρα κρύβονται στην κύλιση. Δείτε την τελευταία σάρωση στον χάρτη UPS.",
       "Σαρώστε τον γραμμωτό κώδικα της ετικέτας, δείτε για ποιον είναι το δέμα και σημειώστε ότι το παραλάβατε.",
       "Αν ο μεταφορέας δώσει αριθμό τηλεφώνου, μπορείτε να καλέσετε τον διανομέα απευθείας από την ειδοποίηση."
     ],
     "en": [
       "See how long your parcel is likely to stay at a pickup point. Delivery estimates account for drop-off times, weekends and holidays.",
-      "We’ve improved sign-in and sign-out for GLS. Filters hide as you scroll. The UPS map shows the latest scan even in the destination city.",
+      "We fixed GLS sign-out and reduced duplicate sessions. Filters hide as you scroll. The UPS map shows the latest scan even in the destination city.",
       "Scan the barcode on a label, check who the parcel is for and mark it as collected.",
       "If the carrier provides a phone number, you can call the courier right from the notification."
     ],
     "es": [
       "Consulta el plazo estimado de recogida en un punto. La entrega estimada tiene en cuenta la hora de envío, los fines de semana y los festivos.",
-      "Mejoramos el inicio y cierre de sesión en GLS. Los filtros se ocultan al desplazarte. El mapa de UPS muestra el último escaneo incluso en destino.",
+      "Corregimos la desconexión de GLS. Hay menos sesiones dobles. Los filtros se ocultan al deslizar. El mapa de UPS muestra el último escaneo en destino.",
       "Escanea el código de barras de la etiqueta, comprueba para quién es el paquete y márcalo como recogido.",
       "Si el transportista facilita el número, puedes llamar al repartidor desde la notificación."
     ],
     "et": [
       "Näed, kui kaua pakk eeldatavasti väljastuspunktis ootab. Tarneprognoos arvestab üleandmise kellaaega, nädalavahetusi ja riigipühi.",
-      "Täiustasime GLS-i sisse- ja väljalogimist. Kerimisel peituvad filtrid. UPSi kaart näitab viimast skannimist ka sihtlinnas.",
+      "Parandasime GLS-ist väljalogimise ja loome vähem uusi seansse. Kerimisel peituvad filtrid. UPSi kaart näitab viimast skannimist ka sihtlinnas.",
       "Skanni sildil olev vöötkood, vaata, kellele pakk on mõeldud, ja märgi see kättesaaduks.",
       "Kui vedaja annab telefoninumbri, saad kullerile helistada otse teavitusest."
     ],
     "fi": [
       "Näet, mihin asti paketti arviolta odottaa noutopisteessä. Toimitusarviossa huomioidaan jättöaika, viikonloput ja pyhäpäivät.",
-      "Paransimme GLS-tilin sisään- ja uloskirjautumista. Suodattimet piiloutuvat vierittäessä. UPS-kartta näyttää viimeisen skannauksen myös määränpäässä.",
+      "Korjasimme GLS-tililtä uloskirjautumisen. Istuntoja syntyy vähemmän. Vieritys piilottaa suodattimet. UPS-kartta näyttää viime skannauksen myös perillä.",
       "Skannaa osoitetarran viivakoodi, tarkista paketin vastaanottaja ja merkitse paketti noudetuksi.",
       "Jos kuljetusyhtiö antaa puhelinnumeron, voit soittaa kuljettajalle suoraan ilmoituksesta."
     ],
     "fr": [
       "Consultez la date limite estimée de retrait en point relais. La livraison prévue tient compte de l’heure de dépôt, des week-ends et des jours fériés.",
-      "Connexion et déconnexion améliorées chez GLS. Les filtres se masquent au défilement. La carte UPS affiche le dernier scan même à destination.",
+      "Déconnexion GLS corrigée, moins de sessions en double. Le défilement masque les filtres. La carte UPS affiche le dernier scan même à destination.",
       "Scannez le code-barres de l’étiquette, vérifiez le destinataire du colis et marquez-le comme retiré.",
       "Si le transporteur fournit le numéro, vous pouvez appeler le livreur depuis la notification."
     ],
     "hr": [
       "Provjerite do kada bi vas paket trebao čekati na mjestu preuzimanja. Procjena dostave uzima u obzir vrijeme predaje, vikende i blagdane.",
-      "Poboljšali smo prijavu i odjavu s GLS računa. Filtri se skrivaju pri pomicanju popisa. Karta UPS-a prikazuje zadnje skeniranje i u odredišnom gradu.",
+      "Ispravili smo odjavu s GLS računa i smanjili broj novih sesija. Pri pomicanju filtri nestaju. Karta UPS-a prikazuje zadnje skeniranje i u odredišnom gradu.",
       "Skenirajte crtični kod s naljepnice, provjerite kome je paket namijenjen i označite ga kao preuzet.",
       "Ako prijevoznik navede broj, kurira možete nazvati izravno iz obavijesti."
     ],
     "hu": [
       "Láthatja a várható átvételi határidőt a csomagponton. A kézbesítés becslésénél számít a feladás időpontja, a hétvége és az ünnepnap is.",
-      "Javítottuk a be- és kijelentkezést a GLS-nél. Görgetéskor a szűrők eltűnnek. A UPS térképe a célvárosban is mutatja az utolsó beolvasás helyét.",
+      "Javítottuk a GLS-kijelentkezést, és kevesebb új munkamenetet indítunk. Görgetve eltűnnek a szűrők. A UPS térképén a célban is látszik az utolsó beolvasás.",
       "Olvassa be a címkén lévő vonalkódot, ellenőrizze a címzettet, majd jelölje átvettnek a csomagot.",
       "Ha a futárcég megadja a telefonszámot, közvetlenül az értesítésből hívhatja a futárt."
     ],
     "it": [
       "Controlla la scadenza prevista per il ritiro al punto. La stima di consegna tiene conto dell’ora di spedizione, dei fine settimana e dei festivi.",
-      "Abbiamo migliorato l’accesso e l’uscita da GLS. I filtri si nascondono mentre scorri. La mappa UPS mostra l’ultima scansione anche a destinazione.",
+      "Disconnessione da GLS corretta e meno sessioni doppie. Scorrendo nascondi i filtri. La mappa UPS mostra l’ultima scansione anche a destinazione.",
       "Scansiona il codice a barre sull’etichetta, controlla il destinatario e segna il pacco come ritirato.",
       "Se il corriere fornisce il numero, puoi chiamare l’autista direttamente dalla notifica."
     ],
     "lt": [
       "Matysite numatomą siuntos atsiėmimo punkte terminą. Vertinant pristatymo datą atsižvelgiama į išsiuntimo laiką, savaitgalius ir šventes.",
-      "Patobulinome prisijungimą prie „GLS“ ir atsijungimą. Slenkant filtrai pasislepia. UPS žemėlapyje matote paskutinį nuskaitymą ir paskirties mieste.",
+      "Pataisėme atsijungimą nuo GLS ir kuriame mažiau seansų. Slenkant filtrai pasislepia. UPS žemėlapyje matote paskutinį nuskaitymą ir paskirties mieste.",
       "Nuskaitykite etiketės brūkšninį kodą, patikrinkite, kam skirta siunta, ir pažymėkite ją kaip atsiimtą.",
       "Jei vežėjas nurodo telefono numerį, kurjeriui galite paskambinti tiesiai iš pranešimo."
     ],
     "lv": [
       "Redzēsiet paredzamo termiņu sūtījuma saņemšanai punktā. Piegādes prognozē ņemam vērā nodošanas laiku, nedēļas nogales un svētku dienas.",
-      "Uzlabojām pierakstīšanos GLS kontā un izrakstīšanos. Ritinot filtri pazūd. UPS kartē pēdējā skenēšanas vieta redzama arī galamērķa pilsētā.",
+      "Izlabojām izrakstīšanos no GLS un retāk sākam jaunas sesijas. Ritinot filtri pazūd. UPS kartē pēdējā skenēšanas vieta redzama arī galamērķa pilsētā.",
       "Noskenējiet svītrkodu uz etiķetes, pārbaudiet sūtījuma saņēmēju un atzīmējiet sūtījumu kā saņemtu.",
       "Ja pārvadātājs norāda tālruņa numuru, varat zvanīt kurjeram tieši no paziņojuma."
     ],
     "nl": [
       "Je ziet tot wanneer je pakket naar schatting bij het afhaalpunt ligt. De bezorgprognose houdt rekening met de afgiftetijd, weekenden en feestdagen.",
-      "In- en uitloggen bij GLS werkt beter. Tijdens het scrollen verdwijnen de filters. De UPS-kaart toont de laatste scan ook op de bestemming.",
+      "GLS heeft minder dubbele sessies. Uitloggen werkt weer. Scrollen verbergt de filters. De UPS-kaart toont de laatste scan ook op de bestemming.",
       "Scan de streepjescode op het etiket, kijk voor wie het pakket is en markeer het als opgehaald.",
       "Als de vervoerder het nummer doorgeeft, kun je de bezorger rechtstreeks vanuit de melding bellen."
     ],
     "pl": [
       "Zobacz, do kiedy paczka powinna czekać w punkcie. Przy szacowaniu dostawy uwzględniamy godzinę nadania, weekendy i święta.",
-      "Poprawiliśmy logowanie do GLS i wylogowywanie z konta. Filtry chowają się przy przewijaniu. Mapa UPS pokazuje ostatni skan także w mieście dostawy.",
+      "Poprawiliśmy wylogowanie z GLS. Rzadziej tworzymy nowe sesje. Filtry chowają się przy przewijaniu. Mapa UPS pokazuje ostatni skan także w mieście dostawy.",
       "Zeskanuj kod kreskowy z etykiety, sprawdź, dla kogo jest paczka, i oznacz ją jako odebraną.",
       "Jeśli przewoźnik poda numer, zadzwonisz do kuriera prosto z powiadomienia."
     ],
     "pt": [
       "Veja o prazo estimado de levantamento no ponto de recolha. A previsão de entrega considera a hora de envio, os fins de semana e os feriados.",
-      "Melhorámos o início e o fim de sessão na GLS. Os filtros ocultam-se ao percorrer a lista. O mapa da UPS mostra a última leitura mesmo no destino.",
+      "Corrigimos o fim de sessão na GLS. Há menos sessões em duplicado. Os filtros ocultam-se ao deslizar. O mapa UPS mostra a última leitura no destino.",
       "Leia o código de barras da etiqueta, confirme o destinatário e marque a encomenda como recolhida.",
       "Se a transportadora indicar o número, pode ligar ao estafeta diretamente a partir da notificação."
     ],
     "ro": [
       "Vezi termenul estimat de ridicare de la punctul de colectare. Estimarea livrării ține cont de ora expedierii, de weekenduri și de sărbători.",
-      "Am îmbunătățit autentificarea și deconectarea la GLS. Filtrele se ascund la derulare. Harta UPS arată ultima scanare și în orașul de destinație.",
+      "Am corectat deconectarea de la GLS și creăm mai puține sesiuni. Filtrele se ascund la derulare. Harta UPS arată ultima scanare și în orașul de destinație.",
       "Scanează codul de bare de pe etichetă, verifică destinatarul și marchează coletul ca ridicat.",
       "Dacă transportatorul oferă numărul de telefon, poți suna curierul direct din notificare."
     ],
     "sk": [
       "Uvidíte odhadovaný termín vyzdvihnutia na výdajnom mieste. Odhad doručenia zohľadňuje čas podania, víkendy a sviatky.",
-      "Vylepšili sme prihlasovanie a odhlasovanie v GLS. Pri posúvaní sa filtre skryjú. Mapa UPS zobrazuje posledné skenovanie aj v cieľovom meste.",
+      "Opravili sme odhlásenie z GLS a znížili počet nových relácií. Pri posúvaní sa filtre skryjú. Mapa UPS zobrazuje posledné skenovanie aj v cieľovom meste.",
       "Naskenujte čiarový kód zo štítka, zistite, pre koho je zásielka, a označte ju ako vyzdvihnutú.",
       "Ak dopravca poskytne číslo, môžete kuriérovi zavolať priamo z upozornenia."
     ],
     "sl": [
       "Videli boste predvideni rok za prevzem na prevzemni točki. Ocena dostave upošteva čas oddaje paketa, konce tedna in praznike.",
-      "Izboljšali smo prijavo in odjavo pri GLS. Med pomikanjem se filtri skrijejo. Zemljevid UPS prikazuje zadnje skeniranje tudi v ciljnem mestu.",
+      "Popravili smo odjavo iz GLS in zmanjšali število novih sej. Med pomikanjem se filtri skrijejo. Na zemljevidu UPS vidite zadnji sken tudi v ciljnem mestu.",
       "Skenirajte črtno kodo na nalepki, preverite, komu je paket namenjen, in ga označite kot prevzetega.",
       "Če prevoznik navede številko, lahko kurirja pokličete neposredno iz obvestila."
     ],
     "sv": [
       "Se hur länge paketet väntas ligga kvar hos ombudet. Beräknad leverans tar hänsyn till inlämningstid, helger och röda dagar.",
-      "Vi har förbättrat in- och utloggningen hos GLS. Filtren döljs när du rullar. UPS-kartan visar den senaste skanningen även på destinationsorten.",
+      "Vi har fixat utloggningen från GLS och startar färre sessioner. Filtren döljs när du rullar. UPS-kartan visar senaste skanningen även på destinationsorten.",
       "Skanna streckkoden på etiketten, se vem paketet är till och markera det som hämtat.",
       "Om transportören anger numret kan du ringa budet direkt från notisen."
     ],
     "uk": [
       "Перевірте, до якого дня посилка орієнтовно чекатиме в пункті видачі. Прогноз доставки враховує час відправлення, вихідні та святкові дні.",
-      "Покращили вхід в акаунт GLS і вихід із нього. Під час прокручування фільтри ховаються. Карта UPS показує останнє сканування й у місті призначення.",
+      "Виправили вихід з акаунта GLS і зменшили кількість нових сеансів. Прокручування ховає фільтри. Карта UPS показує останнє сканування й у місті призначення.",
       "Відскануйте штрихкод на етикетці, перевірте, кому адресована посилка, і позначте її як отриману.",
       "Якщо перевізник надасть номер, ви зможете зателефонувати курʼєру просто зі сповіщення."
     ]

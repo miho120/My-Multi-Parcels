@@ -54,6 +54,8 @@ public struct GLSProvider: WebLoginProvider {
 
     /// Klucz w `secrets.extra`: identyfikator sesji, który backend myGLS już zna.
     static let sessionRegisteredKey = "sessionRegistered"
+    private static let sessionAttemptKey = "glsSessionAttemptAt"
+    private static let recoveryInterval: TimeInterval = 6 * 3600
     static let refreshMargin: TimeInterval = 60
     static let defaultTokenLifetime: TimeInterval = 3600
     static let tokenAttempts = 3
@@ -107,8 +109,11 @@ public struct GLSProvider: WebLoginProvider {
             apiTokens = apiTokens.merging(["refresh_token": .string(firstRefreshToken)])
         }
         try await OAuthSupport.storeTokens(apiTokens, in: context, defaultLifetime: Self.defaultTokenLifetime)
-        // Nowe tokeny = sesja do ponownej rejestracji przy pierwszym wywołaniu API.
-        await context.secrets.update { $0.extra[Self.sessionRegisteredKey] = nil }
+        // Jawne logowanie może dotyczyć innego użytkownika myGLS.
+        await context.secrets.update {
+            $0.extra[Self.sessionRegisteredKey] = nil
+            $0.extra[Self.sessionAttemptKey] = nil
+        }
 
         return Self.accountPhone(in: [idTokens["id_token"], apiTokens["id_token"], apiTokens["access_token"]])
     }
@@ -212,7 +217,7 @@ public struct GLSProvider: WebLoginProvider {
         throw lastError
     }
 
-    /// Odświeża token API. Nowy token wymaga ponownej rejestracji sesji.
+    /// Odnowienie tokenu OAuth zachowuje rejestrację urządzenia w myGLS.
     private func refreshTokens(_ context: ProviderContext) async throws {
         guard let refreshToken = await context.secrets.value.refreshToken?.nilIfBlank else {
             throw CarrierError.needsLogin(L("Zaloguj się do GLS ponownie"))
@@ -221,7 +226,6 @@ public struct GLSProvider: WebLoginProvider {
         switch outcome {
         case .tokens(let json):
             try await OAuthSupport.storeTokens(json, in: context, defaultLifetime: Self.defaultTokenLifetime)
-            await context.secrets.update { $0.extra[Self.sessionRegisteredKey] = nil }
         case .rejected(let status, let code):
             switch status {
             case 400, 401, 403:
@@ -236,12 +240,9 @@ public struct GLSProvider: WebLoginProvider {
 
     /// Wymusza odświeżenie po HTTP 401, chyba że inne wywołanie już wymieniło ten token.
     private func forceRefresh(_ context: ProviderContext, staleToken: String) async throws {
-        for _ in 0..<2 {
+        try await context.secrets.singleFlight {
             guard await context.secrets.value.accessToken == staleToken else { return }
-            try await context.secrets.singleFlight {
-                guard await context.secrets.value.accessToken == staleToken else { return }
-                try await self.refreshTokens(context)
-            }
+            try await self.refreshTokens(context)
         }
     }
 
@@ -269,7 +270,10 @@ public struct GLSProvider: WebLoginProvider {
         if OAuthSupport.needsRefresh(await context.secrets.value, now: context.now(), margin: Self.refreshMargin) {
             try await refreshTokens(context)
         }
-        try await registerSessionIfNeeded(context, mayRefresh: true)
+        let session = await sessionID(context)
+        if await context.secrets.value.extra[Self.sessionRegisteredKey] != session {
+            try await registerSession(session, context, mayRefresh: true)
+        }
     }
 
     /// Identyfikator sesji konta (UUID z myślnikami); tworzony przy pierwszym użyciu.
@@ -286,11 +290,9 @@ public struct GLSProvider: WebLoginProvider {
         return await context.secrets.value.sessionID ?? fresh
     }
 
-    /// Rejestruje `SessionId` w backendzie myGLS — raz na identyfikator i ponownie po każdym odświeżeniu tokenu.
-    private func registerSessionIfNeeded(_ context: ProviderContext, mayRefresh: Bool) async throws {
-        let session = await sessionID(context)
+    /// Tylko przy pierwszym połączeniu konta i po utracie rejestracji po stronie GLS.
+    private func registerSession(_ session: String, _ context: ProviderContext, mayRefresh: Bool) async throws {
         let secrets = await context.secrets.value
-        guard secrets.extra[Self.sessionRegisteredKey] != session else { return }
         guard let token = secrets.accessToken?.nilIfBlank else {
             throw CarrierError.needsLogin(L("Zaloguj się do GLS ponownie"))
         }
@@ -310,13 +312,33 @@ public struct GLSProvider: WebLoginProvider {
                 throw CarrierError.needsLogin(L("Sesja GLS wygasła — zaloguj się ponownie"))
             }
             try await refreshTokens(context)
-            return try await registerSessionIfNeeded(context, mayRefresh: false)
+            return try await registerSession(session, context, mayRefresh: false)
         }
         try Self.requireSuccess(response)
         guard !Self.isHTML(response), !Self.hasError(response.jsonOrNull) else {
             throw HTTPError.invalidBody(status: response.status, prefix: L("Nieprawidłowa odpowiedź serwera"))
         }
-        await context.secrets.update { $0.extra[Self.sessionRegisteredKey] = session }
+        let timestamp = String(context.now().timeIntervalSince1970)
+        await context.secrets.update {
+            $0.extra[Self.sessionRegisteredKey] = session
+            $0.extra[Self.sessionAttemptKey] = timestamp
+        }
+    }
+
+    /// Odtworzenie tej samej rejestracji ograniczamy per konto, także po restarcie i po nieudanej odpowiedzi.
+    private func recoverSession(_ session: String, _ context: ProviderContext) async throws {
+        try await context.secrets.singleFlight {
+            let secrets = await context.secrets.value
+            guard secrets.sessionID == session else { return }
+            let now = context.now().timeIntervalSince1970
+            if let raw = secrets.extra[Self.sessionAttemptKey], let last = Double(raw),
+               now >= last, now - last < Self.recoveryInterval {
+                throw HTTPError.status(500, prefix: L("Nieprawidłowa odpowiedź serwera"))
+            }
+            // Zachowaj znacznik rejestracji. Kolejna synchronizacja ma najpierw sprawdzić listę.
+            await context.secrets.update { $0.extra[Self.sessionAttemptKey] = String(now) }
+            try await self.registerSession(session, context, mayRefresh: true)
+        }
     }
 
     // MARK: Wywołania API
@@ -345,7 +367,7 @@ public struct GLSProvider: WebLoginProvider {
 
     /// Utrata sesji: backend odpowiada HTTP 500 z treścią `404 page not found` (np. po zalogowaniu w aplikacji GLS).
     static func isSessionLost(_ response: HTTPResponse) -> Bool {
-        response.status == 500 && response.text.contains("404 page not found")
+        response.status == 500 && response.text.trimmingCharacters(in: .whitespacesAndNewlines) == "404 page not found"
     }
 
     /// Wysyła żądanie z bieżącym tokenem i sesją; zwraca też to, czym je podpisano.
@@ -361,26 +383,18 @@ public struct GLSProvider: WebLoginProvider {
         return (response, token, session)
     }
 
-    /// Wywołanie API z obsługą utraconej sesji (nowy UUID, rejestracja, jedna ponowna próba)
+    /// Wywołanie API z obsługą utraconej sesji (ten sam UUID, jedna ponowna próba)
     /// oraz HTTP 401 (jedno odświeżenie tokenu i jedna ponowna próba).
-    private func call(_ method: String, _ address: String, _ context: ProviderContext) async throws -> HTTPResponse {
+    private func call(_ method: String, _ address: String, _ context: ProviderContext,
+                      mayRecoverSession: Bool = false) async throws -> HTTPResponse {
         guard let url = URL(string: address) else {
             throw CarrierError.unexpectedResponse(L("nieprawidłowy adres GLS"))
         }
         try await prepare(context)
         let first = try await sendSigned(method, url, context)
 
-        if Self.isSessionLost(first.response) {
-            let lostSession = first.sessionID
-            let fresh = context.random.uuidString()
-            await context.secrets.update { secrets in
-                // Równoległe wywołanie mogło już wymienić identyfikator.
-                if secrets.sessionID == lostSession {
-                    secrets.sessionID = fresh
-                    secrets.extra[Self.sessionRegisteredKey] = nil
-                }
-            }
-            try await prepare(context)
+        if mayRecoverSession, Self.isSessionLost(first.response) {
+            try await recoverSession(first.sessionID, context)
             return try await sendSigned(method, url, context).response
         }
 
@@ -418,7 +432,8 @@ public struct GLSProvider: WebLoginProvider {
     public func fetchParcels(_ context: ProviderContext) async throws -> [Parcel] {
         var items: [JSONValue] = []
         for page in 0..<Self.maxPages {
-            let response = try await call("GET", "\(Self.trackingShipmentURL)/paged?size=\(Self.pageSize)&page=\(page)&archive=false", context)
+            let address = "\(Self.trackingShipmentURL)/paged?size=\(Self.pageSize)&page=\(page)&archive=false"
+            let response = try await call("GET", address, context, mayRecoverSession: page == 0)
             try Self.requireSuccess(response)
             let json = response.jsonOrNull
             let keys = ["items", "shipments", "data", "content", "packages", "parcels"]
@@ -460,6 +475,7 @@ public struct GLSProvider: WebLoginProvider {
     private func withDetails(_ item: JSONValue, _ context: ProviderContext) async throws -> JSONValue? {
         guard let uid = item["trackingUid"].text else { return nil }
         let response = try await call("GET", "\(Self.trackingShipmentURL)/details/\(FormEncoding.escape(uid))?archive=false", context)
+        try Self.checkAccess(response)
         guard response.isSuccess else { return nil }
         let detail = response.jsonOrNull
         guard detail.object?.isEmpty == false else { return nil }

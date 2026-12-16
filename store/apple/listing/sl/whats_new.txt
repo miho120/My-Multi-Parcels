@@ -1,4 +1,4 @@
 - Videli boste predvideni rok za prevzem na prevzemni točki. Ocena dostave upošteva čas oddaje paketa, konce tedna in praznike.
-- Izboljšali smo prijavo in odjavo pri GLS. Med pomikanjem se filtri skrijejo. Zemljevid UPS prikazuje zadnje skeniranje tudi v ciljnem mestu.
+- Popravili smo odjavo iz GLS in zmanjšali število novih sej. Med pomikanjem se filtri skrijejo. Na zemljevidu UPS vidite zadnji sken tudi v ciljnem mestu.
 - Skenirajte črtno kodo na nalepki, preverite, komu je paket namenjen, in ga označite kot prevzetega.
 - Če prevoznik navede številko, lahko kurirja pokličete neposredno iz obvestila.

@@ -111,7 +111,7 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
 
     private func fetchList(_ context: ProviderContext, outgoing: Bool, updatedAfter: String? = nil,
                            endpoint: String? = nil, allowPartial: Bool) async throws -> InPostPageResult {
-        try await refreshIfNeeded(context)
+        let originalToken = try await prepareList(context)
         var sources = outgoing
             ? Self.sentURLs.enumerated().map { (String($0.offset), $0.element) }
             : [("incoming", Self.parcelsURL)]
@@ -123,7 +123,8 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
         for (source, address) in sources {
             let cursor = source == endpoint ? Self.cursor(updatedAfter) : nil
             do {
-                let result = try await fetchPages(address, context, updatedAfter: cursor, allowPartial: allowPartial)
+                let result = try await fetchPages(address, context, updatedAfter: cursor, allowPartial: allowPartial,
+                                                  originalToken: originalToken)
                 let parcels = result.items.compactMap(outgoing ? Self.sentParcel(from:) : Self.parcel(from:))
                 return InPostPageResult(parcels: parcels, updatedUntil: result.updatedUntil,
                                         isFull: result.isFull, endpoint: source)
@@ -141,7 +142,8 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
     }
 
     /// Wszystkie strony listy paczek spod `base`, bez powtórzeń, w kolejności od przewoźnika.
-    private func fetchPages(_ base: String, _ context: ProviderContext, updatedAfter: String?, allowPartial: Bool)
+    private func fetchPages(_ base: String, _ context: ProviderContext, updatedAfter: String?, allowPartial: Bool,
+                            originalToken: String?)
         async throws -> (items: [JSONValue], updatedUntil: String?, isFull: Bool) {
         var order: [String] = []
         var latest: [String: JSONValue] = [:]
@@ -155,11 +157,11 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
             let address = base + (cursor.map { "?updatedAfter=" + FormEncoding.escape($0) } ?? "")
             let response: HTTPResponse
             do {
-                response = try await authorizedGET(address, context)
+                response = try await authorizedGET(address, context, originalToken: originalToken)
             } catch HTTPError.status(let code, _) where index == 0 && cursor != nil && [400, 410, 422].contains(code) {
                 // Nieaktualny zapisany znacznik. Tylko jedna ponowna próba, bez parametru.
                 try Task.checkCancellation()
-                response = try await authorizedGET(base, context)
+                response = try await authorizedGET(base, context, originalToken: originalToken)
                 full = true
                 seen.removeAll()
             }
@@ -208,13 +210,14 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
     }
 
     /// GET z tokenem konta; po 401 jedno odświeżenie tokenu i jedna ponowna próba.
-    private func authorizedGET(_ address: String, _ context: ProviderContext) async throws -> HTTPResponse {
+    private func authorizedGET(_ address: String, _ context: ProviderContext, originalToken: String?) async throws -> HTTPResponse {
         let url = try Self.endpoint(address)
         let token = try await accessToken(context)
         var response = try await get(url, token: token, context)
         if response.status == 401 {
-            try await refreshTokens(context, rejectedToken: token)
-            response = try await get(url, token: try await accessToken(context), context)
+            guard token == originalToken else { throw CarrierError.needsLogin(Self.sessionExpired) }
+            let renewed = try await renewRejectedToken(token, context)
+            response = try await get(url, token: renewed, context)
             if response.status == 401 {
                 throw CarrierError.needsLogin(Self.sessionExpired)
             }
@@ -238,10 +241,22 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
         return token
     }
 
-    private func refreshIfNeeded(_ context: ProviderContext) async throws {
+    /// Dla całej listy (również kolejnych stron i starszych wersji API) odnawiamy token tylko raz.
+    /// Po odnowieniu z wyprzedzeniem nie próbujemy od razu kolejnej wymiany po 401.
+    private func prepareList(_ context: ProviderContext) async throws -> String? {
         let secrets = await context.secrets.value
-        guard OAuthSupport.needsRefresh(secrets, now: context.now(), margin: Self.refreshMargin) else { return }
+        guard OAuthSupport.needsRefresh(secrets, now: context.now(), margin: Self.refreshMargin) else {
+            return secrets.accessToken?.nilIfBlank
+        }
         try await refreshTokens(context, rejectedToken: nil)
+        return nil
+    }
+
+    private func renewRejectedToken(_ token: String, _ context: ProviderContext) async throws -> String {
+        try await refreshTokens(context, rejectedToken: token)
+        let renewed = try await accessToken(context)
+        guard renewed != token else { throw CarrierError.needsLogin(Self.sessionExpired) }
+        return renewed
     }
 
     /// Odświeża parę tokenów „pojedynczym lotem”.
@@ -527,7 +542,6 @@ extension InPostProvider: RemoteOpenProvider {
     static let doorPollInterval: TimeInterval = 1.5
 
     public func openCompartment(number: String, fix: DeviceFix, _ context: ProviderContext) async throws -> RemoteOpening {
-        try await refreshIfNeeded(context)
         // Kod odbioru i zgoda na odbiór zdalny są czytane tuż przed poleceniem — zapis w aplikacji mógł się zestarzeć.
         let item = try await collectableItem(number, context)
         guard let shipment = item["shipmentNumber"].text, let code = item["openCode"].text else {
@@ -617,9 +631,11 @@ extension InPostProvider: RemoteOpenProvider {
 
     /// Świeży zapis paczki: najpierw pojedyncza paczka, a gdy tego adresu nie ma — cała lista.
     private func collectableItem(_ number: String, _ context: ProviderContext) async throws -> JSONValue {
+        let originalToken = try await prepareList(context)
         let wanted = Parcel.normalizeNumber(number)
         do {
-            let single = try await authorizedGET(Self.parcelsURL + "/" + FormEncoding.escape(number), context).json()
+            let single = try await authorizedGET(Self.parcelsURL + "/" + FormEncoding.escape(number), context,
+                                                 originalToken: originalToken).json()
             let candidate = single["parcel"].object != nil ? single["parcel"] : single
             if candidate["shipmentNumber"].text.map(Parcel.normalizeNumber) == wanted {
                 return candidate
@@ -627,7 +643,8 @@ extension InPostProvider: RemoteOpenProvider {
         } catch let error as HTTPError where error.statusCode == 404 || error.statusCode == 405 {
             // Starsze wydania API nie mają adresu pojedynczej paczki.
         }
-        let items = try await fetchPages(Self.parcelsURL, context, updatedAfter: nil, allowPartial: true).items
+        let items = try await fetchPages(Self.parcelsURL, context, updatedAfter: nil, allowPartial: true,
+                                         originalToken: originalToken).items
         guard let item = items.first(where: { $0["shipmentNumber"].text.map(Parcel.normalizeNumber) == wanted }) else {
             throw RemoteOpenError.notAvailable(L("InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek."))
         }
@@ -660,8 +677,8 @@ extension InPostProvider: RemoteOpenProvider {
         let token = try await accessToken(context)
         var response = try await post(url, body: body, token: token, timeout: timeout, context)
         if response.status == 401 {
-            try await refreshTokens(context, rejectedToken: token)
-            response = try await post(url, body: body, token: try await accessToken(context), timeout: timeout, context)
+            let renewed = try await renewRejectedToken(token, context)
+            response = try await post(url, body: body, token: renewed, timeout: timeout, context)
             if response.status == 401 {
                 throw CarrierError.needsLogin(Self.sessionExpired)
             }

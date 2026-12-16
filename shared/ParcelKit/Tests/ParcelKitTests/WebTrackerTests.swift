@@ -723,6 +723,15 @@ private enum WebFixtures {
         #expect(state.refusal == nil)
     }
 
+    @Test func rateLimitFromPageOrTrackingResponseIsPreserved() {
+        var state = progress()
+        let url = "https://webapis.ups.com/track/api/Track/GetStatus"
+        #expect(state.sawResponse(url: url, status: 429, body: "")?.status == 429)
+        var page = progress()
+        page.pageAnswered(status: 429)
+        #expect(page.resultAtDeadline() == .success(WebCaptureResult(status: 429, body: Data())))
+    }
+
     @Test func refusalWaitsForARetry() {
         var state = progress()
         #expect(state.sawResponse(url: "https://webapis.ups.com/track/api/Track/GetStatus", status: 403, body: "Access Denied") == nil)
@@ -849,13 +858,14 @@ private enum WebFixtures {
             _ = try await chain(page, StubTracker(.unknown)).track(number: "1Z1", keys: noKeys, http: session)
         }
         // Gdy zawiodły wszystkie drogi, komunikat wymienia każdą przyczynę.
-        let api = StubTracker(.failure(CarrierError.rateLimited))
+        let failure = HTTPError.status(503, prefix: "Przerwa")
+        let api = StubTracker(.failure(failure))
         do {
             _ = try await chain(page, api).track(number: "1Z1", keys: noKeys, http: session)
             Issue.record("oczekiwano błędu")
         } catch let error as TrackingSourcesFailed {
-            #expect(error.messages == ["strona nie pobrała danych", CarrierError.rateLimited.description])
-            #expect(error.userMessage == "strona nie pobrała danych · \(CarrierError.rateLimited.description)")
+            #expect(error.messages == ["strona nie pobrała danych", failure.userMessage])
+            #expect(error.userMessage == "strona nie pobrała danych · \(failure.userMessage)")
         }
     }
 
@@ -872,7 +882,25 @@ private enum WebFixtures {
             _ = try await chain(page, StubTracker(.unknown)).track(number: "1Z1", keys: noKeys, http: session)
         }
         await #expect(throws: TrackingDeferred()) {
-            _ = try await chain(StubTracker(.failure(CarrierError.rateLimited)), page).track(number: "1Z1", keys: noKeys, http: session)
+            _ = try await chain(StubTracker(.failure(HTTPError.invalidResponse)), page).track(number: "1Z1", keys: noKeys, http: session)
+        }
+    }
+
+    @Test func rateLimitStopsFallbackEvenWhenTheBrowserIsUnavailable() async {
+        for error in [CarrierError.rateLimited, HTTPError.status(429, prefix: "")] as [any Error] {
+            let blocked = StubTracker(.failure(error))
+            let page = StubTracker(.failure(WebCaptureError.unavailable), usesBrowser: true)
+            let backup = StubTracker(.parcel(.delivered))
+            await #expect(throws: CarrierError.rateLimited) {
+                _ = try await chain(blocked, page, backup).track(number: "1Z1", keys: noKeys, http: session)
+            }
+            #expect(page.calls == 0)
+            #expect(backup.calls == 0)
+            await #expect(throws: CarrierError.rateLimited) {
+                _ = try await chain(page, blocked, backup).track(number: "1Z1", keys: noKeys, http: session)
+            }
+            #expect(page.calls == 1)
+            #expect(backup.calls == 0)
         }
     }
 

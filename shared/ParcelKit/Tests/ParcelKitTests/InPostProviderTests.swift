@@ -249,6 +249,31 @@ import Testing
         #expect(secrets.refreshToken == "refresh-2")
     }
 
+    @Test(arguments: [false, true])
+    func doesNotRepeatRejectedTokenOrRefreshTwice(proactive: Bool) async throws {
+        let transport = FakeTransport()
+        transport.on("GET", Self.listPath, status: 401)
+        transport.on("POST", Self.tokenPath, body: Self.tokenResponse(access: "access-1", refresh: "refresh-2"))
+        let context = makeContext(transport, secrets: Self.secrets(expiresIn: proactive ? 1 : 3600))
+        let error = await #expect(throws: CarrierError.self) { try await provider.fetchParcels(context) }
+        #expect(error?.requiresLogin == true)
+        #expect(transport.requests(containing: Self.tokenPath).count == 1)
+        #expect(transport.requests(containing: Self.listPath).count == 1)
+    }
+
+    @Test(arguments: [false, true])
+    func sentRateLimitStopsVersionAndCursorFallbacks(useFallback: Bool) async {
+        let transport = FakeTransport()
+        transport.on("GET", "/v2/parcels/sent", status: useFallback ? 404 : 429)
+        transport.on("GET", "/v4/parcels/sent", status: 429)
+        let context = makeContext(transport, secrets: Self.secrets())
+        await #expect(throws: CarrierError.rateLimited) {
+            try await provider.fetchChanges(context, outgoing: true, updatedAfter: "cursor", endpoint: "0")
+        }
+        #expect(transport.requests.count == (useFallback ? 2 : 1))
+        #expect(transport.requests.first?.url.query == "updatedAfter=cursor")
+    }
+
     @Test func stillUnauthorizedAfterRefreshNeedsLogin() async throws {
         let transport = FakeTransport()
         transport.on("POST", Self.tokenPath, body: Self.tokenResponse(access: "access-2", refresh: "refresh-2"))

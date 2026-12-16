@@ -105,13 +105,12 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
     static let senderContext = "SENDER"
 
     private func fetchPackages(userContext: String, _ context: ProviderContext) async throws -> [Parcel] {
-        try await refreshIfNeeded(context)
         let (response, token) = try await fetchList(userContext: userContext, context)
         let items = try response.json().list(under: ["packages", "parcelList", "shipments"])
         return try await context.fetchingDetails(items, limit: Self.detailConcurrency, parse: { json in
             userContext == Self.senderContext ? Self.sentParcel(from: json) : Self.parcel(from: json)
         }) { item in
-            await self.mergingDetail(into: item, token: token, context)
+            try await self.mergingDetail(into: item, token: token, context)
         }
     }
 
@@ -123,11 +122,17 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
             let body: JSONValue = ["alias": .null, "sent": .null]
             return try await context.http.send(.json("POST", url, body: body, headers: Self.parcelHeaders(token: token)))
         }
+        let secrets = await context.secrets.value
+        let refreshed = OAuthSupport.needsRefresh(secrets, now: context.now(), margin: Self.refreshMargin)
+        if refreshed { try await refreshTokens(context, rejectedToken: nil) }
         var token = try await accessToken(context)
         var response = try await send(token: token)
         if response.status == 401 {
+            guard !refreshed else { throw CarrierError.needsLogin(Self.sessionExpired) }
             try await refreshTokens(context, rejectedToken: token)
-            token = try await accessToken(context)
+            let renewed = try await accessToken(context)
+            guard renewed != token else { throw CarrierError.needsLogin(Self.sessionExpired) }
+            token = renewed
             response = try await send(token: token)
             if response.status == 401 {
                 throw CarrierError.needsLogin(Self.sessionExpired)
@@ -139,12 +144,20 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
         return (try response.requireSuccess(), token)
     }
 
-    /// Nakłada szczegóły paczki na pozycję z listy; nieudane pobranie szczegółów zostawia samą pozycję.
-    private func mergingDetail(into item: JSONValue, token: String, _ context: ProviderContext) async -> JSONValue? {
+    /// Limit dotyczy całego konta, a zwykły błąd szczegółów zostawia samą pozycję z listy.
+    private func mergingDetail(into item: JSONValue, token: String, _ context: ProviderContext) async throws -> JSONValue? {
         guard let waybill = item["waybill"].text,
-              let url = URL(string: "\(Self.packagesURL)/\(FormEncoding.escape(waybill))"),
-              let response = try? await context.http.send(.get(url, headers: Self.parcelHeaders(token: token))),
-              response.isSuccess,
+              let url = URL(string: "\(Self.packagesURL)/\(FormEncoding.escape(waybill))") else { return nil }
+        let response = try await context.http.send(.get(url, headers: Self.parcelHeaders(token: token)))
+        if response.status == 429 { throw CarrierError.rateLimited }
+        // DPD czasem pozostawia na liście zakończoną paczkę, której szczegóły już zniknęły.
+        // Zapamiętaj taki wpis tylko do zmiany listy albo kolejnej pełnej synchronizacji.
+        if response.status == 404,
+           response.jsonOrNull["errors"].array.contains(where: { $0["subcode"].text == "PACKAGE_NOT_FOUND" }),
+           Self.parcel(from: item)?.status.isTerminal == true {
+            return item
+        }
+        guard response.isSuccess,
               let detail = Self.detailObject(in: response.jsonOrNull, waybill: waybill),
               detail.object?.isEmpty == false else { return nil }
         return item.merging(detail)
@@ -173,12 +186,6 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
             throw CarrierError.needsLogin(Self.sessionExpired)
         }
         return token
-    }
-
-    private func refreshIfNeeded(_ context: ProviderContext) async throws {
-        let secrets = await context.secrets.value
-        guard OAuthSupport.needsRefresh(secrets, now: context.now(), margin: Self.refreshMargin) else { return }
-        try await refreshTokens(context, rejectedToken: nil)
     }
 
     /// Odświeża parę tokenów „pojedynczym lotem”.

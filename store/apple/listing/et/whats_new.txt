@@ -1,4 +1,4 @@
 - Näed, kui kaua pakk eeldatavasti väljastuspunktis ootab. Tarneprognoos arvestab üleandmise kellaaega, nädalavahetusi ja riigipühi.
-- Täiustasime GLS-i sisse- ja väljalogimist. Kerimisel peituvad filtrid. UPSi kaart näitab viimast skannimist ka sihtlinnas.
+- Parandasime GLS-ist väljalogimise ja loome vähem uusi seansse. Kerimisel peituvad filtrid. UPSi kaart näitab viimast skannimist ka sihtlinnas.
 - Skanni sildil olev vöötkood, vaata, kellele pakk on mõeldud, ja märgi see kättesaaduks.
 - Kui vedaja annab telefoninumbri, saad kullerile helistada otse teavitusest.

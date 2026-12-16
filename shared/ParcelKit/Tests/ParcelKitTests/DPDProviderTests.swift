@@ -189,6 +189,18 @@ import Testing
         #expect(await context.secrets.value.refreshToken == "refresh-2")
     }
 
+    @Test(arguments: [false, true])
+    func doesNotRepeatRejectedTokenOrRefreshTwice(proactive: Bool) async throws {
+        let transport = FakeTransport()
+        transport.on("POST", Self.packagesPath, status: 401)
+        transport.on("POST", Self.tokenPath, body: Self.tokenResponse(access: "access-1", refresh: "refresh-2"))
+        let context = makeContext(transport, secrets: Self.secrets(expiresIn: proactive ? 1 : 200))
+        let error = await #expect(throws: CarrierError.self) { try await provider.fetchSentParcels(context) }
+        #expect(error?.requiresLogin == true)
+        #expect(transport.requests(containing: Self.tokenPath).count == 1)
+        #expect(transport.requests(containing: Self.packagesPath).count == 1)
+    }
+
     @Test(arguments: [400, 401, 403, 503])
     func ambiguousRefreshFailureKeepsTheSessionAndRedactsTheBody(status: Int) async throws {
         let transport = FakeTransport()
@@ -428,6 +440,43 @@ import Testing
         #expect(parcels.map(\.trackingNumber) == waybills)
         #expect(parcels.allSatisfy { $0.status == .delivered })
         #expect(transport.requests(containing: Self.packagesPath + "/").count == 12)
+    }
+
+    @Test func detailRateLimitStopsSchedulingSubsequentRequests() async throws {
+        let transport = FakeTransport()
+        let list = JSONValue.array((1...20).map { ["waybill": .string("W\($0)")] })
+        transport.on("POST", Self.packagesPath, body: list.serializedString)
+        transport.on("GET", Self.packagesPath + "/", status: 429)
+        let context = makeContext(transport, secrets: Self.secrets())
+
+        await #expect(throws: CarrierError.rateLimited) { try await provider.fetchSentParcels(context) }
+        let count = transport.requests(containing: Self.packagesPath + "/").count
+        #expect(count > 0 && count <= DPDProvider.detailConcurrency)
+        #expect(transport.requests(containing: Self.tokenPath).isEmpty)
+    }
+
+    @Test func remembersOnlyConfirmedMissingDetailsOfFinishedPackages() async throws {
+        let transport = FakeTransport()
+        let missing = #"{"errors":[{"code":"NOT_FOUND","subcode":"PACKAGE_NOT_FOUND"}]}"#
+        let rows = #"[{"waybill":"W1","status":"DELIVERED"},{"waybill":"W2","status":"SENT"},{"waybill":"W3","status":"DELIVERED"}]"#
+        transport.on("POST", Self.packagesPath, body: rows)
+        transport.on("GET", Self.packagesPath + "/", status: 404, body: missing)
+        transport.on("GET", Self.packagesPath + "/W3", status: 404, body: "Not Found")
+        let context = makeContext(transport, secrets: Self.secrets())
+        let first = try await provider.fetchParcels(context)
+        #expect(first.map(\.status) == [.delivered, .inTransit, .delivered])
+        let previous = Dictionary(uniqueKeysWithValues: first.map { ($0.id, $0) })
+        let resumed = ProviderContext(http: context.http, secrets: context.secrets, login: context.login,
+                                      previousParcels: previous, now: context.now)
+        let next = try await provider.fetchParcels(resumed)
+        #expect(next == first)
+        #expect(transport.requests(containing: "/W1").count == 1)
+        #expect(transport.requests(containing: "/W2").count == 2)
+        #expect(transport.requests(containing: "/W3").count == 2)
+
+        transport.on("POST", Self.packagesPath, body: #"[{"waybill":"W1","status":"DELIVERED","revision":2}]"#)
+        _ = try await provider.fetchParcels(resumed)
+        #expect(transport.requests(containing: "/W1").count == 2)
     }
 
     @Test func rateLimitAndServerErrorsAreReported() async throws {
