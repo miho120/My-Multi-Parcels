@@ -188,6 +188,8 @@ public struct Parcel: Codable, Hashable, Sendable, Identifiable {
     /// Miejsce nadania i przeznaczenia (nazwy miejscowości), jeśli znane.
     public var originPlace: String?
     public var destinationPlace: String?
+    /// Kod pocztowy punktu nadania do ustalenia godziny odbioru przez kuriera.
+    public var originPostalCode: String?
     /// Historia, najnowsze zdarzenie pierwsze.
     public var events: [TrackingEvent]
     public var archivedByCarrier: Bool

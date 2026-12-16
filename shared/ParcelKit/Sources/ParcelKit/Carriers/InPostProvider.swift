@@ -353,7 +353,9 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
 
         let point = pickupPoint(from: json["pickUpPoint"])
         parcel.pickupPoint = point
-        parcel.originPlace = city(json.at("dropOffPoint.addressDetails.city"))
+        let dropOffAddress = json.at("dropOffPoint.addressDetails")
+        parcel.originPlace = city(dropOffAddress["city"])
+        parcel.originPostalCode = InPostCutoff.normalizedPostalCode(dropOffAddress["postCode"].text)
         parcel.destinationPlace = point?.city
         if point != nil {
             parcel.deliveryMethod = .locker
