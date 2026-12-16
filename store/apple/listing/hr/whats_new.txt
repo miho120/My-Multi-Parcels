@@ -1,4 +1,4 @@
-- Provjerite do kada bi vas paket trebao čekati na mjestu preuzimanja. Procjena dostave uzima u obzir vrijeme predaje, vikende i blagdane.
+- Traka pokazuje preostalo vrijeme i za pakete na mjestima preuzimanja. Procjena dostave uzima u obzir vrijeme predaje, vikende i blagdane.
 - Ispravili smo odjavu s GLS računa i smanjili broj novih sesija. Pri pomicanju filtri nestaju. Karta UPS-a prikazuje zadnje skeniranje i u odredišnom gradu.
 - Skenirajte crtični kod s naljepnice, provjerite kome je paket namijenjen i označite ga kao preuzet.
 - Ako prijevoznik navede broj, kurira možete nazvati izravno iz obavijesti.

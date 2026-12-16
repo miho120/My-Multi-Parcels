@@ -42,6 +42,17 @@ class PickupPointsTest {
         assertTrue(pickupPoints(data.put("demo", true), 100L).isEmpty())
     }
 
+    @Test fun elapsedEstimateDoesNotRemoveAnActivePickupFromAndroidAuto() {
+        val item = parcel().put("id", "sample").put("carrier", "inpost")
+            .put("canOpen", true).put("estimatedCountdownEnd", 100L)
+        val data = JSONObject().put("parcels", JSONArray().put(item))
+        val locker = carStops(data).single().lockers.single()
+        assertNull(locker.deadlineLabel())
+        assertTrue(locker.canOpen(data, again = false))
+        item.put("deadline", 100L)
+        assertTrue(carStops(data).isEmpty())
+    }
+
     @Test fun manualCollectionImmediatelyRemovesWidgetAutoAndStaleReminders() {
         val item = parcel().put("id", "sample")
         val reminder = JSONObject().put("parcelID", "sample")

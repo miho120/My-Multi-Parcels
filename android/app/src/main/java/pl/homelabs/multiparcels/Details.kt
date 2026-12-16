@@ -113,7 +113,8 @@ internal fun ParcelDetails(vm: ParcelViewModel, parcel: JSONObject, close: () ->
             if (pending) item("pickupPending") { ParcelMarkAction(vm, parcel, ParcelMark.Collection) }
             if (!pending) item("summary") {
                 val hasPickupCard = code.isNotBlank() || qr.isNotBlank() || parcel.has("point") || parcel.has("address") ||
-                    parcel.has("lat") || parcel.optBoolean("orlenLocker") || parcel.hasPocztexSMSAction
+                    parcel.has("lat") || parcel.optBoolean("orlenLocker") || parcel.hasPocztexSMSAction ||
+                    parcel.has("deadlineText") || parcel.has("estimatedPickupText")
                 if (hasPickupCard) {
                     PickupCard(parcel, vm, onExpand = { fullCode = true }, onOpen = { locker = true })
                 } else parcel.optString("summary").takeIf { it.isNotBlank() }?.let {
@@ -339,6 +340,26 @@ internal fun PocztexSMSAction(
 }
 
 @Composable
+internal fun PickupTime(parcel: JSONObject) {
+    val time = parcel.optString("deadlineText").ifBlank {
+        parcel.optString("estimatedPickupText").ifBlank { parcel.optString("timeText") }
+    }
+    if (time.isBlank()) return
+    val colors = MaterialTheme.colorScheme
+    val label = when {
+        !parcel.has("deadlineText") -> parcel.optString("estimatedPickupLabel")
+        parcel.optString("direction") == "outgoing" -> t("Odbiorca ma czas do", "Collect by")
+        else -> t("Odbierz do", "Collect by")
+    }
+    Column(Modifier.fillMaxWidth()) {
+        if (label.isNotBlank()) Text(label, style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant)
+        Text(time, style = MaterialTheme.typography.titleMedium,
+            color = if (parcel.optBoolean("urgent")) colors.error else colors.onSurface)
+        Countdown(parcel)
+    }
+}
+
+@Composable
 private fun PickupCard(parcel: JSONObject, vm: ParcelViewModel, onExpand: () -> Unit, onOpen: () -> Unit) {
     val code = parcel.optString("code")
     val payload = parcel.optString("qr")
@@ -399,16 +420,7 @@ private fun PickupCard(parcel: JSONObject, vm: ParcelViewModel, onExpand: () -> 
                     onRemove = { vm.send("pocztexPickupSMS", "id" to id, "remove" to true) }
                 )
             }
-            val time = parcel.optString("deadlineText").ifEmpty { parcel.optString("timeText") }
-            if (time.isNotBlank()) Column(Modifier.fillMaxWidth()) {
-                if (parcel.has("deadlineText")) {
-                    Text(if (parcel.optString("direction") == "outgoing") t("Odbiorca ma czas do", "Collect by")
-                        else t("Odbierz do", "Collect by"), style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant)
-                }
-                Text(time, style = MaterialTheme.typography.titleMedium,
-                    color = if (parcel.optBoolean("urgent")) colors.error else colors.onSurface)
-                Countdown(parcel)
-            }
+            PickupTime(parcel)
             if (point.isNotBlank() || address.isNotBlank() || parcel.has("lat")) {
                 HorizontalDivider(color = colors.outlineVariant)
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

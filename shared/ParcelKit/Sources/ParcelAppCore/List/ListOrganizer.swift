@@ -315,6 +315,7 @@ public enum ListOrganizer {
                 } else if input.settings.showEstimates, tracked.isWaitingForPickup,
                           let pickup = PickupEstimate(parcel: parcel, now: now) {
                     estimate = pickup
+                    countdown = pickup.countdown
                     let display = pickup.display(now: now)
                     estimatedPickupText = display.detail
                     timeText = display.row

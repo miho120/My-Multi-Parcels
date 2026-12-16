@@ -10,9 +10,9 @@ import Testing
 private final class Client {
     let fixture: CarrierFixture
     let session: AndroidSession
-    init() {
+    init(pointReadyAt: Int? = nil) {
         let progress = AndroidRefreshProgress()
-        fixture = CarrierFixture(progress: progress)
+        fixture = CarrierFixture(progress: progress, pointReadyAt: pointReadyAt)
         session = AndroidSession(transport: fixture, progress: progress)
     }
     var pro = false
@@ -241,12 +241,49 @@ struct BridgeTests {
         #expect(result["code"] == nil && result["point"] == nil && result["address"] == nil)
     }
 
+    @Test func pickupPointBarStaysSeparateFromCarrierDeadline() async throws {
+        let scan = Int(Date().timeIntervalSince1970) - 3600
+        let client = Client(pointReadyAt: scan)
+        try await client.send("init")
+        let profile = try await client.send("addProfile", ["phone": "500500500"])
+        let begin = try await client.send("loginBegin", ["profileID": profile.string("resultID"), "carrier": "dpd",
+            "confirmedNoticeVersion": CarrierConnectionNotice.version])
+        let attempt = begin.object("login").string("id")
+        try await client.send("loginSMS", ["id": attempt])
+        let login = try await client.send("loginConfirm", ["id": attempt, "code": "123456"])
+        let snapshot = try await client.send("refreshAccount", ["id": login.string("accountID")])
+        let pickup = try #require(snapshot.rows("parcels").first)
+        #expect(pickup.string("point") == "Punkt DPD")
+        #expect(pickup.string("estimatedPickupLabel") == "Szacowany termin odbioru")
+        #expect(!pickup.string("estimatedPickupText").isEmpty)
+        #expect(pickup.string("timeText").contains("szac."))
+        #expect(pickup["countdownStart"] as? Int == scan * 1000)
+        let end = try #require(pickup["estimatedCountdownEnd"] as? Int)
+        #expect(end > scan * 1000)
+        let fraction = try #require(pickup["fraction"] as? Double)
+        #expect(fraction > 0 && fraction < 1)
+        #expect(pickup["heat"] != nil)
+        #expect(pickup["deadline"] == nil && pickup["deadlineText"] == nil)
+        #expect(!pickup.bool("urgent") && snapshot.rows("reminders").isEmpty)
+        let shared = try await client.send("share", ["id": pickup.string("id")])
+        let decoded = try ParcelShareCodec.decode(Data(shared.string("file").utf8), now: Date())
+        #expect(decoded.pickupDeadline == nil)
+
+        let hidden = try await client.send("settings", ["showEstimates": false])
+        let row = try #require(hidden.rows("parcels").first)
+        for field in ["estimatedCountdownEnd", "countdownStart", "estimatedPickupLabel", "estimatedPickupText", "fraction", "heat"] {
+            #expect(row[field] == nil)
+        }
+    }
+
     @Test func manualPickupKeepsTheCarrierStatusAndDisablesCollectionUntilUndo() async throws {
         let client = Client()
         try await client.send("init")
         let demo = try await client.send("demo")
         let pickup = try #require(demo.rows("parcels").first { $0.string("qr").hasPrefix("P|") })
         let id = pickup.string("id")
+        #expect(pickup["deadline"] != nil && pickup["fraction"] != nil)
+        #expect(pickup["estimatedCountdownEnd"] == nil && pickup["estimatedPickupLabel"] == nil)
         #expect(pickup.bool("canMarkPickedUp") && !pickup.bool("isPickupPending"))
         let marked = try await client.send("pickedUp", ["id": id, "pickedUp": true])
         let row = try #require(marked.rows("parcels").first { $0.string("id") == id })
@@ -500,8 +537,11 @@ private actor CarrierFixture: HTTPTransport {
     private let progress: AndroidRefreshProgress?
     private(set) var progressOnRequest = ""
 
-    init(progress: AndroidRefreshProgress? = nil) {
+    private let pointReadyAt: Int?
+
+    init(progress: AndroidRefreshProgress? = nil, pointReadyAt: Int? = nil) {
         self.progress = progress
+        self.pointReadyAt = pointReadyAt
     }
 
     func send(_ request: HTTPRequest) async throws -> HTTPResponse {
@@ -518,6 +558,14 @@ private actor CarrierFixture: HTTPTransport {
             }
             received += 1
             progressOnRequest = progress?.read() ?? ""
+            if let pointReadyAt {
+                text = #"""
+                [{"waybill":"0123456789123D","status":"READY_TO_PICK_UP_PUDO",
+                  "delivery":{"point":{"name":"Punkt DPD"}},
+                  "statuses":[{"status":"READY_TO_PICK_UP_PUDO","date":\#(pointReadyAt)}]}]
+                """#
+                break
+            }
             let status = received == 1 ? "HANDED_OVER_FOR_DELIVERY" : received == 2 ? "UNSUCCESSFUL_DELIVERY" : "DELIVERED"
             text = #"[{"waybill":"0123456789123D","status":"\#(status)","delivery":{"courier_phone":"600100200"}}]"#
         case "/mdupackageservices/api/v1/packages/0123456789123D": text = "{}"

@@ -1,10 +1,12 @@
 # Szacowany termin odbioru w Polsce
 
-Pierwszeństwo ma termin podany przez przewoźnika. Gdy go brakuje, iOS może pokazać
-szacowany termin dla przesyłki krajowej oczekującej na odbiór w punkcie lub automacie.
-Szacunek służy wyłącznie do wyświetlenia. Nie zmienia `pickupDeadline` ani statusu
-paczki, nie uruchamia odliczania ani powiadomień. Po jego upływie aplikacja podpowiada
-„Sprawdź termin u przewoźnika”.
+Pierwszeństwo ma termin podany przez przewoźnika. Gdy go brakuje, iOS i Android
+mogą pokazać szacowany termin dla przesyłki krajowej oczekującej na odbiór w punkcie
+lub automacie. Na liście i w szczegółach paczki pasek pokazuje, ile czasu zostało.
+Jeśli znamy tylko dzień, skala paska obejmuje cały ten dzień w Polsce. Punkt może
+zamknąć się wcześniej. Po upływie szacunku pasek znika, a aplikacja podpowiada
+„Sprawdź termin u przewoźnika”. Szacunek nie zmienia `pickupDeadline`, statusu paczki,
+powiadomień ani dostępności zdalnego otwierania.
 
 | Przewoźnik i źródło | Punkt obsługiwany przez pracownika | Automat |
 | --- | --- | --- |

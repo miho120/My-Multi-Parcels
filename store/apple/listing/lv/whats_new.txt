@@ -1,4 +1,4 @@
-- Redzēsiet paredzamo termiņu sūtījuma saņemšanai punktā. Piegādes prognozē ņemam vērā nodošanas laiku, nedēļas nogales un svētku dienas.
+- Josla rāda, cik laika atlicis sūtījuma saņemšanai arī punktā. Piegādes prognozē ņemam vērā nodošanas laiku, nedēļas nogales un svētku dienas.
 - Izlabojām izrakstīšanos no GLS un retāk sākam jaunas sesijas. Ritinot filtri pazūd. UPS kartē pēdējā skenēšanas vieta redzama arī galamērķa pilsētā.
 - Noskenējiet svītrkodu uz etiķetes, pārbaudiet sūtījuma saņēmēju un atzīmējiet sūtījumu kā saņemtu.
 - Ja pārvadātājs norāda tālruņa numuru, varat zvanīt kurjeram tieši no paziņojuma.

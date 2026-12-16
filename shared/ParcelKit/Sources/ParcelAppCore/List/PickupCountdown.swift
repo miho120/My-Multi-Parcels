@@ -7,8 +7,10 @@ import ParcelKit
 public struct PickupCountdown: Hashable, Sendable {
     /// Od kiedy paczka czeka.
     public var start: Date
-    /// Do kiedy trzeba ją odebrać.
+    /// Koniec skali paska. Dla szacunków dziennych to początek kolejnego dnia.
     public var deadline: Date
+    /// Szacunek służy wyłącznie do prezentacji. Wiążący termin pochodzi z Parcel.pickupDeadline.
+    public let isEstimated: Bool
 
     /// Ostatnia doba: termin robi się czerwony, a pasek jest w połowie skali, na bursztynowym.
     /// Ta sama granica oznacza na liście pilną paczkę.
@@ -27,9 +29,10 @@ public struct PickupCountdown: Hashable, Sendable {
         case expired
     }
 
-    public init(start: Date, deadline: Date) {
+    public init(start: Date, deadline: Date, isEstimated: Bool = false) {
         self.start = start
         self.deadline = deadline
+        self.isEstimated = isEstimated
     }
 
     /// Odliczanie dla paczki, którą użytkownik ma odebrać z punktu przed znanym terminem.

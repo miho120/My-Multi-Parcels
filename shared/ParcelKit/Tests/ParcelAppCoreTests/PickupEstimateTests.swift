@@ -67,7 +67,42 @@ import ParcelKit
         #expect(PickupEstimate(parcel: ready(.dhl, method: .door), now: friday) == nil)
     }
 
-    @Test func onlyConfirmedDeadlineHasCountdownAndCanExpire() {
+    @Test func estimateUsesTheSameBarInTheListAndDetails() throws {
+        let parcel = ready(.dpd)
+        let now = warsaw(2026, 12, 21, 12)
+        let input = ListInput(parcels: [track(parcel)], now: now, calendar: testCalendar)
+        let row = try #require(ListOrganizer.organize(input).rows.first)
+        let bar = try #require(row.countdown)
+        #expect(bar.isEstimated)
+        #expect(bar.start == friday)
+        #expect(bar.deadline == warsaw(2026, 12, 23))
+        #expect(bar.fraction(at: friday) == 1)
+        #expect(bar.fraction(at: now) > bar.fraction(at: warsaw(2026, 12, 22, 12)))
+        #expect(row.timeText?.contains("szac. jutro") == true)
+        let view = DetailBuilder.make(tracked: track(parcel), override: nil, profiles: [], settings: AppSettings(),
+                                      canAutoTrack: true, now: now, calendar: testCalendar)
+        #expect(view.countdown == bar)
+        #expect(view.estimatedPickupText == "jutro")
+        #expect(view.deadlineText == nil && parcel.pickupDeadline == nil)
+    }
+
+    @Test func dailyAndHourlyBarsRespectTheClockChange() throws {
+        // Niedziela zmiany czasu jest ostatnim dniem odbioru w punkcie partnerskim.
+        let start = warsaw(2026, 3, 26, 16)
+        let point = ready(.pocztex, at: start)
+        let late = warsaw(2026, 3, 29, 23, 55)
+        let day = try #require(PickupEstimate(parcel: point, now: late)?.countdown)
+        #expect(day.remaining(at: late) == 300)
+        #expect(day.deadline == warsaw(2026, 3, 30))
+        #expect(PickupEstimate(parcel: point, now: day.deadline)?.countdown == nil)
+        let timed = ready(.inpost, at: start)
+        let hour = try #require(PickupEstimate(parcel: timed, now: start)?.countdown)
+        #expect(hour.deadline == warsaw(2026, 3, 29, 17))
+        #expect(hour.fraction(at: start.addingTimeInterval(36 * 3600)) == 0.5)
+        #expect(PickupEstimate(parcel: timed, now: hour.deadline)?.countdown == nil)
+    }
+
+    @Test func estimatedBarDoesNotMarkParcelExpiredOrOverrideKnownTime() {
         func detail(_ parcel: Parcel, now: Date, show: Bool = true) -> ParcelDetailModel {
             var settings = AppSettings()
             settings.showEstimates = show
@@ -79,15 +114,19 @@ import ParcelKit
         let view = detail(parcel, now: evening)
         #expect(view.summary?.contains("szac. dziś") == true)
         #expect(view.estimatedPickupText == "dziś")
-        #expect(view.deadlineText == nil && view.countdown == nil)
+        #expect(view.deadlineText == nil && view.countdown?.isEstimated == true)
         #expect(!view.isUrgent)
         #expect(detail(parcel, now: friday, show: false).estimatedPickupText == nil)
+        #expect(detail(parcel, now: friday, show: false).countdown == nil)
         let nextDay = warsaw(2026, 12, 23, 1)
         #expect(detail(parcel, now: nextDay).estimatedPickupText == "Sprawdź termin u przewoźnika")
+        #expect(detail(parcel, now: nextDay).countdown == nil)
         parcel.pickupDeadline = warsaw(2026, 12, 23, 9)
         let confirmed = detail(parcel, now: nextDay)
         #expect(confirmed.estimatedPickupText == nil)
         #expect(confirmed.deadlineText?.contains("09:00") == true)
         #expect(confirmed.countdown != nil && confirmed.isUrgent)
+        #expect(confirmed.countdown?.isEstimated == false)
+        #expect(confirmed.countdown?.deadline == parcel.pickupDeadline)
     }
 }
