@@ -1,6 +1,56 @@
 import XCTest
 import UIKit
 
+final class AccountLogoutTests: XCTestCase {
+    @MainActor func testLogoutAfterGLSError() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-demo", "1", "-lang", "pl", "-screen", "numbers-logout"]
+        app.launch()
+        defer { app.terminate() }
+
+        let elements = app.descendants(matching: .any)
+        func labeled(_ label: String) -> XCUIElement {
+            elements.matching(NSPredicate(format: "label == %@", label)).firstMatch
+        }
+        XCTAssertTrue(labeled("Dodaj numer").waitForExistence(timeout: 20))
+        let gls = labeled("GLS · Firma")
+        for _ in 0..<3 {
+            if gls.exists && gls.isHittable { break }
+            app.swipeUp(velocity: .slow)
+        }
+        XCTAssertTrue(gls.isHittable)
+        XCTAssertTrue((gls.value as? String)?.contains("403") == true)
+
+        // Przesunięcie wiersza nie może samo usunąć konta.
+        gls.swipeLeft()
+        let swipeAction = labeled("Wyloguj")
+        XCTAssertTrue(swipeAction.waitForExistence(timeout: 5))
+        swipeAction.tap()
+        let alert = app.alerts.firstMatch
+        XCTAssertTrue(alert.waitForExistence(timeout: 5))
+        alert.buttons["Anuluj"].tap()
+        XCTAssertTrue(alert.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(gls.isHittable)
+
+        gls.tap()
+        let logout = labeled("Wyloguj i usuń konto")
+        XCTAssertTrue(logout.waitForExistence(timeout: 5))
+        logout.tap()
+        XCTAssertTrue(alert.waitForExistence(timeout: 5))
+        XCTAssertTrue(alert.staticTexts["GLS · Firma"].exists)
+        alert.buttons["Wyloguj"].tap()
+        XCTAssertTrue(gls.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(labeled("DHL · Firma").isHittable)
+        // Sprawdź, że po animacji wylogowania lista nadal odpowiada.
+        let add = labeled("Dodaj przewoźnika · Firma")
+        if !add.isHittable { app.swipeUp(velocity: .slow) }
+        add.tap()
+        XCTAssertTrue(labeled("GLS").waitForExistence(timeout: 5))
+        XCTAssertEqual(app.state, .runningForeground)
+    }
+}
+
 /// Zakładki i filtry znikają razem z paczkami. Przy powolnym powrocie
 /// do początku listy wyszukiwarka powinna zostać na swoim miejscu.
 final class ParcelScrollTests: XCTestCase {

@@ -1,6 +1,6 @@
 name: iOS - audyt dostępności XCTest
 
-# Uruchomienie na gałęzi roboczej przez [ios-audit] lub [ios-scroll].
+# Uruchomienie na gałęzi roboczej przez [ios-audit], [ios-scroll] lub [ios-logout].
 on:
   workflow_dispatch:
     inputs:
@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   audit:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ios-audit]') || contains(github.event.head_commit.message, '[ios-scroll]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ios-audit]') || contains(github.event.head_commit.message, '[ios-scroll]') || contains(github.event.head_commit.message, '[ios-logout]')
     name: XCTest (${{ matrix.device }})
     strategy:
       fail-fast: false
@@ -40,6 +40,7 @@ jobs:
         timeout-minutes: 28
         env:
           DEVICE: ${{ matrix.device }}
+          LOGOUT: ${{ contains(github.event.head_commit.message, '[ios-logout]') }}
           SCROLL: ${{ inputs.scroll || contains(github.event.head_commit.message, '[ios-scroll]') }}
         run: |
           for version in 27.2 27.1 27.0; do
@@ -52,6 +53,7 @@ jobs:
           xcodebuild -version
           options=()
           if [[ "$SCROLL" == true ]]; then options+=(--scroll); fi
+          if [[ "$LOGOUT" == true ]]; then options+=(--logout); fi
           python3 ci/ios/audit.py "$DEVICE" "${options[@]}"
       - name: Raport i zrzuty z XCTest
         if: always()

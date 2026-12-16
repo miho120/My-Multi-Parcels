@@ -14,7 +14,7 @@ public enum DemoData {
         public var log: [SyncLogEntry]
     }
 
-    public static func make(now: Date) -> Bundle {
+    public static func make(now: Date, failedGLS: Bool = false) -> Bundle {
         let hour: TimeInterval = 3600
         let day: TimeInterval = 86_400
         func ago(_ interval: TimeInterval) -> Date { now.addingTimeInterval(-interval) }
@@ -38,7 +38,9 @@ public enum DemoData {
         let dpdPrivate = account(.dpd, privateProfileID, login: "600100200")
         let dhlBusiness = account(.dhl, businessProfileID, login: "512345678")
         let orlenPrivate = account(.orlen, privateProfileID, login: "600100200")
-        let glsBusiness = account(.gls, businessProfileID, login: "512345678")
+        var glsBusiness = account(.gls, businessProfileID, login: "512345678")
+        // Zwykłe identyfikatory demo pomijają ścieżkę czyszczenia sesji WebKit przy wylogowaniu.
+        if failedGLS { glsBusiness.id = UUID().uuidString }
         let pocztexPrivate = account(.pocztex, privateProfileID, login: "jan@example.com", state: .needsLogin)
         let allegroPrivate = account(.allegro, privateProfileID, login: "jan_kowalski")
         let accounts = [inpostPrivate, inpostBusiness, dpdPrivate, dhlBusiness, orlenPrivate, glsBusiness, pocztexPrivate,
@@ -50,7 +52,10 @@ public enum DemoData {
             state.hasBaseline = true
             state.hasSentBaseline = true
             state.lastAttemptAt = ago(140)
-            if item.state == .active {
+            if failedGLS, item.id == glsBusiness.id {
+                state.lastError = "HTTP 403: Forbidden"
+                state.failureCount = 1
+            } else if item.state == .active {
                 state.lastSuccessAt = ago(140)
             } else {
                 state.lastError = L("Sesja wygasła — zaloguj się ponownie")
@@ -401,14 +406,15 @@ public enum DemoData {
 
 extension AppStore {
     /// Magazyn z danymi demonstracyjnymi: bez sieci, bez zapisu na dysk.
-    public static func demo(now: @escaping @Sendable () -> Date = { Date() }, calendar: Calendar = .current) -> AppStore {
+    public static func demo(now: @escaping @Sendable () -> Date = { Date() }, calendar: Calendar = .current,
+                            failedGLS: Bool = false) -> AppStore {
         let secrets = MemorySecretStore()
         let engine = RefreshEngine(transport: OfflineTransport(), secretStore: secrets, providerFor: { _ in nil },
                                    trackerFor: { _, _, _ in nil }, now: now)
         let deps = AppDependencies(files: MemoryFileStore(), secrets: secrets, cloud: nil,
                                    notifications: RecordingNotificationPoster(), engine: engine, now: now, calendar: calendar)
         let store = AppStore(deps: deps, isDemo: true)
-        let bundle = DemoData.make(now: now())
+        let bundle = DemoData.make(now: now(), failedGLS: failedGLS)
         store.loadDemo(config: bundle.config, parcels: bundle.parcels, syncStates: bundle.syncStates, log: bundle.log)
         return store
     }
