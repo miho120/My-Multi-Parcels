@@ -102,6 +102,16 @@ import ParcelKit
         #expect(merged.status == .delivered)
     }
 
+    @Test func originZoneSurvivesPartialRefreshAndCanBeCorrected() {
+        var old = makeParcel(.inpost, "1", .inTransit)
+        old.originPostalCode = "58-207"
+        var fresh = makeParcel(.inpost, "1", .inTransit)
+        fresh.pickupPoint = PickupPoint(postalCode: "92-410")
+        #expect(ParcelMerger.carryingForward(fresh, from: old).originPostalCode == "58-207")
+        fresh.originPostalCode = "01-024"
+        #expect(ParcelMerger.carryingForward(fresh, from: old).originPostalCode == "01-024")
+    }
+
     @Test func manualParcels() {
         let manual = ManualParcel(carrier: .ups, number: "1Z999", addedAt: testNow)
         var result = ParcelMerger.merge(existing: [], accounts: [], manual: [ManualFetch(manual: manual, parcel: nil)], now: testNow)

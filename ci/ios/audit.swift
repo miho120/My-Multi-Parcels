@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 
 /// Krótkie przeciągnięcia w obu kierunkach przechodzą przez próg, przy którym
 /// system wcześniej odsłaniał tylko fragment pola wyszukiwania.
@@ -12,7 +13,8 @@ final class ParcelScrollTests: XCTestCase {
 
         let elements = app.descendants(matching: .any)
         let tab = elements.matching(NSPredicate(format: "label == %@", "Odbierane")).firstMatch
-        let row = elements.matching(NSPredicate(format: "label CONTAINS[c] %@", "Vinted")).firstMatch
+        let isPad = UIDevice.current.userInterfaceIdiom == .pad
+        let row = elements.matching(NSPredicate(format: "label CONTAINS[c] %@", isPad ? "Zalando" : "Vinted")).firstMatch
         let search = app.searchFields.firstMatch
         // Powolny gest na wierszu paczki może otworzyć jego menu kontekstowe na iPadzie.
         let group = app.buttons.matching(NSPredicate(format: "label == %@", "Wymaga uwagi")).firstMatch
@@ -24,10 +26,18 @@ final class ParcelScrollTests: XCTestCase {
         let searchY = search.frame.midY
         let rowY = row.frame.midY
         let origin = app.coordinate(withNormalizedOffset: .zero)
-        for (index, distance) in [-104, 60, 32, 48].enumerated() {
-            let start = origin.withOffset(CGVector(dx: group.frame.midX, dy: group.frame.midY))
-            let end = start.withOffset(CGVector(dx: 0, dy: CGFloat(distance)))
-            start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.3)
+        let distances = isPad ? [-1, 1] : [-104, 60, 32, 48]
+        for (index, distance) in distances.enumerated() {
+            if isPad {
+                // W pływającym pasku bocznym przytrzymanie przesuwa cały panel.
+                // Zwykły gest przewijania kierujemy do wiersza w środku listy.
+                if distance < 0 { row.swipeUp(velocity: .slow) }
+                else { row.swipeDown(velocity: .slow) }
+            } else {
+                let start = origin.withOffset(CGVector(dx: group.frame.midX, dy: group.frame.midY))
+                let end = start.withOffset(CGVector(dx: 0, dy: CGFloat(distance)))
+                start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.3)
+            }
             let shot = XCTAttachment(screenshot: app.screenshot())
             shot.name = "scroll-\(index)"
             shot.lifetime = .keepAlways

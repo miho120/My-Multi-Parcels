@@ -83,7 +83,14 @@ i przypomina o paczkach przy punktach odbioru oraz w pierwszym zapisanym miejscu
   Do tego przypomnienie o kończącym się terminie odbioru i plakietka z liczbą paczek do odbioru.
 - **Przypomnienia o miejscu** — przy punkcie odbioru i we własnych miejscach, np. w domu lub w pracy.
   Każdemu miejscu nadasz nazwę i ustawisz promień. Szczegóły niżej.
-- **Oczekiwana data dostawy**: z danych przewoźnika, a gdy ich brak — szacowana (dni robocze, polskie święta).
+- **Oczekiwana data dostawy** pochodzi w pierwszej kolejności od przewoźnika. Jeśli jej brakuje, aplikacja
+  szacuje termin od odbioru przez kuriera. Przy nadaniu w punkcie po godzinie granicznej zakłada odbiór
+  w kolejny dzień roboczy. Późniejszy skan odbioru lub sortowni może skorygować tę datę.
+  Strefę [InPost](https://inpost.pl/godziny-odbiorow) ustalamy lokalnie z kodu punktu nadania
+  (13:00–16:00). Dla [Pocztex](https://www.pocztex.pl/faq/) przyjmujemy standardowe 15:00.
+  Dla pozostałych przewoźników i nieznanej strefy InPost przyjmujemy orientacyjnie 14:00 czasu polskiego.
+  Pomijamy polskie święta i weekendy, z wyjątkiem sobotnich dostaw do DPD Pickup, ORLEN Paczki
+  i automatów DHL BOX oraz terminów i wydań do doręczenia potwierdzonych przez przewoźnika.
   Na liście stoi jako etykieta po prawej stronie wiersza („Jutro”, „Dziś 12:00–15:00”, „Szac. jutro”): wypełniona,
   gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Etykietę można wyłączyć w ustawieniach
   (*Lista paczek → Etykieta z terminem dostawy*) — termin wraca wtedy do linii statusu.

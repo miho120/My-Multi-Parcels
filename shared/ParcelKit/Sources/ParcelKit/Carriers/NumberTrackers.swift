@@ -41,6 +41,12 @@ public enum NumberTrackers {
 
 /// Wspólne drobiazgi klientów śledzenia po numerze.
 enum TrackerSupport {
+    /// Kraje obu końców trasy. Nie wnioskujemy o nich z pośrednich sortowni.
+    static func international(from: String?, to: String?) -> Bool? {
+        guard let origin = from?.nilIfBlank, let destination = to?.nilIfBlank else { return nil }
+        return origin.uppercased() != destination.uppercased()
+    }
+
     /// Endpointy bez klucza to zaplecza stron www przewoźników — przedstawiamy się jak przeglądarka.
     static let browserUserAgent =
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"

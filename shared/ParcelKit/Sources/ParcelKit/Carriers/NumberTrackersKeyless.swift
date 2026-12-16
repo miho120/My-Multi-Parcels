@@ -232,6 +232,8 @@ public struct PocztaPolskaNumberTracker: NumberTracker {
         parcel.rawStatus = TrackerSupport.currentEvent(of: parcel.events)?.code
         // Rodzaj przesyłki („Pocztex Kurier 48”, „Przesyłka polecona”) — jedyny opis, jaki Poczta podaje.
         parcel.carrierTitle = data.value(at: "rodzPrzes")
+        parcel.isInternational = TrackerSupport.international(from: data.value(at: "krajNadania"),
+                                                             to: data.value(at: "krajPrzezn"))
         parcel.originPlace = data.value(at: "urzadNadania.nazwa") ?? Self.foreignCountry(data.value(at: "krajNadania"))
         parcel.destinationPlace = data.value(at: "urzadPrzezn.nazwa") ?? Self.foreignCountry(data.value(at: "krajPrzezn"))
         parcel.finalize()

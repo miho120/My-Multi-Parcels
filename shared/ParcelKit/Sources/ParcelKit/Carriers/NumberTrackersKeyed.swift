@@ -54,6 +54,8 @@ public struct DHLUnifiedNumberTracker: NumberTracker {
         TrackerSupport.applyHistory(events, to: &parcel)
         parcel.originPlace = shipment.at("origin.address.addressLocality").text
         parcel.destinationPlace = shipment.at("destination.address.addressLocality").text
+        parcel.isInternational = TrackerSupport.international(from: shipment.at("origin.address.countryCode").text,
+                                                             to: shipment.at("destination.address.countryCode").text)
 
         // `estimatedTimeOfDelivery` bywa napisem (sam termin) albo obiektem z przedziałem.
         let eta = shipment["estimatedTimeOfDelivery"]
@@ -401,6 +403,7 @@ public struct FedExNumberTracker: NumberTracker {
         // Faktyczny odbiór od nadawcy jest dokładniejszy niż deklarowana data nadania.
         if let pickedUpAt {
             parcel.shippedAt = pickedUpAt
+            parcel.collectedFromSenderAt = pickedUpAt
         }
         // Okno doręczenia (jeśli jest) jest dokładniejsze niż pojedynczy termin ESTIMATED_DELIVERY.
         let window = result.at("estimatedDeliveryTimeWindow.window")
@@ -413,6 +416,8 @@ public struct FedExNumberTracker: NumberTracker {
 
         parcel.originPlace = result.at("shipperInformation.address.city").text
         parcel.destinationPlace = result.at("recipientInformation.address.city").text
+        parcel.isInternational = TrackerSupport.international(from: result.at("shipperInformation.address.countryCode").text,
+                                                             to: result.at("recipientInformation.address.countryCode").text)
         parcel.finalize()
         return parcel
     }

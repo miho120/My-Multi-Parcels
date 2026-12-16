@@ -106,21 +106,154 @@ private func warsaw(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ mi
     }
 
     @Test func inTransitUsesTypicalDays() {
-        var p = parcel(.pocztex, .inTransit)
+        var p = parcel(.orlen, .inTransit)
         p.shippedAt = warsaw(2026, 12, 7, 14)   // poniedziałek
         let eta = ETAEstimator.estimate(for: p, now: warsaw(2026, 12, 7, 20))
         #expect(eta == ETAEstimate(from: warsaw(2026, 12, 9), source: .estimated))
     }
 
-    @Test func inpostLockerCountsSaturday() {
+    @Test func inpostUsesDispatchZoneNotDestinationAndAcceptsTheCutoffItself() {
         var p = parcel(.inpost, .inTransit)
         p.deliveryMethod = .locker
-        p.shippedAt = warsaw(2026, 12, 4, 18)   // piątek
-        let eta = ETAEstimator.estimate(for: p, now: warsaw(2026, 12, 4, 19))
-        #expect(eta?.from == warsaw(2026, 12, 5))
-        var door = p
-        door.deliveryMethod = .door
-        #expect(ETAEstimator.estimate(for: door, now: warsaw(2026, 12, 4, 19))?.from == warsaw(2026, 12, 7))
+        p.pickupPoint = PickupPoint(postalCode: "92-410")
+        p.originPostalCode = "58-207"
+        let now = warsaw(2026, 12, 7, 18)
+        p.shippedAt = warsaw(2026, 12, 7, 14)
+        #expect(ETAEstimator.estimate(for: p, now: now)?.from == warsaw(2026, 12, 8))
+        p.shippedAt = warsaw(2026, 12, 7, 14, 1)
+        #expect(ETAEstimator.estimate(for: p, now: now)?.from == warsaw(2026, 12, 9))
+        p.originPostalCode = "92-410" // strefa A do 16
+        #expect(ETAEstimator.estimate(for: p, now: now)?.from == warsaw(2026, 12, 8))
+        p.originPostalCode = nil
+        #expect(ETAEstimator.estimate(for: p, now: now)?.from == warsaw(2026, 12, 9))
+        p.direction = .outgoing
+        #expect(ETAEstimator.estimate(for: p, now: now)?.from == warsaw(2026, 12, 9))
+    }
+
+    @Test func unconfirmedLateHandoffMovesEveryDomesticCarrierByOneWorkingDay() {
+        for carrier in Carrier.allCases {
+            var p = parcel(carrier, .inTransit)
+            p.isInternational = false
+            let days = ETAEstimator.typicalBusinessDays(for: carrier)
+            let now = warsaw(2026, 12, 7, 21)
+            p.shippedAt = warsaw(2026, 12, 7, 11)
+            #expect(ETAEstimator.estimate(for: p, now: now)?.from == warsaw(2026, 12, 7 + days))
+            p.shippedAt = warsaw(2026, 12, 7, 20)
+            #expect(ETAEstimator.estimate(for: p, now: now)?.from == warsaw(2026, 12, 8 + days))
+            p.events = [TrackingEvent(date: p.shippedAt, title: "Odebrana przez kuriera", status: .inTransit)]
+            #expect(ETAEstimator.estimate(for: p, now: now)?.from == warsaw(2026, 12, 7 + days))
+        }
+    }
+
+    @Test func pocztexStandardAndOversizedUsePostalPointCutoff() {
+        var p = parcel(.pocztex, .inTransit)
+        let now = warsaw(2026, 12, 7, 18)
+        p.shippedAt = warsaw(2026, 12, 7, 15)
+        #expect(ETAEstimator.estimate(for: p, now: now)?.from == warsaw(2026, 12, 8))
+        p.shippedAt = warsaw(2026, 12, 7, 15, 1)
+        #expect(ETAEstimator.estimate(for: p, now: now)?.from == warsaw(2026, 12, 9))
+        p.sizeLabel = "2XL"
+        #expect(ETAEstimator.estimate(for: p, now: now)?.from == warsaw(2026, 12, 10))
+        p.sizeLabel = nil
+        p.carrierTitle = "Pocztex Kurier 48"
+        #expect(ETAEstimator.estimate(for: p, now: now)?.from == warsaw(2026, 12, 10))
+    }
+
+    @Test func collectionAndDeliveryHaveSeparateWeekendCalendars() {
+        for carrier in [Carrier.inpost, .dpd, .dhl, .gls, .allegro] {
+            var p = parcel(carrier, .inTransit)
+            p.deliveryMethod = .locker
+            p.shippedAt = warsaw(2026, 12, 4, 12) // piątek
+            let now = warsaw(2026, 12, 4, 19)
+            let saturday = carrier == .dpd || carrier == .dhl
+            #expect(ETAEstimator.estimate(for: p, now: now)?.from == warsaw(2026, 12, saturday ? 5 : 7))
+            p.deliveryMethod = .door
+            #expect(ETAEstimator.estimate(for: p, now: now)?.from == warsaw(2026, 12, 7))
+            p.deliveryMethod = .locker
+            p.shippedAt = warsaw(2026, 12, 4, 18)
+            #expect(ETAEstimator.estimate(for: p, now: now)?.from == warsaw(2026, 12, 8))
+            p.shippedAt = warsaw(2026, 12, 5, 9)
+            #expect(ETAEstimator.estimate(for: p, now: warsaw(2026, 12, 5, 14))?.from == warsaw(2026, 12, 8))
+        }
+        var orlen = parcel(.orlen, .inTransit)
+        orlen.deliveryMethod = .pickupPoint
+        orlen.shippedAt = warsaw(2026, 12, 3, 10)
+        #expect(ETAEstimator.estimate(for: orlen, now: warsaw(2026, 12, 3, 15))?.from == warsaw(2026, 12, 5))
+    }
+
+    @Test func laterRealScansCorrectTheDispatchDay() {
+        var p = parcel(.inpost, .inTransit)
+        let posted = TrackingEvent(date: warsaw(2026, 12, 7, 17), code: "DISPATCHED_BY_SENDER", title: "")
+        let sorted = TrackingEvent(date: warsaw(2026, 12, 7, 21), code: "ADOPTED_AT_SORTING_CENTER", title: "")
+        p.events = [posted, sorted]
+        p.finalize()
+        #expect(ETAEstimator.estimate(for: p, now: warsaw(2026, 12, 7, 22))?.from == warsaw(2026, 12, 8))
+        p.events = [TrackingEvent(date: warsaw(2026, 12, 9, 17), code: "TAKEN_BY_COURIER", title: ""), posted]
+        #expect(ETAEstimator.estimate(for: p, now: warsaw(2026, 12, 9, 18))?.from == warsaw(2026, 12, 10))
+        p.events = [TrackingEvent(date: warsaw(2026, 12, 7, 10), code: posted.code, title: ""),
+                    TrackingEvent(date: warsaw(2026, 12, 8, 1), code: sorted.code, title: "")]
+        #expect(ETAEstimator.estimate(for: p, now: warsaw(2026, 12, 8, 9))?.from == warsaw(2026, 12, 8))
+    }
+
+    @Test func warsawCutoffSkipsHolidaysEvenWhenAbroad() {
+        var p = parcel(.dpd, .inTransit)
+        p.deliveryMethod = .pickupPoint
+        p.shippedAt = warsaw(2026, 12, 23, 14, 5)
+        var abroad = Calendar(identifier: .gregorian)
+        abroad.timeZone = TimeZone(secondsFromGMT: -18_000)!
+        let now = warsaw(2026, 12, 23, 17)
+        let planned = ETAEstimator.estimate(for: p, now: now, calendar: abroad)
+        #expect(planned?.from == abroad.date(from: DateComponents(year: 2026, month: 12, day: 29)))
+        p.shippedAt = warsaw(2026, 4, 3, 17)
+        #expect(ETAEstimator.estimate(for: p, now: warsaw(2026, 4, 3, 20))?.from == warsaw(2026, 4, 8))
+    }
+
+    @Test func confirmedWeekendServiceWins() {
+        var p = parcel(.inpost, .inTransit)
+        p.shippedAt = warsaw(2026, 12, 4, 18)
+        p.etaFrom = warsaw(2026, 12, 6, 10)
+        #expect(ETAEstimator.estimate(for: p, now: warsaw(2026, 12, 4, 20))?.source == .carrier)
+        p.etaFrom = nil
+        p.status = .outForDelivery
+        p.statusChangedAt = warsaw(2026, 12, 6, 8)
+        #expect(ETAEstimator.estimate(for: p, now: warsaw(2026, 12, 6, 10))?.from == warsaw(2026, 12, 6))
+        p.events = [TrackingEvent(date: p.statusChangedAt, title: "Wysłano wiadomość"),
+                    TrackingEvent(date: warsaw(2026, 12, 4, 8), title: "Wydana", status: .outForDelivery)]
+        #expect(ETAEstimator.estimate(for: p, now: warsaw(2026, 12, 6, 10))?.from == warsaw(2026, 12, 7))
+    }
+
+    @Test func inpostLogOverridesTheCutoffWhenCourierActuallyComesLater() throws {
+        var json: JSONValue = [
+            "shipmentNumber": "123",
+            "status": "DISPATCHED_BY_SENDER",
+            "dropOffPoint": ["addressDetails": ["postCode": "57-211"]],
+            "eventLog": [["date": "2026-12-07T13:05:00+01:00", "name": "DISPATCHED_BY_SENDER"]]
+        ]
+        let posted = try #require(InPostProvider.parcel(from: json))
+        let now = warsaw(2026, 12, 7, 17)
+        #expect(ETAEstimator.estimate(for: posted, now: now)?.from == warsaw(2026, 12, 9))
+        var fields = try #require(json.object)
+        fields["status"] = "TAKEN_BY_COURIER"
+        fields["eventLog"] = .array(json["eventLog"].array + [
+            ["date": "2026-12-07T16:30:00+01:00", "name": "TAKEN_BY_COURIER"]
+        ])
+        json = .object(fields)
+        let collected = try #require(InPostProvider.parcel(from: json))
+        #expect(ETAEstimator.estimate(for: collected, now: now)?.from == warsaw(2026, 12, 8))
+    }
+
+    @Test func foreignHandoffDoesNotUsePolishPostingHours() {
+        var p = parcel(.dpd, .inTransit)
+        p.isInternational = true
+        p.shippedAt = warsaw(2026, 12, 7, 19)
+        #expect(ETAEstimator.estimate(for: p, now: warsaw(2026, 12, 7, 20)) == nil)
+    }
+
+    @Test func confirmedPickupWithoutHistoryDoesNotShiftLateFedExShipment() {
+        var p = parcel(.fedex, .inTransit)
+        p.shippedAt = warsaw(2026, 12, 7, 19)
+        p.collectedFromSenderAt = p.shippedAt
+        #expect(ETAEstimator.estimate(for: p, now: warsaw(2026, 12, 7, 20))?.from == warsaw(2026, 12, 9))
     }
 
     @Test func outForDeliveryIsTodayUntilEvening() {

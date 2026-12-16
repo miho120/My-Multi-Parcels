@@ -314,7 +314,9 @@ public enum ParcelMerger {
         result.carrierTitle = fresh.carrierTitle?.nilIfBlank ?? old.carrierTitle
         result.recipientPhone = fresh.recipientPhone?.nilIfBlank ?? (fresh.direction == old.direction ? old.recipientPhone : nil)
         result.shippedAt = fresh.shippedAt ?? old.shippedAt
+        result.collectedFromSenderAt = fresh.collectedFromSenderAt ?? old.collectedFromSenderAt
         result.originPlace = fresh.originPlace?.nilIfBlank ?? old.originPlace
+        result.originPostalCode = fresh.originPostalCode?.nilIfBlank ?? old.originPostalCode
         result.isInternational = fresh.isInternational ?? old.isInternational
         result.destinationPlace = fresh.destinationPlace?.nilIfBlank ?? old.destinationPlace
         result.sizeLabel = fresh.sizeLabel?.nilIfBlank ?? old.sizeLabel

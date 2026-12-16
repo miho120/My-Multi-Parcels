@@ -553,7 +553,8 @@ public struct FedExWebNumberTracker: NumberTracker {
                 parcel.etaFrom = dateTime(package["estDeliveryDt"])
             }
         }
-        parcel.shippedAt = dateTime(package["pickupDt"]) ?? dateTime(package["shipDt"])
+        parcel.collectedFromSenderAt = dateTime(package["pickupDt"])
+        parcel.shippedAt = parcel.collectedFromSenderAt ?? dateTime(package["shipDt"])
         parcel.originPlace = package.first("shipperCity", "originCity").text?.nilIfBlank
         parcel.destinationPlace = package.first("recipientCity", "destCity").text?.nilIfBlank
         parcel.finalize()
