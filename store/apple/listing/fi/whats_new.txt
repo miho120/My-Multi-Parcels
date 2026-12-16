@@ -1,4 +1,4 @@
-- Näet, mihin asti paketti arviolta odottaa noutopisteessä. Toimitusarviossa huomioidaan jättöaika, viikonloput ja pyhäpäivät.
+- Palkki näyttää jäljellä olevan noutoajan myös noutopisteissä. Toimitusarviossa huomioidaan jättöaika, viikonloput ja pyhäpäivät.
 - Korjasimme GLS-tililtä uloskirjautumisen. Istuntoja syntyy vähemmän. Vieritys piilottaa suodattimet. UPS-kartta näyttää viime skannauksen myös perillä.
 - Skannaa osoitetarran viivakoodi, tarkista paketin vastaanottaja ja merkitse paketti noudetuksi.
 - Jos kuljetusyhtiö antaa puhelinnumeron, voit soittaa kuljettajalle suoraan ilmoituksesta.

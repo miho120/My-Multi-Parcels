@@ -21,6 +21,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.json.JSONObject
 
 @RunWith(AndroidJUnit4::class)
 class ParcelUiTest {
@@ -303,6 +304,30 @@ class OrlenQRScreenTest {
         ui.onNodeWithContentDescription(text).assertDoesNotExist()
         ui.onNodeWithText(text).assertDoesNotExist()
         ui.onNodeWithText(t("Kopiuj kod", "Copy code")).assertDoesNotExist()
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
+class PickupTimeTest {
+    @get:Rule val ui = createComposeRule()
+
+    @Test fun pointShowsLabeledEstimateAndHidesBarAtItsEnd() {
+        val now = System.currentTimeMillis()
+        val end = mutableStateOf(now + 3_600_000L)
+        ui.setContent {
+            ParcelTheme(dark = true) {
+                PickupTime(JSONObject().put("estimatedPickupLabel", "Szacowany termin odbioru")
+                    .put("estimatedPickupText", "dziś")
+                    .put("countdownStart", now - 86_400_000L)
+                    .put("estimatedCountdownEnd", end.value)
+                    .put("fraction", 0.1))
+            }
+        }
+        ui.onNodeWithText("Szacowany termin odbioru").assertIsDisplayed()
+        ui.onNodeWithText("dziś").assertIsDisplayed()
+        ui.onNodeWithTag("pickupCountdown").assertIsDisplayed()
+        ui.runOnIdle { end.value = now - 1000L }
+        ui.onNodeWithTag("pickupCountdown").assertDoesNotExist()
     }
 }
 

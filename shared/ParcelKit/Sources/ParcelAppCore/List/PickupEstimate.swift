@@ -7,6 +7,7 @@ import ParcelKit
 struct PickupEstimate {
     let date: Date
     let hasTime: Bool
+    let countdown: PickupCountdown?
 
     init?(parcel: Parcel, now: Date) {
         guard parcel.status == .readyForPickup, parcel.pickupDeadline == nil,
@@ -26,12 +27,19 @@ struct PickupEstimate {
             date = BusinessCalendar(calendar: calendar, deliversOnSaturday: saturday).adding(businessDays: count, to: start)
             hasTime = false
         }
+        // Dzień odbioru wliczamy w całości. W Polsce dzień zmiany czasu trwa 23 lub 25 godzin.
+        let end = hasTime ? date : calendar.dateInterval(of: .day, for: date)?.end
+        if let end, end > now {
+            countdown = PickupCountdown(start: start, deadline: end, isEstimated: true)
+        } else {
+            countdown = nil
+        }
     }
 
     /// Data dzienna obowiązuje przez cały wskazany dzień. Godzina zamknięcia zależy od punktu.
     func display(now: Date) -> (detail: String, row: String, short: String?) {
         let calendar = TolerantDate.warsawCalendar
-        if hasTime ? now >= date : calendar.startOfDay(for: now) > date {
+        guard let countdown, now < countdown.deadline else {
             let check = L("Sprawdź termin u przewoźnika")
             return (check, check, nil)
         }

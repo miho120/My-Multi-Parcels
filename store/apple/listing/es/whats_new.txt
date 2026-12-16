@@ -1,4 +1,4 @@
-- Consulta el plazo estimado de recogida en un punto. La entrega estimada tiene en cuenta la hora de envío, los fines de semana y los festivos.
+- La barra indica cuánto tiempo te queda para recoger en un punto. La entrega estimada considera la hora de envío, fines de semana y festivos.
 - Corregimos la desconexión de GLS. Hay menos sesiones dobles. Los filtros se ocultan al deslizar. El mapa de UPS muestra el último escaneo en destino.
 - Escanea el código de barras de la etiqueta, comprueba para quién es el paquete y márcalo como recogido.
 - Si el transportista facilita el número, puedes llamar al repartidor desde la notificación.

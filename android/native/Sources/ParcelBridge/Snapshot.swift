@@ -163,11 +163,19 @@ struct Snapshot {
         if row.direction == .incoming { object["recipient"] = row.recipient }
         object["timeText"] = row.timeText
         object["etaLabel"] = row.etaLabel
-        object["deadline"] = row.countdown?.deadline.millis
-        object["countdownStart"] = row.countdown?.start.millis
+        if let countdown = detail.countdown {
+            // Android Auto uses "deadline" for eligibility. Estimates only drive the visual bar.
+            let now = store.deps.now()
+            object[countdown.isEstimated ? "estimatedCountdownEnd" : "deadline"] = countdown.deadline.millis
+            object["countdownStart"] = countdown.start.millis
+            object["fraction"] = countdown.fraction(at: now)
+            object["heat"] = countdown.heat(at: now)
+        }
         object["deadlineText"] = detail.deadlineText
-        object["fraction"] = row.countdown?.fraction(at: store.deps.now())
-        object["heat"] = row.countdown?.heat(at: store.deps.now())
+        if let estimate = detail.estimatedPickupText {
+            object["estimatedPickupLabel"] = L("Szacowany termin odbioru")
+            object["estimatedPickupText"] = estimate
+        }
         object["code"] = detail.pickupCode
         object["qr"] = detail.qrPayload
         object["point"] = detail.pickupPoint?.name

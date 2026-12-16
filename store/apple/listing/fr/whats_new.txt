@@ -1,4 +1,4 @@
-- Consultez la date limite estimée de retrait en point relais. La livraison prévue tient compte de l’heure de dépôt, des week-ends et des jours fériés.
+- La barre indique le temps restant en point relais. La livraison prévue tient compte de l’heure de dépôt, des week-ends et des jours fériés.
 - Déconnexion GLS corrigée, moins de sessions en double. Le défilement masque les filtres. La carte UPS affiche le dernier scan même à destination.
 - Scannez le code-barres de l’étiquette, vérifiez le destinataire du colis et marquez-le comme retiré.
 - Si le transporteur fournit le numéro, vous pouvez appeler le livreur depuis la notification.

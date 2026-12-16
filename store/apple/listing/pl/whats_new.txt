@@ -1,4 +1,4 @@
-- Zobacz, do kiedy paczka powinna czekać w punkcie. Przy szacowaniu dostawy uwzględniamy godzinę nadania, weekendy i święta.
+- Pasek pokazuje, ile czasu masz na odbiór paczki w punkcie lub automacie. Przy szacowaniu dostawy uwzględniamy godzinę nadania, weekendy i święta.
 - Poprawiliśmy wylogowanie z GLS. Rzadziej tworzymy nowe sesje. Filtry chowają się przy przewijaniu. Mapa UPS pokazuje ostatni skan także w mieście dostawy.
 - Zeskanuj kod kreskowy z etykiety, sprawdź, dla kogo jest paczka, i oznacz ją jako odebraną.
 - Jeśli przewoźnik poda numer, zadzwonisz do kuriera prosto z powiadomienia.

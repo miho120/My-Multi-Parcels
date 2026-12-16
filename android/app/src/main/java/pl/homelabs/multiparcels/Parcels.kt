@@ -546,7 +546,8 @@ internal fun StatusGlyph(parcel: JSONObject) {
 internal fun Countdown(parcel: JSONObject) {
     if (!parcel.has("fraction")) return
     val start = parcel.optLong("countdownStart")
-    val deadline = parcel.optLong("deadline")
+    val estimated = parcel.has("estimatedCountdownEnd")
+    val deadline = parcel.optLong(if (estimated) "estimatedCountdownEnd" else "deadline")
     val frozen = LocalStorePictures.current
     val current by produceState(System.currentTimeMillis(), start, deadline, frozen) {
         while (!frozen && start > 0 && value < deadline) {
@@ -559,6 +560,7 @@ internal fun Countdown(parcel: JSONObject) {
     val remaining = (deadline - current).coerceAtLeast(0)
     val day = 86_400_000f
     val live = !frozen && start > 0 && window > 0
+    if (estimated && live && remaining == 0L) return
     val fraction = if (live) (remaining.toFloat() / window).coerceIn(0f, 1f)
         else parcel.optDouble("fraction", 0.0).coerceIn(0.0, 1.0).toFloat()
     val heat = when {
@@ -570,7 +572,7 @@ internal fun Countdown(parcel: JSONObject) {
     val colors = MaterialTheme.colorScheme
     val amber = Color(0xFFF0B732)
     val color = if (heat < .5f) lerp(Color(0xFF209157), amber, heat * 2) else lerp(amber, colors.error, heat * 2 - 1)
-    Box(Modifier.fillMaxWidth().padding(top = 4.dp).height(4.dp).clip(CircleShape)
+    Box(Modifier.fillMaxWidth().padding(top = 4.dp).height(4.dp).testTag("pickupCountdown").clip(CircleShape)
         .background(if (fraction > 0) colors.surfaceContainerHighest else colors.error.copy(alpha = .3f))) {
         if (fraction > 0) Box(Modifier.fillMaxHeight().fillMaxWidth(fraction).background(color, CircleShape))
     }

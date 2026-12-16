@@ -3,7 +3,7 @@ import ParcelAppCore
 
 /// Cienki pasek czasu na odbiór: wypełnienie to czas, który jeszcze został, więc pasek skraca się aż do terminu.
 /// Kolor przechodzi płynnie od zielonego przez bursztynowy (została doba) do czerwonego (termin).
-/// Po terminie zostaje sam czerwony tor.
+/// Po terminie przewoźnika zostaje czerwony tor. Szacunkowy pasek po prostu znika.
 struct PickupCountdownBar: View {
     @Environment(\.motionEnabled) private var motionEnabled
     let countdown: PickupCountdown
@@ -12,8 +12,11 @@ struct PickupCountdownBar: View {
     var body: some View {
         // Pasek przesuwa się sam, także gdy lista długo stoi otwarta bez odświeżania.
         TimelineView(.periodic(from: Date(), by: 60)) { context in
-            bar(fraction: countdown.fraction(at: context.date), heat: countdown.heat(at: context.date),
-                isExpired: countdown.phase(at: context.date) == .expired)
+            let expired = countdown.phase(at: context.date) == .expired
+            if !expired || !countdown.isEstimated {
+                bar(fraction: countdown.fraction(at: context.date), heat: countdown.heat(at: context.date),
+                    isExpired: expired)
+            }
         }
         .frame(height: height)
         // Termin stoi obok słowami („Odbierz dziś do 12:57”) — pasek niczego do niego nie dodaje dla VoiceOver.
