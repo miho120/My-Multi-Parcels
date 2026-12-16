@@ -1,5 +1,47 @@
 import XCTest
 
+/// Krótkie przeciągnięcia w obu kierunkach przechodzą przez próg, przy którym
+/// system wcześniej odsłaniał tylko fragment pola wyszukiwania.
+final class ParcelScrollTests: XCTestCase {
+    @MainActor func testHeaderStaysStillOnSlowReturn() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-demo", "1", "-lang", "pl", "-screen", "list"]
+        app.launch()
+        defer { app.terminate() }
+
+        let elements = app.descendants(matching: .any)
+        let tab = elements.matching(NSPredicate(format: "label == %@", "Odbierane")).firstMatch
+        let row = elements.matching(NSPredicate(format: "label CONTAINS[c] %@", "Vinted")).firstMatch
+        let search = app.searchFields.firstMatch
+        // Powolny gest na wierszu paczki może otworzyć jego menu kontekstowe na iPadzie.
+        let group = app.buttons.matching(NSPredicate(format: "label == %@", "Wymaga uwagi")).firstMatch
+        for item in [tab, row, search, group] {
+            XCTAssertTrue(item.waitForExistence(timeout: 20))
+            XCTAssertTrue(item.isHittable)
+        }
+        let headerY = tab.frame.midY
+        let searchY = search.frame.midY
+        let rowY = row.frame.midY
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        for (index, distance) in [-104, 60, 32, 48].enumerated() {
+            let start = origin.withOffset(CGVector(dx: group.frame.midX, dy: group.frame.midY))
+            let end = start.withOffset(CGVector(dx: 0, dy: CGFloat(distance)))
+            start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.3)
+            let shot = XCTAttachment(screenshot: app.screenshot())
+            shot.name = "scroll-\(index)"
+            shot.lifetime = .keepAlways
+            add(shot)
+            print("SCROLL \(index) · search \(search.frame.midY) · tabs \(tab.frame.midY) · row \(row.frame.midY)")
+            XCTAssertTrue(search.isHittable)
+            XCTAssertEqual(search.frame.midY, searchY, accuracy: 1)
+            XCTAssertEqual(tab.frame.midY, headerY, accuracy: 1)
+            if index == 0 { XCTAssertLessThan(row.frame.midY, rowY - 30) }
+        }
+        XCTAssertEqual(row.frame.midY, rowY, accuracy: 2)
+    }
+}
+
 /// Każdy ekran ma osobny wynik. Uruchomienie od nowa chroni następny test przed
 /// pozostawionym arkuszem albo zmianą wielkości pisma w poprzednim audycie.
 final class AccessibilityAuditTests: XCTestCase {

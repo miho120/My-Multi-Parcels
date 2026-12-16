@@ -128,9 +128,11 @@ struct ParcelListScreen: View {
             .toolbar {
                 toolbarContent
             }
-            // Przy większym tekście systemowy krótki napis mieści się też w wąskim oknie iPada.
-            .searchable(text: $searchText, isPresented: $isSearching, prompt: typeSize >= .xxLarge || isWide
-                        ? nil : Text(L("Szukaj paczki, nadawcy, numeru")))
+            // Częściowe odsłanianie wyszukiwarki przy wolnym przewijaniu zmieniało
+            // górny margines listy i przesuwało przypięte zakładki w obie strony.
+            .searchable(text: $searchText, isPresented: $isSearching,
+                        placement: .navigationBarDrawer(displayMode: .always),
+                        prompt: typeSize >= .xxLarge || isWide ? nil : Text(L("Szukaj paczki, nadawcy, numeru")))
             .onChange(of: searchText) { _, value in
                 store.setSearchText(value)
             }

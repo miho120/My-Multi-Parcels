@@ -103,7 +103,7 @@ def destination(family):
     raise RuntimeError(f"Brak symulatora {family}")
 
 
-def summary(result, device):
+def summary(result, device, scroll=False):
     """Nie uznawaj pustego albo pominiętego zestawu testów za udany audyt."""
     data = subprocess.check_output(["xcrun", "xcresulttool", "get", "test-results", "summary", "--path", result])
     (result.parent / "summary.json").write_bytes(data)
@@ -113,20 +113,23 @@ def summary(result, device):
         # Załączniki do obejrzenia także poza Xcode. Pełny .xcresult pozostaje w artefakcie.
         subprocess.run(["xcrun", "xcresulttool", "export", "attachments", "--path", result,
                         "--output-path", result.with_suffix(".attachments")], check=True)
-    pending = max(0, 7 - passed - failed)
-    text = (f"### Audyt dostępności ({device})\n\n"
-            f"Zaliczone ekrany — {passed}/7. Nieudane — {failed}. Bez wyniku — {pending}. "
+    expected = 1 if scroll else 7
+    title = "Przewijanie listy paczek" if scroll else "Audyt dostępności"
+    pending = max(0, expected - passed - failed)
+    text = (f"### {title} ({device})\n\n"
+            f"Zaliczone testy — {passed}/{expected}. Nieudane — {failed}. Bez wyniku — {pending}. "
             "Raport XCTest i log kompilacji znajdziesz w artefakcie przebiegu.\n")
     print(text)
     if "GITHUB_STEP_SUMMARY" in os.environ:
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
             out.write(text)
-    return passed == 7 and failed == 0
+    return passed == expected and failed == 0
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("device", choices=["iPhone", "iPad"])
+    parser.add_argument("--scroll", action="store_true", help="Sprawdź położenie nagłówka przy przewijaniu listy.")
     args = parser.parse_args()
     reports = ROOT / "build" / "audit"
     reports.mkdir(parents=True, exist_ok=True)
@@ -134,8 +137,10 @@ def main():
     with tempfile.TemporaryDirectory(dir=APP.parent, prefix="Audit", suffix=".xcodeproj") as temp:
         make_project(Path(temp))
         result = reports / (Path(temp).stem + ".xcresult")
+        suite = "ParcelScrollTests" if args.scroll else TEST
         command = [
             "xcodebuild", "test", "-project", temp, "-scheme", "Audit", "-configuration", "Debug",
+            f"-only-testing:{TEST}/{suite}",
             "-destination", destination(args.device), "-parallel-testing-enabled", "NO",
             "-derivedDataPath", str(ROOT / "build" / "audit-dd"), "-resultBundlePath", str(result),
             "COMPILER_INDEX_STORE_ENABLE=NO",
@@ -144,10 +149,10 @@ def main():
             process = subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
             for line in process.stdout:
                 log.write(line)
-                if "error:" in line or "Test " in line or "AUDIT" in line or "** " in line:
+                if "error:" in line or "Test " in line or "AUDIT" in line or "SCROLL" in line or "** " in line:
                     print(line.rstrip(), flush=True)
             status = process.wait()
-        complete = result.exists() and summary(result, args.device)
+        complete = result.exists() and summary(result, args.device, args.scroll)
         return status or (0 if complete else 1)
 
 

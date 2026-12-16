@@ -1,6 +1,6 @@
 name: iOS - audyt dostępności XCTest
 
-# Niezależnie od wydania. Na gałęzi roboczej uruchamia się wyłącznie na jawne [ios-audit].
+# Uruchomienie na gałęzi roboczej przez [ios-audit] lub [ios-scroll].
 on:
   workflow_dispatch:
     inputs:
@@ -9,6 +9,10 @@ on:
         type: choice
         options: [iPhone, iPad]
         default: iPhone
+      scroll:
+        description: Test powolnego przewijania listy paczek zamiast audytu dostępności
+        type: boolean
+        default: false
   push:
     branches: ['claude/**']
 
@@ -17,8 +21,8 @@ permissions:
 
 jobs:
   audit:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ios-audit]')
-    name: Audyt XCTest (${{ matrix.device }})
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ios-audit]') || contains(github.event.head_commit.message, '[ios-scroll]')
+    name: XCTest (${{ matrix.device }})
     strategy:
       fail-fast: false
       matrix:
@@ -32,10 +36,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - name: Audyt ekranów demonstracyjnych
+      - name: Testy ekranów demonstracyjnych
         timeout-minutes: 28
         env:
           DEVICE: ${{ matrix.device }}
+          SCROLL: ${{ inputs.scroll || contains(github.event.head_commit.message, '[ios-scroll]') }}
         run: |
           for version in 27.2 27.1 27.0; do
             candidate="/Applications/Xcode_${version}.app/Contents/Developer"
@@ -45,7 +50,9 @@ jobs:
             fi
           done
           xcodebuild -version
-          python3 ci/ios/audit.py "$DEVICE"
+          options=()
+          if [[ "$SCROLL" == true ]]; then options+=(--scroll); fi
+          python3 ci/ios/audit.py "$DEVICE" "${options[@]}"
       - name: Raport i zrzuty z XCTest
         if: always()
         uses: actions/upload-artifact@v4

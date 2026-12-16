@@ -28,6 +28,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
@@ -157,12 +158,14 @@ private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, st
     BoxWithConstraints(Modifier.fillMaxSize()) {
         // Leave room for parcels in landscape, under the keyboard and at large font sizes.
         val inlineFilters = maxHeight < 400.dp || LocalDensity.current.fontScale >= 1.4f
-        val scrolled by remember(state) { derivedStateOf { state.canScrollBackward } }
         val colors = MaterialTheme.colorScheme
         Column(Modifier.fillMaxSize()) {
-            // One Material surface for the title, tabs and chips. Scrolling never moves the refresh slot.
-            Column(Modifier.fillMaxWidth().background(if (scrolled) colors.surfaceContainerLow else colors.surface)
-                .testTag("parcelHeader")) {
+            // Fade the surface over the first 16 dp without recomposing the header at the scroll boundary.
+            Column(Modifier.fillMaxWidth().drawBehind {
+                val fraction = if (state.firstVisibleItemIndex > 0) 1f
+                    else (state.firstVisibleItemScrollOffset / 16.dp.toPx()).coerceIn(0f, 1f)
+                drawRect(lerp(colors.surface, colors.surfaceContainerLow, fraction))
+            }.testTag("parcelHeader")) {
                 if (searching) {
                     val focus = remember { FocusRequester() }
                     val manager = LocalFocusManager.current
