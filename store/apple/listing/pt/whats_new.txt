@@ -1,4 +1,4 @@
-- Marque uma encomenda como recolhida para silenciar os lembretes antes de a transportadora atualizar o estado.
-- Leia o código de barras da etiqueta para adicionar uma encomenda. Importe o código QR de recolha da ORLEN a partir de uma captura de ecrã.
-- Ative «Mostrar o destinatário da encomenda» nas definições da lista de encomendas para ver a quem se destina cada envio.
+- A previsão de entrega tem em conta a hora de envio, os fins de semana e os feriados.
+- Ao percorrer a lista, os filtros ocultam-se e vê mais encomendas. O mapa da UPS mostra a última leitura mesmo na cidade de destino.
+- Leia o código de barras da etiqueta, confirme o destinatário e marque a encomenda como recolhida.
 - Se a transportadora indicar o número, pode ligar ao estafeta diretamente a partir da notificação.

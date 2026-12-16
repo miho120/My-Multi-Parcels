@@ -88,6 +88,7 @@ jobs:
           done
           python3 tools/release_history.py check
           git add shared/Releases shared/ParcelKit/Sources/ParcelAppCore/Releases/ReleaseCatalog.swift \
+            store/apple/listing/*/whats_new.txt \
             ios/MyMultiParcels.xcodeproj/project.pbxproj android/app/build.gradle.kts
           git diff --cached --check
       - name: Przygotuj PR do sprawdzenia

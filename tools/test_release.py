@@ -228,6 +228,50 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(StoreError):
             r.write_notes(self.api, VERSION, VERSION, {"pl": "New"}, self.report)
 
+    def test_only_exact_generated_draft_for_the_same_version_and_locale_can_change(self):
+        old = (
+            "- Oznacz paczkę jako odebraną i wycisz przypomnienia, zanim przewoźnik zmieni status.\n"
+            "- Zeskanuj kod kreskowy z etykiety, żeby dodać paczkę. Kod QR odbioru ORLEN dodasz ze zrzutu ekranu.\n"
+            "- W ustawieniach listy włącz dane odbiorcy, żeby zobaczyć, dla kogo jest paczka.\n"
+            "- Jeśli przewoźnik poda numer, zadzwonisz do kuriera prosto z powiadomienia."
+        )
+        draft = {**VERSION, "id": "4", "attributes": {"versionString": "1.0.1"}}
+        notes = {"pl": "New", "en-US": "English"}
+
+        def row(locale, text):
+            return {"attributes": {"locale": locale, "whatsNew": text}}
+
+        existing, saved = row("pl", old), row("pl", "New")
+        self.api.list.side_effect = [[], [existing], [saved]]
+        r.write_notes(self.api, draft, VERSION, notes, self.report)
+        self.api.patch.assert_called_once_with(existing, {"whatsNew": "New"})
+        self.api.patch.reset_mock()
+        for version, rows in [(VERSION, [existing]), (draft, [row("pl", old + " ")]),
+                              (draft, [existing, row("en-US", old)]), (draft, [existing, existing])]:
+            self.api.list.side_effect = [[], rows]
+            with self.subTest(version=version, rows=rows), self.assertRaises(StoreError):
+                r.write_notes(self.api, version, VERSION, notes, self.report)
+            self.api.patch.assert_not_called()
+
+    def test_release_notes_must_match_localized_export(self):
+        entry = {"version": "1.0.1", "platforms": ["ios"], "notes": {"en": ["New colour"]}}
+        with (patch.object(r.release_history, "installed_versions", return_value={"ios": "1.0.1"}),
+              patch.object(r.release_history, "read", return_value=entry) as read,
+              patch.object(r.store, "STORE_LOCALES", {"en": ["en-US"]}),
+              patch.object(r.store, "text_file", return_value="- New colour"),
+              patch.object(r, "metadata", return_value={"whatsNew": "- New color"}) as exported):
+            self.assertEqual(r.update_notes("1.0.1"), {"en-US": "- New color"})
+            self.assertEqual(read.call_args.args[0].name, "1.0.1.json")
+            with tempfile.TemporaryDirectory() as work, patch.object(r.asc, "ROOT", work):
+                source = Path(work) / r.release_history.CATALOG / "1.0.1-ios.json"
+                source.parent.mkdir(parents=True)
+                source.touch()
+                self.assertEqual(r.update_notes("1.0.1"), {"en-US": "- New color"})
+                read.assert_called_with(source)
+            exported.return_value = {"whatsNew": "- Old text"}
+            with self.assertRaises(StoreError):
+                r.update_notes("1.0.1")
+
     def test_update_never_attaches_an_internal_only_build(self):
         self.api.list.return_value = [{**BUILD, "attributes": {
             **BUILD["attributes"], "buildAudienceType": "INTERNAL_ONLY"}}]

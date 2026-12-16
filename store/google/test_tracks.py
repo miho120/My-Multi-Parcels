@@ -3,10 +3,11 @@
 from contextlib import redirect_stdout
 from hashlib import sha256
 from io import StringIO
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import Mock, call
+from unittest.mock import Mock, call, patch
 
 import play
 import tracks
@@ -44,6 +45,15 @@ class TrackTests(unittest.TestCase):
             call("POST", "edits", {}), call("GET", "edits/a/tracks"), call("GET", "edits/a/bundles"),
             call("DELETE", "edits/a")])
 
+    def test_separate_android_changelog(self):
+        root = self.bundle.parent
+        folder = root / "shared" / "Releases"
+        folder.mkdir(parents=True)
+        entry = {"version": "2.0", "platforms": ["android"], "notes": {"pl": ["Tylko Android"]}}
+        (folder / "2.0-android.json").write_text(json.dumps(entry))
+        with patch.object(tracks, "BASE", root / "store" / "google"), patch.object(tracks, "LOCALES", ["pl-PL"]):
+            self.assertEqual(tracks.release_notes("2.0"), [{"language": "pl-PL", "text": "• Tylko Android"}])
+
     def test_only_selected_track_changes_and_signed_bundle_is_not_uploaded_again(self):
         for target, path in (("alpha", "alpha"), ("beta", "beta"), ("Testy zamknięte", "Testy%20zamkni%C4%99te")):
             with self.subTest(target=target):
@@ -58,8 +68,11 @@ class TrackTests(unittest.TestCase):
                 self.assertEqual(item["versionCodes"], ["52"])
                 notes = {n["language"]: n["text"] for n in item["releaseNotes"]}
                 self.assertEqual(set(notes), set(play.LOCALES))
-                self.assertIn("Zeskanuj kod kreskowy", notes["pl-PL"])
-                self.assertIn("barcode", notes["en-US"])
+                source = play.BASE.parents[1] / "shared" / "Releases" / "1.0.1.json"
+                items = json.loads(source.read_text(encoding="utf-8"))["notes"]
+                for locale in play.LOCALES:
+                    expected = "\n".join("• " + line for line in items[locale.split("-")[0]])
+                    self.assertEqual(notes[locale], expected)
                 self.assertEqual(calls[4:], [
                     call("POST", "edits/a:validate", {}),
                     call("POST", "edits/a:commit", {}, query={"changesInReviewBehavior": "ERROR_IF_IN_REVIEW"}),

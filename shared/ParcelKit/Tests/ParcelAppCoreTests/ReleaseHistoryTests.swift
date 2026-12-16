@@ -49,7 +49,7 @@ import Testing
                 #expect(history.all.map(\.version) == ["1.0.1", "1.0"])
                 #expect(history.updates.map(\.version) == ["1.0.1"])
                 #expect(history.updates.first?.items.count == 4)
-                #expect(history.updates.first?.icons == [.pickup, .scan, .recipient, .courier])
+                #expect(history.updates.first?.icons == [.parcel, .improvement, .scan, .courier])
                 #expect(history.all.last?.icons == [.account, .reminder])
                 #expect(history.all.allSatisfy { $0.items.count == $0.icons.count })
             }

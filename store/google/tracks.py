@@ -11,7 +11,10 @@ from play import BASE, LIMITS, LOCALES
 def release_notes(version):
     if not version or not re.fullmatch(r"[0-9]+(?:\.[0-9]+)+", version):
         raise ValueError("Invalid Android versionName")
-    entry = json.loads((BASE.parents[1] / "shared" / "Releases" / f"{version}.json").read_text())
+    directory = BASE.parents[1] / "shared" / "Releases"
+    separate = directory / f"{version}-android.json"
+    source = separate if separate.is_file() else directory / f"{version}.json"
+    entry = json.loads(source.read_text(encoding="utf-8"))
     if entry["version"] != version or "android" not in entry["platforms"]:
         raise ValueError("The release notes do not cover the selected Android version")
     notes = []

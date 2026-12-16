@@ -9,7 +9,6 @@ import asc
 import release
 import submit
 from store_api import StoreAPI, StoreError, ref
-from subscriptions import path
 
 
 WITHDRAWABLE = {"WAITING_FOR_REVIEW", "IN_REVIEW"}
@@ -37,23 +36,6 @@ def candidate(api, app, number, build):
             or attrs.get("buildAudienceType") != "APP_STORE_ELIGIBLE" or attrs.get("expired") is not False):
         raise StoreError(f"Nie potwierdzono gotowości kompilacji iOS {number} ({build}) do App Store.")
     return target
-
-
-def check_notes(api, version, live, notes):
-    # Przed wycofaniem sprawdź też, czy release.write_notes nie musiałoby zastąpić ręcznych opisów.
-    def texts(parent):
-        rows = api.list(path(parent) + "/appStoreVersionLocalizations")
-        result = {x["attributes"]["locale"]: x["attributes"].get("whatsNew") for x in rows}
-        if len(result) != len(rows):
-            raise StoreError("Niejednoznaczne lokalizacje iOS.")
-        return result
-
-    before = texts(live)
-    current = texts(version)
-    if ("pl" not in current or not before.keys() <= current.keys() <= notes.keys()
-            or any(not notes[lang].strip() or (text and text not in (notes[lang], before.get(lang)))
-                   for lang, text in current.items())):
-        raise StoreError("Sprawdź lokalizacje i ręczne opisy zmian przed wymianą zgłoszenia.")
 
 
 def editable(api, app, version, target, previous_build, *, withdrawn=None):
@@ -108,7 +90,7 @@ def replace(api, report, number, build, previous_build, *, apply=False):
     if (len(live) != 1 or release.release_history.number(number) <=
             release.release_history.number(live[0]["attributes"]["versionString"])):
         raise StoreError("Nie potwierdzono aktualizacji jednej publicznej wersji iOS.")
-    check_notes(api, version, live[0], release.update_notes(number))
+    release.check_notes(api, version, live[0], release.update_notes(number))
     active = submit.active_submission(api, app)
     current = None
     canceling = active and active["attributes"]["state"] == "CANCELING"

@@ -1,6 +1,7 @@
 """Wymiana kompilacji od wycofania po ponowne zgłoszenie, bez połączeń z Apple."""
 
 from copy import deepcopy
+from hashlib import sha256
 import os
 from pathlib import Path
 import sys
@@ -107,6 +108,24 @@ class ReplacementTests(unittest.TestCase):
     def test_preflight_has_no_side_effects(self):
         replace.replace(self.api, self.report, NUMBER, NEW, BUILD)
         self.assertEqual(self.apple.writes, [])
+
+    def test_generated_draft_is_rechecked_after_withdrawal(self):
+        old = "Previous generated text"
+        row = self.apple.data[VERSION + NOTES][0]["attributes"]
+        row["whatsNew"] = old
+        finish = self.apple.finish_cancel
+
+        def change_note():
+            finish()
+            row["whatsNew"] = old + " (manual edit)"
+
+        with patch.dict(release.DRAFT_NOTES_SHA256, {NUMBER: {"pl": sha256(old.encode()).hexdigest()}}):
+            replace.replace(self.api, self.report, NUMBER, NEW, BUILD)
+            self.assertEqual(self.apple.writes, [])
+            with patch.object(self.apple, "finish_cancel", side_effect=change_note), self.assertRaises(StoreError):
+                self.apply()
+        self.assertEqual(row["whatsNew"], old + " (manual edit)")
+        self.assertEqual([url for url, _ in self.apple.writes], [REVIEW, VERSION])
 
     def test_cancel_once_wait_replace_submit_then_resume(self):
         self.apply()

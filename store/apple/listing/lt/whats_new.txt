@@ -1,4 +1,4 @@
-- Pažymėkite siuntą kaip atsiimtą ir nebegausite priminimų, net jei vežėjas dar neatnaujino jos būsenos.
-- Siuntą pridėsite nuskaitę brūkšninį kodą etiketėje. „ORLEN“ siuntos atsiėmimo QR kodą galite pridėti iš ekrano kopijos.
-- Siuntų sąrašo nustatymuose įjunkite gavėjo rodymą, kad matytumėte, kam skirta siunta.
+- Numatant pristatymo datą atsižvelgiama į siuntos išsiuntimo laiką, savaitgalius ir šventines dienas.
+- Slenkant sąrašu filtrai pasislepia, tad matote daugiau siuntų. UPS žemėlapyje paskutinis nuskaitymas matomas ir paskirties mieste.
+- Nuskaitykite etiketės brūkšninį kodą, patikrinkite, kam skirta siunta, ir pažymėkite ją kaip atsiimtą.
 - Jei vežėjas nurodo telefono numerį, kurjeriui galite paskambinti tiesiai iš pranešimo.

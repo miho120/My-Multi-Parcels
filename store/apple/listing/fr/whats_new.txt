@@ -1,4 +1,4 @@
-- Marquez un colis comme retiré pour arrêter les rappels avant que le transporteur ne mette son statut à jour.
-- Scannez le code-barres de l’étiquette pour ajouter un colis. Importez le code QR de retrait ORLEN depuis une capture d’écran.
-- Dans les réglages de la liste des colis, activez l’affichage du destinataire pour savoir à qui est destiné chaque colis.
+- La date de livraison estimée tient compte de l’heure de dépôt, des week-ends et des jours fériés.
+- Les filtres se masquent quand vous faites défiler la liste pour voir plus de colis. La carte UPS affiche le dernier scan même à destination.
+- Scannez le code-barres de l’étiquette, vérifiez le destinataire du colis et marquez-le comme retiré.
 - Si le transporteur fournit le numéro, vous pouvez appeler le livreur depuis la notification.

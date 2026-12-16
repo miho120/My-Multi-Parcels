@@ -87,6 +87,22 @@ def installed_versions(root):
     return versions
 
 
+def apple_notes(root, entries, *, write=False):
+    """Keep App Store copy in sync with the current iOS entry, even for split releases."""
+    version = installed_versions(root)["ios"]
+    entry = next((e for e in entries if "ios" in e["platforms"] and number(e["version"]) == number(version)), None)
+    if not entry:
+        raise ValueError(f"No iOS release notes for {version}.")
+    for language, items in entry["notes"].items():
+        file = root / "store" / "apple" / "listing" / language / "whats_new.txt"
+        expected = "".join(f"- {item}\n" for item in items)
+        if write:
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_text(expected, encoding="utf-8")
+        elif not file.exists() or file.read_text(encoding="utf-8") != expected:
+            raise ValueError(f"Stale iOS release notes ({language}). Run python3 tools/release_history.py generate.")
+
+
 def plan(entries, current, requested="", selected="ios,android"):
     """A build number never enters this function. Prior versions are immutable."""
     if requested:
@@ -124,7 +140,10 @@ def install(root, draft):
         project, pattern = PROJECTS[target]
         file = root / project
         file.write_text(re.sub(pattern, lambda match: match[1] + version + match[3], file.read_text()))
-    (root / OUTPUT).write_text(render(load(root)), encoding="utf-8")
+    entries = load(root)
+    (root / OUTPUT).write_text(render(entries), encoding="utf-8")
+    if "ios" in targets:
+        apple_notes(root, entries, write=True)
 
 
 def changes(root, platforms):
@@ -165,6 +184,7 @@ def main():
         install(ROOT, args.draft)
     elif args.action == "generate":
         (ROOT / OUTPUT).write_text(render(entries), encoding="utf-8")
+        apple_notes(ROOT, entries, write=True)
     else:
         pending = plan(entries, installed_versions(ROOT), args.version, args.platforms)
         if args.action == "plan":
@@ -175,6 +195,8 @@ def main():
         elif pending or (ROOT / OUTPUT).read_text(encoding="utf-8") != render(entries):
             raise ValueError("Release notes missing or stale. Run the release notes workflow or regenerate the catalog.")
         else:
+            if "ios" in args.platforms.split(","):
+                apple_notes(ROOT, entries)
             print(f"Release notes OK ({len(entries)} entries, {len(LANGUAGES)} languages)")
 
 

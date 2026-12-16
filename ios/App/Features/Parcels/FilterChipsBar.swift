@@ -141,9 +141,13 @@ struct FilterChipsBar: View {
 struct ListOptionsMenu: View {
     @Environment(AppStore.self) private var store
     @Environment(\.motionEnabled) private var motionEnabled
+    let hasFilters: Bool
 
     var body: some View {
         Menu {
+            if hasFilters {
+                viewMenu
+            }
             sortSection
             groupSection
             filterSection
@@ -162,14 +166,47 @@ struct ListOptionsMenu: View {
         }
     }
 
+    /// Dostęp do zakładek i zakresu również ze środka długiej listy.
+    private var viewMenu: some View {
+        let direction = store.listPrefs.direction
+        let scope = store.listPrefs.scope
+        return Menu {
+            Picker(L("Kierunek"), selection: preference(\.direction)) {
+                ForEach(ParcelDirection.allCases, id: \.self) { item in
+                    Label(item.title, systemImage: item.symbol).tag(item)
+                }
+            }
+            .pickerStyle(.inline)
+            Picker(L("Filtry"), selection: preference(\.scope)) {
+                ForEach(StatusScope.allCases, id: \.self) { item in
+                    Label(item.title(for: direction), systemImage: item.symbol(for: direction)).tag(item)
+                }
+            }
+            .pickerStyle(.inline)
+        } label: {
+            Label("\(direction.title) · \(scope.title(for: direction))", systemImage: direction.symbol)
+        }
+    }
+
+    private func preference<T>(_ key: WritableKeyPath<ListPreferences, T>) -> Binding<T> {
+        Binding(
+            get: { store.listPrefs[keyPath: key] },
+            set: { value in
+                withMotion(motionEnabled) {
+                    store.updateListPrefs { $0[keyPath: key] = value }
+                }
+            }
+        )
+    }
+
     private var sortSection: some View {
         Section(L("Sortowanie")) {
-            Picker(L("Sortuj według"), selection: sortBinding) {
+            Picker(L("Sortuj według"), selection: preference(\.sort)) {
                 ForEach(ParcelSortOrder.allCases, id: \.self) { order in
                     Label(order.title, systemImage: order.symbol).tag(order)
                 }
             }
-            Toggle(isOn: descendingBinding) {
+            Toggle(isOn: preference(\.sortDescending)) {
                 Label(L("Odwrócona kolejność"), systemImage: "arrow.up.arrow.down")
             }
         }
@@ -177,7 +214,7 @@ struct ListOptionsMenu: View {
 
     private var groupSection: some View {
         Section(L("Grupowanie")) {
-            Picker(L("Grupuj według"), selection: groupBinding) {
+            Picker(L("Grupuj według"), selection: preference(\.grouping)) {
                 ForEach(GroupKey.allCases, id: \.self) { key in
                     Label(key.title, systemImage: key.symbol).tag(key)
                 }
@@ -196,7 +233,7 @@ struct ListOptionsMenu: View {
             } label: {
                 Label(L("Przewoźnicy"), systemImage: "truck.box")
             }
-            Toggle(isOn: hiddenBinding) {
+            Toggle(isOn: preference(\.showHidden)) {
                 Label(L("Pokaż ukryte (\(store.snapshot.hiddenCount))"), systemImage: "eye.slash")
             }
             if store.listPrefs.hasActiveFilters {
@@ -214,50 +251,6 @@ struct ListOptionsMenu: View {
     private var carriersInUse: [Carrier] {
         let used: Set<Carrier> = Set(store.parcels.map { $0.parcel.carrier })
         return Carrier.allCases.filter { used.contains($0) }
-    }
-
-    private var sortBinding: Binding<ParcelSortOrder> {
-        Binding(
-            get: { store.listPrefs.sort },
-            set: { value in
-                withMotion(motionEnabled) {
-                    store.updateListPrefs { $0.sort = value }
-                }
-            }
-        )
-    }
-
-    private var descendingBinding: Binding<Bool> {
-        Binding(
-            get: { store.listPrefs.sortDescending },
-            set: { value in
-                withMotion(motionEnabled) {
-                    store.updateListPrefs { $0.sortDescending = value }
-                }
-            }
-        )
-    }
-
-    private var groupBinding: Binding<GroupKey> {
-        Binding(
-            get: { store.listPrefs.grouping },
-            set: { value in
-                withMotion(motionEnabled) {
-                    store.updateListPrefs { $0.grouping = value }
-                }
-            }
-        )
-    }
-
-    private var hiddenBinding: Binding<Bool> {
-        Binding(
-            get: { store.listPrefs.showHidden },
-            set: { value in
-                withMotion(motionEnabled) {
-                    store.updateListPrefs { $0.showHidden = value }
-                }
-            }
-        )
     }
 
     private func carrierBinding(_ carrier: Carrier) -> Binding<Bool> {

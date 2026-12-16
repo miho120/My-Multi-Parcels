@@ -62,6 +62,19 @@ class CatalogTests(unittest.TestCase):
             history.install(self.root, draft)
         self.assertEqual(history.installed_versions(self.root)["android"], "1.0")
 
+    def test_apple_copy_tracks_the_ios_version_and_rejects_stale_translations(self):
+        history.install(self.root, self.draft("1.1", ["ios"]))
+        history.install(self.root, self.draft("1.2", ["android"]))
+        entries = history.load(self.root)
+        entries[0]["notes"]["pl"] = ["Wersja na Androida."]
+        entries[1]["notes"]["pl"] = ["Nowa prognoza dostawy.", "Nowy widok listy."]
+        with self.assertRaisesRegex(ValueError, "Stale iOS"):
+            history.apple_notes(self.root, entries)
+        history.apple_notes(self.root, entries, write=True)
+        history.apple_notes(self.root, entries)
+        listing = self.root / "store/apple/listing/pl/whats_new.txt"
+        self.assertEqual(listing.read_text(), "- Nowa prognoza dostawy.\n- Nowy widok listy.\n")
+
     def test_rejects_unknown_or_misaligned_icons_before_rendering_swift(self):
         draft = self.draft("1.1", ["ios"])
         entry = json.loads(draft.read_text())

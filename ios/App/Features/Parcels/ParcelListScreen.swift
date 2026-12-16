@@ -128,8 +128,8 @@ struct ParcelListScreen: View {
             .toolbar {
                 toolbarContent
             }
-            // Częściowe odsłanianie wyszukiwarki przy wolnym przewijaniu zmieniało
-            // górny margines listy i przesuwało przypięte zakładki w obie strony.
+            // Stały margines wyszukiwarki. Przy powolnym powrocie do góry przesuwa się
+            // tylko treść listy, bez drugiej animacji częściowo odsłoniętego pola.
             .searchable(text: $searchText, isPresented: $isSearching,
                         placement: .navigationBarDrawer(displayMode: .always),
                         prompt: typeSize >= .xxLarge || isWide ? nil : Text(L("Szukaj paczki, nadawcy, numeru")))
@@ -159,30 +159,32 @@ struct ParcelListScreen: View {
             || (store.isDemo && router.demoPresentation == "list-sync")
     }
 
-    private var inlineFilters: Bool { hasFilters && typeSize.isAccessibilitySize }
-
-    @ViewBuilder
     private func listContent(isWide: Bool) -> some View {
-        if store.isDemo {
-            ScrollViewReader { proxy in
-                parcelList(isWide: isWide)
-                    .task(id: router.demoAnchor) {
-                        guard router.demoAnchor == "parcelFooter" else { return }
-                        try? await Task.sleep(for: .milliseconds(500))
-                        if !Task.isCancelled { proxy.scrollTo("parcelFooter", anchor: .bottom) }
-                    }
-            }
-        } else {
+        ScrollViewReader { proxy in
             parcelList(isWide: isWide)
+                // Zmiana widoku z menu paska zaczyna nową listę od pierwszej paczki.
+                // Odświeżanie statusów i powrót ze szczegółów zachowują miejsce.
+                .onChange(of: store.listPrefs.direction) { _, _ in
+                    proxy.scrollTo("parcelFilters", anchor: .top)
+                }
+                .onChange(of: store.listPrefs.scope) { _, _ in
+                    proxy.scrollTo("parcelFilters", anchor: .top)
+                }
+                .task(id: router.demoAnchor) {
+                    guard store.isDemo, router.demoAnchor == "parcelFooter" else { return }
+                    try? await Task.sleep(for: .milliseconds(500))
+                    if !Task.isCancelled { proxy.scrollTo("parcelFooter", anchor: .bottom) }
+                }
         }
     }
 
     private func parcelList(isWide: Bool) -> some View {
         List {
-            // W dużym tekście nagłówek przewija się z listą. W poziomie mieści się wtedy cała paczka.
-            if inlineFilters {
+            // Wiersz znika i wraca z listą, bez przełączania wysokości paska przy przewijaniu.
+            if hasFilters {
                 FilterChipsBar()
                     .dsListRow()
+                    .id("parcelFilters")
             }
             if !store.accountsNeedingLogin.isEmpty {
                 LoginNeededBanner()
@@ -219,29 +221,21 @@ struct ParcelListScreen: View {
         .environment(\.defaultMinListRowHeight, 10)
         .animation(motionEnabled ? Animation.snappy(duration: 0.35) : nil, value: store.snapshot)
         // Własny gest zamiast `refreshable`: systemowy wskaźnik rysuje pasek nawigacji
-        // i przy tym układzie tytułu wypada on na polu wyszukiwania. Modyfikator stoi przed
-        // nagłówkiem z filtrami, bo śledzi pierwszy przewijany widok w swoim poddrzewie —
-        // a filtry przewijają się w poziomie.
+        // i przy tym układzie tytułu wypada on na polu wyszukiwania.
         .pullToRefresh(refresher) {
             await refreshNow()
         }
         .dsScreenBackground()
-        // Zakładki, filtry i linia należą do tej samej krawędzi przewijania co pasek nawigacji.
-        // Jednolite rozmycie do dolnej krawędzi. Gradient odsłania tekst wierszy za filtrami.
+        // Na krawędzi pod wyszukiwarką zostaje tylko cienka linia synchronizacji.
         .scrollEdgeEffectStyle(.hard, for: .top)
         .safeAreaBar(edge: .top, spacing: 0) {
-            VStack(spacing: 0) {
-                if hasFilters && !inlineFilters {
-                    FilterChipsBar()
+            ParcelRefreshLine(model: refresher, isRefreshing: showsRefresh)
+                .frame(maxWidth: .infinity)
+                .background {
+                    if reduceTransparency || contrast == .increased {
+                        DS.bg
+                    }
                 }
-                ParcelRefreshLine(model: refresher, isRefreshing: showsRefresh)
-            }
-            .frame(maxWidth: .infinity)
-            .background {
-                if reduceTransparency || contrast == .increased {
-                    DS.bg
-                }
-            }
         }
         .selectionHaptics(trigger: store.listPrefs)
     }
@@ -389,7 +383,7 @@ struct ParcelListScreen: View {
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
-            ListOptionsMenu()
+            ListOptionsMenu(hasFilters: hasFilters)
         }
         ToolbarSpacer(.fixed, placement: .topBarTrailing)
         ToolbarItem(placement: .topBarTrailing) {

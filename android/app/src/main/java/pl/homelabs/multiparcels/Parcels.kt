@@ -106,7 +106,7 @@ private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, st
     val direction = prefs.optString("direction", "incoming")
     val scope = prefs.optString("scope", "active")
     val showHidden = prefs.optBoolean("showHidden")
-    val filters = prefs.strings("carriers").isNotEmpty() || prefs.strings("profileIDs").isNotEmpty() || showHidden
+    val filters = scope != "active" || prefs.strings("carriers").isNotEmpty() || prefs.strings("profileIDs").isNotEmpty() || showHidden
     val unread = parcels.values.any { it.optBoolean("unread") }
     val logins = data.objects("accounts").filter {
         it.optString("state") == "needsLogin" && it.optBoolean("isEnabled", true) && it.optBoolean("canUse", true)
@@ -148,16 +148,7 @@ private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, st
     val pullState = rememberPullToRefreshState()
     val dragging by state.interactionSource.collectIsDraggedAsState()
     val active = progress != null || (refreshing && vm.busy)
-    val controls: @Composable () -> Unit = {
-        DirectionTabs(direction, counts = data.optJSONObject("directionCounts")) {
-            if (it != direction) vm.selected = null
-            vm.send("prefs", "direction" to it)
-        }
-        ScopeChips(vm, direction, scope)
-    }
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        // Leave room for parcels in landscape, under the keyboard and at large font sizes.
-        val inlineFilters = maxHeight < 400.dp || LocalDensity.current.fontScale >= 1.4f
+    Box(Modifier.fillMaxSize()) {
         val colors = MaterialTheme.colorScheme
         Column(Modifier.fillMaxSize()) {
             // Fade the surface over the first 16 dp without recomposing the header at the scroll boundary.
@@ -207,7 +198,6 @@ private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, st
                         }
                     }
                 }
-                if (!inlineFilters) controls()
                 ParcelRefreshLine(progress, data.objects("accounts"), requested = active) {
                     if (dragging) pullState.distanceFraction else 0f
                 }
@@ -217,8 +207,18 @@ private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, st
                 isRefreshing = active, state = pullState, enabled = !vm.busy && !active, onRefresh = ::refresh
             )) {
                 LazyColumn(Modifier.fillMaxSize().testTag("parcelList"), state = state, contentPadding = PaddingValues(bottom = 105.dp)) {
-                    if (inlineFilters) item("filters") {
-                        Column { controls() }
+                    // The filters scroll as part of the list. Only the toolbar and progress slot stay pinned.
+                    item("filters") {
+                        Column {
+                            DirectionTabs(direction, counts = data.optJSONObject("directionCounts")) {
+                                if (it != direction) vm.selected = null
+                                vm.send("prefs", "direction" to it)
+                            }
+                            ScopeChips(direction, scope, data.optJSONObject("scopeCounts")) {
+                                if (it != scope) vm.selected = null
+                                vm.send("prefs", "scope" to it)
+                            }
+                        }
                     }
                     if (logins.isNotEmpty()) item("login") {
                         val names = logins.joinToString(", ")
@@ -348,23 +348,28 @@ internal fun DirectionTabs(
 }
 
 @Composable
-private fun ScopeChips(vm: ParcelViewModel, direction: String, scope: String) {
+private fun ScopeChips(direction: String, scope: String, counts: JSONObject? = null, select: (String) -> Unit) {
     val labels = mapOf(
         "active" to t("Aktywne", "Active"),
         "toPickup" to if (direction == "outgoing") t("Do nadania", "To send") else t("Do odbioru", "To collect"),
         "onTheWay" to t("W drodze", "In transit"), "finished" to t("Historia", "History"), "all" to t("Wszystkie", "All")
     )
-    val counts = vm.snapshot.optJSONObject("scopeCounts")
-    val scroll = rememberLazyListState(initialFirstVisibleItemIndex = labels.keys.indexOf(scope).coerceAtLeast(0))
+    val index = labels.keys.indexOf(scope).coerceAtLeast(0)
+    val scroll = rememberLazyListState(initialFirstVisibleItemIndex = index)
+    var previousScope by rememberSaveable { mutableStateOf(scope) }
+    // The filter sheet can change the selection while this row is off screen.
+    LaunchedEffect(scope) {
+        if (scope != previousScope && scroll.layoutInfo.visibleItemsInfo.none { it.index == index }) {
+            scroll.scrollToItem(index)
+        }
+        previousScope = scope
+    }
     LazyRow(state = scroll, contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(labels.keys.toList(), key = { it }) { key ->
             val n = counts?.optInt(key) ?: 0
             FilterChip(selected = key == scope, shape = CircleShape, modifier = Modifier.testTag("scope-$key"),
-                onClick = {
-                    if (key != scope) vm.selected = null
-                    vm.send("prefs", "scope" to key)
-                },
+                onClick = { select(key) },
                 label = { Text(labels.getValue(key) + if (n > 0 && key != "all") "  $n" else "") },
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = MaterialTheme.colorScheme.onSurface,
@@ -575,6 +580,8 @@ internal fun Countdown(parcel: JSONObject) {
 private fun SortSheet(vm: ParcelViewModel, prefs: JSONObject, onClose: () -> Unit) {
     val carriers = vm.snapshot.objects("parcels").map { it.optString("carrier") }.distinct().sortedBy { carrierName(it) }
     val profiles = vm.snapshot.objects("profiles")
+    var direction by rememberSaveable { mutableStateOf(prefs.optString("direction", "incoming")) }
+    var scope by rememberSaveable { mutableStateOf(prefs.optString("scope", "active")) }
     var sort by rememberSaveable { mutableStateOf(prefs.optString("sort", "eta")) }
     var grouping by rememberSaveable { mutableStateOf(prefs.optString("grouping", "status")) }
     var descending by rememberSaveable { mutableStateOf(prefs.optBoolean("sortDescending")) }
@@ -583,9 +590,13 @@ private fun SortSheet(vm: ParcelViewModel, prefs: JSONObject, onClose: () -> Uni
     var selectedCarriers by rememberSaveable { mutableStateOf(prefs.strings("carriers")) }
     fun List<String>.toggle(id: String) = if (id in this) this - id else this + id
     ModalBottomSheet(onDismissRequest = onClose, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).verticalScroll(rememberScrollState())
+        Column(Modifier.weight(1f, fill = false).fillMaxWidth().testTag("parcelFilterSheet")
+            .padding(horizontal = 20.dp).verticalScroll(rememberScrollState())
             .padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(t("Sortowanie i filtry", "Sorting and filters"), style = MaterialTheme.typography.headlineSmall)
+            DirectionTabs(direction, counts = vm.snapshot.optJSONObject("directionCounts")) { direction = it }
+            // Counts in the snapshot describe the saved filters, not pending edits.
+            ScopeChips(direction, scope) { scope = it }
             ChipOptions(t("Sortuj według", "Sort by"), mapOf("eta" to t("Oczekiwana dostawa", "Expected delivery"),
                 "shipped" to t("Data nadania", "Date sent"), "lastChange" to t("Ostatnia zmiana", "Last update"),
                 "carrier" to t("Przewoźnik", "Carrier"), "name" to t("Nazwa", "Name")), listOf(sort)) { sort = it }
@@ -604,14 +615,17 @@ private fun SortSheet(vm: ParcelViewModel, prefs: JSONObject, onClose: () -> Uni
             FilterChip(selected = hidden, onClick = { hidden = !hidden },
                 label = { Text(t("Pokaż ukryte (%s)", "Show hidden (%s)").format(vm.snapshot.optInt("hiddenCount"))) },
                 leadingIcon = { Icon(if (hidden) Icons.Default.Check else Icons.Default.VisibilityOff, null, Modifier.size(18.dp)) })
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(onClick = { vm.send("clearFilters"); onClose() }) { Text(t("Wyczyść filtry", "Clear filters")) }
-                Button(onClick = {
-                    vm.send("prefs", "sort" to sort, "sortDescending" to descending, "grouping" to grouping,
-                        "profileIDs" to JSONArray(profileIDs), "carriers" to JSONArray(selectedCarriers), "showHidden" to hidden)
-                    onClose()
-                }) { Text(t("Zapisz", "Save")) }
-            }
+        }
+        FlowRow(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
+            TextButton(onClick = { vm.send("clearFilters"); onClose() }) { Text(t("Wyczyść filtry", "Clear filters")) }
+            Button(modifier = Modifier.testTag("saveParcelFilters"), onClick = {
+                if (direction != prefs.optString("direction") || scope != prefs.optString("scope")) vm.selected = null
+                vm.send("prefs", "direction" to direction, "scope" to scope, "sort" to sort,
+                    "sortDescending" to descending, "grouping" to grouping,
+                    "profileIDs" to JSONArray(profileIDs), "carriers" to JSONArray(selectedCarriers), "showHidden" to hidden)
+                onClose()
+            }) { Text(t("Zapisz", "Save")) }
         }
     }
 }

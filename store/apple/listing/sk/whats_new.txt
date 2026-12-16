@@ -1,4 +1,4 @@
-- Označte zásielku ako vyzdvihnutú a stíšte pripomienky ešte skôr, ako dopravca aktualizuje jej stav.
-- Zásielku pridáte naskenovaním čiarového kódu na štítku. QR kód na vyzdvihnutie zásielky ORLEN načítate zo snímky obrazovky.
-- V nastaveniach zoznamu zásielok zapnite „Zobrazovať príjemcu zásielky“ a uvidíte, komu je zásielka určená.
+- Odhad doručenia zohľadňuje čas podania, víkendy a sviatky.
+- Pri posúvaní sa filtre skryjú, takže vidíte viac zásielok. Mapa UPS zobrazuje posledné skenovanie aj v cieľovom meste.
+- Naskenujte čiarový kód zo štítka, zistite, pre koho je zásielka, a označte ju ako vyzdvihnutú.
 - Ak dopravca poskytne číslo, môžete kuriérovi zavolať priamo z upozornenia.
