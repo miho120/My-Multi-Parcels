@@ -230,9 +230,9 @@ class ReleaseTests(unittest.TestCase):
 
     def test_only_exact_generated_draft_for_the_same_version_and_locale_can_change(self):
         old = (
-            "- Oznacz paczkę jako odebraną i wycisz przypomnienia, zanim przewoźnik zmieni status.\n"
-            "- Zeskanuj kod kreskowy z etykiety, żeby dodać paczkę. Kod QR odbioru ORLEN dodasz ze zrzutu ekranu.\n"
-            "- W ustawieniach listy włącz dane odbiorcy, żeby zobaczyć, dla kogo jest paczka.\n"
+            "- Przy szacowaniu dostawy uwzględniamy godzinę nadania, weekendy i święta.\n"
+            "- Filtry chowają się przy przewijaniu, więc widzisz więcej paczek. Mapa UPS pokazuje ostatni skan także w mieście dostawy.\n"
+            "- Zeskanuj kod kreskowy z etykiety, sprawdź, dla kogo jest paczka, i oznacz ją jako odebraną.\n"
             "- Jeśli przewoźnik poda numer, zadzwonisz do kuriera prosto z powiadomienia."
         )
         draft = {**VERSION, "id": "4", "attributes": {"versionString": "1.0.1"}}

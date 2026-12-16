@@ -374,6 +374,8 @@ Firma
 Služba
 Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
 Obrazec za reklamacijo boste izpolnili in poslali na spletnem mestu prevoznika. Aplikacija ne bo posredovala podatkov o paketu.
+GLS odmówił dostępu. Spróbuj ponownie później.
+GLS je zavrnil dostop. Poskusite znova pozneje.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS je zavrnil prijavo (%@), poskusite znova
 Gdy aplikacja jest otwarta
@@ -1356,6 +1358,8 @@ Sprawdź połączenia
 Preveri povezave
 Sprawdź teraz
 Preveri zdaj
+Sprawdź termin u przewoźnika
+Rok preverite pri prevozniku
 Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
 Preverite, ali je račun aktiven in povezan z isto telefonsko številko. Nato poskusite znova.
 Sprzedawca pakuje zamówienie
@@ -1406,6 +1410,8 @@ Szacowana dostawa
 Predvidena dostava
 Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
 Predvideni termin (označen s »predv.«) aplikacija izračuna sama, kadar ga prevoznik ne navede. Oznaka s terminom dostave stoji na desni strani vrstice: zapolnjena, ko je termin navedel prevoznik, in samo z obrobo, ko gre za oceno. Ko jo izklopite, se termin vrne v vrstico statusa.
+Szacowany termin odbioru
+Predvideni rok za prevzem
 Szacuj termin dostawy
 Predvidi termin dostave
 Szczegóły

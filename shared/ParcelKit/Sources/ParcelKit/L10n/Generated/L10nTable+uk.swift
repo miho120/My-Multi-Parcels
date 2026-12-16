@@ -374,6 +374,8 @@ Firma
 Робочий
 Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
 Ви заповните й надішлете форму претензії на сайті перевізника. Застосунок не передаватиме дані посилки.
+GLS odmówił dostępu. Spróbuj ponownie później.
+GLS відмовила в доступі. Спробуйте ще раз пізніше.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS відхилив вхід (%@), спробуйте ще раз
 Gdy aplikacja jest otwarta
@@ -1356,6 +1358,8 @@ Sprawdź połączenia
 Перевірити зʼєднання
 Sprawdź teraz
 Перевірити зараз
+Sprawdź termin u przewoźnika
+Уточніть термін у перевізника
 Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
 Перевірте, чи обліковий запис активний і чи прив’язаний до нього той самий номер телефону. Потім спробуйте ще раз.
 Sprzedawca pakuje zamówienie
@@ -1406,6 +1410,8 @@ Szacowana dostawa
 Орієнтовна доставка
 Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
 Орієнтовний термін (із позначкою «орієнт.») застосунок розраховує сам, коли перевізник його не вказує. Мітка з терміном доставки розташована праворуч у рядку: заповнена, коли термін указав перевізник, і лише з контуром, коли це оцінка. Якщо її вимкнути, термін повертається до рядка статусу.
+Szacowany termin odbioru
+Орієнтовний термін отримання
 Szacuj termin dostawy
 Оцінювати термін доставки
 Szczegóły

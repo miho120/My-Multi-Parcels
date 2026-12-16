@@ -374,6 +374,8 @@ Firma
 Arbeit
 Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
 Du füllst das Reklamationsformular auf der Website des Paketdienstes aus und sendest es dort ab. Die App übermittelt keine Paketdaten.
+GLS odmówił dostępu. Spróbuj ponownie później.
+GLS hat den Zugriff verweigert. Versuche es später erneut.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS hat die Anmeldung abgelehnt (%@) - versuche es erneut
 Gdy aplikacja jest otwarta
@@ -1356,6 +1358,8 @@ Sprawdź połączenia
 Verbindungen prüfen
 Sprawdź teraz
 Jetzt aktualisieren
+Sprawdź termin u przewoźnika
+Prüfe die Frist beim Paketdienst
 Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
 Prüfe, ob dein Konto aktiv und mit derselben Telefonnummer verknüpft ist. Versuche es dann erneut.
 Sprzedawca pakuje zamówienie
@@ -1406,6 +1410,8 @@ Szacowana dostawa
 Geschätzte Lieferung
 Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
 Den geschätzten Termin (mit „ca.“ markiert) berechnet die App selbst, wenn der Paketdienst keinen nennt. Das Etikett mit dem Liefertermin steht rechts in der Zeile: gefüllt, wenn der Termin vom Paketdienst stammt, nur umrandet bei einer Schätzung. Ohne Etikett steht der Termin wieder in der Statuszeile.
+Szacowany termin odbioru
+Voraussichtliche Abholfrist
 Szacuj termin dostawy
 Liefertermin schätzen
 Szczegóły

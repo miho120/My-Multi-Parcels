@@ -374,6 +374,8 @@ Firma
 Jobb
 Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
 Du fyller i och skickar reklamationen på transportörens webbplats. Appen delar inga uppgifter om paketet.
+GLS odmówił dostępu. Spróbuj ponownie później.
+GLS nekade åtkomst. Försök igen senare.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS avvisade inloggningen (%@) - försök igen
 Gdy aplikacja jest otwarta
@@ -1356,6 +1358,8 @@ Sprawdź połączenia
 Testa anslutningar
 Sprawdź teraz
 Uppdatera nu
+Sprawdź termin u przewoźnika
+Kontrollera sista hämtdag hos transportören
 Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
 Kontrollera att kontot är aktivt och kopplat till samma telefonnummer. Försök sedan igen.
 Sprzedawca pakuje zamówienie
@@ -1406,6 +1410,8 @@ Szacowana dostawa
 Beräknad leverans
 Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
 Ett beräknat datum (markerat ”prel.”) räknar appen själv ut när transportören inte anger något. Etiketten med leveransdatum står till höger på raden: fylld när datumet kommer från transportören, bara med kontur när det är en uppskattning. Om du stänger av den visas datumet på statusraden igen.
+Szacowany termin odbioru
+Beräknad sista hämtdag
 Szacuj termin dostawy
 Beräkna leveransdatum
 Szczegóły

@@ -33,15 +33,23 @@ public struct GLSProvider: WebLoginProvider {
     static let redirectURI = "msauth://pl.gls.mygls/9H%2B2MXEWxpwphWNe%2Bd%2Fxmm9CpFw%3D"
     static let callbackPrefix = "msauth://pl.gls.mygls/"
     static let signInPolicy = "B2C_1A_PL_LOCAL_PHONE_SI"
-    static let idScopes = "openid offline_access"
-    static let apiScopes = "https://glsgroup.onmicrosoft.com/79ba7504-1b19-4145-8251-09e4fca2ec31/default offline_access"
+    static let resource = "https://glsgroup.onmicrosoft.com/\(clientID)/default"
+    static let loginScopes = "openid offline_access \(resource)"
+    static let apiScopes = "\(resource) offline_access"
 
     static let apiBaseURL = "https://mygls.gls-poland.com.pl/api/v1"
     static let trackingShipmentURL = "\(apiBaseURL)/mygls-tracking/tracking/shipment"
     static let sessionURL = "\(apiBaseURL)/mygls-user/user/session"
     static let apiKey = "dev_mobile_E7TW5Kd04e1xUcGvLf3TFPN8csa15oMdXCMQGqqLKs="
     static let hmacSecret = "Qhb7YyatnA60UoKGiTgdhn1fU0BvD"
-    static let userAgent = "myGLS/1.6.0-217 (Android 14; MyMultiParcels) Flutter"
+    #if os(iOS)
+    static let deviceType = "IOS"
+    static let userAgent = "MultiParcels (iOS)"
+    #else
+    // Testy po stronie hosta korzystają z wariantu Androida (JNI).
+    static let deviceType = "ANDROID"
+    static let userAgent = "MultiParcels (Android)"
+    #endif
     static let deviceName = "MyMultiParcels"
 
     /// Klucz w `secrets.extra`: identyfikator sesji, który backend myGLS już zna.
@@ -68,7 +76,7 @@ public struct GLSProvider: WebLoginProvider {
             ("ui_locales", "pl"),
             ("nonce", nonce),
             ("code_challenge_method", "S256"),
-            ("scope", Self.idScopes),
+            ("scope", Self.loginScopes),
             ("code_challenge", pkce.challenge),
             // Stała jest już zakodowana; koder zapytania koduje ją drugi raz — tak ma być.
             ("redirect_uri", Self.redirectURI),
@@ -81,26 +89,20 @@ public struct GLSProvider: WebLoginProvider {
     public func completeWebLogin(_ request: WebLoginRequest, callbackURL: URL, _ context: ProviderContext) async throws -> String? {
         let code = try OAuthSupport.authorizationCode(from: callbackURL, expectedState: request.state)
 
-        // Krok 1: kod → tokeny o zakresie identyfikacyjnym.
+        // Zakres uprawnień jest związany z kodem. Nie zawężaj go przy wymianie kodu.
         let idTokens = try await loginTokens([
             ("grant_type", "authorization_code"),
             ("client_id", Self.clientID),
             ("redirect_uri", Self.redirectURI),
             ("code", code),
             ("code_verifier", request.pkce.verifier),
-            ("scope", Self.idScopes),
         ], context)
         guard let firstRefreshToken = idTokens["refresh_token"].text else {
             throw CarrierError.unexpectedResponse(L("brak refresh_token w odpowiedzi logowania GLS"))
         }
 
         // Krok 2: od razu wymiana tokenu odświeżania na token o zakresie API.
-        var apiTokens = try await loginTokens([
-            ("grant_type", "refresh_token"),
-            ("client_id", Self.clientID),
-            ("refresh_token", firstRefreshToken),
-            ("scope", Self.apiScopes),
-        ], context)
+        var apiTokens = try await loginTokens(Self.refreshFields(firstRefreshToken), context)
         if apiTokens["refresh_token"].text == nil {
             apiTokens = apiTokens.merging(["refresh_token": .string(firstRefreshToken)])
         }
@@ -141,6 +143,26 @@ public struct GLSProvider: WebLoginProvider {
 
     // MARK: Tokeny
 
+    private static func refreshFields(_ token: String) -> [(String, String)] {
+        [
+            ("grant_type", "refresh_token"),
+            ("client_id", clientID),
+            ("redirect_uri", redirectURI),
+            ("refresh_token", token),
+            ("scope", apiScopes),
+        ]
+    }
+
+    /// Odrzucenie przez bramę nie oznacza wygaśnięcia tokenu. Zachowaj HTTP 403
+    /// dla harmonogramu ponowień, bez treści odpowiedzi i danych użytkownika.
+    private static func checkAccess(_ response: HTTPResponse) throws {
+        if response.status == 429 { throw CarrierError.rateLimited }
+        if response.status == 403 || (response.isSuccess && isHTML(response) &&
+            response.text.lowercased().contains("request forbidden by administrative rules")) {
+            throw HTTPError.status(403, prefix: L("GLS odmówił dostępu. Spróbuj ponownie później."))
+        }
+    }
+
     private enum TokenOutcome: Sendable {
         case tokens(JSONValue)
         /// Ostateczna odmowa serwera (4xx z JSON-em) — ponawianie nic nie da.
@@ -162,21 +184,27 @@ public struct GLSProvider: WebLoginProvider {
             try Task.checkCancellation()
             let response: HTTPResponse
             do {
-                response = try await context.http.send(.form("POST", url, fields: fields))
+                response = try await context.http.send(.form("POST", url, fields: fields,
+                    headers: ["Accept": "application/json", "User-Agent": Self.userAgent]))
             } catch let error as HTTPError {
                 lastError = error
                 continue
             }
             let json = response.jsonOrNull
+            // Tylko jednoznaczna odmowa OAuth uzasadnia ponowne logowanie po 403.
+            if [400, 401, 403].contains(response.status), json["error"].text == "invalid_grant" {
+                return .rejected(status: response.status, code: "invalid_grant")
+            }
+            try Self.checkAccess(response)
             if json.object != nil {
-                if response.status < 400 {
+                if response.isSuccess {
                     return .tokens(json)
                 }
-                if response.status < 500 {
-                    return .rejected(status: response.status, code: json["error"].text)
+                if (400..<500).contains(response.status) {
+                    return .rejected(status: response.status, code: nil)
                 }
             }
-            let prefix = Redactor.text(String(response.text.prefix(200)))
+            let prefix = L("Nieprawidłowa odpowiedź serwera")
             lastError = response.status >= 400
                 ? HTTPError.status(response.status, prefix: prefix)
                 : HTTPError.invalidBody(status: response.status, prefix: prefix)
@@ -189,12 +217,7 @@ public struct GLSProvider: WebLoginProvider {
         guard let refreshToken = await context.secrets.value.refreshToken?.nilIfBlank else {
             throw CarrierError.needsLogin(L("Zaloguj się do GLS ponownie"))
         }
-        let outcome = try await requestTokens([
-            ("grant_type", "refresh_token"),
-            ("client_id", Self.clientID),
-            ("refresh_token", refreshToken),
-            ("scope", Self.apiScopes),
-        ], context)
+        let outcome = try await requestTokens(Self.refreshFields(refreshToken), context)
         switch outcome {
         case .tokens(let json):
             try await OAuthSupport.storeTokens(json, in: context, defaultLifetime: Self.defaultTokenLifetime)
@@ -276,7 +299,7 @@ public struct GLSProvider: WebLoginProvider {
         }
         let body: JSONValue = [
             "deviceName": .string(Self.deviceName),
-            "deviceType": "ANDROID",
+            "deviceType": .string(Self.deviceType),
             "sessionId": .string(session),
         ]
         let request = Self.signedRequest("POST", url, body: body, token: token, sessionID: session,
@@ -290,6 +313,9 @@ public struct GLSProvider: WebLoginProvider {
             return try await registerSessionIfNeeded(context, mayRefresh: false)
         }
         try Self.requireSuccess(response)
+        guard !Self.isHTML(response), !Self.hasError(response.jsonOrNull) else {
+            throw HTTPError.invalidBody(status: response.status, prefix: L("Nieprawidłowa odpowiedź serwera"))
+        }
         await context.secrets.update { $0.extra[Self.sessionRegisteredKey] = session }
     }
 
@@ -302,10 +328,9 @@ public struct GLSProvider: WebLoginProvider {
         let method = method.uppercased()
         let stamp = String(Int(timestamp.timeIntervalSince1970))
         let preimage = [method, url.absoluteString, stamp, nonce].joined(separator: "\n")
-        let headers: HTTPHeaders = [
+        var headers: HTTPHeaders = [
             "Accept": "application/json",
             "Accept-Language": "pl",
-            "Content-Type": "application/json",
             "User-Agent": userAgent,
             "Authorization": "Bearer \(token)",
             "SessionId": sessionID,
@@ -314,6 +339,7 @@ public struct GLSProvider: WebLoginProvider {
             "X-Nonce": nonce,
             "X-Signature": HMACSHA256.base64(key: hmacSecret, message: preimage),
         ]
+        if body != nil { headers["Content-Type"] = "application/json" }
         return HTTPRequest(method: method, url: url, headers: headers, body: body?.serialized())
     }
 
@@ -370,11 +396,21 @@ public struct GLSProvider: WebLoginProvider {
         return first.response
     }
 
+    private static func isHTML(_ response: HTTPResponse) -> Bool {
+        String(decoding: response.body.prefix(128), as: UTF8.self)
+            .trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("<")
+    }
+
+    private static func hasError(_ json: JSONValue) -> Bool {
+        let error = json["error"]
+        return (!error.isNull && error != .bool(false)) || !json["errors"].array.isEmpty || json["success"] == .bool(false)
+    }
+
     private static func requireSuccess(_ response: HTTPResponse) throws {
-        if response.status == 429 {
-            throw CarrierError.rateLimited
+        try checkAccess(response)
+        guard response.isSuccess else {
+            throw HTTPError.status(response.status, prefix: L("Nieprawidłowa odpowiedź serwera"))
         }
-        try response.requireSuccess()
     }
 
     // MARK: Paczki
@@ -384,9 +420,18 @@ public struct GLSProvider: WebLoginProvider {
         for page in 0..<Self.maxPages {
             let response = try await call("GET", "\(Self.trackingShipmentURL)/paged?size=\(Self.pageSize)&page=\(page)&archive=false", context)
             try Self.requireSuccess(response)
-            let json = try response.json()
-            let pageItems = json.list(under: ["items", "shipments", "data", "content", "packages", "parcels"])
-            items.append(contentsOf: pageItems.filter { $0.object != nil })
+            let json = response.jsonOrNull
+            let keys = ["items", "shipments", "data", "content", "packages", "parcels"]
+            let list = keys.lazy.map { json[$0] }.first {
+                if case .array = $0 { return true }
+                return false
+            }
+            // Błąd w kopercie HTTP 200 nie może odłączyć zapisanych paczek jak pusta lista.
+            guard case .array(let pageItems) = list ?? json, !Self.hasError(json),
+                  pageItems.allSatisfy({ Self.number($0) != nil }) else {
+                throw HTTPError.invalidBody(status: response.status, prefix: L("Nieprawidłowa odpowiedź serwera"))
+            }
+            items.append(contentsOf: pageItems)
             guard Self.hasMorePages(json, page: page, itemCount: pageItems.count) else { break }
         }
 
@@ -433,8 +478,12 @@ public struct GLSProvider: WebLoginProvider {
 
     // MARK: Mapowanie
 
+    private static func number(_ json: JSONValue) -> String? {
+        text(json, "shipmentNo", "trackingId", "trackingUid", "packageNo", "packageUid")
+    }
+
     static func parcel(from json: JSONValue) -> Parcel? {
-        guard let number = text(json, "shipmentNo", "trackingId", "trackingUid", "packageNo", "packageUid") else { return nil }
+        guard let number = number(json) else { return nil }
         let raw = rawStatus(json)
         let status = StatusNormalizer.normalize(raw, carrier: .gls)
 

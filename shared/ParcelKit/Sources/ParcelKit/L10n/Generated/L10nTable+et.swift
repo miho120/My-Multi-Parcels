@@ -374,6 +374,8 @@ Firma
 Töö
 Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
 Vormi saad täita ja saata vedaja veebilehel. Rakendus ei edasta paki andmeid.
+GLS odmówił dostępu. Spróbuj ponownie później.
+GLS keeldus juurdepääsu andmast. Proovi hiljem uuesti.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS lükkas sisselogimise tagasi (%@) - proovi uuesti
 Gdy aplikacja jest otwarta
@@ -1356,6 +1358,8 @@ Sprawdź połączenia
 Kontrolli ühendusi
 Sprawdź teraz
 Kontrolli kohe
+Sprawdź termin u przewoźnika
+Kontrolli tähtaega vedajalt
 Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
 Kontrolli, kas konto on aktiivne ja sellega on seotud sama telefoninumber. Seejärel proovi uuesti.
 Sprzedawca pakuje zamówienie
@@ -1406,6 +1410,8 @@ Szacowana dostawa
 Eeldatav tarne
 Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
 Eeldatava tarneaja (tähisega „eeld.“) arvutab rakendus ise, kui vedaja seda ei anna. Tarneaja silt asub rea paremas servas: täidetud, kui aja andis vedaja, ja ainult kontuuriga, kui see on hinnang. Kui silt on välja lülitatud, liigub tarneaeg tagasi olekureale.
+Szacowany termin odbioru
+Eeldatav kättesaamise tähtaeg
 Szacuj termin dostawy
 Hinda tarneaega
 Szczegóły

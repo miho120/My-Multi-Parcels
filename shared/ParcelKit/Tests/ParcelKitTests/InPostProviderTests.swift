@@ -446,6 +446,16 @@ import Testing
         return try await provider.fetchParcels(makeContext(transport, secrets: Self.secrets()))
     }
 
+    @Test func staffedPickupPointIsNotALocker() {
+        let parcel = InPostProvider.parcel(from: [
+            "shipmentNumber": "1", "status": "READY_TO_PICKUP", "openCode": "012345",
+            "pickUpPoint": ["name": "POP-WAW123"], "operations": ["collect": true]
+        ])
+        #expect(parcel?.deliveryMethod == .pickupPoint)
+        #expect(parcel?.canOpenRemotely != true)
+        #expect(parcel?.pickupCode == "012345")
+    }
+
     @Test func mapsLockerParcelWithPickupDetails() async throws {
         let parcel = try #require(try await fixtureParcels().first)
 

@@ -374,6 +374,8 @@ Firma
 Εργασία
 Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
 Θα συμπληρώσετε και θα υποβάλετε τη φόρμα παραπόνων στον ιστότοπο του μεταφορέα. Η εφαρμογή δεν θα κοινοποιήσει στοιχεία του δέματος.
+GLS odmówił dostępu. Spróbuj ponownie później.
+Η GLS αρνήθηκε την πρόσβαση. Δοκιμάστε ξανά αργότερα.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 Η GLS απέρριψε τη σύνδεση (%@) - δοκιμάστε ξανά
 Gdy aplikacja jest otwarta
@@ -1356,6 +1358,8 @@ Sprawdź połączenia
 Έλεγχος συνδέσεων
 Sprawdź teraz
 Έλεγχος τώρα
+Sprawdź termin u przewoźnika
+Ελέγξτε την προθεσμία με τον μεταφορέα
 Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
 Βεβαιωθείτε ότι ο λογαριασμός είναι ενεργός και συνδεδεμένος με τον ίδιο αριθμό τηλεφώνου. Έπειτα δοκιμάστε ξανά.
 Sprzedawca pakuje zamówienie
@@ -1406,6 +1410,8 @@ Szacowana dostawa
 Εκτιμώμενη παράδοση
 Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
 Την εκτιμώμενη ημερομηνία (σημειώνεται ως «εκτ.») την υπολογίζει η ίδια η εφαρμογή όταν δεν τη δίνει ο μεταφορέας. Η ένδειξη ημερομηνίας παράδοσης βρίσκεται στα δεξιά της γραμμής: γεμάτη όταν την ημερομηνία την έδωσε ο μεταφορέας, μόνο με περίγραμμα όταν είναι εκτίμηση. Αν την απενεργοποιήσετε, η ημερομηνία επιστρέφει στη γραμμή κατάστασης.
+Szacowany termin odbioru
+Εκτιμώμενη προθεσμία παραλαβής
 Szacuj termin dostawy
 Εκτίμηση ημερομηνίας παράδοσης
 Szczegóły

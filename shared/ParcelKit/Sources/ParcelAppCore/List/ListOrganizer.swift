@@ -248,6 +248,7 @@ public enum ListOrganizer {
         var rank: Int
         var primaryDate: Date?
         var bucket: DateBucket
+        var estimatedPickupText: String?
     }
 
     static func makeItem(_ tracked: TrackedParcel, override: ParcelOverride?, profiles: [PhoneProfile], hidden: Bool,
@@ -282,6 +283,8 @@ public enum ListOrganizer {
         var urgent = tracked.canResolveProblem
         var countdown: PickupCountdown?
         var shortTimeText: String?
+        var estimate: PickupEstimate?
+        var estimatedPickupText: String?
         if pending {
             // Wystarczy lokalny opis, bez nieaktualnego komunikatu przewoźnika.
             timeKind = .finished
@@ -309,6 +312,14 @@ public enum ListOrganizer {
                     }
                     timeKind = .deadline
                     countdown = PickupCountdown(parcel: parcel)
+                } else if input.settings.showEstimates, tracked.isWaitingForPickup,
+                          let pickup = PickupEstimate(parcel: parcel, now: now) {
+                    estimate = pickup
+                    let display = pickup.display(now: now)
+                    estimatedPickupText = display.detail
+                    timeText = display.row
+                    shortTimeText = display.short
+                    timeKind = .estimated
                 } else if let stored = parcel.storedAt ?? parcel.statusChangedAt {
                     timeText = L("Czeka od \(formatter.relativeDay(stored, now: now))")
                 } else {
@@ -411,14 +422,14 @@ public enum ListOrganizer {
             rank = finished && !parcel.status.isTerminal ? 7 : statusRank(parcel.status, direction: parcel.direction)
             switch parcel.status {
             case .readyForPickup where outgoing: primaryDate = parcel.storedAt ?? parcel.statusChangedAt
-            case .readyForPickup: primaryDate = parcel.pickupDeadline ?? parcel.storedAt
+            case .readyForPickup: primaryDate = parcel.pickupDeadline ?? estimate?.date ?? parcel.storedAt
             case .delivered, .returned, .cancelled: primaryDate = tracked.finishedAt
             default: primaryDate = eta?.from
             }
         }
         let bucket = dateBucket(tracked: tracked, status: row.status, eta: eta, now: now, formatter: formatter)
         return Item(row: row, tracked: tracked, profileIDs: profiles.map(\.id), searchText: search, rank: rank,
-                    primaryDate: primaryDate, bucket: bucket)
+                    primaryDate: primaryDate, bucket: bucket, estimatedPickupText: estimatedPickupText)
     }
 
     /// Długie numery skracamy do końcówki — pełny numer jest w szczegółach.

@@ -161,6 +161,8 @@ public actor HTTPSession {
             prepared.headers["Cookie"] = cookieHeader
         }
         let started = clock()
+        // Brama myGLS i logowanie mogą zwracać treść z danymi konta. Wystarczy etap i kod HTTP.
+        let isGLS = Redactor.isGLS(prepared.url)
         do {
             let response = try await transport.send(prepared)
             if usesCookies {
@@ -172,7 +174,7 @@ public actor HTTPSession {
                 url: Redactor.url(prepared.url),
                 status: response.status,
                 durationMs: Int(clock().timeIntervalSince(started) * 1000),
-                note: response.isSuccess ? nil : Redactor.text(String(response.text.prefix(300)))
+                note: response.isSuccess || isGLS ? nil : Redactor.text(String(response.text.prefix(300)))
             ))
             return response
         } catch {
@@ -182,8 +184,12 @@ public actor HTTPSession {
                 url: Redactor.url(prepared.url),
                 status: nil,
                 durationMs: Int(clock().timeIntervalSince(started) * 1000),
-                note: Redactor.text(String(describing: error))
+                note: isGLS ? nil : Redactor.text(String(describing: error))
             ))
+            // Opis z URLSession bywa pełnym adresem żądania i trafia też do dziennika synchronizacji.
+            if isGLS, case HTTPError.transport = error {
+                throw HTTPError.transport("GLS")
+            }
             throw error
         }
     }
@@ -191,6 +197,13 @@ public actor HTTPSession {
 
 /// Usuwa dane wrażliwe z tekstów trafiających do dziennika diagnostycznego.
 public enum Redactor {
+    fileprivate static func isGLS(_ url: URL) -> Bool {
+        switch url.host?.lowercased() {
+        case "login.gls-group.net", "mygls.gls-poland.com.pl": return true
+        default: return false
+        }
+    }
+
     /// Adres bez wartości parametrów zapytania, identyfikatorów urządzeń i długich ciągów cyfr.
     public static func url(_ url: URL) -> String {
         let absolute = url.absoluteString
@@ -212,10 +225,16 @@ public enum Redactor {
         maskDigitRuns(maskIdentifiers(maskJWTs(text)), minLength: 6)
     }
 
-    /// ORLEN umieszcza w ścieżce 32-znakowy identyfikator urządzenia. Ukryj go w całości,
-    /// zanim częściowe maskowanie cyfr rozdzieli go na krótsze fragmenty.
+    /// ORLEN umieszcza w ścieżce identyfikator urządzenia, a GLS identyfikator przesyłki.
+    /// Ukrywamy je przed częściowym maskowaniem cyfr, również w raportach ze starszych wersji.
     public static func maskIdentifiers(_ text: String) -> String {
-        text.replacingOccurrences(of: #"[0-9A-Fa-f]{32,}"#, with: "‹id›", options: .regularExpression)
+        var result = text
+        if text.range(of: "/details/", options: .caseInsensitive) != nil {
+            result = text.replacingOccurrences(
+                of: "(?i)(://mygls\\.gls-poland\\.com\\.pl/(?:[^/?#\\s]+/)*details/)[^?#\\s]+",
+                with: "$1‹id›", options: .regularExpression)
+        }
+        return result.replacingOccurrences(of: #"[0-9A-Fa-f]{32,}"#, with: "‹id›", options: .regularExpression)
     }
 
     static func maskDigitRuns(_ text: String, minLength: Int) -> String {

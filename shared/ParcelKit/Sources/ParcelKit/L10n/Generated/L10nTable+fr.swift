@@ -374,6 +374,8 @@ Firma
 Travail
 Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
 Vous remplirez et enverrez le formulaire de réclamation sur le site du transporteur. L’app ne transmettra aucune donnée sur le colis.
+GLS odmówił dostępu. Spróbuj ponownie później.
+GLS a refusé l’accès. Réessayez plus tard.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS a refusé la connexion (%@) : réessayez
 Gdy aplikacja jest otwarta
@@ -1356,6 +1358,8 @@ Sprawdź połączenia
 Tester les connexions
 Sprawdź teraz
 Vérifier maintenant
+Sprawdź termin u przewoźnika
+Vérifiez la date limite auprès du transporteur
 Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
 Vérifiez que votre compte est actif et associé au même numéro de téléphone. Puis réessayez.
 Sprzedawca pakuje zamówienie
@@ -1406,6 +1410,8 @@ Szacowana dostawa
 Livraison estimée
 Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
 L’app calcule elle-même la date estimée (signalée par « est. ») lorsque le transporteur ne l’indique pas. L’étiquette de date de livraison s’affiche à droite de la ligne : pleine si la date vient du transporteur, avec un simple contour s’il s’agit d’une estimation. Si vous la désactivez, la date revient sur la ligne de statut.
+Szacowany termin odbioru
+Date limite de retrait estimée
 Szacuj termin dostawy
 Estimer la date de livraison
 Szczegóły

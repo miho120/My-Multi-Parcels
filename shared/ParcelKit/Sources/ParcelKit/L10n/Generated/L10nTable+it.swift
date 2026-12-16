@@ -374,6 +374,8 @@ Firma
 Lavoro
 Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
 Compilerai e invierai il modulo di reclamo sul sito del corriere. L’app non trasmetterà i dati del pacco.
+GLS odmówił dostępu. Spróbuj ponownie później.
+GLS ha negato l’accesso. Riprova più tardi.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS ha rifiutato l’accesso (%@) - riprova
 Gdy aplikacja jest otwarta
@@ -1356,6 +1358,8 @@ Sprawdź połączenia
 Controlla connessioni
 Sprawdź teraz
 Controlla ora
+Sprawdź termin u przewoźnika
+Verifica la scadenza con il corriere
 Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
 Verifica che il tuo account sia attivo e associato allo stesso numero di telefono. Poi riprova.
 Sprzedawca pakuje zamówienie
@@ -1406,6 +1410,8 @@ Szacowana dostawa
 Consegna stimata
 Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
 La data stimata (indicata con “stim.”) la calcola l’app quando il corriere non la fornisce. L’etichetta con la data di consegna sta a destra della riga: piena se la data viene dal corriere, solo contorno se è una stima. Se la disattivi, la data torna nella riga di stato.
+Szacowany termin odbioru
+Termine di ritiro stimato
 Szacuj termin dostawy
 Stima la data di consegna
 Szczegóły

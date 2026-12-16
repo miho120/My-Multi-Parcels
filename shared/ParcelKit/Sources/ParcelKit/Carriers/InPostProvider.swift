@@ -357,8 +357,12 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
         parcel.originPlace = city(dropOffAddress["city"])
         parcel.originPostalCode = InPostCutoff.normalizedPostalCode(dropOffAddress["postCode"].text)
         parcel.destinationPlace = point?.city
-        if point != nil {
-            parcel.deliveryMethod = .locker
+        if let point {
+            let type = json.at("pickUpPoint.type")
+            let types = (type.array + [type]).compactMap { $0.text?.lowercased() }
+            let pop = types.contains("pop") || point.name?.uppercased().hasPrefix("POP-") == true
+            parcel.deliveryMethod = pop && !types.contains("parcel_locker") ? .pickupPoint : .locker
+            if parcel.deliveryMethod == .pickupPoint { parcel.canOpenRemotely = nil }
         } else if json["shipmentType"].text?.lowercased() == "courier" {
             parcel.deliveryMethod = .door
             if status == .outForDelivery || parcel.isMissedDeliveryAttempt {

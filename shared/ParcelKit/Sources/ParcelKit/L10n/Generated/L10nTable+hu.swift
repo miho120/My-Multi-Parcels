@@ -374,6 +374,8 @@ Firma
 Céges
 Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
 A reklamációs űrlapot a futárcég weboldalán töltheti ki és küldheti el. Az alkalmazás nem továbbítja a csomag adatait.
+GLS odmówił dostępu. Spróbuj ponownie później.
+A GLS megtagadta a hozzáférést. Próbálja újra később.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 A GLS elutasította a bejelentkezést (%@) - próbálja újra
 Gdy aplikacja jest otwarta
@@ -1356,6 +1358,8 @@ Sprawdź połączenia
 Kapcsolatok ellenőrzése
 Sprawdź teraz
 Ellenőrzés most
+Sprawdź termin u przewoźnika
+Ellenőrizze a határidőt a futárcégnél
 Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
 Ellenőrizze, hogy a fiók aktív-e, és ugyanaz a telefonszám tartozik-e hozzá. Ezután próbálja újra.
 Sprzedawca pakuje zamówienie
@@ -1406,6 +1410,8 @@ Szacowana dostawa
 Becsült kézbesítés
 Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
 A becsült időpontot („kb.” jelöléssel) az app maga számítja ki, ha a futárcég nem adja meg. A kézbesítés időpontját mutató címke a sor jobb oldalán áll: kitöltött, ha az időpontot a futárcég adta meg, és csak körvonalas, ha becslés. Kikapcsolása után az időpont visszakerül az állapotsorba.
+Szacowany termin odbioru
+Várható átvételi határidő
 Szacuj termin dostawy
 Kézbesítési időpont becslése
 Szczegóły

@@ -374,6 +374,8 @@ Firma
 Arbejde
 Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
 Du udfylder og sender reklamationen på transportørens hjemmeside. Appen deler ingen oplysninger om pakken.
+GLS odmówił dostępu. Spróbuj ponownie później.
+GLS afviste adgangen. Prøv igen senere.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS afviste login (%@) - prøv igen
 Gdy aplikacja jest otwarta
@@ -1356,6 +1358,8 @@ Sprawdź połączenia
 Tjek forbindelser
 Sprawdź teraz
 Tjek nu
+Sprawdź termin u przewoźnika
+Tjek fristen hos transportøren
 Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
 Tjek, at kontoen er aktiv og knyttet til det samme telefonnummer. Prøv derefter igen.
 Sprzedawca pakuje zamówienie
@@ -1406,6 +1410,8 @@ Szacowana dostawa
 Anslået levering
 Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
 En anslået dato (markeret ”ca.”) beregner appen selv, når transportøren ikke oplyser en. Mærkaten med leveringsdato står til højre i rækken: udfyldt, når datoen kommer fra transportøren, og kun med kontur, når den er anslået. Slår du den fra, vises datoen i statuslinjen igen.
+Szacowany termin odbioru
+Forventet afhentningsfrist
 Szacuj termin dostawy
 Anslå leveringsdato
 Szczegóły

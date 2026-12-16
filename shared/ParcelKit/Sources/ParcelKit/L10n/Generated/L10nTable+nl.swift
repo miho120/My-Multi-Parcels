@@ -374,6 +374,8 @@ Firma
 Werk
 Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
 Je vult het claimformulier in en verstuurt het op de website van de vervoerder. De app deelt geen pakketgegevens.
+GLS odmówił dostępu. Spróbuj ponownie później.
+GLS heeft de toegang geweigerd. Probeer het later opnieuw.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS heeft het inloggen geweigerd (%@) - probeer het opnieuw
 Gdy aplikacja jest otwarta
@@ -1356,6 +1358,8 @@ Sprawdź połączenia
 Controleer verbindingen
 Sprawdź teraz
 Controleer nu
+Sprawdź termin u przewoźnika
+Controleer de termijn bij de vervoerder
 Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
 Controleer of je account actief is en aan hetzelfde telefoonnummer is gekoppeld. Probeer het daarna opnieuw.
 Sprzedawca pakuje zamówienie
@@ -1406,6 +1410,8 @@ Szacowana dostawa
 Geschatte bezorging
 Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
 Een geschatte datum (aangeduid met ‘ca.’) berekent de app zelf als de vervoerder er geen opgeeft. Het label met de bezorgdatum staat rechts in de rij: gevuld als de datum van de vervoerder komt, met alleen een rand als het een schatting is. Als je het uitschakelt, staat de datum weer in de statusregel.
+Szacowany termin odbioru
+Geschatte afhaaltermijn
 Szacuj termin dostawy
 Schat bezorgdatum
 Szczegóły

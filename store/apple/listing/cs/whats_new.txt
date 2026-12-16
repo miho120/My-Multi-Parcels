@@ -1,4 +1,4 @@
-- Odhad doručení zohledňuje čas podání, víkendy a svátky.
-- Při posouvání se filtry skryjí, takže vidíte víc zásilek. Na mapě UPS vidíte poslední sken i v cílovém městě.
+- Uvidíte odhadovaný termín vyzvednutí ve výdejním místě. Odhad doručení zohledňuje čas podání, víkendy a svátky.
+- Vylepšili jsme přihlašování a odhlašování u GLS. Při posouvání se filtry skryjí. Mapa UPS ukazuje poslední sken i v cílovém městě.
 - Naskenujte čárový kód ze štítku, zjistěte, pro koho je zásilka, a označte ji jako vyzvednutou.
 - Pokud dopravce poskytne číslo, můžete kurýrovi zavolat přímo z oznámení.

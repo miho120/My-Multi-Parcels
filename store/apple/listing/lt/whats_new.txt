@@ -1,4 +1,4 @@
-- Numatant pristatymo datą atsižvelgiama į siuntos išsiuntimo laiką, savaitgalius ir šventines dienas.
-- Slenkant sąrašu filtrai pasislepia, tad matote daugiau siuntų. UPS žemėlapyje paskutinis nuskaitymas matomas ir paskirties mieste.
+- Matysite numatomą siuntos atsiėmimo punkte terminą. Vertinant pristatymo datą atsižvelgiama į išsiuntimo laiką, savaitgalius ir šventes.
+- Patobulinome prisijungimą prie „GLS“ ir atsijungimą. Slenkant filtrai pasislepia. UPS žemėlapyje matote paskutinį nuskaitymą ir paskirties mieste.
 - Nuskaitykite etiketės brūkšninį kodą, patikrinkite, kam skirta siunta, ir pažymėkite ją kaip atsiimtą.
 - Jei vežėjas nurodo telefono numerį, kurjeriui galite paskambinti tiesiai iš pranešimo.

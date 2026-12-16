@@ -313,30 +313,30 @@ def attach(api, app, version, number, report):
     raise StoreError("Apple jeszcze nie potwierdziło przetworzenia builda " + number)
 
 
-# SHA-256 tekstów whatsNew wysłanych do szkicu z eksportu 30ea708054b52cc204502ba5273ae6003e8e627f.
+# SHA-256 tekstów whatsNew wysłanych do szkicu z eksportu ad2357c1da6d75053f42de1615ce6eec0ca12cb2.
 # CI pobiera tylko końcowy commit. Każdy skrót obowiązuje wyłącznie w swojej wersji i lokalizacji.
 DRAFT_NOTES_SHA256 = {
     "1.0.1": {
-        "pl": "b03daf1cfc41a649d76b0535ace864e4a44586c2adf6d944e051b90115529873",
-        "en-GB": "e3b5e983d60dc0b9e6e33b4347782c6428af0d316daf5e7180ea1b55729125e1",
-        "en-US": "e3b5e983d60dc0b9e6e33b4347782c6428af0d316daf5e7180ea1b55729125e1",
-        "uk": "5c1ba46610a7efdb8067d948d60eb90543d09d4d0b32b55085b78547ff9ae1d3",
-        "cs": "33a91765a22bfb389c451252954bfd1bbb833dfc8e8b82711a0ad2b34fdef973",
-        "sk": "fd1ae87d11dffce016936fa92d309562fb2f2c7c1488ef27aade3d7bc6d1109d",
-        "de-DE": "39b686fd6bbd21ca51c135b7591eb819271faa3985b90fedf2fb7c4c77ed2048",
-        "fr-FR": "577e40486aea79555ce069988f5846c800549fdae832a16fabb707a88c687636",
-        "es-ES": "8ac83a3961ce9534b0022ab9e25c2cba206c1f29d2fdd493f85d1bd2660103ef",
-        "it": "e7addfa5dfe1b39d1543f8f0ef9bb1d25014155d18b3d203e83bd321d6756122",
-        "pt-PT": "6e3bf6e47f7056509e707a91667d2cebb6ff8c89b4cc905aaf473030ba6949b3",
-        "nl-NL": "26f6d0adbc55590448540effba19303fb2157b40056724bad43d02165a2a69e5",
-        "sv": "49427af269d2a870c29c6cf82042e2cc7d3a25429a26c0335479fcb486161459",
-        "da": "bb380880b78d5b78d73b106be2b5f8f67b2497b5632ba7b21531af732cce82ba",
-        "fi": "ccb5884861c93f9614ed0ac948dc9767847c7298818428ee757f5c7e539fd8d4",
-        "el": "535b2134485c0ab9c0666d5b6e124725dde4946ed6273c72aabe0087a4b2e20b",
-        "hu": "cfef5bdb91ef67dbe7b526af54ae744fac4a1adaab08494b21c33e1a78997cf3",
-        "ro": "9393b48adccd9e92f726404c2677208e7d549841ee79a5d5904dc8850559df67",
-        "hr": "e3f70ea20525ab9909b06038ce7cee23d53a982cf215a7c15bb98ecd15f9781f",
-        "sl-SI": "4255c74744e0bfbaf55c09d1f6f536629598321d8bc0d3bf49f19aafc2957e98"
+        "pl": "ca88ab3297f0ab89cee1f6e9f6483e97be496f7fc5c6f6296ea0abc7d0acf118",
+        "en-GB": "2707524e7253afc108d075ac1cafd48821da01bc0df9d563d9489be5fe9cebab",
+        "en-US": "2707524e7253afc108d075ac1cafd48821da01bc0df9d563d9489be5fe9cebab",
+        "uk": "dbeb76526c3ae906fa56ff1f34192e8581b9ad6eae32aa54fe11d49f2949860c",
+        "cs": "985cc3004bf27e971de75a8e7e67dc0246329cb826c44b076e2777da7ed5d163",
+        "sk": "d0b4384fc750b9457ed20ed2a08c1d669b5bbe2e2279ac7b1f81cd999abc9f83",
+        "de-DE": "5be45724b41b95857833dd0c924cc54d7ad2f7c03b54599b7a4222b708437ec8",
+        "fr-FR": "ac93f568e5bc90dbabaf7e48316743b9e7f31c89f182a5e1d0a4d27d9d3b1e3a",
+        "es-ES": "4a066b0b0e4ab9fb52406d146f1fa52fe4dd8b1d0e37df26bde87e5c68a961a6",
+        "it": "dcf0959dc0b6e35caa7b60a3fc93ff36fab4e06a7d9e99c87f719137144d547f",
+        "pt-PT": "464cdb55b8cce6796fd89bba5437828595ee5518a8da461c93813c23b46532fb",
+        "nl-NL": "c3c3f2639f06f74f16b3201e8c317a976c9a099b29cd98b8be9d6a56cfd5e86f",
+        "sv": "c02351694267a1f447e543addc92f6ff8236eda5369d62943166e875c97a0c5d",
+        "da": "b9bf9cdbcd26e12eec182812f2bdf2e2996507aca8c7008962113b2a18c3b88d",
+        "fi": "37024db27700f2552d197f6eafb6f54ee834b7ce5b4de4f5d877a317cbc84279",
+        "el": "223d8fc2a5f9a5702c683632a3a8d6eacf0006448aba0741e713d17d86709317",
+        "hu": "9ab1546429fd8acc60677c8cb65691e45aaaf1a5deee651d7c7b45b5e1364c73",
+        "ro": "84a4f05ed39f28fc30165eea4c5ec3d66818c7f4a920a8d737d8683b10571e04",
+        "hr": "4dabfd04be7cd71a3d8f62a166c6a3075d1fdd137162cda04be6c5acb448e326",
+        "sl-SI": "4fb4e3efec504013598ead680e233c542e9f6fb326874f56b1a867f96a8b00b5"
     }
 }
 

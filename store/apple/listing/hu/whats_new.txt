@@ -1,4 +1,4 @@
-- A várható kézbesítésnél figyelembe vesszük a feladás időpontját, a hétvégéket és az ünnepnapokat.
-- Görgetéskor a szűrők eltűnnek, így több csomag látszik. A UPS térképe a célvárosban is mutatja a legutóbbi beolvasás helyét.
+- Láthatja a várható átvételi határidőt a csomagponton. A kézbesítés becslésénél számít a feladás időpontja, a hétvége és az ünnepnap is.
+- Javítottuk a be- és kijelentkezést a GLS-nél. Görgetéskor a szűrők eltűnnek. A UPS térképe a célvárosban is mutatja az utolsó beolvasás helyét.
 - Olvassa be a címkén lévő vonalkódot, ellenőrizze a címzettet, majd jelölje átvettnek a csomagot.
 - Ha a futárcég megadja a telefonszámot, közvetlenül az értesítésből hívhatja a futárt.

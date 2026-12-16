@@ -1,4 +1,4 @@
-- La fecha estimada de entrega tiene en cuenta la hora de envío, los fines de semana y los festivos.
-- Al desplazarte se ocultan los filtros para que veas más paquetes. El mapa de UPS muestra el último escaneo incluso en la ciudad de destino.
+- Consulta el plazo estimado de recogida en un punto. La entrega estimada tiene en cuenta la hora de envío, los fines de semana y los festivos.
+- Mejoramos el inicio y cierre de sesión en GLS. Los filtros se ocultan al desplazarte. El mapa de UPS muestra el último escaneo incluso en destino.
 - Escanea el código de barras de la etiqueta, comprueba para quién es el paquete y márcalo como recogido.
 - Si el transportista facilita el número, puedes llamar al repartidor desde la notificación.

@@ -374,6 +374,8 @@ Firma
 Serviciu
 Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
 Veți completa și trimite formularul de reclamație pe site-ul transportatorului. Aplicația nu va transmite datele coletului.
+GLS odmówił dostępu. Spróbuj ponownie później.
+GLS a refuzat accesul. Încercați din nou mai târziu.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS a respins autentificarea (%@) - încercați din nou
 Gdy aplikacja jest otwarta
@@ -1356,6 +1358,8 @@ Sprawdź połączenia
 Verificați conexiunile
 Sprawdź teraz
 Verificați acum
+Sprawdź termin u przewoźnika
+Verificați termenul la transportator
 Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
 Verificați dacă aveți contul activ și asociat cu același număr de telefon. Apoi încercați din nou.
 Sprzedawca pakuje zamówienie
@@ -1406,6 +1410,8 @@ Szacowana dostawa
 Livrare estimată
 Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
 Data estimată (marcată „est.”) este calculată de aplicație atunci când transportatorul nu o oferă. Eticheta cu data livrării stă în dreapta rândului: plină când data vine de la transportator, doar cu contur când este o estimare. Dacă o dezactivați, data revine în linia de status.
+Szacowany termin odbioru
+Termen estimat de ridicare
 Szacuj termin dostawy
 Estimați data livrării
 Szczegóły

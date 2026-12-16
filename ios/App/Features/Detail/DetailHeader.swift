@@ -67,7 +67,8 @@ struct DetailHeader: View {
                 }
             }
             // Termin z karty odbioru albo z karty dostawy nie jest tu powtarzany.
-            if detail.summaryCaption == nil, detail.deadlineText == nil, let value = detail.summaryValue {
+            if detail.summaryCaption == nil, detail.deadlineText == nil, detail.estimatedPickupText == nil,
+               let value = detail.summaryValue {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     if detail.isUrgent {
                         Image(systemName: "exclamationmark.triangle.fill")
