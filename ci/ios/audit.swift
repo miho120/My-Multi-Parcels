@@ -41,6 +41,8 @@ final class AccountLogoutTests: XCTestCase {
         XCTAssertTrue(alert.staticTexts["GLS · Firma"].exists)
         alert.buttons["Wyloguj"].tap()
         XCTAssertTrue(gls.waitForNonExistence(timeout: 5))
+        // Zniknięcie procesu aplikacji też spełnia waitForNonExistence.
+        XCTAssertEqual(app.state, .runningForeground)
         XCTAssertTrue(labeled("DHL · Firma").isHittable)
         // Sprawdź, że po animacji wylogowania lista nadal odpowiada.
         let add = labeled("Dodaj przewoźnika · Firma")
