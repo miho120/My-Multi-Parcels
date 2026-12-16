@@ -5,6 +5,59 @@ import ParcelKit
 
 @MainActor
 @Suite struct CarrierConnectionTests {
+    private final class RetryingGLS: FakeProvider, @unchecked Sendable {
+        let retryStarted = Gate()
+        let finishRetry = Gate()
+
+        override func fetchParcels(_ context: ProviderContext) async throws -> [Parcel] {
+            let result = try await super.fetchParcels(context)
+            // Pierwsze pobranie się udało, drugie zwróciło 403. Trzecie kończy się już po wylogowaniu.
+            if calls == 3 {
+                await retryStarted.open()
+                await finishRetry.wait()
+                await context.secrets.update { $0.accessToken = "late" }
+            }
+            return result
+        }
+    }
+
+    @Test func logoutOfFailingGLSWhileRetryIsInFlight() async throws {
+        let parcel = makeParcel(.gls, "10000000001", .inTransit)
+        let provider = RetryingGLS(.gls, parcels: [parcel])
+        let harness = Harness(providers: [provider])
+        let publisher = RecordingWidgetPublisher()
+        var deps = harness.deps
+        deps.widget = publisher
+        let store = AppStore(deps: deps, hasPro: true)
+        let account = try harness.addAccount(store, carrier: .gls)
+        let other = try harness.addAccount(store, carrier: .gls, phone: "600100201", alias: "Firma")
+        await store.refreshAccount(account.id)
+        provider.fail(HTTPError.status(403, prefix: "Forbidden"))
+        await store.refreshAccount(account.id)
+        #expect(store.syncState(account.id).lastError?.contains("403") == true)
+        #expect(store.carPlayDetail(for: parcel.id, isLocked: false) != nil)
+        #expect(publisher.published.last?.parcels.count == 1)
+
+        provider.set([parcel])
+        let retry = Task { await store.refreshAccount(account.id) }
+        await provider.retryStarted.wait()
+        store.removeAccount(account.id)
+        await provider.finishRetry.open()
+        #expect(await retry.value.accountsChecked == 0)
+        #expect(store.refreshProgress == nil)
+        #expect(harness.secrets.secrets(for: account.id) == nil)
+        #expect(harness.secrets.secrets(for: other.id)?.accessToken == "token")
+        #expect(publisher.published.last?.parcels.isEmpty == true)
+        #expect(publisher.published.last?.accounts.isEmpty == true)
+        for current in [store, harness.makeStore()] {
+            #expect(current.accounts.map(\.id) == [other.id])
+            #expect(current.syncStates[account.id] == nil)
+            #expect(current.parcels.isEmpty)
+            #expect(current.carPlayContent().sections.isEmpty)
+            #expect(current.carPlayDetail(for: parcel.id, isLocked: false) == nil)
+        }
+    }
+
     @Test func eachNewConnectionRequiresTheCurrentNoticeBeforeLogin() throws {
         for carrier in Carrier.accountCarriers {
             let terms = try #require(CarrierConnectionNotice.termsURL(for: carrier))

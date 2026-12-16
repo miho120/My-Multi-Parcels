@@ -374,6 +374,8 @@ Firma
 Darbs
 Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
 Pretenzijas veidlapu varat aizpildīt un nosūtīt pārvadātāja vietnē. Lietotne nenodos sūtījuma datus.
+GLS odmówił dostępu. Spróbuj ponownie później.
+GLS liedza piekļuvi. Mēģiniet vēlreiz vēlāk.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS noraidīja pierakstīšanos (%@) - mēģiniet vēlreiz
 Gdy aplikacja jest otwarta
@@ -1356,6 +1358,8 @@ Sprawdź połączenia
 Pārbaudīt savienojumus
 Sprawdź teraz
 Pārbaudīt tagad
+Sprawdź termin u przewoźnika
+Precizējiet termiņu pie pārvadātāja
 Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
 Pārbaudiet, vai konts ir aktīvs un tam ir piesaistīts tas pats tālruņa numurs. Pēc tam mēģiniet vēlreiz.
 Sprzedawca pakuje zamówienie
@@ -1406,6 +1410,8 @@ Szacowana dostawa
 Aptuvenā piegāde
 Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
 Aptuveno datumu (ar atzīmi „apt.”) lietotne aprēķina pati, ja pārvadātājs to nenorāda. Piegādes datuma etiķete atrodas rindas labajā pusē: aizpildīta, ja datumu norādījis pārvadātājs, tikai ar kontūru, ja tā ir aplēse. Kad tā ir izslēgta, datums atgriežas statusa rindā.
+Szacowany termin odbioru
+Paredzamais saņemšanas termiņš
 Szacuj termin dostawy
 Aplēst piegādes datumu
 Szczegóły

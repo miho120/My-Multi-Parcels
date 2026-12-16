@@ -127,14 +127,23 @@ enum LoginWebData {
     /// Usuwa dane strony logowania jednego konta — po „Wyloguj i usuń konto”.
     static func remove(accountID: String) {
         guard let identifier = UUID(uuidString: accountID) else { return }
-        WKWebsiteDataStore.remove(forIdentifier: identifier) { _ in }
+        clear(identifier)
+    }
+
+    /// Po zimnym starcie na iOS 27.2 usuwanie magazynu po samym UUID powoduje
+    /// EXC_BAD_ACCESS w WebKit. Otwórz magazyn konta i wyczyść jego zawartość.
+    private static func clear(_ identifier: UUID) {
+        let store = WKWebsiteDataStore(forIdentifier: identifier)
+        store.removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(), modifiedSince: .distantPast) {}
     }
 
     /// Usuwa dane stron logowania wszystkich kont — po „Usuń wszystkie dane”.
     static func removeAll() {
+        // Zainicjuj WebKit również wtedy, gdy od uruchomienia nie pokazano żadnej strony.
+        _ = WKWebsiteDataStore.default()
         WKWebsiteDataStore.fetchAllDataStoreIdentifiers { identifiers in
             for identifier in identifiers {
-                WKWebsiteDataStore.remove(forIdentifier: identifier) { _ in }
+                clear(identifier)
             }
         }
     }

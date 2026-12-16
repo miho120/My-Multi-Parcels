@@ -1,4 +1,4 @@
-- Beräknad leverans tar hänsyn till inlämningstid, helger och röda dagar.
-- Filtren döljs när du rullar så att du ser fler paket. UPS-kartan visar den senaste skanningen även på destinationsorten.
+- Se hur länge paketet väntas ligga kvar hos ombudet. Beräknad leverans tar hänsyn till inlämningstid, helger och röda dagar.
+- Vi har förbättrat in- och utloggningen hos GLS. Filtren döljs när du rullar. UPS-kartan visar den senaste skanningen även på destinationsorten.
 - Skanna streckkoden på etiketten, se vem paketet är till och markera det som hämtat.
 - Om transportören anger numret kan du ringa budet direkt från notisen.

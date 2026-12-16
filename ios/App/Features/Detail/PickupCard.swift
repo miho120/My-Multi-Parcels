@@ -170,7 +170,7 @@ struct PickupCard: View {
             if let point = detail.pickupPoint {
                 pointRow(point)
             }
-            if let deadline = detail.deadlineText {
+            if let deadline = detail.deadlineText ?? detail.estimatedPickupText {
                 deadlineRow(deadline)
             }
             if hasCode || pickupDestination != nil {
@@ -335,7 +335,8 @@ struct PickupCard: View {
                 .frame(width: typeSize.isAccessibilitySize ? nil : 20)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(isOutgoing ? L("Odbiorca ma czas do") : L("Odbierz do"))
+                Text(detail.estimatedPickupText != nil ? L("Szacowany termin odbioru")
+                     : (isOutgoing ? L("Odbiorca ma czas do") : L("Odbierz do")))
                     .font(DSFont.secondary)
                     .foregroundStyle(DS.text3)
                 Text(deadline)

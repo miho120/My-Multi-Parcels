@@ -181,7 +181,7 @@ final class DemoDirector {
         case "code":
             open(readyParcel)
             await present("code")
-        case "numbers":
+        case "numbers", "numbers-logout":
             router.tab = .numbers
         case "number-edit", "login-sms":
             router.tab = .numbers

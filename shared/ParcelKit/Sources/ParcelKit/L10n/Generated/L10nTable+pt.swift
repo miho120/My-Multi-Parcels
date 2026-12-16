@@ -374,6 +374,8 @@ Firma
 Trabalho
 Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
 Pode preencher e enviar o formulário de reclamação no site da transportadora. A aplicação não partilhará os dados da encomenda.
+GLS odmówił dostępu. Spróbuj ponownie później.
+A GLS recusou o acesso. Tente novamente mais tarde.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 A GLS rejeitou o início de sessão (%@) - tente novamente
 Gdy aplikacja jest otwarta
@@ -1356,6 +1358,8 @@ Sprawdź połączenia
 Verificar ligações
 Sprawdź teraz
 Verificar agora
+Sprawdź termin u przewoźnika
+Confirme o prazo com a transportadora
 Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
 Verifique se a conta está ativa e associada ao mesmo número de telefone. Depois, tente novamente.
 Sprzedawca pakuje zamówienie
@@ -1406,6 +1410,8 @@ Szacowana dostawa
 Entrega estimada
 Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
 A data estimada (marcada com “est.”) é calculada pela própria aplicação quando a transportadora não a indica. A etiqueta com a data de entrega fica à direita da linha: preenchida quando a data vem da transportadora, só com contorno quando é uma estimativa. Se a desativar, a data volta à linha de estado.
+Szacowany termin odbioru
+Prazo de recolha estimado
 Szacuj termin dostawy
 Estimar data de entrega
 Szczegóły

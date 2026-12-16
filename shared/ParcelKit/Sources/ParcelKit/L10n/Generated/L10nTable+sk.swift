@@ -374,6 +374,8 @@ Firma
 Firma
 Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
 Reklamačný formulár vyplníte a odošlete na webe dopravcu. Aplikácia neposkytne žiadne údaje o zásielke.
+GLS odmówił dostępu. Spróbuj ponownie później.
+GLS zamietla prístup. Skúste to znova neskôr.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS zamietol prihlásenie (%@) - skúste to znova
 Gdy aplikacja jest otwarta
@@ -1356,6 +1358,8 @@ Sprawdź połączenia
 Skontrolovať pripojenia
 Sprawdź teraz
 Skontrolovať teraz
+Sprawdź termin u przewoźnika
+Overte si termín u dopravcu
 Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
 Skontrolujte, či je účet aktívny a prepojený s rovnakým telefónnym číslom. Potom to skúste znova.
 Sprzedawca pakuje zamówienie
@@ -1406,6 +1410,8 @@ Szacowana dostawa
 Odhadované doručenie
 Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
 Odhadovaný termín (označený „odh.“) vypočíta aplikácia sama, keď ho dopravca neuvádza. Štítok s termínom doručenia je na pravej strane riadka: vyplnený, keď termín uviedol dopravca, len s obrysom, keď ide o odhad. Po jeho vypnutí sa termín vráti do riadka so stavom.
+Szacowany termin odbioru
+Predpokladaný termín vyzdvihnutia
 Szacuj termin dostawy
 Odhadovať termín doručenia
 Szczegóły

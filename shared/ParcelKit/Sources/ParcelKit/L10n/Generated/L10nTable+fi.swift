@@ -374,6 +374,8 @@ Firma
 Työ
 Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
 Voit täyttää ja lähettää reklamaatiolomakkeen kuljetusyhtiön verkkosivustolla. Sovellus ei välitä paketin tietoja.
+GLS odmówił dostępu. Spróbuj ponownie później.
+GLS esti pääsyn. Yritä myöhemmin uudelleen.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS hylkäsi kirjautumisen (%@) - yritä uudelleen
 Gdy aplikacja jest otwarta
@@ -1356,6 +1358,8 @@ Sprawdź połączenia
 Tarkista yhteydet
 Sprawdź teraz
 Tarkista nyt
+Sprawdź termin u przewoźnika
+Tarkista määräaika kuljetusyhtiöltä
 Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
 Tarkista, että tili on aktiivinen ja siihen on liitetty sama puhelinnumero. Yritä sitten uudelleen.
 Sprzedawca pakuje zamówienie
@@ -1406,6 +1410,8 @@ Szacowana dostawa
 Arvioitu toimitus
 Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
 Arvioidun ajan (merkitty ”arv.”) sovellus laskee itse, kun kuljetusyhtiö ei ilmoita sitä. Toimitusajan merkintä näkyy rivin oikeassa reunassa: täytettynä, kun ajan on ilmoittanut kuljetusyhtiö, ja pelkkänä ääriviivana, kun kyse on arviosta. Kun merkintä on pois päältä, aika näkyy taas tilarivillä.
+Szacowany termin odbioru
+Arvioitu viimeinen noutopäivä
 Szacuj termin dostawy
 Arvioi toimitusaika
 Szczegóły

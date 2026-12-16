@@ -103,7 +103,7 @@ def destination(family):
     raise RuntimeError(f"Brak symulatora {family}")
 
 
-def summary(result, device, scroll=False):
+def summary(result, device, suite=TEST):
     """Nie uznawaj pustego albo pominiętego zestawu testów za udany audyt."""
     data = subprocess.check_output(["xcrun", "xcresulttool", "get", "test-results", "summary", "--path", result])
     (result.parent / "summary.json").write_bytes(data)
@@ -113,8 +113,11 @@ def summary(result, device, scroll=False):
         # Załączniki do obejrzenia także poza Xcode. Pełny .xcresult pozostaje w artefakcie.
         subprocess.run(["xcrun", "xcresulttool", "export", "attachments", "--path", result,
                         "--output-path", result.with_suffix(".attachments")], check=True)
-    expected = 1 if scroll else 7
-    title = "Przewijanie listy paczek" if scroll else "Audyt dostępności"
+    expected, title = {
+        TEST: (7, "Audyt dostępności"),
+        "ParcelScrollTests": (1, "Przewijanie listy paczek"),
+        "AccountLogoutTests": (1, "Wylogowanie konta GLS po błędzie synchronizacji"),
+    }[suite]
     pending = max(0, expected - passed - failed)
     text = (f"### {title} ({device})\n\n"
             f"Zaliczone testy — {passed}/{expected}. Nieudane — {failed}. Bez wyniku — {pending}. "
@@ -129,7 +132,12 @@ def summary(result, device, scroll=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("device", choices=["iPhone", "iPad"])
-    parser.add_argument("--scroll", action="store_true", help="Sprawdź położenie nagłówka przy przewijaniu listy.")
+    suites = parser.add_mutually_exclusive_group()
+    suites.add_argument("--scroll", action="store_const", const="ParcelScrollTests", dest="suite",
+                        help="Sprawdź położenie nagłówka przy przewijaniu listy.")
+    suites.add_argument("--logout", action="store_const", const="AccountLogoutTests", dest="suite",
+                        help="Sprawdź wylogowanie konta GLS po błędzie synchronizacji.")
+    parser.set_defaults(suite=TEST)
     args = parser.parse_args()
     reports = ROOT / "build" / "audit"
     reports.mkdir(parents=True, exist_ok=True)
@@ -137,10 +145,9 @@ def main():
     with tempfile.TemporaryDirectory(dir=APP.parent, prefix="Audit", suffix=".xcodeproj") as temp:
         make_project(Path(temp))
         result = reports / (Path(temp).stem + ".xcresult")
-        suite = "ParcelScrollTests" if args.scroll else TEST
         command = [
             "xcodebuild", "test", "-project", temp, "-scheme", "Audit", "-configuration", "Debug",
-            f"-only-testing:{TEST}/{suite}",
+            f"-only-testing:{TEST}/{args.suite}",
             "-destination", destination(args.device), "-parallel-testing-enabled", "NO",
             "-derivedDataPath", str(ROOT / "build" / "audit-dd"), "-resultBundlePath", str(result),
             "COMPILER_INDEX_STORE_ENABLE=NO",
@@ -152,7 +159,7 @@ def main():
                 if "error:" in line or "Test " in line or "AUDIT" in line or "SCROLL" in line or "** " in line:
                     print(line.rstrip(), flush=True)
             status = process.wait()
-        complete = result.exists() and summary(result, args.device, args.scroll)
+        complete = result.exists() and summary(result, args.device, args.suite)
         return status or (0 if complete else 1)
 
 

@@ -1,4 +1,4 @@
-- Die Lieferprognose berücksichtigt jetzt die Abgabezeit, Wochenenden und Feiertage.
-- Beim Scrollen blenden sich die Filter aus, damit du mehr Pakete siehst. Die UPS-Karte zeigt den letzten Scan auch am Zielort.
+- Du siehst die voraussichtliche Abholfrist im Paketshop. Die Lieferprognose berücksichtigt Abgabezeit, Wochenenden und Feiertage.
+- Wir haben die An- und Abmeldung bei GLS verbessert. Beim Scrollen blenden sich die Filter aus. Die UPS-Karte zeigt den letzten Scan auch am Zielort.
 - Scanne den Barcode auf dem Etikett, sieh nach, für wen das Paket ist, und markiere es als abgeholt.
 - Wenn der Paketdienst die Nummer angibt, kannst du den Kurier direkt aus der Mitteilung anrufen.

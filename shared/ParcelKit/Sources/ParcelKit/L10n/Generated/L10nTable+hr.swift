@@ -374,6 +374,8 @@ Firma
 Posao
 Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
 Obrazac za reklamaciju ispunit ćete i poslati na web-stranici prijevoznika. Aplikacija neće dijeliti podatke o paketu.
+GLS odmówił dostępu. Spróbuj ponownie później.
+GLS je odbio pristup. Pokušajte ponovno kasnije.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS je odbio prijavu (%@) - pokušajte ponovno
 Gdy aplikacja jest otwarta
@@ -1356,6 +1358,8 @@ Sprawdź połączenia
 Provjeri veze
 Sprawdź teraz
 Provjeri sada
+Sprawdź termin u przewoźnika
+Provjerite rok kod prijevoznika
 Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
 Provjerite je li račun aktivan i povezan s istim telefonskim brojem. Zatim pokušajte ponovno.
 Sprzedawca pakuje zamówienie
@@ -1406,6 +1410,8 @@ Szacowana dostawa
 Procijenjena dostava
 Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
 Procijenjeni termin (označen s „procj.”) aplikacija izračunava sama kad ga prijevoznik ne navede. Oznaka s terminom dostave stoji na desnoj strani retka: ispunjena kad je termin naveo prijevoznik, a samo s obrubom kad je riječ o procjeni. Kad je isključite, termin se vraća u redak statusa.
+Szacowany termin odbioru
+Procijenjeni rok za preuzimanje
 Szacuj termin dostawy
 Procijeni termin dostave
 Szczegóły

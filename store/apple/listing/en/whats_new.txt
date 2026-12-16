@@ -1,4 +1,4 @@
-- Delivery estimates now account for drop-off times, weekends and holidays.
-- Filters scroll out of the way so you can see more parcels. The UPS map shows the latest scan even in the destination city.
+- See how long your parcel is likely to stay at a pickup point. Delivery estimates account for drop-off times, weekends and holidays.
+- We’ve improved sign-in and sign-out for GLS. Filters hide as you scroll. The UPS map shows the latest scan even in the destination city.
 - Scan the barcode on a label, check who the parcel is for and mark it as collected.
 - If the carrier provides a phone number, you can call the courier right from the notification.

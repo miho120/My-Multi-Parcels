@@ -200,6 +200,7 @@ public struct ParcelDetailModel: Sendable, Equatable {
     public var codeLabel: String
     public var pickupPoint: PickupPoint?
     public var deadlineText: String?
+    public var estimatedPickupText: String?
     /// Czas na odbiór do narysowania paskiem pod terminem; puste, gdy paczka nie czeka na użytkownika.
     public var countdown: PickupCountdown?
     public var facts: [DetailFact]
@@ -233,8 +234,9 @@ public enum DetailBuilder {
         let formatter = DayFormatter(calendar: calendar)
         let input = ListInput(parcels: [], settings: settings, now: now, calendar: calendar)
         let hidden = override?.isHidden ?? false
-        let row = ListOrganizer.makeItem(tracked, override: override, profiles: profiles, hidden: hidden, input: input,
-                                         formatter: formatter, sharedOrigin: sharedOrigin).row
+        let item = ListOrganizer.makeItem(tracked, override: override, profiles: profiles, hidden: hidden, input: input,
+                                          formatter: formatter, sharedOrigin: sharedOrigin)
+        let row = item.row
 
         let outgoing = parcel.isOutgoing
         let point = row.isPickupPending ? nil : parcel.pickupPoint
@@ -342,6 +344,7 @@ public enum DetailBuilder {
             codeLabel: outgoing ? L("Kod nadania") : L("Kod odbioru"),
             pickupPoint: point,
             deadlineText: deadlineText,
+            estimatedPickupText: item.estimatedPickupText,
             countdown: row.countdown,
             facts: facts,
             timeline: timeline,

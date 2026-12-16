@@ -110,7 +110,7 @@ private func recomputedSignature(_ request: HTTPRequest) -> String {
         #expect(items["redirect_uri"] == redirectURI)
         #expect(items["client_id"] == "79ba7504-1b19-4145-8251-09e4fca2ec31")
         #expect(items["p"] == "B2C_1A_PL_LOCAL_PHONE_SI")
-        #expect(items["scope"] == "openid offline_access")
+        #expect(items["scope"] == "openid offline_access https://glsgroup.onmicrosoft.com/79ba7504-1b19-4145-8251-09e4fca2ec31/default")
         #expect(items["response_type"] == "code")
         #expect(items["prompt"] == "login")
         #expect(items["ui_locales"] == "pl")
@@ -163,7 +163,6 @@ private func recomputedSignature(_ request: HTTPRequest) -> String {
             "redirect_uri": redirectURI,
             "code": "AUTH-CODE_1.x",
             "code_verifier": login.pkce.verifier,
-            "scope": "openid offline_access",
         ])
         #expect(exchange.bodyText.contains("redirect_uri=msauth%3A%2F%2Fpl.gls.mygls%2F9H%252B2MXEWxpwphWNe%252Bd%252Fxmm9CpFw%253D"))
         let swap = transport.requests[1]
@@ -171,6 +170,7 @@ private func recomputedSignature(_ request: HTTPRequest) -> String {
             "grant_type": "refresh_token",
             "client_id": "79ba7504-1b19-4145-8251-09e4fca2ec31",
             "refresh_token": "id-refresh",
+            "redirect_uri": redirectURI,
             "scope": apiScopes,
         ])
 
@@ -287,6 +287,7 @@ private func recomputedSignature(_ request: HTTPRequest) -> String {
             "grant_type": "refresh_token",
             "client_id": "79ba7504-1b19-4145-8251-09e4fca2ec31",
             "refresh_token": "refresh-1",
+            "redirect_uri": redirectURI,
             "scope": apiScopes,
         ])
         // Po odświeżeniu: ponowna rejestracja sesji, dopiero potem lista — obie z nowym tokenem.
@@ -385,7 +386,8 @@ private func recomputedSignature(_ request: HTTPRequest) -> String {
         #expect(request.headers["X-Nonce"] == sequenceUUID)
         #expect(request.headers["SessionId"] == "sess-1")
         #expect(request.headers["Authorization"] == "Bearer api-token")
-        #expect(request.headers["User-Agent"] == "myGLS/1.6.0-217 (Android 14; MyMultiParcels) Flutter")
+        #expect(request.headers["User-Agent"] == GLSProvider.userAgent)
+        #expect(request.headers["Content-Type"] == nil)
         #expect(request.headers["Accept-Language"] == "pl")
         #expect(request.headers["Accept"] == "application/json")
 
@@ -408,7 +410,15 @@ private func recomputedSignature(_ request: HTTPRequest) -> String {
         #expect(transport.requests.map(\.url.absoluteString) == [sessionURL, pagedURL, pagedURL])
         let register = try #require(transport.requests.first)
         #expect(register.method == "POST")
-        #expect(register.bodyJSON == ["deviceName": "MyMultiParcels", "deviceType": "ANDROID", "sessionId": .string(sequenceUUID)])
+        #if os(iOS)
+        #expect(register.bodyJSON["deviceType"] == "IOS")
+        #expect(register.headers["User-Agent"] == "MultiParcels (iOS)")
+        #else
+        #expect(register.bodyJSON["deviceType"] == "ANDROID")
+        #expect(register.headers["User-Agent"] == "MultiParcels (Android)")
+        #endif
+        #expect(register.bodyJSON["sessionId"] == .string(sequenceUUID))
+        #expect(register.bodyJSON["deviceName"] == "MyMultiParcels")
         #expect(register.headers["SessionId"] == sequenceUUID)
         #expect(register.headers["Content-Type"] == "application/json")
         #expect(register.headers["X-Signature"] == recomputedSignature(register))
@@ -417,6 +427,69 @@ private func recomputedSignature(_ request: HTTPRequest) -> String {
         let stored = await context.secrets.value
         #expect(stored.sessionID == sequenceUUID)
         #expect(stored.extra["sessionRegistered"] == sequenceUUID)
+    }
+
+    @Test func blockedRegistrationPreservesSessionAndRecoversOnNextSync() async throws {
+        let transport = FakeTransport()
+        let script = Script([
+            (403, "<html><body><h1>403 Forbidden</h1>Request forbidden by administrative rules.</body></html>"),
+            (200, "{}")
+        ])
+        transport.add { request in request.url.absoluteString == sessionURL ? script.next(for: request) : nil }
+        transport.on("GET", "/paged", body: #"[{"shipmentNo":"EXAMPLE"}]"#)
+        var stored = readySecrets()
+        stored.extra[GLSProvider.sessionRegisteredKey] = nil
+        let context = makeContext(transport, secrets: stored, now: now)
+
+        let error = await #expect(throws: HTTPError.self) { try await provider.fetchParcels(context) }
+        #expect(error?.statusCode == 403)
+        #expect(error?.description.contains("<html>") == false)
+        #expect(error?.description.contains("GLS") == true)
+        #expect(transport.requests.map(\.url.absoluteString) == [sessionURL])
+        #expect(await context.secrets.value == stored)
+
+        let parcels = try await provider.fetchParcels(context)
+        #expect(parcels.map(\.trackingNumber) == ["EXAMPLE"])
+        #expect(transport.requests.map(\.url.absoluteString) == [sessionURL, sessionURL, pagedURL])
+    }
+
+    @Test func accessDeniedIsNotAnExpiredLoginOrAnEmptyList() async throws {
+        for (code, body) in [(403, "<html>Forbidden</html>"), (403, #"{"error":"access_denied"}"#),
+                             (200, " <html>Request forbidden by administrative rules.</html>")] {
+            for url in [tokenURL, sessionURL, pagedURL] {
+                let transport = FakeTransport()
+                transport.on(url == pagedURL ? "GET" : "POST", url, status: code, body: body)
+                var stored = readySecrets()
+                if url == tokenURL { stored.expiresAt = now }
+                if url == sessionURL { stored.extra = [:] }
+                let context = makeContext(transport, secrets: stored, now: now)
+                let error = await #expect(throws: HTTPError.self) { try await provider.fetchParcels(context) }
+                #expect(error?.statusCode == 403)
+                #expect(await context.secrets.value == stored)
+                #expect(transport.requests.count == 1)
+            }
+        }
+    }
+
+    @Test func registrationErrorInSuccessEnvelopeDoesNotRegisterSession() async {
+        let transport = FakeTransport()
+        transport.on("POST", "/user/session", body: #"{"success":false,"errors":["example"]}"#)
+        var stored = readySecrets()
+        stored.extra = [:]
+        let context = makeContext(transport, secrets: stored, now: now)
+        await #expect(throws: HTTPError.self) { try await provider.fetchParcels(context) }
+        #expect(await context.secrets.value == stored)
+        #expect(transport.requests.count == 1)
+    }
+
+    @Test func doesNotTreatErrorEnvelopeAsEmpty() async throws {
+        for body in ["{}", "<html>bad</html>", #"{"error":"oops","items":[]}"#, #"{"items":[{"x":0}]}"#,
+                     #"{"success":false,"items":[]}"#, #"{"errors":["example"],"content":[]}"#] {
+            let transport = FakeTransport()
+            transport.on("GET", "/paged", body: body)
+            let context = makeContext(transport, secrets: readySecrets(), now: now)
+            await #expect(throws: HTTPError.self) { try await provider.fetchParcels(context) }
+        }
     }
 
     @Test func lostSessionGetsNewIDAndOneRetry() async throws {

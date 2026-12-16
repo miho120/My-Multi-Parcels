@@ -49,6 +49,7 @@ struct NumbersScreen: View {
     @State private var paywall: ProFeature?
     @State private var editorTarget: ProfileEditorTarget?
     @State private var loginTarget: LoginTarget?
+    @State private var logoutTarget: CarrierAccount?
     @State private var showsConnectionHelp = false
 
     var body: some View {
@@ -104,10 +105,33 @@ struct NumbersScreen: View {
             .sheet(isPresented: $showsConnectionHelp) {
                 CarrierConnectionHelp()
             }
+            // Menu i przesunięcie należą do usuwanego wiersza. Zamknij je przed zmianą listy,
+            // a samo wylogowanie potwierdź na ekranie, niezależnie od cyklu życia wiersza.
+            .alert(L("Wyloguj i usuń konto"), isPresented: confirmingLogout, presenting: logoutTarget) { target in
+                Button(L("Wyloguj"), role: .destructive) { logout(target) }
+                Button(L("Anuluj"), role: .cancel) {}
+            } message: { target in
+                Text([target.carrier.displayName, store.profile(target.profileID)?.displayName]
+                    .compactMap { $0 }.joined(separator: " · "))
+            }
             .animation(motionEnabled ? Animation.snappy : nil, value: store.accounts)
             .onChange(of: router.demoPresentation, initial: true) { _, name in
                 applyDemo(name)
             }
+        }
+    }
+
+    private var confirmingLogout: Binding<Bool> {
+        Binding(get: { logoutTarget != nil }, set: { if !$0 { logoutTarget = nil } })
+    }
+
+    private func logout(_ target: CarrierAccount) {
+        // Synchronizacja mogła już usunąć konto, gdy pytanie było na ekranie.
+        guard let current = store.account(target.id), current.carrier == target.carrier,
+              current.profileID == target.profileID else { return }
+        store.removeAccount(target.id)
+        if target.carrier.loginMethod == .web {
+            LoginWebData.remove(accountID: target.id)
         }
     }
 
@@ -304,9 +328,9 @@ struct NumbersScreen: View {
         .padding(.vertical, 8)
         .contentShape(Rectangle())
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-            Button(role: .destructive) {
-                store.removeAccount(account.id)
-                LoginWebData.remove(accountID: account.id)
+            // Rola destructive zwinęłaby wiersz jeszcze przed potwierdzeniem.
+            Button {
+                logoutTarget = account
             } label: {
                 Label(L("Wyloguj"), systemImage: "rectangle.portrait.and.arrow.right")
             }
@@ -329,8 +353,7 @@ struct NumbersScreen: View {
             }
         }
         Button(role: .destructive) {
-            store.removeAccount(account.id)
-            LoginWebData.remove(accountID: account.id)
+            logoutTarget = account
         } label: {
             Label(L("Wyloguj i usuń konto"), systemImage: "trash")
         }

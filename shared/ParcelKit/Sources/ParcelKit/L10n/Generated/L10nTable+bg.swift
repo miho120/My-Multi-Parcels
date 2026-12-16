@@ -374,6 +374,8 @@ Firma
 Служебен
 Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
 Попълнете и изпратете формуляра за рекламация на сайта на превозвача. Приложението няма да предаде данни за пратката.
+GLS odmówił dostępu. Spróbuj ponownie później.
+GLS отказа достъп. Опитайте отново по-късно.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS отказа входа (%@) - опитайте отново
 Gdy aplikacja jest otwarta
@@ -1356,6 +1358,8 @@ Sprawdź połączenia
 Провери връзките
 Sprawdź teraz
 Провери сега
+Sprawdź termin u przewoźnika
+Проверете срока при превозвача
 Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
 Проверете дали профилът е активен и свързан със същия телефонен номер. След това опитайте отново.
 Sprzedawca pakuje zamówienie
@@ -1406,6 +1410,8 @@ Szacowana dostawa
 Прогнозна доставка
 Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
 Прогнозната дата (означена с „прогн.“) се изчислява от приложението, когато превозвачът не я посочва. Етикетът с дата на доставка стои вдясно на реда: запълнен, когато датата е от превозвача, и само с контур, когато е прогноза. Когато го изключите, датата се връща в реда със статуса.
+Szacowany termin odbioru
+Очакван краен срок за получаване
 Szacuj termin dostawy
 Прогнозирай датата на доставка
 Szczegóły

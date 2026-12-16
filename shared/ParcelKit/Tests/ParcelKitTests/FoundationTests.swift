@@ -144,6 +144,13 @@ import Testing
 }
 
 @Suite struct HTTPTests {
+    private final class Recorder: HTTPRecorder, @unchecked Sendable {
+        private let lock = NSLock()
+        private var entry: HTTPLogEntry?
+        var last: HTTPLogEntry? { lock.withLock { entry } }
+        func record(_ entry: HTTPLogEntry) { lock.withLock { self.entry = entry } }
+    }
+
     @Test func formEncodingMatchesRFC3986() {
         #expect(FormEncoding.escape("a b+c/d=e&f~g-h_i.j") == "a%20b%2Bc%2Fd%3De%26f~g-h_i.j")
         #expect(FormEncoding.escape("zażółć") == "za%C5%BC%C3%B3%C5%82%C4%87")
@@ -223,6 +230,58 @@ import Testing
         let masked = Redactor.text("token eyJhbGciOiJub25lIn0.eyJleHAiOjE5MDAwMDAwMDB9.sig pin 123456")
         #expect(!masked.contains("eyJ"))
         #expect(masked.contains("•••456"))
+    }
+
+    @Test func glsLogPreservesRoutesAndStatusWithoutResponseText() async throws {
+        let transport = FakeTransport()
+        let recorder = Recorder()
+        let session = HTTPSession(transport: transport, recorder: recorder)
+        let api = "https://mygls.gls-poland.com.pl/api/v1"
+        let tracking = api + "/mygls-tracking/tracking/shipment"
+        let cases = [
+            ("POST", "https://login.gls-group.net/oauth2/v2.0/token?p=private", "/token?p=…"),
+            ("POST", api + "/mygls-user/user/session", "/user/session"),
+            ("GET", tracking + "/paged?archive=false", "/paged?archive=…"),
+            ("GET", tracking + "/details/123eff00-4567-8822-720b-00aabbccddff?archive=false", "/details/‹id›?archive=…"),
+            ("GET", tracking + "/details/short%2Fid", "/details/‹id›"),
+        ]
+        for (method, address, suffix) in cases {
+            let url = try #require(URL(string: address))
+            transport.on(method, address, status: 403, body: "<html>private</html>")
+            let response = try await session.send(HTTPRequest(method: method, url: url))
+            #expect(response.text == "<html>private</html>")
+            let entry = try #require(recorder.last)
+            #expect(entry.status == 403)
+            #expect(entry.method == method)
+            #expect(entry.url.hasSuffix(suffix))
+            #expect(!entry.url.contains("private"))
+            #expect(entry.note == nil)
+        }
+        let other = "https://other.example/details/short"
+        transport.on("GET", other, status: 404, body: "not found")
+        _ = try await session.send(.get(URL(string: other)!))
+        #expect(recorder.last?.url == other)
+        #expect(recorder.last?.note == "not found")
+    }
+
+    @Test func glsTransportErrorDoesNotExposeURLToEitherLog() async throws {
+        struct Failure: HTTPTransport {
+            func send(_ request: HTTPRequest) async throws -> HTTPResponse {
+                throw HTTPError.transport(request.url.absoluteString)
+            }
+        }
+        let recorder = Recorder()
+        let session = HTTPSession(transport: Failure(), recorder: recorder)
+        let url = try #require(URL(string: "https://mygls.gls-poland.com.pl/details/private-id?key=private"))
+        await #expect(throws: HTTPError.transport("GLS")) {
+            _ = try await session.send(.get(url))
+        }
+        let entry = try #require(recorder.last)
+        #expect(entry.url == "https://mygls.gls-poland.com.pl/details/‹id›?key=…")
+        #expect(entry.status == nil)
+        #expect(entry.note == nil)
+        let report = "GET 403 https://mygls.gls-poland.com.pl/details/private-id?key=…"
+        #expect(Redactor.maskIdentifiers(report) == "GET 403 https://mygls.gls-poland.com.pl/details/‹id›?key=…")
     }
 
     @Test func deviceIDsAreRemovedBeforeMaskingNumbersAndOnReportExport() throws {

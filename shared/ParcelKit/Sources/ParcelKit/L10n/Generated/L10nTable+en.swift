@@ -374,6 +374,8 @@ Firma
 Work
 Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
 You can complete and submit the claim on the carrier’s website. The app won’t share any parcel details.
+GLS odmówił dostępu. Spróbuj ponownie później.
+GLS denied access. Try again later.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 GLS rejected the login (%@) - try again
 Gdy aplikacja jest otwarta
@@ -1356,6 +1358,8 @@ Sprawdź połączenia
 Check connections
 Sprawdź teraz
 Check now
+Sprawdź termin u przewoźnika
+Check the deadline with the carrier
 Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
 Check that the account is active and linked to the same phone number. Then try again.
 Sprzedawca pakuje zamówienie
@@ -1406,6 +1410,8 @@ Szacowana dostawa
 Estimated delivery
 Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
 The app works out an estimated date (marked “est.”) itself when the carrier doesn’t give one. The delivery date label sits on the right of the row: filled when the date comes from the carrier, outlined when it’s an estimate. When it’s turned off, the date goes back to the status line.
+Szacowany termin odbioru
+Estimated pickup deadline
 Szacuj termin dostawy
 Estimate delivery date
 Szczegóły

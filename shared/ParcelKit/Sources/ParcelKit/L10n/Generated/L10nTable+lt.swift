@@ -374,6 +374,8 @@ Firma
 Darbas
 Formularz reklamacji wypełnisz i wyślesz na stronie przewoźnika. Aplikacja nie przekaże danych paczki.
 Pretenzijos formą užpildysite ir išsiųsite vežėjo svetainėje. Programėlė neperduos siuntos duomenų.
+GLS odmówił dostępu. Spróbuj ponownie później.
+„GLS“ nesuteikė prieigos. Bandykite dar kartą vėliau.
 GLS odrzucił logowanie (%@) — spróbuj ponownie
 „GLS“ atmetė prisijungimą (%@), bandykite dar kartą
 Gdy aplikacja jest otwarta
@@ -1356,6 +1358,8 @@ Sprawdź połączenia
 Tikrinti ryšius
 Sprawdź teraz
 Tikrinti dabar
+Sprawdź termin u przewoźnika
+Pasitikslinkite terminą su vežėju
 Sprawdź, czy konto jest aktywne i ma przypisany ten sam numer. Potem spróbuj ponownie.
 Patikrinkite, ar paskyra aktyvi ir ar su ja susietas tas pats telefono numeris. Tada bandykite dar kartą.
 Sprzedawca pakuje zamówienie
@@ -1406,6 +1410,8 @@ Szacowana dostawa
 Apytikris pristatymas
 Szacowany termin (oznaczony „szac.”) aplikacja wylicza sama, gdy przewoźnik go nie podaje. Etykieta z terminem dostawy stoi po prawej stronie wiersza: wypełniona, gdy termin podał przewoźnik, z samym obrysem, gdy to szacunek. Po jej wyłączeniu termin wraca do linii statusu.
 Apytikrį terminą (pažymėtą žodžiu „maždaug“) programa apskaičiuoja pati, kai vežėjas jo nepateikia. Pristatymo termino žyma rodoma eilutės dešinėje: užpildyta, kai terminą pateikė vežėjas, ir tik su kontūru, kai jis apytikris. Ją išjungus, terminas grįžta į būsenos eilutę.
+Szacowany termin odbioru
+Numatomas atsiėmimo terminas
 Szacuj termin dostawy
 Skaičiuoti apytikrį terminą
 Szczegóły
