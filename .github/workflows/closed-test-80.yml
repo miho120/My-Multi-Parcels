@@ -1,0 +1,62 @@
+name: Google Play · ponów testy zamknięte 80
+
+# Jednorazowa kolejka po odpowiedzi „You already have changes in review”.
+# Wznawiamy wyłącznie znany przebieg z tymi samymi parametrami i tym samym kodem.
+# Bez poświadczeń Google, zmiany polityki recenzji ani uruchamiania nowej kompilacji.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 */2 16-23 12 *'
+
+permissions:
+  actions: write
+
+concurrency:
+  group: retry-closed-test-80
+  cancel-in-progress: false
+
+jobs:
+  retry:
+    if: github.repository == 'miho120/My-Multi-Parcels' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Ponów tylko po konflikcie z trwającą weryfikacją Google
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ORIGINAL_RUN: '49770599835'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$(date -u +%Y%m%d)" > 20261222 ]]; then
+            echo 'Minął termin ponawiania.'
+            gh workflow disable closed-test-80.yml
+            exit 0
+          fi
+          run=$(gh api "repos/$GH_REPO/actions/runs/$ORIGINAL_RUN")
+          jq -e '.path == ".github/workflows/android-publish.yml" and
+            .head_branch == "main" and .event == "workflow_dispatch" and
+            .head_sha == "204953573a3cf656a3de3cb72715a01350b2b8f1"' <<<"$run" >/dev/null
+          if ! jq -e '.status == "completed"' <<<"$run" >/dev/null; then
+            echo 'Zadanie już trwa.'
+            exit 0
+          fi
+          if ! jq -e '.conclusion == "failure"' <<<"$run" >/dev/null; then
+            echo 'Zadanie zakończone lub anulowane. Wyłączam kolejkę.'
+            gh workflow disable closed-test-80.yml
+            exit 0
+          fi
+          attempt=$(jq -r .run_attempt <<<"$run")
+          log=$(gh run view "$ORIGINAL_RUN" --attempt "$attempt" --log-failed)
+          if grep -Fq 'Ścieżka production — brak wydań' <<<"$log" &&
+             grep -Fq 'Ścieżka beta — brak wydań' <<<"$log" &&
+             grep -Fq 'Potwierdzono SHA-256 aktywnego pakietu 80 na internal.' <<<"$log" &&
+             grep -Eq 'Ścieżka alpha — completed 77[[:space:]]*$' <<<"$log" &&
+             grep -Fq ':commit: 400 You already have changes in review.' <<<"$log"; then
+            gh run rerun "$ORIGINAL_RUN" --failed
+            echo "Ponowiono https://github.com/$GH_REPO/actions/runs/$ORIGINAL_RUN"
+          else
+            echo 'Inny stan ścieżki lub błąd. Bez ponawiania.'
+            gh workflow disable closed-test-80.yml
+          fi
