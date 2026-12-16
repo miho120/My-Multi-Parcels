@@ -59,9 +59,14 @@ struct BridgeTests {
         let notes = try #require(again.rows("allReleases").first?["items"] as? [String])
         let icons = try #require(again.rows("allReleases").first?["icons"] as? [String])
         #expect(icons.count == notes.count)
-        #expect(icons.contains("courier"))
+        let history = L10n.$override.withValue(.en) {
+            ReleaseHistory.plan(currentVersion: "1.0.1", lastSeenVersion: "1.0.1",
+                                wasOnboarded: true, platform: .android)
+        }
+        let release = try #require(history.all.first)
+        #expect(icons == release.icons.map(\.rawValue))
         #expect(migrated.rows("releaseUpdates").first?["icons"] as? [String] == icons)
-        #expect(notes.contains { $0.contains("ORLEN") })
+        #expect(notes == release.items)
         #expect(notes != first.rows("allReleases").first?["items"] as? [String])
     }
 
