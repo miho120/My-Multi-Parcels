@@ -184,10 +184,20 @@ class ParcelUiTest {
             assertTrue(tabs.bottom <= header.bottom)
             ui.onNodeWithTag("scope-active").assert(hasAnyAncestor(hasTestTag("parcelHeader")))
         }
-        ui.onNodeWithTag("parcelList").performScrollToIndex(2)
-        assertEquals(header, bounds("parcelHeader"))
-        assertEquals(list, bounds("parcelList"))
-        if (pinned) assertEquals(tabs, bounds("direction-incoming"))
+        fun assertHeaderPosition() {
+            assertEquals(header, bounds("parcelHeader"))
+            assertEquals(list, bounds("parcelList"))
+            if (pinned) assertEquals(tabs, bounds("direction-incoming"))
+        }
+        val parcels = ui.onNodeWithTag("parcelList")
+        parcels.performScrollToIndex(2)
+        assertHeaderPosition()
+        parcels.performScrollToIndex(0)
+        // Cross the last few pixels in both directions, including the first scrollable pixel.
+        for (dy in listOf(1f, 8f, -8f, -1f)) {
+            parcels.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, dy) }
+            assertHeaderPosition()
+        }
     }
 
     @Test fun outgoingToSendFilterShowsOnlyParcelsReadyForDropOff() {
