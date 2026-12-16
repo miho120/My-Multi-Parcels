@@ -177,6 +177,8 @@ public struct Parcel: Codable, Hashable, Sendable, Identifiable {
     public var sizeLabel: String?
     public var codAmount: String?
     public var shippedAt: Date?
+    /// Odbiór od nadawcy potwierdzony poza historią skanów, np. FedEx ACTUAL_PICKUP.
+    public var collectedFromSenderAt: Date?
     public var statusChangedAt: Date?
     public var etaFrom: Date?
     public var etaTo: Date?

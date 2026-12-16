@@ -53,9 +53,10 @@ public enum ETAEstimator {
             // Termin przewoźnika minął, a paczka nadal jest w drodze — szacujemy od dziś.
         }
 
-        // Dwa dni robocze od nadania mają sens dla krajowej usługi UPS. Zagraniczny
-        // skan w sortowni nie jest podstawą do obietnicy dostawy dziś lub jutro.
-        if parcel.carrier == .ups, parcel.isInternational != false, parcel.status != .outForDelivery {
+        // Krajowe czasy przewozu nie opisują przesyłek zagranicznych.
+        // Dla UPS wymagamy potwierdzenia, że przesyłka jest krajowa.
+        if parcel.status != .outForDelivery,
+           parcel.isInternational == true || (parcel.carrier == .ups && parcel.isInternational == nil) {
             return nil
         }
 
@@ -93,8 +94,10 @@ public enum ETAEstimator {
             guard let start = dispatchDate(for: parcel, now: now, calendar: business.calendar) else {
                 return estimated(business.adding(businessDays: 1, to: now))
             }
-            let oversized = parcel.carrier == .pocztex && parcel.sizeLabel?.uppercased() == "2XL"
-            let days = oversized ? 2 : typicalBusinessDays(for: parcel.carrier)
+            let service = parcel.carrierTitle?.uppercased() ?? ""
+            let twoDayService = parcel.carrier == .pocztex && (parcel.sizeLabel?.uppercased() == "2XL"
+                || service.contains("2XL") || service.contains("KURIER 48"))
+            let days = twoDayService ? 2 : typicalBusinessDays(for: parcel.carrier)
             let planned = business.adding(businessDays: days, to: start)
             if planned > today { return estimated(planned) }
             return estimated(nextDeliveryDay(from: now, business: business, cutoffHour: planned == today ? 18 : 12))
@@ -111,9 +114,10 @@ public enum ETAEstimator {
 
     /// Odbiór paczki od nadawcy i jej umieszczenie w automacie mogą przypadać w różne dni.
     private static func dispatchDate(for parcel: Parcel, now: Date, calendar: Calendar) -> Date? {
+        if let pickup = parcel.collectedFromSenderAt, pickup <= now { return pickup }
         let start = parcel.shippedAt ?? parcel.events.lazy.filter { $0.status != .created }.compactMap(\.date).min()
-            ?? parcel.statusChangedAt
-        guard parcel.isInternational != true, let start else { return start }
+            ?? (parcel.events.isEmpty ? parcel.statusChangedAt : nil)
+        guard let start else { return nil }
 
         var deposit: Date?
         var collected: Date?

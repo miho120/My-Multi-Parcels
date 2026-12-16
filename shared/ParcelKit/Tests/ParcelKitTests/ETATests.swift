@@ -154,6 +154,9 @@ private func warsaw(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ mi
         #expect(ETAEstimator.estimate(for: p, now: now)?.from == warsaw(2026, 12, 9))
         p.sizeLabel = "2XL"
         #expect(ETAEstimator.estimate(for: p, now: now)?.from == warsaw(2026, 12, 10))
+        p.sizeLabel = nil
+        p.carrierTitle = "Pocztex Kurier 48"
+        #expect(ETAEstimator.estimate(for: p, now: now)?.from == warsaw(2026, 12, 10))
     }
 
     @Test func collectionAndDeliveryHaveSeparateWeekendCalendars() {
@@ -243,7 +246,14 @@ private func warsaw(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ mi
         var p = parcel(.dpd, .inTransit)
         p.isInternational = true
         p.shippedAt = warsaw(2026, 12, 7, 19)
-        #expect(ETAEstimator.estimate(for: p, now: warsaw(2026, 12, 7, 20))?.from == warsaw(2026, 12, 8))
+        #expect(ETAEstimator.estimate(for: p, now: warsaw(2026, 12, 7, 20)) == nil)
+    }
+
+    @Test func confirmedPickupWithoutHistoryDoesNotShiftLateFedExShipment() {
+        var p = parcel(.fedex, .inTransit)
+        p.shippedAt = warsaw(2026, 12, 7, 19)
+        p.collectedFromSenderAt = p.shippedAt
+        #expect(ETAEstimator.estimate(for: p, now: warsaw(2026, 12, 7, 20))?.from == warsaw(2026, 12, 9))
     }
 
     @Test func outForDeliveryIsTodayUntilEvening() {
