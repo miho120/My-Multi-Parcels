@@ -1,4 +1,4 @@
 - Veja o prazo estimado de levantamento no ponto de recolha. A previsão de entrega considera a hora de envio, os fins de semana e os feriados.
-- Melhorámos o início e o fim de sessão na GLS. Os filtros ocultam-se ao percorrer a lista. O mapa da UPS mostra a última leitura mesmo no destino.
+- Corrigimos o fim de sessão na GLS. Há menos sessões em duplicado. Os filtros ocultam-se ao deslizar. O mapa UPS mostra a última leitura no destino.
 - Leia o código de barras da etiqueta, confirme o destinatário e marque a encomenda como recolhida.
 - Se a transportadora indicar o número, pode ligar ao estafeta diretamente a partir da notificação.

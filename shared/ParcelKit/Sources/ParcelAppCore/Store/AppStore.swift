@@ -1180,6 +1180,16 @@ public final class AppStore {
             summary.accountsChecked += 1
             var state = syncStates[outcome.accountID] ?? AccountSyncState()
             let title = accountTitle(account)
+            // Zachowaj pobrane paczki przychodzące, ale uszanuj limit również przy wysłanych.
+            if !outcome.isSuccess || outcome.rateLimited {
+                state.failureCount += 1
+                let factor = pow(2.0, Double(min(state.failureCount - 1, 6)))
+                let backoff = outcome.rateLimited ? min(3600, 300 * factor) : min(900, 30 * factor)
+                state.nextAllowedAt = now.addingTimeInterval(backoff)
+            } else {
+                state.failureCount = 0
+                state.nextAllowedAt = nil
+            }
             if let parcels = outcome.parcels {
                 fetches.append(AccountFetch(accountID: outcome.accountID, carrier: outcome.carrier, parcels: parcels,
                                             isBaseline: !state.hasBaseline, includesSent: outcome.includesSent,
@@ -1187,8 +1197,6 @@ public final class AppStore {
                                             incomingIsPartial: outcome.incomingIsPartial, sentIsPartial: outcome.sentIsPartial))
                 state.lastSuccessAt = now
                 state.lastError = nil
-                state.failureCount = 0
-                state.nextAllowedAt = nil
                 state.hasBaseline = true
                 state.incomingCheckpoint = outcome.incomingCheckpoint
                 if outcome.includesSent {
@@ -1208,11 +1216,7 @@ public final class AppStore {
                 }
             } else {
                 summary.failures += 1
-                state.failureCount += 1
                 state.lastError = outcome.errorMessage
-                let step = min(state.failureCount - 1, 6)
-                let backoff: Double = outcome.rateLimited ? min(3600, 300 * pow(2, Double(step))) : min(900, 30 * pow(2, Double(step)))
-                state.nextAllowedAt = now.addingTimeInterval(backoff)
                 if outcome.needsLogin, account.state != .needsLogin {
                     relogin.append(account)
                 }

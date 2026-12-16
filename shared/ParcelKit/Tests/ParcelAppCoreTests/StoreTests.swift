@@ -159,6 +159,49 @@ import ParcelKit
         #expect(store.syncState(account.id).nextAllowedAt == harness.clock.now.addingTimeInterval(600))
     }
 
+    @Test func sentLimitPausesAccountWithoutLosingIncomingParcels() async throws {
+        let parcel = makeParcel(.dpd, "111", .inTransit)
+        let provider = FakeSentProvider(.dpd, parcels: [parcel])
+        let harness = Harness(providers: [provider])
+        let store = harness.makeStore()
+        let account = try harness.addAccount(store, carrier: .dpd)
+        provider.failSent(CarrierError.rateLimited)
+        await store.refresh(reason: .manual)
+        #expect(store.tracked(parcel.id)?.parcel.status == .inTransit)
+        #expect(store.syncState(account.id).nextAllowedAt == testNow.addingTimeInterval(300))
+        harness.clock.advance(200)
+        #expect(await store.refresh(reason: .appOpened).skipped)
+        #expect(provider.sentCalls == 1)
+        provider.failSent(HTTPError.status(429, prefix: ""))
+        harness.clock.advance(100)
+        await store.refresh(reason: .appOpened)
+        #expect(store.syncState(account.id).nextAllowedAt == harness.clock.now.addingTimeInterval(600))
+        provider.setSent([])
+        harness.clock.advance(600)
+        await store.refresh(reason: .appOpened)
+        #expect(store.syncState(account.id).nextAllowedAt == nil)
+    }
+
+    @Test func manualLimitPausesOnlyThatCarrierAcrossNumbers() async throws {
+        let limited = FakeTracker(.dpd)
+        let other = FakeTracker(.ups)
+        let harness = Harness(trackers: [limited, other])
+        let store = harness.makeStore()
+        let first = try store.addManualParcel(carrier: .dpd, number: "0000123456789U")
+        let second = try store.addManualParcel(carrier: .dpd, number: "0000123456788U")
+        let third = try store.addManualParcel(carrier: .ups, number: "1Z999AA10123456784")
+        limited.fail(HTTPError.status(429, prefix: ""))
+        await store.refreshManualParcel(first)
+        await store.refreshManualParcel(second)
+        await store.refreshManualParcel(third)
+        #expect(limited.calls == 1)
+        #expect(other.calls == 1)
+        harness.clock.advance(300)
+        limited.fail(nil)
+        await store.refreshManualParcel(second)
+        #expect(limited.calls == 2)
+    }
+
     @Test func manualParcelLifecycle() async throws {
         let tracker = FakeTracker(.dpd)
         let harness = Harness(trackers: [tracker])

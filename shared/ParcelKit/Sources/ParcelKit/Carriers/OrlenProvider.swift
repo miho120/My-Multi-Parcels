@@ -115,7 +115,7 @@ public struct OrlenProvider: SMSLoginProvider {
         return try await context.fetchingDetails(items, limit: Self.detailConcurrency, parse: {
             Self.parcel(from: $0, accountPhone: phone)
         }) { item in
-            await self.mergingDetail(into: item, shipmentsPath: shipmentsPath, context)
+            try await self.mergingDetail(into: item, shipmentsPath: shipmentsPath, context)
         }
     }
 
@@ -128,11 +128,11 @@ public struct OrlenProvider: SMSLoginProvider {
     /// Dociąga historię paczki: lista zostawia `events` puste, ma je dopiero odpowiedź szczegółów.
     /// Paczek z archiwum nie odpytujemy, a nieudane pobranie zostawia pozycję z listy.
     private func mergingDetail(into item: JSONValue, shipmentsPath: String,
-                               _ context: ProviderContext) async -> JSONValue? {
-        guard item["archiveshipment"].bool != true,
-              let id = item["id"].int,
-              let response = try? await send("GET", "\(shipmentsPath)/\(id)", context),
-              response.isSuccess,
+                               _ context: ProviderContext) async throws -> JSONValue? {
+        guard item["archiveshipment"].bool != true, let id = item["id"].int else { return nil }
+        let response = try await send("GET", "\(shipmentsPath)/\(id)", context)
+        if response.status == 429 { throw CarrierError.rateLimited }
+        guard response.isSuccess,
               let detail = Self.shipmentObject(in: response.jsonOrNull),
               detail["barcode"].text == item["barcode"].text else { return nil }
         return item.merging(detail)
@@ -194,6 +194,7 @@ public struct OrlenProvider: SMSLoginProvider {
             ("client_secret", String(decoding: secretData, as: UTF8.self)),
             ("scope", scope),
         ]))
+        if response.status == 429 { throw CarrierError.rateLimited }
         let json = try response.requireSuccess().json()
         guard let token = json["access_token"].text else {
             throw CarrierError.unexpectedResponse(L("brak tokenu aplikacji ORLEN Paczka"))

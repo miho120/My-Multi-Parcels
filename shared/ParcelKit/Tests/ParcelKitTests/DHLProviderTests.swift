@@ -493,10 +493,11 @@ private func date(_ text: String) -> Date? {
         }
     }
 
-    @Test func stillUnauthorizedAfterRenewalNeedsLogin() async throws {
+    @Test(arguments: ["fresh-jwt", "stale-jwt"])
+    func stillUnauthorizedAfterRenewalNeedsLogin(renewedToken: String) async throws {
         let transport = FakeTransport()
         transport.on("POST", "list/incoming/active/1", status: 401)
-        transport.on("GET", "auth/refresh", body: #"{"token":"fresh-jwt"}"#)
+        transport.on("GET", "auth/refresh", body: Self.renewed(renewedToken))
         let context = makeContext(transport, secrets: AccountSecrets(accessToken: "stale-jwt", deviceID: "dev-1"), usesCookies: true)
         let error = await #expect(throws: CarrierError.self) {
             try await provider.fetchParcels(context)
@@ -574,18 +575,26 @@ private func date(_ text: String) -> Date? {
         #expect(stored.extra["renewAfter"] == nil)
     }
 
-    @Test func interruptedEarlyRefreshIsTriedAgainNextTime() async throws {
+    @Test func rateLimitedEarlyRefreshStopsBeforeTheListAndPreservesLogin() async throws {
         let transport = FakeTransport()
         let current = makeJWT(["exp": 1_800_000_600])
         Self.guardList(transport, accepting: current)
         transport.on("GET", "auth/refresh", status: 429)
         let context = makeContext(transport, secrets: Self.liveSecrets(current, renewAfter: "1799999900"), usesCookies: true)
 
-        _ = try await provider.fetchParcels(context)
-        _ = try await provider.fetchParcels(context)
-
-        #expect(transport.requests.map(endpoint) == [Self.refreshPath, Self.listPath, Self.refreshPath, Self.listPath])
+        await #expect(throws: CarrierError.rateLimited) { try await provider.fetchParcels(context) }
+        #expect(transport.requests.map(endpoint) == [Self.refreshPath])
+        #expect(await context.secrets.value.accessToken == current)
         #expect(await context.secrets.value.extra["renewAfter"] == "1799999900")
+    }
+
+    @Test func rateLimitedDetailStopsTheAccount() async throws {
+        let transport = FakeTransport()
+        transport.on("POST", Self.listPath, body: #"{"shipments":[{"shipmentNumber":"JD0001","status":"TT_MAG"}]}"#)
+        transport.on("POST", "v2/details/JD0001", status: 429)
+        let context = makeContext(transport, secrets: AccountSecrets(accessToken: "jwt-1", deviceID: "dev-1"), usesCookies: true)
+        await #expect(throws: CarrierError.rateLimited) { try await provider.fetchParcels(context) }
+        #expect(transport.requests.map(endpoint) == [Self.listPath, "user/shipment/v2/details/JD0001"])
     }
 
     @Test func followsPagesAndMergesDetailsOverListItems() async throws {

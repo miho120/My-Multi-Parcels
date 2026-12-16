@@ -227,13 +227,10 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
 
     /// Odnawia token pojedynczym lotem: równoległe wywołania, które dostały 401, czekają na to samo zadanie.
     private func renew(_ context: ProviderContext, staleToken: String) async throws {
-        for _ in 0..<2 {
+        try await context.secrets.singleFlight {
+            // Serwer może zwrócić ten sam token. Każde 401 uruchamia najwyżej jedno odnowienie.
             guard await context.secrets.value.accessToken == staleToken else { return }
-            try await context.secrets.singleFlight {
-                // Ktoś mógł odnowić token, zanim to zadanie ruszyło.
-                guard await context.secrets.value.accessToken == staleToken else { return }
-                try await self.performRenewal(context, staleToken: staleToken)
-            }
+            try await self.performRenewal(context, staleToken: staleToken)
         }
     }
 
@@ -283,9 +280,9 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
     }
 
     /// Odnawia token z wyprzedzeniem, gdy minęło 80 % czasu jego życia — tak jak strona. Dzięki temu sesja
-    /// sprawdzana regularnie nie zależy od ratunkowego `auth/recover`. Niepowodzenie niczego nie psuje:
-    /// obecny token nadal działa, a po HTTP 401 odnowienie ruszy pełną ścieżką.
-    private func renewEarlyIfDue(_ context: ProviderContext) async {
+    /// sprawdzana regularnie nie zależy od ratunkowego `auth/recover`. Przy HTTP 429 przerywamy
+    /// sprawdzanie konta, by odczekać przed kolejną próbą.
+    private func renewEarlyIfDue(_ context: ProviderContext) async throws {
         let secrets = await context.secrets.value
         let now = context.now()
         guard let token = secrets.accessToken?.nilIfBlank, let expiry = secrets.expiresAt, expiry > now,
@@ -294,8 +291,10 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
         let refreshed: Bool
         do {
             refreshed = try await refreshSession(context, token: token)
+        } catch CarrierError.rateLimited {
+            throw CarrierError.rateLimited
         } catch {
-            // Brak sieci albo limit żądań: następne sprawdzenie spróbuje jeszcze raz.
+            // Przerwa w połączeniu. Obecny token może nadal działać.
             return
         }
         if !refreshed {
@@ -325,7 +324,7 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
 
     private func fetchList(tab: String, _ context: ProviderContext) async throws -> [Parcel] {
         await restoreCookies(context)
-        await renewEarlyIfDue(context)
+        try await renewEarlyIfDue(context)
 
         var shipments: [JSONValue] = []
         var seen = Set<String>()
@@ -375,6 +374,7 @@ public struct DHLProvider: SMSLoginProvider, SentParcelsProvider {
         let response = try await authorized(context) { token in
             try Self.request("POST", "user/shipment/v2/details/\(FormEncoding.escape(number))\(suffix)", body: [:], token: token)
         }
+        if response.status == 429 { throw CarrierError.rateLimited }
         guard response.isSuccess, let detail = Self.detailObject(in: response.jsonOrNull, number: number),
               detail.object?.isEmpty == false else { return nil }
         return item.merging(detail)
@@ -641,7 +641,7 @@ extension DHLProvider: RemoteOpenProvider {
 
     public func openCompartment(number: String, fix: DeviceFix, _ context: ProviderContext) async throws -> RemoteOpening {
         await restoreCookies(context)
-        await renewEarlyIfDue(context)
+        try await renewEarlyIfDue(context)
         let body: JSONValue = [
             "accuracy": .double(fix.accuracy),
             "latitude": .double(fix.location.latitude),

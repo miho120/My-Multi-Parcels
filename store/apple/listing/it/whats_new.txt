@@ -1,4 +1,4 @@
 - Controlla la scadenza prevista per il ritiro al punto. La stima di consegna tiene conto dell’ora di spedizione, dei fine settimana e dei festivi.
-- Abbiamo migliorato l’accesso e l’uscita da GLS. I filtri si nascondono mentre scorri. La mappa UPS mostra l’ultima scansione anche a destinazione.
+- Disconnessione da GLS corretta e meno sessioni doppie. Scorrendo nascondi i filtri. La mappa UPS mostra l’ultima scansione anche a destinazione.
 - Scansiona il codice a barre sull’etichetta, controlla il destinatario e segna il pacco come ritirato.
 - Se il corriere fornisce il numero, puoi chiamare l’autista direttamente dalla notifica.

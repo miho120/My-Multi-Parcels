@@ -346,6 +346,20 @@ import Testing
         }
     }
 
+    @Test(arguments: [false, true])
+    func rateLimitDuringDetailOrTokenRenewalStopsTheAccount(renewal: Bool) async throws {
+        let transport = FakeTransport()
+        transport.on("GET", Self.shipmentsPath, body: #"[{"id":1,"barcode":"AAA","statusid":"Sent"}]"#)
+        transport.on("GET", Self.shipmentsPath + "/1", status: renewal ? 401 : 429)
+        transport.on("POST", Self.tokenHost, status: 429)
+        let context = makeContext(transport, secrets: Self.secrets(appToken: "cached-token"))
+
+        await #expect(throws: CarrierError.rateLimited) { try await provider.fetchParcels(context) }
+        #expect(transport.requests(containing: Self.shipmentsPath).count == 2)
+        #expect(transport.requests(containing: Self.tokenHost).count == (renewal ? 1 : 0))
+        #expect(await context.secrets.value.extra["appToken"] == "cached-token")
+    }
+
     @Test func marksParcelsSentFromAccountAsOutgoing() async throws {
         let transport = FakeTransport()
 

@@ -1,4 +1,4 @@
 - Se den forventede frist for afhentning i pakkeshoppen. Leveringsdatoen tager højde for indleveringstidspunkt, weekender og helligdage.
-- Vi har forbedret login og logout hos GLS. Filtrene skjules, når du ruller. UPS-kortet viser også den seneste scanning i modtagerens by.
+- Vi har rettet GLS-logout og opretter færre sessioner. Filtrene skjules, når du ruller. UPS-kortet viser også sidste scanning i modtagerens by.
 - Scan stregkoden på etiketten, se, hvem pakken er til, og markér den som afhentet.
 - Hvis transportøren oplyser nummeret, kan du ringe til buddet direkte fra notifikationen.
