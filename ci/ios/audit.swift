@@ -14,7 +14,9 @@ final class ParcelScrollTests: XCTestCase {
         let tab = elements.matching(NSPredicate(format: "label == %@", "Odbierane")).firstMatch
         let row = elements.matching(NSPredicate(format: "label CONTAINS[c] %@", "Vinted")).firstMatch
         let search = app.searchFields.firstMatch
-        for item in [tab, row, search] {
+        // Powolny gest na wierszu paczki może otworzyć jego menu kontekstowe na iPadzie.
+        let group = app.buttons.matching(NSPredicate(format: "label == %@", "Wymaga uwagi")).firstMatch
+        for item in [tab, row, search, group] {
             XCTAssertTrue(item.waitForExistence(timeout: 20))
             XCTAssertTrue(item.isHittable)
         }
@@ -22,8 +24,8 @@ final class ParcelScrollTests: XCTestCase {
         let searchY = search.frame.midY
         let rowY = row.frame.midY
         let origin = app.coordinate(withNormalizedOffset: .zero)
-        let start = origin.withOffset(CGVector(dx: row.frame.midX, dy: rowY))
         for (index, distance) in [-104, 60, 32, 48].enumerated() {
+            let start = origin.withOffset(CGVector(dx: group.frame.midX, dy: group.frame.midY))
             let end = start.withOffset(CGVector(dx: 0, dy: CGFloat(distance)))
             start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.3)
             let shot = XCTAttachment(screenshot: app.screenshot())
