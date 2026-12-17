@@ -27,7 +27,7 @@ jobs:
       fail-fast: false
       matrix:
         device: ${{ fromJSON(github.event_name == 'push' && '["iPhone","iPad"]' || format('["{0}"]', inputs.device)) }}
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 30
     concurrency:
       group: ios-audit-${{ github.ref }}-${{ matrix.device }}
@@ -43,7 +43,7 @@ jobs:
           LOGOUT: ${{ contains(github.event.head_commit.message, '[ios-logout]') }}
           SCROLL: ${{ inputs.scroll || contains(github.event.head_commit.message, '[ios-scroll]') }}
         run: |
-          for version in 27.2 27.1 27.0; do
+          for version in 26.5 26.4 26.3 26.2 26.1 26.0; do
             candidate="/Applications/Xcode_${version}.app/Contents/Developer"
             if [ -d "$candidate" ]; then
               export DEVELOPER_DIR="$candidate"
