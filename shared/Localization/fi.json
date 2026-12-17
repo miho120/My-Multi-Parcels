@@ -1095,7 +1095,10 @@
     "Dodaj kod ze zdjęcia": "Lisää koodi kuvasta",
     "Wybierz zrzut ekranu z całym SMS-em z Pocztexu.": "Valitse kuvakaappaus, jossa näkyy koko Pocztex-tekstiviesti.",
     "Problem rozwiązany": "Ongelma ratkaistu",
-    "Cofnij rozwiązanie": "Kumoa merkintä"
+    "Cofnij rozwiązanie": "Kumoa merkintä",
+    "Pomysły i głosowanie": "Ideat ja äänestys",
+    "Bez logowania i podawania e-maila": "Et tarvitse kirjautumista tai sähköpostiosoitetta",
+    "Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.": "Julkaisut ovat julkisia. Älä lisää henkilötietoja, seurantakoodeja tai noutokoodeja."
   },
   "plurals": {
     "accounts": {

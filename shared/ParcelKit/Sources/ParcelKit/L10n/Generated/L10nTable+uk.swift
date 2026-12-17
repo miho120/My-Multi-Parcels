@@ -124,6 +124,8 @@ Bez automatycznego śledzenia
 Без автоматичного відстеження
 Bez grupowania
 Без групування
+Bez logowania i podawania e-maila
+Без входу й адреси електронної пошти
 Bez numeru
 Без номера
 Bez przypisania
@@ -1108,6 +1110,8 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Показники останніх запитів HTTP і звітів iOS залишаються на пристрої. Їх можна скопіювати без подробиць журналу.
 Pomiń
 Пропустити
+Pomysły i głosowanie
+Ідеї та голосування
 Postęp: %@
 Етап: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1658,6 +1662,8 @@ Wklej SMS z Pocztexu
 Вставити SMS від Pocztex
 Wklej cały SMS z kodem odbioru tej paczki.
 Вставте повний текст SMS із кодом отримання цієї посилки.
+Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
+Дописи загальнодоступні. Не вказуйте персональні дані, трек-номери й коди отримання.
 Wpisz kod z SMS-a
 Введіть код із SMS
 Wpisz numer przesyłki

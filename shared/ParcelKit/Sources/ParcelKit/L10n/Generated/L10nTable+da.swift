@@ -124,6 +124,8 @@ Bez automatycznego śledzenia
 Ingen automatisk sporing
 Bez grupowania
 Ingen gruppering
+Bez logowania i podawania e-maila
+Kræver hverken login eller e-mailadresse
 Bez numeru
 Uden nummer
 Bez przypisania
@@ -1108,6 +1110,8 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Målinger fra de seneste HTTP-anmodninger og iOS-rapporter bliver på din enhed. Du kan kopiere dem uden logoplysninger.
 Pomiń
 Spring over
+Pomysły i głosowanie
+Idéer og afstemning
 Postęp: %@
 Fremskridt: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1658,6 +1662,8 @@ Wklej SMS z Pocztexu
 Indsæt SMS fra Pocztex
 Wklej cały SMS z kodem odbioru tej paczki.
 Indsæt hele SMS’en med afhentningskoden til denne pakke.
+Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
+Opslag er offentlige. Undlad personoplysninger, pakkenumre og afhentningskoder.
 Wpisz kod z SMS-a
 Indtast SMS-koden
 Wpisz numer przesyłki

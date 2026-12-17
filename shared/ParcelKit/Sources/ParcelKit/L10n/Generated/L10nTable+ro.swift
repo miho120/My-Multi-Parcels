@@ -124,6 +124,8 @@ Bez automatycznego śledzenia
 Fără urmărire automată
 Bez grupowania
 Fără grupare
+Bez logowania i podawania e-maila
+Fără autentificare sau adresă de e-mail
 Bez numeru
 Fără număr
 Bez przypisania
@@ -1108,6 +1110,8 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Măsurătorile din cererile HTTP recente și din rapoartele iOS rămân pe dispozitivul tău. Le poți copia fără detaliile jurnalului.
 Pomiń
 Omiteți
+Pomysły i głosowanie
+Idei și voturi
 Postęp: %@
 Progres: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1658,6 +1662,8 @@ Wklej SMS z Pocztexu
 Lipiți SMS-ul de la Pocztex
 Wklej cały SMS z kodem odbioru tej paczki.
 Lipiți întregul SMS cu codul de ridicare pentru acest colet.
+Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
+Postările sunt publice. Nu includeți date personale, numere de urmărire sau coduri de ridicare.
 Wpisz kod z SMS-a
 Introduceți codul din SMS
 Wpisz numer przesyłki

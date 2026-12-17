@@ -1,4 +1,4 @@
 - Láthatod, mely InPost-csomagok vannak egy rekeszben. Nyitáskor emlékeztetünk, hány csomagot kell kivenned.
 - Válaszd ki a Pocztex SMS-éről készült képernyőképet, és az átvételi kódot a megfelelő csomaghoz adjuk.
-- A futár telefonszámát a csomag adatai között találod, ha a szállító megadta.
-- Javítottuk a lengyel betűk megjelenítését és a DPD csomagponton feladott csomagok állapotát.
+- A futár száma a csomag adatainál látható, ha elérhető. Javítottuk a lengyel betűk megjelenítését és a DPD-ponton feladott csomagok állapotát.
+- A beállításokban bejelentkezés nélkül javasolhatsz funkciókat és szavazhatsz az ötletekre.

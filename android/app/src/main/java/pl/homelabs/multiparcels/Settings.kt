@@ -7,6 +7,7 @@ import android.icu.text.MeasureFormat
 import android.icu.util.Measure
 import android.icu.util.MeasureUnit
 import android.net.Uri
+import android.os.Bundle
 import androidx.activity.compose.BackHandler
 import androidx.lifecycle.viewModelScope
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -15,6 +16,7 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.selection.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.*
 import androidx.compose.material.icons.filled.*
@@ -39,10 +41,19 @@ import org.json.JSONObject
 import java.text.DateFormat
 import java.util.*
 
-internal fun openUri(context: Context, url: String): Boolean = try {
-    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+internal fun openUri(context: Context, url: String, customTab: Boolean = false): Boolean = try {
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+    if (customTab) {
+        // A null Custom Tabs session requests an in-app tab. Other browsers handle the HTTPS link normally.
+        intent.putExtras(Bundle().apply { putBinder("android.support.customtabs.extra.SESSION", null) })
+    }
+    context.startActivity(intent)
     true
-} catch (_: ActivityNotFoundException) { false }
+} catch (_: ActivityNotFoundException) {
+    false
+} catch (_: SecurityException) {
+    false
+}
 
 @Composable
 internal fun Entry(title: String, subtitle: String = "", icon: ImageVector? = null,
@@ -173,6 +184,7 @@ fun SettingsScreen(vm: ParcelViewModel, wide: Boolean) {
                     }
                 }
             }
+            IdeaBoard(language)
             Group(t("Kontakt", "Contact")) {
                 Entry(t("Kontakt i opinie", "Contact and feedback"), "hello@home-labs.pl", Icons.Default.Email) {
                     try { context.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:hello@home-labs.pl"))) }
@@ -351,6 +363,31 @@ private fun PreferencePage(vm: ParcelViewModel, page: String) {
                 Entry(t("Pomoc", "Support")) { openUri(context, "${root}support.html#$locale") }
             }
         }
+    }
+}
+
+@Composable
+internal fun IdeaBoard(appLanguage: String) {
+    val context = LocalContext.current
+    val url = if (appLanguage == "pl") "https://homelabs.userjot.com/pl/feedback"
+        else "https://homelabs.userjot.com/feedback"
+    var unavailable by remember(url) { mutableStateOf(false) }
+    Group("UserJot") {
+        Entry(t("Pomysły i głosowanie", "Ideas and voting"),
+            t("Bez logowania i podawania e-maila", "No sign-in or email required"),
+            Icons.Default.Lightbulb, Modifier.testTag("ideaBoard")) {
+            unavailable = !openUri(context, url, customTab = true)
+        }
+        if (unavailable) {
+            SelectionContainer {
+                Text(t("Nie można otworzyć strony.", "Can’t open this page.") + "\n" + url,
+                    Modifier.padding(horizontal = 16.dp, vertical = 8.dp), color = MaterialTheme.colorScheme.error)
+            }
+        }
+        Text(t("Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.",
+            "Posts are public. Leave out personal details, tracking numbers and pickup codes."),
+            Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

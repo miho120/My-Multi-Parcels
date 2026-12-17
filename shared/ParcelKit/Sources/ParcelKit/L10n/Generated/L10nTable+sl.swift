@@ -124,6 +124,8 @@ Bez automatycznego śledzenia
 Brez samodejnega sledenja
 Bez grupowania
 Brez združevanja
+Bez logowania i podawania e-maila
+Brez prijave ali vnosa e-naslova
 Bez numeru
 Brez številke
 Bez przypisania
@@ -1108,6 +1110,8 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Meritve iz zadnjih zahtev HTTP in poročil sistema iOS ostanejo v napravi. Kopiraš jih lahko brez podrobnosti iz dnevnika.
 Pomiń
 Preskoči
+Pomysły i głosowanie
+Zamisli in glasovanje
 Postęp: %@
 Napredek: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1658,6 +1662,8 @@ Wklej SMS z Pocztexu
 Prilepi SMS ponudnika Pocztex
 Wklej cały SMS z kodem odbioru tej paczki.
 Prilepite celoten SMS s kodo za prevzem tega paketa.
+Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
+Objave so javne. Ne navajajte osebnih podatkov, sledilnih številk ali kod za prevzem.
 Wpisz kod z SMS-a
 Vnesite kodo iz SMS-a
 Wpisz numer przesyłki

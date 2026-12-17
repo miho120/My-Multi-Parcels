@@ -47,6 +47,7 @@ internal fun Release.icon(index: Int): ImageVector = when (icons.getOrNull(index
     "sync" -> Icons.Rounded.Sync
     "account" -> Icons.Rounded.AccountCircle
     "map" -> Icons.Rounded.Map
+    "idea" -> Icons.Rounded.Lightbulb
     else -> Icons.Rounded.Tune
 }
 

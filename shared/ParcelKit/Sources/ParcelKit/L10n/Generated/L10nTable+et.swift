@@ -124,6 +124,8 @@ Bez automatycznego śledzenia
 Automaatset jälgimist pole
 Bez grupowania
 Rühmitamata
+Bez logowania i podawania e-maila
+Sisselogimist ega e-posti aadressi pole vaja
 Bez numeru
 Numbrita
 Bez przypisania
@@ -1108,6 +1110,8 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Hiljutiste HTTP-päringute ja iOS-i aruannete mõõdikud jäävad sinu seadmesse. Saad need kopeerida ilma logi üksikasjadeta.
 Pomiń
 Jäta vahele
+Pomysły i głosowanie
+Ideed ja hääletamine
 Postęp: %@
 Edenemine: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1658,6 +1662,8 @@ Wklej SMS z Pocztexu
 Kleebi Pocztexi SMS
 Wklej cały SMS z kodem odbioru tej paczki.
 Kleebi siia kogu SMS selle paki uksekoodiga.
+Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
+Postitused on avalikud. Ära lisa isikuandmeid, jälgimisnumbreid ega uksekoode.
 Wpisz kod z SMS-a
 Sisesta SMS-iga saadud kood
 Wpisz numer przesyłki

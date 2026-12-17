@@ -1095,7 +1095,10 @@
     "Dodaj kod ze zdjęcia": "Add code from photo",
     "Wybierz zrzut ekranu z całym SMS-em z Pocztexu.": "Choose a screenshot showing the full SMS from Pocztex.",
     "Problem rozwiązany": "Issue resolved",
-    "Cofnij rozwiązanie": "Undo resolution"
+    "Cofnij rozwiązanie": "Undo resolution",
+    "Pomysły i głosowanie": "Ideas and voting",
+    "Bez logowania i podawania e-maila": "No sign-in or email required",
+    "Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.": "Posts are public. Leave out personal details, tracking numbers and pickup codes."
   },
   "plurals": {
     "accounts": {

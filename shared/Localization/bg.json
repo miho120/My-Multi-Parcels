@@ -1095,7 +1095,10 @@
     "Dodaj kod ze zdjęcia": "Добави код от снимка",
     "Wybierz zrzut ekranu z całym SMS-em z Pocztexu.": "Изберете екранна снимка с целия SMS от Pocztex.",
     "Problem rozwiązany": "Проблемът е решен",
-    "Cofnij rozwiązanie": "Отмени отбелязването"
+    "Cofnij rozwiązanie": "Отмени отбелязването",
+    "Pomysły i głosowanie": "Идеи и гласуване",
+    "Bez logowania i podawania e-maila": "Без вход и имейл адрес",
+    "Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.": "Публикациите са публични. Не включвайте лични данни, номера на пратки или кодове за получаване."
   },
   "plurals": {
     "accounts": {

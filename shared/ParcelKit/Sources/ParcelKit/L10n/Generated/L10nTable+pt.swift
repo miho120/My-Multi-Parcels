@@ -124,6 +124,8 @@ Bez automatycznego śledzenia
 Sem seguimento automático
 Bez grupowania
 Sem agrupamento
+Bez logowania i podawania e-maila
+Sem iniciar sessão nem indicar o e-mail
 Bez numeru
 Sem número
 Bez przypisania
@@ -1108,6 +1110,8 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 As métricas dos últimos pedidos HTTP e dos relatórios do iOS ficam no dispositivo. Podes copiá-las sem os detalhes do registo.
 Pomiń
 Ignorar
+Pomysły i głosowanie
+Ideias e votação
 Postęp: %@
 Progresso: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1658,6 +1662,8 @@ Wklej SMS z Pocztexu
 Colar SMS da Pocztex
 Wklej cały SMS z kodem odbioru tej paczki.
 Cole o SMS completo com o código de recolha desta encomenda.
+Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
+As publicações são públicas. Não inclua dados pessoais, números de seguimento nem códigos de recolha.
 Wpisz kod z SMS-a
 Introduza o código do SMS
 Wpisz numer przesyłki

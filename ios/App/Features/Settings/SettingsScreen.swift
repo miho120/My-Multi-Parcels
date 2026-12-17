@@ -1,3 +1,4 @@
+import SafariServices
 import SwiftUI
 import ParcelKit
 import ParcelAppCore
@@ -91,6 +92,7 @@ struct SettingsScreen: View {
     @Environment(AppSession.self) private var session
 
     @State private var showsPro = false
+    @State private var showsIdeas = false
     @State private var path: [SettingsPage] = []
 
     /// Strona pokazywana w prawej kolumnie układu szerokiego; bez wyboru — pierwsza ze spisu.
@@ -126,6 +128,9 @@ struct SettingsScreen: View {
         .sheet(isPresented: $showsPro) {
             ProPaywall()
         }
+        .sheet(isPresented: $showsIdeas) {
+            IdeasBoard().ignoresSafeArea()
+        }
         .onChange(of: router.demoPresentation, initial: true) { _, name in
             applyDemo(name)
         }
@@ -140,6 +145,23 @@ struct SettingsScreen: View {
             group(L("Aplikacja"), [.appearance, .language, .security, .numbers], isWide: isWide)
             group(L("Poza aplikacją"), [.widgets, .carPlay], isWide: isWide)
             group(L("Dane"), [.data, .apiKeys, .diagnostics], isWide: isWide)
+            Section {
+                Button {
+                    showsIdeas = true
+                } label: {
+                    SettingsMenuLabel(title: L("Pomysły i głosowanie"), symbol: "lightbulb",
+                                      summary: L("Bez logowania i podawania e-maila"))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("ideas-board")
+                .dsFormRow()
+            } header: {
+                DSSectionLabel(title: "UserJot")
+            } footer: {
+                Text(L("Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru."))
+            }
             Section {
                 ContactMenuRow()
                     .dsFormRow()
@@ -269,6 +291,16 @@ struct SettingsScreen: View {
             path = []
         }
     }
+}
+
+/// Zaczynamy od listy pomysłów. Formularz użytkownik otwiera już na tablicy.
+private struct IdeasBoard: UIViewControllerRepresentable {
+    func makeUIViewController(context: Context) -> SFSafariViewController {
+        let path = L10n.language == .pl ? "/pl/feedback" : "/feedback"
+        return SFSafariViewController(url: URL(string: "https://homelabs.userjot.com" + path)!)
+    }
+
+    func updateUIViewController(_ controller: SFSafariViewController, context: Context) {}
 }
 
 /// Kontakt nie jest podstroną. Gdy nie ma klienta poczty, można skopiować adres.

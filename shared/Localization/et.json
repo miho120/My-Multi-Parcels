@@ -1095,7 +1095,10 @@
     "Dodaj kod ze zdjęcia": "Lisa kood fotolt",
     "Wybierz zrzut ekranu z całym SMS-em z Pocztexu.": "Vali kuvatõmmis, millel on näha kogu SMS saatjalt Pocztex.",
     "Problem rozwiązany": "Probleem lahendatud",
-    "Cofnij rozwiązanie": "Võta märge tagasi"
+    "Cofnij rozwiązanie": "Võta märge tagasi",
+    "Pomysły i głosowanie": "Ideed ja hääletamine",
+    "Bez logowania i podawania e-maila": "Sisselogimist ega e-posti aadressi pole vaja",
+    "Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.": "Postitused on avalikud. Ära lisa isikuandmeid, jälgimisnumbreid ega uksekoode."
   },
   "plurals": {
     "accounts": {

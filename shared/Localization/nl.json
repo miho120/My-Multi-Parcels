@@ -1095,7 +1095,10 @@
     "Dodaj kod ze zdjęcia": "Voeg code toe vanuit een foto",
     "Wybierz zrzut ekranu z całym SMS-em z Pocztexu.": "Kies een schermafbeelding waarop het volledige SMS-bericht van Pocztex te zien is.",
     "Problem rozwiązany": "Probleem opgelost",
-    "Cofnij rozwiązanie": "Markeren als onopgelost"
+    "Cofnij rozwiązanie": "Markeren als onopgelost",
+    "Pomysły i głosowanie": "Ideeën en stemmen",
+    "Bez logowania i podawania e-maila": "Geen login of e-mailadres nodig",
+    "Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.": "Berichten zijn openbaar. Deel geen persoonsgegevens, trackingnummers of afhaalcodes."
   },
   "plurals": {
     "accounts": {

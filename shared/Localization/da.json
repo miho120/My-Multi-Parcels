@@ -1095,7 +1095,10 @@
     "Dodaj kod ze zdjęcia": "Tilføj kode fra et billede",
     "Wybierz zrzut ekranu z całym SMS-em z Pocztexu.": "Vælg et skærmbillede med hele SMS’en fra Pocztex.",
     "Problem rozwiązany": "Problem løst",
-    "Cofnij rozwiązanie": "Fortryd markering"
+    "Cofnij rozwiązanie": "Fortryd markering",
+    "Pomysły i głosowanie": "Idéer og afstemning",
+    "Bez logowania i podawania e-maila": "Kræver hverken login eller e-mailadresse",
+    "Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.": "Opslag er offentlige. Undlad personoplysninger, pakkenumre og afhentningskoder."
   },
   "plurals": {
     "accounts": {

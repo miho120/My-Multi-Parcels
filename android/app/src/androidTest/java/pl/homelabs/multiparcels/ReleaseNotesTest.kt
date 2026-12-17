@@ -31,10 +31,10 @@ class ReleaseNotesTest {
 
     @Test fun releaseIconsUseSystemSymbolsAndHandleMissingOrUnknownKeys() {
         val names = listOf("parcel", "scan", "recipient", "courier", "pickup", "reminder",
-            "sync", "account", "map", "improvement")
+            "sync", "account", "map", "idea", "improvement")
         val release = Release("1.0", names, names)
         assertEquals(names.size, names.indices.map { release.icon(it).name }.toSet().size)
-        assertEquals(release.icon(9), first.icon(0))
+        assertEquals(release.icon(names.lastIndex), first.icon(0))
         assertEquals(first.icon(0), first.copy(icons = listOf("unknown")).icon(0))
     }
 
