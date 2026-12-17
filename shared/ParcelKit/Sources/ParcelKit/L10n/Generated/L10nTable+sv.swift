@@ -124,6 +124,8 @@ Bez automatycznego śledzenia
 Ingen automatisk spårning
 Bez grupowania
 Ingen gruppering
+Bez logowania i podawania e-maila
+Ingen inloggning eller e-postadress behövs
 Bez numeru
 Utan nummer
 Bez przypisania
@@ -1108,6 +1110,8 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Mätvärden från de senaste HTTP-förfrågningarna och iOS-rapporterna stannar på din enhet. Du kan kopiera dem utan logginformation.
 Pomiń
 Hoppa över
+Pomysły i głosowanie
+Idéer och omröstning
 Postęp: %@
 Förlopp: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1164,6 +1168,8 @@ Prywatnie
 Privat
 Prywatny
 Privat
+Przeglądaj pomysły i głosuj
+Bläddra bland idéer och rösta
 Przejdź do logowania
 Gå till inloggningen
 Przejdź do paczek
@@ -1658,6 +1664,8 @@ Wklej SMS z Pocztexu
 Klistra in SMS från Pocztex
 Wklej cały SMS z kodem odbioru tej paczki.
 Klistra in hela SMS:et med hämtkoden för det här paketet.
+Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
+Inläggen är offentliga. Utelämna personuppgifter, spårningsnummer och hämtkoder.
 Wpisz kod z SMS-a
 Ange koden från SMS:et
 Wpisz numer przesyłki
@@ -1838,6 +1846,8 @@ Zapisz klucze
 Spara nycklar
 Zapisz kod QR
 Spara QR-kod
+Zaproponuj funkcję
+Föreslå en funktion
 Zareklamowana w automacie Paczkomat
 Reklamerat i en Paczkomat
 Zarządzaj subskrypcją
@@ -1878,6 +1888,8 @@ Zmień nazwę
 Byt namn
 Zobacz, jak to działa
 Se hur det fungerar
+Zobacz, nad czym pracujemy
+Se vad vi arbetar med
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Du loggas ut från alla transportörer. Det här går inte att ångra.
 Zostań przy wersji bezpłatnej

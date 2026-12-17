@@ -1095,7 +1095,13 @@
     "Dodaj kod ze zdjęcia": "Code aus Foto hinzufügen",
     "Wybierz zrzut ekranu z całym SMS-em z Pocztexu.": "Wähle einen Screenshot mit der vollständigen SMS von Pocztex.",
     "Problem rozwiązany": "Problem gelöst",
-    "Cofnij rozwiązanie": "Als ungelöst markieren"
+    "Cofnij rozwiązanie": "Als ungelöst markieren",
+    "Pomysły i głosowanie": "Ideen und Abstimmung",
+    "Zaproponuj funkcję": "Funktion vorschlagen",
+    "Bez logowania i podawania e-maila": "Ohne Anmeldung oder E-Mail-Adresse",
+    "Przeglądaj pomysły i głosuj": "Ideen ansehen und abstimmen",
+    "Zobacz, nad czym pracujemy": "Schau dir an, woran wir arbeiten",
+    "Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.": "Beiträge sind öffentlich. Lass persönliche Daten, Sendungsnummern und Abholcodes weg."
   },
   "plurals": {
     "accounts": {

@@ -1095,7 +1095,13 @@
     "Dodaj kod ze zdjęcia": "Додати код із фото",
     "Wybierz zrzut ekranu z całym SMS-em z Pocztexu.": "Виберіть знімок екрана з повним текстом SMS від Pocztex.",
     "Problem rozwiązany": "Проблему вирішено",
-    "Cofnij rozwiązanie": "Скасувати позначку"
+    "Cofnij rozwiązanie": "Скасувати позначку",
+    "Pomysły i głosowanie": "Ідеї та голосування",
+    "Zaproponuj funkcję": "Запропонувати функцію",
+    "Bez logowania i podawania e-maila": "Без входу й адреси електронної пошти",
+    "Przeglądaj pomysły i głosuj": "Переглянути ідеї та проголосувати",
+    "Zobacz, nad czym pracujemy": "Дізнатися, над чим ми працюємо",
+    "Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.": "Дописи загальнодоступні. Не вказуйте персональні дані, трек-номери й коди отримання."
   },
   "plurals": {
     "accounts": {

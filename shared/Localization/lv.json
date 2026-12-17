@@ -1095,7 +1095,13 @@
     "Dodaj kod ze zdjęcia": "Pievienot kodu no fotoattēla",
     "Wybierz zrzut ekranu z całym SMS-em z Pocztexu.": "Izvēlieties ekrānuzņēmumu, kurā redzama visa Pocztex SMS ziņa.",
     "Problem rozwiązany": "Problēma atrisināta",
-    "Cofnij rozwiązanie": "Atcelt atzīmi"
+    "Cofnij rozwiązanie": "Atcelt atzīmi",
+    "Pomysły i głosowanie": "Idejas un balsošana",
+    "Zaproponuj funkcję": "Ieteikt funkciju",
+    "Bez logowania i podawania e-maila": "Nav jāpiesakās vai jānorāda e-pasta adrese",
+    "Przeglądaj pomysły i głosuj": "Pārlūkot idejas un balsot",
+    "Zobacz, nad czym pracujemy": "Skatīt, pie kā strādājam",
+    "Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.": "Ieraksti ir publiski. Nenorādiet personas datus, sūtījumu numurus vai saņemšanas kodus."
   },
   "plurals": {
     "accounts": {

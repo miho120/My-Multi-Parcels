@@ -146,6 +146,7 @@ class WriterTests(unittest.TestCase):
             "Sprawdź postęp odświeżania kont.": "sync",
             "Połącz konta przewoźników.": "account",
             "Znajdź paczkę na mapie.": "map",
+            "Głosuj na pomysły bez logowania.": "idea",
             "Włącz tryb ciemny.": "improvement",
         }
         for text, icon in cases.items():

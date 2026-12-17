@@ -1,4 +1,4 @@
 - Consulta qué paquetes de InPost están en el mismo compartimento. Al abrirlo, te recordamos cuántos tienes que sacar.
 - Elige una captura de pantalla del SMS de Pocztex para añadir el código de recogida al paquete correspondiente.
-- Encontrarás el teléfono del repartidor en los detalles del paquete si lo facilita la empresa de transporte.
-- Corregimos los caracteres polacos y el estado de los paquetes depositados en un punto DPD para su envío.
+- Verás el teléfono del repartidor en los detalles si está disponible. Corregimos las letras polacas y el estado al dejar el paquete en un punto DPD.
+- En Ajustes puedes proponer funciones y votar por ideas sin iniciar sesión.

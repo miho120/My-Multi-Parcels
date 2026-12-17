@@ -124,6 +124,8 @@ Bez automatycznego śledzenia
 Sin seguimiento automático
 Bez grupowania
 Sin agrupar
+Bez logowania i podawania e-maila
+Sin iniciar sesión ni dar tu correo
 Bez numeru
 Sin número
 Bez przypisania
@@ -1108,6 +1110,8 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Las métricas de las últimas solicitudes HTTP y los informes de iOS se guardan en tu dispositivo. Puedes copiarlas sin los detalles del registro.
 Pomiń
 Omitir
+Pomysły i głosowanie
+Ideas y votaciones
 Postęp: %@
 Progreso: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1164,6 +1168,8 @@ Prywatnie
 Personales
 Prywatny
 Personal
+Przeglądaj pomysły i głosuj
+Ver ideas y votar
 Przejdź do logowania
 Ir al inicio de sesión
 Przejdź do paczek
@@ -1658,6 +1664,8 @@ Wklej SMS z Pocztexu
 Pegar SMS de Pocztex
 Wklej cały SMS z kodem odbioru tej paczki.
 Pega el SMS completo con el código de recogida de este paquete.
+Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
+Las publicaciones son públicas. No incluyas datos personales, números de seguimiento ni códigos de recogida.
 Wpisz kod z SMS-a
 Escribe el código del SMS
 Wpisz numer przesyłki
@@ -1838,6 +1846,8 @@ Zapisz klucze
 Guardar claves
 Zapisz kod QR
 Guardar código QR
+Zaproponuj funkcję
+Sugerir una función
 Zareklamowana w automacie Paczkomat
 Reclamación presentada en una taquilla Paczkomat
 Zarządzaj subskrypcją
@@ -1878,6 +1888,8 @@ Zmień nazwę
 Renombrar
 Zobacz, jak to działa
 Mira cómo funciona
+Zobacz, nad czym pracujemy
+Ver en qué estamos trabajando
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Se cerrará tu sesión en todos los transportistas. Esta acción no se puede deshacer.
 Zostań przy wersji bezpłatnej

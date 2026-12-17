@@ -1095,7 +1095,13 @@
     "Dodaj kod ze zdjęcia": "Añadir código desde una foto",
     "Wybierz zrzut ekranu z całym SMS-em z Pocztexu.": "Elige una captura de pantalla que muestre el SMS completo de Pocztex.",
     "Problem rozwiązany": "Problema resuelto",
-    "Cofnij rozwiązanie": "Marcar como pendiente"
+    "Cofnij rozwiązanie": "Marcar como pendiente",
+    "Pomysły i głosowanie": "Ideas y votaciones",
+    "Zaproponuj funkcję": "Sugerir una función",
+    "Bez logowania i podawania e-maila": "Sin iniciar sesión ni dar tu correo",
+    "Przeglądaj pomysły i głosuj": "Ver ideas y votar",
+    "Zobacz, nad czym pracujemy": "Ver en qué estamos trabajando",
+    "Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.": "Las publicaciones son públicas. No incluyas datos personales, números de seguimiento ni códigos de recogida."
   },
   "plurals": {
     "accounts": {

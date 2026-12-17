@@ -124,6 +124,8 @@ Bez automatycznego śledzenia
 Без автоматичного відстеження
 Bez grupowania
 Без групування
+Bez logowania i podawania e-maila
+Без входу й адреси електронної пошти
 Bez numeru
 Без номера
 Bez przypisania
@@ -1108,6 +1110,8 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Показники останніх запитів HTTP і звітів iOS залишаються на пристрої. Їх можна скопіювати без подробиць журналу.
 Pomiń
 Пропустити
+Pomysły i głosowanie
+Ідеї та голосування
 Postęp: %@
 Етап: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1164,6 +1168,8 @@ Prywatnie
 Особисті
 Prywatny
 Особистий
+Przeglądaj pomysły i głosuj
+Переглянути ідеї та проголосувати
 Przejdź do logowania
 Перейти до входу
 Przejdź do paczek
@@ -1658,6 +1664,8 @@ Wklej SMS z Pocztexu
 Вставити SMS від Pocztex
 Wklej cały SMS z kodem odbioru tej paczki.
 Вставте повний текст SMS із кодом отримання цієї посилки.
+Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
+Дописи загальнодоступні. Не вказуйте персональні дані, трек-номери й коди отримання.
 Wpisz kod z SMS-a
 Введіть код із SMS
 Wpisz numer przesyłki
@@ -1838,6 +1846,8 @@ Zapisz klucze
 Зберегти ключі
 Zapisz kod QR
 Зберегти QR-код
+Zaproponuj funkcję
+Запропонувати функцію
 Zareklamowana w automacie Paczkomat
 Подано рекламацію в поштоматі Paczkomat
 Zarządzaj subskrypcją
@@ -1878,6 +1888,8 @@ Zmień nazwę
 Перейменувати
 Zobacz, jak to działa
 Подивіться, як це працює
+Zobacz, nad czym pracujemy
+Дізнатися, над чим ми працюємо
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Ви вийдете з акаунтів усіх перевізників. Цю дію неможливо скасувати.
 Zostań przy wersji bezpłatnej

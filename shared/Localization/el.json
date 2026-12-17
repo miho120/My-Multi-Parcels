@@ -1095,7 +1095,13 @@
     "Dodaj kod ze zdjęcia": "Προσθήκη κωδικού από φωτογραφία",
     "Wybierz zrzut ekranu z całym SMS-em z Pocztexu.": "Επιλέξτε ένα στιγμιότυπο οθόνης με ολόκληρο το SMS από την Pocztex.",
     "Problem rozwiązany": "Το πρόβλημα λύθηκε",
-    "Cofnij rozwiązanie": "Αναίρεση επίλυσης"
+    "Cofnij rozwiązanie": "Αναίρεση επίλυσης",
+    "Pomysły i głosowanie": "Ιδέες και ψηφοφορία",
+    "Zaproponuj funkcję": "Προτείνετε μια λειτουργία",
+    "Bez logowania i podawania e-maila": "Χωρίς σύνδεση ή διεύθυνση email",
+    "Przeglądaj pomysły i głosuj": "Δείτε τις ιδέες και ψηφίστε",
+    "Zobacz, nad czym pracujemy": "Δείτε τι ετοιμάζουμε",
+    "Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.": "Οι αναρτήσεις είναι δημόσιες. Μην αναφέρετε προσωπικά στοιχεία, αριθμούς αποστολών ή κωδικούς παραλαβής."
   },
   "plurals": {
     "accounts": {

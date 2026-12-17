@@ -124,6 +124,8 @@ Bez automatycznego śledzenia
 Brez samodejnega sledenja
 Bez grupowania
 Brez združevanja
+Bez logowania i podawania e-maila
+Brez prijave ali vnosa e-naslova
 Bez numeru
 Brez številke
 Bez przypisania
@@ -1108,6 +1110,8 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Meritve iz zadnjih zahtev HTTP in poročil sistema iOS ostanejo v napravi. Kopiraš jih lahko brez podrobnosti iz dnevnika.
 Pomiń
 Preskoči
+Pomysły i głosowanie
+Zamisli in glasovanje
 Postęp: %@
 Napredek: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1164,6 +1168,8 @@ Prywatnie
 Zasebno
 Prywatny
 Zasebno
+Przeglądaj pomysły i głosuj
+Oglejte si zamisli in glasujte
 Przejdź do logowania
 Nadaljuj na prijavo
 Przejdź do paczek
@@ -1658,6 +1664,8 @@ Wklej SMS z Pocztexu
 Prilepi SMS ponudnika Pocztex
 Wklej cały SMS z kodem odbioru tej paczki.
 Prilepite celoten SMS s kodo za prevzem tega paketa.
+Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
+Objave so javne. Ne navajajte osebnih podatkov, sledilnih številk ali kod za prevzem.
 Wpisz kod z SMS-a
 Vnesite kodo iz SMS-a
 Wpisz numer przesyłki
@@ -1838,6 +1846,8 @@ Zapisz klucze
 Shrani ključe
 Zapisz kod QR
 Shrani kodo QR
+Zaproponuj funkcję
+Predlagajte funkcijo
 Zareklamowana w automacie Paczkomat
 Reklamirano v paketomatu Paczkomat
 Zarządzaj subskrypcją
@@ -1878,6 +1888,8 @@ Zmień nazwę
 Preimenuj
 Zobacz, jak to działa
 Oglejte si, kako deluje
+Zobacz, nad czym pracujemy
+Oglejte si, kaj pripravljamo
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Odjavljeni boste pri vseh prevoznikih. Tega dejanja ni mogoče razveljaviti.
 Zostań przy wersji bezpłatnej

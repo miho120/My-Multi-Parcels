@@ -124,6 +124,8 @@ Bez automatycznego śledzenia
 Fără urmărire automată
 Bez grupowania
 Fără grupare
+Bez logowania i podawania e-maila
+Fără autentificare sau adresă de e-mail
 Bez numeru
 Fără număr
 Bez przypisania
@@ -1108,6 +1110,8 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Măsurătorile din cererile HTTP recente și din rapoartele iOS rămân pe dispozitivul tău. Le poți copia fără detaliile jurnalului.
 Pomiń
 Omiteți
+Pomysły i głosowanie
+Idei și voturi
 Postęp: %@
 Progres: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1164,6 +1168,8 @@ Prywatnie
 Personale
 Prywatny
 Personal
+Przeglądaj pomysły i głosuj
+Explorați ideile și votați
 Przejdź do logowania
 Continuați la autentificare
 Przejdź do paczek
@@ -1658,6 +1664,8 @@ Wklej SMS z Pocztexu
 Lipiți SMS-ul de la Pocztex
 Wklej cały SMS z kodem odbioru tej paczki.
 Lipiți întregul SMS cu codul de ridicare pentru acest colet.
+Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
+Postările sunt publice. Nu includeți date personale, numere de urmărire sau coduri de ridicare.
 Wpisz kod z SMS-a
 Introduceți codul din SMS
 Wpisz numer przesyłki
@@ -1838,6 +1846,8 @@ Zapisz klucze
 Salvați cheile
 Zapisz kod QR
 Salvați codul QR
+Zaproponuj funkcję
+Propuneți o funcție
 Zareklamowana w automacie Paczkomat
 Reclamație depusă la lockerul Paczkomat
 Zarządzaj subskrypcją
@@ -1878,6 +1888,8 @@ Zmień nazwę
 Redenumiți
 Zobacz, jak to działa
 Vedeți cum funcționează
+Zobacz, nad czym pracujemy
+Vedeți la ce lucrăm
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Vă veți deconecta de la toți transportatorii. Această acțiune nu poate fi anulată.
 Zostań przy wersji bezpłatnej

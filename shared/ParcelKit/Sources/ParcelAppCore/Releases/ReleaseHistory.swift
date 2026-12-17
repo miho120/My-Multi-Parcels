@@ -6,7 +6,7 @@ public enum ReleasePlatform: String, Sendable {
 
 /// Wspólny temat punktu. Każda platforma wyświetla własny symbol systemowy.
 public enum ReleaseIcon: String, Sendable, Hashable {
-    case parcel, scan, recipient, courier, pickup, reminder, sync, account, map, improvement
+    case parcel, scan, recipient, courier, pickup, reminder, sync, account, map, idea, improvement
 }
 
 public struct AppRelease: Identifiable, Hashable, Sendable {

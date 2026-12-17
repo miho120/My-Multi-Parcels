@@ -126,6 +126,10 @@ i przypomina o paczkach przy punktach odbioru oraz w pierwszym zapisanym miejscu
   Blokady aplikacji w samouczku nie ma — włącza się ją w *Ustawienia → Blokada aplikacji*.
 - **Ustawienia w kategoriach**: powiadomienia, przypomnienia o miejscu, lista paczek, sprawdzanie, wygląd,
   język i kraj, blokada, zakładka Konta, CarPlay, dane i iCloud, o aplikacji.
+- **Ustawienia → Pomysły i głosowanie** otwiera [formularz propozycji](https://homelabs.userjot.com/feedback/features?openFeedback=true),
+  [tablicę do głosowania](https://homelabs.userjot.com/feedback) lub [plan rozwoju](https://homelabs.userjot.com/roadmap).
+  UserJot pozwala dodawać pomysły i głosować bez konta. Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
+  Dopiero po wybraniu jednej z opcji aplikacja otwiera adres w przeglądarce bez dołączania danych paczek.
 - **Kontakt i opinie** w ustawieniach otwiera wiadomość do [hello@home-labs.pl](mailto:hello@home-labs.pl).
   Jeśli nie masz aplikacji pocztowej, możesz skopiować adres.
 - **Oceń aplikację** w ustawieniach otwiera App Store. Aplikacja sama prosi o ocenę najwyżej raz na instalację,

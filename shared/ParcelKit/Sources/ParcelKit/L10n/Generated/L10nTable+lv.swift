@@ -124,6 +124,8 @@ Bez automatycznego śledzenia
 Bez automātiskas izsekošanas
 Bez grupowania
 Bez grupēšanas
+Bez logowania i podawania e-maila
+Nav jāpiesakās vai jānorāda e-pasta adrese
 Bez numeru
 Bez numura
 Bez przypisania
@@ -1108,6 +1110,8 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Pēdējo HTTP pieprasījumu un iOS pārskatu mērījumi paliek tavā ierīcē. Vari tos kopēt bez žurnāla datiem.
 Pomiń
 Izlaist
+Pomysły i głosowanie
+Idejas un balsošana
 Postęp: %@
 Norise: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1164,6 +1168,8 @@ Prywatnie
 Personīgie
 Prywatny
 Privātais
+Przeglądaj pomysły i głosuj
+Pārlūkot idejas un balsot
 Przejdź do logowania
 Pāriet uz pierakstīšanos
 Przejdź do paczek
@@ -1658,6 +1664,8 @@ Wklej SMS z Pocztexu
 Ielīmēt Pocztex SMS
 Wklej cały SMS z kodem odbioru tej paczki.
 Ielīmējiet visu SMS ar šīs pakas saņemšanas kodu.
+Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
+Ieraksti ir publiski. Nenorādiet personas datus, sūtījumu numurus vai saņemšanas kodus.
 Wpisz kod z SMS-a
 Ievadiet kodu no SMS
 Wpisz numer przesyłki
@@ -1838,6 +1846,8 @@ Zapisz klucze
 Saglabāt atslēgas
 Zapisz kod QR
 Saglabāt QR kodu
+Zaproponuj funkcję
+Ieteikt funkciju
 Zareklamowana w automacie Paczkomat
 Reklamācija pieteikta Paczkomat pakomātā
 Zarządzaj subskrypcją
@@ -1878,6 +1888,8 @@ Zmień nazwę
 Pārdēvēt
 Zobacz, jak to działa
 Apskatiet, kā tas darbojas
+Zobacz, nad czym pracujemy
+Skatīt, pie kā strādājam
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Notiks izrakstīšanās no visiem pārvadātājiem. Šo darbību nevar atsaukt.
 Zostań przy wersji bezpłatnej

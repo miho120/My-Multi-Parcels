@@ -124,6 +124,8 @@ Bez automatycznego śledzenia
 Geen automatische tracking
 Bez grupowania
 Geen groepering
+Bez logowania i podawania e-maila
+Geen login of e-mailadres nodig
 Bez numeru
 Zonder nummer
 Bez przypisania
@@ -1108,6 +1110,8 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Meetgegevens van recente HTTP-verzoeken en iOS-rapporten blijven op je apparaat. Je kunt ze zonder de logboekdetails kopiëren.
 Pomiń
 Sla over
+Pomysły i głosowanie
+Ideeën en stemmen
 Postęp: %@
 Voortgang: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1164,6 +1168,8 @@ Prywatnie
 Privé
 Prywatny
 Privé
+Przeglądaj pomysły i głosuj
+Ideeën bekijken en stemmen
 Przejdź do logowania
 Verder naar inloggen
 Przejdź do paczek
@@ -1658,6 +1664,8 @@ Wklej SMS z Pocztexu
 SMS van Pocztex plakken
 Wklej cały SMS z kodem odbioru tej paczki.
 Plak de volledige SMS met de afhaalcode voor dit pakket.
+Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
+Berichten zijn openbaar. Deel geen persoonsgegevens, trackingnummers of afhaalcodes.
 Wpisz kod z SMS-a
 Voer de sms-code in
 Wpisz numer przesyłki
@@ -1838,6 +1846,8 @@ Zapisz klucze
 Bewaar sleutels
 Zapisz kod QR
 Bewaar QR-code
+Zaproponuj funkcję
+Functie voorstellen
 Zareklamowana w automacie Paczkomat
 Klacht ingediend bij Paczkomat-automaat
 Zarządzaj subskrypcją
@@ -1878,6 +1888,8 @@ Zmień nazwę
 Wijzig naam
 Zobacz, jak to działa
 Bekijk hoe het werkt
+Zobacz, nad czym pracujemy
+Bekijk waar we aan werken
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Je wordt uitgelogd bij alle vervoerders. Dit kan niet ongedaan worden gemaakt.
 Zostań przy wersji bezpłatnej

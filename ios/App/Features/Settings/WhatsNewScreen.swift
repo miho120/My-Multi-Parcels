@@ -14,6 +14,7 @@ private extension ReleaseIcon {
         case .sync: "arrow.triangle.2.circlepath"
         case .account: "person.crop.circle"
         case .map: "map"
+        case .idea: "lightbulb"
         case .improvement: "slider.horizontal.3"
         }
     }

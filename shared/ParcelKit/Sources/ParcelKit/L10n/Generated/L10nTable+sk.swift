@@ -124,6 +124,8 @@ Bez automatycznego śledzenia
 Bez automatického sledovania
 Bez grupowania
 Bez zoskupenia
+Bez logowania i podawania e-maila
+Bez prihlásenia a zadávania e-mailu
 Bez numeru
 Bez čísla
 Bez przypisania
@@ -1108,6 +1110,8 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Merania z posledných požiadaviek HTTP a hlásení iOS zostávajú v zariadení. Môžeš ich skopírovať bez podrobností z denníka.
 Pomiń
 Preskočiť
+Pomysły i głosowanie
+Nápady a hlasovanie
 Postęp: %@
 Priebeh: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1164,6 +1168,8 @@ Prywatnie
 Súkromne
 Prywatny
 Súkromné
+Przeglądaj pomysły i głosuj
+Prezrieť si nápady a hlasovať
 Przejdź do logowania
 Prejsť na prihlásenie
 Przejdź do paczek
@@ -1658,6 +1664,8 @@ Wklej SMS z Pocztexu
 Vložiť SMS od Pocztexu
 Wklej cały SMS z kodem odbioru tej paczki.
 Vložte celú SMS s výdajným kódom pre túto zásielku.
+Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
+Príspevky sú verejné. Neuvádzajte osobné údaje, čísla zásielok ani výdajné kódy.
 Wpisz kod z SMS-a
 Zadajte kód z SMS
 Wpisz numer przesyłki
@@ -1838,6 +1846,8 @@ Zapisz klucze
 Uložiť kľúče
 Zapisz kod QR
 Uložiť QR kód
+Zaproponuj funkcję
+Navrhnúť funkciu
 Zareklamowana w automacie Paczkomat
 Reklamovaná v balíkomate Paczkomat
 Zarządzaj subskrypcją
@@ -1878,6 +1888,8 @@ Zmień nazwę
 Premenovať
 Zobacz, jak to działa
 Pozrite sa, ako to funguje
+Zobacz, nad czym pracujemy
+Pozrieť sa, na čom pracujeme
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Odhlásime vás od všetkých dopravcov. Túto akciu nemožno vrátiť späť.
 Zostań przy wersji bezpłatnej

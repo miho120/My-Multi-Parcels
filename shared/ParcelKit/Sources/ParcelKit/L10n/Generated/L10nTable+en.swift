@@ -124,6 +124,8 @@ Bez automatycznego śledzenia
 No automatic tracking
 Bez grupowania
 No grouping
+Bez logowania i podawania e-maila
+No sign-in or email required
 Bez numeru
 No number
 Bez przypisania
@@ -1108,6 +1110,8 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Metrics from recent HTTP requests and iOS reports stay on your device. You can copy them without the log details.
 Pomiń
 Skip
+Pomysły i głosowanie
+Ideas and voting
 Postęp: %@
 Progress: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1164,6 +1168,8 @@ Prywatnie
 Personal
 Prywatny
 Personal
+Przeglądaj pomysły i głosuj
+Browse ideas and vote
 Przejdź do logowania
 Continue to sign in
 Przejdź do paczek
@@ -1658,6 +1664,8 @@ Wklej SMS z Pocztexu
 Paste Pocztex SMS
 Wklej cały SMS z kodem odbioru tej paczki.
 Paste the full SMS with the pickup code for this parcel.
+Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
+Posts are public. Leave out personal details, tracking numbers and pickup codes.
 Wpisz kod z SMS-a
 Enter the SMS code
 Wpisz numer przesyłki
@@ -1838,6 +1846,8 @@ Zapisz klucze
 Save keys
 Zapisz kod QR
 Save QR code
+Zaproponuj funkcję
+Suggest a feature
 Zareklamowana w automacie Paczkomat
 Complaint filed at a Paczkomat locker
 Zarządzaj subskrypcją
@@ -1878,6 +1888,8 @@ Zmień nazwę
 Rename
 Zobacz, jak to działa
 See how it works
+Zobacz, nad czym pracujemy
+See what we’re working on
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 You’ll be logged out of all carriers. This can’t be undone.
 Zostań przy wersji bezpłatnej

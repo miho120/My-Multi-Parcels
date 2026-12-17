@@ -1,0 +1,128 @@
+{
+  "icons": [
+    "idea",
+    "courier",
+    "improvement"
+  ],
+  "notes": {
+    "bg": [
+      "В настройките можете да предлагате функции и да гласувате за идеи, без да влизате в профил.",
+      "Ако превозвачът предостави телефона на куриера, ще го намерите в данните за пратката.",
+      "Поправихме изписването на полските букви и статуса на пратките, предадени в пункт на DPD."
+    ],
+    "cs": [
+      "V nastavení můžete bez přihlášení navrhovat funkce a hlasovat o nápadech.",
+      "Pokud dopravce poskytne telefonní číslo kurýra, najdete ho v detailu zásilky.",
+      "Opravili jsme zobrazení polských znaků a stav zásilek podaných na výdejním místě DPD."
+    ],
+    "da": [
+      "I indstillingerne kan du foreslå funktioner og stemme på idéer uden at logge ind.",
+      "Du finder buddets telefonnummer under pakkens detaljer, hvis transportøren har oplyst det.",
+      "Vi har rettet visningen af polske tegn og status for pakker indleveret i en DPD-pakkeshop."
+    ],
+    "de": [
+      "In den Einstellungen kannst du ohne Anmeldung Funktionen vorschlagen und über Ideen abstimmen.",
+      "Die Telefonnummer des Kuriers steht in den Paketdetails, wenn der Paketdienst sie angibt.",
+      "Wir haben die Anzeige polnischer Zeichen und den Status von Paketen korrigiert, die in einem DPD-Paketshop abgegeben wurden."
+    ],
+    "el": [
+      "Στις ρυθμίσεις μπορείτε να προτείνετε λειτουργίες και να ψηφίσετε ιδέες χωρίς σύνδεση.",
+      "Θα βρείτε τον αριθμό τηλεφώνου του διανομέα στα στοιχεία του δέματος, αν τον παρέχει η μεταφορική.",
+      "Διορθώσαμε την εμφάνιση των πολωνικών χαρακτήρων και την κατάσταση των δεμάτων που κατατέθηκαν σε σημείο της DPD."
+    ],
+    "en": [
+      "In Settings, suggest features and vote on ideas without signing in.",
+      "You’ll find the courier’s phone number in the parcel details when the carrier provides it.",
+      "We fixed how Polish characters appear and how we show the status of parcels dropped off at a DPD point."
+    ],
+    "es": [
+      "En Ajustes puedes proponer funciones y votar por ideas sin iniciar sesión.",
+      "Encontrarás el teléfono del repartidor en los detalles del paquete si lo facilita la empresa de transporte.",
+      "Corregimos los caracteres polacos y el estado de los paquetes depositados en un punto DPD para su envío."
+    ],
+    "et": [
+      "Seadetes saad sisse logimata pakkuda uusi funktsioone ja hääletada ideede poolt.",
+      "Kulleri telefoninumbri leiad paki andmetest, kui vedaja on selle edastanud.",
+      "Parandasime poola tähtede kuvamist ja DPD pakipunktis saatmiseks üle antud pakkide olekut."
+    ],
+    "fi": [
+      "Asetuksissa voit ehdottaa toimintoja ja äänestää ideoita kirjautumatta.",
+      "Löydät kuriirin puhelinnumeron paketin tiedoista, jos kuljetusyhtiö on ilmoittanut sen.",
+      "Korjasimme puolan kielen merkkien näkymisen ja DPD-palvelupisteeseen lähetettäväksi jätettyjen pakettien tilan."
+    ],
+    "fr": [
+      "Dans les réglages, proposez des fonctions et votez pour des idées sans vous connecter.",
+      "Le numéro de téléphone du livreur figure dans les détails du colis si le transporteur le fournit.",
+      "Nous avons corrigé l’affichage des caractères polonais et le statut des colis déposés en point relais DPD pour expédition."
+    ],
+    "hr": [
+      "U postavkama možete predlagati funkcije i glasati za ideje bez prijave.",
+      "Telefonski broj dostavljača pronaći ćete u detaljima paketa ako ga prijevoznik navede.",
+      "Ispravili smo prikaz poljskih slova i status paketa predanih na slanje na lokaciji DPD-a."
+    ],
+    "hu": [
+      "A beállításokban bejelentkezés nélkül javasolhatsz funkciókat és szavazhatsz az ötletekre.",
+      "A futár telefonszámát a csomag adatai között találod, ha a szállító megadta.",
+      "Javítottuk a lengyel betűk megjelenítését és a DPD csomagponton feladott csomagok állapotát."
+    ],
+    "it": [
+      "Nelle impostazioni puoi proporre funzioni e votare le idee senza accedere.",
+      "Trovi il numero di telefono del corriere nei dettagli del pacco, se fornito dalla società di spedizioni.",
+      "Abbiamo corretto la visualizzazione dei caratteri polacchi e lo stato dei pacchi consegnati a un punto DPD per la spedizione."
+    ],
+    "lt": [
+      "Nustatymuose galite siūlyti funkcijas ir balsuoti už idėjas neprisijungę.",
+      "Kurjerio telefono numerį rasite siuntos informacijoje, jei vežėjas jį nurodė.",
+      "Pataisėme lenkiškų raidžių rodymą ir DPD punkte siųsti paliktų siuntų būseną."
+    ],
+    "lv": [
+      "Iestatījumos vari ieteikt funkcijas un balsot par idejām bez pierakstīšanās.",
+      "Kurjera tālruņa numuru atradīsi pakas informācijā, ja pārvadātājs to ir norādījis.",
+      "Izlabojām poļu valodas burtu attēlojumu un DPD punktā nosūtīšanai nodoto paku statusu."
+    ],
+    "nl": [
+      "In de instellingen kun je zonder in te loggen functies voorstellen en op ideeën stemmen.",
+      "Je vindt het telefoonnummer van de bezorger bij de pakketgegevens als de vervoerder het doorgeeft.",
+      "We hebben de weergave van Poolse tekens en de status van pakketten die bij een DPD-punt zijn afgegeven voor verzending gecorrigeerd."
+    ],
+    "pl": [
+      "W ustawieniach możesz proponować funkcje i głosować na pomysły bez logowania.",
+      "Jeśli przewoźnik udostępni numer telefonu kuriera, znajdziesz go w szczegółach paczki.",
+      "Poprawiliśmy wyświetlanie polskich znaków i status paczek nadanych w punkcie DPD."
+    ],
+    "pt": [
+      "Nas definições pode sugerir funcionalidades e votar em ideias sem iniciar sessão.",
+      "Encontra o número de telefone do estafeta nos detalhes da encomenda, se a transportadora o fornecer.",
+      "Corrigimos a apresentação dos caracteres polacos e o estado das encomendas entregues num ponto DPD para envio."
+    ],
+    "ro": [
+      "În setări poți propune funcții și vota idei fără să te autentifici.",
+      "Găsești numărul de telefon al curierului în detaliile coletului, dacă îl oferă firma de curierat.",
+      "Am corectat afișarea caracterelor poloneze și starea coletelor predate pentru expediere într-un punct DPD."
+    ],
+    "sk": [
+      "V nastaveniach môžete bez prihlásenia navrhovať funkcie a hlasovať za nápady.",
+      "Ak dopravca poskytne telefónne číslo kuriéra, nájdete ho v podrobnostiach zásielky.",
+      "Opravili sme zobrazovanie poľských znakov a stav zásielok podaných na výdajnom mieste DPD."
+    ],
+    "sl": [
+      "V nastavitvah lahko brez prijave predlagate funkcije in glasujete za zamisli.",
+      "Telefonsko številko kurirja najdete v podrobnostih paketa, če jo prevoznik posreduje.",
+      "Popravili smo prikaz poljskih črk in stanje paketov, oddanih na točki DPD za pošiljanje."
+    ],
+    "sv": [
+      "I inställningarna kan du föreslå funktioner och rösta på idéer utan att logga in.",
+      "Du hittar budets telefonnummer i paketuppgifterna om transportören har angett det.",
+      "Vi har rättat visningen av polska tecken och statusen för paket som lämnats in på ett DPD-ombud."
+    ],
+    "uk": [
+      "У налаштуваннях можна пропонувати функції та голосувати за ідеї без входу в обліковий запис.",
+      "Якщо перевізник надав номер телефону кур’єра, ви знайдете його в деталях посилки.",
+      "Ми виправили відображення польських літер і статус посилок, відправлених із пункту DPD."
+    ]
+  },
+  "platforms": [
+    "android"
+  ],
+  "version": "1.0.2"
+}

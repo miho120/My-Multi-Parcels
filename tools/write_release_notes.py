@@ -39,6 +39,7 @@ BAD_NOTE = re.compile(
 # Ikonę proponujemy raz na podstawie tekstu polskiego. Przy przeglądzie PR
 # można ją zmienić w JSON dla wszystkich języków jednocześnie.
 ICON_RULES = {
+    "idea": r"\b(?:pomysl|glosuj|glosow|zaproponuj funkcj|userjot)",
     "scan": r"\b(?:ze)?skan|\bqr\b|kod\w* kreskow",
     "courier": r"\bkurier|\b(?:za)?dzwon",
     "recipient": r"\b(?:odbiorc|adresat)|dla kogo",

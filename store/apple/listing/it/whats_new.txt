@@ -1,4 +1,4 @@
 - Vedi quali pacchi InPost sono nello stesso scomparto. Quando lo apri, ti ricordiamo quanti pacchi ritirare.
 - Scegli uno screenshot dell’SMS di Pocztex per aggiungere il codice di ritiro al pacco giusto.
-- Trovi il numero di telefono del corriere nei dettagli del pacco, se fornito dalla società di spedizioni.
-- Abbiamo corretto la visualizzazione dei caratteri polacchi e lo stato dei pacchi consegnati a un punto DPD per la spedizione.
+- Nei dettagli trovi il numero del corriere, se disponibile. Abbiamo corretto i caratteri polacchi e lo stato dei pacchi spediti da un punto DPD.
+- Nelle impostazioni puoi proporre funzioni e votare le idee senza accedere.

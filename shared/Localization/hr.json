@@ -1095,7 +1095,13 @@
     "Dodaj kod ze zdjęcia": "Dodaj kôd s fotografije",
     "Wybierz zrzut ekranu z całym SMS-em z Pocztexu.": "Odaberite snimku zaslona s cijelim SMS-om tvrtke Pocztex.",
     "Problem rozwiązany": "Problem riješen",
-    "Cofnij rozwiązanie": "Poništi oznaku"
+    "Cofnij rozwiązanie": "Poništi oznaku",
+    "Pomysły i głosowanie": "Ideje i glasanje",
+    "Zaproponuj funkcję": "Predložite značajku",
+    "Bez logowania i podawania e-maila": "Bez prijave i unosa e-adrese",
+    "Przeglądaj pomysły i głosuj": "Pregledajte ideje i glasajte",
+    "Zobacz, nad czym pracujemy": "Pogledajte na čemu radimo",
+    "Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.": "Objave su javne. Ne navodite osobne podatke, brojeve pošiljaka ni kodove za preuzimanje."
   },
   "plurals": {
     "accounts": {

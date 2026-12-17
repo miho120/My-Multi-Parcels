@@ -1,4 +1,4 @@
 - Apskati, kuras InPost pakas atrodas vienā nodalījumā. Kad to atvērsi, atgādināsim, cik paku jāizņem.
 - Izvēlies Pocztex īsziņas ekrānuzņēmumu, lai pievienotu saņemšanas kodu pareizajai pakai.
-- Kurjera tālruņa numuru atradīsi pakas informācijā, ja pārvadātājs to ir norādījis.
-- Izlabojām poļu valodas burtu attēlojumu un DPD punktā nosūtīšanai nodoto paku statusu.
+- Ja kurjera numurs ir pieejams, to redzēsi pakas datos. Izlabojām poļu burtu attēlojumu un DPD punktā nosūtīto paku statusu.
+- Iestatījumos vari ieteikt funkcijas un balsot par idejām bez pierakstīšanās.

@@ -124,6 +124,8 @@ Bez automatycznego śledzenia
 Ingen automatisk sporing
 Bez grupowania
 Ingen gruppering
+Bez logowania i podawania e-maila
+Kræver hverken login eller e-mailadresse
 Bez numeru
 Uden nummer
 Bez przypisania
@@ -1108,6 +1110,8 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Målinger fra de seneste HTTP-anmodninger og iOS-rapporter bliver på din enhed. Du kan kopiere dem uden logoplysninger.
 Pomiń
 Spring over
+Pomysły i głosowanie
+Idéer og afstemning
 Postęp: %@
 Fremskridt: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1164,6 +1168,8 @@ Prywatnie
 Privat
 Prywatny
 Privat
+Przeglądaj pomysły i głosuj
+Se idéer og stem
 Przejdź do logowania
 Gå til login
 Przejdź do paczek
@@ -1658,6 +1664,8 @@ Wklej SMS z Pocztexu
 Indsæt SMS fra Pocztex
 Wklej cały SMS z kodem odbioru tej paczki.
 Indsæt hele SMS’en med afhentningskoden til denne pakke.
+Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
+Opslag er offentlige. Undlad personoplysninger, pakkenumre og afhentningskoder.
 Wpisz kod z SMS-a
 Indtast SMS-koden
 Wpisz numer przesyłki
@@ -1838,6 +1846,8 @@ Zapisz klucze
 Gem nøgler
 Zapisz kod QR
 Gem QR-kode
+Zaproponuj funkcję
+Foreslå en funktion
 Zareklamowana w automacie Paczkomat
 Reklamation oprettet ved Paczkomat
 Zarządzaj subskrypcją
@@ -1878,6 +1888,8 @@ Zmień nazwę
 Omdøb
 Zobacz, jak to działa
 Se, hvordan det virker
+Zobacz, nad czym pracujemy
+Se, hvad vi arbejder på
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Du bliver logget ud hos alle transportører. Handlingen kan ikke fortrydes.
 Zostań przy wersji bezpłatnej

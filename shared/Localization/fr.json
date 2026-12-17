@@ -1095,7 +1095,13 @@
     "Dodaj kod ze zdjęcia": "Ajouter un code depuis une photo",
     "Wybierz zrzut ekranu z całym SMS-em z Pocztexu.": "Choisissez une capture d’écran où le SMS de Pocztex est visible en entier.",
     "Problem rozwiązany": "Problème résolu",
-    "Cofnij rozwiązanie": "Annuler la résolution"
+    "Cofnij rozwiązanie": "Annuler la résolution",
+    "Pomysły i głosowanie": "Idées et votes",
+    "Zaproponuj funkcję": "Proposer une fonctionnalité",
+    "Bez logowania i podawania e-maila": "Sans connexion ni adresse e-mail",
+    "Przeglądaj pomysły i głosuj": "Parcourir les idées et voter",
+    "Zobacz, nad czym pracujemy": "Voir ce que nous préparons",
+    "Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.": "Les publications sont publiques. Ne partagez ni données personnelles, ni numéros de suivi, ni codes de retrait."
   },
   "plurals": {
     "accounts": {

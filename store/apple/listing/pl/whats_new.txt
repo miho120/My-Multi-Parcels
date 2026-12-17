@@ -1,4 +1,4 @@
 - Zobacz, które paczki InPost czekają w jednej skrytce. Przy otwieraniu przypomnimy Ci, ile paczek wyjąć.
 - Wybierz zrzut ekranu z SMS-em od Pocztexu, a aplikacja dopisze kod odbioru do właściwej paczki.
-- Jeśli przewoźnik udostępni numer telefonu kuriera, znajdziesz go w szczegółach paczki.
-- Poprawiliśmy wyświetlanie polskich znaków i status paczek nadanych w punkcie DPD.
+- W szczegółach paczki zobaczysz numer kuriera, jeśli jest dostępny. Poprawiliśmy polskie znaki i status paczek nadanych w punkcie DPD.
+- W ustawieniach możesz proponować funkcje i głosować na pomysły bez logowania.

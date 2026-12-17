@@ -1,4 +1,4 @@
 - Bekijk welke InPost-pakketten in hetzelfde vak liggen. Als je het opent, zie je hoeveel pakketten je eruit moet halen.
 - Kies een schermafbeelding van het sms-bericht van Pocztex om de afhaalcode aan het juiste pakket toe te voegen.
-- Je vindt het telefoonnummer van de bezorger bij de pakketgegevens als de vervoerder het doorgeeft.
-- We hebben de weergave van Poolse tekens en de status van pakketten die bij een DPD-punt zijn afgegeven voor verzending gecorrigeerd.
+- Je ziet het nummer van de bezorger bij de pakketgegevens als het bekend is. Poolse tekens en de status bij afgifte op een DPD-punt kloppen weer.
+- In de instellingen kun je zonder in te loggen functies voorstellen en op ideeën stemmen.

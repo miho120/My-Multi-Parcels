@@ -7,6 +7,7 @@ import android.icu.text.MeasureFormat
 import android.icu.util.Measure
 import android.icu.util.MeasureUnit
 import android.net.Uri
+import android.os.Bundle
 import androidx.activity.compose.BackHandler
 import androidx.lifecycle.viewModelScope
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -15,6 +16,7 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.selection.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.*
 import androidx.compose.material.icons.filled.*
@@ -39,10 +41,19 @@ import org.json.JSONObject
 import java.text.DateFormat
 import java.util.*
 
-internal fun openUri(context: Context, url: String): Boolean = try {
-    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+internal fun openUri(context: Context, url: String, customTab: Boolean = false): Boolean = try {
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+    if (customTab) {
+        // A null Custom Tabs session requests an in-app tab. Other browsers handle the HTTPS link normally.
+        intent.putExtras(Bundle().apply { putBinder("android.support.customtabs.extra.SESSION", null) })
+    }
+    context.startActivity(intent)
     true
-} catch (_: ActivityNotFoundException) { false }
+} catch (_: ActivityNotFoundException) {
+    false
+} catch (_: SecurityException) {
+    false
+}
 
 @Composable
 internal fun Entry(title: String, subtitle: String = "", icon: ImageVector? = null,
@@ -142,6 +153,7 @@ fun SettingsScreen(vm: ParcelViewModel, wide: Boolean) {
         "api" to (Icons.Default.Key to t("Śledzenie po numerze", "Track by number")),
         "data" to (Icons.Default.Storage to t("Dane", "Data")),
         "log" to (Icons.Default.MonitorHeart to t("Dziennik synchronizacji", "Sync log")),
+        "ideas" to (Icons.Default.Lightbulb to t("Pomysły i głosowanie", "Ideas and voting")),
         "whatsNew" to (Icons.Default.NewReleases to t("Co nowego", "What’s new")),
         "about" to (Icons.Default.Info to t("O aplikacji", "About"))
     )
@@ -158,7 +170,8 @@ fun SettingsScreen(vm: ParcelViewModel, wide: Boolean) {
                 "notifications" to if (s.optBoolean("notificationsEnabled")) t("Włączone", "On") else t("Wyłączone", "Off"),
                 "places" to vm.snapshot.objects("places").joinToString { it.optString("name") },
                 "sync" to t("co %s min", "every %s min").format(s.optInt("foregroundRefreshMinutes")),
-                "language" to Locale.forLanguageTag(language).getDisplayLanguage(Locale.forLanguageTag(language))
+                "language" to Locale.forLanguageTag(language).getDisplayLanguage(Locale.forLanguageTag(language)),
+                "ideas" to "UserJot"
             )
             listOf(t("Paczki", "Parcels") to sections.keys.take(4),
                 t("Aplikacja", "App") to sections.keys.drop(4).take(4),
@@ -339,6 +352,7 @@ private fun PreferencePage(vm: ParcelViewModel, page: String) {
                     }
                 }
             }
+            "ideas" -> IdeaOptions()
             "whatsNew" -> ReleaseHistory(vm)
             "about" -> {
                 Text("Multi Parcels  ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", Modifier.padding(16.dp))
@@ -350,6 +364,39 @@ private fun PreferencePage(vm: ParcelViewModel, page: String) {
                 Entry(t("Warunki korzystania", "Terms of use")) { openUri(context, "${root}terms.html#$locale") }
                 Entry(t("Pomoc", "Support")) { openUri(context, "${root}support.html#$locale") }
             }
+        }
+    }
+}
+
+@Composable
+internal fun IdeaOptions() {
+    IdeaLink("ideaSubmit", "/feedback/features?openFeedback=true", Icons.Default.Lightbulb,
+        t("Zaproponuj funkcję", "Suggest a feature"),
+        t("Bez logowania i podawania e-maila", "No sign-in or email required"))
+    HorizontalDivider(Modifier.padding(start = 56.dp), thickness = .5.dp)
+    IdeaLink("ideaBoard", "/feedback", Icons.Default.ThumbUp,
+        t("Przeglądaj pomysły i głosuj", "Browse ideas and vote"))
+    HorizontalDivider(Modifier.padding(start = 56.dp), thickness = .5.dp)
+    IdeaLink("ideaRoadmap", "/roadmap", Icons.Default.RocketLaunch,
+        t("Zobacz, nad czym pracujemy", "See what we’re working on"))
+    Text("UserJot · " + t("Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.",
+        "Posts are public. Leave out personal details, tracking numbers and pickup codes."),
+        Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp),
+        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun IdeaLink(tag: String, path: String, icon: ImageVector, title: String, subtitle: String = "") {
+    val context = LocalContext.current
+    val url = "https://homelabs.userjot.com$path"
+    var unavailable by remember { mutableStateOf(false) }
+    Entry(title, subtitle, icon, Modifier.testTag(tag)) {
+        unavailable = !openUri(context, url, customTab = true)
+    }
+    if (unavailable) {
+        SelectionContainer {
+            Text(t("Nie można otworzyć strony.", "Can’t open this page.") + "\n" + url,
+                Modifier.padding(horizontal = 16.dp, vertical = 8.dp), color = MaterialTheme.colorScheme.error)
         }
     }
 }

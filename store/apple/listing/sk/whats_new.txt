@@ -1,4 +1,4 @@
 - Uvidíte, ktoré zásielky InPost čakajú v tej istej priehradke. Po otvorení vám pripomenieme, koľko ich máte vybrať.
 - Vyberte snímku obrazovky so správou SMS od Pocztexu a aplikácia doplní kód na vyzdvihnutie k správnej zásielke.
-- Ak dopravca poskytne telefónne číslo kuriéra, nájdete ho v podrobnostiach zásielky.
-- Opravili sme zobrazovanie poľských znakov a stav zásielok podaných na výdajnom mieste DPD.
+- V podrobnostiach zásielky nájdete číslo kuriéra, ak je dostupné. Opravili sme poľské znaky a stav zásielok podaných na výdajnom mieste DPD.
+- V nastaveniach môžete bez prihlásenia navrhovať funkcie a hlasovať za nápady.

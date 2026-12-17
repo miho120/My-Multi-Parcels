@@ -17,6 +17,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
     case data
     case apiKeys
     case diagnostics
+    case ideas
     case whatsNew
     case about
 
@@ -35,6 +36,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
         case .data: return L("Dane i iCloud")
         case .apiKeys: return L("Śledzenie po numerze")
         case .diagnostics: return L("Dziennik synchronizacji")
+        case .ideas: return L("Pomysły i głosowanie")
         case .whatsNew: return L("Co nowego")
         case .about: return L("O aplikacji")
         }
@@ -55,6 +57,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
         case .data: return "icloud"
         case .apiKeys: return "key.horizontal"
         case .diagnostics: return "stethoscope"
+        case .ideas: return "lightbulb"
         case .whatsNew: return "sparkles"
         case .about: return "info.circle"
         }
@@ -74,6 +77,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
         case "settings-numbers": return .numbers
         case "settings-carplay": return .carPlay
         case "settings-data": return .data
+        case "settings-ideas": return .ideas
         case "settings-whats-new": return .whatsNew
         case "settings-about": return .about
         case "api-keys": return .apiKeys
@@ -141,6 +145,7 @@ struct SettingsScreen: View {
             group(L("Poza aplikacją"), [.widgets, .carPlay], isWide: isWide)
             group(L("Dane"), [.data, .apiKeys, .diagnostics], isWide: isWide)
             Section {
+                menuRow(.ideas, isWide: isWide)
                 ContactMenuRow()
                     .dsFormRow()
                 ReviewMenuRow()
@@ -203,6 +208,7 @@ struct SettingsScreen: View {
         case .data: DataSettingsPage()
         case .apiKeys: APIKeysScreen()
         case .diagnostics: DiagnosticsScreen()
+        case .ideas: FeatureIdeasPage()
         case .whatsNew:
             WhatsNewScreen(releases: session.updates.history.all)
                 .onAppear { session.updates.markRead() }
@@ -249,6 +255,8 @@ struct SettingsScreen: View {
             return L("Klucze API — opcjonalnie")
         case .diagnostics:
             return L("Konta, połączenia, ostatnie żądania")
+        case .ideas:
+            return L("Bez logowania i podawania e-maila")
         case .whatsNew:
             return L("Wersja") + " " + BuildInfo.marketingVersion
         case .about:

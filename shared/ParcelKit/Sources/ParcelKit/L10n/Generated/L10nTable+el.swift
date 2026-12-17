@@ -124,6 +124,8 @@ Bez automatycznego śledzenia
 Χωρίς αυτόματη παρακολούθηση
 Bez grupowania
 Χωρίς ομαδοποίηση
+Bez logowania i podawania e-maila
+Χωρίς σύνδεση ή διεύθυνση email
 Bez numeru
 Χωρίς αριθμό
 Bez przypisania
@@ -1108,6 +1110,8 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Οι μετρήσεις από τα πρόσφατα αιτήματα HTTP και τις αναφορές iOS παραμένουν στη συσκευή σου. Μπορείς να τις αντιγράψεις χωρίς τις λεπτομέρειες του αρχείου καταγραφής.
 Pomiń
 Παράλειψη
+Pomysły i głosowanie
+Ιδέες και ψηφοφορία
 Postęp: %@
 Πρόοδος: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1164,6 +1168,8 @@ Prywatnie
 Προσωπικές
 Prywatny
 Προσωπικό
+Przeglądaj pomysły i głosuj
+Δείτε τις ιδέες και ψηφίστε
 Przejdź do logowania
 Μετάβαση στη σύνδεση
 Przejdź do paczek
@@ -1658,6 +1664,8 @@ Wklej SMS z Pocztexu
 Επικόλληση SMS από Pocztex
 Wklej cały SMS z kodem odbioru tej paczki.
 Επικολλήστε ολόκληρο το SMS με τον κωδικό παραλαβής για αυτό το δέμα.
+Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
+Οι αναρτήσεις είναι δημόσιες. Μην αναφέρετε προσωπικά στοιχεία, αριθμούς αποστολών ή κωδικούς παραλαβής.
 Wpisz kod z SMS-a
 Εισαγάγετε τον κωδικό SMS
 Wpisz numer przesyłki
@@ -1838,6 +1846,8 @@ Zapisz klucze
 Αποθήκευση κλειδιών
 Zapisz kod QR
 Αποθήκευση κωδικού QR
+Zaproponuj funkcję
+Προτείνετε μια λειτουργία
 Zareklamowana w automacie Paczkomat
 Υποβλήθηκε παράπονο στο locker Paczkomat
 Zarządzaj subskrypcją
@@ -1878,6 +1888,8 @@ Zmień nazwę
 Μετονομασία
 Zobacz, jak to działa
 Δείτε πώς λειτουργεί
+Zobacz, nad czym pracujemy
+Δείτε τι ετοιμάζουμε
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Θα αποσυνδεθείτε από όλους τους μεταφορείς. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.
 Zostań przy wersji bezpłatnej

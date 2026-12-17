@@ -124,6 +124,8 @@ Bez automatycznego śledzenia
 Nessun tracciamento automatico
 Bez grupowania
 Non raggruppare
+Bez logowania i podawania e-maila
+Non servono accesso o indirizzo email
 Bez numeru
 Senza numero
 Bez przypisania
@@ -1108,6 +1110,8 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Le metriche delle ultime richieste HTTP e dei resoconti iOS restano sul dispositivo. Puoi copiarle senza i dettagli del registro.
 Pomiń
 Salta
+Pomysły i głosowanie
+Idee e voti
 Postęp: %@
 Avanzamento: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1164,6 +1168,8 @@ Prywatnie
 Personali
 Prywatny
 Personale
+Przeglądaj pomysły i głosuj
+Sfoglia le idee e vota
 Przejdź do logowania
 Vai all’accesso
 Przejdź do paczek
@@ -1658,6 +1664,8 @@ Wklej SMS z Pocztexu
 Incolla SMS di Pocztex
 Wklej cały SMS z kodem odbioru tej paczki.
 Incolla tutto l’SMS con il codice di ritiro di questo pacco.
+Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
+I post sono pubblici. Non includere dati personali, numeri di tracciamento o codici di ritiro.
 Wpisz kod z SMS-a
 Inserisci il codice SMS
 Wpisz numer przesyłki
@@ -1838,6 +1846,8 @@ Zapisz klucze
 Salva chiavi
 Zapisz kod QR
 Salva codice QR
+Zaproponuj funkcję
+Suggerisci una funzione
 Zareklamowana w automacie Paczkomat
 Reclamo presentato al locker Paczkomat
 Zarządzaj subskrypcją
@@ -1878,6 +1888,8 @@ Zmień nazwę
 Rinomina
 Zobacz, jak to działa
 Guarda come funziona
+Zobacz, nad czym pracujemy
+Scopri a cosa stiamo lavorando
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Uscirai da tutti i corrieri. Questa azione non può essere annullata.
 Zostań przy wersji bezpłatnej

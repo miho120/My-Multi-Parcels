@@ -124,6 +124,8 @@ Bez automatycznego śledzenia
 Ei automaattista seurantaa
 Bez grupowania
 Ei ryhmittelyä
+Bez logowania i podawania e-maila
+Et tarvitse kirjautumista tai sähköpostiosoitetta
 Bez numeru
 Ei numeroa
 Bez przypisania
@@ -1108,6 +1110,8 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Viimeisimpien HTTP-pyyntöjen ja iOS-raporttien mittaustiedot pysyvät laitteessasi. Voit kopioida ne ilman lokitietoja.
 Pomiń
 Ohita
+Pomysły i głosowanie
+Ideat ja äänestys
 Postęp: %@
 Edistyminen: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1164,6 +1168,8 @@ Prywatnie
 Omat ostokset
 Prywatny
 Oma
+Przeglądaj pomysły i głosuj
+Selaa ideoita ja äänestä
 Przejdź do logowania
 Siirry kirjautumaan
 Przejdź do paczek
@@ -1658,6 +1664,8 @@ Wklej SMS z Pocztexu
 Sijoita Pocztexin SMS-viesti
 Wklej cały SMS z kodem odbioru tej paczki.
 Sijoita koko SMS-viesti, jossa on tämän paketin noutokoodi.
+Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
+Julkaisut ovat julkisia. Älä lisää henkilötietoja, seurantakoodeja tai noutokoodeja.
 Wpisz kod z SMS-a
 Kirjoita SMS-koodi
 Wpisz numer przesyłki
@@ -1838,6 +1846,8 @@ Zapisz klucze
 Tallenna avaimet
 Zapisz kod QR
 Tallenna QR-koodi
+Zaproponuj funkcję
+Ehdota ominaisuutta
 Zareklamowana w automacie Paczkomat
 Reklamoitu Paczkomat-automaatilla
 Zarządzaj subskrypcją
@@ -1878,6 +1888,8 @@ Zmień nazwę
 Nimeä uudelleen
 Zobacz, jak to działa
 Katso, miten se toimii
+Zobacz, nad czym pracujemy
+Katso, mitä kehitämme
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Sinut kirjataan ulos kaikkien kuljetusyhtiöiden tileiltä. Tätä toimintoa ei voi perua.
 Zostań przy wersji bezpłatnej

@@ -1,4 +1,4 @@
 - Preverite, kateri paketi InPost so v istem predalu. Ko ga odprete, vas spomnimo, koliko paketov je treba vzeti iz njega.
 - Izberite posnetek zaslona sporočila SMS podjetja Pocztex in kodo za prevzem bomo dodali pravemu paketu.
-- Telefonsko številko kurirja najdete v podrobnostih paketa, če jo prevoznik posreduje.
-- Popravili smo prikaz poljskih črk in stanje paketov, oddanih na točki DPD za pošiljanje.
+- V podrobnostih paketa vidite številko kurirja, če je na voljo. Popravili smo prikaz poljskih črk in stanje paketov, oddanih na točki DPD.
+- V nastavitvah lahko brez prijave predlagate funkcije in glasujete za zamisli.

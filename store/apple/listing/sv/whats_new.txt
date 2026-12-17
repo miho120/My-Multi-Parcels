@@ -1,4 +1,4 @@
 - Se vilka InPost-paket som ligger i samma fack. När du öppnar facket påminner vi dig om hur många paket du ska ta ut.
 - Välj en skärmbild av ett sms från Pocztex för att lägga till hämtningskoden för rätt paket.
-- Du hittar budets telefonnummer i paketuppgifterna om transportören har angett det.
-- Vi har rättat visningen av polska tecken och statusen för paket som lämnats in på ett DPD-ombud.
+- Du ser budets nummer i paketuppgifterna om det finns tillgängligt. Vi har rättat polska tecken och statusen för paket som lämnats in hos DPD-ombud.
+- I inställningarna kan du föreslå funktioner och rösta på idéer utan att logga in.

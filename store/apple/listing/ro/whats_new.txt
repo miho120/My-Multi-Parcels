@@ -1,4 +1,4 @@
 - Vezi ce colete InPost sunt în același compartiment. Când îl deschizi, îți amintim câte colete să scoți.
 - Alege o captură de ecran a SMS-ului de la Pocztex pentru a adăuga codul de ridicare la coletul potrivit.
-- Găsești numărul de telefon al curierului în detaliile coletului, dacă îl oferă firma de curierat.
-- Am corectat afișarea caracterelor poloneze și starea coletelor predate pentru expediere într-un punct DPD.
+- Vezi numărul curierului în detaliile coletului, dacă e disponibil. Am corectat literele poloneze și starea coletelor expediate dintr-un punct DPD.
+- În setări poți propune funcții și vota idei fără să te autentifici.

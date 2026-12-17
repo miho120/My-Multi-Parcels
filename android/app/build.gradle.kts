@@ -40,7 +40,7 @@ android {
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
         targetSdk = 36
         versionCode = System.getenv("ANDROID_VERSION_CODE")?.toInt() ?: 1
-        versionName = "1.0.1"
+        versionName = "1.0.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         val licenseKey = System.getenv("PLAY_LICENSE_KEY").orEmpty().filterNot { it.isWhitespace() }
         if (licenseKey.isNotEmpty()) {

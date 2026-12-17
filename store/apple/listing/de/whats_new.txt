@@ -1,4 +1,4 @@
 - Sieh nach, welche InPost-Pakete im selben Fach liegen. Beim Öffnen erinnern wir dich daran, wie viele du herausnehmen musst.
 - Wähle einen Screenshot der SMS von Pocztex aus, um den Abholcode dem passenden Paket zuzuordnen.
-- Die Telefonnummer des Kuriers steht in den Paketdetails, wenn der Paketdienst sie angibt.
-- Wir haben die Anzeige polnischer Zeichen und den Status von Paketen korrigiert, die in einem DPD-Paketshop abgegeben wurden.
+- In den Paketdetails siehst du die Nummer des Kuriers, falls verfügbar. Polnische Zeichen und den Status bei Abgabe im DPD-Shop haben wir korrigiert.
+- In den Einstellungen kannst du ohne Anmeldung Funktionen vorschlagen und über Ideen abstimmen.
