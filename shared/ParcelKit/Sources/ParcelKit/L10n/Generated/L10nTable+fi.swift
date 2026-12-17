@@ -1168,8 +1168,6 @@ Prywatnie
 Omat ostokset
 Prywatny
 Oma
-Przeglądaj pomysły i głosuj
-Selaa ideoita ja äänestä
 Przejdź do logowania
 Siirry kirjautumaan
 Przejdź do paczek
@@ -1846,8 +1844,6 @@ Zapisz klucze
 Tallenna avaimet
 Zapisz kod QR
 Tallenna QR-koodi
-Zaproponuj funkcję
-Ehdota ominaisuutta
 Zareklamowana w automacie Paczkomat
 Reklamoitu Paczkomat-automaatilla
 Zarządzaj subskrypcją
@@ -1888,8 +1884,6 @@ Zmień nazwę
 Nimeä uudelleen
 Zobacz, jak to działa
 Katso, miten se toimii
-Zobacz, nad czym pracujemy
-Katso, mitä kehitämme
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Sinut kirjataan ulos kaikkien kuljetusyhtiöiden tileiltä. Tätä toimintoa ei voi perua.
 Zostań przy wersji bezpłatnej

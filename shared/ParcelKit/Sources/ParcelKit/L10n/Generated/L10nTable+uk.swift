@@ -1168,8 +1168,6 @@ Prywatnie
 Особисті
 Prywatny
 Особистий
-Przeglądaj pomysły i głosuj
-Переглянути ідеї та проголосувати
 Przejdź do logowania
 Перейти до входу
 Przejdź do paczek
@@ -1846,8 +1844,6 @@ Zapisz klucze
 Зберегти ключі
 Zapisz kod QR
 Зберегти QR-код
-Zaproponuj funkcję
-Запропонувати функцію
 Zareklamowana w automacie Paczkomat
 Подано рекламацію в поштоматі Paczkomat
 Zarządzaj subskrypcją
@@ -1888,8 +1884,6 @@ Zmień nazwę
 Перейменувати
 Zobacz, jak to działa
 Подивіться, як це працює
-Zobacz, nad czym pracujemy
-Дізнатися, над чим ми працюємо
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Ви вийдете з акаунтів усіх перевізників. Цю дію неможливо скасувати.
 Zostań przy wersji bezpłatnej

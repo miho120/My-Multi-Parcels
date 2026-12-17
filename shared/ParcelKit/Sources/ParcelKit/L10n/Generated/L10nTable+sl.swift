@@ -1168,8 +1168,6 @@ Prywatnie
 Zasebno
 Prywatny
 Zasebno
-Przeglądaj pomysły i głosuj
-Oglejte si zamisli in glasujte
 Przejdź do logowania
 Nadaljuj na prijavo
 Przejdź do paczek
@@ -1846,8 +1844,6 @@ Zapisz klucze
 Shrani ključe
 Zapisz kod QR
 Shrani kodo QR
-Zaproponuj funkcję
-Predlagajte funkcijo
 Zareklamowana w automacie Paczkomat
 Reklamirano v paketomatu Paczkomat
 Zarządzaj subskrypcją
@@ -1888,8 +1884,6 @@ Zmień nazwę
 Preimenuj
 Zobacz, jak to działa
 Oglejte si, kako deluje
-Zobacz, nad czym pracujemy
-Oglejte si, kaj pripravljamo
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Odjavljeni boste pri vseh prevoznikih. Tega dejanja ni mogoče razveljaviti.
 Zostań przy wersji bezpłatnej

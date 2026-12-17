@@ -1168,8 +1168,6 @@ Prywatnie
 Magáncélú
 Prywatny
 Magán
-Przeglądaj pomysły i głosuj
-Ötletek böngészése és szavazás
 Przejdź do logowania
 Tovább a bejelentkezéshez
 Przejdź do paczek
@@ -1846,8 +1844,6 @@ Zapisz klucze
 Kulcsok mentése
 Zapisz kod QR
 QR-kód mentése
-Zaproponuj funkcję
-Funkció javaslata
 Zareklamowana w automacie Paczkomat
 Reklamáció bejelentve a Paczkomat automatánál
 Zarządzaj subskrypcją
@@ -1888,8 +1884,6 @@ Zmień nazwę
 Átnevezés
 Zobacz, jak to działa
 Nézze meg, hogyan működik
-Zobacz, nad czym pracujemy
-Nézze meg, min dolgozunk
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Az app minden futárcégnél kijelentkezteti Önt. Ez a művelet nem vonható vissza.
 Zostań przy wersji bezpłatnej

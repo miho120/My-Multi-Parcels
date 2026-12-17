@@ -8,6 +8,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.test.*
@@ -23,8 +24,9 @@ import org.junit.runner.RunWith
 class IdeaOptionsTest {
     @get:Rule val ui = createComposeRule()
 
-    @Test fun onlyExplicitTapsOpenTheRequestedPublicUrlWithoutPassingParcelData() {
+    @Test fun onlyExplicitTapsOpenTheLocalizedBoardWithoutPassingParcelData() {
         val launches = mutableListOf<Intent>()
+        val locale = mutableStateOf("pl")
         val context = object : ContextWrapper(InstrumentationRegistry.getInstrumentation().targetContext) {
             override fun startActivity(intent: Intent) {
                 launches.add(intent)
@@ -35,25 +37,29 @@ class IdeaOptionsTest {
             MaterialTheme {
                 CompositionLocalProvider(LocalContext provides context) {
                     Column(Modifier.verticalScroll(rememberScrollState())) {
-                        IdeaOptions()
+                        IdeaBoard(locale.value)
                     }
                 }
             }
         }
         ui.runOnIdle { assertTrue(launches.isEmpty()) }
-        val submit = "https://homelabs.userjot.com/feedback/features?openFeedback=true"
+        ui.onAllNodes(hasClickAction()).assertCountEquals(1)
+        val polish = "https://homelabs.userjot.com/pl/feedback"
+        val english = "https://homelabs.userjot.com/feedback"
         // A missing browser must leave a usable URL, and a successful retry must clear it.
-        ui.onNodeWithTag("ideaSubmit").performScrollTo().performClick()
-        ui.onNodeWithText(submit, substring = true).performScrollTo().assertIsDisplayed()
-        ui.onNodeWithTag("ideaSubmit").performScrollTo().performClick()
-        ui.onNodeWithText(submit, substring = true).assertDoesNotExist()
         ui.onNodeWithTag("ideaBoard").performScrollTo().performClick()
-        ui.onNodeWithTag("ideaRoadmap").performScrollTo().performClick()
+        ui.onNodeWithText(polish, substring = true).performScrollTo().assertIsDisplayed()
+        ui.onNodeWithTag("ideaBoard").performScrollTo().performClick()
+        ui.onNodeWithText(polish, substring = true).assertDoesNotExist()
+        for (code in listOf("en", "de")) {
+            ui.runOnIdle { locale.value = code }
+            ui.onNodeWithTag("ideaBoard").performScrollTo().performClick()
+        }
         ui.runOnIdle {
-            assertEquals(listOf(submit, submit, "https://homelabs.userjot.com/feedback",
-                "https://homelabs.userjot.com/roadmap"), launches.map { it.dataString })
+            assertEquals(listOf(polish, polish, english, english), launches.map { it.dataString })
             launches.forEach { intent ->
                 assertEquals(Intent.ACTION_VIEW, intent.action)
+                assertNull(intent.data?.query)
                 assertEquals(setOf("android.support.customtabs.extra.SESSION"), intent.extras?.keySet())
                 assertNull(intent.extras?.getBinder("android.support.customtabs.extra.SESSION"))
             }

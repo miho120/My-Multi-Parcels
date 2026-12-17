@@ -1168,8 +1168,6 @@ Prywatnie
 Pessoais
 Prywatny
 Pessoal
-Przeglądaj pomysły i głosuj
-Ver ideias e votar
 Przejdź do logowania
 Avançar para o início de sessão
 Przejdź do paczek
@@ -1846,8 +1844,6 @@ Zapisz klucze
 Guardar chaves
 Zapisz kod QR
 Guardar código QR
-Zaproponuj funkcję
-Sugerir uma funcionalidade
 Zareklamowana w automacie Paczkomat
 Reclamação apresentada no cacifo Paczkomat
 Zarządzaj subskrypcją
@@ -1888,8 +1884,6 @@ Zmień nazwę
 Alterar nome
 Zobacz, jak to działa
 Veja como funciona
-Zobacz, nad czym pracujemy
-Ver no que estamos a trabalhar
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 A sessão será terminada em todas as transportadoras. Esta ação não pode ser desfeita.
 Zostań przy wersji bezpłatnej

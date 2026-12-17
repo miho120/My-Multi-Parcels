@@ -1168,8 +1168,6 @@ Prywatnie
 Personales
 Prywatny
 Personal
-Przeglądaj pomysły i głosuj
-Ver ideas y votar
 Przejdź do logowania
 Ir al inicio de sesión
 Przejdź do paczek
@@ -1846,8 +1844,6 @@ Zapisz klucze
 Guardar claves
 Zapisz kod QR
 Guardar código QR
-Zaproponuj funkcję
-Sugerir una función
 Zareklamowana w automacie Paczkomat
 Reclamación presentada en una taquilla Paczkomat
 Zarządzaj subskrypcją
@@ -1888,8 +1884,6 @@ Zmień nazwę
 Renombrar
 Zobacz, jak to działa
 Mira cómo funciona
-Zobacz, nad czym pracujemy
-Ver en qué estamos trabajando
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Se cerrará tu sesión en todos los transportistas. Esta acción no se puede deshacer.
 Zostań przy wersji bezpłatnej

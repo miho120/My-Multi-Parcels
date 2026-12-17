@@ -1168,8 +1168,6 @@ Prywatnie
 Personale
 Prywatny
 Personal
-Przeglądaj pomysły i głosuj
-Explorați ideile și votați
 Przejdź do logowania
 Continuați la autentificare
 Przejdź do paczek
@@ -1846,8 +1844,6 @@ Zapisz klucze
 Salvați cheile
 Zapisz kod QR
 Salvați codul QR
-Zaproponuj funkcję
-Propuneți o funcție
 Zareklamowana w automacie Paczkomat
 Reclamație depusă la lockerul Paczkomat
 Zarządzaj subskrypcją
@@ -1888,8 +1884,6 @@ Zmień nazwę
 Redenumiți
 Zobacz, jak to działa
 Vedeți cum funcționează
-Zobacz, nad czym pracujemy
-Vedeți la ce lucrăm
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Vă veți deconecta de la toți transportatorii. Această acțiune nu poate fi anulată.
 Zostań przy wersji bezpłatnej

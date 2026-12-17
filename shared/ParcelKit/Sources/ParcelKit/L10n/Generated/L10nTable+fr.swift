@@ -1168,8 +1168,6 @@ Prywatnie
 Particulier
 Prywatny
 Personnel
-Przeglądaj pomysły i głosuj
-Parcourir les idées et voter
 Przejdź do logowania
 Passer à la connexion
 Przejdź do paczek
@@ -1846,8 +1844,6 @@ Zapisz klucze
 Enregistrer les clés
 Zapisz kod QR
 Enregistrer le code QR
-Zaproponuj funkcję
-Proposer une fonctionnalité
 Zareklamowana w automacie Paczkomat
 Réclamation déposée à la consigne Paczkomat
 Zarządzaj subskrypcją
@@ -1888,8 +1884,6 @@ Zmień nazwę
 Renommer
 Zobacz, jak to działa
 Voici comment ça marche
-Zobacz, nad czym pracujemy
-Voir ce que nous préparons
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Vous serez déconnecté de tous les transporteurs. Cette action est irréversible.
 Zostań przy wersji bezpłatnej

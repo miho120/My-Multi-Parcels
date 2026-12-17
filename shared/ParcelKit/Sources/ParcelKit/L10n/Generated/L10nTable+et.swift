@@ -1168,8 +1168,6 @@ Prywatnie
 Isiklikud
 Prywatny
 Isiklik
-Przeglądaj pomysły i głosuj
-Sirvi ideid ja hääleta
 Przejdź do logowania
 Jätka sisselogimisega
 Przejdź do paczek
@@ -1846,8 +1844,6 @@ Zapisz klucze
 Salvesta võtmed
 Zapisz kod QR
 Salvesta QR-kood
-Zaproponuj funkcję
-Paku välja uus funktsioon
 Zareklamowana w automacie Paczkomat
 Kaebus esitatud pakiautomaadis Paczkomat
 Zarządzaj subskrypcją
@@ -1888,8 +1884,6 @@ Zmień nazwę
 Nimeta ümber
 Zobacz, jak to działa
 Vaata, kuidas see töötab
-Zobacz, nad czym pracujemy
-Vaata, millega tegeleme
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Sind logitakse kõigi vedajate kontodelt välja. Seda toimingut ei saa tagasi võtta.
 Zostań przy wersji bezpłatnej

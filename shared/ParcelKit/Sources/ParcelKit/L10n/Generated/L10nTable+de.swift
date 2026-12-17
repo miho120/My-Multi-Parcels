@@ -1168,8 +1168,6 @@ Prywatnie
 Privat
 Prywatny
 Privat
-Przeglądaj pomysły i głosuj
-Ideen ansehen und abstimmen
 Przejdź do logowania
 Weiter zur Anmeldung
 Przejdź do paczek
@@ -1846,8 +1844,6 @@ Zapisz klucze
 Schlüssel speichern
 Zapisz kod QR
 QR-Code speichern
-Zaproponuj funkcję
-Funktion vorschlagen
 Zareklamowana w automacie Paczkomat
 Am Paczkomat reklamiert
 Zarządzaj subskrypcją
@@ -1888,8 +1884,6 @@ Zmień nazwę
 Umbenennen
 Zobacz, jak to działa
 So funktioniert’s
-Zobacz, nad czym pracujemy
-Schau dir an, woran wir arbeiten
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Du wirst bei allen Paketdiensten abgemeldet. Das lässt sich nicht rückgängig machen.
 Zostań przy wersji bezpłatnej

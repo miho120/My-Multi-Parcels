@@ -1168,8 +1168,6 @@ Prywatnie
 Personali
 Prywatny
 Personale
-Przeglądaj pomysły i głosuj
-Sfoglia le idee e vota
 Przejdź do logowania
 Vai all’accesso
 Przejdź do paczek
@@ -1846,8 +1844,6 @@ Zapisz klucze
 Salva chiavi
 Zapisz kod QR
 Salva codice QR
-Zaproponuj funkcję
-Suggerisci una funzione
 Zareklamowana w automacie Paczkomat
 Reclamo presentato al locker Paczkomat
 Zarządzaj subskrypcją
@@ -1888,8 +1884,6 @@ Zmień nazwę
 Rinomina
 Zobacz, jak to działa
 Guarda come funziona
-Zobacz, nad czym pracujemy
-Scopri a cosa stiamo lavorando
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Uscirai da tutti i corrieri. Questa azione non può essere annullata.
 Zostań przy wersji bezpłatnej

@@ -1168,8 +1168,6 @@ Prywatnie
 Personal
 Prywatny
 Personal
-Przeglądaj pomysły i głosuj
-Browse ideas and vote
 Przejdź do logowania
 Continue to sign in
 Przejdź do paczek
@@ -1846,8 +1844,6 @@ Zapisz klucze
 Save keys
 Zapisz kod QR
 Save QR code
-Zaproponuj funkcję
-Suggest a feature
 Zareklamowana w automacie Paczkomat
 Complaint filed at a Paczkomat locker
 Zarządzaj subskrypcją
@@ -1888,8 +1884,6 @@ Zmień nazwę
 Rename
 Zobacz, jak to działa
 See how it works
-Zobacz, nad czym pracujemy
-See what we’re working on
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 You’ll be logged out of all carriers. This can’t be undone.
 Zostań przy wersji bezpłatnej

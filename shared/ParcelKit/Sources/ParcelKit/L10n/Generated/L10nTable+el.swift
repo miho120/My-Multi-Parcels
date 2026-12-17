@@ -1168,8 +1168,6 @@ Prywatnie
 Προσωπικές
 Prywatny
 Προσωπικό
-Przeglądaj pomysły i głosuj
-Δείτε τις ιδέες και ψηφίστε
 Przejdź do logowania
 Μετάβαση στη σύνδεση
 Przejdź do paczek
@@ -1846,8 +1844,6 @@ Zapisz klucze
 Αποθήκευση κλειδιών
 Zapisz kod QR
 Αποθήκευση κωδικού QR
-Zaproponuj funkcję
-Προτείνετε μια λειτουργία
 Zareklamowana w automacie Paczkomat
 Υποβλήθηκε παράπονο στο locker Paczkomat
 Zarządzaj subskrypcją
@@ -1888,8 +1884,6 @@ Zmień nazwę
 Μετονομασία
 Zobacz, jak to działa
 Δείτε πώς λειτουργεί
-Zobacz, nad czym pracujemy
-Δείτε τι ετοιμάζουμε
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Θα αποσυνδεθείτε από όλους τους μεταφορείς. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.
 Zostań przy wersji bezpłatnej

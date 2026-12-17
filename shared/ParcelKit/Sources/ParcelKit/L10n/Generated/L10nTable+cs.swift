@@ -1168,8 +1168,6 @@ Prywatnie
 Soukromě
 Prywatny
 Soukromé
-Przeglądaj pomysły i głosuj
-Prohlédnout si nápady a hlasovat
 Przejdź do logowania
 Přejít k přihlášení
 Przejdź do paczek
@@ -1846,8 +1844,6 @@ Zapisz klucze
 Uložit klíče
 Zapisz kod QR
 Uložit QR kód
-Zaproponuj funkcję
-Navrhnout funkci
 Zareklamowana w automacie Paczkomat
 Reklamována v boxu Paczkomat
 Zarządzaj subskrypcją
@@ -1888,8 +1884,6 @@ Zmień nazwę
 Přejmenovat
 Zobacz, jak to działa
 Podívejte se, jak to funguje
-Zobacz, nad czym pracujemy
-Podívat se, na čem pracujeme
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Budete odhlášeni od všech dopravců. Tuto akci nelze vrátit zpět.
 Zostań przy wersji bezpłatnej

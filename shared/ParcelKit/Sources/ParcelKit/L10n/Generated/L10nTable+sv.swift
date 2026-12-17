@@ -1168,8 +1168,6 @@ Prywatnie
 Privat
 Prywatny
 Privat
-Przeglądaj pomysły i głosuj
-Bläddra bland idéer och rösta
 Przejdź do logowania
 Gå till inloggningen
 Przejdź do paczek
@@ -1846,8 +1844,6 @@ Zapisz klucze
 Spara nycklar
 Zapisz kod QR
 Spara QR-kod
-Zaproponuj funkcję
-Föreslå en funktion
 Zareklamowana w automacie Paczkomat
 Reklamerat i en Paczkomat
 Zarządzaj subskrypcją
@@ -1888,8 +1884,6 @@ Zmień nazwę
 Byt namn
 Zobacz, jak to działa
 Se hur det fungerar
-Zobacz, nad czym pracujemy
-Se vad vi arbetar med
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Du loggas ut från alla transportörer. Det här går inte att ångra.
 Zostań przy wersji bezpłatnej

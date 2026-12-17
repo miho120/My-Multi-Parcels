@@ -1168,8 +1168,6 @@ Prywatnie
 Asmeniniai
 Prywatny
 Asmeninis
-Przeglądaj pomysły i głosuj
-Peržiūrėti idėjas ir balsuoti
 Przejdź do logowania
 Pereiti prie prisijungimo
 Przejdź do paczek
@@ -1846,8 +1844,6 @@ Zapisz klucze
 Įrašyti raktus
 Zapisz kod QR
 Įrašyti QR kodą
-Zaproponuj funkcję
-Siūlyti funkciją
 Zareklamowana w automacie Paczkomat
 Pretenzija pateikta paštomate „Paczkomat“
 Zarządzaj subskrypcją
@@ -1888,8 +1884,6 @@ Zmień nazwę
 Pervardyti
 Zobacz, jak to działa
 Pažiūrėkite, kaip tai veikia
-Zobacz, nad czym pracujemy
-Pažiūrėti, ką kuriame
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Būsite atjungti nuo visų vežėjų. Šio veiksmo anuliuoti negalėsite.
 Zostań przy wersji bezpłatnej

@@ -1168,8 +1168,6 @@ Prywatnie
 Privatno
 Prywatny
 Privatni
-Przeglądaj pomysły i głosuj
-Pregledajte ideje i glasajte
 Przejdź do logowania
 Nastavi na prijavu
 Przejdź do paczek
@@ -1846,8 +1844,6 @@ Zapisz klucze
 Spremi ključeve
 Zapisz kod QR
 Spremi QR kôd
-Zaproponuj funkcję
-Predložite značajku
 Zareklamowana w automacie Paczkomat
 Reklamacija podnesena u paketomatu Paczkomat
 Zarządzaj subskrypcją
@@ -1888,8 +1884,6 @@ Zmień nazwę
 Preimenuj
 Zobacz, jak to działa
 Pogledajte kako to radi
-Zobacz, nad czym pracujemy
-Pogledajte na čemu radimo
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Bit ćete odjavljeni kod svih prijevoznika. Ovu radnju nije moguće poništiti.
 Zostań przy wersji bezpłatnej

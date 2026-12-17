@@ -1168,8 +1168,6 @@ Prywatnie
 Privat
 Prywatny
 Privat
-Przeglądaj pomysły i głosuj
-Se idéer og stem
 Przejdź do logowania
 Gå til login
 Przejdź do paczek
@@ -1846,8 +1844,6 @@ Zapisz klucze
 Gem nøgler
 Zapisz kod QR
 Gem QR-kode
-Zaproponuj funkcję
-Foreslå en funktion
 Zareklamowana w automacie Paczkomat
 Reklamation oprettet ved Paczkomat
 Zarządzaj subskrypcją
@@ -1888,8 +1884,6 @@ Zmień nazwę
 Omdøb
 Zobacz, jak to działa
 Se, hvordan det virker
-Zobacz, nad czym pracujemy
-Se, hvad vi arbejder på
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Du bliver logget ud hos alle transportører. Handlingen kan ikke fortrydes.
 Zostań przy wersji bezpłatnej

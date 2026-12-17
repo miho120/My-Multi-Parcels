@@ -1168,8 +1168,6 @@ Prywatnie
 Privé
 Prywatny
 Privé
-Przeglądaj pomysły i głosuj
-Ideeën bekijken en stemmen
 Przejdź do logowania
 Verder naar inloggen
 Przejdź do paczek
@@ -1846,8 +1844,6 @@ Zapisz klucze
 Bewaar sleutels
 Zapisz kod QR
 Bewaar QR-code
-Zaproponuj funkcję
-Functie voorstellen
 Zareklamowana w automacie Paczkomat
 Klacht ingediend bij Paczkomat-automaat
 Zarządzaj subskrypcją
@@ -1888,8 +1884,6 @@ Zmień nazwę
 Wijzig naam
 Zobacz, jak to działa
 Bekijk hoe het werkt
-Zobacz, nad czym pracujemy
-Bekijk waar we aan werken
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Je wordt uitgelogd bij alle vervoerders. Dit kan niet ongedaan worden gemaakt.
 Zostań przy wersji bezpłatnej

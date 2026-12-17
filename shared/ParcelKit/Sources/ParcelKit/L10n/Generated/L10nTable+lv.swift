@@ -1168,8 +1168,6 @@ Prywatnie
 Personīgie
 Prywatny
 Privātais
-Przeglądaj pomysły i głosuj
-Pārlūkot idejas un balsot
 Przejdź do logowania
 Pāriet uz pierakstīšanos
 Przejdź do paczek
@@ -1846,8 +1844,6 @@ Zapisz klucze
 Saglabāt atslēgas
 Zapisz kod QR
 Saglabāt QR kodu
-Zaproponuj funkcję
-Ieteikt funkciju
 Zareklamowana w automacie Paczkomat
 Reklamācija pieteikta Paczkomat pakomātā
 Zarządzaj subskrypcją
@@ -1888,8 +1884,6 @@ Zmień nazwę
 Pārdēvēt
 Zobacz, jak to działa
 Apskatiet, kā tas darbojas
-Zobacz, nad czym pracujemy
-Skatīt, pie kā strādājam
 Zostaniesz wylogowany ze wszystkich przewoźników. Tej operacji nie da się cofnąć.
 Notiks izrakstīšanās no visiem pārvadātājiem. Šo darbību nevar atsaukt.
 Zostań przy wersji bezpłatnej

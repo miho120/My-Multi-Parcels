@@ -60,14 +60,13 @@ class ParcelUiTest {
         ui.onNodeWithTag("releaseHighlights").assertDoesNotExist()
     }
 
-    @Test fun ideasSettingsOfferSubmissionVotingAndRoadmap() {
+    @Test fun settingsShowTheBoardAndPublicPostingNoticeDirectly() {
         ui.onNodeWithTag("tab-2").performClick()
-        ui.onNodeWithTag("settings-ideas").performScrollTo().performClick()
-        ui.awaitTag("ideaSubmit")
-        for (tag in listOf("ideaSubmit", "ideaBoard", "ideaRoadmap")) {
-            ui.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().assertHasClickAction()
-        }
-        ui.onNodeWithText("UserJot · ", substring = true).performScrollTo().assertIsDisplayed()
+        ui.onNodeWithText("UserJot").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithTag("ideaBoard").performScrollTo().assertIsDisplayed().assertHasClickAction()
+        ui.onNodeWithText(t("Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.",
+            "Posts are public. Leave out personal details, tracking numbers and pickup codes."))
+            .performScrollTo().assertIsDisplayed()
     }
 
     @Test fun detectsNumberAndRespectsManualOverrideOnOuterTile() {
