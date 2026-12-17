@@ -381,9 +381,24 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
     private static func matchesSpelling(_ first: String?, _ second: String?) -> Bool {
         guard let a = first.map(MarkupEntities.decodeLabel)?.lowercased(), let b = second.map(MarkupEntities.decodeLabel)?.lowercased(),
               a.count == b.count, a.contains(where: \.isLetter), b.contains(where: \.isLetter) else { return false }
-        return zip(a, b).allSatisfy { x, y in
-            x == y || ((x == "?" || x == "\u{FFFD}") && y.isLetter) || ((y == "?" || y == "\u{FFFD}") && x.isLetter)
+        for (x, y) in zip(a, b) where x != y {
+            if missingLetter(x) && y.isLetter { continue }
+            if missingLetter(y) && x.isLetter { continue }
+            return false
         }
+        return true
+    }
+
+    private static func missingLetter(_ character: Character) -> Bool {
+        character == "?" || character == "\u{FFFD}"
+    }
+
+    private static func matchesCity(_ pattern: String, _ city: String) -> Bool {
+        guard pattern.count == city.count else { return false }
+        for (x, y) in zip(pattern, city.lowercased()) where x != y {
+            guard missingLetter(x), "ąćęłńóśźż".contains(y) else { return false }
+        }
+        return true
     }
 
     /// Gdy DPD zamieniło polską literę w nazwie miasta na „?”, wymagamy jednej zgodnej
@@ -394,9 +409,7 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
         let pattern = city.lowercased()
         var match: String?
         for entry in PlaceResolver.index.byName.values {
-            guard entry.name.count == pattern.count, zip(pattern, entry.name.lowercased()).allSatisfy({ x, y in
-                x == y || ((x == "?" || x == "\u{FFFD}") && "ąćęłńóśźż".contains(y))
-            }) else { continue }
+            guard matchesCity(pattern, entry.name) else { continue }
             if let location, PlaceResolver.distanceKm(location, entry.location) > 30 { continue }
             guard match == nil else { return city }
             match = entry.name
