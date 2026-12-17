@@ -174,6 +174,8 @@ Brak zapisanych uruchomień
 Nicio pornire salvată
 Brak zapisanych żądań
 Nicio solicitare salvată
+Brakuje paczki
+Lipsește un colet
 Build TestFlight ważny do
 Build TestFlight valabil până la
 Build TestFlight wkrótce wygaśnie
@@ -242,6 +244,8 @@ Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 Așteptăm ca transportatorul să confirme ridicarea coletului. Puteți anula marcarea.
 Czy to kod odbioru tej paczki?
 Acesta este codul de ridicare pentru acest colet?
+Czy wszystkie paczki są już wyjęte?
+Ați scos toate coletele?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL nu a deschis compartimentul%@. Folosiți codul de ridicare pe ecranul lockerului.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -280,6 +284,8 @@ Dodaj do moich paczek
 Adăugați la coletele mele
 Dodaj kod QR ze zdjęcia
 Adăugați codul QR dintr-o fotografie
+Dodaj kod ze zdjęcia
+Adăugați codul dintr-o fotografie
 Dodaj miejsce
 Adăugați un loc
 Dodaj numer
@@ -620,6 +626,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels folosește API-urile neoficiale ale transportatorilor, aceleași pe care le folosesc aplicațiile lor. Dacă ceva nu mai funcționează, consultați jurnalul de sincronizare.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels adună într-o singură listă coletele de pe mai multe numere de telefon și de la mai mulți transportatori, cu coduri de ridicare, termene și notificări.
+Multiskrytka
+Același compartiment
 Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
 La locker, selectați „Ridică coletul” și prezentați codul QR în fața scanerului.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
@@ -644,6 +652,8 @@ Nadana przez Ciebie
 Expediat de dvs.
 Nadana w PaczkoPunkcie
 Expediat din PaczkoPunkt
+Nadana w punkcie
+Predat la un punct de expediere
 Nadano
 Expediat
 Nadawca
@@ -1436,6 +1446,8 @@ Ta paczka została usunięta z listy.
 Acest colet a fost eliminat din listă.
 Tak będą wyglądały powiadomienia o zmianie statusu paczki.
 Așa vor arăta notificările despre schimbarea statusului unui colet.
+Tak, wszystkie
+Da, pe toate
 Tej paczki nie da się teraz otworzyć zdalnie.
 Acest colet nu poate fi deschis acum de la distanță.
 Tej skrytki nie da się teraz otworzyć z aplikacji. Użyj kodu odbioru na ekranie automatu.
@@ -1676,6 +1688,8 @@ Wybierz paczkę
 Alegeți un colet
 Wybierz przewoźnika dla tego numeru.
 Alegeți transportatorul pentru acest număr de telefon.
+Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
+Alegeți o captură de ecran în care se vede întregul SMS de la Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
 Alegeți o captură de ecran cu codul de ridicare din mesajul sau aplicația ORLEN Paczka.
 Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.

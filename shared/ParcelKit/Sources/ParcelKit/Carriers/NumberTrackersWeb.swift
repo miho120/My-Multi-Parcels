@@ -145,7 +145,7 @@ public struct UPSWebNumberTracker: NumberTracker {
             if let own = milestoneStatus(milestone) {
                 stage = own
             }
-            guard let title = item["activityScan"].text.map(MarkupEntities.decode)?.nilIfBlank else { continue }
+            guard let title = item["activityScan"].text.map(MarkupEntities.decodeLabel)?.nilIfBlank else { continue }
             let code = item["actCode"].text?.nilIfBlank
             let described = textStatus(title)
             let status: ParcelStatus?
@@ -158,10 +158,10 @@ public struct UPSWebNumberTracker: NumberTracker {
                 status = stage ?? activityStatus(code) ?? described
             }
             events.append(TrackingEvent(date: scan.date, code: code, title: title,
-                                        place: item["location"].text?.nilIfBlank, status: status))
+                                        place: item["location"].text.map(MarkupEntities.decodeLabel)?.nilIfBlank, status: status))
         }
 
-        let statusText = detail["packageStatus"].text.map(MarkupEntities.decode)?.nilIfBlank
+        let statusText = detail["packageStatus"].text.map(MarkupEntities.decodeLabel)?.nilIfBlank
         let type = detail["packageStatusType"].text?.nilIfBlank
         guard !events.isEmpty || statusText != nil || type != nil else {
             // Nieznany numer: wpis z kodem błędu i bez danych. Wpis bez jednego i drugiego to zmieniony kształt.
@@ -248,7 +248,7 @@ public struct UPSWebNumberTracker: NumberTracker {
         for field in ["packageStatusTime", "scheduledDeliveryTime"] {
             guard let raw = detail[field].text else { continue }
             // „08:30–12:30”, „Between 8:30 A.M. and 12:30 P.M.” i wersje lokalizowane.
-            let text = MarkupEntities.decode(raw).lowercased().replacingOccurrences(of: ".", with: "")
+            let text = MarkupEntities.decodeLabel(raw).lowercased().replacingOccurrences(of: ".", with: "")
                 .replacingOccurrences(of: " am", with: "am").replacingOccurrences(of: " pm", with: "pm")
             let range = text.split { !$0.isLetter && !$0.isNumber && $0 != ":" }.filter { $0.contains(":") }
             guard let first = range.first, let from = at(first) else { continue }
@@ -265,7 +265,7 @@ public struct UPSWebNumberTracker: NumberTracker {
     /// Etap z nazwy kamienia milowego: klucza strony („cms.stapp.outForDelivery”) albo nazwy po angielsku / po polsku.
     static func milestoneStatus(_ name: String?) -> ParcelStatus? {
         guard let name = name?.nilIfBlank else { return nil }
-        let text = StatusNormalizer.fold(name).filter { !$0.isWhitespace }
+        let text = StatusNormalizer.fold(MarkupEntities.decodeLabel(name)).filter { !$0.isWhitespace }
         func has(_ fragments: String...) -> Bool {
             fragments.contains { text.contains($0) }
         }

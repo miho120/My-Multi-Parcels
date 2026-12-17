@@ -174,6 +174,8 @@ Brak zapisanych uruchomień
 Salvestatud käivitusi pole
 Brak zapisanych żądań
 Salvestatud päringuid pole
+Brakuje paczki
+Üks pakk on puudu
 Build TestFlight ważny do
 TestFlighti järk kehtib kuni
 Build TestFlight wkrótce wygaśnie
@@ -242,6 +244,8 @@ Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 Ootame vedajalt kinnitust, et pakk on kätte saadud. Saate märke tagasi võtta.
 Czy to kod odbioru tej paczki?
 Kas see on selle paki uksekood?
+Czy wszystkie paczki są już wyjęte?
+Kas võtsid kõik pakid välja?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL ei avanud kappi%@. Sisesta uksekood pakiautomaadi ekraanil.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -280,6 +284,8 @@ Dodaj do moich paczek
 Lisa minu pakkide hulka
 Dodaj kod QR ze zdjęcia
 Lisa QR-kood fotolt
+Dodaj kod ze zdjęcia
+Lisa kood fotolt
 Dodaj miejsce
 Lisa koht
 Dodaj numer
@@ -620,6 +626,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels kasutab vedajate mitteametlikke API-sid - samu, mida kasutavad nende endi rakendused. Kui miski lakkab töötamast, vaata sünkroonimislogi.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels koondab mitme telefoninumbri ja paljude vedajate pakid ühte loendisse koos uksekoodide, tähtaegade ja märguannetega.
+Multiskrytka
+Samas kapis
 Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
 Valige pakiautomaadi ekraanil „Võtan paki välja“ ja näidake QR-koodi skannerile.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
@@ -644,6 +652,8 @@ Nadana przez Ciebie
 Sinu saadetud
 Nadana w PaczkoPunkcie
 Teele pandud PaczkoPunktist
+Nadana w punkcie
+Üle antud pakipunktis
 Nadano
 Teele pandud
 Nadawca
@@ -1436,6 +1446,8 @@ Ta paczka została usunięta z listy.
 See pakk on loendist eemaldatud.
 Tak będą wyglądały powiadomienia o zmianie statusu paczki.
 Sellised näevad välja paki olekumuutuse märguanded.
+Tak, wszystkie
+Jah, kõik
 Tej paczki nie da się teraz otworzyć zdalnie.
 Selle paki kappi ei saa praegu eemalt avada.
 Tej skrytki nie da się teraz otworzyć z aplikacji. Użyj kodu odbioru na ekranie automatu.
@@ -1676,6 +1688,8 @@ Wybierz paczkę
 Vali pakk
 Wybierz przewoźnika dla tego numeru.
 Vali sellele telefoninumbrile vedaja.
+Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
+Vali kuvatõmmis, millel on näha kogu SMS saatjalt Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
 Valige kuvatõmmis, millel on ORLEN Paczka sõnumis või rakenduses kuvatud uksekood.
 Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.

@@ -507,8 +507,8 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
             if let position = flow.compartment?.positionText {
                 add(L("Położenie"), position)
             }
-            if flow.shipmentCount > 1 {
-                add(Phrases.parcels(flow.shipmentCount), L("Wyjmij wszystkie paczki i zamknij drzwiczki."))
+            if flow.displayShipmentCount > 1 {
+                add(Phrases.multiCompartment(flow.displayShipmentCount), L("Wyjmij wszystkie paczki i zamknij drzwiczki."))
             } else {
                 add(nil, L("Wyjmij paczkę i zamknij drzwiczki."))
             }
@@ -518,7 +518,11 @@ final class CarPlayCoordinator: NSObject, CPInterfaceControllerDelegate {
             add(L("Skrytka"), flow.compartment?.name)
             add(nil, L("Automat nadal widzi otwartą skrytkę. Dociśnij drzwiczki, aż się zatrzasną."))
         case .finished:
-            add(place, flow.closedMessage)
+            if flow.displayShipmentCount > 1 {
+                add(Phrases.multiCompartment(flow.displayShipmentCount), L("Czy wszystkie paczki są już wyjęte?"))
+            } else {
+                add(place, flow.closedMessage)
+            }
         case .failed(let reason):
             add(place, reason)
         }

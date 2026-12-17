@@ -408,6 +408,24 @@ import Testing
 
     // MARK: Mapowanie
 
+    @Test func onlyReadyIncomingLockersHaveCompartmentMembership() throws {
+        let item: JSONValue = [
+            "shipmentNumber": "A1", "status": "READY_TO_PICKUP", "pickUpPoint": ["name": "WAW123M"],
+            "multiCompartment": ["shipmentNumbers": ["b-2345678", "B2345678", "---"]]
+        ]
+        let parcel = try #require(InPostProvider.parcel(from: item))
+        let group = try #require(parcel.multiCompartment)
+        #expect(group.count == 2)
+        #expect(group == MultiCompartment(shipmentNumber: "B2345678", shipmentNumbers: ["B2345678", "A1"]))
+        #expect(MultiCompartment(shipmentNumber: "A1", shipmentNumbers: ["A-1", " "]) == nil)
+        #expect(InPostProvider.sentParcel(from: item)?.multiCompartment == nil)
+        #expect(InPostProvider.parcel(from: item.merging(["status": "DELIVERED"]))?.multiCompartment == nil)
+        #expect(InPostProvider.parcel(from: item.merging(["pickUpPoint": ["name": "POP-KRK"]]))?.multiCompartment == nil)
+        let data = try JSONEncoder().encode(parcel)
+        #expect(!String(decoding: data, as: UTF8.self).contains("B2345678"))
+        #expect(try JSONDecoder().decode(Parcel.self, from: data).multiCompartment == group)
+    }
+
     private static let fixture = #"""
     {
       "parcels": [

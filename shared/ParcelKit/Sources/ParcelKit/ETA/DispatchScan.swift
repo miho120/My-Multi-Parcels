@@ -16,7 +16,7 @@ enum DispatchScan: Equatable, Sendable {
         // oczekiwanie na adresata, a UPS DP to wyjazd z placówki.
         switch (carrier, code) {
         case (.inpost, "DISPATCHED_BY_SENDER"), (.inpost, "DISPATCHED_BY_SENDER_TO_POK"),
-             (.dhl, "POSTEDATPOINT"), (.orlen, "INBOX"), (.orlen, "200"), (.pocztex, "P_NAD"):
+             (.dpd, "HANDED_OVER_TO_PUDO"), (.dhl, "POSTEDATPOINT"), (.orlen, "INBOX"), (.orlen, "200"), (.pocztex, "P_NAD"):
             return .deposited
         case (.inpost, "TAKEN_BY_COURIER"), (.inpost, "TAKEN_BY_COURIER_FROM_POK"),
              (.inpost, "COLLECTED_FROM_SENDER"), (.dpd, "RECEIVED_FROM_SENDER"),

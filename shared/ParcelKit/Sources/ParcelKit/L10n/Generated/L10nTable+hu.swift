@@ -174,6 +174,8 @@ Brak zapisanych uruchomień
 Nincsenek mentett indítások
 Brak zapisanych żądań
 Nincsenek mentett kérések
+Brakuje paczki
+Hiányzik egy csomag
 Build TestFlight ważny do
 TestFlight-build érvényessége
 Build TestFlight wkrótce wygaśnie
@@ -242,6 +244,8 @@ Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 Várjuk, hogy a futárcég megerősítse az átvételt. A jelölést visszavonhatja.
 Czy to kod odbioru tej paczki?
 Ez a csomaghoz tartozó átvételi kód?
+Czy wszystkie paczki są już wyjęte?
+Kivette az összes csomagot?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 A DHL nem nyitotta ki a rekeszt%@. Használja az átvételi kódot az automata képernyőjén.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -280,6 +284,8 @@ Dodaj do moich paczek
 Hozzáadás a csomagjaimhoz
 Dodaj kod QR ze zdjęcia
 QR-kód hozzáadása fotóról
+Dodaj kod ze zdjęcia
+Kód hozzáadása fotóról
 Dodaj miejsce
 Hely hozzáadása
 Dodaj numer
@@ -620,6 +626,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 A Multi Parcels a futárcégek nem hivatalos API-jait használja, ugyanazokat, amelyeket a saját appjaik. Ha valami nem működik, nézze meg a szinkronizálási naplót.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 A Multi Parcels egyetlen listába gyűjti a több telefonszámra és sok futárcégtől érkező csomagokat, átvételi kódokkal, határidőkkel és értesítésekkel.
+Multiskrytka
+Egy rekeszben
 Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
 A csomagautomatán válassza a „Csomag átvétele” lehetőséget, majd mutassa a QR-kódot az olvasónak.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
@@ -644,6 +652,8 @@ Nadana przez Ciebie
 Ön adta fel
 Nadana w PaczkoPunkcie
 Feladva a PaczkoPunktban
+Nadana w punkcie
+Feladva a csomagponton
 Nadano
 Feladva
 Nadawca
@@ -1436,6 +1446,8 @@ Ta paczka została usunięta z listy.
 Ezt a csomagot eltávolították a listáról.
 Tak będą wyglądały powiadomienia o zmianie statusu paczki.
 Így fognak kinézni a csomag állapotváltozásáról szóló értesítések.
+Tak, wszystkie
+Igen, mindet
 Tej paczki nie da się teraz otworzyć zdalnie.
 Ennek a csomagnak a rekesze most nem nyitható távolról.
 Tej skrytki nie da się teraz otworzyć z aplikacji. Użyj kodu odbioru na ekranie automatu.
@@ -1676,6 +1688,8 @@ Wybierz paczkę
 Válassz csomagot
 Wybierz przewoźnika dla tego numeru.
 Válasszon futárcéget ehhez a telefonszámhoz.
+Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
+Válasszon egy képernyőképet, amelyen a Pocztex teljes SMS-e látható.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
 Válasszon egy képernyőképet az ORLEN Paczka üzenetében vagy alkalmazásában látható átvételi kódról.
 Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.

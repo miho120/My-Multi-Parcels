@@ -85,6 +85,8 @@ public struct RemoteOpening: Sendable, Equatable {
     public var closeDeadline: Date?
     /// Paczki leżące w tej skrytce (InPost potrafi włożyć kilka do jednej). Tylko informacja — nigdzie nie są wysyłane.
     public var shipmentNumbers: [String]
+    /// Odpowiedź o jednej paczce może w ogóle nie zawierać informacji o pozostałych.
+    public var hasCompartmentList: Bool = false
     /// Czy przewoźnik pozwala otworzyć tę samą skrytkę jeszcze raz.
     public var canReopen: Bool
     /// Co ile sekund pytać przewoźnika o drzwiczki.
@@ -101,6 +103,7 @@ public struct RemoteOpening: Sendable, Equatable {
         self.openDeadline = openDeadline
         self.closeDeadline = closeDeadline
         self.shipmentNumbers = shipmentNumbers.isEmpty ? [shipmentNumber] : shipmentNumbers
+        self.hasCompartmentList = !shipmentNumbers.isEmpty
         self.canReopen = canReopen
         self.pollInterval = pollInterval
     }

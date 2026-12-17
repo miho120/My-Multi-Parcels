@@ -145,9 +145,19 @@ public final class RemoteOpenFlow {
     public let target: GeoPoint
     public let pointName: String?
 
+    /// Podpowiedź z listy przed otwarciem. Nie daje dostępu do sesji innej paczki.
+    public let expectedCompartmentCount: Int?
+
     /// Dopiero po przyjęciu polecenia InPost potwierdza, które paczki dzielą skrytkę.
     private var coveredParcelIDs: Set<String>
     public var shipmentCount: Int { coveredParcelIDs.count }
+    private var hasCompartmentList = false
+    /// Pojedyncza paczka z API może pomijać Multiskrytkę. Wtedy zachowujemy
+    /// liczbę z listy tylko w komunikacie, bez rozszerzania zakresu sesji.
+    public var displayShipmentCount: Int {
+        guard carrier == .inpost, !hasCompartmentList, shipmentCount == 1 else { return shipmentCount }
+        return expectedCompartmentCount ?? shipmentCount
+    }
 
     public func covers(_ id: String) -> Bool {
         coveredParcelIDs.contains(id)
@@ -166,6 +176,7 @@ public final class RemoteOpenFlow {
     static let fallbackOpenWait: TimeInterval = 40
 
     public init(parcelID: String, carrier: Carrier, shipmentNumber: String, target: GeoPoint, pointName: String?,
+                expectedCompartmentCount: Int? = nil,
                 endpoints: [RemoteOpenEndpoint], now: @escaping @Sendable () -> Date = { Date() },
                 sleep: @escaping @Sendable (TimeInterval) async -> Void = RemoteOpenFlow.realSleep,
                 canStartOpening: @escaping @ParcelStoreActor @Sendable (String) -> Bool = { _ in true },
@@ -176,6 +187,7 @@ public final class RemoteOpenFlow {
         self.shipmentNumber = shipmentNumber
         self.target = target
         self.pointName = pointName
+        self.expectedCompartmentCount = expectedCompartmentCount
         self.endpoints = endpoints
         self.now = now
         self.sleep = sleep
@@ -287,6 +299,7 @@ public final class RemoteOpenFlow {
         guard case .failed = phase else { return }
         note = nil
         coveredParcelIDs = [parcelID]
+        hasCompartmentList = false
         phase = .ready
     }
 
@@ -307,6 +320,7 @@ public final class RemoteOpenFlow {
         endpoint = candidate
         opening = result
         if carrier == .inpost, result.carrier == carrier {
+            hasCompartmentList = result.hasCompartmentList
             for number in result.shipmentNumbers where !Parcel.normalizeNumber(number).isEmpty {
                 coveredParcelIDs.insert(Parcel.makeID(carrier: carrier, number: number))
             }
@@ -469,6 +483,7 @@ extension AppStore {
             shipmentNumber: record.parcel.trackingNumber,
             target: target,
             pointName: record.parcel.pickupPoint?.name?.nilIfBlank,
+            expectedCompartmentCount: record.activeMultiCompartment?.count,
             endpoints: endpoints,
             now: deps.now,
             canStartOpening: { [weak self, number = record.parcel.trackingNumber] accountID in

@@ -3,6 +3,24 @@ import Testing
 @testable import ParcelKit
 
 @Suite struct CourierTests {
+    @Test func earlyAssignmentsRequireAnInboundAddressDeliveryAndAnExplicitCourierField() {
+        let dhl: JSONValue = ["shipmentNumber": "JD1", "status": "TT_MAG",
+                              "courierDeliveryShipmentInfo": ["courierPhoneNumber": " ", "phoneNumber": "500000001"],
+                              "courier": ["phoneNumber": ["prefix": "+48", "value": "600123457"]]]
+        #expect(DHLProvider.parcel(from: dhl, now: Date())?.courierPhone == "600123457")
+        #expect(DHLProvider.parcel(from: dhl, now: Date(), outgoing: true)?.courierPhone == nil)
+        let inpost: JSONValue = ["shipmentNumber": "2", "shipmentType": "courier",
+                                 "status": "ADOPTED_AT_TARGET_BRANCH", "courierPhoneNumber": "600123458"]
+        #expect(InPostProvider.parcel(from: inpost)?.courierPhone == "600123458")
+        #expect(InPostProvider.sentParcel(from: inpost)?.courierPhone == nil)
+        let redirected: JSONValue = ["shipmentNumber": "3", "shipmentType": "courier",
+                                     "status": "REDIRECT_TO_BOX", "courierPhoneNumber": "600123459"]
+        #expect(InPostProvider.parcel(from: redirected)?.courierPhone == nil)
+        let abroad: JSONValue = ["shipmentNumber": "4", "shipmentType": "courier", "status": "OUT_FOR_DELIVERY",
+                                 "courier": ["phoneNumber": ["prefix": "+49", "value": "600123459"]]]
+        #expect(InPostProvider.parcel(from: abroad)?.courierPhone == nil)
+    }
+
     @Test func onlyExplicitDriverFieldsAreConsidered() {
         let dhl: JSONValue = ["shipmentNumber": "JD1", "status": "TT_DWP",
                               "courierDeliveryShipmentInfo": ["courierPhoneNumber": "501 502 503"]]

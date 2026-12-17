@@ -841,6 +841,20 @@ private let noKeys = APIKeys()
         #expect(parcel.etaTo == nil)
     }
 
+    @Test func upsDoubleEscapedDescriptionsAndPlacesInAPI() throws {
+        let json = try JSONValue.parse(#"""
+        {"trackResponse":{"shipment":[{"package":[{
+          "currentStatus":{"type":"X","description":"Op&amp;oacute;źniona"},
+          "activity":[{"status":{"type":"X","description":"Op&amp;#243;źnienie"},
+                       "location":{"address":{"city":"Wroc&amp;lstrok;aw","countryCode":"PL"}}}]
+        }]}]}}
+        """#)
+        let parcel = try #require(UPSNumberTracker.parcel(from: json, number: "DEMO"))
+        #expect(parcel.statusText == "Opóźniona")
+        #expect(parcel.events.first?.title == "Opóźnienie")
+        #expect(parcel.events.first?.place == "Wrocław")
+    }
+
     @Test func explicitCustomsClearanceCorrectsGenericExceptionInAPI() throws {
         let json = try JSONValue.parse(#"""
         {"trackResponse":{"shipment":[{"package":[{

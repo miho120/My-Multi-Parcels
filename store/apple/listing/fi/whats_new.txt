@@ -1,4 +1,4 @@
-- Palkki näyttää jäljellä olevan noutoajan myös noutopisteissä. Toimitusarviossa huomioidaan jättöaika, viikonloput ja pyhäpäivät.
-- Korjasimme GLS-tililtä uloskirjautumisen. Istuntoja syntyy vähemmän. Vieritys piilottaa suodattimet. UPS-kartta näyttää viime skannauksen myös perillä.
-- Skannaa osoitetarran viivakoodi, tarkista paketin vastaanottaja ja merkitse paketti noudetuksi.
-- Jos kuljetusyhtiö antaa puhelinnumeron, voit soittaa kuljettajalle suoraan ilmoituksesta.
+- Näet, mitkä InPost-paketit ovat samassa lokerossa. Kun avaat lokeron, muistutamme, montako pakettia sieltä pitää ottaa.
+- Valitse kuvakaappaus Pocztexin tekstiviestistä, niin noutokoodi lisätään oikeaan pakettiin.
+- Löydät kuriirin puhelinnumeron paketin tiedoista, jos kuljetusyhtiö on ilmoittanut sen.
+- Korjasimme puolan kielen merkkien näkymisen ja DPD-palvelupisteeseen lähetettäväksi jätettyjen pakettien tilan.

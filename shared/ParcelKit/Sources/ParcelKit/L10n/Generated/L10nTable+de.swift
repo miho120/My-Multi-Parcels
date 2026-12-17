@@ -174,6 +174,8 @@ Brak zapisanych uruchomień
 Keine gespeicherten Starts
 Brak zapisanych żądań
 Keine gespeicherten Anfragen
+Brakuje paczki
+Ein Paket fehlt
 Build TestFlight ważny do
 TestFlight-Build gültig bis
 Build TestFlight wkrótce wygaśnie
@@ -242,6 +244,8 @@ Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 Der Paketdienst muss die Abholung noch bestätigen. Du kannst die Markierung aufheben.
 Czy to kod odbioru tej paczki?
 Ist das der Abholcode für dieses Paket?
+Czy wszystkie paczki są już wyjęte?
+Hast du alle Pakete herausgenommen?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL hat das Fach nicht geöffnet%@. Gib den Abholcode am Automaten ein.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -280,6 +284,8 @@ Dodaj do moich paczek
 Zu meinen Paketen hinzufügen
 Dodaj kod QR ze zdjęcia
 QR-Code aus Foto hinzufügen
+Dodaj kod ze zdjęcia
+Code aus Foto hinzufügen
 Dodaj miejsce
 Ort hinzufügen
 Dodaj numer
@@ -620,6 +626,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels nutzt inoffizielle APIs der Paketdienste, dieselben, die auch deren Apps verwenden. Wenn etwas nicht mehr funktioniert, schau ins Sync-Protokoll.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels sammelt Pakete von mehreren Telefonnummern und vielen Paketdiensten in einer Liste, mit Abholcodes, Terminen und Mitteilungen.
+Multiskrytka
+Ein Fach
 Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
 Wähle an der Paketstation „Paket abholen“ und halte den QR-Code vor den Scanner.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
@@ -644,6 +652,8 @@ Nadana przez Ciebie
 Von dir versendet
 Nadana w PaczkoPunkcie
 Im PaczkoPunkt aufgegeben
+Nadana w punkcie
+Im Paketshop aufgegeben
 Nadano
 Versendet
 Nadawca
@@ -1436,6 +1446,8 @@ Ta paczka została usunięta z listy.
 Dieses Paket wurde aus der Liste entfernt.
 Tak będą wyglądały powiadomienia o zmianie statusu paczki.
 So sehen Mitteilungen über Statusänderungen deiner Pakete aus.
+Tak, wszystkie
+Ja, alle
 Tej paczki nie da się teraz otworzyć zdalnie.
 Für dieses Paket ist gerade keine Fernöffnung möglich.
 Tej skrytki nie da się teraz otworzyć z aplikacji. Użyj kodu odbioru na ekranie automatu.
@@ -1676,6 +1688,8 @@ Wybierz paczkę
 Paket auswählen
 Wybierz przewoźnika dla tego numeru.
 Wähle den Paketdienst für diese Telefonnummer aus.
+Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
+Wähle einen Screenshot mit der vollständigen SMS von Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
 Wähle einen Screenshot mit dem Abholcode aus der Nachricht von ORLEN Paczka oder aus der App.
 Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.

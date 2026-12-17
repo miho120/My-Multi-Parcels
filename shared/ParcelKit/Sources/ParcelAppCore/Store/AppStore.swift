@@ -224,7 +224,14 @@ public final class AppStore {
         manualAttempts = state.manualAttempts
         manualBaselines = state.manualBaselines
         lastRefreshAt = state.lastRefreshAt
-        if let data = deps.files.read(Self.parcelsFile), let decoded = try? AppJSON.decode([TrackedParcel].self, from: data) {
+        if let data = deps.files.read(Self.parcelsFile), var decoded = try? AppJSON.decode([TrackedParcel].self, from: data) {
+            for index in decoded.indices {
+                switch decoded[index].parcel.carrier {
+                case .ups: UPSNumberTracker.normalizeStoredParcel(&decoded[index].parcel)
+                case .dpd: DPDProvider.normalizeStoredParcel(&decoded[index].parcel)
+                default: break
+                }
+            }
             parcels = decoded
         } else {
             parcels = []

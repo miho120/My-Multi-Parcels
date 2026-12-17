@@ -102,6 +102,19 @@ import ParcelKit
         #expect(merged.status == .delivered)
     }
 
+    @Test func dpdHomeAddressReplacesPersonalPickupMarkerFromOlderVersions() {
+        var old = makeParcel(.dpd, "1", .inTransit)
+        old.pickupPoint = PickupPoint(name: "Anna Nowak", city: "Gda?sk")
+        var fresh = makeParcel(.dpd, "1", .outForDelivery)
+        #expect(ParcelMerger.carryingForward(fresh, from: old).pickupPoint == old.pickupPoint)
+        fresh.deliveryMethod = .door
+        fresh.destinationPlace = "Gdańsk"
+        let merged = ParcelMerger.carryingForward(fresh, from: old)
+        #expect(merged.pickupPoint == nil)
+        #expect(merged.isHomeDelivery)
+        #expect(merged.destinationPlace == "Gdańsk")
+    }
+
     @Test func originZoneSurvivesPartialRefreshAndCanBeCorrected() {
         var old = makeParcel(.inpost, "1", .inTransit)
         old.originPostalCode = "58-207"

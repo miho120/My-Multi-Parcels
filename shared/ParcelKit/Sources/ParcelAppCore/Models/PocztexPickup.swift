@@ -1,6 +1,36 @@
 import Foundation
 import ParcelKit
 
+/// Krótkotrwały podgląd do potwierdzenia po OCR. Zdjęcie może zawierać wiele
+/// wiadomości. Do zapisu wraca tylko jedna, ponownie sprawdzana przez AppStore.
+public struct PocztexSMSPreview: Sendable {
+    public let message: String
+    public let code: String
+    public let address: String
+
+    public init?(recognizedText: String, for number: String, now: Date) {
+        guard recognizedText.utf8.count <= 8192 else { return nil }
+        let words = recognizedText.replacingOccurrences(of: ":", with: ": ")
+            .split(whereSeparator: \.isWhitespace).map(String.init)
+        let folded = words.map(StatusNormalizer.fold)
+        let starts = words.indices.filter { folded[$0] == "przesylka" }
+        let normalized = Parcel.normalizeNumber(number)
+        let matches = starts.filter { $0 + 1 < words.count && words[$0 + 1].uppercased() == normalized }
+        guard matches.count == 1, let start = matches.first else { return nil }
+        let end = starts.first(where: { $0 > start }) ?? words.count
+        let section = folded[start..<end]
+        // Nie przeskakuj do kolejnego SMS-a po PIN, gdy pierwsza wiadomość jest ucięta.
+        guard section.count(where: { $0 == "czeka" }) == 1,
+              section.count(where: { $0 == "kod" }) == 1,
+              let label = section.firstIndex(of: "kod"), label + 2 < end else { return nil }
+        let text = words[start...(label + 2)].joined(separator: " ")
+        guard let parsed = PocztexPickupMessage.parse(text, for: number, now: now) else { return nil }
+        message = text
+        code = parsed.code
+        address = [parsed.point.name, parsed.point.addressLine].compactMap { $0 }.joined(separator: ", ")
+    }
+}
+
 /// Dane z jednej wiadomości wklejonej przez odbiorcę. Nie zapisujemy treści SMS-a.
 struct PocztexPickupMessage: Codable, Hashable, Sendable {
     let code: String

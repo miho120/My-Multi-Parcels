@@ -1,4 +1,4 @@
-- Der Balken zeigt auch im Paketshop die restliche Abholzeit. Die Lieferprognose berücksichtigt Abgabezeit, Wochenenden und Feiertage.
-- Wir haben die GLS-Abmeldung korrigiert und starten weniger Sitzungen. Beim Scrollen verschwinden Filter. Die UPS-Karte zeigt den letzten Scan auch am Ziel.
-- Scanne den Barcode auf dem Etikett, sieh nach, für wen das Paket ist, und markiere es als abgeholt.
-- Wenn der Paketdienst die Nummer angibt, kannst du den Kurier direkt aus der Mitteilung anrufen.
+- Sieh nach, welche InPost-Pakete im selben Fach liegen. Beim Öffnen erinnern wir dich daran, wie viele du herausnehmen musst.
+- Wähle einen Screenshot der SMS von Pocztex aus, um den Abholcode dem passenden Paket zuzuordnen.
+- Die Telefonnummer des Kuriers steht in den Paketdetails, wenn der Paketdienst sie angibt.
+- Wir haben die Anzeige polnischer Zeichen und den Status von Paketen korrigiert, die in einem DPD-Paketshop abgegeben wurden.

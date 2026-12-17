@@ -1,0 +1,152 @@
+{
+  "icons": [
+    "pickup",
+    "scan",
+    "courier",
+    "improvement"
+  ],
+  "notes": {
+    "bg": [
+      "Вижте кои пратки на InPost са в едно отделение. При отваряне ще ви напомним колко да вземете.",
+      "Изберете екранна снимка на SMS от Pocztex, за да добавите кода за получаване на съответната пратка.",
+      "Ако превозвачът предостави телефона на куриера, ще го намерите в данните за пратката.",
+      "Поправихме изписването на полските букви и статуса на пратките, предадени в пункт на DPD."
+    ],
+    "cs": [
+      "Uvidíte, které zásilky InPost čekají ve stejné schránce. Při otevření vám připomeneme, kolik jich máte vyjmout.",
+      "Vyberte snímek obrazovky se zprávou SMS od Pocztexu a aplikace doplní kód pro vyzvednutí ke správné zásilce.",
+      "Pokud dopravce poskytne telefonní číslo kurýra, najdete ho v detailu zásilky.",
+      "Opravili jsme zobrazení polských znaků a stav zásilek podaných na výdejním místě DPD."
+    ],
+    "da": [
+      "Se, hvilke InPost-pakker der ligger i samme rum. Når du åbner det, minder vi dig om, hvor mange du skal tage ud.",
+      "Vælg et skærmbillede af en sms fra Pocztex for at føje afhentningskoden til den rigtige pakke.",
+      "Du finder buddets telefonnummer under pakkens detaljer, hvis transportøren har oplyst det.",
+      "Vi har rettet visningen af polske tegn og status for pakker indleveret i en DPD-pakkeshop."
+    ],
+    "de": [
+      "Sieh nach, welche InPost-Pakete im selben Fach liegen. Beim Öffnen erinnern wir dich daran, wie viele du herausnehmen musst.",
+      "Wähle einen Screenshot der SMS von Pocztex aus, um den Abholcode dem passenden Paket zuzuordnen.",
+      "Die Telefonnummer des Kuriers steht in den Paketdetails, wenn der Paketdienst sie angibt.",
+      "Wir haben die Anzeige polnischer Zeichen und den Status von Paketen korrigiert, die in einem DPD-Paketshop abgegeben wurden."
+    ],
+    "el": [
+      "Δείτε ποια δέματα της InPost βρίσκονται στην ίδια θυρίδα. Όταν την ανοίξετε, θα σας θυμίσουμε πόσα να πάρετε.",
+      "Επιλέξτε ένα στιγμιότυπο οθόνης του SMS της Pocztex για να προστεθεί ο κωδικός παραλαβής στο σωστό δέμα.",
+      "Θα βρείτε τον αριθμό τηλεφώνου του διανομέα στα στοιχεία του δέματος, αν τον παρέχει η μεταφορική.",
+      "Διορθώσαμε την εμφάνιση των πολωνικών χαρακτήρων και την κατάσταση των δεμάτων που κατατέθηκαν σε σημείο της DPD."
+    ],
+    "en": [
+      "See which InPost parcels share a locker compartment. When you open it, we’ll remind you how many to take out.",
+      "Select a screenshot of a Pocztex text message to add the pickup code to the right parcel.",
+      "You’ll find the courier’s phone number in the parcel details when the carrier provides it.",
+      "We fixed how Polish characters appear and how we show the status of parcels dropped off at a DPD point."
+    ],
+    "es": [
+      "Consulta qué paquetes de InPost están en el mismo compartimento. Al abrirlo, te recordamos cuántos tienes que sacar.",
+      "Elige una captura de pantalla del SMS de Pocztex para añadir el código de recogida al paquete correspondiente.",
+      "Encontrarás el teléfono del repartidor en los detalles del paquete si lo facilita la empresa de transporte.",
+      "Corregimos los caracteres polacos y el estado de los paquetes depositados en un punto DPD para su envío."
+    ],
+    "et": [
+      "Vaata, millised InPosti pakid on samas kapis. Kapi avamisel tuletame meelde, mitu pakki tuleb välja võtta.",
+      "Vali Pocztexi SMS-i kuvatõmmis, et lisada õigele pakile väljastuskood.",
+      "Kulleri telefoninumbri leiad paki andmetest, kui vedaja on selle edastanud.",
+      "Parandasime poola tähtede kuvamist ja DPD pakipunktis saatmiseks üle antud pakkide olekut."
+    ],
+    "fi": [
+      "Näet, mitkä InPost-paketit ovat samassa lokerossa. Kun avaat lokeron, muistutamme, montako pakettia sieltä pitää ottaa.",
+      "Valitse kuvakaappaus Pocztexin tekstiviestistä, niin noutokoodi lisätään oikeaan pakettiin.",
+      "Löydät kuriirin puhelinnumeron paketin tiedoista, jos kuljetusyhtiö on ilmoittanut sen.",
+      "Korjasimme puolan kielen merkkien näkymisen ja DPD-palvelupisteeseen lähetettäväksi jätettyjen pakettien tilan."
+    ],
+    "fr": [
+      "Repérez les colis InPost qui partagent un casier. À l’ouverture, nous vous rappelons combien de colis retirer.",
+      "Sélectionnez une capture d’écran du SMS de Pocztex pour ajouter le code de retrait au bon colis.",
+      "Le numéro de téléphone du livreur figure dans les détails du colis si le transporteur le fournit.",
+      "Nous avons corrigé l’affichage des caractères polonais et le statut des colis déposés en point relais DPD pour expédition."
+    ],
+    "hr": [
+      "Pogledajte koji su InPost paketi u istom pretincu. Kad ga otvorite, podsjetit ćemo vas koliko paketa trebate izvaditi.",
+      "Odaberite snimku zaslona SMS poruke Pocztexa kako biste dodali kod za preuzimanje odgovarajućem paketu.",
+      "Telefonski broj dostavljača pronaći ćete u detaljima paketa ako ga prijevoznik navede.",
+      "Ispravili smo prikaz poljskih slova i status paketa predanih na slanje na lokaciji DPD-a."
+    ],
+    "hu": [
+      "Láthatod, mely InPost-csomagok vannak egy rekeszben. Nyitáskor emlékeztetünk, hány csomagot kell kivenned.",
+      "Válaszd ki a Pocztex SMS-éről készült képernyőképet, és az átvételi kódot a megfelelő csomaghoz adjuk.",
+      "A futár telefonszámát a csomag adatai között találod, ha a szállító megadta.",
+      "Javítottuk a lengyel betűk megjelenítését és a DPD csomagponton feladott csomagok állapotát."
+    ],
+    "it": [
+      "Vedi quali pacchi InPost sono nello stesso scomparto. Quando lo apri, ti ricordiamo quanti pacchi ritirare.",
+      "Scegli uno screenshot dell’SMS di Pocztex per aggiungere il codice di ritiro al pacco giusto.",
+      "Trovi il numero di telefono del corriere nei dettagli del pacco, se fornito dalla società di spedizioni.",
+      "Abbiamo corretto la visualizzazione dei caratteri polacchi e lo stato dei pacchi consegnati a un punto DPD per la spedizione."
+    ],
+    "lt": [
+      "Matykite, kurios „InPost“ siuntos yra tame pačiame skyrelyje. Jį atidarius priminsime, kiek siuntų išimti.",
+      "Pasirinkite „Pocztex“ SMS žinutės ekrano kopiją ir atsiėmimo kodą pridėsime prie reikiamos siuntos.",
+      "Kurjerio telefono numerį rasite siuntos informacijoje, jei vežėjas jį nurodė.",
+      "Pataisėme lenkiškų raidžių rodymą ir DPD punkte siųsti paliktų siuntų būseną."
+    ],
+    "lv": [
+      "Apskati, kuras InPost pakas atrodas vienā nodalījumā. Kad to atvērsi, atgādināsim, cik paku jāizņem.",
+      "Izvēlies Pocztex īsziņas ekrānuzņēmumu, lai pievienotu saņemšanas kodu pareizajai pakai.",
+      "Kurjera tālruņa numuru atradīsi pakas informācijā, ja pārvadātājs to ir norādījis.",
+      "Izlabojām poļu valodas burtu attēlojumu un DPD punktā nosūtīšanai nodoto paku statusu."
+    ],
+    "nl": [
+      "Bekijk welke InPost-pakketten in hetzelfde vak liggen. Als je het opent, zie je hoeveel pakketten je eruit moet halen.",
+      "Kies een schermafbeelding van het sms-bericht van Pocztex om de afhaalcode aan het juiste pakket toe te voegen.",
+      "Je vindt het telefoonnummer van de bezorger bij de pakketgegevens als de vervoerder het doorgeeft.",
+      "We hebben de weergave van Poolse tekens en de status van pakketten die bij een DPD-punt zijn afgegeven voor verzending gecorrigeerd."
+    ],
+    "pl": [
+      "Zobacz, które paczki InPost czekają w jednej skrytce. Przy otwieraniu przypomnimy Ci, ile paczek wyjąć.",
+      "Wybierz zrzut ekranu z SMS-em od Pocztexu, a aplikacja dopisze kod odbioru do właściwej paczki.",
+      "Jeśli przewoźnik udostępni numer telefonu kuriera, znajdziesz go w szczegółach paczki.",
+      "Poprawiliśmy wyświetlanie polskich znaków i status paczek nadanych w punkcie DPD."
+    ],
+    "pt": [
+      "Veja que encomendas da InPost estão no mesmo compartimento. Ao abri-lo, recordamos quantas deve retirar.",
+      "Selecione uma captura de ecrã do SMS da Pocztex para adicionar o código de levantamento à encomenda certa.",
+      "Encontra o número de telefone do estafeta nos detalhes da encomenda, se a transportadora o fornecer.",
+      "Corrigimos a apresentação dos caracteres polacos e o estado das encomendas entregues num ponto DPD para envio."
+    ],
+    "ro": [
+      "Vezi ce colete InPost sunt în același compartiment. Când îl deschizi, îți amintim câte colete să scoți.",
+      "Alege o captură de ecran a SMS-ului de la Pocztex pentru a adăuga codul de ridicare la coletul potrivit.",
+      "Găsești numărul de telefon al curierului în detaliile coletului, dacă îl oferă firma de curierat.",
+      "Am corectat afișarea caracterelor poloneze și starea coletelor predate pentru expediere într-un punct DPD."
+    ],
+    "sk": [
+      "Uvidíte, ktoré zásielky InPost čakajú v tej istej priehradke. Po otvorení vám pripomenieme, koľko ich máte vybrať.",
+      "Vyberte snímku obrazovky so správou SMS od Pocztexu a aplikácia doplní kód na vyzdvihnutie k správnej zásielke.",
+      "Ak dopravca poskytne telefónne číslo kuriéra, nájdete ho v podrobnostiach zásielky.",
+      "Opravili sme zobrazovanie poľských znakov a stav zásielok podaných na výdajnom mieste DPD."
+    ],
+    "sl": [
+      "Preverite, kateri paketi InPost so v istem predalu. Ko ga odprete, vas spomnimo, koliko paketov je treba vzeti iz njega.",
+      "Izberite posnetek zaslona sporočila SMS podjetja Pocztex in kodo za prevzem bomo dodali pravemu paketu.",
+      "Telefonsko številko kurirja najdete v podrobnostih paketa, če jo prevoznik posreduje.",
+      "Popravili smo prikaz poljskih črk in stanje paketov, oddanih na točki DPD za pošiljanje."
+    ],
+    "sv": [
+      "Se vilka InPost-paket som ligger i samma fack. När du öppnar facket påminner vi dig om hur många paket du ska ta ut.",
+      "Välj en skärmbild av ett sms från Pocztex för att lägga till hämtningskoden för rätt paket.",
+      "Du hittar budets telefonnummer i paketuppgifterna om transportören har angett det.",
+      "Vi har rättat visningen av polska tecken och statusen för paket som lämnats in på ett DPD-ombud."
+    ],
+    "uk": [
+      "Перевірте, які посилки InPost лежать в одній комірці. Коли ви її відкриєте, нагадаємо, скільки посилок забрати.",
+      "Виберіть знімок екрана з SMS від Pocztex, і застосунок додасть код отримання до потрібної посилки.",
+      "Якщо перевізник надав номер телефону кур’єра, ви знайдете його в деталях посилки.",
+      "Ми виправили відображення польських літер і статус посилок, відправлених із пункту DPD."
+    ]
+  },
+  "platforms": [
+    "ios"
+  ],
+  "version": "1.0.2"
+}

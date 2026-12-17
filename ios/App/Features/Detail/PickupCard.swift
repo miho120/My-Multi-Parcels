@@ -124,6 +124,7 @@ private struct PocztexSMSControls: View {
                         .foregroundStyle(DS.text2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                PocztexSMSPhotoButton(detail: detail)
             }
         }
     }
@@ -158,6 +159,11 @@ struct PickupCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
+            if let count = detail.compartmentCount {
+                Label(Phrases.multiCompartment(count), systemImage: "square.stack.3d.up")
+                    .font(DSFont.bodyStrong)
+                    .foregroundStyle(DS.accent)
+            }
             if hasCode {
                 codeRow
             }

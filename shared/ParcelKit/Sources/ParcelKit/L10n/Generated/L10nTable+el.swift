@@ -174,6 +174,8 @@ Brak zapisanych uruchomień
 Δεν υπάρχουν αποθηκευμένες εκκινήσεις
 Brak zapisanych żądań
 Δεν υπάρχουν αποθηκευμένα αιτήματα
+Brakuje paczki
+Λείπει ένα δέμα
 Build TestFlight ważny do
 Λήξη build TestFlight
 Build TestFlight wkrótce wygaśnie
@@ -242,6 +244,8 @@ Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 Περιμένουμε να επιβεβαιώσει ο μεταφορέας την παραλαβή. Μπορείτε να αναιρέσετε τη σήμανση.
 Czy to kod odbioru tej paczki?
 Είναι αυτός ο κωδικός παραλαβής για το συγκεκριμένο δέμα;
+Czy wszystkie paczki są już wyjęte?
+Πήρατε όλα τα δέματα;
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 Η DHL δεν άνοιξε τη θυρίδα%@. Χρησιμοποιήστε τον κωδικό παραλαβής στην οθόνη του locker.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -280,6 +284,8 @@ Dodaj do moich paczek
 Προσθήκη στα δέματά μου
 Dodaj kod QR ze zdjęcia
 Προσθήκη κωδικού QR από φωτογραφία
+Dodaj kod ze zdjęcia
+Προσθήκη κωδικού από φωτογραφία
 Dodaj miejsce
 Προσθήκη τοποθεσίας
 Dodaj numer
@@ -620,6 +626,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Το Multi Parcels χρησιμοποιεί ανεπίσημα API των μεταφορέων, τα ίδια που χρησιμοποιούν οι εφαρμογές τους. Αν κάτι σταματήσει να λειτουργεί, ρίξτε μια ματιά στην καταγραφή συγχρονισμού.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Το Multi Parcels συγκεντρώνει δέματα από πολλούς αριθμούς τηλεφώνου και πολλούς μεταφορείς σε μία λίστα, με κωδικούς παραλαβής, προθεσμίες και γνωστοποιήσεις.
+Multiskrytka
+Στην ίδια θυρίδα
 Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
 Στο locker, επιλέξτε «Παραλαβή δέματος» και δείξτε τον κωδικό QR στον σαρωτή.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
@@ -644,6 +652,8 @@ Nadana przez Ciebie
 Στάλθηκε από εσάς
 Nadana w PaczkoPunkcie
 Κατατέθηκε σε PaczkoPunkt
+Nadana w punkcie
+Κατατέθηκε σε σημείο αποστολής
 Nadano
 Στάλθηκε
 Nadawca
@@ -1436,6 +1446,8 @@ Ta paczka została usunięta z listy.
 Αυτό το δέμα αφαιρέθηκε από τη λίστα.
 Tak będą wyglądały powiadomienia o zmianie statusu paczki.
 Έτσι θα φαίνονται οι γνωστοποιήσεις για αλλαγή κατάστασης δέματος.
+Tak, wszystkie
+Ναι, όλα
 Tej paczki nie da się teraz otworzyć zdalnie.
 Η θυρίδα αυτού του δέματος δεν μπορεί να ανοίξει εξ αποστάσεως αυτήν τη στιγμή.
 Tej skrytki nie da się teraz otworzyć z aplikacji. Użyj kodu odbioru na ekranie automatu.
@@ -1676,6 +1688,8 @@ Wybierz paczkę
 Επιλέξτε δέμα
 Wybierz przewoźnika dla tego numeru.
 Επιλέξτε μεταφορέα για αυτόν τον αριθμό τηλεφώνου.
+Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
+Επιλέξτε ένα στιγμιότυπο οθόνης με ολόκληρο το SMS από την Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
 Επιλέξτε ένα στιγμιότυπο οθόνης με τον κωδικό παραλαβής από το μήνυμα ή την εφαρμογή ORLEN Paczka.
 Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.

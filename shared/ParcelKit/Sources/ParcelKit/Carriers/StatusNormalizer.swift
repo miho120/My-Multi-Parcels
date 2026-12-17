@@ -167,7 +167,8 @@ public enum StatusNormalizer {
         ]),
         .dpd: table([
             (.created, ["READY_TO_SEND"]),
-            (.inTransit, ["RECEIVED_FROM_SENDER", "SENT", "IN_TRANSPORT", "RECEIVED_IN_DEPOT", "REDIRECTED", "RESCHEDULED"]),
+            (.inTransit, ["HANDED_OVER_TO_PUDO", "RECEIVED_FROM_SENDER", "SENT", "IN_TRANSPORT", "RECEIVED_IN_DEPOT",
+                          "REDIRECTED", "RESCHEDULED"]),
             (.outForDelivery, ["HANDED_OVER_FOR_DELIVERY", "HANDED_OVER_FOR_DELIVERY_PUDO", "HANDED_OVER_FOR_DELIVERY_SP"]),
             (.readyForPickup, ["READY_TO_PICK_UP", "READY_TO_PICK_UP_PUDO", "READY_TO_PICK_UP_SP", "SELF_PICKUP", "HARD_RESERVED"]),
             (.delivered, ["DELIVERED", "PICKED_UP"]),
@@ -322,6 +323,7 @@ public enum StatusNormalizer {
         ],
         .dpd: [
             "READY_TO_SEND": LS("Gotowa do wysłania"),
+            "HANDED_OVER_TO_PUDO": LS("Nadana w punkcie"),
             "RECEIVED_FROM_SENDER": LS("Odebrana od nadawcy"),
             "SENT": LS("Nadana"),
             "IN_TRANSPORT": LS("W drodze"),

@@ -98,6 +98,7 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
         if removed == .outgoing, !parcel.isOutgoing { return }
         importedPickupQR = nil
         importedPocztexPickup = nil
+        parcel.multiCompartment = nil
         parcel.courierPhone = nil
         parcel.courierName = nil
         if !parcel.isOutgoing {
@@ -215,6 +216,12 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
 
     var isWaitingForPickup: Bool {
         parcel.status == .readyForPickup && canMarkPickedUp
+    }
+
+    var activeMultiCompartment: MultiCompartment? {
+        guard isWaitingForPickup, parcel.carrier == .inpost, parcel.deliveryMethod == .locker,
+              !accountIDs.isEmpty else { return nil }
+        return parcel.multiCompartment
     }
 
     /// Opóźniony odczyt może pokazać wcześniejszy etap przesyłki. Oznaczenie znika dopiero po

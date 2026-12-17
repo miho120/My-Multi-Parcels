@@ -1,4 +1,4 @@
-- Juosta rodo, kiek laiko liko siuntai atsiimti punkte. Vertinant pristatymo datą atsižvelgiama į išsiuntimo laiką, savaitgalius ir šventes.
-- Pataisėme atsijungimą nuo GLS ir kuriame mažiau seansų. Slenkant filtrai pasislepia. UPS žemėlapyje matote paskutinį nuskaitymą ir paskirties mieste.
-- Nuskaitykite etiketės brūkšninį kodą, patikrinkite, kam skirta siunta, ir pažymėkite ją kaip atsiimtą.
-- Jei vežėjas nurodo telefono numerį, kurjeriui galite paskambinti tiesiai iš pranešimo.
+- Matykite, kurios „InPost“ siuntos yra tame pačiame skyrelyje. Jį atidarius priminsime, kiek siuntų išimti.
+- Pasirinkite „Pocztex“ SMS žinutės ekrano kopiją ir atsiėmimo kodą pridėsime prie reikiamos siuntos.
+- Kurjerio telefono numerį rasite siuntos informacijoje, jei vežėjas jį nurodė.
+- Pataisėme lenkiškų raidžių rodymą ir DPD punkte siųsti paliktų siuntų būseną.

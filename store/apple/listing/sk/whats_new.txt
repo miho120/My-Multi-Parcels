@@ -1,4 +1,4 @@
-- Ukazovateľ zostávajúceho času teraz uvidíte aj pri zásielkach na výdajných miestach. Odhad doručenia zohľadňuje čas podania, víkendy a sviatky.
-- Opravili sme odhlásenie z GLS a znížili počet nových relácií. Pri posúvaní sa filtre skryjú. Mapa UPS zobrazuje posledné skenovanie aj v cieľovom meste.
-- Naskenujte čiarový kód zo štítka, zistite, pre koho je zásielka, a označte ju ako vyzdvihnutú.
-- Ak dopravca poskytne číslo, môžete kuriérovi zavolať priamo z upozornenia.
+- Uvidíte, ktoré zásielky InPost čakajú v tej istej priehradke. Po otvorení vám pripomenieme, koľko ich máte vybrať.
+- Vyberte snímku obrazovky so správou SMS od Pocztexu a aplikácia doplní kód na vyzdvihnutie k správnej zásielke.
+- Ak dopravca poskytne telefónne číslo kuriéra, nájdete ho v podrobnostiach zásielky.
+- Opravili sme zobrazovanie poľských znakov a stav zásielok podaných na výdajnom mieste DPD.

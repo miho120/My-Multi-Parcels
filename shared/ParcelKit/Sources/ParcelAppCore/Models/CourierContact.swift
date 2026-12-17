@@ -2,13 +2,17 @@ import Foundation
 import ParcelKit
 
 extension TrackedParcel {
-    /// A contact belongs to today's delivery round. Never infer a number from tracking text or an address.
     public func courierDialNumber(at now: Date) -> String? {
-        guard !isFinished, !isPickupPending, parcel.isHomeDelivery,
-              parcel.status == .outForDelivery || parcel.isMissedDeliveryAttempt,
+        guard parcel.status == .outForDelivery || parcel.isMissedDeliveryAttempt else { return nil }
+        return courierDetailNumber(at: now)
+    }
+
+    /// Jeden zestaw zabezpieczeń dla wiersza w szczegółach, przycisku i powiadomień.
+    /// Kontakt z poprzedniego dnia może już należeć do innej trasy.
+    public func courierDetailNumber(at now: Date) -> String? {
+        guard !isFinished, !isPickupPending, parcel.allowsCourierDetails,
               let raw = parcel.courierPhone?.nilIfBlank else { return nil }
-        var local = Calendar(identifier: .gregorian)
-        if let warsaw = TimeZone(identifier: "Europe/Warsaw") { local.timeZone = warsaw }
+        let local = TolerantDate.warsawCalendar
         guard local.isDate(lastSeenAt, inSameDayAs: now) else { return nil }
         if let changed = parcel.statusChangedAt, !local.isDate(changed, inSameDayAs: now) { return nil }
         // PhoneNumber.normalize alone would accept dial strings containing USSD, pauses or extensions.

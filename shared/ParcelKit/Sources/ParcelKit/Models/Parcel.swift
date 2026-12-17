@@ -145,6 +145,23 @@ public struct TrackingEvent: Codable, Hashable, Sendable {
     }
 }
 
+/// Z listy InPost zachowujemy tylko liczebność i skrót zbioru. Każda paczka
+/// ma własny numer, więc usunięcie jednej nie pozostawia jej numeru na innych.
+public struct MultiCompartment: Codable, Hashable, Sendable {
+    private let digest: String
+    public let count: Int
+
+    public init?(shipmentNumber: String, shipmentNumbers: [String]) {
+        let current = Parcel.normalizeNumber(shipmentNumber)
+        guard !current.isEmpty, !shipmentNumbers.isEmpty else { return nil }
+        var members = Set(shipmentNumbers.map(Parcel.normalizeNumber).filter { !$0.isEmpty })
+        members.insert(current)
+        guard members.count > 1 else { return nil }
+        count = members.count
+        digest = Hex.encode(SHA256.hash(members.sorted().joined(separator: "|").utf8))
+    }
+}
+
 /// Paczka w postaci wspólnej dla wszystkich przewoźników.
 public struct Parcel: Codable, Hashable, Sendable, Identifiable {
     /// Klucz: `przewoźnik:znormalizowany_numer`.
@@ -172,6 +189,7 @@ public struct Parcel: Codable, Hashable, Sendable, Identifiable {
     /// Przewoźnik pozwala otworzyć skrytkę z tą paczką poleceniem z konta (bez kodu na ekranie automatu).
     /// Brak pola oznacza „nie wiadomo”, więc zapisy sprzed tej wersji czytają się bez zmian.
     public var canOpenRemotely: Bool?
+    public var multiCompartment: MultiCompartment?
     public var courierName: String?
     public var courierPhone: String?
     public var sizeLabel: String?

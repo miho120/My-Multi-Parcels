@@ -16,6 +16,48 @@ import ParcelKit
         TrackedParcel(parcel: parcel, accountIDs: ["a"], firstSeenAt: testNow)
     }
 
+    private func phoneFact(_ tracked: TrackedParcel, at now: Date = testNow) -> DetailFact? {
+        DetailBuilder.make(tracked: tracked, override: nil, profiles: [], settings: AppSettings(),
+                           canAutoTrack: true, now: now, calendar: testCalendar).facts.first { $0.id == "courierPhone" }
+    }
+
+    @Test func detailsShowAnAssignedCourierBeforeOfferingCalls() throws {
+        var p = parcel("+48 (600) 100-234")
+        p.status = .inTransit
+        p.rawStatus = "RECEIVED_IN_DEPOT"
+        let current = record(p)
+        let fact = try #require(phoneFact(current))
+        #expect(fact.value == "600 100 234")
+        #expect(fact.isCopyable)
+        #expect(current.courierDialNumber(at: testNow) == nil)
+        #expect(phoneFact(current, at: testNow.addingTimeInterval(86_400)) == nil)
+        p.statusChangedAt = testNow.addingTimeInterval(-86_400)
+        #expect(phoneFact(record(p)) == nil)
+        p.statusChangedAt = testNow
+        p.status = .outForDelivery
+        p.rawStatus = "HANDED_OVER_FOR_DELIVERY"
+        #expect(phoneFact(record(p)) == fact)
+        #expect(record(p).courierDialNumber(at: testNow) == "+48600100234")
+    }
+
+    @Test func detailsHideClosedOrUnrelatedCourierContacts() {
+        var p = parcel()
+        for status in [ParcelStatus.readyForPickup, .delivered, .returned, .cancelled, .unknown, .created] {
+            p.status = status
+            #expect(phoneFact(record(p)) == nil)
+        }
+        p.status = .inTransit
+        p.rawStatus = "IN_TRANSPORT"
+        p.deliveryMethod = .pickupPoint
+        #expect(phoneFact(record(p)) == nil)
+        p.deliveryMethod = .door
+        p.direction = .outgoing
+        #expect(phoneFact(record(p)) == nil)
+        var pending = record(parcel())
+        pending.markedPickedUpAt = testNow
+        #expect(phoneFact(pending) == nil)
+    }
+
     @Test func strictTelephoneNumbersOnly() {
         for raw in ["600 100 234", "48600100234", "0048 (600) 100-234", "+48 600 100 234"] {
             #expect(record(parcel(raw)).courierDialNumber(at: testNow) == "+48600100234")
@@ -23,10 +65,12 @@ import ParcelKit
         for raw in ["+49600100234", "600***234", "1234", "+48 700 111 222", "000000000", "600,100234",
                     "tel:600100234", "600100234#", "600100234;0", "*600100234", "666666666"] {
             #expect(record(parcel(raw)).courierDialNumber(at: testNow) == nil)
+            #expect(phoneFact(record(parcel(raw))) == nil)
         }
         var own = parcel()
         own.recipientPhone = "+48 600 100 234"
         #expect(record(own).courierDialNumber(at: testNow) == nil)
+        #expect(phoneFact(record(own)) == nil)
     }
 
     @Test func noContactForPickupOrClosedDeliveries() {

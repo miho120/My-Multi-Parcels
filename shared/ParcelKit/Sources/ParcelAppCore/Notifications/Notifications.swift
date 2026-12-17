@@ -168,6 +168,9 @@ public enum NotificationPlanner {
         case .outForDelivery where outgoing:
             lines.append(L("Kurier jest w drodze do odbiorcy"))
         case .readyForPickup:
+            if let group = parcel.multiCompartment, parcel.carrier == .inpost, parcel.deliveryMethod == .locker {
+                lines.append(Phrases.multiCompartment(group.count))
+            }
             if let point = parcel.pickupPoint?.name?.nilIfBlank {
                 lines.append(L("Czeka w: \(point)"))
             }
@@ -234,6 +237,9 @@ public enum NotificationPlanner {
                 + L("Termin odbioru mija \(formatter.relativeDayAndTime(deadline, now: fireDate))")
             if let point = parcel.pickupPoint?.name?.nilIfBlank {
                 body += " · \(point)"
+            }
+            if let group = tracked.activeMultiCompartment {
+                body += "\n" + Phrases.multiCompartment(group.count)
             }
             result.append(LocalNotification(
                 id: reminderPrefix + stableID(prefix: "r", tracked.id, String(Int(deadline.timeIntervalSince1970))),

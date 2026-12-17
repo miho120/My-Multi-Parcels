@@ -7,6 +7,10 @@ public enum Phrases {
         LN("parcels", count)
     }
 
+    public static func multiCompartment(_ count: Int) -> String {
+        L("Multiskrytka") + " · " + parcels(count)
+    }
+
     public static func days(_ count: Int) -> String {
         LN("days", count)
     }

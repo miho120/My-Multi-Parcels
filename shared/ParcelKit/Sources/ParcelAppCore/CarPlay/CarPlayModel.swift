@@ -119,6 +119,9 @@ public enum CarPlayModel {
         let point = isWaiting ? row.pickupPointName?.nilIfBlank : nil
         let address = isWaiting ? pickupAddress(row, showsCity: showsCity) : nil
         var parts: [String] = []
+        if let count = row.compartmentCount {
+            parts.append(Phrases.multiCompartment(count))
+        }
         if let ownerName {
             parts.append(ownerName)
         }
@@ -186,6 +189,9 @@ public enum CarPlayModel {
         } else {
             fact("eta", model.summaryCaption ?? L("Termin"), model.summaryValue)
         }
+        if let count = model.compartmentCount {
+            fact("multi", L("Multiskrytka"), Phrases.parcels(count))
+        }
         fact("point", L("Punkt odbioru"), model.pickupPoint?.name)
         fact("address", L("Adres"), model.pickupPoint?.addressLine)
         if let code = model.pickupCode?.nilIfBlank {
@@ -207,6 +213,7 @@ public enum CarPlayModel {
 
         let location = model.pickupPoint?.location.flatMap { $0.isValid ? $0 : nil }
         let name = model.pickupPoint?.name?.nilIfBlank ?? model.carrier.displayName
+        let prefix = model.compartmentCount.map { Phrases.multiCompartment($0) + ". " } ?? ""
         return CarPlayDetail(
             id: model.id,
             title: model.title,
@@ -215,8 +222,8 @@ public enum CarPlayModel {
             destination: location,
             // Otwieranie wymaga odblokowanej aplikacji — tak jak w telefonie.
             canOpenRemotely: model.canOpenRemotely && !isLocked,
-            openConfirmation: L("Otworzyć skrytkę w \(name)? Zrób to dopiero, gdy stoisz przy automacie."),
-            openConfirmationShort: L("Otworzyć skrytkę w automacie \(name)?"))
+            openConfirmation: prefix + L("Otworzyć skrytkę w \(name)? Zrób to dopiero, gdy stoisz przy automacie."),
+            openConfirmationShort: prefix + L("Otworzyć skrytkę w automacie \(name)?"))
     }
 
     /// Długie numery skracamy do końcówki — na ekranie auta i tak nikt ich nie przepisuje.

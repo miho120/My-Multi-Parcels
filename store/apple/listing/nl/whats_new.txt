@@ -1,4 +1,4 @@
-- De balk toont nu ook de resterende ophaaltijd bij afhaalpunten. De bezorgprognose houdt rekening met de afgiftetijd, weekenden en feestdagen.
-- GLS heeft minder dubbele sessies. Uitloggen werkt weer. Scrollen verbergt de filters. De UPS-kaart toont de laatste scan ook op de bestemming.
-- Scan de streepjescode op het etiket, kijk voor wie het pakket is en markeer het als opgehaald.
-- Als de vervoerder het nummer doorgeeft, kun je de bezorger rechtstreeks vanuit de melding bellen.
+- Bekijk welke InPost-pakketten in hetzelfde vak liggen. Als je het opent, zie je hoeveel pakketten je eruit moet halen.
+- Kies een schermafbeelding van het sms-bericht van Pocztex om de afhaalcode aan het juiste pakket toe te voegen.
+- Je vindt het telefoonnummer van de bezorger bij de pakketgegevens als de vervoerder het doorgeeft.
+- We hebben de weergave van Poolse tekens en de status van pakketten die bij een DPD-punt zijn afgegeven voor verzending gecorrigeerd.

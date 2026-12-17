@@ -267,10 +267,13 @@ struct ParcelDetailScreen: View {
     }
 
     /// W trakcie wyświetlania pytania przewoźnik mógł zmienić numer albo potwierdzić doręczenie.
-    private func validateCourier(_ number: String) -> Bool {
+    private func validateCourier(_ number: String, copyingFact: Bool = false) -> Bool {
         guard !store.isDemo, phase == .active, !session.lock.isCovered, !session.isAuthenticating,
               router.tab == .parcels, router.parcelPath.last?.id == parcelID else { return false }
-        guard courierNumber == number else {
+        let current = copyingFact
+            ? store.tracked(parcelID)?.courierDetailNumber(at: Date()).map(PhoneNumber.formatted)
+            : courierNumber
+        guard current == number else {
             session.notice = L("Numer kuriera jest już niedostępny.")
             return false
         }
@@ -299,8 +302,10 @@ struct ParcelDetailScreen: View {
                 .id("timeline")
         }
         if !detail.facts.isEmpty {
-            FactsList(facts: detail.facts)
-                .id("facts")
+            FactsList(facts: detail.facts) { fact in
+                fact.id != "courierPhone" || validateCourier(fact.value, copyingFact: true)
+            }
+            .id("facts")
         }
     }
 
@@ -592,6 +597,7 @@ struct FactsList: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.motionEnabled) private var motionEnabled
     let facts: [DetailFact]
+    let canCopy: (DetailFact) -> Bool
     @State private var copiedID: String?
 
     var body: some View {
@@ -666,7 +672,7 @@ struct FactsList: View {
     }
 
     private func copy(_ fact: DetailFact) {
-        guard fact.isCopyable else { return }
+        guard fact.isCopyable, canCopy(fact) else { return }
         AppClipboard.copy(fact.value)
         copiedID = fact.id
         Task {

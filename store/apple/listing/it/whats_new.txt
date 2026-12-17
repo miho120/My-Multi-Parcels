@@ -1,4 +1,4 @@
-- La barra mostra il tempo rimasto anche per il ritiro al punto. La stima di consegna tiene conto dell’ora di spedizione, dei fine settimana e dei festivi.
-- Disconnessione da GLS corretta e meno sessioni doppie. Scorrendo nascondi i filtri. La mappa UPS mostra l’ultima scansione anche a destinazione.
-- Scansiona il codice a barre sull’etichetta, controlla il destinatario e segna il pacco come ritirato.
-- Se il corriere fornisce il numero, puoi chiamare l’autista direttamente dalla notifica.
+- Vedi quali pacchi InPost sono nello stesso scomparto. Quando lo apri, ti ricordiamo quanti pacchi ritirare.
+- Scegli uno screenshot dell’SMS di Pocztex per aggiungere il codice di ritiro al pacco giusto.
+- Trovi il numero di telefono del corriere nei dettagli del pacco, se fornito dalla società di spedizioni.
+- Abbiamo corretto la visualizzazione dei caratteri polacchi e lo stato dei pacchi consegnati a un punto DPD per la spedizione.
