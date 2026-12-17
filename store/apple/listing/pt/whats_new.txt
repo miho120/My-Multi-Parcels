@@ -1,4 +1,4 @@
-- A barra mostra o tempo restante para levantar a encomenda no ponto. A previsão de entrega considera a hora de envio, fins de semana e feriados.
-- Corrigimos o fim de sessão na GLS. Há menos sessões em duplicado. Os filtros ocultam-se ao deslizar. O mapa UPS mostra a última leitura no destino.
-- Leia o código de barras da etiqueta, confirme o destinatário e marque a encomenda como recolhida.
-- Se a transportadora indicar o número, pode ligar ao estafeta diretamente a partir da notificação.
+- Veja que encomendas da InPost estão no mesmo compartimento. Ao abri-lo, recordamos quantas deve retirar.
+- Selecione uma captura de ecrã do SMS da Pocztex para adicionar o código de levantamento à encomenda certa.
+- Encontra o número de telefone do estafeta nos detalhes da encomenda, se a transportadora o fornecer.
+- Corrigimos a apresentação dos caracteres polacos e o estado das encomendas entregues num ponto DPD para envio.

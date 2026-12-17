@@ -8,6 +8,40 @@ import ParcelKit
     let number = "PX0000000001"
     let message = "Przesylka PX0000000001 czeka w Sklep Test ul. Zielona 1 Miasto do 2026-12-10 Kod Odbioru: 001234"
 
+    @Test func screenshotSelectsOneMatchingSMSAndDoesNotRetainOtherTexts() throws {
+        let screen = """
+        18:58
+        Dziś 12:01
+        Przesylka PX0000000002 czeka
+        w Sklep Test ul. Zielona 1
+        Miasto do 2026-12-10 Kod
+        Odbioru: 111222
+        Przesyłka PX0000000001 czeka
+        w Sklep Test ul. Zielona 1
+        Miasto do 2026-12-10 Kod
+        Odbioru:001234
+        Report Spam
+        """
+        let preview = try #require(PocztexSMSPreview(recognizedText: screen, for: number, now: testNow))
+        #expect(preview.code == "001234")
+        #expect(preview.address == "Sklep Test, ul. Zielona 1 Miasto")
+        #expect(preview.message == message.replacingOccurrences(of: "Przesylka", with: "Przesyłka"))
+        #expect(PocztexSMSPreview(recognizedText: screen, for: "PX0000000002", now: testNow)?.code == "111222")
+        #expect(PocztexSMSPreview(recognizedText: screen, for: "PX0000000003", now: testNow) == nil)
+        #expect(PocztexSMSPreview(recognizedText: screen, for: number, now: warsaw(2026, 12, 11)) == nil)
+    }
+
+    @Test func screenshotRejectsAmbiguousPartialOrMismatchedCodes() {
+        let other = message.replacingOccurrences(of: number, with: "PX0000000002")
+        let partial = "Przesylka \(number) czeka w Sklep Test "
+        for invalid in [message + "\n" + message, message + " Kod Odbioru: 202020", partial + other,
+                        partial + other.replacingOccurrences(of: "Przesylka", with: "Przesytka"),
+                        message.replacingOccurrences(of: "001234", with: "O01234"), "Kod odbioru 123456",
+                        String(repeating: " ", count: 8192) + message] {
+            #expect(PocztexSMSPreview(recognizedText: invalid, for: number, now: testNow) == nil)
+        }
+    }
+
     @Test func matchesOneUnexpiredMessageAndPreservesZeros() throws {
         let accented = message.replacingOccurrences(of: "Przesylka", with: "Przesyłka\n")
         let result = try #require(PocztexPickupMessage.parse(accented, for: number, now: testNow))

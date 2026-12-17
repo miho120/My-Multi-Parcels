@@ -11,7 +11,14 @@ struct ParcelRow: View {
     let row: ParcelRowModel
 
     var body: some View {
-        Group {
+        VStack(alignment: .leading, spacing: 6) {
+            if row.startsCompartment, let count = row.compartmentCount {
+                Label(Phrases.multiCompartment(count), systemImage: "square.stack.3d.up")
+                    .font(DSFont.meta.weight(.semibold))
+                    .foregroundStyle(DS.accent)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 3)
+            }
             if typeSize >= .xxLarge {
                 expandedRow
             } else {
@@ -33,6 +40,19 @@ struct ParcelRow: View {
         .padding(.horizontal, DS.margin)
         .padding(.vertical, 7)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            if row.compartmentCount != nil {
+                // Sąsiednie wiersze tworzą jedną kartę, ale zachowują własne gesty i cele VoiceOver.
+                let top: CGFloat = row.startsCompartment ? 14 : 0
+                let bottom: CGFloat = row.endsCompartment ? 14 : 0
+                UnevenRoundedRectangle(topLeadingRadius: top, bottomLeadingRadius: bottom,
+                                       bottomTrailingRadius: bottom, topTrailingRadius: top)
+                    .fill(DS.accent.opacity(0.07))
+                    .padding(.horizontal, DS.margin / 2)
+            }
+        }
+        .padding(.top, row.startsCompartment ? 4 : 0)
+        .padding(.bottom, row.endsCompartment ? 4 : 0)
         .contentShape(Rectangle())
         .multilineTextAlignment(.leading)
         .accessibilityElement(children: .ignore)
@@ -44,6 +64,7 @@ struct ParcelRow: View {
     // VoiceOver nie powinien odczytywać kodów odbioru ani telefonów nadawców przy przeglądaniu listy.
     private var spokenDetails: String {
         var parts = [row.carrier.displayName]
+        if let count = row.compartmentCount { parts.append(Phrases.multiCompartment(count)) }
         if let recipientText { parts.append(recipientText) }
         if row.isUnread { parts.append(L("Nowa zmiana")) }
         if row.isHidden { parts.append(L("Ukryta")) }

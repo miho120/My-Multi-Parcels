@@ -1,4 +1,4 @@
-- Vrstica kaže preostali čas za prevzem tudi na prevzemnih mestih. Ocena dostave upošteva čas oddaje paketa, konce tedna in praznike.
-- Popravili smo odjavo iz GLS in zmanjšali število novih sej. Med pomikanjem se filtri skrijejo. Na zemljevidu UPS vidite zadnji sken tudi v ciljnem mestu.
-- Skenirajte črtno kodo na nalepki, preverite, komu je paket namenjen, in ga označite kot prevzetega.
-- Če prevoznik navede številko, lahko kurirja pokličete neposredno iz obvestila.
+- Preverite, kateri paketi InPost so v istem predalu. Ko ga odprete, vas spomnimo, koliko paketov je treba vzeti iz njega.
+- Izberite posnetek zaslona sporočila SMS podjetja Pocztex in kodo za prevzem bomo dodali pravemu paketu.
+- Telefonsko številko kurirja najdete v podrobnostih paketa, če jo prevoznik posreduje.
+- Popravili smo prikaz poljskih črk in stanje paketov, oddanih na točki DPD za pošiljanje.

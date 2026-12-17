@@ -1,4 +1,4 @@
-- Bara arată cât timp mai ai să ridici coletul și la punctele de colectare. Estimarea livrării ține cont de ora expedierii, weekenduri și sărbători.
-- Am corectat deconectarea de la GLS și creăm mai puține sesiuni. Filtrele se ascund la derulare. Harta UPS arată ultima scanare și în orașul de destinație.
-- Scanează codul de bare de pe etichetă, verifică destinatarul și marchează coletul ca ridicat.
-- Dacă transportatorul oferă numărul de telefon, poți suna curierul direct din notificare.
+- Vezi ce colete InPost sunt în același compartiment. Când îl deschizi, îți amintim câte colete să scoți.
+- Alege o captură de ecran a SMS-ului de la Pocztex pentru a adăuga codul de ridicare la coletul potrivit.
+- Găsești numărul de telefon al curierului în detaliile coletului, dacă îl oferă firma de curierat.
+- Am corectat afișarea caracterelor poloneze și starea coletelor predate pentru expediere într-un punct DPD.

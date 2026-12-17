@@ -56,6 +56,30 @@ final class AccountLogoutTests: XCTestCase {
 /// Zakładki i filtry znikają razem z paczkami. Przy powolnym powrocie
 /// do początku listy wyszukiwarka powinna zostać na swoim miejscu.
 final class ParcelScrollTests: XCTestCase {
+    @MainActor func testSharedCompartmentKeepsBothParcelsAccessible() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-demo", "1", "-lang", "pl", "-screen", "list-multi"]
+        app.launch()
+        defer { app.terminate() }
+        let rows = app.buttons.matching(NSPredicate(format: "value CONTAINS %@", "Multiskrytka · 2 paczki"))
+        XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 20))
+        XCTAssertEqual(rows.count, 2)
+        let first = rows.element(boundBy: 0)
+        let second = rows.element(boundBy: 1)
+        XCTAssertTrue(first.isHittable && second.isHittable)
+        XCTAssertNotEqual(first.label, second.label)
+        XCTAssertLessThanOrEqual(first.frame.maxY, second.frame.minY + 1)
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "Multiskrytka"
+        shot.lifetime = .keepAlways
+        add(shot)
+        second.tap()
+        let badge = app.descendants(matching: .any).matching(NSPredicate(
+            format: "label CONTAINS %@", "Multiskrytka · 2 paczki")).firstMatch
+        XCTAssertTrue(badge.waitForExistence(timeout: 10))
+    }
+
     @MainActor func testFiltersScrollWithParcelsAndSearchStaysStillOnSlowReturn() {
         continueAfterFailure = false
         let app = XCUIApplication()

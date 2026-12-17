@@ -115,7 +115,7 @@ private struct FlowHarness {
         ProviderContext(http: HTTPSession(transport: NoTransport()), secrets: SecretsBox(), login: "600100200")
     }
 
-    func flow(twoAccounts: Bool = false) -> RemoteOpenFlow {
+    func flow(twoAccounts: Bool = false, expectedCount: Int? = nil) -> RemoteOpenFlow {
         let clock = clock
         let finished = finished
         var endpoints = [RemoteOpenEndpoint(accountID: "a1", provider: opener, context: context())]
@@ -124,6 +124,7 @@ private struct FlowHarness {
         }
         return RemoteOpenFlow(
             parcelID: "inpost:P1", carrier: .inpost, shipmentNumber: "P1", target: locker, pointName: "WAW123M",
+            expectedCompartmentCount: expectedCount,
             endpoints: endpoints,
             now: { clock.now },
             sleep: { seconds in
@@ -379,6 +380,21 @@ private struct FlowHarness {
             #expect(harness.opener.steps == (cancelBeforeFirst ? [] : ["open"]))
             #expect(harness.second.steps.isEmpty)
         }
+    }
+
+    @Test(arguments: [false, true])
+    func countHintDoesNotAuthorizeAccessAndFreshMembershipWins(hasList: Bool) async {
+        let harness = FlowHarness()
+        var opening = harness.opening(door: .open)
+        opening.hasCompartmentList = hasList
+        harness.opener.script(open: [.success(opening)],
+                              door: [.success(DoorReading(state: .closed))], closed: [.success(true)])
+        let flow = harness.flow(expectedCount: 2)
+        await flow.open(fix: harness.fix())
+        await flow.watcherFinished()
+        #expect(flow.phase == .finished)
+        #expect(flow.displayShipmentCount == (hasList ? 1 : 2))
+        #expect(flow.shipmentCount == 1 && !flow.covers("inpost:P2"))
     }
 
     @Test func acceptedMulticompartmentKeepsOneSessionAfterCallerCancellation() async {

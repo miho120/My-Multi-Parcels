@@ -495,6 +495,101 @@ import Testing
 
     // MARK: Mapowanie
 
+    @Test func depositAtPudoIsDispatchAndNotAProblemOrDeliveryToAPoint() throws {
+        let parcel = try #require(DPDProvider.sentParcel(from: [
+            "waybill": "DPD1",
+            "main_status": ["status": "HANDED_OVER_TO_PUDO"],
+            "delivery": [:],
+            "statuses": [
+                ["status": "READY_TO_SEND", "date": "2026-12-13T21:13:00+01:00"],
+                ["status": "HANDED_OVER_TO_PUDO", "date": "2026-12-14T13:20:00+01:00"],
+            ],
+        ]))
+        #expect(parcel.status == .inTransit)
+        #expect(parcel.statusText == "Nadana w punkcie")
+        #expect(parcel.deliveryMethod == .door)
+        #expect(parcel.shippedAt == Self.warsawWinter(2026, 12, 14, 13, 20))
+        let first = try #require(parcel.events.first)
+        #expect(first.status == .inTransit)
+        #expect(first.title == "Nadana w punkcie")
+        #expect(DispatchScan.classify(first, carrier: .dpd) == .deposited)
+        #expect(StatusNormalizer.normalize("HANDED_OVER_FOR_DELIVERY_PUDO", carrier: .dpd) == .outForDelivery)
+        #expect(StatusNormalizer.normalize("READY_TO_PICK_UP_PUDO", carrier: .dpd) == .readyForPickup)
+    }
+
+    @Test func cachedHistoryIsRepairedWithoutReopeningADeliveredParcel() {
+        var old = Parcel(carrier: .dpd, trackingNumber: "DPD1", status: .delivered)
+        let code = "HANDED_OVER_TO_PUDO"
+        old.rawStatus = "DELIVERED"
+        old.events = [TrackingEvent(code: code, title: code, status: .unknown)]
+        old.pickupPoint = PickupPoint(name: "Miko?aj Nowak", street: "Kwiatowa 1,,, ", postalCode: "80180", city: "Gda?sk")
+        old.destinationPlace = "Gda?sk"
+        DPDProvider.normalizeStoredParcel(&old)
+        #expect(old.status == .delivered)
+        #expect(old.events.first?.title == "Nadana w punkcie")
+        #expect(old.events.first?.status == .inTransit)
+        #expect(old.pickupPoint?.name == nil)
+        #expect(old.pickupPoint?.addressLine == "Kwiatowa 1, 80-180 Gdańsk")
+        #expect(old.destinationPlace == "Gdańsk")
+        let copy = old
+        DPDProvider.normalizeStoredParcel(&old)
+        #expect(old == copy)
+    }
+
+    @Test func recipientAddressIsNotAPickupShop() throws {
+        let parcel = try #require(DPDProvider.parcel(from: [
+            "waybill": "DPD1", "status": "IN_TRANSPORT",
+            "receiver": ["name": "Miko?aj Nowak"], "receiver_name": "Mikołaj Nowak",
+            "delivery": ["courier_phone": ["prefix": "+48", "value": "501502503"], "point": [
+                "name": "Miko?aj Nowak",
+                "address": ["address": "Kwiatowa 1,", "postal_code": "80180", "city": "Gda?sk"],
+                "latitude": 54.34, "longitude": 18.63,
+            ]],
+        ]))
+        #expect(parcel.recipient == "Mikołaj Nowak")
+        #expect(parcel.deliveryMethod == .door)
+        #expect(parcel.pickupPoint == nil)
+        #expect(parcel.destinationPlace == "Gdańsk")
+        #expect(parcel.courierPhone == "501502503")
+        #expect(parcel.allowsCourierDetails)
+    }
+
+    @Test func pickupWithoutPrivateNameKeepsPointAddressAndCode() throws {
+        let parcel = try #require(DPDProvider.parcel(from: [
+            "waybill": "DPD1", "status": "READY_TO_PICK_UP_PUDO",
+            "receiver": ["name": "Łukasz Nowak"],
+            "delivery": ["pick_up_pin": "0102", "point": [
+                "name": "?ukasz Nowak", "pudo_type_group": "PUDO",
+                "address": ["address": "D&#322;uga 3, , ", "postal_code": "80180", "city": "Gda?sk"],
+            ]],
+        ]))
+        #expect(parcel.deliveryMethod == .pickupPoint)
+        #expect(parcel.pickupPoint?.name == nil)
+        #expect(parcel.pickupPoint?.addressLine == "Długa 3, 80-180 Gdańsk")
+        #expect(parcel.pickupCode == "0102")
+    }
+
+    @Test func damagedDetailFallsBackOnlyToMatchingTextFromSameListItem() async throws {
+        let transport = FakeTransport()
+        transport.on("POST", Self.packagesPath, body: #"""
+        [{"waybill":"DPD1","receiver":{"name":"Mikołaj Nowak"},"sender":{"name":"Firma B"},
+          "delivery":{"point":{"name":"Żabka","address":{"address":"Łąkowa 1"}}}}]
+        """#)
+        transport.on("GET", Self.packagesPath + "/DPD1", body: #"""
+        {"waybill":"DPD1","receiver":{"name":"Miko?aj Nowak"},"sender":{"name":"Sklep ?ód?"},"delivery":{
+            "point":{"name":"?abka","address":{"address":"??kowa 1","city":"Gda?sk"},"latitude":50.06,"longitude":19.94}
+        }}
+        """#)
+        let parcels = try await provider.fetchParcels(makeContext(transport, secrets: Self.secrets()))
+        let parcel = try #require(parcels.first)
+        #expect(parcel.recipient == "Mikołaj Nowak")
+        #expect(parcel.sender == nil)
+        #expect(parcel.pickupPoint?.name == "Żabka")
+        #expect(parcel.pickupPoint?.street == "Łąkowa 1")
+        #expect(parcel.pickupPoint?.city != "Gdańsk")
+        #expect(transport.requests.count == 2)
+    }
+
     @Test func mapsAlternativeFieldLocations() throws {
         let parcel = try #require(DPDProvider.parcel(from: [
             "waybill": "3000111222333A",

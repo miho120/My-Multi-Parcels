@@ -1,4 +1,4 @@
-- A sáv a csomagpontokon is mutatja az átvételre hátralévő időt. A kézbesítés becslésénél számít a feladás időpontja, a hétvége és az ünnepnap is.
-- Javítottuk a GLS-kijelentkezést, és kevesebb új munkamenetet indítunk. Görgetve eltűnnek a szűrők. A UPS térképén a célban is látszik az utolsó beolvasás.
-- Olvassa be a címkén lévő vonalkódot, ellenőrizze a címzettet, majd jelölje átvettnek a csomagot.
-- Ha a futárcég megadja a telefonszámot, közvetlenül az értesítésből hívhatja a futárt.
+- Láthatod, mely InPost-csomagok vannak egy rekeszben. Nyitáskor emlékeztetünk, hány csomagot kell kivenned.
+- Válaszd ki a Pocztex SMS-éről készült képernyőképet, és az átvételi kódot a megfelelő csomaghoz adjuk.
+- A futár telefonszámát a csomag adatai között találod, ha a szállító megadta.
+- Javítottuk a lengyel betűk megjelenítését és a DPD csomagponton feladott csomagok állapotát.

@@ -5,11 +5,11 @@ import ParcelAppCore
 
 extension RemoteOpenFlow {
     var openedTitle: String {
-        shipmentCount > 1 ? L("Skrytka otwarta") + " · " + Phrases.parcels(shipmentCount) : L("Skrytka otwarta")
+        displayShipmentCount > 1 ? L("Skrytka otwarta") + "\n" + Phrases.multiCompartment(displayShipmentCount) : L("Skrytka otwarta")
     }
 
     var closedMessage: String {
-        shipmentCount > 1 ? L("Skrytka zamknięta") + " · " + Phrases.parcels(shipmentCount)
+        displayShipmentCount > 1 ? L("Skrytka zamknięta") + " · " + Phrases.parcels(displayShipmentCount) + "\n" + L("Czy wszystkie paczki są już wyjęte?")
             : L("Gotowe — paczka odebrana, skrytka zamknięta.")
     }
 }
@@ -72,7 +72,7 @@ struct RemoteOpenSheet: View {
             switch phase {
             case .open:
                 let parts: [String?] = [flow.openedTitle, flow.compartment?.name, flow.compartment?.positionText,
-                                         flow.shipmentCount > 1 ? L("Wyjmij wszystkie paczki i zamknij drzwiczki.") : nil]
+                                         flow.displayShipmentCount > 1 ? L("Wyjmij wszystkie paczki i zamknij drzwiczki.") : nil]
                 announcement = parts.compactMap { $0 }.joined(separator: ", ")
             case .notClosed: announcement = L("Automat nadal widzi otwartą skrytkę. Dociśnij drzwiczki, aż się zatrzasną.")
             case .finished: announcement = flow.closedMessage
@@ -91,7 +91,7 @@ struct RemoteOpenSheet: View {
             }
             Button(L("Anuluj"), role: .cancel) {}
         } message: {
-            Text(L("Skrytka otworzy się od razu. Upewnij się, że stoisz przy tym automacie."))
+            Text(confirmationMessage)
         }
     }
 
@@ -100,6 +100,12 @@ struct RemoteOpenSheet: View {
             return L("Otworzyć skrytkę w automacie \(name)?")
         }
         return L("Otworzyć skrytkę w automacie \(flow.carrier.displayName)?")
+    }
+
+    private var confirmationMessage: String {
+        let warning = L("Skrytka otworzy się od razu. Upewnij się, że stoisz przy tym automacie.")
+        guard let count = flow.expectedCompartmentCount else { return warning }
+        return Phrases.multiCompartment(count) + "\n" + warning
     }
 
     // MARK: Nagłówek
@@ -111,6 +117,11 @@ struct RemoteOpenSheet: View {
                 Text(flow.pointName ?? L("Automat \(flow.carrier.displayName)"))
                     .font(DSFont.heading)
                     .foregroundStyle(DS.text)
+                if flow.phase == .ready, let count = flow.expectedCompartmentCount {
+                    Label(Phrases.multiCompartment(count), systemImage: "square.stack.3d.up")
+                        .font(DSFont.secondary)
+                        .foregroundStyle(DS.accent)
+                }
                 Text(CodeFormat.grouped(flow.shipmentNumber))
                     .font(DSFont.metaMono)
                     .foregroundStyle(DS.text3)
@@ -251,7 +262,7 @@ struct RemoteOpenSheet: View {
                     .font(DSFont.label)
                     .foregroundStyle(DS.green)
                 compartmentText
-                Text(flow.shipmentCount > 1 ? L("Wyjmij wszystkie paczki i zamknij drzwiczki.")
+                Text(flow.displayShipmentCount > 1 ? L("Wyjmij wszystkie paczki i zamknij drzwiczki.")
                     : L("Wyjmij paczkę i zamknij drzwiczki. Aplikacja sama zauważy, że skrytka jest zamknięta."))
                     .font(DSFont.body)
                     .foregroundStyle(DS.text2)
@@ -266,7 +277,7 @@ struct RemoteOpenSheet: View {
                     await flow.confirmClosed()
                 }
             } label: {
-                Label(flow.shipmentCount > 1 ? L("Skrytka zamknięta") : L("Paczka wyjęta, skrytka zamknięta"),
+                Label(flow.displayShipmentCount > 1 ? L("Skrytka zamknięta") : L("Paczka wyjęta, skrytka zamknięta"),
                       systemImage: "checkmark")
             }
             .buttonStyle(DSButtonStyle(kind: .primary, height: 50))
@@ -343,16 +354,23 @@ struct RemoteOpenSheet: View {
 
     private var finishedContent: some View {
         VStack(alignment: .leading, spacing: 16) {
-            statusRow(icon: "checkmark.circle.fill", tint: DS.green, text: flow.closedMessage)
+            statusRow(icon: flow.displayShipmentCount > 1 ? "square.stack.3d.up" : "checkmark.circle.fill",
+                      tint: flow.displayShipmentCount > 1 ? DS.accent : DS.green, text: flow.closedMessage)
                 .padding(16)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .dsCard()
             Button {
                 dismiss()
             } label: {
-                Text(L("Zamknij"))
+                Text(flow.displayShipmentCount > 1 ? L("Tak, wszystkie") : L("Zamknij"))
             }
             .buttonStyle(DSButtonStyle(kind: .primary, height: 50))
+            if flow.displayShipmentCount > 1, let help = URL(string: "https://inpost.pl/pomoc-co-w-przypadku-jesli-nie-wyjalem-wszystkich-przesylek-z-multiskrytki") {
+                Link(destination: help) {
+                    Label(L("Brakuje paczki"), systemImage: "arrow.up.right.square")
+                }
+                .buttonStyle(DSButtonStyle(kind: .secondary))
+            }
             if let url = flow.claimFormURL {
                 claimLink(url)
             }

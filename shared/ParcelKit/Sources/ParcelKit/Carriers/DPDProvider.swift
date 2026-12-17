@@ -160,7 +160,7 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
         guard response.isSuccess,
               let detail = Self.detailObject(in: response.jsonOrNull, waybill: waybill),
               detail.object?.isEmpty == false else { return nil }
-        return item.merging(detail)
+        return item.merging(Self.preservingSpelling(detail, listed: item))
     }
 
     /// Obiekt paczki z odpowiedzi szczegółów: sama odpowiedź albo obiekt zagnieżdżony pod jednym ze znanych kluczy.
@@ -176,7 +176,7 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
         if let match = candidates.first(where: { $0["waybill"].text == waybill }) {
             return match
         }
-        return json.object != nil ? json : nil
+        return json.object != nil && json["waybill"].text == nil ? json : nil
     }
 
     // MARK: Tokeny
@@ -272,17 +272,32 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
         parcel.rawStatus = rawStatus
         parcel.statusText = StatusNormalizer.displayText(raw: rawStatus, carrier: .dpd, status: status)
         parcel.sender = json.at("sender.name").text
-        parcel.recipient = json.recipientName("receiver", "recipient", "delivery.receiver", "receiver_name")
+        let names = ["receiver", "recipient", "delivery.receiver", "receiver_name"].compactMap { json.recipientName($0) }
+        parcel.recipient = names.first
+        if let name = names.first, isDamaged(name) {
+            parcel.recipient = names.first { !isDamaged($0) && matchesSpelling(name, $0) } ?? name
+        }
         parcel.pickupCode = text(json, "pick_up_pin", "delivery.pick_up_pin")
         parcel.courierName = json.at("delivery.courier_name").text
-        parcel.courierPhone = json.at("delivery.courier_phone").text
+        parcel.courierPhone = json.courierPhone("delivery.courier_phone")
         parcel.etaFrom = json.first("delivery.planned_delivery_date", "planned_delivery_date").date
 
         let pointJSON = json.first("delivery.point", "delivery_point")
-        if let point = pickupPoint(from: pointJSON) {
-            parcel.pickupPoint = point
+        let destination = pickupPoint(from: pointJSON)
+        if let point = destination {
+            let group = pointJSON["pudo_type_group"].text?.uppercased()
+            let locker = isLocker(group: group, rawStatus: rawStatus)
+            // Pole point bywa adresem osoby. Nazwiska nie wolno pokazywać jako nazwy punktu
+            // (również na mapie i w powiadomieniach), gdy użytkownik ukrywa dane odbiorcy.
+            let person = matchesSpelling(point.name, parcel.recipient)
+            let pickup = status == .readyForPickup || rawStatus?.uppercased() == "HANDED_OVER_FOR_DELIVERY_PUDO"
+            if !locker && !pickup && (group == "ADDRESS" || group == "HOME" || (group == nil && person)) {
+                parcel.deliveryMethod = .door
+            } else {
+                parcel.pickupPoint = point
+                parcel.deliveryMethod = locker ? .locker : .pickupPoint
+            }
             parcel.destinationPlace = point.city
-            parcel.deliveryMethod = isLocker(group: pointJSON["pudo_type_group"].text, rawStatus: rawStatus) ? .locker : .pickupPoint
         } else if json["delivery"].object != nil {
             // Szczegóły doręczenia bez punktu odbioru — paczkę wiezie kurier pod adres.
             parcel.deliveryMethod = .door
@@ -297,8 +312,109 @@ public struct DPDProvider: SMSLoginProvider, SentParcelsProvider {
                 status: StatusNormalizer.normalize(code, carrier: .dpd)
             )
         }
+        cleanLabels(&parcel, destinationLocation: destination?.location)
         parcel.finalize()
         return parcel
+    }
+
+    /// Odczytane wcześniej paczki, również te, których DPD nie zwraca już na liście.
+    package static func normalizeStoredParcel(_ parcel: inout Parcel) {
+        guard parcel.carrier == .dpd else { return }
+        let code = "HANDED_OVER_TO_PUDO"
+        let label = StatusNormalizer.rawLabel(code, carrier: .dpd) ?? StatusNormalizer.sourceLabel(for: .inTransit)
+        if parcel.rawStatus?.uppercased() == code, parcel.status == .unknown {
+            parcel.status = .inTransit
+            parcel.statusText = label
+        }
+        for i in parcel.events.indices where parcel.events[i].code?.uppercased() == code {
+            parcel.events[i].status = .inTransit
+            parcel.events[i].title = label
+        }
+        cleanLabels(&parcel)
+    }
+
+    private static func cleanLabels(_ parcel: inout Parcel, destinationLocation: GeoPoint? = nil) {
+        func name(_ value: String?) -> String? {
+            guard let text = value.map(MarkupEntities.decodeLabel), !isDamaged(text) else { return nil }
+            return text
+        }
+        let location = destinationLocation ?? parcel.pickupPoint?.location
+        let destination = parcel.destinationPlace
+        parcel.destinationPlace = cityName(parcel.destinationPlace, near: location)
+        if var point = parcel.pickupPoint {
+            point.name = matchesSpelling(point.name, parcel.recipient) ? nil : name(point.name)
+            point.street = point.street.map(MarkupEntities.decodeLabel)?
+                .split(separator: ",").compactMap { String($0).nilIfBlank }.joined(separator: ", ").nilIfBlank
+            point.city = point.city == destination ? parcel.destinationPlace : cityName(point.city, near: location)
+            if let postal = point.postalCode, postal.count == 5, postal.allSatisfy(\.isNumber) {
+                point.postalCode = "\(postal.prefix(2))-\(postal.suffix(3))"
+            }
+            parcel.pickupPoint = point.isEmpty ? nil : point
+        }
+        parcel.sender = name(parcel.sender)
+        parcel.recipient = name(parcel.recipient)
+        parcel.courierName = name(parcel.courierName)
+    }
+
+    /// Lista i szczegóły tego samego listu przewozowego mogą różnić się kodowaniem.
+    /// Podmieniamy wyłącznie uszkodzony tekst w tym samym polu. Kody i numery pozostają bez zmian.
+    private static func preservingSpelling(_ detail: JSONValue, listed: JSONValue) -> JSONValue {
+        guard var fields = detail.object, listed.object != nil else { return detail }
+        for (key, value) in fields where !listed[key].isNull {
+            if value.object != nil,
+               ["delivery", "point", "delivery_point", "sender", "receiver", "recipient", "address"].contains(key) {
+                fields[key] = preservingSpelling(value, listed: listed[key])
+            } else if let damaged = value.text, isDamaged(damaged),
+                      ["name", "city", "address", "courier_name", "receiver", "recipient", "receiver_name", "fullName",
+                       "first_name", "last_name", "firstName", "lastName"].contains(key),
+                      let intact = listed[key].text, !isDamaged(intact), matchesSpelling(damaged, intact) {
+                fields[key] = listed[key]
+            }
+        }
+        return .object(fields)
+    }
+
+    private static func isDamaged(_ text: String) -> Bool {
+        text.contains("?") || text.contains("\u{FFFD}")
+    }
+
+    private static func matchesSpelling(_ first: String?, _ second: String?) -> Bool {
+        guard let a = first.map(MarkupEntities.decodeLabel)?.lowercased(), let b = second.map(MarkupEntities.decodeLabel)?.lowercased(),
+              a.count == b.count, a.contains(where: \.isLetter), b.contains(where: \.isLetter) else { return false }
+        for (x, y) in zip(a, b) where x != y {
+            if missingLetter(x) && y.isLetter { continue }
+            if missingLetter(y) && x.isLetter { continue }
+            return false
+        }
+        return true
+    }
+
+    private static func missingLetter(_ character: Character) -> Bool {
+        character == "?" || character == "\u{FFFD}"
+    }
+
+    private static func matchesCity(_ pattern: String, _ city: String) -> Bool {
+        guard pattern.count == city.count else { return false }
+        for (x, y) in zip(pattern, city.lowercased()) where x != y {
+            guard missingLetter(x), "ąćęłńóśźż".contains(y) else { return false }
+        }
+        return true
+    }
+
+    /// Gdy DPD zamieniło polską literę w nazwie miasta na „?”, wymagamy jednej zgodnej
+    /// miejscowości z lokalnego słownika. Współrzędne punktu muszą pasować, jeśli je podano.
+    private static func cityName(_ raw: String?, near location: GeoPoint?) -> String? {
+        guard let city = raw.map(MarkupEntities.decodeLabel) else { return nil }
+        guard isDamaged(city), city.filter(\.isLetter).count >= 3 else { return city }
+        let pattern = city.lowercased()
+        var match: String?
+        for entry in PlaceResolver.index.byName.values {
+            guard matchesCity(pattern, entry.name) else { continue }
+            if let location, PlaceResolver.distanceKm(location, entry.location) > 30 { continue }
+            guard match == nil else { return city }
+            match = entry.name
+        }
+        return match ?? city
     }
 
     private static func pickupPoint(from json: JSONValue) -> PickupPoint? {

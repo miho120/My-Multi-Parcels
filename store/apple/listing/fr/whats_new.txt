@@ -1,4 +1,4 @@
-- La barre indique le temps restant en point relais. La livraison prévue tient compte de l’heure de dépôt, des week-ends et des jours fériés.
-- Déconnexion GLS corrigée, moins de sessions en double. Le défilement masque les filtres. La carte UPS affiche le dernier scan même à destination.
-- Scannez le code-barres de l’étiquette, vérifiez le destinataire du colis et marquez-le comme retiré.
-- Si le transporteur fournit le numéro, vous pouvez appeler le livreur depuis la notification.
+- Repérez les colis InPost qui partagent un casier. À l’ouverture, nous vous rappelons combien de colis retirer.
+- Sélectionnez une capture d’écran du SMS de Pocztex pour ajouter le code de retrait au bon colis.
+- Le numéro de téléphone du livreur figure dans les détails du colis si le transporteur le fournit.
+- Nous avons corrigé l’affichage des caractères polonais et le statut des colis déposés en point relais DPD pour expédition.

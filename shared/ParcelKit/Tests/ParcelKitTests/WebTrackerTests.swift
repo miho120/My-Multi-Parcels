@@ -374,6 +374,23 @@ private enum WebFixtures {
         #expect(undated.etaFrom == nil)
     }
 
+    @Test func upsDoubleEscapedSummaryAndPlacesArePlainText() throws {
+        let response = try json(#"""
+        {"trackDetails":[{"packageStatusType":"X","packageStatus":"W drodze: Op&amp;#243;źniona",
+          "shipFromAddress":{"city":"&Lstrok;&oacute;d&zacute;"},"shipToAddress":{"city":"Gda&amp;nacute;sk"},
+          "shipmentProgressActivities":[{"activityScan":"Op&amp;#xF3;źnienie","location":"Krak&#243;w, Poland"}]}]}
+        """#)
+        let parcel = try #require(try UPSWebNumberTracker.parcel(from: response, number: "DEMO"))
+        #expect(parcel.statusText == "W drodze: Opóźniona")
+        #expect(parcel.status == .exception)
+        #expect(parcel.events.first?.title == "Opóźnienie")
+        #expect(parcel.events.first?.status == .exception)
+        #expect(parcel.events.first?.place == "Kraków, Poland")
+        #expect(parcel.originPlace == "Łódź" && parcel.destinationPlace == "Gdańsk")
+        #expect(UPSWebNumberTracker.milestoneStatus("W dor&amp;#281;czeniu") == .outForDelivery)
+        #expect(MarkupEntities.decodeLabel("A & B &unknown; &#0; &amp;amp;#243;") == "A & B &unknown; &#0; &#243;")
+    }
+
     @Test func newestTransitScanConfirmsCustomsClearanceDespiteExceptionType() throws {
         let response = try json(#"""
         {"trackDetails":[{"packageStatusType":"X","packageStatus":"Przesyłka przeszła odprawę celną",

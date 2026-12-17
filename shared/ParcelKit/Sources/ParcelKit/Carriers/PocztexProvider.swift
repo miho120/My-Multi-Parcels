@@ -205,27 +205,62 @@ public struct PocztexProvider: WebLoginProvider {
         if let listed = Self.trackingNumber(item), let detailed = Self.trackingNumber(detail),
            Parcel.normalizeNumber(listed) != Parcel.normalizeNumber(detailed) { return nil }
 
-        var merged = item.merging(detail).object ?? [:]
-        // Sam kod stanu w szczegółach musi zastąpić poprzedni opis z listy. Po odbiorze
-        // spóźniona odpowiedź o oczekiwaniu nie może ponownie pokazać PIN-u.
+        // Lista i szczegóły potrafią odświeżać się w różnym czasie.
+        // Starszy odczyt nie powinien cofać aktywnego awiza ani przywracać starego PIN-u.
         let before = Self.normalize(Self.statusCandidates(item))
         let after = Self.normalize(Self.statusCandidates(detail))
+        let listNewer = !after.isTerminal && before == .readyForPickup
+            && (detail["stateDate"].date.map { $0 < (item["stateDate"].date ?? .distantPast) } ?? false)
+        let first = listNewer ? detail : item
+        let last = listNewer ? item : detail
+        var merged = first.merging(last).object ?? [:]
+        // Sam kod stanu w szczegółach musi zastąpić poprzedni opis z listy. Po odbiorze
+        // spóźniona odpowiedź o oczekiwaniu nie może ponownie pokazać PIN-u.
         if after != .unknown, after != before {
-            let source = before.isTerminal ? item : detail
+            let source = before.isTerminal ? item : last
             for key in ["status", "state", "stateCode", "statusName", "statusText", "statusLabel", "statusDescription", "statusCode"] {
                 merged[key] = source.object?[key]
             }
         }
         if Self.isOutgoing(item) { merged["direction"] = item["direction"] }
+        if Self.isOutgoing(detail) { merged["direction"] = detail["direction"] }
+        if detail["archived"].bool == true { merged["archived"] = true }
+        Self.mergePickup(into: &merged, first: first, last: last)
+        return .object(merged)
+    }
+
+    private static func mergePickup(into merged: inout [String: JSONValue], first: JSONValue, last: JSONValue) {
+        let id = pointID(first["pickupLocation"]) ?? pointID(first["pickupPoint"])
+        let updatedID = pointID(last["pickupLocation"]) ?? pointID(last["pickupPoint"])
+        if let id, let updatedID, id != updatedID {
+            // Przekierowanie do innego punktu unieważnia stary adres i kod.
+            for key in ["pickupLocation", "pickupPoint", "pickup", "pickupCode", "pickUpCode", "pickupPin", "pin",
+                        "pickupAddress", "pickupLocationAddress", "pickupPointAddress", "pickupStreet", "pickupCity",
+                        "pickupPostalCode", "pickupLocationName", "pickupPointName", "pickupDate"] {
+                merged[key] = last.object?[key]
+            }
+            return
+        }
+        // Po płytkim połączeniu obiektów nowszy PIN może przegrać ze starszym
+        // z innego pola. Zachowaj też kod z listy, gdy szczegóły podają sam adres.
+        if first["pickup"].object != nil, last["pickup"].object != nil {
+            merged["pickup"] = first["pickup"].merging(last["pickup"])
+        }
+        if let code = pickupCode(last) {
+            merged["pickupCode"] = .string(code)
+        }
         // Na liście bywa nazwa lub adres, a w szczegółach tylko identyfikator punktu.
-        for key in ["pickupLocation", "pickupPoint"] where Self.pointID(detail[key]) == Self.pointID(item[key]) {
-            if item[key].object != nil, detail[key].object != nil {
-                merged[key] = item[key].merging(detail[key])
-            } else if Self.pointID(detail[key]) != nil, item[key].object != nil {
-                merged[key] = item[key]
+        for key in ["pickupLocation", "pickupPoint"] {
+            if first[key].object != nil, last[key].object != nil {
+                var location = first[key].merging(last[key]).object ?? [:]
+                if first[key]["address"].object != nil, last[key]["address"].object != nil {
+                    location["address"] = first[key]["address"].merging(last[key]["address"])
+                }
+                merged[key] = .object(location)
+            } else if pointID(last[key]) != nil, first[key].object != nil, id == updatedID {
+                merged[key] = first[key]
             }
         }
-        return .object(merged)
     }
 
     /// Paczka nadana z tego konta (a nie do niego adresowana) — tylko gdy pole `direction` mówi to wprost.
@@ -315,11 +350,11 @@ public struct PocztexProvider: WebLoginProvider {
     /// Odczytujemy wyłącznie jawne pola kodu odbioru z konta. Sześciocyfrowy
     /// identyfikator punktu może wyglądać tak samo jak PIN.
     private static func pickupCode(_ json: JSONValue) -> String? {
-        for key in ["pickupCode", "pickupCode.code", "pickupPin", "pickUpCode", "pickup.pin", "pickup.code",
+        for key in ["pickupCode", "pickupCode.code", "pickupCode.pin", "pickupPin", "pickUpCode", "pickup.pin", "pickup.code",
                     "pickupLocation.pickupCode", "pickupLocation.pickupPin", "pickupPoint.pickupCode", "pickupPoint.pickupPin", "pin"] {
-            if let value = json.at(key).text, value.utf8.count == 6, value.utf8.allSatisfy({ (48...57).contains($0) }) {
-                return value
-            }
+            guard let raw = json.at(key).text else { continue }
+            let value = raw.filter { !$0.isWhitespace }
+            if value.utf8.count == 6, value.utf8.allSatisfy({ (48...57).contains($0) }) { return value }
         }
         return nil
     }

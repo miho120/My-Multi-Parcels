@@ -78,6 +78,10 @@ public struct ParcelRowModel: Identifiable, Hashable, Sendable {
     public var pickupCity: String? = nil
     /// Krótsza wersja `timeText` na ekran samochodu („do jutra, 18:00”). Pusta, gdy krótszej nie ma.
     public var shortTimeText: String? = nil
+    /// Liczba fizycznych przesyłek w skrytce, niezależna od filtrów listy.
+    public var compartmentCount: Int? = nil
+    public var startsCompartment: Bool = false
+    public var endsCompartment: Bool = false
 
     /// Paczka udostępniona przez inną osobę (etykieta pokazuje jej numer).
     public var isShared: Bool { tags.contains(where: \.isShared) }
@@ -406,7 +410,8 @@ public enum ListOrganizer {
             countdown: countdown,
             pickupStreet: point?.street?.nilIfBlank,
             pickupCity: point?.city?.nilIfBlank,
-            shortTimeText: shortTimeText
+            shortTimeText: shortTimeText,
+            compartmentCount: tracked.activeMultiCompartment?.count
         )
 
         let searchParts: [String?] = [title, parcel.sender, row.recipient, parcel.trackingNumber, parcel.carrier.displayName,
@@ -607,13 +612,50 @@ public enum ListOrganizer {
         }
     }
 
+    /// Dopiero po filtrowaniu i sortowaniu. W obrębie sekcji paczki zajmują
+    /// miejsce pierwszej widocznej, z niezależnym wyborem, kodami i gestami.
+    private static func pickupRows(_ items: [Item]) -> [ParcelRowModel] {
+        struct Key: Hashable {
+            let compartment: MultiCompartment
+            let accounts: [String]
+            let point: String
+        }
+        func key(_ item: Item) -> Key? {
+            guard let group = item.tracked.activeMultiCompartment,
+                  let point = item.row.pickupPointName else { return nil }
+            let ids = item.tracked.accountIDs.filter { item.tracked.role(for: $0)?.receives == true }
+            guard !ids.isEmpty else { return nil }
+            return Key(compartment: group, accounts: ids.sorted(), point: point.uppercased())
+        }
+        var groups: [Key: [ParcelRowModel]] = [:]
+        for item in items {
+            if let key = key(item) { groups[key, default: []].append(item.row) }
+        }
+        var rows: [ParcelRowModel] = []
+        rows.reserveCapacity(items.count)
+        for item in items {
+            if let key = key(item) {
+                guard var members = groups.removeValue(forKey: key) else { continue }
+                members[0].startsCompartment = true
+                members[members.count - 1].endsCompartment = true
+                rows.append(contentsOf: members)
+            } else {
+                var row = item.row
+                row.startsCompartment = row.compartmentCount != nil
+                row.endsCompartment = row.startsCompartment
+                rows.append(row)
+            }
+        }
+        return rows
+    }
+
     static func group(_ items: [Item], input: ListInput, resolver: ProfileResolver) -> [ParcelSection] {
         guard !items.isEmpty else { return [] }
         let collapsed = input.prefs.collapsedSections
         func section(id: String, title: String, colorHex: String? = nil, carrier: Carrier? = nil, symbol: String? = nil,
                      _ members: [Item]) -> ParcelSection {
             ParcelSection(id: id, title: title, colorHex: colorHex, carrier: carrier, symbol: symbol,
-                          isCollapsed: collapsed.contains(id), rows: members.map(\.row))
+                          isCollapsed: collapsed.contains(id), rows: pickupRows(members))
         }
 
         switch input.prefs.grouping {

@@ -174,6 +174,8 @@ Brak zapisanych uruchomień
 Įrašytų paleidimų nėra
 Brak zapisanych żądań
 Įrašytų užklausų nėra
+Brakuje paczki
+Trūksta siuntos
 Build TestFlight ważny do
 „TestFlight“ versija galioja iki
 Build TestFlight wkrótce wygaśnie
@@ -242,6 +244,8 @@ Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 Laukiame, kol vežėjas patvirtins siuntos atsiėmimą. Žymėjimą galite atšaukti.
 Czy to kod odbioru tej paczki?
 Ar tai šios siuntos atsiėmimo kodas?
+Czy wszystkie paczki są już wyjęte?
+Ar išėmėte visas siuntas?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 „DHL“ neatidarė skyrelio%@. Įveskite atsiėmimo kodą paštomato ekrane.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -280,6 +284,8 @@ Dodaj do moich paczek
 Pridėti prie mano siuntų
 Dodaj kod QR ze zdjęcia
 Pridėti QR kodą iš nuotraukos
+Dodaj kod ze zdjęcia
+Pridėti kodą iš nuotraukos
 Dodaj miejsce
 Pridėti vietą
 Dodaj numer
@@ -620,6 +626,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 „Multi Parcels“ naudoja neoficialias vežėjų API sąsajas, tas pačias, kurias naudoja jų programos. Jei kas nors nustos veikti, pažiūrėkite į sinchronizavimo žurnalą.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 „Multi Parcels“ surenka kelių telefono numerių ir daugelio vežėjų siuntas į vieną sąrašą su atsiėmimo kodais, terminais ir pranešimais.
+Multiskrytka
+Viename skyrelyje
 Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
 Paštomato ekrane pasirinkite „Atsiimti siuntą“ ir parodykite QR kodą skaitytuvui.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
@@ -644,6 +652,8 @@ Nadana przez Ciebie
 Jūsų išsiųsta
 Nadana w PaczkoPunkcie
 Išsiųsta iš punkto „PaczkoPunkt“
+Nadana w punkcie
+Išsiųsta iš siuntų punkto
 Nadano
 Išsiųsta
 Nadawca
@@ -1436,6 +1446,8 @@ Ta paczka została usunięta z listy.
 Ši siunta pašalinta iš sąrašo.
 Tak będą wyglądały powiadomienia o zmianie statusu paczki.
 Taip atrodys pranešimai apie siuntos būsenos pokytį.
+Tak, wszystkie
+Taip, visas
 Tej paczki nie da się teraz otworzyć zdalnie.
 Šios siuntos skyrelio dabar negalima atidaryti nuotoliu.
 Tej skrytki nie da się teraz otworzyć z aplikacji. Użyj kodu odbioru na ekranie automatu.
@@ -1676,6 +1688,8 @@ Wybierz paczkę
 Pasirinkite siuntą
 Wybierz przewoźnika dla tego numeru.
 Pasirinkite vežėją, kurį norite susieti su šiuo telefono numeriu.
+Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
+Pasirinkite ekrano kopiją, kurioje matoma visa „Pocztex“ SMS žinutė.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
 Pasirinkite ekrano kopiją su atsiėmimo kodu iš „ORLEN Paczka“ žinutės arba programėlės.
 Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.

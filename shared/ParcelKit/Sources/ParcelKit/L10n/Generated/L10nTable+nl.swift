@@ -174,6 +174,8 @@ Brak zapisanych uruchomień
 Geen bewaarde starts
 Brak zapisanych żądań
 Geen bewaarde verzoeken
+Brakuje paczki
+Er ontbreekt een pakket
 Build TestFlight ważny do
 TestFlight-build geldig tot
 Build TestFlight wkrótce wygaśnie
@@ -242,6 +244,8 @@ Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 De vervoerder moet de afhaling nog bevestigen. Je kunt de markering verwijderen.
 Czy to kod odbioru tej paczki?
 Is dit de afhaalcode voor dit pakket?
+Czy wszystkie paczki są już wyjęte?
+Heb je alle pakketten eruit gehaald?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL heeft het kluisje niet geopend%@. Gebruik de afhaalcode op het scherm van de automaat.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -280,6 +284,8 @@ Dodaj do moich paczek
 Voeg toe aan mijn pakketten
 Dodaj kod QR ze zdjęcia
 Voeg QR-code toe vanuit een foto
+Dodaj kod ze zdjęcia
+Voeg code toe vanuit een foto
 Dodaj miejsce
 Voeg plek toe
 Dodaj numer
@@ -620,6 +626,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels gebruikt de onofficiële API’s van vervoerders, dezelfde die hun eigen apps gebruiken. Werkt er iets niet meer, kijk dan in het synchronisatielogboek.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels verzamelt pakketten van meerdere telefoonnummers en veel vervoerders in één lijst, met afhaalcodes, termijnen en meldingen.
+Multiskrytka
+Hetzelfde kluisje
 Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
 Kies op de pakketautomaat ‘Pakket afhalen’ en houd de QR-code voor de scanner.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
@@ -644,6 +652,8 @@ Nadana przez Ciebie
 Door jou verzonden
 Nadana w PaczkoPunkcie
 Verzonden via PaczkoPunkt
+Nadana w punkcie
+Afgegeven bij een pakketpunt
 Nadano
 Verzonden
 Nadawca
@@ -1436,6 +1446,8 @@ Ta paczka została usunięta z listy.
 Dit pakket is uit de lijst verwijderd.
 Tak będą wyglądały powiadomienia o zmianie statusu paczki.
 Zo zien meldingen over een statuswijziging van een pakket eruit.
+Tak, wszystkie
+Ja, allemaal
 Tej paczki nie da się teraz otworzyć zdalnie.
 Dit pakket kan nu niet op afstand worden geopend.
 Tej skrytki nie da się teraz otworzyć z aplikacji. Użyj kodu odbioru na ekranie automatu.
@@ -1676,6 +1688,8 @@ Wybierz paczkę
 Kies een pakket
 Wybierz przewoźnika dla tego numeru.
 Kies een vervoerder voor dit telefoonnummer.
+Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
+Kies een schermafbeelding waarop het volledige SMS-bericht van Pocztex te zien is.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
 Kies een schermafbeelding van de afhaalcode uit het bericht van ORLEN Paczka of uit de app.
 Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.

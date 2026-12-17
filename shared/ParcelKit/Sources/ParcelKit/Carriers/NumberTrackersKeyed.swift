@@ -125,8 +125,8 @@ enum UPSTracking {
                   Locale.Region.isoRegions.contains(where: { $0.identifier == code }) else { return nil }
             return code
         }
-        parcel.originPlace = origin["city"].text ?? origin.at("address.city").text
-        parcel.destinationPlace = destination["city"].text ?? destination.at("address.city").text
+        parcel.originPlace = (origin["city"].text ?? origin.at("address.city").text).map(MarkupEntities.decodeLabel)
+        parcel.destinationPlace = (destination["city"].text ?? destination.at("address.city").text).map(MarkupEntities.decodeLabel)
         if let from = country(origin), let to = country(destination) {
             parcel.isInternational = from != to
         }
@@ -183,6 +183,19 @@ public struct UPSNumberTracker: NumberTracker {
         keys.hasUPS
     }
 
+    /// Starsze, zwłaszcza zakończone paczki mogą nie dostać kolejnego odczytu z UPS.
+    package static func normalizeStoredParcel(_ parcel: inout Parcel) {
+        guard parcel.carrier == .ups else { return }
+        parcel.statusText = parcel.statusText.map(MarkupEntities.decodeLabel)
+        parcel.originPlace = parcel.originPlace.map(MarkupEntities.decodeLabel)
+        parcel.destinationPlace = parcel.destinationPlace.map(MarkupEntities.decodeLabel)
+        for index in parcel.events.indices {
+            parcel.events[index].title = MarkupEntities.decodeLabel(parcel.events[index].title)
+            parcel.events[index].detail = parcel.events[index].detail.map(MarkupEntities.decodeLabel)
+            parcel.events[index].place = parcel.events[index].place.map(MarkupEntities.decodeLabel)
+        }
+    }
+
     public func track(number: String, keys: APIKeys, http: HTTPSession) async throws -> Parcel? {
         guard let clientID = keys.upsClientID.nilIfBlank, let clientSecret = keys.upsClientSecret.nilIfBlank else {
             throw CarrierError.unsupported(
@@ -230,7 +243,7 @@ public struct UPSNumberTracker: NumberTracker {
         var typeByEvent: [TrackingEvent: String] = [:]
         let events = package["activity"].array.compactMap { item -> TrackingEvent? in
             let type = item.at("status.type").text
-            let description = item.at("status.description").text.map(MarkupEntities.decode)
+            let description = item.at("status.description").text.map(MarkupEntities.decodeLabel)
             guard let title = description ?? type else { return nil }
             var status = TrackerSupport.tableStatus(type, carrier: .ups) ?? TrackerSupport.describedStatus(description)
             if (status == nil || status == .exception) && UPSTracking.confirmsTransit(title) { status = .inTransit }
@@ -238,7 +251,7 @@ public struct UPSNumberTracker: NumberTracker {
                 date: item["date"].string.flatMap { TolerantDate.parseCompact($0, time: item["time"].string) },
                 code: item.at("status.code").text ?? type,
                 title: title,
-                place: TrackerSupport.place(city: item.at("location.address.city").text,
+                place: TrackerSupport.place(city: item.at("location.address.city").text.map(MarkupEntities.decodeLabel),
                                             countryCode: item.at("location.address.countryCode").text),
                 status: status
             )
@@ -249,7 +262,7 @@ public struct UPSNumberTracker: NumberTracker {
         guard !events.isEmpty || current.object != nil else { return nil }
 
         var parcel = Parcel(carrier: .ups, trackingNumber: number)
-        parcel.statusText = current["description"].text.map(MarkupEntities.decode)
+        parcel.statusText = current["description"].text.map(MarkupEntities.decodeLabel)
         parcel.status = TrackerSupport.tableStatus(current["type"].text, carrier: .ups) ?? .unknown
         UPSTracking.applyHistory(events, to: &parcel)
         if parcel.status == .unknown {

@@ -407,14 +407,24 @@ public enum DemoData {
 extension AppStore {
     /// Magazyn z danymi demonstracyjnymi: bez sieci, bez zapisu na dysk.
     public static func demo(now: @escaping @Sendable () -> Date = { Date() }, calendar: Calendar = .current,
-                            failedGLS: Bool = false) -> AppStore {
+                            failedGLS: Bool = false, multiCompartment: Bool = false) -> AppStore {
         let secrets = MemorySecretStore()
         let engine = RefreshEngine(transport: OfflineTransport(), secretStore: secrets, providerFor: { _ in nil },
                                    trackerFor: { _, _, _ in nil }, now: now)
         let deps = AppDependencies(files: MemoryFileStore(), secrets: secrets, cloud: nil,
                                    notifications: RecordingNotificationPoster(), engine: engine, now: now, calendar: calendar)
         let store = AppStore(deps: deps, isDemo: true)
-        let bundle = DemoData.make(now: now(), failedGLS: failedGLS)
+        var bundle = DemoData.make(now: now(), failedGLS: failedGLS)
+        if multiCompartment, var first = bundle.parcels.first(where: { $0.parcel.carrier == .inpost && $0.isWaitingForPickup }) {
+            let other = "620012345678901234567891"
+            first.parcel.multiCompartment = MultiCompartment(shipmentNumber: first.parcel.trackingNumber,
+                                                              shipmentNumbers: [other])
+            var second = first
+            second.parcel.trackingNumber = other
+            second.parcel.id = Parcel.makeID(carrier: .inpost, number: other)
+            second.parcel.sender = "Vinted"
+            bundle.parcels = [first, second]
+        }
         store.loadDemo(config: bundle.config, parcels: bundle.parcels, syncStates: bundle.syncStates, log: bundle.log)
         return store
     }

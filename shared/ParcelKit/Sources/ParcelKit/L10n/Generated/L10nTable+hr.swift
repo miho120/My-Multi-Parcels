@@ -174,6 +174,8 @@ Brak zapisanych uruchomień
 Nema spremljenih pokretanja
 Brak zapisanych żądań
 Nema spremljenih zahtjeva
+Brakuje paczki
+Nedostaje paket
 Build TestFlight ważny do
 TestFlight build vrijedi do
 Build TestFlight wkrótce wygaśnie
@@ -242,6 +244,8 @@ Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 Čekamo da prijevoznik potvrdi preuzimanje. Oznaku možete poništiti.
 Czy to kod odbioru tej paczki?
 Je li ovo kôd za preuzimanje ovog paketa?
+Czy wszystkie paczki są już wyjęte?
+Jeste li izvadili sve pakete?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL nije otvorio pretinac%@. Upotrijebite kôd za preuzimanje na zaslonu paketomata.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -280,6 +284,8 @@ Dodaj do moich paczek
 Dodaj u moje pakete
 Dodaj kod QR ze zdjęcia
 Dodaj QR kôd s fotografije
+Dodaj kod ze zdjęcia
+Dodaj kôd s fotografije
 Dodaj miejsce
 Dodaj mjesto
 Dodaj numer
@@ -620,6 +626,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels koristi neslužbene API-je prijevoznika, iste one koje koriste njihove aplikacije. Ako nešto prestane raditi, pogledajte dnevnik sinkronizacije.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels okuplja pakete s više telefonskih brojeva i od mnogih prijevoznika na jednom popisu, s kodovima za preuzimanje, rokovima i obavijestima.
+Multiskrytka
+U istom pretincu
 Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
 Na paketomatu odaberite „Preuzmi paket” i pokažite QR kôd čitaču.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
@@ -644,6 +652,8 @@ Nadana przez Ciebie
 Šaljete vi
 Nadana w PaczkoPunkcie
 Poslan iz PaczkoPunkta
+Nadana w punkcie
+Predan na mjestu za slanje
 Nadano
 Poslano
 Nadawca
@@ -1436,6 +1446,8 @@ Ta paczka została usunięta z listy.
 Ovaj je paket uklonjen s popisa.
 Tak będą wyglądały powiadomienia o zmianie statusu paczki.
 Ovako će izgledati obavijesti o promjeni statusa paketa.
+Tak, wszystkie
+Da, sve
 Tej paczki nie da się teraz otworzyć zdalnie.
 Pretinac s ovim paketom trenutačno nije moguće otvoriti na daljinu.
 Tej skrytki nie da się teraz otworzyć z aplikacji. Użyj kodu odbioru na ekranie automatu.
@@ -1676,6 +1688,8 @@ Wybierz paczkę
 Odaberite paket
 Wybierz przewoźnika dla tego numeru.
 Odaberite prijevoznika za ovaj telefonski broj.
+Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
+Odaberite snimku zaslona s cijelim SMS-om tvrtke Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
 Odaberite snimku zaslona s kodom za preuzimanje iz poruke ili aplikacije ORLEN Paczka.
 Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.

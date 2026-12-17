@@ -380,12 +380,15 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
             if parcel.deliveryMethod == .pickupPoint { parcel.canOpenRemotely = nil }
         } else if json["shipmentType"].text?.lowercased() == "courier" {
             parcel.deliveryMethod = .door
-            if status == .outForDelivery || parcel.isMissedDeliveryAttempt {
-                parcel.courierPhone = json.first("courier.phoneNumber.value", "courier.phoneNumber",
-                                                 "courierPhoneNumber", "courierPhone").text
+            if parcel.allowsCourierDetails {
+                parcel.courierPhone = json.courierPhone("courier.phoneNumber", "courierPhoneNumber", "courierPhone")
             }
         }
 
+        if status == .readyForPickup, parcel.deliveryMethod == .locker {
+            parcel.multiCompartment = MultiCompartment(shipmentNumber: number,
+                shipmentNumbers: json.at("multiCompartment.shipmentNumbers").array.compactMap(\.text))
+        }
         parcel.events = events(from: json)
         parcel.finalize()
         return parcel
@@ -395,12 +398,14 @@ public struct InPostProvider: WebLoginProvider, SentParcelsProvider {
     static func sentParcel(from json: JSONValue) -> Parcel? {
         guard var parcel = parcel(from: json) else { return nil }
         parcel.direction = .outgoing
+        parcel.courierPhone = nil
         // W starszej wersji listy numer odbiorcy jest napisem, w nowszej obiektem `{prefix, value}`.
         let phone = json.at("receiver.phoneNumber.value").text ?? json.at("receiver.phoneNumber").text
         parcel.recipientPhone = phone.map(PhoneNumber.normalize)?.nilIfBlank
         // Kod odbioru należy do odbiorcy. Nadawca ma kod nadania — do skrytki, zanim paczka ruszy w drogę.
         parcel.pickupCode = json["quickSendCode"].text
         parcel.canOpenRemotely = nil
+        parcel.multiCompartment = nil
         // `expiryDate` paczki nadanej to ważność etykiety, a nie termin odbioru.
         parcel.pickupDeadline = nil
         if parcel.pickupPoint == nil, let point = pickupPoint(from: json["deliveryPoint"]) {
@@ -577,6 +582,7 @@ extension InPostProvider: RemoteOpenProvider {
             canReopen: true,
             pollInterval: Self.doorPollInterval
         )
+        opening.hasCompartmentList = item.object?["multiCompartment"] != nil
         do {
             let opened = try await collect(Self.collectOpenPath, ["sessionUuid": .string(session)], context)
             Self.apply(opened, to: &opening, now: context.now(), sessionExpiry: validated["sessionExpirationTime"].date)

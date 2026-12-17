@@ -174,6 +174,8 @@ Brak zapisanych uruchomień
 Ei tallennettuja käynnistyksiä
 Brak zapisanych żądań
 Ei tallennettuja pyyntöjä
+Brakuje paczki
+Paketti puuttuu
 Build TestFlight ważny do
 TestFlight-versio vanhenee
 Build TestFlight wkrótce wygaśnie
@@ -242,6 +244,8 @@ Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 Odotamme kuljetusyhtiön vahvistusta noudosta. Voit poistaa merkinnän.
 Czy to kod odbioru tej paczki?
 Onko noutokoodi oikealle paketille?
+Czy wszystkie paczki są już wyjęte?
+Otitko kaikki paketit lokerosta?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL ei avannut lokeroa%@. Käytä noutokoodia automaatin näytöllä.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -280,6 +284,8 @@ Dodaj do moich paczek
 Lisää paketteihini
 Dodaj kod QR ze zdjęcia
 Lisää QR-koodi kuvasta
+Dodaj kod ze zdjęcia
+Lisää koodi kuvasta
 Dodaj miejsce
 Lisää paikka
 Dodaj numer
@@ -620,6 +626,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels käyttää kuljetusyhtiöiden epävirallisia API-rajapintoja, samoja kuin niiden omat sovellukset. Jos jokin lakkaa toimimasta, katso synkronointilokia.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels kokoaa usean puhelinnumeron ja monen kuljetusyhtiön paketit yhdelle listalle. Mukana ovat noutokoodit, määräajat ja ilmoitukset.
+Multiskrytka
+Sama lokero
 Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
 Valitse pakettiautomaatilla ”Nouda paketti” ja näytä QR-koodi lukijalle.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
@@ -644,6 +652,8 @@ Nadana przez Ciebie
 Sinun lähettämäsi
 Nadana w PaczkoPunkcie
 Jätetty PaczkoPunkt-pisteeseen
+Nadana w punkcie
+Jätetty palvelupisteeseen
 Nadano
 Lähetetty
 Nadawca
@@ -1436,6 +1446,8 @@ Ta paczka została usunięta z listy.
 Tämä paketti on poistettu listalta.
 Tak będą wyglądały powiadomienia o zmianie statusu paczki.
 Tältä näyttävät ilmoitukset paketin tilamuutoksista.
+Tak, wszystkie
+Kyllä, kaikki
 Tej paczki nie da się teraz otworzyć zdalnie.
 Tämän paketin lokeroa ei voi nyt avata etänä.
 Tej skrytki nie da się teraz otworzyć z aplikacji. Użyj kodu odbioru na ekranie automatu.
@@ -1676,6 +1688,8 @@ Wybierz paczkę
 Valitse paketti
 Wybierz przewoźnika dla tego numeru.
 Valitse kuljetusyhtiö tälle puhelinnumerolle.
+Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
+Valitse kuvakaappaus, jossa näkyy koko Pocztex-tekstiviesti.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
 Valitse kuvakaappaus, jossa näkyy ORLEN Paczka -viestissä tai -sovelluksessa oleva noutokoodi.
 Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.

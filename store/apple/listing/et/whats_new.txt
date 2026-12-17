@@ -1,4 +1,4 @@
-- Riba näitab nüüd ka väljastuspunktis ootava paki järele minekuks jäänud aega. Tarneprognoos arvestab üleandmisaega, nädalavahetusi ja riigipühi.
-- Parandasime GLS-ist väljalogimise ja loome vähem uusi seansse. Kerimisel peituvad filtrid. UPSi kaart näitab viimast skannimist ka sihtlinnas.
-- Skanni sildil olev vöötkood, vaata, kellele pakk on mõeldud, ja märgi see kättesaaduks.
-- Kui vedaja annab telefoninumbri, saad kullerile helistada otse teavitusest.
+- Vaata, millised InPosti pakid on samas kapis. Kapi avamisel tuletame meelde, mitu pakki tuleb välja võtta.
+- Vali Pocztexi SMS-i kuvatõmmis, et lisada õigele pakile väljastuskood.
+- Kulleri telefoninumbri leiad paki andmetest, kui vedaja on selle edastanud.
+- Parandasime poola tähtede kuvamist ja DPD pakipunktis saatmiseks üle antud pakkide olekut.

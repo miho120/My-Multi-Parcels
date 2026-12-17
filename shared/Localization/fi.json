@@ -1087,6 +1087,13 @@
     "Na firmę": "Yritysostokset",
     "Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.": "Valitse, mitä Allegro-ostoksia haluat seurata tällä tilillä.",
     "Zaloguj się i wybierz „Na firmę” w menu Allegro.": "Kirjaudu sisään ja valitse Allegro-valikosta ”Yritysostokset”.",
+    "Multiskrytka": "Sama lokero",
+    "Czy wszystkie paczki są już wyjęte?": "Otitko kaikki paketit lokerosta?",
+    "Tak, wszystkie": "Kyllä, kaikki",
+    "Brakuje paczki": "Paketti puuttuu",
+    "Nadana w punkcie": "Jätetty palvelupisteeseen",
+    "Dodaj kod ze zdjęcia": "Lisää koodi kuvasta",
+    "Wybierz zrzut ekranu z całym SMS-em z Pocztexu.": "Valitse kuvakaappaus, jossa näkyy koko Pocztex-tekstiviesti.",
     "Problem rozwiązany": "Ongelma ratkaistu",
     "Cofnij rozwiązanie": "Kumoa merkintä"
   },

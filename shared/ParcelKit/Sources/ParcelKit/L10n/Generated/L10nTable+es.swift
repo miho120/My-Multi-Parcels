@@ -174,6 +174,8 @@ Brak zapisanych uruchomień
 No hay inicios guardados
 Brak zapisanych żądań
 No hay solicitudes guardadas
+Brakuje paczki
+Falta un paquete
 Build TestFlight ważny do
 Compilación de TestFlight válida hasta
 Build TestFlight wkrótce wygaśnie
@@ -242,6 +244,8 @@ Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 El transportista aún debe confirmar la recogida. Puedes deshacer la marca.
 Czy to kod odbioru tej paczki?
 ¿Es este el código de recogida de este paquete?
+Czy wszystkie paczki są już wyjęte?
+¿Has sacado todos los paquetes?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL no ha abierto el compartimento%@. Usa el código de recogida en la pantalla de la taquilla.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -280,6 +284,8 @@ Dodaj do moich paczek
 Añadir a mis paquetes
 Dodaj kod QR ze zdjęcia
 Añadir código QR desde una foto
+Dodaj kod ze zdjęcia
+Añadir código desde una foto
 Dodaj miejsce
 Añadir lugar
 Dodaj numer
@@ -620,6 +626,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels usa las API no oficiales de los transportistas, las mismas que utilizan sus apps. Si algo deja de funcionar, echa un vistazo al registro de sincronización.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels reúne en una sola lista los paquetes de varios números de teléfono y de muchos transportistas, con códigos de recogida, plazos y notificaciones.
+Multiskrytka
+Mismo compartimento
 Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
 En la taquilla, selecciona «Recoger paquete» y muestra el código QR al lector.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
@@ -644,6 +652,8 @@ Nadana przez Ciebie
 Enviado por ti
 Nadana w PaczkoPunkcie
 Enviado desde un PaczkoPunkt
+Nadana w punkcie
+Depositado en un punto de envío
 Nadano
 Enviado
 Nadawca
@@ -1436,6 +1446,8 @@ Ta paczka została usunięta z listy.
 Este paquete se ha eliminado de la lista.
 Tak będą wyglądały powiadomienia o zmianie statusu paczki.
 Así se verán las notificaciones de cambio de estado de un paquete.
+Tak, wszystkie
+Sí, todos
 Tej paczki nie da się teraz otworzyć zdalnie.
 Ahora mismo no se puede abrir este paquete a distancia.
 Tej skrytki nie da się teraz otworzyć z aplikacji. Użyj kodu odbioru na ekranie automatu.
@@ -1676,6 +1688,8 @@ Wybierz paczkę
 Selecciona un paquete
 Wybierz przewoźnika dla tego numeru.
 Elige un transportista para este número de teléfono.
+Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
+Elige una captura de pantalla que muestre el SMS completo de Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
 Elige una captura de pantalla del código de recogida que aparece en el mensaje o en la app de ORLEN Paczka.
 Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.

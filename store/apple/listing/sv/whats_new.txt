@@ -1,4 +1,4 @@
-- Stapeln visar nu också hur lång tid du har på dig att hämta paket hos ombud. Beräknad leverans tar hänsyn till inlämningstid, helger och röda dagar.
-- Vi har fixat utloggningen från GLS och startar färre sessioner. Filtren döljs när du rullar. UPS-kartan visar senaste skanningen även på destinationsorten.
-- Skanna streckkoden på etiketten, se vem paketet är till och markera det som hämtat.
-- Om transportören anger numret kan du ringa budet direkt från notisen.
+- Se vilka InPost-paket som ligger i samma fack. När du öppnar facket påminner vi dig om hur många paket du ska ta ut.
+- Välj en skärmbild av ett sms från Pocztex för att lägga till hämtningskoden för rätt paket.
+- Du hittar budets telefonnummer i paketuppgifterna om transportören har angett det.
+- Vi har rättat visningen av polska tecken och statusen för paket som lämnats in på ett DPD-ombud.

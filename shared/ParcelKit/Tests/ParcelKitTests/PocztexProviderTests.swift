@@ -508,6 +508,36 @@ private func response(_ request: HTTPRequest, status: Int = 200, _ body: String 
         #expect(parcels.last?.isOutgoing == true)
     }
 
+    @Test func pickupPINSurvivesPartialDetailsButNotARedirectOrDelivery() async throws {
+        let transport = FakeTransport()
+        transport.on("GET", "/api/customer/tracking", body: """
+        [
+          {"id":"1","trackingId":"PX1","state":"Oczekuje na odbiór","pickup":{"pin":"001 122"},
+           "pickupLocation":{"id":123456,"name":"Punkt A","address":{"street":"Polna 8"}}},
+          {"id":"2","trackingId":"PX2","stateCode":"P_KWD","pickupCode":"001122"},
+          {"id":"3","trackingId":"PX3","stateCode":"P_KWD","pickupLocation":{"id":123456,"name":"Punkt A"},"pickupCode":"001122"},
+          {"id":"4","trackingId":"PX4","stateCode":"P_KWD","stateDate":"2027-01-14T08:00:00Z","pickupPin":"001122"},
+          {"id":"5","trackingId":"PX5","stateCode":"P_KWD","stateDate":"2027-01-14T08:00:00Z","pickupPin":"001122"}
+        ]
+        """)
+        transport.on("GET", "/tracking/1/details", body: """
+        {"pickup":{"date":"2027-01-15"},"pickupLocation":{"id":123456,"address":{"city":"Miasto"}}}
+        """)
+        transport.on("GET", "/tracking/2/details", body: #"{"pickupPin":"004455"}"#)
+        transport.on("GET", "/tracking/3/details", body: #"{"pickupPoint":{"id":654321,"name":"Punkt B"}}"#)
+        transport.on("GET", "/tracking/4/details", body: """
+        {"state":"W doręczeniu","stateDate":"2027-01-14T07:00:00Z"}
+        """)
+        transport.on("GET", "/tracking/5/details", body: """
+        {"state":"Odebrana w punkcie","stateDate":"2027-01-14T07:00:00Z"}
+        """)
+        let parcels = try await provider.fetchParcels(makeContext(transport, secrets: validSecrets(), now: now))
+        #expect(parcels.map(\.pickupCode) == ["001122", "004455", nil, "001122", nil])
+        #expect(parcels.map(\.status) == [.readyForPickup, .readyForPickup, .readyForPickup, .readyForPickup, .delivered])
+        #expect(parcels.first?.pickupPoint == PickupPoint(name: "Punkt A", street: "Polna 8", city: "Miasto"))
+        #expect(parcels.first(where: { $0.trackingNumber == "PX3" })?.pickupPoint == PickupPoint(name: "Punkt B"))
+    }
+
     @Test func mergesDetailsSkipsArchivedAndMarksOutgoing() async throws {
         let transport = FakeTransport()
         let list = """
@@ -824,7 +854,8 @@ private func response(_ request: HTTPRequest, status: Int = 200, _ body: String 
 
     @Test func onlyExplicitReadyRecipientPINs() throws {
         let ready: JSONValue = ["stateCode": "P_KWD", "direction": "IN"]
-        for fields: JSONValue in [["pin": 123456], ["pickupLocation": ["pickupPin": "123456"]], ["pickup": ["code": "123456"]]] {
+        for fields: JSONValue in [["pin": 123456], ["pickupLocation": ["pickupPin": "123456"]], ["pickup": ["code": "123456"]],
+                                  ["pickupCode": ["pin": "123 456"]]] {
             let parcel = try #require(mapped(numbered(ready.merging(fields))))
             #expect(parcel.pickupCode == "123456")
         }

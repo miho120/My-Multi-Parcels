@@ -174,6 +174,8 @@ Brak zapisanych uruchomień
 No saved launches
 Brak zapisanych żądań
 No saved requests
+Brakuje paczki
+A parcel is missing
 Build TestFlight ważny do
 TestFlight build valid until
 Build TestFlight wkrótce wygaśnie
@@ -242,6 +244,8 @@ Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 Waiting for the carrier to confirm collection. You can undo this mark.
 Czy to kod odbioru tej paczki?
 Is this the collection code for this parcel?
+Czy wszystkie paczki są już wyjęte?
+Did you take all the parcels?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL didn’t open the compartment%@. Use the pickup code on the parcel locker screen.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -280,6 +284,8 @@ Dodaj do moich paczek
 Add to my parcels
 Dodaj kod QR ze zdjęcia
 Add QR code from photo
+Dodaj kod ze zdjęcia
+Add code from photo
 Dodaj miejsce
 Add place
 Dodaj numer
@@ -620,6 +626,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels uses carriers’ unofficial APIs, the same ones their own apps use. If something stops working, take a look at the sync log.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels brings parcels from several phone numbers and many carriers together in one list, with pickup codes, deadlines and notifications.
+Multiskrytka
+Same compartment
 Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
 On the locker, choose “Collect parcel” and show the QR code to the scanner.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
@@ -644,6 +652,8 @@ Nadana przez Ciebie
 Sent by you
 Nadana w PaczkoPunkcie
 Sent from a PaczkoPunkt
+Nadana w punkcie
+Dropped off at a parcel point
 Nadano
 Sent
 Nadawca
@@ -1436,6 +1446,8 @@ Ta paczka została usunięta z listy.
 This parcel has been removed from the list.
 Tak będą wyglądały powiadomienia o zmianie statusu paczki.
 This is what parcel status notifications will look like.
+Tak, wszystkie
+Yes, all of them
 Tej paczki nie da się teraz otworzyć zdalnie.
 This parcel can’t be opened remotely right now.
 Tej skrytki nie da się teraz otworzyć z aplikacji. Użyj kodu odbioru na ekranie automatu.
@@ -1676,6 +1688,8 @@ Wybierz paczkę
 Select a parcel
 Wybierz przewoźnika dla tego numeru.
 Choose a carrier for this number.
+Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
+Choose a screenshot showing the full SMS from Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
 Choose a screenshot of the collection code from the ORLEN Paczka message or app.
 Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.

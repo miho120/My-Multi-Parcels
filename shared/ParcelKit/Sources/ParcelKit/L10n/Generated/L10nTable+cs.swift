@@ -174,6 +174,8 @@ Brak zapisanych uruchomień
 Žádná uložená spuštění
 Brak zapisanych żądań
 Žádné uložené požadavky
+Brakuje paczki
+Chybí zásilka
 Build TestFlight ważny do
 Build TestFlight platí do
 Build TestFlight wkrótce wygaśnie
@@ -242,6 +244,8 @@ Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 Čekáme, až dopravce potvrdí vyzvednutí. Označení můžete zrušit.
 Czy to kod odbioru tej paczki?
 Je to výdejní kód k této zásilce?
+Czy wszystkie paczki są już wyjęte?
+Vyndali jste všechny zásilky?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL schránku neotevřel%@. Použijte výdejní kód na displeji boxu.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -280,6 +284,8 @@ Dodaj do moich paczek
 Přidat k mým zásilkám
 Dodaj kod QR ze zdjęcia
 Přidat QR kód z fotky
+Dodaj kod ze zdjęcia
+Přidat kód z fotky
 Dodaj miejsce
 Přidat místo
 Dodaj numer
@@ -620,6 +626,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels využívá neoficiální API dopravců, stejná, jaká používají jejich aplikace. Když něco přestane fungovat, podívejte se do protokolu synchronizace.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels shromažďuje zásilky z několika telefonních čísel a od mnoha dopravců v jednom seznamu, včetně výdejních kódů, termínů a oznámení.
+Multiskrytka
+V jedné schránce
 Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
 Na výdejním boxu zvolte „Vyzvednout zásilku“ a přiložte QR kód ke čtečce.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
@@ -644,6 +652,8 @@ Nadana przez Ciebie
 Odesíláte vy
 Nadana w PaczkoPunkcie
 Podána v PaczkoPunktu
+Nadana w punkcie
+Podána na výdejním místě
 Nadano
 Podáno
 Nadawca
@@ -1436,6 +1446,8 @@ Ta paczka została usunięta z listy.
 Tato zásilka byla odstraněna ze seznamu.
 Tak będą wyglądały powiadomienia o zmianie statusu paczki.
 Takhle budou vypadat oznámení o změně stavu zásilky.
+Tak, wszystkie
+Ano, všechny
 Tej paczki nie da się teraz otworzyć zdalnie.
 Tuto zásilku teď nelze otevřít na dálku.
 Tej skrytki nie da się teraz otworzyć z aplikacji. Użyj kodu odbioru na ekranie automatu.
@@ -1676,6 +1688,8 @@ Wybierz paczkę
 Vyberte zásilku
 Wybierz przewoźnika dla tego numeru.
 Vyberte dopravce pro toto telefonní číslo.
+Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
+Vyberte snímek obrazovky s celou SMS od společnosti Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
 Vyberte snímek obrazovky s výdejním kódem ze zprávy nebo aplikace ORLEN Paczka.
 Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.

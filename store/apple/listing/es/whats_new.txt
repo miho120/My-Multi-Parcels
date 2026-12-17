@@ -1,4 +1,4 @@
-- La barra indica cuánto tiempo te queda para recoger en un punto. La entrega estimada considera la hora de envío, fines de semana y festivos.
-- Corregimos la desconexión de GLS. Hay menos sesiones dobles. Los filtros se ocultan al deslizar. El mapa de UPS muestra el último escaneo en destino.
-- Escanea el código de barras de la etiqueta, comprueba para quién es el paquete y márcalo como recogido.
-- Si el transportista facilita el número, puedes llamar al repartidor desde la notificación.
+- Consulta qué paquetes de InPost están en el mismo compartimento. Al abrirlo, te recordamos cuántos tienes que sacar.
+- Elige una captura de pantalla del SMS de Pocztex para añadir el código de recogida al paquete correspondiente.
+- Encontrarás el teléfono del repartidor en los detalles del paquete si lo facilita la empresa de transporte.
+- Corregimos los caracteres polacos y el estado de los paquetes depositados en un punto DPD para su envío.

@@ -174,6 +174,8 @@ Brak zapisanych uruchomień
 Nav saglabātu palaišanas reižu
 Brak zapisanych żądań
 Nav saglabātu pieprasījumu
+Brakuje paczki
+Trūkst pakas
 Build TestFlight ważny do
 TestFlight būvējums derīgs līdz
 Build TestFlight wkrótce wygaśnie
@@ -242,6 +244,8 @@ Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 Gaidām, kad pārvadātājs apstiprinās pakas saņemšanu. Atzīmi varat atcelt.
 Czy to kod odbioru tej paczki?
 Vai šis ir šīs pakas saņemšanas kods?
+Czy wszystkie paczki są już wyjęte?
+Vai izņēmāt visas pakas?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL neatvēra nodalījumu%@. Izmantojiet saņemšanas kodu pakomāta ekrānā.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -280,6 +284,8 @@ Dodaj do moich paczek
 Pievienot manām pakām
 Dodaj kod QR ze zdjęcia
 Pievienot QR kodu no fotoattēla
+Dodaj kod ze zdjęcia
+Pievienot kodu no fotoattēla
 Dodaj miejsce
 Pievienot vietu
 Dodaj numer
@@ -620,6 +626,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels izmanto pārvadātāju neoficiālās API: tās pašas, ko lieto pārvadātāju lietotnes. Ja kaut kas pārstāj darboties, ieskatieties sinhronizācijas žurnālā.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels apkopo pakas no vairākiem tālruņa numuriem un daudziem pārvadātājiem vienā sarakstā: ar saņemšanas kodiem, termiņiem un paziņojumiem.
+Multiskrytka
+Vienā nodalījumā
 Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
 Pakomāta ekrānā izvēlieties “Saņemt paku” un parādiet QR kodu skenerim.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
@@ -644,6 +652,8 @@ Nadana przez Ciebie
 Jūsu nosūtīta
 Nadana w PaczkoPunkcie
 Nosūtīta PaczkoPunkt punktā
+Nadana w punkcie
+Nodota sūtījumu punktā
 Nadano
 Nosūtīta
 Nadawca
@@ -1436,6 +1446,8 @@ Ta paczka została usunięta z listy.
 Šī paka ir noņemta no saraksta.
 Tak będą wyglądały powiadomienia o zmianie statusu paczki.
 Šādi izskatīsies paziņojumi par pakas statusa maiņu.
+Tak, wszystkie
+Jā, visas
 Tej paczki nie da się teraz otworzyć zdalnie.
 Šo paku pašlaik nevar atvērt attālināti.
 Tej skrytki nie da się teraz otworzyć z aplikacji. Użyj kodu odbioru na ekranie automatu.
@@ -1676,6 +1688,8 @@ Wybierz paczkę
 Izvēlieties paku
 Wybierz przewoźnika dla tego numeru.
 Izvēlieties pārvadātāju šim tālruņa numuram.
+Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
+Izvēlieties ekrānuzņēmumu, kurā redzama visa Pocztex SMS ziņa.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
 Izvēlieties ekrānuzņēmumu ar saņemšanas kodu no ORLEN Paczka ziņojuma vai lietotnes.
 Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.

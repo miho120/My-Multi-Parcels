@@ -1,4 +1,4 @@
-- Bjælken viser nu også tiden til afhentning i pakkeshoppen. Vi beregner levering ud fra indleveringstidspunkt, weekender og helligdage.
-- Vi har rettet GLS-logout og opretter færre sessioner. Filtrene skjules, når du ruller. UPS-kortet viser også sidste scanning i modtagerens by.
-- Scan stregkoden på etiketten, se, hvem pakken er til, og markér den som afhentet.
-- Hvis transportøren oplyser nummeret, kan du ringe til buddet direkte fra notifikationen.
+- Se, hvilke InPost-pakker der ligger i samme rum. Når du åbner det, minder vi dig om, hvor mange du skal tage ud.
+- Vælg et skærmbillede af en sms fra Pocztex for at føje afhentningskoden til den rigtige pakke.
+- Du finder buddets telefonnummer under pakkens detaljer, hvis transportøren har oplyst det.
+- Vi har rettet visningen af polske tegn og status for pakker indleveret i en DPD-pakkeshop.

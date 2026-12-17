@@ -321,7 +321,10 @@ public enum ParcelMerger {
         result.destinationPlace = fresh.destinationPlace?.nilIfBlank ?? old.destinationPlace
         result.sizeLabel = fresh.sizeLabel?.nilIfBlank ?? old.sizeLabel
         result.deliveryMethod = fresh.deliveryMethod ?? old.deliveryMethod
-        result.pickupPoint = fresh.pickupPoint ?? old.pickupPoint
+        // DPD przekazuje również adres domowy w polu point. Po rozpoznaniu adresu
+        // nie przywracaj z pamięci punktu utworzonego z danych osoby w starszej wersji.
+        let homeAddress = fresh.carrier == .dpd && fresh.deliveryMethod == .door && fresh.destinationPlace != nil
+        result.pickupPoint = fresh.pickupPoint ?? (homeAddress ? nil : old.pickupPoint)
         result.deliveredAt = fresh.deliveredAt ?? (fresh.status == .delivered ? old.deliveredAt : nil)
         if fresh.events.isEmpty {
             result.events = old.events
@@ -388,6 +391,7 @@ public enum ParcelMerger {
             result.pickupCode = incoming.pickupCode
             result.qrCode = incoming.qrCode
             result.canOpenRemotely = incoming.canOpenRemotely
+            result.multiCompartment = incoming.multiCompartment
             result.pickupDeadline = incoming.pickupDeadline
             result.manageURL = incoming.manageURL
             result.courierName = incoming.courierName
@@ -395,6 +399,9 @@ public enum ParcelMerger {
         } else {
             result.pickupCode = primary.pickupCode?.nilIfBlank ?? secondary.pickupCode
             result.qrCode = primary.qrCode?.nilIfBlank ?? secondary.qrCode
+            if primary.status == .readyForPickup, secondary.status == .readyForPickup {
+                result.multiCompartment = primary.multiCompartment ?? secondary.multiCompartment
+            }
             // Wystarczy, że jedno z kont może otworzyć skrytkę — przy otwieraniu aplikacja i tak pyta konta po kolei.
             if primary.canOpenRemotely == true || secondary.canOpenRemotely == true {
                 result.canOpenRemotely = true

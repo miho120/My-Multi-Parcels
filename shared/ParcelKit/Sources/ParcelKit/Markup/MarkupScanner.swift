@@ -307,6 +307,16 @@ enum MarkupScanner {
 
 /// Dekodowanie encji HTML/XML: podstawowe, numeryczne oraz nazwane dla polskich liter.
 enum MarkupEntities {
+    /// Uwzględnij też podwójnie zapisane encje, np. „Op&amp;#243;źniona”.
+    /// Najwyżej dwie warstwy, tylko w polach tekstowych. Nie interpretujemy HTML.
+    static func decodeLabel(_ value: String) -> String {
+        let once = decode(value)
+        guard once != value else { return value }
+        let decoded = decode(once)
+        // Encje z udostępnionej paczki nie mogą przemycić np. zmiany kierunku tekstu.
+        return decoded.components(separatedBy: .controlCharacters.union(.newlines)).joined(separator: " ")
+    }
+
     static let named: [String: String] = [
         "nbsp": "\u{00A0}", "amp": "&", "lt": "<", "gt": ">", "quot": "\"", "apos": "'",
         "oacute": "ó", "Oacute": "Ó",

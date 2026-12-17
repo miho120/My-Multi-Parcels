@@ -174,6 +174,8 @@ Brak zapisanych uruchomień
 Ingen gemte opstarter
 Brak zapisanych żądań
 Ingen gemte forespørgsler
+Brakuje paczki
+Der mangler en pakke
 Build TestFlight ważny do
 TestFlight-build gyldigt til
 Build TestFlight wkrótce wygaśnie
@@ -242,6 +244,8 @@ Czekamy na potwierdzenie odbioru od przewoźnika. Możesz cofnąć oznaczenie.
 Vi venter på, at transportøren bekræfter afhentningen. Du kan fjerne markeringen.
 Czy to kod odbioru tej paczki?
 Er det afhentningskoden til denne pakke?
+Czy wszystkie paczki są już wyjęte?
+Har du taget alle pakkerne ud?
 DHL nie otworzył skrytki%@. Użyj kodu odbioru na ekranie automatu.
 DHL åbnede ikke rummet%@. Brug afhentningskoden på pakkeboksens skærm.
 DHL nie wysłał kodu SMS — spróbuj ponownie
@@ -280,6 +284,8 @@ Dodaj do moich paczek
 Føj til mine pakker
 Dodaj kod QR ze zdjęcia
 Tilføj QR-kode fra et billede
+Dodaj kod ze zdjęcia
+Tilføj kode fra et billede
 Dodaj miejsce
 Tilføj sted
 Dodaj numer
@@ -620,6 +626,8 @@ Multi Parcels korzysta z nieoficjalnych API przewoźników — tych samych, któ
 Multi Parcels bruger transportørernes uofficielle API’er, de samme som deres egne apps bruger. Hvis noget holder op med at virke, så kig i synkroniseringsloggen.
 Multi Parcels zbiera paczki z kilku numerów telefonu i od wielu przewoźników na jednej liście — z kodami odbioru, terminami i powiadomieniami.
 Multi Parcels samler pakker fra flere telefonnumre og mange transportører på én liste med afhentningskoder, frister og notifikationer.
+Multiskrytka
+Samme rum
 Na automacie wybierz „Odbierz paczkę” i pokaż kod QR czytnikowi.
 Vælg »Hent pakke« på pakkeboksen, og hold QR-koden foran scanneren.
 Na ekranie blokady: przytrzymaj ekran, „Dostosuj” i dodaj widżet Multi Parcels.
@@ -644,6 +652,8 @@ Nadana przez Ciebie
 Sendt af dig
 Nadana w PaczkoPunkcie
 Indleveret i PaczkoPunkt
+Nadana w punkcie
+Indleveret i en pakkeshop
 Nadano
 Afsendt
 Nadawca
@@ -1436,6 +1446,8 @@ Ta paczka została usunięta z listy.
 Pakken er fjernet fra listen.
 Tak będą wyglądały powiadomienia o zmianie statusu paczki.
 Sådan kommer notifikationer om en pakkes statusændring til at se ud.
+Tak, wszystkie
+Ja, alle sammen
 Tej paczki nie da się teraz otworzyć zdalnie.
 Denne pakke kan ikke hentes med fjernåbning lige nu.
 Tej skrytki nie da się teraz otworzyć z aplikacji. Użyj kodu odbioru na ekranie automatu.
@@ -1676,6 +1688,8 @@ Wybierz paczkę
 Vælg en pakke
 Wybierz przewoźnika dla tego numeru.
 Vælg en transportør til dette telefonnummer.
+Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
+Vælg et skærmbillede med hele SMS’en fra Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
 Vælg et skærmbillede, der viser afhentningskoden i beskeden fra ORLEN Paczka eller i appen.
 Wybierz, które zakupy z Allegro chcesz śledzić na tym koncie.

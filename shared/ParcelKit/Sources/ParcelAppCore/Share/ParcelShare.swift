@@ -65,6 +65,7 @@ public struct SharedParcel: Equatable, Sendable {
         parcel.pickupDeadline = pickupDeadline
         parcel.pickupPoint = pickupPoint
         parcel.statusChangedAt = sharedAt
+        if carrier == .ups { UPSNumberTracker.normalizeStoredParcel(&parcel) }
         return parcel
     }
 }
