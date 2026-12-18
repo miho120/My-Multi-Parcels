@@ -1,0 +1,9 @@
+mode: device
+sha: a2b42534473022afd91363ac5009ca58686c262b
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+Xcode 27.2
+Build version 27B52
+swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+Target: arm64-apple-macosx27.0.0

@@ -1,0 +1,3 @@
+ios/App/Features/Settings/SettingsScreen.swift:452:28: 'appStoreReceiptURL' was deprecated in iOS 18.0: Use AppTransaction.shared and Transaction.all from StoreKit.framework instead [#DeprecatedDeclaration]
+    450 |         #else
+    451 |         guard Bundle.main.path(forResource: "embedded", ofType: "mobileprovision") == nil else { return false }
