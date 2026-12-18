@@ -10,139 +10,139 @@
       "Вижте кои пратки на InPost са в едно отделение. При отваряне ще ви напомним колко да вземете.",
       "Изберете екранна снимка на SMS от Pocztex, за да добавите кода за получаване на съответната пратка.",
       "В данните за пратката ще видите телефона на куриера, ако е наличен. Поправихме полските букви и статуса при изпращане от пункт на DPD.",
-      "В настройките можете да предлагате функции и да гласувате за идеи, без да влизате в профил."
+      "В настройките можете да споделите идея, да съобщите за грешка или да гласувате за идеите на другите."
     ],
     "cs": [
       "Uvidíte, které zásilky InPost čekají ve stejné schránce. Při otevření vám připomeneme, kolik jich máte vyjmout.",
       "Vyberte snímek obrazovky se zprávou SMS od Pocztexu a aplikace doplní kód pro vyzvednutí ke správné zásilce.",
       "V detailu zásilky najdete telefon na kurýra, pokud je dostupný. Opravili jsme polské znaky a stav zásilek podaných na výdejním místě DPD.",
-      "V nastavení můžete bez přihlášení navrhovat funkce a hlasovat o nápadech."
+      "V nastavení můžete navrhnout novou funkci, nahlásit chybu nebo hlasovat o nápadech ostatních."
     ],
     "da": [
       "Se, hvilke InPost-pakker der ligger i samme rum. Når du åbner det, minder vi dig om, hvor mange du skal tage ud.",
       "Vælg et skærmbillede af en sms fra Pocztex for at føje afhentningskoden til den rigtige pakke.",
       "Se buddets nummer under pakkens detaljer, hvis det er oplyst. Vi har rettet polske tegn og status ved indlevering i en DPD-pakkeshop.",
-      "I indstillingerne kan du foreslå funktioner og stemme på idéer uden at logge ind."
+      "I indstillingerne kan du dele en idé, melde en fejl eller stemme på andres idéer."
     ],
     "de": [
       "Sieh nach, welche InPost-Pakete im selben Fach liegen. Beim Öffnen erinnern wir dich daran, wie viele du herausnehmen musst.",
       "Wähle einen Screenshot der SMS von Pocztex aus, um den Abholcode dem passenden Paket zuzuordnen.",
       "In den Paketdetails siehst du die Nummer des Kuriers, falls verfügbar. Polnische Zeichen und den Status bei Abgabe im DPD-Shop haben wir korrigiert.",
-      "In den Einstellungen kannst du ohne Anmeldung Funktionen vorschlagen und über Ideen abstimmen."
+      "In den Einstellungen kannst du Ideen einreichen, Fehler melden oder für die Ideen anderer stimmen."
     ],
     "el": [
       "Δείτε ποια δέματα της InPost βρίσκονται στην ίδια θυρίδα. Όταν την ανοίξετε, θα σας θυμίσουμε πόσα να πάρετε.",
       "Επιλέξτε ένα στιγμιότυπο οθόνης του SMS της Pocztex για να προστεθεί ο κωδικός παραλαβής στο σωστό δέμα.",
       "Δείτε το τηλέφωνο του διανομέα στα στοιχεία του δέματος, αν υπάρχει. Διορθώσαμε τα πολωνικά γράμματα και την κατάσταση αποστολής από σημείο DPD.",
-      "Στις ρυθμίσεις μπορείτε να προτείνετε λειτουργίες και να ψηφίσετε ιδέες χωρίς σύνδεση."
+      "Στις ρυθμίσεις μπορείτε να προτείνετε μια λειτουργία, να αναφέρετε ένα σφάλμα ή να ψηφίσετε ιδέες άλλων."
     ],
     "en": [
       "See which InPost parcels share a locker compartment. When you open it, we’ll remind you how many to take out.",
       "Select a screenshot of a Pocztex text message to add the pickup code to the right parcel.",
       "Parcel details show the courier’s number when available. We fixed Polish characters and the status of parcels dropped off at DPD points.",
-      "In Settings, suggest features and vote on ideas without signing in."
+      "In Settings, you can share an idea, report a bug or vote for someone else’s idea."
     ],
     "es": [
       "Consulta qué paquetes de InPost están en el mismo compartimento. Al abrirlo, te recordamos cuántos tienes que sacar.",
       "Elige una captura de pantalla del SMS de Pocztex para añadir el código de recogida al paquete correspondiente.",
       "Verás el teléfono del repartidor en los detalles si está disponible. Corregimos las letras polacas y el estado al dejar el paquete en un punto DPD.",
-      "En Ajustes puedes proponer funciones y votar por ideas sin iniciar sesión."
+      "En Ajustes puedes proponer una idea, notificar un error o votar las ideas de otras personas."
     ],
     "et": [
       "Vaata, millised InPosti pakid on samas kapis. Kapi avamisel tuletame meelde, mitu pakki tuleb välja võtta.",
       "Vali Pocztexi SMS-i kuvatõmmis, et lisada õigele pakile väljastuskood.",
       "Kulleri numbri leiad paki andmetest, kui see on saadaval. Parandasime poola tähtede kuvamist ja DPD pakipunktis üle antud pakkide olekut.",
-      "Seadetes saad sisse logimata pakkuda uusi funktsioone ja hääletada ideede poolt."
+      "Seadetes saad jagada ideid, teatada vigadest või hääletada teiste ideede poolt."
     ],
     "fi": [
       "Näet, mitkä InPost-paketit ovat samassa lokerossa. Kun avaat lokeron, muistutamme, montako pakettia sieltä pitää ottaa.",
       "Valitse kuvakaappaus Pocztexin tekstiviestistä, niin noutokoodi lisätään oikeaan pakettiin.",
       "Näet kuriirin numeron paketin tiedoissa, jos se on saatavilla. Korjasimme puolan erikoismerkit ja DPD-pisteeseen jätettyjen pakettien tilan.",
-      "Asetuksissa voit ehdottaa toimintoja ja äänestää ideoita kirjautumatta."
+      "Asetuksissa voit jakaa idean, ilmoittaa virheestä tai äänestää muiden ideoita."
     ],
     "fr": [
       "Repérez les colis InPost qui partagent un casier. À l’ouverture, nous vous rappelons combien de colis retirer.",
       "Sélectionnez une capture d’écran du SMS de Pocztex pour ajouter le code de retrait au bon colis.",
       "Le numéro du livreur figure dans les détails si fourni. Nous avons corrigé les caractères polonais et le statut des colis déposés en relais DPD.",
-      "Dans les réglages, proposez des fonctions et votez pour des idées sans vous connecter."
+      "Dans les réglages, proposez une idée, signalez un bug ou votez pour les idées des autres."
     ],
     "hr": [
       "Pogledajte koji su InPost paketi u istom pretincu. Kad ga otvorite, podsjetit ćemo vas koliko paketa trebate izvaditi.",
       "Odaberite snimku zaslona SMS poruke Pocztexa kako biste dodali kod za preuzimanje odgovarajućem paketu.",
       "Broj dostavljača vidjet ćete u detaljima paketa ako je dostupan. Ispravili smo poljska slova i status paketa predanih na slanje na lokaciji DPD-a.",
-      "U postavkama možete predlagati funkcije i glasati za ideje bez prijave."
+      "U postavkama možete podijeliti ideju, prijaviti grešku ili glasati za ideje drugih."
     ],
     "hu": [
       "Láthatod, mely InPost-csomagok vannak egy rekeszben. Nyitáskor emlékeztetünk, hány csomagot kell kivenned.",
       "Válaszd ki a Pocztex SMS-éről készült képernyőképet, és az átvételi kódot a megfelelő csomaghoz adjuk.",
       "A futár száma a csomag adatainál látható, ha elérhető. Javítottuk a lengyel betűk megjelenítését és a DPD-ponton feladott csomagok állapotát.",
-      "A beállításokban bejelentkezés nélkül javasolhatsz funkciókat és szavazhatsz az ötletekre."
+      "A beállításokban megoszthatod az ötleteidet, hibát jelezhetsz vagy szavazhatsz mások ötleteire."
     ],
     "it": [
       "Vedi quali pacchi InPost sono nello stesso scomparto. Quando lo apri, ti ricordiamo quanti pacchi ritirare.",
       "Scegli uno screenshot dell’SMS di Pocztex per aggiungere il codice di ritiro al pacco giusto.",
       "Nei dettagli trovi il numero del corriere, se disponibile. Abbiamo corretto i caratteri polacchi e lo stato dei pacchi spediti da un punto DPD.",
-      "Nelle impostazioni puoi proporre funzioni e votare le idee senza accedere."
+      "Nelle impostazioni puoi proporre un’idea, segnalare un errore o votare le idee degli altri."
     ],
     "lt": [
       "Matykite, kurios „InPost“ siuntos yra tame pačiame skyrelyje. Jį atidarius priminsime, kiek siuntų išimti.",
       "Pasirinkite „Pocztex“ SMS žinutės ekrano kopiją ir atsiėmimo kodą pridėsime prie reikiamos siuntos.",
       "Jei žinomas, kurjerio numeris rodomas siuntos informacijoje. Pataisėme lenkiškų raidžių rodymą ir DPD punkte siųsti paliktų siuntų būseną.",
-      "Nustatymuose galite siūlyti funkcijas ir balsuoti už idėjas neprisijungę."
+      "Nustatymuose galite pasiūlyti idėją, pranešti apie klaidą arba balsuoti už kitų idėjas."
     ],
     "lv": [
       "Apskati, kuras InPost pakas atrodas vienā nodalījumā. Kad to atvērsi, atgādināsim, cik paku jāizņem.",
       "Izvēlies Pocztex īsziņas ekrānuzņēmumu, lai pievienotu saņemšanas kodu pareizajai pakai.",
       "Ja kurjera numurs ir pieejams, to redzēsi pakas datos. Izlabojām poļu burtu attēlojumu un DPD punktā nosūtīto paku statusu.",
-      "Iestatījumos vari ieteikt funkcijas un balsot par idejām bez pierakstīšanās."
+      "Iestatījumos vari dalīties ar ideju, ziņot par kļūdu vai balsot par citu idejām."
     ],
     "nl": [
       "Bekijk welke InPost-pakketten in hetzelfde vak liggen. Als je het opent, zie je hoeveel pakketten je eruit moet halen.",
       "Kies een schermafbeelding van het sms-bericht van Pocztex om de afhaalcode aan het juiste pakket toe te voegen.",
       "Je ziet het nummer van de bezorger bij de pakketgegevens als het bekend is. Poolse tekens en de status bij afgifte op een DPD-punt kloppen weer.",
-      "In de instellingen kun je zonder in te loggen functies voorstellen en op ideeën stemmen."
+      "In de instellingen kun je een idee delen, een fout melden of op ideeën van anderen stemmen."
     ],
     "pl": [
       "Zobacz, które paczki InPost czekają w jednej skrytce. Przy otwieraniu przypomnimy Ci, ile paczek wyjąć.",
       "Wybierz zrzut ekranu z SMS-em od Pocztexu, a aplikacja dopisze kod odbioru do właściwej paczki.",
       "W szczegółach paczki zobaczysz numer kuriera, jeśli jest dostępny. Poprawiliśmy polskie znaki i status paczek nadanych w punkcie DPD.",
-      "W ustawieniach możesz proponować funkcje i głosować na pomysły bez logowania."
+      "W ustawieniach możesz zgłosić pomysł lub błąd i zagłosować na pomysły innych."
     ],
     "pt": [
       "Veja que encomendas da InPost estão no mesmo compartimento. Ao abri-lo, recordamos quantas deve retirar.",
       "Selecione uma captura de ecrã do SMS da Pocztex para adicionar o código de levantamento à encomenda certa.",
       "Veja o número do estafeta nos detalhes, se disponível. Corrigimos os caracteres polacos e o estado das encomendas enviadas a partir de um ponto DPD.",
-      "Nas definições pode sugerir funcionalidades e votar em ideias sem iniciar sessão."
+      "Nas definições pode propor uma ideia, comunicar um erro ou votar nas ideias de outras pessoas."
     ],
     "ro": [
       "Vezi ce colete InPost sunt în același compartiment. Când îl deschizi, îți amintim câte colete să scoți.",
       "Alege o captură de ecran a SMS-ului de la Pocztex pentru a adăuga codul de ridicare la coletul potrivit.",
       "Vezi numărul curierului în detaliile coletului, dacă e disponibil. Am corectat literele poloneze și starea coletelor expediate dintr-un punct DPD.",
-      "În setări poți propune funcții și vota idei fără să te autentifici."
+      "În setări poți propune o idee, raporta o eroare sau vota ideile altora."
     ],
     "sk": [
       "Uvidíte, ktoré zásielky InPost čakajú v tej istej priehradke. Po otvorení vám pripomenieme, koľko ich máte vybrať.",
       "Vyberte snímku obrazovky so správou SMS od Pocztexu a aplikácia doplní kód na vyzdvihnutie k správnej zásielke.",
       "V podrobnostiach zásielky nájdete číslo kuriéra, ak je dostupné. Opravili sme poľské znaky a stav zásielok podaných na výdajnom mieste DPD.",
-      "V nastaveniach môžete bez prihlásenia navrhovať funkcie a hlasovať za nápady."
+      "V nastaveniach môžete navrhnúť novú funkciu, nahlásiť chybu alebo hlasovať za nápady ostatných."
     ],
     "sl": [
       "Preverite, kateri paketi InPost so v istem predalu. Ko ga odprete, vas spomnimo, koliko paketov je treba vzeti iz njega.",
       "Izberite posnetek zaslona sporočila SMS podjetja Pocztex in kodo za prevzem bomo dodali pravemu paketu.",
       "V podrobnostih paketa vidite številko kurirja, če je na voljo. Popravili smo prikaz poljskih črk in stanje paketov, oddanih na točki DPD.",
-      "V nastavitvah lahko brez prijave predlagate funkcije in glasujete za zamisli."
+      "V nastavitvah lahko predlagate novo funkcijo, prijavite napako ali glasujete za zamisli drugih."
     ],
     "sv": [
       "Se vilka InPost-paket som ligger i samma fack. När du öppnar facket påminner vi dig om hur många paket du ska ta ut.",
       "Välj en skärmbild av ett sms från Pocztex för att lägga till hämtningskoden för rätt paket.",
       "Du ser budets nummer i paketuppgifterna om det finns tillgängligt. Vi har rättat polska tecken och statusen för paket som lämnats in hos DPD-ombud.",
-      "I inställningarna kan du föreslå funktioner och rösta på idéer utan att logga in."
+      "I inställningarna kan du dela en idé, rapportera ett fel eller rösta på andras idéer."
     ],
     "uk": [
       "Перевірте, які посилки InPost лежать в одній комірці. Коли ви її відкриєте, нагадаємо, скільки посилок забрати.",
       "Виберіть знімок екрана з SMS від Pocztex, і застосунок додасть код отримання до потрібної посилки.",
       "У деталях посилки є номер кур’єра, якщо він доступний. Ми виправили відображення польських літер і статус посилок, відправлених із пункту DPD.",
-      "У налаштуваннях можна пропонувати функції та голосувати за ідеї без входу в обліковий запис."
+      "У налаштуваннях можна запропонувати ідею, повідомити про помилку або проголосувати за ідеї інших."
     ]
   },
   "platforms": [

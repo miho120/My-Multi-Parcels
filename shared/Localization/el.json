@@ -1096,9 +1096,8 @@
     "Wybierz zrzut ekranu z całym SMS-em z Pocztexu.": "Επιλέξτε ένα στιγμιότυπο οθόνης με ολόκληρο το SMS από την Pocztex.",
     "Problem rozwiązany": "Το πρόβλημα λύθηκε",
     "Cofnij rozwiązanie": "Αναίρεση επίλυσης",
-    "Pomysły i głosowanie": "Ιδέες και ψηφοφορία",
-    "Bez logowania i podawania e-maila": "Χωρίς σύνδεση ή διεύθυνση email",
-    "Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.": "Οι αναρτήσεις είναι δημόσιες. Μην αναφέρετε προσωπικά στοιχεία, αριθμούς αποστολών ή κωδικούς παραλαβής."
+    "Zgłoś pomysł lub błąd": "Πρόταση ιδέας ή αναφορά σφάλματος",
+    "Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.": "Προτείνετε μια λειτουργία, περιγράψτε ένα πρόβλημα ή ψηφίστε ιδέες άλλων."
   },
   "plurals": {
     "accounts": {

@@ -1,4 +1,4 @@
 - Vaata, millised InPosti pakid on samas kapis. Kapi avamisel tuletame meelde, mitu pakki tuleb välja võtta.
 - Vali Pocztexi SMS-i kuvatõmmis, et lisada õigele pakile väljastuskood.
 - Kulleri numbri leiad paki andmetest, kui see on saadaval. Parandasime poola tähtede kuvamist ja DPD pakipunktis üle antud pakkide olekut.
-- Seadetes saad sisse logimata pakkuda uusi funktsioone ja hääletada ideede poolt.
+- Seadetes saad jagada ideid, teatada vigadest või hääletada teiste ideede poolt.

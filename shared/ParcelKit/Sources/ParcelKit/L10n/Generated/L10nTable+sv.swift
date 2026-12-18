@@ -124,8 +124,6 @@ Bez automatycznego śledzenia
 Ingen automatisk spårning
 Bez grupowania
 Ingen gruppering
-Bez logowania i podawania e-maila
-Ingen inloggning eller e-postadress behövs
 Bez numeru
 Utan nummer
 Bez przypisania
@@ -1110,8 +1108,6 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Mätvärden från de senaste HTTP-förfrågningarna och iOS-rapporterna stannar på din enhet. Du kan kopiera dem utan logginformation.
 Pomiń
 Hoppa över
-Pomysły i głosowanie
-Idéer och omröstning
 Postęp: %@
 Förlopp: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1662,8 +1658,6 @@ Wklej SMS z Pocztexu
 Klistra in SMS från Pocztex
 Wklej cały SMS z kodem odbioru tej paczki.
 Klistra in hela SMS:et med hämtkoden för det här paketet.
-Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
-Inläggen är offentliga. Utelämna personuppgifter, spårningsnummer och hämtkoder.
 Wpisz kod z SMS-a
 Ange koden från SMS:et
 Wpisz numer przesyłki
@@ -1844,6 +1838,8 @@ Zapisz klucze
 Spara nycklar
 Zapisz kod QR
 Spara QR-kod
+Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
+Föreslå en funktion, beskriv ett problem eller rösta på andras idéer.
 Zareklamowana w automacie Paczkomat
 Reklamerat i en Paczkomat
 Zarządzaj subskrypcją
@@ -1868,6 +1864,8 @@ Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gd
 Tillåt platsåtkomst. Luckan kan bara öppnas när du står vid paketautomaten.
 Zezwól na powiadomienia
 Tillåt notiser
+Zgłoś pomysł lub błąd
+Dela en idé eller rapportera ett fel
 Zgłoś reklamację
 Gör en reklamation
 Zmiana %@

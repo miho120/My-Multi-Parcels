@@ -1,4 +1,4 @@
 - Näet, mitkä InPost-paketit ovat samassa lokerossa. Kun avaat lokeron, muistutamme, montako pakettia sieltä pitää ottaa.
 - Valitse kuvakaappaus Pocztexin tekstiviestistä, niin noutokoodi lisätään oikeaan pakettiin.
 - Näet kuriirin numeron paketin tiedoissa, jos se on saatavilla. Korjasimme puolan erikoismerkit ja DPD-pisteeseen jätettyjen pakettien tilan.
-- Asetuksissa voit ehdottaa toimintoja ja äänestää ideoita kirjautumatta.
+- Asetuksissa voit jakaa idean, ilmoittaa virheestä tai äänestää muiden ideoita.

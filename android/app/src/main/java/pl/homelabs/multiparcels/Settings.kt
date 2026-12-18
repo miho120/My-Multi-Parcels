@@ -184,8 +184,8 @@ fun SettingsScreen(vm: ParcelViewModel, wide: Boolean) {
                     }
                 }
             }
-            IdeaBoard(language)
             Group(t("Kontakt", "Contact")) {
+                IdeaBoard(language)
                 Entry(t("Kontakt i opinie", "Contact and feedback"), "hello@home-labs.pl", Icons.Default.Email) {
                     try { context.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:hello@home-labs.pl"))) }
                     catch (_: ActivityNotFoundException) {
@@ -372,22 +372,17 @@ internal fun IdeaBoard(appLanguage: String) {
     val url = if (appLanguage == "pl") "https://homelabs.userjot.com/pl/feedback"
         else "https://homelabs.userjot.com/feedback"
     var unavailable by remember(url) { mutableStateOf(false) }
-    Group("UserJot") {
-        Entry(t("Pomysły i głosowanie", "Ideas and voting"),
-            t("Bez logowania i podawania e-maila", "No sign-in or email required"),
-            Icons.Default.Lightbulb, Modifier.testTag("ideaBoard")) {
-            unavailable = !openUri(context, url, customTab = true)
+    Entry(t("Zgłoś pomysł lub błąd", "Suggest an idea or report a bug"),
+        t("Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.",
+            "Suggest a feature, describe a problem or vote for someone else’s idea."),
+        Icons.Default.Lightbulb, Modifier.testTag("ideaBoard")) {
+        unavailable = !openUri(context, url, customTab = true)
+    }
+    if (unavailable) {
+        SelectionContainer {
+            Text(t("Nie można otworzyć strony.", "Can’t open this page.") + "\n" + url,
+                Modifier.padding(horizontal = 16.dp, vertical = 8.dp), color = MaterialTheme.colorScheme.error)
         }
-        if (unavailable) {
-            SelectionContainer {
-                Text(t("Nie można otworzyć strony.", "Can’t open this page.") + "\n" + url,
-                    Modifier.padding(horizontal = 16.dp, vertical = 8.dp), color = MaterialTheme.colorScheme.error)
-            }
-        }
-        Text(t("Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.",
-            "Posts are public. Leave out personal details, tracking numbers and pickup codes."),
-            Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

@@ -124,8 +124,6 @@ Bez automatycznego śledzenia
 Geen automatische tracking
 Bez grupowania
 Geen groepering
-Bez logowania i podawania e-maila
-Geen login of e-mailadres nodig
 Bez numeru
 Zonder nummer
 Bez przypisania
@@ -1110,8 +1108,6 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Meetgegevens van recente HTTP-verzoeken en iOS-rapporten blijven op je apparaat. Je kunt ze zonder de logboekdetails kopiëren.
 Pomiń
 Sla over
-Pomysły i głosowanie
-Ideeën en stemmen
 Postęp: %@
 Voortgang: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1662,8 +1658,6 @@ Wklej SMS z Pocztexu
 SMS van Pocztex plakken
 Wklej cały SMS z kodem odbioru tej paczki.
 Plak de volledige SMS met de afhaalcode voor dit pakket.
-Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
-Berichten zijn openbaar. Deel geen persoonsgegevens, trackingnummers of afhaalcodes.
 Wpisz kod z SMS-a
 Voer de sms-code in
 Wpisz numer przesyłki
@@ -1844,6 +1838,8 @@ Zapisz klucze
 Bewaar sleutels
 Zapisz kod QR
 Bewaar QR-code
+Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
+Stel een functie voor, beschrijf een probleem of stem op ideeën van anderen.
 Zareklamowana w automacie Paczkomat
 Klacht ingediend bij Paczkomat-automaat
 Zarządzaj subskrypcją
@@ -1868,6 +1864,8 @@ Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gd
 Geef toegang tot je locatie: het kluisje kan alleen open als je bij de automaat staat.
 Zezwól na powiadomienia
 Sta meldingen toe
+Zgłoś pomysł lub błąd
+Deel een idee of meld een fout
 Zgłoś reklamację
 Claim indienen
 Zmiana %@

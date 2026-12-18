@@ -124,8 +124,6 @@ Bez automatycznego śledzenia
 Nincs automatikus követés
 Bez grupowania
 Nincs csoportosítás
-Bez logowania i podawania e-maila
-Nem kell bejelentkezni vagy e-mail-címet megadni
 Bez numeru
 Szám nélkül
 Bez przypisania
@@ -1110,8 +1108,6 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 A legutóbbi HTTP-kérések és iOS-jelentések mérési adatai az eszközödön maradnak. A napló részletei nélkül is másolhatod őket.
 Pomiń
 Kihagyás
-Pomysły i głosowanie
-Ötletek és szavazás
 Postęp: %@
 Előrehaladás: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1662,8 +1658,6 @@ Wklej SMS z Pocztexu
 Pocztex-SMS beillesztése
 Wklej cały SMS z kodem odbioru tej paczki.
 Illessze be a csomag átvételi kódját tartalmazó teljes SMS-t.
-Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
-A bejegyzések nyilvánosak. Ne adjon meg személyes adatokat, csomagszámokat vagy átvételi kódokat.
 Wpisz kod z SMS-a
 Írja be az SMS-kódot
 Wpisz numer przesyłki
@@ -1844,6 +1838,8 @@ Zapisz klucze
 Kulcsok mentése
 Zapisz kod QR
 QR-kód mentése
+Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
+Javasoljon új funkciót, írja le a problémát vagy szavazzon mások ötleteire.
 Zareklamowana w automacie Paczkomat
 Reklamáció bejelentve a Paczkomat automatánál
 Zarządzaj subskrypcją
@@ -1868,6 +1864,8 @@ Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gd
 Engedélyezze a helyhozzáférést: a rekesz csak akkor nyitható, ha az automatánál áll.
 Zezwól na powiadomienia
 Értesítések engedélyezése
+Zgłoś pomysł lub błąd
+Ötlet küldése vagy hiba bejelentése
 Zgłoś reklamację
 Reklamáció benyújtása
 Zmiana %@

@@ -1,4 +1,4 @@
 - Se, hvilke InPost-pakker der ligger i samme rum. Når du åbner det, minder vi dig om, hvor mange du skal tage ud.
 - Vælg et skærmbillede af en sms fra Pocztex for at føje afhentningskoden til den rigtige pakke.
 - Se buddets nummer under pakkens detaljer, hvis det er oplyst. Vi har rettet polske tegn og status ved indlevering i en DPD-pakkeshop.
-- I indstillingerne kan du foreslå funktioner og stemme på idéer uden at logge ind.
+- I indstillingerne kan du dele en idé, melde en fejl eller stemme på andres idéer.

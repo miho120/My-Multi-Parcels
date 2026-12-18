@@ -124,8 +124,6 @@ Bez automatycznego śledzenia
 Kein automatisches Tracking
 Bez grupowania
 Keine Gruppierung
-Bez logowania i podawania e-maila
-Ohne Anmeldung oder E-Mail-Adresse
 Bez numeru
 Ohne Nummer
 Bez przypisania
@@ -1110,8 +1108,6 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Messwerte aus den letzten HTTP-Anfragen und iOS-Berichten bleiben auf deinem Gerät. Du kannst sie ohne Protokolldetails kopieren.
 Pomiń
 Überspringen
-Pomysły i głosowanie
-Ideen und Abstimmung
 Postęp: %@
 Fortschritt: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1662,8 +1658,6 @@ Wklej SMS z Pocztexu
 SMS von Pocztex einfügen
 Wklej cały SMS z kodem odbioru tej paczki.
 Füge die vollständige SMS mit dem Abholcode für dieses Paket ein.
-Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
-Beiträge sind öffentlich. Lass persönliche Daten, Sendungsnummern und Abholcodes weg.
 Wpisz kod z SMS-a
 Gib den Code aus der SMS ein
 Wpisz numer przesyłki
@@ -1844,6 +1838,8 @@ Zapisz klucze
 Schlüssel speichern
 Zapisz kod QR
 QR-Code speichern
+Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
+Schlag eine Funktion vor, beschreibe ein Problem oder stimme für die Ideen anderer.
 Zareklamowana w automacie Paczkomat
 Am Paczkomat reklamiert
 Zarządzaj subskrypcją
@@ -1868,6 +1864,8 @@ Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gd
 Erlaube den Standortzugriff: Das Fach lässt sich nur öffnen, wenn du am Automaten stehst.
 Zezwól na powiadomienia
 Mitteilungen erlauben
+Zgłoś pomysł lub błąd
+Idee einreichen oder Fehler melden
 Zgłoś reklamację
 Reklamation einreichen
 Zmiana %@

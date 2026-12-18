@@ -124,8 +124,6 @@ Bez automatycznego śledzenia
 Brez samodejnega sledenja
 Bez grupowania
 Brez združevanja
-Bez logowania i podawania e-maila
-Brez prijave ali vnosa e-naslova
 Bez numeru
 Brez številke
 Bez przypisania
@@ -1110,8 +1108,6 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Meritve iz zadnjih zahtev HTTP in poročil sistema iOS ostanejo v napravi. Kopiraš jih lahko brez podrobnosti iz dnevnika.
 Pomiń
 Preskoči
-Pomysły i głosowanie
-Zamisli in glasovanje
 Postęp: %@
 Napredek: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1662,8 +1658,6 @@ Wklej SMS z Pocztexu
 Prilepi SMS ponudnika Pocztex
 Wklej cały SMS z kodem odbioru tej paczki.
 Prilepite celoten SMS s kodo za prevzem tega paketa.
-Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
-Objave so javne. Ne navajajte osebnih podatkov, sledilnih številk ali kod za prevzem.
 Wpisz kod z SMS-a
 Vnesite kodo iz SMS-a
 Wpisz numer przesyłki
@@ -1844,6 +1838,8 @@ Zapisz klucze
 Shrani ključe
 Zapisz kod QR
 Shrani kodo QR
+Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
+Predlagaj novo funkcijo, opiši težavo ali glasuj za zamisli drugih.
 Zareklamowana w automacie Paczkomat
 Reklamirano v paketomatu Paczkomat
 Zarządzaj subskrypcją
@@ -1868,6 +1864,8 @@ Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gd
 Dovolite dostop do lokacije: predal je mogoče odpreti samo, ko stojite pri paketomatu.
 Zezwól na powiadomienia
 Dovoli obvestila
+Zgłoś pomysł lub błąd
+Predlagaj izboljšavo ali prijavi napako
 Zgłoś reklamację
 Vloži reklamacijo
 Zmiana %@

@@ -1096,9 +1096,8 @@
     "Wybierz zrzut ekranu z całym SMS-em z Pocztexu.": "Válasszon egy képernyőképet, amelyen a Pocztex teljes SMS-e látható.",
     "Problem rozwiązany": "Probléma megoldva",
     "Cofnij rozwiązanie": "Jelölés visszavonása",
-    "Pomysły i głosowanie": "Ötletek és szavazás",
-    "Bez logowania i podawania e-maila": "Nem kell bejelentkezni vagy e-mail-címet megadni",
-    "Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.": "A bejegyzések nyilvánosak. Ne adjon meg személyes adatokat, csomagszámokat vagy átvételi kódokat."
+    "Zgłoś pomysł lub błąd": "Ötlet küldése vagy hiba bejelentése",
+    "Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.": "Javasoljon új funkciót, írja le a problémát vagy szavazzon mások ötleteire."
   },
   "plurals": {
     "accounts": {

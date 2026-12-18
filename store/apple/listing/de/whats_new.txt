@@ -1,4 +1,4 @@
 - Sieh nach, welche InPost-Pakete im selben Fach liegen. Beim Öffnen erinnern wir dich daran, wie viele du herausnehmen musst.
 - Wähle einen Screenshot der SMS von Pocztex aus, um den Abholcode dem passenden Paket zuzuordnen.
 - In den Paketdetails siehst du die Nummer des Kuriers, falls verfügbar. Polnische Zeichen und den Status bei Abgabe im DPD-Shop haben wir korrigiert.
-- In den Einstellungen kannst du ohne Anmeldung Funktionen vorschlagen und über Ideen abstimmen.
+- In den Einstellungen kannst du Ideen einreichen, Fehler melden oder für die Ideen anderer stimmen.

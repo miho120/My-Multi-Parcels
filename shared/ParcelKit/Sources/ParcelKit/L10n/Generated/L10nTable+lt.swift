@@ -124,8 +124,6 @@ Bez automatycznego śledzenia
 Be automatinio sekimo
 Bez grupowania
 Negrupuoti
-Bez logowania i podawania e-maila
-Nereikia prisijungti ar nurodyti el. pašto adreso
 Bez numeru
 Be numerio
 Bez przypisania
@@ -1110,8 +1108,6 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Naujausių HTTP užklausų ir „iOS“ ataskaitų rodikliai lieka įrenginyje. Juos gali kopijuoti be žurnalo informacijos.
 Pomiń
 Praleisti
-Pomysły i głosowanie
-Idėjos ir balsavimas
 Postęp: %@
 Eiga: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1662,8 +1658,6 @@ Wklej SMS z Pocztexu
 Įklijuoti „Pocztex“ SMS
 Wklej cały SMS z kodem odbioru tej paczki.
 Įklijuokite visą SMS žinutę su šios siuntos atsiėmimo kodu.
-Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
-Įrašai vieši. Nenurodykite asmens duomenų, siuntų numerių ar atsiėmimo kodų.
 Wpisz kod z SMS-a
 Įveskite kodą iš SMS
 Wpisz numer przesyłki
@@ -1844,6 +1838,8 @@ Zapisz klucze
 Įrašyti raktus
 Zapisz kod QR
 Įrašyti QR kodą
+Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
+Pasiūlykite funkciją, aprašykite problemą arba balsuokite už kitų idėjas.
 Zareklamowana w automacie Paczkomat
 Pretenzija pateikta paštomate „Paczkomat“
 Zarządzaj subskrypcją
@@ -1868,6 +1864,8 @@ Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gd
 Leiskite naudoti vietą: skyrelį galima atidaryti tik stovint prie paštomato.
 Zezwól na powiadomienia
 Leisti pranešimus
+Zgłoś pomysł lub błąd
+Pasiūlyti idėją arba pranešti apie klaidą
 Zgłoś reklamację
 Pateikti pretenziją
 Zmiana %@
