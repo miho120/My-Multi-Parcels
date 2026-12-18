@@ -1096,9 +1096,8 @@
     "Wybierz zrzut ekranu z całym SMS-em z Pocztexu.": "Vyberte snímku obrazovky s celou SMS od spoločnosti Pocztex.",
     "Problem rozwiązany": "Problém vyriešený",
     "Cofnij rozwiązanie": "Zrušiť označenie",
-    "Pomysły i głosowanie": "Nápady a hlasovanie",
-    "Bez logowania i podawania e-maila": "Bez prihlásenia a zadávania e-mailu",
-    "Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.": "Príspevky sú verejné. Neuvádzajte osobné údaje, čísla zásielok ani výdajné kódy."
+    "Zgłoś pomysł lub błąd": "Navrhnúť zlepšenie alebo nahlásiť chybu",
+    "Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.": "Navrhnite funkciu, opíšte problém alebo hlasujte za nápady ostatných."
   },
   "plurals": {
     "accounts": {

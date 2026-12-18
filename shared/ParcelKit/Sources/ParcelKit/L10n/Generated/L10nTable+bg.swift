@@ -124,8 +124,6 @@ Bez automatycznego śledzenia
 Без автоматично проследяване
 Bez grupowania
 Без групиране
-Bez logowania i podawania e-maila
-Без вход и имейл адрес
 Bez numeru
 Без номер
 Bez przypisania
@@ -1110,8 +1108,6 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 Измерванията от последните HTTP заявки и отчетите на iOS остават на устройството ти. Можеш да ги копираш без подробностите от дневника.
 Pomiń
 Пропусни
-Pomysły i głosowanie
-Идеи и гласуване
 Postęp: %@
 Напредък: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1662,8 +1658,6 @@ Wklej SMS z Pocztexu
 Постави SMS от Pocztex
 Wklej cały SMS z kodem odbioru tej paczki.
 Поставете целия SMS с кода за получаване на тази пратка.
-Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
-Публикациите са публични. Не включвайте лични данни, номера на пратки или кодове за получаване.
 Wpisz kod z SMS-a
 Въведете кода от SMS-а
 Wpisz numer przesyłki
@@ -1844,6 +1838,8 @@ Zapisz klucze
 Запази ключовете
 Zapisz kod QR
 Запази QR кода
+Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
+Предложи функция, опиши проблем или гласувай за чужда идея.
 Zareklamowana w automacie Paczkomat
 Рекламация, подадена в автомат Paczkomat
 Zarządzaj subskrypcją
@@ -1868,6 +1864,8 @@ Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gd
 Позволете достъп до местоположението: клетката може да се отвори само когато сте до автомата.
 Zezwól na powiadomienia
 Позволи известията
+Zgłoś pomysł lub błąd
+Предложи идея или съобщи за грешка
 Zgłoś reklamację
 Подай рекламация
 Zmiana %@

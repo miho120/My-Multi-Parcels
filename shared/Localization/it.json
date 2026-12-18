@@ -1096,9 +1096,8 @@
     "Wybierz zrzut ekranu z całym SMS-em z Pocztexu.": "Scegli uno screenshot che mostri l’intero SMS di Pocztex.",
     "Problem rozwiązany": "Problema risolto",
     "Cofnij rozwiązanie": "Segna come non risolto",
-    "Pomysły i głosowanie": "Idee e voti",
-    "Bez logowania i podawania e-maila": "Non servono accesso o indirizzo email",
-    "Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.": "I post sono pubblici. Non includere dati personali, numeri di tracciamento o codici di ritiro."
+    "Zgłoś pomysł lub błąd": "Proponi un’idea o segnala un errore",
+    "Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.": "Suggerisci una funzione, descrivi un problema o vota le idee degli altri."
   },
   "plurals": {
     "accounts": {

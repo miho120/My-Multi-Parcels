@@ -1,4 +1,4 @@
 - Veja que encomendas da InPost estão no mesmo compartimento. Ao abri-lo, recordamos quantas deve retirar.
 - Selecione uma captura de ecrã do SMS da Pocztex para adicionar o código de levantamento à encomenda certa.
 - Veja o número do estafeta nos detalhes, se disponível. Corrigimos os caracteres polacos e o estado das encomendas enviadas a partir de um ponto DPD.
-- Nas definições pode sugerir funcionalidades e votar em ideias sem iniciar sessão.
+- Nas definições pode propor uma ideia, comunicar um erro ou votar nas ideias de outras pessoas.

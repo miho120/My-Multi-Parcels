@@ -149,20 +149,15 @@ struct SettingsScreen: View {
                 Button {
                     showsIdeas = true
                 } label: {
-                    SettingsMenuLabel(title: L("Pomysły i głosowanie"), symbol: "lightbulb",
-                                      summary: L("Bez logowania i podawania e-maila"))
+                    SettingsMenuLabel(title: L("Zgłoś pomysł lub błąd"), symbol: "lightbulb",
+                                      summary: L("Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby."),
+                                      wrapsSummary: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("ideas-board")
                 .dsFormRow()
-            } header: {
-                DSSectionLabel(title: "UserJot")
-            } footer: {
-                Text(L("Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru."))
-            }
-            Section {
                 ContactMenuRow()
                     .dsFormRow()
                 ReviewMenuRow()
@@ -367,6 +362,7 @@ private struct SettingsMenuLabel: View {
     let title: String
     let symbol: String
     let summary: String
+    var wrapsSummary = false
 
     var body: some View {
         HStack(spacing: 12) {
@@ -388,7 +384,7 @@ private struct SettingsMenuLabel: View {
                 Text(summary)
                     .font(DSFont.secondary)
                     .foregroundStyle(DS.text3)
-                    .lineLimit(typeSize >= .xxxLarge ? nil : 1)
+                    .lineLimit(wrapsSummary || typeSize >= .xxxLarge ? nil : 1)
             }
             .fixedSize(horizontal: false, vertical: true)
         }

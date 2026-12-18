@@ -124,8 +124,6 @@ Bez automatycznego śledzenia
 Sem seguimento automático
 Bez grupowania
 Sem agrupamento
-Bez logowania i podawania e-maila
-Sem iniciar sessão nem indicar o e-mail
 Bez numeru
 Sem número
 Bez przypisania
@@ -1110,8 +1108,6 @@ Pomiary z ostatnich żądań HTTP i raportów iOS zostają na urządzeniu. Może
 As métricas dos últimos pedidos HTTP e dos relatórios do iOS ficam no dispositivo. Podes copiá-las sem os detalhes do registo.
 Pomiń
 Ignorar
-Pomysły i głosowanie
-Ideias e votação
 Postęp: %@
 Progresso: %@
 Potwierdzam, że znam regulamin dostawcy i mam prawo korzystać z tego konta. Chcę połączyć je z Multi Parcels.
@@ -1662,8 +1658,6 @@ Wklej SMS z Pocztexu
 Colar SMS da Pocztex
 Wklej cały SMS z kodem odbioru tej paczki.
 Cole o SMS completo com o código de recolha desta encomenda.
-Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.
-As publicações são públicas. Não inclua dados pessoais, números de seguimento nem códigos de recolha.
 Wpisz kod z SMS-a
 Introduza o código do SMS
 Wpisz numer przesyłki
@@ -1844,6 +1838,8 @@ Zapisz klucze
 Guardar chaves
 Zapisz kod QR
 Guardar código QR
+Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
+Sugira uma funcionalidade, descreva um problema ou vote nas ideias de outras pessoas.
 Zareklamowana w automacie Paczkomat
 Reclamação apresentada no cacifo Paczkomat
 Zarządzaj subskrypcją
@@ -1868,6 +1864,8 @@ Zezwól na dostęp do lokalizacji — skrytkę da się otworzyć tylko wtedy, gd
 Permita o acesso à localização: o compartimento só pode ser aberto quando estiver junto ao cacifo.
 Zezwól na powiadomienia
 Permitir notificações
+Zgłoś pomysł lub błąd
+Sugerir uma ideia ou comunicar um erro
 Zgłoś reklamację
 Apresentar uma reclamação
 Zmiana %@

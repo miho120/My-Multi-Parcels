@@ -1,4 +1,4 @@
 - See which InPost parcels share a locker compartment. When you open it, we’ll remind you how many to take out.
 - Select a screenshot of a Pocztex text message to add the pickup code to the right parcel.
 - Parcel details show the courier’s number when available. We fixed Polish characters and the status of parcels dropped off at DPD points.
-- In Settings, suggest features and vote on ideas without signing in.
+- In Settings, you can share an idea, report a bug or vote for someone else’s idea.

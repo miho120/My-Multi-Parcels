@@ -1096,9 +1096,8 @@
     "Wybierz zrzut ekranu z całym SMS-em z Pocztexu.": "Choose a screenshot showing the full SMS from Pocztex.",
     "Problem rozwiązany": "Issue resolved",
     "Cofnij rozwiązanie": "Undo resolution",
-    "Pomysły i głosowanie": "Ideas and voting",
-    "Bez logowania i podawania e-maila": "No sign-in or email required",
-    "Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.": "Posts are public. Leave out personal details, tracking numbers and pickup codes."
+    "Zgłoś pomysł lub błąd": "Suggest an idea or report a bug",
+    "Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.": "Suggest a feature, describe a problem or vote for someone else’s idea."
   },
   "plurals": {
     "accounts": {

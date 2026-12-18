@@ -1,4 +1,4 @@
 - Matykite, kurios „InPost“ siuntos yra tame pačiame skyrelyje. Jį atidarius priminsime, kiek siuntų išimti.
 - Pasirinkite „Pocztex“ SMS žinutės ekrano kopiją ir atsiėmimo kodą pridėsime prie reikiamos siuntos.
 - Jei žinomas, kurjerio numeris rodomas siuntos informacijoje. Pataisėme lenkiškų raidžių rodymą ir DPD punkte siųsti paliktų siuntų būseną.
-- Nustatymuose galite siūlyti funkcijas ir balsuoti už idėjas neprisijungę.
+- Nustatymuose galite pasiūlyti idėją, pranešti apie klaidą arba balsuoti už kitų idėjas.

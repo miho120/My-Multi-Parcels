@@ -1096,9 +1096,8 @@
     "Wybierz zrzut ekranu z całym SMS-em z Pocztexu.": "Elige una captura de pantalla que muestre el SMS completo de Pocztex.",
     "Problem rozwiązany": "Problema resuelto",
     "Cofnij rozwiązanie": "Marcar como pendiente",
-    "Pomysły i głosowanie": "Ideas y votaciones",
-    "Bez logowania i podawania e-maila": "Sin iniciar sesión ni dar tu correo",
-    "Wpisy są publiczne. Pomiń dane osobowe, numery przesyłek i kody odbioru.": "Las publicaciones son públicas. No incluyas datos personales, números de seguimiento ni códigos de recogida."
+    "Zgłoś pomysł lub błąd": "Proponer una idea o informar de un error",
+    "Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.": "Propón una función, describe un problema o vota por las ideas de otros usuarios."
   },
   "plurals": {
     "accounts": {

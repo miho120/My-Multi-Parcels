@@ -1,4 +1,4 @@
 - Repérez les colis InPost qui partagent un casier. À l’ouverture, nous vous rappelons combien de colis retirer.
 - Sélectionnez une capture d’écran du SMS de Pocztex pour ajouter le code de retrait au bon colis.
 - Le numéro du livreur figure dans les détails si fourni. Nous avons corrigé les caractères polonais et le statut des colis déposés en relais DPD.
-- Dans les réglages, proposez des fonctions et votez pour des idées sans vous connecter.
+- Dans les réglages, proposez une idée, signalez un bug ou votez pour les idées des autres.
