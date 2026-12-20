@@ -23,7 +23,6 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -89,7 +88,8 @@ internal fun ParcelPullToRefresh(
     content: @Composable () -> Unit
 ) {
     val pull = rememberPullToRefreshState()
-    val threshold = with(LocalDensity.current) { 44.sp.toDp().coerceAtLeast(64.dp) }
+    val hintStyle = MaterialTheme.typography.labelLarge
+    val threshold = with(LocalDensity.current) { (hintStyle.lineHeight.toDp() * 2 + 8.dp).coerceAtLeast(64.dp) }
     val pulling by remember(pull) { derivedStateOf { pull.distanceFraction > 0f && !pull.isAnimating } }
     val ready by remember(pull) { derivedStateOf { pull.distanceFraction > 1f } }
 
@@ -107,9 +107,12 @@ internal fun ParcelPullToRefresh(
             Row(
                 Modifier.align(Alignment.TopCenter).graphicsLayer {
                     val gap = pull.distanceFraction * threshold.toPx()
-                    val space = gap - size.height
-                    translationY = if (space > 0) space / 2 else space
-                    alpha = (gap / size.height).coerceIn(0f, 1f)
+                    // Reveal the whole hint together, even when it wraps at large font sizes.
+                    val reveal = (gap / size.height).coerceIn(0f, 1f)
+                    translationY = (gap - size.height) / 2
+                    scaleX = reveal
+                    scaleY = reveal
+                    alpha = reveal
                 }.padding(horizontal = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -118,7 +121,7 @@ internal fun ParcelPullToRefresh(
                     Modifier.size(20.dp), tint = color)
                 Text(if (ready) t("Puść, aby odświeżyć", "Release to refresh")
                     else t("Pociągnij, aby odświeżyć", "Pull down to refresh"),
-                    color = color, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+                    color = color, style = hintStyle, textAlign = TextAlign.Center)
             }
         }
         Box(Modifier.graphicsLayer { translationY = pull.distanceFraction * threshold.toPx() }) {

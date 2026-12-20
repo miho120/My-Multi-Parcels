@@ -234,10 +234,13 @@ private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, st
                             }
                         }
                     }
-                    if (sections.isEmpty() && progress == null) item("empty") {
+                    if (sections.isEmpty()) item("empty") {
                         val start = parcels.isEmpty() && data.objects("accounts").isEmpty() && query.isEmpty()
                         Column(Modifier.fillMaxWidth().padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                            if (start) {
+                            if (active) {
+                                Text(t("Sprawdzam paczki…", "Checking parcels…"), Modifier.padding(vertical = 24.dp),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                            } else if (start) {
                                 EmptyPane(t("Zacznij od numeru telefonu", "Start with a phone number"),
                                     t("Dodaj swoje numery i zaloguj się do przewoźników — paczki pojawią się tu same, bez wpisywania numerów przesyłek.",
                                         "Sign in to your carriers to see parcels automatically, without typing in tracking numbers."))

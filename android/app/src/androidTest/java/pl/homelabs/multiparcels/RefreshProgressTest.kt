@@ -85,7 +85,7 @@ class RefreshProgressTest {
         var requests = 0
         val enabled = mutableStateOf(true)
         ui.setContent {
-            MaterialTheme {
+            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale = 2f)) {
                 ParcelPullToRefresh(
                     enabled = enabled.value, onRefresh = { requests++ }, hapticsEnabled = false,
                     modifier = Modifier.width(304.dp).height(360.dp).testTag("area")
@@ -112,6 +112,16 @@ class RefreshProgressTest {
         assertTrue(rowTop() > initial)
         area.performTouchInput { up() }
         hint.assertDoesNotExist()
+        assertEquals(initial, rowTop(), 0f)
+        assertEquals(0, requests)
+
+        startPull()
+        area.performTouchInput { moveBy(Offset(0f, 112.dp.toPx())) }
+        release.assertIsDisplayed()
+        assertTrue(release.fetchSemanticsNode().boundsInRoot.bottom <= rowTop())
+        area.performTouchInput { moveBy(Offset(0f, -112.dp.toPx())) }
+        hint.assertIsDisplayed()
+        area.performTouchInput { up() }
         assertEquals(initial, rowTop(), 0f)
         assertEquals(0, requests)
 
