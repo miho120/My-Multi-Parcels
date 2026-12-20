@@ -2,17 +2,21 @@ package pl.homelabs.multiparcels
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -77,6 +81,88 @@ class RefreshProgressTest {
         ui.onNodeWithText("1/2", useUnmergedTree = true).assertIsDisplayed()
         ui.onNodeWithText("GLS", substring = true, useUnmergedTree = true).assertIsDisplayed()
         ui.onNodeWithText("DPD", substring = true, useUnmergedTree = true).assertDoesNotExist()
+    }
+
+    @Test fun shortListFollowsThePullAndRefreshesOnlyOnReleasePastTheThreshold() {
+        var requests = 0
+        val enabled = mutableStateOf(true)
+        ui.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale = 2f)) {
+                val state = rememberLazyListState()
+                ParcelPullToRefresh(
+                    listState = state, enabled = enabled.value, onRefresh = { requests++ }, hapticsEnabled = false,
+                    modifier = Modifier.width(304.dp).height(360.dp).testTag("area")
+                ) {
+                    LazyColumn(Modifier.fillMaxSize().testTag("shortList"), state = state) {
+                        item { Text("Parcel", Modifier.testTag("row")) }
+                    }
+                }
+            }
+        }
+        val area = ui.onNodeWithTag("area")
+        val hint = ui.onNodeWithText(t("Pociągnij, aby odświeżyć", "Pull down to refresh"))
+        val release = ui.onNodeWithText(t("Puść, aby odświeżyć", "Release to refresh"))
+        fun rowTop() = ui.onNodeWithTag("row").fetchSemanticsNode().boundsInRoot.top
+        val initial = rowTop()
+        fun startPull() = area.performTouchInput {
+            down(Offset(centerX, 32.dp.toPx()))
+            moveBy(Offset(0f, 20.dp.toPx()))
+            moveBy(Offset(0f, 72.dp.toPx()))
+        }
+
+        // A scroll action at the top has no touch release to finish a pull.
+        ui.onNodeWithTag("shortList").performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -500f) }
+        assertEquals(initial, rowTop(), 0f)
+        hint.assertDoesNotExist()
+        release.assertDoesNotExist()
+
+        startPull()
+        hint.assertIsDisplayed()
+        assertTrue(rowTop() > initial)
+        area.performTouchInput { up() }
+        hint.assertDoesNotExist()
+        assertEquals(initial, rowTop(), 0f)
+        assertEquals(0, requests)
+
+        startPull()
+        area.performTouchInput { moveBy(Offset(0f, 112.dp.toPx())) }
+        release.assertIsDisplayed()
+        assertTrue(release.fetchSemanticsNode().boundsInRoot.bottom <= rowTop())
+        area.performTouchInput { moveBy(Offset(0f, -112.dp.toPx())) }
+        hint.assertIsDisplayed()
+        area.performTouchInput { up() }
+        assertEquals(initial, rowTop(), 0f)
+        assertEquals(0, requests)
+
+        startPull()
+        area.performTouchInput { moveBy(Offset(0f, 112.dp.toPx())) }
+        release.assertIsDisplayed()
+        assertEquals(0, requests)
+        area.performTouchInput { up() }
+        release.assertDoesNotExist()
+        assertEquals(initial, rowTop(), 0f)
+        assertEquals(1, requests)
+
+        ui.runOnIdle { enabled.value = false }
+        area.performTouchInput { swipeDown() }
+        assertEquals(initial, rowTop(), 0f)
+        assertEquals(1, requests)
+    }
+
+    @Test fun downwardScrollWithinTheListDoesNotRefresh() {
+        var requests = 0
+        ui.setContent {
+            val state = rememberLazyListState()
+            ParcelPullToRefresh(listState = state, enabled = true, onRefresh = { requests++ }, hapticsEnabled = false) {
+                LazyColumn(Modifier.height(320.dp).testTag("rows"), state = state) {
+                    items(40) { Text("Parcel $it", Modifier.height(48.dp)) }
+                }
+            }
+        }
+        ui.onNodeWithTag("rows").performScrollToIndex(20).performTouchInput {
+            swipeDown(durationMillis = 600)
+        }
+        ui.runOnIdle { assertEquals(0, requests) }
     }
 
     @Test fun parcelRefreshAnnouncesProgressWithoutMovingTheFirstRow() {

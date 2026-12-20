@@ -8,7 +8,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.rememberScrollState
@@ -21,8 +20,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
-import androidx.compose.material3.pulltorefresh.pullToRefresh
-import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -145,9 +142,8 @@ private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, st
         query = ""
     }
     BackHandler(enabled = searching && vm.selected == null, onBack = ::clearSearch)
-    val pullState = rememberPullToRefreshState()
-    val dragging by state.interactionSource.collectIsDraggedAsState()
     val active = progress != null || (refreshing && vm.busy)
+    val canRefresh = !vm.busy && !active
     Box(Modifier.fillMaxSize()) {
         val colors = MaterialTheme.colorScheme
         Column(Modifier.fillMaxSize()) {
@@ -193,19 +189,23 @@ private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, st
                                 Icon(Icons.Default.Tune, t("Sortowanie i filtry", "Sorting and filters"))
                             }
                         }
-                        IconButton(onClick = ::refresh, enabled = !vm.busy && progress == null, modifier = Modifier.testTag("loadParcels")) {
-                            Icon(Icons.Default.Refresh, t("Odśwież", "Refresh"))
+                        IconButton(onClick = ::refresh, enabled = canRefresh, modifier = Modifier.testTag("loadParcels")
+                            .semantics { contentDescription = t("Odśwież", "Refresh") }) {
+                            if (active) {
+                                CircularProgressIndicator(Modifier.size(22.dp).clearAndSetSemantics {}, strokeWidth = 2.dp)
+                            } else {
+                                Icon(Icons.Default.Refresh, null)
+                            }
                         }
                     }
                 }
-                ParcelRefreshLine(progress, data.objects("accounts"), requested = active) {
-                    if (dragging) pullState.distanceFraction else 0f
-                }
+                ParcelRefreshLine(progress, data.objects("accounts"), requested = active)
             }
-            // Use the gesture without the overlaid spinner. Only the line responds to a pull.
-            Box(Modifier.weight(1f).pullToRefresh(
-                isRefreshing = active, state = pullState, enabled = !vm.busy && !active, onRefresh = ::refresh
-            )) {
+            ParcelPullToRefresh(
+                listState = state, enabled = canRefresh, onRefresh = ::refresh,
+                hapticsEnabled = vm.settings.optBoolean("hapticsEnabled", true),
+                modifier = Modifier.weight(1f)
+            ) {
                 LazyColumn(Modifier.fillMaxSize().testTag("parcelList"), state = state, contentPadding = PaddingValues(bottom = 105.dp)) {
                     // The filters scroll as part of the list. Only the toolbar and progress slot stay pinned.
                     item("filters") {
@@ -234,10 +234,13 @@ private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, st
                             }
                         }
                     }
-                    if (sections.isEmpty() && progress == null) item("empty") {
+                    if (sections.isEmpty()) item("empty") {
                         val start = parcels.isEmpty() && data.objects("accounts").isEmpty() && query.isEmpty()
                         Column(Modifier.fillMaxWidth().padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                            if (start) {
+                            if (active) {
+                                Text(t("Sprawdzam paczki…", "Checking parcels…"), Modifier.padding(vertical = 24.dp),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                            } else if (start) {
                                 EmptyPane(t("Zacznij od numeru telefonu", "Start with a phone number"),
                                     t("Dodaj swoje numery i zaloguj się do przewoźników — paczki pojawią się tu same, bez wpisywania numerów przesyłek.",
                                         "Sign in to your carriers to see parcels automatically, without typing in tracking numbers."))

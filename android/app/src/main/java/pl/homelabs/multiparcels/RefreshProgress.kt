@@ -1,15 +1,31 @@
 package pl.homelabs.multiparcels
 
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDownward
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.material3.pulltorefresh.pullToRefresh
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -69,11 +85,72 @@ private fun RefreshProgress.label(accounts: List<JSONObject>): String {
 }
 
 @Composable
+internal fun ParcelPullToRefresh(
+    listState: LazyListState,
+    enabled: Boolean,
+    onRefresh: () -> Unit,
+    hapticsEnabled: Boolean,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit
+) {
+    val pull = rememberPullToRefreshState()
+    val hintStyle = MaterialTheme.typography.labelLarge
+    val threshold = with(LocalDensity.current) { (hintStyle.lineHeight.toDp() * 2 + 8.dp).coerceAtLeast(64.dp) }
+    val pulling by remember(pull) { derivedStateOf { pull.distanceFraction > 0f && !pull.isAnimating } }
+    val ready by remember(pull) { derivedStateOf { pull.distanceFraction > 1f } }
+    val dragging = listState.interactionSource.collectIsDraggedAsState()
+    // Compose also sends accessibility scrolls as UserInput, without a fling to end the pull.
+    // Keep their unconsumed distance at the top out of Material's gesture state.
+    val dragOnly = remember(dragging) {
+        object : NestedScrollConnection {
+            override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset =
+                if (source == NestedScrollSource.UserInput && available.y > 0f && !dragging.value)
+                    Offset(0f, available.y) else Offset.Zero
+        }
+    }
+
+    // Material owns the drag and springs back on release. The toolbar owns the actual refresh,
+    // so neither a long check nor an automatic sync holds the list away from its resting position.
+    Box(modifier.clipToBounds().pullToRefresh(
+        isRefreshing = false, state = pull, enabled = enabled, threshold = threshold, onRefresh = onRefresh
+    ).nestedScroll(dragOnly)) {
+        if (enabled && pulling) {
+            val haptics = LocalHapticFeedback.current
+            LaunchedEffect(ready) {
+                if (ready && hapticsEnabled) haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
+            }
+            val color = if (ready) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+            Row(
+                Modifier.align(Alignment.TopCenter).graphicsLayer {
+                    val gap = pull.distanceFraction * threshold.toPx()
+                    // Reveal the whole hint together, even when it wraps at large font sizes.
+                    val reveal = (gap / size.height).coerceIn(0f, 1f)
+                    translationY = (gap - size.height) / 2
+                    scaleX = reveal
+                    scaleY = reveal
+                    alpha = reveal
+                }.padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Icon(if (ready) Icons.Default.Refresh else Icons.Default.ArrowDownward, null,
+                    Modifier.size(20.dp), tint = color)
+                Text(if (ready) t("Puść, aby odświeżyć", "Release to refresh")
+                    else t("Pociągnij, aby odświeżyć", "Pull down to refresh"),
+                    color = color, style = hintStyle, textAlign = TextAlign.Center)
+            }
+        }
+        Box(Modifier.graphicsLayer { translationY = pull.distanceFraction * threshold.toPx() }) {
+            content()
+        }
+    }
+}
+
+@Composable
 internal fun ParcelRefreshLine(
     progress: RefreshProgress?,
     accounts: List<JSONObject>,
-    requested: Boolean = false,
-    pullFraction: () -> Float = { 0f }
+    requested: Boolean = false
 ) {
     val active = requested || progress != null
     val count = progress?.takeIf { it.total > 1 }
@@ -91,17 +168,16 @@ internal fun ParcelRefreshLine(
         }
     } else slot
 
-    // The slot never changes height. A single check has no intermediate steps, so its line stays still.
+    // Keep the slot in place between checks. Only show a filled portion for real progress.
     Spacer(line.drawBehind {
-        val fill = if (active) fraction else pullFraction().coerceIn(0f, 1f)
-        if (!active && fill == 0f) return@drawBehind
-        val stroke = 1.dp.toPx()
-        val track = if (fill == null) 0.32f else 0.15f
+        if (!active) return@drawBehind
+        val stroke = 2.dp.toPx()
+        val track = if (fraction == null) 0.32f else 0.15f
         drawLine(accent.copy(alpha = track), Offset(0f, center.y), Offset(size.width, center.y), stroke)
-        if (fill != null && fill > 0f) {
+        if (fraction != null && fraction > 0f) {
             val start = if (layoutDirection == LayoutDirection.Rtl) size.width else 0f
-            val end = start + (size.width - 2 * start) * fill
-            drawLine(accent.copy(alpha = 0.48f), Offset(start, center.y), Offset(end, center.y), stroke)
+            val end = start + (size.width - 2 * start) * fraction
+            drawLine(accent, Offset(start, center.y), Offset(end, center.y), stroke)
         }
     })
 }
