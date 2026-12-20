@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
@@ -15,6 +16,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -86,11 +88,12 @@ class RefreshProgressTest {
         val enabled = mutableStateOf(true)
         ui.setContent {
             CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale = 2f)) {
+                val state = rememberLazyListState()
                 ParcelPullToRefresh(
-                    enabled = enabled.value, onRefresh = { requests++ }, hapticsEnabled = false,
+                    listState = state, enabled = enabled.value, onRefresh = { requests++ }, hapticsEnabled = false,
                     modifier = Modifier.width(304.dp).height(360.dp).testTag("area")
                 ) {
-                    LazyColumn(Modifier.fillMaxSize()) {
+                    LazyColumn(Modifier.fillMaxSize().testTag("shortList"), state = state) {
                         item { Text("Parcel", Modifier.testTag("row")) }
                     }
                 }
@@ -106,6 +109,12 @@ class RefreshProgressTest {
             moveBy(Offset(0f, 20.dp.toPx()))
             moveBy(Offset(0f, 72.dp.toPx()))
         }
+
+        // A scroll action at the top has no touch release to finish a pull.
+        ui.onNodeWithTag("shortList").performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -500f) }
+        assertEquals(initial, rowTop(), 0f)
+        hint.assertDoesNotExist()
+        release.assertDoesNotExist()
 
         startPull()
         hint.assertIsDisplayed()
@@ -143,8 +152,9 @@ class RefreshProgressTest {
     @Test fun downwardScrollWithinTheListDoesNotRefresh() {
         var requests = 0
         ui.setContent {
-            ParcelPullToRefresh(enabled = true, onRefresh = { requests++ }, hapticsEnabled = false) {
-                LazyColumn(Modifier.height(320.dp).testTag("rows")) {
+            val state = rememberLazyListState()
+            ParcelPullToRefresh(listState = state, enabled = true, onRefresh = { requests++ }, hapticsEnabled = false) {
+                LazyColumn(Modifier.height(320.dp).testTag("rows"), state = state) {
                     items(40) { Text("Parcel $it", Modifier.height(48.dp)) }
                 }
             }

@@ -202,7 +202,7 @@ private fun ParcelList(vm: ParcelViewModel, parcels: Map<String, JSONObject>, st
                 ParcelRefreshLine(progress, data.objects("accounts"), requested = active)
             }
             ParcelPullToRefresh(
-                enabled = canRefresh, onRefresh = ::refresh,
+                listState = state, enabled = canRefresh, onRefresh = ::refresh,
                 hapticsEnabled = vm.settings.optBoolean("hapticsEnabled", true),
                 modifier = Modifier.weight(1f)
             ) {

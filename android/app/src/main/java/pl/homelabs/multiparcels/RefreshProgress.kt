@@ -1,6 +1,8 @@
 package pl.homelabs.multiparcels
 
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
@@ -16,6 +18,9 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -81,6 +86,7 @@ private fun RefreshProgress.label(accounts: List<JSONObject>): String {
 
 @Composable
 internal fun ParcelPullToRefresh(
+    listState: LazyListState,
     enabled: Boolean,
     onRefresh: () -> Unit,
     hapticsEnabled: Boolean,
@@ -92,12 +98,22 @@ internal fun ParcelPullToRefresh(
     val threshold = with(LocalDensity.current) { (hintStyle.lineHeight.toDp() * 2 + 8.dp).coerceAtLeast(64.dp) }
     val pulling by remember(pull) { derivedStateOf { pull.distanceFraction > 0f && !pull.isAnimating } }
     val ready by remember(pull) { derivedStateOf { pull.distanceFraction > 1f } }
+    val dragging = listState.interactionSource.collectIsDraggedAsState()
+    // Compose also sends accessibility scrolls as UserInput, without a fling to end the pull.
+    // Keep their unconsumed distance at the top out of Material's gesture state.
+    val dragOnly = remember(dragging) {
+        object : NestedScrollConnection {
+            override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset =
+                if (source == NestedScrollSource.UserInput && available.y > 0f && !dragging.value)
+                    Offset(0f, available.y) else Offset.Zero
+        }
+    }
 
     // Material owns the drag and springs back on release. The toolbar owns the actual refresh,
     // so neither a long check nor an automatic sync holds the list away from its resting position.
     Box(modifier.clipToBounds().pullToRefresh(
         isRefreshing = false, state = pull, enabled = enabled, threshold = threshold, onRefresh = onRefresh
-    )) {
+    ).nestedScroll(dragOnly)) {
         if (enabled && pulling) {
             val haptics = LocalHapticFeedback.current
             LaunchedEffect(ready) {
