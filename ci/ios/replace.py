@@ -75,22 +75,38 @@ def wait_for_edit(api, app, current):
     raise StoreError("Apple nie potwierdziło możliwości edycji. Nie podmieniono kompilacji.")
 
 
-def replace(api, report, number, build, previous_build, *, apply=False):
+def replace(api, report, number, build, previous_build, *, previous_version=None, apply=False):
     if not all(re.fullmatch(r"[0-9]+", b) for b in (previous_build, build)) or int(build) <= int(previous_build):
         raise StoreError("Wskaż numer poprzedniej i nowszej kompilacji iOS.")
+    previous_version = previous_version or number
+    advancing = previous_version != number
+    if advancing and release.release_history.number(previous_version) >= release.release_history.number(number):
+        raise StoreError("Nowa wersja iOS musi być wyższa od zastępowanej.")
     app = submit.checked_app(api, number, build)
     target = candidate(api, app, number, build)
-    version, live = submit.target_version(api, app, number)
+    version, live = submit.target_version(api, app, number, previous_version=previous_version)
+    source = version["attributes"]["versionString"]
     state = version["attributes"]["appVersionState"]
     selected = release.related(api, version, "build")
-    report.info(f"iOS {number} — {state}. Potwierdzono nową kompilację {build} w App Store Connect.")
+    report.info(f"iOS {source} — {state}. Potwierdzono kompilację {number} ({build}) w App Store Connect.")
+    if advancing:
+        if version["attributes"]["releaseType"] != submit.AUTOMATIC:
+            raise StoreError("Zmiana numeru wersji nie może zmienić trybu publikacji.")
+        if source == number and ref(selected) != ref(target):
+            raise StoreError("Wersja i przypisana kompilacja nie odpowiadają wskazanej wymianie.")
+        if source != number and ref(selected) == ref(target):
+            raise StoreError("Nowa kompilacja jest przypisana do poprzedniego numeru wersji.")
+        if source != number and state not in {"WAITING_FOR_REVIEW", "DEVELOPER_REJECTED"}:
+            raise StoreError("Zmieniono stan oczekującej wersji iOS.")
     if state not in EDITABLE and ref(selected) == ref(target):
         # Wznowienie po wysłaniu. Nigdy nie wycofuj nowej kompilacji.
         return submit.submit(api, report, number, build)
-    if (len(live) != 1 or release.release_history.number(number) <=
+    if (len(live) != 1 or release.release_history.number(previous_version) <=
             release.release_history.number(live[0]["attributes"]["versionString"])):
         raise StoreError("Nie potwierdzono aktualizacji jednej publicznej wersji iOS.")
-    release.check_notes(api, version, live[0], release.update_notes(number))
+    notes = release.update_notes(number)
+    replaced_notes = release.catalog_notes(previous_version) if advancing else None
+    release.check_notes(api, version, live[0], notes, replaced_notes=replaced_notes)
     active = submit.active_submission(api, app)
     current = None
     canceling = active and active["attributes"]["state"] == "CANCELING"
@@ -102,7 +118,10 @@ def replace(api, report, number, build, previous_build, *, apply=False):
     elif state in EDITABLE:
         editable(api, app, version, target, previous_build)
     elif state in WITHDRAWABLE:
-        current = submit.selection(api, app, number, previous_build)
+        current = submit.selection(api, app, source, previous_build)
+        if advancing and (not current.automatic or current.state != "WAITING_FOR_REVIEW" or
+                          not current.submission or current.submission["attributes"]["state"] != "WAITING_FOR_REVIEW"):
+            raise StoreError("Zmieniło się oczekujące zgłoszenie iOS.")
         if (ref(current.version) != ref(version) or not selected or current.build_id != selected["id"]
                 or ref(current.submission) != ref(active)
                 or current.state not in WITHDRAWABLE or not current.submission
@@ -112,10 +131,11 @@ def replace(api, report, number, build, previous_build, *, apply=False):
     else:
         raise StoreError(f"Nie można wymienić zgłoszenia w stanie {state}.")
     if not apply:
-        report.notice(f"Potwierdzono możliwość wymiany iOS {number} ({previous_build} → {build}). Tryb odczytu.")
+        report.notice(f"Potwierdzono możliwość wymiany iOS {previous_version} ({previous_build}) "
+                      f"→ {number} ({build}). Tryb odczytu.")
         return
     if current and not canceling:
-        report.info(f"Wycofuję zgłoszenie iOS {number} ({previous_build}).")
+        report.info(f"Wycofuję zgłoszenie iOS {source} ({previous_build}).")
         try:
             api.patch(current.submission, {"canceled": True})
         except StoreError as exc:
@@ -125,12 +145,24 @@ def replace(api, report, number, build, previous_build, *, apply=False):
     if current:
         wait_for_edit(api, app, current)
     # Po wycofaniu lub wznowieniu wymagaj tej samej wersji i gotowej kompilacji.
-    saved, _ = submit.target_version(api, app, number)
+    saved, _ = submit.target_version(api, app, source)
     if (ref(saved) != ref(version) or saved["attributes"]["appVersionState"] not in EDITABLE
             or ref(candidate(api, app, number, build)) != ref(target)):
         raise StoreError("Wersja lub nowa kompilacja zmieniła się przed przypisaniem.")
     editable(api, app, saved, target, previous_build, withdrawn=current if not canceling else None)
-    if release.prepare_update(api, app, number, build, report) != 0:
+    if source != number:
+        if saved["attributes"]["releaseType"] != submit.AUTOMATIC:
+            raise StoreError("Tryb publikacji zmienił się po wycofaniu.")
+        release.check_notes(api, saved, live[0], notes, replaced_notes=replaced_notes)
+        # Zmień wersję i build razem na tym samym rekordzie, bez usuwania wersji lub kompilacji.
+        api.patch(saved, {"versionString": number}, build=target)
+        updated, _ = submit.target_version(api, app, number)
+        if (ref(updated) != ref(saved) or updated["attributes"]["appVersionState"] not in EDITABLE
+                or updated["attributes"]["releaseType"] != submit.AUTOMATIC
+                or ref(release.related(api, updated, "build")) != ref(target)):
+            raise StoreError("Apple nie potwierdziło nowej wersji i kompilacji.")
+        report.notice(f"Potwierdzono zmianę numeru wydania iOS z {source} na {number} ({build}).")
+    if release.prepare_update(api, app, number, build, report, replaced_notes=replaced_notes) != 0:
         raise StoreError("Nie udało się przygotować aktualizacji. Nie wysłano zgłoszenia.")
     prepared = submit.selection(api, app, number, build)
     if ref(prepared.version) != ref(version) or prepared.build_id != target["id"]:
@@ -143,11 +175,13 @@ if __name__ == "__main__":
     parser.add_argument("--version", required=True)
     parser.add_argument("--build", required=True)
     parser.add_argument("--previous-build", required=True)
+    parser.add_argument("--previous-version", help="Numer zastępowanego wydania, jeśli ma się też zmienić wersja.")
     parser.add_argument("--apply", action="store_true", help="Wymień zgłoszenie i wydaj po zatwierdzeniu przez Apple.")
     args = parser.parse_args()
     report = asc.Report()
     try:
-        replace(StoreAPI.from_env(), report, args.version, args.build, args.previous_build, apply=args.apply)
+        replace(StoreAPI.from_env(), report, args.version, args.build, args.previous_build,
+                previous_version=args.previous_version, apply=args.apply)
     except (OSError, ValueError, StoreError) as error:
         report.error(str(error))
         raise SystemExit(1)

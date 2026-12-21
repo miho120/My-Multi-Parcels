@@ -69,8 +69,13 @@ class ReplacementApple(Apple):
             return self.cancel_status, {"data": deepcopy(self.review)}
         if method == "PATCH" and path == VERSION and data.get("relationships") == {"build": {"data": ref(self.new)}}:
             assert self.version["attributes"]["appVersionState"] in replace.EDITABLE
+            self.version["attributes"].update(data.get("attributes", {}))
+            assert self.version["attributes"]["versionString"] == self.train["attributes"]["version"]
             self.data[VERSION + "/build"] = self.new
             result = self.version
+        elif method == "PATCH" and path == "/v1/appStoreVersionLocalizations/pl":
+            result = self.data[VERSION + NOTES][0]
+            result["attributes"].update(data["attributes"])
         elif method == "POST" and path == "/v1/reviewSubmissions":
             self.data[APP + "/reviewSubmissions"].append(self.draft)
             result = self.draft
@@ -108,6 +113,73 @@ class ReplacementTests(unittest.TestCase):
     def test_preflight_has_no_side_effects(self):
         replace.replace(self.api, self.report, NUMBER, NEW, BUILD)
         self.assertEqual(self.apple.writes, [])
+
+    def pending_update(self):
+        self.apple.version["attributes"].update(versionString="1.2.2", releaseType=submit.AUTOMATIC)
+        row = self.apple.data[VERSION + NOTES][0]
+        row.update(id="pl", type="appStoreVersionLocalizations")
+        row["attributes"]["whatsNew"] = "previous"
+        return row["attributes"]
+
+    def advance(self, *, apply=True):
+        with patch.object(release, "catalog_notes", return_value={"pl": "previous"}):
+            replace.replace(self.api, self.report, NUMBER, NEW, BUILD, previous_version="1.2.2", apply=apply)
+
+    def test_move_review_to_newer_version_preserves_record_and_resumes(self):
+        note = self.pending_update()
+        self.advance(apply=False)
+        self.assertEqual(self.apple.writes, [])
+        self.advance()
+        writes = list(self.apple.writes)
+        self.assertEqual(writes[0][0], REVIEW)
+        self.assertEqual(writes[1], (VERSION, {**ref(self.apple.version), "attributes": {"versionString": NUMBER},
+                                              "relationships": {"build": {"data": ref(self.apple.new)}}}))
+        self.assertEqual(writes[-1][0], DRAFT)
+        self.assertEqual(note["whatsNew"], "test")
+        self.assertEqual(self.apple.data[VERSION + "/build"], self.apple.new)
+        self.assertEqual(self.apple.version["attributes"]["appVersionState"], "WAITING_FOR_REVIEW")
+        self.advance()
+        self.assertEqual(self.apple.writes, writes)
+
+    def test_advance_requires_explicit_matching_source_and_automatic_release(self):
+        note = self.pending_update()
+        with self.assertRaises(StoreError):
+            self.apply()
+        for obj, key, wrong in (
+            (self.apple.version["attributes"], "versionString", "1.2.1"),
+            (self.apple.version["attributes"], "releaseType", "MANUAL"),
+            (self.apple.version["attributes"], "appVersionState", "IN_REVIEW"),
+            (self.apple.review["attributes"], "state", "IN_REVIEW"),
+            (self.apple.version["attributes"], "versionString", NUMBER),
+            (self.apple.build["attributes"], "version", "888"),
+            (self.apple.new["attributes"], "buildAudienceType", "INTERNAL_ONLY"),
+            (note, "whatsNew", "handwritten"),
+        ):
+            with self.subTest(key=key, value=wrong), patch.dict(obj, {key: wrong}), self.assertRaises(StoreError):
+                self.advance()
+        self.assertEqual(self.apple.writes, [])
+
+    def test_advance_rechecks_notes_after_cancellation(self):
+        note = self.pending_update()
+        finish = self.apple.finish_cancel
+
+        def edit():
+            finish()
+            note["whatsNew"] = "handwritten"
+
+        with patch.object(self.apple, "finish_cancel", side_effect=edit), self.assertRaises(StoreError):
+            self.advance()
+        self.assertEqual([url for url, _ in self.apple.writes], [REVIEW])
+        self.assertEqual(note["whatsNew"], "handwritten")
+
+    def test_resume_after_renumbering_does_not_cancel_or_change_version_twice(self):
+        self.pending_update()
+        with patch.object(release, "prepare_update", return_value=1), self.assertRaises(StoreError):
+            self.advance()
+        self.assertEqual([url for url, _ in self.apple.writes], [REVIEW, VERSION])
+        self.advance()
+        self.assertEqual(self.apple.writes[-1][0], DRAFT)
+        self.assertEqual(sum(p in (REVIEW, VERSION) for p, _ in self.apple.writes), 2)
 
     def test_generated_draft_is_rechecked_after_withdrawal(self):
         old = "Previous generated text"
