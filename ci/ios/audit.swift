@@ -78,6 +78,12 @@ final class ParcelScrollTests: XCTestCase {
         }
         let origin = detail.coordinate(withNormalizedOffset: CGVector(dx: 0.34, dy: 0.24))
         let distance = min(detail.frame.width * 0.4, 160)
+        // Zaczynamy poza krawędzią ekranu obsługującą systemowy gest powrotu.
+        let right = origin.withOffset(CGVector(dx: distance, dy: 0))
+        origin.press(forDuration: 0.05, thenDragTo: right, withVelocity: .slow, thenHoldForDuration: 0.2)
+        right.press(forDuration: 0.05, thenDragTo: origin, withVelocity: .slow, thenHoldForDuration: 0.2)
+        print("SCROLL \(screen) horizontal \(detail.identifier)")
+        XCTAssertEqual(detail.identifier, "detailScroll-false-false-false")
         // Pociągnięcie po skosie, potem przewinięcie w górę z przeciwną składową poziomą.
         let end = origin.withOffset(CGVector(dx: distance, dy: 210))
         origin.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.2)
