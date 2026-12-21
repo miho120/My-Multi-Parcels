@@ -101,6 +101,9 @@ struct ParcelDetailScreen: View {
                     .frame(maxWidth: usesTwoColumns ? 1040 : DSLayout.readableWidth)
                     .frame(maxWidth: .infinity)
             }
+            #if DEBUG && targetEnvironment(simulator)
+            .modifier(DetailScrollProbe())
+            #endif
             .onGeometryChange(for: CGFloat.self) { geometry in
                 geometry.size.width
             } action: { value in
