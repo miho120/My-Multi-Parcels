@@ -92,15 +92,17 @@ struct ParcelDetailScreen: View {
 
     private func loaded(_ detail: ParcelDetailModel) -> some View {
         ScrollViewReader { proxy in
-            ScrollView {
+            ScrollView(.vertical) {
                 sections(detail)
                     .padding(.horizontal, DS.margin)
                     .padding(.top, 6)
                     .padding(.bottom, 28)
-                    // Na szerokim ekranie karty nie rozciągają się od krawędzi do krawędzi.
-                    .frame(maxWidth: usesTwoColumns ? 1040 : DSLayout.readableWidth)
-                    .frame(maxWidth: .infinity)
+                    // Karty mogą być węższe na iPadzie. Szerokość obszaru przewijania
+                    // wyznacza jednak okno, nawet gdy pojedynczy wiersz chce więcej miejsca.
+                    .frame(minWidth: 0, maxWidth: usesTwoColumns ? 1040 : DSLayout.readableWidth)
+                    .containerRelativeFrame(.horizontal)
             }
+            .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
             #if DEBUG && targetEnvironment(simulator)
             .modifier(DetailScrollProbe())
             #endif

@@ -9,139 +9,139 @@
     "bg": [
       "Вижте кои пратки на InPost са в едно отделение. При отваряне ще ви напомним колко да вземете.",
       "Изберете екранна снимка на SMS от Pocztex, за да добавите кода за получаване на съответната пратка.",
-      "В данните за пратката ще видите телефона на куриера, ако е наличен. Поправихме полските букви, статуса при изпращане от DPD и историята на GLS.",
+      "В детайлите виждате телефона на куриера, ако е наличен. Екранът вече не се мести настрани. Поправихме полските букви, статуса на DPD и историята на GLS.",
       "В настройките можете да споделите идея, да съобщите за грешка или да гласувате за идеите на другите."
     ],
     "cs": [
       "Uvidíte, které zásilky InPost čekají ve stejné schránce. Při otevření vám připomeneme, kolik jich máte vyjmout.",
       "Vyberte snímek obrazovky se zprávou SMS od Pocztexu a aplikace doplní kód pro vyzvednutí ke správné zásilce.",
-      "V detailu zásilky najdete telefon na kurýra, pokud je dostupný. Opravili jsme polské znaky, stav při podání u DPD a historii zásilek GLS.",
+      "Detail zásilky se už neposouvá do stran a ukazuje číslo kurýra, pokud je dostupné. Opravili jsme polské znaky, stav při podání u DPD a historii GLS.",
       "V nastavení můžete navrhnout novou funkci, nahlásit chybu nebo hlasovat o nápadech ostatních."
     ],
     "da": [
       "Se, hvilke InPost-pakker der ligger i samme rum. Når du åbner det, minder vi dig om, hvor mange du skal tage ud.",
       "Vælg et skærmbillede af en sms fra Pocztex for at føje afhentningskoden til den rigtige pakke.",
-      "Se buddets nummer under pakkens detaljer, hvis det er oplyst. Vi har rettet polske tegn, status ved indlevering hos DPD og historikken for GLS-pakker.",
+      "Detaljerne rykker ikke sidelæns og viser buddets nummer, hvis det er oplyst. Vi har rettet polske tegn, status ved indlevering hos DPD og GLS-historikken.",
       "I indstillingerne kan du dele en idé, melde en fejl eller stemme på andres idéer."
     ],
     "de": [
       "Sieh nach, welche InPost-Pakete im selben Fach liegen. Beim Öffnen erinnern wir dich daran, wie viele du herausnehmen musst.",
       "Wähle einen Screenshot der SMS von Pocztex aus, um den Abholcode dem passenden Paket zuzuordnen.",
-      "In den Paketdetails siehst du die Nummer des Kuriers, falls verfügbar. Wir haben polnische Zeichen, den DPD-Abgabestatus und den GLS-Verlauf korrigiert.",
+      "Die Details verrutschen nicht mehr seitlich und zeigen, falls verfügbar, die Kuriernummer. Polnische Zeichen, DPD-Status und GLS-Verlauf stimmen wieder.",
       "In den Einstellungen kannst du Ideen einreichen, Fehler melden oder für die Ideen anderer stimmen."
     ],
     "el": [
       "Δείτε ποια δέματα της InPost βρίσκονται στην ίδια θυρίδα. Όταν την ανοίξετε, θα σας θυμίσουμε πόσα να πάρετε.",
       "Επιλέξτε ένα στιγμιότυπο οθόνης του SMS της Pocztex για να προστεθεί ο κωδικός παραλαβής στο σωστό δέμα.",
-      "Δείτε το τηλέφωνο του διανομέα στα στοιχεία του δέματος, αν υπάρχει. Διορθώσαμε τα πολωνικά γράμματα, την κατάσταση αποστολής DPD και το ιστορικό GLS.",
+      "Οι λεπτομέρειες δεν σύρονται πια στο πλάι και δείχνουν το τηλέφωνο του διανομέα, αν υπάρχει. Διορθώσαμε πολωνικά γράμματα, κατάσταση DPD και ιστορικό GLS.",
       "Στις ρυθμίσεις μπορείτε να προτείνετε μια λειτουργία, να αναφέρετε ένα σφάλμα ή να ψηφίσετε ιδέες άλλων."
     ],
     "en": [
       "See which InPost parcels share a locker compartment. When you open it, we’ll remind you how many to take out.",
       "Select a screenshot of a Pocztex text message to add the pickup code to the right parcel.",
-      "Parcel details show the courier’s number when available. We fixed Polish characters, DPD drop-off statuses and missing updates in GLS tracking history.",
+      "Parcel details stay in place horizontally and show the courier’s number when available. We fixed Polish characters, DPD drop-off statuses and GLS history.",
       "In Settings, you can share an idea, report a bug or vote for someone else’s idea."
     ],
     "es": [
       "Consulta qué paquetes de InPost están en el mismo compartimento. Al abrirlo, te recordamos cuántos tienes que sacar.",
       "Elige una captura de pantalla del SMS de Pocztex para añadir el código de recogida al paquete correspondiente.",
-      "Verás el teléfono del repartidor en los detalles si está disponible. Corregimos los caracteres polacos, el estado de envíos DPD y el historial de GLS.",
+      "Los detalles ya no se desplazan de lado y muestran el teléfono del repartidor si lo tenemos. Corregimos letras polacas, estados de DPD e historial GLS.",
       "En Ajustes puedes proponer una idea, notificar un error o votar las ideas de otras personas."
     ],
     "et": [
       "Vaata, millised InPosti pakid on samas kapis. Kapi avamisel tuletame meelde, mitu pakki tuleb välja võtta.",
       "Vali Pocztexi SMS-i kuvatõmmis, et lisada õigele pakile väljastuskood.",
-      "Kulleri numbri leiad paki andmetest, kui see on saadaval. Parandasime poola tähtede kuvamist, DPD pakkide olekut ja GLS-i pakkide ajalugu.",
+      "Paki andmed ei nihku enam küljele ja näed kulleri numbrit, kui see on teada. Parandasime poola tähtede kuvamist, DPD pakkide olekut ja GLS-i ajalugu.",
       "Seadetes saad jagada ideid, teatada vigadest või hääletada teiste ideede poolt."
     ],
     "fi": [
       "Näet, mitkä InPost-paketit ovat samassa lokerossa. Kun avaat lokeron, muistutamme, montako pakettia sieltä pitää ottaa.",
       "Valitse kuvakaappaus Pocztexin tekstiviestistä, niin noutokoodi lisätään oikeaan pakettiin.",
-      "Näet kuriirin numeron paketin tiedoissa, jos se on saatavilla. Korjasimme puolan erikoismerkit, DPD-pakettien tilan ja GLS-pakettien seurantahistorian.",
+      "Paketin tiedot eivät enää liiku sivuttain. Näet kuriirin numeron, jos se on saatavilla. Korjasimme puolan erikoismerkit, DPD-tilan ja GLS-seurannan.",
       "Asetuksissa voit jakaa idean, ilmoittaa virheestä tai äänestää muiden ideoita."
     ],
     "fr": [
       "Repérez les colis InPost qui partagent un casier. À l’ouverture, nous vous rappelons combien de colis retirer.",
       "Sélectionnez une capture d’écran du SMS de Pocztex pour ajouter le code de retrait au bon colis.",
-      "Le numéro du livreur figure dans les détails si fourni. Nous avons corrigé les caractères polonais, le statut des dépôts DPD et l’historique de suivi GLS.",
+      "Les détails restent centrés et affichent le numéro du livreur si fourni. Nous avons corrigé les lettres polonaises, les statuts DPD et le suivi GLS.",
       "Dans les réglages, proposez une idée, signalez un bug ou votez pour les idées des autres."
     ],
     "hr": [
       "Pogledajte koji su InPost paketi u istom pretincu. Kad ga otvorite, podsjetit ćemo vas koliko paketa trebate izvaditi.",
       "Odaberite snimku zaslona SMS poruke Pocztexa kako biste dodali kod za preuzimanje odgovarajućem paketu.",
-      "Broj dostavljača vidjet ćete u detaljima paketa ako je dostupan. Ispravili smo poljska slova, status DPD paketa i povijest praćenja GLS paketa.",
+      "Detalji paketa više se ne pomiču u stranu i prikazuju broj dostavljača ako je dostupan. Ispravili smo poljska slova, status DPD paketa i povijest GLS-a.",
       "U postavkama možete podijeliti ideju, prijaviti grešku ili glasati za ideje drugih."
     ],
     "hu": [
       "Láthatod, mely InPost-csomagok vannak egy rekeszben. Nyitáskor emlékeztetünk, hány csomagot kell kivenned.",
       "Válaszd ki a Pocztex SMS-éről készült képernyőképet, és az átvételi kódot a megfelelő csomaghoz adjuk.",
-      "A futár száma a csomag adatainál látható, ha elérhető. Javítottuk a lengyel betűket, a DPD-csomagok állapotát és a GLS-csomagok követési előzményeit.",
+      "A csomag adatai nem csúsznak oldalra, és a futár száma is látható, ha ismert. Javítottuk a lengyel betűket, a DPD-státuszokat és a GLS-előzményeket.",
       "A beállításokban megoszthatod az ötleteidet, hibát jelezhetsz vagy szavazhatsz mások ötleteire."
     ],
     "it": [
       "Vedi quali pacchi InPost sono nello stesso scomparto. Quando lo apri, ti ricordiamo quanti pacchi ritirare.",
       "Scegli uno screenshot dell’SMS di Pocztex per aggiungere il codice di ritiro al pacco giusto.",
-      "Nei dettagli trovi il numero del corriere, se disponibile. Abbiamo corretto i caratteri polacchi, lo stato dei pacchi DPD e la cronologia dei pacchi GLS.",
+      "I dettagli scorrono solo in verticale e mostrano il numero del corriere, se disponibile. Corretti i caratteri polacchi, gli stati DPD e la cronologia GLS.",
       "Nelle impostazioni puoi proporre un’idea, segnalare un errore o votare le idee degli altri."
     ],
     "lt": [
       "Matykite, kurios „InPost“ siuntos yra tame pačiame skyrelyje. Jį atidarius priminsime, kiek siuntų išimti.",
       "Pasirinkite „Pocztex“ SMS žinutės ekrano kopiją ir atsiėmimo kodą pridėsime prie reikiamos siuntos.",
-      "Jei žinomas, kurjerio numeris rodomas siuntos informacijoje. Pataisėme lenkiškų raidžių rodymą, DPD siuntų būseną ir GLS siuntų istoriją.",
+      "Siuntos duomenys nebesislenka į šonus. Jei žinomas, matysite kurjerio numerį. Pataisėme lenkiškų raidžių rodymą, DPD siuntų būseną ir GLS siuntų istoriją.",
       "Nustatymuose galite pasiūlyti idėją, pranešti apie klaidą arba balsuoti už kitų idėjas."
     ],
     "lv": [
       "Apskati, kuras InPost pakas atrodas vienā nodalījumā. Kad to atvērsi, atgādināsim, cik paku jāizņem.",
       "Izvēlies Pocztex īsziņas ekrānuzņēmumu, lai pievienotu saņemšanas kodu pareizajai pakai.",
-      "Ja kurjera numurs ir pieejams, to redzēsi pakas datos. Izlabojām poļu burtu attēlojumu, DPD paku statusu un GLS paku izsekošanas vēsturi.",
+      "Pakas dati vairs nepārvietojas sāniski un rāda kurjera numuru, ja tas ir pieejams. Izlabojām poļu burtu attēlojumu, DPD paku statusu un GLS paku vēsturi.",
       "Iestatījumos vari dalīties ar ideju, ziņot par kļūdu vai balsot par citu idejām."
     ],
     "nl": [
       "Bekijk welke InPost-pakketten in hetzelfde vak liggen. Als je het opent, zie je hoeveel pakketten je eruit moet halen.",
       "Kies een schermafbeelding van het sms-bericht van Pocztex om de afhaalcode aan het juiste pakket toe te voegen.",
-      "Je ziet het nummer van de bezorger bij de pakketgegevens als het bekend is. Poolse tekens, de DPD-status en de GLS-geschiedenis kloppen weer.",
+      "Pakketgegevens schuiven niet meer opzij. Je ziet het bezorgersnummer als het bekend is. Poolse tekens, de DPD-status en de GLS-geschiedenis kloppen weer.",
       "In de instellingen kun je een idee delen, een fout melden of op ideeën van anderen stemmen."
     ],
     "pl": [
       "Zobacz, które paczki InPost czekają w jednej skrytce. Przy otwieraniu przypomnimy Ci, ile paczek wyjąć.",
       "Wybierz zrzut ekranu z SMS-em od Pocztexu, a aplikacja dopisze kod odbioru do właściwej paczki.",
-      "W szczegółach paczki zobaczysz numer kuriera, jeśli jest dostępny. Poprawiliśmy polskie znaki, status przy nadaniu w punkcie DPD i historię paczek GLS.",
+      "Szczegóły paczki przewijasz tylko w pionie. Widać w nich numer kuriera, gdy jest dostępny. Poprawiliśmy polskie znaki, status nadania DPD i historię GLS.",
       "W ustawieniach możesz zgłosić pomysł lub błąd i zagłosować na pomysły innych."
     ],
     "pt": [
       "Veja que encomendas da InPost estão no mesmo compartimento. Ao abri-lo, recordamos quantas deve retirar.",
       "Selecione uma captura de ecrã do SMS da Pocztex para adicionar o código de levantamento à encomenda certa.",
-      "Veja o número do estafeta nos detalhes, se disponível. Corrigimos os caracteres polacos, o estado dos envios da DPD e o histórico de envios da GLS.",
+      "Os detalhes já não deslizam para os lados e mostram o número do estafeta, se disponível. Corrigimos letras polacas, estados da DPD e histórico da GLS.",
       "Nas definições pode propor uma ideia, comunicar um erro ou votar nas ideias de outras pessoas."
     ],
     "ro": [
       "Vezi ce colete InPost sunt în același compartiment. Când îl deschizi, îți amintim câte colete să scoți.",
       "Alege o captură de ecran a SMS-ului de la Pocztex pentru a adăuga codul de ridicare la coletul potrivit.",
-      "Vezi numărul curierului în detaliile coletului, dacă e disponibil. Am corectat literele poloneze, starea coletelor DPD și istoricul expedierilor GLS.",
+      "Detaliile coletului nu mai alunecă lateral și afișează numărul curierului, dacă e disponibil. Am corectat literele poloneze, stările DPD și istoricul GLS.",
       "În setări poți propune o idee, raporta o eroare sau vota ideile altora."
     ],
     "sk": [
       "Uvidíte, ktoré zásielky InPost čakajú v tej istej priehradke. Po otvorení vám pripomenieme, koľko ich máte vybrať.",
       "Vyberte snímku obrazovky so správou SMS od Pocztexu a aplikácia doplní kód na vyzdvihnutie k správnej zásielke.",
-      "V podrobnostiach zásielky nájdete číslo kuriéra, ak je dostupné. Opravili sme poľské znaky, stav pri podaní v DPD a históriu zásielok GLS.",
+      "Detail zásielky sa už neposúva do strán a zobrazuje číslo kuriéra, ak je dostupné. Opravili sme poľské znaky, stav pri podaní v DPD a históriu GLS.",
       "V nastaveniach môžete navrhnúť novú funkciu, nahlásiť chybu alebo hlasovať za nápady ostatných."
     ],
     "sl": [
       "Preverite, kateri paketi InPost so v istem predalu. Ko ga odprete, vas spomnimo, koliko paketov je treba vzeti iz njega.",
       "Izberite posnetek zaslona sporočila SMS podjetja Pocztex in kodo za prevzem bomo dodali pravemu paketu.",
-      "V podrobnostih paketa vidite številko kurirja, če je na voljo. Popravili smo prikaz poljskih črk, stanje paketov DPD in zgodovino sledenja paketom GLS.",
+      "Podatki o paketu ne drsijo več vstran in prikazujejo številko kurirja, če je na voljo. Popravili smo poljske črke, stanje paketov DPD in zgodovino GLS.",
       "V nastavitvah lahko predlagate novo funkcijo, prijavite napako ali glasujete za zamisli drugih."
     ],
     "sv": [
       "Se vilka InPost-paket som ligger i samma fack. När du öppnar facket påminner vi dig om hur många paket du ska ta ut.",
       "Välj en skärmbild av ett sms från Pocztex för att lägga till hämtningskoden för rätt paket.",
-      "Du ser budets nummer i paketuppgifterna om det finns tillgängligt. Vi har rättat polska tecken, status vid inlämning hos DPD och historiken för GLS-paket.",
+      "Paketuppgifterna glider inte längre i sidled och visar budets nummer om det finns. Vi har rättat polska tecken, DPD-statusen och GLS-historiken.",
       "I inställningarna kan du dela en idé, rapportera ett fel eller rösta på andras idéer."
     ],
     "uk": [
       "Перевірте, які посилки InPost лежать в одній комірці. Коли ви її відкриєте, нагадаємо, скільки посилок забрати.",
       "Виберіть знімок екрана з SMS від Pocztex, і застосунок додасть код отримання до потрібної посилки.",
-      "У деталях посилки є номер кур’єра, якщо він доступний. Ми виправили відображення польських літер, статус посилок DPD та історію відстеження посилок GLS.",
+      "Деталі посилки більше не зсуваються вбік. Тут є номер кур’єра, якщо він доступний. Ми виправили польські літери, статус відправлень DPD та історію GLS.",
       "У налаштуваннях можна запропонувати ідею, повідомити про помилку або проголосувати за ідеї інших."
     ]
   },
