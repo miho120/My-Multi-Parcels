@@ -666,6 +666,8 @@ Najpierw poproś o kod SMS
 Telli esmalt SMS-kood
 Najważniejsza paczka
 Kõige olulisem pakk
+Napisz SMS do kuriera
+Kirjuta kullerile SMS
 Nawiguj
 Juhised
 Nawiguj w aplikacji

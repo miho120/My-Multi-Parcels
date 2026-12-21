@@ -1,4 +1,4 @@
 - Uvidíte, které zásilky InPost čekají ve stejné schránce. Při otevření vám připomeneme, kolik jich máte vyjmout.
 - Vyberte snímek obrazovky se zprávou SMS od Pocztexu a aplikace doplní kód pro vyzvednutí ke správné zásilce.
-- Detail zásilky se už neposouvá do stran a ukazuje číslo kurýra, pokud je dostupné. Opravili jsme polské znaky, stav při podání u DPD a historii GLS.
+- Detail zásilky se neposouvá do stran. Kurýrovi můžete zavolat nebo napsat SMS. Opravili jsme polské znaky, stav při podání u DPD a historii GLS.
 - V nastavení můžete navrhnout novou funkci, nahlásit chybu nebo hlasovat o nápadech ostatních.

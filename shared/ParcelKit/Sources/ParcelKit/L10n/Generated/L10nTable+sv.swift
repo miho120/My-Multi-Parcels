@@ -666,6 +666,8 @@ Najpierw poproś o kod SMS
 Begär en SMS-kod först
 Najważniejsza paczka
 Viktigaste paketet
+Napisz SMS do kuriera
+Skriv sms till budet
 Nawiguj
 Navigera
 Nawiguj w aplikacji

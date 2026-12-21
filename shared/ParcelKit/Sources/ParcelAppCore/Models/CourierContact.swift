@@ -1,7 +1,18 @@
 import Foundation
 import ParcelKit
 
+public enum CourierChannel: String, Sendable {
+    case phone = "tel"
+    case sms = "sms"
+}
+
 extension TrackedParcel {
+    /// Otwórz dialer lub pustą wiadomość tylko do numeru widocznego w chwili wyboru akcji.
+    public func courierURL(via channel: CourierChannel, expectedNumber: String, at now: Date) -> URL? {
+        guard let current = courierDialNumber(at: now), current == expectedNumber else { return nil }
+        return URL(string: "\(channel.rawValue):\(current)")
+    }
+
     public func courierDialNumber(at now: Date) -> String? {
         guard parcel.status == .outForDelivery || parcel.isMissedDeliveryAttempt else { return nil }
         return courierDetailNumber(at: now)

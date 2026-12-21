@@ -1,4 +1,4 @@
 - Pogledajte koji su InPost paketi u istom pretincu. Kad ga otvorite, podsjetit ćemo vas koliko paketa trebate izvaditi.
 - Odaberite snimku zaslona SMS poruke Pocztexa kako biste dodali kod za preuzimanje odgovarajućem paketu.
-- Detalji paketa više se ne pomiču u stranu i prikazuju broj dostavljača ako je dostupan. Ispravili smo poljska slova, status DPD paketa i povijest GLS-a.
+- Detalji paketa više se ne pomiču u stranu. Dostavljača možete nazvati ili mu poslati SMS. Ispravili smo poljska slova, status DPD paketa i povijest GLS-a.
 - U postavkama možete podijeliti ideju, prijaviti grešku ili glasati za ideje drugih.

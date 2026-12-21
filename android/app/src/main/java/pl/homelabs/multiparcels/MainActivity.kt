@@ -139,7 +139,7 @@ class MainActivity : FragmentActivity() {
     }
 
     private fun accept(input: Intent) {
-        vm.courierRequestID = null
+        vm.courierRequest = null
         // A notification, shortcut or share should go straight to its destination,
         // including the time spent asynchronously loading an incoming file.
         if (input.action != Intent.ACTION_MAIN || input.hasExtra("parcelID")) vm.releaseNotes.defer()
@@ -173,7 +173,7 @@ class MainActivity : FragmentActivity() {
             else -> input.getStringExtra("parcelID")?.let {
                 vm.selected = it
                 vm.tab = 0
-                if (input.action == COURIER_ACTION) vm.courierRequestID = it
+                if (input.action == COURIER_ACTION) vm.courierRequest = CourierRequest(it)
             }
         }
     }

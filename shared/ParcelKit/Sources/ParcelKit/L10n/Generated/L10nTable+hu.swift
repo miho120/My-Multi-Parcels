@@ -666,6 +666,8 @@ Najpierw poproś o kod SMS
 Először kérjen SMS-kódot
 Najważniejsza paczka
 A legfontosabb csomag
+Napisz SMS do kuriera
+SMS írása a futárnak
 Nawiguj
 Útvonal
 Nawiguj w aplikacji

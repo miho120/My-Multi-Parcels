@@ -69,7 +69,7 @@ struct ParcelDetailScreen: View {
                    isPresented: Binding(get: { courierPrompt != nil }, set: { if !$0 { courierPrompt = nil } }),
                    presenting: courierPrompt) { prompt in
                 if !prompt.copyOnly {
-                    Button(L("Zadzwoń do kuriera")) { callCourier(prompt.number) }
+                    Button(L("Zadzwoń do kuriera")) { contactCourier(prompt.number, via: .phone) }
                 }
                 Button(L("Kopiuj")) {
                     if validateCourier(prompt.number) { AppClipboard.copy(prompt.number) }
@@ -251,28 +251,47 @@ struct ParcelDetailScreen: View {
             .font(DSFont.secondary.monospacedDigit())
             .foregroundStyle(DS.text2)
             .parcelIdentifier(number)
-        return Button {
-            callCourier(number)
-        } label: {
-            HStack(spacing: 8) {
-                Image(systemName: "phone")
-                    .accessibilityHidden(true)
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 0) {
-                        title.fixedSize()
-                        Spacer(minLength: 12)
-                        digits.fixedSize()
-                    }
-                    VStack(alignment: .leading, spacing: 4) {
-                        title
-                        digits
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(HStackLayout(spacing: 0))
+        return layout {
+            Button {
+                contactCourier(number, via: .phone)
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "phone").accessibilityHidden(true)
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 0) {
+                            title.fixedSize()
+                            Spacer(minLength: 12)
+                            digits.fixedSize()
+                        }
+                        VStack(alignment: .leading, spacing: 4) {
+                            title
+                            digits
+                        }
                     }
                 }
+                .padding(.vertical, 8)
             }
-            .padding(.vertical, 8)
+            .buttonStyle(InlineParcelMarkStyle(grouped: true))
+            .accessibilityIdentifier("callCourier")
+            Button {
+                contactCourier(number, via: .sms)
+            } label: {
+                Label {
+                    Text(verbatim: "SMS")
+                } icon: {
+                    Image(systemName: "message")
+                }
+                .padding(.vertical, 8)
+            }
+            .buttonStyle(InlineParcelMarkStyle())
+            .padding(.horizontal, 16)
+            .accessibilityLabel(Text(L("Napisz SMS do kuriera")))
+            .accessibilityIdentifier("smsCourier")
+            .layoutPriority(1)
         }
-        .buttonStyle(InlineParcelMarkStyle(grouped: true))
-        .accessibilityIdentifier("callCourier")
         .disabled(store.isDemo)
     }
 
@@ -298,10 +317,14 @@ struct ParcelDetailScreen: View {
             !showsRename && !showsRemoveConfirmation && shareTarget == nil && courierPrompt == nil
     }
 
+    private var canUseCourierContact: Bool {
+        !store.isDemo && phase == .active && !session.lock.isCovered && !session.isAuthenticating &&
+            router.tab == .parcels && router.parcelPath.last?.id == parcelID
+    }
+
     /// W trakcie wyświetlania pytania przewoźnik mógł zmienić numer albo potwierdzić doręczenie.
     private func validateCourier(_ number: String, copyingFact: Bool = false) -> Bool {
-        guard !store.isDemo, phase == .active, !session.lock.isCovered, !session.isAuthenticating,
-              router.tab == .parcels, router.parcelPath.last?.id == parcelID else { return false }
+        guard canUseCourierContact else { return false }
         let current = copyingFact
             ? store.tracked(parcelID)?.courierDetailNumber(at: Date()).map(PhoneNumber.formatted)
             : courierNumber
@@ -312,9 +335,13 @@ struct ParcelDetailScreen: View {
         return true
     }
 
-    /// Po dotknięciu przycisku iOS prosi o potwierdzenie połączenia. Bez aplikacji Telefon można skopiować numer.
-    private func callCourier(_ number: String) {
-        guard validateCourier(number), let url = URL(string: "tel:\(number)") else { return }
+    /// Do aplikacji systemowej przekazujemy tylko sprawdzony numer. Treść wpisuje użytkownik.
+    private func contactCourier(_ number: String, via channel: CourierChannel) {
+        guard canUseCourierContact else { return }
+        guard let url = store.tracked(parcelID)?.courierURL(via: channel, expectedNumber: number, at: Date()) else {
+            session.notice = L("Numer kuriera jest już niedostępny.")
+            return
+        }
         openURL(url) { opened in
             if !opened, validateCourier(number) {
                 courierPrompt = CourierPrompt(number: number, copyOnly: true)

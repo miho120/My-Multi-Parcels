@@ -666,6 +666,8 @@ Najpierw poproś o kod SMS
 Peça primeiro um código SMS
 Najważniejsza paczka
 Encomenda mais importante
+Napisz SMS do kuriera
+Escrever SMS ao estafeta
 Nawiguj
 Navegar
 Nawiguj w aplikacji

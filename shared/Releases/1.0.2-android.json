@@ -9,139 +9,139 @@
     "bg": [
       "Издърпайте списъка с пратки надолу. Ще видите кога да пуснете, за да обновите статусите.",
       "В настройките можете да споделите идея, да съобщите за грешка или да гласувате за идеите на другите.",
-      "Ако превозвачът предостави телефона на куриера, ще го намерите в данните за пратката.",
+      "Ако има номер, можете да се обадите на куриера или да му пишете SMS от данните за пратката.",
       "Поправихме изписването на полските букви, статуса при изпращане от пункт на DPD и историята на пратките на GLS."
     ],
     "cs": [
       "Potáhněte seznam zásilek dolů. Nápověda vám ukáže, kdy ho pustit, aby se aktualizovaly stavy zásilek.",
       "V nastavení můžete navrhnout novou funkci, nahlásit chybu nebo hlasovat o nápadech ostatních.",
-      "Pokud dopravce poskytne telefonní číslo kurýra, najdete ho v detailu zásilky.",
+      "Pokud známe číslo kurýra, můžete mu v detailu zásilky zavolat nebo napsat SMS.",
       "Opravili jsme zobrazení polských znaků, stav zásilek podaných v místě DPD a historii zásilek GLS."
     ],
     "da": [
       "Træk ned i pakkelisten. Du får besked om, hvornår du skal slippe for at opdatere pakkernes status.",
       "I indstillingerne kan du dele en idé, melde en fejl eller stemme på andres idéer.",
-      "Du finder buddets telefonnummer under pakkens detaljer, hvis transportøren har oplyst det.",
+      "Hvis nummeret er oplyst, kan du ringe eller sende en sms til buddet fra pakkens detaljer.",
       "Vi har rettet visningen af polske tegn, status ved indlevering i en DPD-pakkeshop og historikken for GLS-pakker."
     ],
     "de": [
       "Ziehe die Paketliste nach unten. Ein Hinweis zeigt dir, wann du loslassen kannst, um den Paketstatus zu aktualisieren.",
       "In den Einstellungen kannst du Ideen einreichen, Fehler melden oder für die Ideen anderer stimmen.",
-      "Die Telefonnummer des Kuriers steht in den Paketdetails, wenn der Paketdienst sie angibt.",
+      "Ist die Nummer verfügbar, kannst du den Kurier in den Paketdetails anrufen oder ihm eine SMS schreiben.",
       "Polnische Zeichen, der Status bei Abgabe im DPD-Paketshop und der Sendungsverlauf bei GLS werden jetzt korrekt angezeigt."
     ],
     "el": [
       "Σύρετε τη λίστα δεμάτων προς τα κάτω. Μια υπόδειξη σας δείχνει πότε να αφήσετε το δάχτυλό σας για να ανανεωθεί η κατάσταση των δεμάτων.",
       "Στις ρυθμίσεις μπορείτε να προτείνετε μια λειτουργία, να αναφέρετε ένα σφάλμα ή να ψηφίσετε ιδέες άλλων.",
-      "Θα βρείτε τον αριθμό τηλεφώνου του διανομέα στα στοιχεία του δέματος, αν τον παρέχει η μεταφορική.",
+      "Αν υπάρχει αριθμός, μπορείτε να καλέσετε τον διανομέα ή να του στείλετε SMS από τα στοιχεία του δέματος.",
       "Διορθώσαμε την εμφάνιση των πολωνικών χαρακτήρων, την κατάσταση των δεμάτων που παραδίδετε σε σημείο DPD και το ιστορικό των αποστολών GLS."
     ],
     "en": [
       "Pull down on the parcel list to check for updates. A hint shows you when to let go.",
       "In Settings, you can share an idea, report a bug or vote for someone else’s idea.",
-      "You’ll find the courier’s phone number in the parcel details when the carrier provides it.",
+      "If the courier’s number is available, you can call or text them from parcel details.",
       "We fixed missing updates in GLS tracking history, the status of parcels dropped off at DPD points and the display of Polish characters."
     ],
     "es": [
       "Desliza la lista de paquetes hacia abajo. Verás cuándo soltarla para actualizar el estado de los envíos.",
       "En Ajustes puedes proponer una idea, notificar un error o votar las ideas de otras personas.",
-      "Encontrarás el teléfono del repartidor en los detalles del paquete si lo facilita la empresa de transporte.",
+      "Si el número está disponible, puedes llamar al repartidor o escribirle un SMS desde los detalles del envío.",
       "Corregimos los caracteres polacos, el estado de los paquetes enviados desde un punto DPD y el historial de los envíos de GLS."
     ],
     "et": [
       "Tõmba pakkide loendit alla. Vihje näitab, millal sõrm tõsta, et pakkide olekut värskendada.",
       "Seadetes saad jagada ideid, teatada vigadest või hääletada teiste ideede poolt.",
-      "Kulleri telefoninumbri leiad paki andmetest, kui vedaja on selle edastanud.",
+      "Kui kulleri number on olemas, saad paki andmetest talle helistada või SMS-i saata.",
       "Parandasime poola tähtede kuvamist, DPD pakipunktist saadetud pakkide olekut ja GLS-i pakkide ajalugu."
     ],
     "fi": [
       "Vedä pakettiluetteloa alaspäin. Vihje kertoo, milloin voit päästää irti päivittääksesi pakettien tilat.",
       "Asetuksissa voit jakaa idean, ilmoittaa virheestä tai äänestää muiden ideoita.",
-      "Löydät kuriirin puhelinnumeron paketin tiedoista, jos kuljetusyhtiö on ilmoittanut sen.",
+      "Jos kuriirin numero on tiedossa, voit soittaa tai lähettää tekstiviestin paketin tiedoista.",
       "Korjasimme puolan erikoismerkkien näkymisen, DPD-pisteeseen jätettyjen pakettien tilan ja GLS-pakettien seurantahistorian."
     ],
     "fr": [
       "Tirez la liste des colis vers le bas. Une indication vous montre quand relâcher pour actualiser le suivi.",
       "Dans les réglages, proposez une idée, signalez un bug ou votez pour les idées des autres.",
-      "Le numéro de téléphone du livreur figure dans les détails du colis si le transporteur le fournit.",
+      "Si son numéro est disponible, vous pouvez appeler le livreur ou lui envoyer un SMS depuis les détails du colis.",
       "Nous avons corrigé l’affichage des caractères polonais, le statut des colis déposés en relais DPD et l’historique de suivi GLS."
     ],
     "hr": [
       "Povucite popis paketa prema dolje. Uputa će vam pokazati kada trebate otpustiti prst za osvježavanje statusa.",
       "U postavkama možete podijeliti ideju, prijaviti grešku ili glasati za ideje drugih.",
-      "Telefonski broj dostavljača pronaći ćete u detaljima paketa ako ga prijevoznik navede.",
+      "Ako je broj dostupan, u detaljima paketa možete nazvati dostavljača ili mu poslati SMS.",
       "Ispravili smo prikaz poljskih slova, status paketa predanih na lokaciji DPD-a i povijest praćenja GLS paketa."
     ],
     "hu": [
       "Húzd lefelé a csomaglistát. Egy felirat jelzi, mikor engedd el a csomagok állapotának frissítéséhez.",
       "A beállításokban megoszthatod az ötleteidet, hibát jelezhetsz vagy szavazhatsz mások ötleteire.",
-      "A futár telefonszámát a csomag adatai között találod, ha a szállító megadta.",
+      "Ha ismert a szám, a csomag adatainál felhívhatod a futárt vagy SMS-t írhatsz neki.",
       "Javítottuk a lengyel betűk megjelenítését, a DPD-ponton feladott csomagok állapotát és a GLS-csomagok követési előzményeit."
     ],
     "it": [
       "Trascina l’elenco dei pacchi verso il basso. Un suggerimento indica quando rilasciare per aggiornare lo stato delle spedizioni.",
       "Nelle impostazioni puoi proporre un’idea, segnalare un errore o votare le idee degli altri.",
-      "Trovi il numero di telefono del corriere nei dettagli del pacco, se fornito dalla società di spedizioni.",
+      "Se il numero è disponibile, puoi chiamare il corriere o inviargli un SMS dai dettagli del pacco.",
       "Abbiamo corretto la visualizzazione dei caratteri polacchi, lo stato dei pacchi spediti da un punto DPD e la cronologia delle spedizioni GLS."
     ],
     "lt": [
       "Patraukite siuntų sąrašą žemyn. Užrašas parodys, kada atleisti pirštą, kad atnaujintumėte siuntų būsenas.",
       "Nustatymuose galite pasiūlyti idėją, pranešti apie klaidą arba balsuoti už kitų idėjas.",
-      "Kurjerio telefono numerį rasite siuntos informacijoje, jei vežėjas jį nurodė.",
+      "Jei kurjerio numeris žinomas, siuntos duomenyse galite jam paskambinti arba parašyti SMS.",
       "Pataisėme lenkiškų raidžių rodymą, DPD punkte siųsti paliktų siuntų būseną ir GLS siuntų istoriją."
     ],
     "lv": [
       "Pavelciet sūtījumu sarakstu uz leju. Norāde parādīs, kad atlaist pirkstu, lai atsvaidzinātu sūtījumu statusus.",
       "Iestatījumos vari dalīties ar ideju, ziņot par kļūdu vai balsot par citu idejām.",
-      "Kurjera tālruņa numuru atradīsi pakas informācijā, ja pārvadātājs to ir norādījis.",
+      "Ja kurjera numurs ir pieejams, pakas datos varat viņam piezvanīt vai nosūtīt SMS.",
       "Izlabojām poļu burtu attēlojumu, DPD punktā nosūtīto paku statusu un GLS paku izsekošanas vēsturi."
     ],
     "nl": [
       "Trek de pakketlijst omlaag. Je ziet wanneer je kunt loslaten om de status van je pakketten bij te werken.",
       "In de instellingen kun je een idee delen, een fout melden of op ideeën van anderen stemmen.",
-      "Je vindt het telefoonnummer van de bezorger bij de pakketgegevens als de vervoerder het doorgeeft.",
+      "Als het nummer bekend is, kun je de bezorger bellen of sms’en vanuit de pakketgegevens.",
       "We hebben de weergave van Poolse tekens, de status bij afgifte op een DPD-punt en de trackinggeschiedenis van GLS-pakketten verbeterd."
     ],
     "pl": [
       "Pociągnij listę paczek w dół. Podpowiedź pokaże, kiedy puścić, aby odświeżyć statusy.",
       "W ustawieniach możesz zgłosić pomysł lub błąd i zagłosować na pomysły innych.",
-      "Jeśli przewoźnik udostępni numer telefonu kuriera, znajdziesz go w szczegółach paczki.",
+      "Jeśli przewoźnik poda numer kuriera, w szczegółach paczki możesz do niego zadzwonić lub napisać SMS.",
       "Poprawiliśmy wyświetlanie polskich znaków i status paczek nadanych w punkcie DPD. W historii paczek GLS widać też pośrednie statusy."
     ],
     "pt": [
       "Puxe a lista de encomendas para baixo. Uma indicação mostra quando soltar para atualizar o estado das encomendas.",
       "Nas definições pode propor uma ideia, comunicar um erro ou votar nas ideias de outras pessoas.",
-      "Encontra o número de telefone do estafeta nos detalhes da encomenda, se a transportadora o fornecer.",
+      "Se o número estiver disponível, pode ligar ou enviar um SMS ao estafeta nos detalhes da encomenda.",
       "Corrigimos a apresentação dos caracteres polacos, o estado das encomendas enviadas a partir de um ponto DPD e o histórico de envios da GLS."
     ],
     "ro": [
       "Trage lista de colete în jos. Un mesaj îți arată când să ridici degetul pentru a actualiza starea coletelor.",
       "În setări poți propune o idee, raporta o eroare sau vota ideile altora.",
-      "Găsești numărul de telefon al curierului în detaliile coletului, dacă îl oferă firma de curierat.",
+      "Dacă numărul este disponibil, poți suna curierul sau îi poți scrie un SMS din detaliile coletului.",
       "Am corectat afișarea literelor poloneze, starea coletelor expediate dintr-un punct DPD și istoricul expedierilor GLS."
     ],
     "sk": [
       "Potiahnite zoznam zásielok nadol. Pokyn vám ukáže, kedy ho pustiť, aby sa aktualizoval stav zásielok.",
       "V nastaveniach môžete navrhnúť novú funkciu, nahlásiť chybu alebo hlasovať za nápady ostatných.",
-      "Ak dopravca poskytne telefónne číslo kuriéra, nájdete ho v podrobnostiach zásielky.",
+      "Ak je číslo dostupné, v detaile zásielky môžete kuriérovi zavolať alebo napísať SMS.",
       "Opravili sme zobrazovanie poľských znakov, stav zásielok podaných na výdajnom mieste DPD a históriu zásielok GLS."
     ],
     "sl": [
       "Povlecite seznam paketov navzdol. Namig vam pokaže, kdaj spustiti prst, da osvežite stanje paketov.",
       "V nastavitvah lahko predlagate novo funkcijo, prijavite napako ali glasujete za zamisli drugih.",
-      "Telefonsko številko kurirja najdete v podrobnostih paketa, če jo prevoznik posreduje.",
+      "Če je številka na voljo, lahko v podatkih o paketu kurirja pokličete ali mu pošljete SMS.",
       "Popravili smo prikaz poljskih črk, stanje paketov, oddanih na točki DPD, in zgodovino sledenja paketom GLS."
     ],
     "sv": [
       "Dra paketlistan nedåt. En text visar när du kan släppa för att uppdatera paketens status.",
       "I inställningarna kan du dela en idé, rapportera ett fel eller rösta på andras idéer.",
-      "Du hittar budets telefonnummer i paketuppgifterna om transportören har angett det.",
+      "Om numret finns kan du ringa eller skicka sms till budet från paketuppgifterna.",
       "Vi har rättat visningen av polska tecken, statusen för paket som lämnats in hos ett DPD-ombud och spårningshistoriken för GLS-paket."
     ],
     "uk": [
       "Потягніть список посилок униз. Підказка покаже, коли відпустити палець, щоб оновити статуси посилок.",
       "У налаштуваннях можна запропонувати ідею, повідомити про помилку або проголосувати за ідеї інших.",
-      "Якщо перевізник надав номер телефону кур’єра, ви знайдете його в деталях посилки.",
+      "Якщо номер доступний, у деталях посилки можна зателефонувати кур’єру або написати SMS.",
       "Ми виправили відображення польських літер, статус посилок, відправлених із пункту DPD, та історію відстеження посилок GLS."
     ]
   },

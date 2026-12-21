@@ -666,6 +666,8 @@ Najpierw poproś o kod SMS
 Nejdřív požádejte o SMS kód
 Najważniejsza paczka
 Nejdůležitější zásilka
+Napisz SMS do kuriera
+Napsat SMS kurýrovi
 Nawiguj
 Navigovat
 Nawiguj w aplikacji

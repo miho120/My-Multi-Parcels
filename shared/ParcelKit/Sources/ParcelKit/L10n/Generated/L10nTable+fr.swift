@@ -666,6 +666,8 @@ Najpierw poproś o kod SMS
 Demandez d’abord un code SMS
 Najważniejsza paczka
 Colis le plus important
+Napisz SMS do kuriera
+Écrire un SMS au livreur
 Nawiguj
 Itinéraire
 Nawiguj w aplikacji

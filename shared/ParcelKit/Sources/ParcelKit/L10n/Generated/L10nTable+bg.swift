@@ -666,6 +666,8 @@ Najpierw poproś o kod SMS
 Първо поискайте SMS код
 Najważniejsza paczka
 Най-важната пратка
+Napisz SMS do kuriera
+Напиши SMS на куриера
 Nawiguj
 Навигирай
 Nawiguj w aplikacji
