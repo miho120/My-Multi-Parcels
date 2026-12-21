@@ -660,6 +660,35 @@ private func recomputedSignature(_ request: HTTPRequest) -> String {
 @Suite struct GLSParcelTests {
     let provider = GLSProvider(pause: { _ in })
 
+    @Test func combinesIntermediateScansFromListAndShipmentDetails() async throws {
+        let transport = FakeTransport()
+        transport.on("GET", "/paged", body: #"""
+        {"items":[{"trackingUid":"a","shipmentNo":"123","progressBarIdent":"INTRANSIT",
+          "trackingShipmentPackages":[{"packageStatuses":[
+            {"packageStatusDate":"2027-01-13T07:00:00","packageStatusName":"W drodze","packageStatusPlace":"Poznań"}]}]}]}
+        """#)
+        transport.on("GET", "/details/a", body: #"""
+        {"trackingShipment":{"progressBarIdent":"DELIVERED","trackingShipmentPackages":[{"packageStatuses":[
+           {"packageStatusDate":"2027-01-14T11:00:00","packageStatusName":"Paczka doręczona"},
+           {"packageStatusDate":"2027-01-12T18:00:00","packageStatusName":"Dane paczki zarejestrowane"}]}]},
+         "trackingShipmentPackages":[{"packageStatuses":[
+           {"packageStatusDate":"2027-01-13T19:00:00","packageStatusName":"W drodze","packageStatusPlace":"Stryków"}]}],
+         "shipmentPackages":[{"packageStatuses":[
+           {"packageStatusDate":"2027-01-14T08:00:00","packageStatusName":"W doręczeniu"},
+           {"packageStatusDate":"2027-01-14T11:00:00","packageStatusName":"Paczka doręczona"}]}],
+         "packageStatuses":[{"date":"2027-01-14T06:00:00","code":"INWAREHOUSE"},{"date":"2027-01-14T05:00:00"}]}
+        """#)
+
+        let parcels = try await provider.fetchParcels(makeContext(transport, secrets: readySecrets(), now: now))
+        let parcel = try #require(parcels.first)
+        #expect(parcel.status == .delivered)
+        #expect(parcel.events.map(\.title) == ["Paczka doręczona", "W doręczeniu", "W magazynie GLS",
+                                              "W drodze", "W drodze", "Dane paczki zarejestrowane"])
+        #expect(parcel.events.compactMap(\.place) == ["Stryków", "Poznań"])
+        #expect(parcel.shippedAt == TolerantDate.parse("2027-01-13T07:00:00+01:00"))
+        #expect(transport.requests.count == 2)
+    }
+
     @Test func mergesDetailsOverListItemsAndMapsFields() async throws {
         let transport = FakeTransport()
         transport.on("GET", "/paged", body: #"""
@@ -791,6 +820,25 @@ private func recomputedSignature(_ request: HTTPRequest) -> String {
         let unknown = try #require(GLSProvider.parcel(from: ["shipmentNo": "2"]))
         #expect(unknown.status == .unknown)
         #expect(unknown.deliveryMethod == nil)
+    }
+
+    @Test func combinesOverlappingSummariesWithoutHidingOtherScansAtTheSameTime() throws {
+        let parcel = try #require(GLSProvider.parcel(from: [
+            "shipmentNo": "1",
+            "packageStatuses": [
+                ["date": "2027-01-10T08:00:00", "code": "PREADVICE"],
+                ["date": "2027-01-11T12:00:00", "code": "INTRANSIT"],
+                ["date": "2027-01-12T11:00:00", "packageStatusCode": "DELIVERED"],
+            ],
+            "trackingShipmentPackages": [["packageStatuses": [
+                ["date": "2027-01-11T12:00:00", "name": "W drodze", "place": "Poznań", "description": "Wyjazd"],
+                ["date": "2027-01-11T12:00:00", "name": "W drodze", "place": "Stryków"],
+            ]]],
+        ]))
+        #expect(parcel.status == .delivered)
+        #expect(parcel.events.map(\.title) == ["Doręczona", "W drodze", "W drodze", "Dane przesyłki zarejestrowane"])
+        #expect(parcel.events.compactMap(\.place) == ["Poznań", "Stryków"])
+        #expect(parcel.events.compactMap(\.detail) == ["Wyjazd"])
     }
 
     @Test func historyFallsBackToShipmentPackages() throws {

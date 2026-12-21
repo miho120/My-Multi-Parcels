@@ -489,6 +489,14 @@ public struct GLSProvider: WebLoginProvider {
         if shipment.object != nil {
             merged = merged.merging(shipment)
         }
+        // Lista i oba poziomy szczegółów mogą zawierać różne fragmenty historii.
+        // Zwykłe nałożenie pól zastąpiłoby całą tablicę ostatnim fragmentem.
+        for key in ["trackingShipmentPackages", "shipmentPackages", "packageStatuses"] {
+            let entries = [shipment, detail, item].flatMap { $0[key].array }
+            if !entries.isEmpty {
+                merged = merged.merging([key: .array(entries)])
+            }
+        }
         return merged
     }
 
@@ -500,7 +508,8 @@ public struct GLSProvider: WebLoginProvider {
 
     static func parcel(from json: JSONValue) -> Parcel? {
         guard let number = number(json) else { return nil }
-        let raw = rawStatus(json)
+        let history = events(json)
+        let raw = rawStatus(json, history: history)
         let status = StatusNormalizer.normalize(raw, carrier: .gls)
 
         var parcel = Parcel(carrier: .gls, trackingNumber: number, status: status)
@@ -531,48 +540,63 @@ public struct GLSProvider: WebLoginProvider {
             parcel.destinationPlace = shop["city"].text
         }
 
-        parcel.events = events(json)
+        parcel.events = history
         parcel.finalize()
         return parcel
     }
 
     /// `progressBarIdent` to zawsze angielski kod maszynowy; `state` bywa zlokalizowanym napisem.
-    static func rawStatus(_ json: JSONValue) -> String? {
-        text(json, "progressBarIdent", "state", "status")
-            ?? text(json["packageStatuses"][0], "state", "status", "code", "name")
+    static func rawStatus(_ json: JSONValue, history: [TrackingEvent]? = nil) -> String? {
+        if let raw = text(json, "progressBarIdent", "state", "status") { return raw }
+        let latest = (history ?? events(json)).max { ($0.date ?? .distantPast) < ($1.date ?? .distantPast) }
+        return latest?.code ?? latest?.title ?? text(json["packageStatuses"][0], "state", "status", "packageStatusCode", "code")
     }
 
-    /// Historia ze wszystkich paczek przesyłki (`packageStatuses` każdej z nich), bez powtórzeń.
+    /// Historia całej przesyłki i jej poszczególnych paczek, bez powtórzeń.
     static func events(_ json: JSONValue) -> [TrackingEvent] {
-        var packages = json["trackingShipmentPackages"].array
-        if packages.isEmpty {
-            packages = json["shipmentPackages"].array
-        }
+        let packages = json["trackingShipmentPackages"].array + json["shipmentPackages"].array
+        let entries = packages.flatMap { $0["packageStatuses"].array } + json["packageStatuses"].array
         var events: [TrackingEvent] = []
-        var seen = Set<TrackingEvent>()
-        for package in packages {
-            for entry in package["packageStatuses"].array {
-                let name = text(entry, "packageStatusName", "name")
-                let description = text(entry, "packageStatusDescription", "description")
-                guard let title = name ?? description else { continue }
-                let code = text(entry, "packageStatusCode", "code", "state", "status")
-                let status = [code, title].compactMap { $0 }
-                    .map { StatusNormalizer.normalize($0, carrier: .gls) }
-                    .first { $0 != .unknown }
-                let event = TrackingEvent(
-                    date: entry.first("packageStatusDate", "date").date,
-                    code: code,
-                    title: title,
-                    detail: description == title ? nil : description,
-                    place: text(entry, "packageStatusPlace", "place"),
-                    status: status
-                )
-                if seen.insert(event).inserted {
-                    events.append(event)
-                }
+        var indices: [Date?: [Int]] = [:]
+        for entry in entries {
+            let name = text(entry, "packageStatusName", "name")
+            let description = text(entry, "packageStatusDescription", "description")
+            let code = text(entry, "packageStatusCode", "code", "state", "status")
+            guard let title = name ?? description ?? StatusNormalizer.rawLabel(code, carrier: .gls) else { continue }
+            let status = [code, title].compactMap { $0 }
+                .map { StatusNormalizer.normalize($0, carrier: .gls) }
+                .first { $0 != .unknown }
+            let event = TrackingEvent(
+                date: entry.first("packageStatusDate", "date").date,
+                code: code,
+                title: title,
+                detail: description == title ? nil : description,
+                place: text(entry, "packageStatusPlace", "place"),
+                status: status
+            )
+            if let index = indices[event.date]?.first(where: { sameScan(events[$0], event) }) {
+                let existing = events[index]
+                events[index].code = existing.code ?? event.code
+                events[index].detail = existing.detail ?? event.detail
+                events[index].place = existing.place ?? event.place
+                events[index].status = existing.status ?? event.status
+            } else {
+                indices[event.date, default: []].append(events.count)
+                events.append(event)
             }
         }
         return events
+    }
+
+    /// Przy tej samej godzinie wpis z listy może być skrótem skanu ze szczegółów.
+    /// Różne miejsca, opisy lub kody to oddzielne zdarzenia, także w przesyłce wielopaczkowej.
+    private static func sameScan(_ a: TrackingEvent, _ b: TrackingEvent) -> Bool {
+        guard a.date != nil else { return a == b }
+        func compatible(_ lhs: String?, _ rhs: String?) -> Bool {
+            lhs == nil || rhs == nil || lhs == rhs
+        }
+        return a.title == b.title && compatible(a.code, b.code)
+            && compatible(a.detail, b.detail) && compatible(a.place, b.place)
     }
 
     /// Pierwszy niepusty napis spośród podanych ścieżek.

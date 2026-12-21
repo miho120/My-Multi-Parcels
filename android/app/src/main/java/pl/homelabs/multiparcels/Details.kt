@@ -103,12 +103,7 @@ internal fun ParcelDetails(vm: ParcelViewModel, parcel: JSONObject, close: () ->
         LazyColumn(Modifier.fillMaxWidth(), contentPadding = PaddingValues(start = 18.dp, end = 18.dp, bottom = 40.dp)) {
             item("info") { DetailHeading(vm, parcel) }
             if (courier != null) item("courier") {
-                Button(onClick = { vm.courierRequestID = id },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("callCourier")) {
-                    Icon(Icons.Default.Phone, null, Modifier.size(20.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(t("Zadzwoń do kuriera", "Call courier"))
-                }
+                CourierCallRow(courier) { vm.courierRequestID = id }
             }
             if (pending) item("pickupPending") { ParcelMarkAction(vm, parcel, ParcelMark.Collection) }
             if (!pending) item("summary") {
@@ -197,6 +192,25 @@ internal fun ParcelDetails(vm: ParcelViewModel, parcel: JSONObject, close: () ->
 private fun SectionTitle(title: String) {
     Text(title, Modifier.padding(top = 24.dp, bottom = 12.dp).semantics { heading() },
         style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+}
+
+@Composable
+internal fun CourierCallRow(number: String, onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val digits = number.removePrefix("+48").chunked(3).joinToString(" ")
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+        .clickable(role = Role.Button, onClick = onClick).testTag("callCourier")
+        .heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Icon(Icons.Default.Phone, null, Modifier.size(18.dp), tint = colors.primary)
+        FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.SpaceBetween,
+            verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(t("Zadzwoń do kuriera", "Call courier"), Modifier.padding(end = 12.dp),
+                style = MaterialTheme.typography.labelLarge, color = colors.primary)
+            Text(digits, Modifier.clearAndSetSemantics { contentDescription = spokenDigits(number) },
+                style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+        }
+    }
 }
 
 @Composable

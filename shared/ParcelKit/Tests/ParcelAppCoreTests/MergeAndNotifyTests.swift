@@ -4,6 +4,51 @@ import Testing
 import ParcelKit
 
 @Suite struct ParcelMergerTests {
+    @Test func shorterGLSHistoryPreservesScansInParcelDetailsAcrossRefreshes() throws {
+        let registered = TrackingEvent(date: testNow.addingTimeInterval(-3600), code: "PREADVICE",
+                                       title: "Dane paczki zarejestrowane", status: .created)
+        let depot = TrackingEvent(date: testNow.addingTimeInterval(-2400), code: "INWAREHOUSE",
+                                  title: "W magazynie GLS", place: "Poznań", status: .inTransit)
+        let courier = TrackingEvent(date: testNow.addingTimeInterval(-1200), code: "INDELIVERY",
+                                    title: "W doręczeniu", status: .outForDelivery)
+        let delivered = TrackingEvent(date: testNow, code: "DELIVERED", title: "Paczka doręczona", status: .delivered)
+        var old = makeParcel(.gls, "123", .outForDelivery)
+        old.events = [courier, depot, registered]
+        old.finalize()
+        var fresh = makeParcel(.gls, "123", .delivered)
+        fresh.events = [delivered, registered]
+        fresh.finalize()
+        let account = AccountFetch(accountID: "a1", carrier: .gls, parcels: [fresh])
+        let first = ParcelMerger.merge(existing: [track(old, accounts: ["a1"])], accounts: [account], now: testNow)
+        let again = ParcelMerger.merge(existing: first.parcels, accounts: [account], now: testNow)
+        let tracked = try #require(again.parcels.first)
+        #expect(again.changes.isEmpty)
+        #expect(tracked.parcel.events == [delivered, courier, depot, registered])
+        #expect(tracked.parcel.shippedAt == depot.date)
+        #expect(tracked.parcel.deliveredAt == delivered.date)
+        let detail = DetailBuilder.make(tracked: tracked, override: nil, profiles: [], settings: AppSettings(),
+                                        canAutoTrack: true, now: testNow)
+        #expect(detail.timeline.map(\.status) == [.delivered, .outForDelivery, .inTransit, .created])
+        #expect(detail.timeline.map(\.isLatest) == [true, false, false, false])
+    }
+
+    @Test func glsDoesNotRestoreReplacedScansOrMixReusedNumbers() {
+        let registered = TrackingEvent(date: testNow.addingTimeInterval(-3600), title: "Rejestracja", status: .created)
+        let scan = TrackingEvent(date: testNow.addingTimeInterval(-900), title: "W drodze", place: "Poznań")
+        var old = makeParcel(.gls, "123", .inTransit)
+        old.events = [scan, registered]
+        var fresh = makeParcel(.gls, "123", .delivered)
+        let delivered = TrackingEvent(date: testNow, title: "Doręczona", status: .delivered)
+        var corrected = scan
+        corrected.place = "Stryków"
+        fresh.events = [delivered, corrected, registered]
+        #expect(ParcelMerger.carryingForward(fresh, from: old).events == fresh.events)
+        fresh.events = [delivered, TrackingEvent(date: testNow.addingTimeInterval(-1800), title: "Rejestracja", status: .created)]
+        #expect(ParcelMerger.carryingForward(fresh, from: old).events == fresh.events)
+        fresh.events = [delivered, TrackingEvent(date: registered.date, code: "ORDERED", title: "Zamówienie złożone", status: .created)]
+        #expect(ParcelMerger.carryingForward(fresh, from: old).events == fresh.events)
+    }
+
     @Test func baselineAddsWithoutChanges() {
         let fetch = AccountFetch(accountID: "a1", carrier: .inpost, parcels: [makeParcel(.inpost, "1", .inTransit)], isBaseline: true)
         let result = ParcelMerger.merge(existing: [], accounts: [fetch], now: testNow)
