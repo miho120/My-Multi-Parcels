@@ -342,6 +342,29 @@ class PickupTimeTest {
 }
 
 @RunWith(AndroidJUnit4::class)
+class CourierCallRowTest {
+    @get:Rule val ui = createComposeRule()
+
+    @Test fun narrowRowKeepsTheNumberReadableAndOneCallActionAtLargeFontSizes() {
+        val number = "+48600100200"
+        var taps = 0
+        ui.setContent {
+            ParcelTheme(dark = true) {
+                CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale = 1.8f)) {
+                    Column(Modifier.width(280.dp)) {
+                        CourierCallRow(number) { taps++ }
+                    }
+                }
+            }
+        }
+        ui.onNodeWithText(t("Zadzwoń do kuriera", "Call courier"), useUnmergedTree = true).assertIsDisplayed()
+        ui.onNodeWithContentDescription(spokenDigits(number), useUnmergedTree = true).assertIsDisplayed()
+        ui.onNodeWithTag("callCourier").assertHasClickAction().assertHeightIsAtLeast(48.dp).performClick()
+        ui.runOnIdle { assertEquals(1, taps) }
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
 class CarrierGridTest {
     @get:Rule val ui = createComposeRule()
 

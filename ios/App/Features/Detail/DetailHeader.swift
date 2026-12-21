@@ -158,7 +158,7 @@ struct DetailHeader: View {
 }
 
 /// Termin dostawy paczki w drodze: duża data i przebieg trasy.
-struct DeliverySummaryCard: View {
+struct DeliverySummary: View {
     @Environment(\.motionEnabled) private var motionEnabled
     let caption: String
     let value: String
@@ -181,9 +181,6 @@ struct DeliverySummaryCard: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .dsCard()
         .accessibilityElement(children: .combine)
     }
 }

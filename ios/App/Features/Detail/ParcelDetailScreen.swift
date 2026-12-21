@@ -219,22 +219,18 @@ struct ParcelDetailScreen: View {
                 carrierSiteNote(detail)
             }
             if let caption = detail.summaryCaption, let value = detail.summaryValue {
-                DeliverySummaryCard(caption: caption, value: value, routeText: routeText(detail))
-            }
-            if let number = courierNumber {
-                Button {
-                    callCourier(number)
-                } label: {
-                    VStack(spacing: 4) {
-                        Label(L("Zadzwoń do kuriera"), systemImage: "phone.fill")
-                        Text(verbatim: PhoneNumber.formatted(number))
-                            .font(DSFont.metaMono)
-                            .parcelIdentifier(number)
+                VStack(alignment: .leading, spacing: 0) {
+                    DeliverySummary(caption: caption, value: value, routeText: routeText(detail))
+                        .padding(16)
+                    if let number = courierNumber {
+                        Divider().padding(.horizontal, 16)
+                        courierAction(number)
                     }
                 }
-                .buttonStyle(DSButtonStyle(kind: .primary, height: 50))
-                .accessibilityIdentifier("callCourier")
-                .disabled(store.isDemo)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .dsCard()
+            } else if let number = courierNumber {
+                courierAction(number)
             }
             if hasPickupCard(detail) {
                 PickupCard(detail: detail, markChangeCount: $markChangeCount)
@@ -242,6 +238,37 @@ struct ParcelDetailScreen: View {
             }
             StageTrack(status: detail.status, direction: detail.direction)
         }
+    }
+
+    private func courierAction(_ number: String) -> some View {
+        let title = Text(L("Zadzwoń do kuriera")).font(DSFont.secondaryStrong)
+        let digits = Text(verbatim: PhoneNumber.formatted(number))
+            .font(DSFont.secondary.monospacedDigit())
+            .foregroundStyle(DS.text2)
+            .parcelIdentifier(number)
+        return Button {
+            callCourier(number)
+        } label: {
+            HStack(spacing: 8) {
+                Image(systemName: "phone")
+                    .accessibilityHidden(true)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 0) {
+                        title.fixedSize()
+                        Spacer(minLength: 12)
+                        digits.fixedSize()
+                    }
+                    VStack(alignment: .leading, spacing: 4) {
+                        title
+                        digits
+                    }
+                }
+            }
+            .padding(.vertical, 8)
+        }
+        .buttonStyle(InlineParcelMarkStyle(grouped: true))
+        .accessibilityIdentifier("callCourier")
+        .disabled(store.isDemo)
     }
 
     private func hasPickupCard(_ detail: ParcelDetailModel) -> Bool {
