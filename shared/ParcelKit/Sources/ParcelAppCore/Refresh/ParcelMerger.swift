@@ -328,12 +328,35 @@ public enum ParcelMerger {
         result.deliveredAt = fresh.deliveredAt ?? (fresh.status == .delivered ? old.deliveredAt : nil)
         if fresh.events.isEmpty {
             result.events = old.events
+        } else if fresh.carrier == .gls {
+            restoreGLSScans(in: &result, from: old)
         }
         // Gdy status się zmienił, a przewoźnik nie podał daty zmiany, stara data wprowadzałaby w błąd.
         if fresh.statusChangedAt == nil, fresh.status == old.status {
             result.statusChangedAt = old.statusChangedAt
         }
         return result
+    }
+
+    /// Skrócona historia GLS może zawierać tylko rejestrację i bieżący status.
+    /// Wspólny początek chroni przed dołączeniem skanów po ponownym użyciu numeru.
+    private static func restoreGLSScans(in parcel: inout Parcel, from old: Parcel) {
+        guard let first = parcel.events.last(where: { $0.date != nil }), let start = first.date,
+              let end = parcel.events.first?.date, start < end,
+              let previous = old.events.last(where: { $0.date != nil }), previous.date == start,
+              previous.title == first.title || (first.code != nil && previous.code == first.code) else { return }
+        let dates = Set(parcel.events.compactMap(\.date))
+        let missing = old.events.filter { event in
+            guard let date = event.date else { return false }
+            return start < date && date < end && !dates.contains(date)
+        }
+        guard !missing.isEmpty else { return }
+        parcel.events += missing
+        parcel.events.sort { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }
+        if let shipped = old.shippedAt, let current = parcel.shippedAt, shipped < current,
+           missing.contains(where: { $0.date == shipped }) {
+            parcel.shippedAt = shipped
+        }
     }
 
     /// Świeży zapis paczki z udostępnienia: zostają dane, które zna tylko osoba udostępniająca (kod, termin),

@@ -18,6 +18,23 @@ import ParcelKit
         return parcel
     }
 
+    @Test func glsKeepsStatusesSeenBetweenOrderAndDeliveryWithoutInferringDispatch() throws {
+        let ordered = TrackingEvent(date: testNow.addingTimeInterval(-3600), code: "ORDERED",
+                                    title: "Zamówienie złożone", status: .created)
+        let moving = TrackingEvent(date: testNow.addingTimeInterval(-1800), code: "IN_TRANSIT",
+                                   title: "W drodze", status: .inTransit)
+        let delivered = TrackingEvent(date: testNow, code: "DELIVERED", title: "Doręczona", status: .delivered)
+        var old = allegroParcel(.gls, "123", .inTransit, raw: "IN_TRANSIT")
+        old.events = [moving, ordered]
+        var fresh = allegroParcel(.gls, "123", .delivered, raw: "DELIVERED")
+        fresh.events = [delivered, ordered]
+        let account = AccountFetch(accountID: "allegro-1", carrier: .allegro, parcels: [fresh])
+        let result = ParcelMerger.merge(existing: [track(old, accounts: ["allegro-1"])], accounts: [account], now: testNow)
+        let tracked = try #require(result.parcels.first)
+        #expect(tracked.parcel.events == [delivered, moving, ordered])
+        #expect(tracked.parcel.shippedAt == nil)
+    }
+
     @Test func carrierAccountWinsAndGetsTheItemName() {
         let inpost = AccountFetch(accountID: "inpost-1", carrier: .inpost,
                                   parcels: [makeParcel(.inpost, "620000000000000000000011", .readyForPickup, raw: "READY_TO_PICKUP")])
