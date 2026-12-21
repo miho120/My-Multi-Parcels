@@ -449,62 +449,61 @@ struct ParcelDetailScreen: View {
         .dsCard()
     }
 
-    private var optionLayout: AnyLayout {
-        typeSize >= .xxLarge
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
-            : AnyLayout(HStackLayout(spacing: 12))
-    }
-
-    private func notificationRow(_ detail: ParcelDetailModel) -> some View {
-        optionLayout {
-            Label(L("Powiadomienia"), systemImage: detail.notificationsEffective ? "bell" : "bell.slash")
-                .labelStyle(DSRowLabelStyle())
-                .font(DSFont.body)
-                .accessibilityHidden(true)
-            if typeSize < .xxLarge { Spacer() }
-            Picker(L("Powiadomienia"), selection: notificationBinding(detail)) {
-                Text(L("Jak dla numeru")).tag(NotificationMode.inherit)
-                Text(L("Włączone")).tag(NotificationMode.on)
-                Text(L("Wyłączone")).tag(NotificationMode.off)
-            }
+    /// Długi alias profilu albo tłumaczenie może nie zmieścić się obok etykiety
+    /// również przy zwykłym rozmiarze pisma.
+    private func optionRow<Control: View>(_ title: String, symbol: String,
+                                          @ViewBuilder control: () -> Control) -> some View {
+        let label = Label(title, systemImage: symbol)
+            .labelStyle(DSRowLabelStyle())
+            .font(DSFont.body)
+            .accessibilityHidden(true)
+        let menu = control()
             .labelsHidden()
             .pickerStyle(.menu)
             .tint(DS.text2)
-            .fixedSize(horizontal: typeSize < .xxLarge, vertical: true)
-            .accessibilityLabel(Text(L("Powiadomienia")))
+            .accessibilityLabel(Text(title))
+        return ViewThatFits(in: .horizontal) {
+            if typeSize < .xxLarge {
+                HStack(spacing: 0) {
+                    label
+                    Spacer(minLength: 12)
+                    menu
+                }
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                label
+                menu.fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.vertical, 10)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.vertical, typeSize >= .xxLarge ? 10 : 0)
+        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         .padding(.leading, 16)
         .padding(.trailing, 6)
         .frame(minHeight: 48)
     }
 
+    private func notificationRow(_ detail: ParcelDetailModel) -> some View {
+        let title = L("Powiadomienia")
+        return optionRow(title, symbol: detail.notificationsEffective ? "bell" : "bell.slash") {
+            Picker(title, selection: notificationBinding(detail)) {
+                Text(L("Jak dla numeru")).tag(NotificationMode.inherit)
+                Text(L("Włączone")).tag(NotificationMode.on)
+                Text(L("Wyłączone")).tag(NotificationMode.off)
+            }
+        }
+    }
+
     /// Paczkę dodaną ręcznie można przypisać do jednego z numerów (etykieta i powiadomienia tego numeru).
     private func profileRow(_ detail: ParcelDetailModel) -> some View {
-        optionLayout {
-            Label(L("Numer telefonu"), systemImage: "phone")
-                .labelStyle(DSRowLabelStyle())
-                .font(DSFont.body)
-                .accessibilityHidden(true)
-            if typeSize < .xxLarge { Spacer() }
-            Picker(L("Numer telefonu"), selection: profileBinding(detail)) {
+        let title = L("Numer telefonu")
+        return optionRow(title, symbol: "phone") {
+            Picker(title, selection: profileBinding(detail)) {
                 Text(L("Bez przypisania")).tag("")
                 ForEach(store.profiles) { profile in
                     Text(profile.displayName).tag(profile.id)
                 }
             }
-            .labelsHidden()
-            .pickerStyle(.menu)
-            .tint(DS.text2)
-            .fixedSize(horizontal: typeSize < .xxLarge, vertical: true)
-            .accessibilityLabel(Text(L("Numer telefonu")))
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.vertical, typeSize >= .xxLarge ? 10 : 0)
-        .padding(.leading, 16)
-        .padding(.trailing, 6)
-        .frame(minHeight: 48)
     }
 
     private func profileBinding(_ detail: ParcelDetailModel) -> Binding<String> {

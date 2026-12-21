@@ -151,6 +151,7 @@ final class DemoDirector {
             profile.alias = "Biuro obsługi klienta i przyjmowania przesyłek dla całego zespołu w Warszawie"
             try? store.updateProfile(profile)
             open(incoming.first { $0.isManual && store.manualParcel($0.id)?.profileID == profile.id })
+            router.demoPresentation = "detail-wide"
         #endif
         case "detail-pickup":
             open(readyParcel)

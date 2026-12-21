@@ -53,11 +53,11 @@ final class AccountLogoutTests: XCTestCase {
     }
 }
 
-/// Zakładki i filtry znikają razem z paczkami. Przy powolnym powrocie
-/// do początku listy wyszukiwarka powinna zostać na swoim miejscu.
+/// Gesty listy paczek i przewijanie szczegółów otwartej przesyłki.
 final class ParcelScrollTests: XCTestCase {
-    @MainActor func testDetailStaysInPlaceHorizontallyDuringPullAndScroll() throws {
-        checkDetailScroll(screen: "detail")
+    @MainActor func testDetailStaysInPlaceHorizontallyDuringPullAndScroll() {
+        // Na iPadzie panel listy może leżeć nad szczegółami i przejąć gest.
+        checkDetailScroll(screen: UIDevice.current.userInterfaceIdiom == .pad ? "detail-wide" : "detail")
     }
 
     @MainActor func testLongProfileDoesNotWidenManualParcelDetails() {
@@ -72,18 +72,21 @@ final class ParcelScrollTests: XCTestCase {
         defer { app.terminate() }
         let detail = app.scrollViews.matching(NSPredicate(format: "identifier BEGINSWITH 'detailScroll-'")).firstMatch
         XCTAssertTrue(detail.waitForExistence(timeout: 20))
-        if screen == "detail" {
+        if screen != "detail-long-profile" {
             let copy = app.buttons.matching(NSPredicate(format: "label == %@", "Kopiuj kod")).firstMatch
             XCTAssertTrue(copy.waitForExistence(timeout: 10))
         }
-        let origin = detail.coordinate(withNormalizedOffset: CGVector(dx: 0.34, dy: 0.22))
+        let origin = detail.coordinate(withNormalizedOffset: CGVector(dx: 0.34, dy: 0.24))
         let distance = min(detail.frame.width * 0.4, 160)
         // Pociągnięcie po skosie, potem przewinięcie w górę z przeciwną składową poziomą.
         let end = origin.withOffset(CGVector(dx: distance, dy: 210))
         origin.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.2)
         print("SCROLL \(screen) pull \(detail.identifier)")
         XCTAssertEqual(detail.identifier, "detailScroll-false-true-false")
-        end.press(forDuration: 0.05, thenDragTo: origin, withVelocity: .slow, thenHoldForDuration: 0.2)
+        // Drugi gest również zaczynamy w nagłówku, poza interaktywną mapą trasy.
+        let start = detail.coordinate(withNormalizedOffset: CGVector(dx: 0.65, dy: 0.25))
+        start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: -100, dy: -140)),
+                    withVelocity: .slow, thenHoldForDuration: 0.2)
         print("SCROLL \(screen) drag \(detail.identifier)")
         XCTAssertEqual(detail.identifier, "detailScroll-false-true-true")
     }
