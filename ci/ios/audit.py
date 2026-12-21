@@ -115,7 +115,7 @@ def summary(result, device, suite=TEST):
                         "--output-path", result.with_suffix(".attachments")], check=True)
     expected, title = {
         TEST: (7, "Audyt dostępności"),
-        "ParcelScrollTests": (3, "Przewijanie listy i szczegółów paczki oraz Multiskrytka"),
+        "ParcelScrollTests": (4, "Przewijanie listy i szczegółów paczki oraz Multiskrytka"),
         "AccountLogoutTests": (1, "Wylogowanie konta GLS po błędzie synchronizacji"),
     }[suite]
     pending = max(0, expected - passed - failed)

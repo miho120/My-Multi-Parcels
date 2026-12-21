@@ -57,24 +57,34 @@ final class AccountLogoutTests: XCTestCase {
 /// do początku listy wyszukiwarka powinna zostać na swoim miejscu.
 final class ParcelScrollTests: XCTestCase {
     @MainActor func testDetailStaysInPlaceHorizontallyDuringPullAndScroll() throws {
+        checkDetailScroll(screen: "detail")
+    }
+
+    @MainActor func testLongProfileDoesNotWidenManualParcelDetails() {
+        checkDetailScroll(screen: "detail-long-profile")
+    }
+
+    @MainActor private func checkDetailScroll(screen: String) {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-demo", "1", "-lang", "pl", "-screen", "detail", "-auditDetailScroll"]
+        app.launchArguments = ["-demo", "1", "-lang", "pl", "-screen", screen, "-auditDetailScroll"]
         app.launch()
         defer { app.terminate() }
         let detail = app.scrollViews.matching(NSPredicate(format: "identifier BEGINSWITH 'detailScroll-'")).firstMatch
         XCTAssertTrue(detail.waitForExistence(timeout: 20))
-        let copy = app.buttons.matching(NSPredicate(format: "label == %@", "Kopiuj kod")).firstMatch
-        XCTAssertTrue(copy.waitForExistence(timeout: 10))
-        let origin = detail.coordinate(withNormalizedOffset: CGVector(dx: 0.34, dy: 0.33))
+        if screen == "detail" {
+            let copy = app.buttons.matching(NSPredicate(format: "label == %@", "Kopiuj kod")).firstMatch
+            XCTAssertTrue(copy.waitForExistence(timeout: 10))
+        }
+        let origin = detail.coordinate(withNormalizedOffset: CGVector(dx: 0.34, dy: 0.22))
         let distance = min(detail.frame.width * 0.4, 160)
         // Pociągnięcie po skosie, potem przewinięcie w górę z przeciwną składową poziomą.
         let end = origin.withOffset(CGVector(dx: distance, dy: 210))
         origin.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.2)
-        print("SCROLL pull \(detail.identifier)")
+        print("SCROLL \(screen) pull \(detail.identifier)")
         XCTAssertEqual(detail.identifier, "detailScroll-false-true-false")
         end.press(forDuration: 0.05, thenDragTo: origin, withVelocity: .slow, thenHoldForDuration: 0.2)
-        print("SCROLL drag \(detail.identifier)")
+        print("SCROLL \(screen) drag \(detail.identifier)")
         XCTAssertEqual(detail.identifier, "detailScroll-false-true-true")
     }
 
