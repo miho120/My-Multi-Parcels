@@ -666,6 +666,8 @@ Najpierw poproś o kod SMS
 Request an SMS code first
 Najważniejsza paczka
 Most important parcel
+Napisz SMS do kuriera
+Text courier
 Nawiguj
 Directions
 Nawiguj w aplikacji

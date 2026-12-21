@@ -55,28 +55,39 @@ class RuntimeTest {
         assertTrue(snapshot.allowsReminder(alert))
     }
 
-    @Test fun dialerUsesOnlyConfirmedCurrentPhoneAndNeverStartsACall() {
+    @Test fun courierContactOpensDialerOrBlankMessageOnlyForTheCurrentNumber() {
         val number = "+48600100200"
         val row = JSONObject().put("id", "dpd:1").put("courierDialNumber", number)
         val snapshot = JSONObject().put("parcels", org.json.JSONArray().put(row))
-        val intent = requireNotNull(snapshot.courierDialIntent("dpd:1", number))
+        val intent = requireNotNull(snapshot.courierIntent("dpd:1", number, CourierAction.Call))
         assertEquals(Intent.ACTION_DIAL, intent.action)
         assertEquals("tel", intent.data?.scheme)
         assertEquals(number, intent.data?.schemeSpecificPart)
-        assertNull(snapshot.courierDialIntent("dpd:2", number))
-        assertNull(snapshot.courierDialIntent("dpd:1", "+48600100300"))
-        assertNull(snapshot.put("demo", true).courierDialIntent("dpd:1", number))
+        val sms = requireNotNull(snapshot.courierIntent("dpd:1", number, CourierAction.Sms))
+        assertEquals(Intent.ACTION_SENDTO, sms.action)
+        assertEquals("smsto", sms.data?.scheme)
+        assertEquals(number, sms.data?.schemeSpecificPart)
+        assertEquals("smsto:$number", sms.dataString)
+        assertNull(sms.extras)
+        assertEquals(CourierAction.Call, CourierRequest("dpd:1").action)
+        fun rejected(id: String = "dpd:1", confirmed: String = number) {
+            for (action in CourierAction.entries) assertNull(snapshot.courierIntent(id, confirmed, action))
+        }
+        rejected(id = "dpd:2")
+        rejected(confirmed = "+48600100300")
+        snapshot.put("demo", true)
+        rejected()
         snapshot.put("demo", false)
         row.put("isPickupPending", true)
-        assertNull(snapshot.courierDialIntent("dpd:1", number))
+        rejected()
         row.put("isPickupPending", false)
         val regional = "+48911234567"
         row.put("courierDialNumber", regional)
-        assertEquals(regional, snapshot.courierDialIntent("dpd:1", regional)?.data?.schemeSpecificPart)
+        assertEquals(regional, snapshot.courierIntent("dpd:1", regional, CourierAction.Call)?.data?.schemeSpecificPart)
         for (invalid in listOf("", "112", "*123#", "$number;45", "$number,123", "tel:$number",
             "+48700123456", "+48709123456", "+48555555555", "+48123123456")) {
             row.put("courierDialNumber", invalid)
-            assertNull(snapshot.courierDialIntent("dpd:1", invalid))
+            rejected(confirmed = invalid)
         }
     }
 

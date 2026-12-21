@@ -666,6 +666,8 @@ Najpierw poproś o kod SMS
 Bed først om en SMS-kode
 Najważniejsza paczka
 Den vigtigste pakke
+Napisz SMS do kuriera
+Skriv en sms til buddet
 Nawiguj
 Vis vej
 Nawiguj w aplikacji

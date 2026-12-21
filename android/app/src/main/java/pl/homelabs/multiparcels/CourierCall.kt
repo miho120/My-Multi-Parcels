@@ -21,24 +21,45 @@ internal fun JSONObject.dialNumber(): String? = optString("courierDialNumber").t
     !optBoolean("isPickupPending") && canonical.matches(it) && !it.startsWith("+4870") && it.drop(3).toSet().size > 1
 }
 
-internal fun JSONObject.courierDialIntent(id: String, confirmed: String): Intent? {
+internal enum class CourierAction { Call, Sms }
+internal data class CourierRequest(val id: String, val action: CourierAction = CourierAction.Call)
+
+internal fun JSONObject.courierIntent(id: String, confirmed: String, action: CourierAction): Intent? {
     if (optBoolean("demo") || id.isBlank()) return null
     val current = objects("parcels").firstOrNull { it.optString("id") == id }?.dialNumber()
     if (current == null || current != confirmed) return null
-    return Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", current, null))
+    return when (action) {
+        CourierAction.Call -> Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", current, null))
+        CourierAction.Sms -> Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:$current"))
+    }
 }
 
 @Composable
-internal fun CourierCallPrompt(vm: ParcelViewModel, id: String, number: String, title: String) {
+internal fun CourierContactPrompt(vm: ParcelViewModel, request: CourierRequest, number: String, title: String) {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    var checking by remember { mutableStateOf(false) }
-    var copyOnly by remember(number) { mutableStateOf(false) }
-    val close = { vm.courierRequestID = null }
-    val label = if (copyOnly) t("Kopiuj", "Copy") else t("Zadzwoń do kuriera", "Call courier")
+    val originalNumber = remember(request) { number }
+    if (number != originalNumber) {
+        LaunchedEffect(request) {
+            if (vm.courierRequest == request) {
+                vm.courierRequest = null
+                vm.message(t("Numer kuriera jest już niedostępny.", "The courier’s number is no longer available."))
+            }
+        }
+        return
+    }
+    var checking by remember(request) { mutableStateOf(false) }
+    var copyOnly by remember(request, number) { mutableStateOf(false) }
+    val close = { vm.courierRequest = null }
+    val label = when {
+        copyOnly -> t("Kopiuj", "Copy")
+        request.action == CourierAction.Sms -> t("Napisz SMS do kuriera", "Text courier")
+        else -> t("Zadzwoń do kuriera", "Call courier")
+    }
     AlertDialog(
         onDismissRequest = close,
-        title = { Text(if (copyOnly) t("Telefon kuriera", "Courier’s phone") else t("Zadzwonić do kuriera?", "Call the courier?")) },
+        title = { Text(if (copyOnly || request.action == CourierAction.Sms) t("Telefon kuriera", "Courier’s phone")
+            else t("Zadzwonić do kuriera?", "Call the courier?")) },
         text = {
             Column {
                 Text(title, maxLines = 2)
@@ -49,12 +70,12 @@ internal fun CourierCallPrompt(vm: ParcelViewModel, id: String, number: String, 
             TextButton(modifier = Modifier.testTag("confirmCourier"), enabled = !checking, onClick = {
                 checking = true
                 // Re-evaluate the date and delivery state after any queued refresh. Never use
-                // the notification payload, and never dial a new driver's number silently.
+                // the notification payload, and never contact a different driver silently.
                 vm.send("snapshot", failed = { checking = false; vm.message(it) }) {
                     checking = false
-                    if (vm.locked || vm.onboarding || vm.courierRequestID != id || vm.selected != id ||
+                    if (vm.locked || vm.onboarding || vm.courierRequest != request || vm.selected != request.id ||
                         vm.tab != 0 || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@send
-                    val intent = vm.app.data.value.courierDialIntent(id, number)
+                    val intent = vm.app.data.value.courierIntent(request.id, number, request.action)
                     when {
                         intent == null -> {
                             close()

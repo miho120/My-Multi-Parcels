@@ -666,6 +666,8 @@ Najpierw poproś o kod SMS
 Pyydä ensin SMS-koodi
 Najważniejsza paczka
 Tärkein paketti
+Napisz SMS do kuriera
+Kirjoita tekstiviesti kuriirille
 Nawiguj
 Reittiohjeet
 Nawiguj w aplikacji

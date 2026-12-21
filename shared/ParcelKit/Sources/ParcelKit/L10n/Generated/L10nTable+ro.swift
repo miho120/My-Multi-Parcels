@@ -666,6 +666,8 @@ Najpierw poproś o kod SMS
 Cereți mai întâi un cod SMS
 Najważniejsza paczka
 Cel mai important colet
+Napisz SMS do kuriera
+Scrie-i un SMS curierului
 Nawiguj
 Navigați
 Nawiguj w aplikacji

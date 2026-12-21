@@ -666,6 +666,8 @@ Najpierw poproś o kod SMS
 Primero pide un código SMS
 Najważniejsza paczka
 El paquete más importante
+Napisz SMS do kuriera
+Escribir un SMS al repartidor
 Nawiguj
 Ruta
 Nawiguj w aplikacji

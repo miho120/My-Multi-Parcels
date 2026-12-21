@@ -666,6 +666,8 @@ Najpierw poproś o kod SMS
 Richiedi prima il codice SMS
 Najważniejsza paczka
 Il pacco più importante
+Napisz SMS do kuriera
+Scrivi un SMS al corriere
 Nawiguj
 Indicazioni
 Nawiguj w aplikacji

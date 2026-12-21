@@ -53,9 +53,53 @@ final class AccountLogoutTests: XCTestCase {
     }
 }
 
-/// Zakładki i filtry znikają razem z paczkami. Przy powolnym powrocie
-/// do początku listy wyszukiwarka powinna zostać na swoim miejscu.
+/// Gesty listy paczek i przewijanie szczegółów otwartej przesyłki.
 final class ParcelScrollTests: XCTestCase {
+    @MainActor func testDetailStaysInPlaceHorizontallyDuringPullAndScroll() {
+        // Na iPadzie panel listy może leżeć nad szczegółami i przejąć gest.
+        checkDetailScroll(screen: UIDevice.current.userInterfaceIdiom == .pad ? "detail-wide" : "detail")
+    }
+
+    @MainActor func testLongProfileDoesNotWidenManualParcelDetails() {
+        checkDetailScroll(screen: "detail-long-profile")
+    }
+
+    @MainActor private func checkDetailScroll(screen: String) {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-demo", "1", "-lang", "pl", "-screen", screen, "-auditDetailScroll"]
+        app.launch()
+        defer { app.terminate() }
+        let detail = app.scrollViews.matching(NSPredicate(format: "identifier BEGINSWITH 'detailScroll-'")).firstMatch
+        XCTAssertTrue(detail.waitForExistence(timeout: 20))
+        if screen != "detail-long-profile" {
+            let copy = app.buttons.matching(NSPredicate(format: "label == %@", "Kopiuj kod")).firstMatch
+            XCTAssertTrue(copy.waitForExistence(timeout: 10))
+        }
+        let origin = detail.coordinate(withNormalizedOffset: CGVector(dx: 0.34, dy: 0.24))
+        let distance = min(detail.frame.width * 0.4, 160)
+        let right = origin.withOffset(CGVector(dx: distance, dy: 0))
+        right.press(forDuration: 0.05, thenDragTo: origin, withVelocity: .slow, thenHoldForDuration: 0.2)
+        // Na iPhonie poziomy ruch w prawo cofa do listy także ze środka ekranu.
+        // Przesunięcie w prawo sprawdzamy tam przy pociągnięciu w dół.
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            origin.press(forDuration: 0.05, thenDragTo: right, withVelocity: .slow, thenHoldForDuration: 0.2)
+        }
+        print("SCROLL \(screen) horizontal \(detail.identifier)")
+        XCTAssertEqual(detail.identifier, "detailScroll-false-false-false")
+        // Pociągnięcie po skosie, potem przewinięcie w górę z przeciwną składową poziomą.
+        let end = origin.withOffset(CGVector(dx: distance, dy: 210))
+        origin.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.2)
+        print("SCROLL \(screen) pull \(detail.identifier)")
+        XCTAssertEqual(detail.identifier, "detailScroll-false-true-false")
+        // Drugi gest również zaczynamy w nagłówku, poza interaktywną mapą trasy.
+        let start = detail.coordinate(withNormalizedOffset: CGVector(dx: 0.65, dy: 0.25))
+        start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: -100, dy: -140)),
+                    withVelocity: .slow, thenHoldForDuration: 0.2)
+        print("SCROLL \(screen) drag \(detail.identifier)")
+        XCTAssertEqual(detail.identifier, "detailScroll-false-true-true")
+    }
+
     @MainActor func testSharedCompartmentKeepsBothParcelsAccessible() {
         continueAfterFailure = false
         let app = XCUIApplication()

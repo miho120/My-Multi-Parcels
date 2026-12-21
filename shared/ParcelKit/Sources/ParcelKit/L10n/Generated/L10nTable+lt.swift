@@ -666,6 +666,8 @@ Najpierw poproś o kod SMS
 Pirmiausia paprašykite SMS kodo
 Najważniejsza paczka
 Svarbiausia siunta
+Napisz SMS do kuriera
+Rašyti SMS kurjeriui
 Nawiguj
 Naviguoti
 Nawiguj w aplikacji

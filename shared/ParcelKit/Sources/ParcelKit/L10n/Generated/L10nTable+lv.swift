@@ -666,6 +666,8 @@ Najpierw poproś o kod SMS
 Vispirms pieprasiet SMS kodu
 Najważniejsza paczka
 Svarīgākā paka
+Napisz SMS do kuriera
+Rakstīt SMS kurjeram
 Nawiguj
 Navigēt
 Nawiguj w aplikacji

@@ -345,14 +345,14 @@ class PickupTimeTest {
 class CourierCallRowTest {
     @get:Rule val ui = createComposeRule()
 
-    @Test fun narrowRowKeepsTheNumberReadableAndOneCallActionAtLargeFontSizes() {
+    @Test fun narrowRowKeepsTheNumberAndSeparateCallAndSmsActionsAtLargeFontSizes() {
         val number = "+48600100200"
-        var taps = 0
+        val taps = mutableListOf<CourierAction>()
         ui.setContent {
             ParcelTheme(dark = true) {
                 CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale = 1.8f)) {
                     Column(Modifier.width(280.dp)) {
-                        CourierCallRow(number) { taps++ }
+                        CourierContactRow(number) { taps += it }
                     }
                 }
             }
@@ -360,7 +360,9 @@ class CourierCallRowTest {
         ui.onNodeWithText(t("Zadzwoń do kuriera", "Call courier"), useUnmergedTree = true).assertIsDisplayed()
         ui.onNodeWithContentDescription(spokenDigits(number), useUnmergedTree = true).assertIsDisplayed()
         ui.onNodeWithTag("callCourier").assertHasClickAction().assertHeightIsAtLeast(48.dp).performClick()
-        ui.runOnIdle { assertEquals(1, taps) }
+        ui.onNodeWithTag("smsCourier").assertIsDisplayed().assertHasClickAction().assertHeightIsAtLeast(48.dp)
+            .performClick()
+        ui.runOnIdle { assertEquals(listOf(CourierAction.Call, CourierAction.Sms), taps) }
     }
 }
 

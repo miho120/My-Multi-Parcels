@@ -69,7 +69,7 @@ struct ParcelDetailScreen: View {
                    isPresented: Binding(get: { courierPrompt != nil }, set: { if !$0 { courierPrompt = nil } }),
                    presenting: courierPrompt) { prompt in
                 if !prompt.copyOnly {
-                    Button(L("Zadzwoń do kuriera")) { callCourier(prompt.number) }
+                    Button(L("Zadzwoń do kuriera")) { contactCourier(prompt.number, via: .phone) }
                 }
                 Button(L("Kopiuj")) {
                     if validateCourier(prompt.number) { AppClipboard.copy(prompt.number) }
@@ -92,15 +92,20 @@ struct ParcelDetailScreen: View {
 
     private func loaded(_ detail: ParcelDetailModel) -> some View {
         ScrollViewReader { proxy in
-            ScrollView {
+            ScrollView(.vertical) {
                 sections(detail)
                     .padding(.horizontal, DS.margin)
                     .padding(.top, 6)
                     .padding(.bottom, 28)
-                    // Na szerokim ekranie karty nie rozciągają się od krawędzi do krawędzi.
-                    .frame(maxWidth: usesTwoColumns ? 1040 : DSLayout.readableWidth)
-                    .frame(maxWidth: .infinity)
+                    // Karty mogą być węższe na iPadzie. Szerokość obszaru przewijania
+                    // wyznacza jednak okno, nawet gdy pojedynczy wiersz chce więcej miejsca.
+                    .frame(minWidth: 0, maxWidth: usesTwoColumns ? 1040 : DSLayout.readableWidth)
+                    .containerRelativeFrame(.horizontal)
             }
+            .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+            #if DEBUG && targetEnvironment(simulator)
+            .modifier(DetailScrollProbe())
+            #endif
             .onGeometryChange(for: CGFloat.self) { geometry in
                 geometry.size.width
             } action: { value in
@@ -246,28 +251,47 @@ struct ParcelDetailScreen: View {
             .font(DSFont.secondary.monospacedDigit())
             .foregroundStyle(DS.text2)
             .parcelIdentifier(number)
-        return Button {
-            callCourier(number)
-        } label: {
-            HStack(spacing: 8) {
-                Image(systemName: "phone")
-                    .accessibilityHidden(true)
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 0) {
-                        title.fixedSize()
-                        Spacer(minLength: 12)
-                        digits.fixedSize()
-                    }
-                    VStack(alignment: .leading, spacing: 4) {
-                        title
-                        digits
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(HStackLayout(spacing: 0))
+        return layout {
+            Button {
+                contactCourier(number, via: .phone)
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "phone").accessibilityHidden(true)
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 0) {
+                            title.fixedSize()
+                            Spacer(minLength: 12)
+                            digits.fixedSize()
+                        }
+                        VStack(alignment: .leading, spacing: 4) {
+                            title
+                            digits
+                        }
                     }
                 }
+                .padding(.vertical, 8)
             }
-            .padding(.vertical, 8)
+            .buttonStyle(InlineParcelMarkStyle(grouped: true))
+            .accessibilityIdentifier("callCourier")
+            Button {
+                contactCourier(number, via: .sms)
+            } label: {
+                Label {
+                    Text(verbatim: "SMS")
+                } icon: {
+                    Image(systemName: "message")
+                }
+                .padding(.vertical, 8)
+            }
+            .buttonStyle(InlineParcelMarkStyle())
+            .padding(.horizontal, 16)
+            .accessibilityLabel(Text(L("Napisz SMS do kuriera")))
+            .accessibilityIdentifier("smsCourier")
+            .layoutPriority(1)
         }
-        .buttonStyle(InlineParcelMarkStyle(grouped: true))
-        .accessibilityIdentifier("callCourier")
         .disabled(store.isDemo)
     }
 
@@ -293,10 +317,14 @@ struct ParcelDetailScreen: View {
             !showsRename && !showsRemoveConfirmation && shareTarget == nil && courierPrompt == nil
     }
 
+    private var canUseCourierContact: Bool {
+        !store.isDemo && phase == .active && !session.lock.isCovered && !session.isAuthenticating &&
+            router.tab == .parcels && router.parcelPath.last?.id == parcelID
+    }
+
     /// W trakcie wyświetlania pytania przewoźnik mógł zmienić numer albo potwierdzić doręczenie.
     private func validateCourier(_ number: String, copyingFact: Bool = false) -> Bool {
-        guard !store.isDemo, phase == .active, !session.lock.isCovered, !session.isAuthenticating,
-              router.tab == .parcels, router.parcelPath.last?.id == parcelID else { return false }
+        guard canUseCourierContact else { return false }
         let current = copyingFact
             ? store.tracked(parcelID)?.courierDetailNumber(at: Date()).map(PhoneNumber.formatted)
             : courierNumber
@@ -307,9 +335,13 @@ struct ParcelDetailScreen: View {
         return true
     }
 
-    /// Po dotknięciu przycisku iOS prosi o potwierdzenie połączenia. Bez aplikacji Telefon można skopiować numer.
-    private func callCourier(_ number: String) {
-        guard validateCourier(number), let url = URL(string: "tel:\(number)") else { return }
+    /// Do aplikacji systemowej przekazujemy tylko sprawdzony numer. Treść wpisuje użytkownik.
+    private func contactCourier(_ number: String, via channel: CourierChannel) {
+        guard canUseCourierContact else { return }
+        guard let url = store.tracked(parcelID)?.courierURL(via: channel, expectedNumber: number, at: Date()) else {
+            session.notice = L("Numer kuriera jest już niedostępny.")
+            return
+        }
         openURL(url) { opened in
             if !opened, validateCourier(number) {
                 courierPrompt = CourierPrompt(number: number, copyOnly: true)
@@ -444,62 +476,61 @@ struct ParcelDetailScreen: View {
         .dsCard()
     }
 
-    private var optionLayout: AnyLayout {
-        typeSize >= .xxLarge
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
-            : AnyLayout(HStackLayout(spacing: 12))
-    }
-
-    private func notificationRow(_ detail: ParcelDetailModel) -> some View {
-        optionLayout {
-            Label(L("Powiadomienia"), systemImage: detail.notificationsEffective ? "bell" : "bell.slash")
-                .labelStyle(DSRowLabelStyle())
-                .font(DSFont.body)
-                .accessibilityHidden(true)
-            if typeSize < .xxLarge { Spacer() }
-            Picker(L("Powiadomienia"), selection: notificationBinding(detail)) {
-                Text(L("Jak dla numeru")).tag(NotificationMode.inherit)
-                Text(L("Włączone")).tag(NotificationMode.on)
-                Text(L("Wyłączone")).tag(NotificationMode.off)
-            }
+    /// Długi alias profilu albo tłumaczenie może nie zmieścić się obok etykiety
+    /// również przy zwykłym rozmiarze pisma.
+    private func optionRow<Control: View>(_ title: String, symbol: String,
+                                          @ViewBuilder control: () -> Control) -> some View {
+        let label = Label(title, systemImage: symbol)
+            .labelStyle(DSRowLabelStyle())
+            .font(DSFont.body)
+            .accessibilityHidden(true)
+        let menu = control()
             .labelsHidden()
             .pickerStyle(.menu)
             .tint(DS.text2)
-            .fixedSize(horizontal: typeSize < .xxLarge, vertical: true)
-            .accessibilityLabel(Text(L("Powiadomienia")))
+            .accessibilityLabel(Text(title))
+        return ViewThatFits(in: .horizontal) {
+            if typeSize < .xxLarge {
+                HStack(spacing: 0) {
+                    label
+                    Spacer(minLength: 12)
+                    menu
+                }
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                label
+                menu.fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.vertical, 10)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.vertical, typeSize >= .xxLarge ? 10 : 0)
+        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         .padding(.leading, 16)
         .padding(.trailing, 6)
         .frame(minHeight: 48)
     }
 
+    private func notificationRow(_ detail: ParcelDetailModel) -> some View {
+        let title = L("Powiadomienia")
+        return optionRow(title, symbol: detail.notificationsEffective ? "bell" : "bell.slash") {
+            Picker(title, selection: notificationBinding(detail)) {
+                Text(L("Jak dla numeru")).tag(NotificationMode.inherit)
+                Text(L("Włączone")).tag(NotificationMode.on)
+                Text(L("Wyłączone")).tag(NotificationMode.off)
+            }
+        }
+    }
+
     /// Paczkę dodaną ręcznie można przypisać do jednego z numerów (etykieta i powiadomienia tego numeru).
     private func profileRow(_ detail: ParcelDetailModel) -> some View {
-        optionLayout {
-            Label(L("Numer telefonu"), systemImage: "phone")
-                .labelStyle(DSRowLabelStyle())
-                .font(DSFont.body)
-                .accessibilityHidden(true)
-            if typeSize < .xxLarge { Spacer() }
-            Picker(L("Numer telefonu"), selection: profileBinding(detail)) {
+        let title = L("Numer telefonu")
+        return optionRow(title, symbol: "phone") {
+            Picker(title, selection: profileBinding(detail)) {
                 Text(L("Bez przypisania")).tag("")
                 ForEach(store.profiles) { profile in
                     Text(profile.displayName).tag(profile.id)
                 }
             }
-            .labelsHidden()
-            .pickerStyle(.menu)
-            .tint(DS.text2)
-            .fixedSize(horizontal: typeSize < .xxLarge, vertical: true)
-            .accessibilityLabel(Text(L("Numer telefonu")))
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.vertical, typeSize >= .xxLarge ? 10 : 0)
-        .padding(.leading, 16)
-        .padding(.trailing, 6)
-        .frame(minHeight: 48)
     }
 
     private func profileBinding(_ detail: ParcelDetailModel) -> Binding<String> {

@@ -80,10 +80,11 @@ internal fun ParcelDetails(vm: ParcelViewModel, parcel: JSONObject, close: () ->
     val context = LocalContext.current
     val page = parcel.optString("url")
     val courier = if (vm.demo || pending) null else parcel.dialNumber()
-    if (vm.courierRequestID == id) {
-        if (courier != null) CourierCallPrompt(vm, id, courier, parcel.optString("title"))
-        else LaunchedEffect(id) {
-            vm.courierRequestID = null
+    val request = vm.courierRequest
+    if (request?.id == id) {
+        if (courier != null) CourierContactPrompt(vm, request, courier, parcel.optString("title"))
+        else LaunchedEffect(request) {
+            vm.courierRequest = null
             vm.message(t("Numer kuriera jest już niedostępny.", "The courier’s number is no longer available."))
         }
     }
@@ -103,7 +104,7 @@ internal fun ParcelDetails(vm: ParcelViewModel, parcel: JSONObject, close: () ->
         LazyColumn(Modifier.fillMaxWidth(), contentPadding = PaddingValues(start = 18.dp, end = 18.dp, bottom = 40.dp)) {
             item("info") { DetailHeading(vm, parcel) }
             if (courier != null) item("courier") {
-                CourierCallRow(courier) { vm.courierRequestID = id }
+                CourierContactRow(courier) { action -> vm.courierRequest = CourierRequest(id, action) }
             }
             if (pending) item("pickupPending") { ParcelMarkAction(vm, parcel, ParcelMark.Collection) }
             if (!pending) item("summary") {
@@ -195,10 +196,36 @@ private fun SectionTitle(title: String) {
 }
 
 @Composable
-internal fun CourierCallRow(number: String, onClick: () -> Unit) {
+internal fun CourierContactRow(number: String, onAction: (CourierAction) -> Unit) {
+    val smsLabel = t("Napisz SMS do kuriera", "Text courier")
+    val sms: @Composable () -> Unit = {
+        TextButton(onClick = { onAction(CourierAction.Sms) },
+            modifier = Modifier.heightIn(min = 48.dp).testTag("smsCourier")) {
+            Icon(Icons.Default.Sms, null, Modifier.size(18.dp))
+            Spacer(Modifier.width(6.dp))
+            Text("SMS", Modifier.clearAndSetSemantics { contentDescription = smsLabel })
+        }
+    }
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (maxWidth < 300.dp || LocalDensity.current.fontScale > 1.3f) {
+            Column {
+                CourierCallRow(number, Modifier.fillMaxWidth()) { onAction(CourierAction.Call) }
+                sms()
+            }
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                CourierCallRow(number, Modifier.weight(1f)) { onAction(CourierAction.Call) }
+                sms()
+            }
+        }
+    }
+}
+
+@Composable
+private fun CourierCallRow(number: String, modifier: Modifier, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val digits = number.removePrefix("+48").chunked(3).joinToString(" ")
-    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+    Row(modifier.clip(RoundedCornerShape(12.dp))
         .clickable(role = Role.Button, onClick = onClick).testTag("callCourier")
         .heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

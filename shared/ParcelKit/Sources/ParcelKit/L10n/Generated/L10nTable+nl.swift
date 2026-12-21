@@ -666,6 +666,8 @@ Najpierw poproś o kod SMS
 Vraag eerst een sms-code aan
 Najważniejsza paczka
 Belangrijkste pakket
+Napisz SMS do kuriera
+Sms de bezorger
 Nawiguj
 Navigeer
 Nawiguj w aplikacji

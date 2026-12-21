@@ -666,6 +666,8 @@ Najpierw poproś o kod SMS
 Ζητήστε πρώτα κωδικό SMS
 Najważniejsza paczka
 Το σημαντικότερο δέμα
+Napisz SMS do kuriera
+Γράψτε SMS στον διανομέα
 Nawiguj
 Οδηγίες
 Nawiguj w aplikacji

@@ -666,6 +666,8 @@ Najpierw poproś o kod SMS
 Najprije zatražite SMS kôd
 Najważniejsza paczka
 Najvažniji paket
+Napisz SMS do kuriera
+Napiši SMS dostavljaču
 Nawiguj
 Navigiraj
 Nawiguj w aplikacji

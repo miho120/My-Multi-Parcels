@@ -21,6 +21,22 @@ import ParcelKit
                            canAutoTrack: true, now: now, calendar: testCalendar).facts.first { $0.id == "courierPhone" }
     }
 
+    @Test func courierLinksContainOnlyTheConfirmedCurrentNumber() {
+        let current = record(parcel())
+        let number = "+48600100234"
+        #expect(current.courierURL(via: .sms, expectedNumber: number, at: testNow)?.absoluteString == "sms:+48600100234")
+        #expect(current.courierURL(via: .phone, expectedNumber: number, at: testNow)?.absoluteString == "tel:+48600100234")
+        let changed = record(parcel("600 100 567"))
+        var delivered = parcel()
+        delivered.status = .delivered
+        for action in [CourierChannel.phone, .sms] {
+            #expect(changed.courierURL(via: action, expectedNumber: number, at: testNow) == nil)
+            #expect(record(delivered).courierURL(via: action, expectedNumber: number, at: testNow) == nil)
+            #expect(current.courierURL(via: action, expectedNumber: number, at: testNow.addingTimeInterval(86_400)) == nil)
+            #expect(current.courierURL(via: action, expectedNumber: number + "?body=test", at: testNow) == nil)
+        }
+    }
+
     @Test func detailsShowAnAssignedCourierBeforeOfferingCalls() throws {
         var p = parcel("+48 (600) 100-234")
         p.status = .inTransit
