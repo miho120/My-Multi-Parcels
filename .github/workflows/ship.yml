@@ -18,8 +18,11 @@ on:
         required: true
         type: string
       previous_build:
-        description: Numer zastępowanej kompilacji tej samej wersji
+        description: Numer zastępowanej kompilacji
         required: true
+        type: string
+      previous_version:
+        description: Wersja zastępowanej kompilacji, tylko przy zmianie numeru oczekującej wersji z automatycznym wydaniem
         type: string
 
 permissions:
@@ -52,6 +55,7 @@ jobs:
           VERSION: ${{ inputs.version }}
           BUILD: ${{ inputs.build }}
           PREVIOUS_BUILD: ${{ inputs.previous_build }}
+          PREVIOUS_VERSION: ${{ inputs.previous_version }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
@@ -62,6 +66,9 @@ jobs:
           REVIEW_PHONE: ${{ secrets.REVIEW_PHONE }}
         run: |
           options=()
+          if [[ -n "$PREVIOUS_VERSION" ]]; then
+            options+=(--previous-version "$PREVIOUS_VERSION")
+          fi
           if [[ "$MODE" == replace-and-submit ]]; then
             options+=(--apply)
           fi

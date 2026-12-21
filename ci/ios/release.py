@@ -346,7 +346,12 @@ def update_notes(number):
     root = Path(asc.ROOT)
     if release_history.installed_versions(root)["ios"] != number:
         raise StoreError("Wersja aktualizacji różni się od wersji projektu iOS.")
-    directory = root / release_history.CATALOG
+    return catalog_notes(number, check_export=True)
+
+
+def catalog_notes(number, *, check_export=False):
+    """Odtwórz teksty wygenerowane dla konkretnej wersji i języka App Store."""
+    directory = Path(asc.ROOT) / release_history.CATALOG
     separate = directory / f"{number}-ios.json"
     entry = release_history.read(separate if separate.is_file() else directory / f"{number}.json")
     if entry["version"] != number or "ios" not in entry["platforms"]:
@@ -354,18 +359,18 @@ def update_notes(number):
     notes = {}
     for language, locales in store.STORE_LOCALES.items():
         expected = "\n".join("- " + item for item in entry["notes"][language])
-        if store.text_file(language, "whats_new.txt") != expected:
+        if check_export and store.text_file(language, "whats_new.txt") != expected:
             raise StoreError(f"Zaktualizuj opis zmian {language} przed wydaniem {number}.")
         for locale in locales:
-            folder = EXPORT / "metadata" / locale
-            exported = metadata(folder, {"whatsNew": "release_notes"})["whatsNew"]
             localized = expected
             if locale == "en-US":
                 for british, american in store.AMERICAN.items():
                     localized = localized.replace(british, american)
-            if exported != localized:
-                raise StoreError(f"Eksport opisu zmian dla {locale} nie odpowiada historii wydania {number}.")
-            notes[locale] = exported
+            if check_export:
+                folder = EXPORT / "metadata" / locale
+                if metadata(folder, {"whatsNew": "release_notes"})["whatsNew"] != localized:
+                    raise StoreError(f"Eksport opisu zmian dla {locale} nie odpowiada historii wydania {number}.")
+            notes[locale] = localized
     return notes
 
 
@@ -397,7 +402,7 @@ def _note_rows(api, version):
     return result
 
 
-def check_notes(api, version, previous, notes):
+def check_notes(api, version, previous, notes, *, replaced_notes=None):
     """Sprawdź wszystkie teksty przed wycofaniem zgłoszenia i ponownie przed zapisem."""
     before = _note_rows(api, previous)
     rows = _note_rows(api, version)
@@ -409,15 +414,15 @@ def check_notes(api, version, previous, notes):
             raise StoreError(f"Brakuje opisu zmian dla {locale}.")
         text = row["attributes"].get("whatsNew")
         inherited = before.get(locale, {}).get("attributes", {}).get("whatsNew")
-        if text in (None, "", notes[locale], inherited):
+        if text in (None, "", notes[locale], inherited, (replaced_notes or {}).get(locale)):
             continue
         if not isinstance(text, str) or sha256(text.encode("utf-8")).hexdigest() != known.get(locale):
             raise StoreError(f"Zachowano ręczny opis zmian dla {locale}.")
     return rows
 
 
-def write_notes(api, version, previous, notes, report):
-    rows = check_notes(api, version, previous, notes)
+def write_notes(api, version, previous, notes, report, *, replaced_notes=None):
+    rows = check_notes(api, version, previous, notes, replaced_notes=replaced_notes)
     for locale, row in rows.items():
         if row["attributes"].get("whatsNew") != notes[locale]:
             api.patch(row, {"whatsNew": notes[locale]})
@@ -427,14 +432,14 @@ def write_notes(api, version, previous, notes, report):
     report.info(f"Potwierdzono opisy zmian w {len(saved)} lokalizacjach.")
 
 
-def prepare_update(api, app, number, build, report):
+def prepare_update(api, app, number, build, report, *, replaced_notes=None):
     if not re.fullmatch(r"[0-9]+", build):
         raise StoreError("Nieprawidłowy numer kompilacji.")
     notes = update_notes(number)
     version, previous = version_for_update(api, app, number)
     report.info(f"iOS {number} - {version['attributes']['appVersionState']}")
     attach(api, app, version, build, report)
-    write_notes(api, version, previous, notes, report)
+    write_notes(api, version, previous, notes, report, replaced_notes=replaced_notes)
     review(api, app, version, report, previous)
     if report.errors:
         return 1

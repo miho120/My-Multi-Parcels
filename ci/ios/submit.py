@@ -53,9 +53,10 @@ class Selection:
             raise StoreError(f"Brak gotowego, niewysłanego szkicu iOS. Stan wersji {self.state}.")
 
 
-def target_version(api, app, number):
+def target_version(api, app, number, *, previous_version=None):
     versions = api.list(path(app) + "/appStoreVersions", {"filter[platform]": "IOS"})
-    matches = [v for v in versions if v["attributes"]["versionString"] == number]
+    allowed = {number, previous_version} if previous_version else {number}
+    matches = [v for v in versions if v["attributes"]["versionString"] in allowed]
     if len(matches) != 1 or any(v["attributes"]["appVersionState"] not in
                                {"READY_FOR_DISTRIBUTION", "REPLACED_WITH_NEW_VERSION"}
                                for v in versions if v not in matches):
