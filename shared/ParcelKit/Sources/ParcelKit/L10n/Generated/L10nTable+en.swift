@@ -1080,6 +1080,8 @@ Podsumowanie i najbliższe paczki
 Summary and upcoming parcels
 Podłącz iPhone’a do samochodu z CarPlay.
 Connect your iPhone to a car with CarPlay.
+Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.
+Only reveal keys when no one else can see your screen.
 Pokazuj na liście
 Show in list
 Pokazuj odbiorcę paczki
@@ -1516,6 +1518,8 @@ U odbiorcy
 With recipient
 UPS, FedEx i inni przewoźnicy bez logowania: dodaj paczkę ręcznie po numerze przesyłki w zakładce „Paczki”.
 UPS, FedEx and other carriers without login: add a parcel manually by tracking number in the “Parcels” tab.
+Udostępnij aplikację
+Share this app
 Udostępnij paczkę
 Share parcel
 Udostępnij plik konfiguracji

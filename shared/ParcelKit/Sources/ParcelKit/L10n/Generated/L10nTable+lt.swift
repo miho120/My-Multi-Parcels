@@ -1080,6 +1080,8 @@ Podsumowanie i najbliższe paczki
 Suvestinė ir artimiausios siuntos
 Podłącz iPhone’a do samochodu z CarPlay.
 Prijunkite „iPhone“ prie automobilio su „CarPlay“.
+Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.
+Rodykite raktus tik tada, kai niekas kitas nemato jūsų ekrano.
 Pokazuj na liście
 Rodyti sąraše
 Pokazuj odbiorcę paczki
@@ -1516,6 +1518,8 @@ U odbiorcy
 Pas gavėją
 UPS, FedEx i inni przewoźnicy bez logowania: dodaj paczkę ręcznie po numerze przesyłki w zakładce „Paczki”.
 „UPS“, „FedEx“ ir kiti vežėjai be prisijungimo: siuntą pridėkite rankiniu būdu pagal siuntos numerį skirtuke „Siuntos“.
+Udostępnij aplikację
+Bendrinti programėlę
 Udostępnij paczkę
 Bendrinti siuntą
 Udostępnij plik konfiguracji

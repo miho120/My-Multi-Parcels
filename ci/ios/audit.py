@@ -114,7 +114,7 @@ def summary(result, device, suite=TEST):
         subprocess.run(["xcrun", "xcresulttool", "export", "attachments", "--path", result,
                         "--output-path", result.with_suffix(".attachments")], check=True)
     expected, title = {
-        TEST: (7, "Audyt dostępności"),
+        TEST: (8, "Audyt dostępności i prywatności kluczy API"),
         "ParcelScrollTests": (4, "Przewijanie listy i szczegółów paczki oraz Multiskrytka"),
         "AccountLogoutTests": (1, "Wylogowanie konta GLS po błędzie synchronizacji"),
     }[suite]

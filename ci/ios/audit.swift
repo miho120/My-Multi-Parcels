@@ -208,6 +208,47 @@ final class AccessibilityAuditTests: XCTestCase {
     @MainActor func testOnboarding() throws { try audit("onboarding-places", "Odbierz paczkę po drodze") }
     @MainActor func testPaywall() throws { try audit("paywall", "Kilka numerów, jedna lista") }
 
+    @MainActor func testAPIKeyVisibilityPreservesEditingAndMasksOnSave() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-demo", "1", "-lang", "pl", "-screen", "api-keys"]
+        app.launch()
+        defer { app.terminate() }
+
+        let masked = app.secureTextFields["DHL-API-Key"]
+        let visible = app.textFields["DHL-API-Key"]
+        let reveal = app.buttons["Pokaż DHL-API-Key"]
+        XCTAssertTrue(masked.waitForExistence(timeout: 20))
+        XCTAssertTrue(reveal.isHittable)
+        masked.tap()
+        masked.typeText("demo123")
+        reveal.tap()
+        XCTAssertTrue(visible.waitForExistence(timeout: 5))
+        XCTAssertEqual(visible.value as? String, "demo123")
+        app.buttons["Ukryj DHL-API-Key"].tap()
+        XCTAssertTrue(masked.waitForExistence(timeout: 5))
+        // Bez ponownego dotknięcia pola klawiatura i kursor powinny nadal być na miejscu.
+        masked.typeText("4")
+        reveal.tap()
+        XCTAssertTrue(visible.waitForExistence(timeout: 5))
+        XCTAssertEqual(visible.value as? String, "demo1234")
+        visible.typeText("\n")
+
+        let save = app.buttons["Zapisz klucze"]
+        for _ in 0..<4 {
+            if save.exists && save.isHittable { break }
+            app.swipeUp(velocity: .slow)
+        }
+        XCTAssertTrue(save.isHittable)
+        save.tap()
+        for _ in 0..<4 {
+            if masked.exists && masked.isHittable { break }
+            app.swipeDown(velocity: .slow)
+        }
+        XCTAssertTrue(masked.isHittable)
+        XCTAssertTrue(reveal.isHittable)
+    }
+
     @MainActor
     private func audit(_ screen: String, _ label: String) throws {
         let app = XCUIApplication()

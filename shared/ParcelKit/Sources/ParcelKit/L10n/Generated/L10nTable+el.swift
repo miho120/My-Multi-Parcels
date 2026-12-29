@@ -1080,6 +1080,8 @@ Podsumowanie i najbliższe paczki
 Σύνοψη και επόμενα δέματα
 Podłącz iPhone’a do samochodu z CarPlay.
 Συνδέστε το iPhone σε αυτοκίνητο με CarPlay.
+Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.
+Εμφάνισε τα κλειδιά μόνο όταν κανείς άλλος δεν βλέπει την οθόνη σου.
 Pokazuj na liście
 Εμφάνιση στη λίστα
 Pokazuj odbiorcę paczki
@@ -1516,6 +1518,8 @@ U odbiorcy
 Στον παραλήπτη
 UPS, FedEx i inni przewoźnicy bez logowania: dodaj paczkę ręcznie po numerze przesyłki w zakładce „Paczki”.
 UPS, FedEx και άλλοι μεταφορείς χωρίς σύνδεση λογαριασμού: προσθέστε το δέμα χειροκίνητα με τον αριθμό αποστολής στην καρτέλα «Δέματα».
+Udostępnij aplikację
+Κοινοποίηση εφαρμογής
 Udostępnij paczkę
 Κοινή χρήση δέματος
 Udostępnij plik konfiguracji

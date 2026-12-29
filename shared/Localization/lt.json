@@ -1098,7 +1098,9 @@
     "Cofnij rozwiązanie": "Atšaukti žymėjimą",
     "Zgłoś pomysł lub błąd": "Pasiūlyti idėją arba pranešti apie klaidą",
     "Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.": "Pasiūlykite funkciją, aprašykite problemą arba balsuokite už kitų idėjas.",
-    "Napisz SMS do kuriera": "Rašyti SMS kurjeriui"
+    "Napisz SMS do kuriera": "Rašyti SMS kurjeriui",
+    "Udostępnij aplikację": "Bendrinti programėlę",
+    "Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.": "Rodykite raktus tik tada, kai niekas kitas nemato jūsų ekrano."
   },
   "plurals": {
     "accounts": {

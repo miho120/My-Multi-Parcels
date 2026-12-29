@@ -512,8 +512,8 @@ struct ProPaywall: View {
 
     private var policies: some View {
         footerLayout {
-            Link(destination: ProLinks.privacy) { footerTitle(L("Polityka prywatności")) }
-            Link(destination: ProLinks.terms) { footerTitle(L("Warunki użytkowania")) }
+            InAppBrowserLink(destination: ProLinks.privacy) { footerTitle(L("Polityka prywatności")) }
+            InAppBrowserLink(destination: ProLinks.terms) { footerTitle(L("Warunki użytkowania")) }
         }
         .multilineTextAlignment(.center)
         .font(DSFont.secondary)

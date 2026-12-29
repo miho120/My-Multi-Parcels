@@ -1,4 +1,4 @@
 - Se vilka InPost-paket som ligger i samma fack. När du öppnar facket påminner vi dig om hur många paket du ska ta ut.
 - Välj en skärmbild av ett sms från Pocztex för att lägga till hämtningskoden för rätt paket.
 - Paketuppgifterna glider inte längre i sidled. Du kan ringa eller skicka sms till budet. Vi har rättat polska tecken, DPD-statusen och GLS-historiken.
-- I inställningarna kan du dela en idé, rapportera ett fel eller rösta på andras idéer.
+- I inställningarna kan du dela appen, rapportera fel, läsa integritetspolicyn och kontrollera nycklarna du skriver in.

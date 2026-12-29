@@ -1,4 +1,4 @@
 - Vaata, millised InPosti pakid on samas kapis. Kapi avamisel tuletame meelde, mitu pakki tuleb välja võtta.
 - Vali Pocztexi SMS-i kuvatõmmis, et lisada õigele pakile väljastuskood.
 - Paki andmed ei nihku enam küljele. Saad kullerile helistada või SMS-i saata. Parandasime poola tähtede kuvamist, DPD pakkide olekut ja GLS-i ajalugu.
-- Seadetes saad jagada ideid, teatada vigadest või hääletada teiste ideede poolt.
+- Seadetes saad jagada rakendust, teatada veast, lugeda privaatsuspoliitikat ja kontrollida sisestatud võtmeid.

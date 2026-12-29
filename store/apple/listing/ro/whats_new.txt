@@ -1,4 +1,4 @@
 - Vezi ce colete InPost sunt în același compartiment. Când îl deschizi, îți amintim câte colete să scoți.
 - Alege o captură de ecran a SMS-ului de la Pocztex pentru a adăuga codul de ridicare la coletul potrivit.
 - Detaliile nu mai alunecă lateral. Poți suna curierul sau îi poți scrie un SMS. Am corectat literele poloneze, stările DPD și istoricul GLS.
-- În setări poți propune o idee, raporta o eroare sau vota ideile altora.
+- În setări poți distribui aplicația, raporta erori, citi politica de confidențialitate și verifica cheile introduse.

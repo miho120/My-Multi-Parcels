@@ -1098,7 +1098,9 @@
     "Cofnij rozwiązanie": "Zrušit označení",
     "Zgłoś pomysł lub błąd": "Navrhnout vylepšení nebo nahlásit chybu",
     "Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.": "Navrhněte funkci, popište problém nebo hlasujte pro nápady ostatních.",
-    "Napisz SMS do kuriera": "Napsat SMS kurýrovi"
+    "Napisz SMS do kuriera": "Napsat SMS kurýrovi",
+    "Udostępnij aplikację": "Sdílet aplikaci",
+    "Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.": "Klíče zobrazujte, jen když na obrazovku nevidí nikdo jiný."
   },
   "plurals": {
     "accounts": {

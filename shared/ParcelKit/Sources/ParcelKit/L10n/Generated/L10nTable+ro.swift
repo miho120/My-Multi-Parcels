@@ -1080,6 +1080,8 @@ Podsumowanie i najbliższe paczki
 Rezumat și următoarele colete
 Podłącz iPhone’a do samochodu z CarPlay.
 Conectați iPhone-ul la o mașină cu CarPlay.
+Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.
+Afișează cheile doar când nimeni altcineva nu îți poate vedea ecranul.
 Pokazuj na liście
 Afișați în listă
 Pokazuj odbiorcę paczki
@@ -1516,6 +1518,8 @@ U odbiorcy
 La destinatar
 UPS, FedEx i inni przewoźnicy bez logowania: dodaj paczkę ręcznie po numerze przesyłki w zakładce „Paczki”.
 UPS, FedEx și alți transportatori fără autentificare: adăugați coletul manual, după numărul de urmărire, în fila „Colete”.
+Udostępnij aplikację
+Distribuie aplicația
 Udostępnij paczkę
 Partajați coletul
 Udostępnij plik konfiguracji

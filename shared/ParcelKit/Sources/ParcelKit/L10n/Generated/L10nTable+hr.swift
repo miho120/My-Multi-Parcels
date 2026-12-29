@@ -1080,6 +1080,8 @@ Podsumowanie i najbliższe paczki
 Sažetak i sljedeći paketi
 Podłącz iPhone’a do samochodu z CarPlay.
 Spojite iPhone s automobilom koji ima CarPlay.
+Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.
+Prikažite ključeve samo kada nitko drugi ne vidi vaš zaslon.
 Pokazuj na liście
 Prikazuj na popisu
 Pokazuj odbiorcę paczki
@@ -1516,6 +1518,8 @@ U odbiorcy
 Kod primatelja
 UPS, FedEx i inni przewoźnicy bez logowania: dodaj paczkę ręcznie po numerze przesyłki w zakładce „Paczki”.
 UPS, FedEx i drugi prijevoznici bez prijave: paket dodajte ručno po broju pošiljke na kartici „Paketi”.
+Udostępnij aplikację
+Podijeli aplikaciju
 Udostępnij paczkę
 Podijeli paket
 Udostępnij plik konfiguracji

@@ -1080,6 +1080,8 @@ Podsumowanie i najbliższe paczki
 Oversigt og de næste pakker
 Podłącz iPhone’a do samochodu z CarPlay.
 Slut din iPhone til en bil med CarPlay.
+Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.
+Vis kun nøgler, når ingen andre kan se din skærm.
 Pokazuj na liście
 Vis på listen
 Pokazuj odbiorcę paczki
@@ -1516,6 +1518,8 @@ U odbiorcy
 Hos modtager
 UPS, FedEx i inni przewoźnicy bez logowania: dodaj paczkę ręcznie po numerze przesyłki w zakładce „Paczki”.
 UPS, FedEx og andre transportører uden login: Tilføj pakken manuelt med pakkenummer under fanen ”Pakker”.
+Udostępnij aplikację
+Del appen
 Udostępnij paczkę
 Del pakke
 Udostępnij plik konfiguracji

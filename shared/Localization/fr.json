@@ -1098,7 +1098,9 @@
     "Cofnij rozwiązanie": "Annuler la résolution",
     "Zgłoś pomysł lub błąd": "Proposer une idée ou signaler un bug",
     "Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.": "Proposez une fonctionnalité, décrivez un problème ou votez pour les idées des autres.",
-    "Napisz SMS do kuriera": "Écrire un SMS au livreur"
+    "Napisz SMS do kuriera": "Écrire un SMS au livreur",
+    "Udostępnij aplikację": "Partager l’application",
+    "Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.": "N’affichez vos clés que lorsque personne d’autre ne voit votre écran."
   },
   "plurals": {
     "accounts": {

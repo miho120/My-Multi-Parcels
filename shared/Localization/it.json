@@ -1098,7 +1098,9 @@
     "Cofnij rozwiązanie": "Segna come non risolto",
     "Zgłoś pomysł lub błąd": "Proponi un’idea o segnala un errore",
     "Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.": "Suggerisci una funzione, descrivi un problema o vota le idee degli altri.",
-    "Napisz SMS do kuriera": "Scrivi un SMS al corriere"
+    "Napisz SMS do kuriera": "Scrivi un SMS al corriere",
+    "Udostępnij aplikację": "Condividi l’app",
+    "Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.": "Mostra le chiavi solo quando nessun altro può vedere lo schermo."
   },
   "plurals": {
     "accounts": {

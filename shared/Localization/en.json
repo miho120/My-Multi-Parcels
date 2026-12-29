@@ -1098,7 +1098,9 @@
     "Cofnij rozwiązanie": "Undo resolution",
     "Zgłoś pomysł lub błąd": "Suggest an idea or report a bug",
     "Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.": "Suggest a feature, describe a problem or vote for someone else’s idea.",
-    "Napisz SMS do kuriera": "Text courier"
+    "Napisz SMS do kuriera": "Text courier",
+    "Udostępnij aplikację": "Share this app",
+    "Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.": "Only reveal keys when no one else can see your screen."
   },
   "plurals": {
     "accounts": {
