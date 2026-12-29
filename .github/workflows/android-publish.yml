@@ -4,12 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'draft = AAB i karta, listing = karta, internal = testy wewnętrzne, tracks = sprawdź ścieżki, promote-draft = szkic testów, promote = wydaj testerom, catalog = Pro, prices = ceny, status = porównaj, safety = zapisz Bezpieczeństwo danych'
+        description: 'draft = AAB i karta, listing = karta, listing-text = tylko teksty PL i EN, internal = testy wewnętrzne, tracks = sprawdź ścieżki, promote-draft = szkic testów, promote = wydaj testerom, catalog = Pro, prices = ceny, status = porównaj, safety = zapisz Bezpieczeństwo danych'
         type: choice
-        options: [draft, listing, internal, tracks, promote-draft, promote, catalog, prices, status, safety]
+        options: [draft, listing, listing-text, internal, tracks, promote-draft, promote, catalog, prices, status, safety]
         default: draft
       run_id:
-        description: 'Numer uruchomienia android.yml z main (ostatni człon URL). Pomijamy dla catalog, prices i safety.'
+        description: 'Numer uruchomienia android.yml z main (ostatni człon URL). Pomijamy dla listing-text, catalog, prices i safety.'
         type: string
         required: false
       target_track:
@@ -21,7 +21,7 @@ on:
         type: string
         required: false
       allow_review:
-        description: 'Tylko draft lub listing. Zezwalam na automatyczną weryfikację zmian przez Google przy tym zapisie.'
+        description: 'Tylko draft, listing lub listing-text. Zezwalam na automatyczną weryfikację zmian przez Google przy tym zapisie.'
         type: boolean
         default: false
   schedule:
@@ -58,7 +58,7 @@ jobs:
           python3 store/google/play.py check
           python3 -m unittest discover -s store/google
       - name: Sprawdź pochodzenie artefaktów
-        if: env.MODE != 'catalog' && env.MODE != 'prices' && env.MODE != 'safety'
+        if: env.MODE != 'listing-text' && env.MODE != 'catalog' && env.MODE != 'prices' && env.MODE != 'safety'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -1080,6 +1080,8 @@ Podsumowanie i najbliższe paczki
 Resumo e próximas encomendas
 Podłącz iPhone’a do samochodu z CarPlay.
 Ligue o iPhone a um carro com CarPlay.
+Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.
+Mostre as chaves apenas quando mais ninguém conseguir ver o ecrã.
 Pokazuj na liście
 Mostrar na lista
 Pokazuj odbiorcę paczki
@@ -1516,6 +1518,8 @@ U odbiorcy
 No destinatário
 UPS, FedEx i inni przewoźnicy bez logowania: dodaj paczkę ręcznie po numerze przesyłki w zakładce „Paczki”.
 UPS, FedEx e outras transportadoras sem início de sessão: adicione a encomenda manualmente, pelo número de seguimento, no separador “Encomendas”.
+Udostępnij aplikację
+Partilhar a aplicação
 Udostępnij paczkę
 Partilhar encomenda
 Udostępnij plik konfiguracji

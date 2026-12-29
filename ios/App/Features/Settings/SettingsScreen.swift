@@ -1,4 +1,3 @@
-import SafariServices
 import SwiftUI
 import ParcelKit
 import ParcelAppCore
@@ -92,7 +91,6 @@ struct SettingsScreen: View {
     @Environment(AppSession.self) private var session
 
     @State private var showsPro = false
-    @State private var showsIdeas = false
     @State private var path: [SettingsPage] = []
 
     /// Strona pokazywana w prawej kolumnie układu szerokiego; bez wyboru — pierwsza ze spisu.
@@ -128,9 +126,6 @@ struct SettingsScreen: View {
         .sheet(isPresented: $showsPro) {
             ProPaywall()
         }
-        .sheet(isPresented: $showsIdeas) {
-            IdeasBoard().ignoresSafeArea()
-        }
         .onChange(of: router.demoPresentation, initial: true) { _, name in
             applyDemo(name)
         }
@@ -146,9 +141,7 @@ struct SettingsScreen: View {
             group(L("Poza aplikacją"), [.widgets, .carPlay], isWide: isWide)
             group(L("Dane"), [.data, .apiKeys, .diagnostics], isWide: isWide)
             Section {
-                Button {
-                    showsIdeas = true
-                } label: {
+                InAppBrowserLink(destination: ideasURL) {
                     SettingsMenuLabel(title: L("Zgłoś pomysł lub błąd"), symbol: "lightbulb",
                                       summary: L("Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby."),
                                       wrapsSummary: true)
@@ -160,6 +153,13 @@ struct SettingsScreen: View {
                 .dsFormRow()
                 ContactMenuRow()
                     .dsFormRow()
+                ShareLink(item: BuildInfo.appStoreURL) {
+                    SettingsMenuLabel(title: L("Udostępnij aplikację"), symbol: "square.and.arrow.up", summary: "App Store")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .dsFormRow()
                 ReviewMenuRow()
                     .dsFormRow()
                 menuRow(.whatsNew, isWide: isWide)
@@ -169,6 +169,12 @@ struct SettingsScreen: View {
         .dsForm()
         .navigationTitle(L("Ustawienia"))
         .toolbarTitleDisplayMode(.inlineLarge)
+    }
+
+    /// Zaczynamy od listy pomysłów. Formularz użytkownik otwiera już na tablicy.
+    private var ideasURL: URL {
+        let path = L10n.language == .pl ? "/pl/feedback" : "/feedback"
+        return URL(string: "https://homelabs.userjot.com" + path)!
     }
 
     private func group(_ title: String, _ pages: [SettingsPage], isWide: Bool) -> some View {
@@ -288,16 +294,6 @@ struct SettingsScreen: View {
     }
 }
 
-/// Zaczynamy od listy pomysłów. Formularz użytkownik otwiera już na tablicy.
-private struct IdeasBoard: UIViewControllerRepresentable {
-    func makeUIViewController(context: Context) -> SFSafariViewController {
-        let path = L10n.language == .pl ? "/pl/feedback" : "/feedback"
-        return SFSafariViewController(url: URL(string: "https://homelabs.userjot.com" + path)!)
-    }
-
-    func updateUIViewController(_ controller: SFSafariViewController, context: Context) {}
-}
-
 /// Kontakt nie jest podstroną. Gdy nie ma klienta poczty, można skopiować adres.
 private struct ContactMenuRow: View {
     @Environment(\.openURL) private var openURL
@@ -334,7 +330,7 @@ private struct ReviewMenuRow: View {
 
     var body: some View {
         Button {
-            guard let url = URL(string: "https://apps.apple.com/app/id6844902234?action=write-review") else { return }
+            let url = BuildInfo.appStoreURL.appending(queryItems: [URLQueryItem(name: "action", value: "write-review")])
             openURL(url) { opened in
                 if opened { reviewRequested = true }
             }
@@ -432,6 +428,8 @@ extension AppStore {
 
 /// Informacje o buildzie: wersja i przybliżona data wygaśnięcia buildu TestFlight (90 dni od zbudowania).
 enum BuildInfo {
+    static let appStoreURL = URL(string: "https://apps.apple.com/app/id6844902234")!
+
     static var marketingVersion: String {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
     }

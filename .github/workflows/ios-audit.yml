@@ -13,6 +13,14 @@ on:
         description: Test powolnego przewijania listy paczek zamiast audytu dostępności
         type: boolean
         default: false
+      keys:
+        description: Uruchom tylko test podglądu, dalszej edycji i zapisu kluczy
+        type: boolean
+        default: false
+      use_macos_26:
+        description: Użyj zapasowego środowiska na macOS 26, gdy kolejka Xcode 27 jest niedostępna
+        type: boolean
+        default: false
   push:
     branches: ['claude/**']
 
@@ -27,7 +35,7 @@ jobs:
       fail-fast: false
       matrix:
         device: ${{ fromJSON(github.event_name == 'push' && '["iPhone","iPad"]' || format('["{0}"]', inputs.device)) }}
-    runs-on: xcode-27
+    runs-on: ${{ inputs.use_macos_26 && 'macos-26' || 'xcode-27' }}
     timeout-minutes: 30
     concurrency:
       group: ios-audit-${{ github.ref }}-${{ matrix.device }}
@@ -42,6 +50,7 @@ jobs:
           DEVICE: ${{ matrix.device }}
           LOGOUT: ${{ contains(github.event.head_commit.message, '[ios-logout]') }}
           SCROLL: ${{ inputs.scroll || contains(github.event.head_commit.message, '[ios-scroll]') }}
+          KEYS: ${{ inputs.keys }}
         run: |
           for version in 27.2 27.1 27.0; do
             candidate="/Applications/Xcode_${version}.app/Contents/Developer"
@@ -54,6 +63,7 @@ jobs:
           options=()
           if [[ "$SCROLL" == true ]]; then options+=(--scroll); fi
           if [[ "$LOGOUT" == true ]]; then options+=(--logout); fi
+          if [[ "$KEYS" == true ]]; then options+=(--keys); fi
           python3 ci/ios/audit.py "$DEVICE" "${options[@]}"
       - name: Raport i zrzuty z XCTest
         if: always()

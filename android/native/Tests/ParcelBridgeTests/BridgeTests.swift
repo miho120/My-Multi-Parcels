@@ -502,6 +502,22 @@ struct BridgeTests {
         }
     }
 
+    @Test func partialKeysCanBeCompletedOrClearedWithoutExposingValues() async throws {
+        let client = Client()
+        try await client.send("init")
+        let partial = try await client.send("apiKeys", ["upsClientSecret": "UPS_FIXTURE", "fedexClientID": "FEDEX_FIXTURE"])
+        let flags = partial.object("savedKeyFields")
+        #expect(flags.bool("upsClientSecret") && !flags.bool("upsClientID"))
+        #expect(flags.bool("fedexClientID") && !flags.bool("fedexClientSecret"))
+        #expect(!partial.object("configuredKeys").bool("ups"))
+        let snapshot = try await client.send("snapshot")
+        let text = String(decoding: try JSONSerialization.data(withJSONObject: snapshot), as: UTF8.self)
+        #expect(!text.contains("UPS_FIXTURE") && !text.contains("FEDEX_FIXTURE"))
+        let saved = try await client.send("apiKeys", ["upsClientID": "UPSID", "fedexClientID": "", "fedexClientSecret": ""])
+        #expect(saved.object("configuredKeys").bool("ups"))
+        #expect(!saved.object("savedKeyFields").bool("fedexClientID"))
+    }
+
     @Test func configuredKeysStayOutOfPublicExportsAndDemo() async throws {
         let client = Client()
         try await client.send("init")

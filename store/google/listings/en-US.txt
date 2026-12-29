@@ -1,19 +1,42 @@
-Track packages from different carriers in Poland in one place. On your way home, see what’s waiting at the locker. At pickup, open the code without searching through messages from the courier.
+Multi Parcels is a package tracker for deliveries and returns in Poland. See which parcels are still on the way, which are ready to collect and how long you have to pick them up. At the locker, find your pickup code without searching through texts or emails.
 
-Where is my parcel?
+Three ways to add parcels
 
-Link a carrier account to add new parcels automatically or type in a tracking number and choose a carrier. Switch to outgoing parcels to follow a return on its way back to the store.
+• Connect an InPost, DPD, DHL, GLS, ORLEN Paczka or Pocztex account. New parcels from that account appear automatically.
+• Have a tracking number from a store? Enter it or scan the barcode on the shipping label, then check the carrier before saving. You can also track UPS and FedEx shipments by number.
+• Link your Allegro account to see parcels from recent orders. This feature is experimental and may ask you to sign in again.
 
-Open a shipment for its tracking history and pickup address. When the carrier provides a pickup code, you’ll find it with the parcel. On a wide tablet screen, browse the list and the selected parcel side by side.
+Follow a delivery from dispatch to pickup
 
-Pickup reminders
+• Give a parcel a name like “Running shoes” so you can find it without remembering the tracking number. Filter by carrier or sort by expected delivery date.
+• Open the timeline to see when the carrier last scanned your parcel. Tap an entry with an arrow to read the carrier’s original message.
+• Check known stops on the route map. The map uses carrier scans and pickup point details. You can view it without sharing your phone’s location.
+• On a wide tablet screen, keep the list and parcel details side by side as you check several orders.
 
-Turn on notifications for status changes and approaching pickup deadlines. You can also get a reminder when you’re near the pickup point or a place you’ve saved. These reminders require background location access and depend on available carrier data and your device settings.
+Plan your next pickup
 
-More phone numbers and places
+• Check the pickup address and time remaining before you head out. Open directions in your map app.
+• Display your pickup code or QR code full screen when available.
+• For home delivery, call or text the courier from the parcel details if the carrier provides a phone number.
+• Choose notifications for status changes and approaching pickup deadlines.
+• Get a reminder when you pass a pickup point with a parcel waiting, or when you reach a saved place such as home or work.
 
-Use one phone number and up to three carrier accounts for free. Pickup point reminders and one saved place are included. With Multi Parcels Pro, you can add more phone numbers and carrier accounts and save up to eight places.
+Nearby reminders need notifications, precise location access in the background and Google Play services. You can still track deliveries and use deadline reminders with location turned off.
 
-Pro is optional. Eligible users can try it free for 14 days. After the trial, Google Play charges the monthly or annual rate for the plan you select. To avoid the next charge, cancel in Google Play before the trial or current billing period ends.
+Track a return or an item you sold
 
-Multi Parcels is an independent app. Available features and data vary by carrier. The app connects directly to the services you choose. Home Labs does not run a server storing your parcels.
+Switch to Sent to follow outgoing parcels separately from incoming orders. Add a return by tracking number to see when it reaches the store. Some linked accounts also add outgoing parcels automatically. You can turn on alerts just for sent parcels.
+
+What to expect from tracking updates
+
+Multi Parcels is independent of the carriers. Each service decides which details it provides, including pickup codes and deadlines. Android schedules background updates, so notifications can arrive later than a carrier scan. Some tracking websites need the app to be open. Pull down on the list to check for updates.
+
+Your data
+
+The app connects directly to the services you choose. It stores parcel history and sign-in sessions on your device. Home Labs does not store your parcels on its servers. The app has no ads.
+
+Free features and optional Pro subscription
+
+Use one phone number and up to three carrier accounts for free. Pickup point reminders and one saved place are included. Multi Parcels Pro adds more phone numbers and carrier accounts and lets you save up to eight places.
+
+Eligible users can try Pro free for 14 days. After the trial, Google Play charges the monthly or annual rate for the plan you select. To avoid the next charge, cancel in Google Play before the trial or current billing period ends.

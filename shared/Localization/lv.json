@@ -1098,7 +1098,9 @@
     "Cofnij rozwiązanie": "Atcelt atzīmi",
     "Zgłoś pomysł lub błąd": "Ieteikt ideju vai ziņot par kļūdu",
     "Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.": "Iesakiet jaunu funkciju, aprakstiet problēmu vai balsojiet par citu idejām.",
-    "Napisz SMS do kuriera": "Rakstīt SMS kurjeram"
+    "Napisz SMS do kuriera": "Rakstīt SMS kurjeram",
+    "Udostępnij aplikację": "Kopīgot lietotni",
+    "Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.": "Rādiet atslēgas tikai tad, kad neviens cits neredz jūsu ekrānu."
   },
   "plurals": {
     "accounts": {

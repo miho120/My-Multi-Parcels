@@ -83,7 +83,6 @@ internal fun ProContent(
                     t("Nie udało się otworzyć strony.", "Couldn’t open the page."), Toast.LENGTH_LONG).show()
             }
     }
-    val policyLanguage = if (language == "pl") "pl" else "en"
     BackHandler(onBack = onClose)
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(Modifier.safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -112,10 +111,10 @@ internal fun ProContent(
                         PurchaseOptions(state, onClose, reload, subscribe, ::open)
                     }
                     FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-                        TextButton(onClick = { open("https://multiparcels.home-labs.pl/android/privacy.html#$policyLanguage") }) {
+                        TextButton(onClick = { openInfoPage(context, "privacy") }) {
                             Text(t("Polityka prywatności", "Privacy policy"))
                         }
-                        TextButton(onClick = { open("https://multiparcels.home-labs.pl/android/terms.html#$policyLanguage") }) {
+                        TextButton(onClick = { openInfoPage(context, "terms") }) {
                             Text(t("Warunki użytkowania", "Terms of use"))
                         }
                     }

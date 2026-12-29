@@ -749,8 +749,8 @@ struct AboutSettingsPage: View {
                 }
                 .padding(.vertical, 4)
                 LabeledContent(L("Wersja"), value: BuildInfo.versionText)
-                Link(L("Polityka prywatności"), destination: ProLinks.privacy)
-                Link(L("Warunki użytkowania"), destination: ProLinks.terms)
+                InAppBrowserLink(destination: ProLinks.privacy) { Text(L("Polityka prywatności")) }
+                InAppBrowserLink(destination: ProLinks.terms) { Text(L("Warunki użytkowania")) }
                 if let expiry = BuildInfo.testFlightExpiry {
                     LabeledContent(L("Build TestFlight ważny do"), value: DayFormatter().fullDate(expiry))
                     Toggle(L("Przypomnij przed wygaśnięciem buildu"), isOn: store.binding(\.testFlightReminder))
@@ -808,8 +808,10 @@ struct AboutSettingsPage: View {
 /// Własne klucze API do śledzenia paczek dodanych ręcznie (DHL, UPS, FedEx) — zapas dla stron przewoźników.
 struct APIKeysScreen: View {
     @Environment(AppStore.self) private var store
+    @Environment(\.scenePhase) private var phase
 
     @State private var keys: APIKeys = APIKeys()
+    @State private var revealed: WritableKeyPath<APIKeys, String>?
     @State private var didLoad: Bool = false
     @State private var saved: Bool = false
 
@@ -819,10 +821,13 @@ struct APIKeysScreen: View {
                 Text(L("Paczki DHL, UPS i FedEx dodane po numerze są sprawdzane bez kluczy: aplikacja czyta status z publicznej strony przewoźnika, gdy jest otwarta. Klucze to zapas — z nimi paczki są sprawdzane także w tle i wtedy, gdy strona przewoźnika nie odpowie."))
                     .font(DSFont.body)
                     .foregroundStyle(DS.text2)
+            } footer: {
+                Text(L("Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu."))
+                    .dsFooterText()
             }
             .dsFormRow()
             Section {
-                SecureField("DHL-API-Key", text: $keys.dhlAPIKey)
+                keyField("DHL-API-Key", \.dhlAPIKey)
             } header: {
                 DSSectionLabel(title: "DHL")
             } footer: {
@@ -831,8 +836,8 @@ struct APIKeysScreen: View {
             }
             .dsFormRow()
             Section {
-                TextField("Client ID", text: $keys.upsClientID)
-                SecureField("Client Secret", text: $keys.upsClientSecret)
+                keyField("Client ID", \.upsClientID)
+                keyField("Client Secret", \.upsClientSecret)
             } header: {
                 DSSectionLabel(title: "UPS")
             } footer: {
@@ -841,8 +846,8 @@ struct APIKeysScreen: View {
             }
             .dsFormRow()
             Section {
-                TextField("API Key", text: $keys.fedexClientID)
-                SecureField("Secret Key", text: $keys.fedexClientSecret)
+                keyField("API Key", \.fedexClientID)
+                keyField("Secret Key", \.fedexClientSecret)
             } header: {
                 DSSectionLabel(title: "FedEx")
             } footer: {
@@ -852,6 +857,7 @@ struct APIKeysScreen: View {
             .dsFormRow()
             Section {
                 Button {
+                    revealed = nil
                     store.setAPIKeys(keys)
                     saved.toggle()
                 } label: {
@@ -865,8 +871,7 @@ struct APIKeysScreen: View {
             .dsFormRow()
         }
         .dsForm()
-        .textInputAutocapitalization(.never)
-        .autocorrectionDisabled()
+        .scrollDismissesKeyboard(.interactively)
         .navigationTitle(L("Klucze API"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
@@ -875,7 +880,87 @@ struct APIKeysScreen: View {
                 keys = store.apiKeys
             }
         }
+        .onChange(of: phase) { _, phase in
+            if phase != .active { revealed = nil }
+        }
+        .onDisappear { revealed = nil }
         .successHaptics(trigger: saved)
+    }
+
+    private func keyField(_ title: String, _ path: WritableKeyPath<APIKeys, String>) -> some View {
+        let visible = revealed == path && phase == .active
+        return HStack {
+            APIKeyInput(title: title, text: $keys[dynamicMember: path], secure: !visible) {
+                if revealed != path { revealed = nil }
+            }
+            .privacySensitive()
+            Button {
+                revealed = visible ? nil : path
+            } label: {
+                Image(systemName: visible ? "eye.slash" : "eye")
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel(Text((visible ? L("Ukryj") : L("Pokaż")) + " " + title))
+        }
+    }
+}
+
+/// Jeden UITextField zachowuje klawiaturę, zaznaczenie i wpisany tekst po zmianie maskowania.
+private struct APIKeyInput: UIViewRepresentable {
+    let title: String
+    @Binding var text: String
+    let secure: Bool
+    let onFocus: () -> Void
+
+    func makeUIView(context: Context) -> UITextField {
+        let field = UITextField()
+        field.placeholder = title
+        field.accessibilityLabel = title
+        field.font = .preferredFont(forTextStyle: .body)
+        field.adjustsFontForContentSizeCategory = true
+        field.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        field.keyboardType = .asciiCapable
+        field.autocapitalizationType = .none
+        field.autocorrectionType = .no
+        field.spellCheckingType = .no
+        field.inlinePredictionType = .no
+        field.smartQuotesType = .no
+        field.smartDashesType = .no
+        field.returnKeyType = .done
+        field.addAction(UIAction { [weak field] _ in
+            if let field { prepareSecureEditing(field) }
+            onFocus()
+        }, for: .editingDidBegin)
+        field.addAction(UIAction { [weak field] _ in
+            if let value = field?.text, value != text { text = value }
+        }, for: .editingChanged)
+        field.addAction(UIAction { [weak field] _ in field?.resignFirstResponder() }, for: .editingDidEndOnExit)
+        return field
+    }
+
+    func updateUIView(_ field: UITextField, context: Context) {
+        if field.isSecureTextEntry != secure {
+            let selection = field.selectedTextRange
+            field.isSecureTextEntry = secure
+            field.text = text
+            prepareSecureEditing(field)
+            if let selection { field.selectedTextRange = selection }
+        } else if field.text != text {
+            field.text = text
+        }
+    }
+
+    /// Po włączeniu maskowania UIKit potrafi zastąpić całą przypisaną wartość
+    /// pierwszym wpisanym znakiem. Wprowadź ją przez ten sam mechanizm co klawiatura.
+    private func prepareSecureEditing(_ field: UITextField) {
+        guard field.isSecureTextEntry, field.isFirstResponder,
+              let value = field.text, !value.isEmpty else { return }
+        let selection = field.selectedTextRange
+        field.text = ""
+        field.insertText(value)
+        if let selection { field.selectedTextRange = selection }
     }
 }
 

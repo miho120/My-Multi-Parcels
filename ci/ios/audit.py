@@ -15,6 +15,7 @@ from validate_pbxproj import APP_TYPE, Parser, references  # noqa: E402
 
 APP = ROOT / "ios" / "MyMultiParcels.xcodeproj"
 TEST = "AccessibilityAuditTests"
+KEY_TEST = TEST + "/testAPIKeyVisibilityPreservesEditingAndMasksOnSave"
 
 
 def openstep(value):
@@ -114,7 +115,8 @@ def summary(result, device, suite=TEST):
         subprocess.run(["xcrun", "xcresulttool", "export", "attachments", "--path", result,
                         "--output-path", result.with_suffix(".attachments")], check=True)
     expected, title = {
-        TEST: (7, "Audyt dostępności"),
+        TEST: (8, "Audyt dostępności i prywatności kluczy API"),
+        KEY_TEST: (1, "Podgląd, edycja i zapis kluczy API"),
         "ParcelScrollTests": (4, "Przewijanie listy i szczegółów paczki oraz Multiskrytka"),
         "AccountLogoutTests": (1, "Wylogowanie konta GLS po błędzie synchronizacji"),
     }[suite]
@@ -137,6 +139,8 @@ def main():
                         help="Sprawdź położenie nagłówka przy przewijaniu listy.")
     suites.add_argument("--logout", action="store_const", const="AccountLogoutTests", dest="suite",
                         help="Sprawdź wylogowanie konta GLS po błędzie synchronizacji.")
+    suites.add_argument("--keys", action="store_const", const=KEY_TEST, dest="suite",
+                        help="Sprawdź podgląd, dalszą edycję i zapis kluczy API.")
     parser.set_defaults(suite=TEST)
     args = parser.parse_args()
     reports = ROOT / "build" / "audit"

@@ -37,6 +37,15 @@ struct Snapshot {
             "places": store.savedPlaces.map(place),
             "log": store.log.map(log),
             "configuredKeys": ["dhl": store.apiKeys.hasDHL, "ups": store.apiKeys.hasUPS, "fedex": store.apiKeys.hasFedEx],
+            // Older versions could save either half of a pair. The editor must be able to
+            // complete or remove it without receiving the stored value.
+            "savedKeyFields": [
+                "dhlAPIKey": store.apiKeys.hasDHL,
+                "upsClientID": store.apiKeys.upsClientID.nilIfBlank != nil,
+                "upsClientSecret": store.apiKeys.upsClientSecret.nilIfBlank != nil,
+                "fedexClientID": store.apiKeys.fedexClientID.nilIfBlank != nil,
+                "fedexClientSecret": store.apiKeys.fedexClientSecret.nilIfBlank != nil,
+            ],
             "search": store.searchText, "settings": settings, "prefs": (try? fields(store.listPrefs)) ?? [:],
             "sections": list.sections.map(section),
             "parcels": store.parcels.compactMap(parcel),

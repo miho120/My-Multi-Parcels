@@ -1098,7 +1098,9 @@
     "Cofnij rozwiązanie": "Anulează rezolvarea",
     "Zgłoś pomysł lub błąd": "Propuneți o idee sau raportați o eroare",
     "Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.": "Propuneți o funcție, descrieți o problemă sau votați ideile altora.",
-    "Napisz SMS do kuriera": "Scrie-i un SMS curierului"
+    "Napisz SMS do kuriera": "Scrie-i un SMS curierului",
+    "Udostępnij aplikację": "Distribuie aplicația",
+    "Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.": "Afișează cheile doar când nimeni altcineva nu îți poate vedea ecranul."
   },
   "plurals": {
     "accounts": {

@@ -1098,7 +1098,9 @@
     "Cofnij rozwiązanie": "Jelölés visszavonása",
     "Zgłoś pomysł lub błąd": "Ötlet küldése vagy hiba bejelentése",
     "Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.": "Javasoljon új funkciót, írja le a problémát vagy szavazzon mások ötleteire.",
-    "Napisz SMS do kuriera": "SMS írása a futárnak"
+    "Napisz SMS do kuriera": "SMS írása a futárnak",
+    "Udostępnij aplikację": "Alkalmazás megosztása",
+    "Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.": "Csak akkor jelenítsd meg a kulcsokat, ha más nem látja a képernyőt."
   },
   "plurals": {
     "accounts": {

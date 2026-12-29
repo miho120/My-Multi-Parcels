@@ -220,6 +220,7 @@ private fun AppContent(vm: ParcelViewModel, unlock: () -> Unit) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Navigation(vm: ParcelViewModel) {
     val tabs = listOf(t("Paczki", "Parcels"), t("Konta", "Accounts"), t("Ustawienia", "Settings"))
@@ -270,7 +271,8 @@ private fun Navigation(vm: ParcelViewModel) {
                         else -> ParcelsScreen(vm, wide)
                     }
                 }
-                if (!rail) NavigationBar(windowInsets = WindowInsets(0)) {
+                // safeDrawingPadding already reserves the IME. Leave that space to the form.
+                if (!rail && !WindowInsets.isImeVisible) NavigationBar(windowInsets = WindowInsets(0)) {
                     tabs.forEachIndexed { index, label ->
                         NavigationBarItem(selected = vm.tab == index, onClick = { select(index) },
                             icon = { icon(index) }, label = { Text(label) }, modifier = Modifier.testTag("tab-$index"))

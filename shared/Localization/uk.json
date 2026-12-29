@@ -1098,7 +1098,9 @@
     "Cofnij rozwiązanie": "Скасувати позначку",
     "Zgłoś pomysł lub błąd": "Запропонувати ідею або повідомити про помилку",
     "Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.": "Запропонуйте функцію, опишіть проблему або проголосуйте за ідеї інших.",
-    "Napisz SMS do kuriera": "Написати SMS кур’єру"
+    "Napisz SMS do kuriera": "Написати SMS кур’єру",
+    "Udostępnij aplikację": "Поділитися застосунком",
+    "Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.": "Показуйте ключі, лише коли ніхто інший не бачить екрана."
   },
   "plurals": {
     "accounts": {

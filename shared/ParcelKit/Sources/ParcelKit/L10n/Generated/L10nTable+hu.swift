@@ -1080,6 +1080,8 @@ Podsumowanie i najbliższe paczki
 Összegzés és a soron következő csomagok
 Podłącz iPhone’a do samochodu z CarPlay.
 Csatlakoztassa az iPhone-t egy CarPlay-kompatibilis autóhoz.
+Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.
+Csak akkor jelenítsd meg a kulcsokat, ha más nem látja a képernyőt.
 Pokazuj na liście
 Megjelenítés a listán
 Pokazuj odbiorcę paczki
@@ -1516,6 +1518,8 @@ U odbiorcy
 Címzettnél
 UPS, FedEx i inni przewoźnicy bez logowania: dodaj paczkę ręcznie po numerze przesyłki w zakładce „Paczki”.
 UPS, FedEx és más, bejelentkezés nélküli futárcégek: a csomagot kézzel, csomagszám alapján adhatja hozzá a „Csomagok” lapon.
+Udostępnij aplikację
+Alkalmazás megosztása
 Udostępnij paczkę
 Csomag megosztása
 Udostępnij plik konfiguracji

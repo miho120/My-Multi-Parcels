@@ -1,4 +1,4 @@
 - Zobacz, które paczki InPost czekają w jednej skrytce. Przy otwieraniu przypomnimy Ci, ile paczek wyjąć.
 - Wybierz zrzut ekranu z SMS-em od Pocztexu, a aplikacja dopisze kod odbioru do właściwej paczki.
 - Szczegóły paczki nie przesuwają się na boki. Możesz zadzwonić do kuriera lub napisać SMS. Poprawiliśmy polskie znaki, status nadania DPD i historię GLS.
-- W ustawieniach możesz zgłosić pomysł lub błąd i zagłosować na pomysły innych.
+- W ustawieniach możesz polecić aplikację, zgłosić błąd, przeczytać politykę prywatności i podejrzeć wpisywane klucze.

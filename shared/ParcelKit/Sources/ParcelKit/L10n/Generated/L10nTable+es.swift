@@ -1080,6 +1080,8 @@ Podsumowanie i najbliższe paczki
 Resumen y próximos paquetes
 Podłącz iPhone’a do samochodu z CarPlay.
 Conecta el iPhone a un coche con CarPlay.
+Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.
+Muestra las claves solo cuando nadie más pueda ver tu pantalla.
 Pokazuj na liście
 Mostrar en la lista
 Pokazuj odbiorcę paczki
@@ -1516,6 +1518,8 @@ U odbiorcy
 Entregado
 UPS, FedEx i inni przewoźnicy bez logowania: dodaj paczkę ręcznie po numerze przesyłki w zakładce „Paczki”.
 UPS, FedEx y otros transportistas sin inicio de sesión: añade el paquete a mano con el número de seguimiento en la pestaña “Paquetes”.
+Udostępnij aplikację
+Compartir la aplicación
 Udostępnij paczkę
 Compartir paquete
 Udostępnij plik konfiguracji

@@ -1098,7 +1098,9 @@
     "Cofnij rozwiązanie": "Marcar como pendiente",
     "Zgłoś pomysł lub błąd": "Proponer una idea o informar de un error",
     "Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.": "Propón una función, describe un problema o vota por las ideas de otros usuarios.",
-    "Napisz SMS do kuriera": "Escribir un SMS al repartidor"
+    "Napisz SMS do kuriera": "Escribir un SMS al repartidor",
+    "Udostępnij aplikację": "Compartir la aplicación",
+    "Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.": "Muestra las claves solo cuando nadie más pueda ver tu pantalla."
   },
   "plurals": {
     "accounts": {

@@ -1098,7 +1098,9 @@
     "Cofnij rozwiązanie": "Anular resolução",
     "Zgłoś pomysł lub błąd": "Sugerir uma ideia ou comunicar um erro",
     "Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.": "Sugira uma funcionalidade, descreva um problema ou vote nas ideias de outras pessoas.",
-    "Napisz SMS do kuriera": "Escrever SMS ao estafeta"
+    "Napisz SMS do kuriera": "Escrever SMS ao estafeta",
+    "Udostępnij aplikację": "Partilhar a aplicação",
+    "Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.": "Mostre as chaves apenas quando mais ninguém conseguir ver o ecrã."
   },
   "plurals": {
     "accounts": {

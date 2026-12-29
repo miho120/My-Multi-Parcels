@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -67,6 +68,69 @@ class ParcelUiTest {
             .assertTextContains(t("Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.",
                 "Suggest a feature, describe a problem or vote for someone else’s idea."))
         ui.onNodeWithText("UserJot", substring = true, ignoreCase = true).assertDoesNotExist()
+        ui.onNodeWithTag("shareApp").performScrollTo().assertIsDisplayed().assertHasClickAction()
+    }
+
+    @Test fun apiKeyEditorRevealsOnlyTheDraftAndKeepsSaveReachableWhileTyping() {
+        ui.onNodeWithTag("tab-2").performClick()
+        fun checkFreshEditor() {
+            ui.awaitTag("saveKeys")
+            ui.onNodeWithTag("saveKeys").assertIsNotEnabled()
+        }
+        ui.onNodeWithTag("settings-api").performScrollTo().performClick()
+        checkFreshEditor()
+        val masked = SemanticsMatcher.keyIsDefined(SemanticsProperties.Password)
+        val dhl = ui.onNodeWithTag("key-dhlAPIKey")
+        val reveal = ui.onNodeWithTag("reveal-dhlAPIKey")
+        reveal.assertIsNotEnabled()
+        dhl.performScrollTo().performTextInput("example-key")
+        dhl.assert(masked)
+        reveal.performScrollTo().performClick()
+        dhl.assertTextContains("example-key")
+        ui.onNodeWithTag("key-upsClientSecret").assert(masked)
+        reveal.performClick()
+        dhl.assert(masked)
+        val last = ui.onNodeWithTag("key-fedexClientSecret")
+        last.performScrollTo().performTextInput("temporary")
+        ui.onNodeWithTag("saveKeys").assertIsNotEnabled()
+        ui.onNodeWithText(t("Wypełnij oba pola.", "Fill in both fields.")).assertExists()
+        last.assert(masked).performTextClearance()
+        // The last field still has focus. Save must remain tappable without an IME dismissal.
+        ui.onNodeWithTag("saveKeys").performScrollTo().assertIsDisplayed().assertIsEnabled()
+            .performSemanticsAction(SemanticsActions.OnClick)
+        ui.waitUntil(15_000) { vm.settingsPage == null && vm.snapshot.optJSONObject("configuredKeys")?.optBoolean("dhl") == true }
+        assertFalse(vm.snapshot.toString().contains("example-key"))
+        ui.onNodeWithTag("saveKeys").assertDoesNotExist()
+        // The confirmation snackbar can cover this row while the IME is closing.
+        // Reopen via the row's click action, independent of transient screen coordinates.
+        ui.onNodeWithTag("settings-api").performScrollTo().assertIsDisplayed().assertIsEnabled()
+            .performSemanticsAction(SemanticsActions.OnClick)
+        checkFreshEditor()
+        reveal.assertIsNotEnabled()
+        dhl.performScrollTo().performTextInput("draft")
+        dhl.performTextClearance()
+        ui.onNodeWithTag("saveKeys").assertIsNotEnabled()
+    }
+
+    @Test fun closingTheKeyFormRequiresConfirmationOnlyForUnsavedEdits() {
+        ui.onNodeWithTag("tab-2").performClick()
+        ui.onNodeWithTag("settings-api").performScrollTo().performClick()
+        ui.awaitTag("saveKeys")
+        ui.onNodeWithTag("key-fedexClientID").performScrollTo().performTextInput("id")
+        ui.onNodeWithTag("saveKeys").assertIsNotEnabled()
+        ui.onNodeWithTag("key-fedexClientSecret").performScrollTo().performTextInput("draft")
+        ui.onNodeWithTag("key-fedexClientSecret").performImeAction()
+        val close = ui.onNodeWithContentDescription(t("Zamknij", "Close"))
+        val discard = t("Odrzuć zmiany", "Discard changes")
+        close.performClick()
+        ui.awaitNode(hasText(discard))
+        ui.onNodeWithText(t("Anuluj", "Cancel")).performClick()
+        ui.onNodeWithTag("saveKeys").assertIsEnabled()
+        close.performClick()
+        ui.awaitNode(hasText(discard))
+        ui.onNodeWithText(discard).performClick()
+        ui.waitUntil(15_000) { vm.settingsPage == null }
+        ui.onNodeWithTag("saveKeys").assertDoesNotExist()
     }
 
     @Test fun detectsNumberAndRespectsManualOverrideOnOuterTile() {

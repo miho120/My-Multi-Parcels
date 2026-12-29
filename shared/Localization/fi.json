@@ -1098,7 +1098,9 @@
     "Cofnij rozwiązanie": "Kumoa merkintä",
     "Zgłoś pomysł lub błąd": "Jaa idea tai ilmoita virheestä",
     "Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.": "Ehdota toimintoa, kuvaile ongelmaa tai äänestä muiden ideoita.",
-    "Napisz SMS do kuriera": "Kirjoita tekstiviesti kuriirille"
+    "Napisz SMS do kuriera": "Kirjoita tekstiviesti kuriirille",
+    "Udostępnij aplikację": "Jaa sovellus",
+    "Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.": "Näytä avaimet vain, kun kukaan muu ei näe näyttöäsi."
   },
   "plurals": {
     "accounts": {

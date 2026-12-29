@@ -1080,6 +1080,8 @@ Podsumowanie i najbliższe paczki
 Kopsavilkums un tuvākās pakas
 Podłącz iPhone’a do samochodu z CarPlay.
 Savienojiet iPhone ar automašīnu, kurā ir CarPlay.
+Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.
+Rādiet atslēgas tikai tad, kad neviens cits neredz jūsu ekrānu.
 Pokazuj na liście
 Rādīt sarakstā
 Pokazuj odbiorcę paczki
@@ -1516,6 +1518,8 @@ U odbiorcy
 Pie saņēmēja
 UPS, FedEx i inni przewoźnicy bez logowania: dodaj paczkę ręcznie po numerze przesyłki w zakładce „Paczki”.
 UPS, FedEx un citi pārvadātāji bez pierakstīšanās: pievienojiet paku manuāli pēc sūtījuma numura cilnē „Pakas”.
+Udostępnij aplikację
+Kopīgot lietotni
 Udostępnij paczkę
 Kopīgot paku
 Udostępnij plik konfiguracji

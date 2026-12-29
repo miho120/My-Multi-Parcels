@@ -1,4 +1,4 @@
 - Preverite, kateri paketi InPost so v istem predalu. Ko ga odprete, vas spomnimo, koliko paketov je treba vzeti iz njega.
 - Izberite posnetek zaslona sporočila SMS podjetja Pocztex in kodo za prevzem bomo dodali pravemu paketu.
 - Podatki o paketu ne drsijo več vstran. Kurirja lahko pokličete ali mu pošljete SMS. Popravili smo poljske črke, stanje paketov DPD in zgodovino GLS.
-- V nastavitvah lahko predlagate novo funkcijo, prijavite napako ali glasujete za zamisli drugih.
+- V nastavitvah lahko delite aplikacijo, prijavite napako, preberete pravilnik o zasebnosti in preverite vnesene ključe.

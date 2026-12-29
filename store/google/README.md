@@ -47,6 +47,7 @@ W [Actions → Google Play · testy i karta aplikacji](https://github.com/miho12
 | Tryb | Potrzebuje run_id | Wynik |
 | --- | --- | --- |
 | `listing` | tak | Aktualizuje e-mail, stronę pomocy i teksty w 23 językach, a także ikonę, grafikę i galerie PL/EN. |
+| `listing-text` | nie | Aktualizuje wyłącznie zmienione tytuły, krótkie i pełne opisy istniejących kart `pl-PL` i `en-US` z plików w `store/google/listings/` na `main`. Zachowuje pozostałe języki, kontakt, filmy, grafiki i wydania. Gdy teksty już się zgadzają, kończy bez zapisu. |
 | `draft` | tak | Jak `listing`, dodatkowo tworzy szkic wersji w testach wewnętrznych z podpisanym AAB i opisem zmian. Rozpoznaje już wgrany AAB po SHA-256. |
 | `internal` | tak | Udostępnia pakiet grupie wewnętrznej. Zachowuje kartę sklepu. |
 | `tracks` | tak | Wyświetla identyfikatory ścieżek, stany wydań i numery wersji. Potwierdza zgodność aktywnego pakietu wewnętrznego z wybranym AAB, po czym usuwa sesję odczytu. |
@@ -84,8 +85,8 @@ Promocja używa numeru wersji z kodu źródłowego wybranego AAB i opisów zmian
 Google może odpowiedzieć `Changes are sent for review automatically. The query parameter changesNotSentForReview must not be set.` Oznacza to, że dla aplikacji w tym stanie [zapis przez API](https://developers.google.com/android-publisher/api-ref/rest/v3/edits/commit) wymaga dopuszczenia automatycznej weryfikacji. Pole `changesNotSentForReview` jest przeznaczone m.in. dla zmian po odrzuceniu. Domyślna próba zapisu zatrzymuje się w razie odmowy.
 
 1. Jeżeli chcesz zachować ręczne zatwierdzenie, pozostaw `allow_review` odznaczone. Materiały z `android-screenshots` możesz wprowadzić w konsoli. Sprawdź też oczekujące zmiany w **Przeglądzie publikowania**.
-2. Jeśli zgadzasz się na automatyczną weryfikację, uruchom ręcznie **Google Play · testy i karta aplikacji** na `main`. Wybierz `listing` dla samej karty lub `draft` dla karty ze szkicem testów wewnętrznych. Podaj `run_id` i zaznacz `allow_review`. Zgoda dotyczy tylko tego uruchomienia. Google może skierować zmiany karty do weryfikacji. Nowy AAB w trybie `draft` pozostaje szkicem.
-3. Uruchom `status` z tym samym `run_id` i odznaczonym `allow_review`. Sprawdź w logu liczbę zgodnych tłumaczeń, galerii i planów Pro. Przy `listing` wcześniejsza aktywna wersja AAB może różnić się od wskazanej kompilacji.
+2. Jeśli zgadzasz się na automatyczną weryfikację, uruchom ręcznie **Google Play · testy i karta aplikacji** na `main`. Wybierz `listing-text` dla samych tekstów PL/EN, `listing` dla całej karty lub `draft` dla karty ze szkicem testów wewnętrznych. Przy `listing-text` zostaw `run_id` puste, w pozostałych trybach podaj numer przebiegu. Zaznacz `allow_review`. Zgoda dotyczy tylko tego uruchomienia. Google może skierować zmiany karty do weryfikacji. Nowy AAB w trybie `draft` pozostaje szkicem.
+3. Uruchom `status` z tym samym `run_id` i odznaczonym `allow_review`. Po `listing-text` użyj numeru udanego przebiegu Androida z `main`. Sprawdź w logu liczbę zgodnych tłumaczeń, galerii i planów Pro. Po aktualizacji samej karty aktywna wersja AAB może różnić się od wskazanej kompilacji.
 
 Skrypt zatrzymuje się, gdy trwa już weryfikacja. Nie anuluje jej ani nie ponawia zapisu ze zmienioną zgodą. Do udostępnienia nowej wersji testerom służy osobny tryb `internal`. Produkcja pozostaje pod kontrolą właściciela.
 

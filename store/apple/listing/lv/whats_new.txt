@@ -1,4 +1,4 @@
 - Apskati, kuras InPost pakas atrodas vienā nodalījumā. Kad to atvērsi, atgādināsim, cik paku jāizņem.
 - Izvēlies Pocztex īsziņas ekrānuzņēmumu, lai pievienotu saņemšanas kodu pareizajai pakai.
 - Pakas dati vairs nepārvietojas sāniski. Kurjeram varat piezvanīt vai rakstīt SMS. Izlabojām poļu burtu attēlojumu, DPD paku statusu un GLS paku vēsturi.
-- Iestatījumos vari dalīties ar ideju, ziņot par kļūdu vai balsot par citu idejām.
+- Iestatījumos varat kopīgot lietotni, ziņot par kļūdu, lasīt privātuma politiku un pārbaudīt ievadītās atslēgas.
