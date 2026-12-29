@@ -73,12 +73,12 @@ class ParcelUiTest {
 
     @Test fun apiKeyEditorRevealsOnlyTheDraftAndKeepsSaveReachableWhileTyping() {
         ui.onNodeWithTag("tab-2").performClick()
-        fun openKeys() {
-            ui.onNodeWithTag("settings-api").performScrollTo().performClick()
+        fun checkFreshEditor() {
             ui.awaitTag("saveKeys")
             ui.onNodeWithTag("saveKeys").assertIsNotEnabled()
         }
-        openKeys()
+        ui.onNodeWithTag("settings-api").performScrollTo().performClick()
+        checkFreshEditor()
         val masked = SemanticsMatcher.keyIsDefined(SemanticsProperties.Password)
         val dhl = ui.onNodeWithTag("key-dhlAPIKey")
         val reveal = ui.onNodeWithTag("reveal-dhlAPIKey")
@@ -100,7 +100,12 @@ class ParcelUiTest {
             .performSemanticsAction(SemanticsActions.OnClick)
         ui.waitUntil(15_000) { vm.settingsPage == null && vm.snapshot.optJSONObject("configuredKeys")?.optBoolean("dhl") == true }
         assertFalse(vm.snapshot.toString().contains("example-key"))
-        openKeys()
+        ui.onNodeWithTag("saveKeys").assertDoesNotExist()
+        // The confirmation snackbar can cover this row while the IME is closing.
+        // Reopen via the row's click action, independent of transient screen coordinates.
+        ui.onNodeWithTag("settings-api").performScrollTo().assertIsDisplayed().assertIsEnabled()
+            .performSemanticsAction(SemanticsActions.OnClick)
+        checkFreshEditor()
         reveal.assertIsNotEnabled()
         dhl.performScrollTo().performTextInput("draft")
         dhl.performTextClearance()

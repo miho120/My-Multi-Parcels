@@ -929,8 +929,13 @@ private struct APIKeyInput: UIViewRepresentable {
         field.smartQuotesType = .no
         field.smartDashesType = .no
         field.returnKeyType = .done
-        field.addAction(UIAction { _ in onFocus() }, for: .editingDidBegin)
-        field.addAction(UIAction { [weak field] _ in text = field?.text ?? "" }, for: .editingChanged)
+        field.addAction(UIAction { [weak field] _ in
+            if let field { prepareSecureEditing(field) }
+            onFocus()
+        }, for: .editingDidBegin)
+        field.addAction(UIAction { [weak field] _ in
+            if let value = field?.text, value != text { text = value }
+        }, for: .editingChanged)
         field.addAction(UIAction { [weak field] _ in field?.resignFirstResponder() }, for: .editingDidEndOnExit)
         return field
     }
@@ -940,10 +945,22 @@ private struct APIKeyInput: UIViewRepresentable {
             let selection = field.selectedTextRange
             field.isSecureTextEntry = secure
             field.text = text
+            prepareSecureEditing(field)
             if let selection { field.selectedTextRange = selection }
         } else if field.text != text {
             field.text = text
         }
+    }
+
+    /// Po włączeniu maskowania UIKit potrafi zastąpić całą przypisaną wartość
+    /// pierwszym wpisanym znakiem. Wprowadź ją przez ten sam mechanizm co klawiatura.
+    private func prepareSecureEditing(_ field: UITextField) {
+        guard field.isSecureTextEntry, field.isFirstResponder,
+              let value = field.text, !value.isEmpty else { return }
+        let selection = field.selectedTextRange
+        field.text = ""
+        field.insertText(value)
+        if let selection { field.selectedTextRange = selection }
     }
 }
 
