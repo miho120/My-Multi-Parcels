@@ -8,6 +8,7 @@ import android.icu.util.Measure
 import android.icu.util.MeasureUnit
 import android.net.Uri
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.lifecycle.viewModelScope
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -34,7 +35,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.*
 import org.json.JSONObject
@@ -53,6 +53,21 @@ internal fun openUri(context: Context, url: String, customTab: Boolean = false):
     false
 } catch (_: SecurityException) {
     false
+}
+
+internal fun openInfoPage(context: Context, page: String, appLanguage: String = language) {
+    val locale = if (appLanguage == "pl") "pl" else "en"
+    if (!openUri(context, "https://multiparcels.home-labs.pl/android/$page.html#$locale", customTab = true)) {
+        Toast.makeText(context, t("Nie udało się otworzyć strony.", "Couldn’t open the page."), Toast.LENGTH_LONG).show()
+    }
+}
+
+internal fun shareAppChooser(context: Context): Intent {
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(
+        Intent.EXTRA_TEXT, "https://play.google.com/store/apps/details?id=${context.packageName}")
+    // Multi Parcels accepts shared tracking numbers. Its own listing is not a parcel.
+    return Intent.createChooser(send, t("Udostępnij aplikację", "Share this app"))
+        .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(ComponentName(context, MainActivity::class.java)))
 }
 
 @Composable
@@ -140,7 +155,9 @@ private fun ProCard(vm: ParcelViewModel) {
 @Composable
 fun SettingsScreen(vm: ParcelViewModel, wide: Boolean) {
     val context = LocalContext.current
-    val page = vm.settingsPage
+    // The key editor uses a separate secure window, including on tablets.
+    val page = vm.settingsPage?.takeUnless { it == "api" }
+    if (vm.settingsPage == "api") ApiKeysDialog(vm) { vm.settingsPage = null }
     val sections = mapOf(
         "notifications" to (Icons.Default.NotificationsNone to t("Powiadomienia", "Notifications")),
         "places" to (Icons.Default.NearMe to t("Przypomnienia o miejscu", "Location reminders")),
@@ -192,6 +209,10 @@ fun SettingsScreen(vm: ParcelViewModel, wide: Boolean) {
                         context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Email", "hello@home-labs.pl"))
                         vm.message(t("Skopiowano adres e-mail", "Email address copied"))
                     }
+                }
+                Entry(t("Udostępnij aplikację", "Share this app"), icon = Icons.Default.Share,
+                    modifier = Modifier.testTag("shareApp")) {
+                    context.startActivity(shareAppChooser(context))
                 }
                 Entry(t("Oceń aplikację", "Rate the app"), icon = Icons.Default.StarOutline) {
                     if (!openUri(context, "market://details?id=${context.packageName}"))
@@ -338,7 +359,6 @@ private fun PreferencePage(vm: ParcelViewModel, page: String) {
                 Text(t("Blokada ukrywa treść widżetów i blokuje zrzuty ekranu.",
                     "App lock hides widget content and blocks screenshots."), Modifier.padding(16.dp))
             }
-            "api" -> Keys(vm)
             "data" -> DataActions(vm)
             "log" -> {
                 Entry(t("Wyczyść dziennik", "Clear log"), icon = Icons.Default.DeleteOutline) { vm.send("clearLog") }
@@ -356,11 +376,9 @@ private fun PreferencePage(vm: ParcelViewModel, page: String) {
                 Text("Multi Parcels  ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", Modifier.padding(16.dp))
                 Entry(t("Samouczek", "Tutorial")) { vm.onboarding = true }
                 Entry(t("Tryb demonstracyjny", "Demo mode")) { vm.finishOnboarding(true) }
-                val root = "https://multiparcels.home-labs.pl/android/"
-                val locale = if (language == "pl") "pl" else "en"
-                Entry(t("Polityka prywatności", "Privacy policy")) { openUri(context, "${root}privacy.html#$locale") }
-                Entry(t("Warunki korzystania", "Terms of use")) { openUri(context, "${root}terms.html#$locale") }
-                Entry(t("Pomoc", "Support")) { openUri(context, "${root}support.html#$locale") }
+                Entry(t("Polityka prywatności", "Privacy policy")) { openInfoPage(context, "privacy") }
+                Entry(t("Warunki korzystania", "Terms of use")) { openInfoPage(context, "terms") }
+                Entry(t("Pomoc", "Support")) { openInfoPage(context, "support") }
             }
         }
     }
@@ -384,21 +402,6 @@ internal fun IdeaBoard(appLanguage: String) {
                 Modifier.padding(horizontal = 16.dp, vertical = 8.dp), color = MaterialTheme.colorScheme.error)
         }
     }
-}
-
-@Composable
-private fun Keys(vm: ParcelViewModel) {
-    val fields = remember { mutableStateMapOf<String,String>() }
-    val configured = vm.snapshot.optJSONObject("configuredKeys")
-    mapOf("dhlAPIKey" to "DHL API key", "upsClientID" to "UPS Client ID", "upsClientSecret" to "UPS Client Secret",
-        "fedexClientID" to "FedEx Client ID", "fedexClientSecret" to "FedEx Client Secret").forEach { (key, title) ->
-        val set = configured?.optBoolean(key.takeWhile(Char::isLowerCase)) == true
-        OutlinedTextField(fields[key].orEmpty(), { fields[key] = it.trim() },
-            Modifier.fillMaxWidth().padding(12.dp), singleLine = true,
-            label = { Text(title) }, placeholder = { if (set) Text("••••••") }, visualTransformation = PasswordVisualTransformation())
-    }
-    Button(onClick = { vm.send("apiKeys", *fields.toList().toTypedArray()) { fields.clear(); vm.message(t("Zapisano", "Saved")) } },
-        enabled = fields.isNotEmpty(), modifier = Modifier.padding(16.dp)) { Text(t("Zapisz", "Save")) }
 }
 
 @Composable

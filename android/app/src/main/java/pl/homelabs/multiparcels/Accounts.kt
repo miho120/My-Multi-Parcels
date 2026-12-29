@@ -326,7 +326,7 @@ private fun LoginButton(carrier: String, profile: String, action: () -> Unit) {
 }
 
 @Composable
-private fun AccountRemovalDialog(
+internal fun AccountRemovalDialog(
     title: String, detail: String, action: String, dismiss: () -> Unit, remove: () -> Unit
 ) {
     AlertDialog(
