@@ -31,10 +31,10 @@ private val credentials = mapOf(
 internal fun ApiKeysDialog(vm: ParcelViewModel, close: () -> Unit) {
     // The bridge only exposes configured flags. Never persist drafts in a saved state bundle.
     val fields = remember { mutableStateMapOf<String, String>() }
-    val configured = vm.snapshot.optJSONObject("configuredKeys")
-    val incomplete = credentials.filter { (carrier, entries) ->
-        configured?.optBoolean(carrier.lowercase()) != true &&
-            entries.keys.any { it in fields } && entries.keys.any { it !in fields }
+    val savedFields = vm.snapshot.optJSONObject("savedKeyFields")
+    fun stored(id: String) = savedFields?.optBoolean(id) == true
+    val incomplete = credentials.filterValues { entries ->
+        entries.keys.any { it in fields } && entries.keys.any { it !in fields && !stored(it) }
     }
     var revealed by remember { mutableStateOf<String?>(null) }
     var clearing by remember { mutableStateOf<String?>(null) }
@@ -68,7 +68,6 @@ internal fun ApiKeysDialog(vm: ParcelViewModel, close: () -> Unit) {
             Text(t("Pokazuj klucze tylko wtedy, gdy nikt inny nie widzi ekranu.", "Only reveal keys when no one else can see your screen."),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             credentials.forEach { (carrier, entries) ->
-                val stored = configured?.optBoolean(carrier.lowercase()) == true
                 entries.forEach { (id, label) ->
                     val value = fields[id].orEmpty()
                     val visible = revealed == id
@@ -82,11 +81,11 @@ internal fun ApiKeysDialog(vm: ParcelViewModel, close: () -> Unit) {
                     }, Modifier.fillMaxWidth().testTag("key-$id").onFocusChanged {
                         if (!it.isFocused && revealed == id) revealed = null
                     }, enabled = !saving, singleLine = true,
-                        isError = carrier in incomplete && value.isEmpty(),
+                        isError = carrier in incomplete && value.isEmpty() && !stored(id),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false,
                             imeAction = if (id == "fedexClientSecret") ImeAction.Done else ImeAction.Next),
                         keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
-                        label = { Text(label) }, placeholder = { if (stored) Text("••••••") },
+                        label = { Text(label) }, placeholder = { if (stored(id)) Text("••••••") },
                         visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
                         trailingIcon = {
                             val action = if (visible) t("Ukryj", "Hide") else t("Pokaż", "Show")
@@ -98,7 +97,7 @@ internal fun ApiKeysDialog(vm: ParcelViewModel, close: () -> Unit) {
                         })
                 }
                 if (carrier in incomplete) AccountError(t("Wypełnij oba pola.", "Fill in both fields."))
-                if (stored) TextButton(onClick = { revealed = null; clearing = carrier },
+                if (entries.keys.any(::stored)) TextButton(onClick = { revealed = null; clearing = carrier },
                     enabled = !saving && fields.isEmpty()) { Text(t("Wyczyść", "Clear") + " · " + carrier) }
             }
             error?.let { AccountError(it) }

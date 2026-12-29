@@ -34,7 +34,8 @@ Optional fields are marked with `?`. Arrays are marked with `[]`.
 | `demo`, `pro`, `canAddProfile`, `canAddPlace` | Boolean values |
 | `lastRefresh?`, `badge`, `accountsBadge`, `hiddenCount` | Refresh time and counts |
 | `settings`, `prefs`, `search` | [AppSettings and ListPreferences](../shared/ParcelKit/Sources/ParcelAppCore/Models/AppModels.swift), plus local `settings.boostBrightness` and search text |
-| `configuredKeys` | Boolean fields `dhl`, `ups`, `fedex` |
+| `configuredKeys` | Boolean fields `dhl`, `ups`, `fedex` for complete credentials |
+| `savedKeyFields` | Boolean presence flags for each `apiKeys` field, including incomplete legacy pairs. Stored values stay private. |
 | `profiles[]` | id, phone, alias, displayName, colorHex, isEnabled, notifications, canUse, canAddIntegration |
 | `accounts[]` | id, carrier, profileID, login, isEnabled, state, statusText, count, canUse, lastError?, lastSuccess? |
 | `places[]` | id, name, label?, lat, lon, radius, canUse |
