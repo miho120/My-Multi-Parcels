@@ -1,19 +1,42 @@
-Śledź paczki od różnych przewoźników w Polsce na jednej liście. W drodze do domu sprawdź, które przesyłki są już do odbioru. Przy automacie otwórz kod bez szukania wiadomości od kuriera.
+W Multi Parcels śledzisz na jednej liście przesyłki od różnych przewoźników w Polsce. Sprawdź, co jest jeszcze w drodze, a co już czeka w punkcie i ile masz czasu na odbiór. Przy automacie odczytasz kod bez szukania wiadomości od kuriera.
 
-Gdzie jest moja paczka?
+Jak dodać paczkę?
 
-Połącz konto przewoźnika, aby nowe przesyłki pojawiały się na liście automatycznie. Możesz też wpisać numer przesyłki i wybrać przewoźnika. W osobnej zakładce sprawdzisz paczki wysłane, w tym zwroty do sklepów.
+• Połącz konto u przewoźnika, a nowe przesyłki pojawią się na liście automatycznie. Aplikacja obsługuje konta InPost, DPD, DHL, GLS, ORLEN Paczka i Pocztex.
+• Masz numer przesyłki ze sklepu? Wpisz go lub zeskanuj kod kreskowy z etykiety, a przed zapisaniem sprawdź przewoźnika. Po numerze możesz śledzić też przesyłki UPS i FedEx.
+• Połącz konto Allegro, by zobaczyć paczki z ostatnich zamówień. To funkcja eksperymentalna. Czasem trzeba zalogować się ponownie.
 
-Wybierz przesyłkę, żeby zobaczyć historię doręczenia i adres punktu odbioru. Jeśli przewoźnik udostępnia kod, znajdziesz go przy paczce. Na szerokim ekranie tabletu możesz przeglądać listę i szczegóły obok siebie.
+Gdzie jest moja przesyłka?
 
-Przypomnienia o odbiorze
+• Nadaj paczce nazwę, na przykład „Buty do biegania”. Dzięki temu łatwo ją znajdziesz, nawet gdy nie pamiętasz numeru. Możesz też filtrować paczki według przewoźnika i sortować je według przewidywanej daty dostawy.
+• W historii sprawdź, kiedy przewoźnik ostatnio zeskanował paczkę. Dotknij wpisu ze strzałką, żeby odczytać oryginalny komunikat.
+• Na mapie zobaczysz znane etapy trasy i punkt odbioru. Do wyświetlenia trasy nie musisz udostępniać lokalizacji telefonu.
+• Na szerokim ekranie tabletu lista i szczegóły mieszczą się obok siebie. Możesz kolejno sprawdzać zamówienia bez wracania do listy.
 
-Włącz powiadomienia o zmianach statusu i zbliżającym się terminie odbioru. Możesz też dostać przypomnienie, gdy znajdziesz się w pobliżu punktu odbioru lub zapisanego miejsca. Wymaga to zgody na dostęp do lokalizacji w tle. Działanie zależy od danych przewoźnika i ustawień telefonu.
+Odbiór po drodze
 
-Dodatkowe numery i miejsca
+• Przed wyjściem sprawdź adres punktu i termin odbioru. Uruchom nawigację w wybranej aplikacji z mapami.
+• Przy automacie wyświetl na pełnym ekranie kod odbioru lub kod QR, jeśli jest dostępny.
+• Czekasz na kuriera? Jeśli przewoźnik podał jego numer, możesz zadzwonić lub napisać SMS prosto z ekranu paczki.
+• Włącz powiadomienia o zmianach statusu i zbliżającym się terminie odbioru.
+• Wybierz, gdzie chcesz dostać przypomnienie o paczce. Możesz je otrzymać, gdy mijasz punkt odbioru albo docierasz do zapisanego miejsca, na przykład do domu lub pracy.
 
-Bezpłatnie połączysz jeden numer telefonu i trzy konta przewoźników. Przypomnienia przy punktach odbioru i w jednym zapisanym miejscu też są bezpłatne. Z Multi Parcels Pro dodasz kolejne numery i konta oraz zapiszesz do ośmiu miejsc.
+Przypomnienia zależne od miejsca wymagają włączonych powiadomień, dostępu do dokładnej lokalizacji w tle i Usług Google Play. Bez lokalizacji nadal możesz śledzić paczki i dostawać przypomnienia o terminie odbioru.
 
-Subskrypcja jest opcjonalna. Uprawnieni użytkownicy mogą wypróbować Pro bez opłat przez 14 dni. Po okresie próbnym Google Play nalicza opłatę co miesiąc lub co rok według wybranego planu. Anuluj subskrypcję w Google Play przed końcem okresu próbnego lub bieżącego okresu rozliczeniowego, aby uniknąć kolejnej opłaty.
+Wysłane paczki i zwroty
 
-Multi Parcels to niezależna aplikacja. Zakres danych i dostępne funkcje zależą od przewoźnika. Aplikacja łączy się bezpośrednio z wybranymi usługami. Home Labs nie prowadzi serwera z Twoimi paczkami.
+W zakładce „Wysłane” sprawdzisz, czy paczka dotarła do kupującego albo czy sklep otrzymał Twój zwrot. Wystarczy dodać numer przesyłki i wybrać „Wysyłam”. Z niektórych kont aplikacja pobiera nadane paczki automatycznie. Powiadomienia o nich włączysz osobno.
+
+Kiedy zmieni się status?
+
+Multi Parcels działa niezależnie od przewoźników. To od nich zależy, jakie dane zobaczysz, w tym kody i terminy odbioru. Android decyduje, kiedy odświeżyć dane w tle, więc powiadomienia mogą przychodzić z opóźnieniem. Niektóre strony śledzenia wymagają otwartej aplikacji. Pociągnij listę w dół, żeby sprawdzić, co się zmieniło.
+
+Prywatność
+
+Aplikacja łączy się bezpośrednio z wybranymi usługami. Historię paczek i dane sesji przechowuje na Twoim urządzeniu. Home Labs nie przechowuje Twoich paczek na swoich serwerach. W aplikacji nie ma reklam.
+
+Wersja bezpłatna i opcjonalna subskrypcja Pro
+
+Bezpłatnie dodasz jeden numer telefonu i połączysz do trzech kont przewoźników. Możesz też włączyć przypomnienia przy punktach odbioru i w jednym zapisanym miejscu. Z Multi Parcels Pro dodasz kolejne numery i konta oraz zapiszesz do ośmiu miejsc.
+
+Jeśli kwalifikujesz się do oferty, możesz wypróbować Pro bez opłat przez 14 dni. Po okresie próbnym Google Play nalicza opłatę co miesiąc lub co rok według wybranego planu. Aby uniknąć kolejnej opłaty, anuluj subskrypcję w Google Play przed końcem okresu próbnego lub bieżącego okresu rozliczeniowego.

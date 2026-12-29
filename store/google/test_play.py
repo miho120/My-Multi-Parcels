@@ -7,7 +7,7 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 from zipfile import ZipFile
 
 import catalog
@@ -166,6 +166,56 @@ class ReleaseTests(unittest.TestCase):
             play.publish(api, "listing", play.listings(), allow_review=True)
         self.assertEqual([c.args[1] for c in api.call_args_list], ["edits", "edits/a:validate", "edits/a:commit"])
         self.assertEqual(api.call_args.kwargs["query"], {"changesInReviewBehavior": "ERROR_IF_IN_REVIEW"})
+
+    def test_listing_text_cli_patches_only_changed_polish_and_english_fields(self):
+        texts = play.listings()
+        pl = dict(texts["pl-PL"], language="pl-PL", video="existing video")
+        en = dict(texts["en-US"], language="en-US")
+        for consent in (False, True):
+            with self.subTest(consent=consent):
+                responses = [
+                    {"id": "a"}, {"defaultLanguage": "pl-PL", "contactEmail": "custom@example.org"},
+                    dict(pl, shortDescription="old"), pl,
+                    dict(en, title="old", fullDescription="old"), en, {}, {},
+                ]
+                args = ["play.py", "listing-text"] + (["--allow-review"] if consent else [])
+                with patch("sys.argv", args), patch.dict("os.environ", PLAY_TOKEN="test"), \
+                        patch.object(play, "api", side_effect=responses) as api:
+                    play.main()
+                query = {"changesInReviewBehavior": "ERROR_IF_IN_REVIEW"}
+                if not consent:
+                    query["changesNotSentForReview"] = "true"
+                self.assertEqual(api.call_args_list, [
+                    call("POST", "edits", {}),
+                    call("GET", "edits/a/details"),
+                    call("GET", "edits/a/listings/pl-PL"),
+                    call("PATCH", "edits/a/listings/pl-PL", {"shortDescription": pl["shortDescription"]}),
+                    call("GET", "edits/a/listings/en-US"),
+                    call("PATCH", "edits/a/listings/en-US", {"title": en["title"], "fullDescription": en["fullDescription"]}),
+                    call("POST", "edits/a:validate", {}),
+                    call("POST", "edits/a:commit", {}, query=query),
+                ])
+
+    def test_matching_listing_text_discards_edit_without_review(self):
+        texts = play.listings()
+        api = Mock(side_effect=[{"id": "a"}, {"defaultLanguage": "pl-PL"},
+                                dict(texts["pl-PL"], language="pl-PL"),
+                                dict(texts["en-US"], language="en-US"), {}])
+        play.publish(api, "listing-text", texts, allow_review=True)
+        self.assertEqual([c.args[0] for c in api.call_args_list], ["POST", "GET", "GET", "GET", "DELETE"])
+        api.assert_called_with("DELETE", "edits/a")
+
+    def test_listing_text_fails_closed_on_changed_video_or_incomplete_patch(self):
+        texts = play.listings()
+        expected = dict(texts["pl-PL"], language="pl-PL", video="existing video")
+        for field in ("video", "fullDescription", "language"):
+            with self.subTest(field=field):
+                api = Mock(side_effect=[{"id": "a"}, {"defaultLanguage": "pl-PL"},
+                                        dict(expected, title="old"), {**expected, field: "unexpected"}, {}])
+                with self.assertRaisesRegex(ValueError, "Unconfirmed listing"):
+                    play.publish(api, "listing-text", texts)
+                api.assert_called_with("DELETE", "edits/a")
+                self.assertFalse(any(c.args[1].endswith(":commit") for c in api.call_args_list))
 
     def test_automatic_review_error_is_not_retried_without_consent(self):
         failure = RuntimeError("400 Changes are sent for review automatically. The query parameter changesNotSentForReview must not be set.")

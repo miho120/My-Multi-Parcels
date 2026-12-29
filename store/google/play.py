@@ -28,6 +28,8 @@ GALLERIES = {"phone": "phoneScreenshots", "tablet7": "sevenInchScreenshots", "ta
 SCREENS = ("01-list", "02-detail", "03-accounts", "04-settings")
 CONTACT = {"contactEmail": "hello@home-labs.pl", "contactWebsite": URL + "/support.html"}
 LIMITS = {"title": 30, "shortDescription": 80, "fullDescription": 4000, "releaseNotes": 500}
+LISTING_FIELDS = ("title", "shortDescription", "fullDescription")
+PAGE_MODES = ("draft", "listing", "listing-text")
 APPLE_ONLY = ("iOS", "Apple", "App Store", "iPhone", "iPad", "Face ID", "Touch ID", "iCloud",
               "StoreKit", "CarPlay", "TestFlight", "iTunes")
 
@@ -147,16 +149,43 @@ def image_set(call, path, files):
         raise ValueError(f"Unconfirmed gallery or image order at {path}")
 
 
-def update_page(call, edit, texts, assets):
+def page_details(call, edit):
     details = call("GET", edit + "/details")
     if details.get("defaultLanguage") != DEFAULT_LANGUAGE:
         raise ValueError(f"Set the default Play language to {DEFAULT_LANGUAGE} before updating the listing")
+    return details
+
+
+def update_listing_text(call, edit, texts):
+    """Patch existing PL/EN text only, independently of the managed galleries."""
+    page_details(call, edit)
+    changed = False
+    for locale in ("pl-PL", "en-US"):
+        path = f"{edit}/listings/{locale}"
+        current = call("GET", path)
+        if current.get("language") != locale:
+            raise ValueError(f"Expected an existing {locale} listing")
+        text = texts[locale]
+        fields = {k: text[k] for k in LISTING_FIELDS if current.get(k) != text[k]}
+        if not fields:
+            continue
+        updated = call("PATCH", path, fields)
+        if (updated.get("language") != locale or updated.get("video") != current.get("video")
+                or any(updated.get(k) != text[k] for k in LISTING_FIELDS)):
+            raise ValueError(f"Unconfirmed listing text or changed video for {locale}")
+        print(f"Updated {locale} in edit: {', '.join(fields)}")
+        changed = True
+    return changed
+
+
+def update_page(call, edit, texts, assets):
+    details = page_details(call, edit)
     if any(details.get(k) != v for k, v in CONTACT.items()):
         call("PATCH", edit + "/details", CONTACT)
     for locale, text in texts.items():
         path = f"{edit}/listings/{locale}"
         current = call("GET", path, optional=True)
-        fields = {k: text[k] for k in ("title", "shortDescription", "fullDescription")}
+        fields = {k: text[k] for k in LISTING_FIELDS}
         if not current or any(current.get(k) != v for k, v in fields.items()):
             # Preserve a promo video added in Play Console.
             if current and current.get("video"):
@@ -201,15 +230,20 @@ def update_internal(call, edit, texts, bundle, status):
 
 
 def publish(call, mode, texts, assets=None, bundle=None, *, allow_review=False):
-    if mode not in {"draft", "internal", "listing"}:
+    if mode not in PAGE_MODES and mode != "internal":
         raise ValueError("Unknown publish mode")
-    if allow_review and mode not in {"draft", "listing"}:
-        raise ValueError("Review consent only applies to draft and listing")
+    if allow_review and mode not in PAGE_MODES:
+        raise ValueError("Review consent only applies to draft, listing and listing-text")
     edit = "edits/" + call("POST", "edits", {})["id"]
     try:
-        if mode != "internal":
+        if mode == "listing-text":
+            if not update_listing_text(call, edit, texts):
+                call("DELETE", edit)
+                print("Google Play listing text already matches pl-PL and en-US")
+                return
+        elif mode in {"draft", "listing"}:
             update_page(call, edit, texts, assets)
-        if mode != "listing":
+        if mode in {"draft", "internal"}:
             update_internal(call, edit, texts, bundle, "completed" if mode == "internal" else "draft")
         call("POST", edit + ":validate", {})
         options = {"changesInReviewBehavior": "ERROR_IF_IN_REVIEW"}
@@ -237,7 +271,7 @@ def publish(call, mode, texts, assets=None, bundle=None, *, allow_review=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("check", "draft", "listing", "internal", "tracks", "promote-draft", "promote",
+    parser.add_argument("mode", choices=("check", *PAGE_MODES, "internal", "tracks", "promote-draft", "promote",
                                          "catalog", "prices", "status", "safety"))
     parser.add_argument("--target-track", help="Exact existing test track ID for promote-draft or promote")
     parser.add_argument("--source-version", help="Android versionName from the signed bundle's source revision")
@@ -253,8 +287,10 @@ def main():
         parser.error("--target-track and --source-version apply only to promote-draft and promote")
     if (args.mode == "safety") != (args.safety_sha256 is not None):
         parser.error("Use --safety-sha256 with safety only")
-    if args.allow_review and args.mode not in {"draft", "listing"}:
-        parser.error("--allow-review only applies to draft and listing")
+    if args.allow_review and args.mode not in PAGE_MODES:
+        parser.error("--allow-review only applies to draft, listing and listing-text")
+    if args.mode == "listing-text" and (args.assets or args.bundle_dir):
+        parser.error("listing-text does not accept --assets or --bundle-dir")
     texts = listings()
     for page in ("privacy", "terms", "support"):
         contents = (SITE / (page + ".html")).read_text()
