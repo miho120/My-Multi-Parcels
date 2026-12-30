@@ -116,7 +116,8 @@ public enum NotificationPlanner {
                                      calendar: Calendar = .current) -> [LocalNotification] {
         let formatter = DayFormatter(calendar: calendar)
         var result: [LocalNotification] = []
-        for change in changes {
+        let peers = CompartmentScope.confirmedPeers(in: tracked.values)
+        for var change in changes {
             guard NotificationPolicy.passesLevel(change, level: settings.notificationLevel, notifyNew: settings.notifyNewParcel) else {
                 continue
             }
@@ -128,6 +129,7 @@ public enum NotificationPlanner {
             if !profiles.isEmpty, !profiles.contains(where: \.isEnabled) { continue }
             guard NotificationPolicy.isEnabled(override: override, profiles: profiles, settings: settings) else { continue }
             let call = record.courierDialNumber(at: now) != nil && record.parcel.status == change.parcel.status
+            if let group = peers[change.parcelID] { change.parcel.multiCompartment = group }
             var notice = statusNotification(change, override: override, profiles: profiles, settings: settings,
                                             carShowsCodes: carShowsCodes, now: now, formatter: formatter)
             notice.isMissedDeliveryAttempt = change.parcel.isMissedDeliveryAttempt
@@ -224,6 +226,7 @@ public enum NotificationPlanner {
         guard settings.pickupReminderEnabled else { return [] }
         let formatter = DayFormatter(calendar: calendar)
         var result: [LocalNotification] = []
+        let peers = CompartmentScope.confirmedPeers(in: parcels)
         for tracked in parcels {
             let parcel = tracked.parcel
             guard tracked.isWaitingForPickup, let deadline = parcel.pickupDeadline else { continue }
@@ -238,7 +241,7 @@ public enum NotificationPlanner {
             if let point = parcel.pickupPoint?.name?.nilIfBlank {
                 body += " · \(point)"
             }
-            if let group = tracked.activeMultiCompartment {
+            if let group = tracked.activeMultiCompartment ?? peers[tracked.id] {
                 body += "\n" + Phrases.multiCompartment(group.count)
             }
             result.append(LocalNotification(

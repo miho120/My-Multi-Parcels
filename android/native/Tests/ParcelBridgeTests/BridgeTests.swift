@@ -108,6 +108,29 @@ struct BridgeTests {
         #expect(!back.bool("demo") && !back.bool("pro") && back.rows("parcels").isEmpty)
     }
 
+    @Test func sharedCompartmentLabelAndEdgesFollowTheVisibleRows() throws {
+        let store = AppStore.demo(multiCompartment: true)
+        let bridge = Snapshot(store: store)
+        let snapshot = bridge.make(boostBrightness: false)
+        let ids = snapshot.rows("sections").flatMap { $0["rows"] as? [String] ?? [] }
+        try #require(ids.count == 2)
+        let first = try #require(snapshot.rows("parcels").first { $0.string("id") == ids[0] })
+        let last = try #require(snapshot.rows("parcels").first { $0.string("id") == ids[1] })
+        let label = Phrases.multiCompartment(2)
+        #expect(first.string("compartmentLabel") == label)
+        #expect(last.string("compartmentLabel") == label)
+        #expect(first.bool("startsCompartment") && !first.bool("endsCompartment"))
+        #expect(!last.bool("startsCompartment") && last.bool("endsCompartment"))
+
+        // Filtering to the second parcel moves the heading without changing the physical count.
+        store.setSearchText(last.string("number"))
+        let filtered = bridge.make(boostBrightness: false)
+        #expect(filtered.rows("sections").flatMap { $0["rows"] as? [String] ?? [] } == [ids[1]])
+        let only = try #require(filtered.rows("parcels").first { $0.string("id") == ids[1] })
+        #expect(only.string("compartmentLabel") == label)
+        #expect(only.bool("startsCompartment") && only.bool("endsCompartment"))
+    }
+
     @Test func incomingRecipientsStayOutOfRowsAndFactsUntilEnabled() async throws {
         let client = Client()
         try await client.send("init")

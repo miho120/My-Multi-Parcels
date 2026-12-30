@@ -1,3 +1,4 @@
 - Vii kontod krüptitud varukoopia abil uude telefoni. Vali parool, taastevõti või pääsuvõti.
 - Esmakäivitamisel saad taastada leitud varukoopia või valida faili.
 - Kopeeri taastevõti ühe puudutusega ilma seda ümber kirjutamata.
+- Samas pakiautomaadi lahtris olevad InPosti pakid kuvatakse nüüd koos ka siis, kui neil on erinevad kättesaamiskoodid.

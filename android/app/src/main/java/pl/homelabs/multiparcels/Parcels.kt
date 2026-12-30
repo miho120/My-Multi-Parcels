@@ -406,7 +406,16 @@ internal fun ParcelTags(parcel: JSONObject) {
 }
 
 @Composable
-private fun ParcelRow(parcel: JSONObject, isCurrent: Boolean, view: () -> Unit, more: () -> Unit) {
+internal fun CompartmentLabel(label: String, modifier: Modifier = Modifier) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Icon(Icons.Default.Layers, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+        Text(label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.primary)
+    }
+}
+
+@Composable
+internal fun ParcelRow(parcel: JSONObject, isCurrent: Boolean, view: () -> Unit, more: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val carrier = parcel.optString("carrier")
     val status = parcel.optString("status")
@@ -423,12 +432,17 @@ private fun ParcelRow(parcel: JSONObject, isCurrent: Boolean, view: () -> Unit, 
     }
     val unread = parcel.optBoolean("unread")
     val title = parcel.optString("title")
+    val compartment = parcel.optString("compartmentLabel")
+    val grouped = compartment.isNotBlank()
+    val starts = grouped && parcel.optBoolean("startsCompartment")
+    val ends = grouped && parcel.optBoolean("endsCompartment")
     val recipient = parcel.optString("recipient")
     val recipientLine = if (recipient.isNotBlank()) t("Odbiorca", "Recipient") + " · " + recipient else null
     val summary = buildList {
         if (unread) add(t("Nowa zmiana", "New update"))
         if (parcel.optBoolean("hidden")) add(t("Ukryta", "Hidden"))
         add(title)
+        if (grouped) add(compartment)
         recipientLine?.let { add(it) }
         if (carrierName(carrier) != title) add(carrierName(carrier))
         addAll(parcel.objects("tags").map { it.optString("name") })
@@ -436,54 +450,65 @@ private fun ParcelRow(parcel: JSONObject, isCurrent: Boolean, view: () -> Unit, 
         if (eta.isNotEmpty()) add(eta)
         if (code.isNotBlank()) add(parcel.optString("codeLabel") + " " + spokenDigits(code))
     }.joinToString(". ")
-    Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp)
-        .clip(RoundedCornerShape(16.dp))
-        .background(if (isCurrent) colors.primaryContainer else Color.Transparent)
+    // Each parcel remains its own click, long-press and TalkBack target.
+    val top = if (grouped && !starts) 0.dp else 16.dp
+    val bottom = if (grouped && !ends) 0.dp else 16.dp
+    val background = when {
+        isCurrent -> colors.primaryContainer
+        grouped -> colors.primary.copy(alpha = .08f)
+        else -> Color.Transparent
+    }
+    Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp)
+        .padding(top = if (starts) 4.dp else 0.dp, bottom = if (ends) 4.dp else 0.dp)
+        .clip(RoundedCornerShape(top, top, bottom, bottom))
+        .background(background)
         .combinedClickable(onClick = view, onLongClick = more, onLongClickLabel = t("Więcej", "More"),
             onClickLabel = t("Pokaż paczkę", "Show parcel"))
         .semantics { selected = isCurrent }
         .testTag("parcel-" + parcel.optString("id"))
-        .padding(12.dp).clearAndSetSemantics { contentDescription = summary },
-        verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Box(Modifier.padding(top = 2.dp)) {
-            CarrierIcon(carrier, 40.dp)
-            if (unread) Box(Modifier.align(Alignment.TopEnd).offset(4.dp, (-4).dp)
-                .size(14.dp).background(colors.surface, CircleShape)
-                .padding(2.dp).background(colors.primary, CircleShape))
-        }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(title, style = MaterialTheme.typography.titleMedium,
-                    fontWeight = if (unread) FontWeight.Bold else FontWeight.Medium)
-                if (parcel.optBoolean("hidden")) Icon(Icons.Default.VisibilityOff, null, Modifier.size(16.dp))
-                ParcelTags(parcel)
+        .padding(12.dp).clearAndSetSemantics { contentDescription = summary }) {
+        if (starts) CompartmentLabel(compartment, Modifier.padding(bottom = 8.dp))
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Box(Modifier.padding(top = 2.dp)) {
+                CarrierIcon(carrier, 40.dp)
+                if (unread) Box(Modifier.align(Alignment.TopEnd).offset(4.dp, (-4).dp)
+                    .size(14.dp).background(colors.surface, CircleShape)
+                    .padding(2.dp).background(colors.primary, CircleShape))
             }
-            if (recipientLine != null) {
-                Text(recipientLine, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-            }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                StatusGlyph(parcel)
-                val label: @Composable (Modifier) -> Unit = { mod ->
-                    Text(subtitle, mod, style = MaterialTheme.typography.bodyMedium,
-                        color = if (parcel.optBoolean("urgent")) colors.error else colors.onSurfaceVariant)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(title, style = MaterialTheme.typography.titleMedium,
+                        fontWeight = if (unread) FontWeight.Bold else FontWeight.Medium)
+                    if (parcel.optBoolean("hidden")) Icon(Icons.Default.VisibilityOff, null, Modifier.size(16.dp))
+                    ParcelTags(parcel)
                 }
-                if (code.isNotEmpty() && code.length <= 8 && LocalDensity.current.fontScale <= 1.24f) {
-                    label(Modifier.weight(1f))
-                    CodeLabel(code)
-                } else {
-                    label(Modifier)
+                if (recipientLine != null) {
+                    Text(recipientLine, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
                 }
-            }
-            if (code.isNotBlank() && (code.length > 8 || LocalDensity.current.fontScale > 1.24f)) CodeLabel(code)
-            if (eta.isNotBlank()) {
-                Row(Modifier.background(colors.surfaceContainer, RoundedCornerShape(7.dp))
-                    .padding(horizontal = 7.dp, vertical = 3.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.CalendarToday, null, Modifier.size(13.dp))
-                    Text(eta, style = MaterialTheme.typography.labelMedium)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    StatusGlyph(parcel)
+                    val label: @Composable (Modifier) -> Unit = { mod ->
+                        Text(subtitle, mod, style = MaterialTheme.typography.bodyMedium,
+                            color = if (parcel.optBoolean("urgent")) colors.error else colors.onSurfaceVariant)
+                    }
+                    if (code.isNotEmpty() && code.length <= 8 && LocalDensity.current.fontScale <= 1.24f) {
+                        label(Modifier.weight(1f))
+                        CodeLabel(code)
+                    } else {
+                        label(Modifier)
+                    }
                 }
+                if (code.isNotBlank() && (code.length > 8 || LocalDensity.current.fontScale > 1.24f)) CodeLabel(code)
+                if (eta.isNotBlank()) {
+                    Row(Modifier.background(colors.surfaceContainer, RoundedCornerShape(7.dp))
+                        .padding(horizontal = 7.dp, vertical = 3.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.CalendarToday, null, Modifier.size(13.dp))
+                        Text(eta, style = MaterialTheme.typography.labelMedium)
+                    }
+                }
+                if (!pending) Countdown(parcel)
             }
-            if (!pending) Countdown(parcel)
         }
     }
 }

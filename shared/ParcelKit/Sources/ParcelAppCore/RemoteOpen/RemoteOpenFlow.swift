@@ -483,7 +483,7 @@ extension AppStore {
             shipmentNumber: record.parcel.trackingNumber,
             target: target,
             pointName: record.parcel.pickupPoint?.name?.nilIfBlank,
-            expectedCompartmentCount: record.activeMultiCompartment?.count,
+            expectedCompartmentCount: snapshot.withCompartment(record).activeMultiCompartment?.count,
             endpoints: endpoints,
             now: deps.now,
             canStartOpening: { [weak self, number = record.parcel.trackingNumber] accountID in

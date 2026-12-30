@@ -415,11 +415,14 @@ extension AppStore {
                                    notifications: RecordingNotificationPoster(), engine: engine, now: now, calendar: calendar)
         let store = AppStore(deps: deps, isDemo: true)
         var bundle = DemoData.make(now: now(), failedGLS: failedGLS)
-        if multiCompartment, var first = bundle.parcels.first(where: { $0.parcel.carrier == .inpost && $0.isWaitingForPickup }) {
+        if multiCompartment, let first = bundle.parcels.first(where: { $0.parcel.carrier == .inpost && $0.isWaitingForPickup }) {
             let other = "620012345678901234567891"
-            first.parcel.multiCompartment = MultiCompartment(shipmentNumber: first.parcel.trackingNumber,
-                                                              shipmentNumbers: [other])
+            // Tylko druga paczka dostała informację o wspólnej skrytce.
             var second = first
+            second.parcel.multiCompartment = MultiCompartment(shipmentNumber: other,
+                                                               shipmentNumbers: [first.parcel.trackingNumber])
+            second.parcel.pickupCode = "654321"
+            second.parcel.qrCode = "P|600100200|654321"
             second.parcel.trackingNumber = other
             second.parcel.id = Parcel.makeID(carrier: .inpost, number: other)
             second.parcel.sender = "Vinted"

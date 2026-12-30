@@ -110,7 +110,7 @@ internal fun ParcelDetails(vm: ParcelViewModel, parcel: JSONObject, close: () ->
             if (!pending) item("summary") {
                 val hasPickupCard = code.isNotBlank() || qr.isNotBlank() || parcel.has("point") || parcel.has("address") ||
                     parcel.has("lat") || parcel.optBoolean("orlenLocker") || parcel.hasPocztexSMSAction ||
-                    parcel.has("deadlineText") || parcel.has("estimatedPickupText")
+                    parcel.has("deadlineText") || parcel.has("estimatedPickupText") || parcel.has("compartmentLabel")
                 if (hasPickupCard) {
                     PickupCard(parcel, vm, onExpand = { fullCode = true }, onOpen = { locker = true })
                 } else parcel.optString("summary").takeIf { it.isNotBlank() }?.let {
@@ -412,6 +412,7 @@ private fun PickupCard(parcel: JSONObject, vm: ParcelViewModel, onExpand: () -> 
     Surface(Modifier.fillMaxWidth(), color = colors.surfaceContainer, shape = RoundedCornerShape(22.dp)) {
         Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 18.dp, bottom = if (footer) 4.dp else 18.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            parcel.optString("compartmentLabel").takeIf { it.isNotBlank() }?.let { CompartmentLabel(it) }
             if (code.isNotBlank() || payload.isNotBlank()) {
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
                     val scale = LocalDensity.current.fontScale

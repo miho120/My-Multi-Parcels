@@ -170,6 +170,13 @@ struct Snapshot {
         object["profileID"] = store.manualParcel(record.id)?.profileID ?? row.tags.first?.id
         if !store.isDemo { object["courierDialNumber"] = record.courierDialNumber(at: store.deps.now()) }
         if row.direction == .incoming { object["recipient"] = row.recipient }
+        // Shared list order and boundaries already account for filtering and grouping.
+        // Transfer the localized count without exposing other shipment numbers.
+        if let count = row.compartmentCount, count > 1 {
+            object["compartmentLabel"] = Phrases.multiCompartment(count)
+            object["startsCompartment"] = row.startsCompartment
+            object["endsCompartment"] = row.endsCompartment
+        }
         object["timeText"] = row.timeText
         object["etaLabel"] = row.etaLabel
         if let countdown = detail.countdown {

@@ -382,6 +382,41 @@ class OrlenQRScreenTest {
 }
 
 @RunWith(AndroidJUnit4::class)
+class SharedCompartmentRowTest {
+    @get:Rule val ui = createComposeRule()
+
+    @Test fun aSingleHeadingJoinsRowsButEachRetainsItsOwnActions() {
+        val label = "Multiskrytka · 2 paczki"
+        fun parcel(id: String) = JSONObject().put("id", id).put("title", id).put("carrier", "inpost")
+            .put("status", "readyForPickup").put("statusText", "Do odbioru")
+        val first = parcel("A").put("compartmentLabel", label).put("startsCompartment", true)
+        val second = parcel("B").put("compartmentLabel", label).put("endsCompartment", true)
+        val third = parcel("C")
+        val actions = mutableListOf<String>()
+        ui.setContent {
+            ParcelTheme(dark = false) {
+                Column(Modifier.width(310.dp)) {
+                    for (row in listOf(first, second, third)) {
+                        val id = row.getString("id")
+                        ParcelRow(row, false, { actions += "open-$id" }, { actions += "menu-$id" })
+                    }
+                }
+            }
+        }
+        // Only the first row draws a label. TalkBack still announces it for each member.
+        ui.onAllNodesWithText(label, useUnmergedTree = true).assertCountEquals(1)
+        val a = ui.onNodeWithTag("parcel-A").assertContentDescriptionContains(label, substring = true)
+        val b = ui.onNodeWithTag("parcel-B").assertContentDescriptionContains(label, substring = true)
+        ui.onNodeWithTag("parcel-C").assert(!hasContentDescription(label, substring = true))
+        assertEquals(a.fetchSemanticsNode().boundsInRoot.bottom, b.fetchSemanticsNode().boundsInRoot.top, .5f)
+        a.assertIsDisplayed().performClick()
+        b.assertIsDisplayed().performSemanticsAction(SemanticsActions.OnLongClick)
+        b.performClick()
+        ui.runOnIdle { assertEquals(listOf("open-A", "menu-B", "open-B"), actions) }
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
 class PickupTimeTest {
     @get:Rule val ui = createComposeRule()
 

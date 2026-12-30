@@ -1,3 +1,4 @@
 - Flyt konti til en ny telefon med en krypteret kopi. Vælg adgangskode, gendannelsesnøgle eller adgangsnøgle.
 - Gendan en fundet sikkerhedskopi, eller vælg en fil ved første start.
 - Kopiér gendannelsesnøglen med ét tryk uden at indtaste den igen.
+- InPost-pakker i samme rum vises nu sammen, selv når de har forskellige afhentningskoder.

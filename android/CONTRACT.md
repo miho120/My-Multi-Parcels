@@ -58,6 +58,11 @@ and `route` (name, lat, lon, role). The bridge localizes history on every snapsh
 `temporaryLocker`, `withCourier`). Show `original` only when the user expands
 that event. One known stop is enough for the route map.
 
+`compartmentLabel` gives the localized total for an InPost compartment with several
+parcels. When present, `startsCompartment` and `endsCompartment` mark the visible
+group boundaries in section order. A filtered group can have both on one row.
+The total still covers the entire compartment.
+
 `routeQueries` contains up to 12 pending city and country names when the route map
 is enabled outside demo mode. Resolve only the open parcel's queries using the
 system geocoder. The bridge checks answers against the current parcel before

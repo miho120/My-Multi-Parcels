@@ -103,6 +103,17 @@ public struct ParcelSection: Identifiable, Hashable, Sendable {
 /// Wynik organizowania listy: sekcje i liczniki do chipów filtrów.
 public struct ListSnapshot: Sendable, Equatable {
     public var sections: [ParcelSection] = []
+    /// Potwierdzone powiązania brakujące w pojedynczych rekordach InPost,
+    /// także dla szczegółów otwieranych spoza aktualnego filtra listy.
+    fileprivate var compartmentPeers: [String: MultiCompartment] = [:]
+
+    func withCompartment(_ tracked: TrackedParcel) -> TrackedParcel {
+        guard let group = compartmentPeers[tracked.id] else { return tracked }
+        var copy = tracked
+        copy.parcel.multiCompartment = group
+        return copy
+    }
+
     public var visibleCount: Int = 0
     /// Paczki ukryte przez użytkownika lub automatycznie (martwe etykiety) — wszystkie, niezależnie od filtrów.
     public var hiddenCount: Int = 0
@@ -165,13 +176,15 @@ public enum ListOrganizer {
         let formatter = DayFormatter(calendar: input.calendar)
         var snapshot = ListSnapshot()
         snapshot.totalCount = input.parcels.count
+        snapshot.compartmentPeers = CompartmentScope.confirmedPeers(in: input.parcels)
 
         var items: [Item] = []
         items.reserveCapacity(input.parcels.count)
         // Ukryte paczki, których lista teraz nie pokazuje: nie trafiają do wierszy ani liczników chipów,
         // ale przechodzą przez te same filtry, żeby było wiadomo, ile z nich należy do bieżącego widoku.
         var concealed: [Item] = []
-        for tracked in input.parcels {
+        for record in input.parcels {
+            let tracked = snapshot.withCompartment(record)
             let override = input.overrides[tracked.id]
             let profiles = resolver.profiles(for: tracked)
             // Numer wyłączony na liście: paczka znika, chyba że należy też do włączonego numeru.
@@ -617,15 +630,12 @@ public enum ListOrganizer {
     private static func pickupRows(_ items: [Item]) -> [ParcelRowModel] {
         struct Key: Hashable {
             let compartment: MultiCompartment
-            let accounts: [String]
-            let point: String
+            let scope: CompartmentScope
         }
         func key(_ item: Item) -> Key? {
             guard let group = item.tracked.activeMultiCompartment,
-                  let point = item.row.pickupPointName else { return nil }
-            let ids = item.tracked.accountIDs.filter { item.tracked.role(for: $0)?.receives == true }
-            guard !ids.isEmpty else { return nil }
-            return Key(compartment: group, accounts: ids.sorted(), point: point.uppercased())
+                  let scope = CompartmentScope(item.tracked) else { return nil }
+            return Key(compartment: group, scope: scope)
         }
         var groups: [Key: [ParcelRowModel]] = [:]
         for item in items {
