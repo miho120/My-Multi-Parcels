@@ -13,11 +13,15 @@ Kopie systemowe są opcjonalne. Android Auto Backup i transfer między urządzen
 
 ## Zmiana telefonu
 
-1. Na starym telefonie włącz wybrany tryb. Zapisz hasło lub klucz odzyskiwania poza urządzeniem, np. w menedżerze haseł. Aplikacja wymaga ponownego wpisania klucza. Autor aplikacji nie ma dostępu do kopii ani możliwości odzyskania hasła.
+1. Na starym telefonie włącz wybrany tryb. Zapisz hasło lub klucz odzyskiwania poza urządzeniem, np. w menedżerze haseł. Po wybraniu passkey najpierw utwórz go w systemowym oknie. Następnie skopiuj lub wyświetl klucz odzyskiwania, zapisz go w bezpiecznym miejscu i potwierdź zapis. Dopiero „Włącz kopię” zapisuje nową kopię. Anulowanie nie zmieni poprzedniej kopii, ale utworzony już passkey może pozostać w menedżerze. Autor aplikacji nie ma dostępu do kopii ani możliwości odzyskania hasła.
 2. Przed zmianą telefonu wyeksportuj także świeży plik. Użyj go przy przejściu między iOS i Androidem. Czas synchronizacji kopii systemowej zależy od systemu i ustawień konta. iCloud KVS ma ograniczoną pojemność. Ostrzeżenie o problemie z kopią oznacza, że należy skorzystać z eksportu.
 3. Na nowym urządzeniu wybierz przywracanie po wykryciu kopii lub import z pliku. Pominięcie pytania niczego nie usuwa. W ustawieniach można wrócić do odtwarzania. Jeśli dostawca passkey nie obsługuje PRF lub nie ma tego samego poświadczenia, użyj zapisanego klucza odzyskiwania.
 4. Sprawdź konta po odświeżeniu. Przewoźnik może unieważnić sesję lub wymagać ponownego logowania. Pozostawiamy aktywne lokalne sesje i istniejące klucze API. Włącz osobno tworzenie kolejnych kopii na nowym urządzeniu. Na iOS nowy zapis zastąpi poprzedni wpis na koncie iCloud.
 5. Wyłączenie funkcji usuwa własną bieżącą kopię i lokalny klucz zapisu. Stare eksporty, starsze wersje u dostawcy systemowego i zapisane passkey wymagają osobnego usunięcia. Zmiana hasła nie zmienia dostępu do istniejących eksportów.
+
+## Schowek i prywatność
+
+Klucz odzyskiwania jest domyślnie zasłonięty. Po opuszczeniu aplikacji zostaje ponownie ukryty. Kopiowanie następuje wyłącznie po wybraniu „Kopiuj”. Wklej klucz do zaufanego menedżera haseł. Na iOS aplikacja ogranicza schowek do bieżącego urządzenia i ustawia wygaśnięcie po minucie. Android od wersji 10 oznacza skopiowany klucz jako poufny i aplikacja próbuje go usunąć po minucie lub po powrocie do aplikacji. Inne programy zarządzające schowkiem mogą przechować własną kopię. Na Androidzie 9 dostępne jest wyłącznie wyświetlenie klucza.
 
 ## Format i granice zaufania
 

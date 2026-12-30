@@ -111,6 +111,11 @@ class MainActivity : FragmentActivity() {
         else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
     }
 
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) RecoveryClipboard.clearExpired(this)
+    }
+
     override fun onResume() {
         super.onResume()
         applyPrivacy()
