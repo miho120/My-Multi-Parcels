@@ -170,4 +170,23 @@ public struct BackupCipher: Sendable {
         return try AES.GCM.open(box, using: key, authenticating: Data(prefix.utf8) + bytes.prefix(size))
     }
 }
+
+/// Only ciphertext crosses the iCloud boundary. The export path uses
+/// exactly the same document. No initializer accepts arbitrary file bytes.
+public struct EncryptedAccountBackup: Sendable {
+    public static let cloudKey = "encrypted-sessions-v1"
+    public let data: Data
+
+    @ParcelStoreActor
+    public init(store: AppStore, cipher: BackupCipher) throws {
+        data = try cipher.seal(store.backupForEncryption())
+    }
+
+    @discardableResult
+    public func write(to cloud: KeyValueSync, otherBytes: Int) -> Bool {
+        guard otherBytes >= 0, otherBytes <= 950_000 - data.count else { return false }
+        cloud.set(data, forKey: Self.cloudKey)
+        return cloud.data(forKey: Self.cloudKey) == data
+    }
+}
 #endif

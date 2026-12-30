@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import UniformTypeIdentifiers
 import ParcelAppCore
 import ParcelKit
@@ -46,56 +47,97 @@ struct BackupControls: View {
     @State private var disabling = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            if !onboarding && !store.isDemo {
-                Menu {
-                    ForEach([BackupCipher.Mode.password, .recovery, .passkey], id: \.rawValue) { mode in
-                        Button(mode.label) { configure(mode) }
-                    }
-                    if backup.enabled {
-                        Button(L("Wyłącz i usuń kopię"), role: .destructive) { disabling = true }
-                    }
-                } label: {
-                    LabeledContent(L("Szyfrowana kopia kont")) {
-                        Text(backup.mode?.label ?? (backup.enabled ? "…" : L("Wyłączone")))
-                        Image(systemName: "chevron.up.chevron.down")
-                    }
-                }
-                Text(backup.enabled ? L("Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.")
-                                    : L("Eksport bez szyfrowania zawiera tylko konfigurację."))
-                    .font(.footnote).foregroundStyle(.secondary)
-                if backup.unavailable {
-                    Text(L("Nie udało się zaktualizować kopii. Wyeksportuj plik."))
-                        .foregroundStyle(.orange).font(.footnote)
-                }
+        if onboarding {
+            importControl.buttonStyle(.borderless)
+        } else if store.isDemo {
+            #if DEBUG && targetEnvironment(simulator)
+            Section {
+                methodMenu(selection: "Passkey").allowsHitTesting(false).accessibilityHidden(true)
+                Label(L("Przywróć") + " · iCloud", systemImage: "icloud.and.arrow.down")
+            } header: {
+                DSSectionLabel(title: L("Szyfrowana kopia kont") + " · iCloud")
+            } footer: {
+                Text(L("Kopia i eksport zawierają zaszyfrowane sesje i klucze API.")).dsFooterText()
+            }
+            .dsFormRow()
+            #endif
+        } else {
+            Section {
+                methodMenu(selection: backup.mode?.label ?? (backup.enabled ? L("Status nieznany") : L("Wyłączone")))
                 if let file = backup.available {
                     Button { restore(file) } label: {
                         Label(L("Przywróć") + " · iCloud", systemImage: "icloud.and.arrow.down")
                     }
                 }
+            } header: {
+                DSSectionLabel(title: L("Szyfrowana kopia kont") + " · iCloud")
+            } footer: {
+                VStack(alignment: .leading, spacing: 6) {
+                    if backup.unavailable {
+                        Label(L("Nie udało się zaktualizować kopii. Wyeksportuj plik."),
+                              systemImage: "exclamationmark.triangle")
+                            .foregroundStyle(DS.red)
+                    }
+                    Text(backup.enabled ? L("Kopia i eksport zawierają zaszyfrowane sesje i klucze API.")
+                                        : L("Włącz kopię, aby przenieść zalogowane konta na nowy telefon."))
+                }
+                .dsFooterText()
+            }
+            .dsFormRow()
+
+            Section {
                 Button {
                     do {
                         document = BackupDocument(try backup.export(store))
                         exporting = true
                     } catch { message = L("Nie udało się przygotować pliku.") }
                 } label: {
-                    Label(L("Eksportuj konfigurację do pliku"), systemImage: "square.and.arrow.up")
+                    Label(backup.enabled ? L("Eksportuj zaszyfrowaną kopię") : L("Eksportuj konfigurację do pliku"),
+                          systemImage: "square.and.arrow.up")
+                }
+                .fileExporter(isPresented: $exporting, document: document, contentType: .json, defaultFilename: "MultiParcels.json") { result in
+                    document = nil
+                    if case .failure = result { message = L("Nie udało się przygotować pliku.") }
+                }
+                importControl
+            } header: {
+                DSSectionLabel(title: L("Kopia w pliku"))
+            } footer: {
+                if !backup.enabled {
+                    Text(L("Eksport bez szyfrowania zawiera tylko konfigurację.")).dsFooterText()
                 }
             }
-            if !store.isDemo {
-                Button { importing = true } label: {
-                    Label(L("Importuj konfigurację z pliku"), systemImage: "square.and.arrow.down")
-                }
-            }
+            .dsFormRow()
         }
-        .buttonStyle(.borderless)
+    }
+
+    private func methodMenu(selection: String) -> some View {
+        Menu {
+            ForEach([BackupCipher.Mode.passkey, .password, .recovery], id: \.rawValue) { mode in
+                Button { configure(mode) } label: {
+                    if mode == (store.isDemo ? .passkey : backup.mode) { Label(mode.label, systemImage: "checkmark") }
+                    else { Text(mode.label) }
+                }
+            }
+            if !store.isDemo && backup.enabled {
+                Divider()
+                Button(L("Wyłącz i usuń kopię"), role: .destructive) { disabling = true }
+            }
+        } label: {
+            SettingsChoiceRow(title: L("Szyfrowanie"), value: selection)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(L("Szyfrowanie"))
+        .accessibilityValue(selection)
         .confirmationDialog(L("Wyłącz i usuń kopię"), isPresented: $disabling, titleVisibility: .visible) {
             Button(L("Wyłącz i usuń kopię"), role: .destructive) { backup.disable() }
             Button(L("Anuluj"), role: .cancel) {}
         }
-        .fileExporter(isPresented: $exporting, document: document, contentType: .json, defaultFilename: "MultiParcels.json") { result in
-            document = nil
-            if case .failure = result { message = L("Nie udało się przygotować pliku.") }
+    }
+
+    private var importControl: some View {
+        Button { importing = true } label: {
+            Label(L("Importuj kopię z pliku"), systemImage: "square.and.arrow.down")
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
             guard case .success(let url) = result else { return }
@@ -138,6 +180,7 @@ struct BackupControls: View {
     }
 
     private func configure(_ mode: BackupCipher.Mode) {
+        guard !store.isDemo else { return }
         Task {
             let result = await DeviceAuthenticator.authenticate(reason: L("Szyfrowana kopia kont"))
             guard result == .success else {
@@ -195,73 +238,228 @@ private struct BackupUnlockSheet: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var phase
+    @Environment(\.isSceneCaptured) private var captured
+    @Environment(\.dynamicTypeSize) private var typeSize
     let item: BackupPrompt
     let complete: () -> Void
     @State private var input = ""
     @State private var repeatInput = ""
     @State private var failure: String?
     @State private var busy = false
+    @State private var manual = false
+    @State private var prepared: BackupCipher?
+    @State private var revealed = false
+    @State private var accessed = false
+    @State private var confirmed = false
+    @State private var copied = false
+    @State private var sheetHeight: CGFloat = 490
 
     private var restoring: Bool { item.file != nil }
     private var password: Bool { item.mode == .password }
+    private var passkey: Bool { item.mode == .passkey && !manual }
+    private var usePasskey: Bool { passkey && prepared == nil }
+    private var savingKey: Bool { !restoring && !password && !usePasskey }
     private var valid: Bool {
-        if restoring { return !input.isEmpty }
+        if usePasskey { return true }
+        if restoring { return !input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         if password { return BackupCipher.validPassword(input) && input == repeatInput }
-        return input.filter { !$0.isWhitespace && $0 != "-" }.uppercased() == item.generated
+        return accessed && confirmed
+    }
+    private var action: String {
+        if usePasskey { return restoring ? L("Użyj passkey") : L("Utwórz passkey") }
+        return restoring ? L("Przywróć") : L("Włącz kopię")
+    }
+    private var heading: String {
+        if restoring { return L("Odtworzyć zaszyfrowaną kopię?") }
+        if savingKey { return L("Klucz odzyskiwania") }
+        return L("Szyfrowana kopia kont")
     }
 
     var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    Text(restoring ? L("Odtworzyć zaszyfrowaną kopię?") :
-                            L("Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię."))
-                    if !restoring && password {
-                        Text(L("Minimum 15 znaków, w tym 5 różnych.")).font(.footnote)
+        ScrollView {
+            VStack(spacing: 18) {
+                HStack {
+                    if passkey && !restoring {
+                        let step = prepared == nil ? 1 : 2
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(L("Krok \(step) z \(2)")).font(DSFont.secondaryStrong).foregroundStyle(DS.text2)
+                            HStack(spacing: 4) {
+                                Capsule().fill(DS.accent)
+                                Capsule().fill(step == 2 ? DS.accent : DS.fillStrong)
+                            }
+                            .frame(width: 76, height: 4).accessibilityHidden(true)
+                        }
                     }
-                    if !item.generated.isEmpty {
-                        Text(L("Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii."))
-                        Text(item.generated).font(.system(.body, design: .monospaced))
-                            .textSelection(.enabled).privacySensitive().redacted(reason: phase == .active ? [] : .privacy)
+                    Spacer()
+                    Button { dismiss() } label: {
+                        Image(systemName: "xmark").font(DSFont.bodyStrong)
+                            .frame(width: 38, height: 38).background(DS.fill, in: Circle())
+                            .frame(width: 44, height: 44).contentShape(Rectangle())
                     }
-                    if restoring && item.mode == .passkey {
-                        Button("Passkey") { submit(usePasskey: true) }.buttonStyle(.borderedProminent)
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(L("Anuluj"))
+                }
+                VStack(spacing: 12) {
+                    Image(systemName: usePasskey ? "person.badge.key.fill" : password ? "lock.fill" : "key.fill")
+                        .font(.system(size: 29, weight: .medium)).foregroundStyle(DS.accent)
+                        .frame(width: 64, height: 64).background(DS.accent.opacity(0.11), in: Circle())
+                        .accessibilityHidden(true)
+                    Text(heading).font(DSFont.title).accessibilityAddTraits(.isHeader)
+                    if !restoring {
+                        Text(usePasskey ? L("Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.") :
+                                savingKey ? L("Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.") :
+                                L("Minimum 15 znaków, w tym 5 różnych."))
+                            .font(DSFont.rowTitle).foregroundStyle(DS.text2)
                     }
-                    SecureField(password ? L("Hasło") : L("Klucz odzyskiwania"), text: $input)
-                        .autocorrectionDisabled().textInputAutocapitalization(.never).privacySensitive()
-                    if !restoring && password {
-                        SecureField(L("Powtórz hasło"), text: $repeatInput).privacySensitive()
+                }
+                .multilineTextAlignment(.center)
+                if savingKey {
+                    recoveryPanel
+                } else if !usePasskey {
+                    credentials
+                }
+                if !restoring && !usePasskey {
+                    Text(SessionBackups.shared.available != nil
+                         ? L("Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.")
+                         : L("Kopia i eksport zawierają zaszyfrowane sesje i klucze API."))
+                        .dsFooterText().multilineTextAlignment(.center)
+                }
+                if let failure {
+                    Text(failure).foregroundStyle(DS.red).font(DSFont.body).multilineTextAlignment(.center)
+                        .accessibilityAddTraits(.isStaticText)
+                }
+                VStack(spacing: 8) {
+                    Button { submit() } label: {
+                        if busy { ProgressView().tint(DS.bg) }
+                        else { Text(action) }
                     }
-                    if let failure { Text(failure).foregroundStyle(.red) }
-                    if busy { ProgressView() }
-                    Button(restoring ? L("Przywróć") : L("Zapisz")) { submit(usePasskey: false) }
-                        .disabled(!valid)
+                    .buttonStyle(DSButtonStyle(kind: .primary, height: 52))
+                    .accessibilityLabel(action)
+                    .disabled(!valid)
+                    if item.mode == .passkey && prepared == nil && (restoring || manual || failure != nil) {
+                        Button(manual ? L("Użyj passkey") : L("Użyj klucza odzyskiwania")) {
+                            manual.toggle()
+                            input = ""
+                            failure = nil
+                            revealed = false
+                            confirmed = false
+                            accessed = false
+                        }
+                        .buttonStyle(DSButtonStyle(kind: .secondary, height: 48))
+                    }
                 }
             }
             .disabled(busy)
-            .navigationTitle(item.mode.label)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(L("Anuluj")) { dismiss() }.disabled(busy)
+            .foregroundStyle(DS.text)
+            .padding(.horizontal, 22)
+            .padding(.top, 12).padding(.bottom, 24)
+            .frame(maxWidth: 540)
+            .frame(maxWidth: .infinity)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height.rounded(.up) } action: { sheetHeight = $0 }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .scrollDismissesKeyboard(.interactively)
+        .background(DS.bg.ignoresSafeArea())
+        .presentationDetents([.height(sheetHeight), .large])
+        .presentationDragIndicator(.visible)
+        .interactiveDismissDisabled(busy)
+        .onChange(of: phase) { if phase != .active { revealed = false } }
+        .onChange(of: captured) { if captured { revealed = false } }
+        .onChange(of: failure) {
+            if let failure { UIAccessibility.post(notification: .announcement, argument: failure) }
+        }
+    }
+
+    @ViewBuilder private var recoveryPanel: some View {
+        VStack(spacing: 12) {
+            let visible = revealed && phase == .active && !captured
+            let key = visible ? item.generated : String(repeating: "•", count: 64)
+            let groups = stride(from: 0, to: key.count, by: 4).map { String(key.dropFirst($0).prefix(4)) }
+            let columns = typeSize.isAccessibilitySize ? 1 : typeSize >= .xxLarge ? 2 : 4
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: columns), spacing: 7) {
+                ForEach(groups.indices, id: \.self) { i in
+                    Text(verbatim: groups[i])
+                        .font(.body.monospaced().weight(.medium)).lineLimit(1).minimumScaleFactor(0.7)
+                        .foregroundStyle(visible ? DS.text : DS.text2)
+                        .privacySensitive()
+                }
+            }
+            .environment(\.layoutDirection, .leftToRight)
+            .accessibilityHidden(!visible)
+            Divider()
+            let layout = typeSize >= .xxLarge ? AnyLayout(VStackLayout(spacing: 6)) : AnyLayout(HStackLayout(spacing: 6))
+            layout {
+                Button {
+                    revealed.toggle()
+                    if revealed { accessed = true }
+                } label: {
+                    Label(revealed ? L("Ukryj") : L("Pokaż"), systemImage: revealed ? "eye.slash" : "eye")
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .disabled(captured)
+                Button {
+                    UIPasteboard.general.setItems([[UTType.plainText.identifier: item.generated]],
+                        options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(60)])
+                    accessed = true
+                    copied = true
+                    UIAccessibility.post(notification: .announcement, argument: L("Skopiowano"))
+                } label: {
+                    Label(copied ? L("Skopiowano") : L("Kopiuj"), systemImage: copied ? "checkmark" : "doc.on.doc")
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .task(id: copied) {
+                    guard copied else { return }
+                    try? await Task.sleep(for: .seconds(3))
+                    if !Task.isCancelled { copied = false }
+                }
+            }
+            .font(DSFont.bodyStrong)
+            .buttonStyle(.plain)
+            .foregroundStyle(DS.accent)
+        }
+        .padding(.horizontal, 14).padding(.top, 18).padding(.bottom, 6)
+        .background(DS.surface, in: RoundedRectangle(cornerRadius: DS.radius, style: .continuous))
+        Toggle(L("Klucz jest zapisany w bezpiecznym miejscu"), isOn: $confirmed)
+            .font(DSFont.body).tint(DS.accentFill).disabled(!accessed)
+    }
+
+    private var credentials: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            secretField(password ? L("Hasło") : L("Klucz odzyskiwania"), text: $input)
+            if !restoring && password {
+                secretField(L("Powtórz hasło"), text: $repeatInput)
+                if !repeatInput.isEmpty && repeatInput != input {
+                    Text(L("Hasła się różnią.")).font(DSFont.secondary).foregroundStyle(DS.red)
                 }
             }
         }
-        .interactiveDismissDisabled(busy)
     }
 
-    private func submit(usePasskey: Bool) {
-        guard !busy else { return }
+    private func secretField(_ label: String, text: Binding<String>) -> some View {
+        VStack(alignment: .leading, spacing: 7) {
+            Text(label).font(DSFont.bodyStrong).accessibilityHidden(true)
+            SecureField("", text: text)
+                .accessibilityLabel(label)
+                .textContentType(password && !restoring ? .newPassword : nil)
+                .textInputAutocapitalization(.never).autocorrectionDisabled().privacySensitive()
+                .padding(14).background(DS.surface, in: RoundedRectangle(cornerRadius: DS.controlRadius))
+                .overlay(RoundedRectangle(cornerRadius: DS.controlRadius).strokeBorder(DS.lineStrong))
+                .onChange(of: text.wrappedValue) { failure = nil }
+        }
+    }
+
+    private func submit() {
+        guard !busy, valid, !store.isDemo else { return }
         busy = true
         failure = nil
-        let text = input
-        let mode = item.mode
+        let text = savingKey || (usePasskey && !restoring) ? item.generated : input
+        let registering = usePasskey
         Task {
             defer { busy = false }
             do {
                 if let file = item.file {
                     let data: Data
-                    if usePasskey {
+                    if registering {
                         guard let authenticator = BackupPasskey(application: .shared) else { throw StoreError.importFailed }
                         data = try await authenticator.unlock(file)
                     } else {
@@ -270,24 +468,57 @@ private struct BackupUnlockSheet: View {
                         }.value
                     }
                     try store.restoreDecryptedBackup(data)
-                } else {
-                    var cipher = try await Task.detached(priority: .userInitiated) {
-                        try BackupCipher(mode: mode == .passkey ? .recovery : mode, input: text)
+                } else if registering {
+                    let key = try await Task.detached(priority: .userInitiated) {
+                        try BackupCipher(mode: .recovery, input: text)
                     }.value
-                    if mode == .passkey {
-                        guard let authenticator = BackupPasskey(application: .shared) else { throw StoreError.importFailed }
-                        cipher = try await authenticator.attach(to: cipher)
+                    guard let authenticator = BackupPasskey(application: .shared) else { throw StoreError.importFailed }
+                    prepared = try await authenticator.attach(to: key)
+                    return
+                } else {
+                    let mode: BackupCipher.Mode = password ? .password : .recovery
+                    let cipher: BackupCipher
+                    if let prepared { cipher = prepared }
+                    else {
+                        cipher = try await Task.detached(priority: .userInitiated) {
+                            try BackupCipher(mode: mode, input: text)
+                        }.value
                     }
                     try SessionBackups.shared.enable(cipher, store: store)
                 }
                 input = ""
                 repeatInput = ""
+                prepared = nil
                 complete()
+            } catch is CancellationError {
+                return
             } catch {
-                failure = usePasskey || (!restoring && mode == .passkey)
-                    ? L("Passkey jest niedostępny. Użyj klucza odzyskiwania.")
-                    : L("Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.")
+                failure = registering ? L("Passkey jest niedostępny. Użyj klucza odzyskiwania.") :
+                    restoring ? L("Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.") :
+                    L("Nie udało się przygotować pliku.")
             }
         }
     }
 }
+
+#if DEBUG && targetEnvironment(simulator)
+/// Visual fixtures for the existing CI demo. No live key, vault or account access.
+struct BackupSheetSample: View {
+    @Environment(AppRouter.self) private var router
+    @Environment(AppStore.self) private var store
+    @State private var sample: BackupPrompt?
+
+    var body: some View {
+        Color.clear.frame(width: 0, height: 0)
+            .onChange(of: router.demoPresentation, initial: true) { _, screen in
+                guard store.isDemo, let screen, screen.hasPrefix("backup-") else { sample = nil; return }
+                let mode: BackupCipher.Mode = screen == "backup-recovery" ? .recovery : .passkey
+                sample = BackupPrompt(mode: mode, file: screen == "backup-restore" ? Data() : nil,
+                                      generated: String(repeating: "0", count: 64))
+            }
+            .sheet(item: $sample) { item in
+                BackupUnlockSheet(item: item, complete: {}).allowsHitTesting(false)
+            }
+    }
+}
+#endif

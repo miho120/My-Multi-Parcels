@@ -180,7 +180,6 @@
     "Historia jest pusta.": "Az előzmények üresek.",
     "Historia paczek": "Csomagelőzmények",
     "Ikona i test": "Ikon és teszt",
-    "Importuj konfigurację z pliku": "Konfiguráció importálása fájlból",
     "InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.": "Az InPostnál már van nyitott átvételi munkamenet ehhez a csomaghoz. Várjon egy kicsit, és próbálja újra.",
     "InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.": "Az InPost nem adott meg átvételi kódot ehhez a csomaghoz, ezért távolról nem nyitható.",
     "InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek.": "Az InPost már nem mutatja ezt a csomagot a fiókban - frissítse a csomaglistát.",
@@ -1107,10 +1106,23 @@
     "Passkey jest niedostępny. Użyj klucza odzyskiwania.": "A jelkulcs nem érhető el. Használd a helyreállítási kulcsot.",
     "Powtórz hasło": "Jelszó újra",
     "Przywróć": "Visszaállítás",
-    "Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.": "A szinkronizálás nem tartalmaz munkameneteket vagy API-kulcsokat.",
     "Szyfrowana kopia kont": "Titkosított fiókmentés",
     "Wyłącz i usuń kopię": "Kikapcsolás és mentés törlése",
-    "Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.": "Mentsd a kulcsot a telefonon kívül, és írd be újra. Nélküle elveszítheted a hozzáférést."
+    "Eksportuj zaszyfrowaną kopię": "Titkosított mentés exportálása",
+    "Hasła się różnią.": "A jelszavak nem egyeznek.",
+    "Importuj kopię z pliku": "Mentés importálása fájlból",
+    "Klucz jest zapisany w bezpiecznym miejscu": "Biztonságos helyre mentettem a kulcsot",
+    "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "A mentés és az exportált fájl titkosított munkameneteket és API-kulcsokat tartalmaz.",
+    "Nawigacja": "Navigáció",
+    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "A mentést a telefonodhoz hasonlóan oldhatod fel. Ezután mentsd el a helyreállítási kulcsot.",
+    "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "A beállítások, számok és csomagok szinkronizálódnak. A fiókok mentését külön kapcsolhatod be.",
+    "Szyfrowanie": "Titkosítás",
+    "Utwórz passkey": "Hozz létre jelkulcsot",
+    "Użyj klucza odzyskiwania": "Helyreállítási kulcs használata",
+    "Użyj passkey": "Jelkulcs használata",
+    "Włącz kopię": "Mentés bekapcsolása",
+    "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Kapcsold be a mentést a bejelentkezett fiókok új telefonra költöztetéséhez.",
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Tartsd a kulcsot a telefonon kívül, például egy jelszókezelőben. Ezzel ismét hozzáférhetsz a mentéshez."
   },
   "plurals": {
     "accounts": {

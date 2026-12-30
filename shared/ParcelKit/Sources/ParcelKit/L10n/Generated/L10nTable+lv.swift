@@ -372,6 +372,8 @@ Eksport bez szyfrowania zawiera tylko konfigurację.
 Nešifrētā eksportā ir tikai iestatījumi.
 Eksportuj konfigurację do pliku
 Eksportēt konfigurāciju failā
+Eksportuj zaszyfrowaną kopię
+Eksportēt šifrētu kopiju
 Etykieta z terminem dostawy
 Piegādes datuma etiķete
 FedEx: przesyłki krajowe są sprawdzane automatycznie, międzynarodowe na stronie przewoźnika — gdy aplikacja jest otwarta.
@@ -410,6 +412,8 @@ Haptyka
 Haptika
 Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
 Paroles un kodi nonāk tieši pie pārvadātāja. Citu pārvadātāju pakas var pievienot pēc sūtījuma numura.
+Hasła się różnią.
+Paroles nesakrīt.
 Hasło
 Parole
 Historia
@@ -420,8 +424,8 @@ Historia paczek
 Paku vēsture
 Ikona i test
 Ikona un tests
-Importuj konfigurację z pliku
-Importēt konfigurāciju no faila
+Importuj kopię z pliku
+Importēt kopiju no faila
 InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.
 InPost jau ir atvērta šīs pakas saņemšanas sesija. Brīdi pagaidiet un mēģiniet vēlreiz.
 InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.
@@ -492,6 +496,8 @@ Kilka numerów, jedna lista
 Vairāki numuri, viens saraksts
 Klucz API DHL został odrzucony
 DHL API atslēga tika noraidīta
+Klucz jest zapisany w bezpiecznym miejscu
+Atslēga saglabāta drošā vietā
 Klucz odzyskiwania
 Atkopšanas atslēga
 Klucze API
@@ -534,6 +540,8 @@ Kontakt i opinie
 Saziņa un atsauksmes
 Konto przewoźnika
 Pārvadātāja konts
+Kopia i eksport zawierają zaszyfrowane sesje i klucze API.
+Kopijā un eksportētajā failā ir šifrētas sesijas un API atslēgas.
 Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
 Sistēmas kopijā un eksportā būs sesijas un API atslēgas. Saglabājot tiks aizstāta iepriekšējā kopija.
 Kopia w pliku
@@ -674,6 +682,8 @@ Najważniejsza paczka
 Svarīgākā paka
 Napisz SMS do kuriera
 Rakstīt SMS kurjeram
+Nawigacja
+Navigācija
 Nawiguj
 Navigēt
 Nawiguj w aplikacji
@@ -888,6 +898,8 @@ Odblokuj Multi Parcels
 Atbloķēt Multi Parcels
 Odblokuj przez %@
 Atbloķēt ar %@
+Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
+Atbloķējiet kopiju tāpat kā tālruni. Pēc tam saglabājiet atkopšanas atslēgu.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Pozīcijas nolasījums ir pārāk neprecīzs (±%@). %@
 Oddal mapę
@@ -1424,8 +1436,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Abonements tiek atjaunots automātiski. Varat to atcelt veikalā App Store vismaz 24 stundas pirms atjaunošanas.
 Synchronizacja
 Sinhronizācija
-Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
-Sinhronizācijā netiek iekļautas sesijas vai API atslēgas.
+Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.
+Tiek sinhronizēti iestatījumi, numuri un sūtījumi. Kontu dublēšana jāieslēdz atsevišķi.
 Synchronizacja wyłączona
 Sinhronizācija izslēgta
 Synchronizacja włączona
@@ -1460,6 +1472,8 @@ Szukaj paczki, nadawcy, numeru
 Meklēt paku, sūtītāju, numuru
 Szyfrowana kopia kont
 Šifrēta kontu kopija
+Szyfrowanie
+Šifrēšana
 Słuchawki bezprzewodowe z redukcją szumów
 Bezvadu austiņas ar trokšņu slāpēšanu
 Słuchawki z USA
@@ -1614,8 +1628,14 @@ Usuń zapisany kod QR?
 Noņemt saglabāto QR kodu?
 Utworzona
 Izveidota
+Utwórz passkey
+Izveidot piekļuves atslēgu
 Użyj bieżącej lokalizacji
 Izmantot pašreizējo atrašanās vietu
+Użyj klucza odzyskiwania
+Lietot atkopšanas atslēgu
+Użyj passkey
+Lietot piekļuves atslēgu
 W automacie nadawczym
 Nosūtīšanas pakomātā
 W doręczeniu
@@ -1790,6 +1810,10 @@ Włącz blokadę Multi Parcels
 Ieslēgt Multi Parcels bloķēšanu
 Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
 iPhone iestatījumos lietotnei Multi Parcels ieslēdziet opciju „Precīza atrašanās vieta”.
+Włącz kopię
+Ieslēgt dublēšanu
+Włącz kopię, aby przenieść zalogowane konta na nowy telefon.
+Ieslēdziet dublēšanu, lai pārsūtītu kontus, kuros esat pierakstījies, uz jaunu tālruni.
 Włącz powiadomienia
 Ieslēgt paziņojumus
 Włącz przypomnienia
@@ -1800,6 +1824,8 @@ Włączone
 Ieslēgts
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Pēc nedēļas šo Multi Parcels versiju vairs nevarēs palaist. Instalējiet jaunu būvējumu no Xcode.
+Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.
+Glabājiet atslēgu ārpus tālruņa, piemēram, paroļu pārvaldniekā. Ar to varēsiet atgūt piekļuvi kopijai.
 Zachowasz tę cenę przy kolejnych odnowieniach.
 Šī cena saglabāsies arī turpmākajās abonementa atjaunošanas reizēs.
 Zacznij od numeru telefonu
@@ -1860,8 +1886,6 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Tiek saglabāta tikai metode, adrese, atbildes kods un laiks, bez galvenēm, satura un marķieriem. „WWW” ir pārvadātāja vietne, kas atvērta izsekošanai pēc numura.
 Zapisz
 Saglabāt
-Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
-Saglabā atslēgu ārpus tālruņa un ievadi to vēlreiz. Bez tās vari zaudēt piekļuvi kopijai.
 Zapisz klucze
 Saglabāt atslēgas
 Zapisz kod QR

@@ -1,2 +1,3 @@
 - Übertrage Konten mit einer verschlüsselten Sicherung auf ein neues Handy. Wähle Passwort, Wiederherstellungsschlüssel oder Passkey.
 - Stelle beim ersten Start eine erkannte Sicherung wieder her oder wähle eine Datei.
+- Kopiere den Wiederherstellungsschlüssel mit einem Tipp, ohne ihn abzutippen.

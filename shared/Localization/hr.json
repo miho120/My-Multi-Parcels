@@ -180,7 +180,6 @@
     "Historia jest pusta.": "Povijest je prazna.",
     "Historia paczek": "Povijest paketa",
     "Ikona i test": "Ikona i test",
-    "Importuj konfigurację z pliku": "Uvezi konfiguraciju iz datoteke",
     "InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.": "InPost već ima otvorenu sesiju preuzimanja ovog paketa. Pričekajte trenutak i pokušajte ponovno.",
     "InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.": "InPost nije dao kôd za preuzimanje ovog paketa pa pretinac nije moguće otvoriti na daljinu.",
     "InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek.": "InPost više ne prikazuje ovaj paket na računu - osvježite popis paketa.",
@@ -1107,10 +1106,23 @@
     "Passkey jest niedostępny. Użyj klucza odzyskiwania.": "Pristupni ključ nije dostupan. Upotrijebite ključ za oporavak.",
     "Powtórz hasło": "Ponovite lozinku",
     "Przywróć": "Obnovi",
-    "Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.": "Sinkronizacija ne uključuje sesije ni API ključeve.",
     "Szyfrowana kopia kont": "Šifrirana kopija računa",
     "Wyłącz i usuń kopię": "Isključi i izbriši kopiju",
-    "Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.": "Spremite ključ izvan telefona i ponovno ga unesite. Bez njega možete izgubiti pristup kopiji."
+    "Eksportuj zaszyfrowaną kopię": "Izvezi šifriranu kopiju",
+    "Hasła się różnią.": "Lozinke se ne podudaraju.",
+    "Importuj kopię z pliku": "Uvezi kopiju iz datoteke",
+    "Klucz jest zapisany w bezpiecznym miejscu": "Ključ je spremljen na sigurno mjesto",
+    "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Kopija i izvoz sadrže šifrirane sesije i API ključeve.",
+    "Nawigacja": "Navigacija",
+    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Otključaj kopiju kao što otključavaš telefon. Zatim spremi ključ za oporavak.",
+    "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Sinkroniziraju se postavke, brojevi i paketi. Sigurnosno kopiranje računa uključi zasebno.",
+    "Szyfrowanie": "Šifriranje",
+    "Utwórz passkey": "Izradi pristupni ključ",
+    "Użyj klucza odzyskiwania": "Upotrijebi ključ za oporavak",
+    "Użyj passkey": "Upotrijebi pristupni ključ",
+    "Włącz kopię": "Uključi sigurnosno kopiranje",
+    "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Uključi sigurnosno kopiranje za prijenos prijavljenih računa na novi telefon.",
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Čuvaj ključ izvan telefona, primjerice u upravitelju lozinki. Njime možeš vratiti pristup kopiji."
   },
   "plurals": {
     "accounts": {

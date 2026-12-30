@@ -143,6 +143,17 @@ if [ "$MODE" != "shots" ]; then
   echo "::endgroup::"
 fi
 
+if [ "$MODE" = "shots" ] && [[ " ${SCREENS:-} " == *" backup-"* ]]; then
+  # The Apple crypto and KVS tests are only compiled on an Apple SDK.
+  if ! swift test --package-path shared/ParcelKit --filter SessionBackupTests > "$OUT/backup-tests.log" 2>&1 ||
+     ! grep -Fq 'accountCloudDocumentRequiresDecryptionAndKeepsThePreviousCopyOnFailure() passed' "$OUT/backup-tests.log"; then
+    tail -n 40 "$OUT/backup-tests.log"
+    echo "::error::Test zaszyfrowanej kopii iCloud nie przeszedł"
+    exit 1
+  fi
+  tail -n 12 "$OUT/backup-tests.log"
+fi
+
 if [ "$MODE" = "shots" ]; then
   # Spis symulatorów i poleceń — przy nowych urządzeniach (składany iPhone) nazwy trzeba po prostu zobaczyć.
   {

@@ -1,2 +1,3 @@
 - Przenieś konta na nowy telefon za pomocą zaszyfrowanej kopii. Wybierz hasło, klucz odzyskiwania lub passkey.
 - Przy pierwszym uruchomieniu możesz odtworzyć wykrytą kopię lub wybrać plik.
+- Klucz odzyskiwania skopiujesz jednym stuknięciem, bez przepisywania.

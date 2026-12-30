@@ -372,6 +372,8 @@ Eksport bez szyfrowania zawiera tylko konfigurację.
 Некриптираният експорт съдържа само настройки.
 Eksportuj konfigurację do pliku
 Експортирай конфигурацията
+Eksportuj zaszyfrowaną kopię
+Експортиране на шифровано копие
 Etykieta z terminem dostawy
 Етикет с дата на доставка
 FedEx: przesyłki krajowe są sprawdzane automatycznie, międzynarodowe na stronie przewoźnika — gdy aplikacja jest otwarta.
@@ -410,6 +412,8 @@ Haptyka
 Тактилен отклик
 Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
 Паролите и кодовете отиват направо при превозвача. Пратки от други превозвачи можете да добавите по номер на пратка.
+Hasła się różnią.
+Паролите не съвпадат.
 Hasło
 Парола
 Historia
@@ -420,8 +424,8 @@ Historia paczek
 История на пратките
 Ikona i test
 Иконка и тест
-Importuj konfigurację z pliku
-Импортирай конфигурация
+Importuj kopię z pliku
+Импортиране на копие от файл
 InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.
 InPost вече има отворена сесия за получаване на тази пратка. Изчакайте малко и опитайте отново.
 InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.
@@ -492,6 +496,8 @@ Kilka numerów, jedna lista
 Няколко номера, един списък
 Klucz API DHL został odrzucony
 API ключът за DHL беше отхвърлен
+Klucz jest zapisany w bezpiecznym miejscu
+Ключът е запазен на сигурно място
 Klucz odzyskiwania
 Ключ за възстановяване
 Klucze API
@@ -534,6 +540,8 @@ Kontakt i opinie
 Контакт и обратна връзка
 Konto przewoźnika
 Акаунт при превозвача
+Kopia i eksport zawierają zaszyfrowane sesje i klucze API.
+Копието и експортираният файл съдържат шифровани сесии и API ключове.
 Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
 Системното копие и експортът ще включват сесии и API ключове. Записът заменя предишното копие.
 Kopia w pliku
@@ -674,6 +682,8 @@ Najważniejsza paczka
 Най-важната пратка
 Napisz SMS do kuriera
 Напиши SMS на куриера
+Nawigacja
+Навигация
 Nawiguj
 Навигирай
 Nawiguj w aplikacji
@@ -888,6 +898,8 @@ Odblokuj Multi Parcels
 Отключете Multi Parcels
 Odblokuj przez %@
 Отключи с %@
+Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
+Отключете копието като телефона си. След това запазете ключа за възстановяване.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Местоположението е отчетено твърде неточно (±%@). %@
 Oddal mapę
@@ -1424,8 +1436,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Абонаментът се подновява автоматично. Можете да го отмените в App Store поне 24 часа преди подновяването.
 Synchronizacja
 Синхронизация
-Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
-Синхронизацията не включва сесии и API ключове.
+Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.
+Синхронизират се настройки, номера и пратки. Включете отделно архивирането на профили.
 Synchronizacja wyłączona
 Синхронизацията е изключена
 Synchronizacja włączona
@@ -1460,6 +1472,8 @@ Szukaj paczki, nadawcy, numeru
 Търсене на пратка, подател, номер
 Szyfrowana kopia kont
 Криптирано копие на акаунтите
+Szyfrowanie
+Шифроване
 Słuchawki bezprzewodowe z redukcją szumów
 Безжични слушалки с шумопотискане
 Słuchawki z USA
@@ -1614,8 +1628,14 @@ Usuń zapisany kod QR?
 Да се премахне ли запазеният QR код?
 Utworzona
 Създадена
+Utwórz passkey
+Създаване на ключ за достъп
 Użyj bieżącej lokalizacji
 Текущо местоположение
+Użyj klucza odzyskiwania
+Използване на ключ за възстановяване
+Użyj passkey
+Използване на ключ за достъп
 W automacie nadawczym
 В автомата за изпращане
 W doręczeniu
@@ -1790,6 +1810,10 @@ Włącz blokadę Multi Parcels
 Включете заключването на Multi Parcels
 Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
 В настройките на iPhone включете „Точно местоположение“ за Multi Parcels.
+Włącz kopię
+Включване на архивиране
+Włącz kopię, aby przenieść zalogowane konta na nowy telefon.
+Включете архивирането, за да прехвърлите влезлите профили на нов телефон.
 Włącz powiadomienia
 Включи известията
 Włącz przypomnienia
@@ -1800,6 +1824,8 @@ Włączone
 Включено
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 След седмица тази версия на Multi Parcels ще спре да се стартира. Инсталирайте нов билд от Xcode.
+Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.
+Пазете ключа извън телефона, например в мениджър на пароли. С него ще възстановите достъпа до копието.
 Zachowasz tę cenę przy kolejnych odnowieniach.
 Запазвате тази цена при следващите подновявания.
 Zacznij od numeru telefonu
@@ -1860,8 +1886,6 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Записват се само методът, адресът, кодът на отговора и времето - без заглавки, съдържание и токени. „WWW“ е сайтът на превозвача, отворен за проследяване по номер.
 Zapisz
 Запази
-Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
-Запазете ключа извън телефона и го въведете отново. Без него може да загубите достъп до копието.
 Zapisz klucze
 Запази ключовете
 Zapisz kod QR

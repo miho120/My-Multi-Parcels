@@ -75,6 +75,44 @@ import ParcelKit
     }
 
     #if canImport(CommonCrypto) && canImport(CryptoKit)
+    @Test func accountCloudDocumentRequiresDecryptionAndKeepsThePreviousCopyOnFailure() throws {
+        let source = Harness(providers: [FakeProvider(.inpost)])
+        let store = source.makeStore()
+        let account = try source.addAccount(store, carrier: .inpost)
+        let session = AccountSecrets(accessToken: "fixture-access", refreshToken: "fixture-refresh",
+                                     cookies: ["session": "fixture-cookie"])
+        source.secrets.save(session, for: account.id)
+        store.setAPIKeys(APIKeys(dhlAPIKey: "fixture-api"))
+        let code = try BackupCipher.recoveryKey()
+        let prf = Data(0..<32)
+        let key = try BackupCipher(mode: .recovery, input: code).addingPasskey(id: Data([9]), prf: prf)
+        let record = try EncryptedAccountBackup(store: store, cipher: key)
+        #expect(record.write(to: source.cloud, otherBytes: 0))
+        store.syncWithCloud()
+        let file = try #require(source.cloud.data(forKey: EncryptedAccountBackup.cloudKey))
+        #expect(file == record.data)
+        for value in source.cloud.allValues {
+            #expect(!String(decoding: value, as: UTF8.self).contains("fixture-"))
+        }
+        let target = Harness()
+        let restored = target.makeStore()
+        #expect(throws: StoreError.importFailed) { try restored.importConfig(file) }
+        let contents = try BackupCipher.open(file, prf: prf)
+        #expect(try BackupCipher.open(file, input: code) == contents)
+        try restored.restoreDecryptedBackup(contents)
+        #expect(target.secrets.secrets(for: account.id) == session)
+        #expect(restored.apiKeys == store.apiKeys)
+        let rotated = AccountSecrets(accessToken: "fixture-next")
+        source.secrets.save(rotated, for: account.id)
+        let update = try EncryptedAccountBackup(store: store, cipher: key)
+        #expect(!update.write(to: source.cloud, otherBytes: 950_000))
+        #expect(source.cloud.data(forKey: EncryptedAccountBackup.cloudKey) == file)
+        #expect(update.write(to: source.cloud, otherBytes: 0))
+        let newer = try #require(source.cloud.data(forKey: EncryptedAccountBackup.cloudKey))
+        let next = try BackupCipher.open(newer, prf: prf)
+        #expect(try AppJSON.decode(SessionBackup.self, from: next).sessions[account.id] == rotated)
+    }
+
     @Test func appleOpensTheSameFixturesAsAndroid() throws {
         let password = "Żółty rower i las 🌲"
         let fixtures = [

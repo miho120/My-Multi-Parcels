@@ -1,2 +1,3 @@
 - Zet accounts over naar je nieuwe telefoon met een versleutelde back-up. Kies een wachtwoord, herstelsleutel of passkey.
 - Herstel bij de eerste start de gevonden back-up of kies een bestand.
+- Kopieer de herstelsleutel met één tik zonder hem over te typen.

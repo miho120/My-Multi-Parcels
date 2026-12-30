@@ -180,7 +180,6 @@
     "Historia jest pusta.": "Der Verlauf ist leer.",
     "Historia paczek": "Verlauf aufbewahren",
     "Ikona i test": "App-Symbol und Test",
-    "Importuj konfigurację z pliku": "Konfiguration aus Datei importieren",
     "InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.": "InPost hat für dieses Paket schon eine Abholsitzung offen. Warte einen Moment und versuche es erneut.",
     "InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.": "InPost hat für dieses Paket keinen Abholcode geliefert, daher ist keine Fernöffnung möglich.",
     "InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek.": "InPost zeigt dieses Paket nicht mehr im Konto an. Aktualisiere die Paketliste.",
@@ -1107,10 +1106,23 @@
     "Passkey jest niedostępny. Użyj klucza odzyskiwania.": "Passkey nicht verfügbar. Verwende den Wiederherstellungsschlüssel.",
     "Powtórz hasło": "Passwort wiederholen",
     "Przywróć": "Wiederherstellen",
-    "Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.": "Die Synchronisierung umfasst keine Sitzungen oder API-Schlüssel.",
     "Szyfrowana kopia kont": "Verschlüsselte Kontosicherung",
     "Wyłącz i usuń kopię": "Deaktivieren und Sicherung löschen",
-    "Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.": "Sichere den Schlüssel außerhalb deines Handys und gib ihn erneut ein. Ohne ihn kannst du den Zugriff verlieren."
+    "Eksportuj zaszyfrowaną kopię": "Verschlüsselte Sicherung exportieren",
+    "Hasła się różnią.": "Die Passwörter stimmen nicht überein.",
+    "Importuj kopię z pliku": "Sicherung aus Datei importieren",
+    "Klucz jest zapisany w bezpiecznym miejscu": "Ich habe den Schlüssel sicher aufbewahrt",
+    "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Sicherung und Export enthalten verschlüsselte Sitzungen und API-Schlüssel.",
+    "Nawigacja": "Navigation",
+    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Entsperre die Sicherung wie dein Handy. Im nächsten Schritt speicherst du deinen Wiederherstellungsschlüssel.",
+    "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Einstellungen, Nummern und Pakete werden synchronisiert. Die Kontosicherung aktivierst du separat.",
+    "Szyfrowanie": "Verschlüsselung",
+    "Utwórz passkey": "Passkey erstellen",
+    "Użyj klucza odzyskiwania": "Wiederherstellungsschlüssel verwenden",
+    "Użyj passkey": "Passkey verwenden",
+    "Włącz kopię": "Sicherung aktivieren",
+    "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Aktiviere die Sicherung, um angemeldete Konten auf ein neues Handy zu übertragen.",
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Bewahre den Schlüssel außerhalb deines Handys auf, etwa in einem Passwortmanager. Damit kannst du wieder auf die Sicherung zugreifen."
   },
   "plurals": {
     "accounts": {

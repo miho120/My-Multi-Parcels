@@ -180,7 +180,6 @@
     "Historia jest pusta.": "Історія порожня.",
     "Historia paczek": "Історія посилок",
     "Ikona i test": "Іконка й тест",
-    "Importuj konfigurację z pliku": "Імпортувати конфігурацію з файлу",
     "InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.": "InPost уже має відкритий сеанс отримання цієї посилки. Трохи зачекайте і спробуйте ще раз.",
     "InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.": "InPost не надав коду отримання цієї посилки, тому комірку неможливо відкрити дистанційно.",
     "InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek.": "InPost більше не показує цю посилку в акаунті. Оновіть список посилок.",
@@ -1107,10 +1106,23 @@
     "Passkey jest niedostępny. Użyj klucza odzyskiwania.": "Ключ доступу недоступний. Скористайтеся ключем відновлення.",
     "Powtórz hasło": "Повторіть пароль",
     "Przywróć": "Відновити",
-    "Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.": "Синхронізація налаштувань не охоплює сеанси та ключі API.",
     "Szyfrowana kopia kont": "Зашифрована копія акаунтів",
     "Wyłącz i usuń kopię": "Вимкнути й видалити копію",
-    "Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.": "Збережіть ключ поза телефоном і введіть його ще раз. Без нього ви можете втратити доступ до копії."
+    "Eksportuj zaszyfrowaną kopię": "Експортувати зашифровану копію",
+    "Hasła się różnią.": "Паролі не збігаються.",
+    "Importuj kopię z pliku": "Імпортувати копію з файлу",
+    "Klucz jest zapisany w bezpiecznym miejscu": "Ключ збережено в надійному місці",
+    "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Резервна копія та експорт містять зашифровані сеанси й ключі API.",
+    "Nawigacja": "Навігація",
+    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Розблокуйте копію так само, як телефон. На наступному кроці збережіть ключ відновлення.",
+    "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Синхронізація охоплює налаштування, номери та посилки. Резервне копіювання облікових записів вмикається окремо.",
+    "Szyfrowanie": "Шифрування",
+    "Utwórz passkey": "Створити ключ доступу",
+    "Użyj klucza odzyskiwania": "Використати ключ відновлення",
+    "Użyj passkey": "Використати ключ доступу",
+    "Włącz kopię": "Увімкнути копіювання",
+    "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Увімкніть резервне копіювання, щоб перенести активні облікові записи на новий телефон.",
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Збережіть ключ поза телефоном, наприклад у менеджері паролів. З ним ви зможете відновити доступ до копії."
   },
   "plurals": {
     "accounts": {

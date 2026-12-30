@@ -1,2 +1,3 @@
 - Pārcel kontus uz jaunu tālruni ar šifrētu kopiju. Izvēlies paroli, atkopšanas atslēgu vai piekļuves atslēgu.
 - Pirmajā palaišanas reizē atjauno atrasto kopiju vai izvēlies failu.
+- Kopējiet atkopšanas atslēgu ar vienu pieskārienu bez pārrakstīšanas.

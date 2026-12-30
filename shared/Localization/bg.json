@@ -180,7 +180,6 @@
     "Historia jest pusta.": "Историята е празна.",
     "Historia paczek": "История на пратките",
     "Ikona i test": "Иконка и тест",
-    "Importuj konfigurację z pliku": "Импортирай конфигурация",
     "InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.": "InPost вече има отворена сесия за получаване на тази пратка. Изчакайте малко и опитайте отново.",
     "InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.": "InPost не предостави код за получаване на тази пратка, затова клетката не може да се отвори дистанционно.",
     "InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek.": "InPost вече не показва тази пратка в акаунта - обновете списъка с пратки.",
@@ -1107,10 +1106,23 @@
     "Passkey jest niedostępny. Użyj klucza odzyskiwania.": "Ключът за достъп е недостъпен. Използвайте ключа за възстановяване.",
     "Powtórz hasło": "Повторете паролата",
     "Przywróć": "Възстановяване",
-    "Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.": "Синхронизацията не включва сесии и API ключове.",
     "Szyfrowana kopia kont": "Криптирано копие на акаунтите",
     "Wyłącz i usuń kopię": "Изключване и изтриване на копието",
-    "Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.": "Запазете ключа извън телефона и го въведете отново. Без него може да загубите достъп до копието."
+    "Eksportuj zaszyfrowaną kopię": "Експортиране на шифровано копие",
+    "Hasła się różnią.": "Паролите не съвпадат.",
+    "Importuj kopię z pliku": "Импортиране на копие от файл",
+    "Klucz jest zapisany w bezpiecznym miejscu": "Ключът е запазен на сигурно място",
+    "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Копието и експортираният файл съдържат шифровани сесии и API ключове.",
+    "Nawigacja": "Навигация",
+    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Отключете копието като телефона си. След това запазете ключа за възстановяване.",
+    "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Синхронизират се настройки, номера и пратки. Включете отделно архивирането на профили.",
+    "Szyfrowanie": "Шифроване",
+    "Utwórz passkey": "Създаване на ключ за достъп",
+    "Użyj klucza odzyskiwania": "Използване на ключ за възстановяване",
+    "Użyj passkey": "Използване на ключ за достъп",
+    "Włącz kopię": "Включване на архивиране",
+    "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Включете архивирането, за да прехвърлите влезлите профили на нов телефон.",
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Пазете ключа извън телефона, например в мениджър на пароли. С него ще възстановите достъпа до копието."
   },
   "plurals": {
     "accounts": {

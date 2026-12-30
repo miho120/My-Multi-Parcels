@@ -372,6 +372,8 @@ Eksport bez szyfrowania zawiera tylko konfigurację.
 Nešifruotas eksportas apima tik nuostatas.
 Eksportuj konfigurację do pliku
 Eksportuoti konfigūraciją į failą
+Eksportuj zaszyfrowaną kopię
+Eksportuoti užšifruotą kopiją
 Etykieta z terminem dostawy
 Pristatymo termino žyma
 FedEx: przesyłki krajowe są sprawdzane automatycznie, międzynarodowe na stronie przewoźnika — gdy aplikacja jest otwarta.
@@ -410,6 +412,8 @@ Haptyka
 Lytėjimo signalai
 Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
 Slaptažodžiai ir kodai keliauja tiesiai vežėjui. Kitų vežėjų siuntas pridėsite pagal siuntos numerį.
+Hasła się różnią.
+Slaptažodžiai nesutampa.
 Hasło
 Slaptažodis
 Historia
@@ -420,8 +424,8 @@ Historia paczek
 Siuntų istorija
 Ikona i test
 Piktograma ir bandymas
-Importuj konfigurację z pliku
-Importuoti konfigūraciją iš failo
+Importuj kopię z pliku
+Importuoti kopiją iš failo
 InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.
 „InPost“ jau turi atidarytą šios siuntos atsiėmimo seansą. Šiek tiek palaukite ir bandykite dar kartą.
 InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.
@@ -492,6 +496,8 @@ Kilka numerów, jedna lista
 Keli numeriai, vienas sąrašas
 Klucz API DHL został odrzucony
 „DHL“ API raktas atmestas
+Klucz jest zapisany w bezpiecznym miejscu
+Raktą išsaugojau saugioje vietoje
 Klucz odzyskiwania
 Atkūrimo raktas
 Klucze API
@@ -534,6 +540,8 @@ Kontakt i opinie
 Kontaktai ir atsiliepimai
 Konto przewoźnika
 Vežėjo paskyra
+Kopia i eksport zawierają zaszyfrowane sesje i klucze API.
+Į kopiją ir eksportuojamą failą įtraukiami užšifruoti seansai ir API raktai.
 Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
 Sistemos kopija ir eksportas apims seansus ir API raktus. Įrašius bus pakeista ankstesnė kopija.
 Kopia w pliku
@@ -674,6 +682,8 @@ Najważniejsza paczka
 Svarbiausia siunta
 Napisz SMS do kuriera
 Rašyti SMS kurjeriui
+Nawigacja
+Navigacija
 Nawiguj
 Naviguoti
 Nawiguj w aplikacji
@@ -888,6 +898,8 @@ Odblokuj Multi Parcels
 Atrakinti „Multi Parcels“
 Odblokuj przez %@
 Atrakinti su „%@“
+Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
+Kopiją atrakinsite taip pat kaip telefoną. Tada išsaugokite atkūrimo raktą.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Buvimo vieta nustatyta per netiksliai (±%@). %@
 Oddal mapę
@@ -1424,8 +1436,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Prenumerata pratęsiama automatiškai. Ją galite atšaukti „App Store“ likus bent 24 valandoms iki pratęsimo.
 Synchronizacja
 Sinchronizavimas
-Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
-Sinchronizavimas neapima seansų ar API raktų.
+Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.
+Sinchronizuojami nustatymai, numeriai ir siuntos. Paskyrų kopijavimas įjungiamas atskirai.
 Synchronizacja wyłączona
 Sinchronizavimas išjungtas
 Synchronizacja włączona
@@ -1460,6 +1472,8 @@ Szukaj paczki, nadawcy, numeru
 Ieškoti siuntos, siuntėjo, numerio
 Szyfrowana kopia kont
 Šifruota paskyrų kopija
+Szyfrowanie
+Šifravimas
 Słuchawki bezprzewodowe z redukcją szumów
 Belaidės ausinės su triukšmo slopinimu
 Słuchawki z USA
@@ -1614,8 +1628,14 @@ Usuń zapisany kod QR?
 Pašalinti įrašytą QR kodą?
 Utworzona
 Sukurta
+Utwórz passkey
+Sukurti prieigos raktą
 Użyj bieżącej lokalizacji
 Naudoti dabartinę vietą
+Użyj klucza odzyskiwania
+Naudoti atkūrimo raktą
+Użyj passkey
+Naudoti prieigos raktą
 W automacie nadawczym
 Išsiuntimo paštomate
 W doręczeniu
@@ -1790,6 +1810,10 @@ Włącz blokadę Multi Parcels
 Įjungti „Multi Parcels“ užraktą
 Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
 „iPhone“ nustatymuose įjunkite „Tiksli vieta“ programai „Multi Parcels“.
+Włącz kopię
+Įjungti kopijavimą
+Włącz kopię, aby przenieść zalogowane konta na nowy telefon.
+Įjunkite kopijavimą, kad perkeltumėte prijungtas paskyras į naują telefoną.
 Włącz powiadomienia
 Įjungti pranešimus
 Włącz przypomnienia
@@ -1800,6 +1824,8 @@ Włączone
 Įjungta
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Po savaitės ši „Multi Parcels“ versija nebeatsidarys. Įdiekite naują versiją iš „Xcode“.
+Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.
+Saugokite raktą ne telefone, pvz., slaptažodžių tvarkytuvėje. Juo galėsite atkurti prieigą prie kopijos.
 Zachowasz tę cenę przy kolejnych odnowieniach.
 Ši kaina išliks ir vėliau pratęsiant prenumeratą.
 Zacznij od numeru telefonu
@@ -1860,8 +1886,6 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Įrašomi tik metodas, adresas, atsakymo kodas ir laikas, be antraščių, turinio ir prieigos raktų. „WWW“ yra vežėjo svetainė, atidaryta sekti pagal numerį.
 Zapisz
 Įrašyti
-Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
-Išsaugokite raktą ne telefone ir įveskite dar kartą. Be jo galite netekti prieigos prie kopijos.
 Zapisz klucze
 Įrašyti raktus
 Zapisz kod QR

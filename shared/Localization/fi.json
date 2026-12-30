@@ -180,7 +180,6 @@
     "Historia jest pusta.": "Historia on tyhjä.",
     "Historia paczek": "Pakettihistoria",
     "Ikona i test": "Kuvake ja testi",
-    "Importuj konfigurację z pliku": "Tuo määritykset tiedostosta",
     "InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.": "InPostilla on jo avoin noutoistunto tälle paketille. Odota hetki ja yritä uudelleen.",
     "InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.": "InPost ei antanut tämän paketin noutokoodia, joten lokeroa ei voi avata etänä.",
     "InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek.": "InPost ei enää näytä tätä pakettia tililläsi. Päivitä pakettilista.",
@@ -1107,10 +1106,23 @@
     "Passkey jest niedostępny. Użyj klucza odzyskiwania.": "Pääsyavain ei ole saatavilla. Käytä palautusavainta.",
     "Powtórz hasło": "Toista salasana",
     "Przywróć": "Palauta",
-    "Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.": "Asetusten synkronointi ei sisällä istuntoja tai API-avaimia.",
     "Szyfrowana kopia kont": "Tilien salattu varmuuskopio",
     "Wyłącz i usuń kopię": "Poista käytöstä ja poista kopio",
-    "Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.": "Tallenna avain puhelimen ulkopuolelle ja syötä se uudelleen. Ilman sitä et ehkä voi avata kopiota."
+    "Eksportuj zaszyfrowaną kopię": "Vie salattu varmuuskopio",
+    "Hasła się różnią.": "Salasanat eivät täsmää.",
+    "Importuj kopię z pliku": "Tuo varmuuskopio tiedostosta",
+    "Klucz jest zapisany w bezpiecznym miejscu": "Olen tallentanut avaimen turvalliseen paikkaan",
+    "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Varmuuskopio ja vientitiedosto sisältävät salatut istunnot ja API-avaimet.",
+    "Nawigacja": "Navigointi",
+    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Avaa varmuuskopio kuten puhelimesi lukitus. Tallenna seuraavaksi palautusavain.",
+    "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Asetukset, numerot ja paketit synkronoidaan. Ota tilien varmuuskopiointi käyttöön erikseen.",
+    "Szyfrowanie": "Salaus",
+    "Utwórz passkey": "Luo pääsyavain",
+    "Użyj klucza odzyskiwania": "Käytä palautusavainta",
+    "Użyj passkey": "Käytä pääsyavainta",
+    "Włącz kopię": "Ota varmuuskopiointi käyttöön",
+    "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Ota varmuuskopiointi käyttöön siirtääksesi kirjautuneet tilit uuteen puhelimeen.",
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Säilytä avain puhelimen ulkopuolella, esimerkiksi salasananhallinnassa. Sen avulla pääset takaisin varmuuskopioon."
   },
   "plurals": {
     "accounts": {

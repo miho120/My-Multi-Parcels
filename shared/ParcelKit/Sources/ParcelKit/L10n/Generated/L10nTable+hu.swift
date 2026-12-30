@@ -372,6 +372,8 @@ Eksport bez szyfrowania zawiera tylko konfigurację.
 A titkosítatlan export csak a beállításokat tartalmazza.
 Eksportuj konfigurację do pliku
 Konfiguráció exportálása fájlba
+Eksportuj zaszyfrowaną kopię
+Titkosított mentés exportálása
 Etykieta z terminem dostawy
 Címke a kézbesítés időpontjával
 FedEx: przesyłki krajowe są sprawdzane automatycznie, międzynarodowe na stronie przewoźnika — gdy aplikacja jest otwarta.
@@ -410,6 +412,8 @@ Haptyka
 Haptika
 Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
 A jelszavak és a kódok közvetlenül a futárcéghez kerülnek. Más futárcégek csomagjait csomagszám alapján adhatja hozzá.
+Hasła się różnią.
+A jelszavak nem egyeznek.
 Hasło
 Jelszó
 Historia
@@ -420,8 +424,8 @@ Historia paczek
 Csomagelőzmények
 Ikona i test
 Ikon és teszt
-Importuj konfigurację z pliku
-Konfiguráció importálása fájlból
+Importuj kopię z pliku
+Mentés importálása fájlból
 InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.
 Az InPostnál már van nyitott átvételi munkamenet ehhez a csomaghoz. Várjon egy kicsit, és próbálja újra.
 InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.
@@ -492,6 +496,8 @@ Kilka numerów, jedna lista
 Több szám, egy lista
 Klucz API DHL został odrzucony
 A DHL API-kulcsot elutasították
+Klucz jest zapisany w bezpiecznym miejscu
+Biztonságos helyre mentettem a kulcsot
 Klucz odzyskiwania
 Helyreállítási kulcs
 Klucze API
@@ -534,6 +540,8 @@ Kontakt i opinie
 Kapcsolat és visszajelzés
 Konto przewoźnika
 Fiók a futárcégnél
+Kopia i eksport zawierają zaszyfrowane sesje i klucze API.
+A mentés és az exportált fájl titkosított munkameneteket és API-kulcsokat tartalmaz.
 Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
 A rendszermentés és az export tartalmazza a munkameneteket és az API-kulcsokat. A mentés felülírja az előzőt.
 Kopia w pliku
@@ -674,6 +682,8 @@ Najważniejsza paczka
 A legfontosabb csomag
 Napisz SMS do kuriera
 SMS írása a futárnak
+Nawigacja
+Navigáció
 Nawiguj
 Útvonal
 Nawiguj w aplikacji
@@ -888,6 +898,8 @@ Odblokuj Multi Parcels
 A Multi Parcels feloldása
 Odblokuj przez %@
 Feloldás: %@
+Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
+A mentést a telefonodhoz hasonlóan oldhatod fel. Ezután mentsd el a helyreállítási kulcsot.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 A helymeghatározás túl pontatlan (±%@). %@
 Oddal mapę
@@ -1424,8 +1436,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Az előfizetés automatikusan megújul. Az App Store-ban legalább 24 órával a megújulás előtt lemondhatja.
 Synchronizacja
 Szinkronizálás
-Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
-A szinkronizálás nem tartalmaz munkameneteket vagy API-kulcsokat.
+Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.
+A beállítások, számok és csomagok szinkronizálódnak. A fiókok mentését külön kapcsolhatod be.
 Synchronizacja wyłączona
 Szinkronizálás kikapcsolva
 Synchronizacja włączona
@@ -1460,6 +1472,8 @@ Szukaj paczki, nadawcy, numeru
 Csomag, feladó, szám keresése
 Szyfrowana kopia kont
 Titkosított fiókmentés
+Szyfrowanie
+Titkosítás
 Słuchawki bezprzewodowe z redukcją szumów
 Vezeték nélküli zajszűrős fejhallgató
 Słuchawki z USA
@@ -1614,8 +1628,14 @@ Usuń zapisany kod QR?
 Eltávolítja a mentett QR-kódot?
 Utworzona
 Létrehozva
+Utwórz passkey
+Hozz létre jelkulcsot
 Użyj bieżącej lokalizacji
 Jelenlegi helyzet használata
+Użyj klucza odzyskiwania
+Helyreállítási kulcs használata
+Użyj passkey
+Jelkulcs használata
 W automacie nadawczym
 A feladási automatában
 W doręczeniu
@@ -1790,6 +1810,10 @@ Włącz blokadę Multi Parcels
 A Multi Parcels appzárának bekapcsolása
 Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
 Az iPhone beállításaiban kapcsolja be a „Pontos helyzet” funkciót a Multi Parcels apphoz.
+Włącz kopię
+Mentés bekapcsolása
+Włącz kopię, aby przenieść zalogowane konta na nowy telefon.
+Kapcsold be a mentést a bejelentkezett fiókok új telefonra költöztetéséhez.
 Włącz powiadomienia
 Értesítések bekapcsolása
 Włącz przypomnienia
@@ -1800,6 +1824,8 @@ Włączone
 Bekapcsolva
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Egy hét múlva a Multi Parcels ezen verziója már nem indul el. Telepítsen új buildet az Xcode-ból.
+Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.
+Tartsd a kulcsot a telefonon kívül, például egy jelszókezelőben. Ezzel ismét hozzáférhetsz a mentéshez.
 Zachowasz tę cenę przy kolejnych odnowieniach.
 A későbbi megújításokkor is ez az ár marad érvényben.
 Zacznij od numeru telefonu
@@ -1860,8 +1886,6 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Az app csak a metódust, a címet, a válaszkódot és az időt menti, fejlécek, tartalom és tokenek nélkül. A „WWW” a futárcég webhelyét jelöli, amelyet az app a csomagszám alapján történő követéshez nyit meg.
 Zapisz
 Mentés
-Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
-Mentsd a kulcsot a telefonon kívül, és írd be újra. Nélküle elveszítheted a hozzáférést.
 Zapisz klucze
 Kulcsok mentése
 Zapisz kod QR

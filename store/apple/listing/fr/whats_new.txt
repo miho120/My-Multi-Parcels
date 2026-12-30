@@ -1,2 +1,3 @@
 - Transférez vos comptes sur un nouveau téléphone avec une sauvegarde chiffrée par mot de passe, clé de secours ou clé d’accès.
 - Au premier démarrage, restaurez une sauvegarde détectée ou choisissez un fichier.
+- Copiez la clé de récupération en un geste, sans la saisir à nouveau.

@@ -372,6 +372,8 @@ Eksport bez szyfrowania zawiera tylko konfigurację.
 Unencrypted exports only contain the configuration.
 Eksportuj konfigurację do pliku
 Export configuration to file
+Eksportuj zaszyfrowaną kopię
+Export encrypted backup
 Etykieta z terminem dostawy
 Delivery date label
 FedEx: przesyłki krajowe są sprawdzane automatycznie, międzynarodowe na stronie przewoźnika — gdy aplikacja jest otwarta.
@@ -410,6 +412,8 @@ Haptyka
 Haptics
 Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
 Passwords and codes go straight to the carrier. You can add parcels from other carriers by tracking number.
+Hasła się różnią.
+Passwords do not match.
 Hasło
 Password
 Historia
@@ -420,8 +424,8 @@ Historia paczek
 Parcel history
 Ikona i test
 Icon and test
-Importuj konfigurację z pliku
-Import configuration from file
+Importuj kopię z pliku
+Import backup from file
 InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.
 InPost already has a pickup session open for this parcel. Wait a moment and try again.
 InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.
@@ -492,6 +496,8 @@ Kilka numerów, jedna lista
 Several numbers, one list
 Klucz API DHL został odrzucony
 The DHL API key was rejected
+Klucz jest zapisany w bezpiecznym miejscu
+I’ve saved the key in a safe place
 Klucz odzyskiwania
 Recovery key
 Klucze API
@@ -534,6 +540,8 @@ Kontakt i opinie
 Contact and feedback
 Konto przewoźnika
 Carrier account
+Kopia i eksport zawierają zaszyfrowane sesje i klucze API.
+Backups and exports include encrypted sessions and API keys.
 Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
 System backups and exports will include sessions and API keys. Saving replaces the previous backup.
 Kopia w pliku
@@ -674,6 +682,8 @@ Najważniejsza paczka
 Most important parcel
 Napisz SMS do kuriera
 Text courier
+Nawigacja
+Navigation
 Nawiguj
 Directions
 Nawiguj w aplikacji
@@ -888,6 +898,8 @@ Odblokuj Multi Parcels
 Unlock Multi Parcels
 Odblokuj przez %@
 Unlock with %@
+Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
+Unlock the backup the same way you unlock your phone. Next, save your recovery key.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 The position reading is too inaccurate (±%@). %@
 Oddal mapę
@@ -1424,8 +1436,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Your subscription renews automatically. You can cancel in the App Store at least 24 hours before renewal.
 Synchronizacja
 Sync
-Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
-Configuration sync excludes sessions and API keys.
+Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.
+Sync covers settings, numbers and parcels. Turn on account backup separately.
 Synchronizacja wyłączona
 Sync off
 Synchronizacja włączona
@@ -1460,6 +1472,8 @@ Szukaj paczki, nadawcy, numeru
 Search parcel, sender, number
 Szyfrowana kopia kont
 Encrypted account backup
+Szyfrowanie
+Encryption
 Słuchawki bezprzewodowe z redukcją szumów
 Wireless noise-cancelling headphones
 Słuchawki z USA
@@ -1614,8 +1628,14 @@ Usuń zapisany kod QR?
 Remove the saved QR code?
 Utworzona
 Created
+Utwórz passkey
+Create passkey
 Użyj bieżącej lokalizacji
 Use current location
+Użyj klucza odzyskiwania
+Use recovery key
+Użyj passkey
+Use passkey
 W automacie nadawczym
 In drop-off locker
 W doręczeniu
@@ -1790,6 +1810,10 @@ Włącz blokadę Multi Parcels
 Turn on the Multi Parcels lock
 Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
 Turn on Precise Location for Multi Parcels in iPhone settings.
+Włącz kopię
+Enable backup
+Włącz kopię, aby przenieść zalogowane konta na nowy telefon.
+Turn on backup to transfer signed-in accounts to a new phone.
 Włącz powiadomienia
 Turn on notifications
 Włącz przypomnienia
@@ -1800,6 +1824,8 @@ Włączone
 On
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 In a week this version of Multi Parcels will stop launching. Install a new build from Xcode.
+Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.
+Keep the key outside your phone, for example in a password manager. It lets you regain access to your backup.
 Zachowasz tę cenę przy kolejnych odnowieniach.
 You’ll keep this price when your subscription renews.
 Zacznij od numeru telefonu
@@ -1860,8 +1886,6 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Only the method, address, response code and time are saved, with no headers, content or tokens. “WWW” is a carrier’s website opened to track by number.
 Zapisz
 Save
-Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
-Save this key outside your phone and enter it again. Without it you may lose access to the backup.
 Zapisz klucze
 Save keys
 Zapisz kod QR

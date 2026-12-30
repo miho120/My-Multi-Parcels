@@ -1,2 +1,3 @@
 - Transfiere tus cuentas a un teléfono nuevo con una copia cifrada. Elige contraseña, clave de recuperación o llave de acceso.
 - Al iniciar por primera vez, restaura la copia detectada o elige un archivo.
+- Copia la clave de recuperación con un toque, sin tener que escribirla.

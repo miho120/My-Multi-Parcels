@@ -372,6 +372,8 @@ Eksport bez szyfrowania zawiera tylko konfigurację.
 La exportación sin cifrar solo incluye la configuración.
 Eksportuj konfigurację do pliku
 Exportar configuración a un archivo
+Eksportuj zaszyfrowaną kopię
+Exportar copia cifrada
 Etykieta z terminem dostawy
 Etiqueta con la fecha de entrega
 FedEx: przesyłki krajowe są sprawdzane automatycznie, międzynarodowe na stronie przewoźnika — gdy aplikacja jest otwarta.
@@ -410,6 +412,8 @@ Haptyka
 Vibración
 Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
 Las contraseñas y los códigos van directamente al transportista. Los paquetes de otros transportistas se añaden con el número de seguimiento.
+Hasła się różnią.
+Las contraseñas no coinciden.
 Hasło
 Contraseña
 Historia
@@ -420,8 +424,8 @@ Historia paczek
 Historial de paquetes
 Ikona i test
 Icono y prueba
-Importuj konfigurację z pliku
-Importar configuración de un archivo
+Importuj kopię z pliku
+Importar copia desde un archivo
 InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.
 InPost ya tiene abierta una sesión de recogida para este paquete. Espera un momento e inténtalo de nuevo.
 InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.
@@ -492,6 +496,8 @@ Kilka numerów, jedna lista
 Varios números, una lista
 Klucz API DHL został odrzucony
 La clave de API de DHL ha sido rechazada
+Klucz jest zapisany w bezpiecznym miejscu
+He guardado la clave en un lugar seguro
 Klucz odzyskiwania
 Clave de recuperación
 Klucze API
@@ -534,6 +540,8 @@ Kontakt i opinie
 Contacto y sugerencias
 Konto przewoźnika
 Cuenta del transportista
+Kopia i eksport zawierają zaszyfrowane sesje i klucze API.
+La copia y la exportación incluyen sesiones y claves de API cifradas.
 Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
 La copia del sistema y la exportación incluirán sesiones y claves API. Al guardar se sustituye la copia anterior.
 Kopia w pliku
@@ -674,6 +682,8 @@ Najważniejsza paczka
 El paquete más importante
 Napisz SMS do kuriera
 Escribir un SMS al repartidor
+Nawigacja
+Navegación
 Nawiguj
 Ruta
 Nawiguj w aplikacji
@@ -888,6 +898,8 @@ Odblokuj Multi Parcels
 Desbloquear Multi Parcels
 Odblokuj przez %@
 Desbloquear con %@
+Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
+Desbloquea la copia igual que el teléfono. En el siguiente paso, guarda la clave de recuperación.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 La lectura de la posición es demasiado imprecisa (±%@). %@
 Oddal mapę
@@ -1424,8 +1436,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 La suscripción se renueva automáticamente. Puedes cancelarla en el App Store al menos 24 horas antes de la renovación.
 Synchronizacja
 Sincronización
-Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
-La sincronización de ajustes no incluye sesiones ni claves API.
+Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.
+Se sincronizan los ajustes, números y paquetes. La copia de las cuentas se activa por separado.
 Synchronizacja wyłączona
 Sincronización desactivada
 Synchronizacja włączona
@@ -1460,6 +1472,8 @@ Szukaj paczki, nadawcy, numeru
 Buscar paquete, remitente, número
 Szyfrowana kopia kont
 Copia cifrada de cuentas
+Szyfrowanie
+Cifrado
 Słuchawki bezprzewodowe z redukcją szumów
 Auriculares inalámbricos con cancelación de ruido
 Słuchawki z USA
@@ -1614,8 +1628,14 @@ Usuń zapisany kod QR?
 ¿Eliminar el código QR guardado?
 Utworzona
 Creado
+Utwórz passkey
+Crear clave de acceso
 Użyj bieżącej lokalizacji
 Usar ubicación actual
+Użyj klucza odzyskiwania
+Usar clave de recuperación
+Użyj passkey
+Usar clave de acceso
 W automacie nadawczym
 En la taquilla de envío
 W doręczeniu
@@ -1790,6 +1810,10 @@ Włącz blokadę Multi Parcels
 Activar el bloqueo de Multi Parcels
 Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
 Activa «Ubicación exacta» para Multi Parcels en los ajustes del iPhone.
+Włącz kopię
+Activar copia
+Włącz kopię, aby przenieść zalogowane konta na nowy telefon.
+Activa la copia para transferir las cuentas con sesión iniciada a un teléfono nuevo.
 Włącz powiadomienia
 Activar notificaciones
 Włącz przypomnienia
@@ -1800,6 +1824,8 @@ Włączone
 Activado
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Dentro de una semana esta versión de Multi Parcels dejará de abrirse. Instala una nueva compilación desde Xcode.
+Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.
+Guarda la clave fuera del teléfono, por ejemplo, en un gestor de contraseñas. Te permitirá recuperar el acceso a la copia.
 Zachowasz tę cenę przy kolejnych odnowieniach.
 Mantendrás este precio en las próximas renovaciones.
 Zacznij od numeru telefonu
@@ -1860,8 +1886,6 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Solo se guardan el método, la dirección, el código de respuesta y el tiempo, sin cabeceras, contenido ni tokens. “WWW” es la web del transportista abierta para el seguimiento por número.
 Zapisz
 Guardar
-Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
-Guarda la clave fuera del teléfono y vuelve a introducirla. Sin ella podrías perder el acceso a la copia.
 Zapisz klucze
 Guardar claves
 Zapisz kod QR

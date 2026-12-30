@@ -472,8 +472,12 @@ private fun DataActions(vm: ParcelViewModel) {
     var erase by remember { mutableStateOf(false) }
     if (!vm.demo) SyncSettings(vm)
     if (!vm.demo) BackupSettings(vm)
-    if (!vm.demo) Entry(t("Eksportuj konfigurację", "Export configuration")) { vm.fileRequest = "export" }
-    if (!vm.demo) Entry(t("Importuj konfigurację", "Import configuration")) { vm.fileRequest = "import" }
+    if (!vm.demo) {
+        val mode by vm.app.backups.mode.collectAsState()
+        Entry(if (mode == null) t("Eksportuj konfigurację", "Export configuration")
+            else t("Eksportuj zaszyfrowaną kopię", "Export encrypted backup")) { vm.fileRequest = "export" }
+        Entry(t("Importuj kopię z pliku", "Import backup from file")) { vm.fileRequest = "import" }
+    }
     Entry(t("Usuń wszystkie dane", "Erase all data"), icon = Icons.Default.DeleteForever) { erase = true }
     if (erase) AlertDialog(onDismissRequest = { erase = false }, title = { Text(t("Usunąć wszystkie dane z urządzenia?", "Erase all data on this device?")) },
         text = { Text(t("Tej operacji nie można cofnąć. Subskrypcją zarządzasz w Google Play.", "This cannot be undone. Manage your subscription in Google Play.")) },

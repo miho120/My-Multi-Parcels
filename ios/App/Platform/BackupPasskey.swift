@@ -76,7 +76,11 @@ final class BackupPasskey: NSObject, ASAuthorizationControllerDelegate, ASAuthor
 
     func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) {
         active = nil
-        completion?.resume(throwing: StoreError.importFailed)
+        if (error as? ASAuthorizationError)?.code == .canceled {
+            completion?.resume(throwing: CancellationError())
+        } else {
+            completion?.resume(throwing: StoreError.importFailed)
+        }
         completion = nil
     }
 }

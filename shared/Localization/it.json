@@ -180,7 +180,6 @@
     "Historia jest pusta.": "La cronologia è vuota.",
     "Historia paczek": "Cronologia dei pacchi",
     "Ikona i test": "Icona e test",
-    "Importuj konfigurację z pliku": "Importa configurazione da file",
     "InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.": "InPost ha già una sessione di ritiro aperta per questo pacco. Aspetta un momento e riprova.",
     "InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.": "InPost non ha fornito il codice di ritiro di questo pacco, quindi non si può aprire da remoto.",
     "InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek.": "InPost non mostra più questo pacco nell’account - aggiorna l’elenco dei pacchi.",
@@ -1107,10 +1106,23 @@
     "Passkey jest niedostępny. Użyj klucza odzyskiwania.": "Passkey non disponibile. Usa la chiave di recupero.",
     "Powtórz hasło": "Ripeti la password",
     "Przywróć": "Ripristina",
-    "Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.": "La sincronizzazione esclude sessioni e chiavi API.",
     "Szyfrowana kopia kont": "Backup cifrato degli account",
     "Wyłącz i usuń kopię": "Disattiva ed elimina il backup",
-    "Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.": "Salva la chiave fuori dal telefono e inseriscila di nuovo. Senza di essa potresti perdere l’accesso al backup."
+    "Eksportuj zaszyfrowaną kopię": "Esporta backup cifrato",
+    "Hasła się różnią.": "Le password non coincidono.",
+    "Importuj kopię z pliku": "Importa backup da file",
+    "Klucz jest zapisany w bezpiecznym miejscu": "Ho salvato la chiave in un posto sicuro",
+    "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Il backup e il file esportato includono sessioni e chiavi API cifrate.",
+    "Nawigacja": "Navigazione",
+    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Sblocca il backup come sblocchi il telefono. Nel prossimo passaggio salva la chiave di recupero.",
+    "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "La sincronizzazione include impostazioni, numeri e pacchi. Attiva il backup degli account separatamente.",
+    "Szyfrowanie": "Crittografia",
+    "Utwórz passkey": "Crea passkey",
+    "Użyj klucza odzyskiwania": "Usa chiave di recupero",
+    "Użyj passkey": "Usa passkey",
+    "Włącz kopię": "Attiva backup",
+    "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Attiva il backup per trasferire gli account connessi su un nuovo telefono.",
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Conserva la chiave fuori dal telefono, ad esempio in un gestore di password. Ti permetterà di recuperare l’accesso al backup."
   },
   "plurals": {
     "accounts": {

@@ -4,6 +4,71 @@ import UniformTypeIdentifiers
 import ParcelKit
 import ParcelAppCore
 
+/// Each menu owns its complete label. Use the same trailing column in both
+/// layouts so the arrow cannot move to a line below the selected value.
+struct SettingsChoiceRow: View {
+    let title: String
+    let value: String
+    var body: some View {
+        HStack(spacing: 8) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) {
+                    Text(title).foregroundStyle(DS.text).fixedSize()
+                    Spacer(minLength: 0)
+                    Text(value).font(DSFont.body).foregroundStyle(DS.text2).fixedSize()
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title).foregroundStyle(DS.text)
+                    Text(value).font(DSFont.body).foregroundStyle(DS.text2)
+                }
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            Image(systemName: "chevron.up.chevron.down")
+                .font(DSFont.secondaryStrong).foregroundStyle(DS.text2)
+                .fixedSize().accessibilityHidden(true)
+        }
+        .lineLimit(nil)
+        .frame(maxWidth: .infinity, minHeight: 44)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(title)
+        .accessibilityValue(value)
+    }
+}
+
+struct SettingsChoice<Value: Hashable>: View {
+    let title: String
+    @Binding var selection: Value
+    let options: [Value]
+    let name: (Value) -> String
+
+    init(_ title: String, selection: Binding<Value>, options: [Value], name: @escaping (Value) -> String) {
+        self.title = title
+        _selection = selection
+        self.options = options
+        self.name = name
+    }
+
+    var body: some View {
+        Menu {
+            Picker(title, selection: $selection) {
+                ForEach(options, id: \.self) { option in
+                    Text(name(option)).tag(option)
+                }
+            }
+            .pickerStyle(.inline)
+            .labelsHidden()
+        } label: {
+            SettingsChoiceRow(title: title, value: name(selection))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(title)
+        .accessibilityValue(name(selection))
+    }
+}
+
 // Strony ustawień otwierane ze spisu w `SettingsScreen`. Każda to jeden formularz z krótkim objaśnieniem.
 
 // MARK: - Powiadomienia
@@ -39,12 +104,8 @@ struct NotificationSettingsPage: View {
                 }
                 Toggle(L("Powiadomienia o paczkach"), isOn: store.binding(\.notificationsEnabled))
                 if store.settings.notificationsEnabled {
-                    Picker(L("Powiadamiaj o"), selection: store.binding(\.notificationLevel)) {
-                        ForEach(NotificationLevel.allCases, id: \.self) { level in
-                            Text(level.title).tag(level)
-                        }
-                    }
-                    .tint(DS.text2)
+                    SettingsChoice(L("Powiadamiaj o"), selection: store.binding(\.notificationLevel),
+                                   options: NotificationLevel.allCases) { level in level.title }
                     Toggle(L("Nowa paczka na koncie"), isOn: store.binding(\.notifyNewParcel))
                     Toggle(L("Paczki wysłane"), isOn: store.binding(\.notifySentParcels))
                 }
@@ -61,12 +122,8 @@ struct NotificationSettingsPage: View {
                     Toggle(L("Kod odbioru w treści powiadomienia"), isOn: store.binding(\.showPickupCodeInNotification))
                     Toggle(L("Przypomnienie o terminie odbioru"), isOn: store.binding(\.pickupReminderEnabled))
                     if store.settings.pickupReminderEnabled {
-                        Picker(L("Przypomnij przed terminem"), selection: store.binding(\.pickupReminderHours)) {
-                            ForEach(AppSettings.pickupReminderOptions, id: \.self) { hours in
-                                Text(Phrases.hours(hours)).tag(hours)
-                            }
-                        }
-                        .tint(DS.text2)
+                        SettingsChoice(L("Przypomnij przed terminem"), selection: store.binding(\.pickupReminderHours),
+                                       options: AppSettings.pickupReminderOptions) { hours in Phrases.hours(hours) }
                     }
                 } header: {
                     DSSectionLabel(title: L("Odbiór"))
@@ -161,12 +218,8 @@ struct PlaceSettingsPage: View {
             Section {
                 Toggle(L("W pobliżu punktu odbioru"), isOn: placeBinding(\.nearPickupReminderEnabled))
                 if store.settings.nearPickupReminderEnabled {
-                    Picker(L("Odległość od punktu"), selection: store.binding(\.nearPickupRadius)) {
-                        ForEach(AppSettings.nearPickupRadiusOptions, id: \.self) { meters in
-                            Text(Phrases.distance(Double(meters))).tag(meters)
-                        }
-                    }
-                    .tint(DS.text2)
+                    SettingsChoice(L("Odległość od punktu"), selection: store.binding(\.nearPickupRadius),
+                                   options: AppSettings.nearPickupRadiusOptions) { meters in Phrases.distance(Double(meters)) }
                 }
             } header: {
                 DSSectionLabel(title: L("Punkt odbioru"))
@@ -400,23 +453,35 @@ struct PlaceSettingsPage: View {
 
 struct ListSettingsPage: View {
     @Environment(AppStore.self) private var store
+    #if DEBUG && targetEnvironment(simulator)
+    @Environment(AppRouter.self) private var router
+    #endif
 
     var body: some View {
+        #if DEBUG && targetEnvironment(simulator)
+        if store.isDemo && router.demoPresentation == "settings-navigation" {
+            ScrollViewReader { proxy in
+                settings.task {
+                    try? await Task.sleep(for: .milliseconds(500))
+                    if !Task.isCancelled { proxy.scrollTo("navigationChoice", anchor: .center) }
+                }
+            }
+        } else {
+            settings
+        }
+        #else
+        settings
+        #endif
+    }
+
+    private var settings: some View {
         Form {
             Section {
-                Picker(L("Doręczone wśród aktywnych"), selection: store.binding(\.keepDeliveredMinutes)) {
-                    ForEach(AppSettings.keepDeliveredOptions, id: \.self) { minutes in
-                        Text(keepText(minutes)).tag(minutes)
-                    }
-                }
-                .tint(DS.text2)
+                SettingsChoice(L("Doręczone wśród aktywnych"), selection: store.binding(\.keepDeliveredMinutes),
+                               options: AppSettings.keepDeliveredOptions) { minutes in keepText(minutes) }
                 Toggle(L("Ukrywaj martwe etykiety"), isOn: store.binding(\.hideDeadLabels))
-                Picker(L("Historia paczek"), selection: store.binding(\.historyDays)) {
-                    ForEach(AppSettings.historyOptions, id: \.self) { days in
-                        Text(Phrases.days(days)).tag(days)
-                    }
-                }
-                .tint(DS.text2)
+                SettingsChoice(L("Historia paczek"), selection: store.binding(\.historyDays),
+                               options: AppSettings.historyOptions) { days in Phrases.days(days) }
             } header: {
                 DSSectionLabel(title: L("Co jest na liście"))
             } footer: {
@@ -446,11 +511,10 @@ struct ListSettingsPage: View {
 
             Section {
                 Toggle(L("Mapa trasy w szczegółach"), isOn: store.binding(\.showMap))
-                Picker(L("Aplikacja do nawigacji"), selection: store.binding(\.navigationApp)) {
-                    ForEach(navigationOptions, id: \.self) { value in
-                        Text(NavigationChoice.title(forSetting: value)).tag(value)
-                    }
-                }
+                SettingsChoice(L("Nawigacja"), selection: store.binding(\.navigationApp),
+                               options: navigationOptions) { value in NavigationChoice.title(forSetting: value) }
+                .accessibilityLabel(L("Aplikacja do nawigacji"))
+                .id("navigationChoice")
             } header: {
                 DSSectionLabel(title: L("Szczegóły paczki"))
             } footer: {
@@ -484,18 +548,10 @@ struct RefreshSettingsPage: View {
     var body: some View {
         Form {
             Section {
-                Picker(L("Gdy aplikacja jest otwarta"), selection: store.binding(\.foregroundRefreshMinutes)) {
-                    ForEach(AppSettings.foregroundRefreshOptions, id: \.self) { minutes in
-                        Text(Phrases.interval(minutes: minutes)).tag(minutes)
-                    }
-                }
-                .tint(DS.text2)
-                Picker(L("W tle"), selection: store.binding(\.backgroundRefreshMinutes)) {
-                    ForEach(AppSettings.backgroundRefreshOptions, id: \.self) { minutes in
-                        Text(Phrases.interval(minutes: minutes)).tag(minutes)
-                    }
-                }
-                .tint(DS.text2)
+                SettingsChoice(L("Gdy aplikacja jest otwarta"), selection: store.binding(\.foregroundRefreshMinutes),
+                               options: AppSettings.foregroundRefreshOptions) { minutes in Phrases.interval(minutes: minutes) }
+                SettingsChoice(L("W tle"), selection: store.binding(\.backgroundRefreshMinutes),
+                               options: AppSettings.backgroundRefreshOptions) { minutes in Phrases.interval(minutes: minutes) }
             } header: {
                 DSSectionLabel(title: L("Jak często"))
             } footer: {
@@ -630,17 +686,12 @@ struct DataSettingsPage: View {
             } header: {
                 DSSectionLabel(title: "iCloud")
             } footer: {
-                Text(L("Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API."))
+                Text(L("Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno."))
                     .dsFooterText()
             }
             .dsFormRow()
 
-            Section {
-                BackupControls(onboarding: false)
-            } header: {
-                DSSectionLabel(title: L("Kopia w pliku"))
-            }
-            .dsFormRow()
+            BackupControls(onboarding: false)
 
             Section {
                 Button(role: .destructive) {
@@ -813,7 +864,7 @@ struct APIKeysScreen: View {
                 .disabled(keys == store.apiKeys)
             } footer: {
                 Text(SessionBackups.shared.enabled
-                     ? L("Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.")
+                     ? L("Kopia i eksport zawierają zaszyfrowane sesje i klucze API.")
                      : L("Eksport bez szyfrowania zawiera tylko konfigurację."))
                     .dsFooterText()
             }

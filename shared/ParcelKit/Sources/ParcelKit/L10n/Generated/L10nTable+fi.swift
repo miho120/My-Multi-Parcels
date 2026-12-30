@@ -372,6 +372,8 @@ Eksport bez szyfrowania zawiera tylko konfigurację.
 Salaamaton vienti sisältää vain asetukset.
 Eksportuj konfigurację do pliku
 Vie määritykset tiedostoon
+Eksportuj zaszyfrowaną kopię
+Vie salattu varmuuskopio
 Etykieta z terminem dostawy
 Toimitusajan merkintä
 FedEx: przesyłki krajowe są sprawdzane automatycznie, międzynarodowe na stronie przewoźnika — gdy aplikacja jest otwarta.
@@ -410,6 +412,8 @@ Haptyka
 Haptiikka
 Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
 Salasanat ja koodit menevät suoraan kuljetusyhtiölle. Muiden kuljetusyhtiöiden paketit voit lisätä seurantakoodilla.
+Hasła się różnią.
+Salasanat eivät täsmää.
 Hasło
 Salasana
 Historia
@@ -420,8 +424,8 @@ Historia paczek
 Pakettihistoria
 Ikona i test
 Kuvake ja testi
-Importuj konfigurację z pliku
-Tuo määritykset tiedostosta
+Importuj kopię z pliku
+Tuo varmuuskopio tiedostosta
 InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.
 InPostilla on jo avoin noutoistunto tälle paketille. Odota hetki ja yritä uudelleen.
 InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.
@@ -492,6 +496,8 @@ Kilka numerów, jedna lista
 Useita numeroita, yksi lista
 Klucz API DHL został odrzucony
 DHL:n API-avain hylättiin
+Klucz jest zapisany w bezpiecznym miejscu
+Olen tallentanut avaimen turvalliseen paikkaan
 Klucz odzyskiwania
 Palautusavain
 Klucze API
@@ -534,6 +540,8 @@ Kontakt i opinie
 Yhteydenotto ja palaute
 Konto przewoźnika
 Kuljetusyhtiön tili
+Kopia i eksport zawierają zaszyfrowane sesje i klucze API.
+Varmuuskopio ja vientitiedosto sisältävät salatut istunnot ja API-avaimet.
 Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
 Järjestelmän varmuuskopio ja vienti sisältävät istunnot ja API-avaimet. Tallennus korvaa vanhan kopion.
 Kopia w pliku
@@ -674,6 +682,8 @@ Najważniejsza paczka
 Tärkein paketti
 Napisz SMS do kuriera
 Kirjoita tekstiviesti kuriirille
+Nawigacja
+Navigointi
 Nawiguj
 Reittiohjeet
 Nawiguj w aplikacji
@@ -888,6 +898,8 @@ Odblokuj Multi Parcels
 Avaa Multi Parcels -sovelluksen lukitus
 Odblokuj przez %@
 Avaa lukitus: %@
+Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
+Avaa varmuuskopio kuten puhelimesi lukitus. Tallenna seuraavaksi palautusavain.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Sijaintilukema on liian epätarkka (±%@). %@
 Oddal mapę
@@ -1424,8 +1436,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Tilaus uusiutuu automaattisesti. Voit perua sen App Storessa vähintään 24 tuntia ennen uusiutumista.
 Synchronizacja
 Synkronointi
-Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
-Asetusten synkronointi ei sisällä istuntoja tai API-avaimia.
+Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.
+Asetukset, numerot ja paketit synkronoidaan. Ota tilien varmuuskopiointi käyttöön erikseen.
 Synchronizacja wyłączona
 Synkronointi pois päältä
 Synchronizacja włączona
@@ -1460,6 +1472,8 @@ Szukaj paczki, nadawcy, numeru
 Hae pakettia, lähettäjää, koodia
 Szyfrowana kopia kont
 Tilien salattu varmuuskopio
+Szyfrowanie
+Salaus
 Słuchawki bezprzewodowe z redukcją szumów
 Langattomat vastamelukuulokkeet
 Słuchawki z USA
@@ -1614,8 +1628,14 @@ Usuń zapisany kod QR?
 Poistetaanko tallennettu QR-koodi?
 Utworzona
 Luotu
+Utwórz passkey
+Luo pääsyavain
 Użyj bieżącej lokalizacji
 Käytä nykyistä sijaintia
+Użyj klucza odzyskiwania
+Käytä palautusavainta
+Użyj passkey
+Käytä pääsyavainta
 W automacie nadawczym
 Lähetysautomaatissa
 W doręczeniu
@@ -1790,6 +1810,10 @@ Włącz blokadę Multi Parcels
 Ota Multi Parcels -sovelluksen lukitus käyttöön
 Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
 Ota ”Tarkka sijainti” käyttöön Multi Parcels -sovellukselle iPhonen asetuksissa.
+Włącz kopię
+Ota varmuuskopiointi käyttöön
+Włącz kopię, aby przenieść zalogowane konta na nowy telefon.
+Ota varmuuskopiointi käyttöön siirtääksesi kirjautuneet tilit uuteen puhelimeen.
 Włącz powiadomienia
 Ota ilmoitukset käyttöön
 Włącz przypomnienia
@@ -1800,6 +1824,8 @@ Włączone
 Päällä
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Viikon päästä tämä Multi Parcels -versio lakkaa käynnistymästä. Asenna uusi versio Xcodesta.
+Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.
+Säilytä avain puhelimen ulkopuolella, esimerkiksi salasananhallinnassa. Sen avulla pääset takaisin varmuuskopioon.
 Zachowasz tę cenę przy kolejnych odnowieniach.
 Hinta pysyy samana, kun tilauksesi uusiutuu.
 Zacznij od numeru telefonu
@@ -1860,8 +1886,6 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Pyynnöistä tallennetaan vain metodi, osoite, vastauskoodi ja aika, ei otsakkeita, sisältöä eikä tunnuksia. ”WWW” on kuljetusyhtiön sivusto, joka avataan, kun pakettia seurataan koodilla.
 Zapisz
 Tallenna
-Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
-Tallenna avain puhelimen ulkopuolelle ja syötä se uudelleen. Ilman sitä et ehkä voi avata kopiota.
 Zapisz klucze
 Tallenna avaimet
 Zapisz kod QR

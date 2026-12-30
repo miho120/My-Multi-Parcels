@@ -180,7 +180,6 @@
     "Historia jest pusta.": "L’historique est vide.",
     "Historia paczek": "Historique des colis",
     "Ikona i test": "Icône et test",
-    "Importuj konfigurację z pliku": "Importer la configuration d’un fichier",
     "InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.": "InPost a déjà une session de retrait ouverte pour ce colis. Patientez un instant et réessayez.",
     "InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.": "InPost n’a pas fourni le code de retrait de ce colis : l’ouverture à distance est donc impossible.",
     "InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek.": "InPost n’affiche plus ce colis sur le compte : actualisez la liste des colis.",
@@ -1107,10 +1106,23 @@
     "Passkey jest niedostępny. Użyj klucza odzyskiwania.": "Clé d’accès indisponible. Utilisez la clé de secours.",
     "Powtórz hasło": "Répétez le mot de passe",
     "Przywróć": "Restaurer",
-    "Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.": "La synchronisation exclut les sessions et les clés API.",
     "Szyfrowana kopia kont": "Sauvegarde chiffrée des comptes",
     "Wyłącz i usuń kopię": "Désactiver et supprimer la sauvegarde",
-    "Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.": "Conservez la clé hors du téléphone et saisissez-la à nouveau. Sans elle, vous risquez de perdre l’accès à la sauvegarde."
+    "Eksportuj zaszyfrowaną kopię": "Exporter la sauvegarde chiffrée",
+    "Hasła się różnią.": "Les mots de passe ne correspondent pas.",
+    "Importuj kopię z pliku": "Importer une sauvegarde depuis un fichier",
+    "Klucz jest zapisany w bezpiecznym miejscu": "J’ai conservé la clé en lieu sûr",
+    "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "La sauvegarde et l’export incluent les sessions et les clés API chiffrées.",
+    "Nawigacja": "Navigation",
+    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Déverrouillez la sauvegarde comme votre téléphone. À l’étape suivante, enregistrez votre clé de récupération.",
+    "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "La synchronisation inclut les réglages, les numéros et les colis. Activez séparément la sauvegarde des comptes.",
+    "Szyfrowanie": "Chiffrement",
+    "Utwórz passkey": "Créer une clé d’accès",
+    "Użyj klucza odzyskiwania": "Utiliser la clé de récupération",
+    "Użyj passkey": "Utiliser une clé d’accès",
+    "Włącz kopię": "Activer la sauvegarde",
+    "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Activez la sauvegarde pour transférer les comptes connectés sur un nouveau téléphone.",
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Gardez la clé hors du téléphone, par exemple dans un gestionnaire de mots de passe. Elle permet de retrouver l’accès à la sauvegarde."
   },
   "plurals": {
     "accounts": {

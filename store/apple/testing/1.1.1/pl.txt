@@ -1,6 +1,6 @@
 W Ustawieniach otwórz „Dane i iCloud” i „Szyfrowana kopia kont”. Użyj kont testowych. Domyślnie eksport przenosi konfigurację i wymaga ponownego logowania.
 
-Włącz kopię z hasłem, kluczem odzyskiwania lub passkey. Zapisz klucz odzyskiwania poza telefonem. Wyeksportuj plik i otwórz go na drugim urządzeniu. Sprawdź, czy błędne hasło albo anulowanie pozostawia dane bez zmian.
+Włącz kopię z hasłem, kluczem odzyskiwania lub passkey. W trybie passkey sprawdź, czy najpierw pojawia się okno systemowe. Klucz odzyskiwania powinien być początkowo zakryty. Skopiuj lub pokaż go, zapisz poza telefonem i potwierdź zapis. Sprawdź również wyrównanie wyboru nawigacji w ustawieniach listy przy dużym tekście. Wyeksportuj plik i otwórz go na drugim urządzeniu. Sprawdź, czy błędne hasło albo anulowanie pozostawia dane bez zmian.
 
 Przy pierwszym uruchomieniu na drugim iPhonie z tym samym kontem iCloud poczekaj na propozycję odtworzenia. Sprawdź też pominięcie i przywrócenie później z ustawień. W trybie passkey sprawdź osobno odtworzenie kluczem odzyskiwania. Przewoźnik może wymagać ponownego logowania.
 

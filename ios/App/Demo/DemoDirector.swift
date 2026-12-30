@@ -196,7 +196,7 @@ final class DemoDirector {
             await present(screen)
         case "settings":
             router.tab = .settings
-        case "paywall", "api-keys", "diagnostics", "widgets":
+        case "paywall", "api-keys", "diagnostics", "widgets", "backup-passkey", "backup-recovery", "backup-restore":
             router.tab = .settings
             await present(screen)
         case _ where screen.hasPrefix("settings-home"):
@@ -331,8 +331,9 @@ enum DemoScreens {
         "detail-pickup", "detail-problem", "detail-resolved", "share-resolved", "numbers", "number-edit", "login-sms",
         "paywall", "settings", "settings-notifications", "settings-places", "settings-home", "settings-home-search",
         "settings-home-typing", "settings-home-picked", "settings-home-picked-quiet", "settings-home-cancelled",
-        "settings-list", "settings-refresh",
+        "settings-list", "settings-navigation", "settings-refresh",
         "settings-appearance", "settings-language", "settings-security", "settings-numbers", "settings-carplay",
+        "backup-passkey", "backup-recovery", "backup-restore",
         "settings-data", "settings-whats-new", "settings-about", "widgets", "api-keys", "diagnostics",
         "add", "add-filled", "add-sent",
         "share", "share-qr", "share-incoming", "list-shared", "lock",

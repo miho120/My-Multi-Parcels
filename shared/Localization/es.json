@@ -180,7 +180,6 @@
     "Historia jest pusta.": "El historial está vacío.",
     "Historia paczek": "Historial de paquetes",
     "Ikona i test": "Icono y prueba",
-    "Importuj konfigurację z pliku": "Importar configuración de un archivo",
     "InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.": "InPost ya tiene abierta una sesión de recogida para este paquete. Espera un momento e inténtalo de nuevo.",
     "InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.": "InPost no ha facilitado el código de recogida de este paquete, así que no se puede abrir a distancia.",
     "InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek.": "InPost ya no muestra este paquete en la cuenta: actualiza la lista de paquetes.",
@@ -1107,10 +1106,23 @@
     "Passkey jest niedostępny. Użyj klucza odzyskiwania.": "La llave de acceso no está disponible. Usa la clave de recuperación.",
     "Powtórz hasło": "Repite la contraseña",
     "Przywróć": "Restaurar",
-    "Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.": "La sincronización de ajustes no incluye sesiones ni claves API.",
     "Szyfrowana kopia kont": "Copia cifrada de cuentas",
     "Wyłącz i usuń kopię": "Desactivar y borrar la copia",
-    "Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.": "Guarda la clave fuera del teléfono y vuelve a introducirla. Sin ella podrías perder el acceso a la copia."
+    "Eksportuj zaszyfrowaną kopię": "Exportar copia cifrada",
+    "Hasła się różnią.": "Las contraseñas no coinciden.",
+    "Importuj kopię z pliku": "Importar copia desde un archivo",
+    "Klucz jest zapisany w bezpiecznym miejscu": "He guardado la clave en un lugar seguro",
+    "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "La copia y la exportación incluyen sesiones y claves de API cifradas.",
+    "Nawigacja": "Navegación",
+    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Desbloquea la copia igual que el teléfono. En el siguiente paso, guarda la clave de recuperación.",
+    "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Se sincronizan los ajustes, números y paquetes. La copia de las cuentas se activa por separado.",
+    "Szyfrowanie": "Cifrado",
+    "Utwórz passkey": "Crear clave de acceso",
+    "Użyj klucza odzyskiwania": "Usar clave de recuperación",
+    "Użyj passkey": "Usar clave de acceso",
+    "Włącz kopię": "Activar copia",
+    "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Activa la copia para transferir las cuentas con sesión iniciada a un teléfono nuevo.",
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Guarda la clave fuera del teléfono, por ejemplo, en un gestor de contraseñas. Te permitirá recuperar el acceso a la copia."
   },
   "plurals": {
     "accounts": {

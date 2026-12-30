@@ -180,7 +180,6 @@
     "Historia jest pusta.": "Istorija tuščia.",
     "Historia paczek": "Siuntų istorija",
     "Ikona i test": "Piktograma ir bandymas",
-    "Importuj konfigurację z pliku": "Importuoti konfigūraciją iš failo",
     "InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.": "„InPost“ jau turi atidarytą šios siuntos atsiėmimo seansą. Šiek tiek palaukite ir bandykite dar kartą.",
     "InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.": "„InPost“ nepateikė šios siuntos atsiėmimo kodo, todėl skyrelio atidaryti nuotoliu negalima.",
     "InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek.": "„InPost“ šios siuntos paskyroje neberodo. Atnaujinkite siuntų sąrašą.",
@@ -1107,10 +1106,23 @@
     "Passkey jest niedostępny. Użyj klucza odzyskiwania.": "Prieigos raktas nepasiekiamas. Naudokite atkūrimo raktą.",
     "Powtórz hasło": "Pakartokite slaptažodį",
     "Przywróć": "Atkurti",
-    "Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.": "Sinchronizavimas neapima seansų ar API raktų.",
     "Szyfrowana kopia kont": "Šifruota paskyrų kopija",
     "Wyłącz i usuń kopię": "Išjungti ir ištrinti kopiją",
-    "Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.": "Išsaugokite raktą ne telefone ir įveskite dar kartą. Be jo galite netekti prieigos prie kopijos."
+    "Eksportuj zaszyfrowaną kopię": "Eksportuoti užšifruotą kopiją",
+    "Hasła się różnią.": "Slaptažodžiai nesutampa.",
+    "Importuj kopię z pliku": "Importuoti kopiją iš failo",
+    "Klucz jest zapisany w bezpiecznym miejscu": "Raktą išsaugojau saugioje vietoje",
+    "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Į kopiją ir eksportuojamą failą įtraukiami užšifruoti seansai ir API raktai.",
+    "Nawigacja": "Navigacija",
+    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Kopiją atrakinsite taip pat kaip telefoną. Tada išsaugokite atkūrimo raktą.",
+    "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Sinchronizuojami nustatymai, numeriai ir siuntos. Paskyrų kopijavimas įjungiamas atskirai.",
+    "Szyfrowanie": "Šifravimas",
+    "Utwórz passkey": "Sukurti prieigos raktą",
+    "Użyj klucza odzyskiwania": "Naudoti atkūrimo raktą",
+    "Użyj passkey": "Naudoti prieigos raktą",
+    "Włącz kopię": "Įjungti kopijavimą",
+    "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Įjunkite kopijavimą, kad perkeltumėte prijungtas paskyras į naują telefoną.",
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Saugokite raktą ne telefone, pvz., slaptažodžių tvarkytuvėje. Juo galėsite atkurti prieigą prie kopijos."
   },
   "plurals": {
     "accounts": {

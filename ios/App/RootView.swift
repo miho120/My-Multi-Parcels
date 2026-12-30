@@ -54,6 +54,9 @@ struct RootView: View {
             open(url)
         }
         .background {
+            #if DEBUG && targetEnvironment(simulator)
+            if store.isDemo { BackupSheetSample() }
+            #endif
             BackupRestoreOffer(ready: !session.showsOnboarding && session.incomingShare == nil &&
                                session.updates.presentingScene == nil && session.notice == nil)
         }

@@ -180,7 +180,6 @@
     "Historia jest pusta.": "Historie je prázdná.",
     "Historia paczek": "Historie zásilek",
     "Ikona i test": "Ikona a test",
-    "Importuj konfigurację z pliku": "Importovat konfiguraci ze souboru",
     "InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.": "InPost už má otevřenou relaci vyzvednutí této zásilky. Chvíli počkejte a zkuste to znovu.",
     "InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.": "InPost neuvedl výdejní kód této zásilky, takže ji nelze otevřít na dálku.",
     "InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek.": "InPost už tuto zásilku na účtu nezobrazuje. Aktualizujte seznam zásilek.",
@@ -1107,10 +1106,23 @@
     "Passkey jest niedostępny. Użyj klucza odzyskiwania.": "Přístupový klíč není dostupný. Použijte klíč pro obnovení.",
     "Powtórz hasło": "Zopakujte heslo",
     "Przywróć": "Obnovit",
-    "Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.": "Synchronizace nastavení nezahrnuje relace ani klíče API.",
     "Szyfrowana kopia kont": "Šifrovaná záloha účtů",
     "Wyłącz i usuń kopię": "Vypnout a smazat zálohu",
-    "Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.": "Uložte klíč mimo telefon a zadejte ho znovu. Bez něj můžete ztratit přístup k záloze."
+    "Eksportuj zaszyfrowaną kopię": "Exportovat šifrovanou zálohu",
+    "Hasła się różnią.": "Hesla se neshodují.",
+    "Importuj kopię z pliku": "Importovat zálohu ze souboru",
+    "Klucz jest zapisany w bezpiecznym miejscu": "Klíč mám uložený na bezpečném místě",
+    "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Záloha i export obsahují šifrované relace a klíče API.",
+    "Nawigacja": "Navigace",
+    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Zálohu odemknete stejně jako telefon. V dalším kroku si uložíte klíč pro obnovení.",
+    "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Synchronizují se nastavení, čísla a zásilky. Zálohování účtů se zapíná zvlášť.",
+    "Szyfrowanie": "Šifrování",
+    "Utwórz passkey": "Vytvořit přístupový klíč",
+    "Użyj klucza odzyskiwania": "Použít klíč pro obnovení",
+    "Użyj passkey": "Použít přístupový klíč",
+    "Włącz kopię": "Zapnout zálohování",
+    "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Zapněte zálohování a přeneste přihlášené účty do nového telefonu.",
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Uložte si klíč mimo telefon, třeba do správce hesel. Umožní vám obnovit přístup k záloze."
   },
   "plurals": {
     "accounts": {
