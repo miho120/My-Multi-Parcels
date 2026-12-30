@@ -331,7 +331,7 @@ enum DemoScreens {
         "detail-pickup", "detail-problem", "detail-resolved", "share-resolved", "numbers", "number-edit", "login-sms",
         "paywall", "settings", "settings-notifications", "settings-places", "settings-home", "settings-home-search",
         "settings-home-typing", "settings-home-picked", "settings-home-picked-quiet", "settings-home-cancelled",
-        "settings-list", "settings-refresh",
+        "settings-list", "settings-navigation", "settings-refresh",
         "settings-appearance", "settings-language", "settings-security", "settings-numbers", "settings-carplay",
         "backup-passkey", "backup-recovery", "backup-restore",
         "settings-data", "settings-whats-new", "settings-about", "widgets", "api-keys", "diagnostics",

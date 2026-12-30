@@ -52,7 +52,7 @@ struct BackupControls: View {
         } else if store.isDemo {
             #if DEBUG && targetEnvironment(simulator)
             Section {
-                SettingsChoiceRow(title: L("Szyfrowanie"), value: "Passkey")
+                methodMenu(selection: "Passkey").allowsHitTesting(false).accessibilityHidden(true)
                 Label(L("Przywróć") + " · iCloud", systemImage: "icloud.and.arrow.down")
             } header: {
                 DSSectionLabel(title: L("Szyfrowana kopia kont") + " · iCloud")
@@ -63,7 +63,7 @@ struct BackupControls: View {
             #endif
         } else {
             Section {
-                methodMenu
+                methodMenu(selection: backup.mode?.label ?? (backup.enabled ? L("Status nieznany") : L("Wyłączone")))
                 if let file = backup.available {
                     Button { restore(file) } label: {
                         Label(L("Przywróć") + " · iCloud", systemImage: "icloud.and.arrow.down")
@@ -111,16 +111,15 @@ struct BackupControls: View {
         }
     }
 
-    private var methodMenu: some View {
-        let selection = backup.mode?.label ?? (backup.enabled ? L("Status nieznany") : L("Wyłączone"))
-        return Menu {
+    private func methodMenu(selection: String) -> some View {
+        Menu {
             ForEach([BackupCipher.Mode.passkey, .password, .recovery], id: \.rawValue) { mode in
                 Button { configure(mode) } label: {
-                    if mode == backup.mode { Label(mode.label, systemImage: "checkmark") }
+                    if mode == (store.isDemo ? .passkey : backup.mode) { Label(mode.label, systemImage: "checkmark") }
                     else { Text(mode.label) }
                 }
             }
-            if backup.enabled {
+            if !store.isDemo && backup.enabled {
                 Divider()
                 Button(L("Wyłącz i usuń kopię"), role: .destructive) { disabling = true }
             }
@@ -181,6 +180,7 @@ struct BackupControls: View {
     }
 
     private func configure(_ mode: BackupCipher.Mode) {
+        guard !store.isDemo else { return }
         Task {
             let result = await DeviceAuthenticator.authenticate(reason: L("Szyfrowana kopia kont"))
             guard result == .success else {

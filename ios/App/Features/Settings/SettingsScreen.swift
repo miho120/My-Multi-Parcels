@@ -66,7 +66,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
         case "settings-notifications": return .notifications
         case "settings-places": return .places
         case let name? where name.hasPrefix("settings-home"): return .places
-        case "settings-list": return .list
+        case "settings-list", "settings-navigation": return .list
         case "settings-refresh": return .refresh
         case "settings-appearance": return .appearance
         case "settings-language": return .language

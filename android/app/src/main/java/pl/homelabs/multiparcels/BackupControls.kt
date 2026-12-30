@@ -122,8 +122,10 @@ internal fun BackupSettings(vm: ParcelViewModel) {
 @Composable
 internal fun BackupDialogs(vm: ParcelViewModel) {
     if (vm.locked || vm.demo || !vm.snapshot.has("settings")) return
-    LaunchedEffect(vm.onboarding) {
-        if (vm.onboarding && !vm.offeredBackup && vm.app.backups.available.value && vm.app.backups.mode.value == null) {
+    val available by vm.app.backups.available.collectAsState()
+    val mode by vm.app.backups.mode.collectAsState()
+    LaunchedEffect(vm.onboarding, available, mode) {
+        if (vm.onboarding && !vm.offeredBackup && available && mode == null) {
             vm.offeredBackup = true
             vm.offerSystemBackup()
         }
@@ -131,7 +133,7 @@ internal fun BackupDialogs(vm: ParcelViewModel) {
     val prompt = vm.backupPrompt ?: return
     val activity = LocalActivity.current as? MainActivity ?: return
     key(prompt) {
-        BackupUnlockDialog(prompt, vm.app.backups.available.value, onDismiss = { vm.backupPrompt = null }) { input, usePasskey ->
+        BackupUnlockDialog(prompt, replacing = available, onDismiss = { vm.backupPrompt = null }) { input, usePasskey ->
             val file = prompt.file
             if (file != null) {
                 val bytes = if (usePasskey) BackupPasskey(activity).unlock(file)

@@ -453,8 +453,28 @@ struct PlaceSettingsPage: View {
 
 struct ListSettingsPage: View {
     @Environment(AppStore.self) private var store
+    #if DEBUG && targetEnvironment(simulator)
+    @Environment(AppRouter.self) private var router
+    #endif
 
     var body: some View {
+        #if DEBUG && targetEnvironment(simulator)
+        if store.isDemo && router.demoPresentation == "settings-navigation" {
+            ScrollViewReader { proxy in
+                settings.task {
+                    try? await Task.sleep(for: .milliseconds(500))
+                    if !Task.isCancelled { proxy.scrollTo("navigationChoice", anchor: .center) }
+                }
+            }
+        } else {
+            settings
+        }
+        #else
+        settings
+        #endif
+    }
+
+    private var settings: some View {
         Form {
             Section {
                 SettingsChoice(L("Doręczone wśród aktywnych"), selection: store.binding(\.keepDeliveredMinutes),
@@ -494,6 +514,7 @@ struct ListSettingsPage: View {
                 SettingsChoice(L("Nawigacja"), selection: store.binding(\.navigationApp),
                                options: navigationOptions) { value in NavigationChoice.title(forSetting: value) }
                 .accessibilityLabel(L("Aplikacja do nawigacji"))
+                .id("navigationChoice")
             } header: {
                 DSSectionLabel(title: L("Szczegóły paczki"))
             } footer: {
