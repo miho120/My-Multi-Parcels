@@ -1,5 +1,6 @@
 package pl.homelabs.multiparcels
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -8,7 +9,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -45,7 +45,7 @@ private fun ParcelViewModel.offerSystemBackup() {
 
 @Composable
 internal fun BackupSettings(vm: ParcelViewModel) {
-    val activity = LocalContext.current as? MainActivity
+    val activity = LocalActivity.current as? MainActivity
     val backups = vm.app.backups
     val mode by backups.mode.collectAsState()
     val available by backups.available.collectAsState()
@@ -111,7 +111,7 @@ internal fun BackupDialogs(vm: ParcelViewModel) {
 
 @Composable
 private fun BackupUnlockDialog(vm: ParcelViewModel, prompt: BackupPrompt) {
-    val activity = LocalContext.current as? MainActivity ?: return
+    val activity = LocalActivity.current as? MainActivity ?: return
     val scope = rememberCoroutineScope()
     val file = prompt.file
     val password = prompt.mode == BackupCipher.Mode.PASSWORD
