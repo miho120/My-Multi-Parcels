@@ -372,6 +372,8 @@ Eksport bez szyfrowania zawiera tylko konfigurację.
 Krüptimata eksport sisaldab ainult seadeid.
 Eksportuj konfigurację do pliku
 Ekspordi seadistus faili
+Eksportuj zaszyfrowaną kopię
+Ekspordi krüptitud varukoopia
 Etykieta z terminem dostawy
 Tarneaja silt
 FedEx: przesyłki krajowe są sprawdzane automatycznie, międzynarodowe na stronie przewoźnika — gdy aplikacja jest otwarta.
@@ -410,6 +412,8 @@ Haptyka
 Haptika
 Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
 Paroolid ja koodid lähevad otse vedajale. Teiste vedajate pakke saad lisada jälgimisnumbri järgi.
+Hasła się różnią.
+Paroolid ei kattu.
 Hasło
 Parool
 Historia
@@ -420,8 +424,8 @@ Historia paczek
 Pakkide ajalugu
 Ikona i test
 Ikoon ja test
-Importuj konfigurację z pliku
-Impordi seadistus failist
+Importuj kopię z pliku
+Impordi varukoopia failist
 InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.
 InPostil on selle paki kättesaamisseanss juba avatud. Oota hetk ja proovi uuesti.
 InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.
@@ -492,6 +496,8 @@ Kilka numerów, jedna lista
 Mitu numbrit, üks loend
 Klucz API DHL został odrzucony
 DHL-i API võti lükati tagasi
+Klucz jest zapisany w bezpiecznym miejscu
+Salvestasin võtme turvalisse kohta
 Klucz odzyskiwania
 Taastevõti
 Klucze API
@@ -534,6 +540,8 @@ Kontakt i opinie
 Kontakt ja tagasiside
 Konto przewoźnika
 Vedaja konto
+Kopia i eksport zawierają zaszyfrowane sesje i klucze API.
+Varukoopia ja ekspordifail sisaldavad krüptitud seansse ja API-võtmeid.
 Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
 Süsteemi varukoopia ja eksport sisaldavad seansse ja API võtmeid. Salvestamine asendab eelmise koopia.
 Kopia w pliku
@@ -674,6 +682,8 @@ Najważniejsza paczka
 Kõige olulisem pakk
 Napisz SMS do kuriera
 Kirjuta kullerile SMS
+Nawigacja
+Navigeerimine
 Nawiguj
 Juhised
 Nawiguj w aplikacji
@@ -888,6 +898,8 @@ Odblokuj Multi Parcels
 Lukusta Multi Parcels lahti
 Odblokuj przez %@
 Lukusta lahti %@ abil
+Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
+Ava varukoopia nagu telefoni ekraanilukk. Järgmiseks salvesta taastevõti.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Asukoha näit on liiga ebatäpne (±%@). %@
 Oddal mapę
@@ -1424,8 +1436,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Tellimus pikeneb automaatselt. Saad selle App Store’is tühistada vähemalt 24 tundi enne pikenemist.
 Synchronizacja
 Sünkroonimine
-Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
-Sünkroonimine ei hõlma seansse ega API võtmeid.
+Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.
+Sünkroonitakse seaded, numbrid ja pakid. Kontode varundamine tuleb eraldi sisse lülitada.
 Synchronizacja wyłączona
 Sünkroonimine väljas
 Synchronizacja włączona
@@ -1460,6 +1472,8 @@ Szukaj paczki, nadawcy, numeru
 Otsi pakki, saatjat, numbrit
 Szyfrowana kopia kont
 Kontode krüptitud varukoopia
+Szyfrowanie
+Krüptimine
 Słuchawki bezprzewodowe z redukcją szumów
 Mürasummutusega juhtmevabad kõrvaklapid
 Słuchawki z USA
@@ -1614,8 +1628,14 @@ Usuń zapisany kod QR?
 Kas eemaldada salvestatud QR-kood?
 Utworzona
 Loodud
+Utwórz passkey
+Loo pääsuvõti
 Użyj bieżącej lokalizacji
 Kasuta praegust asukohta
+Użyj klucza odzyskiwania
+Kasuta taastevõtit
+Użyj passkey
+Kasuta pääsuvõtit
 W automacie nadawczym
 Lähtepakiautomaadis
 W doręczeniu
@@ -1790,6 +1810,10 @@ Włącz blokadę Multi Parcels
 Lülita Multi Parcelsi lukk sisse
 Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
 Lülita iPhone’i seadetes rakenduse Multi Parcels jaoks sisse „Täpne asukoht“.
+Włącz kopię
+Lülita varundamine sisse
+Włącz kopię, aby przenieść zalogowane konta na nowy telefon.
+Lülita varundamine sisse, et viia sisselogitud kontod uude telefoni.
 Włącz powiadomienia
 Lülita märguanded sisse
 Włącz przypomnienia
@@ -1800,6 +1824,8 @@ Włączone
 Sees
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Nädala pärast see Multi Parcelsi versioon enam ei käivitu. Paigalda Xcode’ist uus järk.
+Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.
+Hoia võtit telefonist eraldi, näiteks paroolihalduris. Sellega saad taastada juurdepääsu varukoopiale.
 Zachowasz tę cenę przy kolejnych odnowieniach.
 See hind jääb kehtima ka tellimuse pikenemisel.
 Zacznij od numeru telefonu
@@ -1860,8 +1886,6 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Salvestatakse ainult meetod, aadress, vastuse kood ja aeg - ilma päiste, sisu ja tokeniteta. „WWW“ on vedaja veebileht, mis avati numbri järgi jälgimiseks.
 Zapisz
 Salvesta
-Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
-Salvesta võti väljaspool telefoni ja sisesta see uuesti. Ilma selleta võid kaotada juurdepääsu koopiale.
 Zapisz klucze
 Salvesta võtmed
 Zapisz kod QR

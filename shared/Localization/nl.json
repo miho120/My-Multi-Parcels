@@ -180,7 +180,6 @@
     "Historia jest pusta.": "De geschiedenis is leeg.",
     "Historia paczek": "Pakketgeschiedenis",
     "Ikona i test": "Symbool en test",
-    "Importuj konfigurację z pliku": "Importeer configuratie uit bestand",
     "InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.": "InPost heeft al een afhaalsessie open voor dit pakket. Wacht even en probeer het opnieuw.",
     "InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.": "InPost heeft geen afhaalcode voor dit pakket opgegeven, dus het kan niet op afstand worden geopend.",
     "InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek.": "InPost toont dit pakket niet meer in je account - ververs de pakkettenlijst.",
@@ -1107,10 +1106,23 @@
     "Passkey jest niedostępny. Użyj klucza odzyskiwania.": "Passkey niet beschikbaar. Gebruik de herstelsleutel.",
     "Powtórz hasło": "Herhaal wachtwoord",
     "Przywróć": "Herstellen",
-    "Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.": "Configuratiesynchronisatie bevat geen sessies of API-sleutels.",
     "Szyfrowana kopia kont": "Versleutelde accountback-up",
     "Wyłącz i usuń kopię": "Uitschakelen en back-up verwijderen",
-    "Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.": "Bewaar de sleutel buiten je telefoon en voer hem opnieuw in. Zonder sleutel kun je de toegang tot de back-up verliezen."
+    "Eksportuj zaszyfrowaną kopię": "Versleutelde back-up exporteren",
+    "Hasła się różnią.": "Wachtwoorden komen niet overeen.",
+    "Importuj kopię z pliku": "Back-up uit bestand importeren",
+    "Klucz jest zapisany w bezpiecznym miejscu": "Ik heb de sleutel veilig bewaard",
+    "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Back-ups en exports bevatten versleutelde sessies en API-sleutels.",
+    "Nawigacja": "Navigatie",
+    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Ontgrendel de back-up zoals je je telefoon ontgrendelt. Sla daarna je herstelsleutel op.",
+    "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Je instellingen, nummers en pakketten worden gesynchroniseerd. Schakel de back-up van accounts apart in.",
+    "Szyfrowanie": "Versleuteling",
+    "Utwórz passkey": "Passkey aanmaken",
+    "Użyj klucza odzyskiwania": "Herstelsleutel gebruiken",
+    "Użyj passkey": "Passkey gebruiken",
+    "Włącz kopię": "Back-up inschakelen",
+    "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Schakel de back-up in om ingelogde accounts over te zetten naar een nieuwe telefoon.",
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Bewaar de sleutel buiten je telefoon, bijvoorbeeld in een wachtwoordmanager. Hiermee krijg je weer toegang tot de back-up."
   },
   "plurals": {
     "accounts": {

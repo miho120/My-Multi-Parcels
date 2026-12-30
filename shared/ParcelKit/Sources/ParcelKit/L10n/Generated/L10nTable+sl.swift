@@ -372,6 +372,8 @@ Eksport bez szyfrowania zawiera tylko konfigurację.
 Nešifriran izvoz vsebuje samo nastavitve.
 Eksportuj konfigurację do pliku
 Izvozi konfiguracijo v datoteko
+Eksportuj zaszyfrowaną kopię
+Izvozi šifrirano kopijo
 Etykieta z terminem dostawy
 Oznaka s terminom dostave
 FedEx: przesyłki krajowe są sprawdzane automatycznie, międzynarodowe na stronie przewoźnika — gdy aplikacja jest otwarta.
@@ -410,6 +412,8 @@ Haptyka
 Haptika
 Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
 Gesla in kode gredo naravnost k prevozniku. Pakete drugih prevoznikov dodate s sledilno številko.
+Hasła się różnią.
+Gesli se ne ujemata.
 Hasło
 Geslo
 Historia
@@ -420,8 +424,8 @@ Historia paczek
 Zgodovina paketov
 Ikona i test
 Ikona in preizkus
-Importuj konfigurację z pliku
-Uvozi konfiguracijo iz datoteke
+Importuj kopię z pliku
+Uvozi kopijo iz datoteke
 InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.
 InPost že ima odprto sejo prevzema tega paketa. Počakajte trenutek in poskusite znova.
 InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.
@@ -492,6 +496,8 @@ Kilka numerów, jedna lista
 Več številk, en seznam
 Klucz API DHL został odrzucony
 Ključ API DHL je bil zavrnjen
+Klucz jest zapisany w bezpiecznym miejscu
+Ključ je shranjen na varnem mestu
 Klucz odzyskiwania
 Obnovitveni ključ
 Klucze API
@@ -534,6 +540,8 @@ Kontakt i opinie
 Stik in povratne informacije
 Konto przewoźnika
 Račun pri prevozniku
+Kopia i eksport zawierają zaszyfrowane sesje i klucze API.
+Kopija in izvoz vsebujeta šifrirane seje in ključe API.
 Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
 Sistemska kopija in izvoz bosta vsebovala seje in ključe API. Shranjevanje zamenja prejšnjo kopijo.
 Kopia w pliku
@@ -674,6 +682,8 @@ Najważniejsza paczka
 Najpomembnejši paket
 Napisz SMS do kuriera
 Napiši SMS kurirju
+Nawigacja
+Navigacija
 Nawiguj
 Navigacija
 Nawiguj w aplikacji
@@ -888,6 +898,8 @@ Odblokuj Multi Parcels
 Odklenite Multi Parcels
 Odblokuj przez %@
 Odkleni s %@
+Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
+Kopijo odkleneš enako kot telefon. Nato shrani ključ za obnovitev.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Odčitek položaja je premalo natančen (±%@). %@
 Oddal mapę
@@ -1424,8 +1436,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Naročnina se samodejno podaljšuje. V trgovini App Store jo lahko prekličete vsaj 24 ur pred podaljšanjem.
 Synchronizacja
 Sinhronizacija
-Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
-Sinhronizacija ne vključuje sej ali ključev API.
+Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.
+Sinhronizirajo se nastavitve, številke in paketi. Varnostno kopiranje računov vklopi posebej.
 Synchronizacja wyłączona
 Sinhronizacija izklopljena
 Synchronizacja włączona
@@ -1460,6 +1472,8 @@ Szukaj paczki, nadawcy, numeru
 Išči paket, pošiljatelja, številko
 Szyfrowana kopia kont
 Šifrirana kopija računov
+Szyfrowanie
+Šifriranje
 Słuchawki bezprzewodowe z redukcją szumów
 Brezžične slušalke z odpravljanjem hrupa
 Słuchawki z USA
@@ -1614,8 +1628,14 @@ Usuń zapisany kod QR?
 Želite odstraniti shranjeno kodo QR?
 Utworzona
 Ustvarjeno
+Utwórz passkey
+Ustvari ključ za dostop
 Użyj bieżącej lokalizacji
 Uporabi trenutno lokacijo
+Użyj klucza odzyskiwania
+Uporabi ključ za obnovitev
+Użyj passkey
+Uporabi ključ za dostop
 W automacie nadawczym
 V oddajnem paketomatu
 W doręczeniu
@@ -1790,6 +1810,10 @@ Włącz blokadę Multi Parcels
 Vklopite zaklep Multi Parcels
 Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
 V nastavitvah iPhona za Multi Parcels vklopite možnost »Natančna lokacija«.
+Włącz kopię
+Vklopi varnostno kopiranje
+Włącz kopię, aby przenieść zalogowane konta na nowy telefon.
+Vklopi varnostno kopiranje za prenos prijavljenih računov na nov telefon.
 Włącz powiadomienia
 Vklopi obvestila
 Włącz przypomnienia
@@ -1800,6 +1824,8 @@ Włączone
 Vklopljeno
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Čez en teden se ta različica Multi Parcels ne bo več zagnala. Namestite novo različico iz Xcoda.
+Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.
+Ključ shrani zunaj telefona, na primer v upravitelja gesel. Omogoča ti obnovitev dostopa do kopije.
 Zachowasz tę cenę przy kolejnych odnowieniach.
 To ceno boste obdržali ob vsakem podaljšanju.
 Zacznij od numeru telefonu
@@ -1860,8 +1886,6 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Shranijo se samo metoda, naslov, koda odgovora in čas, brez glav, vsebine in žetonov. »WWW« je stran prevoznika, odprta za sledenje po številki.
 Zapisz
 Shrani
-Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
-Ključ shrani zunaj telefona in ga znova vnesi. Brez njega lahko izgubiš dostop do kopije.
 Zapisz klucze
 Shrani ključe
 Zapisz kod QR

@@ -180,7 +180,6 @@
     "Historia jest pusta.": "Το ιστορικό είναι κενό.",
     "Historia paczek": "Ιστορικό δεμάτων",
     "Ikona i test": "Εικονίδιο και δοκιμή",
-    "Importuj konfigurację z pliku": "Εισαγωγή διαμόρφωσης από αρχείο",
     "InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.": "Η InPost έχει ήδη ανοιχτή συνεδρία παραλαβής για αυτό το δέμα. Περιμένετε λίγο και δοκιμάστε ξανά.",
     "InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.": "Η InPost δεν έδωσε κωδικό παραλαβής για αυτό το δέμα, οπότε η θυρίδα δεν μπορεί να ανοίξει εξ αποστάσεως.",
     "InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek.": "Η InPost δεν εμφανίζει πλέον αυτό το δέμα στον λογαριασμό - ανανεώστε τη λίστα δεμάτων.",
@@ -1107,10 +1106,23 @@
     "Passkey jest niedostępny. Użyj klucza odzyskiwania.": "Το κλειδί πρόσβασης δεν είναι διαθέσιμο. Χρησιμοποίησε το κλειδί ανάκτησης.",
     "Powtórz hasło": "Επανάληψη συνθηματικού",
     "Przywróć": "Επαναφορά",
-    "Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.": "Ο συγχρονισμός δεν περιλαμβάνει συνεδρίες ή κλειδιά API.",
     "Szyfrowana kopia kont": "Κρυπτογραφημένο αντίγραφο λογαριασμών",
     "Wyłącz i usuń kopię": "Απενεργοποίηση και διαγραφή αντιγράφου",
-    "Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.": "Φύλαξε το κλειδί εκτός τηλεφώνου και πληκτρολόγησέ το ξανά. Χωρίς αυτό ίσως χάσεις την πρόσβαση."
+    "Eksportuj zaszyfrowaną kopię": "Εξαγωγή κρυπτογραφημένου αντιγράφου",
+    "Hasła się różnią.": "Οι κωδικοί δεν ταιριάζουν.",
+    "Importuj kopię z pliku": "Εισαγωγή αντιγράφου από αρχείο",
+    "Klucz jest zapisany w bezpiecznym miejscu": "Αποθήκευσα το κλειδί σε ασφαλές μέρος",
+    "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Το αντίγραφο και το αρχείο εξαγωγής περιέχουν κρυπτογραφημένες συνεδρίες και κλειδιά API.",
+    "Nawigacja": "Πλοήγηση",
+    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Ξεκλείδωσε το αντίγραφο όπως το τηλέφωνό σου. Στη συνέχεια αποθήκευσε το κλειδί ανάκτησης.",
+    "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Συγχρονίζονται οι ρυθμίσεις, οι αριθμοί και τα δέματα. Ενεργοποίησε ξεχωριστά το αντίγραφο λογαριασμών.",
+    "Szyfrowanie": "Κρυπτογράφηση",
+    "Utwórz passkey": "Δημιουργία κλειδιού πρόσβασης",
+    "Użyj klucza odzyskiwania": "Χρήση κλειδιού ανάκτησης",
+    "Użyj passkey": "Χρήση κλειδιού πρόσβασης",
+    "Włącz kopię": "Ενεργοποίηση αντιγράφου",
+    "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Ενεργοποίησε το αντίγραφο για μεταφορά συνδεδεμένων λογαριασμών σε νέο τηλέφωνο.",
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Φύλαξε το κλειδί εκτός τηλεφώνου, για παράδειγμα σε διαχειριστή κωδικών. Με αυτό αποκτάς ξανά πρόσβαση στο αντίγραφο."
   },
   "plurals": {
     "accounts": {

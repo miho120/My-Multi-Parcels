@@ -372,6 +372,8 @@ Eksport bez szyfrowania zawiera tylko konfigurację.
 Η εξαγωγή χωρίς κρυπτογράφηση περιέχει μόνο ρυθμίσεις.
 Eksportuj konfigurację do pliku
 Εξαγωγή διαμόρφωσης σε αρχείο
+Eksportuj zaszyfrowaną kopię
+Εξαγωγή κρυπτογραφημένου αντιγράφου
 Etykieta z terminem dostawy
 Ένδειξη ημερομηνίας παράδοσης
 FedEx: przesyłki krajowe są sprawdzane automatycznie, międzynarodowe na stronie przewoźnika — gdy aplikacja jest otwarta.
@@ -410,6 +412,8 @@ Haptyka
 Απτική ανάδραση
 Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
 Τα συνθηματικά και οι κωδικοί πηγαίνουν απευθείας στον μεταφορέα. Τα δέματα άλλων μεταφορέων προστίθενται με τον αριθμό αποστολής.
+Hasła się różnią.
+Οι κωδικοί δεν ταιριάζουν.
 Hasło
 Συνθηματικό
 Historia
@@ -420,8 +424,8 @@ Historia paczek
 Ιστορικό δεμάτων
 Ikona i test
 Εικονίδιο και δοκιμή
-Importuj konfigurację z pliku
-Εισαγωγή διαμόρφωσης από αρχείο
+Importuj kopię z pliku
+Εισαγωγή αντιγράφου από αρχείο
 InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.
 Η InPost έχει ήδη ανοιχτή συνεδρία παραλαβής για αυτό το δέμα. Περιμένετε λίγο και δοκιμάστε ξανά.
 InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.
@@ -492,6 +496,8 @@ Kilka numerów, jedna lista
 Πολλοί αριθμοί, μία λίστα
 Klucz API DHL został odrzucony
 Το κλειδί API της DHL απορρίφθηκε
+Klucz jest zapisany w bezpiecznym miejscu
+Αποθήκευσα το κλειδί σε ασφαλές μέρος
 Klucz odzyskiwania
 Κλειδί ανάκτησης
 Klucze API
@@ -534,6 +540,8 @@ Kontakt i opinie
 Επικοινωνία και σχόλια
 Konto przewoźnika
 Λογαριασμός μεταφορέα
+Kopia i eksport zawierają zaszyfrowane sesje i klucze API.
+Το αντίγραφο και το αρχείο εξαγωγής περιέχουν κρυπτογραφημένες συνεδρίες και κλειδιά API.
 Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
 Το αντίγραφο συστήματος και η εξαγωγή θα περιέχουν συνεδρίες και κλειδιά API. Η αποθήκευση αντικαθιστά το προηγούμενο αντίγραφο.
 Kopia w pliku
@@ -674,6 +682,8 @@ Najważniejsza paczka
 Το σημαντικότερο δέμα
 Napisz SMS do kuriera
 Γράψτε SMS στον διανομέα
+Nawigacja
+Πλοήγηση
 Nawiguj
 Οδηγίες
 Nawiguj w aplikacji
@@ -888,6 +898,8 @@ Odblokuj Multi Parcels
 Ξεκλείδωμα του Multi Parcels
 Odblokuj przez %@
 Ξεκλείδωμα με %@
+Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
+Ξεκλείδωσε το αντίγραφο όπως το τηλέφωνό σου. Στη συνέχεια αποθήκευσε το κλειδί ανάκτησης.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Η μέτρηση της θέσης δεν είναι αρκετά ακριβής (±%@). %@
 Oddal mapę
@@ -1424,8 +1436,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Η συνδρομή ανανεώνεται αυτόματα. Μπορείτε να την ακυρώσετε στο App Store τουλάχιστον 24 ώρες πριν από την ανανέωση.
 Synchronizacja
 Συγχρονισμός
-Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
-Ο συγχρονισμός δεν περιλαμβάνει συνεδρίες ή κλειδιά API.
+Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.
+Συγχρονίζονται οι ρυθμίσεις, οι αριθμοί και τα δέματα. Ενεργοποίησε ξεχωριστά το αντίγραφο λογαριασμών.
 Synchronizacja wyłączona
 Συγχρονισμός ανενεργός
 Synchronizacja włączona
@@ -1460,6 +1472,8 @@ Szukaj paczki, nadawcy, numeru
 Αναζήτηση δέματος, αποστολέα, αριθμού
 Szyfrowana kopia kont
 Κρυπτογραφημένο αντίγραφο λογαριασμών
+Szyfrowanie
+Κρυπτογράφηση
 Słuchawki bezprzewodowe z redukcją szumów
 Ασύρματα ακουστικά με εξουδετέρωση θορύβου
 Słuchawki z USA
@@ -1614,8 +1628,14 @@ Usuń zapisany kod QR?
 Να αφαιρεθεί ο αποθηκευμένος κωδικός QR;
 Utworzona
 Δημιουργήθηκε
+Utwórz passkey
+Δημιουργία κλειδιού πρόσβασης
 Użyj bieżącej lokalizacji
 Χρήση τρέχουσας τοποθεσίας
+Użyj klucza odzyskiwania
+Χρήση κλειδιού ανάκτησης
+Użyj passkey
+Χρήση κλειδιού πρόσβασης
 W automacie nadawczym
 Στο locker κατάθεσης
 W doręczeniu
@@ -1790,6 +1810,10 @@ Włącz blokadę Multi Parcels
 Ενεργοποίηση κλειδώματος του Multi Parcels
 Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
 Στις ρυθμίσεις του iPhone, ενεργοποιήστε την επιλογή «Ακριβής τοποθεσία» για το Multi Parcels.
+Włącz kopię
+Ενεργοποίηση αντιγράφου
+Włącz kopię, aby przenieść zalogowane konta na nowy telefon.
+Ενεργοποίησε το αντίγραφο για μεταφορά συνδεδεμένων λογαριασμών σε νέο τηλέφωνο.
 Włącz powiadomienia
 Ενεργοποίηση γνωστοποιήσεων
 Włącz przypomnienia
@@ -1800,6 +1824,8 @@ Włączone
 Ενεργές
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Σε μία εβδομάδα αυτή η έκδοση του Multi Parcels θα σταματήσει να ανοίγει. Εγκαταστήστε νέο build από το Xcode.
+Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.
+Φύλαξε το κλειδί εκτός τηλεφώνου, για παράδειγμα σε διαχειριστή κωδικών. Με αυτό αποκτάς ξανά πρόσβαση στο αντίγραφο.
 Zachowasz tę cenę przy kolejnych odnowieniach.
 Θα διατηρήσετε αυτή την τιμή σε κάθε ανανέωση.
 Zacznij od numeru telefonu
@@ -1860,8 +1886,6 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Αποθηκεύονται μόνο η μέθοδος, η διεύθυνση, ο κωδικός απόκρισης και ο χρόνος, χωρίς κεφαλίδες, περιεχόμενο και token. «WWW» είναι ο ιστότοπος του μεταφορέα που ανοίγει για παρακολούθηση με αριθμό.
 Zapisz
 Αποθήκευση
-Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
-Φύλαξε το κλειδί εκτός τηλεφώνου και πληκτρολόγησέ το ξανά. Χωρίς αυτό ίσως χάσεις την πρόσβαση.
 Zapisz klucze
 Αποθήκευση κλειδιών
 Zapisz kod QR

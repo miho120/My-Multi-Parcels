@@ -180,7 +180,6 @@
     "Historia jest pusta.": "Vēsture ir tukša.",
     "Historia paczek": "Paku vēsture",
     "Ikona i test": "Ikona un tests",
-    "Importuj konfigurację z pliku": "Importēt konfigurāciju no faila",
     "InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.": "InPost jau ir atvērta šīs pakas saņemšanas sesija. Brīdi pagaidiet un mēģiniet vēlreiz.",
     "InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.": "InPost nenorādīja šīs pakas saņemšanas kodu, tāpēc to nevar atvērt attālināti.",
     "InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek.": "InPost šo paku kontā vairs nerāda - atsvaidziniet paku sarakstu.",
@@ -1107,10 +1106,23 @@
     "Passkey jest niedostępny. Użyj klucza odzyskiwania.": "Piekļuves atslēga nav pieejama. Izmanto atkopšanas atslēgu.",
     "Powtórz hasło": "Atkārto paroli",
     "Przywróć": "Atjaunot",
-    "Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.": "Sinhronizācijā netiek iekļautas sesijas vai API atslēgas.",
     "Szyfrowana kopia kont": "Šifrēta kontu kopija",
     "Wyłącz i usuń kopię": "Izslēgt un dzēst kopiju",
-    "Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.": "Saglabā atslēgu ārpus tālruņa un ievadi to vēlreiz. Bez tās vari zaudēt piekļuvi kopijai."
+    "Eksportuj zaszyfrowaną kopię": "Eksportēt šifrētu kopiju",
+    "Hasła się różnią.": "Paroles nesakrīt.",
+    "Importuj kopię z pliku": "Importēt kopiju no faila",
+    "Klucz jest zapisany w bezpiecznym miejscu": "Atslēga saglabāta drošā vietā",
+    "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Kopijā un eksportētajā failā ir šifrētas sesijas un API atslēgas.",
+    "Nawigacja": "Navigācija",
+    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Atbloķējiet kopiju tāpat kā tālruni. Pēc tam saglabājiet atkopšanas atslēgu.",
+    "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Tiek sinhronizēti iestatījumi, numuri un sūtījumi. Kontu dublēšana jāieslēdz atsevišķi.",
+    "Szyfrowanie": "Šifrēšana",
+    "Utwórz passkey": "Izveidot piekļuves atslēgu",
+    "Użyj klucza odzyskiwania": "Lietot atkopšanas atslēgu",
+    "Użyj passkey": "Lietot piekļuves atslēgu",
+    "Włącz kopię": "Ieslēgt dublēšanu",
+    "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Ieslēdziet dublēšanu, lai pārsūtītu kontus, kuros esat pierakstījies, uz jaunu tālruni.",
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Glabājiet atslēgu ārpus tālruņa, piemēram, paroļu pārvaldniekā. Ar to varēsiet atgūt piekļuvi kopijai."
   },
   "plurals": {
     "accounts": {

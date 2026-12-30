@@ -1,2 +1,3 @@
 - Vidd át fiókjaidat új telefonra titkosított mentéssel. Válassz jelszót, helyreállítási kulcsot vagy jelkulcsot.
 - Első indításkor visszaállíthatod a megtalált mentést vagy választhatsz fájlt.
+- Másold a helyreállítási kulcsot egyetlen koppintással, begépelés nélkül.

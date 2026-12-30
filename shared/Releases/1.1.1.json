@@ -6,100 +6,124 @@
   ],
   "icons": [
     "account",
-    "sync"
+    "sync",
+    "improvement"
   ],
   "notes": {
     "bg": [
       "Прехвърлете акаунтите на нов телефон с криптирано копие. Изберете парола, ключ за възстановяване или ключ за достъп.",
-      "При първото стартиране възстановете откритото копие или изберете файл."
+      "При първото стартиране възстановете откритото копие или изберете файл.",
+      "Копирайте ключа за възстановяване с едно докосване, без да го преписвате."
     ],
     "cs": [
       "Přeneste účty na nový telefon pomocí šifrované zálohy. Zvolte heslo, klíč pro obnovení nebo přístupový klíč.",
-      "Při prvním spuštění můžete obnovit nalezenou zálohu nebo vybrat soubor."
+      "Při prvním spuštění můžete obnovit nalezenou zálohu nebo vybrat soubor.",
+      "Klíč pro obnovení zkopírujete jedním klepnutím bez přepisování."
     ],
     "da": [
       "Flyt konti til en ny telefon med en krypteret kopi. Vælg adgangskode, gendannelsesnøgle eller adgangsnøgle.",
-      "Gendan en fundet sikkerhedskopi, eller vælg en fil ved første start."
+      "Gendan en fundet sikkerhedskopi, eller vælg en fil ved første start.",
+      "Kopiér gendannelsesnøglen med ét tryk uden at indtaste den igen."
     ],
     "de": [
       "Übertrage Konten mit einer verschlüsselten Sicherung auf ein neues Handy. Wähle Passwort, Wiederherstellungsschlüssel oder Passkey.",
-      "Stelle beim ersten Start eine erkannte Sicherung wieder her oder wähle eine Datei."
+      "Stelle beim ersten Start eine erkannte Sicherung wieder her oder wähle eine Datei.",
+      "Kopiere den Wiederherstellungsschlüssel mit einem Tipp, ohne ihn abzutippen."
     ],
     "el": [
       "Μετέφερε λογαριασμούς σε νέο τηλέφωνο με κρυπτογραφημένο αντίγραφο. Διάλεξε συνθηματικό, κλειδί ανάκτησης ή κλειδί πρόσβασης.",
-      "Στην πρώτη εκκίνηση επανάφερε το αντίγραφο που βρέθηκε ή επίλεξε αρχείο."
+      "Στην πρώτη εκκίνηση επανάφερε το αντίγραφο που βρέθηκε ή επίλεξε αρχείο.",
+      "Αντέγραψε το κλειδί ανάκτησης με ένα πάτημα, χωρίς να το πληκτρολογήσεις."
     ],
     "en": [
       "Move accounts to a new phone with an encrypted backup. Choose a passphrase, recovery key or passkey.",
-      "On first launch, restore a detected backup or choose a file."
+      "On first launch, restore a detected backup or choose a file.",
+      "Copy the recovery key with one tap instead of typing it out."
     ],
     "es": [
       "Transfiere tus cuentas a un teléfono nuevo con una copia cifrada. Elige contraseña, clave de recuperación o llave de acceso.",
-      "Al iniciar por primera vez, restaura la copia detectada o elige un archivo."
+      "Al iniciar por primera vez, restaura la copia detectada o elige un archivo.",
+      "Copia la clave de recuperación con un toque, sin tener que escribirla."
     ],
     "et": [
       "Vii kontod krüptitud varukoopia abil uude telefoni. Vali parool, taastevõti või pääsuvõti.",
-      "Esmakäivitamisel saad taastada leitud varukoopia või valida faili."
+      "Esmakäivitamisel saad taastada leitud varukoopia või valida faili.",
+      "Kopeeri taastevõti ühe puudutusega ilma seda ümber kirjutamata."
     ],
     "fi": [
       "Siirrä tilit uuteen puhelimeen salatulla varmuuskopiolla. Valitse salasana, palautusavain tai pääsyavain.",
-      "Palauta löydetty varmuuskopio tai valitse tiedosto ensimmäisellä käynnistyskerralla."
+      "Palauta löydetty varmuuskopio tai valitse tiedosto ensimmäisellä käynnistyskerralla.",
+      "Kopioi palautusavain yhdellä napautuksella kirjoittamatta sitä uudelleen."
     ],
     "fr": [
       "Transférez vos comptes sur un nouveau téléphone avec une sauvegarde chiffrée par mot de passe, clé de secours ou clé d’accès.",
-      "Au premier démarrage, restaurez une sauvegarde détectée ou choisissez un fichier."
+      "Au premier démarrage, restaurez une sauvegarde détectée ou choisissez un fichier.",
+      "Copiez la clé de récupération en un geste, sans la saisir à nouveau."
     ],
     "hr": [
       "Prenesite račune na novi telefon šifriranom kopijom. Odaberite lozinku, ključ za oporavak ili pristupni ključ.",
-      "Pri prvom pokretanju obnovite pronađenu kopiju ili odaberite datoteku."
+      "Pri prvom pokretanju obnovite pronađenu kopiju ili odaberite datoteku.",
+      "Kopiraj ključ za oporavak jednim dodirom bez prepisivanja."
     ],
     "hu": [
       "Vidd át fiókjaidat új telefonra titkosított mentéssel. Válassz jelszót, helyreállítási kulcsot vagy jelkulcsot.",
-      "Első indításkor visszaállíthatod a megtalált mentést vagy választhatsz fájlt."
+      "Első indításkor visszaállíthatod a megtalált mentést vagy választhatsz fájlt.",
+      "Másold a helyreállítási kulcsot egyetlen koppintással, begépelés nélkül."
     ],
     "it": [
       "Trasferisci gli account su un nuovo telefono con un backup cifrato. Scegli una frase segreta, una chiave di recupero o una passkey.",
-      "Al primo avvio ripristina il backup rilevato o scegli un file."
+      "Al primo avvio ripristina il backup rilevato o scegli un file.",
+      "Copia la chiave di recupero con un tocco senza doverla riscrivere."
     ],
     "lt": [
       "Perkelkite paskyras į naują telefoną su šifruota kopija. Pasirinkite slaptažodį, atkūrimo arba prieigos raktą.",
-      "Pirmą kartą paleidę atkurkite rastą kopiją arba pasirinkite failą."
+      "Pirmą kartą paleidę atkurkite rastą kopiją arba pasirinkite failą.",
+      "Nukopijuokite atkūrimo raktą vienu bakstelėjimu, jo nereikia perrašyti."
     ],
     "lv": [
       "Pārcel kontus uz jaunu tālruni ar šifrētu kopiju. Izvēlies paroli, atkopšanas atslēgu vai piekļuves atslēgu.",
-      "Pirmajā palaišanas reizē atjauno atrasto kopiju vai izvēlies failu."
+      "Pirmajā palaišanas reizē atjauno atrasto kopiju vai izvēlies failu.",
+      "Kopējiet atkopšanas atslēgu ar vienu pieskārienu bez pārrakstīšanas."
     ],
     "nl": [
       "Zet accounts over naar je nieuwe telefoon met een versleutelde back-up. Kies een wachtwoord, herstelsleutel of passkey.",
-      "Herstel bij de eerste start de gevonden back-up of kies een bestand."
+      "Herstel bij de eerste start de gevonden back-up of kies een bestand.",
+      "Kopieer de herstelsleutel met één tik zonder hem over te typen."
     ],
     "pl": [
       "Przenieś konta na nowy telefon za pomocą zaszyfrowanej kopii. Wybierz hasło, klucz odzyskiwania lub passkey.",
-      "Przy pierwszym uruchomieniu możesz odtworzyć wykrytą kopię lub wybrać plik."
+      "Przy pierwszym uruchomieniu możesz odtworzyć wykrytą kopię lub wybrać plik.",
+      "Klucz odzyskiwania skopiujesz jednym stuknięciem, bez przepisywania."
     ],
     "pt": [
       "Transfere as contas para um novo telemóvel com uma cópia cifrada. Escolhe uma palavra-passe, chave de recuperação ou chave de acesso.",
-      "No primeiro arranque, restaura a cópia detetada ou seleciona um ficheiro."
+      "No primeiro arranque, restaura a cópia detetada ou seleciona um ficheiro.",
+      "Copie a chave de recuperação com um toque, sem voltar a escrevê-la."
     ],
     "ro": [
       "Mută conturile pe un telefon nou cu o copie criptată. Alege o parolă, o cheie de recuperare sau o cheie de acces.",
-      "La prima pornire poți restaura copia găsită sau alege un fișier."
+      "La prima pornire poți restaura copia găsită sau alege un fișier.",
+      "Copiază cheia de recuperare cu o atingere, fără a o rescrie."
     ],
     "sk": [
       "Preneste účty do nového telefónu šifrovanou zálohou. Vyberte si heslo, kľúč na obnovenie alebo prístupový kľúč.",
-      "Pri prvom spustení môžete obnoviť nájdenú zálohu alebo vybrať súbor."
+      "Pri prvom spustení môžete obnoviť nájdenú zálohu alebo vybrať súbor.",
+      "Kľúč na obnovenie skopírujete jedným ťuknutím bez prepisovania."
     ],
     "sl": [
       "Prenesi račune na nov telefon s šifrirano kopijo. Izberi geslo, obnovitveni ključ ali ključ za dostop.",
-      "Ob prvem zagonu obnovi najdeno kopijo ali izberi datoteko."
+      "Ob prvem zagonu obnovi najdeno kopijo ali izberi datoteko.",
+      "Ključ za obnovitev kopiraj z enim dotikom brez prepisovanja."
     ],
     "sv": [
       "Flytta konton till en ny telefon med en krypterad säkerhetskopia. Välj lösenord, återställningsnyckel eller nyckel.",
-      "Återställ en hittad säkerhetskopia eller välj en fil vid första starten."
+      "Återställ en hittad säkerhetskopia eller välj en fil vid första starten.",
+      "Kopiera återställningsnyckeln med ett tryck utan att skriva av den."
     ],
     "uk": [
       "Перенесіть акаунти на новий телефон за допомогою зашифрованої копії. Виберіть пароль, ключ відновлення або ключ доступу.",
-      "Під час першого запуску можна відновити знайдену копію або вибрати файл."
+      "Під час першого запуску можна відновити знайдену копію або вибрати файл.",
+      "Копіюйте ключ відновлення одним дотиком без повторного введення."
     ]
   }
 }

@@ -372,6 +372,8 @@ Eksport bez szyfrowania zawiera tylko konfigurację.
 Ukrypteret eksport indeholder kun indstillinger.
 Eksportuj konfigurację do pliku
 Eksporter konfiguration til fil
+Eksportuj zaszyfrowaną kopię
+Eksportér krypteret sikkerhedskopi
 Etykieta z terminem dostawy
 Mærkat med leveringsdato
 FedEx: przesyłki krajowe są sprawdzane automatycznie, międzynarodowe na stronie przewoźnika — gdy aplikacja jest otwarta.
@@ -410,6 +412,8 @@ Haptyka
 Haptik
 Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
 Adgangskoder og koder går direkte til transportøren. Pakker fra andre transportører tilføjer du med pakkenummer.
+Hasła się różnią.
+Adgangskoderne er ikke ens.
 Hasło
 Adgangskode
 Historia
@@ -420,8 +424,8 @@ Historia paczek
 Pakkehistorik
 Ikona i test
 Appsymbol og test
-Importuj konfigurację z pliku
-Importer konfiguration fra fil
+Importuj kopię z pliku
+Importér sikkerhedskopi fra fil
 InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.
 InPost har allerede en åben afhentningssession for denne pakke. Vent et øjeblik, og prøv igen.
 InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.
@@ -492,6 +496,8 @@ Kilka numerów, jedna lista
 Flere numre, én liste
 Klucz API DHL został odrzucony
 API-nøglen fra DHL blev afvist
+Klucz jest zapisany w bezpiecznym miejscu
+Jeg har gemt nøglen et sikkert sted
 Klucz odzyskiwania
 Gendannelsesnøgle
 Klucze API
@@ -534,6 +540,8 @@ Kontakt i opinie
 Kontakt og feedback
 Konto przewoźnika
 Transportørkonto
+Kopia i eksport zawierają zaszyfrowane sesje i klucze API.
+Sikkerhedskopien og eksporten indeholder krypterede sessioner og API-nøgler.
 Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
 Systemkopien og eksporten omfatter sessioner og API-nøgler. Når du gemmer, erstattes den tidligere kopi.
 Kopia w pliku
@@ -674,6 +682,8 @@ Najważniejsza paczka
 Den vigtigste pakke
 Napisz SMS do kuriera
 Skriv en sms til buddet
+Nawigacja
+Navigation
 Nawiguj
 Vis vej
 Nawiguj w aplikacji
@@ -888,6 +898,8 @@ Odblokuj Multi Parcels
 Lås Multi Parcels op
 Odblokuj przez %@
 Lås op med %@
+Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
+Lås sikkerhedskopien op, som du låser telefonen op. Gem gendannelsesnøglen i næste trin.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Positionen er for upræcis (±%@). %@
 Oddal mapę
@@ -1424,8 +1436,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Abonnementet fornyes automatisk. Du kan opsige det i App Store senest 24 timer før fornyelse.
 Synchronizacja
 Synkronisering
-Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
-Synkronisering omfatter ikke sessioner eller API-nøgler.
+Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.
+Indstillinger, numre og pakker synkroniseres. Aktivér sikkerhedskopiering af konti separat.
 Synchronizacja wyłączona
 Synkronisering slået fra
 Synchronizacja włączona
@@ -1460,6 +1472,8 @@ Szukaj paczki, nadawcy, numeru
 Søg pakke, afsender, nummer
 Szyfrowana kopia kont
 Krypteret kontokopi
+Szyfrowanie
+Kryptering
 Słuchawki bezprzewodowe z redukcją szumów
 Trådløse høretelefoner med støjreduktion
 Słuchawki z USA
@@ -1614,8 +1628,14 @@ Usuń zapisany kod QR?
 Fjern den gemte QR-kode?
 Utworzona
 Oprettet
+Utwórz passkey
+Opret adgangsnøgle
 Użyj bieżącej lokalizacji
 Brug aktuel lokalitet
+Użyj klucza odzyskiwania
+Brug gendannelsesnøgle
+Użyj passkey
+Brug adgangsnøgle
 W automacie nadawczym
 Indleveret i pakkeboks
 W doręczeniu
@@ -1790,6 +1810,10 @@ Włącz blokadę Multi Parcels
 Slå låsen i Multi Parcels til
 Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
 Slå ”Præcis lokalitet” til for Multi Parcels i indstillingerne på din iPhone.
+Włącz kopię
+Aktivér sikkerhedskopiering
+Włącz kopię, aby przenieść zalogowane konta na nowy telefon.
+Aktivér sikkerhedskopiering for at flytte konti, du er logget ind på, til en ny telefon.
 Włącz powiadomienia
 Slå notifikationer til
 Włącz przypomnienia
@@ -1800,6 +1824,8 @@ Włączone
 Til
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Om en uge kan denne version af Multi Parcels ikke længere åbnes. Installer et nyt build fra Xcode.
+Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.
+Opbevar nøglen uden for telefonen, f.eks. i en adgangskodeadministrator. Du kan bruge den til at få adgang til sikkerhedskopien igen.
 Zachowasz tę cenę przy kolejnych odnowieniach.
 Du beholder prisen ved hver fornyelse.
 Zacznij od numeru telefonu
@@ -1860,8 +1886,6 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Kun metode, adresse, svarkode og tid gemmes, uden headere, indhold og tokens. ”WWW” er en transportørs hjemmeside, der er åbnet for at spore med pakkenummer.
 Zapisz
 Gem
-Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
-Gem nøglen uden for telefonen, og indtast den igen. Uden den kan du miste adgangen til kopien.
 Zapisz klucze
 Gem nøgler
 Zapisz kod QR

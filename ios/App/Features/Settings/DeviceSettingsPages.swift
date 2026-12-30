@@ -21,15 +21,15 @@ struct CountryPicker: View {
 }
 
 struct LanguageSettingsPage: View {
+    @Environment(AppStore.self) private var store
     @Environment(AppSession.self) private var session
     @Environment(\.openURL) private var openURL
 
     var body: some View {
         Form {
             Section {
-                CountryPicker()
-                    .pickerStyle(.menu)
-                    .tint(DS.text2)
+                SettingsChoice(L("Kraj"), selection: store.deviceBinding(\.country),
+                               options: AppCountry.allCases) { $0.label }
             }
             .dsFormRow()
 
@@ -115,12 +115,8 @@ struct SecuritySettingsPage: View {
                 Toggle(session.biometry.toggleTitle, isOn: lockBinding)
                     .disabled(isChanging || (!session.biometry.isAvailable && !store.device.appLockEnabled))
                 if store.device.appLockEnabled {
-                    Picker(L("Blokuj ponownie"), selection: store.deviceBinding(\.lockDelay)) {
-                        ForEach(AppLockDelay.allCases) { delay in
-                            Text(delay.label).tag(delay)
-                        }
-                    }
-                    .tint(DS.text2)
+                    SettingsChoice(L("Blokuj ponownie"), selection: store.deviceBinding(\.lockDelay),
+                                   options: AppLockDelay.allCases) { delay in delay.label }
                 }
             } footer: {
                 Text(footer)

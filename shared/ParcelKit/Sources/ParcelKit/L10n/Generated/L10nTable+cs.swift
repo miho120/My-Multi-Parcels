@@ -372,6 +372,8 @@ Eksport bez szyfrowania zawiera tylko konfigurację.
 Nešifrovaný export obsahuje jen nastavení.
 Eksportuj konfigurację do pliku
 Exportovat konfiguraci do souboru
+Eksportuj zaszyfrowaną kopię
+Exportovat šifrovanou zálohu
 Etykieta z terminem dostawy
 Štítek s termínem doručení
 FedEx: przesyłki krajowe są sprawdzane automatycznie, międzynarodowe na stronie przewoźnika — gdy aplikacja jest otwarta.
@@ -410,6 +412,8 @@ Haptyka
 Haptika
 Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
 Hesla a kódy jdou přímo k dopravci. Zásilky jiných dopravců přidáte podle čísla zásilky.
+Hasła się różnią.
+Hesla se neshodují.
 Hasło
 Heslo
 Historia
@@ -420,8 +424,8 @@ Historia paczek
 Historie zásilek
 Ikona i test
 Ikona a test
-Importuj konfigurację z pliku
-Importovat konfiguraci ze souboru
+Importuj kopię z pliku
+Importovat zálohu ze souboru
 InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.
 InPost už má otevřenou relaci vyzvednutí této zásilky. Chvíli počkejte a zkuste to znovu.
 InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.
@@ -492,6 +496,8 @@ Kilka numerów, jedna lista
 Více čísel, jeden seznam
 Klucz API DHL został odrzucony
 API klíč DHL byl odmítnut
+Klucz jest zapisany w bezpiecznym miejscu
+Klíč mám uložený na bezpečném místě
 Klucz odzyskiwania
 Klíč pro obnovení
 Klucze API
@@ -534,6 +540,8 @@ Kontakt i opinie
 Kontakt a zpětná vazba
 Konto przewoźnika
 Účet u dopravce
+Kopia i eksport zawierają zaszyfrowane sesje i klucze API.
+Záloha i export obsahují šifrované relace a klíče API.
 Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
 Systémová záloha a export zahrnou relace a klíče API. Uložení nahradí předchozí zálohu.
 Kopia w pliku
@@ -674,6 +682,8 @@ Najważniejsza paczka
 Nejdůležitější zásilka
 Napisz SMS do kuriera
 Napsat SMS kurýrovi
+Nawigacja
+Navigace
 Nawiguj
 Navigovat
 Nawiguj w aplikacji
@@ -888,6 +898,8 @@ Odblokuj Multi Parcels
 Odemknout Multi Parcels
 Odblokuj przez %@
 Odemknout pomocí %@
+Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
+Zálohu odemknete stejně jako telefon. V dalším kroku si uložíte klíč pro obnovení.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Zjištěná poloha je příliš nepřesná (±%@). %@
 Oddal mapę
@@ -1424,8 +1436,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Předplatné se automaticky obnovuje. Můžete ho zrušit v App Storu alespoň 24 hodin před obnovením.
 Synchronizacja
 Synchronizace
-Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
-Synchronizace nastavení nezahrnuje relace ani klíče API.
+Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.
+Synchronizují se nastavení, čísla a zásilky. Zálohování účtů se zapíná zvlášť.
 Synchronizacja wyłączona
 Synchronizace vypnuta
 Synchronizacja włączona
@@ -1460,6 +1472,8 @@ Szukaj paczki, nadawcy, numeru
 Hledat zásilku, odesílatele, číslo
 Szyfrowana kopia kont
 Šifrovaná záloha účtů
+Szyfrowanie
+Šifrování
 Słuchawki bezprzewodowe z redukcją szumów
 Bezdrátová sluchátka s potlačením hluku
 Słuchawki z USA
@@ -1614,8 +1628,14 @@ Usuń zapisany kod QR?
 Odstranit uložený QR kód?
 Utworzona
 Vytvořena
+Utwórz passkey
+Vytvořit přístupový klíč
 Użyj bieżącej lokalizacji
 Použít aktuální polohu
+Użyj klucza odzyskiwania
+Použít klíč pro obnovení
+Użyj passkey
+Použít přístupový klíč
 W automacie nadawczym
 V podacím boxu
 W doręczeniu
@@ -1790,6 +1810,10 @@ Włącz blokadę Multi Parcels
 Zapnout zámek Multi Parcels
 Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
 V nastavení iPhonu zapněte pro Multi Parcels volbu „Přesná poloha“.
+Włącz kopię
+Zapnout zálohování
+Włącz kopię, aby przenieść zalogowane konta na nowy telefon.
+Zapněte zálohování a přeneste přihlášené účty do nového telefonu.
 Włącz powiadomienia
 Zapnout oznámení
 Włącz przypomnienia
@@ -1800,6 +1824,8 @@ Włączone
 Zapnuto
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Za týden se tato verze Multi Parcels přestane spouštět. Nahrajte nový build z Xcode.
+Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.
+Uložte si klíč mimo telefon, třeba do správce hesel. Umožní vám obnovit přístup k záloze.
 Zachowasz tę cenę przy kolejnych odnowieniach.
 Při dalších obnoveních předplatného vám tato cena zůstane.
 Zacznij od numeru telefonu
@@ -1860,8 +1886,6 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Ukládá se jen metoda, adresa, kód odpovědi a čas, bez hlaviček, obsahu a tokenů. „WWW“ je web dopravce otevřený kvůli sledování podle čísla.
 Zapisz
 Uložit
-Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
-Uložte klíč mimo telefon a zadejte ho znovu. Bez něj můžete ztratit přístup k záloze.
 Zapisz klucze
 Uložit klíče
 Zapisz kod QR

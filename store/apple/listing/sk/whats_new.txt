@@ -1,2 +1,3 @@
 - Preneste účty do nového telefónu šifrovanou zálohou. Vyberte si heslo, kľúč na obnovenie alebo prístupový kľúč.
 - Pri prvom spustení môžete obnoviť nájdenú zálohu alebo vybrať súbor.
+- Kľúč na obnovenie skopírujete jedným ťuknutím bez prepisovania.

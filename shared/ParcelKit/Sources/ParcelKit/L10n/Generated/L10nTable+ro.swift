@@ -372,6 +372,8 @@ Eksport bez szyfrowania zawiera tylko konfigurację.
 Exportul necriptat conține doar configurația.
 Eksportuj konfigurację do pliku
 Exportați configurația într-un fișier
+Eksportuj zaszyfrowaną kopię
+Exportă copia criptată
 Etykieta z terminem dostawy
 Etichetă cu data livrării
 FedEx: przesyłki krajowe są sprawdzane automatycznie, międzynarodowe na stronie przewoźnika — gdy aplikacja jest otwarta.
@@ -410,6 +412,8 @@ Haptyka
 Haptică
 Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
 Parolele și codurile ajung direct la transportator. Coletele altor transportatori le adăugați după numărul de urmărire.
+Hasła się różnią.
+Parolele nu coincid.
 Hasło
 Parolă
 Historia
@@ -420,8 +424,8 @@ Historia paczek
 Istoricul coletelor
 Ikona i test
 Pictogramă și test
-Importuj konfigurację z pliku
-Importați configurația dintr-un fișier
+Importuj kopię z pliku
+Importă copia din fișier
 InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.
 InPost are deja o sesiune de ridicare deschisă pentru acest colet. Așteptați puțin și încercați din nou.
 InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.
@@ -492,6 +496,8 @@ Kilka numerów, jedna lista
 Mai multe numere, o singură listă
 Klucz API DHL został odrzucony
 Cheia API DHL a fost respinsă
+Klucz jest zapisany w bezpiecznym miejscu
+Am salvat cheia într-un loc sigur
 Klucz odzyskiwania
 Cheie de recuperare
 Klucze API
@@ -534,6 +540,8 @@ Kontakt i opinie
 Contact și sugestii
 Konto przewoźnika
 Cont de transportator
+Kopia i eksport zawierają zaszyfrowane sesje i klucze API.
+Copia și exportul includ sesiuni și chei API criptate.
 Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
 Copia de sistem și exportul vor include sesiuni și chei API. Salvarea înlocuiește copia anterioară.
 Kopia w pliku
@@ -674,6 +682,8 @@ Najważniejsza paczka
 Cel mai important colet
 Napisz SMS do kuriera
 Scrie-i un SMS curierului
+Nawigacja
+Navigare
 Nawiguj
 Navigați
 Nawiguj w aplikacji
@@ -888,6 +898,8 @@ Odblokuj Multi Parcels
 Deblocați Multi Parcels
 Odblokuj przez %@
 Deblocați cu %@
+Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
+Deblochezi copia la fel ca telefonul. La pasul următor, salvează cheia de recuperare.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Poziția citită este prea imprecisă (±%@). %@
 Oddal mapę
@@ -1424,8 +1436,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Abonamentul se reînnoiește automat. Îl puteți anula în App Store cu cel puțin 24 de ore înainte de reînnoire.
 Synchronizacja
 Sincronizare
-Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
-Sincronizarea nu include sesiuni sau chei API.
+Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.
+Se sincronizează setările, numerele și coletele. Activează separat copia conturilor.
 Synchronizacja wyłączona
 Sincronizare dezactivată
 Synchronizacja włączona
@@ -1460,6 +1472,8 @@ Szukaj paczki, nadawcy, numeru
 Căutați colet, expeditor, număr
 Szyfrowana kopia kont
 Copie criptată a conturilor
+Szyfrowanie
+Criptare
 Słuchawki bezprzewodowe z redukcją szumów
 Căști wireless cu anulare a zgomotului
 Słuchawki z USA
@@ -1614,8 +1628,14 @@ Usuń zapisany kod QR?
 Eliminați codul QR salvat?
 Utworzona
 Creat
+Utwórz passkey
+Creează o cheie de acces
 Użyj bieżącej lokalizacji
 Folosiți localizarea curentă
+Użyj klucza odzyskiwania
+Folosește cheia de recuperare
+Użyj passkey
+Folosește o cheie de acces
 W automacie nadawczym
 În lockerul de expediere
 W doręczeniu
@@ -1790,6 +1810,10 @@ Włącz blokadę Multi Parcels
 Activați blocarea Multi Parcels
 Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
 În configurările iPhone, activați „Localizare exactă” pentru Multi Parcels.
+Włącz kopię
+Activează copia
+Włącz kopię, aby przenieść zalogowane konta na nowy telefon.
+Activează copia pentru a transfera conturile conectate pe un telefon nou.
 Włącz powiadomienia
 Activați notificările
 Włącz przypomnienia
@@ -1800,6 +1824,8 @@ Włączone
 Activat
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Peste o săptămână, această versiune Multi Parcels nu va mai porni. Instalați un build nou din Xcode.
+Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.
+Păstrează cheia în afara telefonului, de exemplu într-un manager de parole. Îți va permite să recapeți accesul la copie.
 Zachowasz tę cenę przy kolejnych odnowieniach.
 Veți păstra acest preț la următoarele reînnoiri.
 Zacznij od numeru telefonu
@@ -1860,8 +1886,6 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Se salvează doar metoda, adresa, codul de răspuns și ora, fără anteturi, conținut sau tokenuri. „WWW” este site-ul transportatorului deschis pentru urmărirea după număr.
 Zapisz
 Salvați
-Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
-Salvează cheia în afara telefonului și introdu-o din nou. Fără ea poți pierde accesul la copie.
 Zapisz klucze
 Salvați cheile
 Zapisz kod QR

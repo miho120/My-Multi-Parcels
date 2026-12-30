@@ -1,2 +1,3 @@
 - Prenesite račune na novi telefon šifriranom kopijom. Odaberite lozinku, ključ za oporavak ili pristupni ključ.
 - Pri prvom pokretanju obnovite pronađenu kopiju ili odaberite datoteku.
+- Kopiraj ključ za oporavak jednim dodirom bez prepisivanja.

@@ -180,7 +180,6 @@
     "Historia jest pusta.": "Historiken är tom.",
     "Historia paczek": "Pakethistorik",
     "Ikona i test": "Symbol och test",
-    "Importuj konfigurację z pliku": "Importera konfiguration från fil",
     "InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.": "InPost har redan en öppen uthämtningssession för paketet. Vänta en stund och försök igen.",
     "InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.": "InPost angav ingen hämtkod för paketet, så luckan kan inte fjärröppnas.",
     "InPost nie pokazuje już tej paczki na koncie — odśwież listę paczek.": "InPost visar inte längre paketet på kontot - uppdatera paketlistan.",
@@ -1107,10 +1106,23 @@
     "Passkey jest niedostępny. Użyj klucza odzyskiwania.": "Nyckeln är inte tillgänglig. Använd återställningsnyckeln.",
     "Powtórz hasło": "Upprepa lösenordet",
     "Przywróć": "Återställ",
-    "Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.": "Synkronisering omfattar inte sessioner eller API-nycklar.",
     "Szyfrowana kopia kont": "Krypterad kontokopia",
     "Wyłącz i usuń kopię": "Stäng av och radera kopian",
-    "Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.": "Spara nyckeln utanför telefonen och ange den igen. Utan den kan du förlora åtkomsten till kopian."
+    "Eksportuj zaszyfrowaną kopię": "Exportera krypterad säkerhetskopia",
+    "Hasła się różnią.": "Lösenorden stämmer inte överens.",
+    "Importuj kopię z pliku": "Importera säkerhetskopia från fil",
+    "Klucz jest zapisany w bezpiecznym miejscu": "Jag har sparat nyckeln på ett säkert ställe",
+    "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Säkerhetskopian och exporten innehåller krypterade sessioner och API-nycklar.",
+    "Nawigacja": "Navigering",
+    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Lås upp säkerhetskopian som du låser upp telefonen. Spara återställningsnyckeln i nästa steg.",
+    "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Inställningar, nummer och paket synkroniseras. Aktivera säkerhetskopiering av konton separat.",
+    "Szyfrowanie": "Kryptering",
+    "Utwórz passkey": "Skapa passnyckel",
+    "Użyj klucza odzyskiwania": "Använd återställningsnyckel",
+    "Użyj passkey": "Använd passnyckel",
+    "Włącz kopię": "Aktivera säkerhetskopiering",
+    "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Aktivera säkerhetskopiering för att flytta inloggade konton till en ny telefon.",
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Förvara nyckeln utanför telefonen, till exempel i en lösenordshanterare. Den ger dig åtkomst till säkerhetskopian igen."
   },
   "plurals": {
     "accounts": {

@@ -1,2 +1,3 @@
 - Flytta konton till en ny telefon med en krypterad säkerhetskopia. Välj lösenord, återställningsnyckel eller nyckel.
 - Återställ en hittad säkerhetskopia eller välj en fil vid första starten.
+- Kopiera återställningsnyckeln med ett tryck utan att skriva av den.

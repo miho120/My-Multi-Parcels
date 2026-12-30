@@ -7,11 +7,11 @@ import ParcelAppCore
 @MainActor @Observable
 final class SessionBackups {
     static let shared = SessionBackups()
-    private static let cloudKey = "encrypted-sessions-v1"
+    private static let cloudKey = EncryptedAccountBackup.cloudKey
     private static let localKey = "backup-key-v1"
     private static let enabledKey = "backup-writer-v1"
     private static let offeredKey = "backup-recovery-offered-v1"
-    private let cloud = NSUbiquitousKeyValueStore.default
+    private let cloud = UbiquitousKVS()
     private let vault = KeychainSecretStore(service: (Bundle.main.bundleIdentifier ?? "MyMultiParcels") + ".backup")
     private(set) var available: Data?
     private(set) var mode: BackupCipher.Mode?
@@ -56,7 +56,7 @@ final class SessionBackups {
     }
 
     func enable(_ cipher: BackupCipher, store: AppStore) throws {
-        let file = try cipher.seal(store.backupForEncryption())
+        let file = try EncryptedAccountBackup(store: store, cipher: cipher)
         let old = vault.secretData(for: Self.localKey)
         vault.setSecretData(cipher.localKey, for: Self.localKey)
         guard vault.secretData(for: Self.localKey) == cipher.localKey else {
@@ -74,7 +74,7 @@ final class SessionBackups {
     func disable() {
         let current = cloud.data(forKey: Self.cloudKey)
         if let current, (try? cipher().owns(current)) == true {
-            cloud.removeObject(forKey: Self.cloudKey)
+            cloud.set(nil, forKey: Self.cloudKey)
         }
         enabled = false
         UserDefaults.standard.removeObject(forKey: Self.enabledKey)
@@ -87,7 +87,7 @@ final class SessionBackups {
     }
 
     func export(_ store: AppStore) throws -> Data {
-        if enabled { return try cipher().seal(store.backupForEncryption()) }
+        if enabled { return try EncryptedAccountBackup(store: store, cipher: cipher()).data }
         guard let data = store.exportConfig(), data.count <= 4_000_000 else { throw StoreError.importFailed }
         return data
     }
@@ -102,19 +102,18 @@ final class SessionBackups {
                 return
             }
             mode = key.mode
-            unavailable = !write(try key.seal(store.backupForEncryption()))
+            unavailable = !write(try EncryptedAccountBackup(store: store, cipher: key))
         } catch { unavailable = true }
     }
 
-    private func write(_ file: Data) -> Bool {
+    private func write(_ file: EncryptedAccountBackup) -> Bool {
         // KVS is independent of iCloud Drive. Always stage the encrypted
         // value locally, even when the Documents identity is unavailable.
-        let used = cloud.dictionaryRepresentation.reduce(0) { total, pair in
+        let used = NSUbiquitousKeyValueStore.default.dictionaryRepresentation.reduce(0) { total, pair in
             total + (pair.key == Self.cloudKey ? 0 : (pair.value as? Data)?.count ?? 0)
         }
-        guard used + file.count <= 950_000 else { return false }
-        cloud.set(file, forKey: Self.cloudKey)
-        available = file
-        return cloud.data(forKey: Self.cloudKey) == file && FileManager.default.ubiquityIdentityToken != nil
+        guard file.write(to: cloud, otherBytes: used) else { return false }
+        available = file.data
+        return FileManager.default.ubiquityIdentityToken != nil
     }
 }

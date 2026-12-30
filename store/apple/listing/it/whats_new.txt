@@ -1,2 +1,3 @@
 - Trasferisci gli account su un nuovo telefono con un backup cifrato. Scegli una frase segreta, una chiave di recupero o una passkey.
 - Al primo avvio ripristina il backup rilevato o scegli un file.
+- Copia la chiave di recupero con un tocco senza doverla riscrivere.

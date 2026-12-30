@@ -372,6 +372,8 @@ Eksport bez szyfrowania zawiera tylko konfigurację.
 Een onversleutelde export bevat alleen de configuratie.
 Eksportuj konfigurację do pliku
 Exporteer configuratie naar bestand
+Eksportuj zaszyfrowaną kopię
+Versleutelde back-up exporteren
 Etykieta z terminem dostawy
 Label met bezorgdatum
 FedEx: przesyłki krajowe są sprawdzane automatycznie, międzynarodowe na stronie przewoźnika — gdy aplikacja jest otwarta.
@@ -410,6 +412,8 @@ Haptyka
 Voelbare feedback
 Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
 Wachtwoorden en codes gaan rechtstreeks naar de vervoerder. Pakketten van andere vervoerders voeg je toe met het trackingnummer.
+Hasła się różnią.
+Wachtwoorden komen niet overeen.
 Hasło
 Wachtwoord
 Historia
@@ -420,8 +424,8 @@ Historia paczek
 Pakketgeschiedenis
 Ikona i test
 Symbool en test
-Importuj konfigurację z pliku
-Importeer configuratie uit bestand
+Importuj kopię z pliku
+Back-up uit bestand importeren
 InPost ma już otwartą sesję odbioru tej paczki. Odczekaj chwilę i spróbuj ponownie.
 InPost heeft al een afhaalsessie open voor dit pakket. Wacht even en probeer het opnieuw.
 InPost nie podał kodu odbioru tej paczki, więc nie da się jej otworzyć zdalnie.
@@ -492,6 +496,8 @@ Kilka numerów, jedna lista
 Meerdere nummers, één lijst
 Klucz API DHL został odrzucony
 De API-sleutel van DHL is geweigerd
+Klucz jest zapisany w bezpiecznym miejscu
+Ik heb de sleutel veilig bewaard
 Klucz odzyskiwania
 Herstelsleutel
 Klucze API
@@ -534,6 +540,8 @@ Kontakt i opinie
 Contact en feedback
 Konto przewoźnika
 Account bij vervoerder
+Kopia i eksport zawierają zaszyfrowane sesje i klucze API.
+Back-ups en exports bevatten versleutelde sessies en API-sleutels.
 Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
 De systeemback-up en export bevatten sessies en API-sleutels. Opslaan vervangt de vorige back-up.
 Kopia w pliku
@@ -674,6 +682,8 @@ Najważniejsza paczka
 Belangrijkste pakket
 Napisz SMS do kuriera
 Sms de bezorger
+Nawigacja
+Navigatie
 Nawiguj
 Navigeer
 Nawiguj w aplikacji
@@ -888,6 +898,8 @@ Odblokuj Multi Parcels
 Ontgrendel Multi Parcels
 Odblokuj przez %@
 Ontgrendel met %@
+Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
+Ontgrendel de back-up zoals je je telefoon ontgrendelt. Sla daarna je herstelsleutel op.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 De positiebepaling is te onnauwkeurig (±%@). %@
 Oddal mapę
@@ -1424,8 +1436,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Je abonnement wordt automatisch verlengd. Je kunt het uiterlijk 24 uur voor de verlenging opzeggen in de App Store.
 Synchronizacja
 Synchronisatie
-Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
-Configuratiesynchronisatie bevat geen sessies of API-sleutels.
+Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.
+Je instellingen, nummers en pakketten worden gesynchroniseerd. Schakel de back-up van accounts apart in.
 Synchronizacja wyłączona
 Synchronisatie uit
 Synchronizacja włączona
@@ -1460,6 +1472,8 @@ Szukaj paczki, nadawcy, numeru
 Zoek pakket, afzender, nummer
 Szyfrowana kopia kont
 Versleutelde accountback-up
+Szyfrowanie
+Versleuteling
 Słuchawki bezprzewodowe z redukcją szumów
 Draadloze koptelefoon met ruisonderdrukking
 Słuchawki z USA
@@ -1614,8 +1628,14 @@ Usuń zapisany kod QR?
 Bewaarde QR-code verwijderen?
 Utworzona
 Aangemaakt
+Utwórz passkey
+Passkey aanmaken
 Użyj bieżącej lokalizacji
 Gebruik huidige locatie
+Użyj klucza odzyskiwania
+Herstelsleutel gebruiken
+Użyj passkey
+Passkey gebruiken
 W automacie nadawczym
 In verzendautomaat
 W doręczeniu
@@ -1790,6 +1810,10 @@ Włącz blokadę Multi Parcels
 Schakel vergrendeling van Multi Parcels in
 Włącz dokładną lokalizację dla Multi Parcels w ustawieniach iPhone’a.
 Schakel in de instellingen van je iPhone ‘Exacte locatie’ in voor Multi Parcels.
+Włącz kopię
+Back-up inschakelen
+Włącz kopię, aby przenieść zalogowane konta na nowy telefon.
+Schakel de back-up in om ingelogde accounts over te zetten naar een nieuwe telefoon.
 Włącz powiadomienia
 Schakel meldingen in
 Włącz przypomnienia
@@ -1800,6 +1824,8 @@ Włączone
 Aan
 Za tydzień ta wersja Multi Parcels przestanie się uruchamiać. Wgraj nowy build z Xcode.
 Over een week start deze versie van Multi Parcels niet meer. Installeer een nieuwe build vanuit Xcode.
+Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.
+Bewaar de sleutel buiten je telefoon, bijvoorbeeld in een wachtwoordmanager. Hiermee krijg je weer toegang tot de back-up.
 Zachowasz tę cenę przy kolejnych odnowieniach.
 Je behoudt deze prijs bij elke verlenging.
 Zacznij od numeru telefonu
@@ -1860,8 +1886,6 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Alleen de methode, het adres, de antwoordcode en de tijd worden bewaard, zonder headers, inhoud en tokens. ‘WWW’ is een website van een vervoerder die is geopend voor tracking op nummer.
 Zapisz
 Bewaar
-Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
-Bewaar de sleutel buiten je telefoon en voer hem opnieuw in. Zonder sleutel kun je de toegang tot de back-up verliezen.
 Zapisz klucze
 Bewaar sleutels
 Zapisz kod QR

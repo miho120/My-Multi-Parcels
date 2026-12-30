@@ -1,2 +1,3 @@
 - Vii kontod krüptitud varukoopia abil uude telefoni. Vali parool, taastevõti või pääsuvõti.
 - Esmakäivitamisel saad taastada leitud varukoopia või valida faili.
+- Kopeeri taastevõti ühe puudutusega ilma seda ümber kirjutamata.

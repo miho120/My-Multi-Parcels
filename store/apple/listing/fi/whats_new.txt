@@ -1,2 +1,3 @@
 - Siirrä tilit uuteen puhelimeen salatulla varmuuskopiolla. Valitse salasana, palautusavain tai pääsyavain.
 - Palauta löydetty varmuuskopio tai valitse tiedosto ensimmäisellä käynnistyskerralla.
+- Kopioi palautusavain yhdellä napautuksella kirjoittamatta sitä uudelleen.
