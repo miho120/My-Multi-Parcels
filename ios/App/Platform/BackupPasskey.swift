@@ -13,10 +13,11 @@ final class BackupPasskey: NSObject, ASAuthorizationControllerDelegate, ASAuthor
     private var active: ASAuthorizationController?
     private let window: UIWindow
 
-    init?() {
-        guard let key = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
+    init?(application: UIApplication) {
+        guard let key = application.connectedScenes.compactMap({ $0 as? UIWindowScene })
             .first(where: { $0.activationState == .foregroundActive })?.keyWindow else { return nil }
         window = key
+        super.init()
     }
 
     private func random() -> Data {

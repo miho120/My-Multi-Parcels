@@ -262,7 +262,7 @@ private struct BackupUnlockSheet: View {
                 if let file = item.file {
                     let data: Data
                     if usePasskey {
-                        guard let authenticator = BackupPasskey() else { throw StoreError.importFailed }
+                        guard let authenticator = BackupPasskey(application: .shared) else { throw StoreError.importFailed }
                         data = try await authenticator.unlock(file)
                     } else {
                         data = try await Task.detached(priority: .userInitiated) {
@@ -275,7 +275,7 @@ private struct BackupUnlockSheet: View {
                         try BackupCipher(mode: mode == .passkey ? .recovery : mode, input: text)
                     }.value
                     if mode == .passkey {
-                        guard let authenticator = BackupPasskey() else { throw StoreError.importFailed }
+                        guard let authenticator = BackupPasskey(application: .shared) else { throw StoreError.importFailed }
                         cipher = try await authenticator.attach(to: cipher)
                     }
                     try SessionBackups.shared.enable(cipher, store: store)
