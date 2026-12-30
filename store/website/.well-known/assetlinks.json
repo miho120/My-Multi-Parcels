@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "pl.homelabs.multiparcels",
+      "sha256_cert_fingerprints": [
+        "38:C5:46:AA:E7:34:9D:A1:9E:22:0C:F8:59:1B:CD:40:9D:92:C3:6A:E7:E0:4B:70:09:92:F6:40:45:0B:DC:48"
+      ]
+    }
+  }
+]
