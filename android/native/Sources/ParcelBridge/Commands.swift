@@ -23,8 +23,6 @@ extension AndroidSession {
             guard let date = args["date"] as? Double else { throw BridgeError.invalid }
             output["due"] = Snapshot(store: store).due(at: date, id: id.nilIfBlank)
         case "clearLog": store.clearLog()
-        case "exportForEncryption":
-            output["config"] = String(decoding: try store.backupForEncryption(), as: UTF8.self)
         case "restoreDecrypted":
             try store.restoreDecryptedBackup(Data(args.string("config").utf8))
         case "export":

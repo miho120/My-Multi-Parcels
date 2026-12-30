@@ -49,10 +49,9 @@ internal fun JSONObject.visibleIncoming(): List<JSONObject> {
     }
 }
 
-internal class PrivateState(path: File) {
+internal class PrivateState(path: File, private val alias: String = "parcel-key-v1") {
     private val file = AtomicFile(path)
     private val key: SecretKey by lazy {
-        val alias = "parcel-key-v1"
         val storage = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
         storage.getKey(alias, null) as? SecretKey ?: KeyGenerator.getInstance("AES", "AndroidKeyStore").run {
             init(KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
@@ -92,6 +91,26 @@ class ParcelApplication : Application() {
     val billing by lazy { ProBilling(this) }
     private val vault by lazy { PrivateState(File(noBackupFilesDir, "parcels.v1")) }
     private val gate = Mutex()
+    internal val backups by lazy { SessionBackups(this) }
+
+    internal suspend fun configureBackup(key: BackupCipher?) = withContext(Dispatchers.IO) {
+        gate.withLock {
+            check(initialized && !data.value.optBoolean("demo"))
+            if (key == null) backups.disable() else backups.enable(key)
+        }
+    }
+
+    internal suspend fun exportDocument(): String {
+        // Recheck the selected policy after the platform picker returns.
+        if (backups.mode.value != null) return withContext(Dispatchers.IO) {
+            gate.withLock {
+                check(initialized && !data.value.optBoolean("demo"))
+                backups.export()
+            }
+        }
+        val result = execute("export", guard = { backups.mode.value == null && !data.value.optBoolean("demo") })
+        return result.getString("config")
+    }
     val data = MutableStateFlow(JSONObject())
     private val refreshMonitor = RefreshMonitor()
     internal val refreshProgress = refreshMonitor.progress
@@ -115,7 +134,8 @@ class ParcelApplication : Application() {
                 input.put("op", action).put("lang", language).put("pro", billing.state.value.hasPro)
                 val response = JSONObject(NativeBridge.request(input.toString().encodeToByteArray()).decodeToString())
                 check(!response.optBoolean("fatal") && response.has("settings"))
-                (response.remove("state") as? String)?.let {
+                val changed = response.remove("state") as? String
+                changed?.let {
                     unsavedState = it
                     vault.save(it)
                     unsavedState = null
@@ -126,6 +146,10 @@ class ParcelApplication : Application() {
                         "allReleases", "releaseUpdates", "versionToRemember")
                 }.toList().toTypedArray())
                 data.value = visible
+                if (!visible.optBoolean("demo") && !response.has("error")) {
+                    if (action == "erase") backups.disable()
+                    else if (changed != null || action == "init") backups.update()
+                }
                 return response
             }
             if (!initialized) {
@@ -159,6 +183,8 @@ class ParcelViewModel(val app: ParcelApplication) : AndroidViewModel(app) {
     var tab by mutableIntStateOf(0)
     var settingsPage by mutableStateOf<String?>(null)
     var syncRequest by mutableStateOf<String?>(null)
+    internal var backupPrompt by mutableStateOf<BackupPrompt?>(null)
+    internal var offeredBackup = false
     var fileRequest by mutableStateOf<String?>(null)
     var pendingDocument by mutableStateOf<Pair<String, android.net.Uri>?>(null)
     internal var orlenPhoto by mutableStateOf<OrlenPhotoRequest?>(null)

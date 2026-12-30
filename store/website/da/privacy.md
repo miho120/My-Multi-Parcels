@@ -1,6 +1,6 @@
 # Multi Parcels - Privatlivspolitik
 
-Senest ændret 2026-12-12
+Senest ændret 2026-12-30
 
 ## Kort fortalt
 
@@ -10,7 +10,7 @@ Appen har ingen egen server eller reklamer. Udvikleren har ikke adgang til dine 
 
 Enheden gemmer telefonnumre, pakkehistorik, indstillinger samt navne og koordinater på gemte steder.
 
-Logins til transportørkonti ligger i nøgleringen i iOS og forlader ikke denne enhed.
+Sessioner og API-nøgler ligger i iOS-nøgleringen. Kun med krypteret sikkerhedskopiering medtages de krypteret i iCloud og eksporterede filer. Gem adgangskoden eller gendannelsesnøglen. Udvikleren kan ikke låse kopien op.
 
 ## iCloud
 

@@ -1,6 +1,6 @@
 # Multi Parcels - Polityka prywatności
 
-Ostatnia zmiana 2026-12-12
+Ostatnia zmiana 2026-12-30
 
 ## W skrócie
 
@@ -10,7 +10,7 @@ Aplikacja nie ma własnego serwera ani reklam. Twórca nie ma dostępu do Twoich
 
 Numery telefonów, historia paczek, ustawienia oraz nazwy i współrzędne zapisanych miejsc pozostają na urządzeniu.
 
-Loginy do kont przewoźników są w pęku kluczy iOS i nie opuszczają tego urządzenia.
+Sesje przewoźników i klucze API są w pęku kluczy iOS. Tylko po włączeniu szyfrowanej kopii trafiają w postaci zaszyfrowanej do iCloud i eksportowanych plików. Zapisz klucz odzyskiwania lub hasło. Twórca aplikacji nie może odblokować kopii.
 
 ## iCloud
 

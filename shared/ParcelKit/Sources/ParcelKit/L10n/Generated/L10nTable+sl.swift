@@ -368,6 +368,8 @@ Edycja numeru
 Urejanje številke
 Ekran początkowy i ekran blokady
 Domači in zaklenjeni zaslon
+Eksport bez szyfrowania zawiera tylko konfigurację.
+Nešifriran izvoz vsebuje samo nastavitve.
 Eksportuj konfigurację do pliku
 Izvozi konfiguracijo v datoteko
 Etykieta z terminem dostawy
@@ -408,6 +410,8 @@ Haptyka
 Haptika
 Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
 Gesla in kode gredo naravnost k prevozniku. Aplikacija shrani samo žeton seje, in sicer v verigo ključev tega telefona. Pakete drugih prevoznikov dodate s sledilno številko.
+Hasło
+Geslo
 Historia
 Zgodovina
 Historia jest pusta.
@@ -488,6 +492,8 @@ Kilka numerów, jedna lista
 Več številk, en seznam
 Klucz API DHL został odrzucony
 Ključ API DHL je bil zavrnjen
+Klucz odzyskiwania
+Obnovitveni ključ
 Klucze API
 Ključi API
 Klucze API — opcjonalnie
@@ -530,6 +536,8 @@ Kontakt i opinie
 Stik in povratne informacije
 Konto przewoźnika
 Račun pri prevozniku
+Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
+Sistemska kopija in izvoz bosta vsebovala seje in ključe API. Shranjevanje zamenja prejšnjo kopijo.
 Kopia w pliku
 Kopija v datoteki
 Kopiuj
@@ -578,8 +586,6 @@ Lista paczek
 Seznam paketov
 Login i hasło konta Allegro
 Uporabniško ime in geslo računa Allegro
-Loginy i kody zostają tylko na Twoim telefonie
-Prijavni podatki in kode ostanejo samo v vašem telefonu
 Logo przewoźników
 Logotipi prevoznikov
 Logowanie do %@ nie jest obsługiwane
@@ -608,6 +614,8 @@ Miejsce nadania
 Kraj pošiljanja
 Miejsce przeznaczenia
 Namembni kraj
+Minimum 15 znaków, w tym 5 różnych.
+Vsaj 15 znakov, od tega 5 različnih.
 Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.
 Čas za prevzem je potekel, paketomat pa še vedno zaznava odprt predal.
 Monitor
@@ -704,6 +712,8 @@ Nie masz teraz żadnej paczki w drodze.
 Trenutno nimate nobenega paketa na poti.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Trenutno nimate nobenega poslanega paketa. Paketi, poslani z vaših računov, se tu prikažejo sami.
+Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.
+Kopije ni mogoče odkleniti. Preveri geslo ali ključ in datoteko.
 Nie można otworzyć strony.
 Strani ni mogoče odpreti.
 Nie można zapisać kodu dla tej paczki.
@@ -736,10 +746,10 @@ Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
 Vaše lokacije ni bilo mogoče določiti. Poskusite znova ali uporabite kodo za prevzem.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Položaja ni bilo mogoče določiti. Poskusite znova bližje oknu ali vnesite naslov.
+Nie udało się zaktualizować kopii. Wyeksportuj plik.
+Posodobitev kopije ni uspela. Izvozi datoteko.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
 Prijava v DHL ni uspela. Preverite svojo telefonsko številko na mojdhl.pl in poskusite znova pozneje.
-Nie udało się zapisać pliku: %@
-Datoteke ni bilo mogoče shraniti: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
 Naslova ni bilo mogoče najti. Preverite internetno povezavo in poskusite znova.
 Nie ustawiono
@@ -912,6 +922,10 @@ Odprawa celna zakończona
 Carinjenje končano
 Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.
 Interval v ozadju je prošnja sistemu: iOS sam odloča, kdaj bo zbudil aplikacijo, običajno nekajkrat na dan, po prisilnem zaprtju aplikacije pa sploh ne. Pogostejše preverjanje omogoča avtomatizacija v aplikaciji Bližnjice z dejanjem »Osveži pakete«.
+Odtworzono kopię. Wygasłe sesje wymagają logowania.
+Kopija je obnovljena. Za potekle seje se znova prijavi.
+Odtworzyć zaszyfrowaną kopię?
+Obnovim šifrirano kopijo?
 Odwrócona kolejność
 Obratni vrstni red
 Odśwież
@@ -1036,6 +1050,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Paketi iz računov pri prevoznikih se prikažejo sami. Tu dodate pošiljko, ki je ni v nobenem od vaših računov. Prilepite lahko tudi sporočilo s paketom, ki ga je z vami delil nekdo drug.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Paket lahko z nekom delite, s kodo za prevzem ali brez nje
+Passkey jest niedostępny. Użyj klucza odzyskiwania.
+Ključ za dostop ni na voljo. Uporabi obnovitveni ključ.
 Pierwsze logowanie?
 Se prijavljate prvič?
 Plakietka i liczniki paczek
@@ -1138,6 +1154,8 @@ Powiadomienie o każdej zmianie statusu
 Obvestilo ob vsaki spremembi statusa
 Powrót do oddziału
 Vrnitev v depo
+Powtórz hasło
+Ponovi geslo
 Poza aplikacją
 Zunaj aplikacije
 Pozostałe
@@ -1276,6 +1294,8 @@ Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych mie
 Ko prispete na eno od shranjenih lokacij, vas bomo opomnili na čakajoče pakete. Naslovi ostanejo samo v tej napravi.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Pridržite prazen prostor na domačem zaslonu.
+Przywróć
+Obnovi
 Przywróć zakupy
 Obnovi nakupe
 Punkt odbioru
@@ -1406,6 +1426,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Naročnina se samodejno podaljšuje. V trgovini App Store jo lahko prekličete vsaj 24 ur pred podaljšanjem.
 Synchronizacja
 Sinhronizacija
+Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
+Sinhronizacija ne vključuje sej ali ključev API.
 Synchronizacja wyłączona
 Sinhronizacija izklopljena
 Synchronizacja włączona
@@ -1438,6 +1460,8 @@ Szczytowe użycie pamięci
 Največja poraba pomnilnika
 Szukaj paczki, nadawcy, numeru
 Išči paket, pošiljatelja, številko
+Szyfrowana kopia kont
+Šifrirana kopija računov
 Słuchawki bezprzewodowe z redukcją szumów
 Brezžične slušalke z odpravljanjem hrupa
 Słuchawki z USA
@@ -1464,8 +1488,6 @@ Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
 Ta koda ne vsebuje sledilne številke. Optično preberite drugo kodo.
 Ten numer jest już dodany
 Ta številka je že dodana
-Ten plik nie zawiera konfiguracji Multi Parcels.
-Ta datoteka ne vsebuje konfiguracije Multi Parcels.
 Ten przewoźnik nie loguje kodem SMS
 Ta prevoznik ne podpira prijave s kodo SMS
 Ten przewoźnik nie loguje się przez stronę
@@ -1522,8 +1544,6 @@ Udostępnij aplikację
 Deli aplikacijo
 Udostępnij paczkę
 Deli paket
-Udostępnij plik konfiguracji
-Deli datoteko s konfiguracijo
 Udostępniona
 Deljeno
 Udostępniona paczka
@@ -1746,6 +1766,8 @@ Wysłane
 Poslani
 Wyłącz blokadę Multi Parcels
 Izklopite zaklep Multi Parcels
+Wyłącz i usuń kopię
+Izklopi in izbriši kopijo
 Wyłączona
 Izklopljen
 Wyłączone
@@ -1840,6 +1862,8 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Shranijo se samo metoda, naslov, koda odgovora in čas, brez glav, vsebine in žetonov. »WWW« je stran prevoznika, odprta za sledenje po številki.
 Zapisz
 Shrani
+Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
+Ključ shrani zunaj telefona in ga znova vnesi. Brez njega lahko izgubiš dostop do kopije.
 Zapisz klucze
 Shrani ključe
 Zapisz kod QR
@@ -1976,8 +2000,6 @@ gru
 dec.
 grudnia
 december
-iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
-iCloud hrani številke, lastna imena, nastavitve, seznam računov in ročno dodane pakete. Žetoni za prijavo nikoli ne zapustijo verige ključev te naprave, zato se v novem telefonu pri prevoznikih prijavite znova.
 iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
 iOS spremlja območje tudi po zaprtju aplikacije. Dovolj je dostop do natančne lokacije med uporabo aplikacije. Po želji lahko izbereš tudi »Vedno«.
 inny adres tokenów: %@

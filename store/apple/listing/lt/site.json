@@ -29,7 +29,7 @@
       "h": "Kas lieka telefone",
       "p": [
         "Įrenginyje saugomi telefono numeriai, siuntų istorija, nustatymai, išsaugotų vietų pavadinimai ir koordinatės.",
-        "Prisijungimo prie vežėjų paskyrų duomenys laikomi „iOS“ raktinėje ir iš šio įrenginio niekur nepatenka."
+        "Seansai ir API raktai saugomi „iOS“ raktinėje. Tik įjungus šifruotą kopiją jie užšifruoti įtraukiami į „iCloud“ ir eksportuojamus failus. Saugokite slaptažodį arba atkūrimo raktą. Kūrėjas negali atrakinti kopijos."
       ]
     },
     {

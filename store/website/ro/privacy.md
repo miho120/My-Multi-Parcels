@@ -1,6 +1,6 @@
 # Multi Parcels - Politica de confidențialitate
 
-Ultima actualizare 2026-12-12
+Ultima actualizare 2026-12-30
 
 ## Pe scurt
 
@@ -10,7 +10,7 @@ Aplicația nu are server propriu sau reclame. Dezvoltatorul nu are acces la cole
 
 Dispozitivul păstrează numerele de telefon, istoricul coletelor, configurările și numele și coordonatele locurilor salvate.
 
-Datele de autentificare pentru conturile de transportator sunt păstrate în portcheiul iOS și nu părăsesc acest dispozitiv.
+Sesiunile și cheile API sunt în portcheiul iOS. Sunt incluse criptat în iCloud și în fișierele exportate doar dacă activezi copia criptată. Păstrează parola sau cheia de recuperare. Dezvoltatorul nu poate debloca copia.
 
 ## iCloud
 

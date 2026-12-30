@@ -368,6 +368,8 @@ Edycja numeru
 Redigera nummer
 Ekran początkowy i ekran blokady
 Hemskärmen och låsskärmen
+Eksport bez szyfrowania zawiera tylko konfigurację.
+Okrypterad export innehåller bara inställningar.
 Eksportuj konfigurację do pliku
 Exportera konfiguration till fil
 Etykieta z terminem dostawy
@@ -408,6 +410,8 @@ Haptyka
 Haptik
 Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
 Lösenord och koder går direkt till transportören. Appen sparar bara en sessionstoken, i den här telefonens nyckelring. Paket från andra transportörer lägger du till med spårningsnumret.
+Hasło
+Lösenord
 Historia
 Historik
 Historia jest pusta.
@@ -488,6 +492,8 @@ Kilka numerów, jedna lista
 Flera nummer, en lista
 Klucz API DHL został odrzucony
 API-nyckeln för DHL avvisades
+Klucz odzyskiwania
+Återställningsnyckel
 Klucze API
 API-nycklar
 Klucze API — opcjonalnie
@@ -530,6 +536,8 @@ Kontakt i opinie
 Kontakt och feedback
 Konto przewoźnika
 Transportörskonto
+Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
+Systemets säkerhetskopia och export tar med sessioner och API-nycklar. Den tidigare kopian ersätts när du sparar.
 Kopia w pliku
 Säkerhetskopia som fil
 Kopiuj
@@ -578,8 +586,6 @@ Lista paczek
 Paketlista
 Login i hasło konta Allegro
 Användarnamn och lösenord för Allegro-kontot
-Loginy i kody zostają tylko na Twoim telefonie
-Inloggningar och koder finns bara på din telefon
 Logo przewoźników
 Transportörernas logotyper
 Logowanie do %@ nie jest obsługiwane
@@ -608,6 +614,8 @@ Miejsce nadania
 Avsändningsort
 Miejsce przeznaczenia
 Destination
+Minimum 15 znaków, w tym 5 różnych.
+Minst 15 tecken varav 5 olika.
 Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.
 Tiden för uthämtning har gått ut, och paketautomaten uppfattar fortfarande luckan som öppen.
 Monitor
@@ -704,6 +712,8 @@ Nie masz teraz żadnej paczki w drodze.
 Du har inga paket på väg just nu.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Du har inga skickade paket just nu. Paket som skickas från dina konton dyker upp här av sig själva.
+Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.
+Kan inte låsa upp kopian. Kontrollera lösenord eller nyckel samt filen.
 Nie można otworzyć strony.
 Det gick inte att öppna sidan.
 Nie można zapisać kodu dla tej paczki.
@@ -736,10 +746,10 @@ Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
 Det gick inte att fastställa din position. Försök igen eller använd hämtkoden.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Det gick inte att fastställa din position. Försök igen närmare ett fönster eller ange en adress.
+Nie udało się zaktualizować kopii. Wyeksportuj plik.
+Kunde inte uppdatera kopian. Exportera en fil.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
 Det gick inte att logga in hos DHL. Kontrollera ditt telefonnummer på mojdhl.pl och försök igen senare.
-Nie udało się zapisać pliku: %@
-Det gick inte att spara filen: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
 Det gick inte att hitta adressen. Kontrollera internetanslutningen och försök igen.
 Nie ustawiono
@@ -912,6 +922,10 @@ Odprawa celna zakończona
 Tullklareringen är klar
 Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.
 Intervallet i bakgrunden är en begäran till systemet: iOS avgör självt när appen väcks, oftast några gånger om dagen och inte alls om du har tvingat appen att avslutas. För tätare uppdateringar kan du skapa en automatisering i appen Genvägar med åtgärden ”Uppdatera paket”.
+Odtworzono kopię. Wygasłe sesje wymagają logowania.
+Kopian har återställts. Logga in igen för utgångna sessioner.
+Odtworzyć zaszyfrowaną kopię?
+Återställa krypterad säkerhetskopia?
 Odwrócona kolejność
 Omvänd ordning
 Odśwież
@@ -1036,6 +1050,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Paket från dina transportörskonton dyker upp av sig själva. Här lägger du till ett paket som inte finns på något av dina konton. Du kan också klistra in ett meddelande med ett paket som någon har delat med dig.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Du kan dela ett paket med någon, med eller utan hämtkod
+Passkey jest niedostępny. Użyj klucza odzyskiwania.
+Nyckeln är inte tillgänglig. Använd återställningsnyckeln.
 Pierwsze logowanie?
 Loggar du in för första gången?
 Plakietka i liczniki paczek
@@ -1138,6 +1154,8 @@ Powiadomienie o każdej zmianie statusu
 Notis vid varje statusändring
 Powrót do oddziału
 Åter till depån
+Powtórz hasło
+Upprepa lösenordet
 Poza aplikacją
 Utanför appen
 Pozostałe
@@ -1276,6 +1294,8 @@ Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych mie
 Vi påminner dig om väntande paket när du kommer till en av dina sparade platser. Adresserna sparas bara på den här enheten.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Håll på ett tomt område på hemskärmen.
+Przywróć
+Återställ
 Przywróć zakupy
 Återskapa köp
 Punkt odbioru
@@ -1406,6 +1426,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Prenumerationen förnyas automatiskt. Du kan säga upp den i App Store senast 24 timmar före förnyelsen.
 Synchronizacja
 Synkronisering
+Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
+Synkronisering omfattar inte sessioner eller API-nycklar.
 Synchronizacja wyłączona
 Synkronisering av
 Synchronizacja włączona
@@ -1438,6 +1460,8 @@ Szczytowe użycie pamięci
 Högsta minnesanvändning
 Szukaj paczki, nadawcy, numeru
 Sök paket, avsändare, nummer
+Szyfrowana kopia kont
+Krypterad kontokopia
 Słuchawki bezprzewodowe z redukcją szumów
 Trådlösa hörlurar med brusreducering
 Słuchawki z USA
@@ -1464,8 +1488,6 @@ Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
 Den här koden innehåller inget spårningsnummer. Skanna en annan kod.
 Ten numer jest już dodany
 Numret är redan tillagt
-Ten plik nie zawiera konfiguracji Multi Parcels.
-Filen innehåller ingen konfiguration för Multi Parcels.
 Ten przewoźnik nie loguje kodem SMS
 Den här transportören har ingen inloggning med SMS-kod
 Ten przewoźnik nie loguje się przez stronę
@@ -1522,8 +1544,6 @@ Udostępnij aplikację
 Dela appen
 Udostępnij paczkę
 Dela paket
-Udostępnij plik konfiguracji
-Dela konfigurationsfilen
 Udostępniona
 Delat
 Udostępniona paczka
@@ -1746,6 +1766,8 @@ Wysłane
 Skickade
 Wyłącz blokadę Multi Parcels
 Stäng av låset för Multi Parcels
+Wyłącz i usuń kopię
+Stäng av och radera kopian
 Wyłączona
 Av
 Wyłączone
@@ -1840,6 +1862,8 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Bara metod, adress, svarskod och tid sparas, utan HTTP-huvuden, innehåll eller token. ”WWW” är transportörens webbplats som öppnats för spårning via nummer.
 Zapisz
 Spara
+Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
+Spara nyckeln utanför telefonen och ange den igen. Utan den kan du förlora åtkomsten till kopian.
 Zapisz klucze
 Spara nycklar
 Zapisz kod QR
@@ -1976,8 +2000,6 @@ gru
 dec
 grudnia
 december
-iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
-iCloud lagrar nummer, alias, inställningar, kontolistan och manuellt tillagda paket. Inloggningstoken lämnar aldrig den här enhetens nyckelring, så på en ny telefon behöver du logga in hos transportörerna igen.
 iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
 iOS bevakar området även när appen är stängd. Det räcker med tillgång till exakt plats när appen används. Du kan också välja ”Alltid”.
 inny adres tokenów: %@

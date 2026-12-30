@@ -9,7 +9,7 @@ import Security
 /// parameters from a document. Run password derivation off the main actor.
 public struct BackupCipher: Sendable {
     public enum Mode: UInt8, Sendable {
-        case password = 1, recovery = 2
+        case password = 1, recovery = 2, passkey = 3
     }
 
     private static let prefix = "MPB1."
@@ -45,6 +45,7 @@ public struct BackupCipher: Sendable {
         case .password:
             guard Self.validPassword(input) else { throw StoreError.importFailed }
             text = input.precomposedStringWithCanonicalMapping
+        case .passkey: throw StoreError.importFailed
         case .recovery:
             text = input.filter { !$0.isWhitespace && $0 != "-" }.uppercased()
             guard text.utf8.count == 64, text.utf8.allSatisfy({ (48...57).contains($0) || (65...70).contains($0) })
@@ -72,10 +73,63 @@ public struct BackupCipher: Sendable {
     public var localKey: Data { key.withUnsafeBytes { header + Data($0) } }
 
     public init(localKey: Data) throws {
-        guard localKey.count == 49, let mode = Mode(rawValue: localKey[0]) else { throw StoreError.importFailed }
+        guard (49...1134).contains(localKey.count), let mode = Mode(rawValue: localKey[0]),
+              try Self.headerSize(localKey) == localKey.count - 32 else { throw StoreError.importFailed }
         self.mode = mode
-        header = localKey.prefix(17)
+        header = localKey.dropLast(32)
         key = SymmetricKey(data: localKey.suffix(32))
+    }
+
+    private init(header: Data, key: SymmetricKey) {
+        self.header = header
+        self.key = key
+        mode = .passkey
+    }
+
+    // WebAuthn PRF output is used only as a wrapping key. The same data
+    // key remains recoverable from the separately saved random code.
+    public var prfSalt: Data { Self.salt(header) }
+
+    private static func salt(_ header: Data) -> Data {
+        Data(SHA256.hash(data: Data("MultiParcels/v1/passkey/".utf8) + header[1..<17]))
+    }
+
+    public func addingPasskey(id: Data, prf: Data) throws -> Self {
+        guard mode == .recovery, (1...1023).contains(id.count), prf.count == 32 else { throw StoreError.importFailed }
+        var info = Data([Mode.passkey.rawValue]) + header[1..<17]
+        info.append(contentsOf: [UInt8(id.count >> 8), UInt8(id.count & 255)])
+        info.append(id)
+        let wrapped = try key.withUnsafeBytes { bytes in
+            try AES.GCM.seal(Data(bytes), using: SymmetricKey(data: prf),
+                             authenticating: Data(Self.prefix.utf8) + info).combined
+        }
+        guard let wrapped, wrapped.count == 60 else { throw StoreError.importFailed }
+        return Self(header: info + wrapped, key: key)
+    }
+
+    private static func headerSize(_ bytes: Data) throws -> Int {
+        guard bytes.count >= 19, let mode = Mode(rawValue: bytes[0]) else { throw StoreError.importFailed }
+        if mode != .passkey { return 17 }
+        let length = Int(bytes[17]) * 256 + Int(bytes[18])
+        guard (1...1023).contains(length), bytes.count >= 79 + length else { throw StoreError.importFailed }
+        return 79 + length
+    }
+
+    public static func passkeyRequest(_ file: Data) throws -> (id: Data, salt: Data) {
+        let (mode, bytes) = try unpack(file)
+        guard mode == .passkey else { throw StoreError.importFailed }
+        let end = try headerSize(bytes) - 60
+        return (Data(bytes[19..<end]), salt(bytes))
+    }
+
+    public static func open(_ file: Data, prf: Data) throws -> Data {
+        let (mode, bytes) = try unpack(file)
+        guard mode == .passkey, prf.count == 32 else { throw StoreError.importFailed }
+        let size = try headerSize(bytes)
+        let wrap = try AES.GCM.SealedBox(combined: bytes[(size - 60)..<size])
+        let secret = try AES.GCM.open(wrap, using: SymmetricKey(data: prf),
+                                      authenticating: Data(prefix.utf8) + bytes.prefix(size - 60))
+        return try decrypt(bytes, using: SymmetricKey(data: secret))
     }
 
     private var aad: Data { Data(Self.prefix.utf8) + header }
@@ -92,7 +146,8 @@ public struct BackupCipher: Sendable {
         let start = Data(("\"" + prefix).utf8)
         guard file.count <= maxBytes, file.starts(with: start), file.last == 34,
               let bytes = Data(base64Encoded: file.dropFirst(start.count).dropLast()),
-              bytes.count > 45, bytes.count <= 4_000_045, let mode = Mode(rawValue: bytes[0])
+              bytes.count > 45, let mode = Mode(rawValue: bytes[0]),
+              (29...4_000_028).contains(bytes.count - (try headerSize(bytes)))
         else { throw StoreError.importFailed }
         return (mode, bytes)
     }
@@ -105,9 +160,14 @@ public struct BackupCipher: Sendable {
 
     public static func open(_ file: Data, input: String) throws -> Data {
         let (mode, bytes) = try unpack(file)
-        let cipher = try Self(mode: mode, input: input, salt: Data(bytes[1..<17]))
-        let box = try AES.GCM.SealedBox(combined: bytes.dropFirst(17))
-        return try AES.GCM.open(box, using: cipher.key, authenticating: cipher.aad)
+        let cipher = try Self(mode: mode == .passkey ? .recovery : mode, input: input, salt: Data(bytes[1..<17]))
+        return try decrypt(bytes, using: cipher.key)
+    }
+
+    private static func decrypt(_ bytes: Data, using key: SymmetricKey) throws -> Data {
+        let size = try headerSize(bytes)
+        let box = try AES.GCM.SealedBox(combined: bytes.dropFirst(size))
+        return try AES.GCM.open(box, using: key, authenticating: Data(prefix.utf8) + bytes.prefix(size))
     }
 }
 #endif

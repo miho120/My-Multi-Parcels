@@ -1,4 +1,2 @@
-- Näet, mitkä InPost-paketit ovat samassa lokerossa. Kun avaat lokeron, muistutamme, montako pakettia sieltä pitää ottaa.
-- Valitse kuvakaappaus Pocztexin tekstiviestistä, niin noutokoodi lisätään oikeaan pakettiin.
-- Tiedot eivät liiku sivuttain. Voit soittaa kuriirille tai lähettää tekstiviestin. Korjasimme puolan erikoismerkit, DPD-tilan ja GLS-seurannan.
-- Asetuksissa voit jakaa sovelluksen, ilmoittaa virheestä, lukea tietosuojaselosteen ja tarkistaa syöttämäsi avaimet.
+- Siirrä tilit uuteen puhelimeen salatulla varmuuskopiolla. Valitse salasana, palautusavain tai pääsyavain.
+- Palauta löydetty varmuuskopio tai valitse tiedosto ensimmäisellä käynnistyskerralla.

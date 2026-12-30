@@ -368,6 +368,8 @@ Edycja numeru
 Muokkaa numeroa
 Ekran początkowy i ekran blokady
 Koti-valikko ja lukittu näyttö
+Eksport bez szyfrowania zawiera tylko konfigurację.
+Salaamaton vienti sisältää vain asetukset.
 Eksportuj konfigurację do pliku
 Vie määritykset tiedostoon
 Etykieta z terminem dostawy
@@ -408,6 +410,8 @@ Haptyka
 Haptiikka
 Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
 Salasanat ja koodit menevät suoraan kuljetusyhtiölle. Sovellus tallentaa vain istuntotunnuksen tämän puhelimen avainnippuun. Muiden kuljetusyhtiöiden paketit voit lisätä seurantakoodilla.
+Hasło
+Salasana
 Historia
 Historia
 Historia jest pusta.
@@ -488,6 +492,8 @@ Kilka numerów, jedna lista
 Useita numeroita, yksi lista
 Klucz API DHL został odrzucony
 DHL:n API-avain hylättiin
+Klucz odzyskiwania
+Palautusavain
 Klucze API
 API-avaimet
 Klucze API — opcjonalnie
@@ -530,6 +536,8 @@ Kontakt i opinie
 Yhteydenotto ja palaute
 Konto przewoźnika
 Kuljetusyhtiön tili
+Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
+Järjestelmän varmuuskopio ja vienti sisältävät istunnot ja API-avaimet. Tallennus korvaa vanhan kopion.
 Kopia w pliku
 Varmuuskopio tiedostona
 Kopiuj
@@ -578,8 +586,6 @@ Lista paczek
 Pakettilista
 Login i hasło konta Allegro
 Allegro-tilin käyttäjätunnus ja salasana
-Loginy i kody zostają tylko na Twoim telefonie
-Kirjautumistiedot ja koodit pysyvät vain puhelimessasi
 Logo przewoźników
 Kuljetusyhtiöiden logot
 Logowanie do %@ nie jest obsługiwane
@@ -608,6 +614,8 @@ Miejsce nadania
 Lähetyspaikka
 Miejsce przeznaczenia
 Määränpää
+Minimum 15 znaków, w tym 5 różnych.
+Vähintään 15 merkkiä, joista 5 erilaista.
 Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.
 Noutoon varattu aika päättyi, ja automaatin mukaan lokero on yhä auki.
 Monitor
@@ -704,6 +712,8 @@ Nie masz teraz żadnej paczki w drodze.
 Sinulla ei ole nyt yhtään pakettia matkalla.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Sinulla ei ole nyt yhtään lähetettyä pakettia. Tileiltäsi lähetetyt paketit ilmestyvät tänne itsestään.
+Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.
+Varmuuskopiota ei voi avata. Tarkista salasana tai avain ja tiedosto.
 Nie można otworzyć strony.
 Sivua ei voitu avata.
 Nie można zapisać kodu dla tej paczki.
@@ -736,10 +746,10 @@ Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
 Sijaintia ei voitu määrittää. Yritä uudelleen tai käytä noutokoodia.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Sijaintia ei voitu määrittää. Yritä uudelleen lähempänä ikkunaa tai kirjoita osoite.
+Nie udało się zaktualizować kopii. Wyeksportuj plik.
+Päivitys epäonnistui. Vie tiedosto.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
 Kirjautuminen DHL:ään epäonnistui. Tarkista puhelinnumerosi osoitteessa mojdhl.pl ja yritä myöhemmin uudelleen.
-Nie udało się zapisać pliku: %@
-Tiedoston tallennus epäonnistui: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
 Osoitteen haku epäonnistui. Tarkista internetyhteys ja yritä uudelleen.
 Nie ustawiono
@@ -912,6 +922,10 @@ Odprawa celna zakończona
 Tulliselvitys valmis
 Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.
 Taustaväli on pyyntö järjestelmälle: iOS päättää itse, milloin se herättää sovelluksen. Yleensä näin käy muutaman kerran päivässä, mutta ei lainkaan, jos olet sulkenut sovelluksen apinvaihtajasta. Tiheämpään tarkistukseen sopii Pikakomennot-sovelluksen automaatio, jossa on toiminto ”Päivitä paketit”.
+Odtworzono kopię. Wygasłe sesje wymagają logowania.
+Varmuuskopio palautettu. Kirjaudu uudelleen vanhentuneisiin istuntoihin.
+Odtworzyć zaszyfrowaną kopię?
+Palautetaanko salattu varmuuskopio?
 Odwrócona kolejność
 Käänteinen järjestys
 Odśwież
@@ -1036,6 +1050,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Kuljetusyhtiöiden tileillä olevat paketit ilmestyvät itsestään. Tässä voit lisätä paketin, jota ei ole millään tililläsi. Voit myös liittää viestin, jolla joku on jakanut sinulle paketin.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Voit jakaa paketin toiselle noutokoodin kanssa tai ilman
+Passkey jest niedostępny. Użyj klucza odzyskiwania.
+Pääsyavain ei ole saatavilla. Käytä palautusavainta.
 Pierwsze logowanie?
 Kirjaudutko sisään ensimmäistä kertaa?
 Plakietka i liczniki paczek
@@ -1138,6 +1154,8 @@ Powiadomienie o każdej zmianie statusu
 Ilmoitus jokaisesta tilamuutoksesta
 Powrót do oddziału
 Palaa terminaaliin
+Powtórz hasło
+Toista salasana
 Poza aplikacją
 Sovelluksen ulkopuolella
 Pozostałe
@@ -1276,6 +1294,8 @@ Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych mie
 Muistutamme odottavista paketeista, kun saavut johonkin tallennetuista paikoista. Osoitteet säilyvät vain tällä laitteella.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Pidä Koti-valikon tyhjää kohtaa painettuna.
+Przywróć
+Palauta
 Przywróć zakupy
 Palauta ostot
 Punkt odbioru
@@ -1406,6 +1426,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Tilaus uusiutuu automaattisesti. Voit perua sen App Storessa vähintään 24 tuntia ennen uusiutumista.
 Synchronizacja
 Synkronointi
+Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
+Asetusten synkronointi ei sisällä istuntoja tai API-avaimia.
 Synchronizacja wyłączona
 Synkronointi pois päältä
 Synchronizacja włączona
@@ -1438,6 +1460,8 @@ Szczytowe użycie pamięci
 Muistin enimmäiskäyttö
 Szukaj paczki, nadawcy, numeru
 Hae pakettia, lähettäjää, koodia
+Szyfrowana kopia kont
+Tilien salattu varmuuskopio
 Słuchawki bezprzewodowe z redukcją szumów
 Langattomat vastamelukuulokkeet
 Słuchawki z USA
@@ -1464,8 +1488,6 @@ Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
 Tämä koodi ei sisällä seurantakoodia. Skannaa toinen koodi.
 Ten numer jest już dodany
 Tämä numero on jo lisätty
-Ten plik nie zawiera konfiguracji Multi Parcels.
-Tässä tiedostossa ei ole Multi Parcels -määrityksiä.
 Ten przewoźnik nie loguje kodem SMS
 Tämä kuljetusyhtiö ei tue kirjautumista SMS-koodilla
 Ten przewoźnik nie loguje się przez stronę
@@ -1522,8 +1544,6 @@ Udostępnij aplikację
 Jaa sovellus
 Udostępnij paczkę
 Jaa paketti
-Udostępnij plik konfiguracji
-Jaa määritystiedosto
 Udostępniona
 Jaettu
 Udostępniona paczka
@@ -1746,6 +1766,8 @@ Wysłane
 Lähetetyt
 Wyłącz blokadę Multi Parcels
 Poista Multi Parcels -sovelluksen lukitus käytöstä
+Wyłącz i usuń kopię
+Poista käytöstä ja poista kopio
 Wyłączona
 Pois
 Wyłączone
@@ -1840,6 +1862,8 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Pyynnöistä tallennetaan vain metodi, osoite, vastauskoodi ja aika, ei otsakkeita, sisältöä eikä tunnuksia. ”WWW” on kuljetusyhtiön sivusto, joka avataan, kun pakettia seurataan koodilla.
 Zapisz
 Tallenna
+Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
+Tallenna avain puhelimen ulkopuolelle ja syötä se uudelleen. Ilman sitä et ehkä voi avata kopiota.
 Zapisz klucze
 Tallenna avaimet
 Zapisz kod QR
@@ -1976,8 +2000,6 @@ gru
 jouluk.
 grudnia
 joulukuuta
-iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
-iCloudiin tallennetaan numerot, omat nimet, asetukset, tililista ja käsin lisätyt paketit. Istuntotunnukset eivät koskaan poistu tämän laitteen avainnipusta, joten uudessa puhelimessa sinun täytyy kirjautua kuljetusyhtiöiden tileille uudelleen.
 iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
 iOS seuraa aluetta myös sovelluksen ollessa suljettuna. Tarkan sijainnin käyttö sovellusta käytettäessä riittää. Voit halutessasi valita myös ”Aina”.
 inny adres tokenów: %@

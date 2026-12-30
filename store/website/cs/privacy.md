@@ -1,6 +1,6 @@
 # Multi Parcels - Zásady ochrany soukromí
 
-Poslední změna 2026-12-12
+Poslední změna 2026-12-30
 
 ## Ve zkratce
 
@@ -10,7 +10,7 @@ Aplikace nemá vlastní server ani reklamy. Vývojář nemá k vašim zásilkám
 
 Telefonní čísla, historie zásilek, nastavení i názvy a souřadnice uložených míst se ukládají do zařízení.
 
-Přihlašovací údaje k účtům u dopravců jsou v klíčence iOS a toto zařízení neopouštějí.
+Relace dopravců a klíče API jsou v klíčence iOS. Do iCloudu a exportovaných souborů se přidají šifrovaně jen po zapnutí šifrované zálohy. Uschovejte heslo nebo klíč pro obnovení. Vývojář nemůže zálohu odemknout.
 
 ## iCloud
 

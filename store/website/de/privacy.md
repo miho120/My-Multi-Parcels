@@ -1,6 +1,6 @@
 # Multi Parcels - Datenschutzerklärung
 
-Zuletzt geändert 2026-12-12
+Zuletzt geändert 2026-12-30
 
 ## Kurz gesagt
 
@@ -10,7 +10,7 @@ Die App hat keinen eigenen Server und keine Werbung. Der Entwickler hat keinen Z
 
 Dein Gerät speichert Telefonnummern, Paketverlauf, Einstellungen sowie Namen und Koordinaten gespeicherter Orte.
 
-Die Zugangsdaten für deine Paketdienst-Konten liegen im iOS-Schlüsselbund und verlassen dieses Gerät nicht.
+Sitzungen und API-Schlüssel liegen im iOS-Schlüsselbund. Nur bei aktivierter verschlüsselter Sicherung gelangen sie verschlüsselt in iCloud und Exportdateien. Bewahre Passwort oder Wiederherstellungsschlüssel auf. Der Entwickler kann die Sicherung nicht öffnen.
 
 ## iCloud
 

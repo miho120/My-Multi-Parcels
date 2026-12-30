@@ -368,6 +368,8 @@ Edycja numeru
 Редактиране на номер
 Ekran początkowy i ekran blokady
 Начален екран и заключен екран
+Eksport bez szyfrowania zawiera tylko konfigurację.
+Некриптираният експорт съдържа само настройки.
 Eksportuj konfigurację do pliku
 Експортирай конфигурацията
 Etykieta z terminem dostawy
@@ -408,6 +410,8 @@ Haptyka
 Тактилен отклик
 Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
 Паролите и кодовете отиват направо при превозвача. Приложението запазва само токена на сесията - в ключодържателя на този телефон. Пратки от други превозвачи можете да добавите по номер на пратка.
+Hasło
+Парола
 Historia
 История
 Historia jest pusta.
@@ -488,6 +492,8 @@ Kilka numerów, jedna lista
 Няколко номера, един списък
 Klucz API DHL został odrzucony
 API ключът за DHL беше отхвърлен
+Klucz odzyskiwania
+Ключ за възстановяване
 Klucze API
 API ключове
 Klucze API — opcjonalnie
@@ -530,6 +536,8 @@ Kontakt i opinie
 Контакт и обратна връзка
 Konto przewoźnika
 Акаунт при превозвача
+Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
+Системното копие и експортът ще включват сесии и API ключове. Записът заменя предишното копие.
 Kopia w pliku
 Резервно копие във файл
 Kopiuj
@@ -578,8 +586,6 @@ Lista paczek
 Списък с пратки
 Login i hasło konta Allegro
 Потребителско име и парола за Allegro
-Loginy i kody zostają tylko na Twoim telefonie
-Данните за вход и кодовете остават само на вашия телефон
 Logo przewoźników
 Лога на превозвачите
 Logowanie do %@ nie jest obsługiwane
@@ -608,6 +614,8 @@ Miejsce nadania
 Място на изпращане
 Miejsce przeznaczenia
 Местоназначение
+Minimum 15 znaków, w tym 5 różnych.
+Поне 15 знака, от които 5 различни.
 Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.
 Времето за получаване изтече, а автоматът все още отчита клетката като отворена.
 Monitor
@@ -704,6 +712,8 @@ Nie masz teraz żadnej paczki w drodze.
 В момента нямате пратки на път.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 В момента нямате изпратени пратки. Пратките, изпратени от вашите акаунти, ще се появят тук сами.
+Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.
+Копието не може да се отключи. Проверете паролата или ключа и файла.
 Nie można otworzyć strony.
 Страницата не може да се отвори.
 Nie można zapisać kodu dla tej paczki.
@@ -736,10 +746,10 @@ Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
 Местоположението не можа да се определи. Опитайте отново или използвайте кода за получаване.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Местоположението не можа да се определи. Опитайте отново по-близо до прозорец или въведете адрес.
+Nie udało się zaktualizować kopii. Wyeksportuj plik.
+Неуспешно обновяване на копието. Експортирайте файл.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
 Неуспешно влизане в DHL. Проверете телефонния си номер на mojdhl.pl и опитайте отново по-късно.
-Nie udało się zapisać pliku: %@
-Файлът не можа да бъде запазен: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
 Адресът не можа да бъде намерен. Проверете интернет връзката и опитайте отново.
 Nie ustawiono
@@ -912,6 +922,10 @@ Odprawa celna zakończona
 Митническото оформяне приключи
 Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.
 Интервалът във фонов режим е заявка към системата: iOS сам решава кога да събуди приложението - обикновено няколко пъти дневно, а след принудително затваряне на приложението изобщо не го прави. За по-честа проверка създайте автоматизация в приложението „Бързи команди“ с действието „Обнови пратките“.
+Odtworzono kopię. Wygasłe sesje wymagają logowania.
+Копието е възстановено. Влезте отново за изтеклите сесии.
+Odtworzyć zaszyfrowaną kopię?
+Да се възстанови ли криптираното копие?
 Odwrócona kolejność
 Обратен ред
 Odśwież
@@ -1036,6 +1050,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Пратките от акаунтите при превозвачите се появяват сами. Тук можете да добавите пратка, която не е в нито един от вашите акаунти. Можете и да поставите съобщение с пратка, споделена от друг човек.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Можете да споделите пратка с някого - със или без кода за получаване
+Passkey jest niedostępny. Użyj klucza odzyskiwania.
+Ключът за достъп е недостъпен. Използвайте ключа за възстановяване.
 Pierwsze logowanie?
 Влизате за първи път?
 Plakietka i liczniki paczek
@@ -1138,6 +1154,8 @@ Powiadomienie o każdej zmianie statusu
 Известие при всяка промяна на статуса
 Powrót do oddziału
 Връщане в офиса
+Powtórz hasło
+Повторете паролата
 Poza aplikacją
 Извън приложението
 Pozostałe
@@ -1276,6 +1294,8 @@ Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych mie
 Ще ви напомним за чакащите пратки, когато пристигнете на някое от запазените места. Адресите остават само на това устройство.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Докоснете и задръжте празно място на Начален екран.
+Przywróć
+Възстановяване
 Przywróć zakupy
 Възстановяване на покупките
 Punkt odbioru
@@ -1406,6 +1426,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Абонаментът се подновява автоматично. Можете да го отмените в App Store поне 24 часа преди подновяването.
 Synchronizacja
 Синхронизация
+Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
+Синхронизацията не включва сесии и API ключове.
 Synchronizacja wyłączona
 Синхронизацията е изключена
 Synchronizacja włączona
@@ -1438,6 +1460,8 @@ Szczytowe użycie pamięci
 Пиково използване на паметта
 Szukaj paczki, nadawcy, numeru
 Търсене на пратка, подател, номер
+Szyfrowana kopia kont
+Криптирано копие на акаунтите
 Słuchawki bezprzewodowe z redukcją szumów
 Безжични слушалки с шумопотискане
 Słuchawki z USA
@@ -1464,8 +1488,6 @@ Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
 Този код не съдържа номер на пратка. Сканирайте друг код.
 Ten numer jest już dodany
 Този номер вече е добавен
-Ten plik nie zawiera konfiguracji Multi Parcels.
-Този файл не съдържа конфигурация на Multi Parcels.
 Ten przewoźnik nie loguje kodem SMS
 Този превозвач не поддържа вход със SMS код
 Ten przewoźnik nie loguje się przez stronę
@@ -1522,8 +1544,6 @@ Udostępnij aplikację
 Споделяне на приложението
 Udostępnij paczkę
 Сподели пратката
-Udostępnij plik konfiguracji
-Сподели файла с конфигурацията
 Udostępniona
 Споделена
 Udostępniona paczka
@@ -1746,6 +1766,8 @@ Wysłane
 Изпратени
 Wyłącz blokadę Multi Parcels
 Изключете заключването на Multi Parcels
+Wyłącz i usuń kopię
+Изключване и изтриване на копието
 Wyłączona
 Изключено
 Wyłączone
@@ -1840,6 +1862,8 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Записват се само методът, адресът, кодът на отговора и времето - без заглавки, съдържание и токени. „WWW“ е сайтът на превозвача, отворен за проследяване по номер.
 Zapisz
 Запази
+Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
+Запазете ключа извън телефона и го въведете отново. Без него може да загубите достъп до копието.
 Zapisz klucze
 Запази ключовете
 Zapisz kod QR
@@ -1976,8 +2000,6 @@ gru
 дек
 grudnia
 декември
-iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
-iCloud съхранява номерата, имената им, настройките, списъка с акаунти и ръчно добавените пратки. Токените за вход никога не напускат ключодържателя на това устройство - на нов телефон ще трябва отново да влезете в акаунтите при превозвачите.
 iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
 iOS следи района дори когато приложението е затворено. Достатъчно е да разрешиш достъп до точното местоположение при използване на приложението. Можеш да избереш и „Винаги“.
 inny adres tokenów: %@

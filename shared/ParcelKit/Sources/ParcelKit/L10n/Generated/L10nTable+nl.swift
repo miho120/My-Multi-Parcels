@@ -368,6 +368,8 @@ Edycja numeru
 Wijzig nummer
 Ekran początkowy i ekran blokady
 Beginscherm en toegangsscherm
+Eksport bez szyfrowania zawiera tylko konfigurację.
+Een onversleutelde export bevat alleen de configuratie.
 Eksportuj konfigurację do pliku
 Exporteer configuratie naar bestand
 Etykieta z terminem dostawy
@@ -408,6 +410,8 @@ Haptyka
 Voelbare feedback
 Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
 Wachtwoorden en codes gaan rechtstreeks naar de vervoerder. De app bewaart alleen een sessietoken, in de sleutelhanger van deze telefoon. Pakketten van andere vervoerders voeg je toe met het trackingnummer.
+Hasło
+Wachtwoord
 Historia
 Geschiedenis
 Historia jest pusta.
@@ -488,6 +492,8 @@ Kilka numerów, jedna lista
 Meerdere nummers, één lijst
 Klucz API DHL został odrzucony
 De API-sleutel van DHL is geweigerd
+Klucz odzyskiwania
+Herstelsleutel
 Klucze API
 API-sleutels
 Klucze API — opcjonalnie
@@ -530,6 +536,8 @@ Kontakt i opinie
 Contact en feedback
 Konto przewoźnika
 Account bij vervoerder
+Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
+De systeemback-up en export bevatten sessies en API-sleutels. Opslaan vervangt de vorige back-up.
 Kopia w pliku
 Reservekopie in bestand
 Kopiuj
@@ -578,8 +586,6 @@ Lista paczek
 Pakkettenlijst
 Login i hasło konta Allegro
 Inlognaam en wachtwoord van je Allegro-account
-Loginy i kody zostają tylko na Twoim telefonie
-Logins en codes blijven alleen op je telefoon
 Logo przewoźników
 Logo’s van vervoerders
 Logowanie do %@ nie jest obsługiwane
@@ -608,6 +614,8 @@ Miejsce nadania
 Verzonden vanuit
 Miejsce przeznaczenia
 Bestemming
+Minimum 15 znaków, w tym 5 różnych.
+Minimaal 15 tekens, waarvan 5 verschillende.
 Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.
 De tijd om af te halen is voorbij en volgens de automaat staat het kluisje nog open.
 Monitor
@@ -704,6 +712,8 @@ Nie masz teraz żadnej paczki w drodze.
 Je hebt nu geen pakketten onderweg.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Je hebt nu geen verzonden pakketten. Pakketten die je via je accounts verzendt, verschijnen hier vanzelf.
+Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.
+Kan back-up niet ontgrendelen. Controleer het wachtwoord of de sleutel en het bestand.
 Nie można otworzyć strony.
 Kan de pagina niet openen.
 Nie można zapisać kodu dla tej paczki.
@@ -736,10 +746,10 @@ Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
 Je locatie kon niet worden bepaald. Probeer het opnieuw of gebruik de afhaalcode.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Kan je positie niet bepalen. Probeer het opnieuw dichter bij een raam of voer een adres in.
+Nie udało się zaktualizować kopii. Wyeksportuj plik.
+Bijwerken mislukt. Exporteer een bestand.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
 Inloggen bij DHL is mislukt. Controleer je telefoonnummer op mojdhl.pl en probeer het later opnieuw.
-Nie udało się zapisać pliku: %@
-Kan het bestand niet bewaren: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
 Kan het adres niet vinden. Controleer je internetverbinding en probeer het opnieuw.
 Nie ustawiono
@@ -912,6 +922,10 @@ Odprawa celna zakończona
 Douaneafhandeling afgerond
 Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.
 Het interval op de achtergrond is een verzoek aan het systeem: iOS bepaalt zelf wanneer de app wordt gewekt, meestal een paar keer per dag, en helemaal niet nadat je de app geforceerd hebt gestopt. Vaker controleren kan met een automatisering in de app Opdrachten met de taak ‘Ververs pakketten’.
+Odtworzono kopię. Wygasłe sesje wymagają logowania.
+Back-up hersteld. Meld je opnieuw aan voor verlopen sessies.
+Odtworzyć zaszyfrowaną kopię?
+Versleutelde back-up herstellen?
 Odwrócona kolejność
 Omgekeerde volgorde
 Odśwież
@@ -1036,6 +1050,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Pakketten uit je accounts bij vervoerders verschijnen vanzelf. Hier voeg je een pakket toe dat in geen van je accounts staat. Je kunt ook een bericht plakken met een pakket dat iemand met je heeft gedeeld.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Je kunt een pakket met iemand delen, met of zonder afhaalcode
+Passkey jest niedostępny. Użyj klucza odzyskiwania.
+Passkey niet beschikbaar. Gebruik de herstelsleutel.
 Pierwsze logowanie?
 Log je voor het eerst in?
 Plakietka i liczniki paczek
@@ -1138,6 +1154,8 @@ Powiadomienie o każdej zmianie statusu
 Een melding bij elke statuswijziging
 Powrót do oddziału
 Terug naar depot
+Powtórz hasło
+Herhaal wachtwoord
 Poza aplikacją
 Buiten de app
 Pozostałe
@@ -1276,6 +1294,8 @@ Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych mie
 We herinneren je aan pakketten die klaarliggen zodra je op een bewaarde plek aankomt. De adressen blijven alleen op dit apparaat staan.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Houd je vinger op een lege plek op het beginscherm.
+Przywróć
+Herstellen
 Przywróć zakupy
 Aankopen herstellen
 Punkt odbioru
@@ -1406,6 +1426,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Je abonnement wordt automatisch verlengd. Je kunt het uiterlijk 24 uur voor de verlenging opzeggen in de App Store.
 Synchronizacja
 Synchronisatie
+Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
+Configuratiesynchronisatie bevat geen sessies of API-sleutels.
 Synchronizacja wyłączona
 Synchronisatie uit
 Synchronizacja włączona
@@ -1438,6 +1460,8 @@ Szczytowe użycie pamięci
 Piekgeheugengebruik
 Szukaj paczki, nadawcy, numeru
 Zoek pakket, afzender, nummer
+Szyfrowana kopia kont
+Versleutelde accountback-up
 Słuchawki bezprzewodowe z redukcją szumów
 Draadloze koptelefoon met ruisonderdrukking
 Słuchawki z USA
@@ -1464,8 +1488,6 @@ Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
 Deze code bevat geen trackingnummer. Scan een andere code.
 Ten numer jest już dodany
 Dit nummer is al toegevoegd
-Ten plik nie zawiera konfiguracji Multi Parcels.
-Dit bestand bevat geen configuratie van Multi Parcels.
 Ten przewoźnik nie loguje kodem SMS
 Deze vervoerder ondersteunt geen login met sms-code
 Ten przewoźnik nie loguje się przez stronę
@@ -1522,8 +1544,6 @@ Udostępnij aplikację
 App delen
 Udostępnij paczkę
 Deel pakket
-Udostępnij plik konfiguracji
-Deel configuratiebestand
 Udostępniona
 Gedeeld
 Udostępniona paczka
@@ -1746,6 +1766,8 @@ Wysłane
 Verzonden
 Wyłącz blokadę Multi Parcels
 Schakel vergrendeling van Multi Parcels uit
+Wyłącz i usuń kopię
+Uitschakelen en back-up verwijderen
 Wyłączona
 Uit
 Wyłączone
@@ -1840,6 +1862,8 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Alleen de methode, het adres, de antwoordcode en de tijd worden bewaard, zonder headers, inhoud en tokens. ‘WWW’ is een website van een vervoerder die is geopend voor tracking op nummer.
 Zapisz
 Bewaar
+Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
+Bewaar de sleutel buiten je telefoon en voer hem opnieuw in. Zonder sleutel kun je de toegang tot de back-up verliezen.
 Zapisz klucze
 Bewaar sleutels
 Zapisz kod QR
@@ -1976,8 +2000,6 @@ gru
 dec
 grudnia
 december
-iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
-iCloud bewaart je nummers, aliassen, instellingen, de lijst met accounts en handmatig toegevoegde pakketten. Inlogtokens verlaten nooit de sleutelhanger van dit apparaat: op een nieuwe telefoon log je opnieuw in bij de vervoerders.
 iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
 iOS bewaakt het gebied ook als de app gesloten is. Toegang tot je exacte locatie bij gebruik van de app is voldoende. Je kunt ook ‘Altijd’ kiezen.
 inny adres tokenów: %@

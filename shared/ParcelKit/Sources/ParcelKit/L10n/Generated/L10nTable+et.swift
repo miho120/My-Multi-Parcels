@@ -368,6 +368,8 @@ Edycja numeru
 Numbri muutmine
 Ekran początkowy i ekran blokady
 Avakuva ja lukustuskuva
+Eksport bez szyfrowania zawiera tylko konfigurację.
+Krüptimata eksport sisaldab ainult seadeid.
 Eksportuj konfigurację do pliku
 Ekspordi seadistus faili
 Etykieta z terminem dostawy
@@ -408,6 +410,8 @@ Haptyka
 Haptika
 Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
 Paroolid ja koodid lähevad otse vedajale. Rakendus salvestab ainult seansitokeni - selle telefoni võtmehoidjasse. Teiste vedajate pakke saad lisada jälgimisnumbri järgi.
+Hasło
+Parool
 Historia
 Ajalugu
 Historia jest pusta.
@@ -488,6 +492,8 @@ Kilka numerów, jedna lista
 Mitu numbrit, üks loend
 Klucz API DHL został odrzucony
 DHL-i API võti lükati tagasi
+Klucz odzyskiwania
+Taastevõti
 Klucze API
 API võtmed
 Klucze API — opcjonalnie
@@ -530,6 +536,8 @@ Kontakt i opinie
 Kontakt ja tagasiside
 Konto przewoźnika
 Vedaja konto
+Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
+Süsteemi varukoopia ja eksport sisaldavad seansse ja API võtmeid. Salvestamine asendab eelmise koopia.
 Kopia w pliku
 Varukoopia failis
 Kopiuj
@@ -578,8 +586,6 @@ Lista paczek
 Pakkide loend
 Login i hasło konta Allegro
 Allegro konto kasutajanimi ja parool
-Loginy i kody zostają tylko na Twoim telefonie
-Sisselogimisandmed ja koodid jäävad ainult sinu telefoni
 Logo przewoźników
 Vedajate logod
 Logowanie do %@ nie jest obsługiwane
@@ -608,6 +614,8 @@ Miejsce nadania
 Lähtekoht
 Miejsce przeznaczenia
 Sihtkoht
+Minimum 15 znaków, w tym 5 różnych.
+Vähemalt 15 märki, neist 5 erinevat.
 Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.
 Kättesaamise aeg sai läbi, aga pakiautomaadi andmetel on kapp ikka veel lahti.
 Monitor
@@ -704,6 +712,8 @@ Nie masz teraz żadnej paczki w drodze.
 Sul pole praegu ühtegi pakki teel.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Sul pole praegu ühtegi saadetud pakki. Sinu kontodelt saadetud pakid ilmuvad siia ise.
+Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.
+Varukoopiat ei saa avada. Kontrolli parooli või võtit ja faili.
 Nie można otworzyć strony.
 Lehte ei saanud avada.
 Nie można zapisać kodu dla tej paczki.
@@ -736,10 +746,10 @@ Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
 Asukohta ei õnnestunud tuvastada. Proovi uuesti või kasuta uksekoodi.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Asukohta ei õnnestunud tuvastada. Proovi uuesti aknale lähemal või sisesta aadress.
+Nie udało się zaktualizować kopii. Wyeksportuj plik.
+Varukoopia uuendamine nurjus. Ekspordi fail.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
 DHL-i sisselogimine ebaõnnestus. Kontrolli oma telefoninumbrit lehel mojdhl.pl ja proovi hiljem uuesti.
-Nie udało się zapisać pliku: %@
-Faili ei õnnestunud salvestada: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
 Aadressi ei õnnestunud leida. Kontrolli internetiühendust ja proovi uuesti.
 Nie ustawiono
@@ -912,6 +922,10 @@ Odprawa celna zakończona
 Tollivormistus lõpetatud
 Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.
 Taustal kontrollimise intervall on palve süsteemile: iOS otsustab ise, millal rakenduse äratab - tavaliselt paar korda päevas, pärast rakenduse sundsulgemist aga üldse mitte. Sagedasema kontrolli tagab automatiseering rakenduses Otseteed toiminguga „Värskenda pakke“.
+Odtworzono kopię. Wygasłe sesje wymagają logowania.
+Varukoopia taastatud. Aegunud seansside puhul logi uuesti sisse.
+Odtworzyć zaszyfrowaną kopię?
+Kas taastada krüptitud varukoopia?
 Odwrócona kolejność
 Vastupidine järjestus
 Odśwież
@@ -1036,6 +1050,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Vedajate kontode pakid ilmuvad ise. Siin saad lisada paki, mida pole ühelgi sinu kontol. Võid ka kleepida sõnumi pakiga, mida keegi teine sinuga jagas.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Pakki saad kellegagi jagada - uksekoodiga või ilma
+Passkey jest niedostępny. Użyj klucza odzyskiwania.
+Pääsuvõti pole saadaval. Kasuta taastevõtit.
 Pierwsze logowanie?
 Logid sisse esimest korda?
 Plakietka i liczniki paczek
@@ -1138,6 +1154,8 @@ Powiadomienie o każdej zmianie statusu
 Märguanne iga olekumuutuse kohta
 Powrót do oddziału
 Naaseb terminali
+Powtórz hasło
+Korda parooli
 Poza aplikacją
 Väljaspool rakendust
 Pozostałe
@@ -1276,6 +1294,8 @@ Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych mie
 Kui jõuad mõnda salvestatud kohta, tuletame sulle meelde ootel pakke. Aadressid jäävad ainult sellesse seadmesse.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Puuduta ja hoia avakuval tühja kohta.
+Przywróć
+Taasta
 Przywróć zakupy
 Taasta ostud
 Punkt odbioru
@@ -1406,6 +1426,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Tellimus pikeneb automaatselt. Saad selle App Store’is tühistada vähemalt 24 tundi enne pikenemist.
 Synchronizacja
 Sünkroonimine
+Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
+Sünkroonimine ei hõlma seansse ega API võtmeid.
 Synchronizacja wyłączona
 Sünkroonimine väljas
 Synchronizacja włączona
@@ -1438,6 +1460,8 @@ Szczytowe użycie pamięci
 Suurim mälukasutus
 Szukaj paczki, nadawcy, numeru
 Otsi pakki, saatjat, numbrit
+Szyfrowana kopia kont
+Kontode krüptitud varukoopia
 Słuchawki bezprzewodowe z redukcją szumów
 Mürasummutusega juhtmevabad kõrvaklapid
 Słuchawki z USA
@@ -1464,8 +1488,6 @@ Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
 See kood ei sisalda jälgimisnumbrit. Skanni mõni teine kood.
 Ten numer jest już dodany
 See number on juba lisatud
-Ten plik nie zawiera konfiguracji Multi Parcels.
-See fail ei sisalda Multi Parcelsi seadistust.
 Ten przewoźnik nie loguje kodem SMS
 See vedaja ei toeta SMS-koodiga sisselogimist
 Ten przewoźnik nie loguje się przez stronę
@@ -1522,8 +1544,6 @@ Udostępnij aplikację
 Jaga rakendust
 Udostępnij paczkę
 Jaga pakki
-Udostępnij plik konfiguracji
-Jaga seadistusfaili
 Udostępniona
 Jagatud
 Udostępniona paczka
@@ -1746,6 +1766,8 @@ Wysłane
 Saadetud
 Wyłącz blokadę Multi Parcels
 Lülita Multi Parcelsi lukk välja
+Wyłącz i usuń kopię
+Lülita välja ja kustuta koopia
 Wyłączona
 Väljas
 Wyłączone
@@ -1840,6 +1862,8 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Salvestatakse ainult meetod, aadress, vastuse kood ja aeg - ilma päiste, sisu ja tokeniteta. „WWW“ on vedaja veebileht, mis avati numbri järgi jälgimiseks.
 Zapisz
 Salvesta
+Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
+Salvesta võti väljaspool telefoni ja sisesta see uuesti. Ilma selleta võid kaotada juurdepääsu koopiale.
 Zapisz klucze
 Salvesta võtmed
 Zapisz kod QR
@@ -1976,8 +2000,6 @@ gru
 dets
 grudnia
 detsember
-iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
-iCloud hoiab numbreid, nende nimesid, seadeid, kontode loendit ja käsitsi lisatud pakke. Sisselogimistokenid ei lahku kunagi selle seadme võtmehoidjast - uues telefonis tuleb vedajate kontodele uuesti sisse logida.
 iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
 iOS jälgib piirkonda ka siis, kui rakendus on suletud. Piisab täpse asukoha lubamisest rakenduse kasutamise ajal. Soovi korral võid valida ka „Alati“.
 inny adres tokenów: %@

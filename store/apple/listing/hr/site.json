@@ -29,7 +29,7 @@
       "h": "Što ostaje na telefonu",
       "p": [
         "Uređaj pohranjuje telefonske brojeve, povijest paketa, postavke te nazive i koordinate spremljenih mjesta.",
-        "Podaci za prijavu na račune kod prijevoznika čuvaju se u privjesku ključeva sustava iOS i ne napuštaju ovaj uređaj."
+        "Sesije i API ključevi nalaze se u iOS privjesku ključeva. U iCloud i izvezene datoteke dodaju se šifrirani samo ako uključite šifriranu kopiju. Sačuvajte lozinku ili ključ za oporavak. Razvojni programer ne može otključati kopiju."
       ]
     },
     {

@@ -368,6 +368,8 @@ Edycja numeru
 Rediger nummer
 Ekran początkowy i ekran blokady
 Hjemmeskærm og låst skærm
+Eksport bez szyfrowania zawiera tylko konfigurację.
+Ukrypteret eksport indeholder kun indstillinger.
 Eksportuj konfigurację do pliku
 Eksporter konfiguration til fil
 Etykieta z terminem dostawy
@@ -408,6 +410,8 @@ Haptyka
 Haptik
 Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
 Adgangskoder og koder går direkte til transportøren. Appen gemmer kun et sessionstoken i nøgleringen på denne telefon. Pakker fra andre transportører tilføjer du med pakkenummer.
+Hasło
+Adgangskode
 Historia
 Historik
 Historia jest pusta.
@@ -488,6 +492,8 @@ Kilka numerów, jedna lista
 Flere numre, én liste
 Klucz API DHL został odrzucony
 API-nøglen fra DHL blev afvist
+Klucz odzyskiwania
+Gendannelsesnøgle
 Klucze API
 API-nøgler
 Klucze API — opcjonalnie
@@ -530,6 +536,8 @@ Kontakt i opinie
 Kontakt og feedback
 Konto przewoźnika
 Transportørkonto
+Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
+Systemkopien og eksporten omfatter sessioner og API-nøgler. Når du gemmer, erstattes den tidligere kopi.
 Kopia w pliku
 Sikkerhedskopi i fil
 Kopiuj
@@ -578,8 +586,6 @@ Lista paczek
 Pakkeliste
 Login i hasło konta Allegro
 Login og adgangskode til Allegro-kontoen
-Loginy i kody zostają tylko na Twoim telefonie
-Logins og koder bliver kun på din telefon
 Logo przewoźników
 Transportørlogoer
 Logowanie do %@ nie jest obsługiwane
@@ -608,6 +614,8 @@ Miejsce nadania
 Afsendt fra
 Miejsce przeznaczenia
 Destination
+Minimum 15 znaków, w tym 5 różnych.
+Mindst 15 tegn, heraf 5 forskellige.
 Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.
 Tiden til afhentning er udløbet, og pakkeboksen registrerer stadig rummet som åbent.
 Monitor
@@ -704,6 +712,8 @@ Nie masz teraz żadnej paczki w drodze.
 Du har ingen pakker på vej lige nu.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Du har ingen sendte pakker lige nu. Pakker, du sender fra dine konti, dukker op her af sig selv.
+Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.
+Kan ikke låse kopien op. Tjek adgangskoden eller nøglen og filen.
 Nie można otworzyć strony.
 Kunne ikke åbne siden.
 Nie można zapisać kodu dla tej paczki.
@@ -736,10 +746,10 @@ Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
 Din position kunne ikke bestemmes. Prøv igen, eller brug afhentningskoden.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Din position kunne ikke bestemmes. Prøv igen tættere på et vindue, eller indtast en adresse.
+Nie udało się zaktualizować kopii. Wyeksportuj plik.
+Kopien kunne ikke opdateres. Eksportér en fil.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
 Kunne ikke logge ind hos DHL. Tjek dit telefonnummer på mojdhl.pl, og prøv igen senere.
-Nie udało się zapisać pliku: %@
-Filen kunne ikke gemmes: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
 Adressen kunne ikke findes. Tjek din internetforbindelse, og prøv igen.
 Nie ustawiono
@@ -912,6 +922,10 @@ Odprawa celna zakończona
 Toldbehandling afsluttet
 Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.
 Intervallet i baggrunden er en anmodning til systemet: iOS bestemmer selv, hvornår appen vækkes. Det sker typisk et par gange om dagen og slet ikke, hvis du har tvunget appen til at slutte. Vil du tjekke oftere, kan du oprette en automatisering i appen Genveje med handlingen ”Opdater pakker”.
+Odtworzono kopię. Wygasłe sesje wymagają logowania.
+Kopien er gendannet. Log ind igen for udløbne sessioner.
+Odtworzyć zaszyfrowaną kopię?
+Gendan krypteret sikkerhedskopi?
 Odwrócona kolejność
 Omvendt rækkefølge
 Odśwież
@@ -1036,6 +1050,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Pakker fra dine transportørkonti dukker op af sig selv. Her kan du tilføje en pakke, der ikke findes på nogen af dine konti. Du kan også indsætte en besked med en pakke, som en anden har delt med dig.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Du kan dele en pakke med andre, med eller uden afhentningskode
+Passkey jest niedostępny. Użyj klucza odzyskiwania.
+Adgangsnøglen er ikke tilgængelig. Brug gendannelsesnøglen.
 Pierwsze logowanie?
 Logger du ind for første gang?
 Plakietka i liczniki paczek
@@ -1138,6 +1154,8 @@ Powiadomienie o każdej zmianie statusu
 Notifikation ved hver statusændring
 Powrót do oddziału
 Retur til depot
+Powtórz hasło
+Gentag adgangskode
 Poza aplikacją
 Uden for appen
 Pozostałe
@@ -1276,6 +1294,8 @@ Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych mie
 Vi minder dig om ventende pakker, når du ankommer til et af dine gemte steder. Adresserne gemmes kun på denne enhed.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Hold en finger på et tomt område på hjemmeskærmen.
+Przywróć
+Gendan
 Przywróć zakupy
 Gendan køb
 Punkt odbioru
@@ -1406,6 +1426,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Abonnementet fornyes automatisk. Du kan opsige det i App Store senest 24 timer før fornyelse.
 Synchronizacja
 Synkronisering
+Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
+Synkronisering omfatter ikke sessioner eller API-nøgler.
 Synchronizacja wyłączona
 Synkronisering slået fra
 Synchronizacja włączona
@@ -1438,6 +1460,8 @@ Szczytowe użycie pamięci
 Højeste hukommelsesforbrug
 Szukaj paczki, nadawcy, numeru
 Søg pakke, afsender, nummer
+Szyfrowana kopia kont
+Krypteret kontokopi
 Słuchawki bezprzewodowe z redukcją szumów
 Trådløse høretelefoner med støjreduktion
 Słuchawki z USA
@@ -1464,8 +1488,6 @@ Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
 Denne kode indeholder ikke et pakkenummer. Scan en anden kode.
 Ten numer jest już dodany
 Nummeret er allerede tilføjet
-Ten plik nie zawiera konfiguracji Multi Parcels.
-Filen indeholder ikke en Multi Parcels-konfiguration.
 Ten przewoźnik nie loguje kodem SMS
 Denne transportør bruger ikke login med SMS-kode
 Ten przewoźnik nie loguje się przez stronę
@@ -1522,8 +1544,6 @@ Udostępnij aplikację
 Del appen
 Udostępnij paczkę
 Del pakke
-Udostępnij plik konfiguracji
-Del konfigurationsfil
 Udostępniona
 Delt
 Udostępniona paczka
@@ -1746,6 +1766,8 @@ Wysłane
 Sendt
 Wyłącz blokadę Multi Parcels
 Slå låsen i Multi Parcels fra
+Wyłącz i usuń kopię
+Slå fra og slet kopien
 Wyłączona
 Fra
 Wyłączone
@@ -1840,6 +1862,8 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Kun metode, adresse, svarkode og tid gemmes, uden headere, indhold og tokens. ”WWW” er en transportørs hjemmeside, der er åbnet for at spore med pakkenummer.
 Zapisz
 Gem
+Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
+Gem nøglen uden for telefonen, og indtast den igen. Uden den kan du miste adgangen til kopien.
 Zapisz klucze
 Gem nøgler
 Zapisz kod QR
@@ -1976,8 +2000,6 @@ gru
 dec.
 grudnia
 december
-iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
-iCloud gemmer dine numre, aliasser, indstillinger, kontolisten og manuelt tilføjede pakker. Logintokens forlader aldrig nøgleringen på denne enhed, så på en ny telefon skal du logge ind hos transportørerne igen.
 iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
 iOS holder øje med området, selv når appen er lukket. Det er nok at give adgang til præcis lokalitet, når du bruger appen. Du kan også vælge ”Altid”.
 inny adres tokenów: %@

@@ -8,6 +8,13 @@ final class KeychainSecretStore: SecretStore, @unchecked Sendable {
 
     init(service: String) {
         self.service = service
+        // Upgrade existing items as well as future writes. They must not
+        // migrate through an OS backup outside the encrypted opt-in path.
+        let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
+                                    kSecAttrService as String: service,
+                                    kSecAttrSynchronizable as String: false]
+        let changes = [kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]
+        _ = SecItemUpdate(query as CFDictionary, changes as CFDictionary)
     }
 
     private func baseQuery(_ key: String) -> [String: Any] {
@@ -37,7 +44,7 @@ final class KeychainSecretStore: SecretStore, @unchecked Sendable {
         }
         var attributes: [String: Any] = [:]
         attributes[kSecValueData as String] = data
-        attributes[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
+        attributes[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
         let status = SecItemUpdate(query as CFDictionary, attributes as CFDictionary)
         if status == errSecItemNotFound {
             var item = query

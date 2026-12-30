@@ -29,7 +29,7 @@
       "h": "Čo zostáva v telefóne",
       "p": [
         "Telefónne čísla, história zásielok, nastavenia aj názvy a súradnice uložených miest sa ukladajú v zariadení.",
-        "Prihlasovacie údaje k účtom u dopravcov sú v kľúčenke iOS a toto zariadenie neopúšťajú."
+        "Relácie dopravcov a kľúče API sú v kľúčenke iOS. Do iCloudu a exportovaných súborov sa zašifrované pridajú len po zapnutí šifrovanej zálohy. Heslo alebo kľúč na obnovenie si uschovajte. Vývojár zálohu nedokáže odomknúť."
       ]
     },
     {

@@ -1,4 +1,2 @@
-- Zobacz, które paczki InPost czekają w jednej skrytce. Przy otwieraniu przypomnimy Ci, ile paczek wyjąć.
-- Wybierz zrzut ekranu z SMS-em od Pocztexu, a aplikacja dopisze kod odbioru do właściwej paczki.
-- Szczegóły paczki nie przesuwają się na boki. Możesz zadzwonić do kuriera lub napisać SMS. Poprawiliśmy polskie znaki, status nadania DPD i historię GLS.
-- W ustawieniach możesz polecić aplikację, zgłosić błąd, przeczytać politykę prywatności i podejrzeć wpisywane klucze.
+- Przenieś konta na nowy telefon za pomocą zaszyfrowanej kopii. Wybierz hasło, klucz odzyskiwania lub passkey.
+- Przy pierwszym uruchomieniu możesz odtworzyć wykrytą kopię lub wybrać plik.

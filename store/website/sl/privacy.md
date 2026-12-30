@@ -1,6 +1,6 @@
 # Multi Parcels - Pravilnik o zasebnosti
 
-Zadnja sprememba 2026-12-12
+Zadnja sprememba 2026-12-30
 
 ## Na kratko
 
@@ -10,7 +10,7 @@ Aplikacija nima lastnega strežnika ali oglasov. Razvijalec nima dostopa do vaš
 
 Naprava hrani telefonske številke, zgodovino paketov, nastavitve ter imena in koordinate shranjenih krajev.
 
-Prijavni podatki za račune pri prevoznikih so v verigi ključev sistema iOS in te naprave ne zapustijo.
+Seje in ključi API so v obesku za ključe iOS. V iCloud in izvožene datoteke se šifrirani vključijo le ob vklopu šifrirane kopije. Shrani geslo ali obnovitveni ključ. Razvijalec kopije ne more odkleniti.
 
 ## iCloud
 

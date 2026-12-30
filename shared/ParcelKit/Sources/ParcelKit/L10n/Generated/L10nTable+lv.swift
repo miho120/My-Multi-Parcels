@@ -368,6 +368,8 @@ Edycja numeru
 Numura rediģēšana
 Ekran początkowy i ekran blokady
 Sākuma ekrāns un bloķēšanas ekrāns
+Eksport bez szyfrowania zawiera tylko konfigurację.
+Nešifrētā eksportā ir tikai iestatījumi.
 Eksportuj konfigurację do pliku
 Eksportēt konfigurāciju failā
 Etykieta z terminem dostawy
@@ -408,6 +410,8 @@ Haptyka
 Haptika
 Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
 Paroles un kodi nonāk tieši pie pārvadātāja. Lietotne saglabā tikai sesijas marķieri šī tālruņa atslēgu ķēdē. Citu pārvadātāju pakas var pievienot pēc sūtījuma numura.
+Hasło
+Parole
 Historia
 Vēsture
 Historia jest pusta.
@@ -488,6 +492,8 @@ Kilka numerów, jedna lista
 Vairāki numuri, viens saraksts
 Klucz API DHL został odrzucony
 DHL API atslēga tika noraidīta
+Klucz odzyskiwania
+Atkopšanas atslēga
 Klucze API
 API atslēgas
 Klucze API — opcjonalnie
@@ -530,6 +536,8 @@ Kontakt i opinie
 Saziņa un atsauksmes
 Konto przewoźnika
 Pārvadātāja konts
+Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
+Sistēmas kopijā un eksportā būs sesijas un API atslēgas. Saglabājot tiks aizstāta iepriekšējā kopija.
 Kopia w pliku
 Dublējums failā
 Kopiuj
@@ -578,8 +586,6 @@ Lista paczek
 Paku saraksts
 Login i hasło konta Allegro
 Allegro konta lietotājvārds un parole
-Loginy i kody zostają tylko na Twoim telefonie
-Pierakstīšanās dati un kodi paliek tikai jūsu tālrunī
 Logo przewoźników
 Pārvadātāju logotipi
 Logowanie do %@ nie jest obsługiwane
@@ -608,6 +614,8 @@ Miejsce nadania
 Nosūtīšanas vieta
 Miejsce przeznaczenia
 Galamērķis
+Minimum 15 znaków, w tym 5 różnych.
+Vismaz 15 rakstzīmes, no tām 5 dažādas.
 Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.
 Saņemšanas laiks ir beidzies, bet pakomāts joprojām redz atvērtu nodalījumu.
 Monitor
@@ -704,6 +712,8 @@ Nie masz teraz żadnej paczki w drodze.
 Pašlaik jums nav nevienas pakas ceļā.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Pašlaik jums nav nevienas nosūtītas pakas. No jūsu kontiem nosūtītās pakas šeit parādīsies pašas.
+Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.
+Kopiju nevar atbloķēt. Pārbaudi paroli vai atslēgu un failu.
 Nie można otworzyć strony.
 Neizdevās atvērt lapu.
 Nie można zapisać kodu dla tej paczki.
@@ -736,10 +746,10 @@ Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
 Neizdevās noteikt jūsu atrašanās vietu. Mēģiniet vēlreiz vai izmantojiet saņemšanas kodu.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Neizdevās noteikt pozīciju. Mēģiniet vēlreiz tuvāk logam vai ievadiet adresi.
+Nie udało się zaktualizować kopii. Wyeksportuj plik.
+Kopiju neizdevās atjaunināt. Eksportē failu.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
 Neizdevās pieteikties DHL kontā. Pārbaudiet savu tālruņa numuru vietnē mojdhl.pl un vēlāk mēģiniet vēlreiz.
-Nie udało się zapisać pliku: %@
-Neizdevās saglabāt failu: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
 Neizdevās atrast adresi. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz.
 Nie ustawiono
@@ -912,6 +922,10 @@ Odprawa celna zakończona
 Muitošana pabeigta
 Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.
 Intervāls fonā ir lūgums sistēmai: iOS pati izlemj, kad pamodināt lietotni, parasti dažas reizes dienā, bet pēc lietotnes piespiedu aizvēršanas nemaz. Biežāku pārbaudi nodrošinās automatizācija lietotnē Shortcuts ar darbību „Atsvaidzināt pakas”.
+Odtworzono kopię. Wygasłe sesje wymagają logowania.
+Kopija atjaunota. Ja sesija beigusies, piesakies vēlreiz.
+Odtworzyć zaszyfrowaną kopię?
+Atjaunot šifrēto kopiju?
 Odwrócona kolejność
 Apgriezta secība
 Odśwież
@@ -1036,6 +1050,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Pakas no pārvadātāju kontiem parādās pašas. Šeit varat pievienot sūtījumu, kura nav nevienā jūsu kontā. Varat arī ielīmēt ziņu ar paku, ko kopīgojis kāds cits.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Paku varat ar kādu kopīgot: ar saņemšanas kodu vai bez tā
+Passkey jest niedostępny. Użyj klucza odzyskiwania.
+Piekļuves atslēga nav pieejama. Izmanto atkopšanas atslēgu.
 Pierwsze logowanie?
 Pierakstāties pirmo reizi?
 Plakietka i liczniki paczek
@@ -1138,6 +1154,8 @@ Powiadomienie o każdej zmianie statusu
 Paziņojums par katru statusa maiņu
 Powrót do oddziału
 Atgriežas terminālī
+Powtórz hasło
+Atkārto paroli
 Poza aplikacją
 Ārpus lietotnes
 Pozostałe
@@ -1276,6 +1294,8 @@ Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych mie
 Kad ieradīsieties kādā no saglabātajām vietām, atgādināsim par gaidošajām pakām. Adreses paliek tikai šajā ierīcē.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Pieskarieties tukšai vietai sākuma ekrānā un turiet.
+Przywróć
+Atjaunot
 Przywróć zakupy
 Atjaunot pirkumus
 Punkt odbioru
@@ -1406,6 +1426,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Abonements tiek atjaunots automātiski. Varat to atcelt veikalā App Store vismaz 24 stundas pirms atjaunošanas.
 Synchronizacja
 Sinhronizācija
+Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
+Sinhronizācijā netiek iekļautas sesijas vai API atslēgas.
 Synchronizacja wyłączona
 Sinhronizācija izslēgta
 Synchronizacja włączona
@@ -1438,6 +1460,8 @@ Szczytowe użycie pamięci
 Maksimālais atmiņas lietojums
 Szukaj paczki, nadawcy, numeru
 Meklēt paku, sūtītāju, numuru
+Szyfrowana kopia kont
+Šifrēta kontu kopija
 Słuchawki bezprzewodowe z redukcją szumów
 Bezvadu austiņas ar trokšņu slāpēšanu
 Słuchawki z USA
@@ -1464,8 +1488,6 @@ Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
 Šajā kodā nav sūtījuma numura. Skenējiet citu kodu.
 Ten numer jest już dodany
 Šis numurs jau ir pievienots
-Ten plik nie zawiera konfiguracji Multi Parcels.
-Šajā failā nav Multi Parcels konfigurācijas.
 Ten przewoźnik nie loguje kodem SMS
 Šis pārvadātājs neatbalsta pierakstīšanos ar SMS kodu
 Ten przewoźnik nie loguje się przez stronę
@@ -1522,8 +1544,6 @@ Udostępnij aplikację
 Kopīgot lietotni
 Udostępnij paczkę
 Kopīgot paku
-Udostępnij plik konfiguracji
-Kopīgot konfigurācijas failu
 Udostępniona
 Kopīgota
 Udostępniona paczka
@@ -1746,6 +1766,8 @@ Wysłane
 Nosūtītās
 Wyłącz blokadę Multi Parcels
 Izslēgt Multi Parcels bloķēšanu
+Wyłącz i usuń kopię
+Izslēgt un dzēst kopiju
 Wyłączona
 Izslēgta
 Wyłączone
@@ -1840,6 +1862,8 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Tiek saglabāta tikai metode, adrese, atbildes kods un laiks, bez galvenēm, satura un marķieriem. „WWW” ir pārvadātāja vietne, kas atvērta izsekošanai pēc numura.
 Zapisz
 Saglabāt
+Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
+Saglabā atslēgu ārpus tālruņa un ievadi to vēlreiz. Bez tās vari zaudēt piekļuvi kopijai.
 Zapisz klucze
 Saglabāt atslēgas
 Zapisz kod QR
@@ -1976,8 +2000,6 @@ gru
 dec.
 grudnia
 decembris
-iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
-iCloud glabā numurus, nosaukumus, iestatījumus, kontu sarakstu un manuāli pievienotās pakas. Pierakstīšanās marķieri nekad neatstāj šīs ierīces atslēgu ķēdi, tāpēc jaunā tālrunī pie pārvadātājiem būs jāpierakstās vēlreiz.
 iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
 iOS uzrauga apkārtni arī tad, kad lietotne ir aizvērta. Pietiek ar piekļuvi precīzai atrašanās vietai lietotnes izmantošanas laikā. Ja vēlies, vari izvēlēties arī “Vienmēr”.
 inny adres tokenów: %@

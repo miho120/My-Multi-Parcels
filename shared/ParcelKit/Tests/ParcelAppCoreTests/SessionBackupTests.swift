@@ -86,6 +86,19 @@ import ParcelKit
         for (text, secret) in fixtures {
             #expect(try BackupCipher.open(Data(text.utf8), input: secret) == payload)
         }
+        let protected = Data(#""MPB1.AwABAgMEBQYHCAkKCwwNDg8ABHRlc3QAAQIDBAUGBwgJCgvRn2YBxvIaeVKmLGkvodJdceGHQOsOksPdywOoHrzMb46GW5aNn+o3u4r7qtclQWcBAgMEBQYHCAkKCwy4OBav8T6A+gmNrW0jt9UhNyHw6SE88dmmN5S4NQ==""#.utf8)
+        let request = try BackupCipher.passkeyRequest(protected)
+        let recovery = String(repeating: "0123456789ABCDEF", count: 4)
+        #expect(request.id == Data("test".utf8))
+        #expect(try BackupCipher.open(protected, prf: Data(0..<32)) == payload)
+        #expect(try BackupCipher.open(protected, input: recovery) == payload)
+        #expect(throws: (any Error).self) { try BackupCipher.open(protected, prf: Data(repeating: 1, count: 32)) }
+        let base = try BackupCipher(mode: .recovery, input: recovery, salt: Data(0..<16))
+        #expect(request.salt == base.prfSalt)
+        let attached = try base.addingPasskey(id: request.id, prf: Data(0..<32))
+        let second = try BackupCipher(localKey: attached.localKey).seal(payload)
+        #expect(try BackupCipher.open(second, input: recovery) == payload)
+        #expect(try BackupCipher.open(second, prf: Data(0..<32)) == payload)
         let cipher = try BackupCipher(mode: .password, input: password)
         let file = try cipher.seal(payload)
         #expect(try BackupCipher(localKey: cipher.localKey).seal(payload) != file)

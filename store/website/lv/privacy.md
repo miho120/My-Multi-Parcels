@@ -1,6 +1,6 @@
 # Multi Parcels - Privātuma politika
 
-Pēdējās izmaiņas 2026-12-12
+Pēdējās izmaiņas 2026-12-30
 
 ## Īsumā
 
@@ -10,7 +10,7 @@ Lietotnei nav sava servera vai reklāmu. Izstrādātājs nevar piekļūt jūsu p
 
 Ierīcē tiek glabāti tālruņa numuri, paku vēsture, iestatījumi, saglabāto vietu nosaukumi un koordinātas.
 
-Pārvadātāju kontu pierakstīšanās dati atrodas iOS atslēgu ķēdē un šo ierīci nepamet.
+Sesijas un API atslēgas glabājas iOS atslēgu saišķī. Tikai tad, ja ieslēdz šifrētu kopiju, tās šifrētā veidā nonāk iCloud un eksporta failos. Glabā paroli vai atkopšanas atslēgu. Izstrādātājs nevar atbloķēt kopiju.
 
 ## iCloud
 

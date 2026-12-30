@@ -29,7 +29,7 @@
       "h": "What stays on your phone",
       "p": [
         "Your device stores phone numbers, parcel history, settings and the names and coordinates of saved places.",
-        "Logins to carrier accounts are kept in the iOS keychain and never leave this device."
+        "Carrier sessions and API keys are stored in the iOS keychain. Only if you enable encrypted backups are they included in iCloud and exported files in encrypted form. Save your recovery key or passphrase. The developer cannot unlock your backup."
       ]
     },
     {

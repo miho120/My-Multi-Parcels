@@ -1,13 +1,21 @@
 name: Google Play · testy i karta aplikacji
 on:
   workflow_call:
+    inputs:
+      internal:
+        type: boolean
+        default: false
   workflow_dispatch:
     inputs:
       mode:
         description: 'draft = AAB i karta, listing = karta, listing-text = tylko teksty PL i EN, internal = testy wewnętrzne, tracks = sprawdź ścieżki, promote-draft = szkic testów, promote = wydaj testerom, catalog = Pro, prices = ceny, status = porównaj, safety = zapisz Bezpieczeństwo danych'
         type: choice
-        options: [draft, listing, listing-text, internal, tracks, promote-draft, promote, catalog, prices, status, safety]
+        options: [draft, listing, listing-text, internal, tracks, promote-draft, promote, catalog, prices, status, safety, passkeys]
         default: draft
+      version_code:
+        description: 'Tylko passkeys. Kod wersji obecnej w Google Play'
+        type: string
+        required: false
       run_id:
         description: 'Numer uruchomienia android.yml z main (ostatni człon URL). Pomijamy dla listing-text, catalog, prices i safety.'
         type: string
@@ -39,14 +47,55 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && inputs.mode == 'passkeys'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Google Play Developer API
+        id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: ${{ vars.PLAY_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.PLAY_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Publiczne odciski certyfikatów APK podpisanych w Google Play
+        env:
+          PLAY_TOKEN: ${{ steps.auth.outputs.access_token }}
+          VERSION_CODE: ${{ inputs.version_code || '119' }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, re, urllib.request
+          code = int(os.environ["VERSION_CODE"])
+          url = f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/pl.homelabs.multiparcels/generatedApks/{code}"
+          request = urllib.request.Request(url, headers={"Authorization": "Bearer " + os.environ["PLAY_TOKEN"]})
+          with urllib.request.urlopen(request, timeout=30) as response:
+              entries = json.load(response)["generatedApks"]
+          if not entries:
+              raise SystemExit("Google Play nie zwróciło certyfikatu.")
+          for entry in entries:
+              value = entry["certificateSha256Hash"]
+              if re.fullmatch(r"[a-fA-F0-9]{64}", value.replace(":", "")):
+                  digest = bytes.fromhex(value.replace(":", ""))
+              else:
+                  digest = base64.b64decode(value + "=" * (-len(value) % 4), altchars=b"-_", validate=True)
+              if len(digest) != 32:
+                  raise SystemExit("Nieprawidłowy odcisk.")
+              print("APK signing certificate SHA-256", digest.hex(":").upper())
+          PY
+
   publish:
     if: >-
       github.ref == 'refs/heads/main' &&
+      inputs.mode != 'passkeys' &&
       (github.event_name != 'schedule' || vars.GOOGLE_PLAY_PRICES == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      MODE: ${{ github.event_name == 'schedule' && 'prices' || inputs.mode || (vars.GOOGLE_PLAY_AUTO_TEST == 'true' && 'internal') || 'draft' }}
+      MODE: ${{ github.event_name == 'schedule' && 'prices' || inputs.mode || (inputs.internal && 'internal') || (vars.GOOGLE_PLAY_AUTO_TEST == 'true' && 'internal') || 'draft' }}
       SOURCE_RUN: ${{ inputs.run_id || github.run_id }}
       TARGET_TRACK: ${{ inputs.target_track }}
     steps:

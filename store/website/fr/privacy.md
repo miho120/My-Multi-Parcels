@@ -1,6 +1,6 @@
 # Multi Parcels - Politique de confidentialité
 
-Dernière mise à jour 2026-12-12
+Dernière mise à jour 2026-12-30
 
 ## En bref
 
@@ -10,7 +10,7 @@ L’app n’a ni serveur propre ni publicité. Le développeur n’a pas accès 
 
 Les numéros de téléphone, l’historique des colis, les réglages ainsi que les noms et coordonnées des lieux enregistrés sont stockés sur votre appareil.
 
-Les identifiants de vos comptes transporteurs sont conservés dans le trousseau iOS et ne quittent pas cet appareil.
+Les sessions et clés API sont dans le trousseau iOS. Elles sont incluses sous forme chiffrée dans iCloud et les fichiers exportés uniquement si vous activez la sauvegarde chiffrée. Conservez votre mot de passe ou clé de secours. Le développeur ne peut pas déverrouiller la sauvegarde.
 
 ## iCloud
 

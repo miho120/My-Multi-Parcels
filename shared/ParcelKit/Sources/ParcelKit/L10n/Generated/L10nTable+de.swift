@@ -368,6 +368,8 @@ Edycja numeru
 Nummer bearbeiten
 Ekran początkowy i ekran blokady
 Home- und Sperrbildschirm
+Eksport bez szyfrowania zawiera tylko konfigurację.
+Ein unverschlüsselter Export enthält nur die Konfiguration.
 Eksportuj konfigurację do pliku
 Konfiguration in Datei exportieren
 Etykieta z terminem dostawy
@@ -408,6 +410,8 @@ Haptyka
 Haptik
 Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
 Passwörter und Codes gehen direkt an den Paketdienst. Die App speichert nur das Sitzungstoken, und zwar im Schlüsselbund dieses Geräts. Pakete anderer Paketdienste fügst du per Sendungsnummer hinzu.
+Hasło
+Passwort
 Historia
 Verlauf
 Historia jest pusta.
@@ -488,6 +492,8 @@ Kilka numerów, jedna lista
 Mehrere Nummern, eine Liste
 Klucz API DHL został odrzucony
 Der DHL-API-Schlüssel wurde abgelehnt
+Klucz odzyskiwania
+Wiederherstellungsschlüssel
 Klucze API
 API-Schlüssel
 Klucze API — opcjonalnie
@@ -530,6 +536,8 @@ Kontakt i opinie
 Kontakt und Feedback
 Konto przewoźnika
 Paketdienst-Konto
+Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
+Systemsicherungen und Exporte enthalten Sitzungen und API-Schlüssel. Speichern ersetzt die bisherige Sicherung.
 Kopia w pliku
 Sicherung als Datei
 Kopiuj
@@ -578,8 +586,6 @@ Lista paczek
 Paketliste
 Login i hasło konta Allegro
 Login und Passwort des Allegro-Kontos
-Loginy i kody zostają tylko na Twoim telefonie
-Zugangsdaten und Codes bleiben nur auf deinem Gerät
 Logo przewoźników
 Paketdienst-Logos
 Logowanie do %@ nie jest obsługiwane
@@ -608,6 +614,8 @@ Miejsce nadania
 Absendeort
 Miejsce przeznaczenia
 Zielort
+Minimum 15 znaków, w tym 5 różnych.
+Mindestens 15 Zeichen, davon 5 verschiedene.
 Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.
 Die Zeit für die Abholung ist um, aber der Automat meldet das Fach noch als offen.
 Monitor
@@ -704,6 +712,8 @@ Nie masz teraz żadnej paczki w drodze.
 Du hast gerade kein Paket unterwegs.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Du hast gerade kein ausgehendes Paket. Pakete, die du über deine Konten versendest, erscheinen hier automatisch.
+Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.
+Sicherung gesperrt. Prüfe Passwort oder Schlüssel und Datei.
 Nie można otworzyć strony.
 Die Seite konnte nicht geöffnet werden.
 Nie można zapisać kodu dla tej paczki.
@@ -736,10 +746,10 @@ Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
 Dein Standort konnte nicht bestimmt werden. Versuche es erneut oder nutze den Abholcode.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Der Standort konnte nicht bestimmt werden. Versuche es näher am Fenster erneut oder gib die Adresse ein.
+Nie udało się zaktualizować kopii. Wyeksportuj plik.
+Sicherung fehlgeschlagen. Exportiere eine Datei.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
 Anmeldung bei DHL fehlgeschlagen. Prüfe deine Telefonnummer auf mojdhl.pl und versuche es später erneut.
-Nie udało się zapisać pliku: %@
-Die Datei konnte nicht gespeichert werden: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
 Die Adresse konnte nicht gesucht werden. Prüfe deine Internetverbindung und versuche es erneut.
 Nie ustawiono
@@ -912,6 +922,10 @@ Odprawa celna zakończona
 Zollabfertigung abgeschlossen
 Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.
 Das Intervall im Hintergrund ist nur eine Bitte an das System: iOS entscheidet selbst, wann es die App weckt, meist ein paar Mal am Tag und nach dem erzwungenen Beenden der App gar nicht. Häufiger geht es mit einer Automation in der App „Kurzbefehle“ und der Aktion „Pakete aktualisieren“.
+Odtworzono kopię. Wygasłe sesje wymagają logowania.
+Sicherung wiederhergestellt. Melde dich für abgelaufene Sitzungen erneut an.
+Odtworzyć zaszyfrowaną kopię?
+Verschlüsselte Sicherung wiederherstellen?
 Odwrócona kolejność
 Umgekehrte Reihenfolge
 Odśwież
@@ -1036,6 +1050,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Pakete aus deinen Paketdienst-Konten erscheinen automatisch. Hier fügst du eine Sendung hinzu, die in keinem deiner Konten ist. Du kannst auch eine Nachricht mit einem Paket einfügen, das jemand mit dir geteilt hat.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Pakete kannst du mit anderen teilen, mit oder ohne Abholcode
+Passkey jest niedostępny. Użyj klucza odzyskiwania.
+Passkey nicht verfügbar. Verwende den Wiederherstellungsschlüssel.
 Pierwsze logowanie?
 Erste Anmeldung?
 Plakietka i liczniki paczek
@@ -1138,6 +1154,8 @@ Powiadomienie o każdej zmianie statusu
 Mitteilung bei jeder Statusänderung
 Powrót do oddziału
 Zurück ins Depot
+Powtórz hasło
+Passwort wiederholen
 Poza aplikacją
 Außerhalb der App
 Pozostałe
@@ -1276,6 +1294,8 @@ Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych mie
 Wenn du einen gespeicherten Ort erreichst, erinnern wir dich an wartende Pakete. Die Adressen bleiben nur auf diesem Gerät.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Halte eine leere Stelle auf dem Home-Bildschirm gedrückt.
+Przywróć
+Wiederherstellen
 Przywróć zakupy
 Käufe wiederherstellen
 Punkt odbioru
@@ -1406,6 +1426,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Dein Abo verlängert sich automatisch. Du kannst es im App Store mindestens 24 Stunden vor der Verlängerung kündigen.
 Synchronizacja
 Synchronisierung
+Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
+Die Synchronisierung umfasst keine Sitzungen oder API-Schlüssel.
 Synchronizacja wyłączona
 Synchronisierung aus
 Synchronizacja włączona
@@ -1438,6 +1460,8 @@ Szczytowe użycie pamięci
 Maximaler Speicherbedarf
 Szukaj paczki, nadawcy, numeru
 Paket, Absender, Nummer suchen
+Szyfrowana kopia kont
+Verschlüsselte Kontosicherung
 Słuchawki bezprzewodowe z redukcją szumów
 Kabellose Kopfhörer mit Geräuschunterdrückung
 Słuchawki z USA
@@ -1464,8 +1488,6 @@ Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
 Dieser Code enthält keine Sendungsnummer. Scanne einen anderen Code.
 Ten numer jest już dodany
 Diese Nummer ist schon hinzugefügt
-Ten plik nie zawiera konfiguracji Multi Parcels.
-Diese Datei enthält keine Konfiguration von Multi Parcels.
 Ten przewoźnik nie loguje kodem SMS
 Dieser Paketdienst bietet keine Anmeldung per SMS-Code
 Ten przewoźnik nie loguje się przez stronę
@@ -1522,8 +1544,6 @@ Udostępnij aplikację
 App teilen
 Udostępnij paczkę
 Paket teilen
-Udostępnij plik konfiguracji
-Konfigurationsdatei teilen
 Udostępniona
 Geteilt
 Udostępniona paczka
@@ -1746,6 +1766,8 @@ Wysłane
 Ausgehend
 Wyłącz blokadę Multi Parcels
 Sperre für Multi Parcels deaktivieren
+Wyłącz i usuń kopię
+Deaktivieren und Sicherung löschen
 Wyłączona
 Aus
 Wyłączone
@@ -1840,6 +1862,8 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Gespeichert werden nur Methode, Adresse, Antwortcode und Zeit, ohne Header, Inhalte und Tokens. „WWW“ ist die Seite des Paketdienstes, die für das Tracking per Sendungsnummer geöffnet wird.
 Zapisz
 Speichern
+Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
+Sichere den Schlüssel außerhalb deines Handys und gib ihn erneut ein. Ohne ihn kannst du den Zugriff verlieren.
 Zapisz klucze
 Schlüssel speichern
 Zapisz kod QR
@@ -1976,8 +2000,6 @@ gru
 Dez.
 grudnia
 Dezember
-iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
-iCloud speichert Nummern, Namen, Einstellungen, die Kontenliste und manuell hinzugefügte Pakete. Anmeldetokens verlassen nie den Schlüsselbund dieses Geräts. Auf einem neuen Gerät meldest du dich bei den Paketdiensten erneut an.
 iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
 iOS überwacht die Umgebung auch bei geschlossener App. Der Zugriff auf den genauen Standort beim Verwenden der App reicht aus. Du kannst auch „Immer“ wählen.
 inny adres tokenów: %@

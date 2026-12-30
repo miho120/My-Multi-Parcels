@@ -29,7 +29,7 @@
       "h": "Det bliver på telefonen",
       "p": [
         "Enheden gemmer telefonnumre, pakkehistorik, indstillinger samt navne og koordinater på gemte steder.",
-        "Logins til transportørkonti ligger i nøgleringen i iOS og forlader ikke denne enhed."
+        "Sessioner og API-nøgler ligger i iOS-nøgleringen. Kun med krypteret sikkerhedskopiering medtages de krypteret i iCloud og eksporterede filer. Gem adgangskoden eller gendannelsesnøglen. Udvikleren kan ikke låse kopien op."
       ]
     },
     {

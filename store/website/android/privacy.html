@@ -15,7 +15,7 @@
   <main>
     <article class="text" id="pl">
       <h1>Polityka prywatności</h1>
-      <p>Multi Parcels na Androida · Home Labs · 13 grudnia 2026</p>
+      <p>Multi Parcels na Androida · Home Labs · 30 grudnia 2026</p>
       <p>Aplikacja łączy się bezpośrednio z usługami, z których korzystasz. Home Labs nie prowadzi serwera z danymi przesyłek i nie wyświetla reklam. Pytania o dane osobowe możesz wysłać do Home Labs na adres <a href="mailto:hello@home-labs.pl">hello@home-labs.pl</a>.</p>
       <h2>Przesyłki i logowanie</h2>
       <p>Na urządzeniu zapisujemy numery telefonów, nazwy, historię paczek, ustawienia, zapisane miejsca i dane sesji. Kluczem szyfrowania w pamięci aplikacji zarządza Android Keystore. Strony logowania przewoźników mogą zapisywać pliki cookie w przeglądarce aplikacji.</p>
@@ -29,6 +29,8 @@
       <p>Powiadomienia i widżety mogą pokazywać informacje o paczkach osobom widzącym ekran. Widocznością powiadomień na ekranie blokady zarządzasz w ustawieniach systemowych.</p>
       <h2>Udostępnianie</h2>
       <p>Jeśli udostępnisz przesyłkę lub wyeksportujesz dane, wybrana aplikacja albo odbiorca otrzyma ich kopię. Sprawdź, czy wysyłasz też numer telefonu lub kod odbioru. Osoba, która zna kod, może odebrać paczkę. Eksportowane pliki przechowuj w bezpiecznym miejscu.</p>
+      <h2>Szyfrowana kopia kont</h2>
+      <p>Domyślnie eksport nie zawiera sesji ani kluczy API. Po włączeniu szyfrowania aplikacja uwzględnia je w zaszyfrowanym eksporcie oraz w osobnym zaszyfrowanym pliku objętym kopią systemową Androida i przenoszeniem na nowe urządzenie. O wykonaniu kopii decydują ustawienia systemu. Klucz lokalny pozostaje na telefonie. Home Labs nie może odblokować kopii. Zachowaj hasło lub klucz odzyskiwania. Pliki wyeksportowane wcześniej i kopie zapisane u dostawcy usuwa się osobno.</p>
       <h2>Opcjonalna synchronizacja przez plik</h2>
       <p>Po wybraniu pliku w systemowym oknie Androida i potwierdzeniu zgody aplikacja otrzymuje dostęp do odczytu i zapisu tego dokumentu. Przy otwieraniu aplikacji, w trakcie włączonego odświeżania w tle oraz po wybraniu „Synchronizuj teraz” Multi Parcels scala ustawienia z pliku i urządzenia. Możesz wybrać pamięć lokalną albo własną usługę w chmurze, np. Dysk Google. Dostawca chmury przechowuje dokument na zasadach swojej usługi.</p>
       <p><strong>Aplikacja zapisuje ten plik jako niezaszyfrowany tekst JSON.</strong> Zawiera numery telefonów i ich nazwy, identyfikatory kont przewoźników i loginy, ręcznie dodane numery przesyłek, ewentualny numer nadawcy udostępnionej paczki, własne nazwy przesyłek i ustawienia. Jeśli zmienisz nazwę, widoczność lub powiadomienia dla konkretnej przesyłki, jej numer również trafi do pliku jako część identyfikatora. Plik nie zawiera haseł, danych sesji, kluczy API, kodów odbioru ani zapisanych miejsc. Każdy, kto ma dostęp do dokumentu, może odczytać jego treść. Wybierz prywatny plik i zaufanego dostawcę.</p>
@@ -45,7 +47,7 @@
     </article>
     <article class="text" id="en" lang="en">
       <h1>Privacy policy</h1>
-      <p>Multi Parcels for Android · Home Labs · December 13, 2026</p>
+      <p>Multi Parcels for Android · Home Labs · December 30, 2026</p>
       <p>The app connects directly to the services you use. Home Labs does not operate a server storing your shipments or display advertising. Contact Home Labs at <a href="mailto:hello@home-labs.pl">hello@home-labs.pl</a> with privacy questions.</p>
       <h2>Parcels and sign-in</h2>
       <p>The app stores phone numbers, names, parcel history, settings, saved places and session information on your device. Android Keystore manages the encryption key for app storage. Carrier websites may set cookies in the app’s browser.</p>
@@ -59,6 +61,8 @@
       <p>Notifications and widgets may show parcel information to anyone who can see your screen. Android settings let you control lock screen notifications.</p>
       <h2>Sharing</h2>
       <p>Sharing a parcel or exporting data sends a copy to the app or recipient you select. Check whether you’re sharing a phone number or pickup code as well. Anyone with the code may be able to collect the parcel. Store exported files securely.</p>
+      <h2>Encrypted account backup</h2>
+      <p>Exports exclude sessions and API keys by default. When you enable encryption, the app includes them in encrypted exports and a separate encrypted file eligible for Android backup and device transfer. Your system settings determine when backups run. The local key stays on your device. Home Labs cannot unlock your backup. Keep your passphrase or recovery key safe. Delete older exports and copies kept by your provider separately.</p>
       <h2>Optional configuration sync</h2>
       <p>When you choose a file in the Android document picker and confirm access, the app can read and write that document. Multi Parcels merges file and device settings when you open the app, during scheduled background refresh if enabled, and when you choose “Sync now”. You can select local storage or a cloud provider such as Google Drive. Cloud storage is subject to that provider’s terms.</p>
       <p><strong>The app writes this file as unencrypted JSON text.</strong> It contains phone numbers and aliases, carrier account identifiers and login names, manually added tracking numbers, the sender’s phone number if included in a shared parcel, custom parcel names and settings. When you rename a parcel, hide it or change its notifications, the parcel identifier in the file also includes its tracking number. It excludes passwords, session data, API keys, pickup codes and saved places. Anyone with access to the document can read it. Use private storage and a provider you trust.</p>

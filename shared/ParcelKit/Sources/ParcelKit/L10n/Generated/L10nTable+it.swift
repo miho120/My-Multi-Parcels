@@ -368,6 +368,8 @@ Edycja numeru
 Modifica numero
 Ekran początkowy i ekran blokady
 Schermata Home e schermata di blocco
+Eksport bez szyfrowania zawiera tylko konfigurację.
+L’esportazione non cifrata contiene solo la configurazione.
 Eksportuj konfigurację do pliku
 Esporta configurazione su file
 Etykieta z terminem dostawy
@@ -408,6 +410,8 @@ Haptyka
 Feedback aptico
 Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
 Password e codici vanno direttamente al corriere. L’app salva solo il token di sessione, nel portachiavi di questo telefono. I pacchi di altri corrieri puoi aggiungerli con il numero di tracciamento.
+Hasło
+Password
 Historia
 Cronologia
 Historia jest pusta.
@@ -488,6 +492,8 @@ Kilka numerów, jedna lista
 Più numeri, un solo elenco
 Klucz API DHL został odrzucony
 La chiave API DHL è stata rifiutata
+Klucz odzyskiwania
+Chiave di recupero
 Klucze API
 Chiavi API
 Klucze API — opcjonalnie
@@ -530,6 +536,8 @@ Kontakt i opinie
 Contatti e suggerimenti
 Konto przewoźnika
 Account del corriere
+Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
+Il backup di sistema e l’esportazione includeranno sessioni e chiavi API. Il salvataggio sostituisce il backup precedente.
 Kopia w pliku
 Backup su file
 Kopiuj
@@ -578,8 +586,6 @@ Lista paczek
 Elenco pacchi
 Login i hasło konta Allegro
 Nome utente e password Allegro
-Loginy i kody zostają tylko na Twoim telefonie
-Credenziali e codici restano solo sul tuo telefono
 Logo przewoźników
 Loghi dei corrieri
 Logowanie do %@ nie jest obsługiwane
@@ -608,6 +614,8 @@ Miejsce nadania
 Origine
 Miejsce przeznaczenia
 Destinazione
+Minimum 15 znaków, w tym 5 różnych.
+Almeno 15 caratteri, di cui 5 diversi.
 Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.
 Il tempo per il ritiro è scaduto e per il locker lo scomparto è ancora aperto.
 Monitor
@@ -704,6 +712,8 @@ Nie masz teraz żadnej paczki w drodze.
 Al momento non hai pacchi in transito.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Al momento non hai pacchi spediti. I pacchi spediti dai tuoi account compariranno qui da soli.
+Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.
+Impossibile sbloccare il backup. Verifica la password o la chiave e il file.
 Nie można otworzyć strony.
 Impossibile aprire la pagina.
 Nie można zapisać kodu dla tej paczki.
@@ -736,10 +746,10 @@ Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
 Impossibile determinare la tua posizione. Riprova o usa il codice di ritiro.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Impossibile determinare la posizione. Riprova più vicino a una finestra oppure inserisci l’indirizzo.
+Nie udało się zaktualizować kopii. Wyeksportuj plik.
+Aggiornamento del backup non riuscito. Esporta un file.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
 Impossibile accedere a DHL. Controlla il tuo numero di telefono su mojdhl.pl e riprova più tardi.
-Nie udało się zapisać pliku: %@
-Impossibile salvare il file: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
 Impossibile trovare l’indirizzo. Controlla la connessione a internet e riprova.
 Nie ustawiono
@@ -912,6 +922,10 @@ Odprawa celna zakończona
 Sdoganamento completato
 Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.
 L’intervallo in background è una richiesta al sistema: è iOS a decidere quando riattivare l’app, di solito qualche volta al giorno e mai dopo una chiusura forzata. Per controlli più frequenti, crea un’automazione nell’app Comandi Rapidi con l’azione “Aggiorna pacchi”.
+Odtworzono kopię. Wygasłe sesje wymagają logowania.
+Backup ripristinato. Accedi di nuovo per le sessioni scadute.
+Odtworzyć zaszyfrowaną kopię?
+Ripristinare il backup cifrato?
 Odwrócona kolejność
 Ordine inverso
 Odśwież
@@ -1036,6 +1050,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 I pacchi degli account dei corrieri compaiono da soli. Qui aggiungi una spedizione che non è in nessuno dei tuoi account. Puoi anche incollare il messaggio di un pacco condiviso da un’altra persona.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Puoi condividere un pacco con qualcuno, con o senza codice di ritiro
+Passkey jest niedostępny. Użyj klucza odzyskiwania.
+Passkey non disponibile. Usa la chiave di recupero.
 Pierwsze logowanie?
 Primo accesso?
 Plakietka i liczniki paczek
@@ -1138,6 +1154,8 @@ Powiadomienie o każdej zmianie statusu
 Una notifica a ogni cambio di stato
 Powrót do oddziału
 Rientro in filiale
+Powtórz hasło
+Ripeti la password
 Poza aplikacją
 Fuori dall’app
 Pozostałe
@@ -1276,6 +1294,8 @@ Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych mie
 Ti ricorderemo dei pacchi in attesa quando raggiungi uno dei luoghi salvati. Gli indirizzi restano solo su questo dispositivo.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Tieni premuto un punto vuoto della schermata Home.
+Przywróć
+Ripristina
 Przywróć zakupy
 Ripristina acquisti
 Punkt odbioru
@@ -1406,6 +1426,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 L’abbonamento si rinnova automaticamente. Puoi annullarlo nell’App Store almeno 24 ore prima del rinnovo.
 Synchronizacja
 Sincronizzazione
+Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
+La sincronizzazione esclude sessioni e chiavi API.
 Synchronizacja wyłączona
 Sincronizzazione disattivata
 Synchronizacja włączona
@@ -1438,6 +1460,8 @@ Szczytowe użycie pamięci
 Picco di utilizzo della memoria
 Szukaj paczki, nadawcy, numeru
 Cerca pacco, mittente, numero
+Szyfrowana kopia kont
+Backup cifrato degli account
 Słuchawki bezprzewodowe z redukcją szumów
 Cuffie wireless con cancellazione del rumore
 Słuchawki z USA
@@ -1464,8 +1488,6 @@ Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
 Questo codice non contiene un numero di tracciamento. Scansiona un altro codice.
 Ten numer jest już dodany
 Questo numero è già stato aggiunto
-Ten plik nie zawiera konfiguracji Multi Parcels.
-Questo file non contiene una configurazione di Multi Parcels.
 Ten przewoźnik nie loguje kodem SMS
 Questo corriere non prevede l’accesso con codice SMS
 Ten przewoźnik nie loguje się przez stronę
@@ -1522,8 +1544,6 @@ Udostępnij aplikację
 Condividi l’app
 Udostępnij paczkę
 Condividi pacco
-Udostępnij plik konfiguracji
-Condividi file di configurazione
 Udostępniona
 Condiviso
 Udostępniona paczka
@@ -1746,6 +1766,8 @@ Wysłane
 Spediti
 Wyłącz blokadę Multi Parcels
 Disattiva il blocco di Multi Parcels
+Wyłącz i usuń kopię
+Disattiva ed elimina il backup
 Wyłączona
 Disattivato
 Wyłączone
@@ -1840,6 +1862,8 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Vengono salvati solo metodo, indirizzo, codice di risposta e tempi, senza intestazioni, contenuti e token. “WWW” è il sito del corriere aperto per il tracciamento per numero.
 Zapisz
 Salva
+Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
+Salva la chiave fuori dal telefono e inseriscila di nuovo. Senza di essa potresti perdere l’accesso al backup.
 Zapisz klucze
 Salva chiavi
 Zapisz kod QR
@@ -1976,8 +2000,6 @@ gru
 dic
 grudnia
 dicembre
-iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
-iCloud conserva numeri, alias, impostazioni, elenco degli account e pacchi aggiunti a mano. I token di accesso non lasciano mai il portachiavi di questo dispositivo: su un nuovo telefono dovrai accedere di nuovo ai corrieri.
 iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
 iOS controlla la zona anche quando l’app è chiusa. Basta consentire l’accesso alla posizione esatta durante l’uso dell’app. Se vuoi, puoi anche scegliere “Sempre”.
 inny adres tokenów: %@

@@ -368,6 +368,8 @@ Edycja numeru
 Επεξεργασία αριθμού
 Ekran początkowy i ekran blokady
 Οθόνη Αφετηρίας και οθόνη κλειδώματος
+Eksport bez szyfrowania zawiera tylko konfigurację.
+Η εξαγωγή χωρίς κρυπτογράφηση περιέχει μόνο ρυθμίσεις.
 Eksportuj konfigurację do pliku
 Εξαγωγή διαμόρφωσης σε αρχείο
 Etykieta z terminem dostawy
@@ -408,6 +410,8 @@ Haptyka
 Απτική ανάδραση
 Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
 Τα συνθηματικά και οι κωδικοί πηγαίνουν απευθείας στον μεταφορέα. Η εφαρμογή αποθηκεύει μόνο το token της συνεδρίας, στην κλειδοθήκη αυτού του τηλεφώνου. Τα δέματα άλλων μεταφορέων προστίθενται με τον αριθμό αποστολής.
+Hasło
+Συνθηματικό
 Historia
 Ιστορικό
 Historia jest pusta.
@@ -488,6 +492,8 @@ Kilka numerów, jedna lista
 Πολλοί αριθμοί, μία λίστα
 Klucz API DHL został odrzucony
 Το κλειδί API της DHL απορρίφθηκε
+Klucz odzyskiwania
+Κλειδί ανάκτησης
 Klucze API
 Κλειδιά API
 Klucze API — opcjonalnie
@@ -530,6 +536,8 @@ Kontakt i opinie
 Επικοινωνία και σχόλια
 Konto przewoźnika
 Λογαριασμός μεταφορέα
+Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
+Το αντίγραφο συστήματος και η εξαγωγή θα περιέχουν συνεδρίες και κλειδιά API. Η αποθήκευση αντικαθιστά το προηγούμενο αντίγραφο.
 Kopia w pliku
 Αντίγραφο σε αρχείο
 Kopiuj
@@ -578,8 +586,6 @@ Lista paczek
 Λίστα δεμάτων
 Login i hasło konta Allegro
 Όνομα χρήστη και συνθηματικό λογαριασμού Allegro
-Loginy i kody zostają tylko na Twoim telefonie
-Τα στοιχεία σύνδεσης και οι κωδικοί μένουν μόνο στο τηλέφωνό σας
 Logo przewoźników
 Λογότυπα μεταφορέων
 Logowanie do %@ nie jest obsługiwane
@@ -608,6 +614,8 @@ Miejsce nadania
 Τόπος αποστολής
 Miejsce przeznaczenia
 Προορισμός
+Minimum 15 znaków, w tym 5 różnych.
+Τουλάχιστον 15 χαρακτήρες, με 5 διαφορετικούς.
 Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.
 Ο χρόνος παραλαβής έληξε και το locker εξακολουθεί να βλέπει τη θυρίδα ανοιχτή.
 Monitor
@@ -704,6 +712,8 @@ Nie masz teraz żadnej paczki w drodze.
 Δεν έχετε κανένα δέμα καθ’ οδόν αυτήν τη στιγμή.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Δεν έχετε κανένα απεσταλμένο δέμα αυτήν τη στιγμή. Τα δέματα που στέλνετε από τους λογαριασμούς σας θα εμφανίζονται εδώ μόνα τους.
+Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.
+Το αντίγραφο δεν ξεκλειδώνει. Έλεγξε το συνθηματικό ή το κλειδί και το αρχείο.
 Nie można otworzyć strony.
 Αδυναμία ανοίγματος της σελίδας.
 Nie można zapisać kodu dla tej paczki.
@@ -736,10 +746,10 @@ Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
 Δεν ήταν δυνατός ο εντοπισμός της θέσης σας. Δοκιμάστε ξανά ή χρησιμοποιήστε τον κωδικό παραλαβής.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Δεν ήταν δυνατός ο προσδιορισμός της θέσης. Δοκιμάστε ξανά πιο κοντά σε παράθυρο ή εισαγάγετε διεύθυνση.
+Nie udało się zaktualizować kopii. Wyeksportuj plik.
+Η ενημέρωση απέτυχε. Κάνε εξαγωγή σε αρχείο.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
 Η σύνδεση στη DHL απέτυχε. Ελέγξτε τον αριθμό τηλεφώνου σας στο mojdhl.pl και δοκιμάστε ξανά αργότερα.
-Nie udało się zapisać pliku: %@
-Δεν ήταν δυνατή η αποθήκευση του αρχείου: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
 Δεν ήταν δυνατή η εύρεση της διεύθυνσης. Ελέγξτε τη σύνδεση στο διαδίκτυο και δοκιμάστε ξανά.
 Nie ustawiono
@@ -912,6 +922,10 @@ Odprawa celna zakończona
 Ο εκτελωνισμός ολοκληρώθηκε
 Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.
 Το διάστημα στο παρασκήνιο είναι αίτημα προς το σύστημα: το iOS αποφασίζει μόνο του πότε θα ενεργοποιήσει την εφαρμογή, συνήθως μερικές φορές την ημέρα, και καθόλου μετά από αναγκαστικό τερματισμό της. Για συχνότερους ελέγχους, δημιουργήστε μια αυτοματοποίηση στην εφαρμογή Συντομεύσεις με την ενέργεια «Ανανέωση δεμάτων».
+Odtworzono kopię. Wygasłe sesje wymagają logowania.
+Το αντίγραφο επαναφέρθηκε. Συνδέσου ξανά για τις συνεδρίες που έληξαν.
+Odtworzyć zaszyfrowaną kopię?
+Επαναφορά κρυπτογραφημένου αντιγράφου;
 Odwrócona kolejność
 Αντίστροφη σειρά
 Odśwież
@@ -1036,6 +1050,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Τα δέματα από τους λογαριασμούς μεταφορέων εμφανίζονται μόνα τους. Εδώ προσθέτετε ένα δέμα που δεν υπάρχει σε κανέναν λογαριασμό σας. Μπορείτε επίσης να επικολλήσετε ένα μήνυμα με δέμα που μοιράστηκε μαζί σας κάποιος άλλος.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Μπορείτε να μοιραστείτε ένα δέμα με κάποιον, με ή χωρίς τον κωδικό παραλαβής
+Passkey jest niedostępny. Użyj klucza odzyskiwania.
+Το κλειδί πρόσβασης δεν είναι διαθέσιμο. Χρησιμοποίησε το κλειδί ανάκτησης.
 Pierwsze logowanie?
 Πρώτη σύνδεση;
 Plakietka i liczniki paczek
@@ -1138,6 +1154,8 @@ Powiadomienie o każdej zmianie statusu
 Γνωστοποίηση για κάθε αλλαγή κατάστασης
 Powrót do oddziału
 Επιστροφή στο κατάστημα
+Powtórz hasło
+Επανάληψη συνθηματικού
 Poza aplikacją
 Εκτός εφαρμογής
 Pozostałe
@@ -1276,6 +1294,8 @@ Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych mie
 Θα σας υπενθυμίσουμε τα δέματα που περιμένουν όταν φτάσετε σε μια από τις αποθηκευμένες τοποθεσίες. Οι διευθύνσεις μένουν μόνο σε αυτή τη συσκευή.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Αγγίξτε παρατεταμένα ένα κενό σημείο στην οθόνη Αφετηρίας.
+Przywróć
+Επαναφορά
 Przywróć zakupy
 Επαναφορά αγορών
 Punkt odbioru
@@ -1406,6 +1426,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Η συνδρομή ανανεώνεται αυτόματα. Μπορείτε να την ακυρώσετε στο App Store τουλάχιστον 24 ώρες πριν από την ανανέωση.
 Synchronizacja
 Συγχρονισμός
+Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
+Ο συγχρονισμός δεν περιλαμβάνει συνεδρίες ή κλειδιά API.
 Synchronizacja wyłączona
 Συγχρονισμός ανενεργός
 Synchronizacja włączona
@@ -1438,6 +1460,8 @@ Szczytowe użycie pamięci
 Μέγιστη χρήση μνήμης
 Szukaj paczki, nadawcy, numeru
 Αναζήτηση δέματος, αποστολέα, αριθμού
+Szyfrowana kopia kont
+Κρυπτογραφημένο αντίγραφο λογαριασμών
 Słuchawki bezprzewodowe z redukcją szumów
 Ασύρματα ακουστικά με εξουδετέρωση θορύβου
 Słuchawki z USA
@@ -1464,8 +1488,6 @@ Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
 Ο κώδικας δεν περιέχει αριθμό αποστολής. Σαρώστε έναν άλλο κώδικα.
 Ten numer jest już dodany
 Αυτός ο αριθμός έχει ήδη προστεθεί
-Ten plik nie zawiera konfiguracji Multi Parcels.
-Αυτό το αρχείο δεν περιέχει διαμόρφωση του Multi Parcels.
 Ten przewoźnik nie loguje kodem SMS
 Αυτός ο μεταφορέας δεν υποστηρίζει σύνδεση με κωδικό SMS
 Ten przewoźnik nie loguje się przez stronę
@@ -1522,8 +1544,6 @@ Udostępnij aplikację
 Κοινοποίηση εφαρμογής
 Udostępnij paczkę
 Κοινή χρήση δέματος
-Udostępnij plik konfiguracji
-Κοινή χρήση αρχείου διαμόρφωσης
 Udostępniona
 Κοινόχρηστο
 Udostępniona paczka
@@ -1746,6 +1766,8 @@ Wysłane
 Απεσταλμένα
 Wyłącz blokadę Multi Parcels
 Απενεργοποίηση κλειδώματος του Multi Parcels
+Wyłącz i usuń kopię
+Απενεργοποίηση και διαγραφή αντιγράφου
 Wyłączona
 Όχι
 Wyłączone
@@ -1840,6 +1862,8 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Αποθηκεύονται μόνο η μέθοδος, η διεύθυνση, ο κωδικός απόκρισης και ο χρόνος, χωρίς κεφαλίδες, περιεχόμενο και token. «WWW» είναι ο ιστότοπος του μεταφορέα που ανοίγει για παρακολούθηση με αριθμό.
 Zapisz
 Αποθήκευση
+Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
+Φύλαξε το κλειδί εκτός τηλεφώνου και πληκτρολόγησέ το ξανά. Χωρίς αυτό ίσως χάσεις την πρόσβαση.
 Zapisz klucze
 Αποθήκευση κλειδιών
 Zapisz kod QR
@@ -1976,8 +2000,6 @@ gru
 Δεκ
 grudnia
 Δεκεμβρίου
-iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
-Το iCloud αποθηκεύει τους αριθμούς, τα ψευδώνυμα, τις ρυθμίσεις, τη λίστα λογαριασμών και τα δέματα που προστέθηκαν χειροκίνητα. Τα token σύνδεσης δεν φεύγουν ποτέ από την κλειδοθήκη αυτής της συσκευής: σε νέο τηλέφωνο θα χρειαστεί να συνδεθείτε ξανά στους μεταφορείς.
 iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
 Το iOS παρακολουθεί την περιοχή ακόμα κι όταν η εφαρμογή είναι κλειστή. Αρκεί η πρόσβαση στην ακριβή τοποθεσία κατά τη χρήση της εφαρμογής. Αν θέλεις, μπορείς να επιλέξεις «Πάντα».
 inny adres tokenów: %@

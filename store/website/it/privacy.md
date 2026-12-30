@@ -1,6 +1,6 @@
 # Multi Parcels - Informativa sulla privacy
 
-Ultimo aggiornamento 2026-12-12
+Ultimo aggiornamento 2026-12-30
 
 ## In breve
 
@@ -10,7 +10,7 @@ L’app non ha server propri né pubblicità. Lo sviluppatore non ha accesso ai 
 
 Il dispositivo conserva numeri di telefono, cronologia dei pacchi, impostazioni, nomi e coordinate dei luoghi salvati.
 
-I dati di accesso agli account dei corrieri sono nel portachiavi di iOS e non lasciano questo dispositivo.
+Le sessioni e le chiavi API sono nel portachiavi iOS. Solo attivando il backup cifrato vengono incluse in forma cifrata in iCloud e nei file esportati. Conserva la password o la chiave di recupero. Lo sviluppatore non può sbloccare il backup.
 
 ## iCloud
 

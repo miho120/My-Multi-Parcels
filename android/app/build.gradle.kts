@@ -40,7 +40,7 @@ android {
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
         targetSdk = 36
         versionCode = System.getenv("ANDROID_VERSION_CODE")?.toInt() ?: 1
-        versionName = "1.0.2"
+        versionName = "1.1.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         val licenseKey = System.getenv("PLAY_LICENSE_KEY").orEmpty().filterNot { it.isWhitespace() }
         if (licenseKey.isNotEmpty()) {
@@ -116,6 +116,8 @@ dependencies {
     implementation("androidx.car.app:app-projected:1.7.0")
     implementation("androidx.webkit:webkit:1.14.0")
     implementation("androidx.biometric:biometric:1.1.0")
+    implementation("androidx.credentials:credentials:1.5.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
     implementation("com.google.android.gms:play-services-location:21.3.0")
     implementation("com.google.android.play:review-ktx:2.0.2")
     implementation("com.android.billingclient:billing:8.3.0")

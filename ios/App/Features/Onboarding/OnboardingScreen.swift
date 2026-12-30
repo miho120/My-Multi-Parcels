@@ -368,7 +368,7 @@ struct OnboardingScreen: View {
                     .buttonStyle(.plain)
                 }
                 point("bell", L("Powiadomienie o każdej zmianie statusu"))
-                point("key", L("Loginy i kody zostają tylko na Twoim telefonie"))
+                if !store.isDemo { BackupControls(onboarding: true) }
             }
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 10) { regionControls }

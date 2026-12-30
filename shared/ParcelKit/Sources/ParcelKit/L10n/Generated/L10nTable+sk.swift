@@ -368,6 +368,8 @@ Edycja numeru
 Úprava čísla
 Ekran początkowy i ekran blokady
 Plocha a zamknutá plocha
+Eksport bez szyfrowania zawiera tylko konfigurację.
+Nešifrovaný export obsahuje len nastavenia.
 Eksportuj konfigurację do pliku
 Exportovať konfiguráciu do súboru
 Etykieta z terminem dostawy
@@ -408,6 +410,8 @@ Haptyka
 Haptika
 Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
 Heslá a kódy idú priamo k dopravcovi. Aplikácia ukladá len token relácie, a to v kľúčenke tohto telefónu. Zásielky iných dopravcov pridáte podľa čísla zásielky.
+Hasło
+Heslo
 Historia
 História
 Historia jest pusta.
@@ -488,6 +492,8 @@ Kilka numerów, jedna lista
 Viac čísel, jeden zoznam
 Klucz API DHL został odrzucony
 Kľúč API DHL bol zamietnutý
+Klucz odzyskiwania
+Kľúč na obnovenie
 Klucze API
 Kľúče API
 Klucze API — opcjonalnie
@@ -530,6 +536,8 @@ Kontakt i opinie
 Kontakt a spätná väzba
 Konto przewoźnika
 Účet u dopravcu
+Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
+Systémová záloha a export zahrnú relácie a kľúče API. Uloženie nahradí predošlú zálohu.
 Kopia w pliku
 Kópia v súbore
 Kopiuj
@@ -578,8 +586,6 @@ Lista paczek
 Zoznam zásielok
 Login i hasło konta Allegro
 Meno a heslo účtu Allegro
-Loginy i kody zostają tylko na Twoim telefonie
-Prihlasovacie údaje a kódy zostávajú len vo vašom telefóne
 Logo przewoźników
 Logá dopravcov
 Logowanie do %@ nie jest obsługiwane
@@ -608,6 +614,8 @@ Miejsce nadania
 Miesto podania
 Miejsce przeznaczenia
 Miesto určenia
+Minimum 15 znaków, w tym 5 różnych.
+Aspoň 15 znakov vrátane 5 rôznych.
 Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.
 Čas na vyzdvihnutie uplynul a balíkomat stále hlási otvorenú schránku.
 Monitor
@@ -704,6 +712,8 @@ Nie masz teraz żadnej paczki w drodze.
 Momentálne nemáte žiadnu zásielku na ceste.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Momentálne nemáte žiadnu odoslanú zásielku. Zásielky podané z vašich účtov sa tu zobrazia samy.
+Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.
+Zálohu nemožno odomknúť. Skontrolujte heslo alebo kľúč a súbor.
 Nie można otworzyć strony.
 Stránku sa nepodarilo otvoriť.
 Nie można zapisać kodu dla tej paczki.
@@ -736,10 +746,10 @@ Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
 Polohu sa nepodarilo zistiť. Skúste to znova alebo použite výdajný kód.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Polohu sa nepodarilo zistiť. Skúste to znova bližšie pri okne alebo zadajte adresu.
+Nie udało się zaktualizować kopii. Wyeksportuj plik.
+Zálohu sa nepodarilo aktualizovať. Exportujte súbor.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
 Prihlásenie do DHL sa nepodarilo. Skontrolujte telefónne číslo na mojdhl.pl a skúste to znova neskôr.
-Nie udało się zapisać pliku: %@
-Súbor sa nepodarilo uložiť: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
 Adresu sa nepodarilo nájsť. Skontrolujte pripojenie na internet a skúste to znova.
 Nie ustawiono
@@ -912,6 +922,10 @@ Odprawa celna zakończona
 Colné odbavenie dokončené
 Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.
 Interval na pozadí je len žiadosť pre systém: iOS sám rozhoduje, kedy aplikáciu prebudí - zvyčajne niekoľkokrát denne, a po vynútenom ukončení aplikácie vôbec. Častejšiu kontrolu zabezpečí automatizácia v aplikácii Skratky s akciou „Obnoviť zásielky“.
+Odtworzono kopię. Wygasłe sesje wymagają logowania.
+Záloha obnovená. Pri skončených reláciách sa znova prihláste.
+Odtworzyć zaszyfrowaną kopię?
+Obnoviť šifrovanú zálohu?
 Odwrócona kolejność
 Opačné poradie
 Odśwież
@@ -1036,6 +1050,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Zásielky z účtov u dopravcov sa zobrazia samy. Tu pridáte zásielku, ktorá nie je na žiadnom z vašich účtov. Môžete tiež vložiť správu so zásielkou, ktorú s vami niekto zdieľal.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Zásielku môžete s niekým zdieľať - s výdajným kódom alebo bez neho
+Passkey jest niedostępny. Użyj klucza odzyskiwania.
+Prístupový kľúč nie je dostupný. Použite kľúč na obnovenie.
 Pierwsze logowanie?
 Prihlasujete sa prvýkrát?
 Plakietka i liczniki paczek
@@ -1138,6 +1154,8 @@ Powiadomienie o każdej zmianie statusu
 Hlásenie o každej zmene stavu
 Powrót do oddziału
 Návrat do depa
+Powtórz hasło
+Zopakujte heslo
 Poza aplikacją
 Mimo aplikácie
 Pozostałe
@@ -1276,6 +1294,8 @@ Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych mie
 Keď prídete na niektoré z uložených miest, pripomenieme vám čakajúce zásielky. Adresy zostanú len v tomto zariadení.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Podržte prst na prázdnom mieste na ploche.
+Przywróć
+Obnoviť
 Przywróć zakupy
 Obnoviť nákupy
 Punkt odbioru
@@ -1406,6 +1426,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Predplatné sa obnovuje automaticky. V App Store ho môžete zrušiť aspoň 24 hodín pred obnovením.
 Synchronizacja
 Synchronizácia
+Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
+Synchronizácia nastavení nezahŕňa relácie ani kľúče API.
 Synchronizacja wyłączona
 Synchronizácia vypnutá
 Synchronizacja włączona
@@ -1438,6 +1460,8 @@ Szczytowe użycie pamięci
 Maximálne využitie pamäte
 Szukaj paczki, nadawcy, numeru
 Hľadať zásielku, odosielateľa, číslo
+Szyfrowana kopia kont
+Šifrovaná záloha účtov
 Słuchawki bezprzewodowe z redukcją szumów
 Bezdrôtové slúchadlá s potlačením hluku
 Słuchawki z USA
@@ -1464,8 +1488,6 @@ Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
 Tento kód neobsahuje číslo zásielky. Naskenujte iný kód.
 Ten numer jest już dodany
 Toto číslo je už pridané
-Ten plik nie zawiera konfiguracji Multi Parcels.
-Tento súbor neobsahuje konfiguráciu Multi Parcels.
 Ten przewoźnik nie loguje kodem SMS
 Tento dopravca nepodporuje prihlásenie SMS kódom
 Ten przewoźnik nie loguje się przez stronę
@@ -1522,8 +1544,6 @@ Udostępnij aplikację
 Zdieľať aplikáciu
 Udostępnij paczkę
 Zdieľať zásielku
-Udostępnij plik konfiguracji
-Zdieľať súbor s konfiguráciou
 Udostępniona
 Zdieľaná
 Udostępniona paczka
@@ -1746,6 +1766,8 @@ Wysłane
 Odoslané
 Wyłącz blokadę Multi Parcels
 Vypnúť zámok Multi Parcels
+Wyłącz i usuń kopię
+Vypnúť a odstrániť zálohu
 Wyłączona
 Vypnutý
 Wyłączone
@@ -1840,6 +1862,8 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Zaznamenáva sa len metóda, adresa, kód odpovede a čas - bez hlavičiek, obsahu a tokenov. „WWW“ je stránka dopravcu otvorená na sledovanie podľa čísla.
 Zapisz
 Uložiť
+Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
+Uložte kľúč mimo telefónu a zadajte ho znova. Bez neho môžete stratiť prístup k zálohe.
 Zapisz klucze
 Uložiť kľúče
 Zapisz kod QR
@@ -1976,8 +2000,6 @@ gru
 dec
 grudnia
 decembra
-iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
-iCloud uchováva čísla, aliasy, nastavenia, zoznam účtov a ručne pridané zásielky. Prihlasovacie tokeny nikdy neopustia kľúčenku tohto zariadenia - na novom telefóne sa k dopravcom prihlásite znova.
 iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
 iOS sleduje okolie aj po zatvorení aplikácie. Stačí prístup k presnej polohe pri používaní aplikácie. Ak chceš, môžeš vybrať „Vždy“.
 inny adres tokenów: %@

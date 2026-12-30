@@ -16,6 +16,25 @@ class BackupCipherTest {
         for ((file, input) in files) assertArrayEquals(payload, BackupCipher.open(file, input))
     }
 
+    @Test fun passkeyAndOfflineRecoveryOpenTheSamePayload() {
+        val file = "\"MPB1.AwABAgMEBQYHCAkKCwwNDg8ABHRlc3QAAQIDBAUGBwgJCgvRn2YBxvIaeVKmLGkvodJdceGHQOsOksPdywOoHrzMb46GW5aNn+o3u4r7qtclQWcBAgMEBQYHCAkKCwy4OBav8T6A+gmNrW0jt9UhNyHw6SE88dmmN5S4NQ==\""
+        val (id, salt) = BackupCipher.passkeyRequest(file)
+        val prf = ByteArray(32) { it.toByte() }
+        val recovery = "0123456789ABCDEF".repeat(4)
+        assertArrayEquals("test".encodeToByteArray(), id)
+        assertArrayEquals(payload, BackupCipher.open(file, prf))
+        assertArrayEquals(payload, BackupCipher.open(file, recovery))
+        assertThrows(Exception::class.java) { BackupCipher.open(file, ByteArray(32)) }
+        val key = BackupCipher.create(BackupCipher.Mode.RECOVERY, recovery, ByteArray(16) { it.toByte() })
+        assertArrayEquals(salt, key.prfSalt)
+        val protected = key.addingPasskey(id, prf)
+        val next = BackupCipher.fromLocalKey(protected.localKey()).seal(payload)
+        assertArrayEquals(payload, BackupCipher.open(next, recovery))
+        assertArrayEquals(payload, BackupCipher.open(next, prf))
+        assertThrows(Exception::class.java) { key.addingPasskey(id, ByteArray(0)) }
+        assertThrows(Exception::class.java) { key.addingPasskey(ByteArray(1024), prf) }
+    }
+
     @Test fun rejectsTamperingAndWeakInput() {
         assertFalse(BackupCipher.validPassword("123456"))
         assertFalse(BackupCipher.validPassword("0".repeat(20)))

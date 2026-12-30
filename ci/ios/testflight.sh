@@ -285,6 +285,16 @@ entitlements() {
 }
 entitlements "$APP" > "$OUT/app.entitlements"
 entitlements "$APPEX" > "$OUT/widget.entitlements"
+python3 - "$OUT/app.entitlements" store/website/.well-known/apple-app-site-association <<'PYTHON' || fail "Podpis aplikacji nie pasuje do domeny passkeys."
+import json, plistlib, sys
+with open(sys.argv[1], "rb") as f:
+    signed = plistlib.load(f)
+with open(sys.argv[2]) as f:
+    apps = json.load(f)["webcredentials"]["apps"]
+if signed.get("application-identifier") not in apps or "webcredentials:multiparcels.home-labs.pl" not in signed.get("com.apple.developer.associated-domains", []):
+    raise SystemExit("Sprawdź identyfikator aplikacji i Associated Domains.")
+print("Passkeys: podpis aplikacji zgodny z apple-app-site-association.")
+PYTHON
 grep -q "$GROUP_ID" "$OUT/app.entitlements" || fail "Aplikacja w archiwum nie ma uprawnienia do grupy ${GROUP_ID}."
 grep -q "$GROUP_ID" "$OUT/widget.entitlements" || fail "Widżet w archiwum nie ma uprawnienia do grupy ${GROUP_ID}."
 grep -q "com.apple.developer.ubiquity-kvstore-identifier" "$OUT/app.entitlements" || \

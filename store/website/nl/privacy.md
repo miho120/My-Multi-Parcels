@@ -1,6 +1,6 @@
 # Multi Parcels - Privacybeleid
 
-Laatst gewijzigd 2026-12-12
+Laatst gewijzigd 2026-12-30
 
 ## In het kort
 
@@ -10,7 +10,7 @@ De app heeft geen eigen server of advertenties. De ontwikkelaar heeft geen toega
 
 Je apparaat bewaart telefoonnummers, pakketgeschiedenis, instellingen en de namen en coördinaten van opgeslagen plekken.
 
-Inloggegevens voor accounts bij vervoerders staan in de iOS-sleutelhanger en verlaten dit apparaat niet.
+Sessies en API-sleutels staan in de iOS-sleutelhanger. Alleen met versleutelde back-ups komen ze versleuteld in iCloud en exportbestanden terecht. Bewaar je wachtwoord of herstelsleutel. De ontwikkelaar kan de back-up niet ontgrendelen.
 
 ## iCloud
 
