@@ -112,6 +112,10 @@ final class AppEnvironment {
                 store.cloudDidChange()
             }
         }
+        if !store.settings.iCloudSyncEnabled {
+            // Read the independent encrypted key even when configuration sync is off.
+            _ = NSUbiquitousKeyValueStore.default.synchronize()
+        }
         store.syncWithCloud()
         SessionBackups.shared.observe()
         BackgroundRefresh.schedule(minutes: store.settings.backgroundRefreshMinutes)

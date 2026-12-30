@@ -408,8 +408,8 @@ Grupuj według
 Regrouper par
 Haptyka
 Retour haptique
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-Mots de passe et codes vont directement au transporteur. L’app n’enregistre que le jeton de session, dans le trousseau de ce téléphone. Pour les autres transporteurs, ajoutez les colis avec leur numéro de suivi.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+Mots de passe et codes vont directement au transporteur. Pour les autres transporteurs, ajoutez les colis avec leur numéro de suivi.
 Hasło
 Mot de passe
 Historia
@@ -498,8 +498,6 @@ Klucze API
 Clés API
 Klucze API — opcjonalnie
 Clés API (facultatif)
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-Les clés sont conservées uniquement dans le trousseau de cet appareil.
 Kod QR
 Code QR
 Kod QR z udostępnianą paczką
@@ -594,8 +592,8 @@ Logowanie nie powiodło się
 Échec de la connexion
 Logowanie odrzucone
 Connexion refusée
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-Vous vous connectez comme dans l’app du transporteur : un code arrive par SMS sur ce numéro. Le code et les jetons restent uniquement dans le trousseau de ce téléphone.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+Vous vous connectez comme dans l’app du transporteur : un code arrive par SMS sur ce numéro.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 Position désactivée pour l’app : ouvrir Réglages
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia

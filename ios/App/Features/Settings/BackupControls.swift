@@ -41,7 +41,6 @@ struct BackupControls: View {
     @State private var document: BackupDocument?
     @State private var exporting = false
     @State private var importing = false
-    @State private var prompted = false
     @State private var prompt: BackupPrompt?
     @State private var message: String?
     @State private var disabling = false
@@ -90,12 +89,6 @@ struct BackupControls: View {
             }
         }
         .buttonStyle(.borderless)
-        .onChange(of: backup.available, initial: true) { _, file in
-            guard onboarding, !prompted, !store.isDemo, prompt == nil, !importing, let file,
-                  (try? BackupCipher.mode(of: file)) != nil else { return }
-            prompted = true
-            restore(file)
-        }
         .confirmationDialog(L("Wyłącz i usuń kopię"), isPresented: $disabling, titleVisibility: .visible) {
             Button(L("Wyłącz i usuń kopię"), role: .destructive) { backup.disable() }
             Button(L("Anuluj"), role: .cancel) {}
@@ -106,6 +99,7 @@ struct BackupControls: View {
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
             guard case .success(let url) = result else { return }
+            if onboarding { backup.didOfferRestore() }
             Task {
                 do {
                     let bytes = try await Task.detached(priority: .userInitiated) {
@@ -160,6 +154,40 @@ struct BackupControls: View {
     private func restore(_ file: Data) {
         do { prompt = BackupPrompt(mode: try BackupCipher.mode(of: file), file: file, generated: "") }
         catch { message = L("Nie udało się odczytać pliku konfiguracji") }
+    }
+}
+
+/// Attached outside the step-specific ScrollView so a late iCloud delivery
+/// can be offered after the welcome page or a device migration.
+struct BackupRestoreOffer: View {
+    @Environment(AppStore.self) private var store
+    @Environment(AppSession.self) private var session
+    @Environment(\.scenePhase) private var phase
+    @State private var prompt: BackupPrompt?
+    private let backup = SessionBackups.shared
+    var ready: Bool
+
+    private var candidate: Data? {
+        guard ready, phase == .active, !session.lock.isCovered, !store.isDemo,
+              backup.pendingInitialRestore, prompt == nil else { return nil }
+        return backup.available
+    }
+
+    var body: some View {
+        Color.clear.frame(width: 0, height: 0)
+            .onChange(of: candidate, initial: true) { _, file in
+                guard backup.pendingInitialRestore, let file, let mode = try? BackupCipher.mode(of: file) else { return }
+                prompt = BackupPrompt(mode: mode, file: file, generated: "")
+            }
+            .sheet(item: $prompt) { item in
+                BackupUnlockSheet(item: item) {
+                    prompt = nil
+                    if session.showsOnboarding { session.finishOnboarding() }
+                    session.notice = L("Odtworzono kopię. Wygasłe sesje wymagają logowania.")
+                    Task { await store.refresh(reason: .appOpened) }
+                }
+                .onAppear { backup.didOfferRestore() }
+            }
     }
 }
 

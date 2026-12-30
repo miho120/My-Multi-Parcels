@@ -408,8 +408,8 @@ Grupuj według
 Grupați după
 Haptyka
 Haptică
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-Parolele și codurile ajung direct la transportator. Aplicația salvează doar tokenul de sesiune, în portcheiul acestui telefon. Coletele altor transportatori le adăugați după numărul de urmărire.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+Parolele și codurile ajung direct la transportator. Coletele altor transportatori le adăugați după numărul de urmărire.
 Hasło
 Parolă
 Historia
@@ -498,8 +498,6 @@ Klucze API
 Chei API
 Klucze API — opcjonalnie
 Chei API - opțional
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-Cheile sunt păstrate doar în portcheiul acestui dispozitiv.
 Kod QR
 Cod QR
 Kod QR z udostępnianą paczką
@@ -594,8 +592,8 @@ Logowanie nie powiodło się
 Autentificarea nu a reușit
 Logowanie odrzucone
 Autentificare respinsă
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-Vă autentificați la fel ca în aplicația transportatorului: codul vine prin SMS pe acest număr. Codul și tokenurile rămân doar în portcheiul acestui telefon.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+Vă autentificați la fel ca în aplicația transportatorului: codul vine prin SMS pe acest număr.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 Localizarea este dezactivată pentru aplicație - deschideți Configurări
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia

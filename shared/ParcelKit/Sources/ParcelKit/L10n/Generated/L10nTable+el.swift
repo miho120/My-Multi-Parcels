@@ -408,8 +408,8 @@ Grupuj według
 Ομαδοποίηση κατά
 Haptyka
 Απτική ανάδραση
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-Τα συνθηματικά και οι κωδικοί πηγαίνουν απευθείας στον μεταφορέα. Η εφαρμογή αποθηκεύει μόνο το token της συνεδρίας, στην κλειδοθήκη αυτού του τηλεφώνου. Τα δέματα άλλων μεταφορέων προστίθενται με τον αριθμό αποστολής.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+Τα συνθηματικά και οι κωδικοί πηγαίνουν απευθείας στον μεταφορέα. Τα δέματα άλλων μεταφορέων προστίθενται με τον αριθμό αποστολής.
 Hasło
 Συνθηματικό
 Historia
@@ -498,8 +498,6 @@ Klucze API
 Κλειδιά API
 Klucze API — opcjonalnie
 Κλειδιά API - προαιρετικά
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-Τα κλειδιά αποθηκεύονται μόνο στην κλειδοθήκη αυτής της συσκευής.
 Kod QR
 Κωδικός QR
 Kod QR z udostępnianą paczką
@@ -594,8 +592,8 @@ Logowanie nie powiodło się
 Η σύνδεση απέτυχε
 Logowanie odrzucone
 Η σύνδεση απορρίφθηκε
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-Συνδέεστε όπως στην εφαρμογή του μεταφορέα: ο κωδικός έρχεται με SMS σε αυτόν τον αριθμό. Ο κωδικός και τα token μένουν μόνο στην κλειδοθήκη αυτού του τηλεφώνου.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+Συνδέεστε όπως στην εφαρμογή του μεταφορέα: ο κωδικός έρχεται με SMS σε αυτόν τον αριθμό.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 Η τοποθεσία είναι απενεργοποιημένη για την εφαρμογή - ανοίξτε τις Ρυθμίσεις
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia

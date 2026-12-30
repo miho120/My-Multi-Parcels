@@ -408,8 +408,8 @@ Grupuj według
 Grupuoti pagal
 Haptyka
 Lytėjimo signalai
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-Slaptažodžiai ir kodai keliauja tiesiai vežėjui. Programa įrašo tik seanso raktą šio telefono raktinėje. Kitų vežėjų siuntas pridėsite pagal siuntos numerį.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+Slaptažodžiai ir kodai keliauja tiesiai vežėjui. Kitų vežėjų siuntas pridėsite pagal siuntos numerį.
 Hasło
 Slaptažodis
 Historia
@@ -498,8 +498,6 @@ Klucze API
 API raktai
 Klucze API — opcjonalnie
 API raktai (nebūtina)
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-Raktai saugomi tik šio įrenginio raktinėje.
 Kod QR
 QR kodas
 Kod QR z udostępnianą paczką
@@ -594,8 +592,8 @@ Logowanie nie powiodło się
 Prisijungti nepavyko
 Logowanie odrzucone
 Prisijungimas atmestas
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-Prisijungiate taip pat, kaip vežėjo programoje: kodas atsiunčiamas SMS žinute šiuo numeriu. Kodas ir prisijungimo raktai lieka tik šio telefono raktinėje.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+Prisijungiate taip pat, kaip vežėjo programoje: kodas atsiunčiamas SMS žinute šiuo numeriu.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 Programai išjungta prieiga prie vietos: atidarykite „Nustatymus“
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia

@@ -408,8 +408,8 @@ Grupuj według
 Csoportosítási szempont
 Haptyka
 Haptika
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-A jelszavak és a kódok közvetlenül a futárcéghez kerülnek. Az app csak a munkamenet tokenjét menti, a telefon kulcskarikájára. Más futárcégek csomagjait csomagszám alapján adhatja hozzá.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+A jelszavak és a kódok közvetlenül a futárcéghez kerülnek. Más futárcégek csomagjait csomagszám alapján adhatja hozzá.
 Hasło
 Jelszó
 Historia
@@ -498,8 +498,6 @@ Klucze API
 API-kulcsok
 Klucze API — opcjonalnie
 API-kulcsok - nem kötelező
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-A kulcsokat az app kizárólag az eszköz kulcskarikáján tárolja.
 Kod QR
 QR-kód
 Kod QR z udostępnianą paczką
@@ -594,8 +592,8 @@ Logowanie nie powiodło się
 A bejelentkezés nem sikerült
 Logowanie odrzucone
 Bejelentkezés elutasítva
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-Ugyanúgy jelentkezik be, mint a futárcég appjában: a kód SMS-ben érkezik erre a számra. A kód és a tokenek kizárólag a telefon kulcskarikáján maradnak.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+Ugyanúgy jelentkezik be, mint a futárcég appjában: a kód SMS-ben érkezik erre a számra.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 A helyhozzáférés ki van kapcsolva az appnál - Beállítások megnyitása
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia

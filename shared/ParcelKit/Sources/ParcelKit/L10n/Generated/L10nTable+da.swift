@@ -408,8 +408,8 @@ Grupuj według
 Grupper efter
 Haptyka
 Haptik
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-Adgangskoder og koder går direkte til transportøren. Appen gemmer kun et sessionstoken i nøgleringen på denne telefon. Pakker fra andre transportører tilføjer du med pakkenummer.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+Adgangskoder og koder går direkte til transportøren. Pakker fra andre transportører tilføjer du med pakkenummer.
 Hasło
 Adgangskode
 Historia
@@ -498,8 +498,6 @@ Klucze API
 API-nøgler
 Klucze API — opcjonalnie
 API-nøgler - valgfrit
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-Nøglerne gemmes kun i nøgleringen på denne enhed.
 Kod QR
 QR-kode
 Kod QR z udostępnianą paczką
@@ -594,8 +592,8 @@ Logowanie nie powiodło się
 Login mislykkedes
 Logowanie odrzucone
 Login afvist
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-Du logger ind på samme måde som i transportørens app: Du får en kode på SMS til dette nummer. Koden og tokens gemmes kun i nøgleringen på denne telefon.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+Du logger ind på samme måde som i transportørens app: Du får en kode på SMS til dette nummer.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 Lokalitet er slået fra for appen - åbn Indstillinger
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia

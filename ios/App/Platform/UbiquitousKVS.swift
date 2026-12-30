@@ -1,7 +1,7 @@
 import Foundation
 import ParcelAppCore
 
-/// Konfiguracja w iCloud (key-value store). Bez danych wrażliwych — tokeny zostają w Keychain.
+/// Konfiguracja w iCloud (key-value store). Sesje są obsługiwane osobno przez SessionBackups.
 final class UbiquitousKVS: KeyValueSync, @unchecked Sendable {
     private let store = NSUbiquitousKeyValueStore.default
 

@@ -408,8 +408,8 @@ Grupuj według
 Grupēt pēc
 Haptyka
 Haptika
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-Paroles un kodi nonāk tieši pie pārvadātāja. Lietotne saglabā tikai sesijas marķieri šī tālruņa atslēgu ķēdē. Citu pārvadātāju pakas var pievienot pēc sūtījuma numura.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+Paroles un kodi nonāk tieši pie pārvadātāja. Citu pārvadātāju pakas var pievienot pēc sūtījuma numura.
 Hasło
 Parole
 Historia
@@ -498,8 +498,6 @@ Klucze API
 API atslēgas
 Klucze API — opcjonalnie
 API atslēgas - neobligāti
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-Atslēgas tiek glabātas tikai šīs ierīces atslēgu ķēdē.
 Kod QR
 QR kods
 Kod QR z udostępnianą paczką
@@ -594,8 +592,8 @@ Logowanie nie powiodło się
 Pierakstīšanās neizdevās
 Logowanie odrzucone
 Pierakstīšanās noraidīta
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-Pierakstāties tāpat kā pārvadātāja lietotnē: kods pienāk SMS ziņā uz šo numuru. Kods un marķieri paliek tikai šī tālruņa atslēgu ķēdē.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+Pierakstāties tāpat kā pārvadātāja lietotnē: kods pienāk SMS ziņā uz šo numuru.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 Atrašanās vieta lietotnei ir izslēgta - atvērt Iestatījumus
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia

@@ -321,7 +321,7 @@ private struct SMSLoginView: View {
                 if !codeWasSent || errorText != nil {
                     CarrierSetupLink(carrier: target.carrier)
                 }
-                Text(L("Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu."))
+                Text(L("Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer."))
                     .font(DSFont.secondary)
                     .foregroundStyle(DS.text2)
                     .fixedSize(horizontal: false, vertical: true)

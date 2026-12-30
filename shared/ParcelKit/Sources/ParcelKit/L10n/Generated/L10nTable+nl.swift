@@ -408,8 +408,8 @@ Grupuj według
 Groepeer op
 Haptyka
 Voelbare feedback
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-Wachtwoorden en codes gaan rechtstreeks naar de vervoerder. De app bewaart alleen een sessietoken, in de sleutelhanger van deze telefoon. Pakketten van andere vervoerders voeg je toe met het trackingnummer.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+Wachtwoorden en codes gaan rechtstreeks naar de vervoerder. Pakketten van andere vervoerders voeg je toe met het trackingnummer.
 Hasło
 Wachtwoord
 Historia
@@ -498,8 +498,6 @@ Klucze API
 API-sleutels
 Klucze API — opcjonalnie
 API-sleutels - optioneel
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-Sleutels worden uitsluitend bewaard in de sleutelhanger van dit apparaat.
 Kod QR
 QR-code
 Kod QR z udostępnianą paczką
@@ -594,8 +592,8 @@ Logowanie nie powiodło się
 Inloggen mislukt
 Logowanie odrzucone
 Inloggen geweigerd
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-Je logt in zoals in de app van de vervoerder: je krijgt een code per sms op dit nummer. De code en tokens blijven uitsluitend in de sleutelhanger van deze telefoon.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+Je logt in zoals in de app van de vervoerder: je krijgt een code per sms op dit nummer.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 Locatie staat uit voor de app - open Instellingen
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia

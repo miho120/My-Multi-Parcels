@@ -408,8 +408,8 @@ Grupuj według
 Agrupar por
 Haptyka
 Háptica
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-As palavras-passe e os códigos vão diretamente para a transportadora. A aplicação guarda apenas o token de sessão, no porta-chaves deste telemóvel. As encomendas de outras transportadoras podem ser adicionadas pelo número de seguimento.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+As palavras-passe e os códigos vão diretamente para a transportadora. As encomendas de outras transportadoras podem ser adicionadas pelo número de seguimento.
 Hasło
 Palavra-passe
 Historia
@@ -498,8 +498,6 @@ Klucze API
 Chaves de API
 Klucze API — opcjonalnie
 Chaves de API - opcional
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-As chaves são guardadas apenas no porta-chaves deste dispositivo.
 Kod QR
 Código QR
 Kod QR z udostępnianą paczką
@@ -594,8 +592,8 @@ Logowanie nie powiodło się
 Não foi possível iniciar sessão
 Logowanie odrzucone
 Início de sessão rejeitado
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-Inicia sessão tal como na aplicação da transportadora: o código chega por SMS a este número. O código e os tokens ficam apenas no porta-chaves deste telemóvel.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+Inicia sessão tal como na aplicação da transportadora: o código chega por SMS a este número.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 A localização está desativada para a aplicação - abra as Definições
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia

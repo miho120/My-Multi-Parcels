@@ -408,8 +408,8 @@ Grupuj według
 Ryhmittelyperuste
 Haptyka
 Haptiikka
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-Salasanat ja koodit menevät suoraan kuljetusyhtiölle. Sovellus tallentaa vain istuntotunnuksen tämän puhelimen avainnippuun. Muiden kuljetusyhtiöiden paketit voit lisätä seurantakoodilla.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+Salasanat ja koodit menevät suoraan kuljetusyhtiölle. Muiden kuljetusyhtiöiden paketit voit lisätä seurantakoodilla.
 Hasło
 Salasana
 Historia
@@ -498,8 +498,6 @@ Klucze API
 API-avaimet
 Klucze API — opcjonalnie
 API-avaimet (valinnainen)
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-Avaimet säilytetään vain tämän laitteen avainnipussa.
 Kod QR
 QR-koodi
 Kod QR z udostępnianą paczką
@@ -594,8 +592,8 @@ Logowanie nie powiodło się
 Kirjautuminen epäonnistui
 Logowanie odrzucone
 Kirjautuminen hylätty
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-Kirjaudut samalla tavalla kuin kuljetusyhtiön sovelluksessa: koodi tulee tekstiviestillä tähän numeroon. Koodi ja istuntotunnukset pysyvät vain tämän puhelimen avainnipussa.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+Kirjaudut samalla tavalla kuin kuljetusyhtiön sovelluksessa: koodi tulee tekstiviestillä tähän numeroon.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 Sijainti ei ole käytössä tässä sovelluksessa - avaa Asetukset
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia

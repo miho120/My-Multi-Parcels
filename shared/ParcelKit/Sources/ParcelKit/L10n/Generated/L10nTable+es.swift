@@ -408,8 +408,8 @@ Grupuj według
 Agrupar por
 Haptyka
 Vibración
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-Las contraseñas y los códigos van directamente al transportista. La app solo guarda un token de sesión, en el llavero de este teléfono. Los paquetes de otros transportistas se añaden con el número de seguimiento.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+Las contraseñas y los códigos van directamente al transportista. Los paquetes de otros transportistas se añaden con el número de seguimiento.
 Hasło
 Contraseña
 Historia
@@ -498,8 +498,6 @@ Klucze API
 Claves de API
 Klucze API — opcjonalnie
 Claves de API: opcional
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-Las claves se guardan únicamente en el llavero de este dispositivo.
 Kod QR
 Código QR
 Kod QR z udostępnianą paczką
@@ -594,8 +592,8 @@ Logowanie nie powiodło się
 No se ha podido iniciar sesión
 Logowanie odrzucone
 Inicio de sesión rechazado
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-Inicias sesión igual que en la app del transportista: recibirás un código por SMS en este número. El código y los tokens se quedan únicamente en el llavero de este teléfono.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+Inicias sesión igual que en la app del transportista: recibirás un código por SMS en este número.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 La ubicación está desactivada para la app: abre Ajustes
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia

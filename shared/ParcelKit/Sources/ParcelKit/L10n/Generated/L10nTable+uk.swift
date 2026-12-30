@@ -408,8 +408,8 @@ Grupuj według
 Групувати за
 Haptyka
 Тактильний відгук
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-Паролі й коди надходять безпосередньо перевізнику. Застосунок зберігає лише токен сеансу у вʼязці ключів цього телефона. Посилки інших перевізників можна додати за трек-номером.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+Паролі й коди надходять безпосередньо перевізнику. Посилки інших перевізників можна додати за трек-номером.
 Hasło
 Пароль
 Historia
@@ -498,8 +498,6 @@ Klucze API
 Ключі API
 Klucze API — opcjonalnie
 Ключі API (необовʼязково)
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-Ключі зберігаються лише у вʼязці ключів цього пристрою.
 Kod QR
 QR-код
 Kod QR z udostępnianą paczką
@@ -594,8 +592,8 @@ Logowanie nie powiodło się
 Не вдалося ввійти
 Logowanie odrzucone
 Вхід відхилено
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-Вхід такий самий, як у застосунку перевізника: код надходить у SMS на цей номер. Код і токени зберігаються лише у вʼязці ключів цього телефона.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+Вхід такий самий, як у застосунку перевізника: код надходить у SMS на цей номер.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 Геолокацію вимкнено для застосунку: відкрити Параметри
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia

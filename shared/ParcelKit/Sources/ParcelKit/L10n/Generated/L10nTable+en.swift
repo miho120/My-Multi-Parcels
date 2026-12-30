@@ -408,8 +408,8 @@ Grupuj według
 Group by
 Haptyka
 Haptics
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-Passwords and codes go straight to the carrier. The app only stores a session token, in this phone’s keychain. You can add parcels from other carriers by tracking number.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+Passwords and codes go straight to the carrier. You can add parcels from other carriers by tracking number.
 Hasło
 Password
 Historia
@@ -498,8 +498,6 @@ Klucze API
 API keys
 Klucze API — opcjonalnie
 API keys - optional
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-Keys are stored only in this device’s keychain.
 Kod QR
 QR code
 Kod QR z udostępnianą paczką
@@ -594,8 +592,8 @@ Logowanie nie powiodło się
 Login failed
 Logowanie odrzucone
 Login rejected
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-You log in just like in the carrier’s app: a code is sent by SMS to this number. The code and tokens stay only in this phone’s keychain.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+You log in just like in the carrier’s app: a code is sent by SMS to this number.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 Location is off for the app - open Settings
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia

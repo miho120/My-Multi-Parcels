@@ -10,12 +10,14 @@ final class SessionBackups {
     private static let cloudKey = "encrypted-sessions-v1"
     private static let localKey = "backup-key-v1"
     private static let enabledKey = "backup-writer-v1"
+    private static let offeredKey = "backup-recovery-offered-v1"
     private let cloud = NSUbiquitousKeyValueStore.default
     private let vault = KeychainSecretStore(service: (Bundle.main.bundleIdentifier ?? "MyMultiParcels") + ".backup")
     private(set) var available: Data?
     private(set) var mode: BackupCipher.Mode?
     private(set) var unavailable = false
     private(set) var enabled = false
+    private(set) var pendingInitialRestore = false
 
     func bind(_ store: AppStore) {
         guard !store.isDemo else { return }
@@ -24,12 +26,21 @@ final class SessionBackups {
             mode = (try? cipher())?.mode
             unavailable = mode == nil
         }
+        // A system transfer can bring back onboarding preferences, but never
+        // the ThisDeviceOnly writer key. Keep exports fail-closed in that case.
+        pendingInitialRestore = !store.device.onboardingCompleted ||
+            (enabled && mode == nil && !UserDefaults.standard.bool(forKey: Self.offeredKey))
         observe()
         store.onBackupChange = { [weak self, weak store] in
             guard let self, self.enabled, let store else { return }
             self.update(store)
         }
         store.onBackupErase = { [weak self] in self?.disable() }
+    }
+
+    func didOfferRestore() {
+        pendingInitialRestore = false
+        if enabled && mode == nil { UserDefaults.standard.set(true, forKey: Self.offeredKey) }
     }
 
     private func cipher() throws -> BackupCipher {
@@ -53,6 +64,8 @@ final class SessionBackups {
             throw StoreError.importFailed
         }
         UserDefaults.standard.set(true, forKey: Self.enabledKey)
+        UserDefaults.standard.removeObject(forKey: Self.offeredKey)
+        pendingInitialRestore = false
         enabled = true
         mode = cipher.mode
         unavailable = !write(file)
@@ -65,6 +78,8 @@ final class SessionBackups {
         }
         enabled = false
         UserDefaults.standard.removeObject(forKey: Self.enabledKey)
+        UserDefaults.standard.removeObject(forKey: Self.offeredKey)
+        pendingInitialRestore = false
         vault.setSecretData(nil, for: Self.localKey)
         mode = nil
         unavailable = false
@@ -92,13 +107,14 @@ final class SessionBackups {
     }
 
     private func write(_ file: Data) -> Bool {
-        guard FileManager.default.ubiquityIdentityToken != nil else { return false }
+        // KVS is independent of iCloud Drive. Always stage the encrypted
+        // value locally, even when the Documents identity is unavailable.
         let used = cloud.dictionaryRepresentation.reduce(0) { total, pair in
             total + (pair.key == Self.cloudKey ? 0 : (pair.value as? Data)?.count ?? 0)
         }
         guard used + file.count <= 950_000 else { return false }
         cloud.set(file, forKey: Self.cloudKey)
         available = file
-        return true
+        return cloud.data(forKey: Self.cloudKey) == file && FileManager.default.ubiquityIdentityToken != nil
     }
 }

@@ -408,8 +408,8 @@ Grupuj według
 Grupiraj po
 Haptyka
 Haptika
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-Lozinke i kodovi idu izravno prijevozniku. Aplikacija sprema samo token sesije, i to u privjesak ključeva ovog telefona. Pakete drugih prijevoznika možete dodati po broju pošiljke.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+Lozinke i kodovi idu izravno prijevozniku. Pakete drugih prijevoznika možete dodati po broju pošiljke.
 Hasło
 Lozinka
 Historia
@@ -498,8 +498,6 @@ Klucze API
 API ključevi
 Klucze API — opcjonalnie
 API ključevi - neobavezno
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-Ključevi se čuvaju isključivo u privjesku ključeva ovog uređaja.
 Kod QR
 QR kôd
 Kod QR z udostępnianą paczką
@@ -594,8 +592,8 @@ Logowanie nie powiodło się
 Prijava nije uspjela
 Logowanie odrzucone
 Prijava odbijena
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-Prijavljujete se isto kao u aplikaciji prijevoznika: kôd stiže SMS-om na ovaj broj. Kôd i tokeni ostaju isključivo u privjesku ključeva ovog telefona.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+Prijavljujete se isto kao u aplikaciji prijevoznika: kôd stiže SMS-om na ovaj broj.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 Lokacija je isključena za aplikaciju - otvori Postavke
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia

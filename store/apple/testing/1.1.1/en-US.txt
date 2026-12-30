@@ -1,0 +1,7 @@
+In Settings, open Data and iCloud, then Encrypted account backup. Use test accounts. The default export transfers your configuration and requires signing in again.
+
+Enable a backup using a password, recovery key or passkey. Keep your recovery key outside the phone. Export a file and open it on a second device. Verify that cancelling or entering an incorrect password leaves existing data unchanged.
+
+On first launch on another iPhone using the same iCloud account, wait for the restore prompt. Try skipping the prompt and restoring later from Settings. For passkey backups, also try restoring with the recovery key. Some carriers may require a new sign-in.
+
+When reporting an issue, include the OS version, backup mode and passkey provider. Please leave out backup files, keys, passwords, tokens and images containing account information.

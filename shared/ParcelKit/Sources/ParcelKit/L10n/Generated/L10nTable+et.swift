@@ -408,8 +408,8 @@ Grupuj według
 Rühmitamisalus
 Haptyka
 Haptika
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-Paroolid ja koodid lähevad otse vedajale. Rakendus salvestab ainult seansitokeni - selle telefoni võtmehoidjasse. Teiste vedajate pakke saad lisada jälgimisnumbri järgi.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+Paroolid ja koodid lähevad otse vedajale. Teiste vedajate pakke saad lisada jälgimisnumbri järgi.
 Hasło
 Parool
 Historia
@@ -498,8 +498,6 @@ Klucze API
 API võtmed
 Klucze API — opcjonalnie
 API võtmed - valikuline
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-Võtmeid hoitakse ainult selle seadme võtmehoidjas.
 Kod QR
 QR-kood
 Kod QR z udostępnianą paczką
@@ -594,8 +592,8 @@ Logowanie nie powiodło się
 Sisselogimine ebaõnnestus
 Logowanie odrzucone
 Sisselogimine lükati tagasi
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-Logid sisse samamoodi nagu vedaja rakenduses: kood saadetakse SMS-iga sellele numbrile. Kood ja tokenid jäävad ainult selle telefoni võtmehoidjasse.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+Logid sisse samamoodi nagu vedaja rakenduses: kood saadetakse SMS-iga sellele numbrile.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 Asukoht on rakenduse jaoks välja lülitatud - ava Seaded
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia

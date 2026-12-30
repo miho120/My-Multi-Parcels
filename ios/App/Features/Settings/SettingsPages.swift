@@ -812,7 +812,9 @@ struct APIKeysScreen: View {
                 }
                 .disabled(keys == store.apiKeys)
             } footer: {
-                Text(L("Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia."))
+                Text(SessionBackups.shared.enabled
+                     ? L("Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.")
+                     : L("Eksport bez szyfrowania zawiera tylko konfigurację."))
                     .dsFooterText()
             }
             .dsFormRow()
