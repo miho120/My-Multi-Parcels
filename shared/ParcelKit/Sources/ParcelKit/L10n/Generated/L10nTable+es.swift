@@ -368,6 +368,8 @@ Edycja numeru
 Editar número
 Ekran początkowy i ekran blokady
 Pantallas de inicio y de bloqueo
+Eksport bez szyfrowania zawiera tylko konfigurację.
+La exportación sin cifrar solo incluye la configuración.
 Eksportuj konfigurację do pliku
 Exportar configuración a un archivo
 Etykieta z terminem dostawy
@@ -406,8 +408,10 @@ Grupuj według
 Agrupar por
 Haptyka
 Vibración
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-Las contraseñas y los códigos van directamente al transportista. La app solo guarda un token de sesión, en el llavero de este teléfono. Los paquetes de otros transportistas se añaden con el número de seguimiento.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+Las contraseñas y los códigos van directamente al transportista. Los paquetes de otros transportistas se añaden con el número de seguimiento.
+Hasło
+Contraseña
 Historia
 Historial
 Historia jest pusta.
@@ -488,12 +492,12 @@ Kilka numerów, jedna lista
 Varios números, una lista
 Klucz API DHL został odrzucony
 La clave de API de DHL ha sido rechazada
+Klucz odzyskiwania
+Clave de recuperación
 Klucze API
 Claves de API
 Klucze API — opcjonalnie
 Claves de API: opcional
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-Las claves se guardan únicamente en el llavero de este dispositivo.
 Kod QR
 Código QR
 Kod QR z udostępnianą paczką
@@ -530,6 +534,8 @@ Kontakt i opinie
 Contacto y sugerencias
 Konto przewoźnika
 Cuenta del transportista
+Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
+La copia del sistema y la exportación incluirán sesiones y claves API. Al guardar se sustituye la copia anterior.
 Kopia w pliku
 Copia en archivo
 Kopiuj
@@ -578,8 +584,6 @@ Lista paczek
 Lista de paquetes
 Login i hasło konta Allegro
 Usuario y contraseña de la cuenta de Allegro
-Loginy i kody zostają tylko na Twoim telefonie
-Tus credenciales y códigos se quedan solo en tu teléfono
 Logo przewoźników
 Logos de transportistas
 Logowanie do %@ nie jest obsługiwane
@@ -588,8 +592,8 @@ Logowanie nie powiodło się
 No se ha podido iniciar sesión
 Logowanie odrzucone
 Inicio de sesión rechazado
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-Inicias sesión igual que en la app del transportista: recibirás un código por SMS en este número. El código y los tokens se quedan únicamente en el llavero de este teléfono.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+Inicias sesión igual que en la app del transportista: recibirás un código por SMS en este número.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 La ubicación está desactivada para la app: abre Ajustes
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
@@ -608,6 +612,8 @@ Miejsce nadania
 Lugar de envío
 Miejsce przeznaczenia
 Destino
+Minimum 15 znaków, w tym 5 różnych.
+Al menos 15 caracteres, con 5 distintos.
 Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.
 Se ha agotado el tiempo de recogida y la taquilla sigue detectando el compartimento abierto.
 Monitor
@@ -704,6 +710,8 @@ Nie masz teraz żadnej paczki w drodze.
 Ahora mismo no tienes ningún paquete en camino.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Ahora mismo no tienes ningún paquete enviado. Los que envíes desde tus cuentas aparecerán aquí solos.
+Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.
+No se puede desbloquear la copia. Revisa la contraseña o la clave y el archivo.
 Nie można otworzyć strony.
 No se ha podido abrir la página.
 Nie można zapisać kodu dla tej paczki.
@@ -736,10 +744,10 @@ Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
 No se ha podido determinar tu ubicación. Inténtalo de nuevo o usa el código de recogida.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 No se ha podido determinar tu posición. Inténtalo de nuevo más cerca de una ventana o escribe una dirección.
+Nie udało się zaktualizować kopii. Wyeksportuj plik.
+No se pudo actualizar la copia. Exporta un archivo.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
 No se ha podido iniciar sesión en DHL. Comprueba tu número de teléfono en mojdhl.pl e inténtalo de nuevo más tarde.
-Nie udało się zapisać pliku: %@
-No se ha podido guardar el archivo: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
 No se ha podido buscar la dirección. Comprueba la conexión a internet e inténtalo de nuevo.
 Nie ustawiono
@@ -912,6 +920,10 @@ Odprawa celna zakończona
 Despacho de aduanas completado
 Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.
 El intervalo en segundo plano es una petición al sistema: iOS decide por su cuenta cuándo activar la app, normalmente unas cuantas veces al día y nunca después de forzar su cierre. Para comprobar con más frecuencia, crea una automatización en la app Atajos con la acción “Actualizar paquetes”.
+Odtworzono kopię. Wygasłe sesje wymagają logowania.
+Copia restaurada. Vuelve a iniciar las sesiones caducadas.
+Odtworzyć zaszyfrowaną kopię?
+¿Restaurar la copia cifrada?
 Odwrócona kolejność
 Orden inverso
 Odśwież
@@ -1036,6 +1048,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Los paquetes de tus cuentas de transportistas aparecen solos. Aquí puedes añadir uno que no esté en ninguna de tus cuentas. También puedes pegar un mensaje con un paquete que otra persona haya compartido contigo.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Puedes compartir un paquete con alguien, con o sin código de recogida
+Passkey jest niedostępny. Użyj klucza odzyskiwania.
+La llave de acceso no está disponible. Usa la clave de recuperación.
 Pierwsze logowanie?
 ¿Es la primera vez que inicias sesión?
 Plakietka i liczniki paczek
@@ -1138,6 +1152,8 @@ Powiadomienie o każdej zmianie statusu
 Una notificación por cada cambio de estado
 Powrót do oddziału
 De vuelta a la delegación
+Powtórz hasło
+Repite la contraseña
 Poza aplikacją
 Fuera de la app
 Pozostałe
@@ -1276,6 +1292,8 @@ Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych mie
 Te recordaremos los paquetes pendientes cuando llegues a uno de tus lugares guardados. Las direcciones solo se guardan en este dispositivo.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Mantén pulsada una zona vacía de la pantalla de inicio.
+Przywróć
+Restaurar
 Przywróć zakupy
 Restaurar compras
 Punkt odbioru
@@ -1406,6 +1424,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 La suscripción se renueva automáticamente. Puedes cancelarla en el App Store al menos 24 horas antes de la renovación.
 Synchronizacja
 Sincronización
+Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
+La sincronización de ajustes no incluye sesiones ni claves API.
 Synchronizacja wyłączona
 Sincronización desactivada
 Synchronizacja włączona
@@ -1438,6 +1458,8 @@ Szczytowe użycie pamięci
 Uso máximo de memoria
 Szukaj paczki, nadawcy, numeru
 Buscar paquete, remitente, número
+Szyfrowana kopia kont
+Copia cifrada de cuentas
 Słuchawki bezprzewodowe z redukcją szumów
 Auriculares inalámbricos con cancelación de ruido
 Słuchawki z USA
@@ -1464,8 +1486,6 @@ Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
 Este código no contiene un número de seguimiento. Escanea otro código.
 Ten numer jest już dodany
 Este número ya está añadido
-Ten plik nie zawiera konfiguracji Multi Parcels.
-Este archivo no contiene una configuración de Multi Parcels.
 Ten przewoźnik nie loguje kodem SMS
 Este transportista no inicia sesión con código SMS
 Ten przewoźnik nie loguje się przez stronę
@@ -1522,8 +1542,6 @@ Udostępnij aplikację
 Compartir la aplicación
 Udostępnij paczkę
 Compartir paquete
-Udostępnij plik konfiguracji
-Compartir archivo de configuración
 Udostępniona
 Compartido
 Udostępniona paczka
@@ -1746,6 +1764,8 @@ Wysłane
 Enviados
 Wyłącz blokadę Multi Parcels
 Desactivar el bloqueo de Multi Parcels
+Wyłącz i usuń kopię
+Desactivar y borrar la copia
 Wyłączona
 Desactivado
 Wyłączone
@@ -1840,6 +1860,8 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Solo se guardan el método, la dirección, el código de respuesta y el tiempo, sin cabeceras, contenido ni tokens. “WWW” es la web del transportista abierta para el seguimiento por número.
 Zapisz
 Guardar
+Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
+Guarda la clave fuera del teléfono y vuelve a introducirla. Sin ella podrías perder el acceso a la copia.
 Zapisz klucze
 Guardar claves
 Zapisz kod QR
@@ -1976,8 +1998,6 @@ gru
 dic
 grudnia
 diciembre
-iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
-iCloud guarda tus números, alias, ajustes, la lista de cuentas y los paquetes añadidos a mano. Los tokens de inicio de sesión nunca salen del llavero de este dispositivo: en un teléfono nuevo tendrás que volver a iniciar sesión en los transportistas.
 iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
 iOS supervisa la zona incluso con la app cerrada. Basta con permitir la ubicación exacta al usar la app. Si quieres, también puedes elegir «Siempre».
 inny adres tokenów: %@

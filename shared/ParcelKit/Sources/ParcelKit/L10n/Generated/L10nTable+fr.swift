@@ -368,6 +368,8 @@ Edycja numeru
 Modifier le numéro
 Ekran początkowy i ekran blokady
 Écran d’accueil et écran verrouillé
+Eksport bez szyfrowania zawiera tylko konfigurację.
+L’export sans chiffrement contient uniquement la configuration.
 Eksportuj konfigurację do pliku
 Exporter la configuration dans un fichier
 Etykieta z terminem dostawy
@@ -406,8 +408,10 @@ Grupuj według
 Regrouper par
 Haptyka
 Retour haptique
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-Mots de passe et codes vont directement au transporteur. L’app n’enregistre que le jeton de session, dans le trousseau de ce téléphone. Pour les autres transporteurs, ajoutez les colis avec leur numéro de suivi.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+Mots de passe et codes vont directement au transporteur. Pour les autres transporteurs, ajoutez les colis avec leur numéro de suivi.
+Hasło
+Mot de passe
 Historia
 Historique
 Historia jest pusta.
@@ -488,12 +492,12 @@ Kilka numerów, jedna lista
 Plusieurs numéros, une seule liste
 Klucz API DHL został odrzucony
 La clé API DHL a été refusée
+Klucz odzyskiwania
+Clé de secours
 Klucze API
 Clés API
 Klucze API — opcjonalnie
 Clés API (facultatif)
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-Les clés sont conservées uniquement dans le trousseau de cet appareil.
 Kod QR
 Code QR
 Kod QR z udostępnianą paczką
@@ -530,6 +534,8 @@ Kontakt i opinie
 Contact et suggestions
 Konto przewoźnika
 Compte transporteur
+Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
+La sauvegarde système et l’export incluront les sessions et les clés API. L’enregistrement remplacera la sauvegarde précédente.
 Kopia w pliku
 Copie dans un fichier
 Kopiuj
@@ -578,8 +584,6 @@ Lista paczek
 Liste des colis
 Login i hasło konta Allegro
 Identifiant et mot de passe Allegro
-Loginy i kody zostają tylko na Twoim telefonie
-Identifiants et codes restent sur votre téléphone
 Logo przewoźników
 Logos des transporteurs
 Logowanie do %@ nie jest obsługiwane
@@ -588,8 +592,8 @@ Logowanie nie powiodło się
 Échec de la connexion
 Logowanie odrzucone
 Connexion refusée
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-Vous vous connectez comme dans l’app du transporteur : un code arrive par SMS sur ce numéro. Le code et les jetons restent uniquement dans le trousseau de ce téléphone.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+Vous vous connectez comme dans l’app du transporteur : un code arrive par SMS sur ce numéro.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 Position désactivée pour l’app : ouvrir Réglages
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
@@ -608,6 +612,8 @@ Miejsce nadania
 Lieu d’expédition
 Miejsce przeznaczenia
 Destination
+Minimum 15 znaków, w tym 5 różnych.
+Au moins 15 caractères, dont 5 différents.
 Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.
 Le temps de retrait est écoulé et la consigne détecte encore le casier ouvert.
 Monitor
@@ -704,6 +710,8 @@ Nie masz teraz żadnej paczki w drodze.
 Vous n’avez aucun colis en route pour le moment.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Vous n’avez aucun colis envoyé pour le moment. Les colis expédiés depuis vos comptes apparaîtront ici automatiquement.
+Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.
+Impossible de déverrouiller la sauvegarde. Vérifiez le mot de passe ou la clé et le fichier.
 Nie można otworzyć strony.
 Impossible d’ouvrir la page.
 Nie można zapisać kodu dla tej paczki.
@@ -736,10 +744,10 @@ Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
 Impossible de déterminer votre position. Réessayez ou utilisez le code de retrait.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Impossible de déterminer la position. Réessayez plus près d’une fenêtre ou saisissez l’adresse.
+Nie udało się zaktualizować kopii. Wyeksportuj plik.
+Échec de la sauvegarde. Exportez un fichier.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
 Connexion à DHL impossible. Vérifiez votre numéro de téléphone sur mojdhl.pl et réessayez plus tard.
-Nie udało się zapisać pliku: %@
-Impossible d’enregistrer le fichier : %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
 Impossible de trouver l’adresse. Vérifiez votre connexion Internet et réessayez.
 Nie ustawiono
@@ -912,6 +920,10 @@ Odprawa celna zakończona
 Dédouanement terminé
 Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.
 L’intervalle en arrière-plan n’est qu’une demande adressée au système : iOS décide seul du moment où il réveille l’app, en général quelques fois par jour, et jamais après une fermeture forcée. Pour des vérifications plus fréquentes, créez une automatisation dans l’app Raccourcis avec l’action « Actualiser les colis ».
+Odtworzono kopię. Wygasłe sesje wymagają logowania.
+Sauvegarde restaurée. Reconnectez-vous pour les sessions expirées.
+Odtworzyć zaszyfrowaną kopię?
+Restaurer la sauvegarde chiffrée ?
 Odwrócona kolejność
 Ordre inversé
 Odśwież
@@ -1036,6 +1048,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Les colis de vos comptes transporteurs apparaissent automatiquement. Ajoutez ici un colis absent de vos comptes. Vous pouvez aussi coller le message d’un colis partagé par quelqu’un d’autre.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Vous pouvez partager un colis, avec ou sans code de retrait
+Passkey jest niedostępny. Użyj klucza odzyskiwania.
+Clé d’accès indisponible. Utilisez la clé de secours.
 Pierwsze logowanie?
 Première connexion ?
 Plakietka i liczniki paczek
@@ -1138,6 +1152,8 @@ Powiadomienie o każdej zmianie statusu
 Une notification à chaque changement de statut
 Powrót do oddziału
 Retour à l’agence
+Powtórz hasło
+Répétez le mot de passe
 Poza aplikacją
 Hors de l’app
 Pozostałe
@@ -1276,6 +1292,8 @@ Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych mie
 Nous vous rappellerons les colis en attente à votre arrivée dans l’un des lieux enregistrés. Les adresses restent uniquement sur cet appareil.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Touchez de façon prolongée une zone vide de l’écran d’accueil.
+Przywróć
+Restaurer
 Przywróć zakupy
 Restaurer les achats
 Punkt odbioru
@@ -1406,6 +1424,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 L’abonnement se renouvelle automatiquement. Vous pouvez l’annuler dans l’App Store au moins 24 heures avant le renouvellement.
 Synchronizacja
 Synchronisation
+Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
+La synchronisation exclut les sessions et les clés API.
 Synchronizacja wyłączona
 Synchronisation désactivée
 Synchronizacja włączona
@@ -1438,6 +1458,8 @@ Szczytowe użycie pamięci
 Pic d’utilisation de la mémoire
 Szukaj paczki, nadawcy, numeru
 Colis, expéditeur, numéro
+Szyfrowana kopia kont
+Sauvegarde chiffrée des comptes
 Słuchawki bezprzewodowe z redukcją szumów
 Écouteurs sans fil à réduction de bruit
 Słuchawki z USA
@@ -1464,8 +1486,6 @@ Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
 Ce code ne contient pas de numéro de suivi. Scannez un autre code.
 Ten numer jest już dodany
 Ce numéro a déjà été ajouté
-Ten plik nie zawiera konfiguracji Multi Parcels.
-Ce fichier ne contient pas de configuration Multi Parcels.
 Ten przewoźnik nie loguje kodem SMS
 Ce transporteur ne propose pas la connexion par code SMS
 Ten przewoźnik nie loguje się przez stronę
@@ -1522,8 +1542,6 @@ Udostępnij aplikację
 Partager l’application
 Udostępnij paczkę
 Partager le colis
-Udostępnij plik konfiguracji
-Partager le fichier de configuration
 Udostępniona
 Partagé
 Udostępniona paczka
@@ -1746,6 +1764,8 @@ Wysłane
 Envoyés
 Wyłącz blokadę Multi Parcels
 Désactiver le verrouillage de Multi Parcels
+Wyłącz i usuń kopię
+Désactiver et supprimer la sauvegarde
 Wyłączona
 Désactivé
 Wyłączone
@@ -1840,6 +1860,8 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Seuls la méthode, l’adresse, le code de réponse et la durée sont enregistrés, sans en-têtes, contenu ni jetons. « WWW » désigne le site du transporteur ouvert pour le suivi par numéro.
 Zapisz
 Enregistrer
+Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
+Conservez la clé hors du téléphone et saisissez-la à nouveau. Sans elle, vous risquez de perdre l’accès à la sauvegarde.
 Zapisz klucze
 Enregistrer les clés
 Zapisz kod QR
@@ -1976,8 +1998,6 @@ gru
 déc.
 grudnia
 décembre
-iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
-iCloud conserve les numéros, les alias, les réglages, la liste des comptes et les colis ajoutés manuellement. Les jetons de connexion ne quittent jamais le trousseau de cet appareil : sur un nouveau téléphone, vous devrez vous reconnecter aux transporteurs.
 iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
 iOS surveille la zone même si l’app est fermée. L’accès à la position exacte pendant l’utilisation de l’app suffit. Vous pouvez aussi choisir « Toujours ».
 inny adres tokenów: %@

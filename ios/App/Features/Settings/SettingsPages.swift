@@ -613,8 +613,6 @@ struct NumbersSettingsPage: View {
 struct DataSettingsPage: View {
     @Environment(AppStore.self) private var store
 
-    @State private var exportURL: URL?
-    @State private var showsImporter: Bool = false
     @State private var showsEraseConfirmation: Bool = false
     @State private var message: String?
 
@@ -632,27 +630,13 @@ struct DataSettingsPage: View {
             } header: {
                 DSSectionLabel(title: "iCloud")
             } footer: {
-                Text(L("iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie."))
+                Text(L("Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API."))
                     .dsFooterText()
             }
             .dsFormRow()
 
             Section {
-                Button {
-                    prepareExport()
-                } label: {
-                    Label(L("Eksportuj konfigurację do pliku"), systemImage: "square.and.arrow.up")
-                }
-                if let exportURL {
-                    ShareLink(item: exportURL) {
-                        Label(L("Udostępnij plik konfiguracji"), systemImage: "doc.badge.arrow.up")
-                    }
-                }
-                Button {
-                    showsImporter = true
-                } label: {
-                    Label(L("Importuj konfigurację z pliku"), systemImage: "square.and.arrow.down")
-                }
+                BackupControls(onboarding: false)
             } header: {
                 DSSectionLabel(title: L("Kopia w pliku"))
             }
@@ -671,9 +655,6 @@ struct DataSettingsPage: View {
         .dsForm()
         .navigationTitle(SettingsPage.data.title)
         .navigationBarTitleDisplayMode(.inline)
-        .fileImporter(isPresented: $showsImporter, allowedContentTypes: [UTType.json]) { result in
-            importConfig(result)
-        }
         .confirmationDialog(L("Usunąć wszystkie dane aplikacji?"), isPresented: $showsEraseConfirmation, titleVisibility: .visible) {
             Button(L("Usuń numery, konta i paczki"), role: .destructive) {
                 store.eraseAll()
@@ -686,40 +667,6 @@ struct DataSettingsPage: View {
         .settingsMessage($message)
     }
 
-    private func prepareExport() {
-        guard let data = store.exportConfig() else {
-            message = L("Nie udało się przygotować pliku.")
-            return
-        }
-        let url: URL = FileManager.default.temporaryDirectory.appendingPathComponent("MultiParcels-konfiguracja.json")
-        do {
-            try data.write(to: url, options: [.atomic])
-            exportURL = url
-        } catch {
-            message = L("Nie udało się zapisać pliku: \(error.localizedDescription)")
-        }
-    }
-
-    private func importConfig(_ result: Result<URL, Error>) {
-        switch result {
-        case .success(let url):
-            let scoped: Bool = url.startAccessingSecurityScopedResource()
-            defer {
-                if scoped {
-                    url.stopAccessingSecurityScopedResource()
-                }
-            }
-            do {
-                let data: Data = try Data(contentsOf: url)
-                try store.importConfig(data)
-                message = L("Zaimportowano konfigurację. Zaloguj się ponownie do przewoźników w zakładce Konta.")
-            } catch {
-                message = L("Ten plik nie zawiera konfiguracji Multi Parcels.")
-            }
-        case .failure(let error):
-            message = error.localizedDescription
-        }
-    }
 }
 
 // MARK: - O aplikacji
@@ -865,7 +812,9 @@ struct APIKeysScreen: View {
                 }
                 .disabled(keys == store.apiKeys)
             } footer: {
-                Text(L("Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia."))
+                Text(SessionBackups.shared.enabled
+                     ? L("Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.")
+                     : L("Eksport bez szyfrowania zawiera tylko konfigurację."))
                     .dsFooterText()
             }
             .dsFormRow()

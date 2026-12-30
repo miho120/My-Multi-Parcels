@@ -1,9 +1,10 @@
 name: Google Play · testy i karta aplikacji
 on:
   workflow_call:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/android-publish.yml']
+    inputs:
+      internal:
+        type: boolean
+        default: false
   workflow_dispatch:
     inputs:
       mode:
@@ -47,7 +48,7 @@ concurrency:
 
 jobs:
   verify:
-    if: github.ref == 'refs/heads/main' && (inputs.mode == 'passkeys' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[passkey-domain]')))
+    if: github.ref == 'refs/heads/main' && inputs.mode == 'passkeys'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -89,13 +90,12 @@ jobs:
   publish:
     if: >-
       github.ref == 'refs/heads/main' &&
-      (github.event_name != 'push' || github.workflow == 'Android') &&
-      inputs.mode != 'passkeys' && !contains(github.event.head_commit.message, '[passkey-domain]') &&
+      inputs.mode != 'passkeys' &&
       (github.event_name != 'schedule' || vars.GOOGLE_PLAY_PRICES == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      MODE: ${{ github.event_name == 'schedule' && 'prices' || inputs.mode || (vars.GOOGLE_PLAY_AUTO_TEST == 'true' && 'internal') || 'draft' }}
+      MODE: ${{ github.event_name == 'schedule' && 'prices' || inputs.mode || (inputs.internal && 'internal') || (vars.GOOGLE_PLAY_AUTO_TEST == 'true' && 'internal') || 'draft' }}
       SOURCE_RUN: ${{ inputs.run_id || github.run_id }}
       TARGET_TRACK: ${{ inputs.target_track }}
     steps:

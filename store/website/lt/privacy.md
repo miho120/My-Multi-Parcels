@@ -1,6 +1,6 @@
 # Multi Parcels - Privatumo politika
 
-Paskutinis pakeitimas 2026-12-12
+Paskutinis pakeitimas 2026-12-30
 
 ## Trumpai
 
@@ -10,7 +10,7 @@ Programėlė neturi savo serverio ar reklamų. Kūrėjas neturi prieigos prie j�
 
 Įrenginyje saugomi telefono numeriai, siuntų istorija, nustatymai, išsaugotų vietų pavadinimai ir koordinatės.
 
-Prisijungimo prie vežėjų paskyrų duomenys laikomi „iOS“ raktinėje ir iš šio įrenginio niekur nepatenka.
+Seansai ir API raktai saugomi „iOS“ raktinėje. Tik įjungus šifruotą kopiją jie užšifruoti įtraukiami į „iCloud“ ir eksportuojamus failus. Saugokite slaptažodį arba atkūrimo raktą. Kūrėjas negali atrakinti kopijos.
 
 ## „iCloud“
 

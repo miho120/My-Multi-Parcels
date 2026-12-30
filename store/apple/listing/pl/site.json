@@ -29,7 +29,7 @@
       "h": "Co zostaje na telefonie",
       "p": [
         "Numery telefonów, historia paczek, ustawienia oraz nazwy i współrzędne zapisanych miejsc pozostają na urządzeniu.",
-        "Loginy do kont przewoźników są w pęku kluczy iOS i nie opuszczają tego urządzenia."
+        "Sesje przewoźników i klucze API są w pęku kluczy iOS. Tylko po włączeniu szyfrowanej kopii trafiają w postaci zaszyfrowanej do iCloud i eksportowanych plików. Zapisz klucz odzyskiwania lub hasło. Twórca aplikacji nie może odblokować kopii."
       ]
     },
     {

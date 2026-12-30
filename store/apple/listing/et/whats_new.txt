@@ -1,4 +1,2 @@
-- Vaata, millised InPosti pakid on samas kapis. Kapi avamisel tuletame meelde, mitu pakki tuleb välja võtta.
-- Vali Pocztexi SMS-i kuvatõmmis, et lisada õigele pakile väljastuskood.
-- Paki andmed ei nihku enam küljele. Saad kullerile helistada või SMS-i saata. Parandasime poola tähtede kuvamist, DPD pakkide olekut ja GLS-i ajalugu.
-- Seadetes saad jagada rakendust, teatada veast, lugeda privaatsuspoliitikat ja kontrollida sisestatud võtmeid.
+- Vii kontod krüptitud varukoopia abil uude telefoni. Vali parool, taastevõti või pääsuvõti.
+- Esmakäivitamisel saad taastada leitud varukoopia või valida faili.

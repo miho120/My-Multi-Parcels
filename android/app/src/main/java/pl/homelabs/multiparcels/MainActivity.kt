@@ -40,6 +40,7 @@ class MainActivity : FragmentActivity() {
     }
     var storePictures by mutableStateOf(false)
     private var prompting = false
+    private var authorizeBackup: (() -> Unit)? = null
     private var cameFromBackground = true
     private lateinit var prompt: BiometricPrompt
 
@@ -49,10 +50,19 @@ class MainActivity : FragmentActivity() {
         prompt = BiometricPrompt(this, object : BiometricPrompt.AuthenticationCallback() {
             override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
                 prompting = false
+                val backup = authorizeBackup
+                authorizeBackup = null
+                if (backup != null) {
+                    if (!vm.locked && !vm.demo) backup()
+                    return
+                }
                 vm.locked = false
                 if (!vm.onboarding && !vm.demo) vm.send("refresh", "reason" to "appOpened")
             }
-            override fun onAuthenticationError(errorCode: Int, errString: CharSequence) { prompting = false }
+            override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                prompting = false
+                authorizeBackup = null
+            }
         })
         if (savedInstanceState == null) accept(intent)
         lifecycleScope.launch(Dispatchers.IO) { clearStaleShares(this@MainActivity) }
@@ -122,6 +132,20 @@ class MainActivity : FragmentActivity() {
         super.onStop()
     }
 
+    internal fun verifyBackup(action: () -> Unit) {
+        if (prompting || vm.locked || vm.demo) return
+        if (!getSystemService(KeyguardManager::class.java).isDeviceSecure) {
+            vm.message(t("Ustaw blokadę ekranu urządzenia.", "Set a screen lock on your device."))
+            return
+        }
+        authorizeBackup = action
+        prompting = true
+        val methods = if (Build.VERSION.SDK_INT >= 30) BIOMETRIC_STRONG or DEVICE_CREDENTIAL else BIOMETRIC_WEAK or DEVICE_CREDENTIAL
+        prompt.authenticate(BiometricPrompt.PromptInfo.Builder()
+            .setTitle(t("Szyfrowana kopia kont", "Encrypted account backup"))
+            .setAllowedAuthenticators(methods).build())
+    }
+
     private fun unlock() {
         if (prompting) return
         if (!getSystemService(KeyguardManager::class.java).isDeviceSecure) {
@@ -182,6 +206,7 @@ class MainActivity : FragmentActivity() {
 @Composable
 private fun AppContent(vm: ParcelViewModel, unlock: () -> Unit) {
     ConfigDocuments(vm)
+    BackupDialogs(vm)
     SyncPicker(vm)
     OrlenPhotoPicker(vm)
     val snackbar = remember { SnackbarHostState() }

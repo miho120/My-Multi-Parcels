@@ -538,6 +538,32 @@ struct BridgeTests {
         #expect(merged.rows("profiles").count == 1 && !merged.object("configuredKeys").bool("dhl"))
     }
 
+    @Test func encryptedExportHasADedicatedChannelAndRestoresWithoutEchoingKeys() async throws {
+        let client = Client()
+        try await client.send("init")
+        try await client.send("addProfile", ["phone": "500700800"])
+        try await client.send("apiKeys", ["dhlAPIKey": "BACKUP_FIXTURE"])
+        let export = try await client.send("exportForEncryption")
+        #expect(Set(export.keys) == ["config"])
+        #expect(export.string("config").contains("BACKUP_FIXTURE"))
+        try await client.send("demo")
+        let blocked = try await client.send("exportForEncryption")
+        #expect(blocked.isEmpty)
+        try await client.send("restoreDecrypted", export, expectsError: true)
+        let other = Client()
+        try await other.send("init")
+        try await other.send("import", export, expectsError: true)
+        let restored = try await other.send("restoreDecrypted", export)
+        #expect(restored.object("configuredKeys").bool("dhl"))
+        #expect(restored.rows("profiles").count == 1)
+        #expect(restored["config"] == nil)
+        let snapshot = try await other.send("snapshot")
+        let text = String(decoding: try JSONSerialization.data(withJSONObject: snapshot), as: UTF8.self)
+        #expect(!text.contains("BACKUP_FIXTURE"))
+        let plain = try await other.send("export")
+        #expect(!plain.string("config").contains("BACKUP_FIXTURE"))
+    }
+
     @Test func corruptVaultIsNotReplacedByEmptyData() async throws {
         let client = Client()
         let result = try await client.send("init", ["state": "not base64"], expectsError: true)

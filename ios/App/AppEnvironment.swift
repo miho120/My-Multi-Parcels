@@ -77,6 +77,7 @@ final class AppEnvironment {
             self.store = AppStore(deps: deps)
         }
         let store = self.store
+        SessionBackups.shared.bind(store)
         self.session = AppSession(store: store, router: router, language: language)
         demoDirector?.session = session
         pro.onAccessChange = { [weak store] active in
@@ -104,12 +105,19 @@ final class AppEnvironment {
             forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification,
             object: NSUbiquitousKeyValueStore.default,
             queue: .main
-        ) { _ in
+        ) { notification in
+            let reason = notification.userInfo?[NSUbiquitousKeyValueStoreChangeReasonKey] as? Int
             Task { @MainActor in
+                SessionBackups.shared.observe(reason: reason)
                 store.cloudDidChange()
             }
         }
+        if !store.settings.iCloudSyncEnabled {
+            // Read the independent encrypted key even when configuration sync is off.
+            _ = NSUbiquitousKeyValueStore.default.synchronize()
+        }
         store.syncWithCloud()
+        SessionBackups.shared.observe()
         BackgroundRefresh.schedule(minutes: store.settings.backgroundRefreshMinutes)
         scheduleTestFlightReminder()
         let poster = self.poster

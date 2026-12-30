@@ -1,0 +1,35 @@
+# Kopia kont w Multi Parcels 1.1.1
+
+W ustawieniach danych można włączyć **Szyfrowaną kopię kont**. Konfiguracja wymaga potwierdzenia tożsamości na urządzeniu. Dostępne są cztery tryby.
+
+| Tryb | Zawartość eksportu | Odtwarzanie |
+| --- | --- | --- |
+| Wyłączone (domyślnie) | Jawny plik konfiguracji v1 bez sesji i kluczy API | Bez hasła. Do przewoźników trzeba zalogować się ponownie. |
+| Hasło | Zaszyfrowana konfiguracja, aktywne sesje i prywatne klucze API | Własne hasło o długości co najmniej 15 znaków, w tym 5 różnych. |
+| Klucz odzyskiwania | Jak wyżej | Losowy klucz o długości 64 cyfr szesnastkowych. |
+| Passkey | Jak wyżej | Ten sam passkey z obsługą PRF lub osobny klucz odzyskiwania. |
+
+Kopie systemowe są opcjonalne. Android Auto Backup i transfer między urządzeniami mogą odczytać wyłącznie plik `encrypted-accounts.v1`. iOS przechowuje zaszyfrowany dokument w osobnym wpisie iCloud KVS. Zwykła synchronizacja konfiguracji pozostaje osobną funkcją. Plik jawny może zawierać numery telefonów i przesyłek, dlatego przechowuj go w prywatnym miejscu.
+
+## Zmiana telefonu
+
+1. Na starym telefonie włącz wybrany tryb. Zapisz hasło lub klucz odzyskiwania poza urządzeniem, np. w menedżerze haseł. Aplikacja wymaga ponownego wpisania klucza. Autor aplikacji nie ma dostępu do kopii ani możliwości odzyskania hasła.
+2. Przed zmianą telefonu wyeksportuj także świeży plik. Użyj go przy przejściu między iOS i Androidem. Czas synchronizacji kopii systemowej zależy od systemu i ustawień konta. iCloud KVS ma ograniczoną pojemność. Ostrzeżenie o problemie z kopią oznacza, że należy skorzystać z eksportu.
+3. Na nowym urządzeniu wybierz przywracanie po wykryciu kopii lub import z pliku. Pominięcie pytania niczego nie usuwa. W ustawieniach można wrócić do odtwarzania. Jeśli dostawca passkey nie obsługuje PRF lub nie ma tego samego poświadczenia, użyj zapisanego klucza odzyskiwania.
+4. Sprawdź konta po odświeżeniu. Przewoźnik może unieważnić sesję lub wymagać ponownego logowania. Pozostawiamy aktywne lokalne sesje i istniejące klucze API. Włącz osobno tworzenie kolejnych kopii na nowym urządzeniu. Na iOS nowy zapis zastąpi poprzedni wpis na koncie iCloud.
+5. Wyłączenie funkcji usuwa własną bieżącą kopię i lokalny klucz zapisu. Stare eksporty, starsze wersje u dostawcy systemowego i zapisane passkey wymagają osobnego usunięcia. Zmiana hasła nie zmienia dostępu do istniejących eksportów.
+
+## Format i granice zaufania
+
+- Jawny eksport jest obiektem JSON w wersji 1. Zaszyfrowany dokument jest ciągiem JSON z prefiksem `MPB1.` oraz danymi Base64. W środku znajduje się typowany dokument wersji 2. Maksymalna wielkość danych przed szyfrowaniem wynosi 4 MB. W iCloud aplikacja rezerwuje margines i ogranicza łączny rozmiar danych do 950 000 bajtów.
+- AES-256-GCM używa świeżego, 12-bajtowego nonce i 16-bajtowego znacznika. Prefiks i cały nagłówek są uwierzytelniane jako AAD. Klucz pochodzi z PBKDF2-HMAC-SHA256 z 600 000 iteracji, losową 16-bajtową solą i hasłem UTF-8 w NFC lub generowanym kluczem 256-bitowym. Plik nie steruje kosztem wyprowadzenia klucza.
+- Passkey dla `multiparcels.home-labs.pl` wymaga udanej operacji PRF z weryfikacją użytkownika. Wynik zabezpiecza klucz szyfrowania przez AES-GCM. Nagłówek zawiera identyfikator poświadczenia oraz zabezpieczony klucz. Aplikacja nie używa podpisu ani publicznego identyfikatora jako sekretu. W razie braku PRF konfiguracja kończy się błędem bez zmiany trybu.
+- Do automatycznych aktualizacji służy wyprowadzony klucz. Na iOS chroni go lokalny Keychain z atrybutem ThisDeviceOnly, na Androidzie Android Keystore i katalog noBackupFilesDir. Odtworzenie wymaga odblokowania kopii. Błędne uwierzytelnienie kończy operację przed zastosowaniem danych.
+- Skojarzenia aplikacji znajdują się w [pliku Apple](../store/website/.well-known/apple-app-site-association) i [Digital Asset Links](../store/website/.well-known/assetlinks.json). Po zmianie podpisu aplikacji trzeba uwzględnić nowe publiczne identyfikatory. Do testów Androida użyj wydania podpisanego w Google Play.
+
+## Sprawdzenie wydania testowego
+
+- Sprawdź eksport bez szyfrowania i brak sekretów także w zwykłej synchronizacji. Sprawdź zachowanie istniejącej kopii po anulowaniu konfiguracji lub przerwaniu uwierzytelniania.
+- Dla każdego trybu sprawdź import w obu kierunkach na dwóch telefonach. W trybie passkey sprawdź osobno odtworzenie kluczem po zmianie dostawcy, odmowę PRF i anulowanie biometrii.
+- Sprawdź późne pojawienie się iCloud, przywrócenie przez Android Auto Backup, pominięcie i ponowne otwarcie z ustawień. Wykonaj test z blokadą aplikacji oraz z niedostępną chmurą.
+- Po uszkodzeniu dokumentu lub podaniu błędnego hasła sprawdź, że stan telefonu się nie zmienił. Po wylogowaniu sprawdź nową kopię. Stare eksporty mogą nadal zawierać poprzednią sesję.

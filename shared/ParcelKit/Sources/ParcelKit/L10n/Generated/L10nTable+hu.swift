@@ -368,6 +368,8 @@ Edycja numeru
 Szám szerkesztése
 Ekran początkowy i ekran blokady
 Főképernyő és zárolási képernyő
+Eksport bez szyfrowania zawiera tylko konfigurację.
+A titkosítatlan export csak a beállításokat tartalmazza.
 Eksportuj konfigurację do pliku
 Konfiguráció exportálása fájlba
 Etykieta z terminem dostawy
@@ -406,8 +408,10 @@ Grupuj według
 Csoportosítási szempont
 Haptyka
 Haptika
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-A jelszavak és a kódok közvetlenül a futárcéghez kerülnek. Az app csak a munkamenet tokenjét menti, a telefon kulcskarikájára. Más futárcégek csomagjait csomagszám alapján adhatja hozzá.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+A jelszavak és a kódok közvetlenül a futárcéghez kerülnek. Más futárcégek csomagjait csomagszám alapján adhatja hozzá.
+Hasło
+Jelszó
 Historia
 Előzmények
 Historia jest pusta.
@@ -488,12 +492,12 @@ Kilka numerów, jedna lista
 Több szám, egy lista
 Klucz API DHL został odrzucony
 A DHL API-kulcsot elutasították
+Klucz odzyskiwania
+Helyreállítási kulcs
 Klucze API
 API-kulcsok
 Klucze API — opcjonalnie
 API-kulcsok - nem kötelező
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-A kulcsokat az app kizárólag az eszköz kulcskarikáján tárolja.
 Kod QR
 QR-kód
 Kod QR z udostępnianą paczką
@@ -530,6 +534,8 @@ Kontakt i opinie
 Kapcsolat és visszajelzés
 Konto przewoźnika
 Fiók a futárcégnél
+Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
+A rendszermentés és az export tartalmazza a munkameneteket és az API-kulcsokat. A mentés felülírja az előzőt.
 Kopia w pliku
 Másolat fájlban
 Kopiuj
@@ -578,8 +584,6 @@ Lista paczek
 Csomaglista
 Login i hasło konta Allegro
 Allegro-felhasználónév és jelszó
-Loginy i kody zostają tylko na Twoim telefonie
-A belépési adatok és a kódok csak a telefonján maradnak
 Logo przewoźników
 Futárcégek logói
 Logowanie do %@ nie jest obsługiwane
@@ -588,8 +592,8 @@ Logowanie nie powiodło się
 A bejelentkezés nem sikerült
 Logowanie odrzucone
 Bejelentkezés elutasítva
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-Ugyanúgy jelentkezik be, mint a futárcég appjában: a kód SMS-ben érkezik erre a számra. A kód és a tokenek kizárólag a telefon kulcskarikáján maradnak.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+Ugyanúgy jelentkezik be, mint a futárcég appjában: a kód SMS-ben érkezik erre a számra.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 A helyhozzáférés ki van kapcsolva az appnál - Beállítások megnyitása
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
@@ -608,6 +612,8 @@ Miejsce nadania
 Feladás helye
 Miejsce przeznaczenia
 Rendeltetési hely
+Minimum 15 znaków, w tym 5 różnych.
+Legalább 15 karakter, ebből 5 különböző.
 Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.
 Az átvételre szánt idő lejárt, de az automata szerint a rekesz még nyitva van.
 Monitor
@@ -704,6 +710,8 @@ Nie masz teraz żadnej paczki w drodze.
 Jelenleg egyetlen csomagja sincs úton.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Jelenleg nincs kimenő csomagja. A fiókjaiból feladott csomagok maguktól megjelennek itt.
+Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.
+A mentés nem nyitható meg. Ellenőrizd a jelszót vagy a kulcsot és a fájlt.
 Nie można otworzyć strony.
 Az oldal nem nyitható meg.
 Nie można zapisać kodu dla tej paczki.
@@ -736,10 +744,10 @@ Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
 Nem sikerült meghatározni a helyzetét. Próbálja újra, vagy használja az átvételi kódot.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Nem sikerült meghatározni a helyzetet. Próbálja újra ablakhoz közelebb, vagy írja be a címet.
+Nie udało się zaktualizować kopii. Wyeksportuj plik.
+A frissítés nem sikerült. Exportáld a fájlt.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
 Nem sikerült bejelentkezni a DHL-fiókba. Ellenőrizze a telefonszámát a mojdhl.pl oldalon, és próbálja újra később.
-Nie udało się zapisać pliku: %@
-Nem sikerült menteni a fájlt: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
 Nem sikerült megtalálni a címet. Ellenőrizze az internetkapcsolatot, és próbálja újra.
 Nie ustawiono
@@ -912,6 +920,10 @@ Odprawa celna zakończona
 A vámkezelés befejeződött
 Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.
 A háttérben megadott időköz csak kérés a rendszer felé: az iOS maga dönti el, mikor ébreszti fel az appot. Ez általában naponta néhányszor történik meg, az app kényszerített bezárása után pedig egyáltalán nem. Gyakoribb ellenőrzéshez hozzon létre automatizálást a Parancsok appban a „Csomagok frissítése” művelettel.
+Odtworzono kopię. Wygasłe sesje wymagają logowania.
+A mentés visszaállt. A lejárt munkamenetekhez jelentkezz be újra.
+Odtworzyć zaszyfrowaną kopię?
+Visszaállítod a titkosított mentést?
 Odwrócona kolejność
 Fordított sorrend
 Odśwież
@@ -1036,6 +1048,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 A futárcégeknél lévő fiókjaiból a csomagok maguktól megjelennek. Itt olyan csomagot adhat hozzá, amely egyik fiókjában sem szerepel. Beillesztheti a más által megosztott csomag üzenetét is.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 A csomagot megoszthatja mással, átvételi kóddal vagy anélkül
+Passkey jest niedostępny. Użyj klucza odzyskiwania.
+A jelkulcs nem érhető el. Használd a helyreállítási kulcsot.
 Pierwsze logowanie?
 Most jelentkezik be először?
 Plakietka i liczniki paczek
@@ -1138,6 +1152,8 @@ Powiadomienie o każdej zmianie statusu
 Értesítés minden állapotváltozásról
 Powrót do oddziału
 Visszaút a depóba
+Powtórz hasło
+Jelszó újra
 Poza aplikacją
 Az appon kívül
 Pozostałe
@@ -1276,6 +1292,8 @@ Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych mie
 Amikor megérkezik egy mentett helyre, emlékeztetjük a várakozó csomagokra. A címek csak ezen az eszközön maradnak.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Tartsa megérintve a Főképernyő egy üres részét.
+Przywróć
+Visszaállítás
 Przywróć zakupy
 Vásárlások visszaállítása
 Punkt odbioru
@@ -1406,6 +1424,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Az előfizetés automatikusan megújul. Az App Store-ban legalább 24 órával a megújulás előtt lemondhatja.
 Synchronizacja
 Szinkronizálás
+Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
+A szinkronizálás nem tartalmaz munkameneteket vagy API-kulcsokat.
 Synchronizacja wyłączona
 Szinkronizálás kikapcsolva
 Synchronizacja włączona
@@ -1438,6 +1458,8 @@ Szczytowe użycie pamięci
 Memóriahasználat csúcsértéke
 Szukaj paczki, nadawcy, numeru
 Csomag, feladó, szám keresése
+Szyfrowana kopia kont
+Titkosított fiókmentés
 Słuchawki bezprzewodowe z redukcją szumów
 Vezeték nélküli zajszűrős fejhallgató
 Słuchawki z USA
@@ -1464,8 +1486,6 @@ Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
 Ez a kód nem tartalmaz csomagszámot. Olvasson be egy másik kódot.
 Ten numer jest już dodany
 Ez a szám már hozzá van adva
-Ten plik nie zawiera konfiguracji Multi Parcels.
-Ez a fájl nem tartalmaz Multi Parcels-konfigurációt.
 Ten przewoźnik nie loguje kodem SMS
 Ennél a futárcégnél nincs SMS-kódos bejelentkezés
 Ten przewoźnik nie loguje się przez stronę
@@ -1522,8 +1542,6 @@ Udostępnij aplikację
 Alkalmazás megosztása
 Udostępnij paczkę
 Csomag megosztása
-Udostępnij plik konfiguracji
-Konfigurációs fájl megosztása
 Udostępniona
 Megosztott
 Udostępniona paczka
@@ -1746,6 +1764,8 @@ Wysłane
 Kimenő
 Wyłącz blokadę Multi Parcels
 A Multi Parcels appzárának kikapcsolása
+Wyłącz i usuń kopię
+Kikapcsolás és mentés törlése
 Wyłączona
 Kikapcsolva
 Wyłączone
@@ -1840,6 +1860,8 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Az app csak a metódust, a címet, a válaszkódot és az időt menti, fejlécek, tartalom és tokenek nélkül. A „WWW” a futárcég webhelyét jelöli, amelyet az app a csomagszám alapján történő követéshez nyit meg.
 Zapisz
 Mentés
+Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
+Mentsd a kulcsot a telefonon kívül, és írd be újra. Nélküle elveszítheted a hozzáférést.
 Zapisz klucze
 Kulcsok mentése
 Zapisz kod QR
@@ -1976,8 +1998,6 @@ gru
 dec.
 grudnia
 december
-iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
-Az iCloud a számokat, az aliasokat, a beállításokat, a fiókok listáját és a kézzel hozzáadott csomagokat tárolja. A bejelentkezési tokenek soha nem hagyják el az eszköz kulcskarikáját, ezért új telefonon újra be kell jelentkeznie a futárcégeknél.
 iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
 Az iOS az app bezárása után is figyeli a környéket. Elég, ha az app használata közben hozzáfér a pontos helyzetedhez. Ha szeretnéd, a „Mindig” lehetőséget is választhatod.
 inny adres tokenów: %@

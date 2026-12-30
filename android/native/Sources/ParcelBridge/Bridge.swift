@@ -134,6 +134,12 @@ final class AndroidSession {
 
     func process(_ args: Object) async -> Object {
         let op = args.string("op")
+        // This read-only operation must not touch Pro, locale, notifications,
+        // pending jobs, vault snapshots, or the observable UI response.
+        if op == "exportForEncryption" {
+            guard demo == nil, let live, let bytes = try? live.store.backupForEncryption() else { return [:] }
+            return ["config": String(decoding: bytes, as: UTF8.self)]
+        }
         let lang = AppLanguage.best(for: [args.string("lang")])
         L10n.use(lang)
         if op == "init" {

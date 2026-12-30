@@ -1,4 +1,2 @@
-- Se, hvilke InPost-pakker der ligger i samme rum. Når du åbner det, minder vi dig om, hvor mange du skal tage ud.
-- Vælg et skærmbillede af en sms fra Pocztex for at føje afhentningskoden til den rigtige pakke.
-- Detaljerne rykker ikke sidelæns. Du kan ringe eller sende en sms til buddet. Vi har rettet polske tegn, status ved indlevering hos DPD og GLS-historikken.
-- I indstillingerne kan du dele appen, melde fejl, læse privatlivspolitikken og tjekke de nøgler, du indtaster.
+- Flyt konti til en ny telefon med en krypteret kopi. Vælg adgangskode, gendannelsesnøgle eller adgangsnøgle.
+- Gendan en fundet sikkerhedskopi, eller vælg en fil ved første start.

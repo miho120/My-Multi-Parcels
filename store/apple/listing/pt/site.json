@@ -29,7 +29,7 @@
       "h": "O que fica no telemóvel",
       "p": [
         "O dispositivo guarda números de telefone, histórico das encomendas, definições e os nomes e coordenadas dos locais guardados.",
-        "Os dados de início de sessão nas contas das transportadoras ficam no porta-chaves do iOS e não saem deste dispositivo."
+        "As sessões e chaves API ficam no porta-chaves do iOS. Só são incluídas de forma cifrada no iCloud e nos ficheiros exportados se ativares a cópia cifrada. Guarda a palavra-passe ou chave de recuperação. O programador não pode desbloquear a cópia."
       ]
     },
     {

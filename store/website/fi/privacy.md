@@ -1,6 +1,6 @@
 # Multi Parcels - Tietosuojakäytäntö
 
-Päivitetty viimeksi 2026-12-12
+Päivitetty viimeksi 2026-12-30
 
 ## Lyhyesti
 
@@ -10,7 +10,7 @@ Sovelluksella ei ole omaa palvelinta eikä mainoksia. Kehittäjä ei näe pakett
 
 Laite tallentaa puhelinnumerot, pakettihistorian, asetukset sekä tallennettujen paikkojen nimet ja koordinaatit.
 
-Kuljetusyhtiöiden tilien kirjautumistiedot ovat iOS:n avainnipussa eivätkä poistu tästä laitteesta.
+Istunnot ja API-avaimet ovat iOS:n avainnipussa. Ne sisällytetään salattuina iCloudiin ja vientitiedostoihin vain, jos otat salatun varmuuskopion käyttöön. Säilytä salasana tai palautusavain. Kehittäjä ei voi avata kopiota.
 
 ## iCloud
 

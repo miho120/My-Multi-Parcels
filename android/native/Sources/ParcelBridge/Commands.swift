@@ -23,12 +23,13 @@ extension AndroidSession {
             guard let date = args["date"] as? Double else { throw BridgeError.invalid }
             output["due"] = Snapshot(store: store).due(at: date, id: id.nilIfBlank)
         case "clearLog": store.clearLog()
+        case "restoreDecrypted":
+            try store.restoreDecryptedBackup(Data(args.string("config").utf8))
         case "export":
             guard let file = store.exportConfig() else { throw StoreError.importFailed }
             output["config"] = String(decoding: file, as: UTF8.self)
         case "import":
             let data = Data(args.string("config").utf8)
-            try validateConfig(data, store: store)
             try store.importConfig(data)
         case "settings":
             let settings = try updating(store.settings, with: args)
@@ -210,37 +211,5 @@ extension AndroidSession {
         if let mode { item.notifications = mode }
         try store.updateProfile(item)
         return item.id
-    }
-}
-
-/// Configuration import is distinct from restoring an authenticated vault.
-/// Reject duplicate list identities and attempts to reuse a session with a
-/// different carrier before passing the file to the shared merge algorithm.
-@ParcelStoreActor
-private func validateConfig(_ data: Data, store: AppStore) throws {
-    struct Backup: Decodable {
-        let version: Int
-        let config: SyncedConfig
-    }
-    guard let backup = try? AppJSON.decode(Backup.self, from: data), backup.version == 1 else {
-        throw StoreError.importFailed
-    }
-    let config = backup.config
-    func unique<T: Identifiable>(_ items: [T]) -> Bool where T.ID == String {
-        Set(items.map(\.id)).count == items.count && items.allSatisfy { !$0.id.isEmpty }
-    }
-    let settings = config.settings.value
-    guard unique(config.profiles.items), unique(config.accounts.items), unique(config.manual.items),
-          unique(config.overrides.items),
-          config.profiles.items.allSatisfy({ (0...Int.max / 2).contains($0.sortIndex) }),
-          config.manual.items.allSatisfy({ $0.id == Parcel.makeID(carrier: $0.carrier, number: $0.number) }),
-          (1...1440).contains(settings.foregroundRefreshMinutes),
-          (0...1440).contains(settings.backgroundRefreshMinutes),
-          (1...24).contains(settings.pickupReminderHours),
-          (100...2000).contains(settings.nearPickupRadius) else { throw StoreError.importFailed }
-    for account in config.accounts.items {
-        if let existing = store.account(account.id), existing.carrier != account.carrier {
-            throw StoreError.importFailed
-        }
     }
 }

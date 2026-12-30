@@ -53,6 +53,10 @@ struct RootView: View {
         .onOpenURL { url in
             open(url)
         }
+        .background {
+            BackupRestoreOffer(ready: !session.showsOnboarding && session.incomingShare == nil &&
+                               session.updates.presentingScene == nil && session.notice == nil)
+        }
         .fullScreenCover(isPresented: $session.showsOnboarding) {
             OnboardingScreen()
                 .environment(store)

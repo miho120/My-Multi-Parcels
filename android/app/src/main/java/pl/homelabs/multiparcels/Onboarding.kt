@@ -95,6 +95,7 @@ internal fun Onboarding(vm: ParcelViewModel) {
                     when (step) {
                         0 -> {
                             LanguageCountry(vm)
+                            Entry(t("Importuj konfigurację z pliku", "Import configuration from file")) { vm.fileRequest = "import" }
                             Entry(t("Wypróbuj na przykładowych paczkach", "Try sample parcels"), icon = Icons.Default.Preview,
                                 modifier = Modifier.testTag("startDemo")) { vm.finishOnboarding(true) }
                         }

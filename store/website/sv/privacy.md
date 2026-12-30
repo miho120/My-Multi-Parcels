@@ -1,6 +1,6 @@
 # Multi Parcels - Integritetspolicy
 
-Senast ändrad 2026-12-12
+Senast ändrad 2026-12-30
 
 ## Kort sagt
 
@@ -10,7 +10,7 @@ Appen har ingen egen server eller reklam. Utvecklaren har inte tillgång till di
 
 Enheten sparar telefonnummer, pakethistorik, inställningar samt namn och koordinater för sparade platser.
 
-Inloggningar till transportörskonton ligger i nyckelringen i iOS och lämnar inte den här enheten.
+Sessioner och API-nycklar lagras i iOS-nyckelringen. De ingår krypterade i iCloud och exporterade filer bara om du aktiverar krypterad säkerhetskopiering. Spara lösenordet eller återställningsnyckeln. Utvecklaren kan inte låsa upp kopian.
 
 ## iCloud
 

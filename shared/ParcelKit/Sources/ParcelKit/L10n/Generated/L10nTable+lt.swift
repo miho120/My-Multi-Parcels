@@ -368,6 +368,8 @@ Edycja numeru
 Numerio redagavimas
 Ekran początkowy i ekran blokady
 Pradžios ir užrakintas ekranai
+Eksport bez szyfrowania zawiera tylko konfigurację.
+Nešifruotas eksportas apima tik nuostatas.
 Eksportuj konfigurację do pliku
 Eksportuoti konfigūraciją į failą
 Etykieta z terminem dostawy
@@ -406,8 +408,10 @@ Grupuj według
 Grupuoti pagal
 Haptyka
 Lytėjimo signalai
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-Slaptažodžiai ir kodai keliauja tiesiai vežėjui. Programa įrašo tik seanso raktą šio telefono raktinėje. Kitų vežėjų siuntas pridėsite pagal siuntos numerį.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+Slaptažodžiai ir kodai keliauja tiesiai vežėjui. Kitų vežėjų siuntas pridėsite pagal siuntos numerį.
+Hasło
+Slaptažodis
 Historia
 Istorija
 Historia jest pusta.
@@ -488,12 +492,12 @@ Kilka numerów, jedna lista
 Keli numeriai, vienas sąrašas
 Klucz API DHL został odrzucony
 „DHL“ API raktas atmestas
+Klucz odzyskiwania
+Atkūrimo raktas
 Klucze API
 API raktai
 Klucze API — opcjonalnie
 API raktai (nebūtina)
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-Raktai saugomi tik šio įrenginio raktinėje.
 Kod QR
 QR kodas
 Kod QR z udostępnianą paczką
@@ -530,6 +534,8 @@ Kontakt i opinie
 Kontaktai ir atsiliepimai
 Konto przewoźnika
 Vežėjo paskyra
+Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
+Sistemos kopija ir eksportas apims seansus ir API raktus. Įrašius bus pakeista ankstesnė kopija.
 Kopia w pliku
 Kopija faile
 Kopiuj
@@ -578,8 +584,6 @@ Lista paczek
 Siuntų sąrašas
 Login i hasło konta Allegro
 „Allegro“ paskyros vardas ir slaptažodis
-Loginy i kody zostają tylko na Twoim telefonie
-Prisijungimo duomenys ir kodai lieka tik jūsų telefone
 Logo przewoźników
 Vežėjų logotipai
 Logowanie do %@ nie jest obsługiwane
@@ -588,8 +592,8 @@ Logowanie nie powiodło się
 Prisijungti nepavyko
 Logowanie odrzucone
 Prisijungimas atmestas
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-Prisijungiate taip pat, kaip vežėjo programoje: kodas atsiunčiamas SMS žinute šiuo numeriu. Kodas ir prisijungimo raktai lieka tik šio telefono raktinėje.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+Prisijungiate taip pat, kaip vežėjo programoje: kodas atsiunčiamas SMS žinute šiuo numeriu.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 Programai išjungta prieiga prie vietos: atidarykite „Nustatymus“
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
@@ -608,6 +612,8 @@ Miejsce nadania
 Išsiuntimo vieta
 Miejsce przeznaczenia
 Paskirties vieta
+Minimum 15 znaków, w tym 5 różnych.
+Bent 15 ženklų, iš jų 5 skirtingi.
 Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.
 Atsiėmimo laikas baigėsi, o paštomatas vis dar rodo, kad skyrelis atidarytas.
 Monitor
@@ -704,6 +710,8 @@ Nie masz teraz żadnej paczki w drodze.
 Šiuo metu neturite nė vienos siuntos pakeliui.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Šiuo metu neturite nė vienos išsiųstos siuntos. Iš jūsų paskyrų išsiųstos siuntos čia atsiras pačios.
+Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.
+Nepavyko atrakinti kopijos. Patikrinkite slaptažodį arba raktą ir failą.
 Nie można otworzyć strony.
 Nepavyko atidaryti puslapio.
 Nie można zapisać kodu dla tej paczki.
@@ -736,10 +744,10 @@ Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
 Nepavyko nustatyti jūsų buvimo vietos. Bandykite dar kartą arba naudokite atsiėmimo kodą.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Nepavyko nustatyti buvimo vietos. Bandykite dar kartą arčiau lango arba įveskite adresą.
+Nie udało się zaktualizować kopii. Wyeksportuj plik.
+Nepavyko atnaujinti kopijos. Eksportuokite failą.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
 Nepavyko prisijungti prie DHL. Patikrinkite savo telefono numerį svetainėje mojdhl.pl ir vėliau bandykite dar kartą.
-Nie udało się zapisać pliku: %@
-Nepavyko įrašyti failo: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
 Nepavyko rasti adreso. Patikrinkite interneto ryšį ir bandykite dar kartą.
 Nie ustawiono
@@ -912,6 +920,10 @@ Odprawa celna zakończona
 Muitinės procedūros baigtos
 Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.
 Intervalas fone yra tik prašymas sistemai: „iOS“ pati sprendžia, kada pažadinti programą. Paprastai tai vyksta kelis kartus per dieną, o priverstinai uždarius programą nevyksta visai. Dažniau tikrinti padės automatizavimas programoje „Nuorodos“ su veiksmu „Atnaujinti siuntas“.
+Odtworzono kopię. Wygasłe sesje wymagają logowania.
+Kopija atkurta. Pasibaigus seansui prisijunkite iš naujo.
+Odtworzyć zaszyfrowaną kopię?
+Atkurti šifruotą kopiją?
 Odwrócona kolejność
 Atvirkštinė tvarka
 Odśwież
@@ -1036,6 +1048,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Siuntos iš vežėjų paskyrų atsiranda pačios. Čia pridėsite siuntą, kurios nėra nė vienoje jūsų paskyroje. Taip pat galite įklijuoti žinutę su siunta, kurią bendrino kitas žmogus.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Siuntą galite bendrinti su kitu žmogumi: su atsiėmimo kodu arba be jo
+Passkey jest niedostępny. Użyj klucza odzyskiwania.
+Prieigos raktas nepasiekiamas. Naudokite atkūrimo raktą.
 Pierwsze logowanie?
 Jungiatės pirmą kartą?
 Plakietka i liczniki paczek
@@ -1138,6 +1152,8 @@ Powiadomienie o każdej zmianie statusu
 Pranešimas apie kiekvieną būsenos pokytį
 Powrót do oddziału
 Grįžta į terminalą
+Powtórz hasło
+Pakartokite slaptažodį
 Poza aplikacją
 Už programos ribų
 Pozostałe
@@ -1276,6 +1292,8 @@ Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych mie
 Atvykus į vieną iš įrašytų vietų priminsime apie laukiančias siuntas. Adresai lieka tik šiame įrenginyje.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Palieskite ir palaikykite tuščią vietą pradžios ekrane.
+Przywróć
+Atkurti
 Przywróć zakupy
 Atkurti pirkinius
 Punkt odbioru
@@ -1406,6 +1424,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Prenumerata pratęsiama automatiškai. Ją galite atšaukti „App Store“ likus bent 24 valandoms iki pratęsimo.
 Synchronizacja
 Sinchronizavimas
+Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
+Sinchronizavimas neapima seansų ar API raktų.
 Synchronizacja wyłączona
 Sinchronizavimas išjungtas
 Synchronizacja włączona
@@ -1438,6 +1458,8 @@ Szczytowe użycie pamięci
 Didžiausias atminties naudojimas
 Szukaj paczki, nadawcy, numeru
 Ieškoti siuntos, siuntėjo, numerio
+Szyfrowana kopia kont
+Šifruota paskyrų kopija
 Słuchawki bezprzewodowe z redukcją szumów
 Belaidės ausinės su triukšmo slopinimu
 Słuchawki z USA
@@ -1464,8 +1486,6 @@ Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
 Šiame kode nėra siuntos numerio. Nuskaitykite kitą kodą.
 Ten numer jest już dodany
 Šis numeris jau pridėtas
-Ten plik nie zawiera konfiguracji Multi Parcels.
-Šiame faile nėra „Multi Parcels“ konfigūracijos.
 Ten przewoźnik nie loguje kodem SMS
 Prie šio vežėjo SMS kodu neprisijungiama
 Ten przewoźnik nie loguje się przez stronę
@@ -1522,8 +1542,6 @@ Udostępnij aplikację
 Bendrinti programėlę
 Udostępnij paczkę
 Bendrinti siuntą
-Udostępnij plik konfiguracji
-Bendrinti konfigūracijos failą
 Udostępniona
 Bendrinama
 Udostępniona paczka
@@ -1746,6 +1764,8 @@ Wysłane
 Išsiųstos
 Wyłącz blokadę Multi Parcels
 Išjungti „Multi Parcels“ užraktą
+Wyłącz i usuń kopię
+Išjungti ir ištrinti kopiją
 Wyłączona
 Išjungtas
 Wyłączone
@@ -1840,6 +1860,8 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Įrašomi tik metodas, adresas, atsakymo kodas ir laikas, be antraščių, turinio ir prieigos raktų. „WWW“ yra vežėjo svetainė, atidaryta sekti pagal numerį.
 Zapisz
 Įrašyti
+Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
+Išsaugokite raktą ne telefone ir įveskite dar kartą. Be jo galite netekti prieigos prie kopijos.
 Zapisz klucze
 Įrašyti raktus
 Zapisz kod QR
@@ -1976,8 +1998,6 @@ gru
 gruod.
 grudnia
 gruodžio
-iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
-„iCloud“ saugo numerius, pavadinimus, nustatymus, paskyrų sąrašą ir rankiniu būdu pridėtas siuntas. Prisijungimo raktai niekada nepalieka šio įrenginio raktinės, todėl naujame telefone prie vežėjų prisijungsite iš naujo.
 iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
 „iOS“ stebi vietovę net ir uždarius programėlę. Pakanka leisti pasiekti tikslią buvimo vietą naudojant programėlę. Jei nori, gali pasirinkti „Visada“.
 inny adres tokenów: %@

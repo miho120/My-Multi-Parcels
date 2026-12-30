@@ -29,7 +29,7 @@
       "h": "Mikä pysyy puhelimessa",
       "p": [
         "Laite tallentaa puhelinnumerot, pakettihistorian, asetukset sekä tallennettujen paikkojen nimet ja koordinaatit.",
-        "Kuljetusyhtiöiden tilien kirjautumistiedot ovat iOS:n avainnipussa eivätkä poistu tästä laitteesta."
+        "Istunnot ja API-avaimet ovat iOS:n avainnipussa. Ne sisällytetään salattuina iCloudiin ja vientitiedostoihin vain, jos otat salatun varmuuskopion käyttöön. Säilytä salasana tai palautusavain. Kehittäjä ei voi avata kopiota."
       ]
     },
     {

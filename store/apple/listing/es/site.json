@@ -29,7 +29,7 @@
       "h": "Qué se queda en tu teléfono",
       "p": [
         "El dispositivo guarda números de teléfono, historial de paquetes, ajustes y los nombres y coordenadas de los lugares guardados.",
-        "Los datos de acceso a las cuentas de transportistas están en el llavero de iOS y no salen de este dispositivo."
+        "Las sesiones y claves API están en el llavero de iOS. Solo si activas la copia cifrada se incluyen cifradas en iCloud y en los archivos exportados. Guarda la contraseña o la clave de recuperación. El desarrollador no puede desbloquear la copia."
       ]
     },
     {

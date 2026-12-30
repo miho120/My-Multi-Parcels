@@ -1,6 +1,6 @@
 # Multi Parcels - Privaatsuspoliitika
 
-Viimati muudetud 2026-12-12
+Viimati muudetud 2026-12-30
 
 ## Lühidalt
 
@@ -10,7 +10,7 @@ Rakendusel pole oma serverit ega reklaame. Arendajal pole juurdepääsu sinu pak
 
 Seadmes hoitakse telefoninumbreid, pakkide ajalugu, seadeid ning salvestatud kohtade nimesid ja koordinaate.
 
-Vedajate kontode sisselogimisandmed on iOS-i võtmehoidjas ega lahku sellest seadmest.
+Seansid ja API võtmed asuvad iOS-i võtmehoidjas. Need lisatakse krüptituna iCloudi ja eksporditud failidesse vaid krüptitud varukoopia sisselülitamisel. Hoia parool või taastevõti alles. Arendaja ei saa koopiat avada.
 
 ## iCloud
 

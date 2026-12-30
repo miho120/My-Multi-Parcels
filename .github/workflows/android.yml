@@ -207,10 +207,13 @@ jobs:
   publish:
     needs: [build, devices]
     if: >-
-      github.ref == 'refs/heads/main' && vars.GOOGLE_PLAY_ENABLED == 'true' &&
+      github.ref == 'refs/heads/main' &&
+      (vars.GOOGLE_PLAY_ENABLED == 'true' || contains(github.event.head_commit.message, '[play-internal]')) &&
       needs.build.outputs.signed == 'true' && !contains(github.event.head_commit.message, '[play-check]')
     permissions:
       contents: read
       actions: read
       id-token: write
     uses: ./.github/workflows/android-publish.yml
+    with:
+      internal: ${{ contains(github.event.head_commit.message, '[play-internal]') }}

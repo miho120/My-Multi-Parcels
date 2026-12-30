@@ -95,6 +95,7 @@ struct OnboardingScreen: View {
         }
         .background {
             DS.bg.ignoresSafeArea()
+            BackupRestoreOffer(ready: paywall == nil && loginTarget == nil && !showsLanguages && !showsHome)
         }
         .interactiveDismissDisabled()
         .sheet(item: $paywall) { feature in
@@ -368,7 +369,7 @@ struct OnboardingScreen: View {
                     .buttonStyle(.plain)
                 }
                 point("bell", L("Powiadomienie o każdej zmianie statusu"))
-                point("key", L("Loginy i kody zostają tylko na Twoim telefonie"))
+                if !store.isDemo { BackupControls(onboarding: true) }
             }
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 10) { regionControls }
@@ -648,7 +649,7 @@ struct OnboardingScreen: View {
                 }
             }
             .dsCard()
-            Text(L("Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki."))
+            Text(L("Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki."))
                 .font(DSFont.secondary)
                 .foregroundStyle(DS.text3)
                 .fixedSize(horizontal: false, vertical: true)

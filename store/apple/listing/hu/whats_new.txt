@@ -1,4 +1,2 @@
-- Láthatod, mely InPost-csomagok vannak egy rekeszben. Nyitáskor emlékeztetünk, hány csomagot kell kivenned.
-- Válaszd ki a Pocztex SMS-éről készült képernyőképet, és az átvételi kódot a megfelelő csomaghoz adjuk.
-- Az adatok nem csúsznak oldalra. Felhívhatod a futárt vagy SMS-t írhatsz neki. Javítottuk a lengyel betűket, a DPD-státuszokat és a GLS-előzményeket.
-- A beállításokban megoszthatod az alkalmazást, hibát jelezhetsz, elolvashatod az adatvédelmi tájékoztatót és ellenőrizheted a beírt kulcsokat.
+- Vidd át fiókjaidat új telefonra titkosított mentéssel. Válassz jelszót, helyreállítási kulcsot vagy jelkulcsot.
+- Első indításkor visszaállíthatod a megtalált mentést vagy választhatsz fájlt.

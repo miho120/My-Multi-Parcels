@@ -1,4 +1,2 @@
-- Vedi quali pacchi InPost sono nello stesso scomparto. Quando lo apri, ti ricordiamo quanti pacchi ritirare.
-- Scegli uno screenshot dell’SMS di Pocztex per aggiungere il codice di ritiro al pacco giusto.
-- I dettagli scorrono solo in verticale. Puoi chiamare il corriere o scrivergli un SMS. Corretti i caratteri polacchi, gli stati DPD e la cronologia GLS.
-- Nelle impostazioni puoi condividere l’app, segnalare un errore, leggere l’informativa sulla privacy e controllare le chiavi inserite.
+- Trasferisci gli account su un nuovo telefono con un backup cifrato. Scegli una frase segreta, una chiave di recupero o una passkey.
+- Al primo avvio ripristina il backup rilevato o scegli un file.

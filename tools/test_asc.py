@@ -344,7 +344,7 @@ def test_preflight(key_path):
     check(apple.calls[0][2]["filter[bundleId]"] == asc.DEFAULT_BUNDLE_ID, "zapytanie o właściwy identyfikator")
     check("Multi Parcels" in output and "można budować" in output, "nazwa aplikacji i wynik w komunikatach")
     check(asc.DEFAULT_BUNDLE_ID + ".Widget" in apple.bundles, "identyfikator widżetu zarejestrowany")
-    check(apple.capabilities["B1"] == {"APP_GROUPS", "ICLOUD"}, "aplikacja: grupy aplikacji i iCloud")
+    check(apple.capabilities["B1"] == {"APP_GROUPS", "ICLOUD", "ASSOCIATED_DOMAINS"}, "aplikacja: grupy aplikacji i iCloud")
     check(apple.capabilities[apple.bundles[asc.DEFAULT_BUNDLE_ID + ".Widget"]] == {"APP_GROUPS"},
           "widżet: tylko grupy aplikacji")
     check(apple.certificates == {} and apple.profiles == {}, "po próbie generalnej nic nie zostaje na koncie")
@@ -375,7 +375,7 @@ def test_preflight(key_path):
 
     # Drugi przebieg na tym samym koncie: nic nie jest rejestrowane ponownie.
     again = FakeApple(bundles={asc.DEFAULT_BUNDLE_ID: "B1", asc.DEFAULT_BUNDLE_ID + ".Widget": "B2"})
-    again.capabilities = {"B1": {"APP_GROUPS", "ICLOUD", "PUSH_NOTIFICATIONS"}, "B2": {"APP_GROUPS"}}
+    again.capabilities = {"B1": {"APP_GROUPS", "ICLOUD", "ASSOCIATED_DOMAINS", "PUSH_NOTIFICATIONS"}, "B2": {"APP_GROUPS"}}
     code, _, again, _ = run_preflight(env, again)
     check(code == 0 and not again.made("POST", "/v1/bundleIds") and not again.made("POST", "/v1/bundleIdCapabilities"),
           "istniejące identyfikatory i uprawnienia zostają bez zmian")

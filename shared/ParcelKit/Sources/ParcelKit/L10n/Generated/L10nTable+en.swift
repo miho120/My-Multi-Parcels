@@ -368,6 +368,8 @@ Edycja numeru
 Edit number
 Ekran początkowy i ekran blokady
 Home Screen and Lock Screen
+Eksport bez szyfrowania zawiera tylko konfigurację.
+Unencrypted exports only contain the configuration.
 Eksportuj konfigurację do pliku
 Export configuration to file
 Etykieta z terminem dostawy
@@ -406,8 +408,10 @@ Grupuj według
 Group by
 Haptyka
 Haptics
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-Passwords and codes go straight to the carrier. The app only stores a session token, in this phone’s keychain. You can add parcels from other carriers by tracking number.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+Passwords and codes go straight to the carrier. You can add parcels from other carriers by tracking number.
+Hasło
+Password
 Historia
 History
 Historia jest pusta.
@@ -488,12 +492,12 @@ Kilka numerów, jedna lista
 Several numbers, one list
 Klucz API DHL został odrzucony
 The DHL API key was rejected
+Klucz odzyskiwania
+Recovery key
 Klucze API
 API keys
 Klucze API — opcjonalnie
 API keys - optional
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-Keys are stored only in this device’s keychain.
 Kod QR
 QR code
 Kod QR z udostępnianą paczką
@@ -530,6 +534,8 @@ Kontakt i opinie
 Contact and feedback
 Konto przewoźnika
 Carrier account
+Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
+System backups and exports will include sessions and API keys. Saving replaces the previous backup.
 Kopia w pliku
 Backup to file
 Kopiuj
@@ -578,8 +584,6 @@ Lista paczek
 Parcel list
 Login i hasło konta Allegro
 Allegro account login and password
-Loginy i kody zostają tylko na Twoim telefonie
-Logins and codes stay on your phone only
 Logo przewoźników
 Carrier logos
 Logowanie do %@ nie jest obsługiwane
@@ -588,8 +592,8 @@ Logowanie nie powiodło się
 Login failed
 Logowanie odrzucone
 Login rejected
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-You log in just like in the carrier’s app: a code is sent by SMS to this number. The code and tokens stay only in this phone’s keychain.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+You log in just like in the carrier’s app: a code is sent by SMS to this number.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 Location is off for the app - open Settings
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
@@ -608,6 +612,8 @@ Miejsce nadania
 Sent from
 Miejsce przeznaczenia
 Destination
+Minimum 15 znaków, w tym 5 różnych.
+At least 15 characters, including 5 different ones.
 Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.
 Pickup time has run out, and the parcel locker still shows the compartment as open.
 Monitor
@@ -704,6 +710,8 @@ Nie masz teraz żadnej paczki w drodze.
 You have no parcels on the way right now.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 You have no sent parcels right now. Parcels sent from your accounts will appear here automatically.
+Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.
+Cannot unlock the backup. Check your password or key and the file.
 Nie można otworzyć strony.
 Can’t open this page.
 Nie można zapisać kodu dla tej paczki.
@@ -736,10 +744,10 @@ Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
 Couldn’t get your location. Try again or use the pickup code.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Couldn’t determine your position. Try again closer to a window or enter an address.
+Nie udało się zaktualizować kopii. Wyeksportuj plik.
+Backup update failed. Export a file.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
 Couldn’t log in to DHL. Check your phone number on mojdhl.pl and try again later.
-Nie udało się zapisać pliku: %@
-Couldn’t save the file: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
 Couldn’t find the address. Check your internet connection and try again.
 Nie ustawiono
@@ -912,6 +920,10 @@ Odprawa celna zakończona
 Customs clearance complete
 Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.
 The background interval is a request to the system: iOS decides for itself when to wake the app, usually a few times a day, and not at all after you force-quit the app. For more frequent checks, set up an automation in the Shortcuts app with the “Refresh parcels” action.
+Odtworzono kopię. Wygasłe sesje wymagają logowania.
+Backup restored. Sign in again for expired sessions.
+Odtworzyć zaszyfrowaną kopię?
+Restore encrypted backup?
 Odwrócona kolejność
 Reverse order
 Odśwież
@@ -1036,6 +1048,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Parcels from your carrier accounts appear automatically. Here you can add one that isn’t in any of your accounts. You can also paste a message with a parcel someone has shared with you.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 You can share a parcel with someone, with or without the pickup code
+Passkey jest niedostępny. Użyj klucza odzyskiwania.
+Passkey unavailable. Use the recovery key.
 Pierwsze logowanie?
 Signing in for the first time?
 Plakietka i liczniki paczek
@@ -1138,6 +1152,8 @@ Powiadomienie o każdej zmianie statusu
 A notification for every status change
 Powrót do oddziału
 Returning to depot
+Powtórz hasło
+Repeat password
 Poza aplikacją
 Outside the app
 Pozostałe
@@ -1276,6 +1292,8 @@ Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych mie
 We’ll remind you about waiting parcels when you reach one of your saved places. Addresses stay on this device only.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Touch and hold an empty area on the Home Screen.
+Przywróć
+Restore
 Przywróć zakupy
 Restore purchases
 Punkt odbioru
@@ -1406,6 +1424,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Your subscription renews automatically. You can cancel in the App Store at least 24 hours before renewal.
 Synchronizacja
 Sync
+Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
+Configuration sync excludes sessions and API keys.
 Synchronizacja wyłączona
 Sync off
 Synchronizacja włączona
@@ -1438,6 +1458,8 @@ Szczytowe użycie pamięci
 Peak memory usage
 Szukaj paczki, nadawcy, numeru
 Search parcel, sender, number
+Szyfrowana kopia kont
+Encrypted account backup
 Słuchawki bezprzewodowe z redukcją szumów
 Wireless noise-cancelling headphones
 Słuchawki z USA
@@ -1464,8 +1486,6 @@ Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
 This barcode doesn’t contain a tracking number. Scan another barcode.
 Ten numer jest już dodany
 This number has already been added
-Ten plik nie zawiera konfiguracji Multi Parcels.
-This file doesn’t contain a Multi Parcels configuration.
 Ten przewoźnik nie loguje kodem SMS
 This carrier doesn’t support SMS code login
 Ten przewoźnik nie loguje się przez stronę
@@ -1522,8 +1542,6 @@ Udostępnij aplikację
 Share this app
 Udostępnij paczkę
 Share parcel
-Udostępnij plik konfiguracji
-Share configuration file
 Udostępniona
 Shared
 Udostępniona paczka
@@ -1746,6 +1764,8 @@ Wysłane
 Sent
 Wyłącz blokadę Multi Parcels
 Turn off the Multi Parcels lock
+Wyłącz i usuń kopię
+Turn off and delete backup
 Wyłączona
 Off
 Wyłączone
@@ -1840,6 +1860,8 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Only the method, address, response code and time are saved, with no headers, content or tokens. “WWW” is a carrier’s website opened to track by number.
 Zapisz
 Save
+Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
+Save this key outside your phone and enter it again. Without it you may lose access to the backup.
 Zapisz klucze
 Save keys
 Zapisz kod QR
@@ -1976,8 +1998,6 @@ gru
 Dec
 grudnia
 December
-iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
-iCloud stores your numbers, aliases, settings, account list and manually added parcels. Login tokens never leave this device’s keychain, so on a new phone you’ll need to log in to your carriers again.
 iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
 iOS monitors the area even when the app is closed. Precise location while using the app is enough. You can also choose “Always”.
 inny adres tokenów: %@

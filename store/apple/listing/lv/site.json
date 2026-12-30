@@ -29,7 +29,7 @@
       "h": "Kas paliek tālrunī",
       "p": [
         "Ierīcē tiek glabāti tālruņa numuri, paku vēsture, iestatījumi, saglabāto vietu nosaukumi un koordinātas.",
-        "Pārvadātāju kontu pierakstīšanās dati atrodas iOS atslēgu ķēdē un šo ierīci nepamet."
+        "Sesijas un API atslēgas glabājas iOS atslēgu saišķī. Tikai tad, ja ieslēdz šifrētu kopiju, tās šifrētā veidā nonāk iCloud un eksporta failos. Glabā paroli vai atkopšanas atslēgu. Izstrādātājs nevar atbloķēt kopiju."
       ]
     },
     {

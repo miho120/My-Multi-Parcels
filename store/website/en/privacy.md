@@ -1,6 +1,6 @@
 # Multi Parcels - Privacy policy
 
-Last updated 2026-12-12
+Last updated 2026-12-30
 
 ## In short
 
@@ -10,7 +10,7 @@ The app has no server of its own or ads. The developer cannot access your parcel
 
 Your device stores phone numbers, parcel history, settings and the names and coordinates of saved places.
 
-Logins to carrier accounts are kept in the iOS keychain and never leave this device.
+Carrier sessions and API keys are stored in the iOS keychain. Only if you enable encrypted backups are they included in iCloud and exported files in encrypted form. Save your recovery key or passphrase. The developer cannot unlock your backup.
 
 ## iCloud
 

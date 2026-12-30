@@ -29,7 +29,7 @@
       "h": "Ce rămâne pe telefon",
       "p": [
         "Dispozitivul păstrează numerele de telefon, istoricul coletelor, configurările și numele și coordonatele locurilor salvate.",
-        "Datele de autentificare pentru conturile de transportator sunt păstrate în portcheiul iOS și nu părăsesc acest dispozitiv."
+        "Sesiunile și cheile API sunt în portcheiul iOS. Sunt incluse criptat în iCloud și în fișierele exportate doar dacă activezi copia criptată. Păstrează parola sau cheia de recuperare. Dezvoltatorul nu poate debloca copia."
       ]
     },
     {

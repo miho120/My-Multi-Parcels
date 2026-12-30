@@ -368,6 +368,8 @@ Edycja numeru
 Editare număr
 Ekran początkowy i ekran blokady
 Ecranul principal și ecranul de blocare
+Eksport bez szyfrowania zawiera tylko konfigurację.
+Exportul necriptat conține doar configurația.
 Eksportuj konfigurację do pliku
 Exportați configurația într-un fișier
 Etykieta z terminem dostawy
@@ -406,8 +408,10 @@ Grupuj według
 Grupați după
 Haptyka
 Haptică
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-Parolele și codurile ajung direct la transportator. Aplicația salvează doar tokenul de sesiune, în portcheiul acestui telefon. Coletele altor transportatori le adăugați după numărul de urmărire.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+Parolele și codurile ajung direct la transportator. Coletele altor transportatori le adăugați după numărul de urmărire.
+Hasło
+Parolă
 Historia
 Istoric
 Historia jest pusta.
@@ -488,12 +492,12 @@ Kilka numerów, jedna lista
 Mai multe numere, o singură listă
 Klucz API DHL został odrzucony
 Cheia API DHL a fost respinsă
+Klucz odzyskiwania
+Cheie de recuperare
 Klucze API
 Chei API
 Klucze API — opcjonalnie
 Chei API - opțional
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-Cheile sunt păstrate doar în portcheiul acestui dispozitiv.
 Kod QR
 Cod QR
 Kod QR z udostępnianą paczką
@@ -530,6 +534,8 @@ Kontakt i opinie
 Contact și sugestii
 Konto przewoźnika
 Cont de transportator
+Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
+Copia de sistem și exportul vor include sesiuni și chei API. Salvarea înlocuiește copia anterioară.
 Kopia w pliku
 Copie în fișier
 Kopiuj
@@ -578,8 +584,6 @@ Lista paczek
 Lista de colete
 Login i hasło konta Allegro
 Utilizatorul și parola contului Allegro
-Loginy i kody zostają tylko na Twoim telefonie
-Datele de autentificare și codurile rămân doar pe telefonul dvs.
 Logo przewoźników
 Siglele transportatorilor
 Logowanie do %@ nie jest obsługiwane
@@ -588,8 +592,8 @@ Logowanie nie powiodło się
 Autentificarea nu a reușit
 Logowanie odrzucone
 Autentificare respinsă
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-Vă autentificați la fel ca în aplicația transportatorului: codul vine prin SMS pe acest număr. Codul și tokenurile rămân doar în portcheiul acestui telefon.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+Vă autentificați la fel ca în aplicația transportatorului: codul vine prin SMS pe acest număr.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 Localizarea este dezactivată pentru aplicație - deschideți Configurări
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
@@ -608,6 +612,8 @@ Miejsce nadania
 Loc de expediere
 Miejsce przeznaczenia
 Destinație
+Minimum 15 znaków, w tym 5 różnych.
+Cel puțin 15 caractere, dintre care 5 diferite.
 Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.
 Timpul pentru ridicare a expirat, iar lockerul vede în continuare compartimentul deschis.
 Monitor
@@ -704,6 +710,8 @@ Nie masz teraz żadnej paczki w drodze.
 Nu aveți acum niciun colet pe drum.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Nu aveți acum niciun colet trimis. Coletele expediate din conturile dvs. apar aici singure.
+Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.
+Copia nu poate fi deblocată. Verifică parola sau cheia și fișierul.
 Nie można otworzyć strony.
 Pagina nu poate fi deschisă.
 Nie można zapisać kodu dla tej paczki.
@@ -736,10 +744,10 @@ Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
 Nu s-a putut determina poziția dvs. Încercați din nou sau folosiți codul de ridicare.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Poziția nu a putut fi determinată. Încercați din nou mai aproape de o fereastră sau introduceți adresa.
+Nie udało się zaktualizować kopii. Wyeksportuj plik.
+Actualizarea copiei a eșuat. Exportă un fișier.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
 Autentificarea în contul DHL a eșuat. Verificați numărul de telefon pe mojdhl.pl și încercați din nou mai târziu.
-Nie udało się zapisać pliku: %@
-Fișierul nu a putut fi salvat: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
 Adresa nu a putut fi găsită. Verificați conexiunea la internet și încercați din nou.
 Nie ustawiono
@@ -912,6 +920,10 @@ Odprawa celna zakończona
 Vămuire finalizată
 Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.
 Intervalul în fundal este o cerere către sistem: iOS decide singur când trezește aplicația, de obicei de câteva ori pe zi, iar după închiderea forțată a aplicației deloc. Pentru verificări mai dese, creați o automatizare în aplicația Scurtături cu acțiunea „Reîmprospătați coletele”.
+Odtworzono kopię. Wygasłe sesje wymagają logowania.
+Copia a fost restaurată. Autentifică-te din nou pentru sesiunile expirate.
+Odtworzyć zaszyfrowaną kopię?
+Restaurezi copia criptată?
 Odwrócona kolejność
 Ordine inversă
 Odśwież
@@ -1036,6 +1048,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Coletele din conturile de transportator apar singure. Aici adăugați un colet care nu este în niciunul dintre conturile dvs. Puteți și să lipiți mesajul cu un colet partajat de altcineva.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Puteți partaja un colet cu cineva, cu sau fără codul de ridicare
+Passkey jest niedostępny. Użyj klucza odzyskiwania.
+Cheia de acces nu este disponibilă. Folosește cheia de recuperare.
 Pierwsze logowanie?
 Vă autentificați pentru prima dată?
 Plakietka i liczniki paczek
@@ -1138,6 +1152,8 @@ Powiadomienie o każdej zmianie statusu
 Notificare la fiecare schimbare de status
 Powrót do oddziału
 Întoarcere la depozit
+Powtórz hasło
+Repetă parola
 Poza aplikacją
 În afara aplicației
 Pozostałe
@@ -1276,6 +1292,8 @@ Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych mie
 Vă reamintim de coletele care așteaptă când ajungeți într-unul dintre locurile salvate. Adresele rămân doar pe acest dispozitiv.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Țineți apăsat pe o zonă goală de pe ecranul principal.
+Przywróć
+Restaurează
 Przywróć zakupy
 Restaurați achizițiile
 Punkt odbioru
@@ -1406,6 +1424,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Abonamentul se reînnoiește automat. Îl puteți anula în App Store cu cel puțin 24 de ore înainte de reînnoire.
 Synchronizacja
 Sincronizare
+Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
+Sincronizarea nu include sesiuni sau chei API.
 Synchronizacja wyłączona
 Sincronizare dezactivată
 Synchronizacja włączona
@@ -1438,6 +1458,8 @@ Szczytowe użycie pamięci
 Utilizare maximă a memoriei
 Szukaj paczki, nadawcy, numeru
 Căutați colet, expeditor, număr
+Szyfrowana kopia kont
+Copie criptată a conturilor
 Słuchawki bezprzewodowe z redukcją szumów
 Căști wireless cu anulare a zgomotului
 Słuchawki z USA
@@ -1464,8 +1486,6 @@ Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
 Acest cod nu conține un număr de urmărire. Scanați alt cod.
 Ten numer jest już dodany
 Acest număr este deja adăugat
-Ten plik nie zawiera konfiguracji Multi Parcels.
-Acest fișier nu conține o configurație Multi Parcels.
 Ten przewoźnik nie loguje kodem SMS
 Acest transportator nu acceptă autentificarea cu cod SMS
 Ten przewoźnik nie loguje się przez stronę
@@ -1522,8 +1542,6 @@ Udostępnij aplikację
 Distribuie aplicația
 Udostępnij paczkę
 Partajați coletul
-Udostępnij plik konfiguracji
-Partajați fișierul de configurație
 Udostępniona
 Partajat
 Udostępniona paczka
@@ -1746,6 +1764,8 @@ Wysłane
 Trimise
 Wyłącz blokadę Multi Parcels
 Dezactivați blocarea Multi Parcels
+Wyłącz i usuń kopię
+Dezactivează și șterge copia
 Wyłączona
 Dezactivată
 Wyłączone
@@ -1840,6 +1860,8 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Se salvează doar metoda, adresa, codul de răspuns și ora, fără anteturi, conținut sau tokenuri. „WWW” este site-ul transportatorului deschis pentru urmărirea după număr.
 Zapisz
 Salvați
+Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
+Salvează cheia în afara telefonului și introdu-o din nou. Fără ea poți pierde accesul la copie.
 Zapisz klucze
 Salvați cheile
 Zapisz kod QR
@@ -1976,8 +1998,6 @@ gru
 dec.
 grudnia
 decembrie
-iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
-iCloud păstrează numerele, aliasurile, configurările, lista de conturi și coletele adăugate manual. Tokenurile de autentificare nu părăsesc niciodată portcheiul acestui dispozitiv, așa că pe un telefon nou vă autentificați din nou la transportatori.
 iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
 iOS monitorizează zona chiar și când aplicația este închisă. Este suficient accesul la localizarea precisă în timpul utilizării aplicației. Poți alege și „Întotdeauna”.
 inny adres tokenów: %@

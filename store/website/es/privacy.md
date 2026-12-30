@@ -1,6 +1,6 @@
 # Multi Parcels - Política de privacidad
 
-Última actualización 2026-12-12
+Última actualización 2026-12-30
 
 ## En resumen
 
@@ -10,7 +10,7 @@ La app no tiene servidor propio ni anuncios. El desarrollador no tiene acceso a 
 
 El dispositivo guarda números de teléfono, historial de paquetes, ajustes y los nombres y coordenadas de los lugares guardados.
 
-Los datos de acceso a las cuentas de transportistas están en el llavero de iOS y no salen de este dispositivo.
+Las sesiones y claves API están en el llavero de iOS. Solo si activas la copia cifrada se incluyen cifradas en iCloud y en los archivos exportados. Guarda la contraseña o la clave de recuperación. El desarrollador no puede desbloquear la copia.
 
 ## iCloud
 

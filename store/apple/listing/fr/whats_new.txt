@@ -1,4 +1,2 @@
-- Repérez les colis InPost qui partagent un casier. À l’ouverture, nous vous rappelons combien de colis retirer.
-- Sélectionnez une capture d’écran du SMS de Pocztex pour ajouter le code de retrait au bon colis.
-- Les détails ne défilent que verticalement. Appelez le livreur ou écrivez-lui un SMS. Lettres polonaises, statuts DPD et suivi GLS corrigés.
-- Dans les réglages, vous pouvez partager l’app, signaler un bug, consulter la politique de confidentialité et vérifier les clés saisies.
+- Transférez vos comptes sur un nouveau téléphone avec une sauvegarde chiffrée par mot de passe, clé de secours ou clé d’accès.
+- Au premier démarrage, restaurez une sauvegarde détectée ou choisissez un fichier.

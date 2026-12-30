@@ -1,6 +1,6 @@
 # Multi Parcels - Política de privacidade
 
-Última atualização 2026-12-12
+Última atualização 2026-12-30
 
 ## Em resumo
 
@@ -10,7 +10,7 @@ A aplicação não tem servidor próprio nem publicidade. O programador não tem
 
 O dispositivo guarda números de telefone, histórico das encomendas, definições e os nomes e coordenadas dos locais guardados.
 
-Os dados de início de sessão nas contas das transportadoras ficam no porta-chaves do iOS e não saem deste dispositivo.
+As sessões e chaves API ficam no porta-chaves do iOS. Só são incluídas de forma cifrada no iCloud e nos ficheiros exportados se ativares a cópia cifrada. Guarda a palavra-passe ou chave de recuperação. O programador não pode desbloquear a cópia.
 
 ## iCloud
 

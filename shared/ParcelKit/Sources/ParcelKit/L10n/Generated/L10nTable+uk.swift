@@ -368,6 +368,8 @@ Edycja numeru
 Редагування номера
 Ekran początkowy i ekran blokady
 Початковий екран і Замкнений екран
+Eksport bez szyfrowania zawiera tylko konfigurację.
+Незашифрований експорт містить лише налаштування.
 Eksportuj konfigurację do pliku
 Експортувати конфігурацію у файл
 Etykieta z terminem dostawy
@@ -406,8 +408,10 @@ Grupuj według
 Групувати за
 Haptyka
 Тактильний відгук
-Hasła i kody trafiają prosto do przewoźnika. Aplikacja zapisuje tylko token sesji — w pęku kluczy tego telefonu. Paczki innych przewoźników dodasz po numerze przesyłki.
-Паролі й коди надходять безпосередньо перевізнику. Застосунок зберігає лише токен сеансу у вʼязці ключів цього телефона. Посилки інших перевізників можна додати за трек-номером.
+Hasła i kody trafiają prosto do przewoźnika. Paczki innych przewoźników dodasz po numerze przesyłki.
+Паролі й коди надходять безпосередньо перевізнику. Посилки інших перевізників можна додати за трек-номером.
+Hasło
+Пароль
 Historia
 Історія
 Historia jest pusta.
@@ -488,12 +492,12 @@ Kilka numerów, jedna lista
 Кілька номерів, один список
 Klucz API DHL został odrzucony
 Ключ API DHL відхилено
+Klucz odzyskiwania
+Ключ відновлення
 Klucze API
 Ключі API
 Klucze API — opcjonalnie
 Ключі API (необовʼязково)
-Klucze są przechowywane wyłącznie w pęku kluczy tego urządzenia.
-Ключі зберігаються лише у вʼязці ключів цього пристрою.
 Kod QR
 QR-код
 Kod QR z udostępnianą paczką
@@ -530,6 +534,8 @@ Kontakt i opinie
 Зв’язок і відгуки
 Konto przewoźnika
 Акаунт перевізника
+Kopia systemowa i eksport obejmą sesje i klucze API. Zapis zastąpi poprzednią kopię.
+Системна копія та експорт міститимуть сеанси й ключі API. Збереження замінить попередню копію.
 Kopia w pliku
 Копія у файлі
 Kopiuj
@@ -578,8 +584,6 @@ Lista paczek
 Список посилок
 Login i hasło konta Allegro
 Логін і пароль акаунта Allegro
-Loginy i kody zostają tylko na Twoim telefonie
-Логіни й коди залишаються лише на вашому телефоні
 Logo przewoźników
 Логотипи перевізників
 Logowanie do %@ nie jest obsługiwane
@@ -588,8 +592,8 @@ Logowanie nie powiodło się
 Не вдалося ввійти
 Logowanie odrzucone
 Вхід відхилено
-Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer. Kod i tokeny zostają wyłącznie w pęku kluczy tego telefonu.
-Вхід такий самий, як у застосунку перевізника: код надходить у SMS на цей номер. Код і токени зберігаються лише у вʼязці ключів цього телефона.
+Logujesz się tak samo jak w aplikacji przewoźnika: kod przychodzi SMS-em na ten numer.
+Вхід такий самий, як у застосунку перевізника: код надходить у SMS на цей номер.
 Lokalizacja jest wyłączona dla aplikacji — otwórz Ustawienia
 Геолокацію вимкнено для застосунку: відкрити Параметри
 Lokalizacja jest zablokowana przez ograniczenia tego urządzenia
@@ -608,6 +612,8 @@ Miejsce nadania
 Місце відправлення
 Miejsce przeznaczenia
 Місце призначення
+Minimum 15 znaków, w tym 5 różnych.
+Щонайменше 15 символів, з них 5 різних.
 Minął czas na odbiór, a automat nadal widzi otwartą skrytkę.
 Час на отримання минув, а поштомат досі бачить комірку відкритою.
 Monitor
@@ -704,6 +710,8 @@ Nie masz teraz żadnej paczki w drodze.
 Зараз у вас немає посилок у дорозі.
 Nie masz teraz żadnej wysłanej paczki. Paczki nadane z Twoich kont pojawią się tu same.
 Зараз у вас немає надісланих посилок. Посилки, відправлені з ваших акаунтів, зʼявляться тут самі.
+Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.
+Не вдалося відкрити копію. Перевірте пароль або ключ і файл.
 Nie można otworzyć strony.
 Не вдалося відкрити сторінку.
 Nie można zapisać kodu dla tej paczki.
@@ -736,10 +744,10 @@ Nie udało się ustalić pozycji. Spróbuj ponownie albo użyj kodu odbioru.
 Не вдалося визначити ваше місцеперебування. Спробуйте ще раз або скористайтеся кодом отримання.
 Nie udało się ustalić pozycji. Spróbuj ponownie bliżej okna albo wpisz adres.
 Не вдалося визначити місцеперебування. Спробуйте ще раз ближче до вікна або введіть адресу.
+Nie udało się zaktualizować kopii. Wyeksportuj plik.
+Не вдалося оновити копію. Експортуйте файл.
 Nie udało się zalogować do DHL. Sprawdź numer telefonu na mojdhl.pl i spróbuj ponownie później.
 Не вдалося ввійти в обліковий запис DHL. Перевірте номер телефону на mojdhl.pl і спробуйте ще раз пізніше.
-Nie udało się zapisać pliku: %@
-Не вдалося зберегти файл: %@
 Nie udało się znaleźć adresu. Sprawdź połączenie z internetem i spróbuj ponownie.
 Не вдалося знайти адресу. Перевірте зʼєднання з інтернетом і спробуйте ще раз.
 Nie ustawiono
@@ -912,6 +920,10 @@ Odprawa celna zakończona
 Митне оформлення завершено
 Odstęp w tle to prośba do systemu: iOS sam decyduje, kiedy obudzi aplikację — zwykle kilka razy dziennie, a po wymuszonym zamknięciu aplikacji wcale. Częstsze sprawdzanie zapewni automatyzacja w aplikacji Skróty z akcją „Odśwież paczki”.
 Інтервал у фоні є лише проханням до системи. iOS сама вирішує, коли розбудити застосунок: зазвичай кілька разів на день, а після примусового закриття застосунку взагалі ніколи. Частішу перевірку забезпечить автоматизація в застосунку «Швидкі команди» з дією «Оновити посилки».
+Odtworzono kopię. Wygasłe sesje wymagają logowania.
+Копію відновлено. Для завершених сеансів увійдіть знову.
+Odtworzyć zaszyfrowaną kopię?
+Відновити зашифровану копію?
 Odwrócona kolejność
 Зворотний порядок
 Odśwież
@@ -1036,6 +1048,8 @@ Paczki z kont przewoźników pojawiają się same. Tu dodasz przesyłkę, które
 Посилки з акаунтів перевізників зʼявляються самі. Тут можна додати посилку, якої немає в жодному з ваших акаунтів. Можна також вставити повідомлення з посилкою, якою з вами поділилися.
 Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Посилкою можна поділитися: з кодом отримання або без
+Passkey jest niedostępny. Użyj klucza odzyskiwania.
+Ключ доступу недоступний. Скористайтеся ключем відновлення.
 Pierwsze logowanie?
 Входите вперше?
 Plakietka i liczniki paczek
@@ -1138,6 +1152,8 @@ Powiadomienie o każdej zmianie statusu
 Сповіщення про кожну зміну статусу
 Powrót do oddziału
 Повернення до відділення
+Powtórz hasło
+Повторіть пароль
 Poza aplikacją
 Поза застосунком
 Pozostałe
@@ -1276,6 +1292,8 @@ Przypomnimy Ci o czekających paczkach, gdy dotrzesz do jednego z zapisanych mie
 Ми нагадаємо про посилки, що чекають на вас, коли ви прибудете до одного зі збережених місць. Адреси зберігаються лише на цьому пристрої.
 Przytrzymaj puste miejsce na ekranie początkowym.
 Торкніть і утримуйте порожнє місце на Початковому екрані.
+Przywróć
+Відновити
 Przywróć zakupy
 Відновити покупки
 Punkt odbioru
@@ -1406,6 +1424,8 @@ Subskrypcja odnawia się automatycznie. Możesz ją anulować w App Store co naj
 Підписка поновлюється автоматично. Ви можете скасувати її в App Store щонайменше за 24 години до поновлення.
 Synchronizacja
 Синхронізація
+Synchronizacja konfiguracji nie obejmuje sesji ani kluczy API.
+Синхронізація налаштувань не охоплює сеанси та ключі API.
 Synchronizacja wyłączona
 Синхронізацію вимкнено
 Synchronizacja włączona
@@ -1438,6 +1458,8 @@ Szczytowe użycie pamięci
 Пікове використання пам’яті
 Szukaj paczki, nadawcy, numeru
 Посилка, відправник, номер
+Szyfrowana kopia kont
+Зашифрована копія акаунтів
 Słuchawki bezprzewodowe z redukcją szumów
 Бездротові навушники із шумозаглушенням
 Słuchawki z USA
@@ -1464,8 +1486,6 @@ Ten kod nie zawiera numeru przesyłki. Zeskanuj inny kod.
 Цей код не містить трек-номера. Відскануйте інший код.
 Ten numer jest już dodany
 Цей номер уже додано
-Ten plik nie zawiera konfiguracji Multi Parcels.
-Цей файл не містить конфігурації Multi Parcels.
 Ten przewoźnik nie loguje kodem SMS
 Цей перевізник не підтримує вхід за SMS-кодом
 Ten przewoźnik nie loguje się przez stronę
@@ -1522,8 +1542,6 @@ Udostępnij aplikację
 Поділитися застосунком
 Udostępnij paczkę
 Поділитися посилкою
-Udostępnij plik konfiguracji
-Поділитися файлом конфігурації
 Udostępniona
 Спільна
 Udostępniona paczka
@@ -1746,6 +1764,8 @@ Wysłane
 Надіслані
 Wyłącz blokadę Multi Parcels
 Вимкнути блокування Multi Parcels
+Wyłącz i usuń kopię
+Вимкнути й видалити копію
 Wyłączona
 Вимкнено
 Wyłączone
@@ -1840,6 +1860,8 @@ Zapisywane są tylko metoda, adres, kod odpowiedzi i czas — bez nagłówków, 
 Зберігаються лише метод, адреса, код відповіді й час, без заголовків, вмісту й токенів. «WWW» означає сторінку перевізника, відкриту для відстеження за трек-номером.
 Zapisz
 Зберегти
+Zapisz klucz poza telefonem i wpisz go ponownie. Bez niego możesz utracić dostęp do kopii.
+Збережіть ключ поза телефоном і введіть його ще раз. Без нього ви можете втратити доступ до копії.
 Zapisz klucze
 Зберегти ключі
 Zapisz kod QR
@@ -1976,8 +1998,6 @@ gru
 груд.
 grudnia
 грудня
-iCloud przechowuje numery, aliasy, ustawienia, listę kont i paczki dodane ręcznie. Tokeny logowania nigdy nie opuszczają pęku kluczy tego urządzenia — na nowym telefonie zalogujesz się do przewoźników ponownie.
-iCloud зберігає номери, власні назви, налаштування, список акаунтів і посилки, додані вручну. Токени входу ніколи не залишають вʼязку ключів цього пристрою, тож на новому телефоні доведеться знову ввійти в акаунти перевізників.
 iOS pilnuje okolicy nawet po zamknięciu aplikacji. Wystarczy dostęp do dokładnej lokalizacji podczas używania aplikacji. Opcjonalnie możesz wybrać „Zawsze”.
 iOS стежить за зоною, навіть коли програму закрито. Достатньо доступу до точної геопозиції під час використання програми. За бажанням можна вибрати «Завжди».
 inny adres tokenów: %@

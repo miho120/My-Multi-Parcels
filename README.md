@@ -99,7 +99,7 @@ i przypomina o paczkach przy punktach odbioru oraz w pierwszym zapisanym miejscu
   kolor tylko tam, gdzie coś znaczy, barwy przewoźników jako akcent. Motyw systemowy / jasny / ciemny,
   natywne paski iOS 26, animacje (z opcją ograniczenia ruchu).
 - **iCloud**: numery, aliasy, ustawienia i paczki ręczne synchronizują się między urządzeniami.
-  Tokeny logowania zostają wyłącznie w pęku kluczy urządzenia.
+  Synchronizacja konfiguracji pomija tokeny. [Szyfrowana kopia kont](docs/BACKUPS.md) wymaga osobnego włączenia.
 - **Widżety** na ekran początkowy (mały, średni, duży) i ekran blokady: paczki do odbioru i w drodze
   ze wszystkich numerów, z etykietą numeru i terminem; stuknięcie otwiera paczkę w aplikacji.
 - **Skróty**: akcja „Odśwież paczki” do własnych automatyzacji.
@@ -547,8 +547,8 @@ workflow — [TestFlight z CI](#testflight-z-ci).
 
 - Brak własnego serwera i śledzenia reklamowego. Zakupy i odnowienia subskrypcji obsługuje Apple przez StoreKit.
   Zbiorcze statystyki użycia w App Store Connect zależą od zgód użytkowników i progów prywatności Apple.
-- Tokeny, ciasteczka sesji i klucze API są w pęku kluczy urządzenia (bez synchronizacji iCloud) i nie trafiają
-  do eksportu konfiguracji ani do dziennika.
+- Tokeny, ciasteczka sesji i klucze API pozostają w lokalnym pęku kluczy. Tylko po włączeniu szyfrowanej kopii
+  trafiają w zaszyfrowanej postaci do iCloud i pliku eksportu. Dziennik i zwykła synchronizacja ich nie zawierają.
 - *Ustawienia → Dziennik synchronizacji → Wydajność i błędy* pokazuje liczbę błędów HTTP, czas żądań (p95)
   i ostatnie pomiary MetricKit, m.in. zużycie pamięci, awarie i zawieszenia. Pomiary zostają na urządzeniu.
   *Więcej → Kopiuj same pomiary* pozwala je udostępnić bez szczegółów dziennika.

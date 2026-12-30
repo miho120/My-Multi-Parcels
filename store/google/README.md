@@ -66,6 +66,8 @@ Najpierw wybierz `listing` dla ręcznie wgranej wersji i `catalog` dla Pro. Uzup
 | `GOOGLE_PLAY_AUTO_TEST` | Razem z poprzednią zmienną przełącza kolejne wydania na automatyczną dystrybucję wyłącznie do testerów wewnętrznych. Kartę odświeżasz osobno przez `listing`. |
 | `GOOGLE_PLAY_PRICES` | Uruchamia zaplanowaną zmianę cen po zakończeniu promocji. |
 
+Dopisek `[play-internal]` w commicie na `main` jednorazowo zleca wysyłkę podpisanego pakietu po testach tylko na ścieżkę wewnętrzną. Nie aktualizuje karty ani ustawień następnych wydań. Tryb ręczny `passkeys` sprawdza publiczny odcisk certyfikatu APK dla podanego kodu wersji w Google Play.
+
 Dopisek `[play-check]` w tytule lub treści commita na `main` pozwala jednorazowo zbudować i sprawdzić AAB przed wysłaniem do Google. Zachowuje artefakty do późniejszego ręcznego uruchomienia i pozostawia konfigurację kolejnych wydań bez zmian.
 
 Tryby `listing` i `draft` zarządzają całymi galeriami PL/EN i polami tekstowymi wszystkich 23 tłumaczeń. Przy zmianach wykonanych w konsoli zapisz je również w repozytorium przed uruchomieniem. Automatyczne wydania aktualizują wyłącznie ścieżkę `internal`. Karta sklepu jest wspólna dla ścieżek.

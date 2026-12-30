@@ -792,7 +792,7 @@ def provision(env, report, directory, client, label=None, store=None):
     app_resource = ensure_bundle_id(client, bundle_id, "My Multi Parcels", report)
     widget_resource = ensure_bundle_id(client, widget_id, "My Multi Parcels Widget", report)
     icloud = [{"key": "ICLOUD_VERSION", "options": [{"key": "XCODE_6"}]}]
-    ensure_capabilities(client, app_resource, bundle_id, [("APP_GROUPS", []), ("ICLOUD", icloud)], report)
+    ensure_capabilities(client, app_resource, bundle_id, [("APP_GROUPS", []), ("ICLOUD", icloud), ("ASSOCIATED_DOMAINS", [])], report)
     ensure_capabilities(client, widget_resource, widget_id, [("APP_GROUPS", [])], report)
 
     state["certificateId"], state["ownsCertificate"] = ensure_certificate(env, report, directory, client, store)

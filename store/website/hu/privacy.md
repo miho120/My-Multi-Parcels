@@ -1,6 +1,6 @@
 # Multi Parcels - Adatvédelmi irányelvek
 
-Utolsó módosítás 2026-12-12
+Utolsó módosítás 2026-12-30
 
 ## Röviden
 
@@ -10,7 +10,7 @@ Az alkalmazásnak nincs saját szervere és nem tartalmaz reklámot. A fejleszt�
 
 A készülék tárolja a telefonszámokat, a csomagelőzményeket, a beállításokat, valamint a mentett helyek nevét és koordinátáit.
 
-A futárcégeknél lévő fiókok bejelentkezési adatai az iOS kulcskarikáján vannak, és nem hagyják el ezt az eszközt.
+A munkamenetek és az API-kulcsok az iOS-kulcskarikán vannak. Csak titkosított mentés esetén kerülnek titkosítva az iCloudba és az exportált fájlokba. Őrizd meg a jelszót vagy a helyreállítási kulcsot. A fejlesztő nem tudja megnyitni a mentést.
 
 ## iCloud
 

@@ -29,7 +29,7 @@
       "h": "Kaj ostane v telefonu",
       "p": [
         "Naprava hrani telefonske številke, zgodovino paketov, nastavitve ter imena in koordinate shranjenih krajev.",
-        "Prijavni podatki za račune pri prevoznikih so v verigi ključev sistema iOS in te naprave ne zapustijo."
+        "Seje in ključi API so v obesku za ključe iOS. V iCloud in izvožene datoteke se šifrirani vključijo le ob vklopu šifrirane kopije. Shrani geslo ali obnovitveni ključ. Razvijalec kopije ne more odkleniti."
       ]
     },
     {

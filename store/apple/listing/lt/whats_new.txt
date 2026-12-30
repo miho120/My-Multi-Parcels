@@ -1,4 +1,2 @@
-- Matykite, kurios „InPost“ siuntos yra tame pačiame skyrelyje. Jį atidarius priminsime, kiek siuntų išimti.
-- Pasirinkite „Pocztex“ SMS žinutės ekrano kopiją ir atsiėmimo kodą pridėsime prie reikiamos siuntos.
-- Duomenys nebesislenka į šonus. Galite skambinti kurjeriui arba rašyti SMS. Pataisėme lenkiškų raidžių rodymą, DPD siuntų būseną ir GLS siuntų istoriją.
-- Nustatymuose galite bendrinti programėlę, pranešti apie klaidą, skaityti privatumo politiką ir patikrinti įvestus raktus.
+- Perkelkite paskyras į naują telefoną su šifruota kopija. Pasirinkite slaptažodį, atkūrimo arba prieigos raktą.
+- Pirmą kartą paleidę atkurkite rastą kopiją arba pasirinkite failą.

@@ -431,7 +431,7 @@ internal fun ConfigDocuments(vm: ParcelViewModel) {
         val (op, uri) = vm.pendingDocument ?: return@LaunchedEffect
         try {
             if (op == "export") {
-                val data = vm.app.execute("export").getString("config")
+                val data = vm.app.exportDocument()
                 withContext(Dispatchers.IO) {
                     checkNotNull(resolver.openOutputStream(uri, "wt")).use { it.write(data.encodeToByteArray()) }
                 }
@@ -444,13 +444,19 @@ internal fun ConfigDocuments(vm: ParcelViewModel) {
                         while (true) {
                             val count = reader.read(buffer)
                             if (count < 0) break
-                            require(result.length + count <= 4_000_000)
+                            require(count > 0 && result.length + count <= BackupCipher.MAX_BYTES)
                             result.append(buffer, 0, count)
                         }
                         result.toString()
                     }
                 }
-                vm.send("import", "config" to data) { vm.message(t("Zaimportowano", "Imported")) }
+                if (data.trimStart().startsWith("{")) {
+                    require(data.encodeToByteArray().size <= 4_000_000)
+                    vm.send("import", "config" to data) {
+                        if (vm.onboarding) vm.finishOnboarding()
+                        vm.message(t("Zaimportowano", "Imported"))
+                    }
+                } else vm.backupPrompt = BackupPrompt(BackupCipher.mode(data), data)
             }
         } catch (e: CancellationException) {
             throw e
@@ -465,10 +471,9 @@ internal fun ConfigDocuments(vm: ParcelViewModel) {
 private fun DataActions(vm: ParcelViewModel) {
     var erase by remember { mutableStateOf(false) }
     if (!vm.demo) SyncSettings(vm)
-    Text(t("Eksport zawiera numery telefonów i konfigurację. Nie obejmuje danych logowania ani miejsc.",
-        "The export contains phone numbers and settings. It excludes login credentials and places."), Modifier.padding(16.dp))
-    Entry(t("Eksportuj konfigurację", "Export configuration")) { vm.fileRequest = "export" }
-    Entry(t("Importuj konfigurację", "Import configuration")) { vm.fileRequest = "import" }
+    if (!vm.demo) BackupSettings(vm)
+    if (!vm.demo) Entry(t("Eksportuj konfigurację", "Export configuration")) { vm.fileRequest = "export" }
+    if (!vm.demo) Entry(t("Importuj konfigurację", "Import configuration")) { vm.fileRequest = "import" }
     Entry(t("Usuń wszystkie dane", "Erase all data"), icon = Icons.Default.DeleteForever) { erase = true }
     if (erase) AlertDialog(onDismissRequest = { erase = false }, title = { Text(t("Usunąć wszystkie dane z urządzenia?", "Erase all data on this device?")) },
         text = { Text(t("Tej operacji nie można cofnąć. Subskrypcją zarządzasz w Google Play.", "This cannot be undone. Manage your subscription in Google Play.")) },
