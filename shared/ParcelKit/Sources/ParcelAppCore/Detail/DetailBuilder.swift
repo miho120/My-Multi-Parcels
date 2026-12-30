@@ -380,7 +380,7 @@ public enum DetailBuilder {
 extension AppStore {
     /// Model ekranu szczegółów paczki.
     public func detail(for id: String) -> ParcelDetailModel? {
-        guard let record = tracked(id) else { return nil }
+        guard let record = tracked(id).map(snapshot.withCompartment) else { return nil }
         let manual = manualParcel(id)
         var model = DetailBuilder.make(tracked: record, override: overrides[id], profiles: profiles(for: record),
                                        settings: settings, canAutoTrack: manual.map(canAutoTrack) ?? true, now: deps.now(),

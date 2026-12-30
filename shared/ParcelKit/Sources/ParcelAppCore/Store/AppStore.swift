@@ -386,7 +386,7 @@ public final class AppStore {
 
     public func row(for id: String) -> ParcelRowModel? {
         snapshot.rows.first { $0.id == id } ?? {
-            guard let record = tracked(id) else { return nil }
+            guard let record = tracked(id).map(snapshot.withCompartment) else { return nil }
             let formatter = DayFormatter(calendar: deps.calendar)
             return ListOrganizer.makeItem(record, override: overridesByID[id], profiles: profiles(for: record),
                                           hidden: overridesByID[id]?.isHidden ?? false, input: listInput(), formatter: formatter,
