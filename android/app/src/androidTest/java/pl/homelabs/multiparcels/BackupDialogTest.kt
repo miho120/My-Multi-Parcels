@@ -1,5 +1,6 @@
 package pl.homelabs.multiparcels
 
+import android.os.Build
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -32,7 +33,12 @@ class BackupDialogTest {
         ui.onNodeWithTag("backupSubmit").assertIsNotEnabled()
         ui.onNodeWithTag("backupSecret").assertDoesNotExist()
         ui.onNodeWithTag("recoveryConfirmation").assertIsNotEnabled()
-        ui.onNodeWithTag("recoveryCopy").assertExists()
+        val copy = ui.onNodeWithTag("recoveryCopy")
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            copy.assertDoesNotExist()
+        } else {
+            copy.assertIsEnabled()
+        }
         ui.onNodeWithTag("recoveryShow").performScrollTo().performClick()
         ui.onNodeWithTag("recoveryConfirmation").assertIsEnabled().performScrollTo().performClick()
         ui.runOnIdle { assertEquals(listOf(true), calls) }
