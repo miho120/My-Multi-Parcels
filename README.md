@@ -305,6 +305,7 @@ Wymagane płatne konto Apple Developer.
    źródłach pakietu ParcelKit, zasobach, tłumaczeniach lub historii wersji. Zmiany dotyczące wyłącznie
    Androida, dokumentacji lub testów pakietu pomijają wysyłkę. Aby powtórzyć ją ręcznie, wybierz
    *Actions → TestFlight → Run workflow → upload* albo użyj znacznika `[testflight]` w commicie na `main`.
+   Gdy kolejka Xcode 27 jest niedostępna, znaczniki `[testflight] [xcode-26]` wybierają zapasowy runner dla testów wewnętrznych.
    Tryb `check` sprawdza konfigurację i stan ostatniej kompilacji bez uruchamiania macOS.
 8. **Testerzy**: App Store Connect → aplikacja → *TestFlight → Internal Testing → +* → utwórz grupę, dodaj siebie
    i włącz automatyczną dystrybucję. Na iPhonie zainstaluj TestFlight i przyjmij zaproszenie; kolejne buildy
