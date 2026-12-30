@@ -1,0 +1,99 @@
+import Foundation
+import Testing
+@testable import ParcelAppCore
+import ParcelKit
+
+@MainActor
+@Suite struct SessionBackupTests {
+    @Test func restoresSessionsWithoutExportingTheVault() throws {
+        let source = Harness(providers: [FakeProvider(.inpost)])
+        let store = source.makeStore()
+        let account = try source.addAccount(store, carrier: .inpost)
+        let session = AccountSecrets(accessToken: "access-123", refreshToken: "refresh-123",
+                                     cookies: ["session": "cookie-123"])
+        source.secrets.save(session, for: account.id)
+        source.secrets.setSecretData(Data("excluded-123".utf8), for: "other")
+        store.setAPIKeys(APIKeys(dhlAPIKey: "api-123"))
+        let file = try store.backupForEncryption()
+        #expect(!String(decoding: file, as: UTF8.self).contains("excluded-123"))
+        let destination = Harness()
+        let other = destination.makeStore()
+        #expect(throws: StoreError.importFailed) { try other.importConfig(file) }
+        #expect(other.profiles.isEmpty)
+        let plain = try #require(store.exportConfig())
+        try other.importConfig(plain)
+        #expect(other.accounts.first?.state == .needsLogin)
+        #expect(destination.secrets.keys.isEmpty)
+        #expect(throws: StoreError.importFailed) { try other.restoreDecryptedBackup(plain) }
+        try other.restoreDecryptedBackup(file)
+        #expect(other.accounts.first?.state == .active)
+        #expect(destination.secrets.secrets(for: account.id) == session)
+        #expect(destination.makeStore().apiKeys == store.apiKeys)
+        let ordinary = [plain, try #require(other.exportConfig()),
+                        try #require(destination.files.read(AppStore.stateFile))] + destination.cloud.allValues
+        for blob in ordinary {
+            #expect(!String(decoding: blob, as: UTF8.self).contains("-123"))
+        }
+        let fresh = AccountSecrets(accessToken: "rotated")
+        destination.secrets.save(fresh, for: account.id)
+        try other.restoreDecryptedBackup(file)
+        #expect(destination.secrets.secrets(for: account.id) == fresh)
+        other.removeAccount(account.id)
+        try other.restoreDecryptedBackup(file)
+        #expect(other.accounts.isEmpty)
+        #expect(destination.secrets.secrets(for: account.id) == nil)
+    }
+
+    @Test func invalidOrUnboundDataDoesNotChangeLocalState() throws {
+        let source = Harness(providers: [FakeProvider(.inpost)])
+        let store = source.makeStore()
+        let account = try source.addAccount(store, carrier: .inpost)
+        let target = Harness()
+        let other = target.makeStore()
+        let file = try store.backupForEncryption()
+        let backup = try AppJSON.decode(SessionBackup.self, from: file)
+        let previous = other.config
+        var duplicated = backup.config
+        duplicated.accounts.items.append(account)
+        for invalid in [
+            SessionBackup(version: 99, exportedAt: testNow, config: backup.config, sessions: [:], apiKeys: APIKeys()),
+            SessionBackup(version: 2, exportedAt: testNow, config: backup.config,
+                          sessions: ["unknown": AccountSecrets(accessToken: "wrong")], apiKeys: APIKeys()),
+            SessionBackup(version: 2, exportedAt: testNow, config: duplicated, sessions: backup.sessions, apiKeys: APIKeys())
+        ] {
+            #expect(throws: StoreError.importFailed) { try other.restoreDecryptedBackup(AppJSON.encode(invalid)) }
+            #expect(other.config == previous)
+            #expect(target.secrets.keys.isEmpty)
+        }
+        try other.restoreDecryptedBackup(file)
+        var conflict = backup.config
+        conflict.accounts.items[0].carrier = .dpd
+        let changed = SessionBackup(version: 2, exportedAt: testNow, config: conflict, sessions: backup.sessions, apiKeys: APIKeys())
+        #expect(throws: StoreError.importFailed) { try other.restoreDecryptedBackup(AppJSON.encode(changed)) }
+        #expect(other.accounts.first?.carrier == .inpost)
+        #expect(throws: StoreError.importFailed) { try AppStore.demo().backupForEncryption() }
+    }
+
+    #if canImport(CommonCrypto) && canImport(CryptoKit)
+    @Test func appleOpensTheSameFixturesAsAndroid() throws {
+        let password = "Żółty rower i las 🌲"
+        let fixtures = [
+            (#""MPB1.AQABAgMEBQYHCAkKCwwNDg8AAQIDBAUGBwgJCgtkDx3pJCtzaOMrV8+cuU15Nkr/VV0gWzuWuadvGA==""#, password),
+            (#""MPB1.AgABAgMEBQYHCAkKCwwNDg8AAQIDBAUGBwgJCgtcH7RyWNwR8ok29pFg9m7bsekRJilS1fmrvt3Z9g==""#,
+             String(repeating: "0123456789ABCDEF", count: 4))
+        ]
+        let payload = Data(#"{"version":2}"#.utf8)
+        for (text, secret) in fixtures {
+            #expect(try BackupCipher.open(Data(text.utf8), input: secret) == payload)
+        }
+        let cipher = try BackupCipher(mode: .password, input: password)
+        let file = try cipher.seal(payload)
+        #expect(try BackupCipher(localKey: cipher.localKey).seal(payload) != file)
+        #expect(try BackupCipher.open(file, input: password.decomposedStringWithCanonicalMapping) == payload)
+        #expect(throws: (any Error).self) { try BackupCipher.open(file, input: password + "x") }
+        var modified = file
+        modified[40] = modified[40] == 65 ? 66 : 65
+        #expect(throws: (any Error).self) { try BackupCipher.open(modified, input: password) }
+    }
+    #endif
+}

@@ -463,6 +463,10 @@ extension RefreshEngine {
         revisions.write(pending.accountID) { secretStore.save(secrets, for: pending.accountID) }
     }
 
+    func replaceSession(_ id: String, with secrets: AccountSecrets) {
+        revisions.write(id) { secretStore.save(secrets, for: id) }
+    }
+
     func removeSession(_ id: String) {
         revisions.write(id) { secretStore.removeSecrets(for: id) }
     }

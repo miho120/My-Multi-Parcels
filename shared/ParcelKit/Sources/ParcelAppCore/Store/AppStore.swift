@@ -111,6 +111,8 @@ public final class AppStore {
     public private(set) var log: [SyncLogEntry]
     public private(set) var isRefreshing = false
     public private(set) var refreshProgress: RefreshProgress?
+    @ObservationIgnored public var onBackupChange: (@ParcelStoreActor () -> Void)?
+    @ObservationIgnored public var onBackupErase: (@ParcelStoreActor () -> Void)?
     @ObservationIgnored public var onRefreshProgress: (@ParcelStoreActor @Sendable (RefreshProgress?) -> Void)?
     public private(set) var lastRefreshAt: Date?
     public private(set) var searchText = ""
@@ -937,6 +939,7 @@ public final class AppStore {
         guard keys != apiKeys else { return }
         apiKeys = keys
         deps.secrets.save(keys)
+        onBackupChange?()
     }
 
     // MARK: Odświeżanie
@@ -1356,7 +1359,7 @@ public final class AppStore {
         guard !isDemo, settings.iCloudSyncEnabled, let cloud = deps.cloud else { return }
         cloud.synchronize()
         let now = deps.now()
-        if let remote = SyncedConfig.read(from: cloud) {
+        if let remote = SyncedConfig.read(from: cloud), (try? remote.validateImport(into: config)) != nil {
             let merged = SyncedConfig.merge(local: config, remote: remote, now: now)
             if merged != config {
                 // Stan konta (zalogowane / wymaga logowania) jest lokalny — zależy od tokenów w Keychain tego urządzenia.
@@ -1427,7 +1430,9 @@ public final class AppStore {
 
     /// Wczytuje konfigurację z pliku, scalając ją z obecną (nowsze zapisy wygrywają).
     public func importConfig(_ data: Data) throws {
-        guard let imported = try? AppJSON.decode(ConfigExport.self, from: data) else { throw StoreError.importFailed }
+        guard data.count <= 4_000_000, let imported = try? AppJSON.decode(ConfigExport.self, from: data),
+              imported.version == 1 else { throw StoreError.importFailed }
+        try imported.config.validateImport(into: config)
         config = SyncedConfig.merge(local: config, remote: imported.config, now: deps.now())
         removeOrphanedData()
         reconcileAccountStates()
@@ -1437,8 +1442,78 @@ public final class AppStore {
         rebuild()
     }
 
+    /// Only call after successful authenticated decryption. Preserve already
+    /// working local sessions, including credentials rotated since the backup.
+    public func restoreDecryptedBackup(_ data: Data) throws {
+        guard !isDemo, data.count <= 4_000_000,
+              let backup = try? AppJSON.decode(SessionBackup.self, from: data),
+              backup.version == 2 else { throw StoreError.importFailed }
+        try backup.config.validateImport(into: config)
+        var merged = SyncedConfig.merge(local: config, remote: backup.config, now: deps.now())
+        // Importing a file cannot opt the device into cloud sync.
+        merged.settings.value.iCloudSyncEnabled = settings.iCloudSyncEnabled
+        let saved = Dictionary(uniqueKeysWithValues: backup.config.accounts.items.map { ($0.id, $0) })
+        let phones = Dictionary(uniqueKeysWithValues: backup.config.profiles.items.map { ($0.id, $0.phone) })
+        var additions: [String: AccountSecrets] = [:]
+        for (id, credentials) in backup.sessions {
+            guard let source = saved[id], source.state == .active, !credentials.isEmpty,
+                  let phone = phones[source.profileID],
+                  credentials.connectionConfirmation.map({ $0.carrier == source.carrier }) ?? true
+            else { throw StoreError.importFailed }
+            // Respect a more recent deletion on this device.
+            guard let index = merged.accounts.items.firstIndex(where: { $0.id == id }) else { continue }
+            let target = merged.accounts.items[index]
+            guard target.carrier == source.carrier, target.profileID == source.profileID, target.login == source.login,
+                  merged.profiles.items.contains(where: { $0.id == target.profileID && $0.phone == phone }),
+                  profile(target.profileID).map({ $0.phone == phone }) ?? true
+            else { throw StoreError.importFailed }
+            if account(id)?.state != .active || deps.secrets.secrets(for: id)?.isEmpty != false {
+                additions[id] = credentials
+            }
+            merged.accounts.items[index].state = .active
+        }
+        let previousKeys = apiKeys
+        let restoreKeys = previousKeys == APIKeys() && backup.apiKeys != APIKeys()
+        let previous = additions.keys.map { ($0, deps.secrets.secrets(for: $0)) }
+        let before = config
+        do {
+            for (id, secrets) in additions {
+                deps.engine.replaceSession(id, with: secrets)
+                guard deps.secrets.secrets(for: id) == secrets else { throw StoreError.importFailed }
+            }
+            if restoreKeys {
+                deps.secrets.save(backup.apiKeys)
+                guard deps.secrets.apiKeys() == backup.apiKeys else { throw StoreError.importFailed }
+            }
+            config = merged
+            reconcileAccountStates()
+            let next = LocalState(config: config, syncStates: syncStates, manualAttempts: manualAttempts,
+                                  manualBaselines: manualBaselines, lastRefreshAt: lastRefreshAt)
+            try deps.files.write(Self.stateFile, AppJSON.encode(next))
+        } catch {
+            config = before
+            for (id, old) in previous {
+                if let old { deps.engine.replaceSession(id, with: old) }
+                else { deps.engine.removeSession(id) }
+            }
+            if restoreKeys { deps.secrets.save(previousKeys) }
+            throw StoreError.importFailed
+        }
+        if restoreKeys { apiKeys = backup.apiKeys }
+        for id in additions.keys {
+            if activity.contains(.account(id)) { replacedSessions.insert(id) }
+            syncStates[id] = nil
+        }
+        removeOrphanedData()
+        rebuildOverrides()
+        saveState()
+        pushCloud()
+        rebuild()
+    }
+
     /// Usuwa wszystkie dane aplikacji z tego urządzenia (i z iCloud, jeśli synchronizacja jest włączona).
     public func eraseAll() {
+        onBackupErase?()
         for account in config.accounts.items {
             deps.engine.removeSession(account.id)
         }
@@ -1576,6 +1651,7 @@ public final class AppStore {
                                manualBaselines: manualBaselines, lastRefreshAt: lastRefreshAt)
         if let data = try? AppJSON.encode(state) {
             try? deps.files.write(Self.stateFile, data)
+            onBackupChange?()
         }
     }
 
