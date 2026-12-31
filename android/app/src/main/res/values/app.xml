@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name" translatable="false">Multi Parcels</string>
+    <string name="asset_statements" translatable="false">[{\"include\":\"https://multiparcels.home-labs.pl/.well-known/assetlinks.json\"}]</string>
     <string name="refresh">Refresh parcels</string>
     <string name="add">Add parcel</string>
     <style name="ParcelTheme" parent="android:style/Theme.Material.Light.NoActionBar">

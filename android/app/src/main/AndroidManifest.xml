@@ -19,6 +19,7 @@
         android:icon="@mipmap/ic_launcher" android:theme="@style/ParcelTheme"
         android:usesCleartextTraffic="false" android:allowBackup="true" android:fullBackupContent="@xml/backup"
         android:dataExtractionRules="@xml/extraction" android:supportsRtl="true">
+        <meta-data android:name="asset_statements" android:resource="@string/asset_statements"/>
         <!-- Scanning uses the embedded preview in the add-parcel dialog. -->
         <activity android:name="com.journeyapps.barcodescanner.CaptureActivity" tools:node="remove"/>
         <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize"
