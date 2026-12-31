@@ -5,6 +5,25 @@ import org.junit.Test
 import java.text.Normalizer
 
 class BackupCipherTest {
+    @Test fun registrationIsNotProofOfBackupEncryption() {
+        val id = byteArrayOf(5, 6)
+        val unsupported = BackupPasskeyRegistration.created(id, false)
+        assertTrue(unsupported.needsAlternative)
+        assertNull(unsupported.verificationId)
+        val unknown = BackupPasskeyRegistration.created(id, null)
+        assertTrue(unknown.needsAlternative)
+        assertArrayEquals(id, unknown.verificationId)
+        val ready = BackupPasskeyRegistration.created(id, true)
+        assertFalse(ready.needsAlternative)
+        assertArrayEquals(id, ready.verificationId)
+        assertThrows(IllegalArgumentException::class.java) { BackupPasskeyRegistration.created(byteArrayOf(), true) }
+        for (invalid in listOf(null, ByteArray(31), ByteArray(33))) {
+            assertThrows(MissingBackupPrf::class.java) { BackupPasskeyRegistration.requireOutput(invalid) }
+        }
+        val output = ByteArray(32) { it.toByte() }
+        assertArrayEquals(output, BackupPasskeyRegistration.requireOutput(output))
+    }
+
     private val password = "Żółty rower i las 🌲"
     private val payload = """{"version":2}""".encodeToByteArray()
 

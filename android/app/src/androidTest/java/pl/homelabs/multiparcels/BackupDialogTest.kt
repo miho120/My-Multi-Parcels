@@ -46,6 +46,39 @@ class BackupDialogTest {
         ui.runOnIdle { assertEquals(listOf(true, false), calls) }
     }
 
+    @Test fun missingPrfKeepsSetupPendingAndOffersExplicitRecovery() {
+        val prompt = BackupPrompt(BackupCipher.Mode.PASSKEY)
+        val id = byteArrayOf(3, 5)
+        var verifications = 0
+        ui.setContent {
+            MaterialTheme {
+                BackupUnlockDialog(prompt, replacing = true, onDismiss = {}) { _, passkey ->
+                    assertTrue(passkey)
+                    if (prompt.registration == null) {
+                        prompt.registration = BackupPasskeyRegistration.created(id, null)
+                    } else {
+                        assertArrayEquals(id, prompt.registration?.verificationId)
+                        verifications++
+                        throw MissingBackupPrf()
+                    }
+                }
+            }
+        }
+        ui.onNodeWithTag("backupSubmit").performScrollTo().performClick()
+        ui.onNodeWithTag("backupPrfNotice").assertExists()
+        ui.onNodeWithTag("recoveryShow").assertDoesNotExist()
+        ui.onNodeWithTag("backupSubmit").performScrollTo().performClick()
+        ui.runOnIdle {
+            assertEquals(1, verifications)
+            assertNull(prompt.registration?.verificationId)
+            assertNull(prompt.prepared)
+        }
+        ui.onNodeWithTag("backupAlternative").performScrollTo().performClick()
+        ui.onNodeWithTag("recoveryShow").assertExists()
+        ui.onNodeWithTag("backupSubmit").assertIsNotEnabled()
+        ui.onNodeWithTag("recoveryConfirmation").assertIsNotEnabled()
+    }
+
     @Test fun restoreDoesNotShowAnEmptyKeyFieldAlongsidePasskey() {
         val prompt = BackupPrompt(BackupCipher.Mode.PASSKEY, "fixture")
         ui.setContent {

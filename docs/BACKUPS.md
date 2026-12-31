@@ -19,6 +19,14 @@ Kopie systemowe są opcjonalne. Android Auto Backup i transfer między urządzen
 4. Sprawdź konta po odświeżeniu. Przewoźnik może unieważnić sesję lub wymagać ponownego logowania. Pozostawiamy aktywne lokalne sesje i istniejące klucze API. Włącz osobno tworzenie kolejnych kopii na nowym urządzeniu. Na iOS nowy zapis zastąpi poprzedni wpis na koncie iCloud.
 5. Wyłączenie funkcji usuwa własną bieżącą kopię i lokalny klucz zapisu. Stare eksporty, starsze wersje u dostawcy systemowego i zapisane passkey wymagają osobnego usunięcia. Zmiana hasła nie zmienia dostępu do istniejących eksportów.
 
+## Gdy menedżer zapisał passkey, ale kopia się nie włączyła
+
+Zapisanie passkey i uzyskanie klucza do szyfrowania to dwa osobne kroki. Menedżer musi obsługiwać rozszerzenie WebAuthn PRF dla passkey używanych w innych aplikacjach. Obsługa logowania do samego sejfu nie wystarczy.
+
+- Jeśli menedżer nie podał informacji o PRF, opcja „Zweryfikuj passkey” sprawdzi zapisany wpis. Po anulowaniu weryfikacji możesz ją ponowić w tym samym oknie bez tworzenia kolejnego wpisu.
+- Gdy menedżer nie udostępnia PRF, wybierz „Użyj klucza odzyskiwania” i zachowaj klucz np. w bezpiecznej notatce. Możesz również utworzyć inny passkey w zgodnym menedżerze. Aplikacja nie przełącza trybu automatycznie.
+- Tylko „Włącz kopię” zapisuje nowe ustawienia. Wpis pozostały w menedżerze po niedokończonej konfiguracji nie daje dostępu do poprzedniej kopii. Przy odtwarzaniu użyj pierwotnego passkey lub zapisanego dla tej kopii klucza odzyskiwania.
+
 ## Schowek i prywatność
 
 Klucz odzyskiwania jest domyślnie zasłonięty. Po opuszczeniu aplikacji zostaje ponownie ukryty. Kopiowanie następuje wyłącznie po wybraniu „Kopiuj”. Wklej klucz do zaufanego menedżera haseł. Na iOS aplikacja ogranicza schowek do bieżącego urządzenia i ustawia wygaśnięcie po minucie. Android od wersji 10 oznacza skopiowany klucz jako poufny i aplikacja próbuje go usunąć po minucie lub po powrocie do aplikacji. Inne programy zarządzające schowkiem mogą przechować własną kopię. Na Androidzie 9 dostępne jest wyłącznie wyświetlenie klucza.
