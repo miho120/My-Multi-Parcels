@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "Ik heb de sleutel veilig bewaard",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Back-ups en exports bevatten versleutelde sessies en API-sleutels.",
     "Nawigacja": "Navigatie",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Ontgrendel de back-up zoals je je telefoon ontgrendelt. Sla daarna je herstelsleutel op.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Je instellingen, nummers en pakketten worden gesynchroniseerd. Schakel de back-up van accounts apart in.",
     "Szyfrowanie": "Versleuteling",
     "Utwórz passkey": "Passkey aanmaken",
@@ -1122,7 +1121,17 @@
     "Użyj passkey": "Passkey gebruiken",
     "Włącz kopię": "Back-up inschakelen",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Schakel de back-up in om ingelogde accounts over te zetten naar een nieuwe telefoon.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Bewaar de sleutel buiten je telefoon, bijvoorbeeld in een wachtwoordmanager. Hiermee krijg je weer toegang tot de back-up."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Bewaar de sleutel buiten je telefoon, bijvoorbeeld in een wachtwoordmanager. Hiermee krijg je weer toegang tot de back-up.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Kies een wachtwoordbeheerder die versleuteling (PRF) ondersteunt. Je kunt ook een herstelsleutel gebruiken.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "De passkey is opgeslagen, maar de beheerder heeft ondersteuning voor versleuteling (PRF) niet bevestigd. Je back-up is ongewijzigd.",
+    "Zweryfikuj passkey": "Passkey verifiëren",
+    "Utwórz inny passkey": "Andere passkey maken",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "De beheerder heeft geen versleutelingssleutel (PRF) geleverd. Gebruik je herstelsleutel.",
+    "Zapisz w menedżerze haseł": "Opslaan in wachtwoordmanager",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "De sleutel wordt als wachtwoord voor Multi Parcels doorgegeven. Gebruik hem alleen in de app, nooit op een website.",
+    "Wybierz zapisany klucz z menedżera haseł": "Kies de opgeslagen sleutel in je wachtwoordmanager",
+    "Klucz zweryfikowany": "Sleutel geverifieerd",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "De sleutel kon niet worden geverifieerd. Controleer het item in je wachtwoordmanager."
   },
   "plurals": {
     "accounts": {

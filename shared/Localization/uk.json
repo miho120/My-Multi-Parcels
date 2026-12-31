@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "Ключ збережено в надійному місці",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Резервна копія та експорт містять зашифровані сеанси й ключі API.",
     "Nawigacja": "Навігація",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Розблокуйте копію так само, як телефон. На наступному кроці збережіть ключ відновлення.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Синхронізація охоплює налаштування, номери та посилки. Резервне копіювання облікових записів вмикається окремо.",
     "Szyfrowanie": "Шифрування",
     "Utwórz passkey": "Створити ключ доступу",
@@ -1122,7 +1121,17 @@
     "Użyj passkey": "Використати ключ доступу",
     "Włącz kopię": "Увімкнути копіювання",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Увімкніть резервне копіювання, щоб перенести активні облікові записи на новий телефон.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Збережіть ключ поза телефоном, наприклад у менеджері паролів. З ним ви зможете відновити доступ до копії."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Збережіть ключ поза телефоном, наприклад у менеджері паролів. З ним ви зможете відновити доступ до копії.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Виберіть менеджер паролів із підтримкою шифрування (PRF). Можна також скористатися ключем відновлення.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Ключ доступу збережено, але менеджер не підтвердив підтримку шифрування (PRF). Резервна копія не змінилася.",
+    "Zweryfikuj passkey": "Перевірити ключ доступу",
+    "Utwórz inny passkey": "Створити інший ключ доступу",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Менеджер не надав ключ шифрування (PRF). Скористайтеся ключем відновлення.",
+    "Zapisz w menedżerze haseł": "Зберегти в менеджері паролів",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "Ключ буде передано як пароль для Multi Parcels. Використовуйте його лише в застосунку, ніколи на сайті.",
+    "Wybierz zapisany klucz z menedżera haseł": "Виберіть збережений ключ у менеджері паролів",
+    "Klucz zweryfikowany": "Ключ перевірено",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Не вдалося перевірити ключ. Перевірте запис у менеджері паролів."
   },
   "plurals": {
     "accounts": {

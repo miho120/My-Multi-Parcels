@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Αποθήκευσα το κλειδί σε ασφαλές μέρος
 Klucz odzyskiwania
 Κλειδί ανάκτησης
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+Το κλειδί θα δοθεί ως κωδικός για το Multi Parcels. Χρησιμοποιήστε το μόνο στην εφαρμογή, ποτέ σε ιστότοπο.
+Klucz zweryfikowany
+Το κλειδί επαληθεύτηκε
 Klucze API
 Κλειδιά API
 Klucze API — opcjonalnie
@@ -616,6 +620,8 @@ Mapy Apple
 Χάρτες Apple
 Mały
 Μικρό
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Ο διαχειριστής δεν έδωσε κλειδί κρυπτογράφησης (PRF). Χρησιμοποιήστε το κλειδί ανάκτησης.
 Miejsce nadania
 Τόπος αποστολής
 Miejsce przeznaczenia
@@ -740,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Δεν ήταν δυνατό το άνοιγμα της θυρίδας.
 Nie udało się pobrać planów z App Store.
 Δεν ήταν δυνατή η φόρτωση των συνδρομών από το App Store.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Δεν ήταν δυνατή η επαλήθευση του κλειδιού. Ελέγξτε την καταχώριση στη διαχείριση κωδικών.
 Nie udało się potwierdzić tożsamości.
 Δεν ήταν δυνατή η επαλήθευση της ταυτότητας.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -898,8 +906,6 @@ Odblokuj Multi Parcels
 Ξεκλείδωμα του Multi Parcels
 Odblokuj przez %@
 Ξεκλείδωμα με %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Ξεκλείδωσε το αντίγραφο όπως το τηλέφωνό σου. Στη συνέχεια αποθήκευσε το κλειδί ανάκτησης.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Η μέτρηση της θέσης δεν είναι αρκετά ακριβής (±%@). %@
 Oddal mapę
@@ -1062,6 +1068,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Μπορείτε να μοιραστείτε ένα δέμα με κάποιον, με ή χωρίς τον κωδικό παραλαβής
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Το κλειδί πρόσβασης δεν είναι διαθέσιμο. Χρησιμοποίησε το κλειδί ανάκτησης.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Το κλειδί πρόσβασης αποθηκεύτηκε, αλλά ο διαχειριστής δεν επιβεβαίωσε την υποστήριξη κρυπτογράφησης (PRF). Το αντίγραφο παραμένει αμετάβλητο.
 Pierwsze logowanie?
 Πρώτη σύνδεση;
 Plakietka i liczniki paczek
@@ -1628,6 +1636,8 @@ Usuń zapisany kod QR?
 Να αφαιρεθεί ο αποθηκευμένος κωδικός QR;
 Utworzona
 Δημιουργήθηκε
+Utwórz inny passkey
+Δημιουργία άλλου κλειδιού πρόσβασης
 Utwórz passkey
 Δημιουργία κλειδιού πρόσβασης
 Użyj bieżącej lokalizacji
@@ -1728,10 +1738,14 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Όλα τα δέματα από πολλούς αριθμούς σε ένα μέρος
 Wybierz Multi Parcels i rozmiar.
 Επιλέξτε Multi Parcels και μέγεθος.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Επιλέξτε διαχειριστή κωδικών που υποστηρίζει κρυπτογράφηση (PRF). Μπορείτε επίσης να χρησιμοποιήσετε κλειδί ανάκτησης.
 Wybierz paczkę
 Επιλέξτε δέμα
 Wybierz przewoźnika dla tego numeru.
 Επιλέξτε μεταφορέα για αυτόν τον αριθμό τηλεφώνου.
+Wybierz zapisany klucz z menedżera haseł
+Επιλέξτε το αποθηκευμένο κλειδί από τη διαχείριση κωδικών
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Επιλέξτε ένα στιγμιότυπο οθόνης με ολόκληρο το SMS από την Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1890,6 +1904,8 @@ Zapisz klucze
 Αποθήκευση κλειδιών
 Zapisz kod QR
 Αποθήκευση κωδικού QR
+Zapisz w menedżerze haseł
+Αποθήκευση στη διαχείριση κωδικών
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Προτείνετε μια λειτουργία, περιγράψτε ένα πρόβλημα ή ψηφίστε ιδέες άλλων.
 Zareklamowana w automacie Paczkomat
@@ -1940,6 +1956,8 @@ Zostań przy wersji bezpłatnej
 Συνέχεια με τη δωρεάν έκδοση
 Zsynchronizowano z iCloud.
 Συγχρονίστηκε με το iCloud.
+Zweryfikuj passkey
+Επαλήθευση κλειδιού πρόσβασης
 Zwrot butów
 Επιστροφή παπουτσιών
 Zwrot do nadawcy

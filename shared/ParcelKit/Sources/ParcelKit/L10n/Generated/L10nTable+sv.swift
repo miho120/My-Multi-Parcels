@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Jag har sparat nyckeln på ett säkert ställe
 Klucz odzyskiwania
 Återställningsnyckel
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+Nyckeln överförs som lösenord för Multi Parcels. Använd den bara i appen, aldrig på en webbplats.
+Klucz zweryfikowany
+Nyckeln har verifierats
 Klucze API
 API-nycklar
 Klucze API — opcjonalnie
@@ -616,6 +620,8 @@ Mapy Apple
 Apple Kartor
 Mały
 Liten
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Hanteraren gav ingen krypteringsnyckel (PRF). Använd din återställningsnyckel.
 Miejsce nadania
 Avsändningsort
 Miejsce przeznaczenia
@@ -740,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Det gick inte att öppna luckan.
 Nie udało się pobrać planów z App Store.
 Kunde inte hämta prenumerationer från App Store.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Det gick inte att verifiera nyckeln. Kontrollera posten i lösenordshanteraren.
 Nie udało się potwierdzić tożsamości.
 Det gick inte att bekräfta din identitet.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -898,8 +906,6 @@ Odblokuj Multi Parcels
 Lås upp Multi Parcels
 Odblokuj przez %@
 Lås upp med %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Lås upp säkerhetskopian som du låser upp telefonen. Spara återställningsnyckeln i nästa steg.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Positionen är för inexakt (±%@). %@
 Oddal mapę
@@ -1062,6 +1068,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Du kan dela ett paket med någon, med eller utan hämtkod
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Nyckeln är inte tillgänglig. Använd återställningsnyckeln.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Din nyckel sparades, men hanteraren bekräftade inte stöd för kryptering (PRF). Säkerhetskopian är oförändrad.
 Pierwsze logowanie?
 Loggar du in för första gången?
 Plakietka i liczniki paczek
@@ -1628,6 +1636,8 @@ Usuń zapisany kod QR?
 Ta bort den sparade QR-koden?
 Utworzona
 Skapat
+Utwórz inny passkey
+Skapa en annan nyckel
 Utwórz passkey
 Skapa passnyckel
 Użyj bieżącej lokalizacji
@@ -1728,10 +1738,14 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Alla paket från flera nummer på ett ställe
 Wybierz Multi Parcels i rozmiar.
 Välj Multi Parcels och en storlek.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Välj en lösenordshanterare som stöder kryptering (PRF). Du kan också använda en återställningsnyckel.
 Wybierz paczkę
 Välj ett paket
 Wybierz przewoźnika dla tego numeru.
 Välj transportör för det här telefonnumret.
+Wybierz zapisany klucz z menedżera haseł
+Välj den sparade nyckeln i lösenordshanteraren
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Välj en skärmavbild där hela SMS:et från Pocztex syns.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1890,6 +1904,8 @@ Zapisz klucze
 Spara nycklar
 Zapisz kod QR
 Spara QR-kod
+Zapisz w menedżerze haseł
+Spara i lösenordshanteraren
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Föreslå en funktion, beskriv ett problem eller rösta på andras idéer.
 Zareklamowana w automacie Paczkomat
@@ -1940,6 +1956,8 @@ Zostań przy wersji bezpłatnej
 Behåll gratisversionen
 Zsynchronizowano z iCloud.
 Synkroniserat med iCloud.
+Zweryfikuj passkey
+Verifiera nyckeln
 Zwrot butów
 Retur av skor
 Zwrot do nadawcy

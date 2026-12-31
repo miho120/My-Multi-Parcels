@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Jeg har gemt nøglen et sikkert sted
 Klucz odzyskiwania
 Gendannelsesnøgle
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+Nøglen sendes som adgangskode til Multi Parcels. Brug den kun i appen, aldrig på en hjemmeside.
+Klucz zweryfikowany
+Nøglen er bekræftet
 Klucze API
 API-nøgler
 Klucze API — opcjonalnie
@@ -616,6 +620,8 @@ Mapy Apple
 Apple Kort
 Mały
 Lille
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Administratoren leverede ingen krypteringsnøgle (PRF). Brug din gendannelsesnøgle.
 Miejsce nadania
 Afsendt fra
 Miejsce przeznaczenia
@@ -740,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Rummet kunne ikke åbnes.
 Nie udało się pobrać planów z App Store.
 Kunne ikke hente abonnementer fra App Store.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Nøglen kunne ikke bekræftes. Kontrollér posten i adgangskodeadministratoren.
 Nie udało się potwierdzić tożsamości.
 Din identitet kunne ikke bekræftes.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -898,8 +906,6 @@ Odblokuj Multi Parcels
 Lås Multi Parcels op
 Odblokuj przez %@
 Lås op med %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Lås sikkerhedskopien op, som du låser telefonen op. Gem gendannelsesnøglen i næste trin.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Positionen er for upræcis (±%@). %@
 Oddal mapę
@@ -1062,6 +1068,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Du kan dele en pakke med andre, med eller uden afhentningskode
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Adgangsnøglen er ikke tilgængelig. Brug gendannelsesnøglen.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Din adgangsnøgle blev gemt, men administratoren bekræftede ikke understøttelse af kryptering (PRF). Sikkerhedskopien er uændret.
 Pierwsze logowanie?
 Logger du ind for første gang?
 Plakietka i liczniki paczek
@@ -1628,6 +1636,8 @@ Usuń zapisany kod QR?
 Fjern den gemte QR-kode?
 Utworzona
 Oprettet
+Utwórz inny passkey
+Opret en anden adgangsnøgle
 Utwórz passkey
 Opret adgangsnøgle
 Użyj bieżącej lokalizacji
@@ -1728,10 +1738,14 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Alle pakker fra flere numre ét sted
 Wybierz Multi Parcels i rozmiar.
 Vælg Multi Parcels og en størrelse.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Vælg en adgangskodeadministrator, der understøtter kryptering (PRF). Du kan også bruge en gendannelsesnøgle.
 Wybierz paczkę
 Vælg en pakke
 Wybierz przewoźnika dla tego numeru.
 Vælg en transportør til dette telefonnummer.
+Wybierz zapisany klucz z menedżera haseł
+Vælg den gemte nøgle i adgangskodeadministratoren
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Vælg et skærmbillede med hele SMS’en fra Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1890,6 +1904,8 @@ Zapisz klucze
 Gem nøgler
 Zapisz kod QR
 Gem QR-kode
+Zapisz w menedżerze haseł
+Gem i adgangskodeadministratoren
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Foreslå en funktion, beskriv et problem eller stem på andres idéer.
 Zareklamowana w automacie Paczkomat
@@ -1940,6 +1956,8 @@ Zostań przy wersji bezpłatnej
 Behold den gratis version
 Zsynchronizowano z iCloud.
 Synkroniseret med iCloud.
+Zweryfikuj passkey
+Bekræft adgangsnøgle
 Zwrot butów
 Retur af sko
 Zwrot do nadawcy

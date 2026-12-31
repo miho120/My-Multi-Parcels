@@ -1,4 +1,4 @@
 - Move accounts to a new phone with an encrypted backup. Choose a passphrase, recovery key or passkey.
 - On first launch, restore a detected backup or choose a file.
-- Copy the recovery key with one tap instead of typing it out.
+- If your passkey doesn’t support encryption, you can save a recovery key in a compatible credential manager.
 - InPost parcels in the same locker compartment now appear together, even if they have different pickup codes.

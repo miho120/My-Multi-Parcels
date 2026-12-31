@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "Ključ je shranjen na varnem mestu",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Kopija in izvoz vsebujeta šifrirane seje in ključe API.",
     "Nawigacja": "Navigacija",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Kopijo odkleneš enako kot telefon. Nato shrani ključ za obnovitev.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Sinhronizirajo se nastavitve, številke in paketi. Varnostno kopiranje računov vklopi posebej.",
     "Szyfrowanie": "Šifriranje",
     "Utwórz passkey": "Ustvari ključ za dostop",
@@ -1122,7 +1121,17 @@
     "Użyj passkey": "Uporabi ključ za dostop",
     "Włącz kopię": "Vklopi varnostno kopiranje",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Vklopi varnostno kopiranje za prenos prijavljenih računov na nov telefon.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Ključ shrani zunaj telefona, na primer v upravitelja gesel. Omogoča ti obnovitev dostopa do kopije."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Ključ shrani zunaj telefona, na primer v upravitelja gesel. Omogoča ti obnovitev dostopa do kopije.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Izberite upravitelja gesel, ki podpira šifriranje (PRF). Uporabite lahko tudi ključ za obnovitev.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Ključ za dostop je shranjen, vendar upravitelj ni potrdil podpore za šifriranje (PRF). Varnostna kopija je nespremenjena.",
+    "Zweryfikuj passkey": "Preveri ključ za dostop",
+    "Utwórz inny passkey": "Ustvari drug ključ za dostop",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Upravitelj ni vrnil šifrirnega ključa (PRF). Uporabite ključ za obnovitev.",
+    "Zapisz w menedżerze haseł": "Shrani v upravitelja gesel",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "Ključ bo posredovan kot geslo za Multi Parcels. Uporabljajte ga le v aplikaciji, nikoli na spletnem mestu.",
+    "Wybierz zapisany klucz z menedżera haseł": "Izberite shranjeni ključ v upravitelju gesel",
+    "Klucz zweryfikowany": "Ključ je potrjen",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Ključa ni bilo mogoče potrditi. Preverite vnos v upravitelju gesel."
   },
   "plurals": {
     "accounts": {

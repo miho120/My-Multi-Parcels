@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "Raktą išsaugojau saugioje vietoje",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Į kopiją ir eksportuojamą failą įtraukiami užšifruoti seansai ir API raktai.",
     "Nawigacja": "Navigacija",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Kopiją atrakinsite taip pat kaip telefoną. Tada išsaugokite atkūrimo raktą.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Sinchronizuojami nustatymai, numeriai ir siuntos. Paskyrų kopijavimas įjungiamas atskirai.",
     "Szyfrowanie": "Šifravimas",
     "Utwórz passkey": "Sukurti prieigos raktą",
@@ -1122,7 +1121,17 @@
     "Użyj passkey": "Naudoti prieigos raktą",
     "Włącz kopię": "Įjungti kopijavimą",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Įjunkite kopijavimą, kad perkeltumėte prijungtas paskyras į naują telefoną.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Saugokite raktą ne telefone, pvz., slaptažodžių tvarkytuvėje. Juo galėsite atkurti prieigą prie kopijos."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Saugokite raktą ne telefone, pvz., slaptažodžių tvarkytuvėje. Juo galėsite atkurti prieigą prie kopijos.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Pasirinkite slaptažodžių tvarkyklę, kuri palaiko šifravimą (PRF). Taip pat galite naudoti atkūrimo raktą.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Prieigos raktas išsaugotas, bet tvarkyklė nepatvirtino šifravimo (PRF) palaikymo. Atsarginė kopija nepakito.",
+    "Zweryfikuj passkey": "Patvirtinti prieigos raktą",
+    "Utwórz inny passkey": "Sukurti kitą prieigos raktą",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Tvarkyklė nepateikė šifravimo rakto (PRF). Naudokite atkūrimo raktą.",
+    "Zapisz w menedżerze haseł": "Išsaugoti slaptažodžių tvarkytuvėje",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "Raktas bus perduotas kaip „Multi Parcels“ slaptažodis. Naudokite jį tik programėlėje, niekada svetainėje.",
+    "Wybierz zapisany klucz z menedżera haseł": "Pasirinkite išsaugotą raktą iš slaptažodžių tvarkytuvės",
+    "Klucz zweryfikowany": "Raktas patvirtintas",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Nepavyko patvirtinti rakto. Patikrinkite įrašą slaptažodžių tvarkytuvėje."
   },
   "plurals": {
     "accounts": {

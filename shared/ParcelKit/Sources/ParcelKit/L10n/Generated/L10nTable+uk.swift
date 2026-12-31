@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Ключ збережено в надійному місці
 Klucz odzyskiwania
 Ключ відновлення
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+Ключ буде передано як пароль для Multi Parcels. Використовуйте його лише в застосунку, ніколи на сайті.
+Klucz zweryfikowany
+Ключ перевірено
 Klucze API
 Ключі API
 Klucze API — opcjonalnie
@@ -616,6 +620,8 @@ Mapy Apple
 Карти Apple
 Mały
 Малий
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Менеджер не надав ключ шифрування (PRF). Скористайтеся ключем відновлення.
 Miejsce nadania
 Місце відправлення
 Miejsce przeznaczenia
@@ -740,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Не вдалося відкрити комірку.
 Nie udało się pobrać planów z App Store.
 Не вдалося завантажити плани з App Store.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Не вдалося перевірити ключ. Перевірте запис у менеджері паролів.
 Nie udało się potwierdzić tożsamości.
 Не вдалося підтвердити особу.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -898,8 +906,6 @@ Odblokuj Multi Parcels
 Розблокувати Multi Parcels
 Odblokuj przez %@
 Розблокувати з %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Розблокуйте копію так само, як телефон. На наступному кроці збережіть ключ відновлення.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Геолокацію визначено надто неточно (±%@). %@
 Oddal mapę
@@ -1062,6 +1068,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Посилкою можна поділитися: з кодом отримання або без
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Ключ доступу недоступний. Скористайтеся ключем відновлення.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Ключ доступу збережено, але менеджер не підтвердив підтримку шифрування (PRF). Резервна копія не змінилася.
 Pierwsze logowanie?
 Входите вперше?
 Plakietka i liczniki paczek
@@ -1628,6 +1636,8 @@ Usuń zapisany kod QR?
 Видалити збережений QR-код?
 Utworzona
 Створена
+Utwórz inny passkey
+Створити інший ключ доступу
 Utwórz passkey
 Створити ключ доступу
 Użyj bieżącej lokalizacji
@@ -1728,10 +1738,14 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Усі посилки з багатьох номерів в одному місці
 Wybierz Multi Parcels i rozmiar.
 Виберіть Multi Parcels і розмір.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Виберіть менеджер паролів із підтримкою шифрування (PRF). Можна також скористатися ключем відновлення.
 Wybierz paczkę
 Виберіть посилку
 Wybierz przewoźnika dla tego numeru.
 Виберіть перевізника для цього номера телефону.
+Wybierz zapisany klucz z menedżera haseł
+Виберіть збережений ключ у менеджері паролів
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Виберіть знімок екрана з повним текстом SMS від Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1890,6 +1904,8 @@ Zapisz klucze
 Зберегти ключі
 Zapisz kod QR
 Зберегти QR-код
+Zapisz w menedżerze haseł
+Зберегти в менеджері паролів
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Запропонуйте функцію, опишіть проблему або проголосуйте за ідеї інших.
 Zareklamowana w automacie Paczkomat
@@ -1940,6 +1956,8 @@ Zostań przy wersji bezpłatnej
 Залишитися на безплатному плані
 Zsynchronizowano z iCloud.
 Синхронізовано з iCloud.
+Zweryfikuj passkey
+Перевірити ключ доступу
 Zwrot butów
 Повернення взуття
 Zwrot do nadawcy

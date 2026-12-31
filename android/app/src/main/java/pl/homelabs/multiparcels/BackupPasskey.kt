@@ -21,7 +21,7 @@ internal class BackupPasskey(private val activity: Activity) {
     private fun decode(text: String) = Base64.getUrlDecoder().decode(text)
     private fun random() = encode(ByteArray(32).apply(SecureRandom()::nextBytes))
 
-    suspend fun attach(key: BackupCipher): BackupCipher {
+    suspend fun register(): BackupPasskeyRegistration {
         val label = "Multi Parcels · " + UUID.randomUUID().toString().take(8)
         val options = JSONObject()
             .put("challenge", random())
@@ -34,7 +34,13 @@ internal class BackupPasskey(private val activity: Activity) {
             .put("extensions", JSONObject().put("prf", JSONObject()))
         val created = manager.createCredential(activity, CreatePublicKeyCredentialRequest(options.toString()))
             as CreatePublicKeyCredentialResponse
-        val id = decode(JSONObject(created.registrationResponseJson).getString("rawId"))
+        val response = JSONObject(created.registrationResponseJson)
+        val id = decode(response.getString("rawId"))
+        val supported = response.optJSONObject("clientExtensionResults")?.optJSONObject("prf")?.opt("enabled") as? Boolean
+        return BackupPasskeyRegistration.created(id, supported)
+    }
+
+    suspend fun verify(id: ByteArray, key: BackupCipher): BackupCipher {
         // Never enable passkey mode based on registration alone.
         val prf = evaluate(id, key.prfSalt)
         return try { key.addingPasskey(id, prf) } finally { prf.fill(0) }
@@ -58,7 +64,8 @@ internal class BackupPasskey(private val activity: Activity) {
         require(decode(data.getString("rawId")).contentEquals(id))
         val auth = decode(data.getJSONObject("response").getString("authenticatorData"))
         require(auth.size >= 37 && (auth[32].toInt() and 5) == 5)
-        val output = data.getJSONObject("clientExtensionResults").getJSONObject("prf").getJSONObject("results")
-        return decode(output.getString("first")).also { require(it.size == 32) }
+        val output = data.optJSONObject("clientExtensionResults")?.optJSONObject("prf")
+            ?.optJSONObject("results")?.opt("first") as? String
+        return BackupPasskeyRegistration.requireOutput(output?.let { decode(it) })
     }
 }

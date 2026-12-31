@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Raktą išsaugojau saugioje vietoje
 Klucz odzyskiwania
 Atkūrimo raktas
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+Raktas bus perduotas kaip „Multi Parcels“ slaptažodis. Naudokite jį tik programėlėje, niekada svetainėje.
+Klucz zweryfikowany
+Raktas patvirtintas
 Klucze API
 API raktai
 Klucze API — opcjonalnie
@@ -616,6 +620,8 @@ Mapy Apple
 „Apple Maps“
 Mały
 Mažas
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Tvarkyklė nepateikė šifravimo rakto (PRF). Naudokite atkūrimo raktą.
 Miejsce nadania
 Išsiuntimo vieta
 Miejsce przeznaczenia
@@ -740,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Nepavyko atidaryti skyrelio.
 Nie udało się pobrać planów z App Store.
 Nepavyko įkelti planų iš „App Store“.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Nepavyko patvirtinti rakto. Patikrinkite įrašą slaptažodžių tvarkytuvėje.
 Nie udało się potwierdzić tożsamości.
 Nepavyko patvirtinti tapatybės.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -898,8 +906,6 @@ Odblokuj Multi Parcels
 Atrakinti „Multi Parcels“
 Odblokuj przez %@
 Atrakinti su „%@“
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Kopiją atrakinsite taip pat kaip telefoną. Tada išsaugokite atkūrimo raktą.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Buvimo vieta nustatyta per netiksliai (±%@). %@
 Oddal mapę
@@ -1062,6 +1068,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Siuntą galite bendrinti su kitu žmogumi: su atsiėmimo kodu arba be jo
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Prieigos raktas nepasiekiamas. Naudokite atkūrimo raktą.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Prieigos raktas išsaugotas, bet tvarkyklė nepatvirtino šifravimo (PRF) palaikymo. Atsarginė kopija nepakito.
 Pierwsze logowanie?
 Jungiatės pirmą kartą?
 Plakietka i liczniki paczek
@@ -1628,6 +1636,8 @@ Usuń zapisany kod QR?
 Pašalinti įrašytą QR kodą?
 Utworzona
 Sukurta
+Utwórz inny passkey
+Sukurti kitą prieigos raktą
 Utwórz passkey
 Sukurti prieigos raktą
 Użyj bieżącej lokalizacji
@@ -1728,10 +1738,14 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Visos kelių numerių siuntos vienoje vietoje
 Wybierz Multi Parcels i rozmiar.
 Pasirinkite „Multi Parcels“ ir dydį.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Pasirinkite slaptažodžių tvarkyklę, kuri palaiko šifravimą (PRF). Taip pat galite naudoti atkūrimo raktą.
 Wybierz paczkę
 Pasirinkite siuntą
 Wybierz przewoźnika dla tego numeru.
 Pasirinkite vežėją, kurį norite susieti su šiuo telefono numeriu.
+Wybierz zapisany klucz z menedżera haseł
+Pasirinkite išsaugotą raktą iš slaptažodžių tvarkytuvės
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Pasirinkite ekrano kopiją, kurioje matoma visa „Pocztex“ SMS žinutė.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1890,6 +1904,8 @@ Zapisz klucze
 Įrašyti raktus
 Zapisz kod QR
 Įrašyti QR kodą
+Zapisz w menedżerze haseł
+Išsaugoti slaptažodžių tvarkytuvėje
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Pasiūlykite funkciją, aprašykite problemą arba balsuokite už kitų idėjas.
 Zareklamowana w automacie Paczkomat
@@ -1940,6 +1956,8 @@ Zostań przy wersji bezpłatnej
 Pasilikti nemokamą versiją
 Zsynchronizowano z iCloud.
 Sinchronizuota su „iCloud“.
+Zweryfikuj passkey
+Patvirtinti prieigos raktą
 Zwrot butów
 Batų grąžinimas
 Zwrot do nadawcy

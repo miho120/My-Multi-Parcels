@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Ik heb de sleutel veilig bewaard
 Klucz odzyskiwania
 Herstelsleutel
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+De sleutel wordt als wachtwoord voor Multi Parcels doorgegeven. Gebruik hem alleen in de app, nooit op een website.
+Klucz zweryfikowany
+Sleutel geverifieerd
 Klucze API
 API-sleutels
 Klucze API — opcjonalnie
@@ -616,6 +620,8 @@ Mapy Apple
 Apple Kaarten
 Mały
 Klein
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+De beheerder heeft geen versleutelingssleutel (PRF) geleverd. Gebruik je herstelsleutel.
 Miejsce nadania
 Verzonden vanuit
 Miejsce przeznaczenia
@@ -740,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Kan het kluisje niet openen.
 Nie udało się pobrać planów z App Store.
 Kan abonnementen niet laden uit de App Store.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+De sleutel kon niet worden geverifieerd. Controleer het item in je wachtwoordmanager.
 Nie udało się potwierdzić tożsamości.
 Kan je identiteit niet bevestigen.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -898,8 +906,6 @@ Odblokuj Multi Parcels
 Ontgrendel Multi Parcels
 Odblokuj przez %@
 Ontgrendel met %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Ontgrendel de back-up zoals je je telefoon ontgrendelt. Sla daarna je herstelsleutel op.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 De positiebepaling is te onnauwkeurig (±%@). %@
 Oddal mapę
@@ -1062,6 +1068,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Je kunt een pakket met iemand delen, met of zonder afhaalcode
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Passkey niet beschikbaar. Gebruik de herstelsleutel.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+De passkey is opgeslagen, maar de beheerder heeft ondersteuning voor versleuteling (PRF) niet bevestigd. Je back-up is ongewijzigd.
 Pierwsze logowanie?
 Log je voor het eerst in?
 Plakietka i liczniki paczek
@@ -1628,6 +1636,8 @@ Usuń zapisany kod QR?
 Bewaarde QR-code verwijderen?
 Utworzona
 Aangemaakt
+Utwórz inny passkey
+Andere passkey maken
 Utwórz passkey
 Passkey aanmaken
 Użyj bieżącej lokalizacji
@@ -1728,10 +1738,14 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Alle pakketten van meerdere nummers op één plek
 Wybierz Multi Parcels i rozmiar.
 Kies Multi Parcels en een formaat.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Kies een wachtwoordbeheerder die versleuteling (PRF) ondersteunt. Je kunt ook een herstelsleutel gebruiken.
 Wybierz paczkę
 Kies een pakket
 Wybierz przewoźnika dla tego numeru.
 Kies een vervoerder voor dit telefoonnummer.
+Wybierz zapisany klucz z menedżera haseł
+Kies de opgeslagen sleutel in je wachtwoordmanager
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Kies een schermafbeelding waarop het volledige SMS-bericht van Pocztex te zien is.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1890,6 +1904,8 @@ Zapisz klucze
 Bewaar sleutels
 Zapisz kod QR
 Bewaar QR-code
+Zapisz w menedżerze haseł
+Opslaan in wachtwoordmanager
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Stel een functie voor, beschrijf een probleem of stem op ideeën van anderen.
 Zareklamowana w automacie Paczkomat
@@ -1940,6 +1956,8 @@ Zostań przy wersji bezpłatnej
 Gratis versie behouden
 Zsynchronizowano z iCloud.
 Gesynchroniseerd met iCloud.
+Zweryfikuj passkey
+Passkey verifiëren
 Zwrot butów
 Retour schoenen
 Zwrot do nadawcy

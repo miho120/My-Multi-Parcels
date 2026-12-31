@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Biztonságos helyre mentettem a kulcsot
 Klucz odzyskiwania
 Helyreállítási kulcs
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+A rendszer a kulcsot a Multi Parcels jelszavaként adja át. Csak az alkalmazásban használd, weboldalon soha.
+Klucz zweryfikowany
+Kulcs ellenőrizve
 Klucze API
 API-kulcsok
 Klucze API — opcjonalnie
@@ -616,6 +620,8 @@ Mapy Apple
 Apple Térképek
 Mały
 Kicsi
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+A jelszókezelő nem adott titkosítási kulcsot (PRF). Használd a helyreállítási kulcsot.
 Miejsce nadania
 Feladás helye
 Miejsce przeznaczenia
@@ -740,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Nem sikerült kinyitni a rekeszt.
 Nie udało się pobrać planów z App Store.
 Nem sikerült betölteni a csomagokat az App Store-ból.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Nem sikerült ellenőrizni a kulcsot. Ellenőrizd a bejegyzést a jelszókezelőben.
 Nie udało się potwierdzić tożsamości.
 Nem sikerült ellenőrizni a személyazonosságot.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -898,8 +906,6 @@ Odblokuj Multi Parcels
 A Multi Parcels feloldása
 Odblokuj przez %@
 Feloldás: %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-A mentést a telefonodhoz hasonlóan oldhatod fel. Ezután mentsd el a helyreállítási kulcsot.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 A helymeghatározás túl pontatlan (±%@). %@
 Oddal mapę
@@ -1062,6 +1068,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 A csomagot megoszthatja mással, átvételi kóddal vagy anélkül
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 A jelkulcs nem érhető el. Használd a helyreállítási kulcsot.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+A jelkulcs mentve, de a jelszókezelő nem erősítette meg a titkosítás (PRF) támogatását. A biztonsági mentés változatlan.
 Pierwsze logowanie?
 Most jelentkezik be először?
 Plakietka i liczniki paczek
@@ -1628,6 +1636,8 @@ Usuń zapisany kod QR?
 Eltávolítja a mentett QR-kódot?
 Utworzona
 Létrehozva
+Utwórz inny passkey
+Másik jelkulcs létrehozása
 Utwórz passkey
 Hozz létre jelkulcsot
 Użyj bieżącej lokalizacji
@@ -1728,10 +1738,14 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Több szám összes csomagja egy helyen
 Wybierz Multi Parcels i rozmiar.
 Válassza ki a Multi Parcels appot és a méretet.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Válassz titkosítást (PRF) támogató jelszókezelőt. Helyreállítási kulcsot is használhatsz.
 Wybierz paczkę
 Válassz csomagot
 Wybierz przewoźnika dla tego numeru.
 Válasszon futárcéget ehhez a telefonszámhoz.
+Wybierz zapisany klucz z menedżera haseł
+Válaszd ki a mentett kulcsot a jelszókezelőből
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Válasszon egy képernyőképet, amelyen a Pocztex teljes SMS-e látható.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1890,6 +1904,8 @@ Zapisz klucze
 Kulcsok mentése
 Zapisz kod QR
 QR-kód mentése
+Zapisz w menedżerze haseł
+Mentés a jelszókezelőbe
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Javasoljon új funkciót, írja le a problémát vagy szavazzon mások ötleteire.
 Zareklamowana w automacie Paczkomat
@@ -1940,6 +1956,8 @@ Zostań przy wersji bezpłatnej
 Maradok az ingyenes verziónál
 Zsynchronizowano z iCloud.
 Szinkronizálva az iClouddal.
+Zweryfikuj passkey
+Jelkulcs ellenőrzése
 Zwrot butów
 Cipő visszaküldése
 Zwrot do nadawcy

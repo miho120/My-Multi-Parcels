@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Olen tallentanut avaimen turvalliseen paikkaan
 Klucz odzyskiwania
 Palautusavain
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+Avain välitetään Multi Parcels -sovelluksen salasanana. Käytä sitä vain sovelluksessa, älä koskaan verkkosivustolla.
+Klucz zweryfikowany
+Avain vahvistettu
 Klucze API
 API-avaimet
 Klucze API — opcjonalnie
@@ -616,6 +620,8 @@ Mapy Apple
 Applen Kartat
 Mały
 Pieni
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Sovellus ei palauttanut salausavainta (PRF). Käytä palautusavainta.
 Miejsce nadania
 Lähetyspaikka
 Miejsce przeznaczenia
@@ -740,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Lokeron avaaminen epäonnistui.
 Nie udało się pobrać planów z App Store.
 Tilausten lataaminen App Storesta epäonnistui.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Avaimen vahvistaminen epäonnistui. Tarkista tiedot salasananhallinnasta.
 Nie udało się potwierdzić tożsamości.
 Tunnistautuminen epäonnistui.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -898,8 +906,6 @@ Odblokuj Multi Parcels
 Avaa Multi Parcels -sovelluksen lukitus
 Odblokuj przez %@
 Avaa lukitus: %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Avaa varmuuskopio kuten puhelimesi lukitus. Tallenna seuraavaksi palautusavain.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Sijaintilukema on liian epätarkka (±%@). %@
 Oddal mapę
@@ -1062,6 +1068,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Voit jakaa paketin toiselle noutokoodin kanssa tai ilman
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Pääsyavain ei ole saatavilla. Käytä palautusavainta.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Pääsyavain tallennettiin, mutta sovellus ei vahvistanut salaustukea (PRF). Varmuuskopio ei muuttunut.
 Pierwsze logowanie?
 Kirjaudutko sisään ensimmäistä kertaa?
 Plakietka i liczniki paczek
@@ -1628,6 +1636,8 @@ Usuń zapisany kod QR?
 Poistetaanko tallennettu QR-koodi?
 Utworzona
 Luotu
+Utwórz inny passkey
+Luo toinen pääsyavain
 Utwórz passkey
 Luo pääsyavain
 Użyj bieżącej lokalizacji
@@ -1728,10 +1738,14 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Monen numeron paketit yhdessä paikassa
 Wybierz Multi Parcels i rozmiar.
 Valitse Multi Parcels ja koko.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Valitse salausta (PRF) tukeva salasanojen hallintasovellus. Voit myös käyttää palautusavainta.
 Wybierz paczkę
 Valitse paketti
 Wybierz przewoźnika dla tego numeru.
 Valitse kuljetusyhtiö tälle puhelinnumerolle.
+Wybierz zapisany klucz z menedżera haseł
+Valitse tallennettu avain salasananhallinnasta
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Valitse kuvakaappaus, jossa näkyy koko Pocztex-tekstiviesti.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1890,6 +1904,8 @@ Zapisz klucze
 Tallenna avaimet
 Zapisz kod QR
 Tallenna QR-koodi
+Zapisz w menedżerze haseł
+Tallenna salasananhallintaan
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Ehdota toimintoa, kuvaile ongelmaa tai äänestä muiden ideoita.
 Zareklamowana w automacie Paczkomat
@@ -1940,6 +1956,8 @@ Zostań przy wersji bezpłatnej
 Jatka ilmaisversiolla
 Zsynchronizowano z iCloud.
 Synkronoitu iCloudiin.
+Zweryfikuj passkey
+Vahvista pääsyavain
 Zwrot butów
 Kenkien palautus
 Zwrot do nadawcy

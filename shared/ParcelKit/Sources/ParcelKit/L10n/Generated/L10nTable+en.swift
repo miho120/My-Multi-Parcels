@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 I’ve saved the key in a safe place
 Klucz odzyskiwania
 Recovery key
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+The key will be shared as a password for Multi Parcels. Only use it in the app, never on a website.
+Klucz zweryfikowany
+Key verified
 Klucze API
 API keys
 Klucze API — opcjonalnie
@@ -616,6 +620,8 @@ Mapy Apple
 Apple Maps
 Mały
 Small
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+The manager didn’t return an encryption key (PRF). Use your recovery key.
 Miejsce nadania
 Sent from
 Miejsce przeznaczenia
@@ -740,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Couldn’t open the compartment.
 Nie udało się pobrać planów z App Store.
 Couldn’t load plans from the App Store.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Could not verify the key. Check the entry in your password manager.
 Nie udało się potwierdzić tożsamości.
 Couldn’t verify your identity.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -898,8 +906,6 @@ Odblokuj Multi Parcels
 Unlock Multi Parcels
 Odblokuj przez %@
 Unlock with %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Unlock the backup the same way you unlock your phone. Next, save your recovery key.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 The position reading is too inaccurate (±%@). %@
 Oddal mapę
@@ -1062,6 +1068,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 You can share a parcel with someone, with or without the pickup code
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Passkey unavailable. Use the recovery key.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Your passkey was saved, but the manager didn’t confirm encryption support (PRF). Your backup is unchanged.
 Pierwsze logowanie?
 Signing in for the first time?
 Plakietka i liczniki paczek
@@ -1628,6 +1636,8 @@ Usuń zapisany kod QR?
 Remove the saved QR code?
 Utworzona
 Created
+Utwórz inny passkey
+Create another passkey
 Utwórz passkey
 Create passkey
 Użyj bieżącej lokalizacji
@@ -1728,10 +1738,14 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 All parcels from multiple numbers in one place
 Wybierz Multi Parcels i rozmiar.
 Choose Multi Parcels and a size.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Choose a password manager that supports encryption (PRF). You can also use a recovery key.
 Wybierz paczkę
 Select a parcel
 Wybierz przewoźnika dla tego numeru.
 Choose a carrier for this number.
+Wybierz zapisany klucz z menedżera haseł
+Select the saved key from your password manager
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Choose a screenshot showing the full SMS from Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1890,6 +1904,8 @@ Zapisz klucze
 Save keys
 Zapisz kod QR
 Save QR code
+Zapisz w menedżerze haseł
+Save in password manager
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Suggest a feature, describe a problem or vote for someone else’s idea.
 Zareklamowana w automacie Paczkomat
@@ -1940,6 +1956,8 @@ Zostań przy wersji bezpłatnej
 Stay on the free plan
 Zsynchronizowano z iCloud.
 Synced with iCloud.
+Zweryfikuj passkey
+Verify passkey
 Zwrot butów
 Shoe return
 Zwrot do nadawcy

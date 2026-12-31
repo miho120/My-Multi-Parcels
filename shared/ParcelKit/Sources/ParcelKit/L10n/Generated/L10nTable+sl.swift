@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Ključ je shranjen na varnem mestu
 Klucz odzyskiwania
 Obnovitveni ključ
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+Ključ bo posredovan kot geslo za Multi Parcels. Uporabljajte ga le v aplikaciji, nikoli na spletnem mestu.
+Klucz zweryfikowany
+Ključ je potrjen
 Klucze API
 Ključi API
 Klucze API — opcjonalnie
@@ -616,6 +620,8 @@ Mapy Apple
 Applovi Zemljevidi
 Mały
 Majhen
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Upravitelj ni vrnil šifrirnega ključa (PRF). Uporabite ključ za obnovitev.
 Miejsce nadania
 Kraj pošiljanja
 Miejsce przeznaczenia
@@ -740,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Predala ni bilo mogoče odpreti.
 Nie udało się pobrać planów z App Store.
 Paketov ni bilo mogoče naložiti iz trgovine App Store.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Ključa ni bilo mogoče potrditi. Preverite vnos v upravitelju gesel.
 Nie udało się potwierdzić tożsamości.
 Identitete ni bilo mogoče potrditi.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -898,8 +906,6 @@ Odblokuj Multi Parcels
 Odklenite Multi Parcels
 Odblokuj przez %@
 Odkleni s %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Kopijo odkleneš enako kot telefon. Nato shrani ključ za obnovitev.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Odčitek položaja je premalo natančen (±%@). %@
 Oddal mapę
@@ -1062,6 +1068,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Paket lahko z nekom delite, s kodo za prevzem ali brez nje
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Ključ za dostop ni na voljo. Uporabi obnovitveni ključ.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Ključ za dostop je shranjen, vendar upravitelj ni potrdil podpore za šifriranje (PRF). Varnostna kopija je nespremenjena.
 Pierwsze logowanie?
 Se prijavljate prvič?
 Plakietka i liczniki paczek
@@ -1628,6 +1636,8 @@ Usuń zapisany kod QR?
 Želite odstraniti shranjeno kodo QR?
 Utworzona
 Ustvarjeno
+Utwórz inny passkey
+Ustvari drug ključ za dostop
 Utwórz passkey
 Ustvari ključ za dostop
 Użyj bieżącej lokalizacji
@@ -1728,10 +1738,14 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Vsi paketi z več številk na enem mestu
 Wybierz Multi Parcels i rozmiar.
 Izberite Multi Parcels in velikost.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Izberite upravitelja gesel, ki podpira šifriranje (PRF). Uporabite lahko tudi ključ za obnovitev.
 Wybierz paczkę
 Izberite paket
 Wybierz przewoźnika dla tego numeru.
 Izberite prevoznika za to telefonsko številko.
+Wybierz zapisany klucz z menedżera haseł
+Izberite shranjeni ključ v upravitelju gesel
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Izberite posnetek zaslona s celotnim SMS-sporočilom ponudnika Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1890,6 +1904,8 @@ Zapisz klucze
 Shrani ključe
 Zapisz kod QR
 Shrani kodo QR
+Zapisz w menedżerze haseł
+Shrani v upravitelja gesel
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Predlagaj novo funkcijo, opiši težavo ali glasuj za zamisli drugih.
 Zareklamowana w automacie Paczkomat
@@ -1940,6 +1956,8 @@ Zostań przy wersji bezpłatnej
 Ohrani brezplačno različico
 Zsynchronizowano z iCloud.
 Sinhronizirano z iCloudom.
+Zweryfikuj passkey
+Preveri ključ za dostop
 Zwrot butów
 Vračilo čevljev
 Zwrot do nadawcy

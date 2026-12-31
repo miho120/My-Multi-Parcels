@@ -1,4 +1,4 @@
 - Transfere as contas para um novo telemóvel com uma cópia cifrada. Escolhe uma palavra-passe, chave de recuperação ou chave de acesso.
 - No primeiro arranque, restaura a cópia detetada ou seleciona um ficheiro.
-- Copie a chave de recuperação com um toque, sem voltar a escrevê-la.
+- Se a chave de acesso não suportar encriptação, pode guardar uma chave de recuperação num gestor de palavras-passe compatível.
 - Agora vês juntas as encomendas da InPost que estão no mesmo compartimento, mesmo que tenham códigos de recolha diferentes.

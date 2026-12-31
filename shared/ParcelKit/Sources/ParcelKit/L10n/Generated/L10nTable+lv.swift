@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Atslēga saglabāta drošā vietā
 Klucz odzyskiwania
 Atkopšanas atslēga
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+Atslēga tiks nodota kā Multi Parcels parole. Izmantojiet to tikai lietotnē, nekad tīmekļa vietnē.
+Klucz zweryfikowany
+Atslēga pārbaudīta
 Klucze API
 API atslēgas
 Klucze API — opcjonalnie
@@ -616,6 +620,8 @@ Mapy Apple
 Apple Maps
 Mały
 Mazs
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Pārvaldnieks nenodrošināja šifrēšanas atslēgu (PRF). Izmantojiet atkopšanas atslēgu.
 Miejsce nadania
 Nosūtīšanas vieta
 Miejsce przeznaczenia
@@ -740,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Neizdevās atvērt nodalījumu.
 Nie udało się pobrać planów z App Store.
 Neizdevās ielādēt plānus no App Store.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Neizdevās pārbaudīt atslēgu. Pārbaudiet ierakstu paroļu pārvaldniekā.
 Nie udało się potwierdzić tożsamości.
 Neizdevās apstiprināt identitāti.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -898,8 +906,6 @@ Odblokuj Multi Parcels
 Atbloķēt Multi Parcels
 Odblokuj przez %@
 Atbloķēt ar %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Atbloķējiet kopiju tāpat kā tālruni. Pēc tam saglabājiet atkopšanas atslēgu.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Pozīcijas nolasījums ir pārāk neprecīzs (±%@). %@
 Oddal mapę
@@ -1062,6 +1068,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Paku varat ar kādu kopīgot: ar saņemšanas kodu vai bez tā
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Piekļuves atslēga nav pieejama. Izmanto atkopšanas atslēgu.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Piekļuves atslēga ir saglabāta, bet pārvaldnieks neapstiprināja šifrēšanas (PRF) atbalstu. Rezerves kopija nav mainīta.
 Pierwsze logowanie?
 Pierakstāties pirmo reizi?
 Plakietka i liczniki paczek
@@ -1628,6 +1636,8 @@ Usuń zapisany kod QR?
 Noņemt saglabāto QR kodu?
 Utworzona
 Izveidota
+Utwórz inny passkey
+Izveidot citu piekļuves atslēgu
 Utwórz passkey
 Izveidot piekļuves atslēgu
 Użyj bieżącej lokalizacji
@@ -1728,10 +1738,14 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Visas pakas no vairākiem numuriem vienuviet
 Wybierz Multi Parcels i rozmiar.
 Izvēlieties Multi Parcels un izmēru.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Izvēlieties paroļu pārvaldnieku, kas atbalsta šifrēšanu (PRF). Varat izmantot arī atkopšanas atslēgu.
 Wybierz paczkę
 Izvēlieties paku
 Wybierz przewoźnika dla tego numeru.
 Izvēlieties pārvadātāju šim tālruņa numuram.
+Wybierz zapisany klucz z menedżera haseł
+Izvēlieties saglabāto atslēgu paroļu pārvaldniekā
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Izvēlieties ekrānuzņēmumu, kurā redzama visa Pocztex SMS ziņa.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1890,6 +1904,8 @@ Zapisz klucze
 Saglabāt atslēgas
 Zapisz kod QR
 Saglabāt QR kodu
+Zapisz w menedżerze haseł
+Saglabāt paroļu pārvaldniekā
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Iesakiet jaunu funkciju, aprakstiet problēmu vai balsojiet par citu idejām.
 Zareklamowana w automacie Paczkomat
@@ -1940,6 +1956,8 @@ Zostań przy wersji bezpłatnej
 Palikt pie bezmaksas versijas
 Zsynchronizowano z iCloud.
 Sinhronizēts ar iCloud.
+Zweryfikuj passkey
+Pārbaudīt piekļuves atslēgu
 Zwrot butów
 Kurpju atgriešana
 Zwrot do nadawcy

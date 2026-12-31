@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Guardei a chave num local seguro
 Klucz odzyskiwania
 Chave de recuperação
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+A chave será fornecida como palavra-passe de Multi Parcels. Use-a apenas na aplicação, nunca num site.
+Klucz zweryfikowany
+Chave verificada
 Klucze API
 Chaves de API
 Klucze API — opcjonalnie
@@ -616,6 +620,8 @@ Mapy Apple
 Mapas da Apple
 Mały
 Pequeno
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+O gestor não forneceu uma chave de encriptação (PRF). Usa a chave de recuperação.
 Miejsce nadania
 Local de envio
 Miejsce przeznaczenia
@@ -740,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Não foi possível abrir o compartimento.
 Nie udało się pobrać planów z App Store.
 Não foi possível carregar os planos da App Store.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Não foi possível verificar a chave. Confira a entrada no gestor de palavras-passe.
 Nie udało się potwierdzić tożsamości.
 Não foi possível confirmar a identidade.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -898,8 +906,6 @@ Odblokuj Multi Parcels
 Desbloquear o Multi Parcels
 Odblokuj przez %@
 Desbloquear com %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Desbloqueie a cópia como desbloqueia o telemóvel. A seguir, guarde a chave de recuperação.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 A leitura da posição é demasiado imprecisa (±%@). %@
 Oddal mapę
@@ -1062,6 +1068,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Pode partilhar uma encomenda com alguém, com ou sem o código de recolha
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Chave de acesso indisponível. Usa a chave de recuperação.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+A chave de acesso foi guardada, mas o gestor não confirmou a compatibilidade com a encriptação (PRF). A cópia não foi alterada.
 Pierwsze logowanie?
 É a primeira vez que inicia sessão?
 Plakietka i liczniki paczek
@@ -1628,6 +1636,8 @@ Usuń zapisany kod QR?
 Remover o código QR guardado?
 Utworzona
 Criada
+Utwórz inny passkey
+Criar outra chave de acesso
 Utwórz passkey
 Criar chave de acesso
 Użyj bieżącej lokalizacji
@@ -1728,10 +1738,14 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Todas as encomendas de vários números num só lugar
 Wybierz Multi Parcels i rozmiar.
 Escolha o Multi Parcels e o tamanho.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Escolhe um gestor de palavras-passe compatível com encriptação (PRF). Também podes usar uma chave de recuperação.
 Wybierz paczkę
 Selecione uma encomenda
 Wybierz przewoźnika dla tego numeru.
 Escolha uma transportadora para este número de telefone.
+Wybierz zapisany klucz z menedżera haseł
+Selecione a chave guardada no gestor de palavras-passe
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Escolha uma captura de ecrã que mostre o SMS completo da Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1890,6 +1904,8 @@ Zapisz klucze
 Guardar chaves
 Zapisz kod QR
 Guardar código QR
+Zapisz w menedżerze haseł
+Guardar no gestor de palavras-passe
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Sugira uma funcionalidade, descreva um problema ou vote nas ideias de outras pessoas.
 Zareklamowana w automacie Paczkomat
@@ -1940,6 +1956,8 @@ Zostań przy wersji bezpłatnej
 Manter a versão gratuita
 Zsynchronizowano z iCloud.
 Sincronizado com o iCloud.
+Zweryfikuj passkey
+Verificar chave de acesso
 Zwrot butów
 Devolução de sapatos
 Zwrot do nadawcy

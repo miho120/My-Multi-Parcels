@@ -2,6 +2,10 @@ In Settings, open Data and iCloud, then Encrypted account backup. Use test accou
 
 Enable a backup using a password, recovery key or passkey. For passkeys, check that the system prompt appears before the recovery key. The key should start hidden. Copy or reveal it, save it away from your phone and confirm. Also check the navigation picker in list settings at larger text sizes. Export a file and open it on a second device. Verify that cancelling or entering an incorrect password leaves existing data unchanged.
 
+Compare Apple Passwords, 1Password and a manager without PRF. If a manager saves a passkey but does not confirm PRF support, check the message and the recovery key option. Cancel verification and retry in the same sheet. Check that no duplicate entry appears and that cancelling before final confirmation preserves any existing backup.
+
+On iOS 26.2 or newer, set Bitwarden as your password manager. Select Recovery key, save it in the manager and use Password AutoFill in the verification field. Try cancelling, selecting the wrong entry and using the correct key. Restore the file on another device. Never fill this entry on a website.
+
 On first launch on another iPhone using the same iCloud account, wait for the restore prompt. Try skipping the prompt and restoring later from Settings. For passkey backups, also try restoring with the recovery key. Some carriers may require a new sign-in.
 
 When reporting an issue, include the OS version, backup mode and passkey provider. Please leave out backup files, keys, passwords, tokens and images containing account information.

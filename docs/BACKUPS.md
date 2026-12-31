@@ -19,6 +19,23 @@ Kopie systemowe są opcjonalne. Android Auto Backup i transfer między urządzen
 4. Sprawdź konta po odświeżeniu. Przewoźnik może unieważnić sesję lub wymagać ponownego logowania. Pozostawiamy aktywne lokalne sesje i istniejące klucze API. Włącz osobno tworzenie kolejnych kopii na nowym urządzeniu. Na iOS nowy zapis zastąpi poprzedni wpis na koncie iCloud.
 5. Wyłączenie funkcji usuwa własną bieżącą kopię i lokalny klucz zapisu. Stare eksporty, starsze wersje u dostawcy systemowego i zapisane passkey wymagają osobnego usunięcia. Zmiana hasła nie zmienia dostępu do istniejących eksportów.
 
+## Gdy menedżer zapisał passkey, ale kopia się nie włączyła
+
+Zapisanie passkey i uzyskanie klucza do szyfrowania to dwa osobne kroki. Menedżer musi obsługiwać rozszerzenie WebAuthn PRF dla passkey używanych w innych aplikacjach. Obsługa logowania do samego sejfu nie wystarczy.
+
+- Jeśli menedżer nie podał informacji o PRF, opcja „Zweryfikuj passkey” sprawdzi zapisany wpis. Po anulowaniu weryfikacji możesz ją ponowić w tym samym oknie bez tworzenia kolejnego wpisu.
+- Gdy menedżer nie udostępnia PRF, wybierz „Użyj klucza odzyskiwania” i zachowaj klucz np. w bezpiecznej notatce. Możesz również utworzyć inny passkey w zgodnym menedżerze. Aplikacja nie przełącza trybu automatycznie.
+- Tylko „Włącz kopię” zapisuje nowe ustawienia. Wpis pozostały w menedżerze po niedokończonej konfiguracji nie daje dostępu do poprzedniej kopii. Przy odtwarzaniu użyj pierwotnego passkey lub zapisanego dla tej kopii klucza odzyskiwania.
+
+## Zapis klucza w menedżerze haseł
+
+1. Wybierz „Klucz odzyskiwania” bezpośrednio lub po komunikacie o braku PRF. Na iOS 26.2 lub nowszym i na Androidzie wybierz „Zapisz w menedżerze haseł”. Upewnij się, że system używa właściwego menedżera i sejfu. Opcja zależy od obsługi zapisu przez dostawcę. Możesz też zachować klucz samodzielnie, np. w bezpiecznej notatce bez adresu strony.
+2. Po wyrażeniu zgody przekazujesz menedżerowi klucz jako hasło. Taki wpis wystarcza do otwarcia kopii. Nazwa „Multi Parcels Backup” ma losową końcówkę niezależną od klucza. Zachowaj starsze wpisy do starszych plików. Na iOS wpis jest powiązany z domeną aplikacji `multiparcels.home-labs.pl`. Menedżer może zaproponować go też na stronie WWW. **Nigdy nie wypełniaj nim formularzy na stronach.** Multi Parcels nie wysyła klucza do witryny ani do serwera aplikacji.
+3. Na iOS dotknij pola weryfikacji i wybierz nowy wpis z autouzupełniania haseł, np. z Bitwardena. Na Androidzie użyj przycisku wyboru wpisu. Aplikacja porówna cały klucz. Samo otwarcie lub zamknięcie okna systemowego nie potwierdza zapisu. Sprawdź synchronizację sejfu, potwierdź zachowanie klucza i wybierz „Włącz kopię”.
+4. Przy przywracaniu na iOS wybierz hasło z autouzupełniania w polu klucza, a na Androidzie wybierz wpis z menedżera. Jeśli nie widzisz wpisu na drugiej platformie, możesz wkleić wartość z sejfu. Dopiero „Przywróć” uruchamia odszyfrowanie i import.
+
+Ten tryb używa tego samego formatu zaszyfrowanej kopii co ręczne zachowanie klucza. Nie włącza trybu passkey. W trybie passkey zachowaj dodatkowy klucz odzyskiwania osobno. Po przejściu między trybami klucze są różne.
+
 ## Schowek i prywatność
 
 Klucz odzyskiwania jest domyślnie zasłonięty. Po opuszczeniu aplikacji zostaje ponownie ukryty. Kopiowanie następuje wyłącznie po wybraniu „Kopiuj”. Wklej klucz do zaufanego menedżera haseł. Na iOS aplikacja ogranicza schowek do bieżącego urządzenia i ustawia wygaśnięcie po minucie. Android od wersji 10 oznacza skopiowany klucz jako poufny i aplikacja próbuje go usunąć po minucie lub po powrocie do aplikacji. Inne programy zarządzające schowkiem mogą przechować własną kopię. Na Androidzie 9 dostępne jest wyłącznie wyświetlenie klucza.
@@ -27,7 +44,7 @@ Klucz odzyskiwania jest domyślnie zasłonięty. Po opuszczeniu aplikacji zostaj
 
 - Jawny eksport jest obiektem JSON w wersji 1. Zaszyfrowany dokument jest ciągiem JSON z prefiksem `MPB1.` oraz danymi Base64. W środku znajduje się typowany dokument wersji 2. Maksymalna wielkość danych przed szyfrowaniem wynosi 4 MB. W iCloud aplikacja rezerwuje margines i ogranicza łączny rozmiar danych do 950 000 bajtów.
 - AES-256-GCM używa świeżego, 12-bajtowego nonce i 16-bajtowego znacznika. Prefiks i cały nagłówek są uwierzytelniane jako AAD. Klucz pochodzi z PBKDF2-HMAC-SHA256 z 600 000 iteracji, losową 16-bajtową solą i hasłem UTF-8 w NFC lub generowanym kluczem 256-bitowym. Plik nie steruje kosztem wyprowadzenia klucza.
-- Passkey dla `multiparcels.home-labs.pl` wymaga udanej operacji PRF z weryfikacją użytkownika. Wynik zabezpiecza klucz szyfrowania przez AES-GCM. Nagłówek zawiera identyfikator poświadczenia oraz zabezpieczony klucz. Aplikacja nie używa podpisu ani publicznego identyfikatora jako sekretu. W razie braku PRF konfiguracja kończy się błędem bez zmiany trybu.
+- Passkey dla `multiparcels.home-labs.pl` wymaga udanej operacji PRF z weryfikacją użytkownika. Wynik zabezpiecza klucz szyfrowania przez AES-GCM. Nagłówek zawiera identyfikator poświadczenia oraz zabezpieczony klucz. Aplikacja nie używa podpisu ani publicznego identyfikatora jako sekretu. Bez PRF aplikacja proponuje inną metodę i czeka na decyzję użytkownika.
 - Do automatycznych aktualizacji służy wyprowadzony klucz. Na iOS chroni go lokalny Keychain z atrybutem ThisDeviceOnly, na Androidzie Android Keystore i katalog noBackupFilesDir. Odtworzenie wymaga odblokowania kopii. Błędne uwierzytelnienie kończy operację przed zastosowaniem danych.
 - Skojarzenia aplikacji znajdują się w [pliku Apple](../store/website/.well-known/apple-app-site-association) i [Digital Asset Links](../store/website/.well-known/assetlinks.json). Po zmianie podpisu aplikacji trzeba uwzględnić nowe publiczne identyfikatory. Do testów Androida użyj wydania podpisanego w Google Play.
 

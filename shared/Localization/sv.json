@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "Jag har sparat nyckeln på ett säkert ställe",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Säkerhetskopian och exporten innehåller krypterade sessioner och API-nycklar.",
     "Nawigacja": "Navigering",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Lås upp säkerhetskopian som du låser upp telefonen. Spara återställningsnyckeln i nästa steg.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Inställningar, nummer och paket synkroniseras. Aktivera säkerhetskopiering av konton separat.",
     "Szyfrowanie": "Kryptering",
     "Utwórz passkey": "Skapa passnyckel",
@@ -1122,7 +1121,17 @@
     "Użyj passkey": "Använd passnyckel",
     "Włącz kopię": "Aktivera säkerhetskopiering",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Aktivera säkerhetskopiering för att flytta inloggade konton till en ny telefon.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Förvara nyckeln utanför telefonen, till exempel i en lösenordshanterare. Den ger dig åtkomst till säkerhetskopian igen."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Förvara nyckeln utanför telefonen, till exempel i en lösenordshanterare. Den ger dig åtkomst till säkerhetskopian igen.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Välj en lösenordshanterare som stöder kryptering (PRF). Du kan också använda en återställningsnyckel.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Din nyckel sparades, men hanteraren bekräftade inte stöd för kryptering (PRF). Säkerhetskopian är oförändrad.",
+    "Zweryfikuj passkey": "Verifiera nyckeln",
+    "Utwórz inny passkey": "Skapa en annan nyckel",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Hanteraren gav ingen krypteringsnyckel (PRF). Använd din återställningsnyckel.",
+    "Zapisz w menedżerze haseł": "Spara i lösenordshanteraren",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "Nyckeln överförs som lösenord för Multi Parcels. Använd den bara i appen, aldrig på en webbplats.",
+    "Wybierz zapisany klucz z menedżera haseł": "Välj den sparade nyckeln i lösenordshanteraren",
+    "Klucz zweryfikowany": "Nyckeln har verifierats",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Det gick inte att verifiera nyckeln. Kontrollera posten i lösenordshanteraren."
   },
   "plurals": {
     "accounts": {

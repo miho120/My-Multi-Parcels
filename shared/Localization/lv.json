@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "Atslēga saglabāta drošā vietā",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Kopijā un eksportētajā failā ir šifrētas sesijas un API atslēgas.",
     "Nawigacja": "Navigācija",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Atbloķējiet kopiju tāpat kā tālruni. Pēc tam saglabājiet atkopšanas atslēgu.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Tiek sinhronizēti iestatījumi, numuri un sūtījumi. Kontu dublēšana jāieslēdz atsevišķi.",
     "Szyfrowanie": "Šifrēšana",
     "Utwórz passkey": "Izveidot piekļuves atslēgu",
@@ -1122,7 +1121,17 @@
     "Użyj passkey": "Lietot piekļuves atslēgu",
     "Włącz kopię": "Ieslēgt dublēšanu",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Ieslēdziet dublēšanu, lai pārsūtītu kontus, kuros esat pierakstījies, uz jaunu tālruni.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Glabājiet atslēgu ārpus tālruņa, piemēram, paroļu pārvaldniekā. Ar to varēsiet atgūt piekļuvi kopijai."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Glabājiet atslēgu ārpus tālruņa, piemēram, paroļu pārvaldniekā. Ar to varēsiet atgūt piekļuvi kopijai.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Izvēlieties paroļu pārvaldnieku, kas atbalsta šifrēšanu (PRF). Varat izmantot arī atkopšanas atslēgu.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Piekļuves atslēga ir saglabāta, bet pārvaldnieks neapstiprināja šifrēšanas (PRF) atbalstu. Rezerves kopija nav mainīta.",
+    "Zweryfikuj passkey": "Pārbaudīt piekļuves atslēgu",
+    "Utwórz inny passkey": "Izveidot citu piekļuves atslēgu",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Pārvaldnieks nenodrošināja šifrēšanas atslēgu (PRF). Izmantojiet atkopšanas atslēgu.",
+    "Zapisz w menedżerze haseł": "Saglabāt paroļu pārvaldniekā",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "Atslēga tiks nodota kā Multi Parcels parole. Izmantojiet to tikai lietotnē, nekad tīmekļa vietnē.",
+    "Wybierz zapisany klucz z menedżera haseł": "Izvēlieties saglabāto atslēgu paroļu pārvaldniekā",
+    "Klucz zweryfikowany": "Atslēga pārbaudīta",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Neizdevās pārbaudīt atslēgu. Pārbaudiet ierakstu paroļu pārvaldniekā."
   },
   "plurals": {
     "accounts": {

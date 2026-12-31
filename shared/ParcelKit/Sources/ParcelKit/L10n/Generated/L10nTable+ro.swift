@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Am salvat cheia într-un loc sigur
 Klucz odzyskiwania
 Cheie de recuperare
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+Cheia va fi transmisă ca parolă pentru Multi Parcels. Folosește-o doar în aplicație, niciodată pe un site.
+Klucz zweryfikowany
+Cheie verificată
 Klucze API
 Chei API
 Klucze API — opcjonalnie
@@ -616,6 +620,8 @@ Mapy Apple
 Hărți Apple
 Mały
 Mic
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Managerul nu a furnizat o cheie de criptare (PRF). Folosește cheia de recuperare.
 Miejsce nadania
 Loc de expediere
 Miejsce przeznaczenia
@@ -740,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Compartimentul nu a putut fi deschis.
 Nie udało się pobrać planów z App Store.
 Nu s-au putut încărca planurile din App Store.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Cheia nu a putut fi verificată. Verifică înregistrarea din managerul de parole.
 Nie udało się potwierdzić tożsamości.
 Identitatea nu a putut fi confirmată.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -898,8 +906,6 @@ Odblokuj Multi Parcels
 Deblocați Multi Parcels
 Odblokuj przez %@
 Deblocați cu %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Deblochezi copia la fel ca telefonul. La pasul următor, salvează cheia de recuperare.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Poziția citită este prea imprecisă (±%@). %@
 Oddal mapę
@@ -1062,6 +1068,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Puteți partaja un colet cu cineva, cu sau fără codul de ridicare
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Cheia de acces nu este disponibilă. Folosește cheia de recuperare.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Cheia de acces a fost salvată, dar managerul nu a confirmat suportul pentru criptare (PRF). Copia a rămas neschimbată.
 Pierwsze logowanie?
 Vă autentificați pentru prima dată?
 Plakietka i liczniki paczek
@@ -1628,6 +1636,8 @@ Usuń zapisany kod QR?
 Eliminați codul QR salvat?
 Utworzona
 Creat
+Utwórz inny passkey
+Creează altă cheie de acces
 Utwórz passkey
 Creează o cheie de acces
 Użyj bieżącej lokalizacji
@@ -1728,10 +1738,14 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Toate coletele de pe mai multe numere într-un singur loc
 Wybierz Multi Parcels i rozmiar.
 Alegeți Multi Parcels și dimensiunea.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Alege un manager de parole care acceptă criptarea (PRF). Poți folosi și o cheie de recuperare.
 Wybierz paczkę
 Alegeți un colet
 Wybierz przewoźnika dla tego numeru.
 Alegeți transportatorul pentru acest număr de telefon.
+Wybierz zapisany klucz z menedżera haseł
+Alege cheia salvată în managerul de parole
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Alegeți o captură de ecran în care se vede întregul SMS de la Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1890,6 +1904,8 @@ Zapisz klucze
 Salvați cheile
 Zapisz kod QR
 Salvați codul QR
+Zapisz w menedżerze haseł
+Salvează în managerul de parole
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Propuneți o funcție, descrieți o problemă sau votați ideile altora.
 Zareklamowana w automacie Paczkomat
@@ -1940,6 +1956,8 @@ Zostań przy wersji bezpłatnej
 Continuați cu versiunea gratuită
 Zsynchronizowano z iCloud.
 Sincronizat cu iCloud.
+Zweryfikuj passkey
+Verifică cheia de acces
 Zwrot butów
 Retur pantofi
 Zwrot do nadawcy

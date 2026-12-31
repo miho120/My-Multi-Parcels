@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Klíč mám uložený na bezpečném místě
 Klucz odzyskiwania
 Klíč pro obnovení
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+Klíč se předá jako heslo pro Multi Parcels. Používejte ho pouze v aplikaci, nikdy na webu.
+Klucz zweryfikowany
+Klíč byl ověřen
 Klucze API
 API klíče
 Klucze API — opcjonalnie
@@ -616,6 +620,8 @@ Mapy Apple
 Mapy Apple
 Mały
 Malý
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Správce neposkytl šifrovací klíč (PRF). Použijte klíč pro obnovení.
 Miejsce nadania
 Místo podání
 Miejsce przeznaczenia
@@ -740,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Schránku se nepodařilo otevřít.
 Nie udało się pobrać planów z App Store.
 Tarify se z App Storu nepodařilo načíst.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Klíč se nepodařilo ověřit. Zkontrolujte záznam ve správci hesel.
 Nie udało się potwierdzić tożsamości.
 Totožnost se nepodařilo ověřit.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -898,8 +906,6 @@ Odblokuj Multi Parcels
 Odemknout Multi Parcels
 Odblokuj przez %@
 Odemknout pomocí %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Zálohu odemknete stejně jako telefon. V dalším kroku si uložíte klíč pro obnovení.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Zjištěná poloha je příliš nepřesná (±%@). %@
 Oddal mapę
@@ -1062,6 +1068,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Zásilku můžete s někým sdílet, s výdejním kódem i bez něj
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Přístupový klíč není dostupný. Použijte klíč pro obnovení.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Přístupový klíč se uložil, ale správce nepotvrdil podporu šifrování (PRF). Záloha zůstává beze změny.
 Pierwsze logowanie?
 Přihlašujete se poprvé?
 Plakietka i liczniki paczek
@@ -1628,6 +1636,8 @@ Usuń zapisany kod QR?
 Odstranit uložený QR kód?
 Utworzona
 Vytvořena
+Utwórz inny passkey
+Vytvořit jiný přístupový klíč
 Utwórz passkey
 Vytvořit přístupový klíč
 Użyj bieżącej lokalizacji
@@ -1728,10 +1738,14 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Všechny zásilky z více čísel na jednom místě
 Wybierz Multi Parcels i rozmiar.
 Vyberte Multi Parcels a velikost.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Vyberte správce hesel s podporou šifrování (PRF). Můžete také použít klíč pro obnovení.
 Wybierz paczkę
 Vyberte zásilku
 Wybierz przewoźnika dla tego numeru.
 Vyberte dopravce pro toto telefonní číslo.
+Wybierz zapisany klucz z menedżera haseł
+Vyberte uložený klíč ze správce hesel
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Vyberte snímek obrazovky s celou SMS od společnosti Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1890,6 +1904,8 @@ Zapisz klucze
 Uložit klíče
 Zapisz kod QR
 Uložit QR kód
+Zapisz w menedżerze haseł
+Uložit do správce hesel
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Navrhněte funkci, popište problém nebo hlasujte pro nápady ostatních.
 Zareklamowana w automacie Paczkomat
@@ -1940,6 +1956,8 @@ Zostań przy wersji bezpłatnej
 Zůstat u bezplatné verze
 Zsynchronizowano z iCloud.
 Synchronizováno s iCloudem.
+Zweryfikuj passkey
+Ověřit přístupový klíč
 Zwrot butów
 Vrácení bot
 Zwrot do nadawcy

@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "Salvestasin võtme turvalisse kohta",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Varukoopia ja ekspordifail sisaldavad krüptitud seansse ja API-võtmeid.",
     "Nawigacja": "Navigeerimine",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Ava varukoopia nagu telefoni ekraanilukk. Järgmiseks salvesta taastevõti.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Sünkroonitakse seaded, numbrid ja pakid. Kontode varundamine tuleb eraldi sisse lülitada.",
     "Szyfrowanie": "Krüptimine",
     "Utwórz passkey": "Loo pääsuvõti",
@@ -1122,7 +1121,17 @@
     "Użyj passkey": "Kasuta pääsuvõtit",
     "Włącz kopię": "Lülita varundamine sisse",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Lülita varundamine sisse, et viia sisselogitud kontod uude telefoni.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Hoia võtit telefonist eraldi, näiteks paroolihalduris. Sellega saad taastada juurdepääsu varukoopiale."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Hoia võtit telefonist eraldi, näiteks paroolihalduris. Sellega saad taastada juurdepääsu varukoopiale.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Vali paroolihaldur, mis toetab krüptimist (PRF). Võid kasutada ka taastevõtit.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Pääsuvõti salvestati, kuid haldur ei kinnitanud krüptimise (PRF) tuge. Varukoopiat ei muudetud.",
+    "Zweryfikuj passkey": "Kinnita pääsuvõti",
+    "Utwórz inny passkey": "Loo teine pääsuvõti",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Haldur ei tagastanud krüptovõtit (PRF). Kasuta taastevõtit.",
+    "Zapisz w menedżerze haseł": "Salvesta paroolihaldurisse",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "Võti edastatakse Multi Parcelsi paroolina. Kasuta seda ainult rakenduses, mitte kunagi veebisaidil.",
+    "Wybierz zapisany klucz z menedżera haseł": "Vali paroolihaldurist salvestatud võti",
+    "Klucz zweryfikowany": "Võti on kinnitatud",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Võtit ei saanud kinnitada. Kontrolli kirjet paroolihalduris."
   },
   "plurals": {
     "accounts": {

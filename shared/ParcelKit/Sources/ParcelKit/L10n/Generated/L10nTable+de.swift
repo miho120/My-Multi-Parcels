@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Ich habe den Schlüssel sicher aufbewahrt
 Klucz odzyskiwania
 Wiederherstellungsschlüssel
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+Der Schlüssel wird als Passwort für Multi Parcels übergeben. Verwende ihn nur in der App, nie auf einer Website.
+Klucz zweryfikowany
+Schlüssel bestätigt
 Klucze API
 API-Schlüssel
 Klucze API — opcjonalnie
@@ -616,6 +620,8 @@ Mapy Apple
 Apple Karten
 Mały
 Klein
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Der Passwortmanager hat keinen Verschlüsselungsschlüssel (PRF) geliefert. Verwende deinen Wiederherstellungsschlüssel.
 Miejsce nadania
 Absendeort
 Miejsce przeznaczenia
@@ -740,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Das Fach konnte nicht geöffnet werden.
 Nie udało się pobrać planów z App Store.
 Die Abos konnten nicht aus dem App Store geladen werden.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Der Schlüssel konnte nicht bestätigt werden. Prüfe den Eintrag im Passwortmanager.
 Nie udało się potwierdzić tożsamości.
 Die Identität konnte nicht bestätigt werden.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -898,8 +906,6 @@ Odblokuj Multi Parcels
 Multi Parcels entsperren
 Odblokuj przez %@
 Mit %@ entsperren
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Entsperre die Sicherung wie dein Handy. Im nächsten Schritt speicherst du deinen Wiederherstellungsschlüssel.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Der Standort ist zu ungenau (±%@). %@
 Oddal mapę
@@ -1062,6 +1068,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Pakete kannst du mit anderen teilen, mit oder ohne Abholcode
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Passkey nicht verfügbar. Verwende den Wiederherstellungsschlüssel.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Dein Passkey wurde gespeichert, aber der Passwortmanager hat die Verschlüsselung (PRF) nicht bestätigt. Dein Backup bleibt unverändert.
 Pierwsze logowanie?
 Erste Anmeldung?
 Plakietka i liczniki paczek
@@ -1628,6 +1636,8 @@ Usuń zapisany kod QR?
 Gespeicherten QR-Code entfernen?
 Utworzona
 Erstellt
+Utwórz inny passkey
+Anderen Passkey erstellen
 Utwórz passkey
 Passkey erstellen
 Użyj bieżącej lokalizacji
@@ -1728,10 +1738,14 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Alle Pakete von mehreren Nummern an einem Ort
 Wybierz Multi Parcels i rozmiar.
 Wähle Multi Parcels und eine Größe.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Wähle einen Passwortmanager, der Verschlüsselung (PRF) unterstützt. Du kannst auch einen Wiederherstellungsschlüssel verwenden.
 Wybierz paczkę
 Paket auswählen
 Wybierz przewoźnika dla tego numeru.
 Wähle den Paketdienst für diese Telefonnummer aus.
+Wybierz zapisany klucz z menedżera haseł
+Gespeicherten Schlüssel im Passwortmanager auswählen
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Wähle einen Screenshot mit der vollständigen SMS von Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1890,6 +1904,8 @@ Zapisz klucze
 Schlüssel speichern
 Zapisz kod QR
 QR-Code speichern
+Zapisz w menedżerze haseł
+Im Passwortmanager sichern
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Schlag eine Funktion vor, beschreibe ein Problem oder stimme für die Ideen anderer.
 Zareklamowana w automacie Paczkomat
@@ -1940,6 +1956,8 @@ Zostań przy wersji bezpłatnej
 Kostenlose Version behalten
 Zsynchronizowano z iCloud.
 Mit iCloud synchronisiert.
+Zweryfikuj passkey
+Passkey prüfen
 Zwrot butów
 Schuh-Retoure
 Zwrot do nadawcy

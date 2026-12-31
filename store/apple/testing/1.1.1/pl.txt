@@ -2,6 +2,10 @@ W Ustawieniach otwórz „Dane i iCloud” i „Szyfrowana kopia kont”. Użyj 
 
 Włącz kopię z hasłem, kluczem odzyskiwania lub passkey. W trybie passkey sprawdź, czy najpierw pojawia się okno systemowe. Klucz odzyskiwania powinien być początkowo zakryty. Skopiuj lub pokaż go, zapisz poza telefonem i potwierdź zapis. Sprawdź również wyrównanie wyboru nawigacji w ustawieniach listy przy dużym tekście. Wyeksportuj plik i otwórz go na drugim urządzeniu. Sprawdź, czy błędne hasło albo anulowanie pozostawia dane bez zmian.
 
+Porównaj Hasła Apple, 1Password i menedżer bez PRF. Jeśli menedżer zapisze passkey bez potwierdzenia PRF, sprawdź komunikat i przejście do klucza odzyskiwania. Przerwij weryfikację i ponów ją w tym samym oknie. Nie powinien powstać drugi wpis. Przed potwierdzeniem zapisu klucza sprawdź, czy anulowanie zachowuje poprzednią kopię.
+
+Na iOS 26.2 lub nowszym ustaw Bitwarden jako menedżer haseł. Wybierz „Klucz odzyskiwania”, zapisz go w menedżerze i wypełnij pole weryfikacji przez autouzupełnianie. Sprawdź anulowanie, błędny wpis oraz właściwy klucz. Odtwórz plik na drugim urządzeniu. Nie używaj tego wpisu na stronach WWW.
+
 Przy pierwszym uruchomieniu na drugim iPhonie z tym samym kontem iCloud poczekaj na propozycję odtworzenia. Sprawdź też pominięcie i przywrócenie później z ustawień. W trybie passkey sprawdź osobno odtworzenie kluczem odzyskiwania. Przewoźnik może wymagać ponownego logowania.
 
 W zgłoszeniu podaj wersję systemu, tryb kopii i nazwę menedżera passkey. Nie dołączaj pliku kopii, kluczy, haseł, tokenów ani zdjęć z danymi kont.

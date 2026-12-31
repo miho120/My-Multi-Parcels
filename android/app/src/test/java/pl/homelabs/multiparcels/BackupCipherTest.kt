@@ -5,6 +5,43 @@ import org.junit.Test
 import java.text.Normalizer
 
 class BackupCipherTest {
+    @Test fun managerCheckRequiresTheFullGeneratedKeyAndMatchingEntry() {
+        val entry = BackupManagerEntry()
+        val key = "AB23".repeat(16)
+        assertTrue(entry.name.startsWith("Multi Parcels Backup "))
+        assertNotEquals(entry.name, BackupManagerEntry().name)
+        assertFalse(entry.matches(entry.name, "", ""))
+        assertFalse(entry.matches(entry.name, "1234", "1234"))
+        assertFalse(entry.matches(entry.name, key.dropLast(1), key))
+        assertFalse(entry.matches(entry.name, key + "A", key))
+        assertFalse(entry.matches(entry.name, "A".repeat(64), key))
+        assertFalse(entry.matches(entry.name, "Z".repeat(64), "Z".repeat(64)))
+        assertFalse(entry.matches(BackupManagerEntry().name, key, key))
+        assertTrue(entry.matches(entry.name, key, key))
+        assertFalse(BackupManagerEntry.isBackup("some other account", key))
+        assertFalse(BackupManagerEntry.isBackup(entry.name, "not a key"))
+        assertTrue(BackupManagerEntry.isBackup("Multi Parcels Backup A09FA1BACDEF", key))
+    }
+
+    @Test fun registrationIsNotProofOfBackupEncryption() {
+        val id = byteArrayOf(5, 6)
+        val unsupported = BackupPasskeyRegistration.created(id, false)
+        assertTrue(unsupported.needsAlternative)
+        assertNull(unsupported.verificationId)
+        val unknown = BackupPasskeyRegistration.created(id, null)
+        assertTrue(unknown.needsAlternative)
+        assertArrayEquals(id, unknown.verificationId)
+        val ready = BackupPasskeyRegistration.created(id, true)
+        assertFalse(ready.needsAlternative)
+        assertArrayEquals(id, ready.verificationId)
+        assertThrows(IllegalArgumentException::class.java) { BackupPasskeyRegistration.created(byteArrayOf(), true) }
+        for (invalid in listOf(null, ByteArray(31), ByteArray(33))) {
+            assertThrows(MissingBackupPrf::class.java) { BackupPasskeyRegistration.requireOutput(invalid) }
+        }
+        val output = ByteArray(32) { it.toByte() }
+        assertArrayEquals(output, BackupPasskeyRegistration.requireOutput(output))
+    }
+
     private val password = "Żółty rower i las 🌲"
     private val payload = """{"version":2}""".encodeToByteArray()
 
