@@ -1,0 +1,28 @@
+project.pbxproj OK: 51 obiektów, cele: MyMultiParcels, MyMultiParcelsWidget
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -list -project ios/MyMultiParcels.xcodeproj
+
+Resolve Package Graph
+2026-12-31 18:59:04.954 xcodebuild[4684:21063]  IDEDownloadableMetalToolchainCoordinator: Failed to remount the Metal Toolchain: Mount failed because of dissent: Mount is still un use. Reason: a device is (already) in use (kDAReturnBusy)
+
+
+Resolved source packages:
+  ParcelKit: /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/shared/ParcelKit @ local
+
+Information about project "MyMultiParcels":
+    Targets:
+        MyMultiParcels
+        MyMultiParcelsWidget
+
+    Build Configurations:
+        Debug
+        Release
+
+    If no build configuration is specified and -scheme is not passed then "Release" is used.
+
+    Schemes:
+        MyMultiParcels
+        MyMultiParcelsWidget
+        ParcelAppCore
+        ParcelKit
+

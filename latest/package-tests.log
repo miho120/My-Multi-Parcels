@@ -1,0 +1,2076 @@
+Building for debugging...
+[0/14] /Users/runner/work/My-Multi-Parcels/My-Multi-Parcels/shared/ParcelKit/.build/x86_64-apple-macosx/debug/ParcelKitPackageTests.derived/runner.swift
+[1/14] Write sources
+[3/14] Write parcelctl-entitlement.plist
+[3/14] Write sources
+[8/14] Write swift-version-7974D3F7F03D5E95.txt
+[10/63] Emitting module ParcelKit
+[11/63] Compiling ParcelKit JSONValue.swift
+[12/63] Compiling ParcelKit TolerantDate.swift
+[13/63] Compiling ParcelKit L10nTable+bg.swift
+[14/63] Compiling ParcelKit L10nTable+cs.swift
+[15/63] Compiling ParcelKit L10nTable+da.swift
+[16/63] Compiling ParcelKit L10nTable+de.swift
+[17/63] Compiling ParcelKit L10nTable+el.swift
+[18/63] Compiling ParcelKit L10nTable+en.swift
+[19/63] Compiling ParcelKit L10nTable+es.swift
+[20/63] Compiling ParcelKit L10nTable+et.swift
+[21/63] Compiling ParcelKit L10nTable+fi.swift
+[22/63] Compiling ParcelKit L10nTable+fr.swift
+[23/63] Compiling ParcelKit L10nTable+hr.swift
+[24/63] Compiling ParcelKit L10nTable+hu.swift
+[25/63] Compiling ParcelKit L10nTable+it.swift
+[26/63] Compiling ParcelKit L10nTable+lt.swift
+[27/63] Compiling ParcelKit RemoteOpen.swift
+[28/63] Compiling ParcelKit StatusNormalizer.swift
+[29/63] Compiling ParcelKit WebPageCapture.swift
+[30/63] Compiling ParcelKit AuthCrypto.swift
+[31/63] Compiling ParcelKit SHA256.swift
+[32/63] Compiling ParcelKit CarrierDetector.swift
+[33/63] Compiling ParcelKit LiveProbe.swift
+[34/63] Compiling ParcelKit BusinessCalendar.swift
+[35/63] Compiling ParcelKit DispatchScan.swift
+[36/63] Compiling ParcelKit ETAEstimator.swift
+[37/63] Compiling ParcelKit InPostCutoff.swift
+[38/63] Compiling ParcelKit PlaceResolver.swift
+[39/63] Compiling ParcelKit PlaceTable.swift
+[40/63] Compiling ParcelKit HTTPSession.swift
+[41/63] Compiling ParcelKit HTTPTransport.swift
+[42/63] Compiling ParcelKit HTTPTypes.swift
+[43/79] Compiling ParcelKit L10nTable+lv.swift
+[44/79] Compiling ParcelKit L10nTable+nl.swift
+[45/79] Compiling ParcelKit L10nTable+pl.swift
+[46/79] Compiling ParcelKit L10nTable+pt.swift
+[47/79] Compiling ParcelKit L10nTable+ro.swift
+[48/79] Compiling ParcelKit L10nTable+sk.swift
+[49/79] Compiling ParcelKit L10nTable+sl.swift
+[50/79] Compiling ParcelKit L10nTable+sv.swift
+[51/79] Compiling ParcelKit L10nTable+uk.swift
+[52/79] Compiling ParcelKit L10nTables.swift
+[53/79] Compiling ParcelKit L10n.swift
+[54/79] Compiling ParcelKit MarkupScanner.swift
+[55/79] Compiling ParcelKit Accounts.swift
+[56/79] Compiling ParcelKit Carrier.swift
+[57/79] Compiling ParcelKit Courier.swift
+[58/79] Compiling ParcelKit Parcel.swift
+[59/79] Compiling ParcelKit AllegroPackages.swift
+[60/79] Compiling ParcelKit AllegroProvider.swift
+[61/79] Compiling ParcelKit CarrierDetailReuse.swift
+[62/79] Compiling ParcelKit CarrierProvider.swift
+[63/79] Compiling ParcelKit CarrierProviders.swift
+[64/79] Compiling ParcelKit DHLProvider.swift
+[65/79] Compiling ParcelKit DPDProvider.swift
+[66/79] Compiling ParcelKit GLSProvider.swift
+[67/79] Compiling ParcelKit InPostProvider.swift
+[68/79] Compiling ParcelKit NumberTrackers.swift
+[69/79] Compiling ParcelKit NumberTrackersKeyed.swift
+[70/79] Compiling ParcelKit NumberTrackersKeyless.swift
+[71/79] Compiling ParcelKit NumberTrackersWeb.swift
+[72/79] Compiling ParcelKit OrlenProvider.swift
+[73/79] Compiling ParcelKit PocztexProvider.swift
+[74/79] Compiling ParcelKit RecipientName.swift
+[75/133] Compiling parcelctl main.swift
+[76/133] Emitting module parcelctl
+[76/133] Write Objects.LinkFileList
+[77/133] Linking parcelctl
+[78/133] Applying parcelctl
+[80/133] Compiling ParcelKitTests AllegroPackagesTests.swift
+[81/133] Compiling ParcelKitTests AllegroProviderTests.swift
+[82/133] Compiling ParcelKitTests CarrierDetailReuseTests.swift
+[83/133] Compiling ParcelKitTests CarrierDetectorTests.swift
+[84/133] Compiling ParcelKitTests CourierTests.swift
+[85/133] Compiling ParcelKitTests DHLProviderTests.swift
+[86/133] Compiling ParcelKitTests DPDProviderTests.swift
+[87/133] Compiling ParcelKitTests DispatchScanTests.swift
+[88/133] Compiling ParcelKitTests ETATests.swift
+[89/133] Compiling ParcelKitTests FoundationTests.swift
+[90/133] Emitting module ParcelAppCore
+[91/142] Compiling ParcelAppCore Platform.swift
+[92/142] Compiling ParcelAppCore CarrierConnectionNotice.swift
+[93/142] Compiling ParcelAppCore ParcelMerger.swift
+[94/142] Compiling ParcelAppCore RefreshEngine.swift
+[95/142] Compiling ParcelAppCore RefreshProgress.swift
+[96/142] Compiling ParcelAppCore ReleaseCatalog.swift
+[97/142] Compiling ParcelAppCore ReleaseHistory.swift
+[98/142] Compiling ParcelAppCore OrlenPickup.swift
+[99/142] Compiling ParcelAppCore RemoteOpenFlow.swift
+[100/142] Compiling ParcelAppCore ParcelShare.swift
+[101/142] Compiling ParcelKitTests GLSProviderTests.swift
+[102/142] Compiling ParcelKitTests InPostChangesTests.swift
+[103/142] Compiling ParcelKitTests InPostCutoffTests.swift
+[104/142] Compiling ParcelKitTests InPostOriginTests.swift
+[105/142] Compiling ParcelKitTests InPostProviderTests.swift
+[106/142] Compiling ParcelKitTests LiveProbeTests.swift
+[107/142] Compiling ParcelKitTests NumberTrackerFixtures.swift
+[108/142] Compiling ParcelKitTests NumberTrackerTests.swift
+[109/142] Compiling ParcelKitTests OrlenProviderTests.swift
+[110/142] Compiling ParcelKitTests PocztexProviderTests.swift
+[111/142] Compiling ParcelAppCore AppStore.swift
+[112/142] Compiling ParcelAppCore BackupCipher.swift
+[113/142] Compiling ParcelAppCore BackupManagerEntry.swift
+[114/142] Compiling ParcelAppCore BackupPasskeyRegistration.swift
+[115/142] Compiling ParcelAppCore ProPricing.swift
+[116/142] Compiling ParcelAppCore SessionBackup.swift
+[117/142] Compiling ParcelAppCore SyncMerger.swift
+[118/142] Compiling ParcelAppCore Phrases.swift
+[119/142] Compiling ParcelAppCore WidgetModels.swift
+[120/170] Emitting module ParcelAppCoreTests
+[121/178] Compiling ParcelAppCoreTests IncrementalRefreshTests.swift
+[122/178] Compiling ParcelAppCoreTests ListTests.swift
+[123/178] Compiling ParcelAppCoreTests MarketplaceMergeTests.swift
+[124/178] Compiling ParcelAppCoreTests MergeAndNotifyTests.swift
+[125/178] Compiling ParcelAppCoreTests MultiCompartmentTests.swift
+[126/178] Compiling ParcelAppCoreTests NavigationTests.swift
+[127/178] Compiling ParcelAppCoreTests OrlenPickupQRTests.swift
+[128/184] Compiling ParcelAppCoreTests PocztexPickupTests.swift
+[129/184] Compiling ParcelAppCoreTests ProAccessTests.swift
+[130/184] Compiling ParcelKitTests QualifiedPlaceTests.swift
+[131/184] Compiling ParcelKitTests RecipientNameTests.swift
+[132/184] Compiling ParcelKitTests RemoteOpenTests.swift
+[133/184] Compiling ParcelKitTests SentParcelsTests.swift
+[134/184] Compiling ParcelKitTests TestSupport.swift
+[135/184] Compiling ParcelKitTests WebTrackerTests.swift
+[136/184] Compiling ParcelAppCoreTests SavedPlaceTests.swift
+[142/184] Compiling ParcelAppCoreTests PendingPickupPresentationTests.swift
+[143/184] Compiling ParcelAppCoreTests PickupEstimateTests.swift
+[144/184] Compiling ParcelAppCoreTests PickupMarkTests.swift
+[145/184] Compiling ParcelAppCoreTests PlaceReminderTests.swift
+[146/184] Emitting module ParcelKitTests
+[147/184] Compiling ParcelAppCoreTests AllegroPartialTests.swift
+[148/184] Compiling ParcelAppCoreTests CarrierConnectionTests.swift
+[149/184] Compiling ParcelAppCoreTests CourierContactTests.swift
+[150/184] Compiling ParcelAppCoreTests DPDSessionTests.swift
+[151/184] Compiling ParcelAppCoreTests DeviceFeatureTests.swift
+[152/184] Compiling ParcelAppCoreTests HealthMetricsTests.swift
+[153/184] Compiling ParcelAppCoreTests HomePinSyncTests.swift
+[163/184] Compiling ParcelAppCoreTests SentParcelsTests.swift
+[164/184] Compiling ParcelAppCoreTests SessionBackupTests.swift
+[165/184] Compiling ParcelAppCoreTests ShareTests.swift
+[166/184] Compiling ParcelAppCoreTests SharedParcelMergerTests.swift
+[167/184] Compiling ParcelAppCoreTests StoreTests.swift
+[168/184] Compiling ParcelAppCoreTests Support.swift
+[169/184] Compiling ParcelAppCoreTests UPSTextTests.swift
+[170/184] Compiling ParcelAppCoreTests WidgetTests.swift
+[183/186] Emitting module ParcelKitPackageTests
+[184/186] Compiling ParcelKitPackageTests runner.swift
+[184/186] Write Objects.LinkFileList
+[185/186] Linking ParcelKitPackageTests
+Build complete! (238.93s)
+Test Suite 'All tests' started at 2026-12-31 19:07:23.509.
+Test Suite 'All tests' passed at 2026-12-31 19:07:23.520.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.011) seconds
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: x86_64-apple-macos14.0
+◇ Suite CourierContactTests started.
+◇ Suite ETAEstimatorTests started.
+◇ Suite AllegroParcelTests started.
+◇ Suite RecipientCacheTests started.
+◇ Suite PocztexTokenTests started.
+◇ Suite PickupEstimateTests started.
+◇ Suite AllegroPackagesTests started.
+◇ Suite SentParcelNotificationTests started.
+◇ Suite OrlenProviderTests started.
+◇ Suite GLSTokenTests started.
+◇ Suite ParcelMergerTests started.
+◇ Suite RemoteOpenModelTests started.
+◇ Suite NotificationTests started.
+◇ Suite FedExPolandNumberTrackerTests started.
+◇ Suite InPostOriginTests started.
+◇ Suite SharedMergeTests started.
+◇ Suite PocztexLoginTests started.
+◇ Suite SharedParcelMergerTests started.
+◇ Suite ModelTests started.
+◇ Suite CarrierDetailReuseTests started.
+◇ Suite ProblemResolutionTests started.
+◇ Suite InPostRemoteOpenTests started.
+◇ Suite MultiCompartmentTests started.
+◇ Suite PlaceResolverTests started.
+◇ Suite CryptoTests started.
+◇ Suite IncrementalRefreshTests started.
+◇ Suite LiveProbeTests started.
+◇ Suite DeviceSettingsTests started.
+◇ Suite RemoteOpenFlowTests started.
+◇ Suite InPostCutoffTests started.
+◇ Suite AppLockTests started.
+◇ Suite InPostProviderTests started.
+◇ Suite PocztexMappingTests started.
+◇ Suite PocztexPickupTests started.
+◇ Suite DHLUnifiedNumberTrackerTests started.
+◇ Suite DPDSessionTests started.
+◇ Suite SentParcelsTests started.
+◇ Suite HomePinSyncTests started.
+◇ Suite OrlenNumberTrackerTests started.
+◇ Suite JSONTests started.
+◇ Suite FedExNumberTrackerTests started.
+◇ Suite WidgetPublishingTests started.
+◇ Suite UPSWebTrackerTests started.
+◇ Suite UPSNumberTrackerTests started.
+◇ Suite AllegroPartialTests started.
+◇ Suite CarPlayTests started.
+◇ Suite DHLLoginTests started.
+◇ Suite MarkupScannerTests started.
+◇ Suite NavigationAppTests started.
+◇ Suite OrlenPickupQRTests started.
+◇ Suite DHLFetchTests started.
+◇ Suite PickupCountdownTests started.
+◇ Suite NumberTrackersRegistryTests started.
+◇ Suite ProAccessTests started.
+◇ Suite GLSParcelTests started.
+◇ Suite SentParcelListTests started.
+◇ Suite GLSLoginTests started.
+◇ Suite DHLRemoteOpenTests started.
+◇ Suite RoutePlacesTests started.
+◇ Suite DHLWebTrackerTests started.
+◇ Suite SyncMergerTests started.
+◇ Suite SentParcelStoreTests started.
+◇ Suite FedExWebTrackerTests started.
+◇ Suite CourierTests started.
+◇ Suite PocztaPolskaNumberTrackerTests started.
+◇ Suite AllegroLoginTests started.
+◇ Suite AppStoreTests started.
+◇ Suite QualifiedPlaceTests started.
+◇ Suite GLSRequestTests started.
+◇ Suite ReleaseHistoryTests started.
+◇ Suite PendingPickupPresentationTests started.
+◇ Suite DPDNumberTrackerTests started.
+◇ Suite DateTests started.
+◇ Suite RemoteOpenPolicyTests started.
+◇ Suite BusinessCalendarTests started.
+◇ Suite SessionBackupTests started.
+◇ Suite ReviewTests started.
+◇ Suite OnboardingTests started.
+◇ Suite PolishTextTests started.
+◇ Suite CarrierDetectorTests started.
+◇ Suite WebCaptureProgressTests started.
+◇ Suite InPostChangesTests started.
+◇ Suite DispatchScanTests started.
+◇ Suite RecipientNameTests started.
+◇ Suite MarketplaceMergeTests started.
+◇ Suite PocztexFetchTests started.
+◇ Suite UPSTextTests started.
+◇ Suite ParcelShareCodecTests started.
+◇ Suite StatusTests started.
+◇ Suite PlaceReminderTests started.
+◇ Suite DHLMappingTests started.
+◇ Suite HealthMetricsTests started.
+◇ Suite RemoteOpenStoreTests started.
+◇ Suite FallbackTrackerTests started.
+◇ Suite PickupMarkTests started.
+◇ Suite DPDProviderTests started.
+◇ Suite HTTPTests started.
+◇ Suite SentParcelMergeTests started.
+◇ Suite InPostNumberTrackerTests started.
+◇ Suite WidgetDataTests started.
+◇ Suite DetailTests started.
+◇ Suite ParcelSharingStoreTests started.
+◇ Suite ListOrganizerTests started.
+◇ Suite CarrierConnectionTests started.
+◇ Test detailsHideClosedOrUnrelatedCourierContacts() started.
+◇ Suite CarrierSkinTests started.
+◇ Test courierLinksContainOnlyTheConfirmedCurrentNumber() started.
+◇ Test warsawCutoffSkipsHolidaysEvenWhenAbroad() started.
+◇ Test noContactForPickupOrClosedDeliveries() started.
+◇ Test strictTelephoneNumbersOnly() started.
+◇ Test detailsShowAnAssignedCourierBeforeOfferingCalls() started.
+◇ Test outForDeliveryIsTodayUntilEvening() started.
+◇ Test sameDayMissedAttemptCanRetainTheContactButCannotLeakItAcrossRounds() started.
+◇ Test actionableNotificationsRespectPreferencesAndHideNumbers() started.
+◇ Test carrierWindowHasTime() started.
+◇ Test confirmedWeekendServiceWins() started.
+◇ Test unconfirmedLateHandoffMovesEveryDomesticCarrierByOneWorkingDay() started.
+◇ Test inTransitUsesTypicalDays() started.
+◇ Test carrierDateWins() started.
+◇ Test unreadablePageReportsCountsWithoutAccountDetails() started.
+◇ Test rateLimitOnDetailsStopsFurtherBatches() started.
+◇ Test confirmedPickupWithoutHistoryDoesNotShiftLateFedExShipment() started.
+◇ Test missingOrdersAreNotAnEmptyAccount() started.
+◇ Test splitCacheRequiresIdenticalOrderAndEveryWaybillConfirmed() started.
+◇ Test pickupParcelCarriesCodeAndPoint() started.
+◇ Test deadLabel() started.
+◇ Test collectionAndDeliveryHaveSeparateWeekendCalendars() started.
+◇ Test cookieCleaning() started.
+◇ Test inpostUsesDispatchZoneNotDestinationAndAcceptsTheCutoffItself() started.
+◇ Test ordersBecomeParcelsOfTheirCarriers() started.
+◇ Test skipsBrokenItemsWithoutDiscardingTheRestOfTheirGroup() started.
+◇ Test expiredSessionNeedsLogin() started.
+◇ Test inpostLogOverridesTheCutoffWhenCourierActuallyComesLater() started.
+◇ Test carrierGuessing() started.
+◇ Test foreignHandoffDoesNotUsePolishPostingHours() started.
+◇ Test emptyPrivateListDoesNotHideRecentBusinessOrder() started.
+◇ Test repeatedOrderIDFetchesDetailsOncePerSyncAndKeepsAllWaybills() started.
+◇ Test noEstimateForFinishedOrWaitingParcels() started.
+◇ Test orderBeforeShipping() started.
+◇ Test laterRealScansCorrectTheDispatchDay() started.
+◇ Test pocztexStandardAndOversizedUsePostalPointCutoff() started.
+◇ Test botChallengeIsNotALogout() started.
+◇ Test upsIntakeAbroadIsNotAnEstimateForDomesticTransit() started.
+◇ Test splitOrderHasStatusPerParcel() started.
+◇ Test oldAndHiddenOrdersAreSkippedAndCancelledStaysCancelled() started.
+◇ Test failedDetailsKeepTheListEntry() started.
+◇ Test recipientStaysLocalAndIsRemovedWhenAccountIsDisconnected() started.
+◇ Test removingOneSourceRequiresANameFromTheRemainingAccount() started.
+◇ Test preservesNameOnRefreshOfSameAccountOnly() started.
+◇ Test staleCarrierDateFallsBackToEstimate() started.
+◇ Test unchangedAccessTokenDoesNotCauseAnotherRefresh() started.
+◇ Test stillUnauthorizedAfterRefreshNeedsLogin() started.
+◇ Test estimatedBarDoesNotMarkParcelExpiredOrOverrideKnownTime() started.
+◇ Test dailyAndHourlyBarsRespectTheClockChange() started.
+◇ Test tokenValidForMoreThanAMinuteIsNotRefreshed() started.
+◇ Test hoursAreElapsedEvenAcrossTheSwitchToSummerTime() started.
+◇ Test estimateUsesTheSameBarInTheListAndDetails() started.
+◇ Test transientRefreshFailuresDoNotLogOut() started.
+◇ Test remindersDoNotMoveTheDeadlineAndRedirectionStartsNewPeriod() started.
+◇ Test refreshWithoutNewRefreshTokenKeepsTheOldOne() started.
+◇ Test calendarAndWorkingDaysStartAfterThePickupScan() started.
+◇ Test noGuessWithoutAValidScanOrKnownService() started.
+◇ Test rejectedRefreshNeedsLogin() started.
+◇ Test unauthorizedRefreshesOnceAndRetries() started.
+◇ Test refreshesSixtySecondsBeforeExpiry() started.
+◇ Test canBeSwitchedOffSeparately() started.
+◇ Test missingTokensNeedLogin() started.
+◇ Test onlyConfirmedZeroWithNoShipmentsCanReturnAnEmptyPartialPage() started.
+◇ Test parallelDetailsShareOneRefresh() started.
+◇ Test pickupCodeNeverLeaksIntoSentNotifications() started.
+◇ Test expiredRefreshTokenNeedsLoginWithoutNetwork() started.
+◇ Test titlesAndBodiesAreForTheSender() started.
+◇ Test secondaryRequestCannotLogOutAnExplicitlyRegisteredAccountOrFollowRedirects() started.
+◇ Test noPickupRemindersForSentParcels() started.
+◇ Test ordinaryPagesDoNotPollPackagesOrUseUnrelatedIDs() started.
+◇ Test partialShipmentsKeepCodesAndDoNotReopenDeliveredParcels() started.
+◇ Test anonymousHTTP200IsAnExpiredSessionEvenWithAnEmptyArray() started.
+◇ Test unauthorizedRenewsAppTokenOnceAndRetries() started.
+◇ Test malformedDataDoesNotLeakAndRateLimitingStopsRequests() started.
+◇ Test tokenWithoutLifetimeIsNotCached() started.
+◇ Test activeShipmentsRecoverARegisteredPageWithNoOrderGroups() started.
+◇ Test rateLimitIsReported() started.
+◇ Test requestCodeReusesExistingDeviceID() started.
+◇ Test rejectedDeviceNeedsLogin(status:) started.
+◇ Test wrongCodeIsRejectedAndLeavesAccountInactive() started.
+◇ Test mapsReadyParcelWithPinPointAndEvents() started.
+◇ Test marksParcelsSentFromAccountAsOutgoing() started.
+◇ Test requestCodeCreatesDeviceIDAndPostsCustomer() started.
+◇ Test sentParcelShowsDepositCodeOnlyBeforePosting() started.
+◇ Test missingDeviceIDNeedsLoginWithoutCallingTheServer() started.
+◇ Test confirmCodeNeedsRequestedCodeFirst() started.
+◇ Test readsShipmentsFromAlternativeWrappers() started.
+◇ Test retriesTransientTokenFailuresWithoutRealSleeping() started.
+◇ Test mapsFallbackFields() started.
+◇ Test hidesPinUntilParcelIsReadyForPickup() started.
+◇ Test tokenValidForMoreThanAMinuteIsNotRefreshed() started.
+◇ Test rejectedRefreshNeedsLogin() started.
+◇ Test givesUpAfterThreeAttempts() started.
+◇ Test confirmCodePatchesCustomerAndMarksActivation() started.
+◇ Test missingTokensNeedLogin() started.
+◇ Test hourlyRefreshDoesNotCreateDeviceSessions() started.
+◇ Test fetchesDetailsOnlyForActiveParcels() started.
+◇ Test detailIsIgnoredWhenItDescribesAnotherParcelOrComesBare() started.
+◇ Test appTokenFailureIsNotALoginProblem() started.
+◇ Test reusesCachedTokenUntilSixtySecondsBeforeExpiry() started.
+◇ Test rateLimitDuringDetailOrTokenRenewalStopsTheAccount(renewal:) started.
+◇ Test missCounterResetsWhenSeenAgain() started.
+◇ Test rawStatusChangeCountsAsChange() started.
+◇ Test errorsReadAsPolishSentences() started.
+◇ Test baselineAddsWithoutChanges() started.
+◇ Test requestsAppTokenWithClientCredentialsAndCachesIt() started.
+◇ Test carriesForwardFieldsTheCarrierDrops() started.
+◇ Test openingAlwaysCarriesItsOwnShipment() started.
+◇ Test dpdHomeAddressReplacesPersonalPickupMarkerFromOlderVersions() started.
+◇ Test distanceIsMeasuredInMeters() started.
+◇ Test compartmentDescribesItsPosition() started.
+◇ Test shorterGLSHistoryPreservesScansInParcelDetailsAcrossRefreshes() started.
+◇ Test manualParcels() started.
+◇ Test newParcelAndStatusChange() started.
+◇ Test parcelDisappearsAfterTwoMisses() started.
+◇ Test sameParcelFromTwoAccountsIsOneRecord() started.
+◇ Test glsDoesNotRestoreReplacedScansOrMixReusedNumbers() started.
+◇ Test failedFetchChangesNothing() started.
+◇ Test noContentMeansNotFound() started.
+◇ Test pruneRemovesOldFinishedParcels() started.
+◇ Test mapsDomesticHistory() started.
+◇ Test toleratesCapitalizedFieldNames() started.
+◇ Test pickupCodeOnlyWhenEnabled() started.
+◇ Test levels() started.
+◇ Test originZoneSurvivesPartialRefreshAndCanBeCorrected() started.
+◇ Test readyForPickupContent() started.
+◇ Test onlyPickupNotificationsGoToTheCar() started.
+◇ Test disabledProfileIsSilent() started.
+◇ Test pickupReminders() started.
+◇ Test noFallbackToPersonalOrDeliveryAddresses() started.
+◇ Test identifierIsStablePerEvent() started.
+◇ Test legacySnapshotHasNoDispatchPostcode() started.
+◇ Test policyPrecedence() started.
+◇ Test callbackMatchesRedirectPrefix() started.
+◇ Test bothDirectionsUseOnlyTheDropOffPointForDispatch() started.
+◇ Test rejectedCodeIsLoginRejected() started.
+◇ Test exchangesCodeForTokens() started.
+◇ Test legacySharedRecordWaitsForEvidenceOfEachRole() started.
+◇ Test senderCannotSupplyPickupCodesEvenWithMoreEvents() started.
+◇ Test callbackProblemsRejectLoginWithoutNetwork() started.
+◇ Test keepingSharedNeverRegressesAndKeepsCode() started.
+◇ Test tokenEndpointFailuresAreNotLoginRejections() started.
+◇ Test rejectionWithoutJSONNamesHTTPStatus() started.
+◇ Test authURLHasNoPKCEAndSixteenHexState() started.
+◇ Test carrierIsPocztex() started.
+◇ Test countOnlyFullListsForThatAccountAndRemoveReceiverDataWhenDetached() started.
+◇ Test bothDirectionsOnOneAccountRemainLinkedOnPartialResponses() started.
+◇ Test pickupPointAddressLine() started.
+◇ Test phoneNormalization() started.
+◇ Test trackingPageURLs() started.
+◇ Test currentDeliveriesAndNewStatusesAlwaysRequestFreshDetails() started.
+◇ Test pocztexRefreshReplacesThenRemovesCodesEvenWhenTheListIsUnchanged() started.
+◇ Test offlineTokenHasNoRefreshDeadline() started.
+◇ Test identicalFinishedRowsSkipDetailsUntilTheListChangesOrAFullSyncRuns() started.
+◇ Test callsWithoutASessionNeverReachTheNetwork() started.
+◇ Test onlyAnActiveExceptionCanBeResolved() started.
+◇ Test parcelIdentityAndFinalize() started.
+◇ Test failedSessionEndDoesNotUndoTheCollection() started.
+◇ Test aProblemAloneIsNotEvidenceThatTheParcelShipped() started.
+◇ Test restoredStageMatchesFiltersButDoesNotReenablePickupActions() started.
+◇ Test reopenKeepsTheSessionAndRefreshesTheWindows() started.
+◇ Test directionChangesAndFailedDetailsCannotHitTheCache() started.
+◇ Test resolutionUsesTheLatestActiveStageEvenOnExistingUPSPackages() started.
+◇ Test nothingIsSentWhenTheParcelCannotBeCollected() started.
+◇ Test sessionExpiryShortensTheCloseWindow() started.
+◇ Test repeatAttemptWithSameCodeCanNotifyAgainButARefreshCannot() started.
+◇ Test anAccountWithoutHistoryRemembersTheLastStatusAcrossRefreshAndRestart() started.
+◇ Test doorCheckThatFailsIsReportedAndEndsNothing() started.
+◇ Test aNewProblemOnTheSameManualParcelRequiresAttentionAgain() started.
+◇ Test doorStatusAsksForTheAwaitedStateAndMapsTheAnswer() started.
+◇ Test resolvingOneProblemKeepsHistoryAndSurvivesRestartAndRefresh() started.
+◇ Test refusalFromInPostIsNotRetriedOnTheOlderAddress() started.
+◇ Test validatesWithTheRealFixAndOpensTheCompartment() started.
+◇ Test fallsBackToTheListAndToTheOlderValidateAddress() started.
+◇ Test errorCodesBecomeReadableRefusals() started.
+◇ Test parcelGoneFromTheAccountIsNotAvailable() started.
+◇ Test expiredTokenIsRefreshedOnceBeforeTheCommand() started.
+◇ Test closedCompartmentOnlyEndsTheSession() started.
+◇ Test failedOpenReleasesTheSession() started.
+◇ Test wholeCollectionNeverLeavesTheDocumentedAddresses() started.
+◇ Test mapsTheCollectFlagOnlyForParcelsWithACode() started.
+◇ Test missingTimingsFallBackToDefaults() started.
+◇ Test rateLimitAndPlainHTTPErrorsKeepTheirMeaning() started.
+◇ Test oneSidedMembershipRequiresTheRightLockerAndReceivingAccounts() started.
+◇ Test detailsAndNotificationsShowCountWithoutDisclosingCodes() started.
+◇ Test separatesAccountsLocationsAndCollectedParcels() started.
+◇ Test distance() started.
+◇ Test resolvesHubInsideDescription() started.
+◇ Test prefersLongestName() started.
+◇ Test compartmentThatIsNotClosedLeavesTheSessionAlone() started.
+◇ Test conflictingReportsDoNotAssignOneParcelToTwoLockers() started.
+◇ Test detailsAndCarPlayUseTheSameGroupOutsideTheCurrentFilter() started.
+◇ Test unknownPlace() started.
+◇ Test resolvesPlainCity() started.
+◇ Test altchaSolvesChallenge() started.
+◇ Test hmacRFC4231() started.
+◇ Test joinsOnlyConfirmedMembersWithinVisibleRows() started.
+◇ Test completeLargerSetRequiresMatchingNumbers() started.
+◇ Test randomHelpers() started.
+◇ Test sha256KnownVectors() started.
+◇ Test oneSidedMembershipGroupsTheExactPairAfterIncrementalRefresh() started.
+◇ Test pkceRFC7636Vector() started.
+◇ Test historyExpansionStartsAtTheBeginningIncludingAfterRestart() started.
+◇ Test base64URLRoundTrip() started.
+◇ Test jwtClaims() started.
+◇ Test concurrentWorkDoesNotHideAnOutstandingBrowserRequest() started.
+◇ Test reloginOfAnotherAccountCannotCommitCursorsBeforeParcels() started.
+◇ Test mixedFullAndDeltaDirectionsDoNotLoseUnchangedParcels() started.
+◇ Test resumeAfterRestartAndReconcileDaily() started.
+◇ Test sentUpdateDoesNotReplaceUnchangedReceiverWithSender() started.
+◇ Test observesEachAccountExactlyOnceEvenOnFailure() started.
+◇ Test oldLoginErrorIsIgnoredAfterSuccessfulReloginDuringRefresh() started.
+◇ Test altchaChallengeIsSolved() started.
+◇ Test postLoginRefreshWaitsForOldRequestWithoutRestoringItsTokens() started.
+◇ Test missingEndpointIsReportedAsFailure() started.
+◇ Test onlyFilterLimitsCarriers() started.
+◇ Test unauthorizedAnswerMeansEndpointExists() started.
+◇ Test countrySelectionIsIndependentOfLanguage() started.
+◇ Test checkIdentifiersAreUnique() started.
+◇ Test closeWindowEndsWithAFinalDoorCheck() started.
+◇ Test probesNeverCallSMSEndpoints() started.
+◇ Test languageChoice() started.
+◇ Test storePersistsDeviceSettingsLocallyOnly() started.
+◇ Test widgetFollowsAppLanguage() started.
+◇ Test defaultsAndTolerantDecoding() started.
+◇ Test openDoorKeepsTheFlowWaitingForTheUser() started.
+◇ Test finishesByItselfWhenTheLockerReportsAClosedDoor() started.
+◇ Test opensWaitsForTheDoorAndFinishesWhenTheUserConfirms() started.
+◇ Test claimFormsAreStaticAndAvailableOnlyAfterConfirmedClosure() started.
+◇ Test cancellationBlocksTheFirstAndAnyFurtherCommands() started.
+◇ Test leavingWithAnOpenDoorChecksOnceMoreInTheBackground() started.
+◇ Test secondAccountRequiresAFreshFixAfterFirstRefusal() started.
+◇ Test acceptedMulticompartmentKeepsOneSessionAfterCallerCancellation() started.
+◇ Test doorThatFailsToOpenReleasesTheSession() started.
+◇ Test reopeningNeedsANearbyFixAndRespectsTheLimit() started.
+◇ Test waitingStopsWhenTheOpenWindowPasses() started.
+◇ Test countHintDoesNotAuthorizeAccessAndFreshMembershipWins(hasList:) started.
+◇ Test refusalFromTheCarrierIsShownAndCanBeRetried() started.
+◇ Test nothingIsSentWithoutANearbyFix() started.
+◇ Test connectionHiccupDoesNotInterruptTheWait() started.
+◇ Test carrierErrorWhileWaitingEndsTheAttempt() started.
+◇ Test cancelledReopenLeavesTheCurrentSessionIntact() started.
+◇ Test canonicalPostingCode() started.
+◇ Test secondAccountIsTriedOnlyWhenTheFirstCannotCollect() started.
+◇ Test outcomes() started.
+◇ Test noHourForMissingOrUnlistedCodes() started.
+◇ Test pointPostingHourByZone() started.
+◇ Test locksAfterDelayAndImmediately() started.
+◇ Test failedDoorCheckIsExplainedAndRepeatable() started.
+◇ Test unlockThenShortAbsenceStaysUnlocked() started.
+◇ Test lockedAtLaunchOnlyWhenEnabled() started.
+◇ Test usesEventLogCitiesWithoutDescriptionsOnTheSentList() started.
+◇ Test labels() started.
+◇ Test onlyReadyIncomingLockersHaveCompartmentMembership() started.
+◇ Test systemPromptDoesNotRelock() started.
+◇ Test disablingClearsEverything() started.
+◇ Test loginIsRejectedOnStateMismatchOrTokenRefusal() started.
+◇ Test randomLoginUsesDistinctStateAndNonce() started.
+◇ Test sentRateLimitStopsVersionAndCursorFallbacks(useFallback:) started.
+◇ Test authorizeURLCarriesExactParametersAndPKCE() started.
+◇ Test doesNotRefreshWhenTokenIsFresh() started.
+◇ Test rejectedRefreshNeedsLogin(status:) started.
+◇ Test refreshesNearExpiryAndPersistsRotatedPairBeforeUse() started.
+◇ Test mapsCourierParcelFromEventLogAndKeepsSharedParcels() started.
+◇ Test mapsReceivedRouteFromDropOffAndMatchingStatusScans() started.
+◇ Test exchangeKeepsExistingDeviceIDAndUsesDefaultLifetime() started.
+◇ Test doesNotRepeatRejectedTokenOrRefreshTwice(proactive:) started.
+◇ Test acceptsBareArrayAndStopsWithoutCursor() started.
+◇ Test rateLimitAndServerErrorsAreReported() started.
+◇ Test mapsLockerParcelWithPickupDetails() started.
+◇ Test unauthorizedTriggersOneRefreshAndOneRetry() started.
+◇ Test staffedPickupPointIsNotALocker() started.
+◇ Test parcelListsRequestTheCurrentAppLanguage() started.
+◇ Test neverBorrowsCitiesFromTheSenderOrAmbiguousScans() started.
+◇ Test stillUnauthorizedAfterRefreshNeedsLogin() started.
+◇ Test recognisesOutgoingDirection() started.
+◇ Test concurrentFetchesShareOneRefresh() started.
+◇ Test identifierFallbacks() started.
+◇ Test exchangesCodeForTokensAndReturnsPhone() started.
+◇ Test barcodeMustMatchTheActiveRecipientPIN() started.
+◇ Test pickupLocationStringOrObject() started.
+◇ Test mapsSizesAndFallsBackToStatusGroup() started.
+◇ Test pickupDateIsDeadlineOnlyWhileWaiting() started.
+◇ Test stopsAfterTwentyPages() started.
+◇ Test historyIsNewestFirst() started.
+◇ Test cashOnDeliveryFromAmountOrPaymentAmount() started.
+◇ Test pointIDIsNeitherAnAddressNorAPickupCode() started.
+◇ Test senderDatesAndArchiveFlag() started.
+◇ Test missingRefreshTokenNeedsLoginWithoutCallingTheServer() started.
+◇ Test followsCursorAndKeepsLastVersionOfEachParcel() started.
+◇ Test firstRecognisedCandidateDecidesStatus() started.
+◇ Test onlyExplicitReadyRecipientPINs() started.
+◇ Test statusFallbacks() started.
+◇ Test localFallbackSurvivesRefreshButNeverEntersWidgetOrRawCarrierData() started.
+◇ Test respectsCarrierCodeDirectionAndExpiryEvenOffline() started.
+◇ Test matchesOneUnexpiredMessageAndPreservesZeros() started.
+◇ Test screenshotRejectsAmbiguousPartialOrMismatchedCodes() started.
+◇ Test accountBarcodeSurvivesReloadAndDisappearsWithThePIN() started.
+◇ Test notFoundAndRejections() started.
+◇ Test mapsShipment() started.
+◇ Test successfulExplicitCheckReenablesDPD() started.
+◇ Test screenshotSelectsOneMatchingSMSAndDoesNotRetainOtherTexts() started.
+◇ Test statusCodeMapping() started.
+◇ Test availabilityFollowsKey() started.
+◇ Test scheduledCheckPreventsAnOverlappingManualCheck() started.
+◇ Test manualCheckDoesNotBlockAnotherDPDNumber() started.
+◇ Test estimatedDeliveryAsObjectAndStatusOnlyShipment() started.
+◇ Test directionsHaveTitles() started.
+◇ Test dhlIncomingDetailsCarryNoTabParameter() started.
+◇ Test inpostReportsFailureWhenNoSentListAnswers() started.
+◇ Test inpostFallsBackToNewerListWhenOlderIsGone() started.
+◇ Test resizingTheMapKeepsTheChosenPlace() started.
+◇ Test inpostReadsSentListAndMapsRecipientAndSendCode() started.
+◇ Test tableCodeWinsOverLabel() started.
+◇ Test temporaryBlockOfOneNumberIsNotALogout() started.
+◇ Test resizingResetsTheCorrectionBudget() started.
+◇ Test directionIsBackwardCompatibleInStoredParcels() started.
+◇ Test notFoundAndErrors() started.
+◇ Test dpdAsksForSenderContextAndHidesPickupCode() started.
+◇ Test dhlReadsSendTabAndAsksForDetailsOfThatTab() started.
+◇ Test userPanReleasesThePlace() started.
+◇ Test followsTheMapWhileNothingIsHeld() started.
+◇ Test unwrapsJSONP() started.
+◇ Test keyboardDoesNotMoveTheChosenPlace() started.
+◇ Test inpostIncomingParcelsStayIncoming() started.
+◇ Test panIsNoticedEvenWhenTheMapDoesNotReportIt() started.
+◇ Test givesUpAfterAFewCorrectionsAndKeepsPinAndCircleTogether() started.
+◇ Test pickedAddressStaysWhileTheMapTravelsToIt() started.
+◇ Test grabbingTheMapMidFlightReleasesThePlace() started.
+◇ Test toleranceFollowsTheZoom() started.
+◇ Test hidingTheKeyboardKeepsTheFreshlyPickedAddress() started.
+◇ Test mapThatStoppedBesideThePlaceIsMovedUnderThePin() started.
+◇ Test requestsTokenThenTrack() started.
+◇ Test mapsInTransit() started.
+◇ Test availabilityFollowsKeys() started.
+◇ Test mapsJSONPHistory() started.
+◇ Test serializesNullsAndSortsKeys() started.
+◇ Test mergeOverlaysNonNull() started.
+◇ Test rejectedCredentialsAndErrors() started.
+◇ Test notFoundVariants() started.
+◇ Test mapsExceptionAndDeliveredDates() started.
+◇ Test parsesTypesDistinctly() started.
+◇ Test demoStoreNeverPublishes() started.
+◇ Test statusFromMilestonesAndWording() started.
+◇ Test storePublishesOnlyWhenTheListChanges() started.
+◇ Test refinesTheCoarseStatusType() started.
+◇ Test dayAndMonthOrderComesFromTheData() started.
+◇ Test pathsAndFallbacks() started.
+◇ Test newDelayOrSpecificAlertTakesPrecedenceOverTransitScan() started.
+◇ Test readsAPolishPage() started.
+◇ Test invalidWindowKeepsOnlyDateAndIgnoresInvalidCMSDate() started.
+◇ Test findsDetailsOutsideTheUsualPlace() started.
+◇ Test accessPointDeliveryWaitsForTheRecipient() started.
+◇ Test outlineShowsFieldNamesWithoutValues() started.
+◇ Test newestTransitScanConfirmsCustomsClearanceDespiteExceptionType() started.
+◇ Test dateHelpers() started.
+◇ Test opensThePublicPageAndWaitsForItsStatusRequest() started.
+◇ Test unknownNumberAndRefusals() started.
+◇ Test readsInternationalScheduleWithoutFullDate() started.
+◇ Test readsUSWindowInDestinationTimeAndRollsOverYear() started.
+◇ Test mapsOutForDelivery() started.
+◇ Test notFoundVariants() started.
+◇ Test upsDoubleEscapedSummaryAndPlacesArePlainText() started.
+◇ Test statusFallsBackToDescriptionWhenTypeIsUnknown() started.
+◇ Test readsAnAmericanPage() started.
+◇ Test rescheduledDateOverridesEarlierScheduleAndUsesSummerTime() started.
+◇ Test requestsTokenThenDetails() started.
+◇ Test publicInitGeneratesUniqueTransactionIDs() started.
+◇ Test explicitCustomsClearanceCorrectsGenericExceptionInAPI() started.
+◇ Test rejectedCredentialsAndServerErrors() started.
+◇ Test endOfDayDoesNotStartDeliveryWindowAtMidnight() started.
+◇ Test mapsDeliveredWithActualDeliveryDate() started.
+◇ Test availabilityFollowsKeys() started.
+◇ Test partialPageProtectsOnlyTheAffectedAccount(_:) started.
+◇ Test missingOrderListUsesMyPackagesOnlyForTheAffectedSession() started.
+◇ Test pickupAddressAdaptsToWhatIsKnown() started.
+◇ Test emptyStates() started.
+◇ Test upsDoubleEscapedDescriptionsAndPlacesInAPI() started.
+◇ Test sharedParcelAlwaysSaysWhoSharedIt() started.
+◇ Test businessSelectionIsLocalToOneVerifiedLoginAndAppliesToAllItsRequests() started.
+◇ Test deadlineOnTheCarScreenIsShort() started.
+◇ Test rowsAndCardSayWhichNumberOwnsTheParcel() started.
+◇ Test lockedDetailNeverOffersOpening() started.
+◇ Test wrongCodeIsRejectedWithServerMessage() started.
+◇ Test parcelSeenByTwoNumbersNamesBoth() started.
+◇ Test listShowsActiveParcelsPickupFirst() started.
+◇ Test loginNotFoundNeverExposesServerExceptionOrRetriesTheSMS() started.
+◇ Test unsolvableChallengeStopsBeforeSendingAnything() started.
+◇ Test pickupRowsShowTheAddressOfThePoint() started.
+◇ Test accountSetupIsLeftToTheUserWithoutRequestingAnSMS() started.
+◇ Test expiryComesFromTheTokenOrTheResponse() started.
+◇ Test detailHidesCodeUnlessAllowedAndUnlocked() started.
+◇ Test everyAuthCallGetsItsOwnChallenge() started.
+◇ Test accountCheckMustSucceedBeforeRequestingAnSMS() started.
+◇ Test requestCodeSolvesFreshChallengeAndPersistsCookies() started.
+◇ Test responseWithoutTokenIsRejected() started.
+◇ Test invalidPhoneNumberNeverReachesTheNetwork() started.
+◇ Test tokenIsReadFromAllKnownShapes() started.
+◇ Test skipsScriptsCommentsAndDeclarations() started.
+◇ Test earlyRenewalIsPlannedAtEightyPercentOfTheLifetime() started.
+◇ Test xmlTreeIgnoresPrefixesAndReadsNil() started.
+◇ Test tokenizesTagsAttributesAndText() started.
+◇ Test decodesBasicNumericAndPolishEntities() started.
+◇ Test tableRowsWithoutTbodyAndWithNestedMarkup() started.
+◇ Test listFitsTheLimitsOfTheCarScreen() started.
+◇ Test linksWithAddressOnly() started.
+◇ Test carPlayUsesTheChosenAppOnlyWhenItRunsInTheCar() started.
+◇ Test linksWithCoordinates() started.
+◇ Test destinationNeedsCoordinatesOrAddress() started.
+◇ Test skipsAppsThatCannotTakeTheDestination() started.
+◇ Test everyAppHasItsOwnSchemeAndName() started.
+◇ Test settingIsStoredAndDefaultsToAsking() started.
+◇ Test importedQRIsPrivateAndCanBeRemovedWithoutLosingTheCarrierPIN() started.
+◇ Test rejectInvalidScansAndRemoveStaleCodesOnRefresh() started.
+◇ Test asksOnlyWhenThereIsAChoice() started.
+◇ Test settingListsInstalledAppsAndKeepsTheSavedOne() started.
+◇ Test refusedRefreshFallsBackToRecover() started.
+◇ Test unknownOrBrokenStartFallsBackToTheTypicalWindow() started.
+◇ Test rateLimitedDetailStopsTheAccount() started.
+◇ Test detailCarriesTheSameCountdown() started.
+◇ Test barShrinksFromFullToEmpty() started.
+◇ Test serverFailureDuringRenewalIsNotALogout() started.
+◇ Test refreshedButAlreadyExpiredTokenFallsBackToRecover() started.
+◇ Test withoutStoredDateTheWindowStartsAtTheFirstReadyEvent() started.
+◇ Test windowStartsWhenTheParcelWasStored() started.
+◇ Test onlyParcelsWaitingForTheUserGetTheBar() started.
+◇ Test rateLimitedEarlyRefreshStopsBeforeTheListAndPreservesLogin() started.
+◇ Test rateLimitedRenewalIsNotALogout() started.
+◇ Test listRowCarriesTheCountdown() started.
+◇ Test stillUnauthorizedAfterRenewalNeedsLogin(renewedToken:) started.
+◇ Test tokenNotDueIsLeftAlone() started.
+◇ Test colourChangesInTheLastDayAndAfterTheDeadline() started.
+◇ Test refusedEarlyRefreshKeepsTheCurrentToken() started.
+◇ Test colourScaleRunsFromGreenToRed() started.
+◇ Test missingTokenNeedsLogin() started.
+◇ Test stopsAtPageCap() started.
+◇ Test tokenDueForRenewalIsRefreshedBeforeTheList() started.
+◇ Test renewalAlsoReadsTheLoginAndLegacyShapes() started.
+◇ Test refusedRenewalNeedsLogin() started.
+◇ Test unauthorizedTriggersRefreshAndOneRetry() started.
+◇ Test sendsTokenAndRestoredCookies() started.
+◇ Test detailNestedUnderCommonKeyIsUnwrapped() started.
+◇ Test followsPagesAndMergesDetailsOverListItems() started.
+◇ Test historyOrderingAndCurrentEvent() started.
+◇ Test picksTrackerPerCarrier() started.
+◇ Test trackersReportTheirCarrierAndAvailability() started.
+◇ Test supportHelpers() started.
+◇ Test limitsAndDowngrade() started.
+◇ Test annualSaving() started.
+◇ Test followsPagesOnlyWhenResponseSaysThereAreMore() started.
+◇ Test promotionComparedWithRegularPriceForTheSamePeriod() started.
+◇ Test historyFallsBackToShipmentPackages() started.
+◇ Test pagingIsCappedAtFivePages() started.
+◇ Test launchOfferRequiresExactPolishStoreKitPriceBeforeMidnightInWarsaw() started.
+◇ Test trackingShipmentWinsOverDetailAndListFields() started.
+◇ Test combinesOverlappingSummariesWithoutHidingOtherScansAtTheSameTime() started.
+◇ Test combinesIntermediateScansFromListAndShipmentDetails() started.
+◇ Test identifierAndStatusFallbacks() started.
+◇ Test badgeCountsOnlyParcelsToCollect() started.
+◇ Test searchFindsRecipient() started.
+◇ Test mergesDetailsOverListItemsAndMapsFields() started.
+◇ Test rowTextsSpeakFromSendersPointOfView() started.
+◇ Test groupingNamesSectionsForSentParcels() started.
+◇ Test listsAreSeparateAndBothAreCounted() started.
+◇ Test scopesFollowSendersActions() started.
+◇ Test authorizeURLDoubleEncodesRedirectURI() started.
+◇ Test expiryFallsBackToExpiresInThenDefault() started.
+◇ Test rejectedCodeIsNotRetried() started.
+◇ Test serverErrorIsNotMistakenForARefusal() started.
+◇ Test doorStatusIsAskedByShipmentNumber() started.
+◇ Test mapsTheLockerPermissionOnlyForWaitingLockerParcels() started.
+◇ Test callbackProblemsRejectLoginWithoutNetwork() started.
+◇ Test exchangesCodeThenSwapsRefreshTokenForAPIScope() started.
+◇ Test bookKeepsTheNewestEntries() started.
+◇ Test thirdOpeningIsTheLastOne() started.
+◇ Test reopeningSendsTheSameCommandAgain() started.
+◇ Test refusalsAreMappedFromTheResultField() started.
+◇ Test geocoderNameFallsBackToTheCarrierText() started.
+◇ Test sendsTheRealFixAndReadsTheOpenedCompartment() started.
+◇ Test foreignNameIsNotLookedUpInThePolishTable() started.
+◇ Test asksForPlacesTheTableDoesNotKnow() started.
+◇ Test missingTokenNeedsLoginBeforeAnythingIsSent() started.
+◇ Test storeRemembersPlacesOnThisDeviceOnly() started.
+◇ Test withoutLookupOnlyThePolishPartIsDrawn() started.
+◇ Test foundPlacesCompleteTheRoute() started.
+◇ Test upsTruckFollowsTheLastScanIntoTheDestinationCity() started.
+◇ Test cityScanDoesNotPutTheTruckAtANearbyPickupPoint() started.
+◇ Test opensThePageThatStartsTheSearch() started.
+◇ Test unknownNumberAndUnexpectedAnswers() started.
+◇ Test newerRecordWins() started.
+◇ Test deletionBeatsOlderEdit() started.
+◇ Test findsShipmentsInsideAWrapper() started.
+◇ Test keepDeliveredIsReadFromOlderSettings() started.
+◇ Test settingsDecodeWithMissingAndUnknownFields() started.
+◇ Test sentListIsFetchedAlongsideAndStartsWithBaseline() started.
+◇ Test editAfterDeletionResurrects() started.
+◇ Test tombstonesExpire() started.
+◇ Test manualSentParcelLandsOnSentList() started.
+◇ Test pickupCountIgnoresCurrentListAndSentParcels() started.
+◇ Test cloudRoundTrip() started.
+◇ Test settingsLastWriterWins() started.
+◇ Test scanDates() started.
+◇ Test detailShowsSendCodeOnlyBeforePosting() started.
+◇ Test unknownNumberAndRefusals() started.
+◇ Test deliveredParcel() started.
+◇ Test failingSentListKeepsIncomingAndIsRetriedQuietly() started.
+◇ Test readsThePageAnswer() started.
+◇ Test sendsSOAPEnvelope() started.
+◇ Test missedDeliveryIsDistinctFromDelayAndPickup() started.
+◇ Test earlyAssignmentsRequireAnInboundAddressDeliveryAndAnExplicitCourierField() started.
+◇ Test escapesNumberInEnvelope() started.
+◇ Test internationalParcelUsesCountryAndPostingDate() started.
+◇ Test notFoundVariants() started.
+◇ Test emptyCookieAsksNobody() started.
+◇ Test mapsHistory() started.
+◇ Test onlyExplicitDriverFieldsAreConsidered() started.
+◇ Test anonymousCookieIsNotALogin() started.
+◇ Test generatedLoginGetsPlainName() started.
+◇ Test loginPageAndCookie() started.
+◇ Test validCookieIsStoredAndNamed() started.
+◇ Test sentLimitPausesAccountWithoutLosingIncomingParcels() started.
+◇ Test faultsAndGarbageThrow() started.
+◇ Test tokensNeverReachCloudOrExport() started.
+◇ Test manualLimitPausesOnlyThatCarrierAcrossNumbers() started.
+◇ Test profilesCrudAndValidation() started.
+◇ Test carrierSiteFailureIsLogged() started.
+◇ Test cloudSyncBetweenInstalls() started.
+◇ Test carrierSiteIsLeftForTheNextOpeningWhenTheAppIsInBackground() started.
+◇ Test manualParcelLifecycle() started.
+◇ Test stateSurvivesRestart() started.
+◇ Test numbersCountersSkipHiddenParcelsUnlessAsked() started.
+◇ Test demoStore() started.
+◇ Test numbersBadgeFollowsTheSetting() started.
+◇ Test expiredSessionMarksAccountAndNotifiesOnce() started.
+◇ Test errorsBackOff() started.
+◇ Test removingAccountDropsItsParcelsAndSecrets() started.
+◇ Test parcelsCheckedOnTheCarrierSiteDoNotHoldUpTheRefresh() started.
+◇ Test recognisesPlacesWrittenWithACountry() started.
+◇ Test parcelsSurviveRestartAndNotifyAfterwards() started.
+◇ Test filtersPersistAndClear() started.
+◇ Test exportImportAndErase() started.
+◇ Test manualWithoutTrackerNeedsCarrierSite() started.
+◇ Test leavesOtherTextsAlone() started.
+◇ Test recognisesPoland() started.
+◇ Test placeFromSeparateFieldsCarriesTheCountryAbroad() started.
+◇ Test unauthorizedRefreshesOnceAndRetries() started.
+◇ Test overridesAndNotificationsLevels() started.
+◇ Test accessDeniedIsNotAnExpiredLoginOrAnEmptyList() started.
+◇ Test registersSessionOncePerSessionID() started.
+◇ Test recoveryCooldownSurvivesFreshContexts() started.
+◇ Test missingDetailsNeverTriggerSessionRecovery() started.
+◇ Test refreshBaselineThenNotifiesOnChange() started.
+◇ Test lostSessionReregistersSameIDAndRetriesOnce() started.
+◇ Test ordinaryServerErrorIsNotASessionLoss() started.
+◇ Test blockedRegistrationPreservesSessionAndRecoversOnNextSync() started.
+◇ Test registrationErrorInSuccessEnvelopeDoesNotRegisterSession() started.
+◇ Test apiCallsAreSignedWithHMAC() started.
+◇ Test firstInstallIsSilentButMenuWorks() started.
+◇ Test skippedReleasesUseNumericOrderAndOnlyTheCurrentPlatform() started.
+◇ Test sessionLostTwiceFailsAfterSingleRetry() started.
+◇ Test allSupportedLanguagesIncludeTheFirstPostLaunchUpdate() started.
+◇ Test pickupActionsAndDeadlineStayHiddenUntilUndo() started.
+◇ Test pendingIsDiscoverableWithoutCountingAsWaiting() started.
+◇ Test repeatedBuildAndDowngradeNeverShowOrResetHistory() started.
+◇ Test doesNotTreatErrorEnvelopeAsEmpty() started.
+◇ Test stillUnauthorizedAfterRefreshNeedsLogin() started.
+◇ Test orlenHandoffOnlyForAnIncomingParcelAtAnActiveLocker() started.
+◇ Test parsesHistoryTable() started.
+◇ Test httpErrors() started.
+◇ Test pageWithoutTableMeansNotFound() started.
+◇ Test noStaleAttentionOnCarPlayOrWidget() started.
+◇ Test rejectsGarbage() started.
+◇ Test distancesAreShortAndReadable() started.
+◇ Test polishFormats() started.
+◇ Test verdictsExplainWhatIsMissing() started.
+◇ Test statusFollowsNewestRecognizedDescription() started.
+◇ Test isoWithZone() started.
+◇ Test zonelessIsWarsawTime() started.
+◇ Test onlyOwnWaitingLockerParcelsWithConsentAreEligible() started.
+◇ Test compactAndEpoch() started.
+◇ Test saturdayDelivery() started.
+◇ Test businessDayArithmeticSkipsWeekendsAndHolidays() started.
+◇ Test registrationIsNotProofOfBackupEncryption() started.
+◇ Test onlyAFreshAccurateNearbyFixAllowsOpening() started.
+◇ Test accountCloudDocumentRequiresDecryptionAndKeepsThePreviousCopyOnFailure() started.
+◇ Test restoresSessionsWithoutExportingTheVault() started.
+◇ Test movableHolidays() started.
+◇ Test daylightSavingBoundary() started.
+◇ Test easterDates() started.
+◇ Test managerCheckRequiresTheFullGeneratedRecoveryKey() started.
+◇ Test asksOnlyAfterUseAndDelivery() started.
+◇ Test appleOpensTheSameFixturesAsAndroid() started.
+◇ Test walksForwardAndBack() started.
+◇ Test stepsDependOnContext() started.
+◇ Test placeReminderPreviewIsTheRealReminder() started.
+◇ Test relativeDays() started.
+◇ Test invalidOrUnboundDataDoesNotChangeLocalState() started.
+◇ Test addingNumberMidwayOpensCarriers() started.
+◇ Test agoAndRemaining() started.
+◇ Test plurals() started.
+◇ Test inpostIs24Digits() started.
+◇ Test shownOnlyOnFirstLaunch() started.
+◇ Test glsAndDHLShareElevenDigits() started.
+◇ Test dpdIs13DigitsPlusCheckCharacter() started.
+◇ Test allegroOneFormat() started.
+◇ Test cleanTrimsRemovesSeparatorsAndUppercases() started.
+◇ Test dataAnswerEndsTheWait() started.
+◇ Test twentyDigitsStartingWith00PreferPoczta() started.
+◇ Test longRequestListsAreTrimmed() started.
+◇ Test scannerRejectsLinksControlCharactersAndInvalidLengths() started.
+◇ Test pocztaUPUAndPocztexFormats() started.
+◇ Test refusalWaitsForARetry() started.
+◇ Test timeoutSaysWhatThePageDid() started.
+◇ Test onlyFramesOfTheCarrierSiteAreTrusted() started.
+◇ Test rateLimitFromPageOrTrackingResponseIsPreserved() started.
+◇ Test demoParcelWalksThroughStages() started.
+◇ Test unknownShapesGiveNoCandidates() started.
+◇ Test scannedLabelsKeepTheTrackingNumberAndLeadingZeros() started.
+◇ Test upsIs1ZPlus16Alphanumerics() started.
+◇ Test dhlPrefixes() started.
+◇ Test dhlNumericFormats() started.
+◇ Test incompleteBaselineIsNotAnAuthoritativeList() started.
+◇ Test fedexDigitLengths() started.
+◇ Test etaTexts() started.
+◇ Test candidatesAreAlwaysTrackableOrLinkable() started.
+◇ Test emptyDeltaKeepsKnownCursorWithoutMovingItForward() started.
+◇ Test expiredCursorTriggersOneFullFetch(code:) started.
+◇ Test onlyLastPageAdvancesCursorAndDeltaDoesNotStartAtPageOne() started.
+◇ Test onlySpecificDescriptionsConfirmMovement() started.
+◇ Test sentListChangesAddressWithoutReusingAnotherVersionsCursor() started.
+◇ Test scansInCarrierHistory() started.
+◇ Test noCursorGuessFromDeviceClockOrFromAnotherDirection() started.
+◇ Test invalidPagesCannotAdvanceCursor(body:) started.
+◇ Test carrierCodesHaveDifferentMeanings() started.
+◇ Test sameNumberCanReceiveParcelsForDifferentPeople() started.
+◇ Test missingNameNeverUsesPhoneEmailOrPoint() started.
+◇ Test incomingNamesFromAccountDetails() started.
+◇ Test otherErrorsDoNotTriggerFullDownload(code:) started.
+◇ Test noStatusFlappingBetweenSources() started.
+◇ Test carrierTakesOverUnderItsOwnIdentifier() started.
+◇ Test rejectedContinuationNeverRestartsTheList() started.
+◇ Test parcelWithoutCarrierAccountComesFromAllegro() started.
+◇ Test failedAllegroFetchChangesNothing() started.
+◇ Test carrierAccountWinsAndGetsTheItemName() started.
+◇ Test glsKeepsStatusesSeenBetweenOrderAndDeliveryWithoutInferringDispatch() started.
+◇ Test orderIsReplacedByItsShipment() started.
+◇ Test manualParcelIsNotDuplicated() started.
+◇ Test shortNumbersNeverMatch() started.
+◇ Test listFailuresAreReported() started.
+◇ Test finishedOrderLeavingTheListStaysInHistory() started.
+◇ Test mergesDetailsSkipsArchivedAndMarksOutgoing() started.
+◇ Test rateLimitOnDetailsStopsFurtherBatches() started.
+◇ Test fixesSavedUPSStatusBeforeShowingTheListAndHistoryOffline() started.
+◇ Test aStaleOrUnrelatedDetailCannotAttachPickupCredentials() started.
+◇ Test pickupPINSurvivesPartialDetailsButNotARedirectOrDelivery() started.
+◇ Test statusFromAnOlderShareCannotInjectControlCharacters() started.
+◇ Test recipientDetailsSupplyThePINBarcodeAndPointMissingFromTheList() started.
+◇ Test detailPathUsesEscapedInternalID() started.
+◇ Test emptyAndDuplicateListsAreHandled() started.
+◇ Test sessionLostDuringDetailsNeedsLogin() started.
+◇ Test listIsFoundUnderAnyKnownKey() started.
+◇ Test textIsReadableWithoutTheApp() started.
+◇ Test pickupDetailsKeepMatchingPointAndNeverCrossShipments() started.
+◇ Test linkRoundTripAndRecognition() started.
+◇ Test findsLinkInsidePastedMessage() started.
+◇ Test fileNameIsSafe() started.
+◇ Test apiRequestsCarryHeadersLanguageAndTimeout() started.
+◇ Test optionalFieldsMayBeMissing() started.
+◇ Test untrustedFieldsAreCleaned() started.
+◇ Test fileRoundTripKeepsEverything() started.
+◇ Test rejectsForeignDamagedAndNewer() started.
+◇ Test genericPolishRules() started.
+◇ Test storeSchedulesAndKeepsHomeOnlyOnThisDevice() started.
+◇ Test genericEnglishRules() started.
+◇ Test mutedParcelAndDisabledNumberAreSkipped() started.
+◇ Test radiusComesFromSettings() started.
+◇ Test radiusSliderSnapsToTheNearestStep() started.
+◇ Test onlyRealMovesAndRadiusChangesNeedSaving() started.
+◇ Test carrierTables() started.
+◇ Test invalidAndDuplicatePlacesDoNotConsumeSlots() started.
+◇ Test homeReminderSummarisesAllWaitingParcels() started.
+◇ Test firstPlaceIsFreeAndExtraPlacesSurviveExpiration() started.
+◇ Test nearestDeadlinesWinWhenThereAreTooManyPoints() started.
+◇ Test homeReminderNeedsAPlaceAndWaitingParcels() started.
+◇ Test settingsFromOlderVersionDecodeWithDefaults() started.
+◇ Test labelsExistForEveryStatusAndTablesLoad() started.
+◇ Test oneReminderPerPickupPoint() started.
+◇ Test mapFramesTheWholeCircleAndRefusesCoarsePlacement() started.
+◇ Test idDoesNotDependOnTheClock() started.
+◇ Test regionBudgetAndDeduplicationCoverBothTypesOfReminder() started.
+◇ Test eraseForgetsHome() started.
+◇ Test overlappingUpdatesRunOneAfterAnother() started.
+◇ Test onlyParcelsWaitingForMeCount() started.
+◇ Test bothOptionsAreOffByDefault() started.
+◇ Test deliveryMethodAndPickupPoint() started.
+◇ Test timelineIsSynthesizedFromKnownDates() started.
+◇ Test cashOnDeliveryOnlyWhenServiceIsOn() started.
+◇ Test utcFieldsWithoutZoneAreUTC() started.
+◇ Test statusSelectionRule() started.
+◇ Test httpSummaryUsesNearestRankAndCountsTransportAndServerFailures() started.
+◇ Test datesAndEstimates() started.
+◇ Test pinAndQRAreVisibleOnlyWhenCollectable() started.
+◇ Test buttonAppearsOnlyForParcelsThatCanBeOpened() started.
+◇ Test parcelWithoutConsentHasNoButton() started.
+◇ Test carrierWithoutRemoteOpeningHasNoButton() started.
+◇ Test consentSurvivesMergingTwoAccounts() started.
+◇ Test staleConsentIsNotCarriedForward() started.
+◇ Test legacyHomeKeepsItsAddressRadiusAndIdentity() started.
+◇ Test reportsAreIndependentAndRepeatedDeliveryDoesNotInflateCounts() started.
+◇ Test consentRoundTripsThroughStorage() started.
+◇ Test demoStoreNeverOffersRemoteOpening() started.
+◇ Test registryPutsThePageFirstAndKeysLast() started.
+◇ Test backupAnswersWhenThePageFails() started.
+◇ Test unavailableSourcesAreSkipped() started.
+◇ Test firstSourceWithAParcelWins() started.
+◇ Test browserInBackgroundDefersInsteadOfFailing() started.
+◇ Test fedexAsksThePolishEndpointBeforeThePage() started.
+◇ Test markingWhileWaitingForLocationBlocksAnAlreadyPresentedFlow() started.
+◇ Test onlyIncomingParcelsAtThePickupStageCanBeMarked() started.
+◇ Test rateLimitStopsFallbackEvenWhenTheBrowserIsUnavailable() started.
+◇ Test aNewShipmentDoesNotInheritThePickupMark() started.
+◇ Test aFailureIsNotMistakenForAnUnknownNumber() started.
+◇ Test lateOrlenUpdatesCannotRestorePickupAlertsBeforeConfirmation() started.
+◇ Test pickupWithoutPrivateNameKeepsPointAddressAndCode() started.
+◇ Test rateLimitAndServerErrorsAreReported() started.
+◇ Test markingOneParcelSilencesItsRemindersAndCanBeUndoneAfterRestart() started.
+◇ Test recipientAddressIsNotAPickupShop() started.
+◇ Test confirmCodeRegistersExchangesAndStoresTokens() started.
+◇ Test damagedDetailFallsBackOnlyToMatchingTextFromSameListItem() started.
+◇ Test revokedRefreshTokenStillRequiresLogin() started.
+◇ Test detailRateLimitStopsSchedulingSubsequentRequests() started.
+◇ Test doesNotRepeatRejectedTokenOrRefreshTwice(proactive:) started.
+◇ Test listRequestCarriesBodyAndMobileHeaders() started.
+◇ Test glsLogPreservesRoutesAndStatusWithoutResponseText() started.
+◇ Test refreshesSixtySecondsBeforeExpiryWithBareForm() started.
+◇ Test formEncodingMatchesRFC3986() started.
+◇ Test cachedHistoryIsRepairedWithoutReopeningADeliveredParcel() started.
+◇ Test registrationWithoutCodeIsUnexpected() started.
+◇ Test redirectLimit() started.
+◇ Test sessionCollectsCookiesAndFollowsRedirects() started.
+◇ Test redactorMasksSecrets() started.
+◇ Test deviceIDsAreRemovedBeforeMaskingNumbersAndOnReportExport() started.
+◇ Test queryItemsOfCustomSchemeURL() started.
+◇ Test glsTransportErrorDoesNotExposeURLToEitherLog() started.
+◇ Test acceptsListWrappedInObject(key:) started.
+◇ Test manualTrackingContinuesAndReportsConflictingUpdates() started.
+◇ Test setCookieSplitSurvivesExpiresComma() started.
+◇ Test mapsAlternativeFieldLocations() started.
+◇ Test fetchesDetailsForEveryParcel() started.
+◇ Test requestCodeRejectsBadPhoneAndReportsRefusals() started.
+◇ Test headersAreCaseInsensitive() started.
+◇ Test doesNotRefreshWhenTokenIsFresh() started.
+◇ Test requestCodeSendsBodylessPutForNormalizedPhone() started.
+◇ Test ambiguousRefreshFailureKeepsTheSessionAndRedactsTheBody(status:) started.
+◇ Test sessionPostBecomesGetAndDropsAuthorizationOnHostChange() started.
+◇ Test findsParcelInsideWrappedDetail(detail:) started.
+◇ Test depositAtPudoIsDispatchAndNotAProblemOrDeliveryToAPoint() started.
+◇ Test carriesRecipientForward() started.
+◇ Test courierDeliveryIsDoorAndMissingWaybillIsSkipped() started.
+◇ Test failedSentListDoesNotCountSentParcelsAsMissing() started.
+◇ Test storedModelsDecodeWithoutNewFields() started.
+◇ Test remembersOnlyConfirmedMissingDetailsOfFinishedPackages() started.
+◇ Test parcelSeenAsIncomingStaysIncoming() started.
+◇ Test mergesDetailOverListItemAndSurvivesFailingDetail() started.
+◇ Test manualSentParcelKeepsDirection() started.
+◇ Test detailListWithoutMatchingWaybillIsIgnored() started.
+◇ Test rejectedRefreshOrPersistentUnauthorizedNeedsLogin() started.
+◇ Test createdAtIsShippedAtFallback() started.
+◇ Test wrongSMSCodeIsRejectedBeforeTokenExchange() started.
+◇ Test unknownStatusFallsBackToRawCodeAndCreatedAt() started.
+◇ Test notFoundAndErrors() started.
+◇ Test pickupPointVariants() started.
+◇ Test firstSentListIsBaselineOnlyForSentParcels() started.
+◇ Test contentMatchesTheParcelList() started.
+◇ Test timelineHidesDeliveredParcelBetweenFullHours() started.
+◇ Test refreshWithoutChangesGivesIdenticalData() started.
+◇ Test emptyStates() started.
+◇ Test isAlwaysAvailable() started.
+◇ Test onlyDeliveredParcelsAreSummarisedByCount() started.
+◇ Test mapsShipXResponse() started.
+◇ Test unauthorizedListTriggersOneRefreshAndOneRetry() started.
+◇ Test keepsOnlyActiveListWithoutSecrets() started.
+◇ Test limitsTheNumberOfParcels() started.
+◇ Test timelineWithoutDataHasOneEntry() started.
+◇ Test timelineFollowsTheClockWithoutTheApp() started.
+◇ Test links() started.
+◇ Test ignoresListFiltersAndUnrelatedSettings() started.
+◇ Test routeForLockerOnly() started.
+◇ Test routeDeliveredEndsAtDestination() started.
+◇ Test detailModelFromDemo() started.
+◇ Test routeFromEventPlaces() started.
+◇ Test importDoesNotOverrideOwnAccountParcel() started.
+◇ Test sharedParcelIsNotResharedWithSomeoneElsesNumber() started.
+◇ Test sharingOwnParcelCarriesOwnNumberAndCode() started.
+◇ Test secondShareUpdatesWithoutGoingBackwards() started.
+◇ Test resolvedProblemSharesRestoredStatusInPreviewFileTextAndQR() started.
+◇ Test importWithoutPhoneUsesNeutralLabel() started.
+◇ Test recipientsOnOnePhoneAreOptionalAndSearchable() started.
+◇ Test publicTrackingKeepsCodeFromShare() started.
+◇ Test etaLabelCarriesTheDeliveryDate() started.
+◇ Test badgeIgnoresFiltersButRespectsHidden() started.
+◇ Test keepDeliveredForMinutes() started.
+◇ Test importShowsSharersNumberOnListButNotInNumbers() started.
+◇ Test keepDeliveredSetting() started.
+◇ Test concealedParcelsStayOutOfCounters() started.
+◇ Test recipientNeedsCarrierDataAndAnAttachedAccount() started.
+◇ Test defaultOrderPutsActionableFirst() started.
+◇ Test sortOrders() started.
+◇ Test internationalUPSWindowAppearsInListAndFullDeliveryDate() started.
+◇ Test deadLabelsAreAutoHidden() started.
+◇ Test profileAndCarrierFilters() started.
+◇ Test disabledProfileHidesItsParcels() started.
+◇ Test urgentDeadline() started.
+◇ Test rowTexts() started.
+◇ Test hiddenCountFollowsTheView() started.
+◇ Test search() started.
+◇ Test etaLabelMarksEstimatesAndFollowsTheirSetting() started.
+◇ Test scopes() started.
+◇ Test groupingByProfileCarrierDateStatus() started.
+◇ Test etaLabelShowsTheCarrierDateBeforeDispatchButYieldsToTheCode() started.
+◇ Test keepDeliveredOptionsAndLabels() started.
+◇ Test hiddenParcels() started.
+◇ Test customNameWins() started.
+◇ Test etaLabelCanBeTurnedOff() started.
+◇ Test confirmationStaysWithTheLocalSessionAndIsRemovedOnDisconnect() started.
+◇ Test logoutOfFailingGLSWhileRetryIsInFlight() started.
+◇ Test eachNewConnectionRequiresTheCurrentNoticeBeforeLogin() started.
+◇ Test case passing 1 argument status → 401 to rejectedDeviceNeedsLogin(status:) started.
+◇ Test case passing 1 argument status → 403 to rejectedDeviceNeedsLogin(status:) started.
+◇ Test case passing 1 argument renewal → false to rateLimitDuringDetailOrTokenRenewalStopsTheAccount(renewal:) started.
+◇ Test case passing 1 argument renewal → true to rateLimitDuringDetailOrTokenRenewalStopsTheAccount(renewal:) started.
+◇ Test case passing 1 argument hasList → false to countHintDoesNotAuthorizeAccessAndFreshMembershipWins(hasList:) started.
+◇ Test case passing 1 argument hasList → true to countHintDoesNotAuthorizeAccessAndFreshMembershipWins(hasList:) started.
+◇ Test case passing 1 argument useFallback → false to sentRateLimitStopsVersionAndCursorFallbacks(useFallback:) started.
+◇ Test case passing 1 argument useFallback → true to sentRateLimitStopsVersionAndCursorFallbacks(useFallback:) started.
+◇ Test case passing 1 argument status → 400 to rejectedRefreshNeedsLogin(status:) started.
+◇ Test case passing 1 argument status → 401 to rejectedRefreshNeedsLogin(status:) started.
+◇ Test case passing 1 argument status → 403 to rejectedRefreshNeedsLogin(status:) started.
+◇ Test case passing 1 argument proactive → false to doesNotRepeatRejectedTokenOrRefreshTwice(proactive:) started.
+◇ Test case passing 1 argument proactive → true to doesNotRepeatRejectedTokenOrRefreshTwice(proactive:) started.
+◇ Test case passing 1 argument malformedGroup → "{"groupId":"missing-orders"}" to partialPageProtectsOnlyTheAffectedAccount(_:) started.
+◇ Test case passing 1 argument malformedGroup → "{"myorders":[{}]}" to partialPageProtectsOnlyTheAffectedAccount(_:) started.
+◇ Test case passing 1 argument malformedGroup → "{"myorders":[{"id":" "}]}" to partialPageProtectsOnlyTheAffectedAccount(_:) started.
+◇ Test case passing 1 argument renewedToken → "fresh-jwt" to stillUnauthorizedAfterRenewalNeedsLogin(renewedToken:) started.
+◇ Test case passing 1 argument renewedToken → "stale-jwt" to stillUnauthorizedAfterRenewalNeedsLogin(renewedToken:) started.
+◇ Test case passing 1 argument code → 400 to expiredCursorTriggersOneFullFetch(code:) started.
+◇ Test case passing 1 argument code → 410 to expiredCursorTriggersOneFullFetch(code:) started.
+◇ Test case passing 1 argument code → 422 to expiredCursorTriggersOneFullFetch(code:) started.
+◇ Test case passing 1 argument body → "{}" to invalidPagesCannotAdvanceCursor(body:) started.
+◇ Test case passing 1 argument body → "{"parcels":null}" to invalidPagesCannotAdvanceCursor(body:) started.
+◇ Test case passing 1 argument body → "{"parcels":[{"status":"DELIVERED"}]}" to invalidPagesCannotAdvanceCursor(body:) started.
+◇ Test case passing 1 argument body → "{"parcels":[],"more":true,"updatedUntil":"next"}" to invalidPagesCannotAdvanceCursor(body:) started.
+◇ Test case passing 1 argument body → "{"parcels":[{"shipmentNumber":"A"}],"more":true}" to invalidPagesCannotAdvanceCursor(body:) started.
+◇ Test case passing 1 argument body → "{"parcels":[{"shipmentNumber":"B"}],"more":true,"updatedUntil":"same"}" to invalidPagesCannotAdvanceCursor(body:) started.
+◇ Test case passing 1 argument body → "{"parcels":[],"more":"bad"}" to invalidPagesCannotAdvanceCursor(body:) started.
+◇ Test case passing 1 argument body → "{"parcels":[],"updatedUntil":true}" to invalidPagesCannotAdvanceCursor(body:) started.
+◇ Test case passing 1 argument code → 401 to otherErrorsDoNotTriggerFullDownload(code:) started.
+◇ Test case passing 1 argument code → 403 to otherErrorsDoNotTriggerFullDownload(code:) started.
+◇ Test case passing 1 argument code → 429 to otherErrorsDoNotTriggerFullDownload(code:) started.
+◇ Test case passing 1 argument code → 500 to otherErrorsDoNotTriggerFullDownload(code:) started.
+◇ Test case passing 1 argument proactive → false to doesNotRepeatRejectedTokenOrRefreshTwice(proactive:) started.
+◇ Test case passing 1 argument proactive → true to doesNotRepeatRejectedTokenOrRefreshTwice(proactive:) started.
+◇ Test case passing 1 argument key → "packages" to acceptsListWrappedInObject(key:) started.
+◇ Test case passing 1 argument key → "parcelList" to acceptsListWrappedInObject(key:) started.
+◇ Test case passing 1 argument key → "shipments" to acceptsListWrappedInObject(key:) started.
+◇ Test case passing 1 argument status → 400 to ambiguousRefreshFailureKeepsTheSessionAndRedactsTheBody(status:) started.
+◇ Test case passing 1 argument status → 401 to ambiguousRefreshFailureKeepsTheSessionAndRedactsTheBody(status:) started.
+◇ Test case passing 1 argument status → 503 to ambiguousRefreshFailureKeepsTheSessionAndRedactsTheBody(status:) started.
+◇ Test case passing 1 argument detail → "{"package":{"waybill":"111","main_status":{"status":"DELIVERED"}}}" to findsParcelInsideWrappedDetail(detail:) started.
+◇ Test case passing 1 argument status → 403 to ambiguousRefreshFailureKeepsTheSessionAndRedactsTheBody(status:) started.
+◇ Test case passing 1 argument detail → "{"data":[{"waybill":"999","main_status":{"status":"SENT"}},{"waybill":"111","main_status":{"status":"DELIVERED"}}]}" to findsParcelInsideWrappedDetail(detail:) started.
+◇ Test case passing 1 argument detail → "[{"waybill":"999","main_status":{"status":"SENT"}},{"waybill":"111","main_status":{"status":"DELIVERED"}}]" to findsParcelInsideWrappedDetail(detail:) started.
+◇ Test everyCarrierHasShortUniqueCode() started.
+✔ Test noContactForPickupOrClosedDeliveries() passed after 0.748 seconds.
+✔ Test warsawCutoffSkipsHolidaysEvenWhenAbroad() passed after 0.748 seconds.
+✔ Test courierLinksContainOnlyTheConfirmedCurrentNumber() passed after 0.749 seconds.
+✔ Test outForDeliveryIsTodayUntilEvening() passed after 0.748 seconds.
+✔ Test detailsHideClosedOrUnrelatedCourierContacts() passed after 0.749 seconds.
+✔ Test sameDayMissedAttemptCanRetainTheContactButCannotLeakItAcrossRounds() passed after 0.748 seconds.
+✔ Test carrierWindowHasTime() passed after 0.748 seconds.
+✔ Test detailsShowAnAssignedCourierBeforeOfferingCalls() passed after 0.749 seconds.
+✔ Test confirmedWeekendServiceWins() passed after 0.749 seconds.
+✔ Test inTransitUsesTypicalDays() passed after 0.748 seconds.
+✔ Test carrierDateWins() passed after 0.748 seconds.
+✔ Test actionableNotificationsRespectPreferencesAndHideNumbers() passed after 0.749 seconds.
+✔ Test strictTelephoneNumbersOnly() passed after 0.749 seconds.
+✔ Test confirmedPickupWithoutHistoryDoesNotShiftLateFedExShipment() passed after 0.748 seconds.
+✔ Test unreadablePageReportsCountsWithoutAccountDetails() passed after 0.749 seconds.
+✔ Test unconfirmedLateHandoffMovesEveryDomesticCarrierByOneWorkingDay() passed after 0.749 seconds.
+✔ Test deadLabel() passed after 0.749 seconds.
+✔ Test cookieCleaning() passed after 0.749 seconds.
+✔ Test collectionAndDeliveryHaveSeparateWeekendCalendars() passed after 0.749 seconds.
+✔ Test expiredSessionNeedsLogin() passed after 0.749 seconds.
+✔ Test carrierGuessing() passed after 0.751 seconds.
+✔ Test foreignHandoffDoesNotUsePolishPostingHours() passed after 0.751 seconds.
+✔ Test noEstimateForFinishedOrWaitingParcels() passed after 0.752 seconds.
+✔ Test laterRealScansCorrectTheDispatchDay() passed after 0.753 seconds.
+✔ Test pocztexStandardAndOversizedUsePostalPointCutoff() passed after 0.752 seconds.
+✔ Test botChallengeIsNotALogout() passed after 0.753 seconds.
+✔ Test upsIntakeAbroadIsNotAnEstimateForDomesticTransit() passed after 0.754 seconds.
+✔ Test removingOneSourceRequiresANameFromTheRemainingAccount() passed after 0.758 seconds.
+✔ Test preservesNameOnRefreshOfSameAccountOnly() passed after 0.758 seconds.
+✔ Test staleCarrierDateFallsBackToEstimate() passed after 0.758 seconds.
+✔ Test estimatedBarDoesNotMarkParcelExpiredOrOverrideKnownTime() passed after 0.759 seconds.
+✔ Test dailyAndHourlyBarsRespectTheClockChange() passed after 0.759 seconds.
+✔ Test tokenValidForMoreThanAMinuteIsNotRefreshed() passed after 0.759 seconds.
+✔ Test hoursAreElapsedEvenAcrossTheSwitchToSummerTime() passed after 0.759 seconds.
+✔ Test remindersDoNotMoveTheDeadlineAndRedirectionStartsNewPeriod() passed after 0.759 seconds.
+✔ Test estimateUsesTheSameBarInTheListAndDetails() passed after 0.759 seconds.
+✔ Test noGuessWithoutAValidScanOrKnownService() passed after 0.759 seconds.
+✔ Test calendarAndWorkingDaysStartAfterThePickupScan() passed after 0.759 seconds.
+✔ Test canBeSwitchedOffSeparately() passed after 0.759 seconds.
+✔ Test pickupCodeNeverLeaksIntoSentNotifications() passed after 0.759 seconds.
+✔ Test titlesAndBodiesAreForTheSender() passed after 0.759 seconds.
+✔ Test onlyConfirmedZeroWithNoShipmentsCanReturnAnEmptyPartialPage() passed after 0.759 seconds.
+✔ Test noPickupRemindersForSentParcels() passed after 0.759 seconds.
+✔ Test secondaryRequestCannotLogOutAnExplicitlyRegisteredAccountOrFollowRedirects() passed after 0.759 seconds.
+✔ Test partialShipmentsKeepCodesAndDoNotReopenDeliveredParcels() passed after 0.759 seconds.
+✔ Test anonymousHTTP200IsAnExpiredSessionEvenWithAnEmptyArray() passed after 0.759 seconds.
+✔ Test malformedDataDoesNotLeakAndRateLimitingStopsRequests() passed after 0.759 seconds.
+✔ Test rateLimitIsReported() passed after 0.759 seconds.
+✔ Test activeShipmentsRecoverARegisteredPageWithNoOrderGroups() passed after 0.759 seconds.
+✔ Test wrongCodeIsRejectedAndLeavesAccountInactive() passed after 0.759 seconds.
+✔ Test requestCodeReusesExistingDeviceID() passed after 0.759 seconds.
+✔ Test missingDeviceIDNeedsLoginWithoutCallingTheServer() passed after 0.759 seconds.
+✔ Test sentParcelShowsDepositCodeOnlyBeforePosting() passed after 0.759 seconds.
+✔ Test confirmCodeNeedsRequestedCodeFirst() passed after 0.759 seconds.
+✔ Test mapsFallbackFields() passed after 0.759 seconds.
+✔ Test tokenValidForMoreThanAMinuteIsNotRefreshed() passed after 0.760 seconds.
+✔ Test confirmCodePatchesCustomerAndMarksActivation() passed after 0.760 seconds.
+✔ Test missCounterResetsWhenSeenAgain() passed after 0.764 seconds.
+✔ Test rawStatusChangeCountsAsChange() passed after 0.764 seconds.
+✔ Test errorsReadAsPolishSentences() passed after 0.764 seconds.
+✔ Test baselineAddsWithoutChanges() passed after 0.764 seconds.
+✔ Test openingAlwaysCarriesItsOwnShipment() passed after 0.765 seconds.
+✔ Test carriesForwardFieldsTheCarrierDrops() passed after 0.765 seconds.
+✔ Test dpdHomeAddressReplacesPersonalPickupMarkerFromOlderVersions() passed after 0.764 seconds.
+✔ Test distanceIsMeasuredInMeters() passed after 0.765 seconds.
+✔ Test compartmentDescribesItsPosition() passed after 0.765 seconds.
+✔ Test manualParcels() passed after 0.764 seconds.
+✔ Test newParcelAndStatusChange() passed after 0.764 seconds.
+✔ Test inpostLogOverridesTheCutoffWhenCourierActuallyComesLater() passed after 0.771 seconds.
+✔ Test inpostUsesDispatchZoneNotDestinationAndAcceptsTheCutoffItself() passed after 0.771 seconds.
+✔ Test parcelDisappearsAfterTwoMisses() passed after 0.764 seconds.
+✔ Test glsDoesNotRestoreReplacedScansOrMixReusedNumbers() passed after 0.764 seconds.
+✔ Test sameParcelFromTwoAccountsIsOneRecord() passed after 0.765 seconds.
+✔ Test pruneRemovesOldFinishedParcels() passed after 0.764 seconds.
+✔ Test failedFetchChangesNothing() passed after 0.764 seconds.
+✔ Test noContentMeansNotFound() passed after 0.765 seconds.
+✔ Test toleratesCapitalizedFieldNames() passed after 0.764 seconds.
+✔ Test pickupCodeOnlyWhenEnabled() passed after 0.764 seconds.
+✔ Test originZoneSurvivesPartialRefreshAndCanBeCorrected() passed after 0.764 seconds.
+✔ Test mapsDomesticHistory() passed after 0.765 seconds.
+✔ Test levels() passed after 0.764 seconds.
+✔ Test readyForPickupContent() passed after 0.764 seconds.
+✔ Test disabledProfileIsSilent() passed after 0.764 seconds.
+✔ Test identifierIsStablePerEvent() passed after 0.764 seconds.
+✔ Test noFallbackToPersonalOrDeliveryAddresses() passed after 0.764 seconds.
+✔ Test policyPrecedence() passed after 0.765 seconds.
+✔ Test legacySnapshotHasNoDispatchPostcode() passed after 0.765 seconds.
+✔ Test onlyPickupNotificationsGoToTheCar() passed after 0.765 seconds.
+✔ Test callbackMatchesRedirectPrefix() passed after 0.765 seconds.
+✔ Test bothDirectionsUseOnlyTheDropOffPointForDispatch() passed after 0.765 seconds.
+✔ Test exchangesCodeForTokens() passed after 0.765 seconds.
+✔ Test pickupReminders() passed after 0.765 seconds.
+✔ Test rejectedCodeIsLoginRejected() passed after 0.765 seconds.
+✔ Test legacySharedRecordWaitsForEvidenceOfEachRole() passed after 0.765 seconds.
+✔ Test keepingSharedNeverRegressesAndKeepsCode() passed after 0.765 seconds.
+✔ Test callbackProblemsRejectLoginWithoutNetwork() passed after 0.765 seconds.
+✔ Test tokenEndpointFailuresAreNotLoginRejections() passed after 0.765 seconds.
+✔ Test rejectionWithoutJSONNamesHTTPStatus() passed after 0.765 seconds.
+✔ Test carrierIsPocztex() passed after 0.764 seconds.
+✔ Test senderCannotSupplyPickupCodesEvenWithMoreEvents() passed after 0.765 seconds.
+✔ Test authURLHasNoPKCEAndSixteenHexState() passed after 0.765 seconds.
+✔ Test pickupPointAddressLine() passed after 0.764 seconds.
+✔ Test bothDirectionsOnOneAccountRemainLinkedOnPartialResponses() passed after 0.765 seconds.
+✔ Test countOnlyFullListsForThatAccountAndRemoveReceiverDataWhenDetached() passed after 0.765 seconds.
+✔ Test trackingPageURLs() passed after 0.765 seconds.
+✔ Test phoneNormalization() passed after 0.765 seconds.
+✔ Test callsWithoutASessionNeverReachTheNetwork() passed after 0.764 seconds.
+✔ Test parcelIdentityAndFinalize() passed after 0.766 seconds.
+✔ Test offlineTokenHasNoRefreshDeadline() passed after 0.765 seconds.
+✔ Test reopenKeepsTheSessionAndRefreshesTheWindows() passed after 0.765 seconds.
+✔ Test nothingIsSentWhenTheParcelCannotBeCollected() passed after 0.765 seconds.
+✔ Test sessionExpiryShortensTheCloseWindow() passed after 0.765 seconds.
+✔ Test failedSessionEndDoesNotUndoTheCollection() passed after 0.766 seconds.
+✔ Test doorCheckThatFailsIsReportedAndEndsNothing() passed after 0.765 seconds.
+✔ Test doorStatusAsksForTheAwaitedStateAndMapsTheAnswer() passed after 0.765 seconds.
+✔ Test refusalFromInPostIsNotRetriedOnTheOlderAddress() passed after 0.765 seconds.
+✔ Test errorCodesBecomeReadableRefusals() passed after 0.765 seconds.
+✔ Test parcelGoneFromTheAccountIsNotAvailable() passed after 0.765 seconds.
+✔ Test validatesWithTheRealFixAndOpensTheCompartment() passed after 0.765 seconds.
+✔ Test fallsBackToTheListAndToTheOlderValidateAddress() passed after 0.765 seconds.
+✔ Test closedCompartmentOnlyEndsTheSession() passed after 0.765 seconds.
+✔ Test failedOpenReleasesTheSession() passed after 0.765 seconds.
+✔ Test wholeCollectionNeverLeavesTheDocumentedAddresses() passed after 0.765 seconds.
+✔ Test rateLimitAndPlainHTTPErrorsKeepTheirMeaning() passed after 0.765 seconds.
+✔ Test shorterGLSHistoryPreservesScansInParcelDetailsAcrossRefreshes() passed after 0.770 seconds.
+✔ Test distance() passed after 0.764 seconds.
+✔ Test mapsTheCollectFlagOnlyForParcelsWithACode() passed after 0.765 seconds.
+✔ Test resolvesHubInsideDescription() passed after 0.764 seconds.
+✔ Test prefersLongestName() passed after 0.764 seconds.
+✔ Test missingTimingsFallBackToDefaults() passed after 0.764 seconds.
+✔ Test compartmentThatIsNotClosedLeavesTheSessionAlone() passed after 0.765 seconds.
+✔ Test unknownPlace() passed after 0.764 seconds.
+✔ Test resolvesPlainCity() passed after 0.764 seconds.
+✔ Test detailsAndNotificationsShowCountWithoutDisclosingCodes() passed after 0.765 seconds.
+✔ Test separatesAccountsLocationsAndCollectedParcels() passed after 0.765 seconds.
+✔ Test conflictingReportsDoNotAssignOneParcelToTwoLockers() passed after 0.765 seconds.
+✔ Test hmacRFC4231() passed after 0.764 seconds.
+✔ Test joinsOnlyConfirmedMembersWithinVisibleRows() passed after 0.764 seconds.
+✔ Test completeLargerSetRequiresMatchingNumbers() passed after 0.764 seconds.
+✔ Test oneSidedMembershipRequiresTheRightLockerAndReceivingAccounts() passed after 0.765 seconds.
+✔ Test randomHelpers() passed after 0.764 seconds.
+✔ Test pkceRFC7636Vector() passed after 0.764 seconds.
+✔ Test base64URLRoundTrip() passed after 0.764 seconds.
+✔ Test sha256KnownVectors() passed after 0.764 seconds.
+✔ Test jwtClaims() passed after 0.764 seconds.
+✔ Test unauthorizedAnswerMeansEndpointExists() passed after 0.763 seconds.
+✔ Test onlyFilterLimitsCarriers() passed after 0.763 seconds.
+✔ Test missingEndpointIsReportedAsFailure() passed after 0.763 seconds.
+✔ Test oneSidedMembershipGroupsTheExactPairAfterIncrementalRefresh() passed after 0.765 seconds.
+✔ Test checkIdentifiersAreUnique() passed after 0.764 seconds.
+✔ Test canonicalPostingCode() passed after 0.762 seconds.
+✔ Test outcomes() passed after 0.762 seconds.
+✔ Test pointPostingHourByZone() passed after 0.762 seconds.
+✔ Test locksAfterDelayAndImmediately() passed after 0.762 seconds.
+✔ Test noHourForMissingOrUnlistedCodes() passed after 0.762 seconds.
+✔ Test lockedAtLaunchOnlyWhenEnabled() passed after 0.762 seconds.
+✔ Test unlockThenShortAbsenceStaysUnlocked() passed after 0.762 seconds.
+✔ Test usesEventLogCitiesWithoutDescriptionsOnTheSentList() passed after 0.762 seconds.
+✔ Test probesNeverCallSMSEndpoints() passed after 0.764 seconds.
+✔ Test systemPromptDoesNotRelock() passed after 0.762 seconds.
+✔ Test labels() passed after 0.762 seconds.
+✔ Test disablingClearsEverything() passed after 0.762 seconds.
+✔ Test randomLoginUsesDistinctStateAndNonce() passed after 0.762 seconds.
+✔ Test onlyReadyIncomingLockersHaveCompartmentMembership() passed after 0.762 seconds.
+✔ Test authorizeURLCarriesExactParametersAndPKCE() passed after 0.762 seconds.
+✔ Test loginIsRejectedOnStateMismatchOrTokenRefusal() passed after 0.762 seconds.
+✔ Test sentRateLimitStopsVersionAndCursorFallbacks(useFallback:) with 2 test cases passed after 0.762 seconds.
+✔ Test doesNotRefreshWhenTokenIsFresh() passed after 0.762 seconds.
+✔ Test mapsReceivedRouteFromDropOffAndMatchingStatusScans() passed after 0.762 seconds.
+✔ Test exchangeKeepsExistingDeviceIDAndUsesDefaultLifetime() passed after 0.762 seconds.
+✔ Test acceptsBareArrayAndStopsWithoutCursor() passed after 0.762 seconds.
+✔ Test mapsCourierParcelFromEventLogAndKeepsSharedParcels() passed after 0.762 seconds.
+✔ Test rateLimitAndServerErrorsAreReported() passed after 0.762 seconds.
+✔ Test staffedPickupPointIsNotALocker() passed after 0.762 seconds.
+✔ Test mapsLockerParcelWithPickupDetails() passed after 0.762 seconds.
+✔ Test neverBorrowsCitiesFromTheSenderOrAmbiguousScans() passed after 0.762 seconds.
+✔ Test parcelListsRequestTheCurrentAppLanguage() passed after 0.762 seconds.
+✔ Test recognisesOutgoingDirection() passed after 0.762 seconds.
+✔ Test identifierFallbacks() passed after 0.762 seconds.
+✔ Test exchangesCodeForTokensAndReturnsPhone() passed after 0.762 seconds.
+✔ Test pickupLocationStringOrObject() passed after 0.762 seconds.
+✔ Test mapsSizesAndFallsBackToStatusGroup() passed after 0.762 seconds.
+✔ Test barcodeMustMatchTheActiveRecipientPIN() passed after 0.763 seconds.
+✔ Test historyIsNewestFirst() passed after 0.762 seconds.
+✔ Test cashOnDeliveryFromAmountOrPaymentAmount() passed after 0.762 seconds.
+✔ Test senderDatesAndArchiveFlag() passed after 0.762 seconds.
+✔ Test pickupDateIsDeadlineOnlyWhileWaiting() passed after 0.762 seconds.
+✔ Test pointIDIsNeitherAnAddressNorAPickupCode() passed after 0.762 seconds.
+✔ Test stopsAfterTwentyPages() passed after 0.762 seconds.
+✔ Test followsCursorAndKeepsLastVersionOfEachParcel() passed after 0.762 seconds.
+✔ Test firstRecognisedCandidateDecidesStatus() passed after 0.762 seconds.
+✔ Test onlyExplicitReadyRecipientPINs() passed after 0.762 seconds.
+✔ Test notFoundAndRejections() passed after 0.761 seconds.
+✔ Test statusFallbacks() passed after 0.762 seconds.
+✔ Test availabilityFollowsKey() passed after 0.761 seconds.
+✔ Test altchaSolvesChallenge() passed after 0.769 seconds.
+✔ Test statusCodeMapping() passed after 0.761 seconds.
+✔ Test directionsHaveTitles() passed after 0.761 seconds.
+✔ Test inpostReportsFailureWhenNoSentListAnswers() passed after 0.761 seconds.
+✔ Test estimatedDeliveryAsObjectAndStatusOnlyShipment() passed after 0.761 seconds.
+✔ Test resizingTheMapKeepsTheChosenPlace() passed after 0.761 seconds.
+✔ Test inpostFallsBackToNewerListWhenOlderIsGone() passed after 0.761 seconds.
+✔ Test tableCodeWinsOverLabel() passed after 0.761 seconds.
+✔ Test directionIsBackwardCompatibleInStoredParcels() passed after 0.761 seconds.
+✔ Test mapsShipment() passed after 0.762 seconds.
+✔ Test resizingResetsTheCorrectionBudget() passed after 0.761 seconds.
+✔ Test notFoundAndErrors() passed after 0.761 seconds.
+✔ Test followsTheMapWhileNothingIsHeld() passed after 0.761 seconds.
+✔ Test userPanReleasesThePlace() passed after 0.761 seconds.
+✔ Test unwrapsJSONP() passed after 0.761 seconds.
+✔ Test keyboardDoesNotMoveTheChosenPlace() passed after 0.761 seconds.
+✔ Test panIsNoticedEvenWhenTheMapDoesNotReportIt() passed after 0.761 seconds.
+✔ Test givesUpAfterAFewCorrectionsAndKeepsPinAndCircleTogether() passed after 0.761 seconds.
+✔ Test inpostIncomingParcelsStayIncoming() passed after 0.762 seconds.
+✔ Test pickedAddressStaysWhileTheMapTravelsToIt() passed after 0.761 seconds.
+✔ Test grabbingTheMapMidFlightReleasesThePlace() passed after 0.761 seconds.
+✔ Test toleranceFollowsTheZoom() passed after 0.761 seconds.
+✔ Test mapThatStoppedBesideThePlaceIsMovedUnderThePin() passed after 0.761 seconds.
+✔ Test hidingTheKeyboardKeepsTheFreshlyPickedAddress() passed after 0.761 seconds.
+✔ Test inpostReadsSentListAndMapsRecipientAndSendCode() passed after 0.762 seconds.
+✔ Test availabilityFollowsKeys() passed after 0.761 seconds.
+✔ Test serializesNullsAndSortsKeys() passed after 0.761 seconds.
+✔ Test mergeOverlaysNonNull() passed after 0.761 seconds.
+✔ Test altchaChallengeIsSolved() passed after 0.770 seconds.
+✔ Test mapsJSONPHistory() passed after 0.762 seconds.
+✔ Test mapsInTransit() passed after 0.761 seconds.
+✔ Test requestsTokenThenTrack() passed after 0.761 seconds.
+✔ Test parsesTypesDistinctly() passed after 0.761 seconds.
+✔ Test rejectedCredentialsAndErrors() passed after 0.761 seconds.
+✔ Test notFoundVariants() passed after 0.761 seconds.
+✔ Test statusFromMilestonesAndWording() passed after 0.761 seconds.
+✔ Test pathsAndFallbacks() passed after 0.761 seconds.
+✔ Test refinesTheCoarseStatusType() passed after 0.761 seconds.
+✔ Test dayAndMonthOrderComesFromTheData() passed after 0.761 seconds.
+✔ Test mapsExceptionAndDeliveredDates() passed after 0.761 seconds.
+✔ Test findsDetailsOutsideTheUsualPlace() passed after 0.761 seconds.
+✔ Test accessPointDeliveryWaitsForTheRecipient() passed after 0.761 seconds.
+✔ Test readsAPolishPage() passed after 0.761 seconds.
+✔ Test newDelayOrSpecificAlertTakesPrecedenceOverTransitScan() passed after 0.761 seconds.
+✔ Test dateHelpers() passed after 0.761 seconds.
+✔ Test invalidWindowKeepsOnlyDateAndIgnoresInvalidCMSDate() passed after 0.761 seconds.
+✔ Test readsInternationalScheduleWithoutFullDate() passed after 0.761 seconds.
+✔ Test newestTransitScanConfirmsCustomsClearanceDespiteExceptionType() passed after 0.761 seconds.
+✔ Test unknownNumberAndRefusals() passed after 0.761 seconds.
+✔ Test upsDoubleEscapedSummaryAndPlacesArePlainText() passed after 0.761 seconds.
+✔ Test outlineShowsFieldNamesWithoutValues() passed after 0.761 seconds.
+✔ Test opensThePublicPageAndWaitsForItsStatusRequest() passed after 0.761 seconds.
+✔ Test statusFallsBackToDescriptionWhenTypeIsUnknown() passed after 0.761 seconds.
+✔ Test notFoundVariants() passed after 0.761 seconds.
+✔ Test rescheduledDateOverridesEarlierScheduleAndUsesSummerTime() passed after 0.761 seconds.
+✔ Test readsAnAmericanPage() passed after 0.761 seconds.
+✔ Test explicitCustomsClearanceCorrectsGenericExceptionInAPI() passed after 0.761 seconds.
+✔ Test readsUSWindowInDestinationTimeAndRollsOverYear() passed after 0.761 seconds.
+✔ Test rejectedCredentialsAndServerErrors() passed after 0.760 seconds.
+✔ Test mapsOutForDelivery() passed after 0.761 seconds.
+✔ Test availabilityFollowsKeys() passed after 0.761 seconds.
+✔ Test upsDoubleEscapedDescriptionsAndPlacesInAPI() passed after 0.760 seconds.
+✔ Test requestsTokenThenDetails() passed after 0.761 seconds.
+✔ Test endOfDayDoesNotStartDeliveryWindowAtMidnight() passed after 0.761 seconds.
+✔ Test mapsDeliveredWithActualDeliveryDate() passed after 0.761 seconds.
+✔ Test expiryComesFromTheTokenOrTheResponse() passed after 0.759 seconds.
+✔ Test unsolvableChallengeStopsBeforeSendingAnything() passed after 0.760 seconds.
+✔ Test wrongCodeIsRejectedWithServerMessage() passed after 0.760 seconds.
+✔ Test loginNotFoundNeverExposesServerExceptionOrRetriesTheSMS() passed after 0.760 seconds.
+✔ Test accountSetupIsLeftToTheUserWithoutRequestingAnSMS() passed after 0.760 seconds.
+✔ Test accountCheckMustSucceedBeforeRequestingAnSMS() passed after 0.760 seconds.
+✔ Test responseWithoutTokenIsRejected() passed after 0.760 seconds.
+✔ Test requestCodeSolvesFreshChallengeAndPersistsCookies() passed after 0.760 seconds.
+✔ Test invalidPhoneNumberNeverReachesTheNetwork() passed after 0.760 seconds.
+✔ Test tokenIsReadFromAllKnownShapes() passed after 0.760 seconds.
+✔ Test earlyRenewalIsPlannedAtEightyPercentOfTheLifetime() passed after 0.760 seconds.
+✔ Test tokenizesTagsAttributesAndText() passed after 0.759 seconds.
+✔ Test decodesBasicNumericAndPolishEntities() passed after 0.759 seconds.
+✔ Test xmlTreeIgnoresPrefixesAndReadsNil() passed after 0.760 seconds.
+✔ Test linksWithAddressOnly() passed after 0.759 seconds.
+✔ Test tableRowsWithoutTbodyAndWithNestedMarkup() passed after 0.759 seconds.
+✔ Test skipsScriptsCommentsAndDeclarations() passed after 0.760 seconds.
+✔ Test linksWithCoordinates() passed after 0.759 seconds.
+✔ Test carPlayUsesTheChosenAppOnlyWhenItRunsInTheCar() passed after 0.760 seconds.
+✔ Test everyAuthCallGetsItsOwnChallenge() passed after 0.761 seconds.
+✔ Test destinationNeedsCoordinatesOrAddress() passed after 0.759 seconds.
+✔ Test settingIsStoredAndDefaultsToAsking() passed after 0.759 seconds.
+✔ Test everyAppHasItsOwnSchemeAndName() passed after 0.759 seconds.
+✔ Test settingListsInstalledAppsAndKeepsTheSavedOne() passed after 0.759 seconds.
+✔ Test skipsAppsThatCannotTakeTheDestination() passed after 0.759 seconds.
+✔ Test unknownOrBrokenStartFallsBackToTheTypicalWindow() passed after 0.759 seconds.
+✔ Test asksOnlyWhenThereIsAChoice() passed after 0.759 seconds.
+✔ Test barShrinksFromFullToEmpty() passed after 0.759 seconds.
+✔ Test withoutStoredDateTheWindowStartsAtTheFirstReadyEvent() passed after 0.759 seconds.
+✔ Test windowStartsWhenTheParcelWasStored() passed after 0.759 seconds.
+✔ Test detailCarriesTheSameCountdown() passed after 0.759 seconds.
+✔ Test onlyParcelsWaitingForTheUserGetTheBar() passed after 0.759 seconds.
+✔ Test rateLimitedEarlyRefreshStopsBeforeTheListAndPreservesLogin() passed after 0.759 seconds.
+✔ Test listRowCarriesTheCountdown() passed after 0.759 seconds.
+✔ Test colourChangesInTheLastDayAndAfterTheDeadline() passed after 0.759 seconds.
+✔ Test tokenNotDueIsLeftAlone() passed after 0.759 seconds.
+✔ Test missingTokenNeedsLogin() passed after 0.759 seconds.
+✔ Test colourScaleRunsFromGreenToRed() passed after 0.759 seconds.
+✔ Test refusedEarlyRefreshKeepsTheCurrentToken() passed after 0.759 seconds.
+✔ Test tokenDueForRenewalIsRefreshedBeforeTheList() passed after 0.759 seconds.
+✔ Test detailNestedUnderCommonKeyIsUnwrapped() passed after 0.759 seconds.
+✔ Test sendsTokenAndRestoredCookies() passed after 0.759 seconds.
+✔ Test picksTrackerPerCarrier() passed after 0.759 seconds.
+✔ Test trackersReportTheirCarrierAndAvailability() passed after 0.759 seconds.
+✔ Test historyOrderingAndCurrentEvent() passed after 0.759 seconds.
+✔ Test supportHelpers() passed after 0.759 seconds.
+✔ Test historyFallsBackToShipmentPackages() passed after 0.759 seconds.
+✔ Test trackingShipmentWinsOverDetailAndListFields() passed after 0.759 seconds.
+✔ Test combinesOverlappingSummariesWithoutHidingOtherScansAtTheSameTime() passed after 0.759 seconds.
+✔ Test publicInitGeneratesUniqueTransactionIDs() passed after 0.766 seconds.
+✔ Test identifierAndStatusFallbacks() passed after 0.759 seconds.
+✔ Test badgeCountsOnlyParcelsToCollect() passed after 0.759 seconds.
+✔ Test searchFindsRecipient() passed after 0.759 seconds.
+✔ Test rowTextsSpeakFromSendersPointOfView() passed after 0.760 seconds.
+✔ Test groupingNamesSectionsForSentParcels() passed after 0.760 seconds.
+✔ Test authorizeURLDoubleEncodesRedirectURI() passed after 0.760 seconds.
+✔ Test scopesFollowSendersActions() passed after 0.760 seconds.
+✔ Test expiryFallsBackToExpiresInThenDefault() passed after 0.760 seconds.
+✔ Test serverErrorIsNotMistakenForARefusal() passed after 0.760 seconds.
+✔ Test rejectedCodeIsNotRetried() passed after 0.760 seconds.
+✔ Test listsAreSeparateAndBothAreCounted() passed after 0.760 seconds.
+✔ Test mapsTheLockerPermissionOnlyForWaitingLockerParcels() passed after 0.760 seconds.
+✔ Test callbackProblemsRejectLoginWithoutNetwork() passed after 0.760 seconds.
+✔ Test doorStatusIsAskedByShipmentNumber() passed after 0.761 seconds.
+✔ Test thirdOpeningIsTheLastOne() passed after 0.760 seconds.
+✔ Test reopeningSendsTheSameCommandAgain() passed after 0.761 seconds.
+✔ Test exchangesCodeThenSwapsRefreshTokenForAPIScope() passed after 0.761 seconds.
+✔ Test refusalsAreMappedFromTheResultField() passed after 0.761 seconds.
+✔ Test sendsTheRealFixAndReadsTheOpenedCompartment() passed after 0.760 seconds.
+✔ Test asksForPlacesTheTableDoesNotKnow() passed after 0.761 seconds.
+✔ Test foreignNameIsNotLookedUpInThePolishTable() passed after 0.761 seconds.
+✔ Test missingTokenNeedsLoginBeforeAnythingIsSent() passed after 0.761 seconds.
+✔ Test geocoderNameFallsBackToTheCarrierText() passed after 0.761 seconds.
+✔ Test withoutLookupOnlyThePolishPartIsDrawn() passed after 0.761 seconds.
+✔ Test cityScanDoesNotPutTheTruckAtANearbyPickupPoint() passed after 0.761 seconds.
+✔ Test upsTruckFollowsTheLastScanIntoTheDestinationCity() passed after 0.761 seconds.
+✔ Test foundPlacesCompleteTheRoute() passed after 0.761 seconds.
+✔ Test newerRecordWins() passed after 0.761 seconds.
+✔ Test deletionBeatsOlderEdit() passed after 0.761 seconds.
+✔ Test unknownNumberAndUnexpectedAnswers() passed after 0.761 seconds.
+✔ Test keepDeliveredIsReadFromOlderSettings() passed after 0.761 seconds.
+✔ Test settingsDecodeWithMissingAndUnknownFields() passed after 0.761 seconds.
+✔ Test editAfterDeletionResurrects() passed after 0.761 seconds.
+✔ Test tombstonesExpire() passed after 0.761 seconds.
+✔ Test cloudRoundTrip() passed after 0.760 seconds.
+✔ Test settingsLastWriterWins() passed after 0.761 seconds.
+✔ Test unknownNumberAndRefusals() passed after 0.760 seconds.
+✔ Test scanDates() passed after 0.760 seconds.
+✔ Test deliveredParcel() passed after 0.760 seconds.
+✔ Test findsShipmentsInsideAWrapper() passed after 0.762 seconds.
+✔ Test opensThePageThatStartsTheSearch() passed after 0.762 seconds.
+✔ Test missedDeliveryIsDistinctFromDelayAndPickup() passed after 0.760 seconds.
+✔ Test earlyAssignmentsRequireAnInboundAddressDeliveryAndAnExplicitCourierField() passed after 0.760 seconds.
+✔ Test escapesNumberInEnvelope() passed after 0.760 seconds.
+✔ Test readsThePageAnswer() passed after 0.760 seconds.
+✔ Test internationalParcelUsesCountryAndPostingDate() passed after 0.760 seconds.
+✔ Test sendsSOAPEnvelope() passed after 0.761 seconds.
+✔ Test emptyCookieAsksNobody() passed after 0.760 seconds.
+✔ Test onlyExplicitDriverFieldsAreConsidered() passed after 0.760 seconds.
+✔ Test anonymousCookieIsNotALogin() passed after 0.760 seconds.
+✔ Test generatedLoginGetsPlainName() passed after 0.760 seconds.
+✔ Test loginPageAndCookie() passed after 0.760 seconds.
+✔ Test validCookieIsStoredAndNamed() passed after 0.760 seconds.
+✔ Test mapsHistory() passed after 0.761 seconds.
+✔ Test recognisesPlacesWrittenWithACountry() passed after 0.759 seconds.
+✔ Test faultsAndGarbageThrow() passed after 0.761 seconds.
+✔ Test leavesOtherTextsAlone() passed after 0.758 seconds.
+✔ Test recognisesPoland() passed after 0.759 seconds.
+✔ Test placeFromSeparateFieldsCarriesTheCountryAbroad() passed after 0.759 seconds.
+✔ Test ordinaryServerErrorIsNotASessionLoss() passed after 0.759 seconds.
+✔ Test apiCallsAreSignedWithHMAC() passed after 0.760 seconds.
+✔ Test firstInstallIsSilentButMenuWorks() passed after 0.759 seconds.
+✔ Test skippedReleasesUseNumericOrderAndOnlyTheCurrentPlatform() passed after 0.759 seconds.
+✔ Test allSupportedLanguagesIncludeTheFirstPostLaunchUpdate() passed after 0.760 seconds.
+✔ Test repeatedBuildAndDowngradeNeverShowOrResetHistory() passed after 0.760 seconds.
+✔ Test pendingIsDiscoverableWithoutCountingAsWaiting() passed after 0.760 seconds.
+✔ Test pickupActionsAndDeadlineStayHiddenUntilUndo() passed after 0.760 seconds.
+✔ Test orlenHandoffOnlyForAnIncomingParcelAtAnActiveLocker() passed after 0.760 seconds.
+✔ Test doesNotTreatErrorEnvelopeAsEmpty() passed after 0.760 seconds.
+✔ Test httpErrors() passed after 0.760 seconds.
+✔ Test pageWithoutTableMeansNotFound() passed after 0.760 seconds.
+✔ Test rejectsGarbage() passed after 0.760 seconds.
+✔ Test parsesHistoryTable() passed after 0.760 seconds.
+✔ Test distancesAreShortAndReadable() passed after 0.760 seconds.
+✔ Test isoWithZone() passed after 0.760 seconds.
+✔ Test polishFormats() passed after 0.760 seconds.
+✔ Test noStaleAttentionOnCarPlayOrWidget() passed after 0.761 seconds.
+✔ Test verdictsExplainWhatIsMissing() passed after 0.760 seconds.
+✔ Test zonelessIsWarsawTime() passed after 0.760 seconds.
+✔ Test onlyOwnWaitingLockerParcelsWithConsentAreEligible() passed after 0.760 seconds.
+✔ Test saturdayDelivery() passed after 0.760 seconds.
+✔ Test compactAndEpoch() passed after 0.760 seconds.
+✔ Test onlyAFreshAccurateNearbyFixAllowsOpening() passed after 0.760 seconds.
+✔ Test movableHolidays() passed after 0.759 seconds.
+✔ Test businessDayArithmeticSkipsWeekendsAndHolidays() passed after 0.760 seconds.
+✔ Test daylightSavingBoundary() passed after 0.760 seconds.
+✔ Test easterDates() passed after 0.759 seconds.
+✔ Test notFoundVariants() passed after 0.767 seconds.
+✔ Test stepsDependOnContext() passed after 0.759 seconds.
+✔ Test walksForwardAndBack() passed after 0.759 seconds.
+✔ Test addingNumberMidwayOpensCarriers() passed after 0.758 seconds.
+✔ Test statusFollowsNewestRecognizedDescription() passed after 0.762 seconds.
+✔ Test plurals() passed after 0.758 seconds.
+✔ Test agoAndRemaining() passed after 0.759 seconds.
+✔ Test relativeDays() passed after 0.759 seconds.
+✔ Test shownOnlyOnFirstLaunch() passed after 0.759 seconds.
+✔ Test glsAndDHLShareElevenDigits() passed after 0.758 seconds.
+✔ Test inpostIs24Digits() passed after 0.759 seconds.
+✔ Test allegroOneFormat() passed after 0.758 seconds.
+✔ Test placeReminderPreviewIsTheRealReminder() passed after 0.759 seconds.
+✔ Test dpdIs13DigitsPlusCheckCharacter() passed after 0.758 seconds.
+✔ Test dataAnswerEndsTheWait() passed after 0.758 seconds.
+✔ Test cleanTrimsRemovesSeparatorsAndUppercases() passed after 0.758 seconds.
+✔ Test pocztaUPUAndPocztexFormats() passed after 0.757 seconds.
+✔ Test twentyDigitsStartingWith00PreferPoczta() passed after 0.758 seconds.
+✔ Test onlyFramesOfTheCarrierSiteAreTrusted() passed after 0.757 seconds.
+✔ Test refusalWaitsForARetry() passed after 0.757 seconds.
+✔ Test scannerRejectsLinksControlCharactersAndInvalidLengths() passed after 0.758 seconds.
+✔ Test rateLimitFromPageOrTrackingResponseIsPreserved() passed after 0.757 seconds.
+✔ Test demoParcelWalksThroughStages() passed after 0.758 seconds.
+✔ Test unknownShapesGiveNoCandidates() passed after 0.757 seconds.
+✔ Test scannedLabelsKeepTheTrackingNumberAndLeadingZeros() passed after 0.757 seconds.
+✔ Test upsIs1ZPlus16Alphanumerics() passed after 0.757 seconds.
+✔ Test timeoutSaysWhatThePageDid() passed after 0.758 seconds.
+✔ Test dhlNumericFormats() passed after 0.758 seconds.
+✔ Test dhlPrefixes() passed after 0.758 seconds.
+✔ Test fedexDigitLengths() passed after 0.758 seconds.
+✔ Test etaTexts() passed after 0.761 seconds.
+✔ Test candidatesAreAlwaysTrackableOrLinkable() passed after 0.758 seconds.
+✔ Test emptyDeltaKeepsKnownCursorWithoutMovingItForward() passed after 0.758 seconds.
+✔ Test longRequestListsAreTrimmed() passed after 0.760 seconds.
+✔ Test onlySpecificDescriptionsConfirmMovement() passed after 0.758 seconds.
+✔ Test onlyLastPageAdvancesCursorAndDeltaDoesNotStartAtPageOne() passed after 0.759 seconds.
+✔ Test expiredCursorTriggersOneFullFetch(code:) with 3 test cases passed after 0.759 seconds.
+✔ Test sentListChangesAddressWithoutReusingAnotherVersionsCursor() passed after 0.759 seconds.
+✔ Test noCursorGuessFromDeviceClockOrFromAnotherDirection() passed after 0.759 seconds.
+✔ Test carrierCodesHaveDifferentMeanings() passed after 0.759 seconds.
+✔ Test incompleteBaselineIsNotAnAuthoritativeList() passed after 0.761 seconds.
+✔ Test sameNumberCanReceiveParcelsForDifferentPeople() passed after 0.760 seconds.
+✔ Test missingNameNeverUsesPhoneEmailOrPoint() passed after 0.760 seconds.
+✔ Test incomingNamesFromAccountDetails() passed after 0.760 seconds.
+✔ Test carrierTakesOverUnderItsOwnIdentifier() passed after 0.761 seconds.
+✔ Test rejectedContinuationNeverRestartsTheList() passed after 0.761 seconds.
+✔ Test parcelWithoutCarrierAccountComesFromAllegro() passed after 0.761 seconds.
+✔ Test failedAllegroFetchChangesNothing() passed after 0.761 seconds.
+✔ Test glsKeepsStatusesSeenBetweenOrderAndDeliveryWithoutInferringDispatch() passed after 0.762 seconds.
+✔ Test noStatusFlappingBetweenSources() passed after 0.762 seconds.
+✔ Test carrierAccountWinsAndGetsTheItemName() passed after 0.761 seconds.
+✔ Test invalidPagesCannotAdvanceCursor(body:) with 8 test cases passed after 0.760 seconds.
+✔ Test orderIsReplacedByItsShipment() passed after 0.761 seconds.
+✔ Test shortNumbersNeverMatch() passed after 0.762 seconds.
+✔ Test finishedOrderLeavingTheListStaysInHistory() passed after 0.762 seconds.
+✔ Test listFailuresAreReported() passed after 0.762 seconds.
+✔ Test bookKeepsTheNewestEntries() passed after 0.794 seconds.
+✔ Test textIsReadableWithoutTheApp() passed after 0.774 seconds.
+✔ Test fileNameIsSafe() passed after 0.774 seconds.
+✔ Test optionalFieldsMayBeMissing() passed after 0.775 seconds.
+✔ Test linkRoundTripAndRecognition() passed after 0.775 seconds.
+✔ Test manualParcelIsNotDuplicated() passed after 0.777 seconds.
+✔ Test findsLinkInsidePastedMessage() passed after 0.775 seconds.
+✔ Test untrustedFieldsAreCleaned() passed after 0.775 seconds.
+✔ Test rejectsForeignDamagedAndNewer() passed after 0.775 seconds.
+✔ Test mutedParcelAndDisabledNumberAreSkipped() passed after 0.775 seconds.
+✔ Test fileRoundTripKeepsEverything() passed after 0.775 seconds.
+✔ Test radiusSliderSnapsToTheNearestStep() passed after 0.774 seconds.
+✔ Test genericPolishRules() passed after 0.775 seconds.
+✔ Test carrierTables() passed after 0.774 seconds.
+✔ Test genericEnglishRules() passed after 0.775 seconds.
+✔ Test onlyRealMovesAndRadiusChangesNeedSaving() passed after 0.774 seconds.
+✔ Test radiusComesFromSettings() passed after 0.775 seconds.
+✔ Test homeReminderNeedsAPlaceAndWaitingParcels() passed after 0.774 seconds.
+✔ Test settingsFromOlderVersionDecodeWithDefaults() passed after 0.774 seconds.
+✔ Test homeReminderSummarisesAllWaitingParcels() passed after 0.775 seconds.
+✔ Test labelsExistForEveryStatusAndTablesLoad() passed after 0.775 seconds.
+✔ Test oneReminderPerPickupPoint() passed after 0.775 seconds.
+✔ Test scansInCarrierHistory() passed after 0.781 seconds.
+✔ Test idDoesNotDependOnTheClock() passed after 0.775 seconds.
+✔ Test onlyParcelsWaitingForMeCount() passed after 0.774 seconds.
+✔ Test bothOptionsAreOffByDefault() passed after 0.775 seconds.
+✔ Test timelineIsSynthesizedFromKnownDates() passed after 0.775 seconds.
+✔ Test deliveryMethodAndPickupPoint() passed after 0.775 seconds.
+✔ Test utcFieldsWithoutZoneAreUTC() passed after 0.774 seconds.
+✔ Test cashOnDeliveryOnlyWhenServiceIsOn() passed after 0.775 seconds.
+✔ Test statusSelectionRule() passed after 0.775 seconds.
+✔ Test datesAndEstimates() passed after 0.775 seconds.
+✔ Test mapFramesTheWholeCircleAndRefusesCoarsePlacement() passed after 0.776 seconds.
+✔ Test httpSummaryUsesNearestRankAndCountsTransportAndServerFailures() passed after 0.775 seconds.
+✔ Test nearestDeadlinesWinWhenThereAreTooManyPoints() passed after 0.777 seconds.
+✔ Test backupAnswersWhenThePageFails() passed after 0.774 seconds.
+✔ Test pinAndQRAreVisibleOnlyWhenCollectable() passed after 0.775 seconds.
+✔ Test firstSourceWithAParcelWins() passed after 0.774 seconds.
+✔ Test unavailableSourcesAreSkipped() passed after 0.774 seconds.
+✔ Test browserInBackgroundDefersInsteadOfFailing() passed after 0.774 seconds.
+✔ Test rateLimitStopsFallbackEvenWhenTheBrowserIsUnavailable() passed after 0.773 seconds.
+✔ Test regionBudgetAndDeduplicationCoverBothTypesOfReminder() passed after 0.777 seconds.
+✔ Test aFailureIsNotMistakenForAnUnknownNumber() passed after 0.774 seconds.
+✔ Test rateLimitAndServerErrorsAreReported() passed after 0.773 seconds.
+✔ Test pickupWithoutPrivateNameKeepsPointAddressAndCode() passed after 0.774 seconds.
+✔ Test recipientAddressIsNotAPickupShop() passed after 0.774 seconds.
+✔ Test confirmCodeRegistersExchangesAndStoresTokens() passed after 0.774 seconds.
+✔ Test listRequestCarriesBodyAndMobileHeaders() passed after 0.774 seconds.
+✔ Test reportsAreIndependentAndRepeatedDeliveryDoesNotInflateCounts() passed after 0.777 seconds.
+✔ Test registryPutsThePageFirstAndKeysLast() passed after 0.777 seconds.
+✔ Test formEncodingMatchesRFC3986() passed after 0.774 seconds.
+✔ Test cachedHistoryIsRepairedWithoutReopeningADeliveredParcel() passed after 0.774 seconds.
+✔ Test registrationWithoutCodeIsUnexpected() passed after 0.774 seconds.
+✔ Test fedexAsksThePolishEndpointBeforeThePage() passed after 0.777 seconds.
+✔ Test redirectLimit() passed after 0.774 seconds.
+✔ Test glsLogPreservesRoutesAndStatusWithoutResponseText() passed after 0.775 seconds.
+✔ Test sessionCollectsCookiesAndFollowsRedirects() passed after 0.774 seconds.
+✔ Test redactorMasksSecrets() passed after 0.774 seconds.
+✔ Test queryItemsOfCustomSchemeURL() passed after 0.774 seconds.
+✔ Test glsTransportErrorDoesNotExposeURLToEitherLog() passed after 0.774 seconds.
+✔ Test deviceIDsAreRemovedBeforeMaskingNumbersAndOnReportExport() passed after 0.774 seconds.
+✔ Test setCookieSplitSurvivesExpiresComma() passed after 0.774 seconds.
+✔ Test mapsAlternativeFieldLocations() passed after 0.775 seconds.
+✔ Test requestCodeRejectsBadPhoneAndReportsRefusals() passed after 0.774 seconds.
+✔ Test headersAreCaseInsensitive() passed after 0.774 seconds.
+✔ Test doesNotRefreshWhenTokenIsFresh() passed after 0.775 seconds.
+✔ Test requestCodeSendsBodylessPutForNormalizedPhone() passed after 0.774 seconds.
+✔ Test sessionPostBecomesGetAndDropsAuthorizationOnHostChange() passed after 0.776 seconds.
+✔ Test carriesRecipientForward() passed after 0.776 seconds.
+✔ Test failedSentListDoesNotCountSentParcelsAsMissing() passed after 0.776 seconds.
+✔ Test depositAtPudoIsDispatchAndNotAProblemOrDeliveryToAPoint() passed after 0.777 seconds.
+✔ Test courierDeliveryIsDoorAndMissingWaybillIsSkipped() passed after 0.776 seconds.
+✔ Test manualSentParcelKeepsDirection() passed after 0.777 seconds.
+✔ Test parcelSeenAsIncomingStaysIncoming() passed after 0.777 seconds.
+✔ Test createdAtIsShippedAtFallback() passed after 0.777 seconds.
+✔ Test wrongSMSCodeIsRejectedBeforeTokenExchange() passed after 0.777 seconds.
+✔ Test notFoundAndErrors() passed after 0.777 seconds.
+✔ Test firstSentListIsBaselineOnlyForSentParcels() passed after 0.779 seconds.
+✔ Test storedModelsDecodeWithoutNewFields() passed after 0.778 seconds.
+✔ Test pickupPointVariants() passed after 0.777 seconds.
+✔ Test unknownStatusFallsBackToRawCodeAndCreatedAt() passed after 0.777 seconds.
+✔ Test emptyStates() passed after 0.777 seconds.
+✔ Test isAlwaysAvailable() passed after 0.777 seconds.
+✔ Test refreshWithoutChangesGivesIdenticalData() passed after 0.777 seconds.
+✔ Test contentMatchesTheParcelList() passed after 0.777 seconds.
+✔ Test onlyDeliveredParcelsAreSummarisedByCount() passed after 0.777 seconds.
+✔ Test mapsShipXResponse() passed after 0.778 seconds.
+✔ Test timelineWithoutDataHasOneEntry() passed after 0.777 seconds.
+✔ Test timelineHidesDeliveredParcelBetweenFullHours() passed after 0.778 seconds.
+✔ Test links() passed after 0.777 seconds.
+✔ Test keepsOnlyActiveListWithoutSecrets() passed after 0.777 seconds.
+✔ Test ignoresListFiltersAndUnrelatedSettings() passed after 0.777 seconds.
+✔ Test etaLabelCarriesTheDeliveryDate() passed after 0.776 seconds.
+✔ Test recipientsOnOnePhoneAreOptionalAndSearchable() passed after 0.776 seconds.
+✔ Test keepDeliveredForMinutes() passed after 0.776 seconds.
+✔ Test concealedParcelsStayOutOfCounters() passed after 0.777 seconds.
+✔ Test badgeIgnoresFiltersButRespectsHidden() passed after 0.777 seconds.
+✔ Test recipientNeedsCarrierDataAndAnAttachedAccount() passed after 0.777 seconds.
+✔ Test keepDeliveredSetting() passed after 0.777 seconds.
+✔ Test defaultOrderPutsActionableFirst() passed after 0.777 seconds.
+✔ Test internationalUPSWindowAppearsInListAndFullDeliveryDate() passed after 0.776 seconds.
+✔ Test sortOrders() passed after 0.777 seconds.
+✔ Test urgentDeadline() passed after 0.776 seconds.
+✔ Test deadLabelsAreAutoHidden() passed after 0.777 seconds.
+✔ Test timelineFollowsTheClockWithoutTheApp() passed after 0.779 seconds.
+✔ Test disabledProfileHidesItsParcels() passed after 0.777 seconds.
+✔ Test etaLabelMarksEstimatesAndFollowsTheirSetting() passed after 0.777 seconds.
+✔ Test rowTexts() passed after 0.777 seconds.
+✔ Test search() passed after 0.777 seconds.
+✔ Test limitsTheNumberOfParcels() passed after 0.780 seconds.
+✔ Test scopes() passed after 0.777 seconds.
+✔ Test keepDeliveredOptionsAndLabels() passed after 0.776 seconds.
+✔ Test etaLabelShowsTheCarrierDateBeforeDispatchButYieldsToTheCode() passed after 0.777 seconds.
+✔ Test customNameWins() passed after 0.776 seconds.
+✔ Test groupingByProfileCarrierDateStatus() passed after 0.777 seconds.
+✔ Test hiddenParcels() passed after 0.777 seconds.
+✔ Test profileAndCarrierFilters() passed after 0.779 seconds.
+✔ Test etaLabelCanBeTurnedOff() passed after 0.778 seconds.
+✔ Test hiddenCountFollowsTheView() passed after 0.788 seconds.
+✔ Test detailsAndCarPlayUseTheSameGroupOutsideTheCurrentFilter() passed after 0.848 seconds.
+✔ Test nothingIsSentWithoutANearbyFix() passed after 0.845 seconds.
+✔ Test asksOnlyAfterUseAndDelivery() passed after 0.827 seconds.
+✔ Test invalidAndDuplicatePlacesDoNotConsumeSlots() passed after 0.819 seconds.
+✔ Test eraseForgetsHome() passed after 0.818 seconds.
+✔ Test legacyHomeKeepsItsAddressRadiusAndIdentity() passed after 0.818 seconds.
+✔ Test everyCarrierHasShortUniqueCode() passed after 0.180 seconds.
+✔ Suite CourierContactTests passed after 0.894 seconds.
+✔ Test missingOrdersAreNotAnEmptyAccount() passed after 0.879 seconds.
+✔ Test rateLimitOnDetailsStopsFurtherBatches() passed after 0.879 seconds.
+✔ Suite ETAEstimatorTests passed after 0.894 seconds.
+✔ Test skipsBrokenItemsWithoutDiscardingTheRestOfTheirGroup() passed after 0.879 seconds.
+✔ Test pickupParcelCarriesCodeAndPoint() passed after 0.879 seconds.
+✔ Test emptyPrivateListDoesNotHideRecentBusinessOrder() passed after 0.879 seconds.
+✔ Test ordersBecomeParcelsOfTheirCarriers() passed after 0.879 seconds.
+✔ Test orderBeforeShipping() passed after 0.878 seconds.
+✔ Test unchangedAccessTokenDoesNotCauseAnotherRefresh() passed after 0.878 seconds.
+✔ Test stillUnauthorizedAfterRefreshNeedsLogin() passed after 0.878 seconds.
+✔ Suite PickupEstimateTests passed after 0.895 seconds.
+✔ Test splitOrderHasStatusPerParcel() passed after 0.878 seconds.
+✔ Test oldAndHiddenOrdersAreSkippedAndCancelledStaysCancelled() passed after 0.879 seconds.
+✔ Suite SentParcelNotificationTests passed after 0.895 seconds.
+✔ Test refreshWithoutNewRefreshTokenKeepsTheOldOne() passed after 0.878 seconds.
+✔ Test unauthorizedRefreshesOnceAndRetries() passed after 0.877 seconds.
+✔ Test refreshesSixtySecondsBeforeExpiry() passed after 0.878 seconds.
+✔ Test rejectedDeviceNeedsLogin(status:) with 2 test cases passed after 0.877 seconds.
+✔ Test missingTokensNeedLogin() passed after 0.876 seconds.
+✔ Test requestCodeCreatesDeviceIDAndPostsCustomer() passed after 0.877 seconds.
+✔ Test hidesPinUntilParcelIsReadyForPickup() passed after 0.877 seconds.
+✔ Test givesUpAfterThreeAttempts() passed after 0.876 seconds.
+✔ Test detailIsIgnoredWhenItDescribesAnotherParcelOrComesBare() passed after 0.876 seconds.
+✔ Test retriesTransientTokenFailuresWithoutRealSleeping() passed after 0.877 seconds.
+✔ Test appTokenFailureIsNotALoginProblem() passed after 0.876 seconds.
+✔ Suite RemoteOpenModelTests passed after 0.897 seconds.
+✔ Suite ParcelMergerTests passed after 0.897 seconds.
+✔ Test fetchesDetailsOnlyForActiveParcels() passed after 0.877 seconds.
+✔ Suite NotificationTests passed after 0.897 seconds.
+✔ Suite FedExPolandNumberTrackerTests passed after 0.897 seconds.
+✔ Suite InPostOriginTests passed after 0.897 seconds.
+✔ Suite SharedParcelMergerTests passed after 0.897 seconds.
+✔ Suite PocztexLoginTests passed after 0.897 seconds.
+✔ Suite ModelTests passed after 0.897 seconds.
+✔ Test reusesCachedTokenUntilSixtySecondsBeforeExpiry() passed after 0.877 seconds.
+✔ Test requestsAppTokenWithClientCredentialsAndCachesIt() passed after 0.878 seconds.
+✔ Suite PlaceResolverTests passed after 0.898 seconds.
+✔ Suite CryptoTests passed after 0.898 seconds.
+✔ Suite SharedMergeTests passed after 0.899 seconds.
+✔ Suite LiveProbeTests passed after 0.898 seconds.
+✔ Suite InPostCutoffTests passed after 0.898 seconds.
+✔ Suite AppLockTests passed after 0.898 seconds.
+✔ Test expiredTokenIsRefreshedOnceBeforeTheCommand() passed after 0.873 seconds.
+✔ Test secondAccountRequiresAFreshFixAfterFirstRefusal() passed after 0.869 seconds.
+✔ Test doesNotRepeatRejectedTokenOrRefreshTwice(proactive:) with 2 test cases passed after 0.867 seconds.
+✔ Test rejectedRefreshNeedsLogin(status:) with 3 test cases passed after 0.867 seconds.
+✔ Test refreshesNearExpiryAndPersistsRotatedPairBeforeUse() passed after 0.868 seconds.
+✔ Suite PocztexMappingTests passed after 0.900 seconds.
+✔ Test stillUnauthorizedAfterRefreshNeedsLogin() passed after 0.867 seconds.
+✔ Suite DHLUnifiedNumberTrackerTests passed after 0.900 seconds.
+✔ Suite HomePinSyncTests passed after 0.900 seconds.
+✔ Suite OrlenNumberTrackerTests passed after 0.900 seconds.
+✔ Test dhlIncomingDetailsCarryNoTabParameter() passed after 0.865 seconds.
+✔ Test dpdAsksForSenderContextAndHidesPickupCode() passed after 0.865 seconds.
+✔ Suite JSONTests passed after 0.901 seconds.
+✔ Suite FedExNumberTrackerTests passed after 0.901 seconds.
+✔ Test dhlReadsSendTabAndAsksForDetailsOfThatTab() passed after 0.865 seconds.
+✔ Suite UPSWebTrackerTests passed after 0.901 seconds.
+✔ Suite UPSNumberTrackerTests passed after 0.901 seconds.
+✔ Suite DHLLoginTests passed after 0.901 seconds.
+✔ Suite MarkupScannerTests passed after 0.901 seconds.
+✔ Suite NavigationAppTests passed after 0.901 seconds.
+✔ Suite PickupCountdownTests passed after 0.901 seconds.
+✔ Test serverFailureDuringRenewalIsNotALogout() passed after 0.859 seconds.
+✔ Test stillUnauthorizedAfterRenewalNeedsLogin(renewedToken:) with 2 test cases passed after 0.858 seconds.
+✔ Test refusedRefreshFallsBackToRecover() passed after 0.859 seconds.
+✔ Test unauthorizedTriggersOneRefreshAndOneRetry() passed after 0.870 seconds.
+✔ Suite NumberTrackersRegistryTests passed after 0.902 seconds.
+✔ Test unauthorizedTriggersRefreshAndOneRetry() passed after 0.858 seconds.
+✔ Test followsPagesOnlyWhenResponseSaysThereAreMore() passed after 0.858 seconds.
+✔ Test pagingIsCappedAtFivePages() passed after 0.858 seconds.
+✔ Test refreshedButAlreadyExpiredTokenFallsBackToRecover() passed after 0.861 seconds.
+✔ Suite SentParcelListTests passed after 0.903 seconds.
+✔ Test rateLimitedDetailStopsTheAccount() passed after 0.861 seconds.
+✔ Suite DHLRemoteOpenTests passed after 0.903 seconds.
+✔ Suite SyncMergerTests passed after 0.904 seconds.
+✔ Suite DHLWebTrackerTests passed after 0.904 seconds.
+✔ Suite CourierTests passed after 0.904 seconds.
+✔ Suite FedExWebTrackerTests passed after 0.904 seconds.
+✔ Suite PocztaPolskaNumberTrackerTests passed after 0.904 seconds.
+✔ Suite QualifiedPlaceTests passed after 0.904 seconds.
+✔ Suite AllegroLoginTests passed after 0.904 seconds.
+✔ Test unauthorizedRefreshesOnceAndRetries() passed after 0.850 seconds.
+✔ Test mergesDetailsOverListItemsAndMapsFields() passed after 0.859 seconds.
+✔ Test combinesIntermediateScansFromListAndShipmentDetails() passed after 0.859 seconds.
+✔ Test followsPagesAndMergesDetailsOverListItems() passed after 0.861 seconds.
+✔ Test missingDetailsNeverTriggerSessionRecovery() passed after 0.851 seconds.
+✔ Suite ReleaseHistoryTests passed after 0.905 seconds.
+✔ Suite PendingPickupPresentationTests passed after 0.905 seconds.
+✔ Test registrationErrorInSuccessEnvelopeDoesNotRegisterSession() passed after 0.850 seconds.
+✔ Suite DPDNumberTrackerTests passed after 0.905 seconds.
+✔ Suite DateTests passed after 0.906 seconds.
+✔ Test sessionLostTwiceFailsAfterSingleRetry() passed after 0.851 seconds.
+✔ Suite RemoteOpenPolicyTests passed after 0.905 seconds.
+✔ Suite GLSLoginTests passed after 0.907 seconds.
+✔ Suite PolishTextTests passed after 0.908 seconds.
+✔ Suite OnboardingTests passed after 0.909 seconds.
+✔ Suite WebCaptureProgressTests passed after 0.909 seconds.
+✔ Suite RecipientNameTests passed after 0.910 seconds.
+✔ Test otherErrorsDoNotTriggerFullDownload(code:) with 4 test cases passed after 0.848 seconds.
+✔ Suite DispatchScanTests passed after 0.910 seconds.
+✔ Suite MarketplaceMergeTests passed after 0.911 seconds.
+✔ Test rateLimitOnDetailsStopsFurtherBatches() passed after 0.848 seconds.
+✔ Test stillUnauthorizedAfterRefreshNeedsLogin() passed after 0.858 seconds.
+✔ Test detailPathUsesEscapedInternalID() passed after 0.849 seconds.
+✔ Test pickupPINSurvivesPartialDetailsButNotARedirectOrDelivery() passed after 0.850 seconds.
+✔ Test recipientDetailsSupplyThePINBarcodeAndPointMissingFromTheList() passed after 0.850 seconds.
+✔ Test emptyAndDuplicateListsAreHandled() passed after 0.850 seconds.
+✔ Suite BusinessCalendarTests passed after 0.916 seconds.
+✔ Test pickupDetailsKeepMatchingPointAndNeverCrossShipments() passed after 0.850 seconds.
+✔ Test apiRequestsCarryHeadersLanguageAndTimeout() passed after 0.850 seconds.
+✔ Suite ParcelShareCodecTests passed after 0.916 seconds.
+✔ Suite StatusTests passed after 0.916 seconds.
+✔ Suite HealthMetricsTests passed after 0.917 seconds.
+✔ Suite DHLMappingTests passed after 0.917 seconds.
+✔ Suite FallbackTrackerTests passed after 0.917 seconds.
+✔ Test revokedRefreshTokenStillRequiresLogin() passed after 0.846 seconds.
+✔ Test doesNotRepeatRejectedTokenOrRefreshTwice(proactive:) with 2 test cases passed after 0.846 seconds.
+✔ Suite HTTPTests passed after 0.918 seconds.
+✔ Test ambiguousRefreshFailureKeepsTheSessionAndRedactsTheBody(status:) with 4 test cases passed after 0.845 seconds.
+✔ Test acceptsListWrappedInObject(key:) with 3 test cases passed after 0.846 seconds.
+✔ Test damagedDetailFallsBackOnlyToMatchingTextFromSameListItem() passed after 0.849 seconds.
+✔ Suite SentParcelMergeTests passed after 0.920 seconds.
+✔ Test refreshesSixtySecondsBeforeExpiryWithBareForm() passed after 0.848 seconds.
+✔ Test findsParcelInsideWrappedDetail(detail:) with 3 test cases passed after 0.846 seconds.
+✔ Suite CarrierDetectorTests passed after 0.922 seconds.
+✔ Test detailListWithoutMatchingWaybillIsIgnored() passed after 0.846 seconds.
+✔ Test mergesDetailOverListItemAndSurvivesFailingDetail() passed after 0.846 seconds.
+✔ Suite InPostNumberTrackerTests passed after 0.921 seconds.
+✔ Suite WidgetDataTests passed after 0.922 seconds.
+✔ Suite ListOrganizerTests passed after 0.923 seconds.
+✔ Test registersSessionOncePerSessionID() passed after 0.872 seconds.
+✔ Suite MultiCompartmentTests passed after 0.944 seconds.
+✔ Test refusalFromTheCarrierIsShownAndCanBeRetried() passed after 0.921 seconds.
+✔ Suite ReviewTests passed after 0.952 seconds.
+✔ Suite CarrierSkinTests passed after 0.953 seconds.
+✔ Test repeatedOrderIDFetchesDetailsOncePerSyncAndKeepsAllWaybills() passed after 0.943 seconds.
+✔ Test failedDetailsKeepTheListEntry() passed after 0.943 seconds.
+✔ Test transientRefreshFailuresDoNotLogOut() passed after 0.942 seconds.
+✔ Test parallelDetailsShareOneRefresh() passed after 0.942 seconds.
+✔ Test unauthorizedRenewsAppTokenOnceAndRetries() passed after 0.942 seconds.
+✔ Test tokenWithoutLifetimeIsNotCached() passed after 0.942 seconds.
+✔ Test ordinaryPagesDoNotPollPackagesOrUseUnrelatedIDs() passed after 0.943 seconds.
+✔ Test expiredRefreshTokenNeedsLoginWithoutNetwork() passed after 0.944 seconds.
+✔ Test rateLimitDuringDetailOrTokenRenewalStopsTheAccount(renewal:) with 2 test cases passed after 0.941 seconds.
+✔ Suite InPostRemoteOpenTests passed after 0.963 seconds.
+✔ Test missingRefreshTokenNeedsLoginWithoutCallingTheServer() passed after 0.929 seconds.
+✔ Test concurrentFetchesShareOneRefresh() passed after 0.930 seconds.
+✔ Suite SentParcelsTests passed after 0.963 seconds.
+✔ Test rateLimitedRenewalIsNotALogout() passed after 0.924 seconds.
+✔ Suite GLSParcelTests passed after 0.967 seconds.
+✔ Test renewalAlsoReadsTheLoginAndLegacyShapes() passed after 0.925 seconds.
+✔ Suite InPostChangesTests passed after 0.969 seconds.
+✔ Test sessionLostDuringDetailsNeedsLogin() passed after 0.906 seconds.
+✔ Test mergesDetailsSkipsArchivedAndMarksOutgoing() passed after 0.907 seconds.
+✔ Test unauthorizedListTriggersOneRefreshAndOneRetry() passed after 0.896 seconds.
+✔ Test aStaleOrUnrelatedDetailCannotAttachPickupCredentials() passed after 0.919 seconds.
+✔ Test missingTokensNeedLogin() passed after 0.971 seconds.
+✔ Test rejectedRefreshNeedsLogin() passed after 0.972 seconds.
+✔ Suite AllegroPackagesTests passed after 0.990 seconds.
+✔ Test readsShipmentsFromAlternativeWrappers() passed after 0.971 seconds.
+✔ Test rejectedRefreshNeedsLogin() passed after 0.970 seconds.
+✔ Test currentDeliveriesAndNewStatusesAlwaysRequestFreshDetails() passed after 0.966 seconds.
+✔ Test hourlyRefreshDoesNotCreateDeviceSessions() passed after 0.972 seconds.
+✔ Suite InPostProviderTests passed after 0.991 seconds.
+✔ Test pocztexRefreshReplacesThenRemovesCodesEvenWhenTheListIsUnchanged() passed after 0.968 seconds.
+✔ Test mapsReadyParcelWithPinPointAndEvents() passed after 0.975 seconds.
+✔ Test refusedRenewalNeedsLogin() passed after 0.948 seconds.
+✔ Test blockedRegistrationPreservesSessionAndRecoversOnNextSync() passed after 0.938 seconds.
+✔ Test rejectedRefreshOrPersistentUnauthorizedNeedsLogin() passed after 0.916 seconds.
+✔ Test remembersOnlyConfirmedMissingDetailsOfFinishedPackages() passed after 0.919 seconds.
+✔ Test marksParcelsSentFromAccountAsOutgoing() passed after 0.981 seconds.
+✔ Suite PocztexTokenTests passed after 1.002 seconds.
+✔ Suite GLSTokenTests passed after 1.002 seconds.
+✔ Test directionChangesAndFailedDetailsCannotHitTheCache() passed after 0.978 seconds.
+✔ Test lostSessionReregistersSameIDAndRetriesOnce() passed after 0.948 seconds.
+✔ Suite OrlenProviderTests passed after 1.006 seconds.
+✔ Test recoveryCooldownSurvivesFreshContexts() passed after 0.950 seconds.
+✔ Test fetchesDetailsForEveryParcel() passed after 0.929 seconds.
+✔ Test detailRateLimitStopsSchedulingSubsequentRequests() passed after 0.932 seconds.
+✔ Suite DPDProviderTests passed after 1.006 seconds.
+✔ Test splitCacheRequiresIdenticalOrderAndEveryWaybillConfirmed() passed after 0.998 seconds.
+✔ Test listIsFoundUnderAnyKnownKey() passed after 0.943 seconds.
+✔ Suite AllegroParcelTests passed after 1.014 seconds.
+✔ Suite PocztexFetchTests passed after 1.009 seconds.
+✔ Test accessDeniedIsNotAnExpiredLoginOrAnEmptyList() passed after 0.958 seconds.
+✔ Suite GLSRequestTests passed after 1.012 seconds.
+✔ Test stopsAtPageCap() passed after 0.975 seconds.
+✔ Suite DHLFetchTests passed after 1.020 seconds.
+✔ Test identicalFinishedRowsSkipDetailsUntilTheListChangesOrAFullSyncRuns() passed after 1.015 seconds.
+✔ Suite CarrierDetailReuseTests passed after 1.040 seconds.
+✔ Test onlyAnActiveExceptionCanBeResolved() passed after 4.761 seconds.
+✔ Test resolutionUsesTheLatestActiveStageEvenOnExistingUPSPackages() passed after 4.760 seconds.
+✔ Test aProblemAloneIsNotEvidenceThatTheParcelShipped() passed after 4.760 seconds.
+✔ Test repeatAttemptWithSameCodeCanNotifyAgainButARefreshCannot() passed after 4.761 seconds.
+✔ Test concurrentWorkDoesNotHideAnOutstandingBrowserRequest() passed after 4.758 seconds.
+✔ Test mixedFullAndDeltaDirectionsDoNotLoseUnchangedParcels() passed after 4.758 seconds.
+✔ Test restoredStageMatchesFiltersButDoesNotReenablePickupActions() passed after 4.762 seconds.
+✔ Test countrySelectionIsIndependentOfLanguage() passed after 4.758 seconds.
+✔ Test languageChoice() passed after 4.758 seconds.
+✔ Test storePersistsDeviceSettingsLocallyOnly() passed after 4.758 seconds.
+✔ Test widgetFollowsAppLanguage() passed after 4.758 seconds.
+✔ Test defaultsAndTolerantDecoding() passed after 4.758 seconds.
+✔ Test reopeningNeedsANearbyFixAndRespectsTheLimit() passed after 4.759 seconds.
+✔ Test sentUpdateDoesNotReplaceUnchangedReceiverWithSender() passed after 4.761 seconds.
+✔ Test failedDoorCheckIsExplainedAndRepeatable() passed after 4.759 seconds.
+✔ Test matchesOneUnexpiredMessageAndPreservesZeros() passed after 4.755 seconds.
+✔ Test cancellationBlocksTheFirstAndAnyFurtherCommands() passed after 4.760 seconds.
+✔ Test screenshotRejectsAmbiguousPartialOrMismatchedCodes() passed after 4.755 seconds.
+✔ Test screenshotSelectsOneMatchingSMSAndDoesNotRetainOtherTexts() passed after 4.755 seconds.
+✔ Test demoStoreNeverPublishes() passed after 4.752 seconds.
+✔ Test pickupAddressAdaptsToWhatIsKnown() passed after 4.750 seconds.
+✔ Test sharedParcelAlwaysSaysWhoSharedIt() passed after 4.751 seconds.
+✔ Test deadlineOnTheCarScreenIsShort() passed after 4.751 seconds.
+✔ Test annualSaving() passed after 4.745 seconds.
+✔ Test promotionComparedWithRegularPriceForTheSamePeriod() passed after 4.745 seconds.
+✔ Test detailShowsSendCodeOnlyBeforePosting() passed after 4.741 seconds.
+✔ Test launchOfferRequiresExactPolishStoreKitPriceBeforeMidnightInWarsaw() passed after 4.745 seconds.
+✔ Test tokensNeverReachCloudOrExport() passed after 4.739 seconds.
+✔ Test lockedDetailNeverOffersOpening() passed after 4.752 seconds.
+✔ Suite DeviceSettingsTests passed after 4.794 seconds.
+✔ Test profilesCrudAndValidation() passed after 4.745 seconds.
+✔ Test cloudSyncBetweenInstalls() passed after 4.755 seconds.
+✔ Test numbersBadgeFollowsTheSetting() passed after 4.764 seconds.
+✔ Test filtersPersistAndClear() passed after 4.764 seconds.
+✔ Test exportImportAndErase() passed after 4.766 seconds.
+✔ Test manualWithoutTrackerNeedsCarrierSite() passed after 4.767 seconds.
+✔ Test registrationIsNotProofOfBackupEncryption() passed after 4.763 seconds.
+✔ Test accountCloudDocumentRequiresDecryptionAndKeepsThePreviousCopyOnFailure() passed after 4.763 seconds.
+✔ Test restoresSessionsWithoutExportingTheVault() passed after 4.763 seconds.
+✔ Test managerCheckRequiresTheFullGeneratedRecoveryKey() passed after 4.762 seconds.
+✔ Test demoStore() passed after 4.768 seconds.
+✔ Test appleOpensTheSameFixturesAsAndroid() passed after 4.763 seconds.
+✔ Test invalidOrUnboundDataDoesNotChangeLocalState() passed after 4.763 seconds.
+✔ Test stateSurvivesRestart() passed after 4.769 seconds.
+✔ Test consentSurvivesMergingTwoAccounts() passed after 4.751 seconds.
+✔ Test statusFromAnOlderShareCannotInjectControlCharacters() passed after 4.756 seconds.
+✔ Test staleConsentIsNotCarriedForward() passed after 4.751 seconds.
+✔ Test demoStoreNeverOffersRemoteOpening() passed after 4.751 seconds.
+✔ Test onlyIncomingParcelsAtThePickupStageCanBeMarked() passed after 4.750 seconds.
+✔ Test fixesSavedUPSStatusBeforeShowingTheListAndHistoryOffline() passed after 4.756 seconds.
+✔ Test aNewShipmentDoesNotInheritThePickupMark() passed after 4.750 seconds.
+✔ Test routeDeliveredEndsAtDestination() passed after 4.742 seconds.
+✔ Test routeForLockerOnly() passed after 4.742 seconds.
+✔ Test routeFromEventPlaces() passed after 4.742 seconds.
+✔ Test consentRoundTripsThroughStorage() passed after 4.752 seconds.
+✔ Test sharedParcelIsNotResharedWithSomeoneElsesNumber() passed after 4.743 seconds.
+✔ Test importWithoutPhoneUsesNeutralLabel() passed after 4.743 seconds.
+✔ Test confirmationStaysWithTheLocalSessionAndIsRemovedOnDisconnect() passed after 4.731 seconds.
+✔ Test secondShareUpdatesWithoutGoingBackwards() passed after 4.743 seconds.
+✔ Test openDoorKeepsTheFlowWaitingForTheUser() passed after 4.797 seconds.
+✔ Test secondAccountIsTriedOnlyWhenTheFirstCannotCollect() passed after 4.796 seconds.
+✔ Test carrierErrorWhileWaitingEndsTheAttempt() passed after 4.796 seconds.
+✔ Test eachNewConnectionRequiresTheCurrentNoticeBeforeLogin() passed after 4.732 seconds.
+✔ Test cancelledReopenLeavesTheCurrentSessionIntact() passed after 4.797 seconds.
+✔ Suite UPSTextTests passed after 4.826 seconds.
+✔ Suite SessionBackupTests passed after 4.828 seconds.
+✔ Test detailModelFromDemo() passed after 4.750 seconds.
+✔ Suite DetailTests passed after 4.828 seconds.
+✔ Test connectionHiccupDoesNotInterruptTheWait() passed after 4.838 seconds.
+✔ Test leavingWithAnOpenDoorChecksOnceMoreInTheBackground() passed after 4.851 seconds.
+✔ Test claimFormsAreStaticAndAvailableOnlyAfterConfirmedClosure() passed after 4.864 seconds.
+✔ Test countHintDoesNotAuthorizeAccessAndFreshMembershipWins(hasList:) with 2 test cases passed after 4.864 seconds.
+✔ Test opensWaitsForTheDoorAndFinishesWhenTheUserConfirms() passed after 4.871 seconds.
+✔ Test respectsCarrierCodeDirectionAndExpiryEvenOffline() passed after 4.898 seconds.
+✔ Test manualSentParcelLandsOnSentList() passed after 4.889 seconds.
+✔ Test resolvedProblemSharesRestoredStatusInPreviewFileTextAndQR() passed after 4.861 seconds.
+✔ Test doorThatFailsToOpenReleasesTheSession() passed after 4.930 seconds.
+✔ Test carrierSiteFailureIsLogged() passed after 4.917 seconds.
+✔ Test acceptedMulticompartmentKeepsOneSessionAfterCallerCancellation() passed after 4.944 seconds.
+✔ Test closeWindowEndsWithAFinalDoorCheck() passed after 4.949 seconds.
+✔ Test detailHidesCodeUnlessAllowedAndUnlocked() passed after 4.941 seconds.
+✔ Test emptyStates() passed after 4.943 seconds.
+✔ Test storeRemembersPlacesOnThisDeviceOnly() passed after 4.951 seconds.
+✔ Suite RoutePlacesTests passed after 4.999 seconds.
+✔ Test removingAccountDropsItsParcelsAndSecrets() passed after 4.952 seconds.
+✔ Test buttonAppearsOnlyForParcelsThatCanBeOpened() passed after 4.935 seconds.
+✔ Test markingWhileWaitingForLocationBlocksAnAlreadyPresentedFlow() passed after 4.935 seconds.
+✔ Test carrierWithoutRemoteOpeningHasNoButton() passed after 4.937 seconds.
+✔ Test sharingOwnParcelCarriesOwnNumberAndCode() passed after 4.928 seconds.
+✔ Test importShowsSharersNumberOnListButNotInNumbers() passed after 4.933 seconds.
+✔ Test importDoesNotOverrideOwnAccountParcel() passed after 4.934 seconds.
+✔ Test parcelWithoutConsentHasNoButton() passed after 4.947 seconds.
+✔ Suite RemoteOpenStoreTests passed after 5.016 seconds.
+✔ Test numbersCountersSkipHiddenParcelsUnlessAsked() passed after 4.978 seconds.
+✔ Test pickupCountIgnoresCurrentListAndSentParcels() passed after 4.984 seconds.
+✔ Test finishesByItselfWhenTheLockerReportsAClosedDoor() passed after 5.011 seconds.
+✔ Test waitingStopsWhenTheOpenWindowPasses() passed after 5.011 seconds.
+✔ Suite RemoteOpenFlowTests passed after 5.042 seconds.
+✔ Test pickupRowsShowTheAddressOfThePoint() passed after 5.008 seconds.
+✔ Test parcelSeenByTwoNumbersNamesBoth() passed after 5.010 seconds.
+✔ Test listShowsActiveParcelsPickupFirst() passed after 5.017 seconds.
+✔ Test listFitsTheLimitsOfTheCarScreen() passed after 5.038 seconds.
+✔ Test reloginOfAnotherAccountCannotCommitCursorsBeforeParcels() passed after 5.057 seconds.
+✔ Test scheduledCheckPreventsAnOverlappingManualCheck() passed after 5.051 seconds.
+✔ Test limitsAndDowngrade() passed after 5.042 seconds.
+✔ Suite ProAccessTests passed after 5.087 seconds.
+✔ Test resolvingOneProblemKeepsHistoryAndSurvivesRestartAndRefresh() passed after 5.114 seconds.
+✔ Test recipientStaysLocalAndIsRemovedWhenAccountIsDisconnected() passed after 5.156 seconds.
+✔ Test publicTrackingKeepsCodeFromShare() passed after 5.089 seconds.
+✔ Test oldLoginErrorIsIgnoredAfterSuccessfulReloginDuringRefresh() passed after 5.144 seconds.
+✔ Suite RecipientCacheTests passed after 5.174 seconds.
+✔ Suite ParcelSharingStoreTests passed after 5.168 seconds.
+✔ Test manualCheckDoesNotBlockAnotherDPDNumber() passed after 5.146 seconds.
+✔ Test observesEachAccountExactlyOnceEvenOnFailure() passed after 5.157 seconds.
+✔ Test storePublishesOnlyWhenTheListChanges() passed after 5.157 seconds.
+✔ Suite WidgetPublishingTests passed after 5.195 seconds.
+✔ Test errorsBackOff() passed after 5.143 seconds.
+✔ Test overridesAndNotificationsLevels() passed after 5.142 seconds.
+✔ Test carrierSiteIsLeftForTheNextOpeningWhenTheAppIsInBackground() passed after 5.150 seconds.
+✔ Test rowsAndCardSayWhichNumberOwnsTheParcel() passed after 5.167 seconds.
+✔ Suite CarPlayTests passed after 5.206 seconds.
+✔ Test parcelsSurviveRestartAndNotifyAfterwards() passed after 5.155 seconds.
+✔ Test sentListIsFetchedAlongsideAndStartsWithBaseline() passed after 5.164 seconds.
+✔ Test markingOneParcelSilencesItsRemindersAndCanBeUndoneAfterRestart() passed after 5.162 seconds.
+✔ Test postLoginRefreshWaitsForOldRequestWithoutRestoringItsTokens() passed after 5.214 seconds.
+✔ Test anAccountWithoutHistoryRemembersTheLastStatusAcrossRefreshAndRestart() passed after 5.227 seconds.
+✔ Test manualParcelLifecycle() passed after 5.204 seconds.
+✔ Test missingOrderListUsesMyPackagesOnlyForTheAffectedSession() passed after 5.222 seconds.
+✔ Test logoutOfFailingGLSWhileRetryIsInFlight() passed after 5.170 seconds.
+✔ Suite CarrierConnectionTests passed after 5.261 seconds.
+✔ Test importedQRIsPrivateAndCanBeRemovedWithoutLosingTheCarrierPIN() passed after 5.230 seconds.
+✔ Test sentLimitPausesAccountWithoutLosingIncomingParcels() passed after 5.222 seconds.
+✔ Test businessSelectionIsLocalToOneVerifiedLoginAndAppliesToAllItsRequests() passed after 5.236 seconds.
+✔ Test expiredSessionMarksAccountAndNotifiesOnce() passed after 5.222 seconds.
+✔ Test refreshBaselineThenNotifiesOnChange() passed after 5.222 seconds.
+✔ Test temporaryBlockOfOneNumberIsNotALogout() passed after 5.249 seconds.
+✔ Test manualLimitPausesOnlyThatCarrierAcrossNumbers() passed after 5.234 seconds.
+✔ Test localFallbackSurvivesRefreshButNeverEntersWidgetOrRawCarrierData() passed after 5.263 seconds.
+✔ Test accountBarcodeSurvivesReloadAndDisappearsWithThePIN() passed after 5.270 seconds.
+✔ Suite PocztexPickupTests passed after 5.305 seconds.
+✔ Test successfulExplicitCheckReenablesDPD() passed after 5.271 seconds.
+✔ Suite DPDSessionTests passed after 5.306 seconds.
+✔ Test partialPageProtectsOnlyTheAffectedAccount(_:) with 3 test cases passed after 5.271 seconds.
+✔ Suite AllegroPartialTests passed after 5.311 seconds.
+✔ Test storeSchedulesAndKeepsHomeOnlyOnThisDevice() passed after 5.247 seconds.
+✔ Test parcelsCheckedOnTheCarrierSiteDoNotHoldUpTheRefresh() passed after 5.266 seconds.
+✔ Suite AppStoreTests passed after 5.319 seconds.
+✔ Test failingSentListKeepsIncomingAndIsRetriedQuietly() passed after 5.292 seconds.
+✔ Suite SentParcelStoreTests passed after 5.342 seconds.
+✔ Test lateOrlenUpdatesCannotRestorePickupAlertsBeforeConfirmation() passed after 5.280 seconds.
+✔ Test firstPlaceIsFreeAndExtraPlacesSurviveExpiration() passed after 5.284 seconds.
+✔ Test historyExpansionStartsAtTheBeginningIncludingAfterRestart() passed after 5.329 seconds.
+✔ Test aNewProblemOnTheSameManualParcelRequiresAttentionAgain() passed after 5.342 seconds.
+✔ Suite ProblemResolutionTests passed after 5.368 seconds.
+✔ Test resumeAfterRestartAndReconcileDaily() passed after 5.352 seconds.
+✔ Suite IncrementalRefreshTests passed after 5.380 seconds.
+✔ Test rejectInvalidScansAndRemoveStaleCodesOnRefresh() passed after 5.339 seconds.
+✔ Test manualTrackingContinuesAndReportsConflictingUpdates() passed after 5.305 seconds.
+✔ Suite OrlenPickupQRTests passed after 5.381 seconds.
+✔ Suite PickupMarkTests passed after 5.379 seconds.
+✔ Test overlappingUpdatesRunOneAfterAnother() passed after 5.317 seconds.
+✔ Suite PlaceReminderTests passed after 5.385 seconds.
+✔ Test run with 828 tests in 105 suites passed after 5.392 seconds.
