@@ -1,4 +1,4 @@
 - Prenesite račune na novi telefon šifriranom kopijom. Odaberite lozinku, ključ za oporavak ili pristupni ključ.
 - Pri prvom pokretanju obnovite pronađenu kopiju ili odaberite datoteku.
-- Kopiraj ključ za oporavak jednim dodirom bez prepisivanja.
+- Ako upravitelj ne podržava šifriranje pristupnim ključem, možete odabrati ključ za oporavak i kopirati ga jednim dodirom.
 - InPost paketi u istom pretincu sada se prikazuju zajedno, čak i ako imaju različite kodove za preuzimanje.

@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "Ključ je spremljen na sigurno mjesto",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Kopija i izvoz sadrže šifrirane sesije i API ključeve.",
     "Nawigacja": "Navigacija",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Otključaj kopiju kao što otključavaš telefon. Zatim spremi ključ za oporavak.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Sinkroniziraju se postavke, brojevi i paketi. Sigurnosno kopiranje računa uključi zasebno.",
     "Szyfrowanie": "Šifriranje",
     "Utwórz passkey": "Izradi pristupni ključ",
@@ -1122,7 +1121,12 @@
     "Użyj passkey": "Upotrijebi pristupni ključ",
     "Włącz kopię": "Uključi sigurnosno kopiranje",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Uključi sigurnosno kopiranje za prijenos prijavljenih računa na novi telefon.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Čuvaj ključ izvan telefona, primjerice u upravitelju lozinki. Njime možeš vratiti pristup kopiji."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Čuvaj ključ izvan telefona, primjerice u upravitelju lozinki. Njime možeš vratiti pristup kopiji.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Odaberite upravitelj lozinki koji podržava šifriranje (PRF). Možete upotrijebiti i ključ za oporavak.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Pristupni ključ je spremljen, ali upravitelj nije potvrdio podršku za šifriranje (PRF). Sigurnosna kopija nije promijenjena.",
+    "Zweryfikuj passkey": "Provjeri pristupni ključ",
+    "Utwórz inny passkey": "Izradi drugi pristupni ključ",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Upravitelj nije vratio ključ za šifriranje (PRF). Upotrijebite ključ za oporavak."
   },
   "plurals": {
     "accounts": {

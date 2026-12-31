@@ -616,6 +616,8 @@ Mapy Apple
 Apple Karte
 Mały
 Mali
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Upravitelj nije vratio ključ za šifriranje (PRF). Upotrijebite ključ za oporavak.
 Miejsce nadania
 Mjesto slanja
 Miejsce przeznaczenia
@@ -898,8 +900,6 @@ Odblokuj Multi Parcels
 Otključajte Multi Parcels
 Odblokuj przez %@
 Otključaj uz %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Otključaj kopiju kao što otključavaš telefon. Zatim spremi ključ za oporavak.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Očitanje položaja je previše neprecizno (±%@). %@
 Oddal mapę
@@ -1062,6 +1062,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Paket možete podijeliti s nekim, s kodom za preuzimanje ili bez njega
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Pristupni ključ nije dostupan. Upotrijebite ključ za oporavak.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Pristupni ključ je spremljen, ali upravitelj nije potvrdio podršku za šifriranje (PRF). Sigurnosna kopija nije promijenjena.
 Pierwsze logowanie?
 Prvi put se prijavljujete?
 Plakietka i liczniki paczek
@@ -1628,6 +1630,8 @@ Usuń zapisany kod QR?
 Ukloniti spremljeni QR kôd?
 Utworzona
 Kreiran
+Utwórz inny passkey
+Izradi drugi pristupni ključ
 Utwórz passkey
 Izradi pristupni ključ
 Użyj bieżącej lokalizacji
@@ -1728,6 +1732,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Svi paketi s više brojeva na jednom mjestu
 Wybierz Multi Parcels i rozmiar.
 Odaberite Multi Parcels i veličinu.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Odaberite upravitelj lozinki koji podržava šifriranje (PRF). Možete upotrijebiti i ključ za oporavak.
 Wybierz paczkę
 Odaberite paket
 Wybierz przewoźnika dla tego numeru.
@@ -1940,6 +1946,8 @@ Zostań przy wersji bezpłatnej
 Zadrži besplatnu verziju
 Zsynchronizowano z iCloud.
 Sinkronizirano s iCloudom.
+Zweryfikuj passkey
+Provjeri pristupni ključ
 Zwrot butów
 Povrat cipela
 Zwrot do nadawcy

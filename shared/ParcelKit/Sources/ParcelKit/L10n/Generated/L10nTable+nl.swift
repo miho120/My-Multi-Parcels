@@ -616,6 +616,8 @@ Mapy Apple
 Apple Kaarten
 Mały
 Klein
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+De beheerder heeft geen versleutelingssleutel (PRF) geleverd. Gebruik je herstelsleutel.
 Miejsce nadania
 Verzonden vanuit
 Miejsce przeznaczenia
@@ -898,8 +900,6 @@ Odblokuj Multi Parcels
 Ontgrendel Multi Parcels
 Odblokuj przez %@
 Ontgrendel met %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Ontgrendel de back-up zoals je je telefoon ontgrendelt. Sla daarna je herstelsleutel op.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 De positiebepaling is te onnauwkeurig (±%@). %@
 Oddal mapę
@@ -1062,6 +1062,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Je kunt een pakket met iemand delen, met of zonder afhaalcode
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Passkey niet beschikbaar. Gebruik de herstelsleutel.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+De passkey is opgeslagen, maar de beheerder heeft ondersteuning voor versleuteling (PRF) niet bevestigd. Je back-up is ongewijzigd.
 Pierwsze logowanie?
 Log je voor het eerst in?
 Plakietka i liczniki paczek
@@ -1628,6 +1630,8 @@ Usuń zapisany kod QR?
 Bewaarde QR-code verwijderen?
 Utworzona
 Aangemaakt
+Utwórz inny passkey
+Andere passkey maken
 Utwórz passkey
 Passkey aanmaken
 Użyj bieżącej lokalizacji
@@ -1728,6 +1732,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Alle pakketten van meerdere nummers op één plek
 Wybierz Multi Parcels i rozmiar.
 Kies Multi Parcels en een formaat.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Kies een wachtwoordbeheerder die versleuteling (PRF) ondersteunt. Je kunt ook een herstelsleutel gebruiken.
 Wybierz paczkę
 Kies een pakket
 Wybierz przewoźnika dla tego numeru.
@@ -1940,6 +1946,8 @@ Zostań przy wersji bezpłatnej
 Gratis versie behouden
 Zsynchronizowano z iCloud.
 Gesynchroniseerd met iCloud.
+Zweryfikuj passkey
+Passkey verifiëren
 Zwrot butów
 Retour schoenen
 Zwrot do nadawcy

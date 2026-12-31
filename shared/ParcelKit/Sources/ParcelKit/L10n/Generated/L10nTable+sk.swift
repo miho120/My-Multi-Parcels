@@ -616,6 +616,8 @@ Mapy Apple
 Apple Mapy
 Mały
 Malý
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Správca neposkytol šifrovací kľúč (PRF). Použite kľúč na obnovenie.
 Miejsce nadania
 Miesto podania
 Miejsce przeznaczenia
@@ -898,8 +900,6 @@ Odblokuj Multi Parcels
 Odomknúť Multi Parcels
 Odblokuj przez %@
 Odomknúť cez %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Zálohu odomknete rovnako ako telefón. V ďalšom kroku si uložíte kľúč na obnovenie.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Údaj o polohe je príliš nepresný (±%@). %@
 Oddal mapę
@@ -1062,6 +1062,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Zásielku môžete s niekým zdieľať - s výdajným kódom alebo bez neho
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Prístupový kľúč nie je dostupný. Použite kľúč na obnovenie.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Prístupový kľúč sa uložil, ale správca nepotvrdil podporu šifrovania (PRF). Záloha zostala nezmenená.
 Pierwsze logowanie?
 Prihlasujete sa prvýkrát?
 Plakietka i liczniki paczek
@@ -1628,6 +1630,8 @@ Usuń zapisany kod QR?
 Odstrániť uložený QR kód?
 Utworzona
 Vytvorená
+Utwórz inny passkey
+Vytvoriť iný prístupový kľúč
 Utwórz passkey
 Vytvoriť prístupový kľúč
 Użyj bieżącej lokalizacji
@@ -1728,6 +1732,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Všetky zásielky z viacerých čísel na jednom mieste
 Wybierz Multi Parcels i rozmiar.
 Vyberte Multi Parcels a veľkosť.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Vyberte správcu hesiel s podporou šifrovania (PRF). Môžete použiť aj kľúč na obnovenie.
 Wybierz paczkę
 Vyberte zásielku
 Wybierz przewoźnika dla tego numeru.
@@ -1940,6 +1946,8 @@ Zostań przy wersji bezpłatnej
 Zostať pri bezplatnej verzii
 Zsynchronizowano z iCloud.
 Synchronizované s iCloudom.
+Zweryfikuj passkey
+Overiť prístupový kľúč
 Zwrot butów
 Vrátenie topánok
 Zwrot do nadawcy

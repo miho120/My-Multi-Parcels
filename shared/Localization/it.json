@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "Ho salvato la chiave in un posto sicuro",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Il backup e il file esportato includono sessioni e chiavi API cifrate.",
     "Nawigacja": "Navigazione",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Sblocca il backup come sblocchi il telefono. Nel prossimo passaggio salva la chiave di recupero.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "La sincronizzazione include impostazioni, numeri e pacchi. Attiva il backup degli account separatamente.",
     "Szyfrowanie": "Crittografia",
     "Utwórz passkey": "Crea passkey",
@@ -1122,7 +1121,12 @@
     "Użyj passkey": "Usa passkey",
     "Włącz kopię": "Attiva backup",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Attiva il backup per trasferire gli account connessi su un nuovo telefono.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Conserva la chiave fuori dal telefono, ad esempio in un gestore di password. Ti permetterà di recuperare l’accesso al backup."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Conserva la chiave fuori dal telefono, ad esempio in un gestore di password. Ti permetterà di recuperare l’accesso al backup.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Scegli un gestore di password che supporti la crittografia (PRF). Puoi anche usare una chiave di recupero.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "La passkey è stata salvata, ma il gestore non ha confermato il supporto per la crittografia (PRF). Il backup è rimasto invariato.",
+    "Zweryfikuj passkey": "Verifica passkey",
+    "Utwórz inny passkey": "Crea un’altra passkey",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Il gestore non ha fornito la chiave di crittografia (PRF). Usa la chiave di recupero."
   },
   "plurals": {
     "accounts": {

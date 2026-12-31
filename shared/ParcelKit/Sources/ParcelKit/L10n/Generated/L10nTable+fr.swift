@@ -616,6 +616,8 @@ Mapy Apple
 Plans d’Apple
 Mały
 Petit
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Le gestionnaire n’a pas fourni de clé de chiffrement (PRF). Utilisez votre clé de récupération.
 Miejsce nadania
 Lieu d’expédition
 Miejsce przeznaczenia
@@ -898,8 +900,6 @@ Odblokuj Multi Parcels
 Déverrouiller Multi Parcels
 Odblokuj przez %@
 Déverrouiller avec %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Déverrouillez la sauvegarde comme votre téléphone. À l’étape suivante, enregistrez votre clé de récupération.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 La position relevée est trop imprécise (±%@). %@
 Oddal mapę
@@ -1062,6 +1062,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Vous pouvez partager un colis, avec ou sans code de retrait
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Clé d’accès indisponible. Utilisez la clé de secours.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+La clé d’accès a été enregistrée, mais le gestionnaire n’a pas confirmé la prise en charge du chiffrement (PRF). La sauvegarde reste inchangée.
 Pierwsze logowanie?
 Première connexion ?
 Plakietka i liczniki paczek
@@ -1628,6 +1630,8 @@ Usuń zapisany kod QR?
 Supprimer le code QR enregistré ?
 Utworzona
 Créé
+Utwórz inny passkey
+Créer une autre clé d’accès
 Utwórz passkey
 Créer une clé d’accès
 Użyj bieżącej lokalizacji
@@ -1728,6 +1732,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Tous les colis de plusieurs numéros au même endroit
 Wybierz Multi Parcels i rozmiar.
 Choisissez Multi Parcels et une taille.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Choisissez un gestionnaire de mots de passe prenant en charge le chiffrement (PRF). Vous pouvez aussi utiliser une clé de récupération.
 Wybierz paczkę
 Sélectionnez un colis
 Wybierz przewoźnika dla tego numeru.
@@ -1940,6 +1946,8 @@ Zostań przy wersji bezpłatnej
 Garder la version gratuite
 Zsynchronizowano z iCloud.
 Synchronisé avec iCloud.
+Zweryfikuj passkey
+Vérifier la clé d’accès
 Zwrot butów
 Retour des bottes
 Zwrot do nadawcy

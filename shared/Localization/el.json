@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "Αποθήκευσα το κλειδί σε ασφαλές μέρος",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Το αντίγραφο και το αρχείο εξαγωγής περιέχουν κρυπτογραφημένες συνεδρίες και κλειδιά API.",
     "Nawigacja": "Πλοήγηση",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Ξεκλείδωσε το αντίγραφο όπως το τηλέφωνό σου. Στη συνέχεια αποθήκευσε το κλειδί ανάκτησης.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Συγχρονίζονται οι ρυθμίσεις, οι αριθμοί και τα δέματα. Ενεργοποίησε ξεχωριστά το αντίγραφο λογαριασμών.",
     "Szyfrowanie": "Κρυπτογράφηση",
     "Utwórz passkey": "Δημιουργία κλειδιού πρόσβασης",
@@ -1122,7 +1121,12 @@
     "Użyj passkey": "Χρήση κλειδιού πρόσβασης",
     "Włącz kopię": "Ενεργοποίηση αντιγράφου",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Ενεργοποίησε το αντίγραφο για μεταφορά συνδεδεμένων λογαριασμών σε νέο τηλέφωνο.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Φύλαξε το κλειδί εκτός τηλεφώνου, για παράδειγμα σε διαχειριστή κωδικών. Με αυτό αποκτάς ξανά πρόσβαση στο αντίγραφο."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Φύλαξε το κλειδί εκτός τηλεφώνου, για παράδειγμα σε διαχειριστή κωδικών. Με αυτό αποκτάς ξανά πρόσβαση στο αντίγραφο.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Επιλέξτε διαχειριστή κωδικών που υποστηρίζει κρυπτογράφηση (PRF). Μπορείτε επίσης να χρησιμοποιήσετε κλειδί ανάκτησης.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Το κλειδί πρόσβασης αποθηκεύτηκε, αλλά ο διαχειριστής δεν επιβεβαίωσε την υποστήριξη κρυπτογράφησης (PRF). Το αντίγραφο παραμένει αμετάβλητο.",
+    "Zweryfikuj passkey": "Επαλήθευση κλειδιού πρόσβασης",
+    "Utwórz inny passkey": "Δημιουργία άλλου κλειδιού πρόσβασης",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Ο διαχειριστής δεν έδωσε κλειδί κρυπτογράφησης (PRF). Χρησιμοποιήστε το κλειδί ανάκτησης."
   },
   "plurals": {
     "accounts": {

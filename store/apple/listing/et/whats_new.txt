@@ -1,4 +1,4 @@
 - Vii kontod krüptitud varukoopia abil uude telefoni. Vali parool, taastevõti või pääsuvõti.
 - Esmakäivitamisel saad taastada leitud varukoopia või valida faili.
-- Kopeeri taastevõti ühe puudutusega ilma seda ümber kirjutamata.
+- Kui haldur ei toeta pääsuvõtmega krüptimist, saad valida taastevõtme ja kopeerida selle ühe puudutusega.
 - Samas pakiautomaadi lahtris olevad InPosti pakid kuvatakse nüüd koos ka siis, kui neil on erinevad kättesaamiskoodid.

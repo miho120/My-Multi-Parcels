@@ -616,6 +616,8 @@ Mapy Apple
 Mapy Apple
 Mały
 Malý
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Správce neposkytl šifrovací klíč (PRF). Použijte klíč pro obnovení.
 Miejsce nadania
 Místo podání
 Miejsce przeznaczenia
@@ -898,8 +900,6 @@ Odblokuj Multi Parcels
 Odemknout Multi Parcels
 Odblokuj przez %@
 Odemknout pomocí %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Zálohu odemknete stejně jako telefon. V dalším kroku si uložíte klíč pro obnovení.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Zjištěná poloha je příliš nepřesná (±%@). %@
 Oddal mapę
@@ -1062,6 +1062,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Zásilku můžete s někým sdílet, s výdejním kódem i bez něj
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Přístupový klíč není dostupný. Použijte klíč pro obnovení.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Přístupový klíč se uložil, ale správce nepotvrdil podporu šifrování (PRF). Záloha zůstává beze změny.
 Pierwsze logowanie?
 Přihlašujete se poprvé?
 Plakietka i liczniki paczek
@@ -1628,6 +1630,8 @@ Usuń zapisany kod QR?
 Odstranit uložený QR kód?
 Utworzona
 Vytvořena
+Utwórz inny passkey
+Vytvořit jiný přístupový klíč
 Utwórz passkey
 Vytvořit přístupový klíč
 Użyj bieżącej lokalizacji
@@ -1728,6 +1732,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Všechny zásilky z více čísel na jednom místě
 Wybierz Multi Parcels i rozmiar.
 Vyberte Multi Parcels a velikost.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Vyberte správce hesel s podporou šifrování (PRF). Můžete také použít klíč pro obnovení.
 Wybierz paczkę
 Vyberte zásilku
 Wybierz przewoźnika dla tego numeru.
@@ -1940,6 +1946,8 @@ Zostań przy wersji bezpłatnej
 Zůstat u bezplatné verze
 Zsynchronizowano z iCloud.
 Synchronizováno s iCloudem.
+Zweryfikuj passkey
+Ověřit přístupový klíč
 Zwrot butów
 Vrácení bot
 Zwrot do nadawcy

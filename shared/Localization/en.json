@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "I’ve saved the key in a safe place",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Backups and exports include encrypted sessions and API keys.",
     "Nawigacja": "Navigation",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Unlock the backup the same way you unlock your phone. Next, save your recovery key.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Sync covers settings, numbers and parcels. Turn on account backup separately.",
     "Szyfrowanie": "Encryption",
     "Utwórz passkey": "Create passkey",
@@ -1122,7 +1121,12 @@
     "Użyj passkey": "Use passkey",
     "Włącz kopię": "Enable backup",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Turn on backup to transfer signed-in accounts to a new phone.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Keep the key outside your phone, for example in a password manager. It lets you regain access to your backup."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Keep the key outside your phone, for example in a password manager. It lets you regain access to your backup.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Choose a password manager that supports encryption (PRF). You can also use a recovery key.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Your passkey was saved, but the manager didn’t confirm encryption support (PRF). Your backup is unchanged.",
+    "Zweryfikuj passkey": "Verify passkey",
+    "Utwórz inny passkey": "Create another passkey",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "The manager didn’t return an encryption key (PRF). Use your recovery key."
   },
   "plurals": {
     "accounts": {

@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "J’ai conservé la clé en lieu sûr",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "La sauvegarde et l’export incluent les sessions et les clés API chiffrées.",
     "Nawigacja": "Navigation",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Déverrouillez la sauvegarde comme votre téléphone. À l’étape suivante, enregistrez votre clé de récupération.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "La synchronisation inclut les réglages, les numéros et les colis. Activez séparément la sauvegarde des comptes.",
     "Szyfrowanie": "Chiffrement",
     "Utwórz passkey": "Créer une clé d’accès",
@@ -1122,7 +1121,12 @@
     "Użyj passkey": "Utiliser une clé d’accès",
     "Włącz kopię": "Activer la sauvegarde",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Activez la sauvegarde pour transférer les comptes connectés sur un nouveau téléphone.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Gardez la clé hors du téléphone, par exemple dans un gestionnaire de mots de passe. Elle permet de retrouver l’accès à la sauvegarde."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Gardez la clé hors du téléphone, par exemple dans un gestionnaire de mots de passe. Elle permet de retrouver l’accès à la sauvegarde.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Choisissez un gestionnaire de mots de passe prenant en charge le chiffrement (PRF). Vous pouvez aussi utiliser une clé de récupération.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "La clé d’accès a été enregistrée, mais le gestionnaire n’a pas confirmé la prise en charge du chiffrement (PRF). La sauvegarde reste inchangée.",
+    "Zweryfikuj passkey": "Vérifier la clé d’accès",
+    "Utwórz inny passkey": "Créer une autre clé d’accès",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Le gestionnaire n’a pas fourni de clé de chiffrement (PRF). Utilisez votre clé de récupération."
   },
   "plurals": {
     "accounts": {

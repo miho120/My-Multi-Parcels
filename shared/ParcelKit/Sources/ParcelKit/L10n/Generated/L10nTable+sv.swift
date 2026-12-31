@@ -616,6 +616,8 @@ Mapy Apple
 Apple Kartor
 Mały
 Liten
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Hanteraren gav ingen krypteringsnyckel (PRF). Använd din återställningsnyckel.
 Miejsce nadania
 Avsändningsort
 Miejsce przeznaczenia
@@ -898,8 +900,6 @@ Odblokuj Multi Parcels
 Lås upp Multi Parcels
 Odblokuj przez %@
 Lås upp med %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Lås upp säkerhetskopian som du låser upp telefonen. Spara återställningsnyckeln i nästa steg.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Positionen är för inexakt (±%@). %@
 Oddal mapę
@@ -1062,6 +1062,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Du kan dela ett paket med någon, med eller utan hämtkod
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Nyckeln är inte tillgänglig. Använd återställningsnyckeln.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Din nyckel sparades, men hanteraren bekräftade inte stöd för kryptering (PRF). Säkerhetskopian är oförändrad.
 Pierwsze logowanie?
 Loggar du in för första gången?
 Plakietka i liczniki paczek
@@ -1628,6 +1630,8 @@ Usuń zapisany kod QR?
 Ta bort den sparade QR-koden?
 Utworzona
 Skapat
+Utwórz inny passkey
+Skapa en annan nyckel
 Utwórz passkey
 Skapa passnyckel
 Użyj bieżącej lokalizacji
@@ -1728,6 +1732,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Alla paket från flera nummer på ett ställe
 Wybierz Multi Parcels i rozmiar.
 Välj Multi Parcels och en storlek.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Välj en lösenordshanterare som stöder kryptering (PRF). Du kan också använda en återställningsnyckel.
 Wybierz paczkę
 Välj ett paket
 Wybierz przewoźnika dla tego numeru.
@@ -1940,6 +1946,8 @@ Zostań przy wersji bezpłatnej
 Behåll gratisversionen
 Zsynchronizowano z iCloud.
 Synkroniserat med iCloud.
+Zweryfikuj passkey
+Verifiera nyckeln
 Zwrot butów
 Retur av skor
 Zwrot do nadawcy

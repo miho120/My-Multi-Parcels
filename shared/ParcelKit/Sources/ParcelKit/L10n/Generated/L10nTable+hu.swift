@@ -616,6 +616,8 @@ Mapy Apple
 Apple Térképek
 Mały
 Kicsi
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+A jelszókezelő nem adott titkosítási kulcsot (PRF). Használd a helyreállítási kulcsot.
 Miejsce nadania
 Feladás helye
 Miejsce przeznaczenia
@@ -898,8 +900,6 @@ Odblokuj Multi Parcels
 A Multi Parcels feloldása
 Odblokuj przez %@
 Feloldás: %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-A mentést a telefonodhoz hasonlóan oldhatod fel. Ezután mentsd el a helyreállítási kulcsot.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 A helymeghatározás túl pontatlan (±%@). %@
 Oddal mapę
@@ -1062,6 +1062,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 A csomagot megoszthatja mással, átvételi kóddal vagy anélkül
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 A jelkulcs nem érhető el. Használd a helyreállítási kulcsot.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+A jelkulcs mentve, de a jelszókezelő nem erősítette meg a titkosítás (PRF) támogatását. A biztonsági mentés változatlan.
 Pierwsze logowanie?
 Most jelentkezik be először?
 Plakietka i liczniki paczek
@@ -1628,6 +1630,8 @@ Usuń zapisany kod QR?
 Eltávolítja a mentett QR-kódot?
 Utworzona
 Létrehozva
+Utwórz inny passkey
+Másik jelkulcs létrehozása
 Utwórz passkey
 Hozz létre jelkulcsot
 Użyj bieżącej lokalizacji
@@ -1728,6 +1732,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Több szám összes csomagja egy helyen
 Wybierz Multi Parcels i rozmiar.
 Válassza ki a Multi Parcels appot és a méretet.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Válassz titkosítást (PRF) támogató jelszókezelőt. Helyreállítási kulcsot is használhatsz.
 Wybierz paczkę
 Válassz csomagot
 Wybierz przewoźnika dla tego numeru.
@@ -1940,6 +1946,8 @@ Zostań przy wersji bezpłatnej
 Maradok az ingyenes verziónál
 Zsynchronizowano z iCloud.
 Szinkronizálva az iClouddal.
+Zweryfikuj passkey
+Jelkulcs ellenőrzése
 Zwrot butów
 Cipő visszaküldése
 Zwrot do nadawcy

@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "Klíč mám uložený na bezpečném místě",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Záloha i export obsahují šifrované relace a klíče API.",
     "Nawigacja": "Navigace",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Zálohu odemknete stejně jako telefon. V dalším kroku si uložíte klíč pro obnovení.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Synchronizují se nastavení, čísla a zásilky. Zálohování účtů se zapíná zvlášť.",
     "Szyfrowanie": "Šifrování",
     "Utwórz passkey": "Vytvořit přístupový klíč",
@@ -1122,7 +1121,12 @@
     "Użyj passkey": "Použít přístupový klíč",
     "Włącz kopię": "Zapnout zálohování",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Zapněte zálohování a přeneste přihlášené účty do nového telefonu.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Uložte si klíč mimo telefon, třeba do správce hesel. Umožní vám obnovit přístup k záloze."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Uložte si klíč mimo telefon, třeba do správce hesel. Umožní vám obnovit přístup k záloze.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Vyberte správce hesel s podporou šifrování (PRF). Můžete také použít klíč pro obnovení.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Přístupový klíč se uložil, ale správce nepotvrdil podporu šifrování (PRF). Záloha zůstává beze změny.",
+    "Zweryfikuj passkey": "Ověřit přístupový klíč",
+    "Utwórz inny passkey": "Vytvořit jiný přístupový klíč",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Správce neposkytl šifrovací klíč (PRF). Použijte klíč pro obnovení."
   },
   "plurals": {
     "accounts": {

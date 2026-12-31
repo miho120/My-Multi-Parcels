@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "Olen tallentanut avaimen turvalliseen paikkaan",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Varmuuskopio ja vientitiedosto sisältävät salatut istunnot ja API-avaimet.",
     "Nawigacja": "Navigointi",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Avaa varmuuskopio kuten puhelimesi lukitus. Tallenna seuraavaksi palautusavain.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Asetukset, numerot ja paketit synkronoidaan. Ota tilien varmuuskopiointi käyttöön erikseen.",
     "Szyfrowanie": "Salaus",
     "Utwórz passkey": "Luo pääsyavain",
@@ -1122,7 +1121,12 @@
     "Użyj passkey": "Käytä pääsyavainta",
     "Włącz kopię": "Ota varmuuskopiointi käyttöön",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Ota varmuuskopiointi käyttöön siirtääksesi kirjautuneet tilit uuteen puhelimeen.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Säilytä avain puhelimen ulkopuolella, esimerkiksi salasananhallinnassa. Sen avulla pääset takaisin varmuuskopioon."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Säilytä avain puhelimen ulkopuolella, esimerkiksi salasananhallinnassa. Sen avulla pääset takaisin varmuuskopioon.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Valitse salausta (PRF) tukeva salasanojen hallintasovellus. Voit myös käyttää palautusavainta.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Pääsyavain tallennettiin, mutta sovellus ei vahvistanut salaustukea (PRF). Varmuuskopio ei muuttunut.",
+    "Zweryfikuj passkey": "Vahvista pääsyavain",
+    "Utwórz inny passkey": "Luo toinen pääsyavain",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Sovellus ei palauttanut salausavainta (PRF). Käytä palautusavainta."
   },
   "plurals": {
     "accounts": {

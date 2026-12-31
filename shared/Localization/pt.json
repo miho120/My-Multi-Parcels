@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "Guardei a chave num local seguro",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "A cópia e a exportação incluem sessões e chaves de API encriptadas.",
     "Nawigacja": "Navegação",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Desbloqueie a cópia como desbloqueia o telemóvel. A seguir, guarde a chave de recuperação.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "A sincronização inclui definições, números e encomendas. Ative a cópia das contas em separado.",
     "Szyfrowanie": "Encriptação",
     "Utwórz passkey": "Criar chave de acesso",
@@ -1122,7 +1121,12 @@
     "Użyj passkey": "Usar chave de acesso",
     "Włącz kopię": "Ativar cópia",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Ative a cópia para transferir as contas com sessão iniciada para um novo telemóvel.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Guarde a chave fora do telemóvel, por exemplo, num gestor de palavras-passe. Permite recuperar o acesso à cópia."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Guarde a chave fora do telemóvel, por exemplo, num gestor de palavras-passe. Permite recuperar o acesso à cópia.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Escolhe um gestor de palavras-passe compatível com encriptação (PRF). Também podes usar uma chave de recuperação.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "A chave de acesso foi guardada, mas o gestor não confirmou a compatibilidade com a encriptação (PRF). A cópia não foi alterada.",
+    "Zweryfikuj passkey": "Verificar chave de acesso",
+    "Utwórz inny passkey": "Criar outra chave de acesso",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "O gestor não forneceu uma chave de encriptação (PRF). Usa a chave de recuperação."
   },
   "plurals": {
     "accounts": {

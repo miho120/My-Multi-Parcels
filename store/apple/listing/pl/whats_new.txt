@@ -1,4 +1,4 @@
 - Przenieś konta na nowy telefon za pomocą zaszyfrowanej kopii. Wybierz hasło, klucz odzyskiwania lub passkey.
 - Przy pierwszym uruchomieniu możesz odtworzyć wykrytą kopię lub wybrać plik.
-- Klucz odzyskiwania skopiujesz jednym stuknięciem, bez przepisywania.
+- Jeśli menedżer nie obsługuje szyfrowania przez passkey, możesz wybrać klucz odzyskiwania i skopiować go jednym stuknięciem.
 - Paczki z jednej Multiskrytki InPost widzisz teraz razem, nawet jeśli mają różne kody odbioru.

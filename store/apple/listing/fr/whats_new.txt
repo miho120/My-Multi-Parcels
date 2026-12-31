@@ -1,4 +1,4 @@
 - Transférez vos comptes sur un nouveau téléphone avec une sauvegarde chiffrée par mot de passe, clé de secours ou clé d’accès.
 - Au premier démarrage, restaurez une sauvegarde détectée ou choisissez un fichier.
-- Copiez la clé de récupération en un geste, sans la saisir à nouveau.
+- Si votre gestionnaire ne prend pas en charge le chiffrement par clé d’accès, vous pouvez choisir une clé de récupération et la copier en un geste.
 - Les colis InPost placés dans le même casier s’affichent désormais ensemble, même si leurs codes de retrait sont différents.

@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "Kľúč mám uložený na bezpečnom mieste",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Záloha aj export obsahujú šifrované relácie a kľúče API.",
     "Nawigacja": "Navigácia",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Zálohu odomknete rovnako ako telefón. V ďalšom kroku si uložíte kľúč na obnovenie.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Synchronizujú sa nastavenia, čísla a zásielky. Zálohovanie účtov sa zapína samostatne.",
     "Szyfrowanie": "Šifrovanie",
     "Utwórz passkey": "Vytvoriť prístupový kľúč",
@@ -1122,7 +1121,12 @@
     "Użyj passkey": "Použiť prístupový kľúč",
     "Włącz kopię": "Zapnúť zálohovanie",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Zapnite zálohovanie a preneste prihlásené účty do nového telefónu.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Uložte si kľúč mimo telefónu, napríklad do správcu hesiel. Umožní vám obnoviť prístup k zálohe."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Uložte si kľúč mimo telefónu, napríklad do správcu hesiel. Umožní vám obnoviť prístup k zálohe.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Vyberte správcu hesiel s podporou šifrovania (PRF). Môžete použiť aj kľúč na obnovenie.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Prístupový kľúč sa uložil, ale správca nepotvrdil podporu šifrovania (PRF). Záloha zostala nezmenená.",
+    "Zweryfikuj passkey": "Overiť prístupový kľúč",
+    "Utwórz inny passkey": "Vytvoriť iný prístupový kľúč",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Správca neposkytol šifrovací kľúč (PRF). Použite kľúč na obnovenie."
   },
   "plurals": {
     "accounts": {

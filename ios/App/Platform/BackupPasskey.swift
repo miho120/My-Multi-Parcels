@@ -24,7 +24,7 @@ final class BackupPasskey: NSObject, ASAuthorizationControllerDelegate, ASAuthor
         SymmetricKey(size: .bits256).withUnsafeBytes { Data($0) }
     }
 
-    func attach(to key: BackupCipher) async throws -> BackupCipher {
+    func register() async throws -> BackupPasskeyRegistration {
         let request = provider.createCredentialRegistrationRequest(challenge: random(),
             name: "Multi Parcels · " + UUID().uuidString.prefix(8), userID: random())
         request.userVerificationPreference = .required
@@ -33,7 +33,10 @@ final class BackupPasskey: NSObject, ASAuthorizationControllerDelegate, ASAuthor
         guard let credential = result.credential as? ASAuthorizationPlatformPublicKeyCredentialRegistration else {
             throw StoreError.importFailed
         }
-        let id = credential.credentialID
+        return try BackupPasskeyRegistration(id: credential.credentialID, supportsPRF: credential.prf?.isSupported)
+    }
+
+    func verify(id: Data, for key: BackupCipher) async throws -> BackupCipher {
         let prf = try await evaluate(id: id, salt: key.prfSalt)
         return try key.addingPasskey(id: id, prf: prf)
     }
@@ -50,9 +53,13 @@ final class BackupPasskey: NSObject, ASAuthorizationControllerDelegate, ASAuthor
         request.allowedCredentials = [ASAuthorizationPlatformPublicKeyCredentialDescriptor(credentialID: id)]
         request.prf = .inputValues(.saltInput1(salt), perCredentialInputValues: nil)
         let result = try await perform(request)
-        guard let response = result.credential as? ASAuthorizationPlatformPublicKeyCredentialAssertion,
-              response.credentialID == id, let secret = response.prf?.first else { throw StoreError.importFailed }
-        return secret.withUnsafeBytes { Data($0) }
+        guard let response = result.credential as? ASAuthorizationPlatformPublicKeyCredentialAssertion else {
+            throw StoreError.importFailed
+        }
+        let secret = response.prf?.first
+        return try BackupPasskeyRegistration.verifiedOutput(
+            expected: id, returned: response.credentialID, output: secret?.withUnsafeBytes { Data($0) }
+        )
     }
 
     private func perform(_ request: ASAuthorizationRequest) async throws -> ASAuthorization {

@@ -616,6 +616,8 @@ Mapy Apple
 Apple Maps
 Mały
 Väike
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Haldur ei tagastanud krüptovõtit (PRF). Kasuta taastevõtit.
 Miejsce nadania
 Lähtekoht
 Miejsce przeznaczenia
@@ -898,8 +900,6 @@ Odblokuj Multi Parcels
 Lukusta Multi Parcels lahti
 Odblokuj przez %@
 Lukusta lahti %@ abil
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Ava varukoopia nagu telefoni ekraanilukk. Järgmiseks salvesta taastevõti.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Asukoha näit on liiga ebatäpne (±%@). %@
 Oddal mapę
@@ -1062,6 +1062,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Pakki saad kellegagi jagada - uksekoodiga või ilma
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Pääsuvõti pole saadaval. Kasuta taastevõtit.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Pääsuvõti salvestati, kuid haldur ei kinnitanud krüptimise (PRF) tuge. Varukoopiat ei muudetud.
 Pierwsze logowanie?
 Logid sisse esimest korda?
 Plakietka i liczniki paczek
@@ -1628,6 +1630,8 @@ Usuń zapisany kod QR?
 Kas eemaldada salvestatud QR-kood?
 Utworzona
 Loodud
+Utwórz inny passkey
+Loo teine pääsuvõti
 Utwórz passkey
 Loo pääsuvõti
 Użyj bieżącej lokalizacji
@@ -1728,6 +1732,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Kõik pakid mitmelt numbrilt ühes kohas
 Wybierz Multi Parcels i rozmiar.
 Vali Multi Parcels ja suurus.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Vali paroolihaldur, mis toetab krüptimist (PRF). Võid kasutada ka taastevõtit.
 Wybierz paczkę
 Vali pakk
 Wybierz przewoźnika dla tego numeru.
@@ -1940,6 +1946,8 @@ Zostań przy wersji bezpłatnej
 Jätka tasuta versiooniga
 Zsynchronizowano z iCloud.
 Sünkroonitud iCloudiga.
+Zweryfikuj passkey
+Kinnita pääsuvõti
 Zwrot butów
 Kingade tagastus
 Zwrot do nadawcy

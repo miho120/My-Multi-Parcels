@@ -616,6 +616,8 @@ Mapy Apple
 Карти Apple
 Mały
 Малий
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Менеджер не надав ключ шифрування (PRF). Скористайтеся ключем відновлення.
 Miejsce nadania
 Місце відправлення
 Miejsce przeznaczenia
@@ -898,8 +900,6 @@ Odblokuj Multi Parcels
 Розблокувати Multi Parcels
 Odblokuj przez %@
 Розблокувати з %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Розблокуйте копію так само, як телефон. На наступному кроці збережіть ключ відновлення.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Геолокацію визначено надто неточно (±%@). %@
 Oddal mapę
@@ -1062,6 +1062,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Посилкою можна поділитися: з кодом отримання або без
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Ключ доступу недоступний. Скористайтеся ключем відновлення.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Ключ доступу збережено, але менеджер не підтвердив підтримку шифрування (PRF). Резервна копія не змінилася.
 Pierwsze logowanie?
 Входите вперше?
 Plakietka i liczniki paczek
@@ -1628,6 +1630,8 @@ Usuń zapisany kod QR?
 Видалити збережений QR-код?
 Utworzona
 Створена
+Utwórz inny passkey
+Створити інший ключ доступу
 Utwórz passkey
 Створити ключ доступу
 Użyj bieżącej lokalizacji
@@ -1728,6 +1732,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Усі посилки з багатьох номерів в одному місці
 Wybierz Multi Parcels i rozmiar.
 Виберіть Multi Parcels і розмір.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Виберіть менеджер паролів із підтримкою шифрування (PRF). Можна також скористатися ключем відновлення.
 Wybierz paczkę
 Виберіть посилку
 Wybierz przewoźnika dla tego numeru.
@@ -1940,6 +1946,8 @@ Zostań przy wersji bezpłatnej
 Залишитися на безплатному плані
 Zsynchronizowano z iCloud.
 Синхронізовано з iCloud.
+Zweryfikuj passkey
+Перевірити ключ доступу
 Zwrot butów
 Повернення взуття
 Zwrot do nadawcy

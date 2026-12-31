@@ -616,6 +616,8 @@ Mapy Apple
 Applen Kartat
 Mały
 Pieni
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Sovellus ei palauttanut salausavainta (PRF). Käytä palautusavainta.
 Miejsce nadania
 Lähetyspaikka
 Miejsce przeznaczenia
@@ -898,8 +900,6 @@ Odblokuj Multi Parcels
 Avaa Multi Parcels -sovelluksen lukitus
 Odblokuj przez %@
 Avaa lukitus: %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Avaa varmuuskopio kuten puhelimesi lukitus. Tallenna seuraavaksi palautusavain.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Sijaintilukema on liian epätarkka (±%@). %@
 Oddal mapę
@@ -1062,6 +1062,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Voit jakaa paketin toiselle noutokoodin kanssa tai ilman
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Pääsyavain ei ole saatavilla. Käytä palautusavainta.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Pääsyavain tallennettiin, mutta sovellus ei vahvistanut salaustukea (PRF). Varmuuskopio ei muuttunut.
 Pierwsze logowanie?
 Kirjaudutko sisään ensimmäistä kertaa?
 Plakietka i liczniki paczek
@@ -1628,6 +1630,8 @@ Usuń zapisany kod QR?
 Poistetaanko tallennettu QR-koodi?
 Utworzona
 Luotu
+Utwórz inny passkey
+Luo toinen pääsyavain
 Utwórz passkey
 Luo pääsyavain
 Użyj bieżącej lokalizacji
@@ -1728,6 +1732,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Monen numeron paketit yhdessä paikassa
 Wybierz Multi Parcels i rozmiar.
 Valitse Multi Parcels ja koko.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Valitse salausta (PRF) tukeva salasanojen hallintasovellus. Voit myös käyttää palautusavainta.
 Wybierz paczkę
 Valitse paketti
 Wybierz przewoźnika dla tego numeru.
@@ -1940,6 +1946,8 @@ Zostań przy wersji bezpłatnej
 Jatka ilmaisversiolla
 Zsynchronizowano z iCloud.
 Synkronoitu iCloudiin.
+Zweryfikuj passkey
+Vahvista pääsyavain
 Zwrot butów
 Kenkien palautus
 Zwrot do nadawcy

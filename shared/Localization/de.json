@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "Ich habe den Schlüssel sicher aufbewahrt",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Sicherung und Export enthalten verschlüsselte Sitzungen und API-Schlüssel.",
     "Nawigacja": "Navigation",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Entsperre die Sicherung wie dein Handy. Im nächsten Schritt speicherst du deinen Wiederherstellungsschlüssel.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Einstellungen, Nummern und Pakete werden synchronisiert. Die Kontosicherung aktivierst du separat.",
     "Szyfrowanie": "Verschlüsselung",
     "Utwórz passkey": "Passkey erstellen",
@@ -1122,7 +1121,12 @@
     "Użyj passkey": "Passkey verwenden",
     "Włącz kopię": "Sicherung aktivieren",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Aktiviere die Sicherung, um angemeldete Konten auf ein neues Handy zu übertragen.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Bewahre den Schlüssel außerhalb deines Handys auf, etwa in einem Passwortmanager. Damit kannst du wieder auf die Sicherung zugreifen."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Bewahre den Schlüssel außerhalb deines Handys auf, etwa in einem Passwortmanager. Damit kannst du wieder auf die Sicherung zugreifen.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Wähle einen Passwortmanager, der Verschlüsselung (PRF) unterstützt. Du kannst auch einen Wiederherstellungsschlüssel verwenden.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Dein Passkey wurde gespeichert, aber der Passwortmanager hat die Verschlüsselung (PRF) nicht bestätigt. Dein Backup bleibt unverändert.",
+    "Zweryfikuj passkey": "Passkey prüfen",
+    "Utwórz inny passkey": "Anderen Passkey erstellen",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Der Passwortmanager hat keinen Verschlüsselungsschlüssel (PRF) geliefert. Verwende deinen Wiederherstellungsschlüssel."
   },
   "plurals": {
     "accounts": {

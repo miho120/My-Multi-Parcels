@@ -616,6 +616,8 @@ Mapy Apple
 „Apple Maps“
 Mały
 Mažas
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Tvarkyklė nepateikė šifravimo rakto (PRF). Naudokite atkūrimo raktą.
 Miejsce nadania
 Išsiuntimo vieta
 Miejsce przeznaczenia
@@ -898,8 +900,6 @@ Odblokuj Multi Parcels
 Atrakinti „Multi Parcels“
 Odblokuj przez %@
 Atrakinti su „%@“
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Kopiją atrakinsite taip pat kaip telefoną. Tada išsaugokite atkūrimo raktą.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Buvimo vieta nustatyta per netiksliai (±%@). %@
 Oddal mapę
@@ -1062,6 +1062,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Siuntą galite bendrinti su kitu žmogumi: su atsiėmimo kodu arba be jo
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Prieigos raktas nepasiekiamas. Naudokite atkūrimo raktą.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Prieigos raktas išsaugotas, bet tvarkyklė nepatvirtino šifravimo (PRF) palaikymo. Atsarginė kopija nepakito.
 Pierwsze logowanie?
 Jungiatės pirmą kartą?
 Plakietka i liczniki paczek
@@ -1628,6 +1630,8 @@ Usuń zapisany kod QR?
 Pašalinti įrašytą QR kodą?
 Utworzona
 Sukurta
+Utwórz inny passkey
+Sukurti kitą prieigos raktą
 Utwórz passkey
 Sukurti prieigos raktą
 Użyj bieżącej lokalizacji
@@ -1728,6 +1732,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Visos kelių numerių siuntos vienoje vietoje
 Wybierz Multi Parcels i rozmiar.
 Pasirinkite „Multi Parcels“ ir dydį.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Pasirinkite slaptažodžių tvarkyklę, kuri palaiko šifravimą (PRF). Taip pat galite naudoti atkūrimo raktą.
 Wybierz paczkę
 Pasirinkite siuntą
 Wybierz przewoźnika dla tego numeru.
@@ -1940,6 +1946,8 @@ Zostań przy wersji bezpłatnej
 Pasilikti nemokamą versiją
 Zsynchronizowano z iCloud.
 Sinchronizuota su „iCloud“.
+Zweryfikuj passkey
+Patvirtinti prieigos raktą
 Zwrot butów
 Batų grąžinimas
 Zwrot do nadawcy

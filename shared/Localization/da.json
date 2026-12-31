@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "Jeg har gemt nøglen et sikkert sted",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Sikkerhedskopien og eksporten indeholder krypterede sessioner og API-nøgler.",
     "Nawigacja": "Navigation",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Lås sikkerhedskopien op, som du låser telefonen op. Gem gendannelsesnøglen i næste trin.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Indstillinger, numre og pakker synkroniseres. Aktivér sikkerhedskopiering af konti separat.",
     "Szyfrowanie": "Kryptering",
     "Utwórz passkey": "Opret adgangsnøgle",
@@ -1122,7 +1121,12 @@
     "Użyj passkey": "Brug adgangsnøgle",
     "Włącz kopię": "Aktivér sikkerhedskopiering",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Aktivér sikkerhedskopiering for at flytte konti, du er logget ind på, til en ny telefon.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Opbevar nøglen uden for telefonen, f.eks. i en adgangskodeadministrator. Du kan bruge den til at få adgang til sikkerhedskopien igen."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Opbevar nøglen uden for telefonen, f.eks. i en adgangskodeadministrator. Du kan bruge den til at få adgang til sikkerhedskopien igen.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Vælg en adgangskodeadministrator, der understøtter kryptering (PRF). Du kan også bruge en gendannelsesnøgle.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Din adgangsnøgle blev gemt, men administratoren bekræftede ikke understøttelse af kryptering (PRF). Sikkerhedskopien er uændret.",
+    "Zweryfikuj passkey": "Bekræft adgangsnøgle",
+    "Utwórz inny passkey": "Opret en anden adgangsnøgle",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Administratoren leverede ingen krypteringsnøgle (PRF). Brug din gendannelsesnøgle."
   },
   "plurals": {
     "accounts": {

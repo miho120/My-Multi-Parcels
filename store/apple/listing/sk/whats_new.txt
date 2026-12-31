@@ -1,4 +1,4 @@
 - Preneste účty do nového telefónu šifrovanou zálohou. Vyberte si heslo, kľúč na obnovenie alebo prístupový kľúč.
 - Pri prvom spustení môžete obnoviť nájdenú zálohu alebo vybrať súbor.
-- Kľúč na obnovenie skopírujete jedným ťuknutím bez prepisovania.
+- Ak správca nepodporuje šifrovanie prístupovým kľúčom, môžete si vybrať kľúč na obnovenie a skopírovať ho jedným klepnutím.
 - Zásielky InPost v tej istej priehradke teraz vidíte spolu, aj keď majú rôzne kódy na vyzdvihnutie.

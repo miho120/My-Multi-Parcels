@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "Am salvat cheia într-un loc sigur",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "Copia și exportul includ sesiuni și chei API criptate.",
     "Nawigacja": "Navigare",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Deblochezi copia la fel ca telefonul. La pasul următor, salvează cheia de recuperare.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Se sincronizează setările, numerele și coletele. Activează separat copia conturilor.",
     "Szyfrowanie": "Criptare",
     "Utwórz passkey": "Creează o cheie de acces",
@@ -1122,7 +1121,12 @@
     "Użyj passkey": "Folosește o cheie de acces",
     "Włącz kopię": "Activează copia",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Activează copia pentru a transfera conturile conectate pe un telefon nou.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Păstrează cheia în afara telefonului, de exemplu într-un manager de parole. Îți va permite să recapeți accesul la copie."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Păstrează cheia în afara telefonului, de exemplu într-un manager de parole. Îți va permite să recapeți accesul la copie.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Alege un manager de parole care acceptă criptarea (PRF). Poți folosi și o cheie de recuperare.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Cheia de acces a fost salvată, dar managerul nu a confirmat suportul pentru criptare (PRF). Copia a rămas neschimbată.",
+    "Zweryfikuj passkey": "Verifică cheia de acces",
+    "Utwórz inny passkey": "Creează altă cheie de acces",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Managerul nu a furnizat o cheie de criptare (PRF). Folosește cheia de recuperare."
   },
   "plurals": {
     "accounts": {

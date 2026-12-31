@@ -616,6 +616,8 @@ Mapy Apple
 Apple Karten
 Mały
 Klein
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Der Passwortmanager hat keinen Verschlüsselungsschlüssel (PRF) geliefert. Verwende deinen Wiederherstellungsschlüssel.
 Miejsce nadania
 Absendeort
 Miejsce przeznaczenia
@@ -898,8 +900,6 @@ Odblokuj Multi Parcels
 Multi Parcels entsperren
 Odblokuj przez %@
 Mit %@ entsperren
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Entsperre die Sicherung wie dein Handy. Im nächsten Schritt speicherst du deinen Wiederherstellungsschlüssel.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Der Standort ist zu ungenau (±%@). %@
 Oddal mapę
@@ -1062,6 +1062,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Pakete kannst du mit anderen teilen, mit oder ohne Abholcode
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Passkey nicht verfügbar. Verwende den Wiederherstellungsschlüssel.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Dein Passkey wurde gespeichert, aber der Passwortmanager hat die Verschlüsselung (PRF) nicht bestätigt. Dein Backup bleibt unverändert.
 Pierwsze logowanie?
 Erste Anmeldung?
 Plakietka i liczniki paczek
@@ -1628,6 +1630,8 @@ Usuń zapisany kod QR?
 Gespeicherten QR-Code entfernen?
 Utworzona
 Erstellt
+Utwórz inny passkey
+Anderen Passkey erstellen
 Utwórz passkey
 Passkey erstellen
 Użyj bieżącej lokalizacji
@@ -1728,6 +1732,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Alle Pakete von mehreren Nummern an einem Ort
 Wybierz Multi Parcels i rozmiar.
 Wähle Multi Parcels und eine Größe.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Wähle einen Passwortmanager, der Verschlüsselung (PRF) unterstützt. Du kannst auch einen Wiederherstellungsschlüssel verwenden.
 Wybierz paczkę
 Paket auswählen
 Wybierz przewoźnika dla tego numeru.
@@ -1940,6 +1946,8 @@ Zostań przy wersji bezpłatnej
 Kostenlose Version behalten
 Zsynchronizowano z iCloud.
 Mit iCloud synchronisiert.
+Zweryfikuj passkey
+Passkey prüfen
 Zwrot butów
 Schuh-Retoure
 Zwrot do nadawcy

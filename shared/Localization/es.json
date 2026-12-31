@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "He guardado la clave en un lugar seguro",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "La copia y la exportación incluyen sesiones y claves de API cifradas.",
     "Nawigacja": "Navegación",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "Desbloquea la copia igual que el teléfono. En el siguiente paso, guarda la clave de recuperación.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "Se sincronizan los ajustes, números y paquetes. La copia de las cuentas se activa por separado.",
     "Szyfrowanie": "Cifrado",
     "Utwórz passkey": "Crear clave de acceso",
@@ -1122,7 +1121,12 @@
     "Użyj passkey": "Usar clave de acceso",
     "Włącz kopię": "Activar copia",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Activa la copia para transferir las cuentas con sesión iniciada a un teléfono nuevo.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Guarda la clave fuera del teléfono, por ejemplo, en un gestor de contraseñas. Te permitirá recuperar el acceso a la copia."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Guarda la clave fuera del teléfono, por ejemplo, en un gestor de contraseñas. Te permitirá recuperar el acceso a la copia.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Elige un gestor de contraseñas que admita cifrado (PRF). También puedes usar una clave de recuperación.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Se guardó la clave de acceso, pero el gestor no confirmó la compatibilidad con el cifrado (PRF). La copia no ha cambiado.",
+    "Zweryfikuj passkey": "Verificar clave de acceso",
+    "Utwórz inny passkey": "Crear otra clave de acceso",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "El gestor no devolvió una clave de cifrado (PRF). Usa tu clave de recuperación."
   },
   "plurals": {
     "accounts": {

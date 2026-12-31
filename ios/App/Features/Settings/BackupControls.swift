@@ -32,6 +32,9 @@ private struct BackupPrompt: Identifiable {
     let mode: BackupCipher.Mode
     let file: Data?
     let generated: String
+    #if DEBUG && targetEnvironment(simulator)
+    var previewMissingPRF = false
+    #endif
 }
 
 struct BackupControls: View {
@@ -247,6 +250,7 @@ private struct BackupUnlockSheet: View {
     @State private var failure: String?
     @State private var busy = false
     @State private var manual = false
+    @State private var registration: BackupPasskeyRegistration?
     @State private var prepared: BackupCipher?
     @State private var revealed = false
     @State private var accessed = false
@@ -258,6 +262,7 @@ private struct BackupUnlockSheet: View {
     private var password: Bool { item.mode == .password }
     private var passkey: Bool { item.mode == .passkey && !manual }
     private var usePasskey: Bool { passkey && prepared == nil }
+    private var needsAlternative: Bool { usePasskey && !restoring && registration?.needsAlternative == true }
     private var savingKey: Bool { !restoring && !password && !usePasskey }
     private var valid: Bool {
         if usePasskey { return true }
@@ -266,7 +271,11 @@ private struct BackupUnlockSheet: View {
         return accessed && confirmed
     }
     private var action: String {
-        if usePasskey { return restoring ? L("Użyj passkey") : L("Utwórz passkey") }
+        if usePasskey {
+            if restoring { return L("Użyj passkey") }
+            if registration == .unavailable { return L("Utwórz inny passkey") }
+            return registration == nil ? L("Utwórz passkey") : L("Zweryfikuj passkey")
+        }
         return restoring ? L("Przywróć") : L("Włącz kopię")
     }
     private var heading: String {
@@ -279,7 +288,7 @@ private struct BackupUnlockSheet: View {
         ScrollView {
             VStack(spacing: 18) {
                 HStack {
-                    if passkey && !restoring {
+                    if passkey && !restoring && !needsAlternative {
                         let step = prepared == nil ? 1 : 2
                         VStack(alignment: .leading, spacing: 6) {
                             Text(L("Krok \(step) z \(2)")).font(DSFont.secondaryStrong).foregroundStyle(DS.text2)
@@ -305,8 +314,11 @@ private struct BackupUnlockSheet: View {
                         .frame(width: 64, height: 64).background(DS.accent.opacity(0.11), in: Circle())
                         .accessibilityHidden(true)
                     Text(heading).font(DSFont.title).accessibilityAddTraits(.isHeader)
-                    if !restoring {
-                        Text(usePasskey ? L("Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.") :
+                    if needsAlternative {
+                        Text(L("Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian."))
+                            .font(DSFont.rowTitle).foregroundStyle(DS.text2)
+                    } else if !restoring {
+                        Text(usePasskey ? L("Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.") :
                                 savingKey ? L("Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.") :
                                 L("Minimum 15 znaków, w tym 5 różnych."))
                             .font(DSFont.rowTitle).foregroundStyle(DS.text2)
@@ -329,23 +341,16 @@ private struct BackupUnlockSheet: View {
                         .accessibilityAddTraits(.isStaticText)
                 }
                 VStack(spacing: 8) {
+                    if needsAlternative { alternativeButton }
                     Button { submit() } label: {
-                        if busy { ProgressView().tint(DS.bg) }
+                        if busy { ProgressView().tint(needsAlternative ? DS.text : DS.bg) }
                         else { Text(action) }
                     }
-                    .buttonStyle(DSButtonStyle(kind: .primary, height: 52))
+                    .buttonStyle(DSButtonStyle(kind: needsAlternative ? .secondary : .primary, height: 52))
                     .accessibilityLabel(action)
                     .disabled(!valid)
-                    if item.mode == .passkey && prepared == nil && (restoring || manual || failure != nil) {
-                        Button(manual ? L("Użyj passkey") : L("Użyj klucza odzyskiwania")) {
-                            manual.toggle()
-                            input = ""
-                            failure = nil
-                            revealed = false
-                            confirmed = false
-                            accessed = false
-                        }
-                        .buttonStyle(DSButtonStyle(kind: .secondary, height: 48))
+                    if item.mode == .passkey && prepared == nil && !needsAlternative {
+                        alternativeButton
                     }
                 }
             }
@@ -363,11 +368,28 @@ private struct BackupUnlockSheet: View {
         .presentationDetents([.height(sheetHeight), .large])
         .presentationDragIndicator(.visible)
         .interactiveDismissDisabled(busy)
+        #if DEBUG && targetEnvironment(simulator)
+        .onAppear {
+            if store.isDemo && item.previewMissingPRF { registration = .unconfirmed(Data([1])) }
+        }
+        #endif
         .onChange(of: phase) { if phase != .active { revealed = false } }
         .onChange(of: captured) { if captured { revealed = false } }
         .onChange(of: failure) {
             if let failure { UIAccessibility.post(notification: .announcement, argument: failure) }
         }
+    }
+
+    private var alternativeButton: some View {
+        Button(manual ? L("Użyj passkey") : L("Użyj klucza odzyskiwania")) {
+            manual.toggle()
+            input = ""
+            failure = nil
+            revealed = false
+            confirmed = false
+            accessed = false
+        }
+        .buttonStyle(DSButtonStyle(kind: needsAlternative ? .primary : .secondary, height: 52))
     }
 
     @ViewBuilder private var recoveryPanel: some View {
@@ -469,11 +491,19 @@ private struct BackupUnlockSheet: View {
                     }
                     try store.restoreDecryptedBackup(data)
                 } else if registering {
+                    guard let authenticator = BackupPasskey(application: .shared) else { throw StoreError.importFailed }
+                    // Remember the public ID before the second system sheet.
+                    // A cancelled or failed assertion must not create duplicates.
+                    if registration == nil || registration == .unavailable {
+                        let created = try await authenticator.register()
+                        registration = created
+                        if created.needsAlternative { return }
+                    }
+                    guard let id = registration?.verificationID else { return }
                     let key = try await Task.detached(priority: .userInitiated) {
                         try BackupCipher(mode: .recovery, input: text)
                     }.value
-                    guard let authenticator = BackupPasskey(application: .shared) else { throw StoreError.importFailed }
-                    prepared = try await authenticator.attach(to: key)
+                    prepared = try await authenticator.verify(id: id, for: key)
                     return
                 } else {
                     let mode: BackupCipher.Mode = password ? .password : .recovery
@@ -492,6 +522,12 @@ private struct BackupUnlockSheet: View {
                 complete()
             } catch is CancellationError {
                 return
+            } catch BackupPasskeyRegistration.Failure.noPRF {
+                if restoring {
+                    failure = L("Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.")
+                } else {
+                    registration = .unavailable
+                }
             } catch {
                 failure = registering ? L("Passkey jest niedostępny. Użyj klucza odzyskiwania.") :
                     restoring ? L("Nie można odblokować kopii. Sprawdź hasło lub klucz i plik.") :
@@ -513,8 +549,10 @@ struct BackupSheetSample: View {
             .onChange(of: router.demoPresentation, initial: true) { _, screen in
                 guard store.isDemo, let screen, screen.hasPrefix("backup-") else { sample = nil; return }
                 let mode: BackupCipher.Mode = screen == "backup-recovery" ? .recovery : .passkey
-                sample = BackupPrompt(mode: mode, file: screen == "backup-restore" ? Data() : nil,
-                                      generated: String(repeating: "0", count: 64))
+                var preview = BackupPrompt(mode: mode, file: screen == "backup-restore" ? Data() : nil,
+                                           generated: String(repeating: "0", count: 64))
+                preview.previewMissingPRF = screen == "backup-no-prf"
+                sample = preview
             }
             .sheet(item: $sample) { item in
                 BackupUnlockSheet(item: item, complete: {}).allowsHitTesting(false)

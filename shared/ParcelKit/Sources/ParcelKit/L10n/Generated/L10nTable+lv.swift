@@ -616,6 +616,8 @@ Mapy Apple
 Apple Maps
 Mały
 Mazs
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Pārvaldnieks nenodrošināja šifrēšanas atslēgu (PRF). Izmantojiet atkopšanas atslēgu.
 Miejsce nadania
 Nosūtīšanas vieta
 Miejsce przeznaczenia
@@ -898,8 +900,6 @@ Odblokuj Multi Parcels
 Atbloķēt Multi Parcels
 Odblokuj przez %@
 Atbloķēt ar %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Atbloķējiet kopiju tāpat kā tālruni. Pēc tam saglabājiet atkopšanas atslēgu.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Pozīcijas nolasījums ir pārāk neprecīzs (±%@). %@
 Oddal mapę
@@ -1062,6 +1062,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Paku varat ar kādu kopīgot: ar saņemšanas kodu vai bez tā
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Piekļuves atslēga nav pieejama. Izmanto atkopšanas atslēgu.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Piekļuves atslēga ir saglabāta, bet pārvaldnieks neapstiprināja šifrēšanas (PRF) atbalstu. Rezerves kopija nav mainīta.
 Pierwsze logowanie?
 Pierakstāties pirmo reizi?
 Plakietka i liczniki paczek
@@ -1628,6 +1630,8 @@ Usuń zapisany kod QR?
 Noņemt saglabāto QR kodu?
 Utworzona
 Izveidota
+Utwórz inny passkey
+Izveidot citu piekļuves atslēgu
 Utwórz passkey
 Izveidot piekļuves atslēgu
 Użyj bieżącej lokalizacji
@@ -1728,6 +1732,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Visas pakas no vairākiem numuriem vienuviet
 Wybierz Multi Parcels i rozmiar.
 Izvēlieties Multi Parcels un izmēru.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Izvēlieties paroļu pārvaldnieku, kas atbalsta šifrēšanu (PRF). Varat izmantot arī atkopšanas atslēgu.
 Wybierz paczkę
 Izvēlieties paku
 Wybierz przewoźnika dla tego numeru.
@@ -1940,6 +1946,8 @@ Zostań przy wersji bezpłatnej
 Palikt pie bezmaksas versijas
 Zsynchronizowano z iCloud.
 Sinhronizēts ar iCloud.
+Zweryfikuj passkey
+Pārbaudīt piekļuves atslēgu
 Zwrot butów
 Kurpju atgriešana
 Zwrot do nadawcy

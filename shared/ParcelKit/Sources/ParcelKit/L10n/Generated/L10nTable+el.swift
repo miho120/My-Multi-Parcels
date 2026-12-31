@@ -616,6 +616,8 @@ Mapy Apple
 Χάρτες Apple
 Mały
 Μικρό
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Ο διαχειριστής δεν έδωσε κλειδί κρυπτογράφησης (PRF). Χρησιμοποιήστε το κλειδί ανάκτησης.
 Miejsce nadania
 Τόπος αποστολής
 Miejsce przeznaczenia
@@ -898,8 +900,6 @@ Odblokuj Multi Parcels
 Ξεκλείδωμα του Multi Parcels
 Odblokuj przez %@
 Ξεκλείδωμα με %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Ξεκλείδωσε το αντίγραφο όπως το τηλέφωνό σου. Στη συνέχεια αποθήκευσε το κλειδί ανάκτησης.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Η μέτρηση της θέσης δεν είναι αρκετά ακριβής (±%@). %@
 Oddal mapę
@@ -1062,6 +1062,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Μπορείτε να μοιραστείτε ένα δέμα με κάποιον, με ή χωρίς τον κωδικό παραλαβής
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Το κλειδί πρόσβασης δεν είναι διαθέσιμο. Χρησιμοποίησε το κλειδί ανάκτησης.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Το κλειδί πρόσβασης αποθηκεύτηκε, αλλά ο διαχειριστής δεν επιβεβαίωσε την υποστήριξη κρυπτογράφησης (PRF). Το αντίγραφο παραμένει αμετάβλητο.
 Pierwsze logowanie?
 Πρώτη σύνδεση;
 Plakietka i liczniki paczek
@@ -1628,6 +1630,8 @@ Usuń zapisany kod QR?
 Να αφαιρεθεί ο αποθηκευμένος κωδικός QR;
 Utworzona
 Δημιουργήθηκε
+Utwórz inny passkey
+Δημιουργία άλλου κλειδιού πρόσβασης
 Utwórz passkey
 Δημιουργία κλειδιού πρόσβασης
 Użyj bieżącej lokalizacji
@@ -1728,6 +1732,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Όλα τα δέματα από πολλούς αριθμούς σε ένα μέρος
 Wybierz Multi Parcels i rozmiar.
 Επιλέξτε Multi Parcels και μέγεθος.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Επιλέξτε διαχειριστή κωδικών που υποστηρίζει κρυπτογράφηση (PRF). Μπορείτε επίσης να χρησιμοποιήσετε κλειδί ανάκτησης.
 Wybierz paczkę
 Επιλέξτε δέμα
 Wybierz przewoźnika dla tego numeru.
@@ -1940,6 +1946,8 @@ Zostań przy wersji bezpłatnej
 Συνέχεια με τη δωρεάν έκδοση
 Zsynchronizowano z iCloud.
 Συγχρονίστηκε με το iCloud.
+Zweryfikuj passkey
+Επαλήθευση κλειδιού πρόσβασης
 Zwrot butów
 Επιστροφή παπουτσιών
 Zwrot do nadawcy

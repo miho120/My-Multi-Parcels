@@ -616,6 +616,8 @@ Mapy Apple
 Mappe di Apple
 Mały
 Piccolo
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Il gestore non ha fornito la chiave di crittografia (PRF). Usa la chiave di recupero.
 Miejsce nadania
 Origine
 Miejsce przeznaczenia
@@ -898,8 +900,6 @@ Odblokuj Multi Parcels
 Sblocca Multi Parcels
 Odblokuj przez %@
 Sblocca con %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Sblocca il backup come sblocchi il telefono. Nel prossimo passaggio salva la chiave di recupero.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 La posizione rilevata è troppo imprecisa (±%@). %@
 Oddal mapę
@@ -1062,6 +1062,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Puoi condividere un pacco con qualcuno, con o senza codice di ritiro
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Passkey non disponibile. Usa la chiave di recupero.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+La passkey è stata salvata, ma il gestore non ha confermato il supporto per la crittografia (PRF). Il backup è rimasto invariato.
 Pierwsze logowanie?
 Primo accesso?
 Plakietka i liczniki paczek
@@ -1628,6 +1630,8 @@ Usuń zapisany kod QR?
 Rimuovere il codice QR salvato?
 Utworzona
 Creato
+Utwórz inny passkey
+Crea un’altra passkey
 Utwórz passkey
 Crea passkey
 Użyj bieżącej lokalizacji
@@ -1728,6 +1732,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Tutti i pacchi di più numeri in un unico posto
 Wybierz Multi Parcels i rozmiar.
 Scegli Multi Parcels e la dimensione.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Scegli un gestore di password che supporti la crittografia (PRF). Puoi anche usare una chiave di recupero.
 Wybierz paczkę
 Seleziona un pacco
 Wybierz przewoźnika dla tego numeru.
@@ -1940,6 +1946,8 @@ Zostań przy wersji bezpłatnej
 Continua con la versione gratuita
 Zsynchronizowano z iCloud.
 Sincronizzato con iCloud.
+Zweryfikuj passkey
+Verifica passkey
 Zwrot butów
 Reso scarpe
 Zwrot do nadawcy

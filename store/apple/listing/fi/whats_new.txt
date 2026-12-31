@@ -1,4 +1,4 @@
 - Siirrä tilit uuteen puhelimeen salatulla varmuuskopiolla. Valitse salasana, palautusavain tai pääsyavain.
 - Palauta löydetty varmuuskopio tai valitse tiedosto ensimmäisellä käynnistyskerralla.
-- Kopioi palautusavain yhdellä napautuksella kirjoittamatta sitä uudelleen.
+- Jos salasanojen hallintasovellus ei tue salausta pääsyavaimella, voit valita palautusavaimen ja kopioida sen yhdellä napautuksella.
 - Samassa lokerossa olevat InPost-paketit näkyvät nyt yhdessä, vaikka niillä olisi eri noutokoodit.

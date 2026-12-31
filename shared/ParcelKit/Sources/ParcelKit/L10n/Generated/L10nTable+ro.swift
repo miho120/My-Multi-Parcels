@@ -616,6 +616,8 @@ Mapy Apple
 Hărți Apple
 Mały
 Mic
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Managerul nu a furnizat o cheie de criptare (PRF). Folosește cheia de recuperare.
 Miejsce nadania
 Loc de expediere
 Miejsce przeznaczenia
@@ -898,8 +900,6 @@ Odblokuj Multi Parcels
 Deblocați Multi Parcels
 Odblokuj przez %@
 Deblocați cu %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Deblochezi copia la fel ca telefonul. La pasul următor, salvează cheia de recuperare.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Poziția citită este prea imprecisă (±%@). %@
 Oddal mapę
@@ -1062,6 +1062,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Puteți partaja un colet cu cineva, cu sau fără codul de ridicare
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Cheia de acces nu este disponibilă. Folosește cheia de recuperare.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Cheia de acces a fost salvată, dar managerul nu a confirmat suportul pentru criptare (PRF). Copia a rămas neschimbată.
 Pierwsze logowanie?
 Vă autentificați pentru prima dată?
 Plakietka i liczniki paczek
@@ -1628,6 +1630,8 @@ Usuń zapisany kod QR?
 Eliminați codul QR salvat?
 Utworzona
 Creat
+Utwórz inny passkey
+Creează altă cheie de acces
 Utwórz passkey
 Creează o cheie de acces
 Użyj bieżącej lokalizacji
@@ -1728,6 +1732,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Toate coletele de pe mai multe numere într-un singur loc
 Wybierz Multi Parcels i rozmiar.
 Alegeți Multi Parcels și dimensiunea.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Alege un manager de parole care acceptă criptarea (PRF). Poți folosi și o cheie de recuperare.
 Wybierz paczkę
 Alegeți un colet
 Wybierz przewoźnika dla tego numeru.
@@ -1940,6 +1946,8 @@ Zostań przy wersji bezpłatnej
 Continuați cu versiunea gratuită
 Zsynchronizowano z iCloud.
 Sincronizat cu iCloud.
+Zweryfikuj passkey
+Verifică cheia de acces
 Zwrot butów
 Retur pantofi
 Zwrot do nadawcy

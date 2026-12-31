@@ -5,6 +5,35 @@ import ParcelKit
 
 @MainActor
 @Suite struct SessionBackupTests {
+    @Test func registrationIsNotProofOfBackupEncryption() throws {
+        let id = Data([4, 8])
+        let rejected = try BackupPasskeyRegistration(id: id, supportsPRF: false)
+        #expect(rejected == .unavailable)
+        #expect(rejected.verificationID == nil)
+
+        // A provider can omit the extension at registration. Only verify
+        // the saved credential on explicit retry, without creating another.
+        let unknown = try BackupPasskeyRegistration(id: id, supportsPRF: nil)
+        #expect(unknown.needsAlternative)
+        #expect(unknown.verificationID == id)
+        let ready = try BackupPasskeyRegistration(id: id, supportsPRF: true)
+        #expect(!ready.needsAlternative)
+        #expect(ready.verificationID == id)
+        #expect(throws: StoreError.importFailed) {
+            try BackupPasskeyRegistration(id: Data(), supportsPRF: true)
+        }
+        let output = Data(0..<32)
+        for missing in [nil, Data(), Data(0..<31), Data(0..<33)] {
+            #expect(throws: BackupPasskeyRegistration.Failure.noPRF) {
+                try BackupPasskeyRegistration.verifiedOutput(expected: id, returned: id, output: missing)
+            }
+        }
+        #expect(throws: StoreError.importFailed) {
+            try BackupPasskeyRegistration.verifiedOutput(expected: id, returned: Data([9]), output: output)
+        }
+        #expect(try BackupPasskeyRegistration.verifiedOutput(expected: id, returned: id, output: output) == output)
+    }
+
     @Test func restoresSessionsWithoutExportingTheVault() throws {
         let source = Harness(providers: [FakeProvider(.inpost)])
         let store = source.makeStore()

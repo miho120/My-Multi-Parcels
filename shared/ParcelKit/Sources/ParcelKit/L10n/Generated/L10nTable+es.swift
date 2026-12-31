@@ -616,6 +616,8 @@ Mapy Apple
 Mapas de Apple
 Mały
 Pequeño
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+El gestor no devolvió una clave de cifrado (PRF). Usa tu clave de recuperación.
 Miejsce nadania
 Lugar de envío
 Miejsce przeznaczenia
@@ -898,8 +900,6 @@ Odblokuj Multi Parcels
 Desbloquear Multi Parcels
 Odblokuj przez %@
 Desbloquear con %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Desbloquea la copia igual que el teléfono. En el siguiente paso, guarda la clave de recuperación.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 La lectura de la posición es demasiado imprecisa (±%@). %@
 Oddal mapę
@@ -1062,6 +1062,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Puedes compartir un paquete con alguien, con o sin código de recogida
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 La llave de acceso no está disponible. Usa la clave de recuperación.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Se guardó la clave de acceso, pero el gestor no confirmó la compatibilidad con el cifrado (PRF). La copia no ha cambiado.
 Pierwsze logowanie?
 ¿Es la primera vez que inicias sesión?
 Plakietka i liczniki paczek
@@ -1628,6 +1630,8 @@ Usuń zapisany kod QR?
 ¿Eliminar el código QR guardado?
 Utworzona
 Creado
+Utwórz inny passkey
+Crear otra clave de acceso
 Utwórz passkey
 Crear clave de acceso
 Użyj bieżącej lokalizacji
@@ -1728,6 +1732,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Todos los paquetes de varios números en un solo lugar
 Wybierz Multi Parcels i rozmiar.
 Elige Multi Parcels y un tamaño.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Elige un gestor de contraseñas que admita cifrado (PRF). También puedes usar una clave de recuperación.
 Wybierz paczkę
 Selecciona un paquete
 Wybierz przewoźnika dla tego numeru.
@@ -1940,6 +1946,8 @@ Zostań przy wersji bezpłatnej
 Seguir con la versión gratuita
 Zsynchronizowano z iCloud.
 Sincronizado con iCloud.
+Zweryfikuj passkey
+Verificar clave de acceso
 Zwrot butów
 Devolución de zapatos
 Zwrot do nadawcy

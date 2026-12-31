@@ -616,6 +616,8 @@ Mapy Apple
 Карти на Apple
 Mały
 Малък
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Мениджърът не предостави ключ за шифроване (PRF). Използвайте ключа за възстановяване.
 Miejsce nadania
 Място на изпращане
 Miejsce przeznaczenia
@@ -898,8 +900,6 @@ Odblokuj Multi Parcels
 Отключете Multi Parcels
 Odblokuj przez %@
 Отключи с %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Отключете копието като телефона си. След това запазете ключа за възстановяване.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Местоположението е отчетено твърде неточно (±%@). %@
 Oddal mapę
@@ -1062,6 +1062,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Можете да споделите пратка с някого - със или без кода за получаване
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Ключът за достъп е недостъпен. Използвайте ключа за възстановяване.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Ключът за достъп е запазен, но мениджърът не потвърди поддръжка на шифроване (PRF). Резервното копие остава без промяна.
 Pierwsze logowanie?
 Влизате за първи път?
 Plakietka i liczniki paczek
@@ -1628,6 +1630,8 @@ Usuń zapisany kod QR?
 Да се премахне ли запазеният QR код?
 Utworzona
 Създадена
+Utwórz inny passkey
+Създай друг ключ за достъп
 Utwórz passkey
 Създаване на ключ за достъп
 Użyj bieżącej lokalizacji
@@ -1728,6 +1732,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Всички пратки от много номера на едно място
 Wybierz Multi Parcels i rozmiar.
 Изберете Multi Parcels и размер.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Изберете мениджър на пароли, който поддържа шифроване (PRF). Може да използвате и ключ за възстановяване.
 Wybierz paczkę
 Изберете пратка
 Wybierz przewoźnika dla tego numeru.
@@ -1940,6 +1946,8 @@ Zostań przy wersji bezpłatnej
 Оставам на безплатната версия
 Zsynchronizowano z iCloud.
 Синхронизирано с iCloud.
+Zweryfikuj passkey
+Потвърди ключа за достъп
 Zwrot butów
 Връщане на обувки
 Zwrot do nadawcy

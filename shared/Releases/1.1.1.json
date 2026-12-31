@@ -14,139 +14,139 @@
     "bg": [
       "Прехвърлете акаунтите на нов телефон с криптирано копие. Изберете парола, ключ за възстановяване или ключ за достъп.",
       "При първото стартиране възстановете откритото копие или изберете файл.",
-      "Копирайте ключа за възстановяване с едно докосване, без да го преписвате.",
+      "Ако мениджърът не поддържа шифроване с ключ за достъп, може да изберете ключ за възстановяване и да го копирате с едно докосване.",
       "Пратките на InPost в едно и също отделение вече се показват заедно, дори ако имат различни кодове за получаване."
     ],
     "cs": [
       "Přeneste účty na nový telefon pomocí šifrované zálohy. Zvolte heslo, klíč pro obnovení nebo přístupový klíč.",
       "Při prvním spuštění můžete obnovit nalezenou zálohu nebo vybrat soubor.",
-      "Klíč pro obnovení zkopírujete jedním klepnutím bez přepisování.",
+      "Pokud správce nepodporuje šifrování přístupovým klíčem, můžete vybrat klíč pro obnovení a zkopírovat ho jedním klepnutím.",
       "Zásilky InPost ve stejné schránce teď vidíte pohromadě, i když mají různé kódy pro vyzvednutí."
     ],
     "da": [
       "Flyt konti til en ny telefon med en krypteret kopi. Vælg adgangskode, gendannelsesnøgle eller adgangsnøgle.",
       "Gendan en fundet sikkerhedskopi, eller vælg en fil ved første start.",
-      "Kopiér gendannelsesnøglen med ét tryk uden at indtaste den igen.",
+      "Hvis din adgangskodeadministrator ikke understøtter kryptering med adgangsnøgler, kan du vælge en gendannelsesnøgle og kopiere den med ét tryk.",
       "InPost-pakker i samme rum vises nu sammen, selv når de har forskellige afhentningskoder."
     ],
     "de": [
       "Übertrage Konten mit einer verschlüsselten Sicherung auf ein neues Handy. Wähle Passwort, Wiederherstellungsschlüssel oder Passkey.",
       "Stelle beim ersten Start eine erkannte Sicherung wieder her oder wähle eine Datei.",
-      "Kopiere den Wiederherstellungsschlüssel mit einem Tipp, ohne ihn abzutippen.",
+      "Wenn dein Passwortmanager keine Passkey-Verschlüsselung unterstützt, kannst du einen Wiederherstellungsschlüssel wählen und mit einem Tipp kopieren.",
       "InPost-Pakete im selben Fach siehst du jetzt zusammen, auch wenn sie unterschiedliche Abholcodes haben."
     ],
     "el": [
       "Μετέφερε λογαριασμούς σε νέο τηλέφωνο με κρυπτογραφημένο αντίγραφο. Διάλεξε συνθηματικό, κλειδί ανάκτησης ή κλειδί πρόσβασης.",
       "Στην πρώτη εκκίνηση επανάφερε το αντίγραφο που βρέθηκε ή επίλεξε αρχείο.",
-      "Αντέγραψε το κλειδί ανάκτησης με ένα πάτημα, χωρίς να το πληκτρολογήσεις.",
+      "Αν ο διαχειριστής δεν υποστηρίζει κρυπτογράφηση με κλειδί πρόσβασης, μπορείτε να επιλέξετε κλειδί ανάκτησης και να το αντιγράψετε με ένα πάτημα.",
       "Τα δέματα της InPost στην ίδια θυρίδα εμφανίζονται πλέον μαζί, ακόμα κι αν έχουν διαφορετικούς κωδικούς παραλαβής."
     ],
     "en": [
       "Move accounts to a new phone with an encrypted backup. Choose a passphrase, recovery key or passkey.",
       "On first launch, restore a detected backup or choose a file.",
-      "Copy the recovery key with one tap instead of typing it out.",
+      "If your manager doesn’t support passkey encryption, you can choose a recovery key and copy it with one tap.",
       "InPost parcels in the same locker compartment now appear together, even if they have different pickup codes."
     ],
     "es": [
       "Transfiere tus cuentas a un teléfono nuevo con una copia cifrada. Elige contraseña, clave de recuperación o llave de acceso.",
       "Al iniciar por primera vez, restaura la copia detectada o elige un archivo.",
-      "Copia la clave de recuperación con un toque, sin tener que escribirla.",
+      "Si tu gestor no admite el cifrado con claves de acceso, puedes elegir una clave de recuperación y copiarla con un toque.",
       "Ahora ves juntos los paquetes de InPost que comparten un compartimento, aunque tengan distintos códigos de recogida."
     ],
     "et": [
       "Vii kontod krüptitud varukoopia abil uude telefoni. Vali parool, taastevõti või pääsuvõti.",
       "Esmakäivitamisel saad taastada leitud varukoopia või valida faili.",
-      "Kopeeri taastevõti ühe puudutusega ilma seda ümber kirjutamata.",
+      "Kui haldur ei toeta pääsuvõtmega krüptimist, saad valida taastevõtme ja kopeerida selle ühe puudutusega.",
       "Samas pakiautomaadi lahtris olevad InPosti pakid kuvatakse nüüd koos ka siis, kui neil on erinevad kättesaamiskoodid."
     ],
     "fi": [
       "Siirrä tilit uuteen puhelimeen salatulla varmuuskopiolla. Valitse salasana, palautusavain tai pääsyavain.",
       "Palauta löydetty varmuuskopio tai valitse tiedosto ensimmäisellä käynnistyskerralla.",
-      "Kopioi palautusavain yhdellä napautuksella kirjoittamatta sitä uudelleen.",
+      "Jos salasanojen hallintasovellus ei tue salausta pääsyavaimella, voit valita palautusavaimen ja kopioida sen yhdellä napautuksella.",
       "Samassa lokerossa olevat InPost-paketit näkyvät nyt yhdessä, vaikka niillä olisi eri noutokoodit."
     ],
     "fr": [
       "Transférez vos comptes sur un nouveau téléphone avec une sauvegarde chiffrée par mot de passe, clé de secours ou clé d’accès.",
       "Au premier démarrage, restaurez une sauvegarde détectée ou choisissez un fichier.",
-      "Copiez la clé de récupération en un geste, sans la saisir à nouveau.",
+      "Si votre gestionnaire ne prend pas en charge le chiffrement par clé d’accès, vous pouvez choisir une clé de récupération et la copier en un geste.",
       "Les colis InPost placés dans le même casier s’affichent désormais ensemble, même si leurs codes de retrait sont différents."
     ],
     "hr": [
       "Prenesite račune na novi telefon šifriranom kopijom. Odaberite lozinku, ključ za oporavak ili pristupni ključ.",
       "Pri prvom pokretanju obnovite pronađenu kopiju ili odaberite datoteku.",
-      "Kopiraj ključ za oporavak jednim dodirom bez prepisivanja.",
+      "Ako upravitelj ne podržava šifriranje pristupnim ključem, možete odabrati ključ za oporavak i kopirati ga jednim dodirom.",
       "InPost paketi u istom pretincu sada se prikazuju zajedno, čak i ako imaju različite kodove za preuzimanje."
     ],
     "hu": [
       "Vidd át fiókjaidat új telefonra titkosított mentéssel. Válassz jelszót, helyreállítási kulcsot vagy jelkulcsot.",
       "Első indításkor visszaállíthatod a megtalált mentést vagy választhatsz fájlt.",
-      "Másold a helyreállítási kulcsot egyetlen koppintással, begépelés nélkül.",
+      "Ha a jelszókezelőd nem támogatja a jelkulcsos titkosítást, választhatsz helyreállítási kulcsot, és egy koppintással kimásolhatod.",
       "Az egy rekeszben lévő InPost-csomagok mostantól akkor is együtt jelennek meg, ha eltérő az átvételi kódjuk."
     ],
     "it": [
       "Trasferisci gli account su un nuovo telefono con un backup cifrato. Scegli una frase segreta, una chiave di recupero o una passkey.",
       "Al primo avvio ripristina il backup rilevato o scegli un file.",
-      "Copia la chiave di recupero con un tocco senza doverla riscrivere.",
+      "Se il gestore non supporta la crittografia con passkey, puoi scegliere una chiave di recupero e copiarla con un tocco.",
       "Ora i pacchi InPost nello stesso scomparto appaiono insieme, anche se hanno codici di ritiro diversi."
     ],
     "lt": [
       "Perkelkite paskyras į naują telefoną su šifruota kopija. Pasirinkite slaptažodį, atkūrimo arba prieigos raktą.",
       "Pirmą kartą paleidę atkurkite rastą kopiją arba pasirinkite failą.",
-      "Nukopijuokite atkūrimo raktą vienu bakstelėjimu, jo nereikia perrašyti.",
+      "Jei tvarkyklė nepalaiko šifravimo prieigos raktu, galite pasirinkti atkūrimo raktą ir nukopijuoti jį vienu bakstelėjimu.",
       "Tame pačiame skyrelyje esančios „InPost“ siuntos dabar rodomos kartu, net jei jų atsiėmimo kodai skiriasi."
     ],
     "lv": [
       "Pārcel kontus uz jaunu tālruni ar šifrētu kopiju. Izvēlies paroli, atkopšanas atslēgu vai piekļuves atslēgu.",
       "Pirmajā palaišanas reizē atjauno atrasto kopiju vai izvēlies failu.",
-      "Kopējiet atkopšanas atslēgu ar vienu pieskārienu bez pārrakstīšanas.",
+      "Ja pārvaldnieks neatbalsta šifrēšanu ar piekļuves atslēgu, varat izvēlēties atkopšanas atslēgu un nokopēt to ar vienu pieskārienu.",
       "Vienā nodalījumā ievietotās InPost pakas tagad redzamas kopā, pat ja tām ir atšķirīgi saņemšanas kodi."
     ],
     "nl": [
       "Zet accounts over naar je nieuwe telefoon met een versleutelde back-up. Kies een wachtwoord, herstelsleutel of passkey.",
       "Herstel bij de eerste start de gevonden back-up of kies een bestand.",
-      "Kopieer de herstelsleutel met één tik zonder hem over te typen.",
+      "Als je beheerder geen versleuteling met passkeys ondersteunt, kun je een herstelsleutel kiezen en met één tik kopiëren.",
       "InPost-pakketten in hetzelfde vak zie je nu bij elkaar, ook als ze verschillende afhaalcodes hebben."
     ],
     "pl": [
       "Przenieś konta na nowy telefon za pomocą zaszyfrowanej kopii. Wybierz hasło, klucz odzyskiwania lub passkey.",
       "Przy pierwszym uruchomieniu możesz odtworzyć wykrytą kopię lub wybrać plik.",
-      "Klucz odzyskiwania skopiujesz jednym stuknięciem, bez przepisywania.",
+      "Jeśli menedżer nie obsługuje szyfrowania przez passkey, możesz wybrać klucz odzyskiwania i skopiować go jednym stuknięciem.",
       "Paczki z jednej Multiskrytki InPost widzisz teraz razem, nawet jeśli mają różne kody odbioru."
     ],
     "pt": [
       "Transfere as contas para um novo telemóvel com uma cópia cifrada. Escolhe uma palavra-passe, chave de recuperação ou chave de acesso.",
       "No primeiro arranque, restaura a cópia detetada ou seleciona um ficheiro.",
-      "Copie a chave de recuperação com um toque, sem voltar a escrevê-la.",
+      "Se o gestor não suportar a encriptação por chave de acesso, podes escolher uma chave de recuperação e copiá-la com um toque.",
       "Agora vês juntas as encomendas da InPost que estão no mesmo compartimento, mesmo que tenham códigos de recolha diferentes."
     ],
     "ro": [
       "Mută conturile pe un telefon nou cu o copie criptată. Alege o parolă, o cheie de recuperare sau o cheie de acces.",
       "La prima pornire poți restaura copia găsită sau alege un fișier.",
-      "Copiază cheia de recuperare cu o atingere, fără a o rescrie.",
+      "Dacă managerul nu permite criptarea cu o cheie de acces, poți alege o cheie de recuperare și o poți copia cu o atingere.",
       "Coletele InPost din același compartiment apar acum împreună, chiar dacă au coduri de ridicare diferite."
     ],
     "sk": [
       "Preneste účty do nového telefónu šifrovanou zálohou. Vyberte si heslo, kľúč na obnovenie alebo prístupový kľúč.",
       "Pri prvom spustení môžete obnoviť nájdenú zálohu alebo vybrať súbor.",
-      "Kľúč na obnovenie skopírujete jedným ťuknutím bez prepisovania.",
+      "Ak správca nepodporuje šifrovanie prístupovým kľúčom, môžete si vybrať kľúč na obnovenie a skopírovať ho jedným klepnutím.",
       "Zásielky InPost v tej istej priehradke teraz vidíte spolu, aj keď majú rôzne kódy na vyzdvihnutie."
     ],
     "sl": [
       "Prenesi račune na nov telefon s šifrirano kopijo. Izberi geslo, obnovitveni ključ ali ključ za dostop.",
       "Ob prvem zagonu obnovi najdeno kopijo ali izberi datoteko.",
-      "Ključ za obnovitev kopiraj z enim dotikom brez prepisovanja.",
+      "Če upravitelj ne podpira šifriranja s ključem za dostop, lahko izberete ključ za obnovitev in ga kopirate z enim dotikom.",
       "Paketi InPost v istem predalu so zdaj prikazani skupaj, tudi če imajo različne kode za prevzem."
     ],
     "sv": [
       "Flytta konton till en ny telefon med en krypterad säkerhetskopia. Välj lösenord, återställningsnyckel eller nyckel.",
       "Återställ en hittad säkerhetskopia eller välj en fil vid första starten.",
-      "Kopiera återställningsnyckeln med ett tryck utan att skriva av den.",
+      "Om hanteraren saknar stöd för kryptering med passkeys kan du välja en återställningsnyckel och kopiera den med ett tryck.",
       "InPost-paket i samma fack visas nu tillsammans, även om de har olika hämtningskoder."
     ],
     "uk": [
       "Перенесіть акаунти на новий телефон за допомогою зашифрованої копії. Виберіть пароль, ключ відновлення або ключ доступу.",
       "Під час першого запуску можна відновити знайдену копію або вибрати файл.",
-      "Копіюйте ключ відновлення одним дотиком без повторного введення.",
+      "Якщо менеджер не підтримує шифрування за допомогою ключа доступу, ви можете вибрати ключ відновлення та скопіювати його одним дотиком.",
       "Посилки InPost з однієї комірки тепер відображаються разом, навіть якщо коди отримання різні."
     ]
   }

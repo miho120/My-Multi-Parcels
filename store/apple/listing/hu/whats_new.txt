@@ -1,4 +1,4 @@
 - Vidd át fiókjaidat új telefonra titkosított mentéssel. Válassz jelszót, helyreállítási kulcsot vagy jelkulcsot.
 - Első indításkor visszaállíthatod a megtalált mentést vagy választhatsz fájlt.
-- Másold a helyreállítási kulcsot egyetlen koppintással, begépelés nélkül.
+- Ha a jelszókezelőd nem támogatja a jelkulcsos titkosítást, választhatsz helyreállítási kulcsot, és egy koppintással kimásolhatod.
 - Az egy rekeszben lévő InPost-csomagok mostantól akkor is együtt jelennek meg, ha eltérő az átvételi kódjuk.

@@ -1,4 +1,4 @@
 - Perkelkite paskyras į naują telefoną su šifruota kopija. Pasirinkite slaptažodį, atkūrimo arba prieigos raktą.
 - Pirmą kartą paleidę atkurkite rastą kopiją arba pasirinkite failą.
-- Nukopijuokite atkūrimo raktą vienu bakstelėjimu, jo nereikia perrašyti.
+- Jei tvarkyklė nepalaiko šifravimo prieigos raktu, galite pasirinkti atkūrimo raktą ir nukopijuoti jį vienu bakstelėjimu.
 - Tame pačiame skyrelyje esančios „InPost“ siuntos dabar rodomos kartu, net jei jų atsiėmimo kodai skiriasi.

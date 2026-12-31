@@ -616,6 +616,8 @@ Mapy Apple
 Applovi Zemljevidi
 Mały
 Majhen
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+Upravitelj ni vrnil šifrirnega ključa (PRF). Uporabite ključ za obnovitev.
 Miejsce nadania
 Kraj pošiljanja
 Miejsce przeznaczenia
@@ -898,8 +900,6 @@ Odblokuj Multi Parcels
 Odklenite Multi Parcels
 Odblokuj przez %@
 Odkleni s %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Kopijo odkleneš enako kot telefon. Nato shrani ključ za obnovitev.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 Odčitek položaja je premalo natančen (±%@). %@
 Oddal mapę
@@ -1062,6 +1062,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 Paket lahko z nekom delite, s kodo za prevzem ali brez nje
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Ključ za dostop ni na voljo. Uporabi obnovitveni ključ.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Ključ za dostop je shranjen, vendar upravitelj ni potrdil podpore za šifriranje (PRF). Varnostna kopija je nespremenjena.
 Pierwsze logowanie?
 Se prijavljate prvič?
 Plakietka i liczniki paczek
@@ -1628,6 +1630,8 @@ Usuń zapisany kod QR?
 Želite odstraniti shranjeno kodo QR?
 Utworzona
 Ustvarjeno
+Utwórz inny passkey
+Ustvari drug ključ za dostop
 Utwórz passkey
 Ustvari ključ za dostop
 Użyj bieżącej lokalizacji
@@ -1728,6 +1732,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 Vsi paketi z več številk na enem mestu
 Wybierz Multi Parcels i rozmiar.
 Izberite Multi Parcels in velikost.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Izberite upravitelja gesel, ki podpira šifriranje (PRF). Uporabite lahko tudi ključ za obnovitev.
 Wybierz paczkę
 Izberite paket
 Wybierz przewoźnika dla tego numeru.
@@ -1940,6 +1946,8 @@ Zostań przy wersji bezpłatnej
 Ohrani brezplačno različico
 Zsynchronizowano z iCloud.
 Sinhronizirano z iCloudom.
+Zweryfikuj passkey
+Preveri ključ za dostop
 Zwrot butów
 Vračilo čevljev
 Zwrot do nadawcy

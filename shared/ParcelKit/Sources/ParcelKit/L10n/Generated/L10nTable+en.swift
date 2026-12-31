@@ -616,6 +616,8 @@ Mapy Apple
 Apple Maps
 Mały
 Small
+Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.
+The manager didn’t return an encryption key (PRF). Use your recovery key.
 Miejsce nadania
 Sent from
 Miejsce przeznaczenia
@@ -898,8 +900,6 @@ Odblokuj Multi Parcels
 Unlock Multi Parcels
 Odblokuj przez %@
 Unlock with %@
-Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.
-Unlock the backup the same way you unlock your phone. Next, save your recovery key.
 Odczyt pozycji jest zbyt niedokładny (±%@). %@
 The position reading is too inaccurate (±%@). %@
 Oddal mapę
@@ -1062,6 +1062,8 @@ Paczkę możesz komuś udostępnić — z kodem odbioru albo bez
 You can share a parcel with someone, with or without the pickup code
 Passkey jest niedostępny. Użyj klucza odzyskiwania.
 Passkey unavailable. Use the recovery key.
+Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.
+Your passkey was saved, but the manager didn’t confirm encryption support (PRF). Your backup is unchanged.
 Pierwsze logowanie?
 Signing in for the first time?
 Plakietka i liczniki paczek
@@ -1628,6 +1630,8 @@ Usuń zapisany kod QR?
 Remove the saved QR code?
 Utworzona
 Created
+Utwórz inny passkey
+Create another passkey
 Utwórz passkey
 Create passkey
 Użyj bieżącej lokalizacji
@@ -1728,6 +1732,8 @@ Wszystkie paczki z wielu numerów w jednym miejscu
 All parcels from multiple numbers in one place
 Wybierz Multi Parcels i rozmiar.
 Choose Multi Parcels and a size.
+Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.
+Choose a password manager that supports encryption (PRF). You can also use a recovery key.
 Wybierz paczkę
 Select a parcel
 Wybierz przewoźnika dla tego numeru.
@@ -1940,6 +1946,8 @@ Zostań przy wersji bezpłatnej
 Stay on the free plan
 Zsynchronizowano z iCloud.
 Synced with iCloud.
+Zweryfikuj passkey
+Verify passkey
 Zwrot butów
 Shoe return
 Zwrot do nadawcy

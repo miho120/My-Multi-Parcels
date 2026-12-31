@@ -1114,7 +1114,6 @@
     "Klucz jest zapisany w bezpiecznym miejscu": "Biztonságos helyre mentettem a kulcsot",
     "Kopia i eksport zawierają zaszyfrowane sesje i klucze API.": "A mentés és az exportált fájl titkosított munkameneteket és API-kulcsokat tartalmaz.",
     "Nawigacja": "Navigáció",
-    "Odblokujesz kopię tak jak telefon. W kolejnym kroku zapiszesz klucz odzyskiwania.": "A mentést a telefonodhoz hasonlóan oldhatod fel. Ezután mentsd el a helyreállítási kulcsot.",
     "Synchronizacja obejmuje ustawienia, numery i paczki. Kopię kont włączasz osobno.": "A beállítások, számok és csomagok szinkronizálódnak. A fiókok mentését külön kapcsolhatod be.",
     "Szyfrowanie": "Titkosítás",
     "Utwórz passkey": "Hozz létre jelkulcsot",
@@ -1122,7 +1121,12 @@
     "Użyj passkey": "Jelkulcs használata",
     "Włącz kopię": "Mentés bekapcsolása",
     "Włącz kopię, aby przenieść zalogowane konta na nowy telefon.": "Kapcsold be a mentést a bejelentkezett fiókok új telefonra költöztetéséhez.",
-    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Tartsd a kulcsot a telefonon kívül, például egy jelszókezelőben. Ezzel ismét hozzáférhetsz a mentéshez."
+    "Zachowaj klucz poza telefonem, np. w menedżerze haseł. Pozwoli Ci odzyskać dostęp do kopii.": "Tartsd a kulcsot a telefonon kívül, például egy jelszókezelőben. Ezzel ismét hozzáférhetsz a mentéshez.",
+    "Wybierz menedżer haseł z obsługą szyfrowania (PRF). Możesz też użyć klucza odzyskiwania.": "Válassz titkosítást (PRF) támogató jelszókezelőt. Helyreállítási kulcsot is használhatsz.",
+    "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "A jelkulcs mentve, de a jelszókezelő nem erősítette meg a titkosítás (PRF) támogatását. A biztonsági mentés változatlan.",
+    "Zweryfikuj passkey": "Jelkulcs ellenőrzése",
+    "Utwórz inny passkey": "Másik jelkulcs létrehozása",
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "A jelszókezelő nem adott titkosítási kulcsot (PRF). Használd a helyreállítási kulcsot."
   },
   "plurals": {
     "accounts": {
