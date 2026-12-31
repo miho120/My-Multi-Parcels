@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Jag har sparat nyckeln på ett säkert ställe
 Klucz odzyskiwania
 Återställningsnyckel
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+Nyckeln överförs som lösenord för Multi Parcels. Använd den bara i appen, aldrig på en webbplats.
+Klucz zweryfikowany
+Nyckeln har verifierats
 Klucze API
 API-nycklar
 Klucze API — opcjonalnie
@@ -742,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Det gick inte att öppna luckan.
 Nie udało się pobrać planów z App Store.
 Kunde inte hämta prenumerationer från App Store.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Det gick inte att verifiera nyckeln. Kontrollera posten i lösenordshanteraren.
 Nie udało się potwierdzić tożsamości.
 Det gick inte att bekräfta din identitet.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -1738,6 +1744,8 @@ Wybierz paczkę
 Välj ett paket
 Wybierz przewoźnika dla tego numeru.
 Välj transportör för det här telefonnumret.
+Wybierz zapisany klucz z menedżera haseł
+Välj den sparade nyckeln i lösenordshanteraren
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Välj en skärmavbild där hela SMS:et från Pocztex syns.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1896,6 +1904,8 @@ Zapisz klucze
 Spara nycklar
 Zapisz kod QR
 Spara QR-kod
+Zapisz w menedżerze haseł
+Spara i lösenordshanteraren
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Föreslå en funktion, beskriv ett problem eller rösta på andras idéer.
 Zareklamowana w automacie Paczkomat

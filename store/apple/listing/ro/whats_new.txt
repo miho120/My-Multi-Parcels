@@ -1,4 +1,4 @@
 - Mută conturile pe un telefon nou cu o copie criptată. Alege o parolă, o cheie de recuperare sau o cheie de acces.
 - La prima pornire poți restaura copia găsită sau alege un fișier.
-- Dacă managerul nu permite criptarea cu o cheie de acces, poți alege o cheie de recuperare și o poți copia cu o atingere.
+- Dacă cheia de acces nu acceptă criptarea, poți salva o cheie de recuperare într-un manager de parole compatibil.
 - Coletele InPost din același compartiment apar acum împreună, chiar dacă au coduri de ridicare diferite.

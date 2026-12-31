@@ -1126,7 +1126,12 @@
     "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Pääsyavain tallennettiin, mutta sovellus ei vahvistanut salaustukea (PRF). Varmuuskopio ei muuttunut.",
     "Zweryfikuj passkey": "Vahvista pääsyavain",
     "Utwórz inny passkey": "Luo toinen pääsyavain",
-    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Sovellus ei palauttanut salausavainta (PRF). Käytä palautusavainta."
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Sovellus ei palauttanut salausavainta (PRF). Käytä palautusavainta.",
+    "Zapisz w menedżerze haseł": "Tallenna salasananhallintaan",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "Avain välitetään Multi Parcels -sovelluksen salasanana. Käytä sitä vain sovelluksessa, älä koskaan verkkosivustolla.",
+    "Wybierz zapisany klucz z menedżera haseł": "Valitse tallennettu avain salasananhallinnasta",
+    "Klucz zweryfikowany": "Avain vahvistettu",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Avaimen vahvistaminen epäonnistui. Tarkista tiedot salasananhallinnasta."
   },
   "plurals": {
     "accounts": {

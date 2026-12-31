@@ -1126,7 +1126,12 @@
     "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Prieigos raktas išsaugotas, bet tvarkyklė nepatvirtino šifravimo (PRF) palaikymo. Atsarginė kopija nepakito.",
     "Zweryfikuj passkey": "Patvirtinti prieigos raktą",
     "Utwórz inny passkey": "Sukurti kitą prieigos raktą",
-    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Tvarkyklė nepateikė šifravimo rakto (PRF). Naudokite atkūrimo raktą."
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Tvarkyklė nepateikė šifravimo rakto (PRF). Naudokite atkūrimo raktą.",
+    "Zapisz w menedżerze haseł": "Išsaugoti slaptažodžių tvarkytuvėje",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "Raktas bus perduotas kaip „Multi Parcels“ slaptažodis. Naudokite jį tik programėlėje, niekada svetainėje.",
+    "Wybierz zapisany klucz z menedżera haseł": "Pasirinkite išsaugotą raktą iš slaptažodžių tvarkytuvės",
+    "Klucz zweryfikowany": "Raktas patvirtintas",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Nepavyko patvirtinti rakto. Patikrinkite įrašą slaptažodžių tvarkytuvėje."
   },
   "plurals": {
     "accounts": {

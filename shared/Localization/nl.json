@@ -1126,7 +1126,12 @@
     "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "De passkey is opgeslagen, maar de beheerder heeft ondersteuning voor versleuteling (PRF) niet bevestigd. Je back-up is ongewijzigd.",
     "Zweryfikuj passkey": "Passkey verifiëren",
     "Utwórz inny passkey": "Andere passkey maken",
-    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "De beheerder heeft geen versleutelingssleutel (PRF) geleverd. Gebruik je herstelsleutel."
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "De beheerder heeft geen versleutelingssleutel (PRF) geleverd. Gebruik je herstelsleutel.",
+    "Zapisz w menedżerze haseł": "Opslaan in wachtwoordmanager",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "De sleutel wordt als wachtwoord voor Multi Parcels doorgegeven. Gebruik hem alleen in de app, nooit op een website.",
+    "Wybierz zapisany klucz z menedżera haseł": "Kies de opgeslagen sleutel in je wachtwoordmanager",
+    "Klucz zweryfikowany": "Sleutel geverifieerd",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "De sleutel kon niet worden geverifieerd. Controleer het item in je wachtwoordmanager."
   },
   "plurals": {
     "accounts": {

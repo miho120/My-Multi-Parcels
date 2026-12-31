@@ -1,4 +1,4 @@
 - Pārcel kontus uz jaunu tālruni ar šifrētu kopiju. Izvēlies paroli, atkopšanas atslēgu vai piekļuves atslēgu.
 - Pirmajā palaišanas reizē atjauno atrasto kopiju vai izvēlies failu.
-- Ja pārvaldnieks neatbalsta šifrēšanu ar piekļuves atslēgu, varat izvēlēties atkopšanas atslēgu un nokopēt to ar vienu pieskārienu.
+- Ja piekļuves atslēga neatbalsta šifrēšanu, varat saglabāt atkopšanas atslēgu saderīgā paroļu pārvaldniekā.
 - Vienā nodalījumā ievietotās InPost pakas tagad redzamas kopā, pat ja tām ir atšķirīgi saņemšanas kodi.

@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Ich habe den Schlüssel sicher aufbewahrt
 Klucz odzyskiwania
 Wiederherstellungsschlüssel
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+Der Schlüssel wird als Passwort für Multi Parcels übergeben. Verwende ihn nur in der App, nie auf einer Website.
+Klucz zweryfikowany
+Schlüssel bestätigt
 Klucze API
 API-Schlüssel
 Klucze API — opcjonalnie
@@ -742,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Das Fach konnte nicht geöffnet werden.
 Nie udało się pobrać planów z App Store.
 Die Abos konnten nicht aus dem App Store geladen werden.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Der Schlüssel konnte nicht bestätigt werden. Prüfe den Eintrag im Passwortmanager.
 Nie udało się potwierdzić tożsamości.
 Die Identität konnte nicht bestätigt werden.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -1738,6 +1744,8 @@ Wybierz paczkę
 Paket auswählen
 Wybierz przewoźnika dla tego numeru.
 Wähle den Paketdienst für diese Telefonnummer aus.
+Wybierz zapisany klucz z menedżera haseł
+Gespeicherten Schlüssel im Passwortmanager auswählen
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Wähle einen Screenshot mit der vollständigen SMS von Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1896,6 +1904,8 @@ Zapisz klucze
 Schlüssel speichern
 Zapisz kod QR
 QR-Code speichern
+Zapisz w menedżerze haseł
+Im Passwortmanager sichern
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Schlag eine Funktion vor, beschreibe ein Problem oder stimme für die Ideen anderer.
 Zareklamowana w automacie Paczkomat

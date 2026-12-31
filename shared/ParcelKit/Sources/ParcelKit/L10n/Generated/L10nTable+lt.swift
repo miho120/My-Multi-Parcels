@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Raktą išsaugojau saugioje vietoje
 Klucz odzyskiwania
 Atkūrimo raktas
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+Raktas bus perduotas kaip „Multi Parcels“ slaptažodis. Naudokite jį tik programėlėje, niekada svetainėje.
+Klucz zweryfikowany
+Raktas patvirtintas
 Klucze API
 API raktai
 Klucze API — opcjonalnie
@@ -742,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Nepavyko atidaryti skyrelio.
 Nie udało się pobrać planów z App Store.
 Nepavyko įkelti planų iš „App Store“.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Nepavyko patvirtinti rakto. Patikrinkite įrašą slaptažodžių tvarkytuvėje.
 Nie udało się potwierdzić tożsamości.
 Nepavyko patvirtinti tapatybės.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -1738,6 +1744,8 @@ Wybierz paczkę
 Pasirinkite siuntą
 Wybierz przewoźnika dla tego numeru.
 Pasirinkite vežėją, kurį norite susieti su šiuo telefono numeriu.
+Wybierz zapisany klucz z menedżera haseł
+Pasirinkite išsaugotą raktą iš slaptažodžių tvarkytuvės
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Pasirinkite ekrano kopiją, kurioje matoma visa „Pocztex“ SMS žinutė.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1896,6 +1904,8 @@ Zapisz klucze
 Įrašyti raktus
 Zapisz kod QR
 Įrašyti QR kodą
+Zapisz w menedżerze haseł
+Išsaugoti slaptažodžių tvarkytuvėje
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Pasiūlykite funkciją, aprašykite problemą arba balsuokite už kitų idėjas.
 Zareklamowana w automacie Paczkomat

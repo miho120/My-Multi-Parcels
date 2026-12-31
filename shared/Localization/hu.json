@@ -1126,7 +1126,12 @@
     "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "A jelkulcs mentve, de a jelszókezelő nem erősítette meg a titkosítás (PRF) támogatását. A biztonsági mentés változatlan.",
     "Zweryfikuj passkey": "Jelkulcs ellenőrzése",
     "Utwórz inny passkey": "Másik jelkulcs létrehozása",
-    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "A jelszókezelő nem adott titkosítási kulcsot (PRF). Használd a helyreállítási kulcsot."
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "A jelszókezelő nem adott titkosítási kulcsot (PRF). Használd a helyreállítási kulcsot.",
+    "Zapisz w menedżerze haseł": "Mentés a jelszókezelőbe",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "A rendszer a kulcsot a Multi Parcels jelszavaként adja át. Csak az alkalmazásban használd, weboldalon soha.",
+    "Wybierz zapisany klucz z menedżera haseł": "Válaszd ki a mentett kulcsot a jelszókezelőből",
+    "Klucz zweryfikowany": "Kulcs ellenőrizve",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Nem sikerült ellenőrizni a kulcsot. Ellenőrizd a bejegyzést a jelszókezelőben."
   },
   "plurals": {
     "accounts": {

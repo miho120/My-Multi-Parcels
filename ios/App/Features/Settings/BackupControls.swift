@@ -1,3 +1,4 @@
+import AuthenticationServices
 import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
@@ -32,6 +33,9 @@ private struct BackupPrompt: Identifiable {
     let mode: BackupCipher.Mode
     let file: Data?
     let generated: String
+    // Keep an independent key when switching between standalone and passkey setup.
+    var passkeyRecovery = ""
+    let entry = BackupManagerEntry()
     #if DEBUG && targetEnvironment(simulator)
     var previewMissingPRF = false
     #endif
@@ -192,7 +196,8 @@ struct BackupControls: View {
             }
             do {
                 let key = mode == .password ? "" : try BackupCipher.recoveryKey()
-                prompt = BackupPrompt(mode: mode, file: nil, generated: key)
+                prompt = BackupPrompt(mode: mode, file: nil, generated: key,
+                                      passkeyRecovery: mode == .passkey ? try BackupCipher.recoveryKey() : "")
             } catch { message = L("Nie udało się przygotować pliku.") }
         }
     }
@@ -256,6 +261,11 @@ private struct BackupUnlockSheet: View {
     @State private var accessed = false
     @State private var confirmed = false
     @State private var copied = false
+    @State private var offeringSave = false
+    @State private var checkingSave = false
+    @State private var checkedSave = false
+    @State private var checkInput = ""
+    private var recovery: String { passkey ? item.passkeyRecovery : item.generated }
     @State private var sheetHeight: CGFloat = 490
 
     private var restoring: Bool { item.file != nil }
@@ -383,6 +393,10 @@ private struct BackupUnlockSheet: View {
     private var alternativeButton: some View {
         Button(manual ? L("Użyj passkey") : L("Użyj klucza odzyskiwania")) {
             manual.toggle()
+            checkInput = ""
+            checkingSave = false
+            checkedSave = false
+            copied = false
             input = ""
             failure = nil
             revealed = false
@@ -395,7 +409,7 @@ private struct BackupUnlockSheet: View {
     @ViewBuilder private var recoveryPanel: some View {
         VStack(spacing: 12) {
             let visible = revealed && phase == .active && !captured
-            let key = visible ? item.generated : String(repeating: "•", count: 64)
+            let key = visible ? recovery : String(repeating: "•", count: 64)
             let groups = stride(from: 0, to: key.count, by: 4).map { String(key.dropFirst($0).prefix(4)) }
             let columns = typeSize.isAccessibilitySize ? 1 : typeSize >= .xxLarge ? 2 : 4
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: columns), spacing: 7) {
@@ -420,7 +434,7 @@ private struct BackupUnlockSheet: View {
                 }
                 .disabled(captured)
                 Button {
-                    UIPasteboard.general.setItems([[UTType.plainText.identifier: item.generated]],
+                    UIPasteboard.general.setItems([[UTType.plainText.identifier: recovery]],
                         options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(60)])
                     accessed = true
                     copied = true
@@ -441,8 +455,73 @@ private struct BackupUnlockSheet: View {
         }
         .padding(.horizontal, 14).padding(.top, 18).padding(.bottom, 6)
         .background(DS.surface, in: RoundedRectangle(cornerRadius: DS.radius, style: .continuous))
+        if #available(iOS 26.2, *), prepared == nil {
+            managerPanel
+        }
         Toggle(L("Klucz jest zapisany w bezpiecznym miejscu"), isOn: $confirmed)
             .font(DSFont.body).tint(DS.accentFill).disabled(!accessed)
+    }
+
+    @available(iOS 26.2, *)
+    @ViewBuilder private var managerPanel: some View {
+        if checkedSave {
+            Label(L("Klucz zweryfikowany"), systemImage: "checkmark.circle.fill")
+                .font(DSFont.bodyStrong).foregroundStyle(DS.accent)
+        } else {
+            Button(L("Zapisz w menedżerze haseł")) {
+                revealed = false
+                offeringSave = true
+            }
+            .buttonStyle(DSButtonStyle(kind: .secondary, height: 48))
+            .alert(L("Zapisz w menedżerze haseł"), isPresented: $offeringSave) {
+                Button(L("Anuluj"), role: .cancel) {}
+                Button(L("Zapisz")) { saveInManager() }
+            } message: {
+                Text(L("Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.") + "\n\nmultiparcels.home-labs.pl\n" + item.entry.name)
+            }
+            if checkingSave {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(verbatim: item.entry.name).font(DSFont.secondary).foregroundStyle(DS.text2)
+                    // Password AutoFill also allows keyboard extensions such as Bitwarden.
+                    secretField(L("Wybierz zapisany klucz z menedżera haseł"), text: $checkInput)
+                        .onChange(of: checkInput) {
+                            if item.entry.matches(checkInput, expected: item.generated) {
+                                checkInput = ""
+                                checkedSave = true
+                                accessed = true
+                                failure = nil
+                            }
+                        }
+                    if !checkInput.isEmpty && !checkedSave {
+                        Text(L("Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł."))
+                            .font(DSFont.secondary).foregroundStyle(DS.red)
+                    }
+                }
+            }
+        }
+    }
+
+    @available(iOS 26.2, *)
+    private func saveInManager() {
+        guard !busy, !store.isDemo, savingKey, prepared == nil,
+              let url = URL(string: "https://multiparcels.home-labs.pl/"),
+              let scope = ASAutoFillURLScope(url: url),
+              let window = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
+                  .first(where: { $0.activationState == .foregroundActive })?.keyWindow else { return }
+        busy = true
+        failure = nil
+        checkInput = ""
+        Task {
+            defer { busy = false }
+            do {
+                let credential = ASPasswordCredential(user: item.entry.name, password: item.generated)
+                try await ASCredentialDataManager().save(password: credential, for: scope, title: item.entry.name, anchor: window)
+                // Accepted request does not mean the user saved the key.
+                checkingSave = true
+            } catch {
+                if (error as? ASAuthorizationError)?.code != .canceled { failure = L("Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.") }
+            }
+        }
     }
 
     private var credentials: some View {
@@ -462,7 +541,7 @@ private struct BackupUnlockSheet: View {
             Text(label).font(DSFont.bodyStrong).accessibilityHidden(true)
             SecureField("", text: text)
                 .accessibilityLabel(label)
-                .textContentType(password && !restoring ? .newPassword : nil)
+                .textContentType(password && !restoring ? .newPassword : .password)
                 .textInputAutocapitalization(.never).autocorrectionDisabled().privacySensitive()
                 .padding(14).background(DS.surface, in: RoundedRectangle(cornerRadius: DS.controlRadius))
                 .overlay(RoundedRectangle(cornerRadius: DS.controlRadius).strokeBorder(DS.lineStrong))
@@ -474,7 +553,7 @@ private struct BackupUnlockSheet: View {
         guard !busy, valid, !store.isDemo else { return }
         busy = true
         failure = nil
-        let text = savingKey || (usePasskey && !restoring) ? item.generated : input
+        let text = savingKey || (usePasskey && !restoring) ? recovery : input
         let registering = usePasskey
         Task {
             defer { busy = false }
@@ -550,7 +629,7 @@ struct BackupSheetSample: View {
                 guard store.isDemo, let screen, screen.hasPrefix("backup-") else { sample = nil; return }
                 let mode: BackupCipher.Mode = screen == "backup-recovery" ? .recovery : .passkey
                 var preview = BackupPrompt(mode: mode, file: screen == "backup-restore" ? Data() : nil,
-                                           generated: String(repeating: "0", count: 64))
+                                           generated: String(repeating: "0", count: 64), passkeyRecovery: String(repeating: "0", count: 64))
                 preview.previewMissingPRF = screen == "backup-no-prf"
                 sample = preview
             }

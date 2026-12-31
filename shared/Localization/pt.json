@@ -1126,7 +1126,12 @@
     "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "A chave de acesso foi guardada, mas o gestor não confirmou a compatibilidade com a encriptação (PRF). A cópia não foi alterada.",
     "Zweryfikuj passkey": "Verificar chave de acesso",
     "Utwórz inny passkey": "Criar outra chave de acesso",
-    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "O gestor não forneceu uma chave de encriptação (PRF). Usa a chave de recuperação."
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "O gestor não forneceu uma chave de encriptação (PRF). Usa a chave de recuperação.",
+    "Zapisz w menedżerze haseł": "Guardar no gestor de palavras-passe",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "A chave será fornecida como palavra-passe de Multi Parcels. Use-a apenas na aplicação, nunca num site.",
+    "Wybierz zapisany klucz z menedżera haseł": "Selecione a chave guardada no gestor de palavras-passe",
+    "Klucz zweryfikowany": "Chave verificada",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Não foi possível verificar a chave. Confira a entrada no gestor de palavras-passe."
   },
   "plurals": {
     "accounts": {

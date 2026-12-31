@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Ik heb de sleutel veilig bewaard
 Klucz odzyskiwania
 Herstelsleutel
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+De sleutel wordt als wachtwoord voor Multi Parcels doorgegeven. Gebruik hem alleen in de app, nooit op een website.
+Klucz zweryfikowany
+Sleutel geverifieerd
 Klucze API
 API-sleutels
 Klucze API — opcjonalnie
@@ -742,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Kan het kluisje niet openen.
 Nie udało się pobrać planów z App Store.
 Kan abonnementen niet laden uit de App Store.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+De sleutel kon niet worden geverifieerd. Controleer het item in je wachtwoordmanager.
 Nie udało się potwierdzić tożsamości.
 Kan je identiteit niet bevestigen.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -1738,6 +1744,8 @@ Wybierz paczkę
 Kies een pakket
 Wybierz przewoźnika dla tego numeru.
 Kies een vervoerder voor dit telefoonnummer.
+Wybierz zapisany klucz z menedżera haseł
+Kies de opgeslagen sleutel in je wachtwoordmanager
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Kies een schermafbeelding waarop het volledige SMS-bericht van Pocztex te zien is.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1896,6 +1904,8 @@ Zapisz klucze
 Bewaar sleutels
 Zapisz kod QR
 Bewaar QR-code
+Zapisz w menedżerze haseł
+Opslaan in wachtwoordmanager
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Stel een functie voor, beschrijf een probleem of stem op ideeën van anderen.
 Zareklamowana w automacie Paczkomat

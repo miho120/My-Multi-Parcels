@@ -5,6 +5,24 @@ import org.junit.Test
 import java.text.Normalizer
 
 class BackupCipherTest {
+    @Test fun managerCheckRequiresTheFullGeneratedKeyAndMatchingEntry() {
+        val entry = BackupManagerEntry()
+        val key = "AB23".repeat(16)
+        assertTrue(entry.name.startsWith("Multi Parcels Backup "))
+        assertNotEquals(entry.name, BackupManagerEntry().name)
+        assertFalse(entry.matches(entry.name, "", ""))
+        assertFalse(entry.matches(entry.name, "1234", "1234"))
+        assertFalse(entry.matches(entry.name, key.dropLast(1), key))
+        assertFalse(entry.matches(entry.name, key + "A", key))
+        assertFalse(entry.matches(entry.name, "A".repeat(64), key))
+        assertFalse(entry.matches(entry.name, "Z".repeat(64), "Z".repeat(64)))
+        assertFalse(entry.matches(BackupManagerEntry().name, key, key))
+        assertTrue(entry.matches(entry.name, key, key))
+        assertFalse(BackupManagerEntry.isBackup("some other account", key))
+        assertFalse(BackupManagerEntry.isBackup(entry.name, "not a key"))
+        assertTrue(BackupManagerEntry.isBackup("Multi Parcels Backup A09FA1BACDEF", key))
+    }
+
     @Test fun registrationIsNotProofOfBackupEncryption() {
         val id = byteArrayOf(5, 6)
         val unsupported = BackupPasskeyRegistration.created(id, false)

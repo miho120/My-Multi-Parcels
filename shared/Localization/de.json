@@ -1126,7 +1126,12 @@
     "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Dein Passkey wurde gespeichert, aber der Passwortmanager hat die Verschlüsselung (PRF) nicht bestätigt. Dein Backup bleibt unverändert.",
     "Zweryfikuj passkey": "Passkey prüfen",
     "Utwórz inny passkey": "Anderen Passkey erstellen",
-    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Der Passwortmanager hat keinen Verschlüsselungsschlüssel (PRF) geliefert. Verwende deinen Wiederherstellungsschlüssel."
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Der Passwortmanager hat keinen Verschlüsselungsschlüssel (PRF) geliefert. Verwende deinen Wiederherstellungsschlüssel.",
+    "Zapisz w menedżerze haseł": "Im Passwortmanager sichern",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "Der Schlüssel wird als Passwort für Multi Parcels übergeben. Verwende ihn nur in der App, nie auf einer Website.",
+    "Wybierz zapisany klucz z menedżera haseł": "Gespeicherten Schlüssel im Passwortmanager auswählen",
+    "Klucz zweryfikowany": "Schlüssel bestätigt",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Der Schlüssel konnte nicht bestätigt werden. Prüfe den Eintrag im Passwortmanager."
   },
   "plurals": {
     "accounts": {

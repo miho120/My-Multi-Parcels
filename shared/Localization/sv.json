@@ -1126,7 +1126,12 @@
     "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Din nyckel sparades, men hanteraren bekräftade inte stöd för kryptering (PRF). Säkerhetskopian är oförändrad.",
     "Zweryfikuj passkey": "Verifiera nyckeln",
     "Utwórz inny passkey": "Skapa en annan nyckel",
-    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Hanteraren gav ingen krypteringsnyckel (PRF). Använd din återställningsnyckel."
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Hanteraren gav ingen krypteringsnyckel (PRF). Använd din återställningsnyckel.",
+    "Zapisz w menedżerze haseł": "Spara i lösenordshanteraren",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "Nyckeln överförs som lösenord för Multi Parcels. Använd den bara i appen, aldrig på en webbplats.",
+    "Wybierz zapisany klucz z menedżera haseł": "Välj den sparade nyckeln i lösenordshanteraren",
+    "Klucz zweryfikowany": "Nyckeln har verifierats",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Det gick inte att verifiera nyckeln. Kontrollera posten i lösenordshanteraren."
   },
   "plurals": {
     "accounts": {

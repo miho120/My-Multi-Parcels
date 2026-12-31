@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Kľúč mám uložený na bezpečnom mieste
 Klucz odzyskiwania
 Kľúč na obnovenie
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+Kľúč sa odovzdá ako heslo pre Multi Parcels. Používajte ho iba v aplikácii, nikdy na webe.
+Klucz zweryfikowany
+Kľúč bol overený
 Klucze API
 Kľúče API
 Klucze API — opcjonalnie
@@ -742,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Schránku sa nepodarilo otvoriť.
 Nie udało się pobrać planów z App Store.
 Plány sa nepodarilo načítať z App Store.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Kľúč sa nepodarilo overiť. Skontrolujte záznam v správcovi hesiel.
 Nie udało się potwierdzić tożsamości.
 Totožnosť sa nepodarilo overiť.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -1738,6 +1744,8 @@ Wybierz paczkę
 Vyberte zásielku
 Wybierz przewoźnika dla tego numeru.
 Vyberte dopravcu pre toto telefónne číslo.
+Wybierz zapisany klucz z menedżera haseł
+Vyberte uložený kľúč zo správcu hesiel
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Vyberte snímku obrazovky s celou SMS od spoločnosti Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1896,6 +1904,8 @@ Zapisz klucze
 Uložiť kľúče
 Zapisz kod QR
 Uložiť QR kód
+Zapisz w menedżerze haseł
+Uložiť do správcu hesiel
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Navrhnite funkciu, opíšte problém alebo hlasujte za nápady ostatných.
 Zareklamowana w automacie Paczkomat

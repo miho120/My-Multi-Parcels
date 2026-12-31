@@ -1126,7 +1126,12 @@
     "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Piekļuves atslēga ir saglabāta, bet pārvaldnieks neapstiprināja šifrēšanas (PRF) atbalstu. Rezerves kopija nav mainīta.",
     "Zweryfikuj passkey": "Pārbaudīt piekļuves atslēgu",
     "Utwórz inny passkey": "Izveidot citu piekļuves atslēgu",
-    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Pārvaldnieks nenodrošināja šifrēšanas atslēgu (PRF). Izmantojiet atkopšanas atslēgu."
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Pārvaldnieks nenodrošināja šifrēšanas atslēgu (PRF). Izmantojiet atkopšanas atslēgu.",
+    "Zapisz w menedżerze haseł": "Saglabāt paroļu pārvaldniekā",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "Atslēga tiks nodota kā Multi Parcels parole. Izmantojiet to tikai lietotnē, nekad tīmekļa vietnē.",
+    "Wybierz zapisany klucz z menedżera haseł": "Izvēlieties saglabāto atslēgu paroļu pārvaldniekā",
+    "Klucz zweryfikowany": "Atslēga pārbaudīta",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Neizdevās pārbaudīt atslēgu. Pārbaudiet ierakstu paroļu pārvaldniekā."
   },
   "plurals": {
     "accounts": {

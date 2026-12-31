@@ -1126,7 +1126,12 @@
     "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Το κλειδί πρόσβασης αποθηκεύτηκε, αλλά ο διαχειριστής δεν επιβεβαίωσε την υποστήριξη κρυπτογράφησης (PRF). Το αντίγραφο παραμένει αμετάβλητο.",
     "Zweryfikuj passkey": "Επαλήθευση κλειδιού πρόσβασης",
     "Utwórz inny passkey": "Δημιουργία άλλου κλειδιού πρόσβασης",
-    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Ο διαχειριστής δεν έδωσε κλειδί κρυπτογράφησης (PRF). Χρησιμοποιήστε το κλειδί ανάκτησης."
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Ο διαχειριστής δεν έδωσε κλειδί κρυπτογράφησης (PRF). Χρησιμοποιήστε το κλειδί ανάκτησης.",
+    "Zapisz w menedżerze haseł": "Αποθήκευση στη διαχείριση κωδικών",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "Το κλειδί θα δοθεί ως κωδικός για το Multi Parcels. Χρησιμοποιήστε το μόνο στην εφαρμογή, ποτέ σε ιστότοπο.",
+    "Wybierz zapisany klucz z menedżera haseł": "Επιλέξτε το αποθηκευμένο κλειδί από τη διαχείριση κωδικών",
+    "Klucz zweryfikowany": "Το κλειδί επαληθεύτηκε",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Δεν ήταν δυνατή η επαλήθευση του κλειδιού. Ελέγξτε την καταχώριση στη διαχείριση κωδικών."
   },
   "plurals": {
     "accounts": {

@@ -1126,7 +1126,12 @@
     "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Your passkey was saved, but the manager didn’t confirm encryption support (PRF). Your backup is unchanged.",
     "Zweryfikuj passkey": "Verify passkey",
     "Utwórz inny passkey": "Create another passkey",
-    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "The manager didn’t return an encryption key (PRF). Use your recovery key."
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "The manager didn’t return an encryption key (PRF). Use your recovery key.",
+    "Zapisz w menedżerze haseł": "Save in password manager",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "The key will be shared as a password for Multi Parcels. Only use it in the app, never on a website.",
+    "Wybierz zapisany klucz z menedżera haseł": "Select the saved key from your password manager",
+    "Klucz zweryfikowany": "Key verified",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Could not verify the key. Check the entry in your password manager."
   },
   "plurals": {
     "accounts": {

@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Jeg har gemt nøglen et sikkert sted
 Klucz odzyskiwania
 Gendannelsesnøgle
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+Nøglen sendes som adgangskode til Multi Parcels. Brug den kun i appen, aldrig på en hjemmeside.
+Klucz zweryfikowany
+Nøglen er bekræftet
 Klucze API
 API-nøgler
 Klucze API — opcjonalnie
@@ -742,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Rummet kunne ikke åbnes.
 Nie udało się pobrać planów z App Store.
 Kunne ikke hente abonnementer fra App Store.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Nøglen kunne ikke bekræftes. Kontrollér posten i adgangskodeadministratoren.
 Nie udało się potwierdzić tożsamości.
 Din identitet kunne ikke bekræftes.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -1738,6 +1744,8 @@ Wybierz paczkę
 Vælg en pakke
 Wybierz przewoźnika dla tego numeru.
 Vælg en transportør til dette telefonnummer.
+Wybierz zapisany klucz z menedżera haseł
+Vælg den gemte nøgle i adgangskodeadministratoren
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Vælg et skærmbillede med hele SMS’en fra Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1896,6 +1904,8 @@ Zapisz klucze
 Gem nøgler
 Zapisz kod QR
 Gem QR-kode
+Zapisz w menedżerze haseł
+Gem i adgangskodeadministratoren
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Foreslå en funktion, beskriv et problem eller stem på andres idéer.
 Zareklamowana w automacie Paczkomat

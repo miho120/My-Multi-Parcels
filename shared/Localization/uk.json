@@ -1126,7 +1126,12 @@
     "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Ключ доступу збережено, але менеджер не підтвердив підтримку шифрування (PRF). Резервна копія не змінилася.",
     "Zweryfikuj passkey": "Перевірити ключ доступу",
     "Utwórz inny passkey": "Створити інший ключ доступу",
-    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Менеджер не надав ключ шифрування (PRF). Скористайтеся ключем відновлення."
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Менеджер не надав ключ шифрування (PRF). Скористайтеся ключем відновлення.",
+    "Zapisz w menedżerze haseł": "Зберегти в менеджері паролів",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "Ключ буде передано як пароль для Multi Parcels. Використовуйте його лише в застосунку, ніколи на сайті.",
+    "Wybierz zapisany klucz z menedżera haseł": "Виберіть збережений ключ у менеджері паролів",
+    "Klucz zweryfikowany": "Ключ перевірено",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Не вдалося перевірити ключ. Перевірте запис у менеджері паролів."
   },
   "plurals": {
     "accounts": {

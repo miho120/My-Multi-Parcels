@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Salvestasin võtme turvalisse kohta
 Klucz odzyskiwania
 Taastevõti
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+Võti edastatakse Multi Parcelsi paroolina. Kasuta seda ainult rakenduses, mitte kunagi veebisaidil.
+Klucz zweryfikowany
+Võti on kinnitatud
 Klucze API
 API võtmed
 Klucze API — opcjonalnie
@@ -742,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Kappi ei õnnestunud avada.
 Nie udało się pobrać planów z App Store.
 Pakette ei õnnestunud App Store’ist laadida.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Võtit ei saanud kinnitada. Kontrolli kirjet paroolihalduris.
 Nie udało się potwierdzić tożsamości.
 Isikut ei õnnestunud tuvastada.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -1738,6 +1744,8 @@ Wybierz paczkę
 Vali pakk
 Wybierz przewoźnika dla tego numeru.
 Vali sellele telefoninumbrile vedaja.
+Wybierz zapisany klucz z menedżera haseł
+Vali paroolihaldurist salvestatud võti
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Vali kuvatõmmis, millel on näha kogu SMS saatjalt Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1896,6 +1904,8 @@ Zapisz klucze
 Salvesta võtmed
 Zapisz kod QR
 Salvesta QR-kood
+Zapisz w menedżerze haseł
+Salvesta paroolihaldurisse
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Paku välja uus funktsioon, kirjelda probleemi või hääleta teiste ideede poolt.
 Zareklamowana w automacie Paczkomat

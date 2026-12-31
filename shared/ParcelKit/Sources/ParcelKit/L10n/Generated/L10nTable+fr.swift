@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 J’ai conservé la clé en lieu sûr
 Klucz odzyskiwania
 Clé de secours
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+La clé sera transmise comme mot de passe pour Multi Parcels. Utilisez-la uniquement dans l’app, jamais sur un site web.
+Klucz zweryfikowany
+Clé vérifiée
 Klucze API
 Clés API
 Klucze API — opcjonalnie
@@ -742,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Impossible d’ouvrir le casier.
 Nie udało się pobrać planów z App Store.
 Impossible de charger les forfaits depuis l’App Store.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Impossible de vérifier la clé. Vérifiez l’entrée dans le gestionnaire de mots de passe.
 Nie udało się potwierdzić tożsamości.
 Impossible de confirmer votre identité.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -1738,6 +1744,8 @@ Wybierz paczkę
 Sélectionnez un colis
 Wybierz przewoźnika dla tego numeru.
 Choisissez un transporteur pour ce numéro de téléphone.
+Wybierz zapisany klucz z menedżera haseł
+Choisissez la clé dans votre gestionnaire de mots de passe
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Choisissez une capture d’écran où le SMS de Pocztex est visible en entier.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1896,6 +1904,8 @@ Zapisz klucze
 Enregistrer les clés
 Zapisz kod QR
 Enregistrer le code QR
+Zapisz w menedżerze haseł
+Enregistrer dans le gestionnaire de mots de passe
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Proposez une fonctionnalité, décrivez un problème ou votez pour les idées des autres.
 Zareklamowana w automacie Paczkomat

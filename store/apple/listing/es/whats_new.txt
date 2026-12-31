@@ -1,4 +1,4 @@
 - Transfiere tus cuentas a un teléfono nuevo con una copia cifrada. Elige contraseña, clave de recuperación o llave de acceso.
 - Al iniciar por primera vez, restaura la copia detectada o elige un archivo.
-- Si tu gestor no admite el cifrado con claves de acceso, puedes elegir una clave de recuperación y copiarla con un toque.
+- Si tu llave de acceso no admite el cifrado, puedes guardar una clave de recuperación en un gestor de contraseñas compatible.
 - Ahora ves juntos los paquetes de InPost que comparten un compartimento, aunque tengan distintos códigos de recogida.

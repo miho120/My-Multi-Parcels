@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Biztonságos helyre mentettem a kulcsot
 Klucz odzyskiwania
 Helyreállítási kulcs
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+A rendszer a kulcsot a Multi Parcels jelszavaként adja át. Csak az alkalmazásban használd, weboldalon soha.
+Klucz zweryfikowany
+Kulcs ellenőrizve
 Klucze API
 API-kulcsok
 Klucze API — opcjonalnie
@@ -742,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Nem sikerült kinyitni a rekeszt.
 Nie udało się pobrać planów z App Store.
 Nem sikerült betölteni a csomagokat az App Store-ból.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Nem sikerült ellenőrizni a kulcsot. Ellenőrizd a bejegyzést a jelszókezelőben.
 Nie udało się potwierdzić tożsamości.
 Nem sikerült ellenőrizni a személyazonosságot.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -1738,6 +1744,8 @@ Wybierz paczkę
 Válassz csomagot
 Wybierz przewoźnika dla tego numeru.
 Válasszon futárcéget ehhez a telefonszámhoz.
+Wybierz zapisany klucz z menedżera haseł
+Válaszd ki a mentett kulcsot a jelszókezelőből
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Válasszon egy képernyőképet, amelyen a Pocztex teljes SMS-e látható.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1896,6 +1904,8 @@ Zapisz klucze
 Kulcsok mentése
 Zapisz kod QR
 QR-kód mentése
+Zapisz w menedżerze haseł
+Mentés a jelszókezelőbe
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Javasoljon új funkciót, írja le a problémát vagy szavazzon mások ötleteire.
 Zareklamowana w automacie Paczkomat

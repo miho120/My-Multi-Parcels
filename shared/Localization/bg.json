@@ -1126,7 +1126,12 @@
     "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Ключът за достъп е запазен, но мениджърът не потвърди поддръжка на шифроване (PRF). Резервното копие остава без промяна.",
     "Zweryfikuj passkey": "Потвърди ключа за достъп",
     "Utwórz inny passkey": "Създай друг ключ за достъп",
-    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Мениджърът не предостави ключ за шифроване (PRF). Използвайте ключа за възстановяване."
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Мениджърът не предостави ключ за шифроване (PRF). Използвайте ключа за възстановяване.",
+    "Zapisz w menedżerze haseł": "Запази в мениджъра на пароли",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "Ключът ще бъде предаден като парола за Multi Parcels. Използвайте го само в приложението, никога в уебсайт.",
+    "Wybierz zapisany klucz z menedżera haseł": "Изберете запазения ключ от мениджъра на пароли",
+    "Klucz zweryfikowany": "Ключът е потвърден",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Ключът не можа да бъде потвърден. Проверете записа в мениджъра на пароли."
   },
   "plurals": {
     "accounts": {

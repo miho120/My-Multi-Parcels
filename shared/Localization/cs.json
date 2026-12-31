@@ -1126,7 +1126,12 @@
     "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Přístupový klíč se uložil, ale správce nepotvrdil podporu šifrování (PRF). Záloha zůstává beze změny.",
     "Zweryfikuj passkey": "Ověřit přístupový klíč",
     "Utwórz inny passkey": "Vytvořit jiný přístupový klíč",
-    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Správce neposkytl šifrovací klíč (PRF). Použijte klíč pro obnovení."
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Správce neposkytl šifrovací klíč (PRF). Použijte klíč pro obnovení.",
+    "Zapisz w menedżerze haseł": "Uložit do správce hesel",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "Klíč se předá jako heslo pro Multi Parcels. Používejte ho pouze v aplikaci, nikdy na webu.",
+    "Wybierz zapisany klucz z menedżera haseł": "Vyberte uložený klíč ze správce hesel",
+    "Klucz zweryfikowany": "Klíč byl ověřen",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Klíč se nepodařilo ověřit. Zkontrolujte záznam ve správci hesel."
   },
   "plurals": {
     "accounts": {

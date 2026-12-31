@@ -1,4 +1,4 @@
 - Übertrage Konten mit einer verschlüsselten Sicherung auf ein neues Handy. Wähle Passwort, Wiederherstellungsschlüssel oder Passkey.
 - Stelle beim ersten Start eine erkannte Sicherung wieder her oder wähle eine Datei.
-- Wenn dein Passwortmanager keine Passkey-Verschlüsselung unterstützt, kannst du einen Wiederherstellungsschlüssel wählen und mit einem Tipp kopieren.
+- Unterstützt dein Passkey keine Verschlüsselung, kannst du den Wiederherstellungsschlüssel in einem kompatiblen Passwortmanager sichern.
 - InPost-Pakete im selben Fach siehst du jetzt zusammen, auch wenn sie unterschiedliche Abholcodes haben.

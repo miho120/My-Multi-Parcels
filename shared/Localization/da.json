@@ -1126,7 +1126,12 @@
     "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Din adgangsnøgle blev gemt, men administratoren bekræftede ikke understøttelse af kryptering (PRF). Sikkerhedskopien er uændret.",
     "Zweryfikuj passkey": "Bekræft adgangsnøgle",
     "Utwórz inny passkey": "Opret en anden adgangsnøgle",
-    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Administratoren leverede ingen krypteringsnøgle (PRF). Brug din gendannelsesnøgle."
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Administratoren leverede ingen krypteringsnøgle (PRF). Brug din gendannelsesnøgle.",
+    "Zapisz w menedżerze haseł": "Gem i adgangskodeadministratoren",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "Nøglen sendes som adgangskode til Multi Parcels. Brug den kun i appen, aldrig på en hjemmeside.",
+    "Wybierz zapisany klucz z menedżera haseł": "Vælg den gemte nøgle i adgangskodeadministratoren",
+    "Klucz zweryfikowany": "Nøglen er bekræftet",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Nøglen kunne ikke bekræftes. Kontrollér posten i adgangskodeadministratoren."
   },
   "plurals": {
     "accounts": {

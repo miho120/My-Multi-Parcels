@@ -1126,7 +1126,12 @@
     "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "La passkey è stata salvata, ma il gestore non ha confermato il supporto per la crittografia (PRF). Il backup è rimasto invariato.",
     "Zweryfikuj passkey": "Verifica passkey",
     "Utwórz inny passkey": "Crea un’altra passkey",
-    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Il gestore non ha fornito la chiave di crittografia (PRF). Usa la chiave di recupero."
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Il gestore non ha fornito la chiave di crittografia (PRF). Usa la chiave di recupero.",
+    "Zapisz w menedżerze haseł": "Salva nel gestore di password",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "La chiave verrà fornita come password per Multi Parcels. Usala solo nell’app, mai su un sito web.",
+    "Wybierz zapisany klucz z menedżera haseł": "Seleziona la chiave salvata nel gestore di password",
+    "Klucz zweryfikowany": "Chiave verificata",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Impossibile verificare la chiave. Controlla la voce nel gestore di password."
   },
   "plurals": {
     "accounts": {

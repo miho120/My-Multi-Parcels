@@ -1126,7 +1126,12 @@
     "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Pääsuvõti salvestati, kuid haldur ei kinnitanud krüptimise (PRF) tuge. Varukoopiat ei muudetud.",
     "Zweryfikuj passkey": "Kinnita pääsuvõti",
     "Utwórz inny passkey": "Loo teine pääsuvõti",
-    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Haldur ei tagastanud krüptovõtit (PRF). Kasuta taastevõtit."
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Haldur ei tagastanud krüptovõtit (PRF). Kasuta taastevõtit.",
+    "Zapisz w menedżerze haseł": "Salvesta paroolihaldurisse",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "Võti edastatakse Multi Parcelsi paroolina. Kasuta seda ainult rakenduses, mitte kunagi veebisaidil.",
+    "Wybierz zapisany klucz z menedżera haseł": "Vali paroolihaldurist salvestatud võti",
+    "Klucz zweryfikowany": "Võti on kinnitatud",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Võtit ei saanud kinnitada. Kontrolli kirjet paroolihalduris."
   },
   "plurals": {
     "accounts": {

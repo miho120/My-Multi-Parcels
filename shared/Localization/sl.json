@@ -1126,7 +1126,12 @@
     "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Ključ za dostop je shranjen, vendar upravitelj ni potrdil podpore za šifriranje (PRF). Varnostna kopija je nespremenjena.",
     "Zweryfikuj passkey": "Preveri ključ za dostop",
     "Utwórz inny passkey": "Ustvari drug ključ za dostop",
-    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Upravitelj ni vrnil šifrirnega ključa (PRF). Uporabite ključ za obnovitev."
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Upravitelj ni vrnil šifrirnega ključa (PRF). Uporabite ključ za obnovitev.",
+    "Zapisz w menedżerze haseł": "Shrani v upravitelja gesel",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "Ključ bo posredovan kot geslo za Multi Parcels. Uporabljajte ga le v aplikaciji, nikoli na spletnem mestu.",
+    "Wybierz zapisany klucz z menedżera haseł": "Izberite shranjeni ključ v upravitelju gesel",
+    "Klucz zweryfikowany": "Ključ je potrjen",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Ključa ni bilo mogoče potrditi. Preverite vnos v upravitelju gesel."
   },
   "plurals": {
     "accounts": {

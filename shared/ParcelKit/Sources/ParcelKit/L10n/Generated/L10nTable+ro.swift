@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Am salvat cheia într-un loc sigur
 Klucz odzyskiwania
 Cheie de recuperare
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+Cheia va fi transmisă ca parolă pentru Multi Parcels. Folosește-o doar în aplicație, niciodată pe un site.
+Klucz zweryfikowany
+Cheie verificată
 Klucze API
 Chei API
 Klucze API — opcjonalnie
@@ -742,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Compartimentul nu a putut fi deschis.
 Nie udało się pobrać planów z App Store.
 Nu s-au putut încărca planurile din App Store.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Cheia nu a putut fi verificată. Verifică înregistrarea din managerul de parole.
 Nie udało się potwierdzić tożsamości.
 Identitatea nu a putut fi confirmată.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -1738,6 +1744,8 @@ Wybierz paczkę
 Alegeți un colet
 Wybierz przewoźnika dla tego numeru.
 Alegeți transportatorul pentru acest număr de telefon.
+Wybierz zapisany klucz z menedżera haseł
+Alege cheia salvată în managerul de parole
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Alegeți o captură de ecran în care se vede întregul SMS de la Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1896,6 +1904,8 @@ Zapisz klucze
 Salvați cheile
 Zapisz kod QR
 Salvați codul QR
+Zapisz w menedżerze haseł
+Salvează în managerul de parole
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Propuneți o funcție, descrieți o problemă sau votați ideile altora.
 Zareklamowana w automacie Paczkomat

@@ -1126,7 +1126,12 @@
     "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "La clé d’accès a été enregistrée, mais le gestionnaire n’a pas confirmé la prise en charge du chiffrement (PRF). La sauvegarde reste inchangée.",
     "Zweryfikuj passkey": "Vérifier la clé d’accès",
     "Utwórz inny passkey": "Créer une autre clé d’accès",
-    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Le gestionnaire n’a pas fourni de clé de chiffrement (PRF). Utilisez votre clé de récupération."
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Le gestionnaire n’a pas fourni de clé de chiffrement (PRF). Utilisez votre clé de récupération.",
+    "Zapisz w menedżerze haseł": "Enregistrer dans le gestionnaire de mots de passe",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "La clé sera transmise comme mot de passe pour Multi Parcels. Utilisez-la uniquement dans l’app, jamais sur un site web.",
+    "Wybierz zapisany klucz z menedżera haseł": "Choisissez la clé dans votre gestionnaire de mots de passe",
+    "Klucz zweryfikowany": "Clé vérifiée",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Impossible de vérifier la clé. Vérifiez l’entrée dans le gestionnaire de mots de passe."
   },
   "plurals": {
     "accounts": {

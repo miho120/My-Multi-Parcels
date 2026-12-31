@@ -5,6 +5,20 @@ import ParcelKit
 
 @MainActor
 @Suite struct SessionBackupTests {
+    @Test func managerCheckRequiresTheFullGeneratedRecoveryKey() {
+        let entry = BackupManagerEntry()
+        let key = String(repeating: "AB23", count: 16)
+        #expect(entry.name.hasPrefix("Multi Parcels Backup "))
+        #expect(entry.name != BackupManagerEntry().name)
+        #expect(!entry.matches("", expected: ""))
+        #expect(!entry.matches("1234", expected: "1234"))
+        #expect(!entry.matches(String(key.dropLast()), expected: key))
+        #expect(!entry.matches(key + "A", expected: key))
+        #expect(!entry.matches(String(repeating: "A", count: 64), expected: key))
+        #expect(!entry.matches(String(repeating: "Z", count: 64), expected: String(repeating: "Z", count: 64)))
+        #expect(entry.matches(key, expected: key))
+    }
+
     @Test func registrationIsNotProofOfBackupEncryption() throws {
         let id = Data([4, 8])
         let rejected = try BackupPasskeyRegistration(id: id, supportsPRF: false)

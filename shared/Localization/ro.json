@@ -1126,7 +1126,12 @@
     "Passkey został zapisany, ale menedżer nie potwierdził obsługi szyfrowania (PRF). Kopia pozostaje bez zmian.": "Cheia de acces a fost salvată, dar managerul nu a confirmat suportul pentru criptare (PRF). Copia a rămas neschimbată.",
     "Zweryfikuj passkey": "Verifică cheia de acces",
     "Utwórz inny passkey": "Creează altă cheie de acces",
-    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Managerul nu a furnizat o cheie de criptare (PRF). Folosește cheia de recuperare."
+    "Menedżer nie zwrócił klucza szyfrowania (PRF). Użyj klucza odzyskiwania.": "Managerul nu a furnizat o cheie de criptare (PRF). Folosește cheia de recuperare.",
+    "Zapisz w menedżerze haseł": "Salvează în managerul de parole",
+    "Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.": "Cheia va fi transmisă ca parolă pentru Multi Parcels. Folosește-o doar în aplicație, niciodată pe un site.",
+    "Wybierz zapisany klucz z menedżera haseł": "Alege cheia salvată în managerul de parole",
+    "Klucz zweryfikowany": "Cheie verificată",
+    "Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.": "Cheia nu a putut fi verificată. Verifică înregistrarea din managerul de parole."
   },
   "plurals": {
     "accounts": {

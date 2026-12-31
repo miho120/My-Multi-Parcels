@@ -1,4 +1,4 @@
 - Flyt konti til en ny telefon med en krypteret kopi. Vælg adgangskode, gendannelsesnøgle eller adgangsnøgle.
 - Gendan en fundet sikkerhedskopi, eller vælg en fil ved første start.
-- Hvis din adgangskodeadministrator ikke understøtter kryptering med adgangsnøgler, kan du vælge en gendannelsesnøgle og kopiere den med ét tryk.
+- Hvis din adgangsnøgle ikke understøtter kryptering, kan du gemme en gendannelsesnøgle i en kompatibel adgangskodeadministrator.
 - InPost-pakker i samme rum vises nu sammen, selv når de har forskellige afhentningskoder.

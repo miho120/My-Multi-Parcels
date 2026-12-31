@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 Olen tallentanut avaimen turvalliseen paikkaan
 Klucz odzyskiwania
 Palautusavain
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+Avain välitetään Multi Parcels -sovelluksen salasanana. Käytä sitä vain sovelluksessa, älä koskaan verkkosivustolla.
+Klucz zweryfikowany
+Avain vahvistettu
 Klucze API
 API-avaimet
 Klucze API — opcjonalnie
@@ -742,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Lokeron avaaminen epäonnistui.
 Nie udało się pobrać planów z App Store.
 Tilausten lataaminen App Storesta epäonnistui.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Avaimen vahvistaminen epäonnistui. Tarkista tiedot salasananhallinnasta.
 Nie udało się potwierdzić tożsamości.
 Tunnistautuminen epäonnistui.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -1738,6 +1744,8 @@ Wybierz paczkę
 Valitse paketti
 Wybierz przewoźnika dla tego numeru.
 Valitse kuljetusyhtiö tälle puhelinnumerolle.
+Wybierz zapisany klucz z menedżera haseł
+Valitse tallennettu avain salasananhallinnasta
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Valitse kuvakaappaus, jossa näkyy koko Pocztex-tekstiviesti.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1896,6 +1904,8 @@ Zapisz klucze
 Tallenna avaimet
 Zapisz kod QR
 Tallenna QR-koodi
+Zapisz w menedżerze haseł
+Tallenna salasananhallintaan
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Ehdota toimintoa, kuvaile ongelmaa tai äänestä muiden ideoita.
 Zareklamowana w automacie Paczkomat

@@ -500,6 +500,10 @@ Klucz jest zapisany w bezpiecznym miejscu
 I’ve saved the key in a safe place
 Klucz odzyskiwania
 Recovery key
+Klucz zostanie przekazany jako hasło dla Multi Parcels. Używaj go tylko w aplikacji, nigdy na stronie.
+The key will be shared as a password for Multi Parcels. Only use it in the app, never on a website.
+Klucz zweryfikowany
+Key verified
 Klucze API
 API keys
 Klucze API — opcjonalnie
@@ -742,6 +746,8 @@ Nie udało się otworzyć skrytki.
 Couldn’t open the compartment.
 Nie udało się pobrać planów z App Store.
 Couldn’t load plans from the App Store.
+Nie udało się potwierdzić klucza. Sprawdź wpis w menedżerze haseł.
+Could not verify the key. Check the entry in your password manager.
 Nie udało się potwierdzić tożsamości.
 Couldn’t verify your identity.
 Nie udało się potwierdzić zakupu. Spróbuj ponownie.
@@ -1738,6 +1744,8 @@ Wybierz paczkę
 Select a parcel
 Wybierz przewoźnika dla tego numeru.
 Choose a carrier for this number.
+Wybierz zapisany klucz z menedżera haseł
+Select the saved key from your password manager
 Wybierz zrzut ekranu z całym SMS-em z Pocztexu.
 Choose a screenshot showing the full SMS from Pocztex.
 Wybierz zrzut ekranu z kodem odbioru z wiadomości lub aplikacji ORLEN Paczka.
@@ -1896,6 +1904,8 @@ Zapisz klucze
 Save keys
 Zapisz kod QR
 Save QR code
+Zapisz w menedżerze haseł
+Save in password manager
 Zaproponuj funkcję, opisz problem lub zagłosuj na pomysł innej osoby.
 Suggest a feature, describe a problem or vote for someone else’s idea.
 Zareklamowana w automacie Paczkomat

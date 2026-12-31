@@ -1,4 +1,4 @@
 - Zet accounts over naar je nieuwe telefoon met een versleutelde back-up. Kies een wachtwoord, herstelsleutel of passkey.
 - Herstel bij de eerste start de gevonden back-up of kies een bestand.
-- Als je beheerder geen versleuteling met passkeys ondersteunt, kun je een herstelsleutel kiezen en met één tik kopiëren.
+- Als je passkey geen versleuteling ondersteunt, kun je een herstelsleutel opslaan in een geschikte wachtwoordmanager.
 - InPost-pakketten in hetzelfde vak zie je nu bij elkaar, ook als ze verschillende afhaalcodes hebben.
