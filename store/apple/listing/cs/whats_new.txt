@@ -1,4 +1,4 @@
 - Přeneste účty na nový telefon pomocí šifrované zálohy. Zvolte heslo, klíč pro obnovení nebo přístupový klíč.
 - Při prvním spuštění můžete obnovit nalezenou zálohu nebo vybrat soubor.
 - Pokud přístupový klíč nepodporuje šifrování, můžete klíč pro obnovení uložit do kompatibilního správce hesel.
-- Zásilky InPost ve stejné schránce teď vidíte pohromadě, i když mají různé kódy pro vyzvednutí.
+- Zásilky InPost v jedné schránce vidíte společně. U Pocztexu se zobrazí kód pro vyzvednutí i čárový kód z vašeho účtu.

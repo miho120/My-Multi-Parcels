@@ -100,6 +100,31 @@ final class ParcelScrollTests: XCTestCase {
         XCTAssertEqual(detail.identifier, "detailScroll-false-true-true")
     }
 
+    @MainActor func testPocztexBarcodeExpandsAlongsideThePIN() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-demo", "1", "-lang", "pl", "-screen", "detail-pocztex"]
+        app.launch()
+        defer { app.terminate() }
+        let preview = app.buttons["pickupBarcode"]
+        XCTAssertTrue(preview.waitForExistence(timeout: 20))
+        XCTAssertTrue(preview.isHittable)
+        let width = preview.frame.width
+        let card = XCTAttachment(screenshot: app.screenshot())
+        card.name = "Pocztex"
+        card.lifetime = .keepAlways
+        add(card)
+        preview.tap()
+        let full = app.descendants(matching: .any)["fullPickupBarcode"]
+        XCTAssertTrue(full.waitForExistence(timeout: 10))
+        XCTAssertGreaterThan(full.frame.width, width)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", "001234")).firstMatch.exists)
+        let enlarged = XCTAttachment(screenshot: app.screenshot())
+        enlarged.name = "Pocztex-full"
+        enlarged.lifetime = .keepAlways
+        add(enlarged)
+    }
+
     @MainActor func testSharedCompartmentKeepsBothParcelsAccessible() {
         continueAfterFailure = false
         let app = XCUIApplication()

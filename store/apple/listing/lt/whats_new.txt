@@ -1,4 +1,4 @@
 - Perkelkite paskyras į naują telefoną su šifruota kopija. Pasirinkite slaptažodį, atkūrimo arba prieigos raktą.
 - Pirmą kartą paleidę atkurkite rastą kopiją arba pasirinkite failą.
 - Jei prieigos raktas nepalaiko šifravimo, atkūrimo raktą galite išsaugoti suderinamoje slaptažodžių tvarkytuvėje.
-- Tame pačiame skyrelyje esančios „InPost“ siuntos dabar rodomos kartu, net jei jų atsiėmimo kodai skiriasi.
+- Viename skyrelyje esančios „InPost“ siuntos rodomos kartu. Matysite atsiėmimo kodą ir brūkšninį kodą iš „Pocztex“ paskyros.

@@ -733,7 +733,8 @@ public final class AppStore {
             sender: parcel.sender?.nilIfBlank,
             pickupCode: options.includesPickupCode ? parcel.pickupCode?.nilIfBlank : nil,
             qrCode: options.includesPickupCode ? parcel.qrCode?.nilIfBlank : nil,
-            pickupDeadline: parcel.pickupDeadline, pickupPoint: parcel.pickupPoint, phone: phone, sharedAt: deps.now())
+            pickupDeadline: parcel.pickupDeadline, pickupDeadlineIsDay: parcel.pickupDeadlineIsDay,
+            pickupPoint: parcel.pickupPoint, phone: phone, sharedAt: deps.now())
     }
 
     /// Dodaje paczkę udostępnioną przez inną osobę. Numer tej osoby jest etykietą na liście paczek,

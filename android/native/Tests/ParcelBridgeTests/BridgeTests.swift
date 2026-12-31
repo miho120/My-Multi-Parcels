@@ -228,6 +228,19 @@ struct BridgeTests {
         #expect(result.string("code") == row.string("code"))
     }
 
+    @Test func pocztexBarcodeIsDistinctFromPINAndQRInTheAndroidSnapshot() throws {
+        let store = AppStore.demo(pocztexPickup: true)
+        let snapshot = Snapshot(store: store)
+        let item = try #require(snapshot.make(boostBrightness: false).rows("parcels").first)
+        #expect(item.string("code") == "001234")
+        #expect(item.string("barcode") == "PP001234" && item["qr"] == nil)
+        #expect(!item.bool("canImportPocztexSMS"))
+        #expect(!item.string("deadlineText").isEmpty && !item.string("deadlineText").contains("00:00"))
+        store.setPickedUp(item.string("id"), pickedUp: true)
+        let pending = try #require(snapshot.make(boostBrightness: false).rows("parcels").first)
+        #expect(pending["code"] == nil && pending["barcode"] == nil)
+    }
+
     @Test func pocztexSMSRequiresTheRightParcelAndExplicitRemoval() async throws {
         let client = Client()
         try await client.send("init")
@@ -251,6 +264,7 @@ struct BridgeTests {
         let row = try #require(imported.rows("parcels").first)
         #expect(!row.bool("canImportPocztexSMS") && row.bool("hasImportedPocztexSMS"))
         #expect(row.string("code") == "001234" && row.string("point") == "Sklep Test")
+        #expect(row["barcode"] == nil)
         #expect(row.string("address") == "ul. Przykładowa 1 Miasto")
 
         let restored = Client()

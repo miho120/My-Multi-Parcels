@@ -323,6 +323,8 @@ public enum ListOrganizer {
                     urgent = left <= PickupCountdown.endingWindow
                     if left <= 0 {
                         timeText = L("Termin odbioru minął")
+                    } else if let date = parcel.pickupDayLabel(now: now) {
+                        timeText = date
                     } else {
                         timeText = formatter.pickupDeadline(deadline, now: now)
                         shortTimeText = formatter.pickupDeadlineShort(deadline, now: now)

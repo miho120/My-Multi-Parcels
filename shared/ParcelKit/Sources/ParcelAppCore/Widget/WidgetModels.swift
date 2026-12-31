@@ -88,6 +88,7 @@ public struct WidgetData: Codable, Equatable, Sendable {
     static func stripped(_ tracked: TrackedParcel) -> TrackedParcel {
         var copy = tracked
         copy.parcel.pickupCode = nil
+        copy.parcel.pickupBarcode = nil
         copy.parcel.qrCode = nil
         copy.importedPickupQR = nil
         copy.importedPocztexPickup = nil

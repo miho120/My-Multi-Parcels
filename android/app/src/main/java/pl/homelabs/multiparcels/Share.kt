@@ -39,6 +39,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.CancellationException
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
+import com.google.zxing.oned.Code128Writer
 import com.google.zxing.qrcode.QRCodeWriter
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -195,7 +196,8 @@ private fun ShareSwitch(label: String, checked: Boolean, onChange: (Boolean) -> 
 
 @Composable
 internal fun CodeScreen(
-    payload: String, code: String, label: String, carrier: String, boost: Boolean, close: () -> Unit
+    payload: String, code: String, label: String, carrier: String, boost: Boolean,
+    barcode: String = "", close: () -> Unit
 ) {
     ParcelDialog(close) {
         val window = (LocalView.current.parent as? DialogWindowProvider)?.window
@@ -237,10 +239,30 @@ internal fun CodeScreen(
             } else {
                 Column(Modifier.verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                    if (payload.isNotBlank()) ParcelQR(payload, Modifier.widthIn(max = 420.dp).fillMaxWidth().aspectRatio(1f))
+                    if (barcode.isNotBlank()) {
+                        ParcelBarcode(barcode, Modifier.widthIn(max = 580.dp).fillMaxWidth().aspectRatio(3.2f))
+                    } else if (payload.isNotBlank()) ParcelQR(payload, Modifier.widthIn(max = 420.dp).fillMaxWidth().aspectRatio(1f))
                     numbers()
                 }
             }
+        }
+    }
+}
+
+@Composable
+internal fun ParcelBarcode(payload: String, modifier: Modifier) {
+    val bars = remember(payload) { runCatching { Code128Writer().encode(payload) }.getOrNull() } ?: return
+    val label = t("Kod odbioru", "Pickup code")
+    Canvas(modifier.testTag("pickupBarcode").semantics { contentDescription = label }) {
+        drawRect(Color.White)
+        // ZXing returns just the symbol. Keep at least 12 white modules on either side.
+        val step = size.width.toInt() / (bars.size + 24)
+        if (step == 0) return@Canvas
+        val left = (size.width.toInt() - step * bars.size) / 2
+        val top = size.height.toInt() / 10
+        val bar = Size(step.toFloat(), size.height - 2 * top)
+        for (x in bars.indices) {
+            if (bars[x]) drawRect(Color.Black, Offset((left + x * step).toFloat(), top.toFloat()), bar)
         }
     }
 }

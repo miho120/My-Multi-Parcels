@@ -181,7 +181,7 @@ public enum NotificationPlanner {
                 showsCode = true
             }
             if let deadline = parcel.pickupDeadline {
-                lines.append(formatter.pickupDeadline(deadline, now: now))
+                lines.append(parcel.pickupDayLabel(now: now) ?? formatter.pickupDeadline(deadline, now: now))
             }
         case .outForDelivery:
             if let from = parcel.etaFrom, let to = parcel.etaTo, to > from {
@@ -236,8 +236,9 @@ public enum NotificationPlanner {
             let profiles = resolver.profiles(for: tracked)
             if !profiles.isEmpty, !profiles.contains(where: \.isEnabled) { continue }
             guard NotificationPolicy.isEnabled(override: override, profiles: profiles, settings: settings) else { continue }
-            var body = displayName(parcel, override: override) + "\n"
-                + L("Termin odbioru mija \(formatter.relativeDayAndTime(deadline, now: fireDate))")
+            let reminder = parcel.pickupDayLabel(now: fireDate)
+                ?? L("Termin odbioru mija \(formatter.relativeDayAndTime(deadline, now: fireDate))")
+            var body = displayName(parcel, override: override) + "\n" + reminder
             if let point = parcel.pickupPoint?.name?.nilIfBlank {
                 body += " · \(point)"
             }

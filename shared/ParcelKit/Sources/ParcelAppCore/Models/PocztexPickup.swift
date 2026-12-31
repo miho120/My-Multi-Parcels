@@ -75,6 +75,20 @@ struct PocztexPickupMessage: Codable, Hashable, Sendable {
     }
 }
 
+extension Parcel {
+    /// Pocztex podaje ostatni dzień odbioru w Polsce bez godziny zamknięcia punktu.
+    var pickupDay: Date? {
+        guard pickupDeadlineIsDay == true, let deadline = pickupDeadline else { return nil }
+        return TolerantDate.warsawCalendar.date(byAdding: .day, value: -1, to: deadline)
+    }
+
+    func pickupDayLabel(now: Date) -> String? {
+        guard let day = pickupDay else { return nil }
+        let date = DayFormatter(calendar: TolerantDate.warsawCalendar).shortDate(day, now: now)
+        return L("Odbierz do \(date)")
+    }
+}
+
 extension TrackedParcel {
     var canImportPocztexSMS: Bool {
         parcel.carrier == .pocztex && isWaitingForPickup && importedPocztexPickup == nil
@@ -90,8 +104,11 @@ extension TrackedParcel {
         }
         guard isWaitingForPickup else {
             result.pickupCode = nil
+            result.pickupBarcode = nil
             return result
         }
+        // Nigdy nie dokładaj do PIN-u z SMS-a kodu kreskowego z poprzedniego odczytu.
+        if result.pickupBarcode != result.pickupCode.map({ "PP" + $0 }) { result.pickupBarcode = nil }
         guard let sms = importedPocztexPickup else { return result }
         result.pickupCode = result.pickupCode?.nilIfBlank ?? sms.code
         var point = result.pickupPoint ?? PickupPoint()

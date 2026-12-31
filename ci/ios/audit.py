@@ -117,7 +117,7 @@ def summary(result, device, suite=TEST):
     expected, title = {
         TEST: (8, "Audyt dostępności i prywatności kluczy API"),
         KEY_TEST: (1, "Podgląd, edycja i zapis kluczy API"),
-        "ParcelScrollTests": (4, "Przewijanie listy i szczegółów paczki oraz Multiskrytka"),
+        "ParcelScrollTests": (5, "Przewijanie, Multiskrytka i kod kreskowy Pocztex"),
         "AccountLogoutTests": (1, "Wylogowanie konta GLS po błędzie synchronizacji"),
     }[suite]
     pending = max(0, expected - passed - failed)

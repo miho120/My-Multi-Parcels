@@ -1,4 +1,4 @@
 - Flytta konton till en ny telefon med en krypterad säkerhetskopia. Välj lösenord, återställningsnyckel eller nyckel.
 - Återställ en hittad säkerhetskopia eller välj en fil vid första starten.
 - Om din nyckel inte stöder kryptering kan du spara en återställningsnyckel i en kompatibel lösenordshanterare.
-- InPost-paket i samma fack visas nu tillsammans, även om de har olika hämtningskoder.
+- InPost-paket i samma fack visas tillsammans. Se uthämtningskod och streckkod från ditt Pocztex-konto.

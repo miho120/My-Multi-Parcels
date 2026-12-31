@@ -372,7 +372,10 @@ public enum ParcelMerger {
         if !result.status.isTerminal {
             result.pickupCode = merged.pickupCode?.nilIfBlank ?? old.pickupCode
             result.qrCode = merged.qrCode?.nilIfBlank ?? old.qrCode
-            result.pickupDeadline = merged.pickupDeadline ?? old.pickupDeadline
+            if merged.pickupDeadline == nil {
+                result.pickupDeadline = old.pickupDeadline
+                result.pickupDeadlineIsDay = old.pickupDeadlineIsDay
+            }
         }
         return result
     }
@@ -390,7 +393,11 @@ public enum ParcelMerger {
         result.pickupPoint = snapshot.pickupPoint ?? old.pickupPoint
         result.pickupCode = snapshot.pickupCode?.nilIfBlank ?? old.pickupCode
         result.qrCode = snapshot.qrCode?.nilIfBlank ?? old.qrCode
-        result.pickupDeadline = snapshot.pickupDeadline ?? old.pickupDeadline
+        if result.pickupCode != old.pickupCode || result.status.isTerminal { result.pickupBarcode = nil }
+        if let deadline = snapshot.pickupDeadline {
+            result.pickupDeadline = deadline
+            result.pickupDeadlineIsDay = snapshot.pickupDeadlineIsDay
+        }
         return result
     }
 
@@ -412,15 +419,20 @@ public enum ParcelMerger {
             result.recipient = incoming.recipient
             result.recipientPhone = incoming.recipientPhone
             result.pickupCode = incoming.pickupCode
+            result.pickupBarcode = incoming.pickupBarcode
             result.qrCode = incoming.qrCode
             result.canOpenRemotely = incoming.canOpenRemotely
             result.multiCompartment = incoming.multiCompartment
             result.pickupDeadline = incoming.pickupDeadline
+            result.pickupDeadlineIsDay = incoming.pickupDeadlineIsDay
             result.manageURL = incoming.manageURL
             result.courierName = incoming.courierName
             result.courierPhone = incoming.courierPhone
         } else {
-            result.pickupCode = primary.pickupCode?.nilIfBlank ?? secondary.pickupCode
+            if primary.pickupCode?.nilIfBlank == nil {
+                result.pickupCode = secondary.pickupCode
+                result.pickupBarcode = secondary.pickupBarcode
+            }
             result.qrCode = primary.qrCode?.nilIfBlank ?? secondary.qrCode
             if primary.status == .readyForPickup, secondary.status == .readyForPickup {
                 result.multiCompartment = primary.multiCompartment ?? secondary.multiCompartment
@@ -429,7 +441,10 @@ public enum ParcelMerger {
             if primary.canOpenRemotely == true || secondary.canOpenRemotely == true {
                 result.canOpenRemotely = true
             }
-            result.pickupDeadline = primary.pickupDeadline ?? secondary.pickupDeadline
+            if primary.pickupDeadline == nil {
+                result.pickupDeadline = secondary.pickupDeadline
+                result.pickupDeadlineIsDay = secondary.pickupDeadlineIsDay
+            }
             if primary.courierPhone?.nilIfBlank == nil, primary.status == secondary.status,
                primary.courierName == nil || primary.courierName == secondary.courierName {
                 result.courierName = secondary.courierName

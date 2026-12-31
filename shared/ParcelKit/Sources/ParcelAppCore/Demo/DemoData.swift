@@ -407,7 +407,8 @@ public enum DemoData {
 extension AppStore {
     /// Magazyn z danymi demonstracyjnymi: bez sieci, bez zapisu na dysk.
     public static func demo(now: @escaping @Sendable () -> Date = { Date() }, calendar: Calendar = .current,
-                            failedGLS: Bool = false, multiCompartment: Bool = false) -> AppStore {
+                            failedGLS: Bool = false, multiCompartment: Bool = false,
+                            pocztexPickup: Bool = false) -> AppStore {
         let secrets = MemorySecretStore()
         let engine = RefreshEngine(transport: OfflineTransport(), secretStore: secrets, providerFor: { _ in nil },
                                    trackerFor: { _, _, _ in nil }, now: now)
@@ -415,6 +416,19 @@ extension AppStore {
                                    notifications: RecordingNotificationPoster(), engine: engine, now: now, calendar: calendar)
         let store = AppStore(deps: deps, isDemo: true)
         var bundle = DemoData.make(now: now(), failedGLS: failedGLS)
+        if pocztexPickup, var item = bundle.parcels.first(where: { $0.parcel.carrier == .pocztex }) {
+            var parcel = Parcel(carrier: .pocztex, trackingNumber: "PX0000000001", status: .readyForPickup)
+            parcel.sender = "Sklep Test"
+            parcel.pickupPoint = PickupPoint(name: "Sklep Żabka", street: "Zielona 1A", postalCode: "00-001", city: "Warszawa")
+            parcel.deliveryMethod = .pickupPoint
+            parcel.pickupCode = "001234"
+            parcel.pickupBarcode = "PP001234"
+            let poland = TolerantDate.warsawCalendar
+            parcel.pickupDeadline = poland.date(byAdding: .day, value: 3, to: poland.startOfDay(for: now()))
+            parcel.pickupDeadlineIsDay = true
+            item.parcel = parcel
+            bundle.parcels = [item]
+        }
         if multiCompartment, let first = bundle.parcels.first(where: { $0.parcel.carrier == .inpost && $0.isWaitingForPickup }) {
             let other = "620012345678901234567891"
             // Tylko druga paczka dostała informację o wspólnej skrytce.

@@ -50,13 +50,17 @@ Optional fields are marked with `?`. Arrays are marked with `[]`.
 Each parcel includes id, carrier, carrierName, title, number, status, statusText,
 direction, stage, manual, hidden, unread, urgent, notifications, profileID?,
 timeText?, etaLabel?, deadline?, deadlineText?, countdownStart?, fraction?, heat?,
-code?, qr?, codeLabel, point?, address?, lat?, lon?, hint?, url?, canOpen,
+code?, qr?, barcode?, codeLabel, point?, address?, lat?, lon?, hint?, url?, canOpen,
 needsCarrierSite and summary?. Nested lists are `tags` (id, name, colorHex),
 `facts` (label, value), `timeline` (title, detail?, summary?, original?, status?, place?, day?, time?)
 and `route` (name, lat, lon, role). The bridge localizes history on every snapshot.
 `summary` selects an Android translation for a known carrier message (`received`,
 `temporaryLocker`, `withCourier`). Show `original` only when the user expands
 that event. One known stop is enough for the route map.
+
+`barcode` is the exact Code 128 payload supplied by Pocztex for an active
+recipient pickup. Render it separately from the six-digit `code`. Never derive
+it from a PIN or present it as a QR code.
 
 `compartmentLabel` gives the localized total for an InPost compartment with several
 parcels. When present, `startsCompartment` and `endsCompartment` mark the visible

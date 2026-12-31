@@ -4,11 +4,11 @@ import Testing
 
 private let now = Date(timeIntervalSince1970: 1_800_000_000) // 2027-01-15 08:00 UTC
 private let tokenURL = "https://idm.pocztex.pl/realms/ppsa/protocol/openid-connect/token"
-private let listURL = "https://aplikacja.pocztex.pl/api/customer/tracking?language=PL"
+private let listURL = "https://aplikacja.pocztex.pl/api/customer/tracking"
 private let redirectURI = "pocztex://auth/redirect"
 
 private func detailURL(_ id: String) -> String {
-    "https://aplikacja.pocztex.pl/api/customer/tracking/\(id)/details?language=PL"
+    "https://aplikacja.pocztex.pl/api/customer/tracking/\(id)/details"
 }
 
 private func isTokenRequest(_ request: HTTPRequest) -> Bool {
@@ -459,7 +459,7 @@ private func response(_ request: HTTPRequest, status: Int = 200, _ body: String 
         for request in requests {
             #expect(request.method == "GET")
             #expect(request.headers["Accept"] == "application/json")
-            #expect(request.headers["X-App-Version"] == "1.0.12")
+            #expect(request.headers["X-App-Version"] == "1.0.15")
             #expect(request.headers["Language"] == "PL")
             #expect(request.headers["Authorization"] == "Bearer access-1")
             // Backend śledzenia bywa bardzo wolny.
@@ -479,6 +479,49 @@ private func response(_ request: HTTPRequest, status: Int = 200, _ body: String 
         // Numerem przesyłki jest `trackingId`, a nie wewnętrzne `id`.
         #expect(parcels.map(\.trackingNumber) == ["PX0000000009"])
         #expect(parcels.first?.status == .readyForPickup)
+    }
+
+    @Test func recipientDetailsSupplyThePINBarcodeAndPointMissingFromTheList() async throws {
+        let transport = FakeTransport()
+        transport.on("GET", "/api/customer/tracking", body: """
+        [{"id":42,"consignmentNumber":"PX0000000001","direction":"RECIPIENT","stateCode":"P_PWP",
+          "state":"Oczekuje na odbiór do 17.01.2027","stateDate":"2027-01-15T12:00:00.000+00:00",
+          "pni":"543210","facilityType":"ZABKA","pickupDate":null,"archived":false}]
+        """)
+        transport.on("GET", "/tracking/42/details", body: """
+        {"id":42,"consignmentNumber":"PX0000000001","direction":"RECIPIENT","stateCode":"P_PWP",
+         "stateDate":"2027-01-15T12:00:00.000+00:00","pickupDate":"2027-01-16T23:00:00.000+00:00",
+         "pickupLocation":"543210","code":"001234","barcode":"PP001234","codeType":1,
+         "poiData":{"name":"Sklep Test","pni":"543210","streetNumber":"Zielona 1A","zipCode":"00001","city":"Warszawa",
+                    "latitude":"52.23060","longitude":"21.01180"}}
+        """)
+        let parcels = try await provider.fetchParcels(makeContext(transport, secrets: validSecrets(), now: now))
+        #expect(transport.requests.count == 2)
+        let parcel = try #require(parcels.first)
+        #expect(parcel.status == .readyForPickup)
+        #expect(parcel.pickupCode == "001234")
+        #expect(parcel.pickupBarcode == "PP001234")
+        #expect(parcel.qrCode == nil)
+        #expect(parcel.pickupPoint == PickupPoint(name: "Sklep Test", street: "Zielona 1A", postalCode: "00-001",
+            city: "Warszawa", location: GeoPoint(latitude: 52.2306, longitude: 21.0118)))
+        #expect(parcel.pickupDeadline == TolerantDate.parse("2027-01-17T23:00:00Z"))
+        #expect(parcel.pickupDeadlineIsDay == true)
+    }
+
+    @Test func aStaleOrUnrelatedDetailCannotAttachPickupCredentials() async throws {
+        let transport = FakeTransport()
+        let list = (1...4).map { id in
+            #"{"id":\#(id),"consignmentNumber":"PX\#(id)","stateCode":"P_PWP","direction":"RECIPIENT","pni":"222222","stateDate":"2027-01-15T12:00:00Z"}"#
+        }
+        transport.on("GET", "/api/customer/tracking", body: "[" + list.joined(separator: ",") + "]")
+        let data = #""code":"001234","codeType":1,"barcode":"PP001234","stateCode":"P_PWP""#
+        transport.on("GET", "/tracking/1/details", body: #"{"id":99,\#(data)}"#)
+        transport.on("GET", "/tracking/2/details", body: #"{"consignmentNumber":"PX9",\#(data)}"#)
+        transport.on("GET", "/tracking/3/details", body: #"{"stateDate":"2027-01-14T12:00:00Z",\#(data)}"#)
+        transport.on("GET", "/tracking/4/details", body: #"{"pickupLocation":"333333","stateDate":"2027-01-14T12:00:00Z",\#(data)}"#)
+        let parcels = try await provider.fetchParcels(makeContext(transport, secrets: validSecrets(), now: now))
+        #expect(parcels.count == 4)
+        #expect(parcels.allSatisfy { $0.pickupCode == nil && $0.pickupBarcode == nil })
     }
 
     @Test func pickupDetailsKeepMatchingPointAndNeverCrossShipments() async throws {
@@ -829,6 +872,25 @@ private func response(_ request: HTTPRequest, status: Int = 200, _ body: String 
             #expect(parcel.pickupPoint == nil)
             #expect(parcel.deliveryMethod == nil)
         }
+    }
+
+    @Test func barcodeMustMatchTheActiveRecipientPIN() throws {
+        let item: JSONValue = ["stateCode": "P_PWP", "direction": "RECIPIENT", "code": "001234",
+                               "barcode": "PP001234", "codeType": 1]
+        for extra: JSONValue in [["direction": "SENDER"], ["archived": true], ["stateCode": "P_D"],
+                                 ["stateCode": "P_WD"], ["code": "12345"], ["code": "00A234"],
+                                 ["codeType": 2], ["code": ""]] {
+            let parcel = try #require(mapped(numbered(item.merging(extra))))
+            #expect(parcel.pickupCode == nil)
+            #expect(parcel.pickupBarcode == nil)
+        }
+        for invalid in ["", "PP000000", "001234", "pp001234", "https://example.test/"] {
+            let parcel = try #require(mapped(numbered(item.merging(["barcode": .string(invalid)]))))
+            #expect(parcel.pickupCode == "001234")
+            #expect(parcel.pickupBarcode == nil)
+        }
+        let noBarcode = try #require(mapped(numbered(["stateCode": "P_PWP", "codeType": 1, "code": "001234"])))
+        #expect(noBarcode.pickupCode == "001234" && noBarcode.pickupBarcode == nil)
     }
 
     @Test func pointIDIsNeitherAnAddressNorAPickupCode() throws {

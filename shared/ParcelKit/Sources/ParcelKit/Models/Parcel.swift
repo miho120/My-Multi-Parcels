@@ -185,6 +185,8 @@ public struct Parcel: Codable, Hashable, Sendable, Identifiable {
     public var deliveryMethod: DeliveryMethod?
     public var pickupPoint: PickupPoint?
     public var pickupCode: String?
+    /// Wartość Code 128 przekazana przez przewoźnika, oddzielna od PIN-u i QR.
+    public var pickupBarcode: String?
     public var qrCode: String?
     /// Przewoźnik pozwala otworzyć skrytkę z tą paczką poleceniem z konta (bez kodu na ekranie automatu).
     /// Brak pola oznacza „nie wiadomo”, więc zapisy sprzed tej wersji czytają się bez zmian.
@@ -204,6 +206,8 @@ public struct Parcel: Codable, Hashable, Sendable, Identifiable {
     public var isInternational: Bool?
     public var storedAt: Date?
     public var pickupDeadline: Date?
+    /// Dla terminu bez godziny pickupDeadline to początek kolejnego dnia w Polsce.
+    public var pickupDeadlineIsDay: Bool?
     public var deliveredAt: Date?
     /// Miejsce nadania i przeznaczenia (nazwy miejscowości), jeśli znane.
     public var originPlace: String?
