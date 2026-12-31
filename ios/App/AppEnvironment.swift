@@ -57,7 +57,8 @@ final class AppEnvironment {
             language = LanguageChoice.resolve(stored: launch.language, preferred: Locale.preferredLanguages)
             L10n.use(language)
             let store = AppStore.demo(failedGLS: launch.screen == "numbers-logout",
-                                      multiCompartment: launch.screen == "list-multi")
+                                      multiCompartment: launch.screen == "list-multi",
+                                      pocztexPickup: launch.screen == "detail-pocztex")
             self.store = store
             self.demoDirector = DemoDirector(store: store, router: router)
         } else {

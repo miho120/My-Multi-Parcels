@@ -67,6 +67,7 @@ internal fun ParcelDetails(vm: ParcelViewModel, parcel: JSONObject, close: () ->
     val id = parcel.optString("id")
     val carrier = parcel.optString("carrier")
     val qr = parcel.optString("qr")
+    val barcode = parcel.optString("barcode")
     val code = parcel.optString("code")
     val header = parcel.optString("codeLabel")
     val events = parcel.objects("timeline")
@@ -108,7 +109,7 @@ internal fun ParcelDetails(vm: ParcelViewModel, parcel: JSONObject, close: () ->
             }
             if (pending) item("pickupPending") { ParcelMarkAction(vm, parcel, ParcelMark.Collection) }
             if (!pending) item("summary") {
-                val hasPickupCard = code.isNotBlank() || qr.isNotBlank() || parcel.has("point") || parcel.has("address") ||
+                val hasPickupCard = code.isNotBlank() || qr.isNotBlank() || barcode.isNotBlank() || parcel.has("point") || parcel.has("address") ||
                     parcel.has("lat") || parcel.optBoolean("orlenLocker") || parcel.hasPocztexSMSAction ||
                     parcel.has("deadlineText") || parcel.has("estimatedPickupText") || parcel.has("compartmentLabel")
                 if (hasPickupCard) {
@@ -183,8 +184,8 @@ internal fun ParcelDetails(vm: ParcelViewModel, parcel: JSONObject, close: () ->
     if (actions) ParcelActions(vm, parcel) { actions = false }
     if (pending) return
     if (sharing) ShareParcel(vm, parcel) { sharing = false }
-    if (fullCode && (qr.isNotBlank() || code.isNotBlank())) {
-        CodeScreen(qr, code, header, carrier, vm.boostBrightness) { fullCode = false }
+    if (fullCode && (qr.isNotBlank() || code.isNotBlank() || barcode.isNotBlank())) {
+        CodeScreen(qr, code, header, carrier, vm.boostBrightness, barcode) { fullCode = false }
     }
     if (locker) LockerDialog(vm, parcel) { locker = false }
 }
@@ -404,6 +405,7 @@ internal fun PickupTime(parcel: JSONObject) {
 private fun PickupCard(parcel: JSONObject, vm: ParcelViewModel, onExpand: () -> Unit, onOpen: () -> Unit) {
     val code = parcel.optString("code")
     val payload = parcel.optString("qr")
+    val barcode = parcel.optString("barcode")
     val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
     val point = parcel.optString("point")
@@ -413,7 +415,7 @@ private fun PickupCard(parcel: JSONObject, vm: ParcelViewModel, onExpand: () -> 
         Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 18.dp, bottom = if (footer) 4.dp else 18.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
             parcel.optString("compartmentLabel").takeIf { it.isNotBlank() }?.let { CompartmentLabel(it) }
-            if (code.isNotBlank() || payload.isNotBlank()) {
+            if (code.isNotBlank() || payload.isNotBlank() || barcode.isNotBlank()) {
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
                     val scale = LocalDensity.current.fontScale
                     val large = code.isBlank() || maxWidth < (groupedCode(code).length * 20 * scale + 126).dp || scale > 1.16f
@@ -444,6 +446,12 @@ private fun PickupCard(parcel: JSONObject, vm: ParcelViewModel, onExpand: () -> 
                         digits(Modifier.weight(1f))
                         qr()
                     }
+                }
+                if (barcode.isNotBlank()) {
+                    ParcelBarcode(barcode, Modifier.align(Alignment.CenterHorizontally)
+                        .widthIn(max = 260.dp).fillMaxWidth().aspectRatio(3.2f)
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable(onClickLabel = t("Pokaż kod", "Show code"), onClick = onExpand))
                 }
                 OutlinedButton(onClick = onExpand, modifier = Modifier.fillMaxWidth().testTag("pickupCode")) {
                     Icon(if (payload.isNotBlank()) Icons.Default.QrCode else Icons.Default.Fullscreen, null, Modifier.size(20.dp))

@@ -1,4 +1,4 @@
 - Transférez vos comptes sur un nouveau téléphone avec une sauvegarde chiffrée par mot de passe, clé de secours ou clé d’accès.
 - Au premier démarrage, restaurez une sauvegarde détectée ou choisissez un fichier.
 - Si votre clé d’accès ne prend pas en charge le chiffrement, enregistrez une clé de récupération dans un gestionnaire de mots de passe compatible.
-- Les colis InPost placés dans le même casier s’affichent désormais ensemble, même si leurs codes de retrait sont différents.
+- Les colis InPost d’un même casier sont regroupés. Retrouvez le code de retrait et le code-barres de votre compte Pocztex.

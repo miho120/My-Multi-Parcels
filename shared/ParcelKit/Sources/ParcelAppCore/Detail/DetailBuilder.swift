@@ -197,6 +197,7 @@ public struct ParcelDetailModel: Sendable, Equatable {
     public var pickupCode: String?
     public var compartmentCount: Int? = nil
     public var qrPayload: String?
+    public var barcodePayload: String?
     /// „Kod odbioru” albo — dla paczki, którą użytkownik ma dopiero nadać — „Kod nadania”.
     public var codeLabel: String
     public var pickupPoint: PickupPoint?
@@ -243,7 +244,8 @@ public enum DetailBuilder {
         let point = row.isPickupPending ? nil : parcel.pickupPoint
         var deadlineText: String?
         if !row.isPickupPending, parcel.status == .readyForPickup, let deadline = parcel.pickupDeadline {
-            deadlineText = "\(formatter.relativeDayAndTime(deadline, now: now)) (\(formatter.remaining(until: deadline, now: now)))"
+            deadlineText = parcel.pickupDay.map { DayFormatter(calendar: TolerantDate.warsawCalendar).fullDate($0) }
+                ?? "\(formatter.relativeDayAndTime(deadline, now: now)) (\(formatter.remaining(until: deadline, now: now)))"
         }
 
         var summary = row.timeText
@@ -343,6 +345,7 @@ public enum DetailBuilder {
             pickupCode: showCode ? parcel.pickupCode?.nilIfBlank : nil,
             compartmentCount: row.compartmentCount,
             qrPayload: showCode ? (imported ?? parcel.qrCode?.nilIfBlank) : nil,
+            barcodePayload: showCode ? parcel.pickupBarcode : nil,
             codeLabel: outgoing ? L("Kod nadania") : L("Kod odbioru"),
             pickupPoint: point,
             deadlineText: deadlineText,

@@ -58,6 +58,48 @@ import ParcelKit
         #expect(PocztexPickupMessage.parse(message, for: number, now: result.expiresAt) == nil)
     }
 
+    @Test func accountBarcodeSurvivesReloadAndDisappearsWithThePIN() async throws {
+        var parcel = makeParcel(.pocztex, number, .readyForPickup)
+        parcel.pickupCode = "001234"
+        parcel.pickupBarcode = "PP001234"
+        parcel.pickupPoint = PickupPoint(name: "Sklep Test", street: "Zielona 1")
+        parcel.pickupDeadline = warsaw(2026, 12, 11)
+        parcel.pickupDeadlineIsDay = true
+        let provider = FakeProvider(.pocztex, parcels: [parcel])
+        let harness = Harness(providers: [provider])
+        let store = harness.makeStore()
+        let account = try harness.addAccount(store, carrier: .pocztex)
+        await store.refreshAccount(account.id)
+        let reopened = harness.makeStore()
+        let detail = try #require(reopened.detail(for: parcel.id))
+        #expect(detail.barcodePayload == "PP001234" && detail.pickupCode == "001234")
+        #expect(detail.qrPayload == nil && !detail.canImportPocztexSMS)
+        #expect(detail.deadlineText == DayFormatter(calendar: TolerantDate.warsawCalendar).fullDate(warsaw(2026, 12, 10)))
+        let shared = try #require(reopened.sharedParcel(parcel.id, options: ParcelShareOptions(includesPickupCode: false)))
+        let data = try ParcelShareCodec.encode(shared)
+        let received = try ParcelShareCodec.decode(data, now: testNow).makeParcel()
+        #expect(received.pickupDay == warsaw(2026, 12, 10))
+        #expect(!String(decoding: data, as: UTF8.self).contains("001234"))
+        #expect(!ParcelShareCodec.text(for: shared, now: testNow).contains("00:00"))
+        var record = try #require(reopened.parcels.first)
+        #expect(WidgetData.stripped(record).parcel.pickupBarcode == nil)
+        record.detachAccount(account.id)
+        #expect(record.parcel.pickupBarcode == nil && record.parcel.pickupCode == nil)
+        reopened.setPickedUp(parcel.id, pickedUp: true)
+        #expect(reopened.detail(for: parcel.id)?.barcodePayload == nil)
+        reopened.setPickedUp(parcel.id, pickedUp: false)
+        #expect(reopened.detail(for: parcel.id)?.barcodePayload == "PP001234")
+        parcel.pickupCode = "333333"
+        provider.set([parcel])
+        await reopened.refreshAccount(account.id)
+        #expect(reopened.detail(for: parcel.id)?.barcodePayload == nil)
+        parcel.status = .delivered
+        provider.set([parcel])
+        await reopened.refreshAccount(account.id)
+        #expect(reopened.detail(for: parcel.id)?.pickupCode == nil)
+        #expect(reopened.detail(for: parcel.id)?.barcodePayload == nil)
+    }
+
     @Test func localFallbackSurvivesRefreshButNeverEntersWidgetOrRawCarrierData() async throws {
         var parcel = makeParcel(.pocztex, number, .readyForPickup)
         parcel.pickupPoint = PickupPoint(name: "123456")
@@ -73,6 +115,7 @@ import ParcelKit
         let reopened = harness.makeStore()
         await reopened.refreshAccount(account.id)
         let detail = try #require(reopened.detail(for: id))
+        #expect(detail.barcodePayload == nil && detail.qrPayload == nil)
         #expect(detail.hasImportedPocztexSMS && !detail.canImportPocztexSMS)
         #expect(detail.pickupCode == "001234" && detail.pickupPoint?.name == "Sklep Test")
         let record = try #require(reopened.parcels.first)

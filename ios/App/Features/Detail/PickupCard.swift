@@ -85,6 +85,33 @@ struct QRCodeView: View {
     }
 }
 
+/// Code 128 z konta przewoźnika. Białe marginesy są częścią obrazu dla skanera.
+private struct PickupBarcode: View {
+    @Environment(\.redactionReasons) private var redaction
+    let payload: String
+    private static let context = CIContext()
+
+    var body: some View {
+        if !redaction.contains(.privacy), let image = barcode {
+            Image(decorative: image, scale: 1)
+                .interpolation(.none)
+                .resizable()
+                .aspectRatio(3.2, contentMode: .fit)
+                .padding(.vertical, 8)
+                .background(Color.white, in: RoundedRectangle(cornerRadius: 10))
+                .privacySensitive()
+        }
+    }
+
+    private var barcode: CGImage? {
+        let filter = CIFilter.code128BarcodeGenerator()
+        filter.message = Data(payload.utf8)
+        filter.quietSpace = 12
+        guard let output = filter.outputImage else { return nil }
+        return Self.context.createCGImage(output, from: output.extent)
+    }
+}
+
 private struct PocztexSMSControls: View {
     @Environment(AppStore.self) private var store
     let detail: ParcelDetailModel
@@ -154,7 +181,7 @@ struct PickupCard: View {
     }
 
     private var hasCode: Bool {
-        detail.pickupCode != nil || detail.qrPayload != nil
+        detail.pickupCode != nil || detail.qrPayload != nil || detail.barcodePayload != nil
     }
 
     var body: some View {
@@ -272,7 +299,8 @@ struct PickupCard: View {
     }
 
     private var codeRow: some View {
-        let layout = typeSize.isAccessibilitySize
+        let stacked = typeSize.isAccessibilitySize || detail.barcodePayload != nil
+        let layout = stacked
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14))
             : AnyLayout(HStackLayout(alignment: .top, spacing: 14))
         return layout {
@@ -284,9 +312,20 @@ struct PickupCard: View {
                         .accessibilityAddTraits(.isHeader)
                     ParcelCode(code: code)
                 }
-                if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
+                if !stacked { Spacer(minLength: 8) }
             }
-            if let payload = detail.qrPayload {
+            if let payload = detail.barcodePayload {
+                Button {
+                    showsFullCode = true
+                } label: {
+                    PickupBarcode(payload: payload)
+                        .frame(maxWidth: 250)
+                }
+                .buttonStyle(.plain)
+                .frame(maxWidth: .infinity)
+                .accessibilityLabel(Text(L("Pokaż kod")))
+                .accessibilityIdentifier("pickupBarcode")
+            } else if let payload = detail.qrPayload {
                 let size: CGFloat = detail.pickupCode == nil ? 160 : 96
                 Button {
                     showsFullCode = true
@@ -392,7 +431,8 @@ struct PickupCard: View {
                 Button {
                     showsFullCode = true
                 } label: {
-                    buttonLabel(L("Pokaż kod"), systemImage: "qrcode", showsIcon: showsIcons)
+                    buttonLabel(L("Pokaż kod"), systemImage: detail.barcodePayload == nil ? "qrcode" : "barcode",
+                                showsIcon: showsIcons)
                 }
                 .buttonStyle(DSButtonStyle(kind: .primary))
             }
@@ -511,7 +551,7 @@ struct FullCodeScreen: View {
             HStack {
                 CarrierBadge(carrier: detail.carrier, height: 34)
                 Spacer()
-                if detail.qrPayload != nil {
+                if detail.qrPayload != nil || detail.barcodePayload != nil {
                     Toggle(isOn: Binding(
                         get: { previousBrightness != nil },
                         set: { enabled in
@@ -544,16 +584,16 @@ struct FullCodeScreen: View {
                 ScrollView {
                     VStack(spacing: 16) {
                         codeText
-                        qrCode
+                        scannableCode
                         pointName
                     }
                     .frame(maxWidth: .infinity)
                     .multilineTextAlignment(.center)
                 }
             } else if verticalSizeClass == .compact, detail.pickupCode != nil {
-                // Niski ekran (telefon w poziomie): kod QR i kod cyfrowy obok siebie, żeby oba były duże.
+                // Niski ekran (telefon w poziomie): obraz i kod cyfrowy obok siebie, żeby oba były duże.
                 HStack(spacing: 32) {
-                    qrCode
+                    scannableCode
                     VStack(spacing: 14) {
                         codeText
                         pointName
@@ -561,7 +601,7 @@ struct FullCodeScreen: View {
                     .frame(maxWidth: .infinity)
                 }
             } else {
-                qrCode
+                scannableCode
                 codeText
                 pointName
             }
@@ -582,8 +622,14 @@ struct FullCodeScreen: View {
     }
 
     @ViewBuilder
-    private var qrCode: some View {
-        if let payload = detail.qrPayload {
+    private var scannableCode: some View {
+        if let payload = detail.barcodePayload {
+            PickupBarcode(payload: payload)
+                .frame(maxWidth: 580)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(detail.codeLabel))
+                .accessibilityIdentifier("fullPickupBarcode")
+        } else if let payload = detail.qrPayload {
             QRCodeView(payload: payload)
                 .frame(maxWidth: 300, maxHeight: 300)
                 .accessibilityLabel(Text(L("Kod QR")))

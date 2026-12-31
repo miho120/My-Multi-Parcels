@@ -1,4 +1,4 @@
 - Prenesi račune na nov telefon s šifrirano kopijo. Izberi geslo, obnovitveni ključ ali ključ za dostop.
 - Ob prvem zagonu obnovi najdeno kopijo ali izberi datoteko.
 - Če ključ za dostop ne podpira šifriranja, lahko obnovitveni ključ shranite v združljiv upravitelj gesel.
-- Paketi InPost v istem predalu so zdaj prikazani skupaj, tudi če imajo različne kode za prevzem.
+- Paketi InPost v istem predalu so prikazani skupaj. Oglejte si kodo za prevzem in črtno kodo iz računa Pocztex.

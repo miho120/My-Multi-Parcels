@@ -135,7 +135,7 @@ public enum LiveProbe {
             Check(id: "pocztex.api", carrier: .pocztex, title: L("Pocztex — \(L("API paczek bez tokenu"))")) { transport in
                 let headers: HTTPHeaders = ["Accept": "application/json", "X-App-Version": PocztexProvider.appVersion,
                                             "Language": PocztexProvider.language]
-                let address = PocztexProvider.apiBaseURL + "/tracking?language=" + PocztexProvider.language
+                let address = PocztexProvider.apiBaseURL + "/tracking"
                 return try await expectUnauthorized(.get(try url(address), headers: headers, timeout: 60), transport: transport)
             },
             Check(id: "pocztex.track", carrier: .pocztex, title: L("Poczta Polska — \(L("śledzenie po numerze"))")) { transport in

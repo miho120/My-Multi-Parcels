@@ -1,4 +1,4 @@
 - Siirrä tilit uuteen puhelimeen salatulla varmuuskopiolla. Valitse salasana, palautusavain tai pääsyavain.
 - Palauta löydetty varmuuskopio tai valitse tiedosto ensimmäisellä käynnistyskerralla.
 - Jos pääsyavain ei tue salausta, voit tallentaa palautusavaimen yhteensopivaan salasananhallintaan.
-- Samassa lokerossa olevat InPost-paketit näkyvät nyt yhdessä, vaikka niillä olisi eri noutokoodit.
+- Samassa lokerossa olevat InPost-paketit näkyvät yhdessä. Näet Pocztex-tilisi noutokoodin ja viivakoodin.

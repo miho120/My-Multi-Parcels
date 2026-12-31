@@ -7,6 +7,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -16,6 +17,10 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.google.zxing.BinaryBitmap
+import com.google.zxing.RGBLuminanceSource
+import com.google.zxing.common.HybridBinarizer
+import com.google.zxing.oned.Code128Reader
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -359,6 +364,28 @@ class PocztexSMSActionTest {
         ui.onNodeWithTag("pocztexRemoveSMS").assertIsDisplayed().performClick()
         ui.onNodeWithTag("pocztexPasteSMS").assertIsDisplayed()
         ui.runOnIdle { assertEquals(2, reads) }
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
+class PocztexBarcodeTest {
+    @get:Rule val ui = createComposeRule()
+
+    @Test fun enlargedBarcodeScansInDarkModeAndKeepsLeadingZeros() {
+        val payload = "PP001234"
+        ui.setContent {
+            ParcelTheme(dark = true) {
+                CodeScreen("", "001234", t("Kod odbioru", "Pickup code"), "pocztex", false, payload) {}
+            }
+        }
+        ui.awaitTag("fullCode")
+        ui.onNodeWithContentDescription(payload).assertDoesNotExist()
+        ui.onNodeWithContentDescription(spokenDigits("001234")).assertExists()
+        val image = ui.onNodeWithTag("pickupBarcode").assertIsDisplayed().captureToImage().asAndroidBitmap()
+        val pixels = IntArray(image.width * image.height)
+        image.getPixels(pixels, 0, image.width, 0, 0, image.width, image.height)
+        val source = RGBLuminanceSource(image.width, image.height, pixels)
+        assertEquals(payload, Code128Reader().decode(BinaryBitmap(HybridBinarizer(source))).text)
     }
 }
 

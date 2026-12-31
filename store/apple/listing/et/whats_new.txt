@@ -1,4 +1,4 @@
 - Vii kontod krüptitud varukoopia abil uude telefoni. Vali parool, taastevõti või pääsuvõti.
 - Esmakäivitamisel saad taastada leitud varukoopia või valida faili.
 - Kui pääsuvõti ei toeta krüptimist, saad taastevõtme salvestada ühilduvasse paroolihaldurisse.
-- Samas pakiautomaadi lahtris olevad InPosti pakid kuvatakse nüüd koos ka siis, kui neil on erinevad kättesaamiskoodid.
+- Ühes kapis olevad InPosti pakid kuvatakse koos. Näed oma Pocztexi konto väljastuskoodi ja vöötkoodi.

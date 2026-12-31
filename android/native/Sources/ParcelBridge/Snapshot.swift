@@ -194,6 +194,7 @@ struct Snapshot {
         }
         object["code"] = detail.pickupCode
         object["qr"] = detail.qrPayload
+        object["barcode"] = detail.barcodePayload
         object["point"] = detail.pickupPoint?.name
         object["address"] = detail.pickupPoint?.addressLine
         object["lat"] = detail.pickupPoint?.location?.latitude

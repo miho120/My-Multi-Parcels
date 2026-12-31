@@ -25,7 +25,7 @@ import Testing
              "GET", "/details/a?", ["senderName": "Shop"]),
             (OrlenProvider(), "GET", "/shipments", ["id": 7, "barcode": "123", "statusid": "COLLECTED"],
              "GET", "/shipments/7", ["barcode": "123", "sendercompany": "Shop"]),
-            (PocztexProvider(), "GET", "/tracking?", ["trackingId": "123", "stateCode": "P_D"],
+            (PocztexProvider(), "GET", "/api/customer/tracking", ["trackingId": "123", "stateCode": "P_D"],
              "GET", "/tracking/123/details", ["senderName": "Shop"]),
         ]
         for sample in samples {
@@ -72,6 +72,27 @@ import Testing
         let changed = try await provider.fetchParcels(context(transport, previous: current))
         #expect(changed.first?.courierPhone == "512000002")
         #expect(transport.requests(containing: "/packages/123").count == 3)
+    }
+
+    @Test func pocztexRefreshReplacesThenRemovesCodesEvenWhenTheListIsUnchanged() async throws {
+        let transport = FakeTransport()
+        let provider = PocztexProvider()
+        transport.on("GET", "/api/customer/tracking", body: """
+        [{"id":42,"consignmentNumber":"PX0000000001","stateCode":"P_PWP","direction":"RECIPIENT"}]
+        """)
+        var saved: [Parcel] = []
+        for pin: String? in ["001234", "005678", nil] {
+            var detail: JSONValue = ["id": 42, "codeType": 1]
+            if let pin {
+                detail = detail.merging(["code": .string(pin), "barcode": .string("PP" + pin)])
+            }
+            transport.on("GET", "/tracking/42/details", body: detail.serializedString)
+            saved = try await provider.fetchParcels(context(transport, previous: saved))
+            let parcel = try #require(saved.first)
+            #expect(parcel.pickupCode == pin)
+            #expect(parcel.pickupBarcode == pin.map { "PP" + $0 })
+        }
+        #expect(transport.requests(containing: "/tracking/42/details").count == 3)
     }
 
     @Test func directionChangesAndFailedDetailsCannotHitTheCache() async throws {

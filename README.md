@@ -156,6 +156,10 @@ Instrukcje publikacji i przygotowania grafik znajdziesz w przewodnikach dla [App
 Przy pierwszym logowaniu może być potrzebna rejestracja i weryfikacja w aplikacji lub na stronie dostawcy.
 Podczas konfiguracji i w zakładce Konta wybierz „Jak połączyć konto?”, aby sprawdzić kolejne kroki.
 
+**Pocztex.** Gdy paczka czeka na odbiór, po odświeżeniu połączonego konta zobaczysz w szczegółach
+PIN, kod kreskowy i adres punktu, jeżeli przewoźnik je udostępnił. Stuknij kod kreskowy, aby go powiększyć
+do skanowania. Gdy brakuje PIN-u lub adresu, możesz uzupełnić je z SMS-a.
+
 Przy dodawaniu konta DHL aplikacja sprawdza, czy można już wysłać kod SMS. Jeśli DHL wymaga dokończenia
 konfiguracji, wybierz „Otwórz stronę przewoźnika”, zweryfikuj ten sam numer na [mojdhl.pl](https://mojdhl.pl/),
 a potem wróć do aplikacji i ponownie wybierz „Wyślij kod SMS”.

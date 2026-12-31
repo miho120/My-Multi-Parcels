@@ -104,17 +104,20 @@ public struct TrackedParcel: Codable, Identifiable, Hashable, Sendable {
         if !parcel.isOutgoing {
             parcel.recipient = nil
             if isManual || !accountIDs.isEmpty { parcel.recipientPhone = nil }
-            if !accountIDs.isEmpty, !accountIDs.contains(where: { accountRoles?[$0]?.receives == true }) {
+            if !accountIDs.isEmpty || parcel.carrier == .pocztex,
+               !accountIDs.contains(where: { accountRoles?[$0]?.receives == true }) {
                 // Kod odbioru nie jest kodem nadania. Po utracie odbiorcy usuń też
                 // uprawnienie do otwierania i linki dostępne z jego konta.
                 parcel.pickupCode = nil
+                parcel.pickupBarcode = nil
                 parcel.qrCode = nil
                 parcel.canOpenRemotely = nil
                 parcel.pickupDeadline = nil
+                parcel.pickupDeadlineIsDay = nil
                 parcel.manageURL = nil
                 parcel.terminalListDigest = nil
                 markedPickedUpAt = nil
-                if accountIDs.allSatisfy({ accountRoles?[$0] == .outgoing }) {
+                if !accountIDs.isEmpty, accountIDs.allSatisfy({ accountRoles?[$0] == .outgoing }) {
                     parcel.direction = .outgoing
                 }
             }

@@ -153,7 +153,7 @@ final class DemoDirector {
             open(incoming.first { $0.isManual && store.manualParcel($0.id)?.profileID == profile.id })
             router.demoPresentation = "detail-wide"
         #endif
-        case "detail-pickup":
+        case "detail-pickup", "detail-pocztex":
             open(readyParcel)
             router.demoAnchor = "pickup"
         case "detail-problem":

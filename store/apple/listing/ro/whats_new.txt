@@ -1,4 +1,4 @@
 - Mută conturile pe un telefon nou cu o copie criptată. Alege o parolă, o cheie de recuperare sau o cheie de acces.
 - La prima pornire poți restaura copia găsită sau alege un fișier.
 - Dacă cheia de acces nu acceptă criptarea, poți salva o cheie de recuperare într-un manager de parole compatibil.
-- Coletele InPost din același compartiment apar acum împreună, chiar dacă au coduri de ridicare diferite.
+- Coletele InPost din același compartiment apar împreună. Vezi codul de ridicare și codul de bare din contul Pocztex.

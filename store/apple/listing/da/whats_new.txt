@@ -1,4 +1,4 @@
 - Flyt konti til en ny telefon med en krypteret kopi. Vælg adgangskode, gendannelsesnøgle eller adgangsnøgle.
 - Gendan en fundet sikkerhedskopi, eller vælg en fil ved første start.
 - Hvis din adgangsnøgle ikke understøtter kryptering, kan du gemme en gendannelsesnøgle i en kompatibel adgangskodeadministrator.
-- InPost-pakker i samme rum vises nu sammen, selv når de har forskellige afhentningskoder.
+- InPost-pakker i samme rum vises samlet. Se afhentningskode og stregkode fra din Pocztex-konto.

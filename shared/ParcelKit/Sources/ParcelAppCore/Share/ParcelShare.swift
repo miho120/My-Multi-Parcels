@@ -31,6 +31,7 @@ public struct SharedParcel: Equatable, Sendable {
     public var pickupCode: String?
     public var qrCode: String?
     public var pickupDeadline: Date?
+    public var pickupDeadlineIsDay: Bool?
     public var pickupPoint: PickupPoint?
     /// Numer telefonu osoby udostępniającej.
     public var phone: String?
@@ -38,7 +39,8 @@ public struct SharedParcel: Equatable, Sendable {
 
     public init(carrier: Carrier, number: String, name: String? = nil, status: ParcelStatus = .unknown,
                 statusText: String? = nil, sender: String? = nil, pickupCode: String? = nil, qrCode: String? = nil,
-                pickupDeadline: Date? = nil, pickupPoint: PickupPoint? = nil, phone: String? = nil, sharedAt: Date) {
+                pickupDeadline: Date? = nil, pickupDeadlineIsDay: Bool? = nil, pickupPoint: PickupPoint? = nil,
+                phone: String? = nil, sharedAt: Date) {
         self.carrier = carrier
         self.number = number
         self.name = name
@@ -48,6 +50,7 @@ public struct SharedParcel: Equatable, Sendable {
         self.pickupCode = pickupCode
         self.qrCode = qrCode
         self.pickupDeadline = pickupDeadline
+        self.pickupDeadlineIsDay = pickupDeadlineIsDay
         self.pickupPoint = pickupPoint
         self.phone = phone
         self.sharedAt = sharedAt
@@ -63,6 +66,7 @@ public struct SharedParcel: Equatable, Sendable {
         parcel.pickupCode = pickupCode
         parcel.qrCode = qrCode
         parcel.pickupDeadline = pickupDeadline
+        parcel.pickupDeadlineIsDay = pickupDeadlineIsDay
         parcel.pickupPoint = pickupPoint
         parcel.statusChangedAt = sharedAt
         if carrier == .ups { UPSNumberTracker.normalizeStoredParcel(&parcel) }
@@ -125,6 +129,7 @@ public enum ParcelShareCodec {
         var pc: String?
         var qr: String?
         var pd: Double?
+        var day: Bool?
         var pp: Point?
         var ph: String?
         var at: Double
@@ -156,7 +161,7 @@ public enum ParcelShareCodec {
             app: appMarker, v: version, c: shared.carrier.rawValue, n: shared.number, t: shared.name?.nilIfBlank,
             s: shared.status.rawValue, st: shared.statusText?.nilIfBlank, fr: shared.sender?.nilIfBlank,
             pc: shared.pickupCode?.nilIfBlank, qr: shared.qrCode?.nilIfBlank,
-            pd: shared.pickupDeadline.map { $0.timeIntervalSince1970.rounded() }, pp: point,
+            pd: shared.pickupDeadline.map { $0.timeIntervalSince1970.rounded() }, day: shared.pickupDeadlineIsDay, pp: point,
             ph: shared.phone?.nilIfBlank, at: shared.sharedAt.timeIntervalSince1970.rounded())
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
@@ -194,7 +199,9 @@ public enum ParcelShareCodec {
         if let code = shared.pickupCode?.nilIfBlank {
             lines.append(L("Kod odbioru: \(code)"))
         }
-        if let deadline = shared.pickupDeadline {
+        if let day = shared.makeParcel().pickupDayLabel(now: now) {
+            lines.append(day)
+        } else if let deadline = shared.pickupDeadline {
             lines.append(L("Odbierz do: \(Lf("date.day.time", formatter.shortDate(deadline, now: now), formatter.time(deadline)))"))
         }
         lines.append(L("Numer przesyłki: \(shared.number)"))
@@ -271,8 +278,9 @@ public enum ParcelShareCodec {
             status: envelope.s.flatMap(ParcelStatus.init(rawValue:)) ?? .unknown,
             statusText: plain(envelope.st, limit: 120), sender: plain(envelope.fr, limit: 80),
             pickupCode: token(envelope.pc, limit: 32), qrCode: token(envelope.qr, limit: 512),
-            pickupDeadline: envelope.pd.flatMap { date($0, now: now) }, pickupPoint: point, phone: phone,
-            sharedAt: sharedAt)
+            pickupDeadline: envelope.pd.flatMap { date($0, now: now) },
+            pickupDeadlineIsDay: carrier == .pocztex && envelope.day == true ? true : nil,
+            pickupPoint: point, phone: phone, sharedAt: sharedAt)
     }
 
     // MARK: Pomocnicze

@@ -203,7 +203,7 @@ public enum StatusNormalizer {
             (.created, ["PRZYGOTOWANA"]),
             (.inTransit, ["NADANA", "W TRANSPORCIE"]),
             (.outForDelivery, ["W DORĘCZENIU", "W DORECZENIU"]),
-            (.readyForPickup, ["AWIZOWANA", "P_KWD"]),
+            (.readyForPickup, ["AWIZOWANA", "P_KWD", "P_PWP"]),
             (.delivered, ["ODEBRANA W PUNKCIE", "P_OWU", "DORĘCZONA", "DORECZONA", "P_D"]),
             (.inTransit, ["P_NAD", "P_WD", "P_PKO", "P_WZL", "P_WPUCPP"]),
         ]),
