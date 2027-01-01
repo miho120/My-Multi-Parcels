@@ -1,6 +1,8 @@
 """Przypisywanie builda i przygotowanie wersji bez wysyłania do recenzji."""
 from contextlib import redirect_stdout
+from hashlib import sha256
 import io
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -252,6 +254,69 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(version=version, rows=rows), self.assertRaises(StoreError):
                 r.write_notes(self.api, version, VERSION, notes, self.report)
             self.api.patch.assert_not_called()
+
+    def test_submitted_notes_survive_later_catalog_rewrite_for_every_store_locale(self):
+        fixture = json.loads((Path(__file__).resolve().parents[1] / "tools" / "fixtures" /
+                              "ios-1.0.2-submitted-whatsnew.json").read_text(encoding="utf-8"))
+        submitted = fixture["notes"]
+        current = r.catalog_notes("1.0.2")
+        known = r.DRAFT_NOTES_SHA256["1.0.2"]
+        self.assertEqual(fixture["source_commit"], "7874385edd8222b19fec80493e761fde5b8c1d36")
+        self.assertEqual(set(submitted), set(current))
+        self.assertEqual(set(known), set(submitted))
+        self.assertTrue(all(submitted[locale] != current[locale] for locale in submitted))
+        for locale, text in submitted.items():
+            self.assertEqual(sha256(text.encode("utf-8")).hexdigest(), known[locale])
+
+        previous = VERSION
+        draft = {**VERSION, "id": "4", "attributes": {"versionString": "1.1.1"}}
+        notes = {locale: "Nowe " + locale for locale in submitted}
+
+        def rows(texts):
+            return [{"type": "appStoreVersionLocalizations", "id": locale,
+                     "attributes": {"locale": locale, "whatsNew": texts[locale]}} for locale in submitted]
+
+        existing, saved = rows(submitted), rows(notes)
+        self.api.list.side_effect = [[], existing, saved]
+        r.write_notes(self.api, draft, previous, notes, self.report,
+                      replaced_notes=current, replaced_version="1.0.2")
+        self.assertEqual(self.api.patch.call_count, len(submitted))
+        self.api.patch.reset_mock()
+
+        self.api.list.side_effect = [[], existing]
+        with self.assertRaises(StoreError):
+            r.write_notes(self.api, draft, previous, notes, self.report, replaced_notes=current)
+        self.api.patch.assert_not_called()
+
+        handwritten = {locale: text + " (ręczna zmiana)" for locale, text in submitted.items()}
+        self.api.list.side_effect = [[], rows(handwritten)]
+        with self.assertRaises(StoreError):
+            r.write_notes(self.api, draft, previous, notes, self.report,
+                          replaced_notes=current, replaced_version="1.0.2")
+        self.api.patch.assert_not_called()
+
+        older = dict(submitted)
+        older["pl"] = (
+            "- Przy szacowaniu dostawy uwzględniamy godzinę nadania, weekendy i święta.\n"
+            "- Filtry chowają się przy przewijaniu, więc widzisz więcej paczek. Mapa UPS pokazuje ostatni skan także w mieście dostawy.\n"
+            "- Zeskanuj kod kreskowy z etykiety, sprawdź, dla kogo jest paczka, i oznacz ją jako odebraną.\n"
+            "- Jeśli przewoźnik poda numer, zadzwonisz do kuriera prosto z powiadomienia."
+        )
+        self.api.list.side_effect = [[], rows(older)]
+        with self.assertRaises(StoreError):
+            r.write_notes(self.api, draft, previous, notes, self.report,
+                          replaced_notes=current, replaced_version="1.0.2")
+        self.api.patch.assert_not_called()
+
+        later = "Earlier generated draft"
+        digest = sha256(later.encode("utf-8")).hexdigest()
+        with patch.dict(r.DRAFT_NOTES_SHA256, {"1.0.2": {**known, "pl": [known["pl"], digest]}}):
+            mixed = dict(submitted)
+            mixed["pl"] = later
+            self.api.list.side_effect = [[], rows(mixed), saved]
+            r.write_notes(self.api, draft, previous, notes, self.report,
+                          replaced_notes=current, replaced_version="1.0.2")
+        self.assertEqual(self.api.patch.call_count, len(submitted))
 
     def test_release_notes_must_match_localized_export(self):
         entry = {"version": "1.0.1", "platforms": ["ios"], "notes": {"en": ["New colour"]}}
