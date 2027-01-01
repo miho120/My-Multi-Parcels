@@ -159,6 +159,30 @@ class ReplacementTests(unittest.TestCase):
                 self.advance()
         self.assertEqual(self.apple.writes, [])
 
+    def test_advance_accepts_previously_submitted_notes_after_catalog_rewrite(self):
+        old = "Previously submitted 1.0.2 notes"
+        rewritten = "Rewritten catalog notes"
+        note = self.pending_update()
+        note["whatsNew"] = old
+        with patch.object(release, "catalog_notes", return_value={"pl": rewritten}), \
+                patch.dict(release.DRAFT_NOTES_SHA256, {"1.2.2": {"pl": sha256(old.encode()).hexdigest()}}):
+            replace.replace(self.api, self.report, NUMBER, NEW, BUILD, previous_version="1.2.2")
+            self.assertEqual(self.apple.writes, [])
+            replace.replace(self.api, self.report, NUMBER, NEW, BUILD, previous_version="1.2.2", apply=True)
+        self.assertEqual(note["whatsNew"], "test")
+        self.assertEqual(self.apple.writes[-1][0], DRAFT)
+
+        self.apple = ReplacementApple()
+        self.api = StoreAPI(self.apple)
+        note = self.pending_update()
+        note["whatsNew"] = old + " (manual edit)"
+        with patch.object(release, "catalog_notes", return_value={"pl": rewritten}), \
+                patch.dict(release.DRAFT_NOTES_SHA256, {"1.2.2": {"pl": sha256(old.encode()).hexdigest()}}), \
+                self.assertRaises(StoreError):
+            replace.replace(self.api, self.report, NUMBER, NEW, BUILD, previous_version="1.2.2", apply=True)
+        self.assertEqual(self.apple.writes, [])
+        self.assertEqual(note["whatsNew"], old + " (manual edit)")
+
     def test_advance_rechecks_notes_after_cancellation(self):
         note = self.pending_update()
         finish = self.apple.finish_cancel

@@ -106,7 +106,9 @@ def replace(api, report, number, build, previous_build, *, previous_version=None
         raise StoreError("Nie potwierdzono aktualizacji jednej publicznej wersji iOS.")
     notes = release.update_notes(number)
     replaced_notes = release.catalog_notes(previous_version) if advancing else None
-    release.check_notes(api, version, live[0], notes, replaced_notes=replaced_notes)
+    replaced_version = previous_version if advancing else None
+    release.check_notes(api, version, live[0], notes, replaced_notes=replaced_notes,
+                        replaced_version=replaced_version)
     active = submit.active_submission(api, app)
     current = None
     canceling = active and active["attributes"]["state"] == "CANCELING"
@@ -153,7 +155,8 @@ def replace(api, report, number, build, previous_build, *, previous_version=None
     if source != number:
         if saved["attributes"]["releaseType"] != submit.AUTOMATIC:
             raise StoreError("Tryb publikacji zmienił się po wycofaniu.")
-        release.check_notes(api, saved, live[0], notes, replaced_notes=replaced_notes)
+        release.check_notes(api, saved, live[0], notes, replaced_notes=replaced_notes,
+                            replaced_version=replaced_version)
         # Zmień wersję i build razem na tym samym rekordzie, bez usuwania wersji lub kompilacji.
         api.patch(saved, {"versionString": number}, build=target)
         updated, _ = submit.target_version(api, app, number)
@@ -162,7 +165,8 @@ def replace(api, report, number, build, previous_build, *, previous_version=None
                 or ref(release.related(api, updated, "build")) != ref(target)):
             raise StoreError("Apple nie potwierdziło nowej wersji i kompilacji.")
         report.notice(f"Potwierdzono zmianę numeru wydania iOS z {source} na {number} ({build}).")
-    if release.prepare_update(api, app, number, build, report, replaced_notes=replaced_notes) != 0:
+    if release.prepare_update(api, app, number, build, report, replaced_notes=replaced_notes,
+                              replaced_version=replaced_version) != 0:
         raise StoreError("Nie udało się przygotować aktualizacji. Nie wysłano zgłoszenia.")
     prepared = submit.selection(api, app, number, build)
     if ref(prepared.version) != ref(version) or prepared.build_id != target["id"]:

@@ -313,8 +313,12 @@ def attach(api, app, version, number, report):
     raise StoreError("Apple jeszcze nie potwierdziło przetworzenia builda " + number)
 
 
-# SHA-256 tekstów whatsNew wysłanych do szkicu z eksportu ad2357c1da6d75053f42de1615ce6eec0ca12cb2.
-# CI pobiera tylko końcowy commit. Każdy skrót obowiązuje wyłącznie w swojej wersji i lokalizacji.
+# SHA-256 tekstów whatsNew wygenerowanych i wysłanych przez ten pipeline.
+# 1.0.1: szkic z eksportu ad2357c1da6d75053f42de1615ce6eec0ca12cb2.
+# 1.0.2: zgłoszenie z commita 7874385edd8222b19fec80493e761fde5b8c1d36 (shared/Releases/1.0.2-ios.json).
+# CI pobiera tylko końcowy commit, więc późniejsza korekta katalogu nie może odtworzyć tych tekstów z gita.
+# Każdy skrót obowiązuje wyłącznie w swojej wersji i lokalizacji. Wartość może być jednym skrótem albo listą
+# wcześniejszych tekstów tej samej wersji. Bieżący katalog nadal porównujemy jako dokładny tekst.
 DRAFT_NOTES_SHA256 = {
     "1.0.1": {
         "pl": "ca88ab3297f0ab89cee1f6e9f6483e97be496f7fc5c6f6296ea0abc7d0acf118",
@@ -337,8 +341,38 @@ DRAFT_NOTES_SHA256 = {
         "ro": "84a4f05ed39f28fc30165eea4c5ec3d66818c7f4a920a8d737d8683b10571e04",
         "hr": "4dabfd04be7cd71a3d8f62a166c6a3075d1fdd137162cda04be6c5acb448e326",
         "sl-SI": "4fb4e3efec504013598ead680e233c542e9f6fb326874f56b1a867f96a8b00b5"
+    },
+    "1.0.2": {
+        "pl": "be5f50e7bfd8edbe2547d082154676c41c4d88e71adac462e4d4fa790d581c32",
+        "en-GB": "fc4266acdadeb4a89ab99d7f81034edac4bdb624b234f248a62c07f39fb3b505",
+        "en-US": "fc4266acdadeb4a89ab99d7f81034edac4bdb624b234f248a62c07f39fb3b505",
+        "uk": "c597edd89fe8b4725a769cd727eb99c26ea27137434d17c0fbb77e807ed7d17a",
+        "cs": "0d0d07fea31d7ba71a84fcb56c89ee941d2947a795bdf2a64db53c6b3d5a746a",
+        "sk": "7157266d9ef06d22288a2813f56f37d19fe9655e184bf3973b0375fb6d533ebf",
+        "de-DE": "a635ad10e2e2687176915674a4a079d117692ac4f58c03d633debfb6c60a53d3",
+        "fr-FR": "88f9cf9b599d21a50e8335c63392edf6723f1b7b8eda71d9ee76ff5ad7f87dc6",
+        "es-ES": "bbe2a59eeed6bc82070121fde9cac09e5a5b103b161bfe1328fa5223805c3a2c",
+        "it": "abb3c6d29e97b3ece883b312acb5c516a356196f976c06bf9c67dff9e13a1ef7",
+        "pt-PT": "0a924dedc8714938dce18e47b3eb1ff4008c6fb5955de3a79578812fd7eef7a6",
+        "nl-NL": "dace8f420c39b42d93043b351eda74b33483fab148b5acdf93fa3f12c7d03c7e",
+        "sv": "cbdaf7ef47293903be7b8e6cd880733773f4cdb92e3a20c92a30b46d693573f8",
+        "da": "f3edfe47ba370f8ca4889754b33ce124f0daca6c118721e880dcd49478f12f10",
+        "fi": "7f2bb04c538f6a754c496c9b62877b821b25390b030181f06fe44c380f2e2b4f",
+        "el": "9c38f896226ab56d16f648532d2f140acf21eed1b6b3f5d8680989800362d70f",
+        "hu": "997cb156e0bdbbf70ada68b819320cf74fb2d8a7b43b76bb3e7f67ad1a862155",
+        "ro": "ead1002b4302017ef7da6241eacd66a70b6052c5fba9e6b6d25d870652ef3e32",
+        "hr": "03204825d23b4f0797a204d708a7a8efe81cebfb1f4561521676246e1e2f08a2",
+        "sl-SI": "30118b67d54ba1bccd53392eb300a46b3e0bc63fa0ae426a98cb8da1fd358693"
     }
 }
+
+
+def _note_hashes(version):
+    """Zwróć skróty tekstów, które pipeline wcześniej zapisał dla tej wersji i lokalizacji."""
+    known = {}
+    for locale, value in DRAFT_NOTES_SHA256.get(version, {}).items():
+        known[locale] = {value} if isinstance(value, str) else set(value)
+    return known
 
 
 def update_notes(number):
@@ -402,13 +436,14 @@ def _note_rows(api, version):
     return result
 
 
-def check_notes(api, version, previous, notes, *, replaced_notes=None):
+def check_notes(api, version, previous, notes, *, replaced_notes=None, replaced_version=None):
     """Sprawdź wszystkie teksty przed wycofaniem zgłoszenia i ponownie przed zapisem."""
     before = _note_rows(api, previous)
     rows = _note_rows(api, version)
     if "pl" not in rows or not before.keys() <= rows.keys() <= notes.keys():
         raise StoreError("Sprawdź lokalizacje odziedziczone z poprzedniego wydania.")
-    known = DRAFT_NOTES_SHA256.get(version["attributes"]["versionString"], {})
+    known = _note_hashes(version["attributes"]["versionString"])
+    replaced_known = _note_hashes(replaced_version) if replaced_version else {}
     for locale, row in rows.items():
         if not notes[locale].strip():
             raise StoreError(f"Brakuje opisu zmian dla {locale}.")
@@ -416,13 +451,15 @@ def check_notes(api, version, previous, notes, *, replaced_notes=None):
         inherited = before.get(locale, {}).get("attributes", {}).get("whatsNew")
         if text in (None, "", notes[locale], inherited, (replaced_notes or {}).get(locale)):
             continue
-        if not isinstance(text, str) or sha256(text.encode("utf-8")).hexdigest() != known.get(locale):
+        digest = sha256(text.encode("utf-8")).hexdigest() if isinstance(text, str) else None
+        if digest not in known.get(locale, ()) and digest not in replaced_known.get(locale, ()):
             raise StoreError(f"Zachowano ręczny opis zmian dla {locale}.")
     return rows
 
 
-def write_notes(api, version, previous, notes, report, *, replaced_notes=None):
-    rows = check_notes(api, version, previous, notes, replaced_notes=replaced_notes)
+def write_notes(api, version, previous, notes, report, *, replaced_notes=None, replaced_version=None):
+    rows = check_notes(api, version, previous, notes, replaced_notes=replaced_notes,
+                       replaced_version=replaced_version)
     for locale, row in rows.items():
         if row["attributes"].get("whatsNew") != notes[locale]:
             api.patch(row, {"whatsNew": notes[locale]})
@@ -432,14 +469,15 @@ def write_notes(api, version, previous, notes, report, *, replaced_notes=None):
     report.info(f"Potwierdzono opisy zmian w {len(saved)} lokalizacjach.")
 
 
-def prepare_update(api, app, number, build, report, *, replaced_notes=None):
+def prepare_update(api, app, number, build, report, *, replaced_notes=None, replaced_version=None):
     if not re.fullmatch(r"[0-9]+", build):
         raise StoreError("Nieprawidłowy numer kompilacji.")
     notes = update_notes(number)
     version, previous = version_for_update(api, app, number)
     report.info(f"iOS {number} - {version['attributes']['appVersionState']}")
     attach(api, app, version, build, report)
-    write_notes(api, version, previous, notes, report, replaced_notes=replaced_notes)
+    write_notes(api, version, previous, notes, report, replaced_notes=replaced_notes,
+                replaced_version=replaced_version)
     review(api, app, version, report, previous)
     if report.errors:
         return 1
