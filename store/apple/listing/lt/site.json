@@ -13,13 +13,13 @@
     "store": "Atsisiųskite iš „App Store“",
     "soon": "Netrukus „App Store“ parduotuvėje",
     "play": "Atsisiųskite iš „Google Play“",
-    "play_soon": "Android netrukus",
+    "play_soon": "Android: netrukus",
     "download_title": "Multi Parcels - atsisiųsti programėlę",
     "download_heading": "Atsisiųsti Multi Parcels",
-    "download_lead": "Pasirinkite parduotuvę telefonui ar planšetei.",
-    "download_scan": "Nuskaitykite telefonu",
-    "android_soon": "Android versija bus netrukus",
-    "android_soon_lead": "Multi Parcels, skirta Android, dar testuojama. Kai programėlė bus „Google Play“, šis puslapis automatiškai atidarys parduotuvę.",
+    "download_lead": "InPost, DPD, DHL ir kitų siuntos viename sąraše. Atsiėmimo kodai visada po ranka.",
+    "download_scan": "Nuskaitykite telefono kamera ir atsisiųskite",
+    "android_soon": "Android netrukus",
+    "android_soon_lead": "Android versija bandoma ir netrukus pasirodys Google Play.",
     "languages": "Kalbos",
     "home": "Pagrindinis puslapis",
     "independent": "Nepriklausoma programa. Nesusijusi su jokiu vežėju. Įmonių pavadinimai priklauso jų savininkams.",
@@ -29,14 +29,15 @@
     "download_opening_play": "Atidaroma Google Play…",
     "download_continue_store": "Tęsti į App Store",
     "download_continue_play": "Tęsti į Google Play",
-    "download_privacy": "Siuntų duomenys lieka telefone.",
-    "download_trust": "Be reklamų ir be kūrėjo serverio."
+    "download_privacy": "Veikia vietoje: siuntų duomenys lieka jūsų telefone.",
+    "download_price": "Nemokama. Pro nebūtina.",
+    "download_iphone": "Turite iPhone?"
   },
   "privacy": [
     {
       "h": "Trumpai",
       "p": [
-        "Programėlė neturi savo serverio ar reklamų. Kūrėjas neturi prieigos prie jūsų siuntų. Mokėjimus apdoroja Apple, o prieigą prie Pro programėlė tikrina įrenginyje per StoreKit."
+        "Programėlė neturi savo serverio. Kūrėjas neturi prieigos prie jūsų siuntų. Mokėjimus apdoroja Apple, o prieigą prie Pro programėlė tikrina įrenginyje per StoreKit."
       ]
     },
     {

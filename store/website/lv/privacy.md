@@ -4,7 +4,7 @@ Pēdējās izmaiņas 2026-12-30
 
 ## Īsumā
 
-Lietotnei nav sava servera vai reklāmu. Izstrādātājs nevar piekļūt jūsu pakām. Apple apstrādā maksājumus, un lietotne pārbauda Pro piekļuvi ierīcē, izmantojot StoreKit.
+Lietotnei nav sava servera. Izstrādātājs nevar piekļūt jūsu pakām. Apple apstrādā maksājumus, un lietotne pārbauda Pro piekļuvi ierīcē, izmantojot StoreKit.
 
 ## Kas paliek tālrunī
 

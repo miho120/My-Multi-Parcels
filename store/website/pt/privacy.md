@@ -4,7 +4,7 @@
 
 ## Em resumo
 
-A aplicação não tem servidor próprio nem publicidade. O programador não tem acesso às suas encomendas. A Apple gere os pagamentos e a aplicação verifica o acesso ao Pro no dispositivo através do StoreKit.
+A aplicação não tem servidor próprio. O programador não tem acesso às suas encomendas. A Apple gere os pagamentos e a aplicação verifica o acesso ao Pro no dispositivo através do StoreKit.
 
 ## O que fica no telemóvel
 

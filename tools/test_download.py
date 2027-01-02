@@ -137,6 +137,7 @@ def chrome_state(chrome, url, user_agent, color_scheme):
           choose: getComputedStyle(document.querySelector('.choose')).display,
           soon: getComputedStyle(document.querySelector('.soon-only')).display,
           qr: !!document.querySelector('#download-qr svg'),
+          phones: document.querySelectorAll('.gallery img').length,
           opening: document.querySelector('.opening-ios') && document.querySelector('.opening-ios').textContent
         })"""})
         sock.close()
@@ -210,8 +211,13 @@ class DownloadTests(unittest.TestCase):
             self.assertIn('class="handoff"', html)
             self.assertIn('id="download-qr"', html)
             self.assertIn("app-store-black.svg", html)
-            self.assertTrue("Parcel data stays on your phone." in html or "Dane o paczkach zostają w telefonie." in html)
+            self.assertTrue("parcel data stays on your phone." in html or "dane o paczkach zostają w Twoim telefonie." in html)
             self.assertIn("assets/shots/", html)
+            self.assertIn("phone-1.webp", html)
+            self.assertIn('class="gallery"', html)
+            self.assertNotIn("No ads", html)
+            self.assertNotIn("Bez reklam", html)
+            self.assertNotIn("play-soon\">Android coming soon", html)
             self.assertIn("googlePlayPublic", html)
             self.assertNotIn('class="boot"', html)
             self.assertRegex(html, r'assets/style\.css\?v=[0-9a-f]{12}')
@@ -253,6 +259,7 @@ class DownloadTests(unittest.TestCase):
             self.assertIn("choose-store", desktop["cls"])
             self.assertEqual(desktop["choose"], "grid")
             self.assertTrue(desktop["qr"])
+            self.assertGreaterEqual(desktop.get("phones", 0), 3)
             self.assertEqual(desktop["bg"], "rgb(246, 246, 247)")
             self.assertIn("redirecting-ios", iphone["cls"])
             self.assertEqual(iphone["handoff"], "flex")

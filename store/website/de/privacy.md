@@ -4,7 +4,7 @@ Zuletzt geändert 2026-12-30
 
 ## Kurz gesagt
 
-Die App hat keinen eigenen Server und keine Werbung. Der Entwickler hat keinen Zugriff auf deine Pakete. Apple wickelt Zahlungen ab. Die App prüft den Pro-Zugang auf deinem Gerät mit StoreKit.
+Die App hat keinen eigenen Server. Der Entwickler hat keinen Zugriff auf deine Pakete. Apple wickelt Zahlungen ab. Die App prüft den Pro-Zugang auf deinem Gerät mit StoreKit.
 
 ## Was auf deinem iPhone bleibt
 

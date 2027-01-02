@@ -13,13 +13,13 @@
     "store": "Stáhnout v App Store",
     "soon": "Brzy v App Store",
     "play": "Stáhnout na Google Play",
-    "play_soon": "Android již brzy",
+    "play_soon": "Android: brzy",
     "download_title": "Multi Parcels - stáhnout aplikaci",
     "download_heading": "Stáhnout Multi Parcels",
-    "download_lead": "Vyberte obchod pro svůj telefon nebo tablet.",
-    "download_scan": "Naskenujte telefonem",
-    "android_soon": "Verze pro Android bude brzy",
-    "android_soon_lead": "Multi Parcels pro Android je ještě v testování. Až bude aplikace na Google Play, tato stránka otevře obchod automaticky.",
+    "download_lead": "Všechny zásilky z InPostu, DPD, DHL a dalších v jednom seznamu. Výdejní kódy vždy po ruce.",
+    "download_scan": "Naskenujte fotoaparátem v telefonu a stáhněte si aplikaci",
+    "android_soon": "Android brzy",
+    "android_soon_lead": "Verze pro Android je v testování a brzy bude v Google Play.",
     "languages": "Jazyky",
     "home": "Úvodní stránka",
     "independent": "Nezávislá aplikace. Není spojena s žádným dopravcem. Názvy firem patří jejich vlastníkům.",
@@ -29,14 +29,15 @@
     "download_opening_play": "Otevírá se Google Play…",
     "download_continue_store": "Pokračovat do App Store",
     "download_continue_play": "Pokračovat na Google Play",
-    "download_privacy": "Údaje o zásilkách zůstávají v telefonu.",
-    "download_trust": "Bez reklam a bez serveru vývojáře."
+    "download_privacy": "Funguje lokálně: údaje o zásilkách zůstávají ve vašem telefonu.",
+    "download_price": "Zdarma. Pro je volitelné.",
+    "download_iphone": "Máte iPhone?"
   },
   "privacy": [
     {
       "h": "Ve zkratce",
       "p": [
-        "Aplikace nemá vlastní server ani reklamy. Vývojář nemá k vašim zásilkám přístup. Platby zpracovává Apple a aplikace ověřuje přístup k Pro v zařízení přes StoreKit."
+        "Aplikace nemá vlastní server. Vývojář nemá k vašim zásilkám přístup. Platby zpracovává Apple a aplikace ověřuje přístup k Pro v zařízení přes StoreKit."
       ]
     },
     {

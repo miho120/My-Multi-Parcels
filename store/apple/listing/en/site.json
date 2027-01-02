@@ -13,13 +13,13 @@
     "store": "Download on the App Store",
     "soon": "Coming soon to the App Store",
     "play": "Get it on Google Play",
-    "play_soon": "Android coming soon",
+    "play_soon": "Android: coming soon",
     "download_title": "Multi Parcels - download the app",
     "download_heading": "Download Multi Parcels",
-    "download_lead": "Choose the store for your phone or tablet.",
-    "download_scan": "Scan with your phone",
-    "android_soon": "The Android version is coming soon",
-    "android_soon_lead": "Multi Parcels for Android is still in testing. When the app is on Google Play, this page will open the store automatically.",
+    "download_lead": "Parcels from InPost, DPD, DHL and other carriers in one list. Pickup codes always at hand.",
+    "download_scan": "Scan with your phone camera to download",
+    "android_soon": "Android coming soon",
+    "android_soon_lead": "The Android version is in testing and will appear on Google Play soon.",
     "languages": "Languages",
     "home": "Home",
     "independent": "An independent app. Not affiliated with any carrier. Company names belong to their owners.",
@@ -29,14 +29,15 @@
     "download_opening_play": "Opening Google Play…",
     "download_continue_store": "Continue to the App Store",
     "download_continue_play": "Continue to Google Play",
-    "download_privacy": "Parcel data stays on your phone.",
-    "download_trust": "No ads and no developer server."
+    "download_privacy": "Works locally: parcel data stays on your phone.",
+    "download_price": "Free. Pro is optional.",
+    "download_iphone": "Have an iPhone?"
   },
   "privacy": [
     {
       "h": "In short",
       "p": [
-        "The app has no server of its own or ads. The developer cannot access your parcels. Apple handles payments and the app checks Pro access on your device using StoreKit."
+        "The app has no server of its own. The developer cannot access your parcels. Apple handles payments and the app checks Pro access on your device using StoreKit."
       ]
     },
     {

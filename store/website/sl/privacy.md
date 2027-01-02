@@ -4,7 +4,7 @@ Zadnja sprememba 2026-12-30
 
 ## Na kratko
 
-Aplikacija nima lastnega strežnika ali oglasov. Razvijalec nima dostopa do vaših paketov. Apple obdeluje plačila, aplikacija pa preverja dostop do Pro v napravi prek StoreKit.
+Aplikacija nima lastnega strežnika. Razvijalec nima dostopa do vaših paketov. Apple obdeluje plačila, aplikacija pa preverja dostop do Pro v napravi prek StoreKit.
 
 ## Kaj ostane v telefonu
 

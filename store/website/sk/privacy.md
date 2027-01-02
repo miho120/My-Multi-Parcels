@@ -4,7 +4,7 @@ Posledná zmena 2026-12-30
 
 ## V skratke
 
-Aplikácia nemá vlastný server ani reklamy. Vývojár nemá prístup k vašim zásielkam. Platby spracúva Apple a aplikácia overuje prístup k Pro v zariadení cez StoreKit.
+Aplikácia nemá vlastný server. Vývojár nemá prístup k vašim zásielkam. Platby spracúva Apple a aplikácia overuje prístup k Pro v zariadení cez StoreKit.
 
 ## Čo zostáva v telefóne
 

@@ -13,13 +13,13 @@
     "store": "Consíguelo en el App Store",
     "soon": "Próximamente en el App Store",
     "play": "Disponible en Google Play",
-    "play_soon": "Android muy pronto",
+    "play_soon": "Android: pronto",
     "download_title": "Multi Parcels - descargar la app",
     "download_heading": "Descargar Multi Parcels",
-    "download_lead": "Elige la tienda para tu teléfono o tableta.",
-    "download_scan": "Escanea con el teléfono",
-    "android_soon": "La versión para Android llegará pronto",
-    "android_soon_lead": "Multi Parcels para Android sigue en pruebas. Cuando la app esté en Google Play, esta página abrirá la tienda automáticamente.",
+    "download_lead": "Los paquetes de InPost, DPD, DHL y otros en una sola lista. Los códigos de recogida siempre a mano.",
+    "download_scan": "Escanea con la cámara del teléfono para descargar",
+    "android_soon": "Android pronto",
+    "android_soon_lead": "La versión para Android está en pruebas y pronto estará en Google Play.",
     "languages": "Idiomas",
     "home": "Inicio",
     "independent": "App independiente. No está vinculada a ningún transportista. Los nombres de las empresas pertenecen a sus propietarios.",
@@ -29,14 +29,15 @@
     "download_opening_play": "Abriendo Google Play…",
     "download_continue_store": "Continuar a App Store",
     "download_continue_play": "Continuar a Google Play",
-    "download_privacy": "Los datos de los paquetes se quedan en el teléfono.",
-    "download_trust": "Sin anuncios y sin servidor del desarrollador."
+    "download_privacy": "Funciona en local: los datos de los paquetes se quedan en tu teléfono.",
+    "download_price": "Gratis. Pro es opcional.",
+    "download_iphone": "¿Tienes un iPhone?"
   },
   "privacy": [
     {
       "h": "En resumen",
       "p": [
-        "La app no tiene servidor propio ni anuncios. El desarrollador no tiene acceso a tus paquetes. Apple gestiona los pagos y la app verifica el acceso a Pro en tu dispositivo con StoreKit."
+        "La app no tiene servidor propio. El desarrollador no tiene acceso a tus paquetes. Apple gestiona los pagos y la app verifica el acceso a Pro en tu dispositivo con StoreKit."
       ]
     },
     {

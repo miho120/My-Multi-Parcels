@@ -4,7 +4,7 @@ Viimati muudetud 2026-12-30
 
 ## Lühidalt
 
-Rakendusel pole oma serverit ega reklaame. Arendajal pole juurdepääsu sinu pakkidele. Makseid töötleb Apple ja rakendus kontrollib Pro kasutusõigust seadmes StoreKiti kaudu.
+Rakendusel pole oma serverit. Arendajal pole juurdepääsu sinu pakkidele. Makseid töötleb Apple ja rakendus kontrollib Pro kasutusõigust seadmes StoreKiti kaudu.
 
 ## Mis jääb telefoni
 

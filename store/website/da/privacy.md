@@ -4,7 +4,7 @@ Senest ændret 2026-12-30
 
 ## Kort fortalt
 
-Appen har ingen egen server eller reklamer. Udvikleren har ikke adgang til dine pakker. Apple håndterer betalinger, og appen tjekker adgang til Pro på enheden via StoreKit.
+Appen har ingen egen server. Udvikleren har ikke adgang til dine pakker. Apple håndterer betalinger, og appen tjekker adgang til Pro på enheden via StoreKit.
 
 ## Det bliver på telefonen
 

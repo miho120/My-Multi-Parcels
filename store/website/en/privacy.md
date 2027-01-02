@@ -4,7 +4,7 @@ Last updated 2026-12-30
 
 ## In short
 
-The app has no server of its own or ads. The developer cannot access your parcels. Apple handles payments and the app checks Pro access on your device using StoreKit.
+The app has no server of its own. The developer cannot access your parcels. Apple handles payments and the app checks Pro access on your device using StoreKit.
 
 ## What stays on your phone
 

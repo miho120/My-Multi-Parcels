@@ -4,7 +4,7 @@ Ultima actualizare 2026-12-30
 
 ## Pe scurt
 
-Aplicația nu are server propriu sau reclame. Dezvoltatorul nu are acces la coletele dvs. Apple gestionează plățile, iar aplicația verifică accesul la Pro pe dispozitiv prin StoreKit.
+Aplicația nu are server propriu. Dezvoltatorul nu are acces la coletele dvs. Apple gestionează plățile, iar aplicația verifică accesul la Pro pe dispozitiv prin StoreKit.
 
 ## Ce rămâne pe telefon
 

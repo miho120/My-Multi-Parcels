@@ -13,13 +13,13 @@
     "store": "Stiahnuť v App Store",
     "soon": "Čoskoro v App Store",
     "play": "Stiahnuť v Google Play",
-    "play_soon": "Android čoskoro",
+    "play_soon": "Android: čoskoro",
     "download_title": "Multi Parcels - stiahnuť aplikáciu",
     "download_heading": "Stiahnuť Multi Parcels",
-    "download_lead": "Vyberte obchod pre svoj telefón alebo tablet.",
-    "download_scan": "Naskenujte telefónom",
-    "android_soon": "Verzia pre Android bude čoskoro",
-    "android_soon_lead": "Multi Parcels pre Android je ešte v testovaní. Keď bude aplikácia v Google Play, táto stránka otvorí obchod automaticky.",
+    "download_lead": "Všetky zásielky z InPostu, DPD, DHL a ďalších v jednom zozname. Kódy na vyzdvihnutie vždy poruke.",
+    "download_scan": "Naskenujte fotoaparátom v telefóne a stiahnite si aplikáciu",
+    "android_soon": "Android čoskoro",
+    "android_soon_lead": "Verzia pre Android je v testovaní a čoskoro bude v Google Play.",
     "languages": "Jazyky",
     "home": "Úvodná stránka",
     "independent": "Nezávislá aplikácia. Nie je spojená so žiadnym dopravcom. Názvy firiem patria ich vlastníkom.",
@@ -29,14 +29,15 @@
     "download_opening_play": "Otvára sa Google Play…",
     "download_continue_store": "Pokračovať do App Store",
     "download_continue_play": "Pokračovať na Google Play",
-    "download_privacy": "Údaje o zásielkach ostávajú v telefóne.",
-    "download_trust": "Bez reklám a bez servera vývojára."
+    "download_privacy": "Funguje lokálne: údaje o zásielkach ostávajú vo vašom telefóne.",
+    "download_price": "Zadarmo. Pro je voliteľné.",
+    "download_iphone": "Máte iPhone?"
   },
   "privacy": [
     {
       "h": "V skratke",
       "p": [
-        "Aplikácia nemá vlastný server ani reklamy. Vývojár nemá prístup k vašim zásielkam. Platby spracúva Apple a aplikácia overuje prístup k Pro v zariadení cez StoreKit."
+        "Aplikácia nemá vlastný server. Vývojár nemá prístup k vašim zásielkam. Platby spracúva Apple a aplikácia overuje prístup k Pro v zariadení cez StoreKit."
       ]
     },
     {

@@ -60,6 +60,7 @@ BRANDS = ["inpost", "dpd", "dhl", "gls", "orlen", "pocztex", "allegro", "ups", "
 CARRIERS_IN_DESCRIPTION = ["InPost", "DPD", "DHL", "GLS", "ORLEN Paczka", "Pocztex", "Allegro", "UPS", "FedEx"]
 LONG_DASHES = "—–‒―−"
 SLIDES = 7
+DOWNLOAD_SHOTS = (1, 2, 4, 5)
 
 
 def read(path):
@@ -308,8 +309,45 @@ def esc(text):
     return html.escape(text, quote=True)
 
 
-def description_html(text):
+# Store listings still say the app has no ads. The website must not repeat that claim.
+WEBSITE_ADS_CLAIMS = {
+    "pl": [("Bez reklam i bez śledzenia.", "Bez śledzenia."), ("i bez reklam", "")],
+    "en": [("No ads, no tracking.", "No tracking."), (", no ads", "")],
+    "uk": [("Без реклами й без стеження.", "Без стеження."), (" й реклами", "")],
+    "cs": [("Bez reklam a bez sledování.", "Bez sledování."), (" a bez reklam", "")],
+    "sk": [("Bez reklám a bez sledovania.", "Bez sledovania."), (" a reklám", "")],
+    "de": [("Keine Werbung, kein Tracking.", "Kein Tracking."), (", keine Werbung", "")],
+    "fr": [("Sans publicité ni pistage.", "Sans pistage."), (" et sans pub", "")],
+    "es": [("Sin anuncios y sin rastreo.", "Sin rastreo."), (" y sin anuncios", "")],
+    "it": [("Niente pubblicità e nessun tracciamento di quello che fai.", "Nessun tracciamento di quello che fai."), (", niente pubblicità", "")],
+    "pt": [("Sem publicidade e sem rastreio do que faz.", "Sem rastreio do que faz."), (" e sem publicidade", "")],
+    "nl": [("Geen reclame en geen trackers.", "Geen trackers."), (", geen reclame", "")],
+    "sv": [("Ingen reklam och ingen som spårar dig.", "Ingen som spårar dig."), (", ingen reklam", "")],
+    "da": [("Ingen reklamer og ingen sporing af dig.", "Ingen sporing af dig."), (", ingen reklamer", "")],
+    "fi": [("Ei mainoksia, eikä sinua seurata.", "Sinua ei seurata."), (", ei mainoksia", "")],
+    "el": [("Χωρίς διαφημίσεις και χωρίς ιχνηλάτηση.", "Χωρίς ιχνηλάτηση."), (", χωρίς διαφημίσεις", "")],
+    "hu": [("Nincs benne reklám, és nem követi Önt.", "Nem követi Önt."), (" és reklámok nélkül", " nélkül")],
+    "ro": [("Fără reclame și fără urmărirea activității dvs.", "Fără urmărirea activității dvs."), (", fără reclame", "")],
+    "bg": [("Без реклами и без проследяване на действията ви.", "Без проследяване на действията ви."), (" и без реклами", "")],
+    "hr": [("Bez oglasa i bez praćenja korisnika.", "Bez praćenja korisnika."), (" i bez oglasa", "")],
+    "sl": [("Brez oglasov in brez sledenja uporabnikom.", "Brez sledenja uporabnikom."), (" in brez oglasov", "")],
+    "lt": [("Be reklamų ir be naudotojų sekimo.", "Be naudotojų sekimo."), (" ir be reklamų", "")],
+    "lv": [("Bez reklāmām un bez lietotāju izsekošanas.", "Bez lietotāju izsekošanas."), (" un bez reklāmām", "")],
+    "et": [("Reklaame ei ole ja sind ei jälgita.", "Sind ei jälgita."), (" ja reklaamideta", "")],
+}
+
+
+def website_text(lang, text):
+    """Tekst na stronę WWW bez obietnicy, że w aplikacji nigdy nie będzie reklam."""
+    for old, new in WEBSITE_ADS_CLAIMS.get(lang, ()):
+        text = text.replace(old, new)
+    return text.replace("  ", " ").replace(" .", ".")
+
+
+def description_html(text, lang=""):
     """Opis ze sklepu jako HTML: akapity, nagłówki WERSALIKAMI i listy z łącznikiem."""
+    if lang:
+        text = website_text(lang, text)
     parts = []
     for block in text.split("\n\n"):
         lines = block.split("\n")
@@ -491,7 +529,7 @@ def layout(lang, page, title, description, body, site, settings, built, shots_fr
 </main>
 <footer>
 <p>{esc(labels['independent'])}</p>
-<details><summary>{esc(labels['languages'])}</summary><div class="langs">{picker}</div></details>
+<details class="lang-picker"><summary>{esc(labels['languages'])}</summary><div class="langs">{picker}</div></details>
 <p class="small">{APP_NAME} · <a href="{home}">{esc(labels['home'])}</a> · <a href="{here}privacy.html">{esc(labels['privacy'])}</a> · <a href="{here}support.html">{esc(labels['support'])}</a></p>
 </footer>
 </body>
@@ -518,7 +556,7 @@ def home_body(lang, site, captions, settings, shots_from, depth, here):
     # Pierwsza grafika jest widoczna od razu, więc ładuje się bez zwłoki; reszta dopiero przy przewijaniu.
     shots = "".join(
         f'<figure>{"<figcaption>Pro</figcaption>" if index < 2 else ""}<img src="{depth}assets/shots/{shots_from}/{index + 1}.webp" '
-        f'alt="{esc(caption["title"] + " - " + caption["text"])}" width="330" height="717" '
+        f'alt="{esc(website_text(lang, caption["title"] + " - " + caption["text"]))}" width="330" height="717" '
         f'{"fetchpriority=high" if index == 0 else "loading=lazy"}></figure>' for index, caption in enumerate(captions))
     questions = "".join(f"<h3>{esc(item['q'])}</h3>\n<p>{esc(item['a'])}</p>\n" for item in site["support"]["faq"])
     return f"""<section class="hero">
@@ -531,7 +569,7 @@ def home_body(lang, site, captions, settings, shots_from, depth, here):
 </section>
 <section class="shots">{shots}</section>
 <section class="text">
-{description_html(text_file(lang, 'description.txt'))}
+{description_html(text_file(lang, 'description.txt'), lang)}
 <h2>{esc(labels['support'])}</h2>
 {questions}<p><a href="{here}support.html">{esc(labels['support'])}</a> · <a href="{here}privacy.html">{esc(labels['privacy'])}</a></p>
 </section>"""
@@ -626,11 +664,20 @@ def download_body(lang, site, settings, depth, shots_from):
     apple = settings.get("app_store_url") or "https://apps.apple.com/app/id6844902234"
     play_public = bool(settings.get("google_play_public"))
     play = official_play_badge(play_url(settings, lang), labels["play"], lang, depth) if play_public else ""
-    soon = "" if play_public else f'<span class="play-soon">{esc(labels["play_soon"])}</span>'
     noscript_play = play if play_public else f'<p>{esc(labels["android_soon"])}</p>'
     badge_lang = lang if lang in LANGUAGES else "en"
     apple_badge_html = official_apple_badge(apple, labels["store"], badge_lang, depth)
-    shot_alt = site.get("seo", {}).get("heading") or APP_NAME
+    soon = "" if play_public else f'<p class="play-soon">{esc(labels["play_soon"])}</p>'
+    captions = json_file(shots_from, "captions.json")["slides"]
+    gallery = []
+    for index in DOWNLOAD_SHOTS:
+        caption = captions[index - 1]
+        loading = "fetchpriority=high" if index == DOWNLOAD_SHOTS[0] else 'loading="lazy"'
+        gallery.append(
+            f'<figure role="listitem"><img src="{depth}assets/shots/{shots_from}/phone-{index}.webp" '
+            f'alt="{esc(caption["title"])}" width="263" height="558" {loading}></figure>'
+        )
+    gallery_html = '<div class="gallery" role="list">' + "".join(gallery) + "</div>"
     return f"""<section class="download">
 <div class="handoff">
 <img class="icon" src="{depth}assets/icon.png" alt="" width="88" height="88">
@@ -642,33 +689,31 @@ def download_body(lang, site, settings, depth, shots_from):
 </div>
 <div class="soon-only">
 <div class="soon-panel">
-<img class="icon" src="{depth}assets/icon.png" alt="{APP_NAME}" width="88" height="88">
-<p class="app">{APP_NAME}</p>
-<h1>{esc(labels['android_soon'])}</h1>
-<p class="lead">{esc(labels['android_soon_lead'])}</p>
-<div class="store-row">{apple_badge_html}</div>
-<ul class="trust"><li>{esc(labels['download_privacy'])}</li><li>{esc(labels['download_trust'])}</li></ul>
+<h1>{esc(labels['android_soon_lead'])}</h1>
+<p class="price">{esc(labels['download_price'])}</p>
+<p class="trust">{esc(labels['download_privacy'])}</p>
+<p class="iphone-alt"><a data-apple-link href="{esc(apple)}">{esc(labels['download_iphone'])}</a></p>
 </div>
 </div>
 <div class="choose">
 <div class="choose-copy">
-<img class="icon" src="{depth}assets/icon.png" alt="{APP_NAME}" width="72" height="72">
-<p class="app">{APP_NAME}</p>
 <h1>{esc(labels['download_heading'])}</h1>
-<p class="lead">{esc(site['tagline'])}</p>
-<div class="store-row">{apple_badge_html}{play}{soon}</div>
-<ul class="trust"><li>{esc(labels['download_privacy'])}</li><li>{esc(labels['download_trust'])}</li></ul>
-</div>
-<div class="choose-visual">
+<p class="lead">{esc(labels['download_lead'])}</p>
+<div class="store-row">{apple_badge_html}{play}</div>
+<p class="price">{esc(labels['download_price'])}</p>
+{soon}
+<p class="trust">{esc(labels['download_privacy'])}</p>
 <div class="qr-card">
 <div class="qr" id="download-qr"></div>
 <p>{esc(labels['download_scan'])}</p>
 </div>
-<figure class="shot"><img src="{depth}assets/shots/{shots_from}/1.webp" alt="{esc(shot_alt)}" width="330" height="717"></figure>
+</div>
+<div class="choose-visual">
+{gallery_html}
 </div>
 </div>
 <noscript>
-<p>{esc(site['tagline'])}</p>
+<p>{esc(labels['download_lead'])}</p>
 <p><a href="{esc(apple)}">{esc(labels['store'])}</a></p>
 {noscript_play}
 </noscript>
@@ -735,7 +780,24 @@ def build_shots(lang):
     for index, name in enumerate(names[:SLIDES]):
         image = Image.open(os.path.join(source, name)).convert("RGB").resize((660, 1434), Image.LANCZOS)
         image.save(os.path.join(target, f"{index + 1}.webp"), "WEBP", quality=80, method=6)
+    build_download_phones(lang)
     return True
+
+
+def build_download_phones(lang):
+    """Wycina sam telefon z planszy App Store: nagłówek marketingowy nie dubluje strony pobierania."""
+    from PIL import Image
+    folder = os.path.join(SITE, "assets", "shots", lang)
+    # Plansza iPhone ma 1320x2868, strona skaluje ją do 660x1434. Telefon: left 133.5, top 640, 1053x2233.
+    box = (67, 320, 593, 1434)
+    for index in DOWNLOAD_SHOTS:
+        source = os.path.join(folder, f"{index}.webp")
+        if not os.path.exists(source):
+            continue
+        image = Image.open(source).convert("RGB")
+        if image.size != (660, 1434):
+            image = image.resize((660, 1434), Image.LANCZOS)
+        image.crop(box).save(os.path.join(folder, f"phone-{index}.webp"), "WEBP", quality=80, method=6)
 
 
 def build_preview(lang):
@@ -804,6 +866,7 @@ def command_site(_arguments):
     icon.convert("RGB").resize((256, 256), Image.LANCZOS).save(os.path.join(assets, "icon.png"), optimize=True)
     with_shots = {lang for lang in built if build_shots(lang) or os.path.isdir(os.path.join(assets, "shots", lang))}
     for lang in with_shots:
+        build_download_phones(lang)
         build_preview(lang)
 
     def shots_for(lang):

@@ -13,13 +13,13 @@
     "store": "Laadi alla App Store’ist",
     "soon": "Peagi App Store’is",
     "play": "Laadi alla Google Playst",
-    "play_soon": "Android peagi",
+    "play_soon": "Android: peagi",
     "download_title": "Multi Parcels - laadi rakendus alla",
     "download_heading": "Laadi Multi Parcels alla",
-    "download_lead": "Vali pood oma telefonile või tahvelarvutile.",
-    "download_scan": "Skanni telefoniga",
-    "android_soon": "Androidi versioon tuleb peagi",
-    "android_soon_lead": "Multi Parcels Androidile on veel testis. Kui rakendus on Google Plays, avab see leht poe automaatselt.",
+    "download_lead": "InPosti, DPD, DHLi ja teiste paki ühes nimekirjas. Väljastuskoodid alati käepärast.",
+    "download_scan": "Skanni telefoni kaameraga, et alla laadida",
+    "android_soon": "Android peagi",
+    "android_soon_lead": "Androidi versioon on testis ja ilmub peagi Google Plays.",
     "languages": "Keeled",
     "home": "Avaleht",
     "independent": "Sõltumatu rakendus. Ei ole seotud ühegi vedajaga. Ettevõtete nimed kuuluvad nende omanikele.",
@@ -29,14 +29,15 @@
     "download_opening_play": "Avatakse Google Play…",
     "download_continue_store": "Jätka App Store’i",
     "download_continue_play": "Jätka Google Playsse",
-    "download_privacy": "Pakiandmed jäävad telefoni.",
-    "download_trust": "Reklaamideta ja ilma arendaja serverita."
+    "download_privacy": "Töötab kohapeal: pakiandmed jäävad sinu telefoni.",
+    "download_price": "Tasuta. Pro on valikuline.",
+    "download_iphone": "Kas sul on iPhone?"
   },
   "privacy": [
     {
       "h": "Lühidalt",
       "p": [
-        "Rakendusel pole oma serverit ega reklaame. Arendajal pole juurdepääsu sinu pakkidele. Makseid töötleb Apple ja rakendus kontrollib Pro kasutusõigust seadmes StoreKiti kaudu."
+        "Rakendusel pole oma serverit. Arendajal pole juurdepääsu sinu pakkidele. Makseid töötleb Apple ja rakendus kontrollib Pro kasutusõigust seadmes StoreKiti kaudu."
       ]
     },
     {

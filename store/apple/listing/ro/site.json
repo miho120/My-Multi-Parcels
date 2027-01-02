@@ -13,13 +13,13 @@
     "store": "Descărcați din App Store",
     "soon": "În curând în App Store",
     "play": "Descarcă din Google Play",
-    "play_soon": "Android în curând",
+    "play_soon": "Android: în curând",
     "download_title": "Multi Parcels - descarcă aplicația",
     "download_heading": "Descarcă Multi Parcels",
-    "download_lead": "Alege magazinul pentru telefon sau tabletă.",
-    "download_scan": "Scanează cu telefonul",
-    "android_soon": "Versiunea pentru Android vine în curând",
-    "android_soon_lead": "Multi Parcels pentru Android este încă în teste. Când aplicația apare în Google Play, pagina va deschide magazinul automat.",
+    "download_lead": "Coletele InPost, DPD, DHL și ale altor curieri într-o singură listă. Codurile de ridicare mereu la îndemână.",
+    "download_scan": "Scanează cu camera telefonului pentru a descărca",
+    "android_soon": "Android în curând",
+    "android_soon_lead": "Versiunea pentru Android este în teste și va apărea curând în Google Play.",
     "languages": "Limbi",
     "home": "Pagina principală",
     "independent": "Aplicație independentă. Nu este afiliată niciunui transportator. Numele companiilor aparțin proprietarilor lor.",
@@ -29,14 +29,15 @@
     "download_opening_play": "Se deschide Google Play…",
     "download_continue_store": "Continuă către App Store",
     "download_continue_play": "Continuă către Google Play",
-    "download_privacy": "Datele coletelor rămân pe telefon.",
-    "download_trust": "Fără reclame și fără serverul dezvoltatorului."
+    "download_privacy": "Funcționează local: datele coletelor rămân în telefonul tău.",
+    "download_price": "Gratuit. Pro este opțional.",
+    "download_iphone": "Ai un iPhone?"
   },
   "privacy": [
     {
       "h": "Pe scurt",
       "p": [
-        "Aplicația nu are server propriu sau reclame. Dezvoltatorul nu are acces la coletele dvs. Apple gestionează plățile, iar aplicația verifică accesul la Pro pe dispozitiv prin StoreKit."
+        "Aplicația nu are server propriu. Dezvoltatorul nu are acces la coletele dvs. Apple gestionează plățile, iar aplicația verifică accesul la Pro pe dispozitiv prin StoreKit."
       ]
     },
     {

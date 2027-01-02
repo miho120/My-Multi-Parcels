@@ -4,7 +4,7 @@ Päivitetty viimeksi 2026-12-30
 
 ## Lyhyesti
 
-Sovelluksella ei ole omaa palvelinta eikä mainoksia. Kehittäjä ei näe pakettejasi. Apple hoitaa maksut, ja sovellus tarkistaa Pro-käyttöoikeuden laitteellasi StoreKitin avulla.
+Sovelluksella ei ole omaa palvelinta. Kehittäjä ei näe pakettejasi. Apple hoitaa maksut, ja sovellus tarkistaa Pro-käyttöoikeuden laitteellasi StoreKitin avulla.
 
 ## Mikä pysyy puhelimessa
 

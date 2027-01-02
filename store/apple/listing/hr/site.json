@@ -13,13 +13,13 @@
     "store": "Preuzmite u App Storeu",
     "soon": "Uskoro u App Storeu",
     "play": "Preuzmite na Google Playu",
-    "play_soon": "Android uskoro",
+    "play_soon": "Android: uskoro",
     "download_title": "Multi Parcels - preuzmite aplikaciju",
     "download_heading": "Preuzmite Multi Parcels",
-    "download_lead": "Odaberite trgovinu za telefon ili tablet.",
-    "download_scan": "Skenirajte telefonom",
-    "android_soon": "Verzija za Android stiže uskoro",
-    "android_soon_lead": "Multi Parcels za Android još je u testiranju. Kad aplikacija bude na Google Playu, ova će stranica automatski otvoriti trgovinu.",
+    "download_lead": "Paketi InPosta, DPD-a, DHL-a i drugih na jednom popisu. Kodovi za preuzimanje uvijek pri ruci.",
+    "download_scan": "Skenirajte kamerom telefona za preuzimanje",
+    "android_soon": "Android uskoro",
+    "android_soon_lead": "Verzija za Android je u testiranju i uskoro će biti na Google Playu.",
     "languages": "Jezici",
     "home": "Početna stranica",
     "independent": "Neovisna aplikacija. Nije povezana ni s jednim prijevoznikom. Nazivi tvrtki pripadaju njihovim vlasnicima.",
@@ -29,14 +29,15 @@
     "download_opening_play": "Otvaranje Google Playa…",
     "download_continue_store": "Nastavi na App Store",
     "download_continue_play": "Nastavi na Google Play",
-    "download_privacy": "Podaci o paketima ostaju na telefonu.",
-    "download_trust": "Bez oglasa i bez poslužitelja autora."
+    "download_privacy": "Radi lokalno: podaci o paketima ostaju na vašem telefonu.",
+    "download_price": "Besplatno. Pro je neobavezan.",
+    "download_iphone": "Imate iPhone?"
   },
   "privacy": [
     {
       "h": "Ukratko",
       "p": [
-        "Aplikacija nema vlastiti poslužitelj ni oglase. Razvojni programer nema pristup vašim paketima. Apple obrađuje plaćanja, a aplikacija provjerava pristup verziji Pro na uređaju putem sustava StoreKit."
+        "Aplikacija nema vlastiti poslužitelj. Razvojni programer nema pristup vašim paketima. Apple obrađuje plaćanja, a aplikacija provjerava pristup verziji Pro na uređaju putem sustava StoreKit."
       ]
     },
     {
