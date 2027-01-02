@@ -1,13 +1,149 @@
 #!/usr/bin/env python3
 """UA detection and store URL helpers for the static /download page."""
 
+import base64
 import json
+import os
 from pathlib import Path
+import socket
 import subprocess
+import tempfile
+import time
 import unittest
+from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "store" / "website-src" / "download.js"
+
+
+def ws_connect(url):
+    """Minimal WebSocket client for Chrome DevTools. Avoids a Node WebSocket dependency."""
+    host_port, _, path = url[5:].partition("/")
+    host, _, port = host_port.partition(":")
+    sock = socket.create_connection((host, int(port or 80)), timeout=10)
+    key = base64.b64encode(os.urandom(16)).decode()
+    sock.sendall(
+        f"GET /{path} HTTP/1.1\r\nHost: {host_port}\r\nUpgrade: websocket\r\n"
+        f"Connection: Upgrade\r\nSec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\n\r\n".encode()
+    )
+    header = b""
+    while b"\r\n\r\n" not in header:
+        chunk = sock.recv(4096)
+        if not chunk:
+            raise RuntimeError("Chrome DevTools closed the WebSocket handshake")
+        header += chunk
+    if b"101" not in header.split(b"\r\n", 1)[0]:
+        raise RuntimeError(header.decode(errors="replace"))
+    leftover = header.split(b"\r\n\r\n", 1)[1]
+    return sock, leftover
+
+
+def ws_send(sock, payload):
+    data = payload.encode()
+    header = bytearray([0x81])
+    mask = os.urandom(4)
+    length = len(data)
+    if length < 126:
+        header.append(0x80 | length)
+    elif length < 65536:
+        header.append(0x80 | 126)
+        header.extend(length.to_bytes(2, "big"))
+    else:
+        header.append(0x80 | 127)
+        header.extend(length.to_bytes(8, "big"))
+    header.extend(mask)
+    sock.sendall(header + bytes(b ^ mask[i % 4] for i, b in enumerate(data)))
+
+
+def ws_recv(sock, leftover):
+    buf = bytearray(leftover)
+
+    def need(count):
+        while len(buf) < count:
+            chunk = sock.recv(4096)
+            if not chunk:
+                raise RuntimeError("Chrome DevTools closed the WebSocket")
+            buf.extend(chunk)
+
+    need(2)
+    opcode = buf[0] & 0x0F
+    length = buf[1] & 0x7F
+    index = 2
+    if length == 126:
+        need(4)
+        length = int.from_bytes(buf[2:4], "big")
+        index = 4
+    elif length == 127:
+        need(10)
+        length = int.from_bytes(buf[2:10], "big")
+        index = 10
+    need(index + length)
+    payload = bytes(buf[index:index + length])
+    rest = bytes(buf[index + length:])
+    if opcode == 0x8:
+        raise RuntimeError("Chrome DevTools closed the WebSocket")
+    if opcode == 0x9:
+        return ws_recv(sock, rest)
+    return payload.decode(), rest
+
+
+def chrome_state(chrome, url, user_agent, color_scheme):
+    port = 9300 + (os.getpid() % 200)
+    profile = tempfile.mkdtemp(prefix="chrome-download-visual-")
+    proc = subprocess.Popen(
+        [chrome, "--headless=new", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage",
+         "--remote-allow-origins=*", f"--remote-debugging-port={port}", f"--user-data-dir={profile}",
+         "about:blank"],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    try:
+        version = None
+        for _ in range(50):
+            try:
+                version = json.loads(urlopen(f"http://127.0.0.1:{port}/json/version", timeout=1).read())
+                break
+            except OSError:
+                time.sleep(0.1)
+        if not version:
+            raise RuntimeError("Chrome did not start")
+        pages = json.loads(urlopen(f"http://127.0.0.1:{port}/json/list", timeout=2).read())
+        target = next(page for page in pages if page.get("type") == "page")
+        sock, leftover = ws_connect(target["webSocketDebuggerUrl"])
+        next_id = 0
+
+        def send(method, params=None):
+            nonlocal next_id, leftover
+            next_id += 1
+            ws_send(sock, json.dumps({"id": next_id, "method": method, "params": params or {}}))
+            while True:
+                raw, leftover = ws_recv(sock, leftover)
+                message = json.loads(raw)
+                if message.get("id") == next_id:
+                    if "error" in message:
+                        raise RuntimeError(message["error"])
+                    return message.get("result", {})
+
+        send("Page.enable")
+        send("Network.enable")
+        send("Emulation.setUserAgentOverride", {"userAgent": user_agent})
+        send("Emulation.setEmulatedMedia", {"features": [{"name": "prefers-color-scheme", "value": color_scheme}]})
+        send("Network.setBlockedURLs", {"urls": ["*apps.apple.com*", "*play.google.com*"]})
+        send("Page.navigate", {"url": url})
+        time.sleep(0.8)
+        result = send("Runtime.evaluate", {"returnByValue": True, "expression": """({
+          cls: document.documentElement.className,
+          bg: getComputedStyle(document.body).backgroundColor,
+          handoff: getComputedStyle(document.querySelector('.handoff')).display,
+          choose: getComputedStyle(document.querySelector('.choose')).display,
+          soon: getComputedStyle(document.querySelector('.soon-only')).display,
+          qr: !!document.querySelector('#download-qr svg'),
+          opening: document.querySelector('.opening-ios') && document.querySelector('.opening-ios').textContent
+        })"""})
+        sock.close()
+        return result["result"]["value"]
+    finally:
+        proc.kill()
+        proc.wait(timeout=5)
 
 
 def run_js(expression):
@@ -80,7 +216,8 @@ class DownloadTests(unittest.TestCase):
             self.assertNotIn('class="boot"', html)
 
     def test_download_page_visual_states(self):
-        chrome = next((path for path in ("/usr/bin/google-chrome", "/usr/bin/google-chrome-stable") if Path(path).exists()), None)
+        chrome = next((path for path in ("/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium")
+                       if Path(path).exists()), None)
         if not chrome:
             self.skipTest("Chrome is not installed")
         site = ROOT / "store" / "website"
@@ -89,65 +226,37 @@ class DownloadTests(unittest.TestCase):
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
         try:
-            import time
-            time.sleep(0.3)
-            script = r"""
-const {spawn} = require('child_process');
-const {setTimeout: sleep} = require('timers/promises');
-const chrome = process.argv[1];
-async function dump(ua, scheme) {
-  const port = 9300 + Math.floor(Math.random()*200);
-  const proc = spawn(chrome, ['--headless=new','--disable-gpu','--no-sandbox','--disable-dev-shm-usage',
-    `--remote-debugging-port=${port}`, `--user-data-dir=/tmp/chrome-visual-${port}`, 'about:blank'], {stdio:'ignore'});
-  try {
-    let version;
-    for (let i=0;i<40;i++) {
-      try { version = await fetch(`http://127.0.0.1:${port}/json/version`).then(r=>r.json()); break; }
-      catch { await sleep(100); }
-    }
-    const pages = await fetch(`http://127.0.0.1:${port}/json/list`).then(r=>r.json());
-    const ws = new WebSocket(pages.find(p=>p.type==='page').webSocketDebuggerUrl);
-    await new Promise((res,rej)=>{ws.addEventListener('open',res); ws.addEventListener('error',rej);});
-    let id=0; const pending=new Map();
-    ws.addEventListener('message', ev => { const msg=JSON.parse(ev.data); if(msg.id&&pending.has(msg.id)){pending.get(msg.id)(msg); pending.delete(msg.id);} });
-    const send=(method,params={})=>new Promise(resolve=>{const next=++id; pending.set(next, resolve); ws.send(JSON.stringify({id:next,method,params}));});
-    await send('Page.enable'); await send('Network.enable');
-    await send('Emulation.setUserAgentOverride', {userAgent: ua});
-    await send('Emulation.setEmulatedMedia', {features:[{name:'prefers-color-scheme', value: scheme}]});
-    await send('Network.setBlockedURLs', {urls:['*apps.apple.com*','*play.google.com*']});
-    await send('Page.navigate', {url:'http://127.0.0.1:8766/en/download/'});
-    await sleep(800);
-    const result = await send('Runtime.evaluate', {expression: `({
-      cls: document.documentElement.className,
-      bg: getComputedStyle(document.body).backgroundColor,
-      handoff: getComputedStyle(document.querySelector('.handoff')).display,
-      choose: getComputedStyle(document.querySelector('.choose')).display,
-      soon: getComputedStyle(document.querySelector('.soon-only')).display,
-      qr: !!document.querySelector('#download-qr svg'),
-      opening: document.querySelector('.opening-ios') && document.querySelector('.opening-ios').textContent
-    })`, returnByValue: true});
-    ws.close();
-    return result.result.result.value;
-  } finally { proc.kill('SIGKILL'); }
-}
-(async () => {
-  const desktop = await dump('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36', 'light');
-  const iphone = await dump('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1', 'dark');
-  const android = await dump('Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36', 'dark');
-  process.stdout.write(JSON.stringify({desktop, iphone, android}));
-})().catch(err => { console.error(err); process.exit(1); });
-"""
-            completed = subprocess.run(["node", "-e", script, chrome], check=True, capture_output=True, text=True)
-            data = json.loads(completed.stdout)
-            self.assertIn("choose-store", data["desktop"]["cls"])
-            self.assertEqual(data["desktop"]["choose"], "grid")
-            self.assertTrue(data["desktop"]["qr"])
-            self.assertEqual(data["desktop"]["bg"], "rgb(246, 246, 247)")
-            self.assertIn("redirecting-ios", data["iphone"]["cls"])
-            self.assertEqual(data["iphone"]["handoff"], "flex")
-            self.assertEqual(data["iphone"]["opening"], "Opening App Store…")
-            self.assertIn("android-soon", data["android"]["cls"])
-            self.assertEqual(data["android"]["soon"], "block")
+            url = "http://127.0.0.1:8766/en/download/"
+            for _ in range(30):
+                try:
+                    urlopen(url, timeout=1).read(20)
+                    break
+                except OSError:
+                    time.sleep(0.1)
+            desktop = chrome_state(
+                chrome, url,
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+                "light",
+            )
+            iphone = chrome_state(
+                chrome, url,
+                "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1",
+                "dark",
+            )
+            android = chrome_state(
+                chrome, url,
+                "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36",
+                "dark",
+            )
+            self.assertIn("choose-store", desktop["cls"])
+            self.assertEqual(desktop["choose"], "grid")
+            self.assertTrue(desktop["qr"])
+            self.assertEqual(desktop["bg"], "rgb(246, 246, 247)")
+            self.assertIn("redirecting-ios", iphone["cls"])
+            self.assertEqual(iphone["handoff"], "flex")
+            self.assertEqual(iphone["opening"], "Opening App Store…")
+            self.assertIn("android-soon", android["cls"])
+            self.assertEqual(android["soon"], "block")
         finally:
             server.terminate()
             server.wait(timeout=5)
