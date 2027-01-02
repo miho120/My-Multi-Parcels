@@ -7,7 +7,7 @@ CO UMÍ
 - Připomínky vyzvednutí při příchodu na uložené místo, třeba domů nebo do práce
 - Připomenutí před koncem termínu vyzvednutí
 - Výdejní kód a QR kód vždy po ruce
-- Oznámení o každé změně stavu zásilky
+- Připomínky zásilek čekajících na vyzvednutí a před koncem termínu; stavy se obnovují na pozadí, když to iOS dovolí
 - Odeslané zásilky a vratky vedle příchozích
 - Sledování podle čísla zásilky, když u dopravce nemáte účet
 - Sdílení zásilky s někým dalším - s výdejním kódem i bez něj

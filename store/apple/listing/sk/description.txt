@@ -7,7 +7,7 @@ Sledujte zásielky rôznych dopravcov v jednom zozname. Nájdite kódy na vyzdvi
 - Pripomienky vyzdvihnutia pri príchode na uložené miesto, napríklad domov alebo do práce
 - Pripomienka pred koncom termínu vyzdvihnutia
 - Výdajný kód a QR kód vždy poruke
-- Hlásenie o každej zmene stavu zásielky
+- Pripomienky zásielok čakajúcich na vyzdvihnutie a pred koncom termínu; stavy sa obnovujú na pozadí, keď to iOS dovolí
 - Odoslané zásielky a vratky vedľa prijímaných
 - Sledovanie podľa čísla zásielky, keď u dopravcu nemáte účet
 - Zdieľanie zásielky s niekým ďalším - s výdajným kódom alebo bez neho

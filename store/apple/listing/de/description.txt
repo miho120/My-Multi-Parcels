@@ -7,7 +7,7 @@ FUNKTIONEN
 - Abholerinnerungen bei Ankunft an einem gespeicherten Ort, etwa zu Hause oder im Büro
 - Erinnerung, bevor die Abholfrist abläuft
 - Abholcode und QR-Code immer griffbereit
-- Mitteilung bei jeder Änderung des Sendungsstatus
+- Erinnerungen an Pakete, die auf Abholung warten, und vor Fristende; Status werden im Hintergrund aktualisiert, wenn iOS es zulässt
 - Ausgehende Pakete und Retouren neben den eingehenden
 - Tracking per Sendungsnummer, wenn du kein Konto beim Paketdienst hast
 - Paket mit jemand anderem teilen - mit oder ohne Abholcode

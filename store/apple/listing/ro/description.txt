@@ -7,7 +7,7 @@ CE ȘTIE SĂ FACĂ
 - Mementouri de ridicare la sosirea într-un loc salvat, de exemplu acasă sau la serviciu
 - Reamintire înainte să expire termenul de ridicare
 - Codul de ridicare și codul QR, mereu la îndemână
-- Notificare la fiecare schimbare de status a coletului
+- Mementouri pentru coletele care așteaptă ridicarea și înainte de expirarea termenului; statusurile se actualizează în fundal când iOS permite
 - Coletele trimise și retururile, alături de cele pe care le primiți
 - Urmărire după numărul coletului, când nu aveți cont la transportator
 - Partajarea unui colet cu altcineva - cu sau fără codul de ridicare

@@ -7,7 +7,7 @@ KAJ ZMORE
 - Opomniki za prevzem ob prihodu na shranjeni kraj, na primer domov ali v službo
 - Opomnik pred iztekom roka za prevzem
 - Koda za prevzem in koda QR vedno pri roki
-- Obvestilo ob vsaki spremembi statusa pošiljke
+- Opomniki za pakete, ki čakajo na prevzem, in pred iztekom roka; stanja se osvežijo v ozadju, ko iOS to dovoli
 - Poslani paketi in vračila poleg tistih, ki jih prejemate
 - Sledenje po sledilni številki, kadar pri prevozniku nimate računa
 - Deljenje paketa z drugo osebo - s kodo za prevzem ali brez nje

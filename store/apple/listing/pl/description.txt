@@ -7,7 +7,7 @@ CO POTRAFI
 - Przypomnienie o odbiorze po dotarciu do zapisanego miejsca, na przykład domu lub pracy
 - Przypomnienie przed końcem terminu odbioru
 - Kod odbioru i kod QR zawsze pod ręką
-- Powiadomienie o każdej zmianie statusu przesyłki
+- Przypomnienia o paczkach czekających na odbiór i przed końcem terminu; statusy odświeżają się w tle, gdy iOS na to pozwala
 - Paczki wysłane i zwroty obok odbieranych
 - Śledzenie po numerze przesyłki, gdy nie masz konta u przewoźnika
 - Udostępnianie paczki innej osobie - z kodem odbioru albo bez

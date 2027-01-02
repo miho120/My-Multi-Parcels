@@ -7,7 +7,7 @@ MITÄ SOVELLUS OSAA
 - Noutomuistutukset saapuessasi tallennettuun paikkaan, kuten kotiin tai töihin
 - Muistutus ennen noutoajan päättymistä
 - Noutokoodi ja QR-koodi aina käsillä
-- Ilmoitus jokaisesta tilamuutoksesta
+- Muistutukset noutoa odottavista paketeista ja ennen noutoajan päättymistä; tilat päivittyvät taustalla, kun iOS sen sallii
 - Lähetetyt paketit ja palautukset saapuvien rinnalla
 - Seuranta seurantakoodilla, kun sinulla ei ole tiliä kuljetusyhtiöllä
 - Paketin jakaminen toiselle - noutokoodin kanssa tai ilman

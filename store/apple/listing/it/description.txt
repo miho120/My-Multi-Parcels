@@ -7,7 +7,7 @@ COSA FA
 - Promemoria di ritiro all’arrivo in un luogo salvato, come casa o lavoro
 - Un promemoria prima che scada il termine di ritiro
 - Codice di ritiro e codice QR sempre a portata di mano
-- Una notifica a ogni cambio di stato della spedizione
+- Promemoria per i pacchi in attesa di ritiro e prima della scadenza; gli stati si aggiornano in background quando iOS lo consente
 - Pacchi spediti e resi accanto a quelli in arrivo
 - Tracciamento per numero, quando non hai un account presso il corriere
 - Condivisione di un pacco con un’altra persona - con o senza codice di ritiro

@@ -7,7 +7,7 @@ O QUE FAZ
 - Lembretes de recolha ao chegar a um local guardado, como a sua casa ou o trabalho
 - Lembrete antes de o prazo de recolha terminar
 - Código de recolha e código QR sempre à mão
-- Notificação a cada alteração de estado da encomenda
+- Lembretes de encomendas à espera de recolha e antes de o prazo terminar; os estados atualizam-se em segundo plano quando o iOS o permite
 - Encomendas enviadas e devoluções ao lado das que recebe
 - Seguimento por número, quando não tem conta na transportadora
 - Partilha de uma encomenda com outra pessoa - com ou sem o código de recolha
