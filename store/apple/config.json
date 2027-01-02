@@ -5,5 +5,7 @@
   "app_store_url": "https://apps.apple.com/app/id6844902234",
   "privacy_updated": "2026-12-30",
   "app_store_id": "6844902234",
+  "google_play_package": "pl.homelabs.multiparcels",
+  "google_play_public": false,
   "free": true
 }

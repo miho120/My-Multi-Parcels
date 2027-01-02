@@ -72,6 +72,8 @@ jobs:
           bash -n ci/releases/draft.sh
       - name: Teksty strony w App Store (limity, myślniki, komplet plików)
         run: python3 tools/store.py check
+      - name: Linki sklepów i strona /download
+        run: python3 tools/test_download.py
       - name: Skrypty wysyłki do TestFlight
         run: |
           python3 tools/test_asc.py

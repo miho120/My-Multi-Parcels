@@ -19,7 +19,26 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 .tagline { font-size: clamp(19px, 3.2vw, 24px); color: var(--ink2); max-width: 640px; margin: 0 auto 26px; text-wrap: balance; }
 .store { display: inline-block; background: #f4f4f5; color: #0c0c0d; font-weight: 600; padding: 13px 24px; border-radius: 28px; }
 .store.soon { background: var(--card); color: var(--ink2); border: 1px solid var(--line); }
+.stores { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; margin: 0 0 8px; }
+.badge { display: inline-flex; align-items: center; gap: 10px; min-width: 168px; padding: 8px 14px 8px 12px; border-radius: 8px; background: #000; color: #fff; border: 1px solid #a6a6a6; text-decoration: none; }
+.badge:hover { text-decoration: none; filter: brightness(1.08); }
+.badge svg { flex: none; }
+.badge .kicker { display: block; font-size: 10px; letter-spacing: .2px; line-height: 1.1; opacity: .9; }
+.badge .name { display: block; font-size: 18px; font-weight: 650; letter-spacing: -.2px; line-height: 1.15; }
+html.boot body[data-download-page] main { visibility: hidden; }
+.download { text-align: center; padding: 36px 0 24px; }
+.download .icon { border-radius: 22px; box-shadow: 0 18px 50px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08); }
+.download .app { margin: 18px 0 0; font-weight: 700; color: var(--accent); }
+.download h1 { font-size: clamp(32px, 6vw, 48px); letter-spacing: -1.2px; margin: 12px 0; }
+.download .lead { color: var(--ink2); max-width: 520px; margin: 0 auto 24px; }
+.download .qr { width: min(220px, 70vw); margin: 28px auto 8px; padding: 12px; background: #fff; border-radius: 16px; }
+.download .qr svg { display: block; width: 100%; height: auto; }
+html.android-soon .apple-choice, html.android-soon .qr-block { display: none; }
+html.choose-store .soon-only, html:not(.android-soon):not(.choose-store) .soon-only { display: none; }
+html.android-soon .choose-copy { display: none; }
+noscript .soon-only { display: none; }
 .small { font-size: 14px; color: var(--ink2); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
 .shots { display: flex; gap: 18px; overflow-x: auto; padding: 8px 20px 28px; margin: 0 -20px; scroll-snap-type: x mandatory; }
 .shots figure { margin: 0; flex: none; scroll-snap-align: center; position: relative; }
 .shots figcaption { position: absolute; top: 5px; left: 50%; transform: translateX(-50%); color: #242b68; background: #d2d6ff; font-size: min(13px, 2.8vw); line-height: 1.25; font-weight: 700; padding: 0 7px; border-radius: 6px; }
