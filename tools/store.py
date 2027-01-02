@@ -8,6 +8,7 @@
 Źródłem są pliki store/apple/listing/<język>/ (wzorzec: pl) i store/apple/config.json. Grafiki powstają osobno:
 node store/apple/screenshots/compose.js.
 """
+import hashlib
 import html
 import json
 import os
@@ -325,6 +326,16 @@ def description_html(text):
     return "\n".join(parts)
 
 
+def asset_href(depth, name):
+    """Adres pliku z odciskiem treści, żeby CDN nie podawał starego CSS albo JS po wdrożeniu."""
+    path = os.path.join(SITE, "assets", name)
+    try:
+        digest = hashlib.sha256(open(path, "rb").read()).hexdigest()[:12]
+    except OSError:
+        return f"{depth}assets/{name}"
+    return f"{depth}assets/{name}?v={digest}"
+
+
 def base_url(settings):
     return settings.get("site_url", "").rstrip("/")
 
@@ -470,7 +481,7 @@ def layout(lang, page, title, description, body, site, settings, built, shots_fr
 <meta name="twitter:card" content="summary_large_image">
 {banner}<link rel="icon" href="{depth}assets/icon.png">
 <link rel="apple-touch-icon" href="{depth}assets/icon.png">
-<link rel="stylesheet" href="{depth}assets/style.css">
+<link rel="stylesheet" href="{asset_href(depth, 'style.css')}">
 {extra_head}</head>
 <body{body_attrs}>
 <header class="top"><a class="brand" href="{home}"><img src="{depth}assets/icon.png" alt="" width="36" height="36">{APP_NAME}</a>
@@ -571,6 +582,7 @@ body[data-download-page]{margin:0;background:#f6f6f7;color:#1a1b1e;font:17px/1.5
 .handoff,.soon-only{display:none}
 html.redirecting .top,html.redirecting footer,html.redirecting .choose,html.redirecting .soon-only{display:none}
 html.redirecting .handoff{display:flex;min-height:100dvh;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+html.redirecting-android .opening-ios,html.redirecting-ios .opening-android,html.redirecting-android .continue-ios,html.redirecting-ios .continue-android{display:none}
 html.android-soon .choose,html.android-soon .handoff{display:none}
 html.android-soon .soon-only{display:block}
 .handoff .icon,.soon-panel .icon,.choose-copy .icon{border-radius:22px}
@@ -604,9 +616,9 @@ def site_config_script(settings, built, depth):
     }
     return (f"<script>window.MULTIPARCELS_SITE = {json.dumps(payload, ensure_ascii=False)};</script>\n"
             f"{DOWNLOAD_BOOT}"
-            f'<script src="{depth}assets/qrcode-generator.js"></script>\n'
-            f'<script src="{depth}assets/qr.js"></script>\n'
-            f'<script src="{depth}assets/download.js"></script>\n')
+            f'<script src="{asset_href(depth, "qrcode-generator.js")}"></script>\n'
+            f'<script src="{asset_href(depth, "qr.js")}"></script>\n'
+            f'<script src="{asset_href(depth, "download.js")}"></script>\n')
 
 
 def download_body(lang, site, settings, depth, shots_from):
