@@ -13,13 +13,13 @@
     "store": "Laden im App Store",
     "soon": "Bald im App Store",
     "play": "Bei Google Play laden",
-    "play_soon": "Android folgt bald",
+    "play_soon": "Android: demnächst",
     "download_title": "Multi Parcels - App laden",
     "download_heading": "Multi Parcels laden",
-    "download_lead": "Wähle den Store für dein Telefon oder Tablet.",
-    "download_scan": "Mit dem Telefon scannen",
-    "android_soon": "Die Android-Version folgt bald",
-    "android_soon_lead": "Multi Parcels für Android ist noch im Test. Sobald die App bei Google Play ist, öffnet diese Seite den Store automatisch.",
+    "download_lead": "Sendungen von InPost, DPD, DHL und anderen in einer Liste. Abholcodes immer griffbereit.",
+    "download_scan": "Mit der Handykamera scannen und laden",
+    "android_soon": "Android demnächst",
+    "android_soon_lead": "Die Android-Version ist im Test und erscheint bald bei Google Play.",
     "languages": "Sprachen",
     "home": "Startseite",
     "independent": "Unabhängige App. Sie ist mit keinem Paketdienst verbunden. Die Firmennamen gehören ihren jeweiligen Inhabern.",
@@ -29,14 +29,15 @@
     "download_opening_play": "Google Play wird geöffnet…",
     "download_continue_store": "Weiter zum App Store",
     "download_continue_play": "Weiter zu Google Play",
-    "download_privacy": "Paketdaten bleiben auf dem Telefon.",
-    "download_trust": "Keine Werbung und kein Server des Entwicklers."
+    "download_privacy": "Läuft lokal: Paketdaten bleiben auf deinem Telefon.",
+    "download_price": "Kostenlos. Pro ist optional.",
+    "download_iphone": "Du hast ein iPhone?"
   },
   "privacy": [
     {
       "h": "Kurz gesagt",
       "p": [
-        "Die App hat keinen eigenen Server und keine Werbung. Der Entwickler hat keinen Zugriff auf deine Pakete. Apple wickelt Zahlungen ab. Die App prüft den Pro-Zugang auf deinem Gerät mit StoreKit."
+        "Die App hat keinen eigenen Server. Der Entwickler hat keinen Zugriff auf deine Pakete. Apple wickelt Zahlungen ab. Die App prüft den Pro-Zugang auf deinem Gerät mit StoreKit."
       ]
     },
     {

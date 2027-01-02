@@ -13,13 +13,13 @@
     "store": "Hent i App Store",
     "soon": "Snart i App Store",
     "play": "Hent den på Google Play",
-    "play_soon": "Android kommer snart",
+    "play_soon": "Android: snart",
     "download_title": "Multi Parcels - hent appen",
     "download_heading": "Hent Multi Parcels",
-    "download_lead": "Vælg butikken til din telefon eller tablet.",
-    "download_scan": "Scan med telefonen",
-    "android_soon": "Android-versionen kommer snart",
-    "android_soon_lead": "Multi Parcels til Android er stadig i test. Når appen er på Google Play, åbner siden butikken automatisk.",
+    "download_lead": "Pakker fra InPost, DPD, DHL og andre på én liste. Afhentningskoder altid ved hånden.",
+    "download_scan": "Scan med telefonens kamera for at hente",
+    "android_soon": "Android snart",
+    "android_soon_lead": "Androidversionen er i test og kommer snart på Google Play.",
     "languages": "Sprog",
     "home": "Forside",
     "independent": "Uafhængig app. Ikke tilknyttet nogen transportør. Firmanavnene tilhører deres ejere.",
@@ -29,14 +29,15 @@
     "download_opening_play": "Åbner Google Play…",
     "download_continue_store": "Fortsæt til App Store",
     "download_continue_play": "Fortsæt til Google Play",
-    "download_privacy": "Pakkedata bliver på telefonen.",
-    "download_trust": "Ingen reklamer og ingen server hos udvikleren."
+    "download_privacy": "Kører lokalt: pakkedata bliver på din telefon.",
+    "download_price": "Gratis. Pro er valgfrit.",
+    "download_iphone": "Har du en iPhone?"
   },
   "privacy": [
     {
       "h": "Kort fortalt",
       "p": [
-        "Appen har ingen egen server eller reklamer. Udvikleren har ikke adgang til dine pakker. Apple håndterer betalinger, og appen tjekker adgang til Pro på enheden via StoreKit."
+        "Appen har ingen egen server. Udvikleren har ikke adgang til dine pakker. Apple håndterer betalinger, og appen tjekker adgang til Pro på enheden via StoreKit."
       ]
     },
     {

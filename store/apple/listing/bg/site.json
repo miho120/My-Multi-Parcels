@@ -13,13 +13,13 @@
     "store": "Изтеглете от App Store",
     "soon": "Скоро в App Store",
     "play": "Изтеглете от Google Play",
-    "play_soon": "Android скоро",
+    "play_soon": "Android: скоро",
     "download_title": "Multi Parcels - изтеглете приложението",
     "download_heading": "Изтеглете Multi Parcels",
-    "download_lead": "Изберете магазина за телефона или таблета си.",
-    "download_scan": "Сканирайте с телефона",
-    "android_soon": "Версията за Android ще е скоро",
-    "android_soon_lead": "Multi Parcels за Android още се тества. Когато приложението е в Google Play, страницата ще отвори магазина автоматично.",
+    "download_lead": "Пратките от InPost, DPD, DHL и други в един списък. Кодовете за получаване винаги под ръка.",
+    "download_scan": "Сканирайте с камерата на телефона, за да изтеглите",
+    "android_soon": "Android скоро",
+    "android_soon_lead": "Версията за Android е в тест и скоро ще бъде в Google Play.",
     "languages": "Езици",
     "home": "Начална страница",
     "independent": "Независимо приложение. Не е обвързано с нито един превозвач. Имената на фирмите принадлежат на собствениците им.",
@@ -29,14 +29,15 @@
     "download_opening_play": "Отваряне на Google Play…",
     "download_continue_store": "Към App Store",
     "download_continue_play": "Към Google Play",
-    "download_privacy": "Данните за пратките остават в телефона.",
-    "download_trust": "Без реклами и без сървър на разработчика."
+    "download_privacy": "Работи локално: данните за пратките остават във вашия телефон.",
+    "download_price": "Безплатно. Pro е по избор.",
+    "download_iphone": "Имате iPhone?"
   },
   "privacy": [
     {
       "h": "Накратко",
       "p": [
-        "Приложението няма собствен сървър или реклами. Разработчикът няма достъп до пратките ви. Apple обработва плащанията, а приложението проверява достъпа до Pro на устройството чрез StoreKit."
+        "Приложението няма собствен сървър. Разработчикът няма достъп до пратките ви. Apple обработва плащанията, а приложението проверява достъпа до Pro на устройството чрез StoreKit."
       ]
     },
     {

@@ -13,13 +13,13 @@
     "store": "Lejupielādēt no App Store",
     "soon": "Drīzumā App Store veikalā",
     "play": "Lejupielādēt no Google Play",
-    "play_soon": "Android drīzumā",
+    "play_soon": "Android: drīzumā",
     "download_title": "Multi Parcels - lejupielādēt lietotni",
     "download_heading": "Lejupielādēt Multi Parcels",
-    "download_lead": "Izvēlieties veikalu tālrunim vai planšetdatoram.",
-    "download_scan": "Skenējiet ar tālruni",
-    "android_soon": "Android versija būs drīzumā",
-    "android_soon_lead": "Multi Parcels Android ierīcēm vēl tiek testēta. Kad lietotne būs Google Play, šī lapa automātiski atvērs veikalu.",
+    "download_lead": "InPost, DPD, DHL un citu sūtījumi vienā sarakstā. Saņemšanas kodi vienmēr pa rokai.",
+    "download_scan": "Skenējiet ar tālruņa kameru, lai lejupielādētu",
+    "android_soon": "Android drīzumā",
+    "android_soon_lead": "Android versija tiek testēta un drīzumā būs Google Play.",
     "languages": "Valodas",
     "home": "Sākumlapa",
     "independent": "Neatkarīga lietotne. Nav saistīta ne ar vienu pārvadātāju. Uzņēmumu nosaukumi pieder to īpašniekiem.",
@@ -29,14 +29,15 @@
     "download_opening_play": "Atver Google Play…",
     "download_continue_store": "Turpināt uz App Store",
     "download_continue_play": "Turpināt uz Google Play",
-    "download_privacy": "Sūtījumu dati paliek tālrunī.",
-    "download_trust": "Bez reklāmām un bez izstrādātāja servera."
+    "download_privacy": "Darbojas lokāli: sūtījumu dati paliek jūsu tālrunī.",
+    "download_price": "Bezmaksas. Pro ir neobligāts.",
+    "download_iphone": "Jums ir iPhone?"
   },
   "privacy": [
     {
       "h": "Īsumā",
       "p": [
-        "Lietotnei nav sava servera vai reklāmu. Izstrādātājs nevar piekļūt jūsu pakām. Apple apstrādā maksājumus, un lietotne pārbauda Pro piekļuvi ierīcē, izmantojot StoreKit."
+        "Lietotnei nav sava servera. Izstrādātājs nevar piekļūt jūsu pakām. Apple apstrādā maksājumus, un lietotne pārbauda Pro piekļuvi ierīcē, izmantojot StoreKit."
       ]
     },
     {

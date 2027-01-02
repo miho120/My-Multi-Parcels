@@ -4,7 +4,7 @@ Ultimo aggiornamento 2026-12-30
 
 ## In breve
 
-L’app non ha server propri né pubblicità. Lo sviluppatore non ha accesso ai tuoi pacchi. Apple gestisce i pagamenti e l’app verifica l’accesso a Pro sul dispositivo tramite StoreKit.
+L’app non ha un server proprio. Lo sviluppatore non ha accesso ai tuoi pacchi. Apple gestisce i pagamenti e l’app verifica l’accesso a Pro sul dispositivo tramite StoreKit.
 
 ## Cosa resta sul telefono
 

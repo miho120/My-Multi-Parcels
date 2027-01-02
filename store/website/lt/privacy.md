@@ -4,7 +4,7 @@ Paskutinis pakeitimas 2026-12-30
 
 ## Trumpai
 
-Programėlė neturi savo serverio ar reklamų. Kūrėjas neturi prieigos prie jūsų siuntų. Mokėjimus apdoroja Apple, o prieigą prie Pro programėlė tikrina įrenginyje per StoreKit.
+Programėlė neturi savo serverio. Kūrėjas neturi prieigos prie jūsų siuntų. Mokėjimus apdoroja Apple, o prieigą prie Pro programėlė tikrina įrenginyje per StoreKit.
 
 ## Kas lieka telefone
 

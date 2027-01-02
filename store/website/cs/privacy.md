@@ -4,7 +4,7 @@ Poslední změna 2026-12-30
 
 ## Ve zkratce
 
-Aplikace nemá vlastní server ani reklamy. Vývojář nemá k vašim zásilkám přístup. Platby zpracovává Apple a aplikace ověřuje přístup k Pro v zařízení přes StoreKit.
+Aplikace nemá vlastní server. Vývojář nemá k vašim zásilkám přístup. Platby zpracovává Apple a aplikace ověřuje přístup k Pro v zařízení přes StoreKit.
 
 ## Co zůstává v telefonu
 

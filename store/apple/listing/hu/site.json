@@ -13,13 +13,13 @@
     "store": "Letölthető az App Store-ból",
     "soon": "Hamarosan az App Store-ban",
     "play": "Letöltés a Google Playről",
-    "play_soon": "Android hamarosan",
+    "play_soon": "Android: hamarosan",
     "download_title": "Multi Parcels - az app letöltése",
     "download_heading": "Multi Parcels letöltése",
-    "download_lead": "Válaszd ki a boltot a telefonodhoz vagy tabletedhez.",
-    "download_scan": "Olvasd be a telefonnal",
-    "android_soon": "Az Android-verzió hamarosan érkezik",
-    "android_soon_lead": "A Multi Parcels Androidra még tesztelés alatt áll. Ha az app megjelenik a Google Playen, ez az oldal automatikusan megnyitja a boltot.",
+    "download_lead": "Az InPost, a DPD, a DHL és mások csomagjai egy listában. Az átvételi kódok mindig kéznél.",
+    "download_scan": "Olvasd be a telefon kamerájával a letöltéshez",
+    "android_soon": "Android hamarosan",
+    "android_soon_lead": "Az Android-verzió tesztelés alatt áll, és hamarosan megjelenik a Google Playen.",
     "languages": "Nyelvek",
     "home": "Főoldal",
     "independent": "Független app. Egyetlen futárcéggel sem áll kapcsolatban. A cégnevek a tulajdonosaikat illetik.",
@@ -29,14 +29,15 @@
     "download_opening_play": "Google Play megnyitása…",
     "download_continue_store": "Tovább az App Store-ba",
     "download_continue_play": "Tovább a Google Playre",
-    "download_privacy": "A csomagadatokat a telefon tárolja.",
-    "download_trust": "Nincs reklám és nincs fejlesztői szerver."
+    "download_privacy": "Helyben működik: a csomagadatokat a telefonod tárolja.",
+    "download_price": "Ingyenes. A Pro opcionális.",
+    "download_iphone": "Van iPhone-od?"
   },
   "privacy": [
     {
       "h": "Röviden",
       "p": [
-        "Az alkalmazásnak nincs saját szervere és nem tartalmaz reklámot. A fejlesztő nem fér hozzá a csomagjaihoz. A fizetést az Apple kezeli, a Pro-hozzáférést az alkalmazás az eszközön ellenőrzi a StoreKit segítségével."
+        "Az alkalmazásnak nincs saját szervere. A fejlesztő nem fér hozzá a csomagjaihoz. A fizetést az Apple kezeli, a Pro-hozzáférést az alkalmazás az eszközön ellenőrzi a StoreKit segítségével."
       ]
     },
     {

@@ -4,7 +4,7 @@ Ostatnia zmiana 2026-12-30
 
 ## W skrócie
 
-Aplikacja nie ma własnego serwera ani reklam. Twórca nie ma dostępu do Twoich paczek. Apple obsługuje płatności, a aplikacja sprawdza dostęp do Pro na urządzeniu przez StoreKit.
+Aplikacja nie ma własnego serwera. Twórca nie ma dostępu do Twoich paczek. Apple obsługuje płatności, a aplikacja sprawdza dostęp do Pro na urządzeniu przez StoreKit.
 
 ## Co zostaje na telefonie
 

@@ -13,13 +13,13 @@
     "store": "Завантажити з App Store",
     "soon": "Незабаром в App Store",
     "play": "Завантажити в Google Play",
-    "play_soon": "Android незабаром",
+    "play_soon": "Android: незабаром",
     "download_title": "Multi Parcels - завантажити застосунок",
     "download_heading": "Завантажити Multi Parcels",
-    "download_lead": "Виберіть магазин для свого телефона або планшета.",
-    "download_scan": "Відскануйте телефоном",
-    "android_soon": "Версія для Android з’явиться незабаром",
-    "android_soon_lead": "Multi Parcels для Android ще тестується. Коли застосунок з’явиться в Google Play, ця сторінка відкриє магазин автоматично.",
+    "download_lead": "Усі відправлення InPost, DPD, DHL та інших перевізників в одному списку. Коди отримання завжди під рукою.",
+    "download_scan": "Відскануйте камерою телефона, щоб завантажити",
+    "android_soon": "Android незабаром",
+    "android_soon_lead": "Версія для Android ще тестується і незабаром з’явиться в Google Play.",
     "languages": "Мови",
     "home": "Головна",
     "independent": "Незалежний застосунок. Не повʼязаний із жодним перевізником. Назви компаній належать їхнім власникам.",
@@ -29,14 +29,15 @@
     "download_opening_play": "Відкриваємо Google Play…",
     "download_continue_store": "Перейти в App Store",
     "download_continue_play": "Перейти в Google Play",
-    "download_privacy": "Дані про посилки лишаються в телефоні.",
-    "download_trust": "Без реклами і без сервера розробника."
+    "download_privacy": "Працює локально: дані про посилки лишаються у вашому телефоні.",
+    "download_price": "Безкоштовно. Pro за бажанням.",
+    "download_iphone": "Маєте iPhone?"
   },
   "privacy": [
     {
       "h": "Коротко",
       "p": [
-        "Застосунок не має власного сервера чи реклами. Розробник не має доступу до ваших посилок. Платежі обробляє Apple, а доступ до Pro застосунок перевіряє на пристрої через StoreKit."
+        "Застосунок не має власного сервера. Розробник не має доступу до ваших посилок. Платежі обробляє Apple, а доступ до Pro застосунок перевіряє на пристрої через StoreKit."
       ]
     },
     {

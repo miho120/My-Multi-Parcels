@@ -4,7 +4,7 @@ Zadnja izmjena 2026-12-30
 
 ## Ukratko
 
-Aplikacija nema vlastiti poslužitelj ni oglase. Razvojni programer nema pristup vašim paketima. Apple obrađuje plaćanja, a aplikacija provjerava pristup verziji Pro na uređaju putem sustava StoreKit.
+Aplikacija nema vlastiti poslužitelj. Razvojni programer nema pristup vašim paketima. Apple obrađuje plaćanja, a aplikacija provjerava pristup verziji Pro na uređaju putem sustava StoreKit.
 
 ## Što ostaje na telefonu
 

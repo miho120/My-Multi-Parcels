@@ -13,13 +13,13 @@
     "store": "Download in de App Store",
     "soon": "Binnenkort in de App Store",
     "play": "Ontdek het op Google Play",
-    "play_soon": "Android binnenkort",
+    "play_soon": "Android: binnenkort",
     "download_title": "Multi Parcels - download de app",
     "download_heading": "Download Multi Parcels",
-    "download_lead": "Kies de store voor je telefoon of tablet.",
-    "download_scan": "Scan met je telefoon",
-    "android_soon": "De Android-versie komt binnenkort",
-    "android_soon_lead": "Multi Parcels voor Android is nog in test. Als de app in Google Play staat, opent deze pagina de store automatisch.",
+    "download_lead": "Pakketten van InPost, DPD, DHL en andere in één lijst. Afhaalcodes altijd bij de hand.",
+    "download_scan": "Scan met de camera van je telefoon om te downloaden",
+    "android_soon": "Android binnenkort",
+    "android_soon_lead": "De Android-versie is in test en verschijnt binnenkort in Google Play.",
     "languages": "Talen",
     "home": "Startpagina",
     "independent": "Onafhankelijke app. Niet gelieerd aan een vervoerder. Bedrijfsnamen zijn van hun eigenaren.",
@@ -29,14 +29,15 @@
     "download_opening_play": "Google Play wordt geopend…",
     "download_continue_store": "Ga verder naar de App Store",
     "download_continue_play": "Ga verder naar Google Play",
-    "download_privacy": "Pakketgegevens blijven op je telefoon.",
-    "download_trust": "Geen advertenties en geen server van de maker."
+    "download_privacy": "Werkt lokaal: pakketgegevens blijven op je telefoon.",
+    "download_price": "Gratis. Pro is optioneel.",
+    "download_iphone": "Heb je een iPhone?"
   },
   "privacy": [
     {
       "h": "In het kort",
       "p": [
-        "De app heeft geen eigen server of advertenties. De ontwikkelaar heeft geen toegang tot je pakketten. Apple verwerkt betalingen en de app controleert je Pro-toegang op je apparaat via StoreKit."
+        "De app heeft geen eigen server. De ontwikkelaar heeft geen toegang tot je pakketten. Apple verwerkt betalingen en de app controleert je Pro-toegang op je apparaat via StoreKit."
       ]
     },
     {

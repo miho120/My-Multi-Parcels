@@ -13,13 +13,13 @@
     "store": "Télécharger dans l’App Store",
     "soon": "Bientôt dans l’App Store",
     "play": "Disponible sur Google Play",
-    "play_soon": "Android bientôt",
+    "play_soon": "Android : bientôt",
     "download_title": "Multi Parcels - télécharger l’app",
     "download_heading": "Télécharger Multi Parcels",
-    "download_lead": "Choisissez la boutique pour votre téléphone ou votre tablette.",
-    "download_scan": "Scannez avec votre téléphone",
-    "android_soon": "La version Android arrive bientôt",
-    "android_soon_lead": "Multi Parcels pour Android est encore en test. Quand l’app sera sur Google Play, cette page ouvrira la boutique automatiquement.",
+    "download_lead": "Les colis InPost, DPD, DHL et d’autres transporteurs dans une seule liste. Les codes de retrait toujours sous la main.",
+    "download_scan": "Scannez avec l’appareil photo du téléphone pour télécharger",
+    "android_soon": "Android bientôt",
+    "android_soon_lead": "La version Android est en test et sera bientôt sur Google Play.",
     "languages": "Langues",
     "home": "Accueil",
     "independent": "App indépendante. Elle n’est affiliée à aucun transporteur. Les noms des sociétés appartiennent à leurs propriétaires.",
@@ -29,14 +29,15 @@
     "download_opening_play": "Ouverture de Google Play…",
     "download_continue_store": "Continuer vers l’App Store",
     "download_continue_play": "Continuer vers Google Play",
-    "download_privacy": "Les données des colis restent sur le téléphone.",
-    "download_trust": "Pas de pub et pas de serveur du développeur."
+    "download_privacy": "Fonctionne en local : les données des colis restent sur votre téléphone.",
+    "download_price": "Gratuit. Pro est facultatif.",
+    "download_iphone": "Vous avez un iPhone ?"
   },
   "privacy": [
     {
       "h": "En bref",
       "p": [
-        "L’app n’a ni serveur propre ni publicité. Le développeur n’a pas accès à vos colis. Apple gère les paiements et l’app vérifie l’accès à Pro sur votre appareil avec StoreKit."
+        "L’app n’a pas de serveur propre. Le développeur n’a pas accès à vos colis. Apple gère les paiements et l’app vérifie l’accès à Pro sur votre appareil avec StoreKit."
       ]
     },
     {

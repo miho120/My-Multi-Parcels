@@ -13,13 +13,13 @@
     "store": "Prenesite iz trgovine App Store",
     "soon": "Kmalu v trgovini App Store",
     "play": "Prenesite v Google Play",
-    "play_soon": "Android kmalu",
+    "play_soon": "Android: kmalu",
     "download_title": "Multi Parcels - prenesite aplikacijo",
     "download_heading": "Prenesite Multi Parcels",
-    "download_lead": "Izberite trgovino za telefon ali tablični računalnik.",
-    "download_scan": "Skenirajte s telefonom",
-    "android_soon": "Različica za Android bo kmalu",
-    "android_soon_lead": "Multi Parcels za Android je še v preizkusu. Ko bo aplikacija v Google Play, bo ta stran samodejno odprla trgovino.",
+    "download_lead": "Paketi InPost, DPD, DHL in drugih na enem seznamu. Kode za prevzem vedno pri roki.",
+    "download_scan": "Skenirajte s kamero telefona za prenos",
+    "android_soon": "Android kmalu",
+    "android_soon_lead": "Različica za Android je v preizkušanju in bo kmalu v trgovini Google Play.",
     "languages": "Jeziki",
     "home": "Domača stran",
     "independent": "Neodvisna aplikacija. Ni povezana z nobenim prevoznikom. Imena podjetij pripadajo njihovim lastnikom.",
@@ -29,14 +29,15 @@
     "download_opening_play": "Odpiranje Google Play…",
     "download_continue_store": "Nadaljuj v App Store",
     "download_continue_play": "Nadaljuj v Google Play",
-    "download_privacy": "Podatki o paketih ostanejo v telefonu.",
-    "download_trust": "Brez oglasov in brez strežnika razvijalca."
+    "download_privacy": "Deluje lokalno: podatki o paketih ostanejo v vašem telefonu.",
+    "download_price": "Brezplačno. Pro je izbiren.",
+    "download_iphone": "Imate iPhone?"
   },
   "privacy": [
     {
       "h": "Na kratko",
       "p": [
-        "Aplikacija nima lastnega strežnika ali oglasov. Razvijalec nima dostopa do vaših paketov. Apple obdeluje plačila, aplikacija pa preverja dostop do Pro v napravi prek StoreKit."
+        "Aplikacija nima lastnega strežnika. Razvijalec nima dostopa do vaših paketov. Apple obdeluje plačila, aplikacija pa preverja dostop do Pro v napravi prek StoreKit."
       ]
     },
     {

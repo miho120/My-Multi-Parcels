@@ -4,7 +4,7 @@ Laatst gewijzigd 2026-12-30
 
 ## In het kort
 
-De app heeft geen eigen server of advertenties. De ontwikkelaar heeft geen toegang tot je pakketten. Apple verwerkt betalingen en de app controleert je Pro-toegang op je apparaat via StoreKit.
+De app heeft geen eigen server. De ontwikkelaar heeft geen toegang tot je pakketten. Apple verwerkt betalingen en de app controleert je Pro-toegang op je apparaat via StoreKit.
 
 ## Wat op je telefoon blijft
 

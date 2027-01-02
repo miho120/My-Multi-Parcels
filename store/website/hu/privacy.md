@@ -4,7 +4,7 @@ Utolsó módosítás 2026-12-30
 
 ## Röviden
 
-Az alkalmazásnak nincs saját szervere és nem tartalmaz reklámot. A fejlesztő nem fér hozzá a csomagjaihoz. A fizetést az Apple kezeli, a Pro-hozzáférést az alkalmazás az eszközön ellenőrzi a StoreKit segítségével.
+Az alkalmazásnak nincs saját szervere. A fejlesztő nem fér hozzá a csomagjaihoz. A fizetést az Apple kezeli, a Pro-hozzáférést az alkalmazás az eszközön ellenőrzi a StoreKit segítségével.
 
 ## Mi marad a telefonon
 

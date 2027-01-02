@@ -4,7 +4,7 @@
 
 ## En resumen
 
-La app no tiene servidor propio ni anuncios. El desarrollador no tiene acceso a tus paquetes. Apple gestiona los pagos y la app verifica el acceso a Pro en tu dispositivo con StoreKit.
+La app no tiene servidor propio. El desarrollador no tiene acceso a tus paquetes. Apple gestiona los pagos y la app verifica el acceso a Pro en tu dispositivo con StoreKit.
 
 ## Qué se queda en tu teléfono
 

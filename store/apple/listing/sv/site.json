@@ -13,13 +13,13 @@
     "store": "Hämta i App Store",
     "soon": "Snart i App Store",
     "play": "Ladda ned på Google Play",
-    "play_soon": "Android kommer snart",
+    "play_soon": "Android: snart",
     "download_title": "Multi Parcels - hämta appen",
     "download_heading": "Hämta Multi Parcels",
-    "download_lead": "Välj butik för din telefon eller surfplatta.",
-    "download_scan": "Skanna med telefonen",
-    "android_soon": "Android-versionen kommer snart",
-    "android_soon_lead": "Multi Parcels för Android testas fortfarande. När appen finns på Google Play öppnar sidan butiken automatiskt.",
+    "download_lead": "Paket från InPost, DPD, DHL och andra i en lista. Utlämningskoder alltid nära till hands.",
+    "download_scan": "Skanna med telefonens kamera för att ladda ner",
+    "android_soon": "Android snart",
+    "android_soon_lead": "Androidversionen testas och kommer snart till Google Play.",
     "languages": "Språk",
     "home": "Startsida",
     "independent": "Oberoende app. Inte knuten till någon transportör. Företagsnamnen tillhör sina ägare.",
@@ -29,14 +29,15 @@
     "download_opening_play": "Öppnar Google Play…",
     "download_continue_store": "Fortsätt till App Store",
     "download_continue_play": "Fortsätt till Google Play",
-    "download_privacy": "Paketdata stannar i telefonen.",
-    "download_trust": "Ingen reklam och ingen server hos utvecklaren."
+    "download_privacy": "Fungerar lokalt: paketdata stannar i din telefon.",
+    "download_price": "Gratis. Pro är valfritt.",
+    "download_iphone": "Har du en iPhone?"
   },
   "privacy": [
     {
       "h": "Kort sagt",
       "p": [
-        "Appen har ingen egen server eller reklam. Utvecklaren har inte tillgång till dina paket. Apple hanterar betalningar och appen kontrollerar åtkomst till Pro på enheten via StoreKit."
+        "Appen har ingen egen server. Utvecklaren har inte tillgång till dina paket. Apple hanterar betalningar och appen kontrollerar åtkomst till Pro på enheten via StoreKit."
       ]
     },
     {

@@ -13,13 +13,13 @@
     "store": "Scarica su App Store",
     "soon": "Prossimamente su App Store",
     "play": "Disponibile su Google Play",
-    "play_soon": "Android in arrivo",
+    "play_soon": "Android: presto",
     "download_title": "Multi Parcels - scarica l’app",
     "download_heading": "Scarica Multi Parcels",
-    "download_lead": "Scegli lo store per il telefono o il tablet.",
-    "download_scan": "Scansiona con il telefono",
-    "android_soon": "La versione Android arriverà presto",
-    "android_soon_lead": "Multi Parcels per Android è ancora in prova. Quando l’app sarà su Google Play, questa pagina aprirà lo store automaticamente.",
+    "download_lead": "I pacchi di InPost, DPD, DHL e altri in un solo elenco. I codici di ritiro sempre a portata di mano.",
+    "download_scan": "Scansiona con la fotocamera del telefono per scaricare",
+    "android_soon": "Android presto",
+    "android_soon_lead": "La versione Android è in prova e sarà presto su Google Play.",
     "languages": "Lingue",
     "home": "Home",
     "independent": "App indipendente. Non è collegata a nessun corriere. I nomi delle aziende appartengono ai rispettivi proprietari.",
@@ -29,14 +29,15 @@
     "download_opening_play": "Apertura di Google Play…",
     "download_continue_store": "Continua su App Store",
     "download_continue_play": "Continua su Google Play",
-    "download_privacy": "I dati dei pacchi restano sul telefono.",
-    "download_trust": "Niente pubblicità e nessun server dello sviluppatore."
+    "download_privacy": "Funziona in locale: i dati dei pacchi restano sul tuo telefono.",
+    "download_price": "Gratis. Pro è facoltativo.",
+    "download_iphone": "Hai un iPhone?"
   },
   "privacy": [
     {
       "h": "In breve",
       "p": [
-        "L’app non ha server propri né pubblicità. Lo sviluppatore non ha accesso ai tuoi pacchi. Apple gestisce i pagamenti e l’app verifica l’accesso a Pro sul dispositivo tramite StoreKit."
+        "L’app non ha un server proprio. Lo sviluppatore non ha accesso ai tuoi pacchi. Apple gestisce i pagamenti e l’app verifica l’accesso a Pro sul dispositivo tramite StoreKit."
       ]
     },
     {
