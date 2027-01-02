@@ -637,7 +637,7 @@ def test_stored_certificate(work, key_path, ca):
     check(len(apple.made("DELETE", "/v1/certificates")) == 1 and "jednego maila" in stream.getvalue(),
           "stary unieważniony raz, z uprzedzeniem o mailu")
     check(json.loads(store.files[asc.STORE_META])["createdAt"] == "2026-12-09T08:00:00Z", "data utworzenia w zapisie")
-    apple.certificates[new_id]["expirationDate"] = "2027-02-01T00:00:00.000+00:00"
+    apple.certificates[new_id]["expirationDate"] = "2028-02-01T00:00:00.000+00:00"
     apple.calls.clear()
     asc.ensure_certificate(env, new_report()[0], directory, apple, store, now=now)
     check(not apple.made("POST", "/") and not apple.made("DELETE", "/"), "ponad 30 dni ważności: bez wymiany")
