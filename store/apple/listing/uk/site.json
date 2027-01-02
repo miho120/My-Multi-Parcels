@@ -17,14 +17,20 @@
     "download_title": "Multi Parcels - завантажити застосунок",
     "download_heading": "Завантажити Multi Parcels",
     "download_lead": "Виберіть магазин для свого телефона або планшета.",
-    "download_scan": "Відскануйте код, щоб відкрити цю сторінку на телефоні.",
+    "download_scan": "Відскануйте телефоном",
     "android_soon": "Версія для Android з’явиться незабаром",
     "android_soon_lead": "Multi Parcels для Android ще тестується. Коли застосунок з’явиться в Google Play, ця сторінка відкриє магазин автоматично.",
     "languages": "Мови",
     "home": "Головна",
     "independent": "Незалежний застосунок. Не повʼязаний із жодним перевізником. Назви компаній належать їхнім власникам.",
     "requires": "Потрібна iOS 26. iPhone, iPhone Duo та iPad.",
-    "updated": "Остання зміна"
+    "updated": "Остання зміна",
+    "download_opening_store": "Відкриваємо App Store…",
+    "download_opening_play": "Відкриваємо Google Play…",
+    "download_continue_store": "Перейти в App Store",
+    "download_continue_play": "Перейти в Google Play",
+    "download_privacy": "Дані про посилки лишаються в телефоні.",
+    "download_trust": "Без реклами і без сервера розробника."
   },
   "privacy": [
     {

@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multi Parcels - laadi rakendus alla</title>
-<meta name="description" content="Vali pood oma telefonile või tahvelarvutile.">
-<meta name="theme-color" content="#101011">
+<meta name="description" content="Jälgi eri vedajate pakke ühes nimekirjas. Vaata kättesaamiskoode ja saa meeldetuletusi pakiautomaadi või valitud koha läheduses.">
+<meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101011" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://multiparcels.home-labs.pl/et/download/">
 <link rel="alternate" hreflang="pl" href="https://multiparcels.home-labs.pl/pl/download/">
@@ -40,14 +41,36 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Multi Parcels">
 <meta property="og:title" content="Multi Parcels - laadi rakendus alla">
-<meta property="og:description" content="Vali pood oma telefonile või tahvelarvutile.">
+<meta property="og:description" content="Jälgi eri vedajate pakke ühes nimekirjas. Vaata kättesaamiskoode ja saa meeldetuletusi pakiautomaadi või valitud koha läheduses.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6844902234">
 <link rel="icon" href="../../assets/icon.png">
 <link rel="apple-touch-icon" href="../../assets/icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
-<script>document.documentElement.classList.add("boot")</script>
+<style>
+body[data-download-page]{margin:0;background:#f6f6f7;color:#1a1b1e;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){body[data-download-page]{background:#101011;color:#f4f4f5}}
+.handoff,.soon-only{display:none}
+html.redirecting .top,html.redirecting footer,html.redirecting .choose,html.redirecting .soon-only{display:none}
+html.redirecting .handoff{display:flex;min-height:100dvh;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+html.android-soon .choose,html.android-soon .handoff{display:none}
+html.android-soon .soon-only{display:block}
+.handoff .icon,.soon-panel .icon,.choose-copy .icon{border-radius:22px}
+</style>
 <script>window.MULTIPARCELS_SITE = {"googlePlayPublic": false, "appStoreUrl": "https://apps.apple.com/app/id6844902234", "playPackage": "pl.homelabs.multiparcels", "siteUrl": "https://multiparcels.home-labs.pl", "languages": ["pl", "en", "uk", "cs", "sk", "de", "fr", "es", "it", "pt", "nl", "sv", "da", "fi", "el", "hu", "ro", "bg", "hr", "sl", "lt", "lv", "et"], "defaultLanguage": "en"};</script>
+<script>
+(function () {
+  var config = window.MULTIPARCELS_SITE || {};
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && (navigator.maxTouchPoints || 0) > 1);
+  var android = /Android/i.test(ua);
+  var html = document.documentElement;
+  if (ios) html.classList.add("redirecting", "redirecting-ios");
+  else if (android && config.googlePlayPublic) html.classList.add("redirecting", "redirecting-android");
+  else if (android) html.classList.add("android-soon");
+  else html.classList.add("choose-store");
+})();
+</script>
 <script src="../../assets/qrcode-generator.js"></script>
 <script src="../../assets/qr.js"></script>
 <script src="../../assets/download.js"></script>
@@ -57,23 +80,43 @@
 <nav><a href="../privacy.html">Privaatsuspoliitika</a><a href="../support.html">Abi</a></nav></header>
 <main>
 <section class="download">
-<img class="icon" src="../../assets/icon.png" alt="Multi Parcels" width="96" height="96">
+<div class="handoff">
+<img class="icon" src="../../assets/icon.png" alt="" width="88" height="88">
 <p class="app">Multi Parcels</p>
-<div class="choose-copy">
-<h1>Laadi Multi Parcels alla</h1>
-<p class="lead">Vali pood oma telefonile või tahvelarvutile.</p>
+<p class="status opening-ios">Avatakse App Store…</p>
+<p class="status opening-android">Avatakse Google Play…</p>
+<a class="handoff-fallback continue-ios" data-apple-link href="https://apps.apple.com/app/id6844902234">Jätka App Store’i</a>
+<a class="handoff-fallback continue-android" data-play-link href="https://play.google.com/store/apps/details?id=pl.homelabs.multiparcels&amp;hl=et">Jätka Google Playsse</a>
 </div>
 <div class="soon-only">
+<div class="soon-panel">
+<img class="icon" src="../../assets/icon.png" alt="Multi Parcels" width="88" height="88">
+<p class="app">Multi Parcels</p>
 <h1>Androidi versioon tuleb peagi</h1>
 <p class="lead">Multi Parcels Androidile on veel testis. Kui rakendus on Google Plays, avab see leht poe automaatselt.</p>
+<div class="store-row"><a class="store-badge apple" data-apple-link href="https://apps.apple.com/app/id6844902234"><img src="../../assets/badges/et/app-store-black.svg" alt="" width="120" height="40"><span class="visually-hidden">Laadi alla App Store’ist</span></a></div>
+<ul class="trust"><li>Pakiandmed jäävad telefoni.</li><li>Reklaamideta ja ilma arendaja serverita.</li></ul>
 </div>
-<div class="stores apple-choice"><a class="badge apple" data-apple-link href="https://apps.apple.com/app/id6844902234"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16.7 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-.1 2.9-2.3c1.1-1.5 1.5-3 1.5-3.1-.1 0-2.8-1.1-2.8-4.3zM14.8 6.3c.6-.8 1.1-1.9.9-3-1 .1-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.5 2.9-1.4z"/></svg><span><span class="kicker">Download on the</span><span class="name">App Store</span></span><span class="visually-hidden">Laadi alla App Store’ist</span></a><p class="store soon">Android peagi</p></div>
-<div class="qr-block">
+</div>
+<div class="choose">
+<div class="choose-copy">
+<img class="icon" src="../../assets/icon.png" alt="Multi Parcels" width="72" height="72">
+<p class="app">Multi Parcels</p>
+<h1>Laadi Multi Parcels alla</h1>
+<p class="lead">Jälgi eri vedajate pakke ühes nimekirjas. Vaata kättesaamiskoode ja saa meeldetuletusi pakiautomaadi või valitud koha läheduses.</p>
+<div class="store-row"><a class="store-badge apple" data-apple-link href="https://apps.apple.com/app/id6844902234"><img src="../../assets/badges/et/app-store-black.svg" alt="" width="120" height="40"><span class="visually-hidden">Laadi alla App Store’ist</span></a><span class="play-soon">Android peagi</span></div>
+<ul class="trust"><li>Pakiandmed jäävad telefoni.</li><li>Reklaamideta ja ilma arendaja serverita.</li></ul>
+</div>
+<div class="choose-visual">
+<div class="qr-card">
 <div class="qr" id="download-qr"></div>
-<p class="small">Skanni kood, et avada see leht telefonis.</p>
+<p>Skanni telefoniga</p>
+</div>
+<figure class="shot"><img src="../../assets/shots/et/1.webp" alt="Automaatne paki jälgimine paljudelt vedajatelt" width="330" height="717"></figure>
+</div>
 </div>
 <noscript>
-<p>Vali pood oma telefonile või tahvelarvutile.</p>
+<p>Jälgi eri vedajate pakke ühes nimekirjas. Vaata kättesaamiskoode ja saa meeldetuletusi pakiautomaadi või valitud koha läheduses.</p>
 <p><a href="https://apps.apple.com/app/id6844902234">Laadi alla App Store’ist</a></p>
 <p>Androidi versioon tuleb peagi</p>
 </noscript>

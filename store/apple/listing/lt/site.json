@@ -17,14 +17,20 @@
     "download_title": "Multi Parcels - atsisiųsti programėlę",
     "download_heading": "Atsisiųsti Multi Parcels",
     "download_lead": "Pasirinkite parduotuvę telefonui ar planšetei.",
-    "download_scan": "Nuskaitykite kodą, kad atidarytumėte šį puslapį telefone.",
+    "download_scan": "Nuskaitykite telefonu",
     "android_soon": "Android versija bus netrukus",
     "android_soon_lead": "Multi Parcels, skirta Android, dar testuojama. Kai programėlė bus „Google Play“, šis puslapis automatiškai atidarys parduotuvę.",
     "languages": "Kalbos",
     "home": "Pagrindinis puslapis",
     "independent": "Nepriklausoma programa. Nesusijusi su jokiu vežėju. Įmonių pavadinimai priklauso jų savininkams.",
     "requires": "Reikia „iOS 26“. „iPhone“, „iPhone Duo“ ir „iPad“.",
-    "updated": "Paskutinis pakeitimas"
+    "updated": "Paskutinis pakeitimas",
+    "download_opening_store": "Atidaroma App Store…",
+    "download_opening_play": "Atidaroma Google Play…",
+    "download_continue_store": "Tęsti į App Store",
+    "download_continue_play": "Tęsti į Google Play",
+    "download_privacy": "Siuntų duomenys lieka telefone.",
+    "download_trust": "Be reklamų ir be kūrėjo serverio."
   },
   "privacy": [
     {

@@ -17,14 +17,20 @@
     "download_title": "Multi Parcels - stáhnout aplikaci",
     "download_heading": "Stáhnout Multi Parcels",
     "download_lead": "Vyberte obchod pro svůj telefon nebo tablet.",
-    "download_scan": "Naskenujte kód a otevřete tuto stránku v telefonu.",
+    "download_scan": "Naskenujte telefonem",
     "android_soon": "Verze pro Android bude brzy",
     "android_soon_lead": "Multi Parcels pro Android je ještě v testování. Až bude aplikace na Google Play, tato stránka otevře obchod automaticky.",
     "languages": "Jazyky",
     "home": "Úvodní stránka",
     "independent": "Nezávislá aplikace. Není spojena s žádným dopravcem. Názvy firem patří jejich vlastníkům.",
     "requires": "Vyžaduje iOS 26. iPhone, iPhone Duo a iPad.",
-    "updated": "Poslední změna"
+    "updated": "Poslední změna",
+    "download_opening_store": "Otevírá se App Store…",
+    "download_opening_play": "Otevírá se Google Play…",
+    "download_continue_store": "Pokračovat do App Store",
+    "download_continue_play": "Pokračovat na Google Play",
+    "download_privacy": "Údaje o zásilkách zůstávají v telefonu.",
+    "download_trust": "Bez reklam a bez serveru vývojáře."
   },
   "privacy": [
     {

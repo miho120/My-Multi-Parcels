@@ -17,14 +17,20 @@
     "download_title": "Multi Parcels - lejupielādēt lietotni",
     "download_heading": "Lejupielādēt Multi Parcels",
     "download_lead": "Izvēlieties veikalu tālrunim vai planšetdatoram.",
-    "download_scan": "Noskenējiet kodu, lai atvērtu šo lapu tālrunī.",
+    "download_scan": "Skenējiet ar tālruni",
     "android_soon": "Android versija būs drīzumā",
     "android_soon_lead": "Multi Parcels Android ierīcēm vēl tiek testēta. Kad lietotne būs Google Play, šī lapa automātiski atvērs veikalu.",
     "languages": "Valodas",
     "home": "Sākumlapa",
     "independent": "Neatkarīga lietotne. Nav saistīta ne ar vienu pārvadātāju. Uzņēmumu nosaukumi pieder to īpašniekiem.",
     "requires": "Nepieciešama iOS 26. iPhone, iPhone Duo un iPad.",
-    "updated": "Pēdējās izmaiņas"
+    "updated": "Pēdējās izmaiņas",
+    "download_opening_store": "Atver App Store…",
+    "download_opening_play": "Atver Google Play…",
+    "download_continue_store": "Turpināt uz App Store",
+    "download_continue_play": "Turpināt uz Google Play",
+    "download_privacy": "Sūtījumu dati paliek tālrunī.",
+    "download_trust": "Bez reklāmām un bez izstrādātāja servera."
   },
   "privacy": [
     {

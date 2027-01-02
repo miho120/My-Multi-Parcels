@@ -17,14 +17,20 @@
     "download_title": "Multi Parcels - laadi rakendus alla",
     "download_heading": "Laadi Multi Parcels alla",
     "download_lead": "Vali pood oma telefonile või tahvelarvutile.",
-    "download_scan": "Skanni kood, et avada see leht telefonis.",
+    "download_scan": "Skanni telefoniga",
     "android_soon": "Androidi versioon tuleb peagi",
     "android_soon_lead": "Multi Parcels Androidile on veel testis. Kui rakendus on Google Plays, avab see leht poe automaatselt.",
     "languages": "Keeled",
     "home": "Avaleht",
     "independent": "Sõltumatu rakendus. Ei ole seotud ühegi vedajaga. Ettevõtete nimed kuuluvad nende omanikele.",
     "requires": "Vajab iOS 26. iPhone, iPhone Duo ja iPad.",
-    "updated": "Viimati muudetud"
+    "updated": "Viimati muudetud",
+    "download_opening_store": "Avatakse App Store…",
+    "download_opening_play": "Avatakse Google Play…",
+    "download_continue_store": "Jätka App Store’i",
+    "download_continue_play": "Jätka Google Playsse",
+    "download_privacy": "Pakiandmed jäävad telefoni.",
+    "download_trust": "Reklaamideta ja ilma arendaja serverita."
   },
   "privacy": [
     {

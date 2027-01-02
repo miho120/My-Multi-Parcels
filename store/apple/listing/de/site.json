@@ -17,14 +17,20 @@
     "download_title": "Multi Parcels - App laden",
     "download_heading": "Multi Parcels laden",
     "download_lead": "Wähle den Store für dein Telefon oder Tablet.",
-    "download_scan": "Scanne den Code, um diese Seite auf dem Telefon zu öffnen.",
+    "download_scan": "Mit dem Telefon scannen",
     "android_soon": "Die Android-Version folgt bald",
     "android_soon_lead": "Multi Parcels für Android ist noch im Test. Sobald die App bei Google Play ist, öffnet diese Seite den Store automatisch.",
     "languages": "Sprachen",
     "home": "Startseite",
     "independent": "Unabhängige App. Sie ist mit keinem Paketdienst verbunden. Die Firmennamen gehören ihren jeweiligen Inhabern.",
     "requires": "Erfordert iOS 26. iPhone, iPhone Duo und iPad.",
-    "updated": "Zuletzt geändert"
+    "updated": "Zuletzt geändert",
+    "download_opening_store": "App Store wird geöffnet…",
+    "download_opening_play": "Google Play wird geöffnet…",
+    "download_continue_store": "Weiter zum App Store",
+    "download_continue_play": "Weiter zu Google Play",
+    "download_privacy": "Paketdaten bleiben auf dem Telefon.",
+    "download_trust": "Keine Werbung und kein Server des Entwicklers."
   },
   "privacy": [
     {
