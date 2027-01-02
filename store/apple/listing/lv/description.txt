@@ -7,7 +7,7 @@ KO PROT
 - Atgādinājumi par paku saņemšanu, ierodoties saglabātā vietā, piemēram, mājās vai darbā
 - Atgādinājums pirms saņemšanas termiņa beigām
 - Saņemšanas kods un QR kods vienmēr pa rokai
-- Paziņojums par katru sūtījuma statusa maiņu
+- Atgādinājumi par pakām, kas gaida saņemšanu, un pirms termiņa beigām; statusi tiek atsvaidzināti fonā, kad iOS to atļauj
 - Nosūtītās un atgriežamās pakas blakus ienākošajām
 - Sūtījumu izsekošana pēc numura, ja jums nav konta pie pārvadātāja
 - Pakas kopīgošana ar citu cilvēku - ar saņemšanas kodu vai bez tā

@@ -7,7 +7,7 @@ MIT TUD
 - Átvételi emlékeztető mentett helyre, például otthonába vagy munkahelyére érkezéskor
 - Emlékeztető az átvételi határidő lejárta előtt
 - Átvételi kód és QR-kód mindig kéznél
-- Értesítés minden állapotváltozásról
+- Emlékeztetők az átvételre váró csomagokról és a határidő lejárta előtt; az állapotok a háttérben frissülnek, amikor az iOS ezt engedi
 - Kimenő csomagok és visszaküldések a bejövők mellett
 - Követés csomagszám alapján, ha nincs fiókja a futárcégnél
 - Csomag megosztása mással - átvételi kóddal vagy anélkül

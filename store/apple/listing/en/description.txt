@@ -7,7 +7,7 @@ WHAT IT DOES
 - Pickup reminders when you reach a saved place, such as home or work
 - A reminder before the pickup deadline runs out
 - Pickup code and QR code always at hand
-- A notification for every delivery status change
+- Reminders for parcels waiting for pickup and before the deadline; statuses refresh in the background when iOS allows
 - Sent parcels and returns next to the ones you receive
 - Track by tracking number when you have no account with the carrier
 - Share a parcel with someone else - with or without the pickup code

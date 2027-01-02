@@ -7,7 +7,7 @@ DET HÄR KAN APPEN
 - Påminnelser om att hämta paket när du kommer till en sparad plats, som hemmet eller jobbet
 - Påminnelse innan hämttiden går ut
 - Hämtkod och QR-kod alltid nära till hands
-- Notis vid varje statusändring
+- Påminnelser om paket som väntar på att hämtas och innan tiden går ut; status uppdateras i bakgrunden när iOS tillåter det
 - Skickade paket och returer bredvid dem du tar emot
 - Spåra paket med spårningsnummer när du inte har något konto hos transportören
 - Dela ett paket med någon annan - med eller utan hämtkod

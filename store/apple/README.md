@@ -235,9 +235,11 @@ Zakres `texts` zmienia tylko teksty istniejących stron. Żaden z tych kroków n
      paczki, wszystkie ekrany, bez sieci.
    - Bez konta działa też dodawanie paczki po numerze przesyłki (Paczki -> +).
 9. **CarPlay.** Patrz `docs/CARPLAY.md` - widżety działają od razu, pełny ekran CarPlay wymaga zgody Apple.
-10. **Po publikacji.** Wpisz link do sklepu jako `app_store_url` i numer aplikacji jako `app_store_id`
-    w `config.json` i zbuduj stronę ponownie - przycisk „Wkrótce w App Store” zamieni się w link, a Safari
-    na iPhonie pokaże baner aplikacji. Jeśli aplikacja będzie płatna, zmień `free` na `false`.
+10. **Po publikacji.** `app_store_url` i `app_store_id` są już w `config.json`. Po zmianie strony
+    uruchom `python3 tools/store.py site`, zapisz `store/website` i w GitOps przypnij pełny SHA commita
+    z `main` w `apps/home-labs-www/multiparcels/values.yaml`. Przycisk „Pobierz z App Store” prowadzi
+    wtedy do sklepu, a Safari na iPhonie pokazuje baner aplikacji. Jeśli aplikacja będzie płatna,
+    zmień `free` na `false`.
 
 ## Ryzyka, o których trzeba wiedzieć
 

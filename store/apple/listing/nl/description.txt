@@ -7,7 +7,7 @@ WAT DE APP KAN
 - Afhaalherinneringen bij aankomst op een opgeslagen plek, zoals thuis of op het werk
 - Een herinnering voordat de afhaaltermijn verloopt
 - Afhaalcode en QR-code altijd bij de hand
-- Een melding bij elke statuswijziging van je zending
+- Herinneringen voor pakketten die klaarliggen en voordat de termijn afloopt; statussen worden op de achtergrond bijgewerkt wanneer iOS dat toelaat
 - Verzonden pakketten en retouren naast de pakketten die je ontvangt
 - Een pakket volgen met het trackingnummer als je geen account bij de vervoerder hebt
 - Een pakket delen met iemand anders - met of zonder afhaalcode

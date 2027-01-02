@@ -7,7 +7,7 @@ CE QUE FAIT L’APP
 - Rappels de retrait à l’arrivée dans un lieu enregistré, chez vous ou au bureau par exemple
 - Un rappel avant la fin du délai de retrait
 - Code de retrait et code QR toujours sous la main
-- Une notification à chaque changement de statut d’un colis
+- Rappels pour les colis en attente de retrait et avant la fin du délai ; les statuts se mettent à jour en arrière-plan quand iOS le permet
 - Colis envoyés et retours à côté de ceux que vous recevez
 - Pas de compte chez le transporteur ? Le numéro de suivi suffit
 - Partage d’un colis avec quelqu’un d’autre - avec ou sans code de retrait

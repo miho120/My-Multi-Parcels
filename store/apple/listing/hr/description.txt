@@ -7,7 +7,7 @@ Pratite pakete raznih dostavnih službi na jednom popisu. Pogledajte kodove za p
 - Podsjetnici za preuzimanje pri dolasku na spremljeno mjesto, primjerice kući ili na posao
 - Podsjetnik prije isteka roka za preuzimanje
 - Kôd za preuzimanje i QR kôd uvijek pri ruci
-- Obavijest o svakoj promjeni statusa pošiljke
+- Podsjetnici za pakete koji čekaju preuzimanje i prije isteka roka; statusi se osvježavaju u pozadini kad iOS to dopusti
 - Poslani paketi i povrati uz one koje primate
 - Praćenje po broju pošiljke kad nemate račun kod prijevoznika
 - Dijeljenje paketa s drugom osobom - s kodom za preuzimanje ili bez njega

@@ -7,7 +7,7 @@ GALIMYBĖS
 - Priminimai atsiimti siuntas atvykus į išsaugotą vietą, pavyzdžiui, namus ar darbą
 - Priminimas prieš baigiantis atsiėmimo terminui
 - Atsiėmimo kodas ir QR kodas visada po ranka
-- Pranešimas apie kiekvieną siuntos būsenos pokytį
+- Priminimai apie siuntas, laukiančias atsiėmimo, ir prieš baigiantis terminui; būsenos atnaujinamos fone, kai iOS tai leidžia
 - Išsiųstos siuntos ir grąžinimai šalia gaunamų
 - Sekimas pagal siuntos numerį, kai neturite paskyros pas vežėją
 - Siuntos bendrinimas su kitu žmogumi - su atsiėmimo kodu arba be jo

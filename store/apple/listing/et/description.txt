@@ -7,7 +7,7 @@ MIDA RAKENDUS OSKAB
 - Meeldetuletused paki kättesaamiseks salvestatud kohta, näiteks koju või tööle jõudes
 - Meeldetuletus enne hoiuaja lõppu
 - Uksekood ja QR-kood alati käepärast
-- Märguanne iga olekumuutuse kohta
+- Meeldetuletused kättesaamist ootavate pakkide kohta ja enne hoiuaja lõppu; olekud uuenevad taustal, kui iOS seda lubab
 - Saadetud pakid ja tagastused saabuvate kõrval
 - Jälgimine jälgimisnumbri järgi, kui sul vedaja juures kontot pole
 - Paki jagamine kellegi teisega - uksekoodiga või ilma
