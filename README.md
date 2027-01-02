@@ -530,7 +530,7 @@ Widżet działa na tej samej zasadzie: nowe statusy dostaje wtedy, gdy aplikacja
 | [shared/Localization](shared/Localization/) | Tłumaczenia interfejsu używane przez obie platformy. |
 | [shared/Assets](shared/Assets/) | Ikona aplikacji i logotypy przewoźników. |
 | [store/apple](store/apple/) i [store/google](store/google/) | Materiały sklepów i instrukcje dystrybucji. |
-| [store/website](store/website/) | Publiczna strona z pomocą i polityką prywatności. Arkusz stylów pochodzi z [store/website-src](store/website-src/). |
+| [store/website](store/website/) | Publiczna strona z pomocą, polityką prywatności i linkiem `/download/`. Arkusz stylów i skrypty pochodzą z [store/website-src](store/website-src/). Odznaka Google Play pojawia się dopiero po ustawieniu `google_play_public` w [store/apple/config.json](store/apple/config.json) i ponownym zbudowaniu strony. |
 | [ci/ios](ci/ios/), [ci/android](ci/android/) i [.github/workflows](.github/workflows/) | Automatyzacja kompilacji, testów i publikacji. |
 | [tools](tools/) i [docs](docs/) | Generatory, narzędzia do kontroli projektu i dokumentacja, w tym [zasady wyglądu](docs/DESIGN.md). |
 

@@ -11,7 +11,7 @@ prywatności i lista kroków do wykonania w App Store Connect.
 | `screenshots/` | Generator grafik: 7 plansz w każdym języku i w trzech formatach - iPhone 6,9 cala (1320 x 2868), iPad 13 cali (2064 x 2752) i iPhone Duo, ekran wewnętrzny (2853 x 2007). Wynik w `screenshots/out/` (poza repozytorium). |
 | [store/website](../website/) | Gotowa strona WWW (opis, polityka prywatności, pomoc) we wszystkich językach. Wystarczy wgrać na dowolny hosting plików statycznych. |
 | [store/website-src](../website-src/) | Arkusz stylów strony. |
-| `config.json` | Adres kontaktowy, adres strony, link i numer aplikacji w App Store, data polityki prywatności, informacja, czy aplikacja jest darmowa. |
+| `config.json` | Adres kontaktowy, adres strony, link i numer aplikacji w App Store, pakiet Google Play, flaga `google_play_public`, data polityki prywatności, informacja, czy aplikacja jest darmowa. |
 | `fastlane/` | Układ katalogów dla `fastlane deliver` (generowany, poza repozytorium). |
 
 ## Polecenia
@@ -237,9 +237,18 @@ Zakres `texts` zmienia tylko teksty istniejących stron. Żaden z tych kroków n
 9. **CarPlay.** Patrz `docs/CARPLAY.md` - widżety działają od razu, pełny ekran CarPlay wymaga zgody Apple.
 10. **Po publikacji.** `app_store_url` i `app_store_id` są już w `config.json`. Po zmianie strony
     uruchom `python3 tools/store.py site`, zapisz `store/website` i w GitOps przypnij pełny SHA commita
-    z `main` w `apps/home-labs-www/multiparcels/values.yaml`. Przycisk „Pobierz z App Store” prowadzi
-    wtedy do sklepu, a Safari na iPhonie pokazuje baner aplikacji. Jeśli aplikacja będzie płatna,
-    zmień `free` na `false`.
+    z `main` w `apps/home-labs-www/multiparcels/values.yaml`. Przycisk App Store prowadzi wtedy do sklepu,
+    a Safari na iPhonie pokazuje baner aplikacji. Jeśli aplikacja będzie płatna, zmień `free` na `false`.
+11. **Google Play na stronie.** Dopóki publiczna karta w Google Play nie działa, zostaw
+    `"google_play_public": false` w `store/apple/config.json`. Strona pokazuje wtedy „Android wkrótce”
+    zamiast odznaki Play, a `https://multiparcels.home-labs.pl/download/` na Androidzie nie otwiera
+    martwego linku. Gdy produkcja w Google Play będzie dostępna, ustaw `"google_play_public": true`,
+    zbuduj stronę ponownie (`python3 tools/store.py site`) i wdróż nowy commit. Wtedy pojawią się
+    odznaki Play, a `/download/` na Androidzie przekieruje do
+    `https://play.google.com/store/apps/details?id=pl.homelabs.multiparcels`.
+    Adresy reklamowe: `/download/` oraz wersje językowe `/pl/download/`, `/en/download/` itd.
+    Nginx serwuje `download/index.html`, więc katalog ze ukośnikiem na końcu jest właściwym adresem;
+    `/download` przekierowuje do `/download/`.
 
 ## Ryzyka, o których trzeba wiedzieć
 

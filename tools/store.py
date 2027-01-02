@@ -227,6 +227,12 @@ def command_check(arguments):
     if not settings.get("contact_email") or not settings.get("site_url"):
         print("store/apple/config.json — potrzebny kontakt oraz adres strony")
         failed += 1
+    if not isinstance(settings.get("google_play_public"), bool):
+        print("store/apple/config.json — google_play_public ma być true albo false")
+        failed += 1
+    if not settings.get("google_play_package"):
+        print("store/apple/config.json — potrzebny google_play_package")
+        failed += 1
     if missing and not arguments:
         print("uwaga: brak tekstów w językach: " + ", ".join(missing))
     print(f"store check: języki {len(wanted)}, problemy {failed}")
@@ -326,7 +332,11 @@ def base_url(settings):
 def page_url(settings, lang, page):
     """Pełny adres strony albo None, gdy adres witryny nie jest jeszcze znany."""
     base = base_url(settings)
-    return f"{base}/{lang}/{'' if page == 'index.html' else page}" if base else None
+    if not base:
+        return None
+    if page == "download":
+        return f"{base}/download/" if not lang else f"{base}/{lang}/download/"
+    return f"{base}/{lang}/{'' if page == 'index.html' else page}"
 
 
 def default_language(built):
@@ -343,11 +353,15 @@ def head_links(lang, page, settings, built, shots_from):
     base = base_url(settings)
     if not base:
         return ""
-    lines = [f'<link rel="canonical" href="{esc(page_url(settings, lang, page))}">']
+    canonical = page_url(settings, lang, page) if lang or page == "download" else page_url(settings, default_language(built), page)
+    if page == "download" and not lang:
+        canonical = page_url(settings, "", "download")
+    lines = [f'<link rel="canonical" href="{esc(canonical)}">']
     for code in built:
         lines.append(f'<link rel="alternate" hreflang="{code}" href="{esc(page_url(settings, code, page))}">')
-    lines.append(f'<link rel="alternate" hreflang="x-default" href="{esc(page_url(settings, default_language(built), page))}">')
-    lines.append(f'<meta property="og:url" content="{esc(page_url(settings, lang, page))}">')
+    default_href = page_url(settings, "" if page == "download" else default_language(built), page)
+    lines.append(f'<link rel="alternate" hreflang="x-default" href="{esc(default_href)}">')
+    lines.append(f'<meta property="og:url" content="{esc(canonical)}">')
     lines.append(f'<meta property="og:image" content="{base}/assets/og/{shots_from}.jpg">')
     lines.append(f'<meta property="og:image:width" content="{OG_SIZE[0]}">')
     lines.append(f'<meta property="og:image:height" content="{OG_SIZE[1]}">')
@@ -355,16 +369,69 @@ def head_links(lang, page, settings, built, shots_from):
     return "\n".join(lines) + "\n"
 
 
-def layout(lang, page, title, description, body, site, settings, built, shots_from, extra_head="", root=False):
+def play_url(settings, lang):
+    package = settings.get("google_play_package") or "pl.homelabs.multiparcels"
+    url = f"https://play.google.com/store/apps/details?id={package}"
+    return f"{url}&hl={lang}" if lang else url
+
+
+def apple_badge(href, label):
+    return (
+        f'<a class="badge apple" data-apple-link href="{esc(href)}">'
+        '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16.7 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-.1 2.9-2.3c1.1-1.5 1.5-3 1.5-3.1-.1 0-2.8-1.1-2.8-4.3zM14.8 6.3c.6-.8 1.1-1.9.9-3-1 .1-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.5 2.9-1.4z"/></svg>'
+        f'<span><span class="kicker">Download on the</span><span class="name">App Store</span></span>'
+        f'<span class="visually-hidden">{esc(label)}</span></a>'
+    )
+
+
+def play_badge(href, label):
+    return (
+        f'<a class="badge play" data-play-link href="{esc(href)}">'
+        '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#34A853" d="M3.6 20.5 13.2 12 3.6 3.5c-.4.3-.6.8-.6 1.4v14.2c0 .6.2 1.1.6 1.4z"/><path fill="#FBBC04" d="m16.3 15.1-3.1-3.1 3.1-3.1 3.6 2.1c.8.5.8 1.6 0 2.1l-3.6 2z"/><path fill="#EA4335" d="M13.2 12 3.6 3.5c.3-.2.7-.3 1.1-.1L16.3 8.9 13.2 12z"/><path fill="#4285F4" d="M13.2 12 16.3 15.1 4.7 20.6c-.4.2-.8.1-1.1-.1L13.2 12z"/></svg>'
+        f'<span><span class="kicker">GET IT ON</span><span class="name">Google Play</span></span>'
+        f'<span class="visually-hidden">{esc(label)}</span></a>'
+    )
+
+
+def store_buttons(lang, labels, settings):
+    """Przyciski sklepów na stronie głównej. Google Play zależy od flagi google_play_public."""
+    parts = []
+    store = settings.get("app_store_url")
+    parts.append(apple_badge(store, labels["store"]) if store
+                 else f'<span class="store soon">{esc(labels["soon"])}</span>')
+    if settings.get("google_play_public"):
+        parts.append(play_badge(play_url(settings, lang), labels["play"]))
+    else:
+        parts.append(f'<span class="store soon">{esc(labels["play_soon"])}</span>')
+    return '<div class="stores">' + "".join(parts) + "</div>"
+
+
+def layout(lang, page, title, description, body, site, settings, built, shots_from, extra_head="", root=False,
+           download=False, body_attrs=""):
     """Szkielet strony. `root` — strona główna witryny: leży katalog wyżej i wskazuje jako kanoniczną wersję językową."""
     labels = site["labels"]
-    depth = "" if root else "../"
-    here = f"{lang}/" if root else ""
+    if download and root:
+        depth, here, home = "../", f"../{lang}/", f"../{lang}/"
+        picker_prefix = "../"
+        picker_suffix = "/download/"
+    elif download:
+        depth, here, home = "../../", "../", "../"
+        picker_prefix = "../../"
+        picker_suffix = "/download/"
+    elif root:
+        depth, here, home = "", f"{lang}/", "./"
+        picker_prefix, picker_suffix = "", "/"
+    else:
+        depth, here, home = "../", "", "./"
+        picker_prefix, picker_suffix = "../", "/"
     picker = "".join(
-        f'<a href="{depth}{code}/"{" class=on" if code == lang else ""} lang="{code}" hreflang="{code}">{esc(name)}</a>'
+        f'<a href="{picker_prefix}{code}{picker_suffix}"{" class=on" if code == lang else ""} lang="{code}" hreflang="{code}">{esc(name)}</a>'
         for code, name in LANGUAGES.items() if code in built)
     banner = (f'<meta name="apple-itunes-app" content="app-id={esc(str(settings["app_store_id"]))}">\n'
               if settings.get("app_store_id") else "")
+    robots = '<meta name="robots" content="noindex,follow">\n' if download else ""
+    canonical_page = "download" if download else page
+    canonical_lang = "" if download and root else lang
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -373,7 +440,7 @@ def layout(lang, page, title, description, body, site, settings, built, shots_fr
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="theme-color" content="#101011">
-{head_links(lang, page, settings, built, shots_from)}<meta property="og:type" content="website">
+{robots}{head_links(canonical_lang, canonical_page, settings, built, shots_from)}<meta property="og:type" content="website">
 <meta property="og:site_name" content="{APP_NAME}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
@@ -382,8 +449,8 @@ def layout(lang, page, title, description, body, site, settings, built, shots_fr
 <link rel="apple-touch-icon" href="{depth}assets/icon.png">
 <link rel="stylesheet" href="{depth}assets/style.css">
 {extra_head}</head>
-<body>
-<header class="top"><a class="brand" href="{here or './'}"><img src="{depth}assets/icon.png" alt="" width="36" height="36">{APP_NAME}</a>
+<body{body_attrs}>
+<header class="top"><a class="brand" href="{home}"><img src="{depth}assets/icon.png" alt="" width="36" height="36">{APP_NAME}</a>
 <nav><a href="{here}privacy.html">{esc(labels['privacy'])}</a><a href="{here}support.html">{esc(labels['support'])}</a></nav></header>
 <main>
 {body}
@@ -391,7 +458,7 @@ def layout(lang, page, title, description, body, site, settings, built, shots_fr
 <footer>
 <p>{esc(labels['independent'])}</p>
 <details><summary>{esc(labels['languages'])}</summary><div class="langs">{picker}</div></details>
-<p class="small">{APP_NAME} · <a href="{here or './'}">{esc(labels['home'])}</a> · <a href="{here}privacy.html">{esc(labels['privacy'])}</a> · <a href="{here}support.html">{esc(labels['support'])}</a></p>
+<p class="small">{APP_NAME} · <a href="{home}">{esc(labels['home'])}</a> · <a href="{here}privacy.html">{esc(labels['privacy'])}</a> · <a href="{here}support.html">{esc(labels['support'])}</a></p>
 </footer>
 </body>
 </html>
@@ -413,9 +480,7 @@ def shorten(text, limit):
 
 def home_body(lang, site, captions, settings, shots_from, depth, here):
     labels = site["labels"]
-    store = settings.get("app_store_url")
-    button = (f'<a class="store" href="{esc(store)}">{esc(labels["store"])}</a>' if store
-              else f'<span class="store soon">{esc(labels["soon"])}</span>')
+    button = store_buttons(lang, labels, settings)
     # Pierwsza grafika jest widoczna od razu, więc ładuje się bez zwłoki; reszta dopiero przy przewijaniu.
     shots = "".join(
         f'<figure>{"<figcaption>Pro</figcaption>" if index < 2 else ""}<img src="{depth}assets/shots/{shots_from}/{index + 1}.webp" '
@@ -447,7 +512,11 @@ def app_data(lang, site, settings, built, shots_from):
             "applicationCategory": "UtilitiesApplication", "inLanguage": lang}
     if settings.get("free", True):
         data["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": settings.get("currency", "PLN")}
-    if settings.get("app_store_url"):
+    if settings.get("google_play_public"):
+        data["operatingSystem"] = "iOS, iPadOS, Android"
+        data["availableOnDevice"] = "iPhone, iPad, Android"
+        data["downloadUrl"] = [url for url in (settings.get("app_store_url"), play_url(settings, lang)) if url]
+    elif settings.get("app_store_url"):
         data["downloadUrl"] = settings["app_store_url"]
     if base:
         data["url"] = page_url(settings, lang, "index.html")
@@ -471,6 +540,66 @@ def write_markdown(folder, site, settings):
                       f"[{labels['privacy']}](privacy.md) · [{labels['support']}](support.md) · [Apple EULA]({EULA})"])
         with open(os.path.join(folder, name + ".md"), "w", encoding="utf-8") as handle:
             handle.write("\n\n".join(lines) + "\n")
+
+
+def site_config_script(settings, built, depth):
+    payload = {
+        "googlePlayPublic": bool(settings.get("google_play_public")),
+        "appStoreUrl": settings.get("app_store_url") or "https://apps.apple.com/app/id6844902234",
+        "playPackage": settings.get("google_play_package") or "pl.homelabs.multiparcels",
+        "siteUrl": base_url(settings),
+        "languages": built,
+        "defaultLanguage": default_language(built),
+    }
+    return (f"<script>window.MULTIPARCELS_SITE = {json.dumps(payload, ensure_ascii=False)};</script>\n"
+            f'<script src="{depth}assets/qrcode-generator.js"></script>\n'
+            f'<script src="{depth}assets/qr.js"></script>\n'
+            f'<script src="{depth}assets/download.js"></script>\n')
+
+
+def download_body(lang, site, settings, depth):
+    labels = site["labels"]
+    apple = settings.get("app_store_url") or "https://apps.apple.com/app/id6844902234"
+    play_public = bool(settings.get("google_play_public"))
+    play = play_badge(play_url(settings, lang), labels["play"]) if play_public else ""
+    soon = "" if play_public else f'<p class="store soon">{esc(labels["play_soon"])}</p>'
+    noscript_play = play if play_public else f'<p>{esc(labels["android_soon"])}</p>'
+    return f"""<section class="download">
+<img class="icon" src="{depth}assets/icon.png" alt="{APP_NAME}" width="96" height="96">
+<p class="app">{APP_NAME}</p>
+<div class="choose-copy">
+<h1>{esc(labels['download_heading'])}</h1>
+<p class="lead">{esc(labels['download_lead'])}</p>
+</div>
+<div class="soon-only">
+<h1>{esc(labels['android_soon'])}</h1>
+<p class="lead">{esc(labels['android_soon_lead'])}</p>
+</div>
+<div class="stores apple-choice">{apple_badge(apple, labels['store'])}{play}{soon}</div>
+<div class="qr-block">
+<div class="qr" id="download-qr"></div>
+<p class="small">{esc(labels['download_scan'])}</p>
+</div>
+<noscript>
+<p>{esc(labels['download_lead'])}</p>
+<p><a href="{esc(apple)}">{esc(labels['store'])}</a></p>
+{noscript_play}
+</noscript>
+</section>"""
+
+
+def write_download_page(lang, site, settings, built, shots_from, root=False):
+    labels = site["labels"]
+    depth = "../" if root else "../../"
+    body = download_body(lang, site, settings, depth)
+    extra = '<script>document.documentElement.classList.add("boot")</script>\n' + site_config_script(settings, built, depth)
+    html = layout(lang, "download", labels["download_title"], labels["download_lead"], body, site, settings, built,
+                  shots_from, extra, root=root, download=True,
+                  body_attrs=' data-download-page="root"' if root else ' data-download-page="locale"')
+    folder = os.path.join(SITE, "download") if root else os.path.join(SITE, lang, "download")
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as handle:
+        handle.write(html)
 
 
 def build_language(lang, settings, shots_from, built):
@@ -503,6 +632,7 @@ def build_language(lang, settings, shots_from, built):
     for name, (title, description, body, extra) in pages.items():
         with open(os.path.join(folder, name), "w", encoding="utf-8") as handle:
             handle.write(layout(lang, name, title, description, body, site, settings, built, shots_from, extra))
+    write_download_page(lang, site, settings, built, shots_from)
     return site, captions
 
 
@@ -574,6 +704,9 @@ def command_site(_arguments):
     assets = os.path.join(SITE, "assets")
     os.makedirs(assets, exist_ok=True)
     shutil.copy(os.path.join(SITE_SOURCE, "style.css"), os.path.join(assets, "style.css"))
+    shutil.copy(os.path.join(SITE_SOURCE, "download.js"), os.path.join(assets, "download.js"))
+    shutil.copy(os.path.join(SITE_SOURCE, "qr.js"), os.path.join(assets, "qr.js"))
+    shutil.copy(os.path.join(SITE_SOURCE, "qrcode-generator.js"), os.path.join(assets, "qrcode-generator.js"))
     from PIL import Image
     icon = Image.open(os.path.join(ROOT, "shared", "Assets", "Assets.xcassets", "AppIcon.appiconset", "icon-1024.png"))
     icon.convert("RGB").resize((256, 256), Image.LANCZOS).save(os.path.join(assets, "icon.png"), optimize=True)
@@ -608,6 +741,7 @@ def command_site(_arguments):
     with open(os.path.join(SITE, "index.html"), "w", encoding="utf-8") as handle:
         handle.write(layout(first, "index.html", site["seo"]["title"], site["seo"]["description"], body, site, settings,
                             built, shots_for(first), extra, root=True))
+    write_download_page(first, site, settings, built, shots_for(first), root=True)
 
     for name in ("sitemap.xml", "robots.txt"):
         if os.path.exists(os.path.join(SITE, name)):
