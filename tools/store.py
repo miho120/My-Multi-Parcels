@@ -393,6 +393,25 @@ def play_badge(href, label):
     )
 
 
+def official_apple_badge(href, label, lang, depth):
+    """Oficjalna odznaka App Store. Apple zabrania własnych przeróbek i animowania odznaki."""
+    src = f"{depth}assets/badges/{lang}/app-store-black.svg"
+    return (
+        f'<a class="store-badge apple" data-apple-link href="{esc(href)}">'
+        f'<img src="{esc(src)}" alt="" width="120" height="40">'
+        f'<span class="visually-hidden">{esc(label)}</span></a>'
+    )
+
+
+def official_play_badge(href, label, lang, depth):
+    src = f"{depth}assets/badges/{lang}/google-play.png"
+    return (
+        f'<a class="store-badge play" data-play-link href="{esc(href)}">'
+        f'<img src="{esc(src)}" alt="" width="155" height="60">'
+        f'<span class="visually-hidden">{esc(label)}</span></a>'
+    )
+
+
 def store_buttons(lang, labels, settings):
     """Przyciski sklepów na stronie głównej. Google Play zależy od flagi google_play_public."""
     parts = []
@@ -432,6 +451,11 @@ def layout(lang, page, title, description, body, site, settings, built, shots_fr
     robots = '<meta name="robots" content="noindex,follow">\n' if download else ""
     canonical_page = "download" if download else page
     canonical_lang = "" if download and root else lang
+    theme = (
+        '<meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">\n'
+        '<meta name="theme-color" content="#101011" media="(prefers-color-scheme: dark)">\n'
+        if download else '<meta name="theme-color" content="#101011">\n'
+    )
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -439,8 +463,7 @@ def layout(lang, page, title, description, body, site, settings, built, shots_fr
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
-<meta name="theme-color" content="#101011">
-{robots}{head_links(canonical_lang, canonical_page, settings, built, shots_from)}<meta property="og:type" content="website">
+{theme}{robots}{head_links(canonical_lang, canonical_page, settings, built, shots_from)}<meta property="og:type" content="website">
 <meta property="og:site_name" content="{APP_NAME}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
@@ -542,6 +565,34 @@ def write_markdown(folder, site, settings):
             handle.write("\n\n".join(lines) + "\n")
 
 
+DOWNLOAD_CRITICAL_CSS = """<style>
+body[data-download-page]{margin:0;background:#f6f6f7;color:#1a1b1e;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){body[data-download-page]{background:#101011;color:#f4f4f5}}
+.handoff,.soon-only{display:none}
+html.redirecting .top,html.redirecting footer,html.redirecting .choose,html.redirecting .soon-only{display:none}
+html.redirecting .handoff{display:flex;min-height:100dvh;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+html.android-soon .choose,html.android-soon .handoff{display:none}
+html.android-soon .soon-only{display:block}
+.handoff .icon,.soon-panel .icon,.choose-copy .icon{border-radius:22px}
+</style>
+"""
+
+DOWNLOAD_BOOT = """<script>
+(function () {
+  var config = window.MULTIPARCELS_SITE || {};
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && (navigator.maxTouchPoints || 0) > 1);
+  var android = /Android/i.test(ua);
+  var html = document.documentElement;
+  if (ios) html.classList.add("redirecting", "redirecting-ios");
+  else if (android && config.googlePlayPublic) html.classList.add("redirecting", "redirecting-android");
+  else if (android) html.classList.add("android-soon");
+  else html.classList.add("choose-store");
+})();
+</script>
+"""
+
+
 def site_config_script(settings, built, depth):
     payload = {
         "googlePlayPublic": bool(settings.get("google_play_public")),
@@ -552,36 +603,60 @@ def site_config_script(settings, built, depth):
         "defaultLanguage": default_language(built),
     }
     return (f"<script>window.MULTIPARCELS_SITE = {json.dumps(payload, ensure_ascii=False)};</script>\n"
+            f"{DOWNLOAD_BOOT}"
             f'<script src="{depth}assets/qrcode-generator.js"></script>\n'
             f'<script src="{depth}assets/qr.js"></script>\n'
             f'<script src="{depth}assets/download.js"></script>\n')
 
 
-def download_body(lang, site, settings, depth):
+def download_body(lang, site, settings, depth, shots_from):
     labels = site["labels"]
     apple = settings.get("app_store_url") or "https://apps.apple.com/app/id6844902234"
     play_public = bool(settings.get("google_play_public"))
-    play = play_badge(play_url(settings, lang), labels["play"]) if play_public else ""
-    soon = "" if play_public else f'<p class="store soon">{esc(labels["play_soon"])}</p>'
+    play = official_play_badge(play_url(settings, lang), labels["play"], lang, depth) if play_public else ""
+    soon = "" if play_public else f'<span class="play-soon">{esc(labels["play_soon"])}</span>'
     noscript_play = play if play_public else f'<p>{esc(labels["android_soon"])}</p>'
+    badge_lang = lang if lang in LANGUAGES else "en"
+    apple_badge_html = official_apple_badge(apple, labels["store"], badge_lang, depth)
+    shot_alt = site.get("seo", {}).get("heading") or APP_NAME
     return f"""<section class="download">
-<img class="icon" src="{depth}assets/icon.png" alt="{APP_NAME}" width="96" height="96">
+<div class="handoff">
+<img class="icon" src="{depth}assets/icon.png" alt="" width="88" height="88">
 <p class="app">{APP_NAME}</p>
-<div class="choose-copy">
-<h1>{esc(labels['download_heading'])}</h1>
-<p class="lead">{esc(labels['download_lead'])}</p>
+<p class="status opening-ios">{esc(labels['download_opening_store'])}</p>
+<p class="status opening-android">{esc(labels['download_opening_play'])}</p>
+<a class="handoff-fallback continue-ios" data-apple-link href="{esc(apple)}">{esc(labels['download_continue_store'])}</a>
+<a class="handoff-fallback continue-android" data-play-link href="{esc(play_url(settings, lang))}">{esc(labels['download_continue_play'])}</a>
 </div>
 <div class="soon-only">
+<div class="soon-panel">
+<img class="icon" src="{depth}assets/icon.png" alt="{APP_NAME}" width="88" height="88">
+<p class="app">{APP_NAME}</p>
 <h1>{esc(labels['android_soon'])}</h1>
 <p class="lead">{esc(labels['android_soon_lead'])}</p>
+<div class="store-row">{apple_badge_html}</div>
+<ul class="trust"><li>{esc(labels['download_privacy'])}</li><li>{esc(labels['download_trust'])}</li></ul>
 </div>
-<div class="stores apple-choice">{apple_badge(apple, labels['store'])}{play}{soon}</div>
-<div class="qr-block">
+</div>
+<div class="choose">
+<div class="choose-copy">
+<img class="icon" src="{depth}assets/icon.png" alt="{APP_NAME}" width="72" height="72">
+<p class="app">{APP_NAME}</p>
+<h1>{esc(labels['download_heading'])}</h1>
+<p class="lead">{esc(site['tagline'])}</p>
+<div class="store-row">{apple_badge_html}{play}{soon}</div>
+<ul class="trust"><li>{esc(labels['download_privacy'])}</li><li>{esc(labels['download_trust'])}</li></ul>
+</div>
+<div class="choose-visual">
+<div class="qr-card">
 <div class="qr" id="download-qr"></div>
-<p class="small">{esc(labels['download_scan'])}</p>
+<p>{esc(labels['download_scan'])}</p>
+</div>
+<figure class="shot"><img src="{depth}assets/shots/{shots_from}/1.webp" alt="{esc(shot_alt)}" width="330" height="717"></figure>
+</div>
 </div>
 <noscript>
-<p>{esc(labels['download_lead'])}</p>
+<p>{esc(site['tagline'])}</p>
 <p><a href="{esc(apple)}">{esc(labels['store'])}</a></p>
 {noscript_play}
 </noscript>
@@ -591,9 +666,9 @@ def download_body(lang, site, settings, depth):
 def write_download_page(lang, site, settings, built, shots_from, root=False):
     labels = site["labels"]
     depth = "../" if root else "../../"
-    body = download_body(lang, site, settings, depth)
-    extra = '<script>document.documentElement.classList.add("boot")</script>\n' + site_config_script(settings, built, depth)
-    html = layout(lang, "download", labels["download_title"], labels["download_lead"], body, site, settings, built,
+    body = download_body(lang, site, settings, depth, shots_from)
+    extra = DOWNLOAD_CRITICAL_CSS + site_config_script(settings, built, depth)
+    html = layout(lang, "download", labels["download_title"], site["tagline"], body, site, settings, built,
                   shots_from, extra, root=root, download=True,
                   body_attrs=' data-download-page="root"' if root else ' data-download-page="locale"')
     folder = os.path.join(SITE, "download") if root else os.path.join(SITE, lang, "download")
@@ -707,6 +782,11 @@ def command_site(_arguments):
     shutil.copy(os.path.join(SITE_SOURCE, "download.js"), os.path.join(assets, "download.js"))
     shutil.copy(os.path.join(SITE_SOURCE, "qr.js"), os.path.join(assets, "qr.js"))
     shutil.copy(os.path.join(SITE_SOURCE, "qrcode-generator.js"), os.path.join(assets, "qrcode-generator.js"))
+    badges_src = os.path.join(SITE_SOURCE, "badges")
+    badges_dst = os.path.join(assets, "badges")
+    if os.path.isdir(badges_dst):
+        shutil.rmtree(badges_dst)
+    shutil.copytree(badges_src, badges_dst)
     from PIL import Image
     icon = Image.open(os.path.join(ROOT, "shared", "Assets", "Assets.xcassets", "AppIcon.appiconset", "icon-1024.png"))
     icon.convert("RGB").resize((256, 256), Image.LANCZOS).save(os.path.join(assets, "icon.png"), optimize=True)

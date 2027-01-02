@@ -17,14 +17,20 @@
     "download_title": "Multi Parcels - изтеглете приложението",
     "download_heading": "Изтеглете Multi Parcels",
     "download_lead": "Изберете магазина за телефона или таблета си.",
-    "download_scan": "Сканирайте кода, за да отворите страницата на телефона.",
+    "download_scan": "Сканирайте с телефона",
     "android_soon": "Версията за Android ще е скоро",
     "android_soon_lead": "Multi Parcels за Android още се тества. Когато приложението е в Google Play, страницата ще отвори магазина автоматично.",
     "languages": "Езици",
     "home": "Начална страница",
     "independent": "Независимо приложение. Не е обвързано с нито един превозвач. Имената на фирмите принадлежат на собствениците им.",
     "requires": "Изисква iOS 26. iPhone, iPhone Duo и iPad.",
-    "updated": "Последна актуализация"
+    "updated": "Последна актуализация",
+    "download_opening_store": "Отваряне на App Store…",
+    "download_opening_play": "Отваряне на Google Play…",
+    "download_continue_store": "Към App Store",
+    "download_continue_play": "Към Google Play",
+    "download_privacy": "Данните за пратките остават в телефона.",
+    "download_trust": "Без реклами и без сървър на разработчика."
   },
   "privacy": [
     {

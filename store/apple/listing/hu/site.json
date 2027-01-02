@@ -17,14 +17,20 @@
     "download_title": "Multi Parcels - az app letöltése",
     "download_heading": "Multi Parcels letöltése",
     "download_lead": "Válaszd ki a boltot a telefonodhoz vagy tabletedhez.",
-    "download_scan": "Olvasd be a kódot, hogy megnyisd ezt az oldalt a telefonon.",
+    "download_scan": "Olvasd be a telefonnal",
     "android_soon": "Az Android-verzió hamarosan érkezik",
     "android_soon_lead": "A Multi Parcels Androidra még tesztelés alatt áll. Ha az app megjelenik a Google Playen, ez az oldal automatikusan megnyitja a boltot.",
     "languages": "Nyelvek",
     "home": "Főoldal",
     "independent": "Független app. Egyetlen futárcéggel sem áll kapcsolatban. A cégnevek a tulajdonosaikat illetik.",
     "requires": "iOS 26 szükséges. iPhone, iPhone Duo és iPad.",
-    "updated": "Utolsó módosítás"
+    "updated": "Utolsó módosítás",
+    "download_opening_store": "App Store megnyitása…",
+    "download_opening_play": "Google Play megnyitása…",
+    "download_continue_store": "Tovább az App Store-ba",
+    "download_continue_play": "Tovább a Google Playre",
+    "download_privacy": "A csomagadatokat a telefon tárolja.",
+    "download_trust": "Nincs reklám és nincs fejlesztői szerver."
   },
   "privacy": [
     {

@@ -135,7 +135,16 @@
     });
     var html = document.documentElement;
     html.classList.remove("boot");
+    var playLinks = document.querySelectorAll("a[data-play-link]");
+    for (var i = 0; i < playLinks.length; i++) {
+      playLinks[i].href = playStoreUrl(location.search, document.documentElement.lang, config.playPackage);
+    }
+    var appleLinks = document.querySelectorAll("a[data-apple-link]");
+    for (var j = 0; j < appleLinks.length; j++) {
+      appleLinks[j].href = appStoreUrl(location.search, config.appStoreUrl);
+    }
     if (target.action === "redirect") {
+      html.classList.add("redirecting", target.platform === "android" ? "redirecting-android" : "redirecting-ios");
       location.replace(target.url);
       return;
     }
@@ -153,14 +162,6 @@
     if (qr && root.MultiParcelsQR) {
       var share = (config.siteUrl || location.origin) + "/download/" + location.search;
       qr.innerHTML = root.MultiParcelsQR.svg(share);
-    }
-    var playLinks = document.querySelectorAll("a[data-play-link]");
-    for (var i = 0; i < playLinks.length; i++) {
-      playLinks[i].href = playStoreUrl(location.search, document.documentElement.lang, config.playPackage);
-    }
-    var appleLinks = document.querySelectorAll("a[data-apple-link]");
-    for (var j = 0; j < appleLinks.length; j++) {
-      appleLinks[j].href = appStoreUrl(location.search, config.appStoreUrl);
     }
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);

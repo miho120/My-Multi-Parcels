@@ -17,14 +17,20 @@
     "download_title": "Multi Parcels - descarcă aplicația",
     "download_heading": "Descarcă Multi Parcels",
     "download_lead": "Alege magazinul pentru telefon sau tabletă.",
-    "download_scan": "Scanează codul ca să deschizi pagina pe telefon.",
+    "download_scan": "Scanează cu telefonul",
     "android_soon": "Versiunea pentru Android vine în curând",
     "android_soon_lead": "Multi Parcels pentru Android este încă în teste. Când aplicația apare în Google Play, pagina va deschide magazinul automat.",
     "languages": "Limbi",
     "home": "Pagina principală",
     "independent": "Aplicație independentă. Nu este afiliată niciunui transportator. Numele companiilor aparțin proprietarilor lor.",
     "requires": "Necesită iOS 26. iPhone, iPhone Duo și iPad.",
-    "updated": "Ultima actualizare"
+    "updated": "Ultima actualizare",
+    "download_opening_store": "Se deschide App Store…",
+    "download_opening_play": "Se deschide Google Play…",
+    "download_continue_store": "Continuă către App Store",
+    "download_continue_play": "Continuă către Google Play",
+    "download_privacy": "Datele coletelor rămân pe telefon.",
+    "download_trust": "Fără reclame și fără serverul dezvoltatorului."
   },
   "privacy": [
     {

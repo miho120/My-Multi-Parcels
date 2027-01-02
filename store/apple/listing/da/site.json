@@ -17,14 +17,20 @@
     "download_title": "Multi Parcels - hent appen",
     "download_heading": "Hent Multi Parcels",
     "download_lead": "Vælg butikken til din telefon eller tablet.",
-    "download_scan": "Scan koden for at åbne siden på telefonen.",
+    "download_scan": "Scan med telefonen",
     "android_soon": "Android-versionen kommer snart",
     "android_soon_lead": "Multi Parcels til Android er stadig i test. Når appen er på Google Play, åbner siden butikken automatisk.",
     "languages": "Sprog",
     "home": "Forside",
     "independent": "Uafhængig app. Ikke tilknyttet nogen transportør. Firmanavnene tilhører deres ejere.",
     "requires": "Kræver iOS 26. iPhone, iPhone Duo og iPad.",
-    "updated": "Senest ændret"
+    "updated": "Senest ændret",
+    "download_opening_store": "Åbner App Store…",
+    "download_opening_play": "Åbner Google Play…",
+    "download_continue_store": "Fortsæt til App Store",
+    "download_continue_play": "Fortsæt til Google Play",
+    "download_privacy": "Pakkedata bliver på telefonen.",
+    "download_trust": "Ingen reklamer og ingen server hos udvikleren."
   },
   "privacy": [
     {

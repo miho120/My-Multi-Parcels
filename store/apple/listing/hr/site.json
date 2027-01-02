@@ -17,14 +17,20 @@
     "download_title": "Multi Parcels - preuzmite aplikaciju",
     "download_heading": "Preuzmite Multi Parcels",
     "download_lead": "Odaberite trgovinu za telefon ili tablet.",
-    "download_scan": "Skenirajte kod da otvorite ovu stranicu na telefonu.",
+    "download_scan": "Skenirajte telefonom",
     "android_soon": "Verzija za Android stiže uskoro",
     "android_soon_lead": "Multi Parcels za Android još je u testiranju. Kad aplikacija bude na Google Playu, ova će stranica automatski otvoriti trgovinu.",
     "languages": "Jezici",
     "home": "Početna stranica",
     "independent": "Neovisna aplikacija. Nije povezana ni s jednim prijevoznikom. Nazivi tvrtki pripadaju njihovim vlasnicima.",
     "requires": "Zahtijeva iOS 26. iPhone, iPhone Duo i iPad.",
-    "updated": "Zadnja izmjena"
+    "updated": "Zadnja izmjena",
+    "download_opening_store": "Otvaranje App Storea…",
+    "download_opening_play": "Otvaranje Google Playa…",
+    "download_continue_store": "Nastavi na App Store",
+    "download_continue_play": "Nastavi na Google Play",
+    "download_privacy": "Podaci o paketima ostaju na telefonu.",
+    "download_trust": "Bez oglasa i bez poslužitelja autora."
   },
   "privacy": [
     {

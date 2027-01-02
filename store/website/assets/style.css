@@ -1,5 +1,5 @@
 /* Strona aplikacji Multi Parcels. Bez zewnętrznych zasobów i skryptów śledzących. */
-:root { color-scheme: dark; --bg: #101011; --card: #1a1a1d; --line: #2a2a2e; --ink: #f4f4f5; --ink2: #a3a3ab; --accent: #7c86fa; }
+:root { color-scheme: dark; --bg: #101011; --card: #1a1a1d; --line: #2a2a2e; --ink: #f4f4f5; --ink2: #a3a3ab; --accent: #7c86fa; --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -25,18 +25,85 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 .badge svg { flex: none; }
 .badge .kicker { display: block; font-size: 10px; letter-spacing: .2px; line-height: 1.1; opacity: .9; }
 .badge .name { display: block; font-size: 18px; font-weight: 650; letter-spacing: -.2px; line-height: 1.15; }
-html.boot body[data-download-page] main { visibility: hidden; }
-.download { text-align: center; padding: 36px 0 24px; }
-.download .icon { border-radius: 22px; box-shadow: 0 18px 50px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08); }
-.download .app { margin: 18px 0 0; font-weight: 700; color: var(--accent); }
-.download h1 { font-size: clamp(32px, 6vw, 48px); letter-spacing: -1.2px; margin: 12px 0; }
-.download .lead { color: var(--ink2); max-width: 520px; margin: 0 auto 24px; }
-.download .qr { width: min(220px, 70vw); margin: 28px auto 8px; padding: 12px; background: #fff; border-radius: 16px; }
-.download .qr svg { display: block; width: 100%; height: auto; }
-html.android-soon .apple-choice, html.android-soon .qr-block { display: none; }
-html.choose-store .soon-only, html:not(.android-soon):not(.choose-store) .soon-only { display: none; }
-html.android-soon .choose-copy { display: none; }
-noscript .soon-only { display: none; }
+/* Download landing: light and dark, independent of the dark marketing pages. */
+body[data-download-page] {
+  color-scheme: light dark;
+  --bg: #f6f6f7; --card: #ffffff; --line: #e5e5e8; --ink: #1a1b1e; --ink2: #53555d; --accent: #414ebb;
+  --shadow: 0 1px 2px rgba(16,16,17,.06), 0 12px 32px rgba(16,16,17,.08);
+  background: var(--bg); background-image: none; color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  body[data-download-page] {
+    --bg: #101011; --card: #1a1a1d; --line: #2a2a2e; --ink: #f4f4f5; --ink2: #a3a3ab; --accent: #9fa9ff;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 18px 40px rgba(0,0,0,.35);
+  }
+}
+body[data-download-page] .top,
+body[data-download-page] main,
+body[data-download-page] footer { max-width: 1040px; }
+body[data-download-page] .brand img { box-shadow: 0 0 0 1px rgba(16,16,17,.08); }
+body[data-download-page] a:focus-visible,
+body[data-download-page] summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.download { padding: 28px 0 40px; }
+.download .icon { display: block; border-radius: 22px; box-shadow: var(--shadow), 0 0 0 1px rgba(16,16,17,.06); }
+.download .app { margin: 16px 0 0; font-weight: 650; letter-spacing: -.2px; color: var(--ink); }
+.handoff, .soon-only { display: none; }
+.choose { display: grid; gap: 36px; align-items: start; }
+.choose-copy { text-align: left; }
+.choose-copy .icon { width: 72px; height: 72px; border-radius: 18px; }
+.choose h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.08; letter-spacing: -1.4px; margin: 10px 0 12px; text-wrap: balance; }
+.choose .lead { color: var(--ink2); font-size: 18px; line-height: 1.45; max-width: 38rem; margin: 0 0 22px; text-wrap: pretty; }
+.store-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.store-badge { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.store-badge img { display: block; height: 48px; width: auto; }
+.store-badge.play img { height: 62px; margin: -8px -10px; }
+.play-soon { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink2); background: var(--card); font-size: 15px; }
+.trust { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 20px 0 0; padding: 0; list-style: none; color: var(--ink2); font-size: 14px; }
+.trust li { position: relative; padding-left: 14px; }
+.trust li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.choose-visual { display: grid; gap: 20px; justify-items: center; }
+.qr-card { width: min(280px, 100%); padding: 18px 18px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); text-align: center; }
+.qr-card .qr { width: 100%; padding: 10px; background: #fff; border-radius: 12px; }
+.qr-card .qr svg { display: block; width: 100%; height: auto; }
+.qr-card p { margin: 12px 0 0; color: var(--ink); font-size: 15px; font-weight: 600; }
+.shot { margin: 0; width: min(220px, 70vw); }
+.shot img { display: block; width: 100%; height: auto; border-radius: 28px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.handoff { min-height: calc(100dvh - 8px); flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px 8px; }
+.handoff .icon { width: 88px; height: 88px; }
+.handoff .status { margin: 18px 0 0; color: var(--ink2); font-size: 17px; }
+.handoff-fallback { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 22px; padding: 0 20px; border-radius: 12px; background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none; transition: transform 160ms var(--ease-out); }
+.handoff-fallback:hover { text-decoration: none; }
+.handoff-fallback:active { transform: scale(0.97); }
+.soon-panel { max-width: 34rem; margin: 24px auto 0; text-align: center; }
+.soon-panel .icon { margin: 0 auto; width: 88px; height: 88px; }
+.soon-panel h1 { font-size: clamp(30px, 6vw, 44px); letter-spacing: -1.2px; line-height: 1.1; margin: 18px 0 12px; text-wrap: balance; }
+.soon-panel .lead { color: var(--ink2); margin: 0 auto 22px; max-width: 32rem; }
+.soon-panel .store-row { justify-content: center; }
+html.redirecting .top, html.redirecting footer, html.redirecting .choose, html.redirecting .soon-only { display: none; }
+html.redirecting .handoff { display: flex; }
+html.redirecting-android .opening-ios, html.redirecting-ios .opening-android,
+html.redirecting-android .continue-ios, html.redirecting-ios .continue-android { display: none; }
+html.android-soon .choose, html.android-soon .handoff { display: none; }
+html.android-soon .soon-only { display: block; }
+html.choose-store .handoff, html.choose-store .soon-only { display: none; }
+@media (min-width: 860px) {
+  .choose { grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr); gap: 48px; padding: 24px 0 12px; }
+  .choose-visual { justify-items: stretch; }
+  .qr-card { width: 100%; }
+  .shot { width: min(240px, 100%); justify-self: center; }
+}
+@media (max-width: 859px) {
+  .choose-copy { text-align: center; }
+  .choose-copy .icon { margin: 0 auto; }
+  .choose .lead { margin-left: auto; margin-right: auto; }
+  .store-row, .trust { justify-content: center; }
+  .qr-card { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .handoff-fallback { transition: none; }
+  .handoff-fallback:active { transform: none; }
+}
+noscript .soon-only, noscript .handoff { display: none; }
 .small { font-size: 14px; color: var(--ink2); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
 .shots { display: flex; gap: 18px; overflow-x: auto; padding: 8px 20px 28px; margin: 0 -20px; scroll-snap-type: x mandatory; }

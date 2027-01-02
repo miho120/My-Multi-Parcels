@@ -17,14 +17,20 @@
     "download_title": "Multi Parcels - λήψη εφαρμογής",
     "download_heading": "Λήψη Multi Parcels",
     "download_lead": "Διάλεξε κατάστημα για το τηλέφωνο ή το tablet σου.",
-    "download_scan": "Σάρωσε τον κωδικό για να ανοίξεις αυτή τη σελίδα στο τηλέφωνο.",
+    "download_scan": "Σάρωσε με το τηλέφωνο",
     "android_soon": "Η έκδοση Android έρχεται σύντομα",
     "android_soon_lead": "Το Multi Parcels για Android είναι ακόμη σε δοκιμή. Όταν η εφαρμογή βγει στο Google Play, αυτή η σελίδα θα ανοίγει το κατάστημα αυτόματα.",
     "languages": "Γλώσσες",
     "home": "Αρχική σελίδα",
     "independent": "Ανεξάρτητη εφαρμογή. Δεν σχετίζεται με κανέναν μεταφορέα. Οι επωνυμίες των εταιρειών ανήκουν στους κατόχους τους.",
     "requires": "Απαιτεί iOS 26. iPhone, iPhone Duo και iPad.",
-    "updated": "Τελευταία ενημέρωση"
+    "updated": "Τελευταία ενημέρωση",
+    "download_opening_store": "Άνοιγμα του App Store…",
+    "download_opening_play": "Άνοιγμα του Google Play…",
+    "download_continue_store": "Συνέχεια στο App Store",
+    "download_continue_play": "Συνέχεια στο Google Play",
+    "download_privacy": "Τα δεδομένα των δεμάτων μένουν στο τηλέφωνο.",
+    "download_trust": "Χωρίς διαφημίσεις και χωρίς διακομιστή του δημιουργού."
   },
   "privacy": [
     {

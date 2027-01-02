@@ -17,14 +17,20 @@
     "download_title": "Multi Parcels - lataa sovellus",
     "download_heading": "Lataa Multi Parcels",
     "download_lead": "Valitse kauppa puhelimelle tai tabletille.",
-    "download_scan": "Skannaa koodi, niin sivu aukeaa puhelimessa.",
+    "download_scan": "Skannaa puhelimella",
     "android_soon": "Android-versio tulee pian",
     "android_soon_lead": "Multi Parcels Androidille on vielä testissä. Kun sovellus on Google Playssa, tämä sivu avaa kaupan automaattisesti.",
     "languages": "Kielet",
     "home": "Etusivu",
     "independent": "Riippumaton sovellus. Ei sidoksissa mihinkään kuljetusyhtiöön. Yritysten nimet kuuluvat omistajilleen.",
     "requires": "Vaatii iOS 26:n. iPhone, iPhone Duo ja iPad.",
-    "updated": "Päivitetty viimeksi"
+    "updated": "Päivitetty viimeksi",
+    "download_opening_store": "Avataan App Store…",
+    "download_opening_play": "Avataan Google Play…",
+    "download_continue_store": "Jatka App Storeen",
+    "download_continue_play": "Jatka Google Playhin",
+    "download_privacy": "Pakettitiedot pysyvät puhelimessa.",
+    "download_trust": "Ei mainoksia eikä kehittäjän palvelinta."
   },
   "privacy": [
     {
