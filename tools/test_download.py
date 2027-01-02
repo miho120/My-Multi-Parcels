@@ -214,6 +214,8 @@ class DownloadTests(unittest.TestCase):
             self.assertIn("assets/shots/", html)
             self.assertIn("googlePlayPublic", html)
             self.assertNotIn('class="boot"', html)
+            self.assertRegex(html, r'assets/style\.css\?v=[0-9a-f]{12}')
+            self.assertRegex(html, r'assets/download\.js\?v=[0-9a-f]{12}')
 
     def test_download_page_visual_states(self):
         chrome = next((path for path in ("/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium")
